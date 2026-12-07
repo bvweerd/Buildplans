@@ -232,6 +232,7 @@ export const tunnelkas = {
         if (dubbel) b.eind();
       }
       trekInfo = { zt, TREK, T, nS, lengte, dubbel, verb };
+      if (z1 < 1900) b.melding('info', `Dwarslat: de onderkant zit op ${Math.round(z1)} mm – hoger past niet in deze boog (te steil of een gording). Wil je er rechtop onderdoor, kies dan "vrije ruimte tot de nok".`, 'dwarslat.hoogte');
       if (T > cap) b.melding('fout', `Dwarslat: trekkracht ${kN(T / 1000)} kN (rekenwaarde) is meer dan de verbinding houdt (± ${kN(cap / 1000)} kN). Zet de bogen dichter.`, 'dwarslat');
     }
 

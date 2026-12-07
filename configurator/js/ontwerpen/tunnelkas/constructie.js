@@ -73,7 +73,7 @@ export const TREK_SCHROEF = 3 * 750, TREK_BOUT = [2 * 3000, 2 * 2 * 3000 * 0.85]
 export const trekVerbinding = (T) => (T <= TREK_SCHROEF ? { dubbel: false, nB: 0, cap: TREK_SCHROEF } : T <= TREK_BOUT[0] ? { dubbel: true, nB: 1, cap: TREK_BOUT[0] } : { dubbel: true, nB: 2, cap: TREK_BOUT[1] });
 
 /**
- * Dwarslat (trekband) in elke tussenboog: het segment zo dicht mogelijk bij de gewenste hoogte, waar de boog tussen
+ * Dwarslat (trekband) in elke tussenboog: het laagste segment met de onderkant op ≥ dwarslatHoogte (vrije hoogte), waar de boog tussen
  * 25° en 65° staat (daarboven wordt de schuine kop te lang), niet in de hoogte van een gording. Niet met steunrijen.
  */
 export function trekSegment(p, V, rijen) {
@@ -85,7 +85,9 @@ export function trekSegment(p, V, rijen) {
     if (hk < 25 || hk > 65 || gz.some(([a, c]) => z + 47.5 + 5 > a && z - 47.5 - 5 < c)) continue;   // ruimte voor een dubbele (95 hoog)
     kand.push({ s, z });
   }
-  return kand.sort((a, c) => Math.abs(a.z - p.dwarslatHoogte) - Math.abs(c.z - p.dwarslatHoogte))[0] ?? null;
+  // vrije hoogte: de onderkant (ook van een dubbele, 95 hoog) op ≥ dwarslatHoogte; anders zo hoog als het gaat
+  const vrij = kand.filter((k) => k.z - 47.5 >= p.dwarslatHoogte).sort((a, c) => a.z - c.z);
+  return vrij[0] ?? kand.sort((a, c) => c.z - a.z)[0] ?? null;
 }
 
 /** Belastinggevallen op één boog (per element van de hartlijn: [verticaal omlaag, horizontaal] in N/mm booglengte). */
