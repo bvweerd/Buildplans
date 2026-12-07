@@ -41,7 +41,14 @@ halverwege de boog – dat is dezelfde plek als de steunrij op 1/3.
 1. **Folie eraf / sneeuw vegen**: vrije ladderboog; een dwarslat (trekband) alleen als hij de boog lichter maakt.
 2. **Sneeuw laten liggen**: ladderboog op twee steunrijen (palen 95 × 95 op de bed/pad-rand, dubbele ligger, zadelklos
    onder elke boog). Geen dwarslat. Eindpalen in de kopgevel, tussenpalen op sterkte en doorbuiging van de ligger.
-   Haalt een vrije boog het niet, dan een rode melding met het voorstel "steunrijen aan: boog … mm".
+   Haalt ook dat het niet, dan een rode melding ("sneeuw vegen" of smaller).
+
+**Weinig knoppen** (reductie 2026-12): maat (lengte, breedte), bekleding, zijwand, deurbreedte en wintergebruik. Al het
+andere kiest het ontwerp zelf, in volgorde van de minste moeite: per boogafstand eerst een vrije boog, dan met dwarslat;
+pas daarna steunrijen. De boogafstand volgt de standaard kanaalplaat van 2100 (+ 10 mm H-profiel) over 2, 3 of 4
+vakken: 1055, 703 of 527 mm. De lengte gaat in hele platen, dus elke boogafstand past zonder zagen (ook met folie één
+maatvoering). Klosjes hooguit ± 2× de latdikte: een stukje lat of 45 × 45 (hogere klosjes maken er een vakwerkligger
+van, niet wat een thuisbouwer zaagt). Deurhoogte en gevelluik volgen uit de boog.
 
 ## 5. De boog uit twee eisen
 
@@ -54,14 +61,15 @@ Een ladderboog (lat – klosjes – lat) heeft twee bezwijkvormen, die apart wor
 
 Volgorde: latdikte t uit de buigstraal (± r/120) → hk zo klein mogelijk voor het moment → per segment de klosjeslengte
 voor de dwarskracht (2–3 standaardlengtes, zagen uit dezelfde balk) → pas als dat niet kan, bogen dichter.
-Ruwe uitkomst bij volle sneeuw (sk 2,5): 5 m met steunrijen hk 45 op 690 mm; 6 m met steunrijen hk 70 op 690 mm.
-Zonder steunrijen: 5 m hk 145 op 500 mm, 6 m kan niet.
+Uitkomst (sk 2,5, beschut): 5 m vegen 703 mm vrij; 4 m vegen 1055 mm; 5 m volle sneeuw 527 mm op steunrijen;
+gotisch volle sneeuw 527 mm met dwarslat. Klosjes overal 45 × 45 of een stukje lat.
 
 ## 6. Lengterichting en fundering
 
 - Gordingen 45 × 70 dragen de bekleding en houden de bogen recht (knik uit het vlak); ze helpen niet tegen buiging van de
   boog (alle bogen even zwaar belast). Windverband kruislings in de eindvakken.
-- Syll 45 × 145 op zijn kant op poeren om de ≤ 2 m (elke tweede boog als de syll het haalt), één anker per poer; de
+- Syll 45 × 145 op zijn kant op poeren om de ≤ 2,11 m (om de 2, 3 of 4 bogen, zo ver als de syll als doorlopende
+  ligger het haalt: M ≈ q·L²/10, verticaal + spatkracht over de zwakke as), één anker per poer; de
   andere boogvoeten met twee slotbouten aan de syll. Poeren ook onder deurposten en steunrijpalen, tot onder de vorstgrens.
 
 ## 7. Kopgevels, deuren, ventilatie

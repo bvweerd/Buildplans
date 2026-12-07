@@ -158,7 +158,9 @@ door `analyse/controle.js` (regelnummer erbij) of een tool.
 - **Gebogen bogen zoals de bouwer ze maakt** (tunnelkas): een ladderboog – lat, klosjes, lat – geen veelvoudig
   laminaat; latten gerept uit 45 × 95 en over een mal gebogen, naden verspringend en altijd op een klosje. Een ladder
   bezwijkt op afschuiving tussen de klosjes (Vierendeel): klosjes hoger voor buiging, langer (minder vrije lat) voor
-  dwarskracht – per segment, kort waar de dwarskracht klein is – en pas daarna de bogen dichter (`tunnelkas/constructie.js`). Draagt hij
+  dwarskracht – per segment, kort waar de dwarskracht klein is – en pas daarna de bogen dichter (`tunnelkas/constructie.js`).
+  Klosjes hooguit ± 2× de latdikte; boogafstand uit een standaard kanaalplaat (2100 over 2/3/4 vakken), lengte in hele
+  platen; weinig knoppen – het systeem (vrij, dwarslat, steunrijen) kiest het ontwerp (tunnelkas-reductie-les). Draagt hij
   de volle sneeuwlast niet, dan een duidelijke melding "sneeuw vegen / folie eraf" i.p.v. stil een zwaardere boog
   (tunnelkas-les).
 - **Thuis te maken**: alleen bouwmarktmaterialen en gewoon gereedschap – geen honingraatvulling of persmallen. Vlakke
