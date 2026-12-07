@@ -5,7 +5,7 @@
 //   keukenblok: een rij onderkasten met een werkblad (massief eiken of verlijmd grenen) en zijpanelen of zijplinten.
 import { afwerkingParameter } from '../bouwstenen/parameters.js';
 import { verplaatst } from '../bouwstenen/verplaats.js';
-import { CORPUS, KEUKEN, KOELNIS, keukenkast, kastophangers, stelpotenEnPlint, plintStuk } from '../bouwstenen/keukenkast.js';
+import { CORPUS, KEUKEN, KOELNIS, keukenkast, kastophangers, stelpotenEnPlint, plintStuk, frontPaneel } from '../bouwstenen/keukenkast.js';
 
 const keuzes = (lijst, fmt = (v) => `${v} mm`) => lijst.map((v) => ({ waarde: v, label: fmt(v) }));
 const FRONT = { id: 'front', label: 'Fronten', groep: 'Fronten', type: 'keuze', standaard: 'kader', opties: [{ waarde: 'kader', label: 'kaderfront (shaker): kader MDF met verdiept paneel, gelakt' }, { waarde: 'vlak', label: 'vlak front MDF 19, gelakt' }] };
@@ -25,6 +25,7 @@ const INDELING = {
   lades4: { label: '4 lades', fronten: [{ soort: 'lade', h: 1 }, { soort: 'lade', h: 1 }, { soort: 'lade', h: 1 }, { soort: 'lade', h: 1 }] },
   spoel: { label: 'spoelkast: deuren, zonder legplank (afvoer, afvalbak)', fronten: [{ soort: 'deur', h: 1, legplanken: 0 }] },
 };
+const VAATWASSER = { label: 'vaatwasser (nis)', fronten: [] };
 
 const kastOpties = (p) => ({ corpus: p.corpus, front: p.front, verbinding: p.verbinding });
 
@@ -181,6 +182,7 @@ export const keukenblok = {
     ONDERHOOGTE, PLINT,
     { id: 'spoel', label: 'Spoelkast 800 (spoelbak in het werkblad)', groep: 'Indeling', type: 'vink', standaard: true },
     { id: 'kook', label: 'Kookplaatkast 600 met pannenlades', groep: 'Indeling', type: 'vink', standaard: true },
+    { id: 'vaatwasser', label: 'Vaatwasser (naast de spoelkast)', groep: 'Indeling', type: 'keuze', standaard: 600, opties: [{ waarde: 0, label: 'geen' }, { waarde: 600, label: 'volledig integreerbaar 60 cm' }, { waarde: 450, label: 'volledig integreerbaar 45 cm (smal)' }] },
     { id: 'werkblad', label: 'Werkblad', groep: 'Materiaal', type: 'keuze', standaard: 'ek27', opties: Object.entries(WERKBLAD).map(([waarde, w]) => ({ waarde, label: w.label })) },
     { id: 'links', label: 'Linkerkant', groep: 'Afwerking', type: 'keuze', standaard: 'muur', opties: EIND },
     { id: 'rechts', label: 'Rechterkant', groep: 'Afwerking', type: 'keuze', standaard: 'zijpaneel', opties: EIND },
@@ -190,12 +192,13 @@ export const keukenblok = {
   bevMat: () => 'forzinkad',
   bouw(p, b) {
     const H = +p.hoogte, D = KEUKEN.onderDiep, hP = p.plint, tF = KEUKEN.tF, wb = WERKBLAD[p.werkblad];
-    // ---- indeling: spoelkast, vulkast, kookplaatkast, overige vulkasten ----
-    const vast = [...(p.spoel ? [800] : []), ...(p.kook ? [600] : [])], som = vast.reduce((s, w) => s + w, 0);
+    // ---- indeling: spoelkast, vaatwasser, vulkast, kookplaatkast, overige vulkasten ----
+    const vw = +p.vaatwasser;
+    const vast = [...(p.spoel ? [800] : []), ...(vw ? [vw] : []), ...(p.kook ? [600] : [])], som = vast.reduce((s, w) => s + w, 0);
     let L = p.lengte, rest = vul(L - som);
     if (!rest) {
       let L2 = L; while (L2 > som && !vul(L2 - som)) L2 -= 50;
-      if (!vul(L2 - som)) { b.melding('fout', `Te kort: spoel- en kookplaatkast samen zijn ${som} mm.`, 'ontwerp'); L2 = som; }
+      if (!vul(L2 - som)) { b.melding('fout', `Te kort: spoelkast, vaatwasser en kookplaatkast samen zijn ${som} mm.`, 'ontwerp'); L2 = som; }
       if (L2 !== L) b.aangepast(`Lengte ${L2} mm (i.p.v. ${L}): de rij moet uit standaardkasten (300–600) bestaan.`);
       L = L2; rest = vul(L - som) ?? [];
     }
@@ -204,18 +207,35 @@ export const keukenblok = {
     if (rest.length) kasten.push({ B: rest[0], ind: rest[0] >= 400 ? 'ladeDeur' : 'deur' });
     if (p.kook) kasten.push({ B: 600, ind: 'lades3' });
     for (const w of rest.slice(1)) kasten.push({ B: w, ind: w >= 400 && kasten.length % 2 === 0 ? 'ladeDeur' : 'deur' });
+    // vaatwasser tussen twee kasten (na de spoelkast): werkblad en montagebeugels hebben aan beide kanten een kast nodig
+    if (vw && kasten.length >= 2) kasten.splice(1, 0, { B: vw, ind: 'vaatwasser' });
+    else if (vw) {
+      b.aangepast(`Geen vaatwasser: hij moet tussen twee kasten staan; op zijn plek een kast van ${vw} breed.`);
+      kasten.push({ B: vw, ind: 'deur' });
+    }
     // ---- kasten ----
     let x = -L / 2;
     const naden = [], potenX = [], zTop = hP + H, yv = -D / 2, ya = D / 2;
     let lades = 0;
+    const N = KEUKEN.naad;
     for (const [i, k] of kasten.entries()) {
-      const xc = x + k.B / 2, Bd = verplaatst(b, { o: [xc, 0, 0] }), ind = INDELING[k.ind];
+      const xc = x + k.B / 2, Bd = verplaatst(b, { o: [xc, 0, 0] }), ind = INDELING[k.ind] ?? VAATWASSER;
+      if (k.ind === 'vaatwasser') {
+        // nis zonder kast: het front zit op de deur van de vaatwasser, die met beugels onder het werkblad vastzit
+        b.nieuweEenheid();                                  // het front hangt aan het apparaat, niet aan de kasten
+        b.begin(`Vaatwasserfront ${k.B - N} × ${H - N}`, 'front op de deur van de volledig integreerbare vaatwasser, met de meegeleverde schroeven');
+        const fr = frontPaneel(Bd, { x0: -k.B / 2 + N / 2, x1: k.B / 2 - N / 2, z0: hP, z1: zTop - N, y0: yv - tF, front: p.front, regel: 70, extra: { los: 'op de vaatwasserdeur (meegeleverde schroeven)' } });
+        Bd.beslag({ id: 'greepstang', pos: [0, yv - tF, fr.kader ? zTop - N - fr.regel / 2 : zTop - N - 50], n: [0, -1, 0], as: [1, 0, 0], maat: [180, 12, 30], label: 'greep 160' });
+        b.eind();
+        k.x0 = x; x += k.B;
+        continue;
+      }
       keukenkast(Bd, { soort: 'onder', B: k.B, H, D, z0: hP, ...kastOpties(p), fronten: ind.fronten, scharnier: i % 2 ? 'rechts' : 'links', legplanken: 1 });
       const { xs } = stelpotenEnPlint(Bd, { B: k.B, D, hP, plint: false });
       potenX.push(...xs.map((v) => v + xc));
       lades += ind.fronten.filter((f) => f.soort === 'lade').length;
       k.x0 = x; x += k.B;
-      if (i < kasten.length - 1) naden.push(x);
+      if (i < kasten.length - 1 && kasten[i + 1].ind !== 'vaatwasser') naden.push(x);
     }
     // kastverbinders: 2 per naad, door beide zijwanden
     for (const xn of naden) for (const z of [hP + 120, zTop - 120]) b.beslag({ id: 'kastverbinder', pos: [xn, yv + 40, z], n: [1, 0, 0], as: [0, 0, 1], maat: [20, 20, 38], label: 'kastverbinder', toelichting: 'door beide zijwanden (Ø5 voorboren), kasten strak tegen elkaar' });
@@ -246,7 +266,7 @@ export const keukenblok = {
     for (const k of kasten) if (k.ind === 'spoel' || (k.ind === 'lades3' && p.kook)) uitsp.push(`${k.ind === 'spoel' ? 'spoelbak' : 'kookplaat'} midden op ${Math.round(k.x0 + k.B / 2 - xW0)} mm van links`);
     b.begin('Werkblad', `${wb.label.replace(/ \(.*/, '')}; ${stukken.length > 1 ? 'twee stukken met werkbladverbinders, ' : ''}van onderaf door de binders geschroefd (sleufgaten: het hout werkt)`);
     for (const [a, c] of stukken) b.plaat({ naam: 'Werkblad', soort: wb.soort, dikte: wb.t, min: [a, yW0, zTop], max: [c, ya, zTop + wb.t], zicht: 'boven', opmerking: `${wb.diep} diep (${Math.round(ya - yW0 - D - tF)} mm voor de fronten); ${uitsp.join('; ') || 'geen uitsparingen'} (sjabloon van de fabrikant); rondom oliën, ook de onderkant en de uitsparingen` });
-    for (const k of kasten) for (const xx of [k.x0 + 60, k.x0 + k.B - 60]) for (const y of [yv + 50, ya - 50]) b.schroef({ pos: [xx, y, zTop - 19], dir: [0, 0, 1], door: 19, ontvang: wb.t, inslag: wb.t - 8, type: 'traskruv', label: 'binder–werkblad (van onderaf, sleufgat)' });
+    for (const k of kasten.filter((k2) => k2.ind !== 'vaatwasser')) for (const xx of [k.x0 + 60, k.x0 + k.B - 60]) for (const y of [yv + 50, ya - 50]) b.schroef({ pos: [xx, y, zTop - 19], dir: [0, 0, 1], door: 19, ontvang: wb.t, inslag: wb.t - 8, type: 'traskruv', label: 'binder–werkblad (van onderaf, sleufgat)' });
     for (const xn of nadenW) {
       for (const y of [yW0 + 100, (yW0 + ya) / 2, ya - 100]) b.beslag({ id: 'werkbladverbinder', pos: [xn, y, zTop], n: [0, 0, -1], as: [1, 0, 0], maat: [150, 30, 20], label: 'werkbladverbinder', toelichting: 'in een uitfrezing aan de onderkant, trekt de naad dicht' });
       b.lijmLijn([xn, yW0 + 20, zTop + wb.t / 2], [xn, ya - 20, zTop + wb.t / 2]); b.lijmen(1);
@@ -256,8 +276,9 @@ export const keukenblok = {
     b.maat('voor', [xW0, 0, zTop + wb.t], [xW1, 0, zTop + wb.t], 'h', 'boven', 0);
     b.maat('voor', [xW0, 0, 0], [xW0, 0, zTop + wb.t], 'v', 'links', 0);
     b.maat('zij', [0, yW0, zTop + wb.t], [0, ya, zTop + wb.t], 'h', 'boven', 0);
-    b.infoRegel('Kasten', kasten.map((k) => `${k.B} ${INDELING[k.ind].label.replace(/ \(.*|:.*/, '')}`).join(' | ') + ' (links → rechts)');
+    b.infoRegel('Kasten', kasten.map((k) => `${k.B} ${(INDELING[k.ind] ?? VAATWASSER).label.replace(/ \(.*|:.*/, '')}`).join(' | ') + ' (links → rechts)');
     b.infoRegel('Werkblad', `${Math.round(LW)} × ${wb.diep} × ${wb.t} mm; werkhoogte ${zTop + wb.t} mm${stukken.length > 1 ? `; naad boven de kastnaad op ${Math.round(nadenW[0] - xW0)} mm` : ''}`);
+    if (vw) b.infoRegel('Vaatwasser', `nis ${vw} breed × ${H + hP} hoog (onder het werkblad), naast de spoelkast: volledig integreerbaar model met nishoogte ${H + hP - 20}–${H + hP + 5}; dampschermstrip onder het werkblad, beugels aan de zijwanden van de buurkasten; plint ter plaatse ${Math.max(0, hP - 20)} mm hoog maken of een model met glijscharnier (deur schuift langs de plint)`);
     if (uitsp.length) b.infoRegel('Uitsparingen', uitsp.join('; ') + ': zaag ze met een decoupeerzaag na het sjabloon van de kookplaat/spoelbak, rand ≥ 50 mm van de voorkant, en olie de zaagkanten (water!)');
     b.melding('info', 'Werkblad: massief hout werkt met het seizoen – schroef het in sleufgaten in de binders, laat 5 mm bij de muur en olie het rondom (ook onder en in de uitsparingen) vóór de montage.');
     gemeen(p, b, { lades });

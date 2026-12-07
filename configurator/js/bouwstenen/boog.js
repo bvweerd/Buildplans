@@ -174,25 +174,42 @@ export function boog(b, { x0, ym, zc, R, t, hk, elk = 2, maat = '45x95', stroken
  * [verticaal omlaag, horizontaal in +y] in N per mm booglengte. Geeft M (Nmm), dwarskracht V (N), spatkracht H,
  * oplegreacties en de grootste verticale verplaatsing (mm) bij buigstijfheid EI (reductiestelling). Met trekY een
  * dwarslat (trekband) tussen de twee boogpunten op die hoogte boven de scharnieren; T = trekkracht (0 als hij op druk
- * zou komen: dan werkt hij niet mee).
+ * zou komen: dan werkt hij niet mee). Met steunX steunpalen onder de boog op die horizontale plekken (x = −R … R vanaf
+ * het midden): P = drukkracht per paal (een paal die zou trekken, komt los en telt niet mee).
  */
-export function boogKrachten(R, belast, EI = Infinity, N = 180, trekY = null) {
+export function boogKrachten(R, belast, EI = Infinity, N = 180, trekY = null, steunX = []) {
   const els = [];
   for (let i = 0; i < N; i++) { const a = (Math.PI * (i + 0.5)) / N; els.push({ a, x: -R * Math.cos(a), y: R * Math.sin(a), ds: (Math.PI * R) / N, Fv: 0, Fh: 0 }); }
   for (const e of els) { const [fv, fh] = belast(e.a); e.Fv = fv * e.ds; e.Fh = fh * e.ds; }
   const SFv = els.reduce((s, e) => s + e.Fv, 0), SFh = els.reduce((s, e) => s + e.Fh, 0);
-  const VB = els.reduce((s, e) => s + e.Fv * (e.x + R) + e.Fh * e.y, 0) / (2 * R), VA = SFv - VB, HA = -SFh;
+  let VB = els.reduce((s, e) => s + e.Fv * (e.x + R) + e.Fh * e.y, 0) / (2 * R), VA = SFv - VB;
+  const HA = -SFh;
   const m0 = els.map((s2) => { let m = VA * (s2.x + R) - HA * s2.y; for (const e of els) if (e.x < s2.x - 1e-9) m += -e.Fv * (s2.x - e.x) + e.Fh * (e.y - s2.y); return m; });
-  let H = els.reduce((s, e, i) => s + m0[i] * e.y * e.ds, 0) / els.reduce((s, e) => s + e.y * e.y * e.ds, 0), T = 0;
-  if (trekY) {
-    // trekband (dwarslat) tussen de twee punten op hoogte trekY: tweede onbekende; alleen trek (een lange lat knikt)
-    const m1 = els.map((e) => e.y), m2 = els.map((e) => Math.max(0, e.y - trekY));
-    const dot = (a, c) => els.reduce((s, e, i) => s + a[i] * c[i] * e.ds, 0);
-    const a11 = dot(m1, m1), a12 = dot(m1, m2), a22 = dot(m2, m2), b1 = dot(m0, m1), b2 = dot(m0, m2), det = a11 * a22 - a12 * a12;
-    const H2 = (b1 * a22 - b2 * a12) / det, T2 = (a11 * b2 - a12 * b1) / det;
-    if (T2 > 0) { H = H2; T = T2; }
+  // overtallige krachten (krachtenmethode, starre boog): spatkracht H (altijd), trekband T ≥ 0, palen P ≥ 0
+  const eenheid = [{ m: els.map((e) => -e.y), soort: 'H' }];
+  if (trekY) eenheid.push({ m: els.map((e) => -Math.max(0, e.y - trekY)), soort: 'T' });
+  for (const xp of steunX) eenheid.push({ m: els.map((e) => -(e.x <= xp ? (e.x + R) * (R - xp) : (R - e.x) * (xp + R)) / (2 * R)), soort: 'P', xp });
+  const dot = (a, c) => els.reduce((s, e, i) => s + a[i] * c[i] * e.ds, 0);
+  let actief = eenheid.map(() => true), X = eenheid.map(() => 0);
+  for (let ronde = 0; ronde < eenheid.length + 1; ronde++) {
+    const idx = eenheid.map((_, i) => i).filter((i) => actief[i]), n = idx.length;
+    const A = idx.map((i) => [...idx.map((j) => dot(eenheid[i].m, eenheid[j].m)), -dot(m0, eenheid[i].m)]);
+    for (let c = 0; c < n; c++) {                        // Gauss met pivot
+      let pv = c; for (let r = c + 1; r < n; r++) if (Math.abs(A[r][c]) > Math.abs(A[pv][c])) pv = r;
+      [A[c], A[pv]] = [A[pv], A[c]];
+      for (let r = 0; r < n; r++) if (r !== c) { const f = A[r][c] / A[c][c]; for (let q = c; q <= n; q++) A[r][q] -= f * A[c][q]; }
+    }
+    X = eenheid.map(() => 0); idx.forEach((i, r) => { X[i] = A[r][n] / A[r][r]; });
+    // trekband op druk of paal op trek: de meest negatieve eruit en opnieuw
+    const fout = idx.filter((i) => eenheid[i].soort !== 'H' && X[i] < 0).sort((a, c) => X[a] - X[c])[0];
+    if (fout === undefined) break;
+    actief[fout] = false;
   }
-  const M = els.map((e, i) => m0[i] - H * e.y - T * Math.max(0, e.y - (trekY ?? 0)));
+  const H = X[0], T = eenheid.reduce((s, u, i) => s + (u.soort === 'T' ? X[i] : 0), 0);
+  const P = eenheid.map((u, i) => (u.soort === 'P' ? X[i] : null)).filter((v) => v !== null);
+  // de palen nemen een deel van de oplegreacties over
+  eenheid.forEach((u, i) => { if (u.soort === 'P') { VA -= (X[i] * (R - u.xp)) / (2 * R); VB -= (X[i] * (u.xp + R)) / (2 * R); } });
+  const M = els.map((e, i) => m0[i] + eenheid.reduce((s, u, k2) => s + X[k2] * u.m[i], 0));
   const V = M.map((m, i) => (i ? Math.abs(m - M[i - 1]) / els[i].ds : 0));
   let dMax = 0;
   if (Number.isFinite(EI)) for (const k of els.filter((_, i) => i % 6 === 3)) {
@@ -201,5 +218,5 @@ export function boogKrachten(R, belast, EI = Infinity, N = 180, trekY = null) {
     for (const [i, e] of els.entries()) d += (M[i] * (VAk * (e.x + R) - (e.x > k.x ? e.x - k.x : 0)) * e.ds) / EI;
     dMax = Math.max(dMax, Math.abs(d));
   }
-  return { M, V, Mmax: Math.max(...M.map(Math.abs)), Vmax: Math.max(...V), H, T, VA, VB, Rmax: Math.max(Math.abs(VA), Math.abs(VB)), doorbuiging: dMax };
+  return { M, V, Mmax: Math.max(...M.map(Math.abs)), Vmax: Math.max(...V), H, T, P, VA, VB, Rmax: Math.max(Math.abs(VA), Math.abs(VB)), doorbuiging: dMax };
 }

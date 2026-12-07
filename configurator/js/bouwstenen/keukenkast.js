@@ -260,7 +260,7 @@ export function keukenkast(b, o) {
 }
 
 /** Front: vlak MDF 19, of een kader (stijlen + regels MDF 19, gedeuveld) met een paneel MDF 6 in een groef. */
-function frontPaneel(b, { x0, x1, z0, z1, y0, front, regel = 70, lade = false, extra = {} }) {
+export function frontPaneel(b, { x0, x1, z0, z1, y0, front, regel = 70, lade = false, extra = {} }) {
   const tF = KEUKEN.tF, W = x1 - x0, H = z1 - z0, st = Math.min(70, W / 4);
   const kader = front === 'kader' && H - 2 * regel >= 40 && W - 2 * st >= 60;
   if (!kader) {
