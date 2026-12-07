@@ -263,7 +263,9 @@ export function kiesBoog(p, cat) {
   // klosjes altijd 45 × 45 (een stukje lat maakt de boog lager en slapper, met meer klosjes en splijtgevaar)
   const hks = [45];
   const rol = p.zijwand === 'oprolbaar' && p.bekleding === 'folie';
-  const afst = boogAfstanden(p.lengte), last = afst[afst.length - 1];
+  // boogafstand: automatisch (van ruim naar dicht) of vast gekozen (2, 3 of 4 vakken per kanaalplaat)
+  const vast = ['2', '3', '4'].includes(String(p.boogafstand)) ? +p.boogafstand : 0;
+  const afst = boogAfstanden(p.lengte).filter((a) => !vast || a.plaat.k === vast), last = afst[afst.length - 1];
   const proef = (p2, hk, { hoh: hoh2, plaat }, forceer = false, lagen = 1) => {
     const t = t1 * lagen, h = 2 * t + hk, V = boogVorm({ ym, zc: ZC, R, h, vorm }), rijen = gordingRijen(V);
     const steun = steunSegment(p2, V, rijen), trek = trekSegment(p2, V, rijen);
@@ -297,21 +299,31 @@ export function kiesBoog(p, cat) {
   // anders twee verlijmde lagen: zo min mogelijk bogen; 'enkel' – alleen één laag (minder hout, meer bogen), verlijmd
   // alleen als één laag het bij geen enkele afstand haalt (gele melding)
   const enkel = p.latten === 'enkel';
+  // benutting: de boog mag hooguit dit deel van de toelaatbare spanning gebruiken (keuze, standaard 100 %); haalt geen
+  // boog dat, dan de lichtste die het tot 100 % haalt, met een melding
+  const grens = Math.min(1, Math.max(0.3, (+p.benutting || 100) / 100));
+  const binnen = (k, g) => k.toets.ok && k.toets.sigma <= g * k.toets.fmd + 1e-9;
   let reserve = null;
-  for (const metLam of enkel ? [false, true] : [true]) {
-    for (const [sys, a] of volgorde) {
-      // steunrijen alleen bij volle sneeuw: wie veegt, heeft ze niet nodig
-      if (sys.steunrij && winter !== 'staan') continue;
-      const p2 = { ...p, ...sys, dwarslatHoogte: 1950 };
-      const ks = hks.map((hk) => proef(p2, hk, a)).filter(Boolean).sort((k1, k2) => klosVol(k1) - klosVol(k2));
-      const ok = ks.find((k) => k.toets.ok);
-      if (ok) return gekozen(ok);
-      const lam = metLam ? proef(p2, 45, a, false, 2) : null;
-      if (lam?.toets.ok) {
-        if (enkel) meldingen.push(['aangepast', 'Latten: met één laag haalt de boog het bij geen enkele boogafstand; de latten zijn uit twee verlijmde lagen.']);
-        return gekozen(lam);
+  for (const g of grens < 1 ? [grens, 1] : [1]) {
+    const boven = (k) => {
+      if (g > grens) meldingen.push(['let op', `Benutting: geen boog haalt je grens van ${Math.round(grens * 100)} %${vast ? ` bij deze boogafstand` : ''}; deze boog gebruikt ${Math.round((k.toets.sigma / k.toets.fmd) * 100)} % van de toelaatbare spanning. ${vast ? 'Kies een kleinere boogafstand of "automatisch".' : 'Maak de tunnel smaller of kies verlijmde latten.'}`]);
+      return gekozen(k);
+    };
+    for (const metLam of enkel ? [false, true] : [true]) {
+      for (const [sys, a] of volgorde) {
+        // steunrijen alleen bij volle sneeuw: wie veegt, heeft ze niet nodig
+        if (sys.steunrij && winter !== 'staan') continue;
+        const p2 = { ...p, ...sys, dwarslatHoogte: 1950 };
+        const ks = hks.map((hk) => proef(p2, hk, a)).filter(Boolean).sort((k1, k2) => klosVol(k1) - klosVol(k2));
+        const ok = ks.find((k) => binnen(k, g));
+        if (ok) return boven(ok);
+        const lam = metLam ? proef(p2, 45, a, false, 2) : null;
+        if (lam && binnen(lam, g)) {
+          if (enkel) meldingen.push(['aangepast', 'Latten: met één laag haalt de boog het niet; de latten zijn uit twee verlijmde lagen.']);
+          return boven(lam);
+        }
+        reserve ??= ks[0] ?? lam ?? null;                  // haalt de sterkte, maar vervormt te veel
       }
-      reserve ??= ks[0] ?? lam ?? null;                  // haalt de sterkte, maar vervormt te veel
     }
   }
   if (reserve) return gekozen(reserve);
@@ -319,6 +331,6 @@ export function kiesBoog(p, cat) {
   const p2 = { ...p, ...(winter === 'staan' ? systemen[2] : systemen[1]), dwarslatHoogte: 1950 };
   const zwaar = proef(p2, 45, last, true, 2) ?? proef({ ...p, dwarslat: false, steunrij: false }, 45, last, true, 2);
   const zt = zwaar.toets, waarom = zt.sigma > zt.fmd ? `de ladderboog haalt de ${zt.naam} niet (${zt.sigma.toFixed(1).replace('.', ',')} / ${zt.fmd.toFixed(1).replace('.', ',')} N/mm²)` : `de dwarslat krijgt te veel trekkracht (${(zt.T / 1000).toFixed(1).replace('.', ',')} kN)`;
-  meldingen.push(['fout', `Sterkte: ${waarom}, ook niet met verlijmde latten (twee lagen), klosjes 45 × 45 overal aaneengesloten, bogen om de ${Math.round(last.hoh)} mm${winter === 'staan' ? ' en steunrijen' : ' en een dwarslat'}. ${winter === 'staan' ? 'Kies "sneeuw vegen" of maak de tunnel smaller.' : 'Maak de tunnel smaller.'}`]);
+  meldingen.push(['fout', `Sterkte: ${waarom}, ook niet met verlijmde latten (twee lagen), klosjes 45 × 45 overal aaneengesloten, bogen om de ${Math.round(last.hoh)} mm${winter === 'staan' ? ' en steunrijen' : ' en een dwarslat'}. ${vast ? 'Kies een kleinere boogafstand of "automatisch". ' : ''}${winter === 'staan' ? 'Kies "sneeuw vegen" of maak de tunnel smaller.' : 'Maak de tunnel smaller.'}`]);
   return { keuze: zwaar, meldingen };
 }
