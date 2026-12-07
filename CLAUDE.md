@@ -162,6 +162,9 @@ door `analyse/controle.js` (regelnummer erbij) of een tool.
   Klosjes 45 × 45 (± 2× de latdikte, geen stukjes lat); latten uit twee verlijmde lagen als één laag het niet of alleen
   op de grens haalt (klosjes in elk segment) – minder bogen; boogafstand uit een standaard kanaalplaat (2100 over 2/3/4 vakken), lengte in hele
   platen; weinig knoppen – het systeem (vrij, dwarslat, steunrijen) kiest het ontwerp (tunnelkas-reductie-les).
+  Dwarslat op ± 2 m of vrije ruimte is een keuze (hoofdruimte tegen minder bogen/poeren; gotisch standaard met). Te veel
+  trek voor 3 schroeven in het klosje: een dubbele dwarslat aan beide kanten van de boog met slotbouten M10 door het
+  klosje (150 lang), doorlopend tot net onder de buitenkant voor ≥ 7·d hout voorbij de bout (dwarslat-les).
   Onder folie of plaat steekt niets boven het boogvlak uit: een klemregel ligt tússen de bogen, buitenkant gelijk met
   de boog, schuin van binnenuit in het klosje geschroefd – anders komt de folie los en klappert hij (klemregel-les).
   Gevelplaten: naden op een gevelstijl; deurblad ≤ een halve plaat. Een syll eindigt gelijk met de eindboog: past daar geen bout

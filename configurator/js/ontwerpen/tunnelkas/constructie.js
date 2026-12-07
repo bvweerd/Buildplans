@@ -65,6 +65,14 @@ export function steunSegment(p, V, rijen) {
 }
 
 /**
+ * Verbinding dwarslat–boog naar de trekkracht T (rekenwaarde, N): tot ± 2,2 kN één dwarslat met 3 schroeven per kant in
+ * het klosje; daarboven een dubbele dwarslat (aan beide kanten van de boog) met 1 of 2 slotbouten M10 per kant door het
+ * klosje, twee snedevlakken (indicatief EN 1995 8.2: ± 3,0 kN per snedevlak, 2 in een rij × 0,85).
+ */
+export const TREK_SCHROEF = 3 * 750, TREK_BOUT = [2 * 3000, 2 * 2 * 3000 * 0.85];
+export const trekVerbinding = (T) => (T <= TREK_SCHROEF ? { dubbel: false, nB: 0, cap: TREK_SCHROEF } : T <= TREK_BOUT[0] ? { dubbel: true, nB: 1, cap: TREK_BOUT[0] } : { dubbel: true, nB: 2, cap: TREK_BOUT[1] });
+
+/**
  * Dwarslat (trekband) in elke tussenboog: het segment zo dicht mogelijk bij de gewenste hoogte, waar de boog tussen
  * 25° en 65° staat (daarboven wordt de schuine kop te lang), niet in de hoogte van een gording. Niet met steunrijen.
  */
@@ -74,7 +82,7 @@ export function trekSegment(p, V, rijen) {
   const half = V.gotisch ? V.nH : (V.nS - 1) / 2, kand = [];
   for (let s = 0; s < half; s++) {
     const hk = (V.normaalHoek(s) * 180) / Math.PI, z = V.opKoord(0, s, V.h / 2)[2];
-    if (hk < 25 || hk > 65 || gz.some(([a, c]) => z + 22.5 + 5 > a && z - 22.5 - 5 < c)) continue;
+    if (hk < 25 || hk > 65 || gz.some(([a, c]) => z + 47.5 + 5 > a && z - 47.5 - 5 < c)) continue;   // ruimte voor een dubbele (95 hoog)
     kand.push({ s, z });
   }
   return kand.sort((a, c) => Math.abs(a.z - p.dwarslatHoogte) - Math.abs(c.z - p.dwarslatHoogte))[0] ?? null;
@@ -180,8 +188,8 @@ export function toetsBoog(p, V, { t, hk, hoh, gOpp, rho, trek, steun, verplicht,
     const sM = r.M.map((m) => Math.abs(m) / (d * Af) + N / (2 * Af));
     return { ...g, ...r, fmd, sM };
   });
-  // ook de dwarslat: hooguit 3 schroeven per kant in het klosje (± 0,75 kN per stuk)
-  const buigingOk = res.every((r) => Math.max(...r.sM) <= r.fmd) && (!trek || Math.max(...res.map((r) => r.T)) <= 3 * 750);
+  // ook de dwarslat: hooguit een dubbele dwarslat met 2 slotbouten per kant (trekVerbinding)
+  const buigingOk = res.every((r) => Math.max(...r.sM) <= r.fmd) && (!trek || Math.max(...res.map((r) => r.T)) <= TREK_BOUT[1]);
   if (!buigingOk && !forceer) return null;
   // toegestane vrije lat per segment
   const vrijMax = Array(V.nS).fill(Infinity);
@@ -236,11 +244,12 @@ export function boogAfstanden(L) {
 }
 
 /**
- * Draagsysteem en boog, alles automatisch (er is niets om in te stellen behalve maat, bekleding en wintergebruik):
+ * Draagsysteem en boog, automatisch uit maat, bekleding, wintergebruik en de keuze dwarslat/vrije ruimte:
  *  - boogafstand 1055, 703 of 527: een kanaalplaat van 2100 over 2, 3 of 4 vakken (H-profiel op de boog) – ook met
  *    folie, één maatvoering (boogAfstanden);
- *  - klosjes hooguit ± 2× de latdikte: een stukje lat of 45 × 45 (hogere klosjes maken er een vakwerkligger van);
- *  - in volgorde van eenvoud: vrije boog → met dwarslat (trekband), eerst op 990 en dan op 495 → op twee steunrijen.
+ *  - klosjes 45 × 45; latten uit één laag, of uit twee verlijmde lagen als één laag het niet of alleen op de grens haalt;
+ *  - dwarslat (trekband) op ± 2 m of vrije ruimte naar keuze (`trekband`), per boogafstand van ruim naar dicht; bij volle
+ *    sneeuw daarna twee steunrijen.
  * Geeft { keuze, meldingen } (meldingen: [soort, tekst]); keuze.p is p met dwarslat/steunrij zoals gekozen.
  */
 export function kiesBoog(p, cat) {
@@ -260,7 +269,7 @@ export function kiesBoog(p, cat) {
     // klemregel van de oprolbare zijwand: buitenkant ± 1 m boven de syll, schroeven in een klosje
     const half = V.gotisch ? V.nH : (V.nS - 1) / 2;
     const sR = rol ? Array.from({ length: half }, (_, s) => s).reduce((a, s) => (Math.abs(V.opKoord(0, s, 0)[2] - 1000) < Math.abs(V.opKoord(0, a, 0)[2] - 1000) ? s : a), 0) : null;
-    const verplicht = [...rijen.map((s) => [s, KLOS_L[0]]), ...(sR !== null ? [[sR, KLOS_L[0]]] : []), ...(steun ? [[steun.s, KLOS_L[0]]] : []), ...(trek ? [[trek.s, KLOS_L[0]]] : []),
+    const verplicht = [...rijen.map((s) => [s, KLOS_L[0]]), ...(sR !== null ? [[sR, KLOS_L[0]]] : []), ...(steun ? [[steun.s, KLOS_L[0]]] : []), ...(trek ? [[trek.s, KLOS_L[2]]] : []),
       ...(V.gotisch ? [[V.nokS - 1, 999], [V.nokS - 2, KLOS_L[0]]] : [])];
     const r = toetsBoog(p2, V, { t, hk, hoh: hoh2, gOpp: bek.g, rho, trek, steun, verplicht, forceer, lagen });
     return r && { R, vorm, t, lagen, stroken, hk, h, hoh: hoh2, plaat, toets: r, trek, steun, rijen, sR, V, p: p2 };
@@ -273,7 +282,16 @@ export function kiesBoog(p, cat) {
   const klosVol = (k) => k.toets.klosL.reduce((a, l) => a + l, 0) * k.hk;
   const opGrens = (k) => k.toets.klosL.filter((l) => l > 0).length >= k.V.nS - 1;
   const [vrij, dwars, steunr] = systemen;
-  const volgorde = [...afst.flatMap((a) => [[vrij, a], [dwars, a]]), ...afst.map((a) => [steunr, a])];
+  // keuze van de gebruiker: dwarslat op ± 2 m (lichtere boog, minder spatkracht en dus minder poeren) of vrije ruimte
+  // tot de nok; past de keuze niet, dan het andere systeem met een gele melding
+  const wilTrek = p.trekband !== 'nee', eerst = wilTrek ? dwars : vrij, dan = wilTrek ? vrij : dwars;
+  const volgorde = [...afst.map((a) => [eerst, a]), ...(wilTrek ? afst.map((a) => [dan, a]) : []), ...afst.map((a) => [steunr, a]), ...(wilTrek ? [] : afst.map((a) => [dan, a]))];
+  const gekozen = (k) => {
+    if (k.p.dwarslat !== wilTrek && !k.p.steunrij) meldingen.push(['aangepast', wilTrek
+      ? 'Dwarslat: de trekkracht wordt te groot, ook voor een dubbele dwarslat met slotbouten; de boog staat zonder dwarslat (vrije ruimte tot de nok).'
+      : 'Vrije ruimte: zonder dwarslat haalt de boog de sterkte niet; er komt een dwarslat op ± 2 m in elke tussenboog.']);
+    return { keuze: k, meldingen };
+  };
   let reserve = null, krap = null;
   for (const [sys, a] of volgorde) {
     // steunrijen alleen bij volle sneeuw: wie veegt, heeft ze niet nodig
@@ -281,14 +299,14 @@ export function kiesBoog(p, cat) {
     const p2 = { ...p, ...sys, dwarslatHoogte: 1950 };
     const ks = hks.map((hk) => proef(p2, hk, a)).filter(Boolean).sort((k1, k2) => klosVol(k1) - klosVol(k2));
     const ok = ks.find((k) => k.toets.ok && !opGrens(k));
-    if (ok) return { keuze: ok, meldingen };
+    if (ok) return gekozen(ok);
     const lam = proef(p2, 45, a, false, 2);
-    if (lam?.toets.ok) return { keuze: lam, meldingen };
+    if (lam?.toets.ok) return gekozen(lam);
     krap ??= ks.find((k) => k.toets.ok) ?? null;         // haalt het, maar met klosjes overal
     reserve ??= ks[0] ?? lam ?? null;                  // haalt de sterkte, maar vervormt te veel
   }
-  if (krap) return { keuze: krap, meldingen };
-  if (reserve) return { keuze: reserve, meldingen };
+  if (krap) return gekozen(krap);
+  if (reserve) return gekozen(reserve);
   // haalt het niet: de zwaarste boog tekenen (laatste systeem, 495, 45 × 45 overal), met een voorstel
   const p2 = { ...p, ...(winter === 'staan' ? systemen[2] : systemen[1]), dwarslatHoogte: 1950 };
   const zwaar = proef(p2, 45, last, true, 2) ?? proef({ ...p, dwarslat: false, steunrij: false }, 45, last, true, 2);

@@ -38,14 +38,17 @@ halverwege de boog – dat is dezelfde plek als de steunrij op 1/3.
 
 ## 4. Draagsysteem per wintergebruik
 
-1. **Folie eraf / sneeuw vegen**: vrije ladderboog; een dwarslat (trekband) alleen als hij de boog lichter maakt.
+1. **Folie eraf / sneeuw vegen**: vrije ladderboog, of met een dwarslat (trekband) op ± 2 m als je die kiest.
 2. **Sneeuw laten liggen**: ladderboog op twee steunrijen (palen 95 × 95 op de bed/pad-rand, dubbele ligger, zadelklos
    onder elke boog). Geen dwarslat. Eindpalen in de kopgevel, tussenpalen op sterkte en doorbuiging van de ligger.
    Haalt ook dat het niet, dan een rode melding ("sneeuw vegen" of smaller).
 
-**Weinig knoppen** (reductie 2026-12): maat (lengte, breedte), bekleding, zijwand, deurbreedte en wintergebruik. Al het
-andere kiest het ontwerp zelf, in volgorde van de minste moeite: per boogafstand eerst een vrije boog, dan met dwarslat;
-pas daarna steunrijen. De boogafstand volgt de standaard kanaalplaat van 2100 (+ 10 mm H-profiel) over 2, 3 of 4
+**Weinig knoppen** (reductie 2026-12): maat (lengte, breedte), bekleding, zijwand, deurbreedte, wintergebruik en
+dwarslat ja/nee. Al het andere kiest het ontwerp zelf: per boogafstand (ruim naar dicht) het gekozen systeem, daarna
+het andere (gele melding) of steunrijen. De dwarslat houdt de voeten bij elkaar: minder spatkracht, minder bogen of
+poeren (gotisch 5 m volle sneeuw: 9 bogen en 22 poeren i.p.v. 13 en 30), maar je loopt eronder door op ± 1,95 m.
+Tot ± 2,2 kN trek één dwarslat met 3 schroeven per kant; daarboven dubbel (aan beide kanten van de boog) met 1 of 2
+slotbouten M10 per kant door een klosje van 150 (± 6 / 10 kN). De boogafstand volgt de standaard kanaalplaat van 2100 (+ 10 mm H-profiel) over 2, 3 of 4
 vakken: 1055, 703 of 527 mm. De lengte gaat in hele platen, dus elke boogafstand past zonder zagen (ook met folie één
 maatvoering). Klosjes 45 × 45, ± 2× de latdikte (hogere klosjes maken er een vakwerkligger van, niet wat een thuisbouwer
 zaagt; een stukje lat maakt de boog slapper). Haalt een lat uit één laag het niet, of alleen met klosjes in elk segment
@@ -65,7 +68,7 @@ Een ladderboog (lat – klosjes – lat) heeft twee bezwijkvormen, die apart wor
 Volgorde: latdikte t uit de buigstraal (± r/120) → hk zo klein mogelijk voor het moment → per segment de klosjeslengte
 voor de dwarskracht (2–3 standaardlengtes, zagen uit dezelfde balk) → pas als dat niet kan, bogen dichter.
 Uitkomst (sk 2,5, beschut): 5 m vegen 703 mm vrij; 4 m vegen 1055 mm; 5 m volle sneeuw 527 mm op steunrijen;
-gotisch volle sneeuw 527 mm met dwarslat. Klosjes overal 45 × 45 of een stukje lat.
+gotisch volle sneeuw 1055 mm met dubbele dwarslat. Klosjes overal 45 × 45.
 
 ## 6. Lengterichting en fundering
 
