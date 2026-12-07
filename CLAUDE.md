@@ -160,7 +160,10 @@ door `analyse/controle.js` (regelnummer erbij) of een tool.
   bezwijkt op afschuiving tussen de klosjes (Vierendeel): klosjes hoger voor buiging, langer (minder vrije lat) voor
   dwarskracht – per segment, kort waar de dwarskracht klein is – en pas daarna de bogen dichter (`tunnelkas/constructie.js`).
   Klosjes hooguit ± 2× de latdikte; boogafstand uit een standaard kanaalplaat (2100 over 2/3/4 vakken), lengte in hele
-  platen; weinig knoppen – het systeem (vrij, dwarslat, steunrijen) kiest het ontwerp (tunnelkas-reductie-les). Draagt hij
+  platen; weinig knoppen – het systeem (vrij, dwarslat, steunrijen) kiest het ontwerp (tunnelkas-reductie-les).
+  Onder folie of plaat steekt niets boven het boogvlak uit: een klemregel ligt tússen de bogen, buitenkant gelijk met
+  de boog, schuin van binnenuit in het klosje geschroefd – anders komt de folie los en klappert hij (klemregel-les).
+  Gevelplaten: naden op een gevelstijl; deurblad ≤ een halve plaat. Draagt hij
   de volle sneeuwlast niet, dan een duidelijke melding "sneeuw vegen / folie eraf" i.p.v. stil een zwaardere boog
   (tunnelkas-les).
 - **Thuis te maken**: alleen bouwmarktmaterialen en gewoon gereedschap – geen honingraatvulling of persmallen. Vlakke
