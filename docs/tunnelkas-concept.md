@@ -1,0 +1,82 @@
+# Tunnelkas – concept opnieuw doordacht
+
+Stand: december 2026. Dit vervangt het ontwerp dat in lagen is gegroeid (dwarslat, steunrij, extra klosjes, overal
+gelijke klosjes). Eerst het concept, dan de herbouw.
+
+## 1. Eisen
+
+- Zweden: sneeuw sk 1,5–3,0 kN/m², wind tuin/open; vorstdiepte 0,8–1,5 m.
+- Zelf te bouwen met bouwmarkthout (45 × 95 gerept tot latten, 45 × 45 … 145 voor klosjes, 45 × 145 syll, 95 × 95 palen),
+  één mal op de vloer, gewoon gereedschap.
+- 4–6 m breed, 3–15 m lang; kasfolie 200 µm in klemprofielen of buigbaar polycarbonaat.
+- Wintergebruik is een keuze die het hele draagsysteem bepaalt: folie eraf, sneeuw vegen of sneeuw laten liggen.
+- Ventilatie 15–25 % van de vloer; doorloop met een kruiwagen.
+
+## 2. Indeling eerst
+
+Een kas is bedden + paden. Gangbaar: twee bedden langs de wanden en een pad in het midden (5 m: bedden ± 1,6 m, pad
+± 1,6 m). De palen van een steunrij staan op ± 1/3 van de breedte: precies op de rand tussen bed en pad. Ze staan dus
+niet in de weg, en de ligger erboven is een plek om tomaten op te binden. Daarom horen steunrijen bij het concept, niet
+als lapmiddel.
+
+## 3. Vorm: rond of gotisch
+
+| | Rond (halve cirkel) | Gotisch (twee bogen die elkaar in de nok raken) |
+|---|---|---|
+| Sneeuw | ligt op ± 87 % van de breedte (helling < 60°); bovenin bijna vlak, stuifsneeuw aan één kant (μ3 tot 2,0) | glijdt eerder af, geen vlak stuk; zwakste plek verschuift naar halverwege de boog |
+| Praktijk | goedkoop, klassiek bij folietunnels | aanbevolen in sneeuwgebieden (Missouri, Cornell, Vermont extension) |
+| Bouw | één mal, één boogstuk | één mal voor een halve boog (2× per spant), nokverbinding met twee klampen en bouten; nokgording vanzelf |
+| Bekleding | folie en polycarbonaat over de hele boog | folie over de nok; polycarbonaat met een nokprofiel |
+
+Ondersteuning in de praktijk: palen onder de nok bij een ronde tunnel (tijdelijk), bij een gotische onder de gordingen
+halverwege de boog – dat is dezelfde plek als de steunrij op 1/3.
+
+## 4. Draagsysteem per wintergebruik
+
+1. **Folie eraf / sneeuw vegen**: vrije ladderboog; een dwarslat (trekband) alleen als hij de boog lichter maakt.
+2. **Sneeuw laten liggen**: ladderboog op twee steunrijen (palen 95 × 95 op de bed/pad-rand, dubbele ligger, zadelklos
+   onder elke boog). Geen dwarslat. Eindpalen in de kopgevel, tussenpalen op sterkte en doorbuiging van de ligger.
+   Haalt een vrije boog het niet, dan een rode melding met het voorstel "steunrijen aan: boog … mm".
+
+## 5. De boog uit twee eisen
+
+Een ladderboog (lat – klosjes – lat) heeft twee bezwijkvormen, die apart worden gedimensioneerd:
+
+- **Buiging van de boog** → afstand tussen de latten (klosjeshoogte hk): σ = M / (d · A_lat) + N / (2 · A_lat).
+- **Dwarskracht (Vierendeel)** → de latten buigen zelf tussen twee klosjes: σ = (V/2) · (vrije lengte / 2) / W_lat.
+  Hogere klosjes helpen hier niet; alleen een kortere vrije lengte. Dus: **klosjeslengte per segment** uit V(φ),
+  bijna aaneengesloten bij de voeten en bij de palen, elders kort (60–150).
+
+Volgorde: latdikte t uit de buigstraal (± r/120) → hk zo klein mogelijk voor het moment → per segment de klosjeslengte
+voor de dwarskracht (2–3 standaardlengtes, zagen uit dezelfde balk) → pas als dat niet kan, bogen dichter.
+Ruwe uitkomst bij volle sneeuw (sk 2,5): 5 m met steunrijen hk 45 op 690 mm; 6 m met steunrijen hk 70 op 690 mm.
+Zonder steunrijen: 5 m hk 145 op 500 mm, 6 m kan niet.
+
+## 6. Lengterichting en fundering
+
+- Gordingen 45 × 70 dragen de bekleding en houden de bogen recht (knik uit het vlak); ze helpen niet tegen buiging van de
+  boog (alle bogen even zwaar belast). Windverband kruislings in de eindvakken.
+- Syll 45 × 145 op zijn kant op poeren om de ≤ 2 m (elke tweede boog als de syll het haalt), één anker per poer; de
+  andere boogvoeten met twee slotbouten aan de syll. Poeren ook onder deurposten en steunrijpalen, tot onder de vorstgrens.
+
+## 7. Kopgevels, deuren, ventilatie
+
+Stijlwerk in het vlak van de eindboog (op wind), dubbele deurposten, bovendorpel, luik erboven; de steunrijpaal is een
+gevelstijl. Ventilatie uit deuren, luiken en oprolbare zijwanden (dicht bij storm en sneeuw). Dit deel werkt en blijft.
+
+## 8. Bouwvolgorde
+
+Mal → bogen (klosjes volgens het schema per segment) → poeren en syll → bogen plaatsen → gordingen en windverband →
+steunrijen → kopgevels → bekleding → deuren en luiken.
+
+## 9. Code
+
+`ontwerpen/tunnelkas/` als map: `constructie.js` (belasting, systeemkeuze, boog met klosjes per segment, steunrij,
+fundering – één doorrekening die de rest gebruikt), `boog`-bouwsteen met klosjeslengte per segment, de rest (gevels,
+deuren, bekleding) uit het huidige ontwerp. Guard in CLAUDE.md: "klosjes dichter **en hoger**" wordt "hoger voor
+buiging, langer (minder vrije lat) voor dwarskracht".
+
+Bronnen: [Missouri – snow removal high tunnels](https://ipm.missouri.edu/MPG/2011/3/Snow-Removal-From-High-Tunnels/),
+[Cornell – high tunnel structures](https://blogs.cornell.edu/hightunnels/structures),
+[Vermont – prevent greenhouse collapse](https://uvm.edu/vtvegandberry/factsheets/PreventGreenhouseCollapse.html),
+[Illinois – snow and ice removal](https://extension.illinois.edu/blogs/commercial-fruit-and-vegetable-growers/2025-01-23-be-diligent-snow-and-ice-removal-high).
