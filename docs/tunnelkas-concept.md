@@ -132,3 +132,14 @@ norm voor kassen, EN 13031-1, staat een kortere ontwerplevensduur toe en is als 
 - B5 is volgens de norm alleen voor constructies met een beperkte levensduur (kleine tunnels, schaduwhallen): melding
   "let op". Hobbykassen vallen formeel buiten EN 13031-1; daarom blijft Eurocode de standaard.
 - Effect (standaard 6 × 8 m, volle sneeuw): rond 17 → 13 (B15) → 9 bogen (B5); gotisch blijft 9 bogen, lagere klosjes.
+
+## Klosjes volgen de bocht
+
+Een klosje is een recht stuk 45 × 45 tussen twee gebogen latten. Over een lengte l wijkt de lat l²/8r van het rechte
+vlak af; bij meer dan ± 1 mm ligt de lat hol of trekken de schroeven hem plat. Daarom is een klosje hooguit
+√(8·r·1 mm) lang (± 150 mm bij r 2,9 m, `klosMax` in `boog.js`). Vraagt de dwarskracht kortere vrije stukken lat dan
+dat toelaat, dan kiest het systeem verlijmde latten (4× zo stijf tegen plaatselijke buiging) of bogen dichter op elkaar
+– geen massief recht blok over een heel segment.
+
+Prijsoverzicht van een kas 10550 × 5000 in alle varianten: [tunnelkas-10550x5000.md](tunnelkas-10550x5000.md)
+(opnieuw maken: `node tools/kasvarianten.mjs 10550 5000 > docs/tunnelkas-10550x5000.md`).
