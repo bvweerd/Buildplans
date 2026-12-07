@@ -137,11 +137,12 @@ export function klosU(V, s, t, hk, l) {
 
 /**
  * Ladderboog als onderdelen. o: { x0, ym, zc, R, vorm, t (latdikte), hk (afstand tussen de latten), maat ('45x95'),
- * stroken, klosMaat ('45x95' …: 45 langs x, hk radiaal; hk = t: een stukje lat), klosL (lengte per segment, 0 = geen) }.
+ * stroken, klosMaat ('45x95' …: 45 langs x, hk radiaal; hk = t: een stukje lat), klosL (lengte per segment, 0 = geen),
+ * lagen (1, of 2: elke lat uit twee verlijmde lagen van t/2 – sterker, de buigstraal blijft per laag gelden) }.
  * Geeft de vorm terug met h, de naden per lat, de stukken en de ontwikkelde lengte van de buitenlat (Lt).
  */
-export function boog(b, { x0, ym, zc, R, vorm = 'rond', t, hk, maat = '45x95', stroken = 1, klosMaat, klosL }) {
-  const h = 2 * t + hk, bx = parseMaat(maat).t;
+export function boog(b, { x0, ym, zc, R, vorm = 'rond', t, hk, maat = '45x95', stroken = 1, klosMaat, klosL, lagen = 1 }) {
+  const h = 2 * t + hk, bx = parseMaat(maat).t, tl = t / lagen;
   const V = boogVorm({ ym, zc, R, h, vorm });
   const { nS: n, rand } = V;
   const xm = x0 + bx / 2;
@@ -171,14 +172,15 @@ export function boog(b, { x0, ym, zc, R, vorm = 'rond', t, hk, maat = '45x95', s
     }
     return kies;
   };
-  const latten = [
-    { naam: 'Buitenlat boog', d0: 0, d1: t, verschuif: -1 },
-    { naam: 'Binnenlat boog', d0: t + hk, d1: h, verschuif: 1 },
-  ];
-  const naden = [];
+  // per lat één laag, of twee verlijmde lagen met verspringende naden (elk op een ander klosje)
+  const latten = [0, 1].flatMap((k) => Array.from({ length: lagen }, (_, j) => ({
+    naam: k === 0 ? 'Buitenlat boog' : 'Binnenlat boog', lat: k, laag: j,
+    d0: (k === 0 ? 0 : t + hk) + j * tl, d1: (k === 0 ? 0 : t + hk) + (j + 1) * tl, verschuif: (k === 0 ? -1 : 1) * (1 + 2 * j), stukken: 0,
+  })));
+  const naden = [[], []];
   for (const lat of latten) {
     const dm = (lat.d0 + lat.d1) / 2, naad = naadKeuze(dm, lat.verschuif);
-    naden.push(naad);
+    naden[lat.lat].push(...naad);
     // vormen: voet links, segmenten (een naadsegment in twee helften), voet rechts; een vorm met `breek` begint een nieuw stuk
     const vormen = [{ poly: [[x0, ym - R + lat.d0, 0], [x0, ym - R + lat.d1, 0], [x0, ym - R + lat.d1, zc], [x0, ym - R + lat.d0, zc]], as: [0, 0, 1], L: zc }];
     for (let s = 0; s < n; s++) {
@@ -196,7 +198,7 @@ export function boog(b, { x0, ym, zc, R, vorm = 'rond', t, hk, maat = '45x95', s
       const L = Math.round(deel.reduce((s2, v) => s2 + v.L, 0));
       let kop = null;
       for (const v of deel) {
-        const d = b.deel({ naam: lat.naam, doorsnede: maat, poly: v.poly, n: [1, 0, 0], as: v.as, lengte: kop ? v.L : L, rip: t, ripSneden: 1, opmerking: kop ? undefined : `lat ${t} × ${bx} (${stroken} per ${maat.replace('x', ' × ')} gerept), koud over de mal gebogen${V.gotisch ? '; in de nok loodrecht afgezaagd' : ''}` });
+        const d = b.deel({ naam: lat.naam, doorsnede: maat, poly: v.poly, n: [1, 0, 0], as: v.as, lengte: kop ? v.L : L, rip: tl, ripSneden: 1, ...(lagen > 1 ? { verlijmd: true } : {}), opmerking: kop ? undefined : `lat ${tl} × ${bx} (${stroken} per ${maat.replace('x', ' × ')} gerept), koud over de mal gebogen${lagen > 1 ? `; laag ${lat.laag + 1} van ${lagen}, op de mal verlijmd (naden verspringend)` : ''}${V.gotisch ? '; in de nok loodrecht afgezaagd' : ''}` });
         if (kop) d.vervolgVan = kop; else { kop = d; d.gebogen = true; d.stroken = stroken; }
       }
     }
@@ -230,7 +232,7 @@ export function boog(b, { x0, ym, zc, R, vorm = 'rond', t, hk, maat = '45x95', s
     b.schroef({ pos: [xm, ym + kant * (R - d), z], dir: [0, richting, 0], door, ontvang, inslag, type, label: 'lat–voetklos' });
   }
   const Lt = 2 * zc + V.lengte(t / 2);
-  return { ...V, t, hk, naden, klossen, klosL: klossen.map(lkS), stukken: latten.map((l) => l.stukken), Lt, xm };
+  return { ...V, t, hk, lagen, naden, klossen, klosL: klossen.map(lkS), stukken: latten.map((l) => l.stukken), Lt, xm };
 }
 
 /**

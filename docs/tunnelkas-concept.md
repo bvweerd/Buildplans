@@ -47,8 +47,11 @@ halverwege de boog – dat is dezelfde plek als de steunrij op 1/3.
 andere kiest het ontwerp zelf, in volgorde van de minste moeite: per boogafstand eerst een vrije boog, dan met dwarslat;
 pas daarna steunrijen. De boogafstand volgt de standaard kanaalplaat van 2100 (+ 10 mm H-profiel) over 2, 3 of 4
 vakken: 1055, 703 of 527 mm. De lengte gaat in hele platen, dus elke boogafstand past zonder zagen (ook met folie één
-maatvoering). Klosjes hooguit ± 2× de latdikte: een stukje lat of 45 × 45 (hogere klosjes maken er een vakwerkligger
-van, niet wat een thuisbouwer zaagt). Deurhoogte en gevelluik volgen uit de boog.
+maatvoering). Klosjes 45 × 45, ± 2× de latdikte (hogere klosjes maken er een vakwerkligger van, niet wat een thuisbouwer
+zaagt; een stukje lat maakt de boog slapper). Haalt een lat uit één laag het niet, of alleen met klosjes in elk segment
+(op de grens: de dwarskracht laat dan nauwelijks vrije lat toe), dan elke lat uit twee verlijmde lagen (D4/PU op de
+mal, naden verspringend): sterker, dus minder bogen; ± 20–25% meer hout in de bogen, maar minder bogen, bouten,
+ankers en klosjes. Deurhoogte en gevelluik volgen uit de boog.
 
 ## 5. De boog uit twee eisen
 

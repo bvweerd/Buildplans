@@ -231,7 +231,8 @@ export function langeSchroeven(model, { minDoor = 80, maxPlank = 28 } = {}) {
  */
 export function lijmnaden(model) {
   const delen = houtDelen(model);
-  const bb = omhullende;
+  const bbC = new Map(), bb = (d) => { let r = bbC.get(d); if (!r) bbC.set(d, (r = omhullende(d))); return r; };
+  const idx = new Map(delen.map((d, i) => [d, i]));
   const contact = (a, b2) => {
     const A = bb(a), B = bb(b2);
     for (let k = 0; k < 3; k++) {
@@ -249,12 +250,14 @@ export function lijmnaden(model) {
   };
   const uit = [], gezien = new Set();
   const voeg = (a, b2) => {
-    const k = [delen.indexOf(a), delen.indexOf(b2)].sort((x, y) => x - y).join('|');
+    const k = [idx.get(a), idx.get(b2)].sort((x, y) => x - y).join('|');
     if (gezien.has(k)) return; const c2 = contact(a, b2); if (!c2) return;
     gezien.add(k); uit.push({ a, b: b2, ...c2 });
   };
   const vl = delen.filter((d) => d.verlijmd);
-  for (let i = 0; i < vl.length; i++) for (let j = i + 1; j < vl.length; j++) voeg(vl[i], vl[j]);
+  // in de oorspronkelijke volgorde; paren waarvan de omhullenden elkaar niet raken meteen overslaan
+  const vb = vl.map(bb), ver = (A, B) => [0, 1, 2].some((k) => A[k][0] > B[k][1] + 0.8 || B[k][0] > A[k][1] + 0.8);
+  for (let i = 0; i < vl.length; i++) for (let j = i + 1; j < vl.length; j++) if (!ver(vb[i], vb[j])) voeg(vl[i], vl[j]);
   for (const f of model.bevestiging) {
     if (!/lijm/i.test(f.label ?? '')) continue;
     const kop = delen.find((x) => binnen(x, add(f.pos, mul(f.dir, 1))));
