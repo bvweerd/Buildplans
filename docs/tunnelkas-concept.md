@@ -107,3 +107,10 @@ Bronnen: [Missouri – snow removal high tunnels](https://ipm.missouri.edu/MPG/2
 motorpaaltje 95 × 95 op een paalvoet en een eigen poer, ± 1 m binnen de zijkant (los van de deur). De besturingskast
 (230 V → 24 V, thermostaat met voeler, hand/auto) hangt binnen aan de deurpost van de achtergevel; de 230 V-aansluiting
 (buitencontactdoos met aardlekschakelaar) door een elektricien. Thermostaat: open vanaf ± 25 °C, dicht onder ± 18 °C.
+
+## Fundering: poeren of betonband
+
+Standaard betonpoeren onder de syll (zo ver uit elkaar als de syll toelaat) en onder de deurposten. Als keuze een
+doorlopende betonband rondom: 400 hoog, langs de zijkanten zo breed als syll + boogvoet (± 220), onder de kopgevels 200
+(drempel bij de deuren), 4 × Ø10, op 100 mm steenslag; de sleuf is de bekisting, alleen het deel boven de grond bekist.
+Elke boogvoet krijgt een hoekanker op de band. Vorstgevoelige grond: XPS-markisolering langs de buitenkant, of poeren.

@@ -151,6 +151,10 @@ beslag:   # Byggmax 2026-11-30 (krok-och-ogla, katting, vinkeljarn); "från"-pri
   betongskruv:  {naam_nl: "Betonschroef 10 × 80 zeskant (gat Ø8 voorboren)", naam_sv: "Betongskruv 10x80 sexkant", prijs_st: 9, opmerking: "indicatief"}
   ankarskruv:   {naam_nl: "Ankerschroeven 5 × 35 voor beslag, 100 st", naam_sv: "Ankarskruv 5,0x35 mm 100 st", prijs_st: 129, opmerking: "Bauhaus (Simpson Strong-Tie) indicatief"}
   betongplint:  {naam_nl: "Betonpoer: gietkoker ø200 × 600 + 2 zakken snelbeton 25 kg", naam_sv: "Plintrör 200 mm + snabbetong 2×25 kg", prijs_st: 239, opmerking: "indicatief; tot onder de vorstgrens (NL 0,6 m, Zweden 0,8–1,5 m)"}
+  betong:       {naam_nl: "Beton C25/30 (fabriksbetong, geleverd), per m³", naam_sv: "Fabriksbetong C25/30 per m³", prijs_st: 2200, opmerking: "indicatief; onder ± 0,5 m³ goedkoper in zakken (± 87 zakken 25 kg per m³)"}
+  armering10:   {naam_nl: "Betonstaal (armeringsjärn) Ø10 mm, 6 m", naam_sv: "Armeringsjärn K500 10 mm 6 m", prijs_st: 89, opmerking: "indicatief; 2 onder en 2 boven in de band, overlap 500 mm, met binddraad en afstandhouders"}
+  bekisting:    {naam_nl: "Bekistingsplank 22 × 120 (ruw), per m", naam_sv: "Formvirke 22x120 per m", prijs_st: 14, opmerking: "indicatief; voor het deel van de band boven de grond, daarna herbruikbaar"}
+  makadam:      {naam_nl: "Steenslag (makadam) 0–16 voor onder de band, per ton", naam_sv: "Makadam 0-16 per ton", prijs_st: 395, opmerking: "indicatief; 100 mm verdicht onder de band"}
   epdm:         {naam_nl: "EPDM-dakfolie 1,14 mm, per m² (uit één stuk, op maat)", naam_sv: "EPDM-takduk 1,14 mm per m²", prijs_st: 129, opmerking: "indicatief; 1 stuk, rondom 15 cm over de rand"}
   epdmlijm:     {naam_nl: "EPDM-contactlijm + primer (dakvlak en randen), set voor ± 5 m²", naam_sv: "EPDM-kontaktlim + primer, sats ± 5 m²", prijs_st: 349, opmerking: "indicatief"}
   spikplat:     {naam_nl: "Spijkerplaat (spikplåt) 100 × 160 verzinkt, met ankernagels", naam_sv: "Spikplåt 100x160 förzinkad", prijs_st: 25, opmerking: "indicatief; nokverbinding van sparren"}
