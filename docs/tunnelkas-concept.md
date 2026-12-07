@@ -99,3 +99,11 @@ Bronnen: [Missouri – snow removal high tunnels](https://ipm.missouri.edu/MPG/2
 [Cornell – high tunnel structures](https://blogs.cornell.edu/hightunnels/structures),
 [Vermont – prevent greenhouse collapse](https://uvm.edu/vtvegandberry/factsheets/PreventGreenhouseCollapse.html),
 [Illinois – snow and ice removal](https://extension.illinois.edu/blogs/commercial-fruit-and-vegetable-growers/2025-01-23-be-diligent-snow-and-ice-removal-high).
+
+## Oprollen met een motor (optie)
+
+"Oprollen: elektrisch" geeft per zijwand een 24 V-oprolmotor (60 Nm, eindschakelaars) op het eind van de rolbuis, die
+140 mm buiten de achtergevel uitsteekt. De motor klimt mee met de rol op een telescopische klimarm, die draait om een
+motorpaaltje 95 × 95 op een paalvoet en een eigen poer, ± 1 m binnen de zijkant (los van de deur). De besturingskast
+(230 V → 24 V, thermostaat met voeler, hand/auto) hangt binnen aan de deurpost van de achtergevel; de 230 V-aansluiting
+(buitencontactdoos met aardlekschakelaar) door een elektricien. Thermostaat: open vanaf ± 25 °C, dicht onder ± 18 °C.

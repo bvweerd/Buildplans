@@ -39,6 +39,7 @@ export const tunnelkas = {
     { id: 'breedte', label: 'Breedte (buitenkant syll)', groep: 'Afmetingen', type: 'getal', eenheid: 'mm', min: 4000, max: 6000, stap: 100, standaard: 5000, hint: 'halve cirkel: de hoogte is ± de halve breedte' },
     { id: 'bekleding', label: 'Bekleding', groep: 'Bekleding en deuren', type: 'keuze', standaard: 'folie', opties: [{ waarde: 'folie', label: 'kasfolie 200 µm in klemprofielen' }, { waarde: 'pc', label: 'polycarbonaat kanaalplaat 10 mm (gebogen)' }] },
     { id: 'zijwand', label: 'Zijwanden', groep: 'Bekleding en deuren', type: 'keuze', standaard: 'oprolbaar', zichtbaar: (p) => p.bekleding === 'folie', opties: [{ waarde: 'oprolbaar', label: 'oprolbaar tot ± 1 m (folie op een rolbuis met slinger)' }, { waarde: 'vast', label: 'vast (folie tot de syll)' }], hint: 'ventilatie: in de zomer de zijwanden open' },
+    { id: 'oprollen', label: 'Oprollen', groep: 'Bekleding en deuren', type: 'keuze', standaard: 'hand', zichtbaar: (p) => p.bekleding === 'folie' && p.zijwand === 'oprolbaar', opties: [{ waarde: 'hand', label: 'met de hand (slinger)' }, { waarde: 'motor', label: 'elektrisch: 24 V-motor per zijwand met thermostaat (230 V-aansluiting nodig)' }], hint: 'de motor rolt de zijwanden op boven ± 25 °C en weer neer onder ± 18 °C; hij klimt mee op een klimarm aan een paaltje buiten de achtergevel' },
     { id: 'deurBreedte', label: 'Breedte deurblad', groep: 'Bekleding en deuren', type: 'getal', eenheid: 'mm', min: 700, max: 1000, stap: 10, standaard: 1000, hint: 'een deur in beide kopgevels, zo hoog als onder de boog past (max. 1850), met een luik erboven als er ruimte is' },
     { id: 'winter', label: 'Sneeuw in de winter', groep: 'Belasting', type: 'keuze', standaard: 'vegen', opties: [{ waarde: 'vegen', label: 'sneeuw vegen of folie eraf (max. ± 10 cm op de tunnel)' }, { waarde: 'staan', label: 'sneeuw blijft liggen (volle sneeuwlast)' }], hint: 'bij volle sneeuw krijgt de boog een dwarslat of, als dat niet genoeg is, twee rijen steunpalen' },
     { id: 'trekband', label: 'Dwarslat in de bogen', groep: 'Belasting', type: 'keuze', standaard: 'nee', opties: [{ waarde: 'ja', label: 'dwarslat op ± 2 m (stijvere boog: bij veel sneeuw of een brede kas minder bogen of poeren; plantentouwen eraan)' }, { waarde: 'nee', label: 'vrije ruimte tot de nok' }], hint: 'een trekband in elke tussenboog houdt de voeten bij elkaar: de boog duwt minder naar buiten; bij een grote trekkracht dubbel (aan beide kanten van de boog) met slotbouten' },
@@ -587,6 +588,34 @@ export const tunnelkas = {
     // oppervlak van een kopgevel (buitenkant boog, met de voeten) en ± 0,6 m extra rand
     let gevelOpp = 2 * R * ZC;
     for (let i = 0; i < 200; i++) gevelOpp += (V.zBuiten(ym - R + ((i + 0.5) * 2 * R) / 200) - ZC) * ((2 * R) / 200);
+    // ================= oprolmotor (optie): 24 V-motor op het eind van de rolbuis, buiten de achtergevel; hij klimt mee
+    // op een telescopische klimarm die draait om een paaltje 95 × 95 op een eigen poer (binnen de bocht van de zijwand,
+    // los van de deur); besturingskast met thermostaat binnen aan de deurpost van de achtergevel =================
+    const motor = rol && p.oprollen === 'motor';
+    const MOT = { uit: 140, x: L + 80, af: Math.min(1000, dl - 140 - 250), hP: 700 };
+    const motorZijwand = (kant, ys) => {
+      const yb = kant < 0 ? 0 : B, yP = yb - kant * MOT.af, xP = MOT.x, PW = 95;
+      b.begin('Oprolmotor', 'oprolmotor op het eind van de rolbuis, klimarm aan het motorpaaltje op een paalvoet');
+      b.nieuweEenheid();                                  // het paaltje staat los van de kas op een eigen poer
+      b.blok({ naam: 'Motorpaal', doorsnede: '95x95', ...(b.cat.zoekDoorsnede('95x95', MAT[p.materiaal].groepen) ? {} : { groepen: ['tryckimpregnerat'] }), min: [xP - PW / 2, yP - PW / 2, 0], max: [xP + PW / 2, yP + PW / 2, MOT.hP], afschuin: { richting: [0, 0, 1], maat: 10 }, opmerking: 'op een paalvoet op een eigen betonpoer, buiten de achtergevel; draaipunt van de klimarm bovenin' });
+      b.beslag({ id: 'stolpsko96', pos: [xP, yP, 0], n: [0, 0, -1], as: [1, 0, 0], maat: [100, 100, 5], label: 'paalvoet motorpaal', toelichting: 'op de betonpoer (ankerstaaf ingegoten)' });
+      b.gat({ pos: [xP - PW / 2, yP, 60], dir: [1, 0, 0], d: 11, L: PW, label: 'gat Ø11 slotbout M10 door paalvoet en paal (bij de paalvoet)' });
+      // motor (gesloten stand: rolbuis op de syll), klimarm van de motor naar het draaipunt aan de binnenkant van de paal
+      const pm = [L + MOT.uit - 50, ys, 145], draai = [xP, yP + kant * (PW / 2), MOT.hP - 60];
+      b.beslag({ id: 'rolmotor', pos: [pm[0], ys, 145 - 60], n: [0, 0, 1], as: [1, 0, 0], maat: [90, 120, 120], kleur: '#3a3d40', label: 'oprolmotor 24 V', toelichting: 'op het eind van de rolbuis, buiten de achtergevel langs de zijwand; eindschakelaars: dicht = rolbuis op de syll, open = net onder de klemregel' });
+      const d = [0, draai[1] - pm[1], draai[2] - pm[2]], lA = Math.hypot(...d), ua = d.map((v) => v / lA);
+      b.beslag({ id: 'klimarm', aantal: 0, pos: pm.map((v, i) => v + d[i] / 2), n: [1, 0, 0], as: ua, maat: [lA, 30, 8], kleur: '#9aa0a6', label: 'klimarm (telescopisch)', toelichting: `draait om de motorpaal; ${Math.round(lA)} mm in de gesloten stand` });
+      b.gat({ pos: [xP - PW / 2, draai[1] - kant * 40, draai[2]], dir: [1, 0, 0], d: 11, L: PW, label: 'gat Ø11 draaipunt klimarm (slotbout M10, bij de motor)' });
+      b.eind();
+    };
+    if (motor) {
+      // besturingskast aan de binnenkant van de buitenste deurpost (achtergevel), op 1400
+      const xK = L - BX;
+      b.beslag({ id: 'motorsturing', pos: [xK, dl - 105, 1400], n: [-1, 0, 0], as: [0, 0, 1], maat: [200, 70, 90], kleur: '#e6e6e6', label: 'besturingskast oprolmotoren', toelichting: '230 V → 24 V, thermostaat met voeler (op 1,5 m in de schaduw), schakelaar hand/auto' });
+      const kabel = 2 * (1400 + Math.max(dl, B - dr) + MOT.uit + 2000);
+      b.artikel('motorkabel', Math.ceil(kabel / 1000), 'van de besturingskast langs de voetregel naar de twee motoren, + 2 m reserve per motor');
+    }
+
     let m2;
     if (p.bekleding === 'folie') {
       // folie over de syll heen en aan de buitenkant van de syll in het klemprofiel; onderrand ingegraven
@@ -599,8 +628,10 @@ export const tunnelkas = {
       if (rol) for (const kant of [-1, 1]) {
         // rolbuis op de syll (gesloten stand), slinger aan het achtereind, oogschroeven voor het koord (zigzag)
         const ys = kant < 0 ? 28 : B - 28, yb = kant < 0 ? 0 : B, { tan, Q } = buitenFacet(kant < 0 ? sR : V.nS - 1 - sR);
-        b.beslag({ id: 'rolbuis', aantal: 0, pos: [L / 2, ys, 145], n: [0, 0, 1], as: [1, 0, 0], maat: [L, 32, 32], kleur: '#c9ccd0', label: 'rolbuis Ø 32', toelichting: 'onderrand van de rolfolie eromheen getaped; ligt dicht op de syll' });
-        b.beslag({ id: 'rolslinger', pos: [L - 25, ys, 145], n: [0, 0, 1], as: [0, 1, 0], maat: [40, 40, 6], label: 'oprolslinger', toelichting: 'op het eind van de rolbuis, hoog en laag ophangen met de haak aan de eindboog' });
+        const xEind = motor ? L + MOT.uit : L;
+        b.beslag({ id: 'rolbuis', aantal: 0, pos: [xEind / 2, ys, 145], n: [0, 0, 1], as: [1, 0, 0], maat: [xEind, 32, 32], kleur: '#c9ccd0', label: 'rolbuis Ø 32', toelichting: `onderrand van de rolfolie eromheen getaped; ligt dicht op de syll${motor ? `; steekt ${MOT.uit} mm buiten de achtergevel uit voor de motor` : ''}` });
+        if (motor) motorZijwand(kant, ys);
+        else b.beslag({ id: 'rolslinger', pos: [L - 25, ys, 145], n: [0, 0, 1], as: [0, 1, 0], maat: [40, 40, 6], label: 'oprolslinger', toelichting: 'op het eind van de rolbuis, hoog en laag ophangen met de haak aan de eindboog' });
         for (const xc of cs) {
           b.beslag({ id: 'oogschroef', pos: [xc, yb, 100], n: [0, kant, 0], as: [0, 0, 1], maat: [20, 20, 3], label: 'oogschroef koord (syll)' });
           if (xc < cs[nB]) b.beslag({ id: 'oogschroef', pos: Q(xc + hoh / 2, -35, -22.5), n: tan.map((v) => -v), as: [1, 0, 0], maat: [20, 20, 3], label: 'oogschroef koord (klemregel)' });
@@ -683,9 +714,9 @@ export const tunnelkas = {
     let G = 0;
     for (const d of b.delen) G += (volume(d) * 1e-9 * b.cat.dichtheid(d.groep) * 9.81) / 1000;
     G += (m2 * bek.kgM2 * 9.81) / 1000;
-    const Up = Math.max(0, 1.5 * qp * 0.8 * ((L * B) / 1e6) - 0.9 * G), nAnker = 2 * poerX.size + 4 + 4, nPoer = 2 * poerX.size + 4;
+    const Up = Math.max(0, 1.5 * qp * 0.8 * ((L * B) / 1e6) - 0.9 * G), nAnker = 2 * poerX.size + 4 + 4, nPoer = 2 * poerX.size + 4 + (motor ? 2 : 0);
     if (Up / nAnker > 2.0) b.melding('let op', `Opwaaien: ${kN(Up)} kN netto opwaarts op ${nAnker} ankers (${kN(Up / nAnker)} kN per stuk): gebruik zwaardere ankers en grotere poeren (≥ 0,1 m³), of meer poeren.`);
-    b.artikel('betongplint', nPoer, `${nPoer} poeren ø200: ${poerTekst} onder de syll en onder de deurposten (voetregel kopgevel), tot onder de vorstgrens`);
+    b.artikel('betongplint', nPoer, `${nPoer} poeren ø200: ${poerTekst} onder de syll en onder de deurposten (voetregel kopgevel)${motor ? ', twee voor de motorpaaltjes' : ''}, tot onder de vorstgrens`);
     { const n40 = b.beslagen.filter((e) => e.id === 'poeranker40').length, n65 = b.beslagen.filter((e) => e.id === 'poeranker65').length;
       b.artikel('betongskruv', n40 + n65, `één per hoekanker in de poer (gat Ø8 voorboren)`);
       b.artikel('ankarskruv', Math.ceil((4 * n40 + 6 * n65) / 100), `${4 * n40 + 6 * n65} stuks: 4 per hoekanker 90 × 90 × 40, 6 per versterkt hoekanker`); }
@@ -720,6 +751,7 @@ export const tunnelkas = {
     if (nokInfo) b.infoRegel('Nok', `nokklampen ${nokInfo.KLAMP.replace('x', ' × ')} aan beide kanten van elke tussenboog, 2 slotbouten M${nokInfo.dB} per boogdeel: nokkracht ± ${kN(nokInfo.F / 1000)} kN (rekenwaarde, max. ± ${kN(nokInfo.cap / 1000)})`);
     const luikM2 = luik ? (2 * (deurBlad - 4 - 90) * (luikH - 90)) / 1e6 : 0, rolM2 = rol ? (2 * L * hRol) / 1e6 : 0, ventM2 = deurM2 + luikM2 + rolM2;
     b.infoRegel('Ventilatie', `${[`twee deuren ${nl(deurM2, 1)} m²`, luik ? `twee luiken ${nl(luikM2, 2)} m²` : '', rol ? `oprolbare zijwanden ${nl(rolM2, 1)} m² (tot ${Math.round(hRol + ZC)} mm hoog)` : ''].filter(Boolean).join(', ')}: samen ${Math.round((ventM2 / vloer) * 100)} % van de vloer`);
+    if (motor) b.infoRegel('Oprolmotoren', `twee motoren 24 V, 60 Nm (één per zijwand, zijwand ${nl(L / 1000, 1)} m: ruim binnen de ± 30 m van de motor), klimarm aan een paaltje buiten de achtergevel; besturingskast met thermostaat aan de deurpost, 230 V-aansluiting door een elektricien`);
     b.infoRegel('Verankering', `${nPoer} poeren (${poerTekst} en onder de deurposten), ${nAnker} ankers; opwaaien ± ${kN(Up / nAnker)} kN per anker, eigen gewicht ± ${kN(G)} kN`);
     b.infoRegel('Mal', got ? `één mal voor een halve boog: straal ${Math.round(V.rIn)} mm (binnenkant), middelpunt ${Math.round(V.e)} mm voorbij het midden, tot het nokvlak; klossen om de 300 mm` : `straal ${Math.round(V.rIn)} mm (binnenkant boog): klossen om de 300 mm op een vlakke vloer of OSB; binnenlat ertegen, klosjes, buitenlat erover`);
     if (ventM2 / vloer < 0.15) b.melding('info', `Ventilatie: de openingen zijn samen ${Math.round((ventM2 / vloer) * 100)} % van het vloeroppervlak (gangbaar 15–25 %). ${p.bekleding === 'folie' && !rol ? 'Oprolbare zijwanden helpen het meest.' : 'Zet in de zomer de deuren open; een ventilator of schaduwdoek helpt tegen hitte.'}`);
@@ -742,9 +774,10 @@ export const tunnelkas = {
     b.stap('Maak de kopgevels: voetregel tussen de boogvoeten, dubbele deurposten, bovendorpel en gevelstijlen tot onder de boog of gording (bovenkant schuin, twee schuine schroeven).');
     b.stap(p.bekleding === 'folie'
       ? (rol
-        ? 'Plak anti-hotspottape op de bogen. Schroef de klemprofielen op de klemregels, de eindbogen, de voetregels en rond de deuren. Span de dakfolie van klemregel tot klemregel en klem hem met de zigzagveer; daarna de gevelfolie. Klem de rolfolie met een tweede veer in hetzelfde profiel op de klemregel, tape de onderrand om de rolbuis, zet de slinger erop en span het koord zigzag tussen de oogschroeven.'
+        ? 'Plak anti-hotspottape op de bogen. Schroef de klemprofielen op de klemregels, de eindbogen, de voetregels en rond de deuren. Span de dakfolie van klemregel tot klemregel en klem hem met de zigzagveer; daarna de gevelfolie. Klem de rolfolie met een tweede veer in hetzelfde profiel op de klemregel, tape de onderrand om de rolbuis, ' + (motor ? 'schuif de motoren op het eind van de rolbuizen' : 'zet de slinger erop') + ' en span het koord zigzag tussen de oogschroeven.'
         : 'Plak anti-hotspottape op de bogen. Schroef de klemprofielen op de syll, de eindbogen, de voetregels en rond de deuren. Span de dakfolie en klem hem met de zigzagveer; daarna de gevelfolie.')
       : `Buig de kanaalplaten over de bogen (kanalen langs de boog, platen van ${plaat.b} breed over ${plaat.k === 1 ? 'één vak' : `${plaat.k} vakken`}, naden met een H-profiel midden op een boog), U-profiel aan de randen. Schroef om de ± 300 mm met EPDM-ring, gaten 2 mm groter.`);
+    if (motor) b.stap(`Oprolmotoren: stort naast de achtergevel twee poeren voor de motorpaaltjes (${MOT.af} mm binnen de zijkant, ${MOT.x - L} mm buiten de gevel), zet de paaltjes 95 × 95 in de paalvoet en bout de klimarm aan de binnenkant van het paaltje. Schuif de motor op het eind van de rolbuis (die ${MOT.uit} mm buiten de gevel uitsteekt). Hang de besturingskast binnen aan de deurpost, leg de kabels langs de voetregel en laat een elektricien de 230 V aansluiten (buitencontactdoos met aardlekschakelaar 30 mA). Stel de eindschakelaars in (dicht: rolbuis op de syll, open: net onder de klemregel) en de thermostaat (open vanaf ± 25 °C, dicht onder ± 18 °C; bij storm met de hand dicht).`);
     b.stap(`Maak de twee deuren (raamwerk 45 × 70 met Z-schoren, ${bek.omschrijving}) en hang ze met paumelles aan de deurposten; greep en overvalsluiting erop.${luik ? ' Maak de luiken (kader 45 × 45, verlijmd) en hang ze met twee raamscharnieren aan de kopregel; uitzetter binnen.' : ''}`);
   },
 };

@@ -526,20 +526,31 @@ function bladenOnderdelen(res, start, opties) {
   // stuklijst rechts op eerste blad
   const kol = [{ t: 'Pos', w: 8 }, { t: 'St', w: 7, r: true }, { t: 'Onderdeel', w: 30 }, { t: 'Doorsnede', w: 20 }, { t: 'Lengte', w: 14, r: true }, { t: 'Hoek', w: 18 }, { t: 'Hout', w: 31 }];
   const rows = rijen.map((r) => [r.pos, r.aantal, r.naam, r.soort === 'plaat' ? `${r.t}×${rnd(r.plaat.b)}` : r.doorsnede.replace('x', '×') + (r.rip ? `→${rnd(r.rip)}` : ''), rnd(r.lengte), hoekTekst(r), res.cat.naamGroep(r.groep).split(/[,(]/)[0]]);
-  const tx = 270;
-  let t = tabel(tx, 16, kol, rows);
-  let extra = txt(tx, 14, 'STUKLIJST', { size: 3, weight: 'bold' });
-  extra += t.svg;
-  let ty = t.y + 8;
-  extra += txt(tx, ty - 2, 'BEVESTIGING', { size: 3, weight: 'bold' });
+  // stuklijst en bevestiging rechts (naast de detailtekeningen, boven het titelblok); past het niet, dan verder op het
+  // volgende blad (vervolg), zo nodig op een extra blad
+  const tx = 270, yMax = A3.titelblok.y - 4, rijH = 4.2, extra = [''];
+  let k = 0, y = 16;
+  const verder = () => { k++; y = 16; extra[k] ??= ''; };
+  const stroom = (titel, kolommen, rijen) => {
+    let i = 0, eerst = true;
+    do {
+      if (y + 2 * rijH > yMax) verder();
+      const n = Math.max(1, Math.floor((yMax - y - rijH) / rijH)), deel = rijen.slice(i, i + n);
+      extra[k] += txt(tx, y - 2, eerst ? titel : `${titel} (vervolg)`, { size: 3, weight: 'bold' });
+      const t = tabel(tx, y, kolommen, deel);
+      extra[k] += t.svg; y = t.y + 8; i += deel.length; eerst = false;
+    } while (i < rijen.length);
+  };
+  stroom('STUKLIJST', kol, rows);
   const kb = [{ t: 'Omschrijving', w: 52 }, { t: 'Aantal', w: 12, r: true }, { t: 'Kopen', w: 22 }, { t: 'Materiaal', w: 42 }];
-  t = tabel(tx, ty, kb, res.bevestiging.map((b) => [b.naam, b.aantal, b.kopen, (b.mat || '').split(' (')[0]]));
-  extra += t.svg; ty = t.y + 4;
+  stroom('BEVESTIGING', kb, res.bevestiging.map((b) => [b.naam, b.aantal, b.kopen, (b.mat || '').split(' (')[0]]));
+  y -= 4;
   const notities = [...new Set(res.bevestiging.map((b) => b.toelichting).filter(Boolean))];
-  for (const n of notities.slice(0, 8)) { extra += txt(tx, ty, '• ' + n.slice(0, 80), { size: 2 }); ty += 3.2; }
-  // voeg toe aan eerste blad; detailtekeningen beperkt tot links (breedte 250)
-  const res2 = bladen.map((b, k) => kader() + b + (k === 0 ? extra : '') +
-    titelblok(res, A3.titelblok, { blad: start + k, totaal: TOTAAL, schaal: `1:${nl(1 / s)}`, titel: 'Onderdelen' }, opties));
+  for (const n of notities.slice(0, 8)) { if (y > yMax) verder(); extra[k] += txt(tx, y, '• ' + n.slice(0, 80), { size: 2 }); y += 3.2; }
+  while (bladen.length < extra.length) bladen.push('');
+  // detailtekeningen beperkt tot links (breedte 250)
+  const res2 = bladen.map((b, j) => kader() + b + (extra[j] ?? '') +
+    titelblok(res, A3.titelblok, { blad: start + j, totaal: TOTAAL, schaal: `1:${nl(1 / s)}`, titel: 'Onderdelen' }, opties));
   return res2;
 }
 
