@@ -313,11 +313,13 @@ export function kiesBoog(p, cat) {
   // alleen als één laag het bij geen enkele afstand haalt (gele melding)
   const enkel = p.latten === 'enkel';
   // minimale sterkte (keuze, % van wat de norm vraagt, standaard 100): de boog mag hooguit 1/sterkte van de toelaatbare
-  // spanning gebruiken; haalt geen boog dat, dan de lichtste die de norm haalt, met een melding
-  const grens = Math.min(1, Math.max(0.3, 100 / (+p.sterkte || 100)));
+  // spanning gebruiken; haalt geen boog dat, dan de lichtste die de norm haalt, met een melding. Onder 100 % (tot 70 %,
+  // ± de veiligheidsfactor 1,5 op de last) mag de boog boven de toelaatbare spanning: eigen keuze, met een melding.
+  const grens = Math.max(0.3, 100 / (+p.sterkte || 100));
+  if (grens > 1) meldingen.push(['let op', `Sterkte ${Math.round(100 / grens)} %: de boog is lichter dan de norm vraagt. De veiligheidsmarge op de belasting (× 1,5) is deels opgebruikt${grens >= 1.4 ? ' – bij 70 % vrijwel helemaal' : ''}: een zware winter of storm kan de boog laten bezwijken. Eigen risico; overweeg liever rekenbasis EN 13031-1 B15.`]);
   const binnen = (k, g) => k.toets.ok && k.toets.sigma <= g * k.toets.fmd + 1e-9;
   let reserve = null;
-  for (const g of grens < 1 ? [grens, 1] : [1]) {
+  for (const g of grens < 1 ? [grens, 1] : [grens]) {
     const boven = (k) => {
       if (g > grens) meldingen.push(['let op', `Sterkte: geen boog haalt je ${Math.round(100 / grens)} %${vast ? ' bij deze boogafstand' : ''}; deze boog haalt ${Math.round((k.toets.fmd / k.toets.sigma) * 100)} % van wat de norm vraagt. ${vast ? 'Kies een kleinere boogafstand of "automatisch".' : 'Maak de tunnel smaller of kies verlijmde latten.'}`]);
       return gekozen(k);
