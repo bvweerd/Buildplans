@@ -122,8 +122,13 @@ export function latSchroef(t, hk) {
     .filter(({ L }) => L >= door + 8 && L <= 2 * t + hk - 5).sort((a, c) => a.L - c.L)[0] ?? null;
 }
 
-/** Grootste klosjeslengte in segment s (koord aan de binnenlatkant min 10). */
-export const klosMax = (V, s, t, hk) => Math.floor(Math.min(V.koord(s, t), V.koord(s, t + hk))) - 10;
+/** Grootste pijl (mm) tussen een recht klosje en de gebogen lat: dan sluit het nog aan (schroeven trekken de lat aan). */
+export const KLOS_PIJL = 1;
+/**
+ * Grootste klosjeslengte in segment s: binnen het koord (min 10) én zo kort dat het rechte klosje de bocht volgt – de
+ * pijl l²/8r tegen de binnenlat (kleinste straal) ≤ KLOS_PIJL; langer en de lat ligt hol of wordt plat getrokken.
+ */
+export const klosMax = (V, s, t, hk) => Math.floor(Math.min(V.koord(s, t) - 10, V.koord(s, t + hk) - 10, Math.floor(Math.sqrt(8 * (V.rIn + t) * KLOS_PIJL) / 10) * 10));
 
 /**
  * Plek van een klosje (lengte l) in segment s langs het koord: midden in het segment; in een noksegment (gotisch)

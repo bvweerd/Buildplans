@@ -14,7 +14,7 @@ import { boog } from '../../bouwstenen/boog.js';
 import { kasdeur } from '../../bouwstenen/deur.js';
 import { MAXL, kskr } from '../../bouwstenen/balk.js';
 import { korbeel } from '../../bouwstenen/schoor.js';
-import { BEKLEDING, BX, HOH, KLOS_L, LAT, MAT, PC_B, SVEGEN, ZC, kiesBoog, normVan, plaatLengte, trekVerbinding } from './constructie.js';
+import { BEKLEDING, BX, HOH, LAT, MAT, PC_B, SVEGEN, ZC, kiesBoog, normVan, plaatLengte, trekVerbinding } from './constructie.js';
 
 const SY = '45x145', RG = '45x70';
 const FOLIE_B = [4000, 5000, 6000, 7000, 8000, 9000, 10000, 12000, 14000]; // gangbare rolbreedtes växthusplast
@@ -761,8 +761,8 @@ export const tunnelkas = {
     b.infoRegel('Buitenmaat', `${Math.round(L)} × ${Math.round(B)} mm, hoogte ${Math.round(Ztop + bek.t)} mm (${got ? `gotisch: twee boogdelen R ${Math.round(V.Ro)} buiten, middelpunt ${Math.round(V.e)} mm voorbij het midden` : `halve cirkel, R ${Math.round(R)} buiten`})`);
     // klosjesschema in woorden: aantal per lengte
     const telL = new Map();
-    for (const l of boogInfo.klosL) { const k2 = KLOS_L.includes(l) ? l : 'segment'; telL.set(k2, (telL.get(k2) ?? 0) + 1); }
-    const schema = [...KLOS_L, 'segment'].filter((k2) => telL.has(k2)).map((k2) => `${telL.get(k2)} × ${k2 === 'segment' ? 'volle segmentlengte' : k2}`).join(', ');
+    for (const l of boogInfo.klosL) telL.set(l, (telL.get(l) ?? 0) + 1);
+    const schema = [...telL.keys()].sort((a, c) => a - c).map((l) => `${telL.get(l)} × ${l}`).join(', ');
     b.infoRegel('Bogen', `${nB + 1} ladderbogen om de ${Math.round(hoh)} mm, ${h} mm hoog: buiten- en binnenlat ${latTekst}, klosjes ${klosHout} per boog ${schema} (lang bij de voeten${steun ? ', de steunrij' : ''}${trek ? ', de dwarslat' : ''}${got ? ', de nok' : ''} – waar de dwarskracht groot is); binnenstraal ${Math.round(V.rIn)} mm`);
     b.infoRegel('Latten', `${lagen > 1 ? `${lagen} lagen van ${tl} mm per lat, op de mal verlijmd (sterker: minder bogen of reserve); ` : ''}${tl} mm dik (± r/120, koud te buigen), ${stroken} per ${LAT.replace('x', ' × ')} gerept op de tafelzaag; per lat ${boogInfo.stukken[0]} stuk(ken), naden midden op een klosje`);
     const sneeuwTekst = r.winter === 'staan' ? `sneeuw sk ${nl(r.sk, 1)} kN/m² blijft liggen (${r.zadel ? 'spitse boog als zadeldak met de helling ter plekke: μ 0,8 tot 30°, 0 vanaf 60°, scheef de ene helft de helft – aanname, de norm noemt de spitse boog niet' : `gewelfd dak: μ1 0,8 gelijkmatig, μ3 ${nl(r.mu3, 1)} asymmetrisch`})`

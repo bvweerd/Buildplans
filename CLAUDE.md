@@ -159,7 +159,8 @@ door `analyse/controle.js` (regelnummer erbij) of een tool.
   laminaat; latten gerept uit 45 × 95 en over een mal gebogen, naden verspringend en altijd op een klosje. Een ladder
   bezwijkt op afschuiving tussen de klosjes (Vierendeel): klosjes hoger voor buiging, langer (minder vrije lat) voor
   dwarskracht – per segment, kort waar de dwarskracht klein is – en pas daarna de bogen dichter (`tunnelkas/constructie.js`).
-  Klosjes 45 × 45 (± 2× de latdikte, geen stukjes lat); latten uit twee verlijmde lagen als één laag het niet of alleen
+  Klosjes 45 × 45 (± 2× de latdikte, geen stukjes lat), recht en dus niet langer dan de bocht toelaat: pijl l²/8r ≤ 1 mm
+  (± 150 bij r 2,9 m), geen massieve klos over een heel segment – lange-klos-les; latten uit twee verlijmde lagen als één laag het niet of alleen
   op de grens haalt (klosjes in elk segment) – minder bogen; boogafstand uit een standaard kanaalplaat (2100 over 2/3/4 vakken), lengte in hele
   platen; weinig knoppen – het systeem (vrij, dwarslat, steunrijen) kiest het ontwerp (tunnelkas-reductie-les).
   Eén laag mag ook als hij het alleen met klosjes in elk segment haalt; keuze "latten: verlijmd waar nodig / één laag";
