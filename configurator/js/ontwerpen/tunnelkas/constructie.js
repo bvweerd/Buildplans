@@ -179,7 +179,8 @@ function klosSchema(V, t, hk, vrijMax, verplicht) {
  * per geval, toetst de buiging (moment + normaalkracht) en zoekt het klosjesschema voor de dwarskracht.
  * Geeft null als de buiging het niet haalt; anders de resultaten (ok = alles haalt het, ook de doorbuiging).
  */
-export function toetsBoog(p, V, { t, hk, hoh, gOpp, rho, trek, steun, verplicht, forceer = false, lagen = 1 }) {
+export function toetsBoog(p, V, { t, hk, hoh, gOpp, rho, trek, steun, verplicht, forceer = false, lagen = 1, benut = 1 }) {
+  // benut: de boog mag hooguit dit deel van fmd gebruiken (ook het klosjesschema rekent ermee)
   const lijn = V.hartlijn(180), bel = belasting(p, lijn, { hoh, t, hk, gOpp, rho });
   const trekY = trek && trek.z - ZC, steunX = steun ? [steun.y, -steun.y] : [];
   const Af = BX * t, Wf = (BX * t * t) / 6, d = t + hk;
@@ -191,11 +192,11 @@ export function toetsBoog(p, V, { t, hk, hoh, gOpp, rho, trek, steun, verplicht,
     return { ...g, ...r, fmd, sM };
   });
   // ook de dwarslat: hooguit een dubbele dwarslat met 2 slotbouten per kant (trekVerbinding)
-  const buigingOk = res.every((r) => Math.max(...r.sM) <= r.fmd) && (!trek || Math.max(...res.map((r) => r.T)) <= TREK_BOUT[1]);
+  const buigingOk = res.every((r) => Math.max(...r.sM) <= benut * r.fmd) && (!trek || Math.max(...res.map((r) => r.T)) <= TREK_BOUT[1]);
   if (!buigingOk && !forceer) return null;
   // toegestane vrije lat per segment
   const vrijMax = Array(V.nS).fill(Infinity);
-  for (const r of res) lijn.forEach((e, i) => { if (r.V[i] > 1) vrijMax[e.s] = Math.min(vrijMax[e.s], ((r.fmd - r.sM[i]) * 4 * Wf) / r.V[i]); });
+  for (const r of res) lijn.forEach((e, i) => { if (r.V[i] > 1) vrijMax[e.s] = Math.min(vrijMax[e.s], ((benut * r.fmd - r.sM[i]) * 4 * Wf) / r.V[i]); });
   let klosL = buigingOk ? klosSchema(V, t, hk, vrijMax, verplicht) : null;
   if (!klosL && !forceer) return null;
   klosL ??= Array.from({ length: V.nS }, (_, s) => klosMax(V, s, t, hk));   // haalt het niet: overal volle klosjes
@@ -226,7 +227,7 @@ export function toetsBoog(p, V, { t, hk, hoh, gOpp, rho, trek, steun, verplicht,
     ...slechtst, klosL, vrijIn, kr, T: Math.max(...res.map((r) => r.T)), Pmax: Math.max(0, ...res.flatMap((r) => r.P)),
     Vvoet: Math.max(...voeten.map((v) => v.V)), Hvoet: Math.max(...voeten.map((v) => v.H)), voeten, nokF,
     doorbuiging: dk.doorbuiging, max, Hk: ref.H, sk: bel.sk, qp: bel.qp, mu3: bel.mu3, zadel: bel.zadel, winter: bel.winter, s1: bel.s1, s3: bel.s3,
-    ok: buigingOk && dk.doorbuiging <= max && slechtst.sigma <= slechtst.fmd,
+    ok: buigingOk && dk.doorbuiging <= max && slechtst.sigma <= benut * slechtst.fmd + 1e-9,
   };
 }
 
@@ -266,7 +267,7 @@ export function kiesBoog(p, cat) {
   // boogafstand: automatisch (van ruim naar dicht) of vast gekozen (2, 3 of 4 vakken per kanaalplaat)
   const vast = ['2', '3', '4'].includes(String(p.boogafstand)) ? +p.boogafstand : 0;
   const afst = boogAfstanden(p.lengte).filter((a) => !vast || a.plaat.k === vast), last = afst[afst.length - 1];
-  const proef = (p2, hk, { hoh: hoh2, plaat }, forceer = false, lagen = 1) => {
+  const proef = (p2, hk, { hoh: hoh2, plaat }, forceer = false, lagen = 1, benut = 1) => {
     const t = t1 * lagen, h = 2 * t + hk, V = boogVorm({ ym, zc: ZC, R, h, vorm }), rijen = gordingRijen(V);
     const steun = steunSegment(p2, V, rijen), trek = trekSegment(p2, V, rijen);
     if ((p2.steunrij && !steun) || (p2.dwarslat && !trek)) return null;
@@ -275,7 +276,7 @@ export function kiesBoog(p, cat) {
     const sR = rol ? Array.from({ length: half }, (_, s) => s).reduce((a, s) => (Math.abs(V.opKoord(0, s, 0)[2] - 1000) < Math.abs(V.opKoord(0, a, 0)[2] - 1000) ? s : a), 0) : null;
     const verplicht = [...rijen.map((s) => [s, KLOS_L[0]]), ...(sR !== null ? [[sR, KLOS_L[0]]] : []), ...(steun ? [[steun.s, KLOS_L[0]]] : []), ...(trek ? [[trek.s, KLOS_L[2]]] : []),
       ...(V.gotisch ? [[V.nokS - 1, 999], [V.nokS - 2, KLOS_L[0]]] : [])];
-    const r = toetsBoog(p2, V, { t, hk, hoh: hoh2, gOpp: bek.g, rho, trek, steun, verplicht, forceer, lagen });
+    const r = toetsBoog(p2, V, { t, hk, hoh: hoh2, gOpp: bek.g, rho, trek, steun, verplicht, forceer, lagen, benut });
     return r && { R, vorm, t, lagen, stroken, hk, h, hoh: hoh2, plaat, toets: r, trek, steun, rijen, sR, V, p: p2 };
   };
   const systemen = [{ dwarslat: false, steunrij: false }, { dwarslat: true, steunrij: false }, { dwarslat: false, steunrij: true }];
@@ -314,10 +315,10 @@ export function kiesBoog(p, cat) {
         // steunrijen alleen bij volle sneeuw: wie veegt, heeft ze niet nodig
         if (sys.steunrij && winter !== 'staan') continue;
         const p2 = { ...p, ...sys, dwarslatHoogte: 1950 };
-        const ks = hks.map((hk) => proef(p2, hk, a)).filter(Boolean).sort((k1, k2) => klosVol(k1) - klosVol(k2));
+        const ks = hks.map((hk) => proef(p2, hk, a, false, 1, g)).filter(Boolean).sort((k1, k2) => klosVol(k1) - klosVol(k2));
         const ok = ks.find((k) => binnen(k, g));
         if (ok) return boven(ok);
-        const lam = metLam ? proef(p2, 45, a, false, 2) : null;
+        const lam = metLam ? proef(p2, 45, a, false, 2, g) : null;
         if (lam && binnen(lam, g)) {
           if (enkel) meldingen.push(['aangepast', 'Latten: met één laag haalt de boog het niet; de latten zijn uit twee verlijmde lagen.']);
           return boven(lam);
