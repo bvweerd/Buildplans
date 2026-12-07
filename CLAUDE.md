@@ -41,7 +41,8 @@ documentatie: Nederlands.
      `afwerkingParameter`, `schroefType`), `blad.js`, `verdeel.js`, `kussens.js`, `verplaats.js`
    - `schoor.js` (schoor, korbeel), `deur.js` (kaderdeur, raamwerkdeur, kozijndeuren), `raam.js`, `dak.js`
      (dakbeschot, dakbedekking, druiprand), `deksel.js` (deksel, greepgat, scharnier), `frame.js` (regel, lattenbodem)
-   - `boog.js` (gebogen ladderboog: buitenlat + klosjes + binnenlat over een mal, `boogKrachten` voor een tweescharnierboog)
+   - `boog.js` (gebogen ladderboog, rond of gotisch: buitenlat + klosjes + binnenlat over een mal, `boogVorm` voor de
+     geometrie, klosjeslengte per segment, `boogAnalyse` voor een twee-/driescharnierboog met dwarslat en steunpalen)
    - `isolatie.js` (U-waarde van ramen, deuren en kozijnen: `uLagen`, `uHout`, `uGewogen`, `meldU`)
 3. **`node tools/review.mjs <id> [--variant "a=1&b=2"]`**: controle + gerichte sweep (300 instellingen), 3D vanuit 4
    hoeken, werktekeningen en UI-test (`tools/out/<id>/`). Bekijk de beelden zelf.
@@ -156,7 +157,8 @@ door `analyse/controle.js` (regelnummer erbij) of een tool.
   en nok ≤ 3,0 m in de standaardinstelling (tuinhuis-les).
 - **Gebogen bogen zoals de bouwer ze maakt** (tunnelkas): een ladderboog – lat, klosjes, lat – geen veelvoudig
   laminaat; latten gerept uit 45 × 95 en over een mal gebogen, naden verspringend en altijd op een klosje. Een ladder
-  bezwijkt op afschuiving tussen de klosjes (Vierendeel): klosjes dichter en hoger vóór de bogen dichter. Draagt hij
+  bezwijkt op afschuiving tussen de klosjes (Vierendeel): klosjes hoger voor buiging, langer (minder vrije lat) voor
+  dwarskracht – per segment, kort waar de dwarskracht klein is – en pas daarna de bogen dichter (`tunnelkas/constructie.js`). Draagt hij
   de volle sneeuwlast niet, dan een duidelijke melding "sneeuw vegen / folie eraf" i.p.v. stil een zwaardere boog
   (tunnelkas-les).
 - **Thuis te maken**: alleen bouwmarktmaterialen en gewoon gereedschap – geen honingraatvulling of persmallen. Vlakke

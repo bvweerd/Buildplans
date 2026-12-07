@@ -44,7 +44,7 @@ import { ontwerpen as berging } from './berging.js';
 import tuinhuis from './tuinhuis.js';
 import { ontwerpen as overkapping } from './overkapping/index.js';
 import { ontwerpen as kas } from './kas/index.js';
-import { ontwerpen as tunnelkas } from './tunnelkas.js';
+import { ontwerpen as tunnelkas } from './tunnelkas/index.js';
 import { ontwerpen as keuken } from './keuken.js';
 import { ontwerpen as kleinetafels } from './kleinetafels.js';
 import palletbank from './palletbank.js';
