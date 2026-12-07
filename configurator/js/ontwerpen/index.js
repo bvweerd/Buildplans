@@ -29,6 +29,7 @@ import { ontwerpen as tafels } from './tafels.js';
 import { ontwerpen as stoelen } from './stoelen.js';
 import { ontwerpen as kozijnen } from './kozijn.js';
 import { ontwerpen as kasten } from './kasten.js';
+import { ontwerpen as keukenkasten } from './keukenkasten.js';
 import { ontwerpen as kisten } from './kisten.js';
 import { ontwerpen as rekken } from './rekken.js';
 import { ontwerpen as vlonders } from './vlonder.js';
@@ -63,6 +64,7 @@ export const ontwerpen = [
   wijnrek, wandwijnrek, klapzaagbok,
   ...tafels, ...stoelen,
   ...kasten,
+  ...keukenkasten,
   ...kisten,
   ...rekken, kledingrek,
   ...bedden, stapelbed, ...vlonders, ...werkplaats, ...wand,

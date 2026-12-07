@@ -265,6 +265,29 @@ platen:
       12x600x1200: 289
       15x600x1200: 289
       9x1220x1220: 349
+  mdf:
+    naam_nl: MDF (voor lakwerk; corpus, fronten, achterwand)
+    naam_sv: MDF-skiva
+    bron: Hornbach/Bauhaus/Bygghemma 2026-12 (19 mm 1220 × 2440 ± 600 kr) – indicatief, controleer in de winkel
+    kleur: "#cdb48f"
+    diktes: [6, 12, 16, 19]
+    formaten_per_dikte:
+      6: [[1220, 2440]]
+      12: [[1220, 2440]]
+      16: [[1220, 2440]]
+      19: [[1220, 2440]]
+    prijs_per_m2: {6: 85, 12: 145, 16: 185, 19: 200}
+  berkplywood:
+    naam_nl: Berkenmultiplex (björkplywood, meubelkwaliteit B/BB)
+    naam_sv: Björkplywood
+    bron: indicatief (bouwmarkt/plaathandel 2026-12) – controleer in de winkel
+    kleur: "#e6cfa0"
+    diktes: [12, 15, 18]
+    formaten_per_dikte:
+      12: [[1220, 2440], [1525, 1525]]
+      15: [[1220, 2440], [1525, 1525]]
+      18: [[1220, 2440], [1525, 1525]]
+    prijs_per_m2: {12: 330, 15: 400, 18: 470}
 
 rondhout:
   naam_sv: Rundstav (furu/bok)

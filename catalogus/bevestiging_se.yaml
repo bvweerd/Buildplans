@@ -177,6 +177,18 @@ beslag:   # Byggmax 2026-11-30 (krok-och-ogla, katting, vinkeljarn); "från"-pri
   raatkarton:   {naam_nl: "Raatvulling (honingraatkarton) voor vlakke deur, per m²", naam_sv: "Wellpappkärna per m²", prijs_st: 40, opmerking: "indicatief"}
   enkelglas:    {naam_nl: "Glas 4 mm (binnendeur, veiligheidsglas), per m²", naam_sv: "Härdat glas 4 mm per m²", prijs_st: 650, opmerking: "indicatief, op maat"}
   klapkonsol:   {naam_nl: "Klapconsole (opklapbaar), 300 mm, per stuk", naam_sv: "Hyllkonsol fällbar 300 mm", prijs_st: 149, opmerking: "indicatief"}
+  # keukenkasten (luxe): Blum-beslag via een keukenbeslaghandel of bouwmarkt – indicatief 2026-12
+  potscharnier: {naam_nl: "Blum CLIP top BLUMOTION 110° opdek, potscharnier Ø35 met montageplaat (zachtsluitend)", naam_sv: "Blum CLIP top BLUMOTION 110° gångjärn med montageplatta", prijs_st: 129, opmerking: "indicatief; per scharnier"}
+  legrabox_m:  {naam_nl: "Blum LEGRABOX pure M (90,5 hoog): zijkanten + volledig uittrekbare geleiders BLUMOTION + frontbevestiging, set per lade", naam_sv: "Blum LEGRABOX pure M låda, sats", prijs_st: 1490, opmerking: "indicatief; NL 500"}
+  legrabox_k:  {naam_nl: "Blum LEGRABOX pure K (128,5 hoog), set per lade", naam_sv: "Blum LEGRABOX pure K låda, sats", prijs_st: 1590, opmerking: "indicatief; NL 500"}
+  legrabox_c:  {naam_nl: "Blum LEGRABOX pure C (177 hoog), set per lade", naam_sv: "Blum LEGRABOX pure C låda, sats", prijs_st: 1790, opmerking: "indicatief; NL 500"}
+  legrabox_f:  {naam_nl: "Blum LEGRABOX pure F (241 hoog), set per lade", naam_sv: "Blum LEGRABOX pure F låda, sats", prijs_st: 1990, opmerking: "indicatief; NL 500"}
+  stelpoot:    {naam_nl: "Stelpoot kunststof 100–170 mm (sokkelpoot) met plintclip", naam_sv: "Ställbart sockelben 100–170 mm med sockelclips", prijs_st: 25, opmerking: "indicatief"}
+  planksteun:  {naam_nl: "Planksteun Ø5 mm vernikkeld (32-systeem)", naam_sv: "Hyllbärare 5 mm förnicklad", prijs_st: 2, opmerking: "indicatief"}
+  kastophanger: {naam_nl: "Kastophanger verdekt, verstelbaar (bv. Camar 807), per stuk", naam_sv: "Skåpupphängning dold, justerbar", prijs_st: 79, opmerking: "indicatief; met de ophangrail"}
+  ophangrail:  {naam_nl: "Ophangrail staal voor kastophangers, 2 m", naam_sv: "Upphängningsskena stål 2 m", prijs_st: 149, opmerking: "indicatief"}
+  greepstang:  {naam_nl: "Greep RVS stang, h.o.h. 160 mm", naam_sv: "Handtag rostfritt cc 160", prijs_st: 89, opmerking: "indicatief"}
+  greepstang320: {naam_nl: "Greep RVS stang, h.o.h. 320 mm (brede lade, hoge deur)", naam_sv: "Handtag rostfritt cc 320", prijs_st: 129, opmerking: "indicatief"}
 
 overig:
   lijm_buiten: {naam_nl: "Houtlijm buiten D3 (trälim ute)", inhoud_ml: 750, prijs: 79.95, ml_per_verbinding: 5}
