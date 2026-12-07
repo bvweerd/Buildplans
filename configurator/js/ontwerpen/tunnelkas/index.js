@@ -14,7 +14,7 @@ import { boog } from '../../bouwstenen/boog.js';
 import { kasdeur } from '../../bouwstenen/deur.js';
 import { MAXL, kskr } from '../../bouwstenen/balk.js';
 import { korbeel } from '../../bouwstenen/schoor.js';
-import { BEKLEDING, BX, HOH, KLOS_L, LAT, MAT, PC_B, SVEGEN, ZC, kiesBoog, plaatLengte, trekVerbinding } from './constructie.js';
+import { BEKLEDING, BX, HOH, KLOS_L, LAT, MAT, PC_B, SVEGEN, ZC, kiesBoog, normVan, plaatLengte, trekVerbinding } from './constructie.js';
 
 const SY = '45x145', RG = '45x70';
 const FOLIE_B = [4000, 5000, 6000, 7000, 8000, 9000, 10000, 12000, 14000]; // gangbare rolbreedtes växthusplast
@@ -44,9 +44,10 @@ export const tunnelkas = {
     { id: 'deurBreedte', label: 'Breedte deurblad', groep: 'Bekleding en deuren', type: 'getal', eenheid: 'mm', min: 700, max: 1000, stap: 10, standaard: 1000, hint: 'een deur in beide kopgevels, zo hoog als onder de boog past (max. 1850), met een luik erboven als er ruimte is' },
     { id: 'winter', label: 'Sneeuw in de winter', groep: 'Belasting', type: 'keuze', standaard: 'vegen', opties: [{ waarde: 'vegen', label: 'sneeuw vegen of folie eraf (max. ± 10 cm op de tunnel)' }, { waarde: 'staan', label: 'sneeuw blijft liggen (volle sneeuwlast)' }], hint: 'bij volle sneeuw krijgt de boog een dwarslat of, als dat niet genoeg is, twee rijen steunpalen' },
     { id: 'boogafstand', label: 'Boogafstand', groep: 'Belasting', type: 'keuze', standaard: 'auto', opties: [{ waarde: 'auto', label: 'automatisch (zo ruim als de sterkte toelaat)' }, { waarde: '2', label: `${Math.round(HOH[0])} mm (2 vakken per kanaalplaat)` }, { waarde: '3', label: `${Math.round(HOH[1])} mm (3 vakken per kanaalplaat)` }, { waarde: '4', label: `${Math.round(HOH[2])} mm (4 vakken per kanaalplaat)` }], hint: 'dichter = meer bogen en een lagere benutting' },
-    { id: 'sterkte', label: 'Minimale sterkte boog', groep: 'Belasting', type: 'getal', eenheid: '%', min: 100, max: 200, stap: 5, standaard: 100, hint: 'hoeveel de boog minstens moet kunnen dragen, in % van wat de norm vraagt (Eurocode, met de veiligheidsfactoren): 100 % = precies genoeg, 125 % = 25 % reserve; hoger = meer klosjes, zwaardere of meer bogen' },
+    { id: 'sterkte', label: 'Minimale sterkte boog', groep: 'Belasting', type: 'getal', eenheid: '%', min: 100, max: 200, stap: 5, standaard: 100, hint: 'hoeveel de boog minstens moet kunnen dragen, in % van wat de gekozen rekenbasis vraagt (met de veiligheidsfactoren): 100 % = precies genoeg, 125 % = 25 % reserve; hoger = meer klosjes, zwaardere of meer bogen' },
     { id: 'latten', label: 'Latten van de boog', groep: 'Belasting', type: 'keuze', standaard: 'verlijmd', opties: [{ waarde: 'verlijmd', label: 'twee verlijmde lagen waar nodig (minder bogen)' }, { waarde: 'enkel', label: 'één laag (minder hout en geen lijmwerk, meer bogen)' }], hint: 'één laag haalt het vaak alleen met klosjes in elk segment en de bogen dichter op elkaar' },
     { id: 'trekband', label: 'Dwarslat in de bogen', groep: 'Belasting', type: 'keuze', standaard: 'nee', opties: [{ waarde: 'ja', label: 'dwarslat op ± 2 m (stijvere boog: bij veel sneeuw of een brede kas minder bogen of poeren; plantentouwen eraan)' }, { waarde: 'nee', label: 'vrije ruimte tot de nok' }], hint: 'een trekband in elke tussenboog houdt de voeten bij elkaar: de boog duwt minder naar buiten; bij een grote trekkracht dubbel (aan beide kanten van de boog) met slotbouten' },
+    { id: 'norm', label: 'Rekenbasis', groep: 'Belasting', type: 'keuze', standaard: 'ec', hint: 'EN 13031-1 is de norm voor (productie)kassen: kortere ontwerplevensduur, dus minder sneeuw en wind en lichtere bogen', opties: [{ waarde: 'ec', label: 'Eurocode, zoals een gebouw (50 jaar)' }, { waarde: 'b15', label: 'EN 13031-1 kas klasse B15 (15 jaar)' }, { waarde: 'b5', label: 'EN 13031-1 klasse B5 (5 jaar, tijdelijke tunnel)' }] },
     sneeuwParameter(),
     windParameter({ beschut: true, standaard: 'beschut' }),
     houtsoortParameter(MAT, 'douglas'),
@@ -422,10 +423,10 @@ export const tunnelkas = {
     const zK0 = Math.floor(zTop - 2 - 45), luikH = zK0 - (zo + 70) - 4;
     const luik = luikH >= 200;                             // luik boven de deur als er ruimte is
     // stijlafstand: gevelstijl 45 × 70 (45 in de windrichting) op wind; deurposten dubbel
-    const qp = WIND_QP[p.wind] ?? 0.55, Hst = V.zBinnen(dl - 140) - 70;
+    const NB = normVan(p), qp = (WIND_QP[p.wind] ?? 0.55) * NB.w, Hst = V.zBinnen(dl - 140) - 70;
     // zelfde rekenregel als b.buiging: puntlast-equivalent 0,625·q·L in het midden, factor 1,5 en L/200
     // gevelstijlen: 45 × 70 plat in de gevel of 45 × 95 op zijn kant (95 diep, naar binnen)
-    const stijlP = (a) => 0.625 * ((qp * 0.85 * a) / 1000) * Hst;
+    const stijlP = (a) => 0.625 * ((qp * NB.kfi * 0.85 * a) / 1000) * Hst;   // KFI op γ via de last
     const stijlOk = (a, t, w) => (1.5 * stijlP(a) * Hst) / 4 / ((w * t * t) / 6) <= 12 && (stijlP(a) * Hst ** 3) / (48 * 9000 * ((w * t ** 3) / 12)) <= Hst / 200;
     const afstand = (t, w) => { let a = 600; while (a > 300 && !stijlOk(a, t, w)) a -= 25; return a; };
     const sp70 = afstand(45, 70), sp95 = afstand(95, 45);
@@ -732,7 +733,7 @@ export const tunnelkas = {
     for (const d of b.delen) G += (volume(d) * 1e-9 * b.cat.dichtheid(d.groep) * 9.81) / 1000;
     G += (m2 * bek.kgM2 * 9.81) / 1000;
     G += bandM3 * 24;                                     // de betonband houdt de kas mee omlaag
-    const Up = Math.max(0, 1.5 * qp * 0.8 * ((L * B) / 1e6) - 0.9 * G), nAnker = 2 * poerX.size + 4 + 4, nPoer = band ? (motor ? 2 : 0) : 2 * poerX.size + 4 + (motor ? 2 : 0);
+    const Up = Math.max(0, 1.5 * NB.kfi * qp * 0.8 * ((L * B) / 1e6) - 0.9 * G), nAnker = 2 * poerX.size + 4 + 4, nPoer = band ? (motor ? 2 : 0) : 2 * poerX.size + 4 + (motor ? 2 : 0);
     if (Up / nAnker > 2.0) b.melding('let op', `Opwaaien: ${kN(Up)} kN netto opwaarts op ${nAnker} ankers (${kN(Up / nAnker)} kN per stuk): gebruik zwaardere ankers en ${band ? 'een zwaardere band' : 'grotere poeren (≥ 0,1 m³), of meer poeren'}.`);
     if (nPoer) b.artikel('betongplint', nPoer, band ? `${nPoer} poeren ø200 voor de motorpaaltjes, tot onder de vorstgrens` : `${nPoer} poeren ø200: ${poerTekst} onder de syll en onder de deurposten (voetregel kopgevel)${motor ? ', twee voor de motorpaaltjes' : ''}, tot onder de vorstgrens`);
     if (band) {
@@ -766,7 +767,9 @@ export const tunnelkas = {
     b.infoRegel('Latten', `${lagen > 1 ? `${lagen} lagen van ${tl} mm per lat, op de mal verlijmd (sterker: minder bogen of reserve); ` : ''}${tl} mm dik (± r/120, koud te buigen), ${stroken} per ${LAT.replace('x', ' × ')} gerept op de tafelzaag; per lat ${boogInfo.stukken[0]} stuk(ken), naden midden op een klosje`);
     const sneeuwTekst = r.winter === 'staan' ? `sneeuw sk ${nl(r.sk, 1)} kN/m² blijft liggen (${r.zadel ? 'spitse boog als zadeldak met de helling ter plekke: μ 0,8 tot 30°, 0 vanaf 60°, scheef de ene helft de helft – aanname, de norm noemt de spitse boog niet' : `gewelfd dak: μ1 0,8 gelijkmatig, μ3 ${nl(r.mu3, 1)} asymmetrisch`})`
       : r.winter === 'vegen' ? `sneeuw ≤ ${nl(SVEGEN, 1)} kN/m² op het dak (vegen; volle sneeuwlast zou sk ${nl(r.sk, 1)} zijn)` : '';
-    b.infoRegel('Belasting', `${sneeuwTekst}; wind qp ${nl(r.qp)} kN/m²`);
+    b.infoRegel('Belasting', `${NB.naam}: ${sneeuwTekst}; wind qp ${nl(r.qp)} kN/m²${NB.kfi < 1 ? `; veiligheidsfactoren × ${nl(NB.kfi, 1)} (KFI)` : ''}`);
+    if (p.norm === 'b15') b.melding('info', `Rekenbasis EN 13031-1 klasse B15: de norm voor kassen, met 15 jaar ontwerplevensduur. Sneeuw en wind zijn de waarden die gemiddeld eens in de 15 i.p.v. 50 jaar voorkomen (sneeuw × ${nl(NB.s)}, wind × ${nl(NB.w)}), de veiligheidsfactoren × ${nl(NB.kfi, 1)}. Sneeuwvariatie en KFI zijn de Duitse waarden (DIN-NA); de norm is bedoeld voor beroepskassen – een hobbykas valt er formeel buiten.`, 'norm');
+    if (p.norm === 'b5') b.melding('let op', `Rekenbasis EN 13031-1 klasse B5: alleen voor tijdelijke tunnels met een levensduur van hooguit ± 5 jaar (sneeuw × ${nl(NB.s)}, wind × ${nl(NB.w)}, veiligheidsfactoren × ${nl(NB.kfi, 1)}). Een zware winter of storm die eens in de 15–50 jaar voorkomt, kan de kas niet aan; vervang of versterk hem na 5 jaar.`, 'norm');
     if (r.winter === 'vegen') b.melding('let op', `Sneeuw vegen: de ladderboog is gerekend op hooguit ± 10 cm natte of 20 cm verse sneeuw (${nl(SVEGEN, 1)} kN/m²), niet op de volle sneeuwlast (sk ${nl(r.sk, 1)} kN/m²). Veeg de tunnel na elke sneeuwbui schoon (zachte bezem${p.bekleding === 'folie' ? ', van binnen tegen de folie kloppen), of haal de folie er vóór de eerste sneeuw af en span hem in het voorjaar opnieuw.' : ').'}`, 'winter');
     // sterkte: hoeveel de boog kan dragen in % van wat de norm vraagt (rekenwaarden, Eurocode 5; ± lineair met de last)
     const pct = (a, c) => (a > 3 * c ? 'ruim (> 300 %)' : `${Math.round((a / c) * 100)} %`);
@@ -781,7 +784,7 @@ export const tunnelkas = {
     b.infoRegel('Verankering', `${band ? `betonband rondom (${bW} × ${BH} langs de zijkanten, ${bWk} × ${BH} onder de kopgevels, ${nl(bandM3, 2)} m³)` : `${nPoer} poeren (${poerTekst} en onder de deurposten)`}, ${nAnker} ankers; opwaaien ± ${kN(Up / nAnker)} kN per anker, eigen gewicht ± ${kN(G)} kN`);
     b.infoRegel('Mal', got ? `één mal voor een halve boog: straal ${Math.round(V.rIn)} mm (binnenkant), middelpunt ${Math.round(V.e)} mm voorbij het midden, tot het nokvlak; klossen om de 300 mm` : `straal ${Math.round(V.rIn)} mm (binnenkant boog): klossen om de 300 mm op een vlakke vloer of OSB; binnenlat ertegen, klosjes, buitenlat erover`);
     if (ventM2 / vloer < 0.15) b.melding('info', `Ventilatie: de openingen zijn samen ${Math.round((ventM2 / vloer) * 100)} % van het vloeroppervlak (gangbaar 15–25 %). ${p.bekleding === 'folie' && !rol ? 'Oprolbare zijwanden helpen het meest.' : 'Zet in de zomer de deuren open; een ventilator of schaduwdoek helpt tegen hitte.'}`);
-    b.melding('info', `Doorrekening vereenvoudigd (Eurocode-achtig, indicatief): ${got ? 'driescharnierboog (scharnier in de nok)' : 'tweescharnierboog'} met gelijkmatige en asymmetrische sneeuw (gewelfd dak) en wind; de ladderboog op buiging (afstand tussen de latten) en dwarskracht (vrije lat tussen de klosjes). Laat bij twijfel een constructeur meekijken.`);
+    b.melding('info', `Doorrekening vereenvoudigd (${p.norm === 'b15' || p.norm === 'b5' ? 'EN 13031-1 met Eurocode 5' : 'Eurocode'}-achtig, indicatief): ${got ? 'driescharnierboog (scharnier in de nok)' : 'tweescharnierboog'} met gelijkmatige en asymmetrische sneeuw (gewelfd dak) en wind; de ladderboog op buiging (afstand tussen de latten) en dwarskracht (vrije lat tussen de klosjes). Laat bij twijfel een constructeur meekijken.`);
     if (band) b.melding('info', `Fundering: doorlopende betonband rondom, ${bW} × ${BH} onder de syll en de boogvoeten, ${bWk} × ${BH} onder de kopgevels (drempel bij de deuren); waterpas en haaks (diagonalen gelijk). Elke boogvoet en het eind van de syll met een hoekanker en een betonschroef op de band. Vorstgevoelige grond (klei, silt): leg 50 mm XPS-markisolering, ± 600 breed, langs de buitenkant, of kies poeren tot onder de vorstgrens.`);
     else b.melding('info', `Fundering: betonpoeren onder de syll (${poerTekst}) en onder de deurposten, of een doorlopende betonband; waterpas en haaks (diagonalen gelijk). De syll en de boogvoet erboven zijn op elke poer verankerd (hoekanker + betonschroef); de andere boogvoeten zitten met twee slotbouten aan de syll, die de spatkracht en het opwaaien naar de poeren brengt. De syll eindigt gelijk met de eindboog: daar geen bout, de eindboog en het eind van de syll hebben elk een eigen hoekanker op de poer.`);
     if (p.materiaal === 'gran') b.melding('info', 'Onbehandeld vuren: in de warme, vochtige kas rot het zonder behandeling in een paar jaar. Verf of olie alles vóór de montage (ook de kopse kanten), en neem de syll en de voetregels liever geïmpregneerd: die liggen op de grond.', 'hout');

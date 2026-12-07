@@ -164,7 +164,7 @@ door `analyse/controle.js` (regelnummer erbij) of een tool.
   platen; weinig knoppen – het systeem (vrij, dwarslat, steunrijen) kiest het ontwerp (tunnelkas-reductie-les).
   Eén laag mag ook als hij het alleen met klosjes in elk segment haalt; keuze "latten: verlijmd waar nodig / één laag";
   de info toont de sterkte (% van wat de norm vraagt; 100 % = precies genoeg) – geen "benutting", dat is lastig te lezen; boogafstand en minimale sterkte (% van wat de norm vraagt, ≥ 100) zijn instelbaar,
-  zodat de koper zelf zijn reserve kiest (de veiligheidsfactoren blijven) – overdimensionering-les. Dwarslat op ± 2 m of vrije ruimte is een keuze (hoofdruimte tegen minder bogen/poeren; gotisch standaard met). Te veel
+  zodat de koper zelf zijn reserve kiest (de veiligheidsfactoren blijven) – overdimensionering-les. Rekenbasis is een keuze: Eurocode (50 jaar, standaard) of EN 13031-1 kas B15/B5 (kortere levensduur: minder sneeuw/wind, KFI op γ; B5 alleen tijdelijk, met 'let op') – EN 13031-1-les. Dwarslat op ± 2 m of vrije ruimte is een keuze (hoofdruimte tegen minder bogen/poeren; gotisch standaard met). Te veel
   trek voor 3 schroeven in het klosje: een dubbele dwarslat aan beide kanten van de boog met slotbouten M10 door het
   klosje (150 lang), doorlopend tot net onder de buitenkant voor ≥ 7·d hout voorbij de bout (dwarslat-les).
   Onder folie of plaat steekt niets boven het boogvlak uit: een klemregel ligt tússen de bogen, buitenkant gelijk met

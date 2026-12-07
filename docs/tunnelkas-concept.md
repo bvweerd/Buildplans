@@ -114,3 +114,21 @@ Standaard betonpoeren onder de syll (zo ver uit elkaar als de syll toelaat) en o
 doorlopende betonband rondom: 400 hoog, langs de zijkanten zo breed als syll + boogvoet (± 220), onder de kopgevels 200
 (drempel bij de deuren), 4 × Ø10, op 100 mm steenslag; de sleuf is de bekisting, alleen het deel boven de grond bekist.
 Elke boogvoet krijgt een hoekanker op de band. Vorstgevoelige grond: XPS-markisolering langs de buitenkant, of poeren.
+
+## Rekenbasis: Eurocode of EN 13031-1
+
+Standaard rekent de tunnel als een gebouw (Eurocode/EKS, referentieperiode 50 jaar, γ 1,5 op sneeuw en wind). De
+norm voor kassen, EN 13031-1, staat een kortere ontwerplevensduur toe en is als keuze "Rekenbasis" toegevoegd:
+
+| klasse | levensduur | sneeuw sk | wind qp | KFI (op γ) | totaal sneeuw / wind t.o.v. Eurocode |
+|---|---|---|---|---|---|
+| Eurocode | 50 jaar | × 1 | × 1 | 1 | 1 / 1 |
+| B15 (CC1) | 15 jaar | × 0,79 | × 0,83 | 0,9 | ± 0,71 / 0,75 |
+| B5 (CC0) | 5 jaar | × 0,59 | × 0,68 | 0,8 | ± 0,47 / 0,55 |
+
+- Wind: cprob(n) uit EN 1991-1-4 (4.2) met K 0,2 en n 0,5; sneeuw: Gumbel met variatiecoëfficiënt 0,5 (Duitse NA,
+  DIN EN 13031-1:2021); KFI uit dezelfde NA. De Zweedse waarden zijn niet bekend – aanname.
+- Vegen (0,5 kN/m²) is een beheerde last: alleen KFI, geen reductie voor de levensduur.
+- B5 is volgens de norm alleen voor constructies met een beperkte levensduur (kleine tunnels, schaduwhallen): melding
+  "let op". Hobbykassen vallen formeel buiten EN 13031-1; daarom blijft Eurocode de standaard.
+- Effect (standaard 6 × 8 m, volle sneeuw): rond 17 → 13 (B15) → 9 bogen (B5); gotisch blijft 9 bogen, lagere klosjes.
