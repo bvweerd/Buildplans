@@ -144,7 +144,12 @@ beslag:   # Byggmax 2026-11-30 (krok-och-ogla, katting, vinkeljarn); "från"-pri
   pir45:        {naam_nl: "Isolatieplaat PIR 45 mm, per m² (deurvulling)", naam_sv: "PIR-isolering 45 mm per m²", prijs_st: 180, opmerking: "indicatief"}
   eps30:        {naam_nl: "Cellplast EPS S80 30 mm (1200 × 600), per m²", naam_sv: "Cellplast EPS S80 30 mm per m²", prijs_st: 45, opmerking: "indicatief; pak van 14,4 m² (Bauhaus, Hornbach, Byggmax)"}
   stolpsko:     {naam_nl: "Paalvoet (stolpsko) 150 × 150, verstelbaar, thermisch verzinkt", naam_sv: "Stolpsko justerbar 150x150 varmförzinkad", prijs_st: 249, opmerking: "indicatief; met ankerstaaf in de betonpoer gieten"}
+  stolpsko96:   {naam_nl: "Paalvoet (stolpsko) verstelbaar 96 mm, voor paal 95 × 95, verzinkt", naam_sv: "Stolpsko justerbar 96 mm", prijs_st: 99, opmerking: "Biltema indicatief; met ankerstaaf in de betonpoer gieten"}
   balksko:      {naam_nl: "Balkdrager (balksko) 71 × 200, verzinkt, met ankernagels", naam_sv: "Balksko 71x200 med ankarspik", prijs_st: 69, opmerking: "indicatief"}
+  poeranker40:  {naam_nl: "Hoekanker 90 × 90 × 40 op de poer (boogvoet, voetregel), verzinkt", naam_sv: "Vinkelbeslag 90x90x40", prijs_st: 15, opmerking: "Biltema/Bauhaus indicatief; 1 betonschroef 10 × 80 in de poer, 4 ankerschroeven 5 × 35 in het hout"}
+  poeranker65:  {naam_nl: "Hoekanker versterkt 90 × 90 × 65 × 2,5 op de poer (eind van de syll), verzinkt", naam_sv: "Vinkelbeslag förstärkt 90x90x65 (JOMA 401M / Vormann)", prijs_st: 18, opmerking: "Hornbach JOMA 401M, Bauhaus Vormann 20-pack 349 kr; gat Ø11 voor een betonschroef M10, 6 ankerschroeven 5 × 35"}
+  betongskruv:  {naam_nl: "Betonschroef 10 × 80 zeskant (gat Ø8 voorboren)", naam_sv: "Betongskruv 10x80 sexkant", prijs_st: 9, opmerking: "indicatief"}
+  ankarskruv:   {naam_nl: "Ankerschroeven 5 × 35 voor beslag, 100 st", naam_sv: "Ankarskruv 5,0x35 mm 100 st", prijs_st: 129, opmerking: "Bauhaus (Simpson Strong-Tie) indicatief"}
   betongplint:  {naam_nl: "Betonpoer: gietkoker ø200 × 600 + 2 zakken snelbeton 25 kg", naam_sv: "Plintrör 200 mm + snabbetong 2×25 kg", prijs_st: 239, opmerking: "indicatief; tot onder de vorstgrens (NL 0,6 m, Zweden 0,8–1,5 m)"}
   epdm:         {naam_nl: "EPDM-dakfolie 1,14 mm, per m² (uit één stuk, op maat)", naam_sv: "EPDM-takduk 1,14 mm per m²", prijs_st: 129, opmerking: "indicatief; 1 stuk, rondom 15 cm over de rand"}
   epdmlijm:     {naam_nl: "EPDM-contactlijm + primer (dakvlak en randen), set voor ± 5 m²", naam_sv: "EPDM-kontaktlim + primer, sats ± 5 m²", prijs_st: 349, opmerking: "indicatief"}

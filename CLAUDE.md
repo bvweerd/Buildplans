@@ -163,7 +163,9 @@ door `analyse/controle.js` (regelnummer erbij) of een tool.
   platen; weinig knoppen – het systeem (vrij, dwarslat, steunrijen) kiest het ontwerp (tunnelkas-reductie-les).
   Onder folie of plaat steekt niets boven het boogvlak uit: een klemregel ligt tússen de bogen, buitenkant gelijk met
   de boog, schuin van binnenuit in het klosje geschroefd – anders komt de folie los en klappert hij (klemregel-les).
-  Gevelplaten: naden op een gevelstijl; deurblad ≤ een halve plaat. Draagt hij
+  Gevelplaten: naden op een gevelstijl; deurblad ≤ een halve plaat. Een syll eindigt gelijk met de eindboog: past daar geen bout
+  (≥ 4·d van de kopse kant), dan elk een eigen hoekanker op de poer – geen stompje om de bout te redden (syll-les).
+  Funderingsankers zijn koopbare hoekankers 90 × 90 × 40/65 met een betonschroef, geen Hestraplattan-set. Draagt hij
   de volle sneeuwlast niet, dan een duidelijke melding "sneeuw vegen / folie eraf" i.p.v. stil een zwaardere boog
   (tunnelkas-les).
 - **Thuis te maken**: alleen bouwmarktmaterialen en gewoon gereedschap – geen honingraatvulling of persmallen. Vlakke

@@ -28,6 +28,7 @@ export function beslagVorm(b, e) {
   const W = cross(n, as);
   // schroefkoppen (verzonken, Ø8) op het blad: u langs de lengte-as, v dwars
   const koppen = (lijst) => { for (const [u, v] of lijst) cilinder(b, 'schroefkop', add(top, add(mul(as, u), mul(W, v))), n, 4, 0.8, '#777'); };
+  if (id === 'poeranker40' || id === 'poeranker65') koppen([[-l * 0.25, -w * 0.25], [-l * 0.25, w * 0.25], [l * 0.25, -w * 0.25], [l * 0.25, w * 0.25]]);
   if (id === 'vinkel70' || id === 'vinkel40') koppen([[-l * 0.1, 0], [l * 0.25, 0]]);                       // been: hoek bij u = −l/2
   if (['gangjarn75', 'dorrgangjarn', 'fonstergangjarn'].includes(id)) koppen([[-l * 0.3, 0], [0, 0], [l * 0.3, 0]]);
   if (id === 'tgangjarn') koppen([[-l * 0.35, 0], [0, 0], [l * 0.35, 0]]);
@@ -107,6 +108,12 @@ export function beslagVorm(b, e) {
     case 'klapkonsol': {
       // L-console: tweede been onder het blad
       blokje(b, 'console arm', add(pos, mul(as, l / 2)), mul(n, 1), as, 250, w, 4);
+      break;
+    }
+    case 'poeranker40': case 'poeranker65': {
+      // staand been op het hout (maat), liggend been van 90 op de poer aan de onderrand (as of dwars daarop omhoog)
+      const opAs = Math.abs(as[2]) >= Math.abs(W[2]), op = opAs ? mul(as, Math.sign(as[2])) : mul(W, Math.sign(W[2]));
+      blokje(b, 'ankerbeen op de poer', add(add(pos, mul(op, -(opAs ? l : w) / 2)), mul(n, 45)), n, op, 90, opAs ? w : l, t);
       break;
     }
     case 'fotplatta': {

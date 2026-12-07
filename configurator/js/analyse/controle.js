@@ -173,7 +173,7 @@ export function controleer(res) {
     const lo = [0, 1, 2].map((i) => Math.min(...P.map((p) => p[i]))), hi = [0, 1, 2].map((i) => Math.max(...P.map((p) => p[i])));
     const uit = new Set();
     for (const e of res.model.beslagen ?? []) {
-      if (/muur|gevel|wand/i.test(`${e.toelichting ?? ''} ${e.label}`) || ['fotplatta', 'klapkonsol', 'hjul'].includes(e.id)) continue;
+      if (/muur|gevel|wand/i.test(`${e.toelichting ?? ''} ${e.label}`) || ['fotplatta', 'poeranker40', 'poeranker65', 'klapkonsol', 'hjul'].includes(e.id)) continue;
       const W = [e.n[1] * e.as[2] - e.n[2] * e.as[1], e.n[2] * e.as[0] - e.n[0] * e.as[2], e.n[0] * e.as[1] - e.n[1] * e.as[0]], [l, w] = e.maat;
       const ver = Math.max(...[[-0.5, -0.5], [0.5, -0.5], [0.5, 0.5], [-0.5, 0.5]].flatMap(([a, c]) => { const p = add(add(e.pos, mul(e.as, a * l)), mul(W, c * w)); return [0, 1, 2].map((i) => Math.max(lo[i] - p[i], p[i] - hi[i])); }));
       if (ver > 3) uit.add(e.label);

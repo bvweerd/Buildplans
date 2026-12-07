@@ -11,7 +11,7 @@ import { add, sub, mul, dot, cross, len, norm, gem, binnen, omhullende } from '.
 /** Scharnieren: binnen één groep (deur, deksel, raam) moeten ze op één draaias liggen. */
 const SCHARNIEREN = new Set(['gangjarn75', 'tgangjarn', 'dorrgangjarn', 'fonstergangjarn', 'potscharnier']);
 /** IJzerwaren die altijd een plaats op de tekening moeten hebben (via b.beslag). */
-const PLAATSGEBONDEN = new Set(['vinkel70', 'vinkel40', 'lockstod', 'stolpsko', 'balksko', 'raamopener', 'gangjarn75', 'tgangjarn', 'dorrgangjarn', 'fonstergangjarn', 'spanjolett', 'stormhake', 'innerlas', 'ytterlas', 'dorrgrepp', 'overfallshake', 'skjutregel', 'hjul', 'krok', 'lyftogla', 'klapkonsol', 'ljuskopp', 'fotplatta', 'kantregel', 'potscharnier', 'legrabox_m', 'legrabox_k', 'legrabox_c', 'legrabox_f', 'stelpoot', 'planksteun', 'kastophanger', 'greepstang', 'greepstang320', 'aventos_hk', 'kastverbinder', 'werkbladverbinder', 'sleepdeurbeslag', 'plintrooster']);
+const PLAATSGEBONDEN = new Set(['vinkel70', 'vinkel40', 'lockstod', 'stolpsko', 'stolpsko96', 'balksko', 'raamopener', 'gangjarn75', 'tgangjarn', 'dorrgangjarn', 'fonstergangjarn', 'spanjolett', 'stormhake', 'innerlas', 'ytterlas', 'dorrgrepp', 'overfallshake', 'skjutregel', 'hjul', 'krok', 'lyftogla', 'klapkonsol', 'ljuskopp', 'fotplatta', 'poeranker40', 'poeranker65', 'kantregel', 'potscharnier', 'legrabox_m', 'legrabox_k', 'legrabox_c', 'legrabox_f', 'stelpoot', 'planksteun', 'kastophanger', 'greepstang', 'greepstang320', 'aventos_hk', 'kastverbinder', 'werkbladverbinder', 'sleepdeurbeslag', 'plintrooster']);
 
 const EPS = 0.01;
 
