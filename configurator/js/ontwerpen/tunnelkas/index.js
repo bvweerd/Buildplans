@@ -32,11 +32,10 @@ function delen(x0, x1, plekken, verschuif = 0) {
 
 export const tunnelkas = {
   id: 'tunnelkas', naam: 'Tunnelkas met gebogen houten bogen', sv: 'Tunnelväxthus med böjda träbågar', categorie: 'Tuin & terras', buiten: true,
-  beschrijving: 'Tunnelkas met ronde of gotische bogen: ladderbogen uit twee latten met klosjes ertussen, die je zelf over een mal buigt, op een syll aan beide langszijden, met gordingen en windverband. Kopgevels met een deur aan beide kanten; kasfolie in klemprofielen of buigbaar polycarbonaat.',
+  beschrijving: 'Halfronde tunnelkas: ladderbogen uit twee latten met klosjes ertussen, die je zelf over een mal buigt, op een syll aan beide langszijden, met gordingen en windverband. Kopgevels met een deur aan beide kanten; kasfolie in klemprofielen of buigbaar polycarbonaat.',
   parameters: [
     { id: 'lengte', label: 'Lengte', groep: 'Afmetingen', type: 'getal', eenheid: 'mm', min: 3000, max: 15000, stap: 10, standaard: 10000 },
-    { id: 'breedte', label: 'Breedte (buitenkant syll)', groep: 'Afmetingen', type: 'getal', eenheid: 'mm', min: 4000, max: 6000, stap: 10, standaard: 5000, hint: 'rond: de hoogte is ± de halve breedte; gotisch ± 0,6 × de breedte' },
-    { id: 'vorm', label: 'Boogvorm', groep: 'Afmetingen', type: 'keuze', standaard: 'rond', opties: [{ waarde: 'rond', label: 'rond (halve cirkel)' }, { waarde: 'gotisch', label: 'gotisch (spitse nok, sneeuw glijdt eerder af)' }], hint: 'gotisch: twee boogdelen die elkaar in de nok raken, met nokklampen en een nokgording; hoger in het midden' },
+    { id: 'breedte', label: 'Breedte (buitenkant syll)', groep: 'Afmetingen', type: 'getal', eenheid: 'mm', min: 4000, max: 6000, stap: 10, standaard: 5000, hint: 'halve cirkel: de hoogte is ± de halve breedte' },
     { id: 'boogAfstand', label: 'Bogen h.o.h. (max.)', groep: 'Afmetingen', type: 'getal', eenheid: 'mm', min: 600, max: 1200, stap: 10, standaard: 1000, hint: 'dichter op elkaar = een slankere boog (lagere klosjes)' },
     { id: 'dwarslat', label: 'Dwarslat in elke boog', groep: 'Afmetingen', type: 'vink', standaard: true, zichtbaar: (p) => !p.steunrij, hint: 'trekband: houdt de boog bij elkaar, zodat hij veel minder buigt; ook om tomaten aan op te binden (niet nodig met steunrijen)' },
     { id: 'dwarslatHoogte', label: 'Hoogte dwarslat', groep: 'Afmetingen', type: 'getal', eenheid: 'mm', min: 1200, max: 2400, stap: 10, standaard: 1950, zichtbaar: (p) => p.dwarslat && !p.steunrij, hint: 'lager = sterker, hoger = meer stahoogte; komt op het dichtstbijzijnde klosje' },
@@ -55,6 +54,7 @@ export const tunnelkas = {
   ],
   groepen: (p) => MAT[p.materiaal].groepen,
   bouw(p, b) {
+    p = { ...p, vorm: p.vorm ?? 'rond' };
     const L = p.lengte, B = p.breedte, ym = B / 2, bek = BEKLEDING[p.bekleding];
     const { keuze, meldingen } = kiesBoog(p, b.cat);
     for (const [soort, tekst] of meldingen) if (soort === 'aangepast') b.aangepast(tekst); else b.melding(soort, tekst, soort === 'fout' ? 'sterkte.breuk' : undefined);
@@ -677,7 +677,7 @@ export const tunnelkas = {
     const schema = [...KLOS_L, 'segment'].filter((k2) => telL.has(k2)).map((k2) => `${telL.get(k2)} × ${k2 === 'segment' ? 'volle segmentlengte' : k2}`).join(', ');
     b.infoRegel('Bogen', `${nB + 1} ladderbogen om de ${Math.round(hoh)} mm, ${h} mm hoog: buiten- en binnenlat ${t} × 45, klosjes ${klosHout} per boog ${schema} (lang bij de voeten${steun ? ', de steunrij' : ''}${trek ? ', de dwarslat' : ''}${got ? ', de nok' : ''} – waar de dwarskracht groot is); binnenstraal ${Math.round(V.rIn)} mm`);
     b.infoRegel('Latten', `${t} mm dik (± r/120, koud te buigen), ${stroken} per ${LAT.replace('x', ' × ')} gerept op de tafelzaag; per lat ${boogInfo.stukken[0]} stuk(ken), naden midden op een klosje`);
-    const sneeuwTekst = r.winter === 'staan' ? `sneeuw sk ${nl(r.sk, 1)} kN/m² blijft liggen (gewelfd dak: μ1 0,8 gelijkmatig, μ3 ${nl(r.mu3, 1)} asymmetrisch${got ? '; het eerdere afglijden van een gotische kas rekent de norm niet mee' : ''})`
+    const sneeuwTekst = r.winter === 'staan' ? `sneeuw sk ${nl(r.sk, 1)} kN/m² blijft liggen (${r.zadel ? 'spitse boog als zadeldak met de helling ter plekke: μ 0,8 tot 30°, 0 vanaf 60°, scheef de ene helft de helft – aanname, de norm noemt de spitse boog niet' : `gewelfd dak: μ1 0,8 gelijkmatig, μ3 ${nl(r.mu3, 1)} asymmetrisch`})`
       : r.winter === 'vegen' ? `sneeuw ≤ ${nl(SVEGEN, 1)} kN/m² op het dak (vegen; volle sneeuwlast zou sk ${nl(r.sk, 1)} zijn)` : 'geen sneeuw (folie eraf in de winter)';
     b.infoRegel('Belasting', `${sneeuwTekst}; wind qp ${nl(r.qp)} kN/m²`);
     if (r.winter === 'vegen') b.melding('let op', `Sneeuw vegen: de ladderboog is gerekend op hooguit ± 10 cm natte of 20 cm verse sneeuw (${nl(SVEGEN, 1)} kN/m²), niet op de volle sneeuwlast (sk ${nl(r.sk, 1)} kN/m²). Veeg de tunnel na elke sneeuwbui schoon (zachte bezem${p.bekleding === 'folie' ? ', van binnen tegen de folie kloppen), of haal de folie er in de winter af.' : ').'}`, 'winter');
@@ -718,5 +718,22 @@ export const tunnelkas = {
   },
 };
 
+/**
+ * Gotische tunnelkas: dezelfde kas met spitse bogen (twee boogdelen die elkaar in de nok raken, nokklampen en een staande
+ * nokgording). Sneeuw glijdt van de steile flanken; gerekend als zadeldak met de helling ter plekke.
+ */
+export const gotischeTunnelkas = {
+  ...tunnelkas,
+  id: 'tunnelkas-gotisch', naam: 'Gotische tunnelkas met spitse houten bogen', sv: 'Gotiskt tunnelväxthus med spetsiga träbågar',
+  beschrijving: 'Tunnelkas met spitse (gotische) bogen: twee ladderbogen per spant die elkaar in de nok raken, met nokklampen en een nokgording. Hoger in het midden en de sneeuw glijdt er eerder af – de vorm voor sneeuwrijke streken. Kopgevels met een deur aan beide kanten; kasfolie in klemprofielen of buigbaar polycarbonaat.',
+  // standaard: sneeuw blijft liggen (daar is de vorm voor), bogen om de 650 (de dwarslat bepaalt hoe ver ze uit elkaar kunnen)
+  parameters: tunnelkas.parameters.map((q) => ({
+    breedte: { ...q, hint: 'spitse boog: de nok is ± 0,6 × de breedte hoog' },
+    boogAfstand: { ...q, standaard: 650 },
+    winter: { ...q, standaard: 'staan', hint: 'de sneeuw glijdt van de steile flanken: gerekend als zadeldak met de helling ter plekke' },
+  })[q.id] ?? q),
+  bouw: (p, b) => tunnelkas.bouw({ ...p, vorm: 'gotisch' }, b),
+};
+
 /** De ontwerpen in dit bestand (voor het register in index.js). */
-export const ontwerpen = [tunnelkas];
+export const ontwerpen = [tunnelkas, gotischeTunnelkas];

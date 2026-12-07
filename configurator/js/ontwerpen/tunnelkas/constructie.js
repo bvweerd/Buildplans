@@ -91,18 +91,27 @@ function belasting(p, lijn, { hoh, t, hk, gOpp, rho }) {
   const xs = lijn.filter(sneeuwOp).map((e) => e.x), x0 = Math.min(...xs), ls = Math.max(...xs) - x0;
   const hoog = Math.max(...lijn.map((e) => e.y)), mu1 = 0.8, mu3 = Math.min(2.0, 0.2 + (10 * hoog) / (lijn.xB - lijn.xA));
   const winter = winterKeuze(p), s1 = winter === 'staan' ? mu1 * sk : winter === 'vegen' ? SVEGEN : 0, s3 = winter === 'staan' ? mu3 * sk : winter === 'vegen' ? SVEGEN : 0;
-  const S1 = (e) => (sneeuwOp(e) ? opp(s1) * Math.sin(e.psi) : 0);
-  const S2 = (e) => {
+  let S1 = (e) => (sneeuwOp(e) ? opp(s1) * Math.sin(e.psi) : 0);
+  let S2 = (e) => {
     if (!sneeuwOp(e)) return 0;
     const u = e.x - x0, q = ls / 4;
     const mu = u < ls / 2 ? 0.5 * mu3 * (u < q ? u / q : (ls / 2 - u) / q) : mu3 * (u - ls / 2 < q ? (u - ls / 2) / q : (ls - u) / q);
     return opp((mu / mu3) * s3) * Math.sin(e.psi);
   };
+  // gotisch (spitse boog) bij volle sneeuw: als zadeldak met de helling ter plekke (EN 1991-1-3 §5.3.3, aanname: de norm
+  // noemt de spitse boog niet): μ1 = 0,8 tot 30°, lineair naar 0 bij 60°; scheef: de ene helft de helft daarvan.
+  // Zo telt mee dat de sneeuw van de steile flanken glijdt en dat er geen vlakke kruin is waar hij opstuift.
+  const zadel = !!lijn.nok && winter === 'staan';
+  const muZ = (e) => { const a = (Math.abs(Math.PI / 2 - e.psi) * 180) / Math.PI; return a <= 30 ? 0.8 : a < 60 ? (0.8 * (60 - a)) / 30 : 0; };
+  if (zadel) {
+    S1 = (e) => opp(muZ(e) * sk) * Math.sin(e.psi);
+    S2 = (e) => opp(muZ(e) * sk * (e.x < 0 ? 0.5 : 1)) * Math.sin(e.psi);
+  }
   // wind loodrecht op de boog; druk (cpe > 0) naar binnen, zuiging naar buiten
   const cpe = (psi) => (psi < Math.PI / 4 ? 0.6 : psi < (3 * Math.PI) / 4 ? -1.1 : -0.4);
   const W = (e) => { const q = opp(cpe(e.psi) * qp); return [q * Math.sin(e.psi), q * Math.cos(e.psi)]; };
   return {
-    sk, qp, mu3, winter, s1, s3, eigen, S1, S2,
+    sk, qp, mu3: zadel ? 0.8 : mu3, zadel, winter, s1, s3: zadel ? 0.8 * sk : s3, eigen, S1, S2,
     gevallen: [
       { naam: 'sneeuw gelijkmatig', fmd: 12, f: (e) => [1.2 * eigen + 1.5 * S1(e), 0] },
       { naam: 'sneeuw asymmetrisch', fmd: 12, f: (e) => [1.2 * eigen + 1.5 * S2(e), 0] },
@@ -208,7 +217,7 @@ export function toetsBoog(p, V, { t, hk, hoh, gOpp, rho, trek, steun, verplicht,
   return {
     ...slechtst, klosL, vrijIn, kr, T: Math.max(...res.map((r) => r.T)), Pmax: Math.max(0, ...res.flatMap((r) => r.P)),
     Vvoet: Math.max(...voeten.map((v) => v.V)), Hvoet: Math.max(...voeten.map((v) => v.H)), voeten, nokF,
-    doorbuiging: dk.doorbuiging, max, Hk: ref.H, sk: bel.sk, qp: bel.qp, mu3: bel.mu3, winter: bel.winter, s1: bel.s1, s3: bel.s3,
+    doorbuiging: dk.doorbuiging, max, Hk: ref.H, sk: bel.sk, qp: bel.qp, mu3: bel.mu3, zadel: bel.zadel, winter: bel.winter, s1: bel.s1, s3: bel.s3,
     ok: buigingOk && dk.doorbuiging <= max && slechtst.sigma <= slechtst.fmd,
   };
 }
@@ -226,7 +235,8 @@ export function kiesBoog(p, cat) {
   const start = hoh;
   const V0 = boogVorm({ ym, zc: ZC, R, h: 100, vorm });
   const { t, stroken } = latDikte(V0.rIn - 100);
-  const hks = [...(latSchroef(t, t) ? [t] : []), ...KLOS.filter((hk) => cat.zoekDoorsnede(`45x${hk}`, MAT[p.materiaal].groepen))];
+  // (gotisch: klosjes ≥ 45 hoog – de nokbouten moeten door het nokklosje)
+  const hks = [...(latSchroef(t, t) && vorm !== 'gotisch' ? [t] : []), ...KLOS.filter((hk) => cat.zoekDoorsnede(`45x${hk}`, MAT[p.materiaal].groepen))];
   const rol = p.zijwand === 'oprolbaar' && p.bekleding === 'folie';
   const proef = (hk, hoh2) => {
     const h = 2 * t + hk, V = boogVorm({ ym, zc: ZC, R, h, vorm }), rijen = gordingRijen(V);
@@ -256,7 +266,7 @@ export function kiesBoog(p, cat) {
   };
   const gekozen = zoek(95) ?? zoek(Infinity) ?? reserve;
   if (gekozen) {
-    if (gekozen.hoh < start) meldingen.push(['aangepast', `Bogen om de ≤ ${gekozen.hoh} mm (i.p.v. ${start}): ${gekozen.toets.ok ? `zo blijft de ladderboog slank (klosjes 45 × ${gekozen.hk}); bij ${start} mm zou hij hogere klosjes nodig hebben of het niet halen` : 'de ladderboog haalt anders de sterkte niet'}.`]);
+    if (gekozen.hoh < start) meldingen.push(['aangepast', `Bogen om de ≤ ${gekozen.hoh} mm (i.p.v. ${start}): ${gekozen.toets.ok ? `zo blijft de ladderboog slank (klosjes ${gekozen.hk === gekozen.t ? `stukjes lat ${gekozen.t} × 45` : `45 × ${gekozen.hk}`}); bij ${start} mm zou hij hogere klosjes nodig hebben of het niet halen` : 'de ladderboog haalt anders de sterkte niet'}.`]);
     return { keuze: gekozen, meldingen };
   }
   // haalt het niet: de zwaarste boog tekenen, met een voorstel

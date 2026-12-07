@@ -28,6 +28,11 @@ als lapmiddel.
 | Bouw | één mal, één boogstuk | één mal voor een halve boog (2× per spant), nokverbinding met twee klampen en bouten; nokgording vanzelf |
 | Bekleding | folie en polycarbonaat over de hele boog | folie over de nok; polycarbonaat met een nokprofiel |
 
+Sneeuw op de gotische vorm: gerekend als zadeldak met de helling ter plekke (EN 1991-1-3 §5.3.3: μ 0,8 tot 30°, 0 vanaf
+60°, scheef de ene helft de helft) in plaats van als cilinderdak (μ3 tot 2,0). Dat is een aanname – de norm noemt de
+spitse boog niet – maar zo telt het afglijden mee. Uitkomst: 5 m gotisch draagt sk 2,5 zonder steunrij met klosjes
+45 × 45 om de ± 620 mm. In de catalogus is gotisch een eigen ontwerp (`tunnelkas-gotisch`, standaard volle sneeuw).
+
 Ondersteuning in de praktijk: palen onder de nok bij een ronde tunnel (tijdelijk), bij een gotische onder de gordingen
 halverwege de boog – dat is dezelfde plek als de steunrij op 1/3.
 
