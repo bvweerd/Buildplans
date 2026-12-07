@@ -282,7 +282,6 @@ export function kiesBoog(p, cat) {
   // eerst latten uit één laag; haalt die het niet, of alleen op de grens (klosjes in bijna elk segment), dan latten uit
   // twee verlijmde lagen: dat geeft minder bogen of een boog met reserve. Per stap het klosje met het minste hout.
   const klosVol = (k) => k.toets.klosL.reduce((a, l) => a + l, 0) * k.hk;
-  const opGrens = (k) => k.toets.klosL.filter((l) => l > 0).length >= k.V.nS - 1;
   const [vrij, dwars, steunr] = systemen;
   // keuze van de gebruiker: dwarslat op ± 2 m (lichtere boog, minder spatkracht en dus minder poeren) of vrije ruimte
   // tot de nok; past de keuze niet, dan het andere systeem met een gele melding
@@ -294,20 +293,27 @@ export function kiesBoog(p, cat) {
       : 'Vrije ruimte: zonder dwarslat haalt de boog de sterkte niet; er komt een dwarslat op ± 2 m in elke tussenboog.']);
     return { keuze: k, meldingen };
   };
-  let reserve = null, krap = null;
-  for (const [sys, a] of volgorde) {
-    // steunrijen alleen bij volle sneeuw: wie veegt, heeft ze niet nodig
-    if (sys.steunrij && winter !== 'staan') continue;
-    const p2 = { ...p, ...sys, dwarslatHoogte: 1950 };
-    const ks = hks.map((hk) => proef(p2, hk, a)).filter(Boolean).sort((k1, k2) => klosVol(k1) - klosVol(k2));
-    const ok = ks.find((k) => k.toets.ok && !opGrens(k));
-    if (ok) return gekozen(ok);
-    const lam = proef(p2, 45, a, false, 2);
-    if (lam?.toets.ok) return gekozen(lam);
-    krap ??= ks.find((k) => k.toets.ok) ?? null;         // haalt het, maar met klosjes overal
-    reserve ??= ks[0] ?? lam ?? null;                  // haalt de sterkte, maar vervormt te veel
+  // latten: 'verlijmd' (standaard) – per boogafstand eerst één laag (ook als die alleen met klosjes in elk segment haalt),
+  // anders twee verlijmde lagen: zo min mogelijk bogen; 'enkel' – alleen één laag (minder hout, meer bogen), verlijmd
+  // alleen als één laag het bij geen enkele afstand haalt (gele melding)
+  const enkel = p.latten === 'enkel';
+  let reserve = null;
+  for (const metLam of enkel ? [false, true] : [true]) {
+    for (const [sys, a] of volgorde) {
+      // steunrijen alleen bij volle sneeuw: wie veegt, heeft ze niet nodig
+      if (sys.steunrij && winter !== 'staan') continue;
+      const p2 = { ...p, ...sys, dwarslatHoogte: 1950 };
+      const ks = hks.map((hk) => proef(p2, hk, a)).filter(Boolean).sort((k1, k2) => klosVol(k1) - klosVol(k2));
+      const ok = ks.find((k) => k.toets.ok);
+      if (ok) return gekozen(ok);
+      const lam = metLam ? proef(p2, 45, a, false, 2) : null;
+      if (lam?.toets.ok) {
+        if (enkel) meldingen.push(['aangepast', 'Latten: met één laag haalt de boog het bij geen enkele boogafstand; de latten zijn uit twee verlijmde lagen.']);
+        return gekozen(lam);
+      }
+      reserve ??= ks[0] ?? lam ?? null;                  // haalt de sterkte, maar vervormt te veel
+    }
   }
-  if (krap) return gekozen(krap);
   if (reserve) return gekozen(reserve);
   // haalt het niet: de zwaarste boog tekenen (laatste systeem, 495, 45 × 45 overal), met een voorstel
   const p2 = { ...p, ...(winter === 'staan' ? systemen[2] : systemen[1]), dwarslatHoogte: 1950 };

@@ -42,6 +42,7 @@ export const tunnelkas = {
     { id: 'oprollen', label: 'Oprollen', groep: 'Bekleding en deuren', type: 'keuze', standaard: 'hand', zichtbaar: (p) => p.bekleding === 'folie' && p.zijwand === 'oprolbaar', opties: [{ waarde: 'hand', label: 'met de hand (slinger)' }, { waarde: 'motor', label: 'elektrisch: 24 V-motor per zijwand met thermostaat (230 V-aansluiting nodig)' }], hint: 'de motor rolt de zijwanden op boven ± 25 °C en weer neer onder ± 18 °C; hij klimt mee op een klimarm aan een paaltje buiten de achtergevel' },
     { id: 'deurBreedte', label: 'Breedte deurblad', groep: 'Bekleding en deuren', type: 'getal', eenheid: 'mm', min: 700, max: 1000, stap: 10, standaard: 1000, hint: 'een deur in beide kopgevels, zo hoog als onder de boog past (max. 1850), met een luik erboven als er ruimte is' },
     { id: 'winter', label: 'Sneeuw in de winter', groep: 'Belasting', type: 'keuze', standaard: 'vegen', opties: [{ waarde: 'vegen', label: 'sneeuw vegen of folie eraf (max. ± 10 cm op de tunnel)' }, { waarde: 'staan', label: 'sneeuw blijft liggen (volle sneeuwlast)' }], hint: 'bij volle sneeuw krijgt de boog een dwarslat of, als dat niet genoeg is, twee rijen steunpalen' },
+    { id: 'latten', label: 'Latten van de boog', groep: 'Belasting', type: 'keuze', standaard: 'verlijmd', opties: [{ waarde: 'verlijmd', label: 'twee verlijmde lagen waar nodig (minder bogen)' }, { waarde: 'enkel', label: 'één laag (minder hout en geen lijmwerk, meer bogen)' }], hint: 'één laag haalt het vaak alleen met klosjes in elk segment en de bogen dichter op elkaar' },
     { id: 'trekband', label: 'Dwarslat in de bogen', groep: 'Belasting', type: 'keuze', standaard: 'nee', opties: [{ waarde: 'ja', label: 'dwarslat op ± 2 m (stijvere boog: bij veel sneeuw of een brede kas minder bogen of poeren; plantentouwen eraan)' }, { waarde: 'nee', label: 'vrije ruimte tot de nok' }], hint: 'een trekband in elke tussenboog houdt de voeten bij elkaar: de boog duwt minder naar buiten; bij een grote trekkracht dubbel (aan beide kanten van de boog) met slotbouten' },
     sneeuwParameter(),
     windParameter({ beschut: true, standaard: 'beschut' }),
@@ -232,7 +233,7 @@ export const tunnelkas = {
         }
         if (dubbel) b.eind();
       }
-      trekInfo = { zt, TREK, T, nS, lengte, dubbel, verb };
+      trekInfo = { zt, TREK, T, nS, lengte, dubbel, verb, cap };
       if (z1 < 1900) b.melding('info', `Dwarslat: de onderkant zit op ${Math.round(z1)} mm – hoger past niet in deze boog (te steil of een gording). Wil je er rechtop onderdoor, kies dan "vrije ruimte tot de nok".`, 'dwarslat.hoogte');
       if (T > cap) b.melding('fout', `Dwarslat: trekkracht ${kN(T / 1000)} kN (rekenwaarde) is meer dan de verbinding houdt (± ${kN(cap / 1000)} kN). Zet de bogen dichter.`, 'dwarslat');
     }
@@ -744,7 +745,8 @@ export const tunnelkas = {
       : r.winter === 'vegen' ? `sneeuw ≤ ${nl(SVEGEN, 1)} kN/m² op het dak (vegen; volle sneeuwlast zou sk ${nl(r.sk, 1)} zijn)` : '';
     b.infoRegel('Belasting', `${sneeuwTekst}; wind qp ${nl(r.qp)} kN/m²`);
     if (r.winter === 'vegen') b.melding('let op', `Sneeuw vegen: de ladderboog is gerekend op hooguit ± 10 cm natte of 20 cm verse sneeuw (${nl(SVEGEN, 1)} kN/m²), niet op de volle sneeuwlast (sk ${nl(r.sk, 1)} kN/m²). Veeg de tunnel na elke sneeuwbui schoon (zachte bezem${p.bekleding === 'folie' ? ', van binnen tegen de folie kloppen), of haal de folie er vóór de eerste sneeuw af en span hem in het voorjaar opnieuw.' : ').'}`, 'winter');
-    b.infoRegel('Boog', `maatgevend ${r.naam}: ${nl(r.sigma, 1)} / ${nl(r.fmd, 1)} N/mm², spatkracht ± ${kN(Math.abs(r.Hk) / 1000)} kN per boogvoet (karakteristiek)`);
+    // benutting: hoeveel van de toelaatbare spanning en doorbuiging de boog gebruikt (rekenwaarden, Eurocode 5)
+    b.infoRegel('Benutting boog', `${Math.round((r.sigma / r.fmd) * 100)} % van de toelaatbare spanning (maatgevend: ${r.naam}, ${nl(r.sigma, 1)} / ${nl(r.fmd, 1)} N/mm²), doorbuiging ${Math.round((r.doorbuiging / r.max) * 100)} % (${Math.round(r.doorbuiging)} / ${Math.round(r.max)} mm)${trekInfo ? `, dwarslat ${Math.round((trekInfo.T / trekInfo.cap) * 100)} % van de verbinding` : ''}${nokInfo ? `, nok ${Math.round((nokInfo.F / nokInfo.cap) * 100)} % van de bouten` : ''}; spatkracht ± ${kN(Math.abs(r.Hk) / 1000)} kN per boogvoet (karakteristiek)`);
     if (trekInfo) b.infoRegel('Dwarslat', `${trekInfo.TREK.replace('x', ' × ')} op zijn kant in elke tussenboog, ${Math.round(trekInfo.zt)} mm boven de grond (${nl(trekInfo.lengte / 1000, 2)} m): trekkracht ± ${kN(trekInfo.T / 1000)} kN (rekenwaarde)${trekInfo.dubbel ? ', dubbel (aan beide kanten van de boog)' : ''}, ${trekInfo.verb}`);
     if (steunInfo) b.infoRegel('Steunrij', `2 rijen palen 95 × 95 op ± 1/3 van de breedte, per rij 2 ${steunInfo.inGevel ? 'in' : 'tegen'} de kopgevels${steunInfo.n > 2 ? ` en ${steunInfo.n - 2} ertussen` : ''} (ligger overspant ≤ ${nl(steunInfo.Lmax / 1000, 1)} m), dubbele ligger 2 × ${steunInfo.LIG.replace('x', ' × ')} op ${Math.round(steunInfo.zTop)} mm, zadelklos onder elke tussenboog; ± ${kN(steunInfo.Pd / 1000)} kN per boog, ± ${kN(steunInfo.rPaal / 1000)} kN per paal (rekenwaarde), ${steunInfo.nBout} slotbouten M12 per paal`);
     b.infoRegel('Gordingen', `${rijen.length} rijen 45 × 70 aan de binnenkant van de bogen${nokInfo ? ', een staande nokgording onder de nok' : ''}`);
