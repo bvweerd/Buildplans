@@ -300,14 +300,14 @@ export function kiesBoog(p, cat) {
   // anders twee verlijmde lagen: zo min mogelijk bogen; 'enkel' – alleen één laag (minder hout, meer bogen), verlijmd
   // alleen als één laag het bij geen enkele afstand haalt (gele melding)
   const enkel = p.latten === 'enkel';
-  // benutting: de boog mag hooguit dit deel van de toelaatbare spanning gebruiken (keuze, standaard 100 %); haalt geen
-  // boog dat, dan de lichtste die het tot 100 % haalt, met een melding
-  const grens = Math.min(1, Math.max(0.3, (+p.benutting || 100) / 100));
+  // minimale sterkte (keuze, % van wat de norm vraagt, standaard 100): de boog mag hooguit 1/sterkte van de toelaatbare
+  // spanning gebruiken; haalt geen boog dat, dan de lichtste die de norm haalt, met een melding
+  const grens = Math.min(1, Math.max(0.3, 100 / (+p.sterkte || 100)));
   const binnen = (k, g) => k.toets.ok && k.toets.sigma <= g * k.toets.fmd + 1e-9;
   let reserve = null;
   for (const g of grens < 1 ? [grens, 1] : [1]) {
     const boven = (k) => {
-      if (g > grens) meldingen.push(['let op', `Benutting: geen boog haalt je grens van ${Math.round(grens * 100)} %${vast ? ` bij deze boogafstand` : ''}; deze boog gebruikt ${Math.round((k.toets.sigma / k.toets.fmd) * 100)} % van de toelaatbare spanning. ${vast ? 'Kies een kleinere boogafstand of "automatisch".' : 'Maak de tunnel smaller of kies verlijmde latten.'}`]);
+      if (g > grens) meldingen.push(['let op', `Sterkte: geen boog haalt je ${Math.round(100 / grens)} %${vast ? ' bij deze boogafstand' : ''}; deze boog haalt ${Math.round((k.toets.fmd / k.toets.sigma) * 100)} % van wat de norm vraagt. ${vast ? 'Kies een kleinere boogafstand of "automatisch".' : 'Maak de tunnel smaller of kies verlijmde latten.'}`]);
       return gekozen(k);
     };
     for (const metLam of enkel ? [false, true] : [true]) {
