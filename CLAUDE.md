@@ -91,8 +91,11 @@ door `analyse/controle.js` (regelnummer erbij) of een tool.
   geen zichtvlak.
   `verbergSchroeven` draait schroeven om of zet een klos naast de regel.
 - **Hoekbalkjes i.p.v. zichtbare schroeven of pocket holes**: planken van een zichtzijde (voorkant, zijkant, wand,
-  deur) van binnenuit door een hoekbalkje, regel of paal (`paneel`, `hoekklos`). Geen pocket holes. Balkjes niet
-  zichtbaar op een bodem of legplank: onderaan liever van onderaf door de regel (dressoir-les).
+  deur) van binnenuit door een hoekbalkje, regel of paal (`paneel`, `hoekklos`). Geen pocket holes in massief
+  meubels. Balkjes niet zichtbaar op een bodem of legplank: onderaan liever van onderaf door de regel (dressoir-les).
+  **Uitzondering keuken**: keukenkasten van plaat (`keukenkast.js`) mogen pocket holes + lijm, alleen in de verborgen
+  kant (onderkant bodem en vaste planken, bovenkant binders/bovenblad); de onderkant van een bovenkast en de fronten
+  blijven gedeuveld. Deuvels als keuze ernaast (keuken-les).
 - [auto, regel 7] **Elk onderdeel zit ergens aan vast** (schroef/bout, verlijmd, lijmnaad of muurgat), ook
   randplanken, dakplanken over de achterwand, hoekstukjes en schoren. Valt een randplank half op een regel: schroef
   naar de overlap schuiven of met de buurman verlijmen (insectenhotel-les).

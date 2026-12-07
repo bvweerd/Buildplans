@@ -239,6 +239,19 @@ platen:
       18x600x1200: 429
       18x600x2000: 649
       18x600x2400: 799
+  bankskiva_ek:
+    naam_nl: Werkblad massief eiken (blokverlijmd, geolied)
+    naam_sv: Bänkskiva massiv ek
+    bron: "Bauhaus 2026 (27 × 635 – 2020: 1295 kr, 3020: 1995 kr, 3620: 2495 kr), controleer in de winkel"
+    kleur: "#c9a06a"
+    diktes: [27]
+    breedtes: [635]
+    lengtes: [2020, 3020, 3620]
+    prijs_per_m2: {27: 1100}
+    referentieprijzen_sek_2026:
+      27x635x2020: 1295
+      27x635x3020: 1995
+      27x635x3620: 2495
   hardfiber:
     naam_nl: Hardboard (masonite) – beplating vlakke deur
     naam_sv: Hårdfiberskiva / masonit

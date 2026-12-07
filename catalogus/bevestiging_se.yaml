@@ -189,6 +189,11 @@ beslag:   # Byggmax 2026-11-30 (krok-och-ogla, katting, vinkeljarn); "från"-pri
   ophangrail:  {naam_nl: "Ophangrail staal voor kastophangers, 2 m", naam_sv: "Upphängningsskena stål 2 m", prijs_st: 149, opmerking: "indicatief"}
   greepstang:  {naam_nl: "Greep RVS stang, h.o.h. 160 mm", naam_sv: "Handtag rostfritt cc 160", prijs_st: 89, opmerking: "indicatief"}
   greepstang320: {naam_nl: "Greep RVS stang, h.o.h. 320 mm (brede lade, hoge deur)", naam_sv: "Handtag rostfritt cc 320", prijs_st: 129, opmerking: "indicatief"}
+  aventos_hk:  {naam_nl: "Blum AVENTOS HK top klepbeslag (set links + rechts, BLUMOTION), met 2 CLIP top scharnieren", naam_sv: "Blum AVENTOS HK top liftbeslag, sats", prijs_st: 1090, opmerking: "indicatief; kracht naar front-gewicht × hoogte kiezen"}
+  kastverbinder: {naam_nl: "Kastverbinder (schroefhuls Ø5, 2 delen), kasten onderling", naam_sv: "Skåpförbindare", prijs_st: 9, opmerking: "indicatief"}
+  werkbladverbinder: {naam_nl: "Werkbladverbinder (spanbout 150 mm) voor een naad in het werkblad", naam_sv: "Bänkskivebeslag / skarvbeslag", prijs_st: 39, opmerking: "indicatief; 3 per naad + lijm of kit"}
+  sleepdeurbeslag: {naam_nl: "Sleepdeurgeleider koelkastfront (set, wordt met de koelkast meegeleverd)", naam_sv: "Glidskena för integrerad kyl", prijs_st: 0, opmerking: "zit bij de inbouwkoelkast"}
+  plintrooster: {naam_nl: "Ventilatierooster in de plint (aluminium, 500 × 80)", naam_sv: "Ventilationsgaller för sockel", prijs_st: 99, opmerking: "indicatief; onder een koelkast of oven"}
 
 overig:
   lijm_buiten: {naam_nl: "Houtlijm buiten D3 (trälim ute)", inhoud_ml: 750, prijs: 79.95, ml_per_verbinding: 5}
