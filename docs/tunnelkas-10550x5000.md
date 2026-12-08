@@ -1,6 +1,6 @@
 # Tunnelkas 10550 × 5000 mm: varianten en prijzen
 
-Gegenereerd met `node tools/kasvarianten.mjs 10550 5000` (2026-12-07). Prijzen in Zweedse kronen
+Gegenereerd met `node tools/kasvarianten.mjs 10550 5000` (2026-12-08). Prijzen in Zweedse kronen
 uit de catalogus (`catalogus/*.yaml`), inclusief hout, bevestiging, bekleding, beton en afwerking; exclusief gereedschap en
 arbeid. Alle andere instellingen staan op de standaard van het ontwerp (douglas, kasfolie met oprolbare zijwanden, poeren,
 boogafstand automatisch, minimale sterkte 100 %). Klik op de prijs om de variant in de configurator te openen;
@@ -17,83 +17,83 @@ boogafstand automatisch, minimale sterkte 100 %). Klik op de prijs om de variant
 
 | Rekenbasis | Latten: keuze → gekozen | Dwarslat | Bogen | h.o.h. | Hoogte boog | Systeem | Sterkte | Hout | Totaal | Opmerking |
 |---|---|---|---:|---:|---:|---|---:|---:|---:|---|
-| Eurocode | waar nodig → 2 lagen | nee | 11 | 1051 | 117 | vrij | 124 % | 12.173 kr | **[40.550 kr](https://bvweerd.github.io/Bouwtekeningen/configurator/#tunnelkas?lengte=10550)** |  |
-| Eurocode | waar nodig → 2 lagen | ja | 11 | 1051 | 117 | dwarslat | 137 % | 12.656 kr | [41.321 kr](https://bvweerd.github.io/Bouwtekeningen/configurator/#tunnelkas?lengte=10550&trekband=ja) |  |
-| Eurocode | één laag → 1 laag | nee | 16 | 700 | 81 | vrij | 103 % | 11.734 kr | [41.176 kr](https://bvweerd.github.io/Bouwtekeningen/configurator/#tunnelkas?lengte=10550&latten=enkel) |  |
-| Eurocode | één laag → 1 laag | ja | 16 | 700 | 81 | dwarslat | 106 % | 12.397 kr | [42.017 kr](https://bvweerd.github.io/Bouwtekeningen/configurator/#tunnelkas?lengte=10550&latten=enkel&trekband=ja) |  |
-| EN 13031-1 B15 | waar nodig → 1 laag | nee | 11 | 1051 | 81 | vrij | 100 % | 10.887 kr | **[37.924 kr](https://bvweerd.github.io/Bouwtekeningen/configurator/#tunnelkas?lengte=10550&norm=b15)** |  |
-| EN 13031-1 B15 | waar nodig → 1 laag | ja | 11 | 1051 | 81 | dwarslat | 102 % | 11.072 kr | [38.219 kr](https://bvweerd.github.io/Bouwtekeningen/configurator/#tunnelkas?lengte=10550&trekband=ja&norm=b15) |  |
-| EN 13031-1 B15 | één laag → 1 laag | nee | 11 | 1051 | 81 | vrij | 100 % | 10.887 kr | **[37.924 kr](https://bvweerd.github.io/Bouwtekeningen/configurator/#tunnelkas?lengte=10550&latten=enkel&norm=b15)** |  |
-| EN 13031-1 B15 | één laag → 1 laag | ja | 11 | 1051 | 81 | dwarslat | 102 % | 11.072 kr | [38.219 kr](https://bvweerd.github.io/Bouwtekeningen/configurator/#tunnelkas?lengte=10550&latten=enkel&trekband=ja&norm=b15) |  |
-| EN 13031-1 B5 | waar nodig → 1 laag | nee | 11 | 1051 | 81 | vrij | 100 % | 10.344 kr | **[37.217 kr](https://bvweerd.github.io/Bouwtekeningen/configurator/#tunnelkas?lengte=10550&norm=b5)** |  |
-| EN 13031-1 B5 | waar nodig → 1 laag | ja | 11 | 1051 | 81 | dwarslat | 101 % | 10.572 kr | [37.555 kr](https://bvweerd.github.io/Bouwtekeningen/configurator/#tunnelkas?lengte=10550&trekband=ja&norm=b5) |  |
-| EN 13031-1 B5 | één laag → 1 laag | nee | 11 | 1051 | 81 | vrij | 100 % | 10.344 kr | **[37.217 kr](https://bvweerd.github.io/Bouwtekeningen/configurator/#tunnelkas?lengte=10550&latten=enkel&norm=b5)** |  |
-| EN 13031-1 B5 | één laag → 1 laag | ja | 11 | 1051 | 81 | dwarslat | 101 % | 10.572 kr | [37.555 kr](https://bvweerd.github.io/Bouwtekeningen/configurator/#tunnelkas?lengte=10550&latten=enkel&trekband=ja&norm=b5) |  |
+| Eurocode | waar nodig → 2 lagen | nee | 11 | 1051 | 117 | vrij | 124 % | 13.757 kr | **[39.741 kr](https://bvweerd.github.io/Bouwtekeningen/configurator/#tunnelkas?lengte=10550)** |  |
+| Eurocode | waar nodig → 2 lagen | ja | 11 | 1051 | 117 | dwarslat | 137 % | 14.240 kr | [40.423 kr](https://bvweerd.github.io/Bouwtekeningen/configurator/#tunnelkas?lengte=10550&trekband=ja) |  |
+| Eurocode | één laag → 1 laag | nee | 16 | 700 | 81 | vrij | 103 % | 13.476 kr | [40.436 kr](https://bvweerd.github.io/Bouwtekeningen/configurator/#tunnelkas?lengte=10550&latten=enkel) |  |
+| Eurocode | één laag → 1 laag | ja | 16 | 700 | 81 | dwarslat | 106 % | 14.060 kr | [41.198 kr](https://bvweerd.github.io/Bouwtekeningen/configurator/#tunnelkas?lengte=10550&latten=enkel&trekband=ja) |  |
+| EN 13031-1 B15 | waar nodig → 1 laag | nee | 11 | 1051 | 81 | vrij | 100 % | 12.550 kr | **[37.105 kr](https://bvweerd.github.io/Bouwtekeningen/configurator/#tunnelkas?lengte=10550&norm=b15)** |  |
+| EN 13031-1 B15 | waar nodig → 1 laag | ja | 11 | 1051 | 81 | dwarslat | 102 % | 12.815 kr | [37.569 kr](https://bvweerd.github.io/Bouwtekeningen/configurator/#tunnelkas?lengte=10550&trekband=ja&norm=b15) |  |
+| EN 13031-1 B15 | één laag → 1 laag | nee | 11 | 1051 | 81 | vrij | 100 % | 12.550 kr | **[37.105 kr](https://bvweerd.github.io/Bouwtekeningen/configurator/#tunnelkas?lengte=10550&latten=enkel&norm=b15)** |  |
+| EN 13031-1 B15 | één laag → 1 laag | ja | 11 | 1051 | 81 | dwarslat | 102 % | 12.815 kr | [37.569 kr](https://bvweerd.github.io/Bouwtekeningen/configurator/#tunnelkas?lengte=10550&latten=enkel&trekband=ja&norm=b15) |  |
+| EN 13031-1 B5 | waar nodig → 1 laag | nee | 11 | 1051 | 81 | vrij | 100 % | 12.007 kr | **[36.398 kr](https://bvweerd.github.io/Bouwtekeningen/configurator/#tunnelkas?lengte=10550&norm=b5)** |  |
+| EN 13031-1 B5 | waar nodig → 1 laag | ja | 11 | 1051 | 81 | dwarslat | 101 % | 12.315 kr | [36.905 kr](https://bvweerd.github.io/Bouwtekeningen/configurator/#tunnelkas?lengte=10550&trekband=ja&norm=b5) |  |
+| EN 13031-1 B5 | één laag → 1 laag | nee | 11 | 1051 | 81 | vrij | 100 % | 12.007 kr | **[36.398 kr](https://bvweerd.github.io/Bouwtekeningen/configurator/#tunnelkas?lengte=10550&latten=enkel&norm=b5)** |  |
+| EN 13031-1 B5 | één laag → 1 laag | ja | 11 | 1051 | 81 | dwarslat | 101 % | 12.315 kr | [36.905 kr](https://bvweerd.github.io/Bouwtekeningen/configurator/#tunnelkas?lengte=10550&latten=enkel&trekband=ja&norm=b5) |  |
 
 ## Rond, sneeuw blijft liggen
 
 | Rekenbasis | Latten: keuze → gekozen | Dwarslat | Bogen | h.o.h. | Hoogte boog | Systeem | Sterkte | Hout | Totaal | Opmerking |
 |---|---|---|---:|---:|---:|---|---:|---:|---:|---|
-| Eurocode | waar nodig → 2 lagen | nee | 21 | 525 | 117 | vrij | 106 % | 16.671 kr | **[54.617 kr](https://bvweerd.github.io/Bouwtekeningen/configurator/#tunnelkas?lengte=10550&winter=staan)** |  |
-| Eurocode | waar nodig → 2 lagen | ja | 21 | 525 | 117 | dubbele dwarslat | 100 % | 22.862 kr | [62.826 kr](https://bvweerd.github.io/Bouwtekeningen/configurator/#tunnelkas?lengte=10550&winter=staan&trekband=ja) |  |
-| Eurocode | één laag → 2 lagen | nee | 21 | 525 | 117 | vrij | 106 % | 16.671 kr | **[54.617 kr](https://bvweerd.github.io/Bouwtekeningen/configurator/#tunnelkas?lengte=10550&winter=staan&latten=enkel)** | aangepast: Latten: met één laag haalt de boog het niet |
-| Eurocode | één laag → 2 lagen | ja | 21 | 525 | 117 | dubbele dwarslat | 100 % | 22.862 kr | [62.826 kr](https://bvweerd.github.io/Bouwtekeningen/configurator/#tunnelkas?lengte=10550&winter=staan&latten=enkel&trekband=ja) | aangepast: Latten: met één laag haalt de boog het niet |
-| EN 13031-1 B15 | waar nodig → 2 lagen | nee | 16 | 700 | 117 | vrij | 111 % | 14.549 kr | **[51.903 kr](https://bvweerd.github.io/Bouwtekeningen/configurator/#tunnelkas?lengte=10550&winter=staan&norm=b15)** |  |
-| EN 13031-1 B15 | waar nodig → 2 lagen | ja | 16 | 700 | 117 | dubbele dwarslat | 105 % | 19.085 kr | [54.258 kr](https://bvweerd.github.io/Bouwtekeningen/configurator/#tunnelkas?lengte=10550&winter=staan&trekband=ja&norm=b15) |  |
-| EN 13031-1 B15 | één laag → 2 lagen | nee | 16 | 700 | 117 | vrij | 111 % | 14.549 kr | **[51.903 kr](https://bvweerd.github.io/Bouwtekeningen/configurator/#tunnelkas?lengte=10550&winter=staan&latten=enkel&norm=b15)** | aangepast: Latten: met één laag haalt de boog het niet |
-| EN 13031-1 B15 | één laag → 2 lagen | ja | 16 | 700 | 117 | dubbele dwarslat | 105 % | 19.085 kr | [54.258 kr](https://bvweerd.github.io/Bouwtekeningen/configurator/#tunnelkas?lengte=10550&winter=staan&latten=enkel&trekband=ja&norm=b15) | aangepast: Latten: met één laag haalt de boog het niet |
-| EN 13031-1 B5 | waar nodig → 2 lagen | nee | 11 | 1051 | 117 | vrij | 111 % | 12.233 kr | **[44.108 kr](https://bvweerd.github.io/Bouwtekeningen/configurator/#tunnelkas?lengte=10550&winter=staan&norm=b5)** |  |
-| EN 13031-1 B5 | waar nodig → 2 lagen | ja | 11 | 1051 | 117 | dubbele dwarslat | 105 % | 15.156 kr | [47.926 kr](https://bvweerd.github.io/Bouwtekeningen/configurator/#tunnelkas?lengte=10550&winter=staan&trekband=ja&norm=b5) |  |
-| EN 13031-1 B5 | één laag → 2 lagen | nee | 11 | 1051 | 117 | vrij | 111 % | 12.233 kr | **[44.108 kr](https://bvweerd.github.io/Bouwtekeningen/configurator/#tunnelkas?lengte=10550&winter=staan&latten=enkel&norm=b5)** | aangepast: Latten: met één laag haalt de boog het niet |
-| EN 13031-1 B5 | één laag → 2 lagen | ja | 11 | 1051 | 117 | dubbele dwarslat | 105 % | 15.156 kr | [47.926 kr](https://bvweerd.github.io/Bouwtekeningen/configurator/#tunnelkas?lengte=10550&winter=staan&latten=enkel&trekband=ja&norm=b5) | aangepast: Latten: met één laag haalt de boog het niet |
+| Eurocode | waar nodig → 2 lagen | nee | 21 | 525 | 117 | vrij | 106 % | 18.308 kr | **[53.772 kr](https://bvweerd.github.io/Bouwtekeningen/configurator/#tunnelkas?lengte=10550&winter=staan)** |  |
+| Eurocode | waar nodig → 2 lagen | ja | 21 | 525 | 117 | dubbele dwarslat | 100 % | 24.473 kr | [61.955 kr](https://bvweerd.github.io/Bouwtekeningen/configurator/#tunnelkas?lengte=10550&winter=staan&trekband=ja) |  |
+| Eurocode | één laag → 2 lagen | nee | 21 | 525 | 117 | vrij | 106 % | 18.308 kr | **[53.772 kr](https://bvweerd.github.io/Bouwtekeningen/configurator/#tunnelkas?lengte=10550&winter=staan&latten=enkel)** | aangepast: Latten: met één laag haalt de boog het niet |
+| Eurocode | één laag → 2 lagen | ja | 21 | 525 | 117 | dubbele dwarslat | 100 % | 24.473 kr | [61.955 kr](https://bvweerd.github.io/Bouwtekeningen/configurator/#tunnelkas?lengte=10550&winter=staan&latten=enkel&trekband=ja) | aangepast: Latten: met één laag haalt de boog het niet |
+| EN 13031-1 B15 | waar nodig → 2 lagen | nee | 16 | 700 | 117 | vrij | 111 % | 16.133 kr | **[51.005 kr](https://bvweerd.github.io/Bouwtekeningen/configurator/#tunnelkas?lengte=10550&winter=staan&norm=b15)** |  |
+| EN 13031-1 B15 | waar nodig → 2 lagen | ja | 16 | 700 | 117 | dubbele dwarslat | 105 % | 20.669 kr | [53.360 kr](https://bvweerd.github.io/Bouwtekeningen/configurator/#tunnelkas?lengte=10550&winter=staan&trekband=ja&norm=b15) |  |
+| EN 13031-1 B15 | één laag → 2 lagen | nee | 16 | 700 | 117 | vrij | 111 % | 16.133 kr | **[51.005 kr](https://bvweerd.github.io/Bouwtekeningen/configurator/#tunnelkas?lengte=10550&winter=staan&latten=enkel&norm=b15)** | aangepast: Latten: met één laag haalt de boog het niet |
+| EN 13031-1 B15 | één laag → 2 lagen | ja | 16 | 700 | 117 | dubbele dwarslat | 105 % | 20.669 kr | [53.360 kr](https://bvweerd.github.io/Bouwtekeningen/configurator/#tunnelkas?lengte=10550&winter=staan&latten=enkel&trekband=ja&norm=b15) | aangepast: Latten: met één laag haalt de boog het niet |
+| EN 13031-1 B5 | waar nodig → 2 lagen | nee | 11 | 1051 | 117 | vrij | 111 % | 13.896 kr | **[43.289 kr](https://bvweerd.github.io/Bouwtekeningen/configurator/#tunnelkas?lengte=10550&winter=staan&norm=b5)** |  |
+| EN 13031-1 B5 | waar nodig → 2 lagen | ja | 11 | 1051 | 117 | dubbele dwarslat | 105 % | 16.767 kr | [47.144 kr](https://bvweerd.github.io/Bouwtekeningen/configurator/#tunnelkas?lengte=10550&winter=staan&trekband=ja&norm=b5) |  |
+| EN 13031-1 B5 | één laag → 2 lagen | nee | 11 | 1051 | 117 | vrij | 111 % | 13.896 kr | **[43.289 kr](https://bvweerd.github.io/Bouwtekeningen/configurator/#tunnelkas?lengte=10550&winter=staan&latten=enkel&norm=b5)** | aangepast: Latten: met één laag haalt de boog het niet |
+| EN 13031-1 B5 | één laag → 2 lagen | ja | 11 | 1051 | 117 | dubbele dwarslat | 105 % | 16.767 kr | [47.144 kr](https://bvweerd.github.io/Bouwtekeningen/configurator/#tunnelkas?lengte=10550&winter=staan&latten=enkel&trekband=ja&norm=b5) | aangepast: Latten: met één laag haalt de boog het niet |
 
 ## Gotisch, sneeuw vegen
 
 | Rekenbasis | Latten: keuze → gekozen | Dwarslat | Bogen | h.o.h. | Hoogte boog | Systeem | Sterkte | Hout | Totaal | Opmerking |
 |---|---|---|---:|---:|---:|---|---:|---:|---:|---|
-| Eurocode | waar nodig → 2 lagen | nee | 11 | 1051 | 133 | vrij | 146 % | 14.942 kr | **[44.710 kr](https://bvweerd.github.io/Bouwtekeningen/configurator/#tunnelkas-gotisch?lengte=10550&winter=vegen&trekband=nee)** |  |
-| Eurocode | waar nodig → 2 lagen | ja | 11 | 1051 | 133 | dwarslat | 149 % | 15.482 kr | [45.449 kr](https://bvweerd.github.io/Bouwtekeningen/configurator/#tunnelkas-gotisch?lengte=10550&winter=vegen) |  |
-| Eurocode | één laag → 1 laag | nee | 16 | 700 | 89 | vrij | 108 % | 14.698 kr | [46.833 kr](https://bvweerd.github.io/Bouwtekeningen/configurator/#tunnelkas-gotisch?lengte=10550&winter=vegen&latten=enkel&trekband=nee) |  |
-| Eurocode | één laag → 1 laag | ja | 16 | 700 | 89 | dwarslat | 108 % | 15.476 kr | [47.878 kr](https://bvweerd.github.io/Bouwtekeningen/configurator/#tunnelkas-gotisch?lengte=10550&winter=vegen&latten=enkel) |  |
-| EN 13031-1 B15 | waar nodig → 1 laag | nee | 11 | 1051 | 89 | vrij | 100 % | 12.950 kr | **[42.657 kr](https://bvweerd.github.io/Bouwtekeningen/configurator/#tunnelkas-gotisch?lengte=10550&winter=vegen&trekband=nee&norm=b15)** |  |
-| EN 13031-1 B15 | waar nodig → 1 laag | ja | 11 | 1051 | 89 | dwarslat | 102 % | 13.274 kr | [43.070 kr](https://bvweerd.github.io/Bouwtekeningen/configurator/#tunnelkas-gotisch?lengte=10550&winter=vegen&norm=b15) |  |
-| EN 13031-1 B15 | één laag → 1 laag | nee | 11 | 1051 | 89 | vrij | 100 % | 12.950 kr | **[42.657 kr](https://bvweerd.github.io/Bouwtekeningen/configurator/#tunnelkas-gotisch?lengte=10550&winter=vegen&latten=enkel&trekband=nee&norm=b15)** |  |
-| EN 13031-1 B15 | één laag → 1 laag | ja | 11 | 1051 | 89 | dwarslat | 102 % | 13.274 kr | [43.070 kr](https://bvweerd.github.io/Bouwtekeningen/configurator/#tunnelkas-gotisch?lengte=10550&winter=vegen&latten=enkel&norm=b15) |  |
-| EN 13031-1 B5 | waar nodig → 1 laag | nee | 11 | 1051 | 89 | vrij | 103 % | 12.766 kr | **[42.473 kr](https://bvweerd.github.io/Bouwtekeningen/configurator/#tunnelkas-gotisch?lengte=10550&winter=vegen&trekband=nee&norm=b5)** |  |
-| EN 13031-1 B5 | waar nodig → 1 laag | ja | 11 | 1051 | 89 | dwarslat | 101 % | 13.191 kr | [42.987 kr](https://bvweerd.github.io/Bouwtekeningen/configurator/#tunnelkas-gotisch?lengte=10550&winter=vegen&norm=b5) |  |
-| EN 13031-1 B5 | één laag → 1 laag | nee | 11 | 1051 | 89 | vrij | 103 % | 12.766 kr | **[42.473 kr](https://bvweerd.github.io/Bouwtekeningen/configurator/#tunnelkas-gotisch?lengte=10550&winter=vegen&latten=enkel&trekband=nee&norm=b5)** |  |
-| EN 13031-1 B5 | één laag → 1 laag | ja | 11 | 1051 | 89 | dwarslat | 101 % | 13.191 kr | [42.987 kr](https://bvweerd.github.io/Bouwtekeningen/configurator/#tunnelkas-gotisch?lengte=10550&winter=vegen&latten=enkel&norm=b5) |  |
+| Eurocode | waar nodig → 2 lagen | nee | 11 | 1051 | 133 | vrij | 146 % | 16.764 kr | **[43.981 kr](https://bvweerd.github.io/Bouwtekeningen/configurator/#tunnelkas-gotisch?lengte=10550&winter=vegen&trekband=nee)** |  |
+| Eurocode | waar nodig → 2 lagen | ja | 11 | 1051 | 133 | dwarslat | 149 % | 17.304 kr | [44.809 kr](https://bvweerd.github.io/Bouwtekeningen/configurator/#tunnelkas-gotisch?lengte=10550&winter=vegen) |  |
+| Eurocode | één laag → 1 laag | nee | 16 | 700 | 89 | vrij | 108 % | 16.546 kr | [46.219 kr](https://bvweerd.github.io/Bouwtekeningen/configurator/#tunnelkas-gotisch?lengte=10550&winter=vegen&latten=enkel&trekband=nee) |  |
+| Eurocode | één laag → 1 laag | ja | 16 | 700 | 89 | dwarslat | 108 % | 17.324 kr | [47.175 kr](https://bvweerd.github.io/Bouwtekeningen/configurator/#tunnelkas-gotisch?lengte=10550&winter=vegen&latten=enkel) |  |
+| EN 13031-1 B15 | waar nodig → 1 laag | nee | 11 | 1051 | 89 | vrij | 100 % | 14.877 kr | **[42.033 kr](https://bvweerd.github.io/Bouwtekeningen/configurator/#tunnelkas-gotisch?lengte=10550&winter=vegen&trekband=nee&norm=b15)** |  |
+| EN 13031-1 B15 | waar nodig → 1 laag | ja | 11 | 1051 | 89 | dwarslat | 102 % | 15.201 kr | [42.446 kr](https://bvweerd.github.io/Bouwtekeningen/configurator/#tunnelkas-gotisch?lengte=10550&winter=vegen&norm=b15) |  |
+| EN 13031-1 B15 | één laag → 1 laag | nee | 11 | 1051 | 89 | vrij | 100 % | 14.877 kr | **[42.033 kr](https://bvweerd.github.io/Bouwtekeningen/configurator/#tunnelkas-gotisch?lengte=10550&winter=vegen&latten=enkel&trekband=nee&norm=b15)** |  |
+| EN 13031-1 B15 | één laag → 1 laag | ja | 11 | 1051 | 89 | dwarslat | 102 % | 15.201 kr | [42.446 kr](https://bvweerd.github.io/Bouwtekeningen/configurator/#tunnelkas-gotisch?lengte=10550&winter=vegen&latten=enkel&norm=b15) |  |
+| EN 13031-1 B5 | waar nodig → 1 laag | nee | 11 | 1051 | 89 | vrij | 103 % | 14.693 kr | **[41.849 kr](https://bvweerd.github.io/Bouwtekeningen/configurator/#tunnelkas-gotisch?lengte=10550&winter=vegen&trekband=nee&norm=b5)** |  |
+| EN 13031-1 B5 | waar nodig → 1 laag | ja | 11 | 1051 | 89 | dwarslat | 101 % | 15.118 kr | [42.363 kr](https://bvweerd.github.io/Bouwtekeningen/configurator/#tunnelkas-gotisch?lengte=10550&winter=vegen&norm=b5) |  |
+| EN 13031-1 B5 | één laag → 1 laag | nee | 11 | 1051 | 89 | vrij | 103 % | 14.693 kr | **[41.849 kr](https://bvweerd.github.io/Bouwtekeningen/configurator/#tunnelkas-gotisch?lengte=10550&winter=vegen&latten=enkel&trekband=nee&norm=b5)** |  |
+| EN 13031-1 B5 | één laag → 1 laag | ja | 11 | 1051 | 89 | dwarslat | 101 % | 15.118 kr | [42.363 kr](https://bvweerd.github.io/Bouwtekeningen/configurator/#tunnelkas-gotisch?lengte=10550&winter=vegen&latten=enkel&norm=b5) |  |
 
 ## Gotisch, sneeuw blijft liggen
 
 | Rekenbasis | Latten: keuze → gekozen | Dwarslat | Bogen | h.o.h. | Hoogte boog | Systeem | Sterkte | Hout | Totaal | Opmerking |
 |---|---|---|---:|---:|---:|---|---:|---:|---:|---|
-| Eurocode | waar nodig → 2 lagen | nee | 16 | 700 | 133 | vrij | 106 % | 18.430 kr | **[58.881 kr](https://bvweerd.github.io/Bouwtekeningen/configurator/#tunnelkas-gotisch?lengte=10550&trekband=nee)** |  |
-| Eurocode | waar nodig → 2 lagen | ja | 16 | 700 | 133 | dubbele dwarslat | 105 % | 22.770 kr | [60.201 kr](https://bvweerd.github.io/Bouwtekeningen/configurator/#tunnelkas-gotisch?lengte=10550) |  |
-| Eurocode | één laag → 2 lagen | nee | 16 | 700 | 133 | vrij | 106 % | 18.430 kr | **[58.881 kr](https://bvweerd.github.io/Bouwtekeningen/configurator/#tunnelkas-gotisch?lengte=10550&latten=enkel&trekband=nee)** | aangepast: Latten: met één laag haalt de boog het niet |
-| Eurocode | één laag → 2 lagen | ja | 16 | 700 | 133 | dubbele dwarslat | 105 % | 22.770 kr | [60.201 kr](https://bvweerd.github.io/Bouwtekeningen/configurator/#tunnelkas-gotisch?lengte=10550&latten=enkel) | aangepast: Latten: met één laag haalt de boog het niet |
-| EN 13031-1 B15 | waar nodig → 2 lagen | nee | 11 | 1051 | 133 | vrij | 100 % | 15.158 kr | **[48.435 kr](https://bvweerd.github.io/Bouwtekeningen/configurator/#tunnelkas-gotisch?lengte=10550&trekband=nee&norm=b15)** |  |
-| EN 13031-1 B15 | waar nodig → 2 lagen | ja | 11 | 1051 | 133 | dubbele dwarslat | 108 % | 17.913 kr | [51.424 kr](https://bvweerd.github.io/Bouwtekeningen/configurator/#tunnelkas-gotisch?lengte=10550&norm=b15) |  |
-| EN 13031-1 B15 | één laag → 1 laag | nee | 21 | 525 | 89 | dwarslat | 102 % | 17.499 kr | [54.162 kr](https://bvweerd.github.io/Bouwtekeningen/configurator/#tunnelkas-gotisch?lengte=10550&latten=enkel&trekband=nee&norm=b15) | aangepast: Vrije ruimte: zonder dwarslat haalt de boog de sterkte niet |
-| EN 13031-1 B15 | één laag → 1 laag | ja | 21 | 525 | 89 | dwarslat | 102 % | 17.499 kr | [54.162 kr](https://bvweerd.github.io/Bouwtekeningen/configurator/#tunnelkas-gotisch?lengte=10550&latten=enkel&norm=b15) |  |
-| EN 13031-1 B5 | waar nodig → 2 lagen | nee | 11 | 1051 | 133 | vrij | 113 % | 15.016 kr | **[47.543 kr](https://bvweerd.github.io/Bouwtekeningen/configurator/#tunnelkas-gotisch?lengte=10550&trekband=nee&norm=b5)** |  |
-| EN 13031-1 B5 | waar nodig → 2 lagen | ja | 11 | 1051 | 133 | dwarslat | 116 % | 15.527 kr | [48.342 kr](https://bvweerd.github.io/Bouwtekeningen/configurator/#tunnelkas-gotisch?lengte=10550&norm=b5) |  |
-| EN 13031-1 B5 | één laag → 1 laag | nee | 16 | 700 | 89 | dwarslat | 105 % | 15.528 kr | [47.930 kr](https://bvweerd.github.io/Bouwtekeningen/configurator/#tunnelkas-gotisch?lengte=10550&latten=enkel&trekband=nee&norm=b5) | aangepast: Vrije ruimte: zonder dwarslat haalt de boog de sterkte niet |
-| EN 13031-1 B5 | één laag → 1 laag | ja | 16 | 700 | 89 | dwarslat | 105 % | 15.528 kr | [47.930 kr](https://bvweerd.github.io/Bouwtekeningen/configurator/#tunnelkas-gotisch?lengte=10550&latten=enkel&norm=b5) |  |
+| Eurocode | waar nodig → 2 lagen | nee | 16 | 700 | 133 | vrij | 106 % | 20.252 kr | **[58.152 kr](https://bvweerd.github.io/Bouwtekeningen/configurator/#tunnelkas-gotisch?lengte=10550&trekband=nee)** |  |
+| Eurocode | waar nodig → 2 lagen | ja | 16 | 700 | 133 | dubbele dwarslat | 105 % | 24.486 kr | [59.366 kr](https://bvweerd.github.io/Bouwtekeningen/configurator/#tunnelkas-gotisch?lengte=10550) |  |
+| Eurocode | één laag → 2 lagen | nee | 16 | 700 | 133 | vrij | 106 % | 20.252 kr | **[58.152 kr](https://bvweerd.github.io/Bouwtekeningen/configurator/#tunnelkas-gotisch?lengte=10550&latten=enkel&trekband=nee)** | aangepast: Latten: met één laag haalt de boog het niet |
+| Eurocode | één laag → 2 lagen | ja | 16 | 700 | 133 | dubbele dwarslat | 105 % | 24.486 kr | [59.366 kr](https://bvweerd.github.io/Bouwtekeningen/configurator/#tunnelkas-gotisch?lengte=10550&latten=enkel) | aangepast: Latten: met één laag haalt de boog het niet |
+| EN 13031-1 B15 | waar nodig → 2 lagen | nee | 11 | 1051 | 133 | vrij | 100 % | 16.980 kr | **[47.795 kr](https://bvweerd.github.io/Bouwtekeningen/configurator/#tunnelkas-gotisch?lengte=10550&trekband=nee&norm=b15)** |  |
+| EN 13031-1 B15 | waar nodig → 2 lagen | ja | 11 | 1051 | 133 | dubbele dwarslat | 108 % | 19.629 kr | [50.589 kr](https://bvweerd.github.io/Bouwtekeningen/configurator/#tunnelkas-gotisch?lengte=10550&norm=b15) |  |
+| EN 13031-1 B15 | één laag → 1 laag | nee | 21 | 525 | 89 | dwarslat | 102 % | 19.452 kr | [53.564 kr](https://bvweerd.github.io/Bouwtekeningen/configurator/#tunnelkas-gotisch?lengte=10550&latten=enkel&trekband=nee&norm=b15) | aangepast: Vrije ruimte: zonder dwarslat haalt de boog de sterkte niet |
+| EN 13031-1 B15 | één laag → 1 laag | ja | 21 | 525 | 89 | dwarslat | 102 % | 19.452 kr | [53.564 kr](https://bvweerd.github.io/Bouwtekeningen/configurator/#tunnelkas-gotisch?lengte=10550&latten=enkel&norm=b15) |  |
+| EN 13031-1 B5 | waar nodig → 2 lagen | nee | 11 | 1051 | 133 | vrij | 113 % | 16.785 kr | **[46.850 kr](https://bvweerd.github.io/Bouwtekeningen/configurator/#tunnelkas-gotisch?lengte=10550&trekband=nee&norm=b5)** |  |
+| EN 13031-1 B5 | waar nodig → 2 lagen | ja | 11 | 1051 | 133 | dwarslat | 116 % | 17.296 kr | [47.560 kr](https://bvweerd.github.io/Bouwtekeningen/configurator/#tunnelkas-gotisch?lengte=10550&norm=b5) |  |
+| EN 13031-1 B5 | één laag → 1 laag | nee | 16 | 700 | 89 | dwarslat | 105 % | 17.376 kr | [47.227 kr](https://bvweerd.github.io/Bouwtekeningen/configurator/#tunnelkas-gotisch?lengte=10550&latten=enkel&trekband=nee&norm=b5) | aangepast: Vrije ruimte: zonder dwarslat haalt de boog de sterkte niet |
+| EN 13031-1 B5 | één laag → 1 laag | ja | 16 | 700 | 89 | dwarslat | 105 % | 17.376 kr | [47.227 kr](https://bvweerd.github.io/Bouwtekeningen/configurator/#tunnelkas-gotisch?lengte=10550&latten=enkel&norm=b5) |  |
 
 ## Opties (meerprijs t.o.v. de standaard van elk ontwerp)
 
 | Optie | Rond: totaal | Rond: verschil | Gotisch: totaal | Gotisch: verschil |
 |---|---:|---:|---:|---:|
-| standaard (rond: sneeuw vegen, 11 bogen; gotisch: sneeuw blijft liggen, 16 bogen) | [40.550 kr](https://bvweerd.github.io/Bouwtekeningen/configurator/#tunnelkas?lengte=10550) | – | [60.201 kr](https://bvweerd.github.io/Bouwtekeningen/configurator/#tunnelkas-gotisch?lengte=10550) | – |
-| polycarbonaat kanaalplaat 10 mm i.p.v. kasfolie | [71.631 kr](https://bvweerd.github.io/Bouwtekeningen/configurator/#tunnelkas?lengte=10550&bekleding=pc) | +31.081 kr | [86.611 kr](https://bvweerd.github.io/Bouwtekeningen/configurator/#tunnelkas-gotisch?lengte=10550&bekleding=pc) | +26.410 kr |
-| vaste zijwanden i.p.v. oprolbaar | [36.684 kr](https://bvweerd.github.io/Bouwtekeningen/configurator/#tunnelkas?lengte=10550&zijwand=vast) | −3.866 kr | [56.300 kr](https://bvweerd.github.io/Bouwtekeningen/configurator/#tunnelkas-gotisch?lengte=10550&zijwand=vast) | −3.901 kr |
-| oprollen met motoren (230 V, thermostaat) | [47.273 kr](https://bvweerd.github.io/Bouwtekeningen/configurator/#tunnelkas?lengte=10550&oprollen=motor) | +6.723 kr | [66.835 kr](https://bvweerd.github.io/Bouwtekeningen/configurator/#tunnelkas-gotisch?lengte=10550&oprollen=motor) | +6.634 kr |
-| betonband rondom i.p.v. poeren | [46.736 kr](https://bvweerd.github.io/Bouwtekeningen/configurator/#tunnelkas?lengte=10550&fundering=band) | +6.186 kr | [65.469 kr](https://bvweerd.github.io/Bouwtekeningen/configurator/#tunnelkas-gotisch?lengte=10550&fundering=band) | +5.268 kr |
-| geïmpregneerd vuren i.p.v. douglas | [36.108 kr](https://bvweerd.github.io/Bouwtekeningen/configurator/#tunnelkas?lengte=10550&materiaal=tryck) | −4.442 kr | [44.744 kr](https://bvweerd.github.io/Bouwtekeningen/configurator/#tunnelkas-gotisch?lengte=10550&materiaal=tryck) | −15.457 kr |
-| onbehandeld vuren i.p.v. douglas | [36.981 kr](https://bvweerd.github.io/Bouwtekeningen/configurator/#tunnelkas?lengte=10550&materiaal=gran) | −3.569 kr | [51.442 kr](https://bvweerd.github.io/Bouwtekeningen/configurator/#tunnelkas-gotisch?lengte=10550&materiaal=gran) | −8.759 kr |
-| minimale sterkte 125 % | [40.579 kr](https://bvweerd.github.io/Bouwtekeningen/configurator/#tunnelkas?lengte=10550&sterkte=125) | +29 kr | [61.023 kr](https://bvweerd.github.io/Bouwtekeningen/configurator/#tunnelkas-gotisch?lengte=10550&sterkte=125) | +822 kr |
-| minimale sterkte 85 % (onder de norm, eigen risico) | [37.630 kr](https://bvweerd.github.io/Bouwtekeningen/configurator/#tunnelkas?lengte=10550&sterkte=85) | −2.920 kr | [52.188 kr](https://bvweerd.github.io/Bouwtekeningen/configurator/#tunnelkas-gotisch?lengte=10550&sterkte=85) | −8.013 kr |
+| standaard (rond: sneeuw vegen, 11 bogen; gotisch: sneeuw blijft liggen, 16 bogen) | [39.741 kr](https://bvweerd.github.io/Bouwtekeningen/configurator/#tunnelkas?lengte=10550) | – | [59.366 kr](https://bvweerd.github.io/Bouwtekeningen/configurator/#tunnelkas-gotisch?lengte=10550) | – |
+| polycarbonaat kanaalplaat 10 mm i.p.v. kasfolie | [71.631 kr](https://bvweerd.github.io/Bouwtekeningen/configurator/#tunnelkas?lengte=10550&bekleding=pc) | +31.890 kr | [86.611 kr](https://bvweerd.github.io/Bouwtekeningen/configurator/#tunnelkas-gotisch?lengte=10550&bekleding=pc) | +27.245 kr |
+| vaste zijwanden i.p.v. oprolbaar | [35.786 kr](https://bvweerd.github.io/Bouwtekeningen/configurator/#tunnelkas?lengte=10550&zijwand=vast) | −3.955 kr | [55.465 kr](https://bvweerd.github.io/Bouwtekeningen/configurator/#tunnelkas-gotisch?lengte=10550&zijwand=vast) | −3.901 kr |
+| oprollen met motoren (230 V, thermostaat) | [46.375 kr](https://bvweerd.github.io/Bouwtekeningen/configurator/#tunnelkas?lengte=10550&oprollen=motor) | +6.634 kr | [66.000 kr](https://bvweerd.github.io/Bouwtekeningen/configurator/#tunnelkas-gotisch?lengte=10550&oprollen=motor) | +6.634 kr |
+| betonband rondom i.p.v. poeren | [45.927 kr](https://bvweerd.github.io/Bouwtekeningen/configurator/#tunnelkas?lengte=10550&fundering=band) | +6.186 kr | [64.634 kr](https://bvweerd.github.io/Bouwtekeningen/configurator/#tunnelkas-gotisch?lengte=10550&fundering=band) | +5.268 kr |
+| geïmpregneerd vuren i.p.v. douglas | [34.878 kr](https://bvweerd.github.io/Bouwtekeningen/configurator/#tunnelkas?lengte=10550&materiaal=tryck) | −4.863 kr | [43.427 kr](https://bvweerd.github.io/Bouwtekeningen/configurator/#tunnelkas-gotisch?lengte=10550&materiaal=tryck) | −15.939 kr |
+| onbehandeld vuren i.p.v. douglas | [35.824 kr](https://bvweerd.github.io/Bouwtekeningen/configurator/#tunnelkas?lengte=10550&materiaal=gran) | −3.917 kr | [50.290 kr](https://bvweerd.github.io/Bouwtekeningen/configurator/#tunnelkas-gotisch?lengte=10550&materiaal=gran) | −9.076 kr |
+| minimale sterkte 125 % | [39.770 kr](https://bvweerd.github.io/Bouwtekeningen/configurator/#tunnelkas?lengte=10550&sterkte=125) | +29 kr | [60.188 kr](https://bvweerd.github.io/Bouwtekeningen/configurator/#tunnelkas-gotisch?lengte=10550&sterkte=125) | +822 kr |
+| minimale sterkte 85 % (onder de norm, eigen risico) | [36.927 kr](https://bvweerd.github.io/Bouwtekeningen/configurator/#tunnelkas?lengte=10550&sterkte=85) | −2.814 kr | [51.353 kr](https://bvweerd.github.io/Bouwtekeningen/configurator/#tunnelkas-gotisch?lengte=10550&sterkte=85) | −8.013 kr |
 
 Combinaties tellen ongeveer op (de motor vraagt oprolbare zijwanden met folie). Prijzen zijn indicatief: bouwmarktprijzen
 wisselen, en zaagverlies en restlengtes zitten in de houtprijs (hele koopbare lengtes).
