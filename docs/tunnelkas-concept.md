@@ -141,7 +141,7 @@ vlak af; bij meer dan ± 1 mm ligt de lat hol of trekken de schroeven hem plat. 
 dat toelaat, dan kiest het systeem verlijmde latten (4× zo stijf tegen plaatselijke buiging) of bogen dichter op elkaar
 – geen massief recht blok over een heel segment.
 
-Prijsoverzicht van een kas 10550 × 5000 in alle varianten: [tunnelkas-10550x5000.md](tunnelkas-10550x5000.md)
+Prijsoverzicht van een kas 10550 × 5000 in alle varianten, met prijs per m² vloer en de houtskeletkas ter vergelijking: [tunnelkas-10550x5000.md](tunnelkas-10550x5000.md)
 (opnieuw maken: `node tools/kasvarianten.mjs 10550 5000 > docs/tunnelkas-10550x5000.md`).
 
 ## Gevelfolie vastzetten: klemlatten
