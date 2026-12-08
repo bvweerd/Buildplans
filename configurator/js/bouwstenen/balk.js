@@ -7,9 +7,9 @@ const E = 9000, FMD = 12;
 /** Constructieschroef bij een lengte: 5 mm tot 120, 6 mm tot 200, daarboven 8 mm. */
 export const kskr = (L) => (L <= 120 ? 'konstruktionsskruv5' : L <= 200 ? 'konstruktionsskruv6' : 'konstruktionsskruv8');
 
-/** Past een balk (t hoog, w breed) bij lijnlast q (N/mm) over L? Zelfde rekenregel als b.buiging (puntlast-equivalent). */
-export function past(t, w, L, q) {
-  const Pq = 0.625 * q * L, M = (Pq * L) / 4, sig = (1.5 * M) / ((w * t * t) / 6);
+/** Past een balk (t hoog, w breed) bij lijnlast q (N/mm) over L? Zelfde rekenregel als b.buiging (puntlast-equivalent); g = γ op de last. */
+export function past(t, w, L, q, g = 1.5) {
+  const Pq = 0.625 * q * L, M = (Pq * L) / 4, sig = (g * M) / ((w * t * t) / 6);
   const d = (Pq * L ** 3) / (48 * E * ((w * t ** 3) / 12));
   return sig <= FMD && d <= Math.max(2, L / 200);
 }

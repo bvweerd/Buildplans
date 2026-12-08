@@ -9,7 +9,7 @@
 // bekleding → windverband → verankering, maten, info en stappen.
 import { binnen, norm, ruimteIndex, volume } from '../../kern/geo.js';
 import { parseMaat } from '../../kern/catalogus.js';
-import { afwerkingParameter, bevMatParameter, houtsoortParameter, sneeuwParameter, windParameter, WIND_QP } from '../../bouwstenen/parameters.js';
+import { afwerkingParameter, bevMatParameter, houtsoortParameter, sneeuwParameter, windParameter, normParameter, WIND_QP } from '../../bouwstenen/parameters.js';
 import { boog } from '../../bouwstenen/boog.js';
 import { kasdeur } from '../../bouwstenen/deur.js';
 import { MAXL, kskr } from '../../bouwstenen/balk.js';
@@ -47,7 +47,7 @@ export const tunnelkas = {
     { id: 'sterkte', label: 'Minimale sterkte boog', groep: 'Belasting', type: 'getal', eenheid: '%', min: 70, max: 200, stap: 5, standaard: 100, hint: 'hoeveel de boog minstens moet kunnen dragen, in % van wat de gekozen rekenbasis vraagt (met de veiligheidsfactoren): 100 % = precies genoeg, 125 % = 25 % reserve; onder 100 % lichter dan de norm, op eigen risico (70 % ≈ zonder veiligheidsfactor op de last)' },
     { id: 'latten', label: 'Latten van de boog', groep: 'Belasting', type: 'keuze', standaard: 'verlijmd', opties: [{ waarde: 'verlijmd', label: 'twee verlijmde lagen waar nodig (minder bogen)' }, { waarde: 'enkel', label: 'één laag (minder hout en geen lijmwerk, meer bogen)' }], hint: 'één laag haalt het vaak alleen met klosjes in elk segment en de bogen dichter op elkaar' },
     { id: 'trekband', label: 'Dwarslat in de bogen', groep: 'Belasting', type: 'keuze', standaard: 'nee', opties: [{ waarde: 'ja', label: 'dwarslat op ± 2 m (stijvere boog: bij veel sneeuw of een brede kas minder bogen of poeren; plantentouwen eraan)' }, { waarde: 'nee', label: 'vrije ruimte tot de nok' }], hint: 'een trekband in elke tussenboog houdt de voeten bij elkaar: de boog duwt minder naar buiten; bij een grote trekkracht dubbel (aan beide kanten van de boog) met slotbouten' },
-    { id: 'norm', label: 'Rekenbasis', groep: 'Belasting', type: 'keuze', standaard: 'ec', hint: 'EN 13031-1 is de norm voor (productie)kassen: kortere ontwerplevensduur, dus minder sneeuw en wind en lichtere bogen', opties: [{ waarde: 'ec', label: 'Eurocode, zoals een gebouw (50 jaar)' }, { waarde: 'b15', label: 'EN 13031-1 kas klasse B15 (15 jaar)' }, { waarde: 'b5', label: 'EN 13031-1 klasse B5 (5 jaar, tijdelijke tunnel)' }] },
+    normParameter(['b15', 'b5'], 'EN 13031-1 is de norm voor (productie)kassen: kortere ontwerplevensduur, dus minder sneeuw en wind en lichtere bogen'),
     sneeuwParameter(),
     windParameter({ beschut: true, standaard: 'beschut' }),
     houtsoortParameter(MAT, 'douglas'),

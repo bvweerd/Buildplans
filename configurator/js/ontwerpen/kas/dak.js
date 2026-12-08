@@ -9,12 +9,16 @@ import { PLAAT, kskr } from './maten.js';
  * aan de kant van het spant zonder raam; hebben beide vakken een raam, dan vervalt het raam rechts van het spant.
  */
 export function kiesRamen(c) {
-  const { p, b, B, H, SD, ca, sa, yr, Ztop, ovR, nV } = c;
+  const { p, b, g, B, H, SD, ca, sa, yr, Ztop, ovR, nV, sD, gD, hoh } = c;
   // punt in een dakvlak: s = afstand langs de helling vanaf de nok omlaag, h = loodrecht naar buiten
   const P = (rechts, x, s, h) => { const y = yr - s * ca - h * sa, z = Ztop - s * sa + h * ca; return [x, rechts ? B - y : y, z]; };
   const dS = (rechts) => [0, rechts ? ca : -ca, -sa], nD = (rechts) => [0, rechts ? sa : -sa, ca];
   const sEave = (yr + ovR) / ca;                         // nok → onderrand dakplaat
-  const tieEvery = 2;                                    // dwarsverbinding (trekbalk) om het andere spant
+  // dwarsverbinding (trekbalk) om het andere spant, of op elk spant als de bovenregel (plat) de spatkracht van het
+  // spant ertussen niet haalt of de bouten te veel trek krijgen (zelfde toets als constructie() in afwerking.js)
+  const Hsp = ((((sD + gD / ca) * hoh) / 1000) * B * B) / (8 * (Ztop - H));
+  const regelOk = (n) => { const Lr = n * hoh, P2 = g * Hsp, W = (SD * 45 * 45) / 6, I = (SD * 45 ** 3) / 12; return (g * P2 * Lr) / 4 / W <= 12 && (P2 * Lr ** 3) / (48 * 9000 * I) <= Math.max(2, Lr / 200) && (g * Hsp * n) / 1000 <= 6; };
+  const tieEvery = regelOk(2) ? 2 : 1;
   const Lv = p.raamLengte, sT = 160, sB = sT + Lv;
   const ramen = { false: new Set(), true: new Set() };   // per dakvlak: indices van vakken met raam
   if (p.ramen > 0) {

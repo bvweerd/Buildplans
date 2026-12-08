@@ -5,7 +5,7 @@ import { PLAAT } from './maten.js';
 
 /** Langswanden: voet- en bovenregel, stijlen op elk spant, windschoren in de eindvakken. */
 export function langswanden(c) {
-  const { b, L, B, H, S, SD, xs, nV, hoh, delen, vakkenNodig } = c;
+  const { b, L, B, H, S, SD, xs, nV, delen, vakkenNodig } = c;
   for (const [y0, kant] of [[0, -1], [B - SD, 1]]) {
     const zijde = kant < 0 ? 'voor' : 'achter';
     b.begin(`Langswand ${zijde}`, 'voetregel en bovenregel plat, stijlen 45 × 145 op elk spant, windschoren in de eindvakken');
@@ -25,8 +25,8 @@ export function langswanden(c) {
     const vakken = [];
     for (let j = 0; vakken.length < Math.min(vakkenNodig, nV); j++) vakken.push(j % 2 === 0 ? Math.floor(j / 2) : nV - 1 - Math.floor(j / 2));
     if (vakkenNodig > nV && kant < 0) b.melding('let op', `Stabiliteit in de lengte: ${vakkenNodig} vakken met windschoren per langswand nodig, er zijn er ${nV}. Zet er windverbandstrips bij.`);
-    for (const [xF, du] of [...new Set(vakken)].map((k) => (k < nV / 2 ? [xs[k] + 45, 1] : [xs[k + 1], -1]))) {
-      const vrij = hoh - 45, r = Math.min(750, vrij - 60), h45 = 95 * Math.SQRT2;
+    for (const [xF, du, k] of [...new Set(vakken)].map((k) => (k < nV / 2 ? [xs[k] + 45, 1, k] : [xs[k + 1], -1, k]))) {
+      const vrij = xs[k + 1] - xs[k] - 45, r = Math.min(750, vrij - 60), h45 = 95 * Math.SQRT2;
       if (r < 300) continue;
       for (const [zc, dz] of [[45, 1], [H - 45, -1]]) {
         const P2 = (dd, z) => [xF + du * dd, yb, z];
@@ -58,6 +58,7 @@ function gevelRegelwerk(c, g, metDeur) {
     for (let q = 1; q < n; q++) ys.push(a2 + (q * (c2 - a2)) / n);
   }
   ys.push(B - SD - 45);
+  g.stijlen = ys;                                        // (voor de poeren onder de gevel)
   for (const y of ys) {
     const deurStijl = metDeur && (Math.abs(y - (dl - 45)) < 0.5 || Math.abs(y - dr) < 0.5);
     b.blok({ naam: deurStijl ? 'Deurstijl' : 'Gevelstijl', doorsnede: S, min: [xg, y, 45], max: [xg + SD, y + 45, H - 45] });

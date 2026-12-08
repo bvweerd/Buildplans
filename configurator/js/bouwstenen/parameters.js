@@ -53,6 +53,25 @@ export const schroefType = (L, buiten = false) => (L <= 60 ? (buiten ? 'trallskr
 /** Sneeuwlast op de grond sk in kN/m² (kas, tunnelkas): waarde als tekst ('2.5'). */
 export const sneeuwParameter = (standaard = '2.5') => ({ id: 'sneeuw', label: 'Sneeuwlast op de grond (sk)', groep: 'Belasting', type: 'keuze', standaard, opties: [{ waarde: '2.5', label: 'Värmland: Karlstad, Hagfors e.o. (2,5 kN/m²)' }, { waarde: '3.0', label: 'Värmland noord / hoger gelegen (3,0 kN/m²)' }, { waarde: '2.0', label: 'Zweden 2,0 kN/m²' }, { waarde: '1.5', label: 'Zweden zuid/kust (1,5 kN/m²)' }, { waarde: '0.7', label: 'Nederland / België (0,7 kN/m²)' }], hint: 'kaart van Boverket (EKS) – controleer bij je kommun' });
 
+/**
+ * Rekenbasis voor kassen. Eurocode (EKS): gebouw, referentieperiode 50 jaar, γ 1,5 op sneeuw en wind. EN 13031-1 (kassen)
+ * rekent met een kortere ontwerplevensduur: kleinere karakteristieke sneeuw (Gumbel, V 0,5) en wind (cprob, EN 1991-1-4
+ * (4.2)) en een factor KFI op γ. Klasse A: bekleding die vervorming van het frame niet verdraagt (glas, stijve platen):
+ * ook bruikbaarheid (doorbuiging) toetsen; klasse B: bekleding die het wel verdraagt (folie), alleen sterkte. A15/B15:
+ * 15 jaar, CC1 (KFI 0,9); B5: 5 jaar, CC0 (KFI 0,8), alleen voor tunnels met een beperkte levensduur. Factoren voor
+ * sneeuwvariatie en KFI uit de Duitse NA (DIN EN 13031-1:2021), Zweedse NA onbekend.
+ */
+export const KASNORM = {
+  ec: { naam: 'Eurocode (50 jaar)', label: 'Eurocode, zoals een gebouw (50 jaar)', s: 1, w: 1, kfi: 1 },
+  a15: { naam: 'EN 13031-1 klasse A15 (15 jaar)', label: 'EN 13031-1 kas klasse A15 (15 jaar, stijve bekleding)', s: 0.79, w: 0.83, kfi: 0.9 },
+  b15: { naam: 'EN 13031-1 klasse B15 (15 jaar)', label: 'EN 13031-1 kas klasse B15 (15 jaar)', s: 0.79, w: 0.83, kfi: 0.9 },
+  b5: { naam: 'EN 13031-1 klasse B5 (5 jaar)', label: 'EN 13031-1 klasse B5 (5 jaar, tijdelijke tunnel)', s: 0.59, w: 0.68, kfi: 0.8 },
+};
+/** Rekenbasis van een kas (standaard Eurocode). */
+export const kasNorm = (p) => KASNORM[p.norm] ?? KASNORM.ec;
+/** Keuze rekenbasis: Eurocode plus de gegeven EN 13031-1-klassen. */
+export const normParameter = (klassen, hint) => ({ id: 'norm', label: 'Rekenbasis', groep: 'Belasting', type: 'keuze', standaard: 'ec', hint, opties: ['ec', ...klassen].map((k) => ({ waarde: k, label: KASNORM[k].label })) });
+
 /** Ligging voor de wind: 'tuin' (qp 0,55 kN/m²) of 'open' (qp 0,75 kN/m²). */
 /** Stuwdruk qp (kN/m²) per ligging. */
 export const WIND_QP = { beschut: 0.4, tuin: 0.55, open: 0.75 };

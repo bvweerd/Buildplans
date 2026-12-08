@@ -634,13 +634,13 @@ export class Bouwer {
     }
   }
 
-  buiging({ naam, L, t, w, n = 1, P = 1000, soort = 'midden', E = 9000, fmd = 12 }) {
+  buiging({ naam, L, t, w, n = 1, P = 1000, soort = 'midden', E = 9000, fmd = 12, g = 1.5 }) {
     if (!(L > 0)) return;
     const I = (n * w * t ** 3) / 12, W = (n * w * t ** 2) / 6;
     const midden = soort === 'midden';
     const d = midden ? (P * L ** 3) / (48 * E * I) : (P * L ** 3) / (3 * E * I);
     const M = midden ? (P * L) / 4 : P * L;
-    const sigma = (1.5 * M) / W;
+    const sigma = (g * M) / W;                        // g: belastingsfactor γ (EN 13031-1: γ·KFI)
     const max = Math.max(2, midden ? L / 200 : L / 100);
     const r = { naam, L, soort, P, n, doorbuiging: d, max, sigma, fmd, ok: sigma <= fmd && d <= max };
     (this.sterkte ??= []).push(r);

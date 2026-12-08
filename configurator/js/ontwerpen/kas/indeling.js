@@ -1,36 +1,47 @@
 // Kas: belastingen, spantafstand en -doorsnede, dakgeometrie en de posities van de spanten.
 // Alles komt in één object `c` dat de andere bouwdelen lezen en aanvullen.
 import { rad } from '../../kern/geo.js';
-import { KLEM, SPANT, past, plaatMag, MAXL } from './maten.js';
+import { KLEM, SPANT, past, plaatMag, MAXL, PB, NAAD, spantHoh, eindVak, kasLengte } from './maten.js';
+import { WIND_QP, kasNorm } from '../../bouwstenen/parameters.js';
 
-/** Spantafstand (kanaalplaat) en spantdoorsnede (sneeuw); meldingen als het niet past. */
-function spantKeuze(p, b, sD, gD, qp, ca, B) {
-  // spantafstand: de kanaalplaat moet de sneeuw (of winddruk) tussen de spanten dragen
-  let hohMax = p.spantAfstand;
+/**
+ * Spanten per kanaalplaat (1: om de 1070, 2: om de 535) en de spantdoorsnede: de plaat moet de sneeuw (of winddruk)
+ * tussen de spanten dragen, de spant de sneeuw over zijn lengte. Automatisch: zo ruim als het past.
+ */
+function spantKeuze(p, b, sD, gD, qp, ca, B, g) {
   const lastPlaat = Math.max(sD, qp * 0.9);
-  while (hohMax > 500 && plaatMag(hohMax - 45) < lastPlaat) hohMax -= 10;
-  if (hohMax < p.spantAfstand) b.aangepast(`Spanten om de ≤ ${hohMax} mm (i.p.v. ${p.spantAfstand}): kanaalplaat 16 mm draagt ${lastPlaat.toFixed(2).replace('.', ',')} kN/m² (sneeuw ${sD.toFixed(2).replace('.', ',')}) maar over ± ${hohMax - 45} mm vrij.`);
-  if (plaatMag(hohMax - 45) < lastPlaat) b.melding('fout', `Kanaalplaat 16 mm draagt ${lastPlaat.toFixed(2).replace('.', ',')} kN/m² ook niet bij spanten om de 500 mm: kies een steiler dak of 25 mm plaat.`);
-  // spantdoorsnede: kleinste die de sneeuw draagt over de lengte van de spant
   const Lsp = (B / 2) / ca;
-  let S = null, hohS = hohMax;
-  for (; hohS >= 450 && !S; hohS -= 50) S = SPANT.find((m) => past(+m.split('x')[1], 45, Lsp, ((sD * ca + gD) * ca * hohS) / 1000));
-  hohS += 50;
-  if (!S) { S = SPANT[SPANT.length - 1]; b.melding('fout', 'Sterkte: de dakspant haalt de sneeuwlast niet, ook niet met 45 × 195 om de 450 mm. Maak de kas smaller of steiler.'); }
-  else if (hohS < hohMax) { b.aangepast(`Spanten om de ≤ ${hohS} mm: met ${S.replace('x', ' × ')} haalt de spant anders de sneeuwlast (${sD.toFixed(2).replace('.', ',')} kN/m² op het dak) niet.`); hohMax = hohS; }
-  return { hohMax, lastPlaat, Lsp, S };
+  const plaatOk = (k) => plaatMag(spantHoh(k) - 45) >= lastPlaat;
+  const spant = (k) => SPANT.find((m) => past(+m.split('x')[1], 45, Lsp, ((sD * ca + gD) * ca * spantHoh(k)) / 1000, g));
+  const kies = (k) => (plaatOk(k) && spant(k) ? k : null);
+  const wens = p.spanten === '2' ? 2 : 1;
+  let k = kies(wens) ?? kies(2);
+  const nl = (v) => v.toFixed(2).replace('.', ',');
+  const reden = !plaatOk(1) ? `kanaalplaat 16 mm draagt over ${spantHoh(1) - 45} mm vrij maar ± ${nl(plaatMag(spantHoh(1) - 45))} kN/m², nodig ${nl(lastPlaat)} (sneeuw ${nl(sD)})` : `ook 45 × 195 haalt de sneeuwlast (${nl(sD)} kN/m² op het dak) niet over ${Math.round(Lsp)} mm`;
+  if (k === 2 && wens === 1 && p.spanten === '1') b.aangepast(`Spanten om de ${spantHoh(2)} mm (twee per kanaalplaat, plaat in de lengte gehalveerd) i.p.v. ${spantHoh(1)}: ${reden}.`);
+  if (!k) {
+    k = 2;
+    if (!plaatOk(2)) b.melding('fout', `Kanaalplaat 16 mm draagt ${nl(lastPlaat)} kN/m² ook niet bij spanten om de ${spantHoh(2)} mm: kies een steiler dak.`);
+    else b.melding('fout', `Sterkte: de dakspant haalt de sneeuwlast niet, ook niet met 45 × 195 om de ${spantHoh(2)} mm. Maak de kas smaller of steiler.`);
+  }
+  return { k, hoh: spantHoh(k), lastPlaat, Lsp, S: spant(k) ?? SPANT[SPANT.length - 1] };
 }
 
 /** Maakt het gedeelde object `c`: belastingen, doorsneden, dakgeometrie, spantposities en de windschoren-eis. */
 export function indeling(p, b) {
-  const L = p.lengte, B = p.breedte, H = p.wandhoogte;
+  const B = p.breedte, H = p.wandhoogte;
+  // lengte in hele kanaalplaten van 1050 (spanten op de naden)
+  const nPl = Math.min(9, Math.max(2, Math.round((+p.lengte + 52) / (PB + NAAD))));
+  const L = kasLengte(nPl);
+  if (Math.abs(L - p.lengte) > 1) b.aangepast(`Lengte ${L} mm (i.p.v. ${p.lengte}): ${nPl} hele kanaalplaten van ${PB} breed per langszijde.`);
   const a = rad(p.dakhelling), ta = Math.tan(a), ca = Math.cos(a), sa = Math.sin(a);
-  // ---- belastingen (Eurocode 1, vereenvoudigd) ----
-  const sk = +p.sneeuw, mu = p.dakhelling <= 30 ? 0.8 : (0.8 * (60 - p.dakhelling)) / 30;
+  // ---- belastingen (Eurocode 1, vereenvoudigd; EN 13031-1: kleinere sneeuw/wind en KFI op γ) ----
+  const N = kasNorm(p), g = 1.5 * N.kfi;
+  const sk = +p.sneeuw * N.s, mu = p.dakhelling <= 30 ? 0.8 : (0.8 * (60 - p.dakhelling)) / 30;
   const sD = mu * sk;                                    // sneeuw op het dak, kN/m² (Ce = Ct = 1, onverwarmd)
   const gD = 0.15;                                       // eigen gewicht dak (kanaalplaat + latten), kN/m²
-  const qp = p.wind === 'open' ? 0.75 : 0.55;            // stuwdruk wind, kN/m² (vb ± 24 m/s, h ± 4 m)
-  const { hohMax, lastPlaat, Lsp, S } = spantKeuze(p, b, sD, gD, qp, ca, B);
+  const qp = (WIND_QP[p.wind] ?? 0.55) * N.w;           // stuwdruk wind, kN/m² (vb ± 24 m/s, h ± 4 m)
+  const { k, hoh, lastPlaat, Lsp, S } = spantKeuze(p, b, sD, gD, qp, ca, B, g);
   const SD = +S.split('x')[1];
   const KL = KLEM[p.materiaal], KLT = +KL.lat.split('x')[0];
   const bS = 50;                                         // vogelbek: zitvlak van de spant op de bovenregel
@@ -43,9 +54,9 @@ export function indeling(p, b) {
   const ovR = 100;                                       // dakplaat steekt 100 mm over de wand (goot)
 
   // ================= spanten (x-posities) =================
-  const nV = Math.max(2, Math.ceil((L - 45) / hohMax - 1e-9));
-  const hoh = (L - 45) / nV;
-  const xs = Array.from({ length: nV + 1 }, (_, i) => i * hoh);   // linkerkant van elk spant
+  // eindvakken 28,5 mm korter (plaat loopt over de gevelplaat), daartussen om de hoh
+  const nV = nPl * k, e = eindVak(k);
+  const xs = Array.from({ length: nV + 1 }, (_, i) => (i === 0 ? 0 : i === nV ? L - 45 : e + (i - 1) * hoh));   // linkerkant van elk spant
   const cs = xs.map((x) => x + 22.5);
 
   // stukken tot 5,4 m met de naad op het hart van een stijl, verspringend
@@ -58,11 +69,11 @@ export function indeling(p, b) {
 
   // ---- stabiliteit in de lengte: windschoren in de langswanden ----
   const Agevel = (B * H + (B * (Ztop - H)) / 2) / 1e6;   // m²
-  const Fgevel = 1.5 * qp * 0.85 * Agevel;               // kN, wind op de kopgevel (rekenwaarde)
+  const Fgevel = g * qp * 0.85 * Agevel;               // kN, wind op de kopgevel (rekenwaarde)
   const schoorKap = 2 * 1.0 * Math.SQRT1_2;              // kN horizontaal per windschoor (2 schroeven 5 mm per eind)
   const vakkenNodig = Math.max(1, Math.ceil(Fgevel / 2 / (2 * schoorKap) - 1e-9));   // per langswand; 2 schoren (onder + boven) per vak
   return {
-    p, b, L, B, H, ta, ca, sa, mu, sD, gD, qp, lastPlaat, Lsp, S, SD, KL, KLT, bS, yr, dV, Ztop, zt, zu, ovR,
+    p, b, N, g, k, L, B, H, ta, ca, sa, mu, sD, gD, qp, lastPlaat, Lsp, S, SD, KL, KLT, bS, yr, dV, Ztop, zt, zu, ovR,
     nV, hoh, xs, cs, delen, Fgevel, schoorKap, vakkenNodig,
   };
 }

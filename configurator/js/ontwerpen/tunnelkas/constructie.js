@@ -11,7 +11,7 @@
 // driehoekig, alleen waar de helling ≤ 60°), ook voor de gotische vorm (de norm rekent het afglijden niet mee);
 // wind vereenvoudigd (loef onderste kwart cpe +0,6, midden −1,1, lij −0,4, loodrecht op de boog).
 import { boogAnalyse, boogVorm, klosMax, klosU, latDikte } from '../../bouwstenen/boog.js';
-import { WIND_QP } from '../../bouwstenen/parameters.js';
+import { WIND_QP, kasNorm } from '../../bouwstenen/parameters.js';
 
 export const MAT = {
   douglas: { label: 'Douglas (onbehandeld)', groepen: ['douglas'] },
@@ -27,18 +27,8 @@ export const BX = 45;                                     // breedte van de boog
 export const LAT = '45x95';
 export const KLOS_L = [60, 100, 150];                    // standaardlengtes van een klosje langs de boog (daarboven: het hele segment)
 export const PC_B = 2100;                                // kanaalplaat 10 mm, standaardbreedte 2100
-/**
- * Rekenbasis. Eurocode (EKS): gebouw, referentieperiode 50 jaar, γ 1,5 op sneeuw en wind. EN 13031-1 (kassen) rekent met
- * een kortere ontwerplevensduur: kleinere karakteristieke sneeuw (Gumbel, V 0,5) en wind (cprob, EN 1991-1-4 (4.2))
- * en een factor KFI op γ. Klasse B15: 15 jaar, CC1 (KFI 0,9); B5: 5 jaar, CC0 (KFI 0,8), alleen voor tunnels met een
- * beperkte levensduur. Factoren voor sneeuwvariatie en KFI uit de Duitse NA (DIN EN 13031-1:2021), Zweedse NA onbekend.
- */
-export const NORM = {
-  ec: { naam: 'Eurocode (50 jaar)', s: 1, w: 1, kfi: 1 },
-  b15: { naam: 'EN 13031-1 klasse B15 (15 jaar)', s: 0.79, w: 0.83, kfi: 0.9 },
-  b5: { naam: 'EN 13031-1 klasse B5 (5 jaar)', s: 0.59, w: 0.68, kfi: 0.8 },
-};
-export const normVan = (p) => NORM[p.norm] ?? NORM.ec;
+/** Rekenbasis: Eurocode of EN 13031-1 (bouwsteen parameters.js). */
+export const normVan = kasNorm;
 export const SVEGEN = 0.5;                                // kN/m²: ± 10 cm natte of 20 cm verse sneeuw
 /** Winter: 'vegen' (sneeuw van de tunnel vegen, of de folie eraf) of 'staan' (volle sneeuwlast). */
 export const winterKeuze = (p) => (p.winter === 'staan' ? 'staan' : 'vegen');

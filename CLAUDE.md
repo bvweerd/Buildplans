@@ -38,7 +38,7 @@ documentatie: Nederlands.
    - `basis.js`: `assen` (lokaal u/v/z), `paneel` (staande/liggende planken die een vlak vullen), `laag` (bodem,
      legplank, blad, zitting), `hoekklos`, `hoeklatten` (kist, plantenbak), `vastzetten`, `verdeling`, `knip`, `schuinVlak`, `onderdeelOp`
    - `parameters.js` (`getal`, `maatKeuze`, `houtsoortParameter`/`HOUT_BUITEN`, `bevMatParameter`,
-     `afwerkingParameter`, `schroefType`), `blad.js`, `verdeel.js`, `kussens.js`, `verplaats.js`
+     `afwerkingParameter`, `schroefType`, `normParameter`/`kasNorm`: rekenbasis Eurocode of EN 13031-1 voor kassen), `blad.js`, `verdeel.js`, `kussens.js`, `verplaats.js`
    - `schoor.js` (schoor, korbeel), `deur.js` (kaderdeur, raamwerkdeur, kozijndeuren), `raam.js`, `dak.js`
      (dakbeschot, dakbedekking, druiprand), `deksel.js` (deksel, greepgat, scharnier), `frame.js` (regel, lattenbodem)
    - `boog.js` (gebogen ladderboog, rond of gotisch: buitenlat + klosjes + binnenlat over een mal, `boogVorm` voor de
@@ -165,7 +165,7 @@ door `analyse/controle.js` (regelnummer erbij) of een tool.
   platen; weinig knoppen – het systeem (vrij, dwarslat, steunrijen) kiest het ontwerp (tunnelkas-reductie-les).
   Eén laag mag ook als hij het alleen met klosjes in elk segment haalt; keuze "latten: verlijmd waar nodig / één laag";
   de info toont de sterkte (% van wat de norm vraagt; 100 % = precies genoeg) – geen "benutting", dat is lastig te lezen; boogafstand en minimale sterkte (% van wat de norm vraagt, 70–200; onder 100 % een 'let op': eigen risico) zijn instelbaar,
-  zodat de koper zelf zijn reserve kiest (de veiligheidsfactoren blijven) – overdimensionering-les. Rekenbasis is een keuze: Eurocode (50 jaar, standaard) of EN 13031-1 kas B15/B5 (kortere levensduur: minder sneeuw/wind, KFI op γ; B5 alleen tijdelijk, met 'let op') – EN 13031-1-les. Dwarslat op ± 2 m of vrije ruimte is een keuze (hoofdruimte tegen minder bogen/poeren; gotisch standaard met). Te veel
+  zodat de koper zelf zijn reserve kiest (de veiligheidsfactoren blijven) – overdimensionering-les. Rekenbasis is een keuze: Eurocode (50 jaar, standaard) of EN 13031-1 kas B15/B5 (kortere levensduur: minder sneeuw/wind, KFI op γ; B5 alleen tijdelijk, met 'let op'); een kas met stijve bekleding (kanaalplaat, glas) is klasse A15 (doorbuiging blijft getoetst) – EN 13031-1-les. Dwarslat op ± 2 m of vrije ruimte is een keuze (hoofdruimte tegen minder bogen/poeren; gotisch standaard met). Te veel
   trek voor 3 schroeven in het klosje: een dubbele dwarslat aan beide kanten van de boog met slotbouten M10 door het
   klosje (150 lang), doorlopend tot net onder de buitenkant voor ≥ 7·d hout voorbij de bout (dwarslat-les).
   Gevelfolie zit vast zoals op een houten kader: geklemd onder latten (gerept als de booglatten, om de ± 300 mm
@@ -176,9 +176,14 @@ door `analyse/controle.js` (regelnummer erbij) of een tool.
   de boog, schuin van binnenuit in het klosje geschroefd – anders komt de folie los en klappert hij (klemregel-les).
   Gevelplaten: naden op een gevelstijl; deurblad ≤ een halve plaat. Een syll eindigt gelijk met de eindboog: past daar geen bout
   (≥ 4·d van de kopse kant), dan elk een eigen hoekanker op de poer – geen stompje om de bout te redden (syll-les).
-  Funderingsankers zijn koopbare hoekankers 90 × 90 × 40/65 met een betonschroef, geen Hestraplattan-set. Draagt hij
+  Funderingsankers zijn koopbare hoekankers 90 × 90 × 40/65 met een betonschroef, geen Hestraplattan-set; ook bij de
+  houtskeletkas: poeren onder elke stijl (of een band) en een hoekanker aan de binnenkant van stijl + voetregel. Draagt hij
   de volle sneeuwlast niet, dan een duidelijke melding "sneeuw vegen / folie eraf" i.p.v. stil een zwaardere boog
   (tunnelkas-les).
+- **Kanaalplaat op de maat van de plaat**: spanten/bogen staan zo dat hele koopbare platen passen, de naad op een
+  spant. Kas: 16 mm is 1050 breed, naad 20 mm → spanten om de 1070 (hele plaat) of 535 (gehalveerd), eindvak
+  plaatbreedte − 28,5 (plaat over de gevelplaat), lengte in hele platen; tunnelkas: 2100 over 2/3/4 vakken. Haalt de
+  bovenregel de spatkracht niet over twee vakken, dan een dwarsverbinding op elk spant (kanaalplaat-les).
 - **Thuis te maken**: alleen bouwmarktmaterialen en gewoon gereedschap – geen honingraatvulling of persmallen. Vlakke
   deur: raamwerk + ribben om de ≤ 200 mm onder het hardboard, of EPS/PIR 30 mm tussen ribben om de ≤ 600 mm met
   opschuimende PU-lijm; plaat ≤ 2 mm kier per kant in het raamwerk (vlakke-deur-les).
