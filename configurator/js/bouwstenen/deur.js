@@ -108,7 +108,7 @@ export function raamwerkdeur(A, { u0: ua, u1: ub, z0, z1, v = 0, maat, scharnier
  *   bekleding: { naam, t, kleur, doorzicht } – kanaalplaat, folie …
  * Geeft { ua, ub, regels } terug.
  */
-export function kasdeur(b, { xBuiten, nx, dl, deurBlad, z0, z1, bekleding }) {
+export function kasdeur(b, { xBuiten, nx, dl, deurBlad, z0, z1, bekleding, klem = null }) {
   const A = assen(b, { o: [xBuiten, 0, 0], u: [0, 1, 0], v: [-nx, 0, 0] });   // v = naar binnen
   const ua = dl + 1, ub = ua + deurBlad;                                      // kier 1 mm scharnierkant, 3 mm slotkant
   b.begin(`Kasdeur ${deurBlad} × ${Math.round(z1 - z0)}`, `raamwerk 45 × 70 met Z-schoren, ${bekleding.omschrijving} buiten op het raamwerk`);
@@ -120,6 +120,7 @@ export function kasdeur(b, { xBuiten, nx, dl, deurBlad, z0, z1, bekleding }) {
   for (const [r0, r1] of regels) b.beslag({ id: 'dorrgangjarn', pos: A.p(ua, 22.5, (r0 + r1) / 2), n: A.d(-1, 0, 0), as: A.d(0, 0, 1), draaias: [0, 0, 1], pen: A.p(ua, 0, (r0 + r1) / 2), maat: [100, 40, 3], label: 'paumelle (deurscharnier)', toelichting: 'op de kant van de deurstijl, ter hoogte van de deurregels; tegenblad op de deurstijl van de gevel' });
   b.beslag({ id: 'dorrgrepp', pos: A.p(ub - 35, 0, 1000), n: A.d(0, -1, 0), as: A.d(0, 0, 1), maat: [150, 25, 4], label: 'deurgreep' });
   b.beslag({ id: 'overfallshake', pos: A.p(ub + 1.5, 0, 1150), n: A.d(0, -1, 0), as: A.d(1, 0, 0), maat: [110, 35, 4], label: 'overvalsluiting', toelichting: 'met haak of hangslot, op deurstijl en deurstijl van de gevel' });
+  klem?.({ ua, ub, z0, z1, xIn });                     // bv. klemlatten over folie (tunnelkas)
   b.eind();
   return { ua, ub, regels };
 }

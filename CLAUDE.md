@@ -168,6 +168,10 @@ door `analyse/controle.js` (regelnummer erbij) of een tool.
   zodat de koper zelf zijn reserve kiest (de veiligheidsfactoren blijven) – overdimensionering-les. Rekenbasis is een keuze: Eurocode (50 jaar, standaard) of EN 13031-1 kas B15/B5 (kortere levensduur: minder sneeuw/wind, KFI op γ; B5 alleen tijdelijk, met 'let op') – EN 13031-1-les. Dwarslat op ± 2 m of vrije ruimte is een keuze (hoofdruimte tegen minder bogen/poeren; gotisch standaard met). Te veel
   trek voor 3 schroeven in het klosje: een dubbele dwarslat aan beide kanten van de boog met slotbouten M10 door het
   klosje (150 lang), doorlopend tot net onder de buitenkant voor ≥ 7·d hout voorbij de bout (dwarslat-les).
+  Gevelfolie zit vast zoals op een houten kader: geklemd onder latten (gerept als de booglatten, om de ± 300 mm
+  geschroefd) – op de eindboog op de buitenkant, plat over de bocht gebogen (op de gevelkant zou hij op zijn kant moeten
+  buigen), recht langs voetregel, buitenste deurpost (vrij van de opengaande deur), bovendorpel/kopregel (vrij van de
+  scharnieren) en binnen op deur- en luikkader; klemprofiel + zigzagveer alleen langs syll en klemregel (gevelfolie-les).
   Onder folie of plaat steekt niets boven het boogvlak uit: een klemregel ligt tússen de bogen, buitenkant gelijk met
   de boog, schuin van binnenuit in het klosje geschroefd – anders komt de folie los en klappert hij (klemregel-les).
   Gevelplaten: naden op een gevelstijl; deurblad ≤ een halve plaat. Een syll eindigt gelijk met de eindboog: past daar geen bout

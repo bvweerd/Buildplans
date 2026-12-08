@@ -465,6 +465,38 @@ export const tunnelkas = {
       const vrijDeur = d > 0 ? y0 > dr + 140 + 50 : y0 + 70 < dl - 140 - 50, vrijVoet = d > 0 ? y0 + 70 < yR - 100 : y0 > yL + 100;
       if (vrijDeur && vrijVoet && y0 <= naadG - 15 && y0 + 70 >= naadG + 15) naadStijlen.push(y0);
     }
+    // klemlatten voor de gevelfolie: de folie tussen het hout en een lat (zoals de booglatten gerept, tl × 45) geklemd en
+    // om de ± 300 mm geschroefd – zo zet je folie op een houten kader vast (First Tunnels: "trap the cover between
+    // battens"). Op de eindboog ligt de lat op de buitenkant en buigt hij plat over de bocht, net als de booglatten (op de
+    // gevelkant zou hij op zijn kant moeten buigen: dat kan niet); dak- en gevelfolie zitten er samen onder.
+    const folie = p.bekleding === 'folie', KL = { doorsnede: LAT, rip: tl, ripSneden: 1 }, KSCH = 300;
+    /** Plekken voor de schroeven van een klemlat (a..c langs de lat): om de ± KSCH, elk verschoven tot de punt helemaal in
+     *  hout zit (op de eindboog: buitenlat of klosje, niet in een gat). */
+    const klemPlekken = (a, c, punt, dir, door) => {
+      const idx = ruimteIndex(b.delen), us = [];
+      if (c - a < 160) us.push((a + c) / 2);
+      else { const n = Math.ceil((c - a - 80) / KSCH) + 1; for (let i = 0; i < n; i++) us.push(a + 40 + ((c - a - 80) * i) / (n - 1)); }
+      const hout = (pt) => idx.kandidaten(pt, 0).some((x) => !/Klemlat/.test(x.naam) && binnen(x, pt, 0));
+      const goed = (pos) => [2, 6, 10, 14, 18].every((k) => hout(pos.map((v, i) => v + dir[i] * (door + k))));
+      const uit = [];
+      for (const u of us) {
+        let beste = null;
+        for (let d = 0; d <= Math.max(60, (c - a) / 2) && beste === null; d += 5) for (const e of d ? [d, -d] : [0]) if (beste === null && u + e >= a + 10 && u + e <= c - 10 && goed(punt(u + e))) beste = u + e;
+        if (beste !== null && !uit.some((v) => Math.abs(v - beste) < 60)) uit.push(beste);
+      }
+      return uit;
+    };
+    /** Rechte klemlat (as-parallel) in een vlak x = x1 (op de folie), tl dik naar buiten (nx); schroeven naar binnen.
+     *  Vindt een kort stuk geen hout voor een schroef, dan vervalt het (de lat op de eindboog klemt daar al). */
+    const klemLat = (naam, x1, nx, y0, y1, z0, z1, ontvang = 45) => {
+      if (y1 - y0 < 30 || z1 - z0 < 30) return;
+      const x2 = x1 + nx * tl, hor = y1 - y0 > z1 - z0, dir = [-nx, 0, 0];
+      const punt = (u) => (hor ? [x2, u, (z0 + z1) / 2] : [x2, (y0 + y1) / 2, u]);
+      const us = klemPlekken(hor ? y0 : z0, hor ? y1 : z1, punt, dir, tl + 1);
+      if (!us.length) return;
+      b.blok({ naam, ...KL, min: [Math.min(x1, x2), y0, z0], max: [Math.max(x1, x2), y1, z1], opmerking: `lat ${tl} × 45 (gerept), over de folie, om de ± ${KSCH} mm geschroefd` });
+      for (const u of us) b.schroef({ pos: punt(u), dir, door: tl + 1, ontvang, inslag: 20, type: 'traskruv', label: 'klemlat–kader (folie)' });
+    };
     const gevels = [{ xg: 0, nx: -1, naam: 'Kopgevel voor' }, { xg: L - BX, nx: 1, naam: 'Kopgevel achter' }];
     for (const g of gevels) {
       const { xg } = g, xm = xg + BX / 2, xBuiten = g.nx < 0 ? 0 : L;
@@ -578,11 +610,21 @@ export const tunnelkas = {
         }
         b.lijmLijn([xm, ua + 45, za], [xm, ua + 45, zb]); b.lijmLijn([xm, ub - 45, za], [xm, ub - 45, zb]);
         b.bekleding({ naam: `${bek.naam} luik`, poly: [[xIn, ua, za], [xIn, ub, za], [xIn, ub, zb], [xIn, ua, zb]], n: [-g.nx, 0, 0], as: [0, 1, 0], t: bek.t, kleur: bek.kleur, doorzicht: bek.doorzicht, kg: ((ub - ua) * (zb - za) * (bek.kgM2 ?? 1)) / 1e6 });
+        if (folie) {                                      // folie binnen op het kader 45 × 45: klemlat over de volle breedte van de latten
+          const x1 = xIn - g.nx * 1;
+          for (const [a, c] of [[ua, ua + 45], [ub - 45, ub]]) klemLat('Klemlat luik', x1, -g.nx, a, c, za, zb);
+          for (const [a, c] of [[za, za + 45], [zb - 45, zb]]) klemLat('Klemlat luik', x1, -g.nx, ua + 45, ub - 45, a, c);
+        }
         for (const y of [ua + 110, ub - 110]) b.beslag({ id: 'fonstergangjarn', pos: [xBuiten, y, zb + 1], n: [g.nx, 0, 0], as: [0, 0, 1], draaias: [0, 1, 0], pen: [xBuiten, y, zb + 1], maat: [90, 30, 2], label: 'luikscharnier', toelichting: 'buiten, blad op de luikregel en de kopregel' });
         b.beslag({ id: 'stormhake', pos: [xIn, ym, za], n: [-g.nx, 0, 0], as: [0, 0, 1], maat: [140, 20, 4], label: 'luikuitzetter (stormhaak)', toelichting: 'binnen, haak aan de luikregel, oog op de bovendorpel' });
         b.eind();
       }
-      kasdeur(b, { xBuiten, nx: g.nx, dl, deurBlad, z0: z0d, z1: z1d, bekleding: bek });
+      kasdeur(b, { xBuiten, nx: g.nx, dl, deurBlad, z0: z0d, z1: z1d, bekleding: bek, klem: folie ? ({ ua, ub, z0, z1, xIn }) => {
+        // folie binnen op het raamwerk (45 × 70): klemlat midden op stijlen en regels, van binnenuit in het raamwerk
+        const x1 = xIn - g.nx * 1;
+        for (const [a, c] of [[ua + 12.5, ua + 57.5], [ub - 57.5, ub - 12.5]]) klemLat('Klemlat deur', x1, -g.nx, a, c, z0 + 12.5, z1 - 12.5);
+        for (const [a, c] of [[z0 + 12.5, z0 + 57.5], [z1 - 57.5, z1 - 12.5]]) klemLat('Klemlat deur', x1, -g.nx, ua + 57.5, ub - 57.5, a, c);
+      } : null });
       // gevelbekleding (convexe stukken: links en rechts van de deur, boven de deur)
       const vlak = (pts) => b.bekleding({ naam: `${bek.naam} kopgevel`, poly: pts.map(([y, z]) => [xBuiten, y, z]), n: [g.nx, 0, 0], as: [0, 1, 0], t: bek.t, kleur: bek.kleur, doorzicht: bek.doorzicht, kg: 0 });
       const boogPunten = (ya, yb) => {                  // buitenkant van de boog tussen ya en yb (van links naar rechts)
@@ -590,10 +632,40 @@ export const tunnelkas = {
         for (let q = 0; q <= n; q++) { const y = ya + ((yb - ya) * q) / n; uit.push([y, V.zBuiten(y)]); }
         return uit;
       };
-      const pa = dl - 35, pb = dr + 35, y0g = ym - R, y1g = ym + R;
+      // folie: rand op de buitenste deurpost (de klemlat daar blijft vrij van de opengaande deur); plaat: op de deurpost
+      const pa = folie ? dl - 105 : dl - 35, pb = folie ? dr + 105 : dr + 35, y0g = ym - R, y1g = ym + R;
       vlak([[y0g, 0], [pa, 0], ...boogPunten(y0g, pa).reverse(), [y0g, ZC]].filter((q, i, l) => i === 0 || Math.hypot(q[0] - l[i - 1][0], q[1] - l[i - 1][1]) > 0.5));
       vlak([[pb, 0], [y1g, 0], [y1g, ZC], ...boogPunten(pb, y1g).reverse().slice(1)].filter((q, i, l) => i === 0 || Math.hypot(q[0] - l[i - 1][0], q[1] - l[i - 1][1]) > 0.5));
       vlak([[pa, luik ? zK0 + 22.5 : zo + 35], [pb, luik ? zK0 + 22.5 : zo + 35], ...boogPunten(pa, pb).reverse()]);
+      if (folie) {
+        b.begin(`Klemlatten ${g.naam.toLowerCase()}`, `gevelfolie geklemd onder latten ${tl} × 45: gebogen over de buitenkant van de eindboog (met de dakfolie), recht langs de voetregel, de buitenste deurposten en ${luik ? 'de kopregel van het luik' : 'de bovendorpel'}`);
+        // eindboog: gebogen lat op de buitenkant (over dak- en gevelfolie), in stukken ≤ 5 m (gotisch: per boogdeel)
+        const dK = -1.5, totL = Array.from({ length: V.nS }, (_, s) => V.koord(s, dK - tl / 2)).reduce((a, c) => a + c, 0);
+        const nSt = got ? 2 : Math.ceil(totL / 5000), grens = got ? [0, V.nokS, V.nS] : Array.from({ length: nSt + 1 }, (_, i) => Math.round((i * V.nS) / nSt));
+        for (let k = 0; k < nSt; k++) {
+          let kop = null; const Lst = Math.round(Array.from({ length: grens[k + 1] - grens[k] }, (_, i) => V.koord(grens[k] + i, dK - tl / 2)).reduce((a, c) => a + c, 0));
+          for (let s = grens[k]; s < grens[k + 1]; s++) {
+            const [A1, C1] = V.rand(xg, s, dK), [A2, C2] = V.rand(xg, s, dK - tl), as = norm([0, C1[1] - A1[1], C1[2] - A1[2]]);
+            const d = b.deel({ naam: 'Klemlat eindboog', ...KL, poly: [A1, A2, C2, C1], n: [1, 0, 0], as, lengte: kop ? V.koord(s, dK - tl / 2) : Lst, opmerking: kop ? undefined : `lat ${tl} × 45 (gerept als de booglatten), koud mee over de eindboog gebogen, over dak- en gevelfolie op de buitenkant; om de ± ${KSCH} mm geschroefd` });
+            if (kop) d.vervolgVan = kop; else { kop = d; d.gebogen = true; d.stroken = stroken; }
+            b.schroef({ pos: V.opKoord(xm, s, dK - tl), dir: V.buitenFacet(s, 0).nOut.map((v) => -v), door: tl + 1.5, ontvang: t, inslag: 12, type: 'traskruv', label: 'klemlat–eindboog (folie)' });
+          }
+        }
+        // recht: voetregel (onder de foliegrens), buitenste deurposten (tot de boog), bovendorpel of kopregel
+        const x1 = xBuiten + g.nx * 1, hz = luik ? [zK0, zK0 + 45] : [zo + 12.5, zo + 57.5];
+        klemLat('Klemlat voetregel', x1, g.nx, y0g, dl - 127.5, 12.5, 57.5);
+        klemLat('Klemlat voetregel', x1, g.nx, dr + 127.5, y1g, 12.5, 57.5);
+        for (const [a, c] of [[dl - 127.5, dl - 82.5], [dr + 82.5, dr + 127.5]]) {
+          const top = Math.min(V.zBuiten(a), V.zBuiten(c)) - 3;
+          klemLat('Klemlat deurpost', x1, g.nx, a, c, 12.5, hz[0]);
+          klemLat('Klemlat deurpost', x1, g.nx, a, c, hz[1], top);
+        }
+        // over de kopregel: vrij van de luikscharnieren (± 25 mm naast elk scharnier)
+        const vrij = luik ? [dl + 2 + 110, dr - 2 - 110] : [];
+        const yy = [dl - 127.5, ...vrij.flatMap((y) => [y - 25, y + 25]), dr + 127.5];
+        for (let i = 0; i < yy.length; i += 2) klemLat(luik ? 'Klemlat kopregel' : 'Klemlat bovendorpel', x1, g.nx, yy[i], yy[i + 1], hz[0], hz[1]);
+        b.eind();
+      }
     }
 
     // ================= dakbekleding: folie of kanaalplaat over de bogen =================
@@ -663,11 +735,11 @@ export const tunnelkas = {
       const dakL = Math.ceil((L + 1000) / 500) * 500;
       const restM2 = rol ? (2 * (rolBoog + 150) * (L + 200)) / 1e6 : 0;      // rolfolie: twee stroken
       m2 = (rolB * dakL) / 1e6 + restM2 + gevelM2;
-      const eindBoog = 2 * (boogM + 2 * ZC), deurKader = 2 * (2 * deurH + deurBlad + 200), syll = 2 * L, voet = 2 * 2 * (R - h);
-      const prof = (eindBoog + deurKader + syll + voet) / 1000;
+      // klemprofiel alleen langs de syll (of op de klemregels): de gevelfolie zit onder klemlatten
+      const prof = (2 * L) / 1000;
       b.artikel('kasfolie', Math.ceil(m2), `dak uit één stuk ${nl(rolB / 1000, 1)} × ${nl(dakL / 1000, 1)} m (rolbreedte; ± 0,5 m extra rondom om in te graven en om de eindbogen te slaan)${restM2 > 0 ? `, rolfolie zijwanden ${nl(restM2, 1)} m²` : ''}, kopgevels ${nl(gevelM2, 1)} m²`);
-      b.artikel('klemprofiel', Math.ceil(prof), 'op de buitenkant van de syll, rond de eindbogen, langs de voetregel en rond de deuropening; om de 300 mm geschroefd');
-      b.artikel('zigzagveer', Math.ceil(prof + eindBoog / 1000 + (rol ? (2 * L) / 1000 : 0)), `één per profiel, twee op de eindbogen (dak- en gevelfolie)${rol ? ' en op de klemregels (dak- en rolfolie)' : ''}`);
+      b.artikel('klemprofiel', Math.ceil(prof), `${rol ? 'op de klemregels' : 'op de buitenkant van de syll'}; om de 300 mm geschroefd (de gevelfolie zit onder klemlatten)`);
+      b.artikel('zigzagveer', Math.ceil(prof * (rol ? 2 : 1)), rol ? 'twee per klemprofiel (dak- en rolfolie)' : 'één per klemprofiel');
       if (rol) {
         b.artikel('rolbuis', Math.ceil((2 * L) / 1000), 'twee zijwanden, insteekbuizen op lengte');
         const koord = 2 * nB * Math.hypot(hoh, hRol) * 1.2;
@@ -806,11 +878,11 @@ export const tunnelkas = {
     b.stap('Maak de kopgevels: voetregel tussen de boogvoeten, dubbele deurposten, bovendorpel en gevelstijlen tot onder de boog of gording (bovenkant schuin, twee schuine schroeven).');
     b.stap(p.bekleding === 'folie'
       ? (rol
-        ? 'Plak anti-hotspottape op de bogen. Schroef de klemprofielen op de klemregels, de eindbogen, de voetregels en rond de deuren. Span de dakfolie van klemregel tot klemregel en klem hem met de zigzagveer; daarna de gevelfolie. Klem de rolfolie met een tweede veer in hetzelfde profiel op de klemregel, tape de onderrand om de rolbuis, ' + (motor ? 'schuif de motoren op het eind van de rolbuizen' : 'zet de slinger erop') + ' en span het koord zigzag tussen de oogschroeven.'
-        : 'Plak anti-hotspottape op de bogen. Schroef de klemprofielen op de syll, de eindbogen, de voetregels en rond de deuren. Span de dakfolie en klem hem met de zigzagveer; daarna de gevelfolie.')
+        ? 'Plak anti-hotspottape op de bogen. Schroef de klemprofielen op de klemregels. Span de dakfolie van klemregel tot klemregel, klem hem met de zigzagveer en sla hem om de eindbogen. Span de gevelfolie strak, vouw hem om de buitenkant van de eindboog en klem hem met de gebogen klemlat (over de dakfolie heen), dan de rechte klemlatten langs voetregel, deurposten en bovendorpel of kopregel; schroef om de ± 300 mm, van het midden naar buiten, en snijd de rest af. Klem de rolfolie met een tweede veer in hetzelfde profiel op de klemregel, tape de onderrand om de rolbuis, ' + (motor ? 'schuif de motoren op het eind van de rolbuizen' : 'zet de slinger erop') + ' en span het koord zigzag tussen de oogschroeven.'
+        : 'Plak anti-hotspottape op de bogen. Schroef de klemprofielen op de syll. Span de dakfolie, klem hem met de zigzagveer en sla hem om de eindbogen. Span de gevelfolie strak, vouw hem om de buitenkant van de eindboog en klem hem met de gebogen klemlat (over de dakfolie heen), dan de rechte klemlatten langs voetregel, deurposten en bovendorpel of kopregel; schroef om de ± 300 mm, van het midden naar buiten, en snijd de rest af.')
       : `Buig de kanaalplaten over de bogen (kanalen langs de boog, platen van ${plaat.b} breed over ${plaat.k === 1 ? 'één vak' : `${plaat.k} vakken`}, naden met een H-profiel midden op een boog), U-profiel aan de randen. Schroef om de ± 300 mm met EPDM-ring, gaten 2 mm groter.`);
     if (motor) b.stap(`Oprolmotoren: stort naast de achtergevel twee poeren voor de motorpaaltjes (${MOT.af} mm binnen de zijkant, ${MOT.x - L} mm buiten de gevel), zet de paaltjes 95 × 95 in de paalvoet en bout de klimarm aan de binnenkant van het paaltje. Schuif de motor op het eind van de rolbuis (die ${MOT.uit} mm buiten de gevel uitsteekt). Hang de besturingskast binnen aan de deurpost, leg de kabels langs de voetregel en laat een elektricien de 230 V aansluiten (buitencontactdoos met aardlekschakelaar 30 mA). Stel de eindschakelaars in (dicht: rolbuis op de syll, open: net onder de klemregel) en de thermostaat (open vanaf ± 25 °C, dicht onder ± 18 °C; bij storm met de hand dicht).`);
-    b.stap(`Maak de twee deuren (raamwerk 45 × 70 met Z-schoren, ${bek.omschrijving}) en hang ze met paumelles aan de deurposten; greep en overvalsluiting erop.${luik ? ' Maak de luiken (kader 45 × 45, verlijmd) en hang ze met twee raamscharnieren aan de kopregel; uitzetter binnen.' : ''}`);
+    b.stap(`Maak de twee deuren (raamwerk 45 × 70 met Z-schoren, ${bek.omschrijving}) en hang ze met paumelles aan de deurposten; greep en overvalsluiting erop.${luik ? ' Maak de luiken (kader 45 × 45, verlijmd) en hang ze met twee raamscharnieren aan de kopregel; uitzetter binnen.' : ''}${p.bekleding === 'folie' ? ` Folie binnen op het kader, strak, onder klemlatten ${tl} × 45 midden op stijlen en regels.` : ''}`);
   },
 };
 

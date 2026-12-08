@@ -143,3 +143,17 @@ dat toelaat, dan kiest het systeem verlijmde latten (4× zo stijf tegen plaatsel
 
 Prijsoverzicht van een kas 10550 × 5000 in alle varianten: [tunnelkas-10550x5000.md](tunnelkas-10550x5000.md)
 (opnieuw maken: `node tools/kasvarianten.mjs 10550 5000 > docs/tunnelkas-10550x5000.md`).
+
+## Gevelfolie vastzetten: klemlatten
+
+De gevelfolie wordt geklemd zoals op een houten kader gebruikelijk is (First Tunnels: de folie tussen twee latten
+klemmen en spijkeren/schroeven): een lat tl × 45, gerept uit 45 × 95 zoals de booglatten, om de ± 300 mm geschroefd
+(houtschroef 4 × 40).
+
+- **Eindboog**: de lat ligt op de buitenkant van de eindboog, over de dakfolie en de omgeslagen gevelfolie, en buigt
+  plat over de bocht net als de booglatten. Een lat of klemprofiel op de gevelkant zou op zijn kant moeten buigen; dat
+  kan niet. In stukken ≤ 5 m (gotisch: per boogdeel).
+- **Recht**: langs de voetregel, op de buitenste deurpost (de binnenste blijft vrij voor de opengaande deur en de
+  paumelles) en over de bovendorpel of de kopregel van het luik (vrij van de luikscharnieren).
+- **Deur en luik**: de folie zit binnen op het raamwerk, met klemlatten midden op stijlen en regels.
+- Klemprofiel met zigzagveer blijft alleen langs de syll (of op de klemregels bij oprolbare zijwanden).
