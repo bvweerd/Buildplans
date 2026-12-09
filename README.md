@@ -21,6 +21,7 @@ npm run check                   # alle ontwerpen doorrekenen (ook: snapshot, typ
 - [CLAUDE.md](CLAUDE.md): werkafspraken en ontwerpregels
 - [docs/plan.md](docs/plan.md): aanpak, techniek, mappenstructuur, nieuw ontwerp toevoegen
 - [docs/open_work.md](docs/open_work.md): lopend werk en ideeën
+- [docs/basisvoorraad.md](docs/basisvoorraad.md): basisvoorraad schroeven, bouten en beslag (met tekeningen)
 - [docs/architectuur-herontwerp.md](docs/architectuur-herontwerp.md): architectuur en refactor
 - [tools/README.md](tools/README.md): controles en review-gereedschap
 

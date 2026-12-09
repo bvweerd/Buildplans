@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="450" height="165" viewBox="0 0 450 165" font-family="Arial, sans-serif">
+<title>Moer en ringen M10</title>
+<rect width="100%" height="100%" fill="#fff"/>
+<polygon points="99.4,87.0 70.0,104.0 40.6,87.0 40.6,53.0 70.0,36.0 99.4,53.0" fill="#c9ced6" stroke="#7d8590" stroke-width="1.5"/>
+<circle cx="70" cy="70" r="17" fill="#fff" stroke="#7d8590"/>
+<text x="70" y="135" font-size="12" text-anchor="middle">zeskantmoer M10</text><text x="70" y="150" font-size="11" text-anchor="middle" fill="#666">DIN 934, sleutel 17</text>
+<circle cx="210" cy="70" r="33" fill="#c9ced6" stroke="#7d8590" stroke-width="1.5"/>
+<circle cx="210" cy="70" r="17" fill="#fff" stroke="#7d8590"/>
+<text x="210" y="135" font-size="12" text-anchor="middle">ring Ø10,5 × 30</text><text x="210" y="150" font-size="11" text-anchor="middle" fill="#666">DIN 9021 (carrosseriering)</text>
+<circle cx="360" cy="70" r="37" fill="#c9ced6" stroke="#7d8590" stroke-width="1.5"/>
+<circle cx="360" cy="70" r="17" fill="#fff" stroke="#7d8590"/>
+<text x="360" y="135" font-size="12" text-anchor="middle">houtring 11 × 34 × 3</text><text x="360" y="150" font-size="11" text-anchor="middle" fill="#666">DIN 440 R – voor hout</text>
+</svg>
