@@ -135,7 +135,8 @@ export class Bouwer {
   /** @type {boolean | undefined} via afbreken(): de opbouw is gestopt (de controle slaat dan regels over) */ afgebroken;
   /** @type {{id: number, naam: string, toelichting: string, start: number}[] | undefined} open samenstellingen (stapel) */ _sam;
   /** @type {number} laatst uitgedeelde samenstelling-id */ _samTeller = 0;
-  /** @type {number[] | undefined} */ _eenheidVanaf;
+  /** @type {import('../typen').Deel[] | undefined} */ _eenheden;   // eerste deel van elke losse eenheid na de eerste
+  /** @type {boolean | undefined} */ _eenheidOpen;
   // gezet door bereken.js na de opbouw
   /** @type {number | undefined} */ verdubbeld;
   /** @type {{omgedraaid: number, klossen: number, pockets: number} | undefined} */ verborgen;
@@ -433,6 +434,7 @@ export class Bouwer {
     if (pad) d.samenstelling = pad;
     (isHout(d) ? this.delen : d.beslag ? this.beslagVormen : this.overigeVormen).push(d);
     this._volgorde.push(d);
+    if (this._eenheidOpen && isHout(d)) { (this._eenheden ??= []).push(d); this._eenheidOpen = false; }
   }
 
   _nieuweBevestiging(f) {
@@ -533,8 +535,9 @@ export class Bouwer {
    *  belastingfactor 1,5. Doorbuiging max L/200 (overspanning) of L/100 (uitkraging).
    */
   /** Vanaf hier begint een losse eenheid (bv. de tweede bank van een set): eigen samenhang-controle. */
-  nieuweEenheid() { (this._eenheidVanaf ??= []).push(this.delen.length); }
-  get eenheden() { return (this._eenheidVanaf ?? []).map((i) => this.delen[i]).filter(Boolean); }
+  // Het deel zelf wordt bewaard (geen index in delen): verwijder() verschuift de indexen.
+  nieuweEenheid() { this._eenheidOpen = true; }
+  get eenheden() { return (this._eenheden ?? []).filter((d) => this.delen.includes(d)); }
 
   /** Ketting (alleen weergave): polylijn van punten. */
   ketting(punten) { (this.kettingen ??= []).push(punten); }
