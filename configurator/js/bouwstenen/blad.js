@@ -127,9 +127,8 @@ export function bouwBlad(b, p, { x0, x1, y0, y1, z, aantal, richting, naam = 'Bl
     b.infoRegel('Verlijmen', `${naden} naden · ${klemmen} lijmklemmen ≥ ${r0(S + 100)} mm`);
     b.extraTijd.push({ label: `Blad verlijmen (${naden} naden) + vlak schuren`, min: 15 + naden * 6 + (S * L * 1e-6) * 25 });
     if (p.bladDeuvels) {
-      const d = b.cat.bev.overig.houtdeuvel;
       const n = naden * Math.max(2, Math.ceil(L / 250));
-      b.overig.push({ naam: d.naam_nl, sv: 'Träplugg', aantal: n, prijsSt: d.prijs_st, verpakkingen: d.verpakkingen, toelichting: `Ø8, elke 25 cm per naad – deuvelmal of markeerpinnen` });
+      b.artikel('houtdeuvel', n, 'Ø8, elke 25 cm per naad – deuvelmal of markeerpinnen', { verpakt: true });
       b.extraTijd.push({ label: `${n} deuvelgaten boren`, min: n * 1.5 });
     }
     if (!p.bladRippen && /konstruktionsvirke|tryck/.test(b.cat.zoekDoorsnede(p.bladDoorsnede, b.groepen)?.groep ?? '')) b.melding('let op', 'Constructiehout heeft afgeronde randen: zonder rippen krijg je zichtbare groeven in de lijmnaden.');

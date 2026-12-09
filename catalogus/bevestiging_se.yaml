@@ -211,7 +211,7 @@ beslag:   # Byggmax 2026-11-30 (krok-och-ogla, katting, vinkeljarn); "från"-pri
 overig:
   lijm_buiten: {naam_nl: "Houtlijm buiten D3 (trälim ute)", inhoud_ml: 750, prijs: 79.95, ml_per_verbinding: 5}
   lijm_binnen: {naam_nl: "Houtlijm binnen (trälim inne)", inhoud_ml: 750, prijs: 59.95, ml_per_verbinding: 5}
-  houtdeuvel:  {naam_nl: "Houtdeuvel (träplugg)", prijs_st: 0.8, verpakkingen: [25]}
+  houtdeuvel:  {naam_nl: "Houtdeuvel (träplugg)", naam_sv: "Träplugg", prijs_st: 0.8, verpakkingen: [25]}
 
 regels:
   schroef_inslag: "inslag in tweede deel >= max(8 x diameter, dikte eerste deel)"

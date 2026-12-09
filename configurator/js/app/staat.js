@@ -1,6 +1,6 @@
 // Toestand van de configurator (één object in plaats van losse globals), instellingen per gebruiker
 // (localStorage) en het ontwerp + de instellingen in de adresbalk (#id?a=1&b=2).
-import { STANDAARD_VERKOOP } from '../verkoop.js';
+import { STANDAARD_VERKOOP } from '../analyse/verkoop.js';
 import { standaardParams } from '../bereken.js';
 import { leesParams, schrijfParams } from './params.js';
 

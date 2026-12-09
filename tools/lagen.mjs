@@ -1,5 +1,5 @@
 // Lagencheck: importeert elke module alleen uit dezelfde of een lagere laag, en zijn er geen cycli? Gebruiken
-// bouwstenen en ontwerpen de Bouwer-API (b.kantel, b.afbreken, b.lijmen) in plaats van velden te zetten?
+// bouwstenen en ontwerpen de Bouwer-API (b.kantel, b.afbreken, b.lijmen, b.artikel) in plaats van velden te zetten?
 // En blijft elke functie onder MAX_REGELS (monolieten opbreken in deelfuncties per bouwdeel)?
 // Zie docs/architectuur-herontwerp.md §3 (lagen met één richting).
 //
@@ -23,9 +23,6 @@ const LAGEN = [
   ['kern/', 0, 'kern'],
   ['bouwstenen/', 3, 'bouwstenen'],
   ['ontwerpen/', 4, 'ontwerpen'],
-  ['controle.js', 5, 'analyse'],
-  ['lijsten.js', 5, 'analyse'],
-  ['verkoop.js', 5, 'analyse'],
   ['analyse/', 5, 'analyse'],
   ['bereken.js', 6, 'pijplijn'],
   ['uitvoer/', 7, 'uitvoer'],
@@ -48,6 +45,7 @@ const VEROUDERD = [
   [/\.kantel\s*\?\?=|\.kantel\.push\(/, 'b.kantel({...})'],
   [/\.afgebroken\s*=(?!=)/, 'b.afbreken()'],
   [/\.lijm\s*(\+=|=(?!=)|\+\+)/, 'b.lijmen(n)'],
+  [/\bb\.(overig|delen|bevestiging)\.(push|splice)\(/, 'b.artikel / b.deel / b.schroef / b.verwijder'],
 ];
 
 /** Functies op het hoogste niveau (en methodes/pijlfuncties van een ontwerpobject) mogen hooguit MAX_REGELS lang zijn. */

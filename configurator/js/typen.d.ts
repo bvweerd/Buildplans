@@ -15,7 +15,7 @@ export interface Deel {
   rol: string;
   /** Zichtvlak: 'boven' (bovenkant) of 'voor' (voor-/buitenkant); geen schroefkoppen daarin (correcties.js). */
   zicht?: 'boven' | 'voor';
-  /** 'bekleding' = geen hout: beslag, kussens, dakleer (wordt nog in delen bewaard, zie herontwerp fase 2). */
+  /** 'bekleding' = geen hout: beslag, kussens, dakleer, glas (staat in beslagVormen/overigeVormen, niet in delen). */
   soort: 'balk' | 'plaat' | 'bekleding';
   doorsnede?: string;
   groep?: string;

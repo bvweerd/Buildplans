@@ -249,7 +249,7 @@ export class Bouwer {
 
   /** Opening van een gat (alleen weergave): de omtrek loodrecht op het gat, geprojecteerd op het zijvlak van het deel. */
   _gatOpening(g) {
-    const deel = this.delen.find((dd) => dd.soort !== 'bekleding' && binnen(dd, add(g.pos, mul(g.dir, 1.5)), 0.3));
+    const deel = this.delen.find((dd) => binnen(dd, add(g.pos, mul(g.dir, 1.5)), 0.3));
     if (!deel) return;
     const sl = g.tot ? len(sub(g.tot, g.pos)) : 0;
     const hulp = Math.abs(g.dir[2]) < 0.9 ? [0, 0, 1] : [1, 0, 0];
@@ -544,14 +544,14 @@ export class Bouwer {
 
   /** Los artikel uit catalogus bevestiging.beslag (ketting, dakleer, lijm …). IJzerwaren met een vaste plek
    *  (scharnier, slot, hoekijzer, wiel, haak …) horen via b.beslag/b.hoekijzer/b.muuranker, zodat de positie
-   *  op de tekening staat – anders een controlefout. */
-  artikel(id, aantal, toelichting = '', { metPlaats = false } = {}) {
+   *  op de tekening staat – anders een controlefout. verpakt: kopen per verpakking uit de catalogus (verpakkingen). */
+  artikel(id, aantal, toelichting = '', { metPlaats = false, verpakt = false } = {}) {
     if (!metPlaats && PLAATSGEBONDEN.has(id)) this.melding('fout', `Controle: ${id} is ijzerwaren met een vaste plek – gebruik b.beslag/b.hoekijzer/b.muuranker (positie op de tekening).`, 'controle.ijzerwarenPlaats');
     const a = this.cat.bev.beslag?.[id] ?? this.cat.bev.overig?.[id];
     if (!a) { this.melding('fout', `Controle: artikel ${id} staat niet in de catalogus.`, 'controle.artikel'); return; }
     const bestaand = this.overig.find((o) => o.id === id);
     if (bestaand) { bestaand.aantal += aantal; return; }
-    this.overig.push({ id, naam: a.naam_nl, sv: a.naam_sv, aantal, prijsSt: a.prijs_st, toelichting: toelichting || a.opmerking || '' });
+    this.overig.push({ id, naam: a.naam_nl, sv: a.naam_sv, aantal, prijsSt: a.prijs_st, ...(verpakt && a.verpakkingen ? { verpakkingen: a.verpakkingen } : {}), toelichting: toelichting || a.opmerking || '' });
   }
 
   /**

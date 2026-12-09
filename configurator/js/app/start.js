@@ -8,7 +8,7 @@ import { bereken, standaardParams } from '../bereken.js';
 import { maakTekeningen } from '../uitvoer/tekening2d.js';
 import { maakHandleiding } from '../uitvoer/handleiding.js';
 import { Viewer } from '../uitvoer/viewer3d.js';
-import { STANDAARD_VERKOOP } from '../verkoop.js';
+import { STANDAARD_VERKOOP } from '../analyse/verkoop.js';
 import { zetValuta, STANDAARD_KOERS } from '../valuta.js';
 import { toestand, opslag, leesHash, schrijfHash } from './staat.js';
 import { bouwFormulier, zichtbaarheid } from './formulier.js';
