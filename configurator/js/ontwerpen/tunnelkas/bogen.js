@@ -47,7 +47,7 @@ export function gordingen(b, p, k) {
   for (const [j, s] of rijen.entries()) {
     const { f, Q } = gording(s);
     const stukken = delen(0, L, cs.slice(1, -1), (j % 2) * 1000);
-    for (const [a, c] of stukken) b.deel({ naam: 'Gording', doorsnede: RG, poly: [Q(a, -35), Q(c, -35), Q(c, 35), Q(a, 35)], n: f.nIn, as: [1, 0, 0], lengte: c - a, opmerking: stukken.length > 1 ? 'naad op het hart van een boog' : 'plat tegen de binnenkant van de bogen' });
+    for (const [a, c] of stukken) b.deel({ naam: 'Gording', rol: 'gording', doorsnede: RG, poly: [Q(a, -35), Q(c, -35), Q(c, 35), Q(a, 35)], n: f.nIn, as: [1, 0, 0], lengte: c - a, opmerking: stukken.length > 1 ? 'naad op het hart van een boog' : 'plat tegen de binnenkant van de bogen' });
     for (const xc of cs) {
       const naad = stukken.some(([a, c]) => Math.abs(a - xc) < 1 || Math.abs(c - xc) < 1);
       const dir = f.nIn.map((v) => -v);
@@ -110,7 +110,7 @@ export function nok(b, p, k) {
     // staande nokgording 45 × 70 onder de nok: bovenkant tegen de binnenlatten, van onderaf geschroefd in het nokklosje
     const zN = Math.min(V.zBinnen(ym - 22.5), V.zBinnen(ym + 22.5)) - 1;
     const stukken = delen(0, L, cs.slice(1, -1), 500);
-    for (const [a, c] of stukken) b.blok({ naam: 'Nokgording', doorsnede: RG, min: [a, ym - 22.5, zN - 70], max: [c, ym + 22.5, zN], opmerking: `staand onder de nok${stukken.length > 1 ? '; naad op het hart van een boog' : ''}` });
+    for (const [a, c] of stukken) b.blok({ naam: 'Nokgording', rol: 'gording', doorsnede: RG, min: [a, ym - 22.5, zN - 70], max: [c, ym + 22.5, zN], opmerking: `staand onder de nok${stukken.length > 1 ? '; naad op het hart van een boog' : ''}` });
     for (const xc of cs) {
       const naad = stukken.some(([a, c]) => Math.abs(a - xc) < 1 || Math.abs(c - xc) < 1);
       for (const dx of naad ? [-11.5, 11.5] : [0]) for (const dy of [-11, 11]) {

@@ -131,11 +131,11 @@ export function kasdeur(b, { xBuiten, nx, dl, deurBlad, z0, z1, bekleding, klem 
 export function deurblad(b, { x0, x1, z0, z1, y0, glas, buiten }) {
   const sam = b.begin('Deurblad', 'stijl-en-regeldeur 45 mm: deuvels + lijm, vullingen tussen latten');
   const xs0 = x0 + 95, xs1 = x1 - 95;                       // binnenkant stijlen
-  for (const [a, c] of [[x0, xs0], [xs1, x1]]) b.blok({ naam: 'Deurstijl', doorsnede: '45x95', groepen: ['snickeri'], min: [a, y0, z0], max: [c, y0 + 45, z1] });
+  for (const [a, c] of [[x0, xs0], [xs1, x1]]) b.blok({ naam: 'Deurstijl', rol: 'raamwerk', doorsnede: '45x95', groepen: ['snickeri'], min: [a, y0, z0], max: [c, y0 + 45, z1] });
   const zOnder = [z0, z0 + 145], zMid = [Math.max(z0 + 600, 1000 - (buiten ? 0 : 0) - 60), 0]; zMid[1] = zMid[0] + 120;
   const zBoven = [z1 - 95, z1];
   for (const [naam, [za, zc], m] of [['Onderregel', zOnder, '45x145'], ['Middenregel', zMid, '45x120'], ['Bovenregel', zBoven, '45x95']]) {
-    b.blok({ naam, doorsnede: m, groepen: ['snickeri'], min: [xs0, y0, za], max: [xs1, y0 + 45, zc] });
+    b.blok({ naam, rol: 'raamwerk', doorsnede: m, groepen: ['snickeri'], min: [xs0, y0, za], max: [xs1, y0 + 45, zc] });
     // 2 blinde deuvels Ø10 per uiteinde (50 in de regel, 40 in de stijl)
     for (const [xe, dir] of [[xs0 + 50, -1], [xs1 - 50, 1]]) for (const f of [0.3, 0.7]) b.gat({ pos: [xe, y0 + 22.5, za + f * (zc - za)], dir: [dir, 0, 0], d: 10, L: 90, label: 'deuvel Ø10 × 90 + lijm' });
     b.lijmen(2);
@@ -144,7 +144,7 @@ export function deurblad(b, { x0, x1, z0, z1, y0, glas, buiten }) {
   // vullingen: verlijmde planken 15 × 95 (staand) in het midden, latten 15 × 27 aan beide kanten
   for (const [za, zc, isGlas] of [[zOnder[1], zMid[0], false], [zMid[1], zBoven[0], glas]]) {
     if (isGlas) {
-      b.bekleding({ naam: 'Glas 4 mm', poly: [[xs0, y0 + 20.5, za], [xs1, y0 + 20.5, za], [xs1, y0 + 20.5, zc], [xs0, y0 + 20.5, zc]], n: [0, 1, 0], as: [1, 0, 0], t: 4, kleur: '#a9cfe0', kg: ((xs1 - xs0) * (zc - za) * 4 * 2.5) / 1e6 });
+      b.bekleding({ naam: 'Glas 4 mm', rol: 'glas', poly: [[xs0, y0 + 20.5, za], [xs1, y0 + 20.5, za], [xs1, y0 + 20.5, zc], [xs0, y0 + 20.5, zc]], n: [0, 1, 0], as: [1, 0, 0], t: 4, kleur: '#a9cfe0', kg: ((xs1 - xs0) * (zc - za) * 4 * 2.5) / 1e6 });
       b.artikel(buiten ? 'isolerglas' : 'enkelglas', Math.ceil(((xs1 - xs0) * (zc - za)) / 1e5) / 10, 'glas in het bovenvak');
     } else {
       for (const q of verdeling(xs0, xs1, 95, 0, 'vol')) b.blok({ naam: 'Vullingplank', doorsnede: '15x95', groepen: ['planhyvlat'], verlijmd: true, rip: q.rip, ripSneden: q.rip ? 1 : 0, min: [q.a0, y0 + 15, za], max: [q.a1, y0 + 30, zc], opmerking: 'verlijmd paneel, zwevend tussen de latten (niet vastlijmen: hout werkt)' });
@@ -176,7 +176,7 @@ function deurVlak(b, { x0, x1, z0, z1, y0, slotKant, vulling = 'ribben' }) {
     ? `raamwerk 34 × 70, ribben om de ≤ 600 mm, ${V.naam} met PU-lijm, slotklos, hardboard 3 mm aan beide kanten verlijmd`
     : 'raamwerk 34 × 70 met ribben (max. 200 mm uit elkaar) en slotklos, hardboard 3 mm aan beide kanten verlijmd');
   const yf = y0 + 3;                                       // raamwerk tussen de beplatingen
-  const L = (naam, a, c, za, zc, extra = {}) => b.blok({ naam, doorsnede: '34x70', groepen: ['konstruktionsvirke'], min: [a, yf, za], max: [c, yf + 34, zc], ...extra });
+  const L = (naam, a, c, za, zc, extra = {}) => b.blok({ naam, rol: 'raamwerk', doorsnede: '34x70', groepen: ['konstruktionsvirke'], min: [a, yf, za], max: [c, yf + 34, zc], ...extra });
   L('Deurstijl', x0, x0 + 70, z0, z1); L('Deurstijl', x1 - 70, x1, z0, z1);
   // onder- en bovenregel 34 × 70; daartussen ribben 34 × 35 (34 × 70 doormidden gezaagd) met hooguit 200 mm
   // tussenruimte, zodat het hardboard nergens indeukt – zonder honingraatvulling
@@ -222,7 +222,7 @@ function deurVlak(b, { x0, x1, z0, z1, y0, slotKant, vulling = 'ribben' }) {
     b.artikel(V.artikel, Math.ceil(m2 * 1.15 * 10) / 10, 'vulling vlakke deur (plaat 1200 × 600, met snijverlies)');
     b.artikel('purlim', 1, 'opschuimende PU-lijm: schuimplaten op het hardboard');
   }
-  for (const yb of [y0, y0 + 37]) { const d = b.plaat({ naam: 'Deurbeplating', soort: 'hardfiber', dikte: 3, min: [x0, yb, z0], max: [x1, yb + 3, z1] }); if (d) d.verlijmd = true; }
+  for (const yb of [y0, y0 + 37]) { const d = b.plaat({ naam: 'Deurbeplating', rol: 'beplating', soort: 'hardfiber', dikte: 3, min: [x0, yb, z0], max: [x1, yb + 3, z1] }); if (d) d.verlijmd = true; }
   b.lijmLijn([x0, y0 + 3, z0], [x0, y0 + 3, z1]); b.lijmLijn([x1, y0 + 37, z0], [x1, y0 + 37, z1]);
   b.lijmen(6);
   b.artikel('houtdeuvel', 8, 'raamwerk vlakke deur');
@@ -235,7 +235,7 @@ function deurVlak(b, { x0, x1, z0, z1, y0, slotKant, vulling = 'ribben' }) {
 function deurGeisoleerd(b, { x0, x1, z0, z1, y0, glas }) {
   const sam = b.begin('Deurblad (geïsoleerd)', 'raamwerk 45 × 95 + PIR, buiten planken, binnen multiplex; glas tussen glaslatten');
   const yf = y0 + 22, yb = yf + 45;                        // planken | raamwerk | multiplex
-  const L = (naam, a, c, za, zc) => b.blok({ naam, doorsnede: '45x95', groepen: ['snickeri'], min: [a, yf, za], max: [c, yf + 45, zc] });
+  const L = (naam, a, c, za, zc) => b.blok({ naam, rol: 'raamwerk', doorsnede: '45x95', groepen: ['snickeri'], min: [a, yf, za], max: [c, yf + 45, zc] });
   const xs0 = x0 + 95, xs1 = x1 - 95;
   L('Deurstijl', x0, xs0, z0, z1); L('Deurstijl', xs1, x1, z0, z1);
   const zMid = [Math.max(z0 + 700, 940), 0]; zMid[1] = zMid[0] + 95;
@@ -267,7 +267,7 @@ function deurGeisoleerd(b, { x0, x1, z0, z1, y0, glas }) {
     }
   }
   // binnen: multiplex 9 mm, om de glasopening heen
-  const ply = (a, c, za, zc) => { const d = b.plaat({ naam: 'Binnenbeplating', soort: 'plywood', dikte: 12, min: [a, yb, za], max: [c, yb + 12, zc] }); if (d) d.verlijmd = true; b.lijmLijn([a, yb, za], [c, yb, za]); };
+  const ply = (a, c, za, zc) => { const d = b.plaat({ naam: 'Binnenbeplating', rol: 'beplating', soort: 'plywood', dikte: 12, min: [a, yb, za], max: [c, yb + 12, zc] }); if (d) d.verlijmd = true; b.lijmLijn([a, yb, za], [c, yb, za]); };
   if (!met) ply(x0, x1, z0, z1);
   else { ply(x0, x1, z0, oz0); ply(x0, x1, oz1, z1); ply(x0, ox0, oz0, oz1); ply(ox1, x1, oz0, oz1); }
   b.lijmen(2);
@@ -285,8 +285,8 @@ function deurGeisoleerd(b, { x0, x1, z0, z1, y0, glas }) {
 function deurU(b, { bladSam, type, vulling, glas, x0, x1, z0, z1, B, Hk, D }) {
   const vlak = (d) => { const P = [...d.onder, ...d.boven]; const xs = P.map((q) => q[0]), zs = P.map((q) => q[2]); return [Math.max(...xs) - Math.min(...xs), Math.max(...zs) - Math.min(...zs)]; };
   const Ab = ((x1 - x0) * (z1 - z0)) / 1e6;
-  const houtA = delenVan(b, bladSam).filter((d) => /Deurstijl|regel|Slotklos|Rib/i.test(d.naam)).reduce((t, d) => { const [w, h] = vlak(d); return t + (w * h) / 1e6; }, 0);
-  const glazen = vormenVan(b, bladSam).filter((d) => /^Glas/.test(d.naam)).map(vlak);
+  const houtA = delenVan(b, bladSam).filter((d) => d.rol === 'raamwerk').reduce((t, d) => { const [w, h] = vlak(d); return t + (w * h) / 1e6; }, 0);
+  const glazen = vormenVan(b, bladSam).filter((d) => d.rol === 'glas').map(vlak);
   const glasA = glazen.reduce((t, [w, h]) => t + (w * h) / 1e6, 0), glasL = glazen.reduce((t, [w, h]) => t + (2 * (w + h)) / 1000, 0);
   const { hout, pir, eps, multiplex, hardboard, pu } = LAMBDA;
   const [uVul, uRaam, vulNaam] = type === 'geisoleerd' ? [uLagen([[22, hout], [45, pir], [12, multiplex]]), uHout(79), 'PIR-vulling']

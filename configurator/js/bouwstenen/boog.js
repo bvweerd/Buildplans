@@ -203,7 +203,7 @@ export function boog(b, { x0, ym, zc, R, vorm = 'rond', t, hk, maat = '45x95', s
       const L = Math.round(deel.reduce((s2, v) => s2 + v.L, 0));
       let kop = null;
       for (const v of deel) {
-        const d = b.deel({ naam: lat.naam, doorsnede: maat, poly: v.poly, n: [1, 0, 0], as: v.as, lengte: kop ? v.L : L, rip: tl, ripSneden: 1, ...(lagen > 1 ? { verlijmd: true } : {}), opmerking: kop ? undefined : `lat ${tl} × ${bx} (${stroken} per ${maat.replace('x', ' × ')} gerept), koud over de mal gebogen${lagen > 1 ? `; laag ${lat.laag + 1} van ${lagen}, op de mal verlijmd (naden verspringend)` : ''}${V.gotisch ? '; in de nok loodrecht afgezaagd' : ''}` });
+        const d = b.deel({ naam: lat.naam, rol: 'boog', doorsnede: maat, poly: v.poly, n: [1, 0, 0], as: v.as, lengte: kop ? v.L : L, rip: tl, ripSneden: 1, ...(lagen > 1 ? { verlijmd: true } : {}), opmerking: kop ? undefined : `lat ${tl} × ${bx} (${stroken} per ${maat.replace('x', ' × ')} gerept), koud over de mal gebogen${lagen > 1 ? `; laag ${lat.laag + 1} van ${lagen}, op de mal verlijmd (naden verspringend)` : ''}${V.gotisch ? '; in de nok loodrecht afgezaagd' : ''}` });
         if (kop) d.vervolgVan = kop; else { kop = d; d.gebogen = true; d.stroken = stroken; }
       }
     }
@@ -214,7 +214,7 @@ export function boog(b, { x0, ym, zc, R, vorm = 'rond', t, hk, maat = '45x95', s
   const lkS = (s) => (naden.some((nd) => nd.includes(s)) ? Math.max(klosL[s], Math.min(150, klosMax(V, s, t, hk))) : klosL[s]);
   for (const s of klossen) {
     const l = lkS(s), u = klosU(V, s, t, hk, l), f = V.facet(s, x0, t);
-    b.deel({ naam: 'Klosje boog', ...klosHout, poly: [V.opKoord(x0, s, t + hk, u - l / 2), V.opKoord(x0, s, t + hk, u + l / 2), V.opKoord(x0, s, t, u + l / 2), V.opKoord(x0, s, t, u - l / 2)], n: [1, 0, 0], as: f.tan, lengte: l, opmerking: hk === t ? 'stukje lat tussen buiten- en binnenlat, nerf langs de boog' : 'tussen buiten- en binnenlat, nerf langs de boog' });
+    b.deel({ naam: 'Klosje boog', rol: 'boog', ...klosHout, poly: [V.opKoord(x0, s, t + hk, u - l / 2), V.opKoord(x0, s, t + hk, u + l / 2), V.opKoord(x0, s, t, u + l / 2), V.opKoord(x0, s, t, u - l / 2)], n: [1, 0, 0], as: f.tan, lengte: l, opmerking: hk === t ? 'stukje lat tussen buiten- en binnenlat, nerf langs de boog' : 'tussen buiten- en binnenlat, nerf langs de boog' });
   }
   for (const kant of [-1, 1]) {
     const ya = ym + kant * (R - t), yb = ym + kant * (R - t - hk);

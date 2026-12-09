@@ -256,7 +256,7 @@ function bladSamenstelling(res, sam, blad, opties) {
   let out = kader();
   // samenstelling met beplating (vlakke deur, geïsoleerde deur): vooraanzicht zonder beplating, zodat het
   // raamwerk (stijlen, regels, ribben, slotklos) te zien is
-  const beplat = delen.filter((d) => /beplating/i.test(d.naam));
+  const beplat = delen.filter((d) => d.rol === 'beplating');
   for (const v of ['voor', 'zij', 'boven']) {
     const zonder = v === 'voor' && beplat.length;
     out += aanzicht(res, VIEWS[v], s, ...pos[v], zonder ? { ...opt, delen: delen.filter((d) => !beplat.includes(d)) } : opt);

@@ -80,14 +80,14 @@ export function gevelMaten(b, p, k) {
 
 // klemlatten voor de gevelfolie
 function klemLatten(b, p, tl) {
-  const folie = p.bekleding === 'folie', KL = { doorsnede: LAT, rip: tl, ripSneden: 1 }, KSCH = 300;
+  const folie = p.bekleding === 'folie', KL = { rol: 'klemlat', doorsnede: LAT, rip: tl, ripSneden: 1 }, KSCH = 300;
   /** Plekken voor de schroeven van een klemlat (a..c langs de lat): om de ± KSCH, elk verschoven tot de punt helemaal in
    *  hout zit (op de eindboog: buitenlat of klosje, niet in een gat). */
   const klemPlekken = (a, c, punt, dir, door) => {
     const idx = ruimteIndex(b.delen), us = [];
     if (c - a < 160) us.push((a + c) / 2);
     else { const n = Math.ceil((c - a - 80) / KSCH) + 1; for (let i = 0; i < n; i++) us.push(a + 40 + ((c - a - 80) * i) / (n - 1)); }
-    const hout = (pt) => idx.kandidaten(pt, 0).some((x) => !/Klemlat/.test(x.naam) && binnen(x, pt, 0));
+    const hout = (pt) => idx.kandidaten(pt, 0).some((x) => x.rol !== 'klemlat' && binnen(x, pt, 0));
     const goed = (pos) => [2, 6, 10, 14, 18].every((k) => hout(pos.map((v, i) => v + dir[i] * (door + k))));
     const uit = [];
     for (const u of us) {
@@ -160,15 +160,15 @@ function gevelFrame(b, k, { g, xg, xm }) {
     if (vrij && sw === 70) {
       const [fa, fb] = vrij, [ga, gb] = fa === y ? [fb, y1] : [y, fa];
       const hoekG = (Math.atan2(Math.abs(zOp(gb) - zOp(ga)), gb - ga) * 180) / Math.PI;
-      const kop = b.deel({ naam, doorsnede: RG, poly: [[xg, ga, zb], [xg, gb, zb], [xg, gb, zOp(gb)], [xg, ga, zOp(ga)]], n: [1, 0, 0], as: [0, 0, 1], lengte: Math.max(V.zBinnen(fa), V.zBinnen(fb)) - zb, hoekB: Math.round(hoekG * 10) / 10, opmerking: `ingekeept voor de gording (${Math.round(gb - ga)} mm breed, ${nl(hoekG, 1)}° schuin), rest schuin tegen de boog` });
-      const st = b.deel({ naam, doorsnede: RG, poly: [[xg, fa, zb], [xg, fb, zb], [xg, fb, V.zBinnen(fb)], [xg, fa, V.zBinnen(fa)]], n: [1, 0, 0], as: [0, 0, 1], lengte: 1 });
+      const kop = b.deel({ naam, rol: 'gevelstijl', doorsnede: RG, poly: [[xg, ga, zb], [xg, gb, zb], [xg, gb, zOp(gb)], [xg, ga, zOp(ga)]], n: [1, 0, 0], as: [0, 0, 1], lengte: Math.max(V.zBinnen(fa), V.zBinnen(fb)) - zb, hoekB: Math.round(hoekG * 10) / 10, opmerking: `ingekeept voor de gording (${Math.round(gb - ga)} mm breed, ${nl(hoekG, 1)}° schuin), rest schuin tegen de boog` });
+      const st = b.deel({ naam, rol: 'gevelstijl', doorsnede: RG, poly: [[xg, fa, zb], [xg, fb, zb], [xg, fb, V.zBinnen(fb)], [xg, fa, V.zBinnen(fa)]], n: [1, 0, 0], as: [0, 0, 1], lengte: 1 });
       st.vervolgVan = kop;
       if (fa === y) { za = V.zBinnen(y); zc2 = zOp(y1); } else { za = zOp(y); zc2 = V.zBinnen(y1); }
     } else {
       const hoek = (Math.atan2(Math.abs(zc2 - za), sw) * 180) / Math.PI;
       // 45 × 95 op zijn kant: zijvlak bij y, 95 diep naar binnen, schuine bovenkant via verschuif aan de achterkant
-      if (sw === 45) b.deel({ naam, doorsnede: '45x95', poly: [[x0, y, zb], [x0 + 95, y, zb], [x0 + 95, y, za], [x0, y, za]], n: [0, 1, 0], as: [0, 0, 1], verschuif: [[0, 0, 0], [0, 0, 0], [0, 0, zc2 - za], [0, 0, zc2 - za]], lengte: Math.max(za, zc2) - zb, hoekB: Math.round(hoek * 10) / 10, opmerking: `op zijn kant (95 diep, naar binnen), bovenkant ${nl(hoek, 1)}° schuin ${onderGording ? 'onder de gording' : 'tegen de boog'}` });
-      else b.deel({ naam, doorsnede: RG, poly: [[xg, y, zb], [xg, y1, zb], [xg, y1, zc2], [xg, y, za]], n: [1, 0, 0], as: [0, 0, 1], lengte: Math.max(za, zc2) - zb, hoekB: Math.round(hoek * 10) / 10, opmerking: `bovenkant ${nl(hoek, 1)}° schuin ${onderGording ? 'onder de gording' : 'tegen de boog'}` });
+      if (sw === 45) b.deel({ naam, rol: 'gevelstijl', doorsnede: '45x95', poly: [[x0, y, zb], [x0 + 95, y, zb], [x0 + 95, y, za], [x0, y, za]], n: [0, 1, 0], as: [0, 0, 1], verschuif: [[0, 0, 0], [0, 0, 0], [0, 0, zc2 - za], [0, 0, zc2 - za]], lengte: Math.max(za, zc2) - zb, hoekB: Math.round(hoek * 10) / 10, opmerking: `op zijn kant (95 diep, naar binnen), bovenkant ${nl(hoek, 1)}° schuin ${onderGording ? 'onder de gording' : 'tegen de boog'}` });
+      else b.deel({ naam, rol: 'gevelstijl', doorsnede: RG, poly: [[xg, y, zb], [xg, y1, zb], [xg, y1, zc2], [xg, y, za]], n: [1, 0, 0], as: [0, 0, 1], lengte: Math.max(za, zc2) - zb, hoekB: Math.round(hoek * 10) / 10, opmerking: `bovenkant ${nl(hoek, 1)}° schuin ${onderGording ? 'onder de gording' : 'tegen de boog'}` });
     }
     const idx = ruimteIndex(b.delen);                // voor de schroefzoeker hieronder
     // onder: van onderaf door de voetregel of bovendorpel; boven: twee schuine schroeven in boog of gording
@@ -178,10 +178,10 @@ function gevelFrame(b, k, { g, xg, xm }) {
     for (const [yy, d, zt] of [[y, 1, za], [y1, -1, zc2]]) {
                 // zoek een hoogte en hoek waarbij de hele schroef in hout zit en de punt in boog of gording
       // dunne latten (stukjes lat als klosje): ook een kortere schroef proberen, de punt blijft dan in de binnenlat
-      const doel = /lat boog|[Gg]ording|Klosje/, hout = /lat boog|[Gg]ording|Klosje|stijl|Deurpost/;
+      const doel = new Set(['boog', 'gording']), stijlen = new Set(['gevelstijl']), hout = new Set([...doel, ...stijlen]);
       const pad = (pos, q, n) => [...Array(n)].map((_, k) => pos.map((v, i) => v + q[i] * (3 + k * 2)));
-      const op = (pt, re, tol) => idx.kandidaten(pt, tol).some((x) => re.test(x.naam) && binnen(x, pt, tol));
-      const past = (p0, q, n) => { const pts = pad(p0, q, n); return op(pts[pts.length - 1], doel, -2) && op(pts[1], /stijl|Deurpost/, -2) && pts.every((pt) => op(pt, hout, 0.6)); };
+      const op = (pt, rollen, tol) => idx.kandidaten(pt, tol).some((x) => rollen.has(x.rol) && binnen(x, pt, tol));
+      const past = (p0, q, n) => { const pts = pad(p0, q, n); return op(pts[pts.length - 1], doel, -2) && op(pts[1], stijlen, -2) && pts.every((pt) => op(pt, hout, 0.6)); };
       let pos = [xm, yy, zt - 40], dir = norm([0, d * 0.45, 0.89]), n = 38;
       const zoekt = () => {
         for (const nn of [38, 28, 48]) {
