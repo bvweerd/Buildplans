@@ -138,20 +138,54 @@ zoeken).
 - **Deuvelmal** of centreerpennen Ø 8.
 - **Verzinkboor**, voor houtschroeven in hardhout of vlak bij de rand.
 
-## Samengevat: de boodschappenlijst
+## Samengevat: de boodschappenlijst met prijzen
 
-**Binnen** (verzinkt):
-- houtschroef 4 × 35, 4 × 50, 4 × 60: 200 st van elk, en 4 × 30 en 4 × 45: 100 st van elk;
-- constructieschroef 5 × 80: 400 st; 5 × 60: 200 st; 5 × 90 en 5 × 120: 100 st van elk;
-- constructieschroef 6 × 140: 100 st; 6 × 120: 50 st;
-- slotbout M10 × 110: 25 st, M10 × 150: 10 st, met 50 moeren M10 en 50 houtringen 11 × 34;
-- houtdeuvels Ø 8 × 40: 100 st; houtlijm D3;
-- hoekbeslag 70 × 70 × 55: 10 st, 40 × 40 × 20: 10 st, ankerschroeven 5 × 35: 100 st.
+Richtprijzen uit de catalogus van de configurator (`catalogus/bevestiging_se.yaml`, Byggmax/Bauhaus/Hornbach,
+november 2026), per stuk uitgerekend. In de winkel koop je per verpakking, en grote dozen zijn per stuk vaak
+goedkoper: reken op 10–20 % verschil. Bitjes en boren zitten er niet bij (± 200–300 kr extra).
 
-**Buiten** (RVS A2):
-- terrasschroef 4,2 × 42 en 4,2 × 55: 250 st van elk;
-- constructieschroef 5 × 60 en 5 × 80: 100 st van elk;
-- borgmoeren M10 (DIN 985) en ringen voor de bouten van buitenmeubels.
+### Binnen (verzinkt): ± 1 660 kr
+
+| Wat | Aantal | Per stuk | Totaal |
+|---|---:|---:|---:|
+| Houtschroef 4 × 30 | 100 | 0,18 kr | 18 kr |
+| Houtschroef 4 × 35 | 200 | 0,21 kr | 42 kr |
+| Houtschroef 4 × 45 | 100 | 0,27 kr | 27 kr |
+| Houtschroef 4 × 50 | 200 | 0,30 kr | 60 kr |
+| Houtschroef 4 × 60 | 200 | 0,36 kr | 72 kr |
+| Constructieschroef 5 × 60 | 200 | 0,42 kr | 84 kr |
+| **Constructieschroef 5 × 80** | **400** | 0,56 kr | 224 kr |
+| Constructieschroef 5 × 90 | 100 | 0,63 kr | 63 kr |
+| Constructieschroef 5 × 120 | 100 | 0,84 kr | 84 kr |
+| Constructieschroef 6 × 120 | 50 | 1,44 kr | 72 kr |
+| Constructieschroef 6 × 140 | 100 | 1,68 kr | 168 kr |
+| Slotbout M10 × 110 | 25 | 6,60 kr | 165 kr |
+| Slotbout M10 × 150 | 10 | 9,00 kr | 90 kr |
+| Moer M10 | 50 | 0,60 kr | 30 kr |
+| Ring M10 groot (houtring of carrosseriering) | 50 | 0,50 kr | 25 kr |
+| Houtdeuvel Ø 8 × 40 | 100 | 0,80 kr | 80 kr |
+| Houtlijm D3, 750 ml | 1 | 79,95 kr | 80 kr |
+| Hoekbeslag 70 × 70 × 55 versterkt | 10 | 8,95 kr | 90 kr |
+| Hoekbeslag 40 × 40 × 20 | 10 | 5,95 kr | 60 kr |
+| Ankerschroeven 5 × 35, doos van 100 | 1 | 129 kr | 129 kr |
+| **Totaal binnen** | | | **± 1 660 kr** |
+
+### Buiten (RVS A2): ± 815 kr
+
+| Wat | Aantal | Per stuk | Totaal |
+|---|---:|---:|---:|
+| Terrasschroef 4,2 × 42 | 250 | 0,80 kr | 199 kr |
+| Terrasschroef 4,2 × 55 | 250 | 1,04 kr | 261 kr |
+| Constructieschroef 5 × 60 | 100 | 1,14 kr | 114 kr |
+| Constructieschroef 5 × 80 | 100 | 1,52 kr | 152 kr |
+| Borgmoer M10 (DIN 985)¹ | 25 | 2,00 kr | 50 kr |
+| Ring M10 groot | 25 | 1,50 kr | 38 kr |
+| **Totaal buiten** | | | **± 815 kr** |
+
+¹ Gerekend als een gewone RVS-moer; een borgmoer met nylon ring kost iets meer.
+
+**Alles samen: ± 2 500 kr** (grofweg € 220). RVS kost per schroef 2 tot 3 keer zoveel als verzinkt. Wil je het
+goedkoper, begin dan met de binnenlijst en koop het RVS bij je eerste buitenproject.
 
 ## Per project kopen (staat in de bestellijst van het ontwerp)
 
