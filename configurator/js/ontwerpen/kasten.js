@@ -1,5 +1,6 @@
 // Presets van de kastfamilie (zie kast.js).
 import { maakKast } from './kast.js';
+import { parseMaat } from '../kern/catalogus.js';
 
 export const boekenkast = maakKast({ // #49
   id: 'boekenkast', naam: 'Boekenkast', sv: 'Bokhylla', categorie: 'Woonkamer',
@@ -52,5 +53,56 @@ export const dressoir = maakKast({ // #46
   lastPerM: 0.3, lastNaam: 'servies (30 kg/m)',
 });
 
+// IKEA SAMLA-boxen: lengte × breedte × hoogte mét deksel (mm, ikea.com), en een ruime vulmassa per box.
+const BOXEN = {
+  samla5: { naam: 'SAMLA 5 l', L: 280, W: 200, H: 140, kg: 3 },
+  samla11: { naam: 'SAMLA 11 l', L: 390, W: 280, H: 140, kg: 6 },
+  samla22: { naam: 'SAMLA 22 l', L: 390, W: 280, H: 280, kg: 12 },
+  samla45: { naam: 'SAMLA 45 l', L: 570, W: 390, H: 280, kg: 20 },
+  samla65: { naam: 'SAMLA 65 l', L: 570, W: 390, H: 430, kg: 25 },
+  samla55: { naam: 'SAMLA 55 l (plat)', L: 790, W: 570, H: 180, kg: 20 },
+  samla130: { naam: 'SAMLA 130 l', L: 790, W: 570, H: 430, kg: 35 },
+};
+const ZIJSPELING = 15, BOVENSPELING = 30, ACHTERSPELING = 10;   // tussen de boxen, boven het deksel (eruit kantelen), achter
+const VOORREGEL = 69;                                            // voorregel onder het bovenblad hangt in het bovenste vak
+
+export const boxenstelling = maakKast({
+  id: 'boxenstelling', naam: 'Stellingkast voor opbergboxen (IKEA SAMLA)', sv: 'Hylla för förvaringslådor', categorie: 'Opbergen',
+  beschrijving: 'Open stellingkast met legplanken op maat van IKEA SAMLA-boxen: kies de box en hoeveel er naast elkaar en boven elkaar staan, de kast volgt.',
+  std: { kolommen: 2, rijen: 4, onderkant: 'plint', achterwand: true, zijkant: 'dicht', legplank: '21x118' },
+  bereik: { breedte: [400, 2400], hoogte: [400, 2400], diepte: [200, 820], kolommen: 4, rijen: 8 },
+  afgeleid: {
+    parameters: [
+      { id: 'box', label: 'Box', groep: 'Boxen', type: 'keuze', standaard: 'samla22', opties: Object.entries(BOXEN).map(([waarde, x]) => ({ waarde, label: `${x.naam} – ${x.L / 10} × ${x.W / 10} × ${x.H / 10} cm` })) },
+      { id: 'richting', label: 'Box in het vak', groep: 'Boxen', type: 'keuze', standaard: 'smal', opties: [{ waarde: 'smal', label: 'Smalle kant naar voren (diep)' }, { waarde: 'breed', label: 'Lange kant naar voren (ondiep)' }] },
+      { id: 'perVak', label: 'Boxen naast elkaar per vak', groep: 'Boxen', type: 'getal', min: 1, max: 4, stap: 1, standaard: 2 },
+    ],
+    maten(p, b) {
+      const x = BOXEN[p.box], breed = p.richting === 'breed';
+      const bw = breed ? x.L : x.W, bd = breed ? x.W : x.L;
+      const { t: ps, w: pd } = parseMaat(p.staander), tp = parseMaat(p.legplank).t;
+      const cw = p.perVak * bw + (p.perVak + 1) * ZIJSPELING, hr = x.H + BOVENSPELING;
+      const zbot = (p.onderkant === 'poten' ? Math.max(60, p.pootHoogte) : p.onderkant === 'plint' ? 70 : 0) + 69;
+      let R = p.rijen;
+      const hoogte = (n) => zbot + n * (tp + hr) + VOORREGEL + tp;
+      while (R > 1 && hoogte(R) > 2400) R--;
+      if (R < p.rijen) b.aangepast(`Rijen begrensd op ${R}: met ${p.rijen} rijen ${x.naam} wordt de kast hoger dan 2,4 m.`);
+      const breedteBij = (k) => 2 * ps + k * cw + (k - 1) * 45;
+      let K = p.kolommen;
+      while (K > 1 && breedteBij(K) > 2400) K--;
+      if (breedteBij(K) > 2400) { b.melding('fout', `Eén vak met ${p.perVak} × ${x.naam} wordt ${Math.round(breedteBij(1))} mm breed: minder boxen per vak.`); return {}; }
+      if (K < p.kolommen) b.aangepast(`Kolommen begrensd op ${K}: met ${p.kolommen} kolommen wordt de kast breder dan 2,4 m.`);
+      const breedte = breedteBij(K);
+      const diepte = Math.max(bd + ACHTERSPELING, 2 * pd + 60);
+      const n = K * R * p.perVak;
+      return {
+        breedte, hoogte: hoogte(R), diepte, rijen: R, kolommen: K, extraBoven: VOORREGEL,
+        lastPerM: (x.kg * 9.81 / (bw + ZIJSPELING)) * (300 / diepte), lastNaam: `${x.naam} gevuld (± ${x.kg} kg per box)`,
+        info: (_p, wc, hrr) => [['Boxen', `${n} × ${x.naam} (${x.L / 10} × ${x.W / 10} × ${x.H / 10} cm), ${p.perVak} per vak, ${Math.round((wc - p.perVak * bw) / (p.perVak + 1))} mm ertussen, ${Math.round(hrr - x.H)} mm boven het deksel`]],
+      };
+    },
+  },
+});
+
 /** De ontwerpen in dit bestand (voor het register in index.js). */
-export const ontwerpen = [boekenkast, vakkenkast, nachtkastje, platenkast, schoenenkast, dressoir];
+export const ontwerpen = [boekenkast, vakkenkast, nachtkastje, platenkast, schoenenkast, dressoir, boxenstelling];

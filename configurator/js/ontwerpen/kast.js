@@ -16,7 +16,7 @@ const PLAAT = {
 /** preset: {id, naam, sv, categorie, beschrijving, std:{breedte,hoogte,diepte,kolommen,rijen,onderkant,achterwand,plaat}, bereik:{...}, lastPerM (N/mm), lastNaam} */
 export function maakKast(preset) {
   const s = preset.std, r = preset.bereik;
-  return {
+  const kast = {
     id: preset.id, naam: preset.naam, sv: preset.sv, categorie: preset.categorie, buiten: false, beschrijving: preset.beschrijving,
     parameters: [
       { id: 'breedte', label: 'Breedte', groep: 'Afmetingen', type: 'getal', eenheid: 'mm', min: r.breedte[0], max: r.breedte[1], stap: 10, standaard: s.breedte },
@@ -40,6 +40,23 @@ export function maakKast(preset) {
     groepen: () => ['konstruktionsvirke', 'planhyvlat'],
     bevMat: () => 'forzinkad',
     bouw(p, b) { if (p.constructie === 'massief') bouwMassief(p, b, preset); else bouwKast(p, b, preset); },
+  };
+  if (preset.afgeleid) afgeleideMaten(kast, preset);
+  return kast;
+}
+
+/**
+ * Kast waarvan breedte, hoogte en diepte volgen uit wat erin moet (bv. opbergboxen): de maat-parameters vervallen,
+ * `preset.afgeleid.parameters` komen erbij en `preset.afgeleid.maten(p, b)` geeft { breedte, hoogte, diepte, ... }
+ * terug (overige velden komen als preset-overrides mee: lastPerM, lastNaam, info, extraBoven). Alleen massief.
+ */
+function afgeleideMaten(kast, preset) {
+  const weg = new Set(['breedte', 'hoogte', 'diepte', 'constructie', 'deuren', ...(preset.afgeleid.weg ?? [])]);
+  kast.parameters = [...preset.afgeleid.parameters, ...kast.parameters.filter((d) => !weg.has(d.id))];
+  kast.bouw = (p, b) => {
+    const { breedte, hoogte, diepte, rijen = p.rijen, kolommen = p.kolommen, ...over } = preset.afgeleid.maten(p, b);
+    if (!breedte) { b.afbreken(); return; }
+    bouwMassief({ ...p, breedte, hoogte, diepte, rijen, kolommen, constructie: 'massief', deuren: false }, b, { ...preset, ...over });
   };
 }
 
@@ -181,7 +198,8 @@ function massiefIndeling(p, b, preset) {
   const zr0 = hPoot, zbot = zr0 + rH;                   // onderkant regels (= onderkant voor- en zijkant), onderkant bodem
   const zTop = H - tp;                                  // onderkant bovenblad
   const cw = (B - 2 * ps - (k - 1) * tD) / k;           // breedte vak
-  const hr = (zTop - zbot - R * tp) / R;                // vrije hoogte per vak
+  const extraBoven = preset.extraBoven ?? 0;            // bovenste vak zoveel hoger (bv. voor de voorregel boven)
+  const hr = (zTop - zbot - R * tp - extraBoven) / R;   // vrije hoogte per vak
   if (cw < 150 || hr < 120) { b.melding('fout', `Vakken te klein (${Math.round(cw)} × ${Math.round(hr)} mm): minder rijen/kolommen of een grotere kast.`); b.afbreken(); return null; }
   const xL = (j) => -X + ps + j * (cw + tD);            // linkerkant vak j
   const zPlank = (i) => zbot + i * (tp + hr);           // onderkant plank i (0 = bodem)
