@@ -49,6 +49,7 @@ import { ontwerpen as keuken } from './keuken.js';
 import { ontwerpen as kleinetafels } from './kleinetafels.js';
 import palletbank from './palletbank.js';
 import containerberging from './containerberging.js';
+import palletstelling from './palletstelling.js';
 import { ontwerpen as sauna } from './sauna.js';
 import { ontwerpen as decoratie } from './decoratie.js';
 import { ontwerpen as varianten } from './varianten.js';
@@ -68,7 +69,7 @@ export const ontwerpen = [
   ...kisten,
   ...rekken, kledingrek,
   ...bedden, stapelbed, ...vlonders, ...werkplaats, ...wand,
-  tuinopslag[0], tuinopslag[1], pergolas[0], dieren[0], zandbak, compostbak, pergolas[1], dieren[1], tuinopslag[2], ...berging, tuinhuis, ...overkapping, ...kas, ...tunnelkas, ...keuken, ...kleinetafels, palletbank, containerberging, ...sauna, ...decoratie, ...varianten,
+  tuinopslag[0], tuinopslag[1], pergolas[0], dieren[0], zandbak, compostbak, pergolas[1], dieren[1], tuinopslag[2], ...berging, tuinhuis, ...overkapping, ...kas, ...tunnelkas, ...keuken, ...kleinetafels, palletbank, palletstelling, containerberging, ...sauna, ...decoratie, ...varianten,
 ];
 
 /** Controleert bij het laden of elk ontwerp de velden heeft die de rest van de app verwacht. */
