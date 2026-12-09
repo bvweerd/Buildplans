@@ -6,9 +6,12 @@ Levende lijst: alleen wat nog openstaat. Afgerond werk staat in de git-geschiede
 
 ## Ontwerpwerk
 
-- [ ] **Hoekloungebank: lange constructieschroeven frame–frame en frame–stijl** (standaard o.a. `poot–langsregel` en
-      `poot–kopregel` 140 mm, `regel–dwarsregel` en `zitframe–rugstijl` 120 mm): poot náást de regel met bouten
-      (rugleuning-les).
+- [ ] **Lange schroeven poot–regel in andere meubels** (`node tools/langeschroeven.mjs` toetst alleen regel–plank):
+      afkortzaagtafel (`poot–dwarsregel` 160, `poot–langsregel` 140), kanorek (`poot–langsregel` 140), hoofdeinde
+      (`staander–regel` 140), saunabank (`ligger–poot` 140), werkbank (`poot–korte regel` 120), restenrek
+      (`staander–langsregel` 120), containerberging (`paal–zijregel` 160), spalje (`paal–regel` 180), pergola
+      (`paal–dwarsregel` 140). Zoals de hoekloungebank: poot náást de regel met slotbouten, T-verbindingen ≤ 100 mm
+      (rugleuning-les). Regelwerk van gebouwen (tuinhuis, kas, berghok, overkapping) is timmermanswerk en blijft.
 - [ ] **Afwerking, volgende ronde**: sierdetails waar het past (kraal, schaduwvoeg) en houten grepen als keuze naast
       zwart beslag. Ronde 1–3 (close-ups van alle families) zijn gedaan.
 

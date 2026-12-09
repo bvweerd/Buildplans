@@ -129,7 +129,10 @@ door `analyse/controle.js` (regelnummer erbij) of een tool.
 - **Rugplanken vóór de stijlen, van achteren geschroefd**: rugplanken lopen vóór de rugstijl of rugklamp langs (bij een
   boombank in verstek op de hoeklijn, zoals de zitting) en worden van achteren door de klamp geschroefd – geen deuvels
   in de kopse kant (buiten zwak), geen planken tussen de stijlen geklemd. Poot en regel: de poot náást de regel met
-  bouten, niet een lange schroef in de kopse kant van de poot (rugleuning-les).
+  bouten, niet een lange schroef in de kopse kant van de poot (rugleuning-les). Ook in een zitframe: palen náást de
+  langsregels met slotbouten M10, kop- en dwarsregels als T-verbinding met schroeven ≤ 100 mm, frames onderling met
+  een bout door de palen; onder deksels ligt de voorkant een klamphoogte lager, zodat elke dekselplank op een klamp
+  zit (hoekloungebank-les).
 - **Kasten als romp**: zijkant begint even laag als de voorkant (onderregel); bodem en bovenblad lopen door; tussen
   de vakken een dichte tussenwand; deuren werken bij elk aantal kolommen (dressoir-les). **Open kast**: bovenin een
   voorregel tussen de staanders, gelijk met de voorkant, per vak aansluitend op staander én tussenwand (tvmeubel-les); draaglatten 8 mm terug en voor-onder afgeschuind
