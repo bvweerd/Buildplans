@@ -1,13 +1,14 @@
 # Open werk
 
 Levende lijst: alleen wat nog openstaat. Afgerond werk staat in de git-geschiedenis. Bij elk item: eerst de guards
-(CLAUDE.md), dan opbouwen uit bouwstenen, dan `node tools/review.mjs <id>`. Open punten in de code zelf (lange
-functies, typecontrole van de ontwerpen, namen als betekenis): [architectuur.md](architectuur.md#open).
+(CLAUDE.md), dan opbouwen uit bouwstenen, dan `node tools/review.mjs <id>`. Open punten in de code zelf:
+[architectuur.md](architectuur.md#open).
 
 ## Ontwerpwerk
 
-- [ ] **Hoekbank: lange constructieschroeven frame–frame en frame–stijl** (120–160 mm, bv. `langsregel–tussenpoot`
-      160 mm, `zitframe–rugstijl` 140 mm): poot náást de regel met bouten, zoals bij de hoekloungebank (rugleuning-les).
+- [ ] **Hoekloungebank: lange constructieschroeven frame–frame en frame–stijl** (standaard o.a. `poot–langsregel` en
+      `poot–kopregel` 140 mm, `regel–dwarsregel` en `zitframe–rugstijl` 120 mm): poot náást de regel met bouten
+      (rugleuning-les).
 - [ ] **Afwerking, volgende ronde**: sierdetails waar het past (kraal, schaduwvoeg) en houten grepen als keuze naast
       zwart beslag. Ronde 1–3 (close-ups van alle families) zijn gedaan.
 
