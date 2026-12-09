@@ -2,6 +2,7 @@
 import { maakKast } from './kast.js';
 import { parseMaat } from '../kern/catalogus.js';
 import { boxParameters, boxVak, boxInfo } from '../bouwstenen/boxen.js';
+import { past } from '../bouwstenen/balk.js';
 
 export const boekenkast = maakKast({ // #49
   id: 'boekenkast', naam: 'Boekenkast', sv: 'Bokhylla', categorie: 'Woonkamer',
@@ -65,7 +66,13 @@ export const boxenstelling = maakKast({
     parameters: boxParameters(),
     maten(p, b) {
       const { x, cw, hr, d, q } = boxVak(p);
-      const { t: ps, w: pd } = parseMaat(p.staander), tp = parseMaat(p.legplank).t;
+      const { t: ps, w: pd } = parseMaat(p.staander);
+      // legplank: dikker als de gekozen plank onder de volle boxen te veel doorbuigt (4 grote boxen op een rij)
+      const dBox = Math.max(d, 2 * pd + 60);
+      const houdt = (m) => { const { t, w } = parseMaat(m); return past(t, w, cw, (q * w) / dBox); };
+      const legplank = [p.legplank, '45x95', '45x120'].find(houdt) ?? '45x120';
+      if (legplank !== p.legplank) b.aangepast(`Legplanken ${legplank.replace('x', ' × ')}: ${p.legplank.replace('x', ' × ')} buigt onder ${p.perVak} volle ${x.naam} over ${Math.round(cw)} mm te veel door.`);
+      const tp = parseMaat(legplank).t;
       const zbot = (p.onderkant === 'poten' ? Math.max(60, p.pootHoogte) : p.onderkant === 'plint' ? 70 : 0) + 69;
       let R = p.rijen;
       const hoogte = (n) => zbot + n * (tp + hr) + VOORREGEL + tp;
@@ -77,10 +84,10 @@ export const boxenstelling = maakKast({
       if (breedteBij(K) > 2400) { b.melding('fout', `Eén vak met ${p.perVak} × ${x.naam} wordt ${Math.round(breedteBij(1))} mm breed: minder boxen per vak.`); return {}; }
       if (K < p.kolommen) b.aangepast(`Kolommen begrensd op ${K}: met ${p.kolommen} kolommen wordt de kast breder dan 2,4 m.`);
       const breedte = breedteBij(K);
-      const diepte = Math.max(d, 2 * pd + 60);
+      const diepte = dBox;
       const n = K * R * p.perVak;
       return {
-        breedte, hoogte: hoogte(R), diepte, rijen: R, kolommen: K, extraBoven: VOORREGEL,
+        breedte, hoogte: hoogte(R), diepte, rijen: R, kolommen: K, legplank, extraBoven: VOORREGEL,
         lastPerM: q * (300 / diepte), lastNaam: `${x.naam} gevuld (± ${x.kg} kg per box)`,
         info: (_p, wc, hrr) => [boxInfo(p, n, wc, hrr)],
       };

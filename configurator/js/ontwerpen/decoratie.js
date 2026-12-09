@@ -41,7 +41,7 @@ export const fotolijst = { // #57
 };
 
 export const kerstboom = { // #91
-  id: 'kerstboom', naam: 'Houten kerstboom', sv: 'Julgran i trä', categorie: 'Seizoen & decoratie', buiten: false,
+  id: 'kerstboom', naam: 'Kerstboom', sv: 'Julgran i trä', categorie: 'Seizoen & decoratie', buiten: false,
   beschrijving: 'Scandinavische houten kerstboom: latten van afnemende lengte op een middenpaal, om en om gedraaid, op een kruisvoet.',
   parameters: [
     { id: 'hoogte', label: 'Hoogte', groep: 'Afmetingen', type: 'getal', eenheid: 'mm', min: 600, max: 2000, stap: 10, standaard: 1500 },

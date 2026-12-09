@@ -54,9 +54,9 @@ function afgeleideMaten(kast, preset) {
   const weg = new Set(['breedte', 'hoogte', 'diepte', 'constructie', 'deuren', ...(preset.afgeleid.weg ?? [])]);
   kast.parameters = [...preset.afgeleid.parameters, ...kast.parameters.filter((d) => !weg.has(d.id))];
   kast.bouw = (p, b) => {
-    const { breedte, hoogte, diepte, rijen = p.rijen, kolommen = p.kolommen, ...over } = preset.afgeleid.maten(p, b);
+    const { breedte, hoogte, diepte, rijen = p.rijen, kolommen = p.kolommen, legplank = p.legplank, ...over } = preset.afgeleid.maten(p, b);
     if (!breedte) { b.afbreken(); return; }
-    bouwMassief({ ...p, breedte, hoogte, diepte, rijen, kolommen, constructie: 'massief', deuren: false }, b, { ...preset, ...over });
+    bouwMassief({ ...p, breedte, hoogte, diepte, rijen, kolommen, legplank, constructie: 'massief', deuren: false }, b, { ...preset, ...over });
   };
 }
 
