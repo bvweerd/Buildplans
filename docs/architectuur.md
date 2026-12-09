@@ -98,8 +98,5 @@ Object.assign(k, fundering(b, p, k));
 - **Typecontrole van de ontwerpen** (`ontwerpen/`, ± 100 meldingen, vooral `string | number` uit parameters en
   optionele opties van bouwstenen), en `uitvoer/viewer3d.js` en `app/start.js`. Per bestand toevoegen aan
   `tsconfig.typen.json` zodra het schoon is.
-- **Namen als betekenis** die nog over zijn: de afwerkingstabel van de overkapping (`overkapping/afwerking.js`,
-  o.a. de deurnamen uit `deur.js`) en de steunzoeker van de rugwand in de hoekbank (`hoekbank.js`). Omzetten naar
-  `rol` of `afwerken: false` bij het maken.
 - **`res.model` is de Bouwer**: een plat, bevroren model (`b.alsModel()`) is niet gemaakt; het kost nu niets, maar de
   uitvoer zou methodes kunnen aanroepen. Eventueel in de check-modus bevriezen.

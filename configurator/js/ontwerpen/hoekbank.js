@@ -207,19 +207,19 @@ export const hoekloungebank = {
       const n = Math.max(2, Math.ceil((uLaatst - uStijl0) / 600) + 1);
       const us = Array.from({ length: n }, (_, i) => uStijl0 + (i * (uLaatst - uStijl0)) / (n - 1));
       const lat = uLat0 < uStijl0 - 45 ? [uLat0, ...us] : us;
-      for (const u of lat) blok(sw, 'Hoeklat rugwand', HL, [u, tc, 0], [u + 45, tc + 45, hTop]);
+      for (const u of lat) blok(sw, 'Hoeklat rugwand', HL, [u, tc, 0], [u + 45, tc + 45, hTop], { rol: 'rugdrager' });
       liggend(sw, 'Rugbekleding achter', uBuiten0, uEind, tc, -1, 50, hTop, 'achterplank–hoeklat');
       // schuine stijlen
       const zb = zr1, vFb = vF(zb) - tc / cA;
       for (const u of us) {
         const poly = [[u, vFb - 70 / cA, zb], [u, vFb, zb], [u, vF(hTop) - tc / cA, hTop], [u, tc + 45, hTop]];
-        b.deel({ naam: 'Rugstijl (schuin)', doorsnede: '45x70', poly: poly.map((q) => P(sw, ...q)), n: P(sw, 1, 0, 0), as: norm(P(sw, 0, -sA, cA)), lengte: (hTop - zb) / cA + 70 * tA, hoekA: p.rughoek ?? 12, hoekB: p.rughoek ?? 12, opmerking: 'beide uiteinden horizontaal afgezaagd' });
+        b.deel({ naam: 'Rugstijl (schuin)', rol: 'rugdrager', doorsnede: '45x70', poly: poly.map((q) => P(sw, ...q)), n: P(sw, 1, 0, 0), as: norm(P(sw, 0, -sA, cA)), lengte: (hTop - zb) / cA + 70 * tA, hoekA: p.rughoek ?? 12, hoekB: p.rughoek ?? 12, opmerking: 'beide uiteinden horizontaal afgezaagd' });
         const rs = steun(P(sw, u + 22.5, v0 + 22.5, zb - 10), []), zl = rs ? ext(sw, rs, 'z')[0] : 0;
         if (rs && zb - zl <= 95) for (const dv of [-10, 10]) schroef(sw, [u + 22.5, v0 + 22.5 + dv, zl], [0, 0, 1], { door: zb - zl, ontvang: 100, inslag: 45, type: schroefType(zb - zl + 45), label: 'zitframe–rugstijl (van onderaf)' });
         if (lat.includes(u)) {
           // vulklos (wig) tussen hoeklat en schuine stijl; schuin door stijl en klos in de hoeklat
           const h = 150;
-          b.deel({ naam: 'Vulklos', doorsnede: '45x45', poly: [[u, tc + 45, hTop], [u, tc + 45, hTop - h], [u, tc + 45 + h * tA, hTop - h]].map((q) => P(sw, ...q)), n: P(sw, 1, 0, 0), as: [0, 0, 1], lengte: h, opmerking: `wig ${p.rughoek ?? 12}°, lijmen` });
+          b.deel({ naam: 'Vulklos', rol: 'rugdrager', doorsnede: '45x45', poly: [[u, tc + 45, hTop], [u, tc + 45, hTop - h], [u, tc + 45 + h * tA, hTop - h]].map((q) => P(sw, ...q)), n: P(sw, 1, 0, 0), as: [0, 0, 1], lengte: h, opmerking: `wig ${p.rughoek ?? 12}°, lijmen` });
           schroef(sw, [u + 22.5, tc + 45 + 30, hTop], norm([0, -0.45, -0.89]), { door: 67, ontvang: 45, inslag: 33, type: 'konstruktionsskruv5', label: 'rugstijl–vulklos–hoeklat (schuin, + lijm, onder de afdekplank)' });
           b.lijmen(1);
         }
@@ -251,7 +251,7 @@ export const hoekloungebank = {
         const gevonden = new Map();
         for (let vv = q.a0 + 10; vv <= q.a1 - 10; vv += 5) for (const zz of [zK0 + 40, zK0 + 120, Math.min(topV(vv), hTop) - 100, Math.min(topV(vv), hTop) - 35]) {
           if (zz < zK0 + 20) continue;
-          const d = steun(P(sw, uK - 6, vv, zz), [kp]); if (!d || !/^(Hoeklat|Rugstijl|Vulklos)/.test(d.naam)) continue;
+          const d = steun(P(sw, uK - 6, vv, zz), [kp]); if (d?.rol !== 'rugdrager') continue;   // hoeklat, schuine rugstijl of vulklos
           if (!binnen(d, P(sw, uK - 20, vv, zz), -8)) continue;
           const l = gevonden.get(d) ?? []; l.push([vv, zz]); gevonden.set(d, l);
         }
