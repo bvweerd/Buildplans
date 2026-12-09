@@ -70,9 +70,20 @@ function bouwTafel(p, b, preset) {
   const zwaar = tz >= 40;
 
   const nBlad0 = b.delen.length;
-  // de buitenste plank moet tot op het hoekbalkje naast de zarge reiken: zo nodig blijven de buitenste planken vol en
-  // komt de gerepte plank in het midden (anders zou de overstek begrensd moeten worden)
-  // (dun blad ≤ 28 mm); een dik blad wordt door de zarge geschroefd en moet daar ruim op liggen
+  const k = { H, buiten, deuvels, nBlad0, ov, terug, tp, tt, tz, wp, wz, zwaar };
+  const bladUit = bladMaken(p, b, preset, k);
+  if (!bladUit) return;
+  Object.assign(k, bladUit);
+  Object.assign(k, verbindingen(p, b, preset, k));
+  Object.assign(k, frames(p, b, preset, k));
+  bladVastzetten(p, b, preset, k);
+  onderplank(p, b, preset, k);
+  sterkteEnInfo(p, b, preset, k);
+}
+
+/** Blad: losse of verlijmde planken of plaat; de buitenste plank reikt tot op het hoekbalkje. null als het niet past. */
+function bladMaken(p, b, preset, k) {
+  const { H, buiten, deuvels, ov, terug, tp, tt, tz, wp, wz } = k;
   const reik = tt <= 28 ? terug + tz + Math.min(24, (buiten ? HOEKBALKJE.buiten : HOEKBALKJE.binnen).b) : terug + tz / 2 + 15;
   const blad = bouwBlad(b, p, { x0: -p.lengte / 2, x1: p.lengte / 2, y0: -p.breedte / 2, y1: p.breedte / 2, z: H - tt, buiten, naam: preset.zitten ? 'Zitplank' : 'Bladplank', overstek: p.overstek + reik - 30 });
   const nBlad1 = b.delen.length;
@@ -90,10 +101,10 @@ function bouwTafel(p, b, preset) {
   const [px, py] = tp === wp ? [tp, tp] : [wp, tp];
   if (xo * 2 < 2 * px + 100 || yo * 2 < 2 * py + 100) {
     b.melding('fout', 'Te klein voor deze poten en overstek: verklein de overstek of kies dunnere poten.');
-    b.afbreken(); return;
+    b.afbreken(); return null;
   }
   const hp = H - tt;
-  if (hp - wz < 100) { b.melding('fout', 'Te laag voor deze zarge.'); b.afbreken(); return; }
+  if (hp - wz < 100) { b.melding('fout', 'Te laag voor deze zarge.'); b.afbreken(); return null; }
 
   const zW = preset.wielen ? 75 : 0;                   // zwenkwielen Ø50: ± 75 mm bouwhoogte
   const poten = (sx) => { for (const sy of [1, -1]) {
@@ -110,15 +121,20 @@ function bouwTafel(p, b, preset) {
 
   const lx = 2 * xo - 2 * px, ly = 2 * yo - 2 * py;
   const klosTekst = (metBlad) => (deuvels && metBlad ? `2 deuvels + lijm per uiteinde in de poot${metBlad ? ' + hoekbalkje onder het blad' : ''}` : `hoekklossen aan de binnenzijde${metBlad ? ' + hoekbalkje onder het blad' : ''} (lijmen en schroeven)`);
-  // deuvels zarge–poot: Ø8 × 50 in een zarge van 21, Ø10 × 60 vanaf 28 dik; half in de kopse kant, half in de poot
-  let nDeuvel = 0;
+  return { B, L, blad, hp, klosTekst, lx, ly, nBlad1, poten, px, py, xo, yo };
+}
+
+/** Verbindingen zarge–poot (deuvels of hoekklossen) en het zijframe. */
+function verbindingen(p, b, preset, k) {
+  const { blad, buiten, deuvels, klosTekst, lx, ly, px, py, tt, xo, yo } = k;
+  const deuvelTeller = { n: 0 };
   const deuvelVerbinding = (lang, e, vlak, mid, z0, w, t) => {
     const d = t <= 22 ? 8 : 10, Ld = t <= 22 ? 50 : 60, sprong = d + 8;
     const zs = [z0 + 15, z0 + w - 15 - sprong].map((z) => z + (lang ? 0 : sprong));
     for (const z of zs) {
       const pos = lang ? [e * (vlak - Ld / 2), mid, z] : [mid, e * (vlak - Ld / 2), z], dir = lang ? [e, 0, 0] : [0, e, 0];
       b.gat({ pos, dir, d, L: Ld, label: `deuvel Ø${d} × ${Ld} + lijm (zarge–poot, ${Ld / 2} mm in elk deel)` });
-      nDeuvel++;
+      deuvelTeller.n++;
     }
     const v = lang ? (z) => [e * vlak, mid, z] : (z) => [mid, e * vlak, z];
     b.lijmLijn(v(z0 + 3), v(z0 + w - 3));
@@ -195,7 +211,12 @@ function bouwTafel(p, b, preset) {
     }
   };
   const zRects = [], bRects = [];
-  // onderregel (bij een onderplank): maat en hoogte vooraf, want de korte onderregel hoort bij het zijframe
+  return { bRects, deuvelTeller, zRects, zarge };
+}
+
+/** Onderregel, de twee zijframes en de lange zarges. */
+function frames(p, b, preset, k) {
+  const { buiten, deuvelTeller, deuvels, hp, poten, tz, wz, zarge, zwaar } = k;
   const regelOnder = zwaar ? '45x45' : '21x43', latOnder = buiten ? '28x120' : zwaar ? '22x145' : '21x95';
   const zrOnder = Math.min(preset.onderplankHoogte ?? 120, hp * 0.25);
   const metOnder = p.onderplank && zrOnder + parseMaat(regelOnder).w + parseMaat(latOnder).t <= hp - wz - 40;
@@ -209,10 +230,13 @@ function bouwTafel(p, b, preset) {
     b.eind();
   }
   zarge(hp - wz, p.zarge, 'Zarge', true, 'lang');
-  if (nDeuvel) b.artikel('houtdeuvel', nDeuvel, `deuvels Ø${tz <= 22 ? 8 : 10} zarge–poot (geribbeld, met houtlijm)`);
-  // delen van het blad die tussen de vaste schroefposities vallen (smalle plank, plank boven de hoek, klein blad):
-  // van onderaf door het hoekbalkje eronder, en alleen als er geen balkje onder ligt door de zarge (verzonken gat,
-  // Bouwer.vanAchter) – nooit een schroefkop in het blad
+  if (deuvelTeller.n) b.artikel('houtdeuvel', deuvelTeller.n, `deuvels Ø${tz <= 22 ? 8 : 10} zarge–poot (geribbeld, met houtlijm)`);
+  return { latOnder, metOnder, regelOnder, zrOnder };
+}
+
+/** Bladdelen tussen de vaste schroefposities: van onderaf door het hoekbalkje of de zarge. */
+function bladVastzetten(p, b, preset, k) {
+  const { H, bRects, blad, buiten, hp, nBlad0, nBlad1, tt, wz, zRects } = k;
   const HBb = buiten ? HOEKBALKJE.buiten : HOEKBALKJE.binnen;
   let nPootDeuvel = 0;
   for (const d of b.delen.slice(nBlad0, nBlad1)) {
@@ -250,8 +274,11 @@ function bouwTafel(p, b, preset) {
   }
 
   if (nPootDeuvel) { b.artikel('houtdeuvel', nPootDeuvel, 'deuvels bladplank–poot (met houtlijm)'); b.lijmen(nPootDeuvel); }
+}
 
-  // ---- onderplank ----
+/** Onderplank. */
+function onderplank(p, b, preset, k) {
+  const { buiten, latOnder, ly, metOnder, px, regelOnder, terug, xo, yo, zarge, zrOnder } = k;
   if (metOnder) onderplank();
   function onderplank() {
     const regel = regelOnder, lat = latOnder, zr = zrOnder;
@@ -275,8 +302,11 @@ function bouwTafel(p, b, preset) {
     if (n > 1 && sp > 40) b.melding('info', `Ruimte tussen onderplank-latten is ${Math.round(sp)} mm.`);
     if (n >= 1) b.buiging({ naam: 'Onderplank-lat', L: ly, t: ts, w: wl, n: 1, P: 300 });
   }
+}
 
-  // ---- sterkte ----
+/** Sterkte, maten, info en bouwstappen. */
+function sterkteEnInfo(p, b, preset, k) {
+  const { B, H, L, blad, buiten, deuvels, hp, lx, px, py, terug, tt, tz, wz, xo, yo } = k;
   if (preset.handgat && p.handgat && blad.type !== 'plaat') {
     // handgat in de zitting: 2 gaten Ø30 (hart op hart 70), ertussen uitzagen, in één plank, met vrije
     // ruimte eronder voor de hand (niet boven een zarge of klos)

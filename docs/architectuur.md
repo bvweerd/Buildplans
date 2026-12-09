@@ -78,8 +78,10 @@ Object.assign(k, fundering(b, p, k));
 …
 ```
 
-`npm run lagen` keurt functies boven 150 regels af. De bestaande uitzonderingen staan met hun huidige lengte in
-`TE_LANG` in `tools/lagen.mjs`: ze mogen niet groeien, en wie er één opdeelt, haalt hem van de lijst.
+Kleinere ontwerpen doen hetzelfde binnen één bestand: `bouw` doet de opzet en roept per bouwdeel een functie aan
+(`zitframe`, `rugleuning`, `sterkteEnInfo`, …). Wat via `k` gaat, verandert daarna niet meer; een teller die een
+bouwdeel ophoogt, is een object (`teller.deksels++`). Een bouwdeel dat moet afbreken, geeft `null` terug en `bouw`
+stopt. `npm run lagen` keurt functies boven 150 regels af, zonder uitzonderingen.
 
 ## Bewaking
 
@@ -94,5 +96,4 @@ Object.assign(k, fundering(b, p, k));
 
 ## Open
 
-- **Lange functies** in `TE_LANG` (hoekbank, tafel, schommelbank, bank, keukenkast, plantenbak, picknicktafel,
-  werkbank, controleer, stapelbed, boomrondbank): opdelen per bouwdeel wanneer je er toch aan werkt.
+Niets in de architectuur; ontwerpwensen staan in [open_work.md](open_work.md).

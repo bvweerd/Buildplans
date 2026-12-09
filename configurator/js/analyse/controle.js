@@ -29,7 +29,81 @@ export function controleer(res) {
   const melding = (type, tekst, code) => { if (!fouten.some((f) => f.tekst === tekst)) fouten.push({ type, tekst, code }); };
   const naam = (d) => `${d.naam} (pos ${d.pos})`;
 
-  // 1. doordringing + 5. samenhang
+  const k = { delen, idx, melding, naam };
+  samenhang(res, k);
+  Object.assign(k, bevestigingen(res, k));
+  kruisingenEnBeslag(res, k);
+  vastEnLang(res, k);
+  const { nB, nS } = k;
+  return { meldingen: fouten, telling: { delen: delen.length, bouten: nB, schroeven: nS } };
+}
+
+/**
+ * Schroeven die door een hoge regel heen een plank vastzetten: de schroef gaat ≥ minDoor mm door het deel waar de
+ * kop in zit en de punt zit in een plank van ≤ maxPlank mm dik. CLAUDE.md: van onderaf hooguit door ± 70 mm.
+ * @param {any} model
+ * @returns {{ schroef: any, kop: any, punt: any, door: number }[]}
+ */
+export function langeSchroeven(model, { minDoor = 80, maxPlank = 28 } = {}) {
+  const delen = houtDelen(model), idx = ruimteIndex(delen), uit = [];
+  for (const s of model.bevestiging) {
+    if (s.soort !== 'schroef' || !s.pos || !s.dir) continue;
+    const op = (/** @type {number} */ k) => s.pos.map((/** @type {number} */ v, /** @type {number} */ i) => v + s.dir[i] * k);
+    const kop = idx.op(op(2), 0.3);
+    const punt = kop && idx.op(op(s.L - 3), 0.3, kop);
+    if (!kop || !punt || punt.t > maxPlank) continue;
+    let door = 2; while (door < s.L && binnen(kop, op(door + 1), 0.3)) door += 1;
+    if (door >= minDoor) uit.push({ schroef: s, kop, punt, door });
+  }
+  return uit;
+}
+
+/**
+ * Lijmnaden bepalen: (1) planken van een verlijmd paneel die tegen elkaar liggen,
+ * (2) verbindingen waarvan een schroef/label "lijm" noemt. Geeft [{a, b, min, max}]
+ * met het contactvlak als (platte) doos in wereldcoördinaten.
+ */
+export function lijmnaden(model) {
+  const delen = houtDelen(model);
+  const bbC = new Map(), bb = (d) => { let r = bbC.get(d); if (!r) bbC.set(d, (r = omhullende(d))); return r; };
+  const idx = new Map(delen.map((d, i) => [d, i]));
+  const contact = (a, b2) => {
+    const A = bb(a), B = bb(b2);
+    for (let k = 0; k < 3; k++) {
+      const vlak = Math.abs(A[k][1] - B[k][0]) < 0.8 ? A[k][1] : Math.abs(B[k][1] - A[k][0]) < 0.8 ? A[k][0] : null;
+      if (vlak === null) continue;
+      const lo = [0, 0, 0], hi = [0, 0, 0]; let ok = true;
+      for (let i = 0; i < 3; i++) {
+        if (i === k) { lo[i] = hi[i] = vlak; continue; }
+        lo[i] = Math.max(A[i][0], B[i][0]); hi[i] = Math.min(A[i][1], B[i][1]);
+        if (hi[i] - lo[i] < 5) ok = false;
+      }
+      if (ok) return { min: lo, max: hi };
+    }
+    return null;
+  };
+  const uit = [], gezien = new Set();
+  const voeg = (a, b2) => {
+    const k = [idx.get(a), idx.get(b2)].sort((x, y) => x - y).join('|');
+    if (gezien.has(k)) return; const c2 = contact(a, b2); if (!c2) return;
+    gezien.add(k); uit.push({ a, b: b2, ...c2 });
+  };
+  const vl = delen.filter((d) => d.verlijmd);
+  // in de oorspronkelijke volgorde; paren waarvan de omhullenden elkaar niet raken meteen overslaan
+  const vb = vl.map(bb), ver = (A, B) => [0, 1, 2].some((k) => A[k][0] > B[k][1] + 0.8 || B[k][0] > A[k][1] + 0.8);
+  for (let i = 0; i < vl.length; i++) for (let j = i + 1; j < vl.length; j++) if (!ver(vb[i], vb[j])) voeg(vl[i], vl[j]);
+  for (const f of model.bevestiging) {
+    if (!/lijm/i.test(f.label ?? '')) continue;
+    const kop = delen.find((x) => binnen(x, add(f.pos, mul(f.dir, 1))));
+    const ontv = kop && delen.find((x) => x !== kop && binnen(x, add(f.pos, mul(f.dir, (f.L ?? 20) - 1))));
+    if (kop && ontv) voeg(kop, ontv);
+  }
+  return uit;
+}
+
+/** Regel 1 en 5: doordringing en samenhang (ook kettingen en losse eenheden). */
+function samenhang(res, k) {
+  const { delen, melding, naam } = k;
   const buren = delen.map(() => new Set());
   for (let i = 0; i < delen.length; i++) for (let j = i + 1; j < delen.length; j++) {
     const a = delen[i], b = delen[j];
@@ -62,8 +136,11 @@ export function controleer(res) {
     const los = delen.filter((_, i) => !gezien.has(i)).map(naam);
     melding('fout', `Controle: ${los.length} onderdeel/onderdelen raken de rest niet: ${[...new Set(los)].slice(0, 4).join(', ')}.`, 'controle.samenhang');
   }
+}
 
-  // 2-4. bevestiging
+/** Regels 2–4: elke schroef en bout grijpt in hout, met genoeg randafstand en inslag. */
+function bevestigingen(res, k) {
+  const { delen, idx, melding, naam } = k;
   let nB = 0, nS = 0;
   const paren = new Map();   // 'i|j' → aantal verbindingsmiddelen tussen kop-deel i en ontvangend deel j
   for (const f of res.model.bevestiging) {
@@ -132,7 +209,12 @@ export function controleer(res) {
       }
     }
   }
-  // 6. minstens 2 schroeven per kruising bij brede planken
+  return { nB, nS, paren };
+}
+
+/** Regels 6, 8, 9 en 10: twee schroeven per kruising, scharnieren op één as, grepen, ijzerwaren op hout. */
+function kruisingenEnBeslag(res, k) {
+  const { delen, melding, naam, paren } = k;
   const enkel = [...paren.values()].filter(({ kop, n, ruimte }) => n < 2 && ruimte && !kop.verlijmd && !kop.werkt && kop.soort === 'balk' && kop.t <= 45 && (kop.rip ?? kop.w) >= 70);
   if (enkel.length) {
     const voorbeelden = [...new Set(enkel.map(({ kop, ontvanger }) => `${naam(kop)} op ${naam(ontvanger)}`))];
@@ -180,7 +262,11 @@ export function controleer(res) {
     }
     if (uit.size) melding('fout', `Controle: ijzerwaren steken buiten het meubel uit (${[...uit].slice(0, 3).join(', ')}): verplaats ze naar de binnenkant of naar een onderdeel waar ze op passen.`, 'controle.uitsteken');
   }
-  // 7. elk onderdeel zit ergens aan vast: schroef/bout erdoor, verlijmd, lijmnaad of (muur)gat
+}
+
+/** Regel 7 en 11: elk onderdeel zit vast; geen lange schroef dwars door een hoge regel. */
+function vastEnLang(res, k) {
+  const { delen, idx, melding, naam } = k;
   if (!res.model.afgebroken && delen.length > 1) {
     // los: uitneembaar deel dat in een sponning/geleider ligt (voorplanken compostbak) – bewust zonder bevestiging
     const vast = new Set(delen.filter((d) => d.verlijmd || d.los));
@@ -201,68 +287,4 @@ export function controleer(res) {
     const soorten = [...new Set(lang.map((x) => `${x.kop.naam} → ${x.punt.naam} (${x.schroef.L} mm)`))];
     melding('fout', `Controle: ${lang.length} schroef/schroeven gaan ${Math.round(Math.min(...lang.map((x) => x.door)))} mm of meer door een regel om een plank vast te zetten: ${soorten.slice(0, 3).join(', ')}${soorten.length > 3 ? ' …' : ''}. Gebruik een hoekbalkje (buiten 28 × 45, binnen 21 × 33) tegen de regel en korte schroeven.`, 'controle.langeSchroef');
   }
-  return { meldingen: fouten, telling: { delen: delen.length, bouten: nB, schroeven: nS } };
-}
-
-/**
- * Schroeven die door een hoge regel heen een plank vastzetten: de schroef gaat ≥ minDoor mm door het deel waar de
- * kop in zit en de punt zit in een plank van ≤ maxPlank mm dik. CLAUDE.md: van onderaf hooguit door ± 70 mm.
- * @param {any} model
- * @returns {{ schroef: any, kop: any, punt: any, door: number }[]}
- */
-export function langeSchroeven(model, { minDoor = 80, maxPlank = 28 } = {}) {
-  const delen = houtDelen(model), idx = ruimteIndex(delen), uit = [];
-  for (const s of model.bevestiging) {
-    if (s.soort !== 'schroef' || !s.pos || !s.dir) continue;
-    const op = (/** @type {number} */ k) => s.pos.map((/** @type {number} */ v, /** @type {number} */ i) => v + s.dir[i] * k);
-    const kop = idx.op(op(2), 0.3);
-    const punt = kop && idx.op(op(s.L - 3), 0.3, kop);
-    if (!kop || !punt || punt.t > maxPlank) continue;
-    let door = 2; while (door < s.L && binnen(kop, op(door + 1), 0.3)) door += 1;
-    if (door >= minDoor) uit.push({ schroef: s, kop, punt, door });
-  }
-  return uit;
-}
-
-/**
- * Lijmnaden bepalen: (1) planken van een verlijmd paneel die tegen elkaar liggen,
- * (2) verbindingen waarvan een schroef/label "lijm" noemt. Geeft [{a, b, min, max}]
- * met het contactvlak als (platte) doos in wereldcoördinaten.
- */
-export function lijmnaden(model) {
-  const delen = houtDelen(model);
-  const bbC = new Map(), bb = (d) => { let r = bbC.get(d); if (!r) bbC.set(d, (r = omhullende(d))); return r; };
-  const idx = new Map(delen.map((d, i) => [d, i]));
-  const contact = (a, b2) => {
-    const A = bb(a), B = bb(b2);
-    for (let k = 0; k < 3; k++) {
-      const vlak = Math.abs(A[k][1] - B[k][0]) < 0.8 ? A[k][1] : Math.abs(B[k][1] - A[k][0]) < 0.8 ? A[k][0] : null;
-      if (vlak === null) continue;
-      const lo = [0, 0, 0], hi = [0, 0, 0]; let ok = true;
-      for (let i = 0; i < 3; i++) {
-        if (i === k) { lo[i] = hi[i] = vlak; continue; }
-        lo[i] = Math.max(A[i][0], B[i][0]); hi[i] = Math.min(A[i][1], B[i][1]);
-        if (hi[i] - lo[i] < 5) ok = false;
-      }
-      if (ok) return { min: lo, max: hi };
-    }
-    return null;
-  };
-  const uit = [], gezien = new Set();
-  const voeg = (a, b2) => {
-    const k = [idx.get(a), idx.get(b2)].sort((x, y) => x - y).join('|');
-    if (gezien.has(k)) return; const c2 = contact(a, b2); if (!c2) return;
-    gezien.add(k); uit.push({ a, b: b2, ...c2 });
-  };
-  const vl = delen.filter((d) => d.verlijmd);
-  // in de oorspronkelijke volgorde; paren waarvan de omhullenden elkaar niet raken meteen overslaan
-  const vb = vl.map(bb), ver = (A, B) => [0, 1, 2].some((k) => A[k][0] > B[k][1] + 0.8 || B[k][0] > A[k][1] + 0.8);
-  for (let i = 0; i < vl.length; i++) for (let j = i + 1; j < vl.length; j++) if (!ver(vb[i], vb[j])) voeg(vl[i], vl[j]);
-  for (const f of model.bevestiging) {
-    if (!/lijm/i.test(f.label ?? '')) continue;
-    const kop = delen.find((x) => binnen(x, add(f.pos, mul(f.dir, 1))));
-    const ontv = kop && delen.find((x) => x !== kop && binnen(x, add(f.pos, mul(f.dir, (f.L ?? 20) - 1))));
-    if (kop && ontv) voeg(kop, ontv);
-  }
-  return uit;
 }

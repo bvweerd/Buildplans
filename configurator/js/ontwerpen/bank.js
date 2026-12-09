@@ -95,7 +95,33 @@ export function bouwBank(b, p) {
     b.eind();
   }
 
-  // ---- langsregels ----
+  const k = { Dz, Hs, L, X, cb, nr, nz, rugTop, sb, sp, tf, tz, voorvlak, wf, wz, xPoot, xRegel, xStijl, yA, yEind, yPootA, yPootV, yV, zArm, zRegelBot, zRegelTop };
+  Object.assign(k, langsregels(b, p, k));
+  zitplanken(b, p, k);
+  Object.assign(k, rugplanken(b, p, k));
+  armleuningen(b, p, k);
+  kussens(b, p, k);
+  sterkteEnInfo(b, p, k);
+}
+
+/** Lengte en zitdiepte afstemmen op een rij standaardkussens (met een gele melding als dat iets verandert). */
+function kussenMaten(b, p) {
+  const { t: tf } = parseMaat(p.frame), arm = p.armleuning ? 2 * tf : 0;
+  const n = Math.max(1, Math.round((p.lengte - arm - KUSSEN.speling) / KUSSEN.b));
+  const L = n * KUSSEN.b + KUSSEN.speling + arm;
+  const { w: wz } = parseMaat(p.zitplank), sp = p.spleet;
+  // zitting minstens zo diep als het kussen (planken: hele aantallen, zie bouwBank)
+  let nz = Math.max(2, Math.round((p.zitdiepte + sp) / (wz + sp)));
+  while (nz * wz + (nz - 1) * sp < KUSSEN.d + 5) nz++;
+  const Dz = nz * wz + (nz - 1) * sp;
+  const uit = { ...p, lengte: L, zitdiepte: Dz };
+  if (Math.abs(L - p.lengte) > 1 || Math.abs(Dz - p.zitdiepte) > (wz + sp) / 2) b.aangepast(`Afgestemd op ${n} kussen${n > 1 ? 's' : ''} van 62 × 62 cm: lengte ${L} mm, zitdiepte ${Math.round(Dz)} mm.`);
+  return uit;
+}
+
+/** Langsregels: voor en achter, lage regel tussen de voorpoten, middenregel bij lange banken. */
+function langsregels(b, p, k) {
+  const { L, X, tf, voorvlak, wf, xPoot, xRegel, yPootV, zRegelBot, zRegelTop } = k;
   const xi = xRegel;                                   // binnenkant zitregels
   const yLV = yPootV + wf;                             // voorste langsregel direct achter de voorpoot
   const yLA = voorvlak(zRegelBot) - tf - 2;            // achterste langsregel vlak voor de achterpoot
@@ -117,10 +143,12 @@ export function bouwBank(b, p) {
     for (const [y, d] of [[yLV, 1], [yLA + tf, -1]]) for (const dz of [-0.22, 0.22])
       b.schroef({ pos: [0, y, (zRegelTop + zRegelBot) / 2 + dz * wf], dir: [0, d, 0], door: tf, ontvang: yLA - yLV - tf, inslag: Math.min(80, yLA - yLV - tf - 8), type: 'konstruktionsskruv6', label: 'langsregel–middenregel' });
   }
+  return { midden, yLA, yLV };
+}
 
-  // ---- zitplanken (met armleuningen: tussen de doorlopende voorpoten) ----
-  // hoekbalkjes (läkt 28 × 45) tegen de binnenkant van de zitregels (vóór en achter de voorste langsregel) en tegen
-  // de middenregel: de zitplanken van onderaf met korte schroeven door het balkje – geen 100 mm door de regel van 95
+/** Zitplanken op hoekbalkjes tegen de zitregels. */
+function zitplanken(b, p, k) {
+  const { Hs, X, midden, nz, sp, tf, tz, wz, xRegel, yLA, yLV, yPootV, yV, zRegelTop } = k;
   const Xz = p.armleuning ? X - tf : X;
   const AY = assen(b, { u: [0, 1, 0], v: [1, 0, 0] });   // u = y, v = x
   const balkjes = [];
@@ -142,8 +170,11 @@ export function bouwBank(b, p) {
     const yb = yLA + tf + bA.b / 2;
     if (yb > y0 + 8 && yb < y0 + wz - 8) for (const x of midden ? [-xA + 30, 0 + 40, xA - 30] : [-xA + 30, xA - 30]) bA.onder(x, { ontvang: tz, label: 'zitplank–hoekbalkje (van onderaf)' });
   }
+}
 
-  // ---- rugplanken in het schuine vlak (voorvlak achterpoten) ----
+/** Rugplanken in het schuine vlak, van achteren door het hoekbalkje langs de rugstijl. */
+function rugplanken(b, p, k) {
+  const { Hs, X, cb, nr, rugTop, sb, sp, tf, tz, voorvlak, wz, xStijl } = k;
   const d = [0, sb, cb];                                // omhoog langs de rug
   const nVoor = [0, -cb, sb];                           // normaal naar voren
   const sStart = 40 / cb;                         // 40 mm boven de zitting beginnen
@@ -165,8 +196,12 @@ export function bouwBank(b, p) {
   }
   const rugBoven = z0 + (sStart + nr * (wz + sp) - sp) * cb;
   if (rugBoven > rugTop + 1) b.melding('fout', 'Rugplanken steken boven de rugstijlen uit.');
+  return { d, nVoor, z0 };
+}
 
-  // ---- armleuningen ----
+/** Armleuningen. */
+function armleuningen(b, p, k) {
+  const { Hs, X, tf, wf, yEind, yPootA, yPootV, zArm } = k;
   if (p.armleuning) {
     const { t: ta, w: wa } = parseMaat(p.armplank);
     const yA0 = yPootV - 40, yA1 = yEind + 30;
@@ -196,8 +231,11 @@ export function bouwBank(b, p) {
     }
     b.infoRegel('Armleuning', `${zArm + ta - Hs} mm boven de zitting`);
   }
+}
 
-  // ---- kussens (alleen in 3D en in de inkooplijst) ----
+/** Kussens (alleen in 3D en in de inkooplijst). */
+function kussens(b, p, k) {
+  const { Hs, X, cb, d, nVoor, tf, tz, voorvlak, yA, yV, z0 } = k;
   if (p.kussens === 'ikea') {
     const Xk = p.armleuning ? X - tf : X, nK = Math.round((2 * Xk - KUSSEN.speling) / KUSSEN.b);
     const zz = Hs, yKA = Math.min(yA, yV + KUSSEN.d);
@@ -213,8 +251,11 @@ export function bouwBank(b, p) {
     b.artikel('ikea_rugkussen', nK, 'FRÖSÖN-hoes + DUVHOLMEN-binnenkussen');
     b.infoRegel('Kussens', `${nK}× zitkussen 62 × 62 + ${nK}× rugkussen 62 × 44 (IKEA FRÖSÖN/DUVHOLMEN)`);
   }
+}
 
-  // ---- sterkte & stabiliteit ----
+/** Sterkte, stabiliteit, maten, info en bouwstappen. */
+function sterkteEnInfo(b, p, k) {
+  const { Dz, Hs, L, X, cb, midden, nr, nz, rugTop, sp, tf, tz, voorvlak, wf, wz, xRegel, xStijl, yA, yEind, yPootV, yV } = k;
   const veld = midden ? xRegel + tf / 2 : 2 * (xRegel + tf / 2);
   b.buiging({ naam: 'Zitplanken (1 persoon midden)', L: veld, t: tz, w: wz, n: 2, P: 1000 });
   if (!p.armleuning) b.buiging({ naam: 'Zitplank uiteinde (persoon op rand)', L: X - xRegel - tf / 2, t: tz, w: wz, n: 2, P: 1000, soort: 'uitkraging' });
@@ -248,19 +289,4 @@ export function bouwBank(b, p) {
       : 'Zaag per poot een armsteun uit 45 × 70 met een schuine onderkant (45°) en schroef hem tegen de buitenkant van de poot. Leg de armleuning erop (binnenkant gelijk met de poten) en schroef hem van onderaf door de armsteunen vast.');
   }
   b.stap('Rond alle randen af, schuur en werk af. Bouten na een paar weken natrekken.');
-}
-
-/** Lengte en zitdiepte afstemmen op een rij standaardkussens (met een gele melding als dat iets verandert). */
-function kussenMaten(b, p) {
-  const { t: tf } = parseMaat(p.frame), arm = p.armleuning ? 2 * tf : 0;
-  const n = Math.max(1, Math.round((p.lengte - arm - KUSSEN.speling) / KUSSEN.b));
-  const L = n * KUSSEN.b + KUSSEN.speling + arm;
-  const { w: wz } = parseMaat(p.zitplank), sp = p.spleet;
-  // zitting minstens zo diep als het kussen (planken: hele aantallen, zie bouwBank)
-  let nz = Math.max(2, Math.round((p.zitdiepte + sp) / (wz + sp)));
-  while (nz * wz + (nz - 1) * sp < KUSSEN.d + 5) nz++;
-  const Dz = nz * wz + (nz - 1) * sp;
-  const uit = { ...p, lengte: L, zitdiepte: Dz };
-  if (Math.abs(L - p.lengte) > 1 || Math.abs(Dz - p.zitdiepte) > (wz + sp) / 2) b.aangepast(`Afgestemd op ${n} kussen${n > 1 ? 's' : ''} van 62 × 62 cm: lengte ${L} mm, zitdiepte ${Math.round(Dz)} mm.`);
-  return uit;
 }

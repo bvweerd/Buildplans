@@ -50,20 +50,6 @@ const VEROUDERD = [
 
 /** Functies op het hoogste niveau (en methodes/pijlfuncties van een ontwerpobject) mogen hooguit MAX_REGELS lang zijn. */
 const MAX_REGELS = 150;
-/** Bestaande uitzonderingen met hun huidige lengte: ze mogen niet groeien. Wordt er één opgebroken, haal hem dan weg. */
-const TE_LANG = {
-  'ontwerpen/hoekbank.js bouw': 389,
-  'ontwerpen/tafel.js bouwTafel': 279,
-  'ontwerpen/schommelbank.js bouw': 214,
-  'ontwerpen/bank.js bouwBank': 213,
-  'bouwstenen/keukenkast.js keukenkast': 209,
-  'ontwerpen/plantenbak.js bouw': 209,
-  'ontwerpen/picknicktafel.js bouw': 195,
-  'ontwerpen/werkbank.js bouw': 191,
-  'analyse/controle.js controleer': 181,
-  'ontwerpen/stapelbed.js bouw': 177,
-  'ontwerpen/boomrondbank.js bouw': 155,
-};
 const START = [
   [/^(?:export )?(?:async )?function\*? ?(\w+)/, /^\}/],
   [/^(?:export )?const (\w+) = (?:\([^)]*\)|\w+) => \{$/, /^\};?$/],
@@ -92,9 +78,7 @@ for (const f of bestanden) {
     for (const [re, nieuw] of VEROUDERD) if (re.test(regel)) fouten.push(`${r}:${i + 1}: gebruik ${nieuw} in plaats van een veld te zetten`);
   });
   for (const fn of functieLengtes(bron)) {
-    const max = TE_LANG[`${r} ${fn.naam}`] ?? MAX_REGELS;
-    if (fn.n > max) fouten.push(`${r}:${fn.regel}: functie ${fn.naam} is ${fn.n} regels (max. ${max}): splits hem in deelfuncties per bouwdeel`);
-    else if (max > MAX_REGELS && fn.n <= MAX_REGELS) console.log(`(${r} ${fn.naam} is nu ${fn.n} regels: haal hem uit TE_LANG)`);
+    if (fn.n > MAX_REGELS) fouten.push(`${r}:${fn.regel}: functie ${fn.naam} is ${fn.n} regels (max. ${MAX_REGELS}): splits hem in deelfuncties per bouwdeel`);
   }
   for (const d of doelen) {
     const doel = rel(path.resolve(path.dirname(f), d));

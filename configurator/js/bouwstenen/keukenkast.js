@@ -82,7 +82,72 @@ export function keukenkast(b, o) {
   const verbind = (van, tot, dir, label, kant, tOnt) => (pocket && kant ? pockets(van, tot, dir, label, kant, tOnt) : deuvels(van, tot, dir, label));
   const ONDER = [0, 0, -1], BOVEN = [0, 0, 1];
 
-  // ================= corpus =================
+  const k = { B, BOVEN, D, N, ONDER, X, blind, deurX, deuvels, front, fronten, legplanken, pl, plaat, pocket, scharnier, soort, t, tA, tF, verbind, xi, yA, ya, yv, z0, z1 };
+  Object.assign(k, corpus(b, o, k));
+  Object.assign(k, fronthoogtes(b, o, k));
+  Object.assign(k, frontenMaken(b, o, k));
+  const { legplankTeller, nScharnier, uit, zIn0, zIn1 } = k;
+  if (nDeuvel) b.artikel('houtdeuvel', nDeuvel, 'deuvels Ø8 × 35 (geribbeld) met houtlijm: corpus');
+  if (nPocket) b.melding('info', `Pocket holes: ${nPocket} gaten met een pocket-hole-mal (Kreg, ingesteld op 19 mm) in de verborgen kant – onderkant bodem, bovenkant binders/bovenblad – met lijm in de naad.`);
+  return { t, xi, zIn0, zIn1, fronten: uit, nScharnier, legplanken: legplankTeller };
+}
+
+/** Front: vlak MDF 19, of een kader (stijlen + regels MDF 19, gedeuveld) met een paneel MDF 6 in een groef. */
+export function frontPaneel(b, { x0, x1, z0, z1, y0, front, regel = 70, lade = false, extra = {} }) {
+  const tF = KEUKEN.tF, W = x1 - x0, H = z1 - z0, st = Math.min(70, W / 4);
+  const kader = front === 'kader' && H - 2 * regel >= 40 && W - 2 * st >= 60;
+  if (!kader) {
+    b.plaat({ naam: lade ? 'Ladefront' : 'Deur', soort: 'mdf', dikte: tF, min: [x0, y0, z0], max: [x1, y0 + tF, z1], zicht: 'voor', ...extra, opmerking: front === 'kader' ? 'vlak (te laag voor een kader), randen R2, gelakt' : 'randen R2, gelakt' });
+    return { kader: false, regel };
+  }
+  const naam = lade ? 'Ladefront' : 'Deur';
+  for (const [xa, xb] of [[x0, x0 + st], [x1 - st, x1]]) b.plaat({ naam: `${naam} stijl`, soort: 'mdf', dikte: tF, min: [xa, y0, z0], max: [xb, y0 + tF, z1], zicht: 'voor', ...extra, opmerking: 'groef 6 × 10 aan de binnenkant, binnenrand profiel (kwartrond R6)' });
+  for (const [za, zb] of [[z0, z0 + regel], [z1 - regel, z1]]) {
+    b.plaat({ naam: `${naam} regel`, soort: 'mdf', dikte: tF, min: [x0 + st, y0, za], max: [x1 - st, y0 + tF, zb], zicht: 'voor', opmerking: 'groef 6 × 10, met 2 deuvels per eind in de stijlen' });
+    for (const s of [-1, 1]) {
+      const xs = s < 0 ? x0 + st : x1 - st;
+      for (const dz of [regel * 0.3, regel * 0.7]) b.gat({ pos: [xs + s * 12, y0 + tF / 2, za + dz], dir: [-s, 0, 0], d: 8, L: 35, label: 'deuvel Ø8 × 35 + lijm (stijl–regel)' });
+      b.lijmLijn([xs, y0 + tF / 2, za + 3], [xs, y0 + tF / 2, zb - 3]);
+    }
+  }
+  b.lijmen(4);
+  // paneel: 6 mm, 6,5 mm terug van de voorkant (verdiept), in de groef verlijmd
+  b.plaat({ naam: `${naam} paneel`, soort: 'mdf', dikte: 6, min: [x0 + st, y0 + 6.5, z0 + regel], max: [x1 - st, y0 + 12.5, z1 - regel], zicht: 'voor', opmerking: 'in de groef van stijlen en regels (+ 2 × 10 mm), verlijmd' });
+  b.lijmLijn([x0 + st, y0 + 9.5, z0 + regel + 5], [x0 + st, y0 + 9.5, z1 - regel - 5]);
+  b.artikel('houtdeuvel', 8, 'deuvels Ø8 × 35 in het kaderfront');
+  return { kader: true, regel };
+}
+
+/** Stelpoten onder de bodem (4, bij > 600 breed 6) en (plint: true) een plint op plintclips, 60 mm achter de fronten. */
+export function stelpotenEnPlint(b, { B, D, hP, plint = true, rooster = false }) {
+  const X = B / 2, yv = -D / 2, ya = D / 2;
+  const xs = B > 600 ? [-X + 50, 0, X - 50] : [-X + 50, X - 50];
+  const yPlint = yv - KEUKEN.tF + 60;                     // voorkant plint
+  for (const x of xs) for (const y of [yPlint + 16 + 40, ya - 60]) b.beslag({ id: 'stelpoot', pos: [x, y, hP], n: [0, 0, -1], as: [1, 0, 0], maat: [50, 50, hP], kleur: '#2f2f2f', label: 'stelpoot', toelichting: `in hoogte verstelbaar (${hP} mm), onder de bodem geschroefd` });
+  if (plint) plintStuk(b, { x0: -X, x1: X, y0: yPlint, hP, clips: xs, rooster });
+  return { xs, yPlint };
+}
+
+/** Plint MDF 16 (voor, of as: 'y' langs de zijkant: zijplint) op plintclips aan de stelpoten. */
+export function plintStuk(b, { x0, x1, y0, hP, clips, rooster = false, naam = 'Plint', as = 'x' }) {
+  b.begin(naam, `MDF 16 gelakt, op plintclips aan de stelpoten${as === 'x' ? ', 60 mm achter de fronten' : ''}`);
+  const min = as === 'x' ? [x0, y0, 2] : [y0, x0, 2], max = as === 'x' ? [x1, y0 + 16, hP] : [y0 + 16, x1, hP];
+  b.plaat({ naam, soort: 'mdf', dikte: 16, min, max, zicht: as === 'x' ? 'voor' : undefined, opmerking: as === 'x' ? 'onderkant 2 mm boven de vloer (plintrubber eronder)' : 'zijplint: loopt om de hoek tot tegen de muur, in verstek met de voorplint' });
+  for (const c of clips) b.gat({ pos: as === 'x' ? [c, y0 + 16 + 0.5, hP / 2] : [y0 + 16 + 0.5, c, hP / 2], dir: as === 'x' ? [0, -1, 0] : [-1, 0, 0], d: 5, L: 8, label: 'plintclip (klikt op de stelpoot)' });
+  if (rooster) b.beslag({ id: 'plintrooster', pos: [(x0 + x1) / 2, y0 + 2.5, hP / 2], n: [0, -1, 0], as: [1, 0, 0], maat: [Math.min(500, x1 - x0 - 100), Math.min(80, hP - 20), 5], kleur: '#b8bcc0', label: 'ventilatierooster', toelichting: 'uitsparing in de plint, luchttoevoer voor het apparaat' });
+  b.eind();
+}
+
+/** Bovenkast: twee verdekte kastophangers bovenin achter (op de zijwanden) en een ophangrail op de muur. */
+export function kastophangers(b, { B, D, z1, t }) {
+  const xi = B / 2 - t, ya = D / 2;
+  for (const s of [-1, 1]) b.beslag({ id: 'kastophanger', pos: [s * xi, ya - 16 - 6 - 40, z1 - t - 60], n: [-s, 0, 0], as: [0, 1, 0], maat: [60, 70, 15], label: 'kastophanger', toelichting: 'verdekt in de hoek achter, haakt in de rail op de muur; hoogte en diepte verstelbaar' });
+  b.artikel('ophangrail', Math.ceil(B / 2000), 'ophangrail op de muur, met pluggen om de 300 mm in de muur');
+}
+
+/** Corpus: zijwanden, bodem, binders, legplanken. */
+function corpus(b, o, k) {
+  const { BOVEN, ONDER, X, pl, plaat, pocket, soort, t, verbind, xi, ya, yv, z0, z1 } = k;
   b.begin(soort === 'boven' ? 'Corpus bovenkast' : soort === 'hoog' ? 'Corpus hoge kast' : 'Corpus onderkast', `${pl.label.replace(/ \(.*/, '')}: zijwanden, bodem${soort === 'onder' ? ', voor- en achterbinder' : ', bovenblad'}, achterwand in een groef; ${pocket ? 'pocket holes' : 'deuvels'} + lijm`);
   for (const s of [-1, 1]) plaat('Zijwand', [s < 0 ? -X : xi, yv, z0], [s < 0 ? -xi : X, ya, z1], { opmerking: `groef 6 × 8 voor de achterwand, 16 mm uit de achterkant; gatenrij Ø5 (32-systeem) voor de planksteuntjes${soort === 'onder' ? '' : ''}` });
   plaat('Bodem', [-xi, yv, z0], [xi, ya, z0 + t], { zicht: 'boven' });
@@ -98,9 +163,12 @@ export function keukenkast(b, o) {
     plaat('Bovenblad', [-xi, yv, zTop], [xi, ya, z1]);
     for (const s of [-1, 1]) verbind([s * xi, yv + 30, zTop + t / 2], [s * xi, ya - 30, zTop + t / 2], [-s, 0, 0], 'zijwand–bovenblad', BOVEN);
   }
-  // ================= fronthoogtes =================
-  // van onder naar boven; onderkasten: onderkant gelijk met de kast, bovenaan 3 mm onder het werkblad.
-  // Fronten met vast: true houden hun maat (inbouwapparaat), de rest wordt naar verhouding verdeeld.
+  return { zTop };
+}
+
+/** Fronthoogtes, vaste planken bij een apparaatnis, achterwand en tussenwand. */
+function fronthoogtes(b, o, k) {
+  const { B, N, ONDER, deurX, fronten, pl, soort, t, tA, verbind, xi, yA, yv, z0, z1, zTop } = k;
   let zf = soort === 'onder' ? z0 : z0 + N / 2;
   const uit = [];
   const zL = (soort === 'onder' ? z1 - N : z1 - N / 2);
@@ -139,8 +207,12 @@ export function keukenkast(b, o) {
   // vaste tussenwand bij brede kasten met deuren (legplanken buigen anders door)
   const deurVak = fronten.some((f) => f.soort === 'deur' && !f.apparaat);
   const tussen = !deurX && deurVak && B > 800 && fronten.every((f) => f.soort === 'deur' || f === fronten[fronten.length - 1]);
+  return { plankBoven, plankOnder, tussen, uit, zIn0, zIn1 };
+}
 
-  // ================= fronten =================
+/** Fronten: deuren, laden en blindfront. */
+function frontenMaken(b, o, k) {
+  const { B, BOVEN, D, N, ONDER, X, blind, deurX, deuvels, front, legplanken, pl, plankBoven, plankOnder, pocket, scharnier, soort, t, tA, tF, tussen, uit, verbind, xi, yA, yv, z0, zIn0, zIn1, zTop } = k;
   const yF1 = yv, yF0 = yv - tF;                           // fronten tegen de voorkant van het corpus
   const xF0 = -X + N / 2, xF1 = X - N / 2;
   let nScharnier = 0, legplankTeller = 0;
@@ -254,60 +326,5 @@ export function keukenkast(b, o) {
       b.eind();
     }
   }
-  if (nDeuvel) b.artikel('houtdeuvel', nDeuvel, 'deuvels Ø8 × 35 (geribbeld) met houtlijm: corpus');
-  if (nPocket) b.melding('info', `Pocket holes: ${nPocket} gaten met een pocket-hole-mal (Kreg, ingesteld op 19 mm) in de verborgen kant – onderkant bodem, bovenkant binders/bovenblad – met lijm in de naad.`);
-  return { t, xi, zIn0, zIn1, fronten: uit, nScharnier, legplanken: legplankTeller };
-}
-
-/** Front: vlak MDF 19, of een kader (stijlen + regels MDF 19, gedeuveld) met een paneel MDF 6 in een groef. */
-export function frontPaneel(b, { x0, x1, z0, z1, y0, front, regel = 70, lade = false, extra = {} }) {
-  const tF = KEUKEN.tF, W = x1 - x0, H = z1 - z0, st = Math.min(70, W / 4);
-  const kader = front === 'kader' && H - 2 * regel >= 40 && W - 2 * st >= 60;
-  if (!kader) {
-    b.plaat({ naam: lade ? 'Ladefront' : 'Deur', soort: 'mdf', dikte: tF, min: [x0, y0, z0], max: [x1, y0 + tF, z1], zicht: 'voor', ...extra, opmerking: front === 'kader' ? 'vlak (te laag voor een kader), randen R2, gelakt' : 'randen R2, gelakt' });
-    return { kader: false, regel };
-  }
-  const naam = lade ? 'Ladefront' : 'Deur';
-  for (const [xa, xb] of [[x0, x0 + st], [x1 - st, x1]]) b.plaat({ naam: `${naam} stijl`, soort: 'mdf', dikte: tF, min: [xa, y0, z0], max: [xb, y0 + tF, z1], zicht: 'voor', ...extra, opmerking: 'groef 6 × 10 aan de binnenkant, binnenrand profiel (kwartrond R6)' });
-  for (const [za, zb] of [[z0, z0 + regel], [z1 - regel, z1]]) {
-    b.plaat({ naam: `${naam} regel`, soort: 'mdf', dikte: tF, min: [x0 + st, y0, za], max: [x1 - st, y0 + tF, zb], zicht: 'voor', opmerking: 'groef 6 × 10, met 2 deuvels per eind in de stijlen' });
-    for (const s of [-1, 1]) {
-      const xs = s < 0 ? x0 + st : x1 - st;
-      for (const dz of [regel * 0.3, regel * 0.7]) b.gat({ pos: [xs + s * 12, y0 + tF / 2, za + dz], dir: [-s, 0, 0], d: 8, L: 35, label: 'deuvel Ø8 × 35 + lijm (stijl–regel)' });
-      b.lijmLijn([xs, y0 + tF / 2, za + 3], [xs, y0 + tF / 2, zb - 3]);
-    }
-  }
-  b.lijmen(4);
-  // paneel: 6 mm, 6,5 mm terug van de voorkant (verdiept), in de groef verlijmd
-  b.plaat({ naam: `${naam} paneel`, soort: 'mdf', dikte: 6, min: [x0 + st, y0 + 6.5, z0 + regel], max: [x1 - st, y0 + 12.5, z1 - regel], zicht: 'voor', opmerking: 'in de groef van stijlen en regels (+ 2 × 10 mm), verlijmd' });
-  b.lijmLijn([x0 + st, y0 + 9.5, z0 + regel + 5], [x0 + st, y0 + 9.5, z1 - regel - 5]);
-  b.artikel('houtdeuvel', 8, 'deuvels Ø8 × 35 in het kaderfront');
-  return { kader: true, regel };
-}
-
-/** Stelpoten onder de bodem (4, bij > 600 breed 6) en (plint: true) een plint op plintclips, 60 mm achter de fronten. */
-export function stelpotenEnPlint(b, { B, D, hP, plint = true, rooster = false }) {
-  const X = B / 2, yv = -D / 2, ya = D / 2;
-  const xs = B > 600 ? [-X + 50, 0, X - 50] : [-X + 50, X - 50];
-  const yPlint = yv - KEUKEN.tF + 60;                     // voorkant plint
-  for (const x of xs) for (const y of [yPlint + 16 + 40, ya - 60]) b.beslag({ id: 'stelpoot', pos: [x, y, hP], n: [0, 0, -1], as: [1, 0, 0], maat: [50, 50, hP], kleur: '#2f2f2f', label: 'stelpoot', toelichting: `in hoogte verstelbaar (${hP} mm), onder de bodem geschroefd` });
-  if (plint) plintStuk(b, { x0: -X, x1: X, y0: yPlint, hP, clips: xs, rooster });
-  return { xs, yPlint };
-}
-
-/** Plint MDF 16 (voor, of as: 'y' langs de zijkant: zijplint) op plintclips aan de stelpoten. */
-export function plintStuk(b, { x0, x1, y0, hP, clips, rooster = false, naam = 'Plint', as = 'x' }) {
-  b.begin(naam, `MDF 16 gelakt, op plintclips aan de stelpoten${as === 'x' ? ', 60 mm achter de fronten' : ''}`);
-  const min = as === 'x' ? [x0, y0, 2] : [y0, x0, 2], max = as === 'x' ? [x1, y0 + 16, hP] : [y0 + 16, x1, hP];
-  b.plaat({ naam, soort: 'mdf', dikte: 16, min, max, zicht: as === 'x' ? 'voor' : undefined, opmerking: as === 'x' ? 'onderkant 2 mm boven de vloer (plintrubber eronder)' : 'zijplint: loopt om de hoek tot tegen de muur, in verstek met de voorplint' });
-  for (const c of clips) b.gat({ pos: as === 'x' ? [c, y0 + 16 + 0.5, hP / 2] : [y0 + 16 + 0.5, c, hP / 2], dir: as === 'x' ? [0, -1, 0] : [-1, 0, 0], d: 5, L: 8, label: 'plintclip (klikt op de stelpoot)' });
-  if (rooster) b.beslag({ id: 'plintrooster', pos: [(x0 + x1) / 2, y0 + 2.5, hP / 2], n: [0, -1, 0], as: [1, 0, 0], maat: [Math.min(500, x1 - x0 - 100), Math.min(80, hP - 20), 5], kleur: '#b8bcc0', label: 'ventilatierooster', toelichting: 'uitsparing in de plint, luchttoevoer voor het apparaat' });
-  b.eind();
-}
-
-/** Bovenkast: twee verdekte kastophangers bovenin achter (op de zijwanden) en een ophangrail op de muur. */
-export function kastophangers(b, { B, D, z1, t }) {
-  const xi = B / 2 - t, ya = D / 2;
-  for (const s of [-1, 1]) b.beslag({ id: 'kastophanger', pos: [s * xi, ya - 16 - 6 - 40, z1 - t - 60], n: [-s, 0, 0], as: [0, 1, 0], maat: [60, 70, 15], label: 'kastophanger', toelichting: 'verdekt in de hoek achter, haakt in de rail op de muur; hoogte en diepte verstelbaar' });
-  b.artikel('ophangrail', Math.ceil(B / 2000), 'ophangrail op de muur, met pluggen om de 300 mm in de muur');
+  return { legplankTeller, nScharnier };
 }
