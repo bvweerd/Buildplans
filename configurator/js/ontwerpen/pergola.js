@@ -30,7 +30,7 @@ export const pergola = { // #35
     for (const y0 of ys) {
       b.begin('Lengteframe', `palen + 2 balken ${balk.replace('x', ' × ')} aan weerszijden, slotbouten M10; korbelen ertussen (op de grond in elkaar zetten, dan rechtop)`);
       for (const x0 of xs) b.blok({ naam: 'Paal', doorsnede: paal, min: [x0, y0, 0], max: [x0 + pw, y0 + pw, zT], opmerking: 'bovenkant gelijk met de balken; kopse kant iets afschuinen (water)' });
-      for (const [yb, naam] of [[y0 - 45, 'Bovenbalk'], [y0 + pw, 'Bovenbalk']]) b.blok({ naam, doorsnede: balk, afschuin: { richting: [0, 0, -1], maat: 60 }, min: [-L / 2, yb, zP], max: [L / 2, yb + 45, zT], opmerking: 'uiteinden schuin of rond afwerken' });
+      for (const [yb, naam] of /** @type {[number, string][]} */ ([[y0 - 45, 'Bovenbalk'], [y0 + pw, 'Bovenbalk']])) b.blok({ naam, doorsnede: balk, afschuin: { richting: [0, 0, -1], maat: 60 }, min: [-L / 2, yb, zP], max: [L / 2, yb + 45, zT], opmerking: 'uiteinden schuin of rond afwerken' });
       for (const x0 of xs) for (const z of [zP + 45, zT - 70]) bout([x0 + pw / 2, y0 - 45, z], [0, 1, 0], 'balk–paal–balk');
       // korbelen in het XZ-vlak naar beide kanten van elke paal (waar de balk doorloopt), 95 × 95 tussen de balken
       for (const x0 of xs) for (const kant of [-1, 1]) {
@@ -106,7 +106,7 @@ export const spalje = { // #36
       b.blok({ naam: 'Paal', doorsnede: paal, min: [x0, -pw / 2, 0], max: [x0 + pw, pw / 2, H] });
     }
     // regels (70 in de diepte, 45 hoog) tussen de palen, voorkant gelijk met de palen
-    for (const [naam, z0] of [['Onderregel', zOnder], ['Bovenregel', zBoven]]) {
+    for (const [naam, z0] of /** @type {[string, number][]} */ ([['Onderregel', zOnder], ['Bovenregel', zBoven]])) {
       b.blok({ naam, doorsnede: regel, min: [-X + pw, pf, z0], max: [X - pw, pf + 70, z0 + 45] });
       for (const s of [1, -1]) for (const dy of [15, 55]) b.schroef({ pos: [s * X, pf + dy, z0 + 22.5], dir: [-s, 0, 0], door: pw, ontvang: 300, inslag: 80, type: 'konstruktionsskruv6', label: 'paal–regel' });
     }

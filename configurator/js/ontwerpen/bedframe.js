@@ -11,8 +11,8 @@ export const bedframe = {
   id: 'bedframe', naam: 'Bedframe met lattenbodem', sv: 'Sängram med ribbotten', categorie: 'Slaapkamer & kinderkamer', buiten: false,
   beschrijving: 'Stevig bedframe van constructiehout voor een matras van 90–180 × 200 cm, met lattenbodem en optioneel hoofdeinde.',
   parameters: [
-    { id: 'matrasB', label: 'Matrasbreedte', groep: 'Afmetingen', type: 'keuze', standaard: '1600', opties: ['900', '1200', '1400', '1600', '1800'].map((m) => ({ waarde: m, label: `${m / 10} cm` })) },
-    { id: 'matrasL', label: 'Matraslengte', groep: 'Afmetingen', type: 'keuze', standaard: '2000', opties: ['2000', '2100'].map((m) => ({ waarde: m, label: `${m / 10} cm` })) },
+    { id: 'matrasB', label: 'Matrasbreedte', groep: 'Afmetingen', type: 'keuze', standaard: '1600', opties: ['900', '1200', '1400', '1600', '1800'].map((m) => ({ waarde: m, label: `${Number(m) / 10} cm` })) },
+    { id: 'matrasL', label: 'Matraslengte', groep: 'Afmetingen', type: 'keuze', standaard: '2000', opties: ['2000', '2100'].map((m) => ({ waarde: m, label: `${Number(m) / 10} cm` })) },
     { id: 'hoogte', label: 'Hoogte bovenkant latten', groep: 'Afmetingen', type: 'getal', eenheid: 'mm', min: 200, max: 450, stap: 10, standaard: 300, hint: 'met matras van 20 cm: zithoogte ± 500' },
     { id: 'hoofdeinde', label: 'Hoofdeinde', groep: 'Afmetingen', type: 'vink', standaard: true },
     { id: 'hoofdHoogte', label: 'Hoogte hoofdeinde', groep: 'Afmetingen', type: 'getal', eenheid: 'mm', min: 700, max: 1300, stap: 10, standaard: 1000, zichtbaar: (p) => p.hoofdeinde },

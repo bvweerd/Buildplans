@@ -20,7 +20,7 @@ export function kiesRamen(c) {
   const regelOk = (n) => { const Lr = n * hoh, P2 = g * Hsp, W = (SD * 45 * 45) / 6, I = (SD * 45 ** 3) / 12; return (g * P2 * Lr) / 4 / W <= 12 && (P2 * Lr ** 3) / (48 * 9000 * I) <= Math.max(2, Lr / 200) && (g * Hsp * n) / 1000 <= 6; };
   const tieEvery = regelOk(2) ? 2 : 1;
   const Lv = p.raamLengte, sT = 160, sB = sT + Lv;
-  const ramen = { false: new Set(), true: new Set() };   // per dakvlak: indices van vakken met raam
+  const ramen = /** @type {Record<string, Set<number>>} */ ({ false: new Set(), true: new Set() });   // per dakvlak: indices van vakken met raam
   if (p.ramen > 0) {
     if (sB + 200 > yr / ca) b.aangepast(`Uitzetraam ${Lv} mm is te lang voor dit dakvlak: maak het korter.`);
     const binnen = Array.from({ length: nV - 2 }, (_, k) => k + 1);   // geen ramen in de eindvakken
@@ -30,16 +30,16 @@ export function kiesRamen(c) {
     if (p.ramenDak !== 'beide') for (const k of kies(n, 0)) ramen.false.add(k);
     else if (2 * n <= binnen.length) {
       // om en om over beide dakvlakken: 2n plekken gelijkmatig verdeeld, afwisselend links en rechts
-      kies(2 * n, 0).forEach((k, i) => ramen[i % 2 === 1].add(k));
+      kies(2 * n, 0).forEach((k, i) => ramen[String(i % 2 === 1)].add(k));
     } else {
       // meer ramen dan vakken: eerst om en om (links de oneven, rechts de even vakken), de rest per dakvlak
       // gelijkmatig over de vakken die daar nog vrij zijn
-      binnen.forEach((k, i) => ramen[i % 2 === 1].add(k));
+      binnen.forEach((k, i) => ramen[String(i % 2 === 1)].add(k));
       for (const kant of [false, true]) {
-        const vrij = binnen.filter((k) => !ramen[kant].has(k)), extra = n - ramen[kant].size;
+        const vrij = binnen.filter((k) => !ramen[String(kant)].has(k)), extra = n - ramen[String(kant)].size;
         // één extra raam aan het eind (links achteraan, rechts vooraan): dan staan er per dakvlak maar twee naast elkaar
         const plek = (j) => (extra === 1 ? 0 : Math.floor(((j + 0.5) * vrij.length) / extra));
-        for (let j = 0; j < extra; j++) ramen[kant].add(vrij[kant ? plek(j) : vrij.length - 1 - plek(j)]);
+        for (let j = 0; j < extra; j++) ramen[String(kant)].add(vrij[kant ? plek(j) : vrij.length - 1 - plek(j)]);
       }
     }
   }
@@ -117,14 +117,14 @@ export function spanten(c) {
 export function uitzetramen(c) {
   const { p, b, SD, ca, yr, xs, ramen, P, dS, nD, sT, sB, Lv } = c;
   let nRamen = 0;
-  for (const rechts of [false, true]) for (const k of ramen[rechts]) {
+  for (const rechts of [false, true]) for (const k of ramen[String(rechts)]) {
     if (sB + 200 > yr / ca) continue;
     nRamen++;
     const x0 = xs[k], x1 = xs[k + 1], xa = x0 + 22.5 + 2, xb = x1 + 22.5 - 2;
     // raveelregels tussen de spanten (bovenkant gelijk met de spanten)
-    for (const [naam, s0] of [['Raveelregel boven', sT - 24], ['Raveelregel onder', sB - 45]]) {
+    for (const [naam, s0] of /** @type {[string, number][]} */ ([['Raveelregel boven', sT - 24], ['Raveelregel onder', sB - 45]])) {
       b.deel({ naam, doorsnede: '45x95', poly: [P(rechts, x0 + 45, s0, 0), P(rechts, x1, s0, 0), P(rechts, x1, s0, -95), P(rechts, x0 + 45, s0, -95)], n: dS(rechts), as: [1, 0, 0], lengte: x1 - x0 - 45 });
-      for (const [xf, d] of [[x0, 1], [x1 + 45, -1]]) b.schroef({ paar: true, pos: P(rechts, xf, s0 + 22.5, -47.5), dir: [d, 0, 0], door: 45, ontvang: 95, inslag: 60, type: 'konstruktionsskruv5', label: 'spant–raveelregel' });
+      for (const [xf, d] of /** @type {[number, number][]} */ ([[x0, 1], [x1 + 45, -1]])) b.schroef({ paar: true, pos: P(rechts, xf, s0 + 22.5, -47.5), dir: [d, 0, 0], door: 45, ontvang: 95, inslag: 60, type: 'konstruktionsskruv5', label: 'spant–raveelregel' });
     }
     // vaste kopregel boven het raam (scharnierkant)
     b.deel({ naam: 'Kopregel uitzetraam', doorsnede: '45x45', poly: [P(rechts, xa, sT - 48, 0), P(rechts, xb, sT - 48, 0), P(rechts, xb, sT - 3, 0), P(rechts, xa, sT - 3, 0)], n: nD(rechts), as: [1, 0, 0], lengte: xb - xa });
@@ -167,7 +167,7 @@ export function beplating(c) {
   for (const rechts of [false, true]) {
     for (let k = 0; k < nV; k++) {
       const xa = k === 0 ? -PLAAT : cs[k] + 10, xb = k === nV - 1 ? L + PLAAT : cs[k + 1] - 10;
-      const stukken = ramen[rechts].has(k) && sB + 200 <= yr / ca ? [[0, sT - 48], [sB + 2, sEave]] : [[0, sEave]];
+      const stukken = ramen[String(rechts)].has(k) && sB + 200 <= yr / ca ? [[0, sT - 48], [sB + 2, sEave]] : [[0, sEave]];
       for (const [s0, s1] of stukken) plaat('Kanaalplaat dak', [P(rechts, xa, s0, 0), P(rechts, xb, s0, 0), P(rechts, xb, s1, 0), P(rechts, xa, s1, 0)], nD(rechts), [1, 0, 0]);
     }
     // langswand
@@ -221,7 +221,7 @@ export function klemlatten(c) {
   const raamS = [sT - 48, sB + 2];
   for (const rechts of [false, true]) for (let i = 1; i < nV; i++) {
     const c2 = cs[i];
-    const links = ramen[rechts].has(i - 1), rechtsR = ramen[rechts].has(i);
+    const links = ramen[String(rechts)].has(i - 1), rechtsR = ramen[String(rechts)].has(i);
     const grenzen = (links || rechtsR) && sB + 200 <= yr / ca ? [[60, raamS[1], true], [raamS[1], sEave, false]] : [[60, sEave, false]];
     for (const [s0, s1, inRaam] of grenzen) {
       const lo = inRaam && links ? c2 - 2.5 : null, hi = inRaam && rechtsR ? c2 + 2.5 : null;

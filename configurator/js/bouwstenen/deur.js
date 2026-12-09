@@ -25,7 +25,7 @@ import { LAMBDA, uLagen, uHout, uGewogen, meldU, PSI } from './isolatie.js';
  */
 export function kaderdeur(A, {
   u0: xa, u1: xb, z0: zD0, z1: zD1, v: yv, maat, planken, plankNaam = 'Deurplank', kader = 'buiten',
-  kaderU = [xa, xb], kaderZ = [zD0, zD1], ks = 95, scharnierLinks = true, scharnier = true, scharnierToelichting,
+  kaderU = [xa, xb], kaderZ = [zD0, zD1], ks = 95, scharnierLinks = true, scharnier = true, scharnierToelichting = undefined,
 }) {
   const b = A.b, { t, w } = parseMaat(maat), kBinnen = kader === 'binnen', pl = plankNaam.toLowerCase();
   for (const [x0, x1] of planken) A.blok(plankNaam, maat, [x0, yv - t, zD0], [x1, yv, zD1], { rip: x1 - x0 < w - 0.01 ? x1 - x0 : undefined, ripSneden: 1 });

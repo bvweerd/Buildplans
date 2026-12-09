@@ -76,7 +76,7 @@ export const containerberging = { // #26
     const AS = xf.map((x0, i) => (i === 0 ? [-X - 22, -X + 73] : i === n ? [X - 73, X + 22] : [x0 - 25, x0 + 70]));
     const zA1 = zB(yv) - 5;
     AS.forEach(([a0, a1], i) => {
-      for (const [y0, naam] of [[yv - 22, 'Aanslagstijl'], [yv - 44, 'Aanslagstijl voor']]) b.blok({ naam, doorsnede: lat, min: [a0, y0, 60], max: [a1, y0 + 22, zA1], opmerking: 'op de voorpaal: kort blad van de T-scharnieren' });
+      for (const [y0, naam] of /** @type {[number, string][]} */ ([[yv - 22, 'Aanslagstijl'], [yv - 44, 'Aanslagstijl voor']])) b.blok({ naam, doorsnede: lat, min: [a0, y0, 60], max: [a1, y0 + 22, zA1], opmerking: 'op de voorpaal: kort blad van de T-scharnieren' });
       b.lijmLijn([a0, yv - 22, 60], [a0, yv - 22, zA1]); b.lijmen(1);
       for (const z of [150, (60 + zA1) / 2, zA1 - 120]) b.schroef({ pos: [xf[i] + 22.5, yv - 44, z], dir: [0, 1, 0], door: 44, ontvang: 70, inslag: 40, type: 'trallskruv', label: 'aanslagstijl–voorpaal' });
       if (i > 0) {

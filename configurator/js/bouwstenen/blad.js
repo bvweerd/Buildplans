@@ -8,7 +8,7 @@ const r0 = (x) => Math.round(x);
  * Parameters voor het blad. `binnen` bepaalt welke opties zinvol zijn.
  * Gebruik in ontwerp.parameters: ...bladParameters({...})
  */
-export function bladParameters({ binnen = true, standaardType = 'verlijmd', doorsneden, standaardDoorsnede, richting = true, groep = 'Blad' }) {
+export function bladParameters({ binnen = true, standaardType = 'verlijmd', doorsneden = undefined, standaardDoorsnede = undefined, richting = true, groep = 'Blad' }) {
   const types = binnen
     ? [{ waarde: 'verlijmd', label: 'Zelf verlijmde planken' }, { waarde: 'planken', label: 'Losse planken (met spleet)' }, { waarde: 'plaat', label: 'Plaatmateriaal (limfog / multiplex)' }]
     : [{ waarde: 'planken', label: 'Losse planken (met spleet)' }, { waarde: 'verlijmd', label: 'Zelf verlijmde planken (buitenlijm)' }];
@@ -45,14 +45,14 @@ export function bladDikte(p) {
  *  richting       : 'lengte' (planken langs X) of 'breedte' (planken langs Y)
  * Geeft terug: {t, x0, x1, y0, y1, planken:[{a0,a1}] (positie dwars op de planken), richting, type}
  */
-export function bouwBlad(b, p, { x0, x1, y0, y1, z, aantal, richting, naam = 'Bladplank', buiten = false, overstek = 0 }) {
+export function bouwBlad(b, p, { x0, x1, y0, y1, z, aantal = undefined, richting = undefined, naam = 'Bladplank', buiten = false, overstek = 0 }) {
   const type = p.bladType;
   richting = richting ?? p.bladRichting ?? 'breedte';
   if (type === 'plaat') {
     const pl = PLATEN[p.bladPlaat];
     b.plaat({ naam: naam.replace('plank', '').trim() || 'Blad', soort: pl.soort, dikte: pl.dikte, min: [x0, y0, z], max: [x1, y1, z + pl.dikte], zicht: 'boven' });
     if (p.bladPlaat === 'plywood15') b.melding('info', 'Multiplex: zichtbare randen afwerken met een lijst (bv. 15×27 planhyvlad) of afronden en goed lakken.');
-    return { t: pl.dikte, x0, x1, y0, y1, planken: [], richting, type };
+    return { t: pl.dikte, x0, x1, y0, y1, planken: [], richting, type, wSterkte: undefined };
   }
   const { t, w } = parseMaat(p.bladDoorsnede);
   const verlijmd = type === 'verlijmd';

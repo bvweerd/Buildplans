@@ -4,7 +4,7 @@ import schommelbank from './schommelbank.js';
 import { maakTafel } from './tafel.js';
 
 /** Kopie van een ontwerp met nieuwe id/naam en aangepaste parameters ({id: {standaard, min, max}}). */
-function variant(basis, { id, naam, sv, categorie, beschrijving, marktprijs }, wijzig) {
+function variant(basis, { id, naam, sv = undefined, categorie = undefined, beschrijving = undefined, marktprijs = undefined }, wijzig) {
   return {
     ...basis, id, naam, sv: sv ?? basis.sv, categorie: categorie ?? basis.categorie, beschrijving: beschrijving ?? basis.beschrijving, marktprijs,
     parameters: basis.parameters.map((p) => (wijzig[p.id] ? { ...p, ...wijzig[p.id] } : p)),

@@ -42,7 +42,7 @@ export function schoor(A, { naam = 'Schoor', maat, u0, v0, u1, v1, vlak = 0, opm
  *     Zonder bevestiging doet het ontwerp het zelf (bv. door de paal in de korbeel + een hoekijzer aan de balk).
  * Geeft { deel, h45, punt(dir, k) } terug.
  */
-export function korbeel(b, { naam = 'Korbeel', maat, hoek, paal, balk, r, n, breedte, opmerking = 'beide uiteinden 45°', extra = {}, bevestiging = null }) {
+export function korbeel(b, { naam = 'Korbeel', maat, hoek, paal, balk, r, n, breedte = undefined, opmerking = 'beide uiteinden 45°', extra = {}, bevestiging = null }) {
   const h45 = (breedte ?? parseMaat(maat).w) * Math.SQRT2;
   const punt = (dir, k) => add(hoek, mul(dir, k));
   const poly = [punt(paal, r), punt(paal, r - h45), punt(balk, r - h45), punt(balk, r)];

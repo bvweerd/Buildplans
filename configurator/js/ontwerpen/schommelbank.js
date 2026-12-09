@@ -58,7 +58,7 @@ export default {
         b.deel({ naam: 'Paal A-frame', doorsnede: paal, poly, n: [1, 0, 0], as: norm([0, sy * (yT - yF), Hb]), lengte: Hb / ca + pw * ta, hoekA: p.pootHoek, hoekB: p.pootHoek, opmerking: 'beide uiteinden parallel, horizontaal in het werk' });
       }
       // dwarsregel en kopregel: uiteinden schuin, gelijk met de buitenkant van de palen
-      for (const [naam, z0] of [['Dwarsregel A-frame', Math.round(0.4 * Hb)], ['Kopregel A-frame', Hb - 145]]) {
+      for (const [naam, z0] of /** @type {[string, number][]} */ ([['Dwarsregel A-frame', Math.round(0.4 * Hb)], ['Kopregel A-frame', Hb - 145]])) {
         const z1 = z0 + 145, e0 = yc(z0) + d, e1 = yc(z1) + d;
         b.deel({ naam, doorsnede: regel, poly: [[xr, -e0, z0], [xr, e0, z0], [xr, e1, z1], [xr, -e1, z1]], n: [1, 0, 0], as: [0, 1, 0], lengte: 2 * e0, hoekA: p.pootHoek, hoekB: p.pootHoek, opmerking: 'uiteinden schuin, evenwijdig aan de palen' });
         for (const sy of [1, -1]) {
@@ -136,7 +136,7 @@ export default {
     }
     // langsregels onder de zitting (tussen de zitregels)
     const xi = X - 45;
-    for (const [naam, y0] of [['Langsregel voor', yV + 20], ['Langsregel achter', voorvlak(zRb) - 47]]) {
+    for (const [naam, y0] of /** @type {[string, number][]} */ ([['Langsregel voor', yV + 20], ['Langsregel achter', voorvlak(zRb) - 47]])) {
       b.blok({ naam, doorsnede: fr, min: [-xi, y0, zRb], max: [xi, y0 + 45, zRt] });
       for (const s of [1, -1]) for (const dz of [-20, 20]) b.schroef({ pos: [s * X, y0 + 22.5, (zRt + zRb) / 2 + dz], dir: [-s, 0, 0], door: 45, ontvang: 80, type: 'konstruktionsskruv6', label: 'zitregel–langsregel' });
     }

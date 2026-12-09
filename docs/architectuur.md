@@ -87,7 +87,7 @@ Object.assign(k, fundering(b, p, k));
 |---|---|
 | `npm run check` | alle ontwerpen × 40 willekeurige instellingen: geen excepties of controlefouten, standaard zonder rode/gele meldingen |
 | `npm run snapshot` | gedrag gelijk aan `tools/snapshot.json` (model, lijsten, meldingen, tekeningen, handleiding) |
-| `npm run typen` | JSDoc-typecontrole op de bestanden in `tsconfig.typen.json` |
+| `npm run typen` | JSDoc-typecontrole op alle bestanden (`tsconfig.typen.json`) |
 | `npm run lagen` | laagrichting, cycli, Bouwer-API, lengte van functies |
 | `node tools/handleidingcheck.mjs` | handleiding past op de pagina (aparte CI-job) |
 | `node tools/review.mjs <id>` | gerichte sweep, 3D, tekeningen en UI-test van één ontwerp |
@@ -96,6 +96,3 @@ Object.assign(k, fundering(b, p, k));
 
 - **Lange functies** in `TE_LANG` (hoekbank, tafel, schommelbank, bank, keukenkast, plantenbak, picknicktafel,
   werkbank, controleer, stapelbed, boomrondbank): opdelen per bouwdeel wanneer je er toch aan werkt.
-- **Typecontrole van de ontwerpen** (`ontwerpen/`, ± 100 meldingen, vooral `string | number` uit parameters en
-  optionele opties van bouwstenen), en `uitvoer/viewer3d.js` en `app/start.js`. Per bestand toevoegen aan
-  `tsconfig.typen.json` zodra het schoon is.

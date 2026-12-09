@@ -291,7 +291,7 @@ export function kiesBoog(p, cat) {
   // keuze van de gebruiker: dwarslat op ± 2 m (lichtere boog, minder spatkracht en dus minder poeren) of vrije ruimte
   // tot de nok; past de keuze niet, dan het andere systeem met een gele melding
   const wilTrek = p.trekband !== 'nee', eerst = wilTrek ? dwars : vrij, dan = wilTrek ? vrij : dwars;
-  const volgorde = [...afst.map((a) => [eerst, a]), ...(wilTrek ? afst.map((a) => [dan, a]) : []), ...afst.map((a) => [steunr, a]), ...(wilTrek ? [] : afst.map((a) => [dan, a]))];
+  const volgorde = /** @type {[any, any][]} */ ([...afst.map((a) => [eerst, a]), ...(wilTrek ? afst.map((a) => [dan, a]) : []), ...afst.map((a) => [steunr, a]), ...(wilTrek ? [] : afst.map((a) => [dan, a]))]);
   const gekozen = (k) => {
     if (k.p.dwarslat !== wilTrek && !k.p.steunrij) meldingen.push(['aangepast', wilTrek
       ? 'Dwarslat: de trekkracht wordt te groot, ook voor een dubbele dwarslat met slotbouten; de boog staat zonder dwarslat (vrije ruimte tot de nok).'

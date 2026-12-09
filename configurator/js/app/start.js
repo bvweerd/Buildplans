@@ -125,7 +125,7 @@ function ontwerpKeuzeHtml() {
 function kiesTab(knop) {
   t.tab = knop.dataset.tab;
   document.querySelectorAll('.tabs button').forEach((x) => x.setAttribute('aria-selected', String(x === knop)));
-  document.querySelectorAll('.tab').forEach((x) => (x.hidden = x.dataset.tab !== t.tab));
+  document.querySelectorAll('.tab').forEach((/** @type {HTMLElement} */ x) => (x.hidden = x.dataset.tab !== t.tab));
   if (t.tab === 'tekening') toonTekeningen();
   if (t.tab === 'handleiding') toonHandleiding();
   if (t.tab === '3d') t.viewer.resize();

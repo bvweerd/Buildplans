@@ -100,7 +100,7 @@ export const hoekloungebank = {
     const staand = (sw, naam, v0s, v1s, uFace, du, z0, z1, label) => paneel(AA(sw).sub({ u: [0, 1, 0], v: [1, 0, 0] }), { naam, maat: plank, s: [z0, z1], r: [v0s, v1s], vlak: uFace, kant: du, richting: 'staand', verdeling: 'gelijk', label, extra: { ripSneden: 1 } });
 
     // ---- zitframe ----
-    const frame = (sw, naam, u0, u1, { dwars = 'auto', vSteun = null } = {}) => {
+    const frame = (sw, naam, u0, u1, { dwars = /** @type {'auto' | number[]} */ ('auto'), vSteun = null } = {}) => {
       // regels 45×70: de zitplanken worden er van onderaf door geschroefd (schroef ± 100 mm). Onder deksels blijven de
       // langsregels 45×95 (de steunlatten voor de dekselklampen hangen eraan) en krijgt de vaste plank een hoekbalkje.
       const hL = vSteun !== null ? 95 : 70;
@@ -284,7 +284,7 @@ export const hoekloungebank = {
       }
       staand(sw, 'Armbekleding buiten', 0, D, L - tc, 1, 50, hA, 'armplank buiten–hoekbalkje/regel');
       const binnenPl = staand(sw, 'Armbekleding binnen', tc, D - tc, u0 + tc, -1, 50, hA, 'armplank binnen–hoekbalkje/regel');
-      for (const [vv, dv, naam] of [[D - tc, 1, 'Armbekleding voor'], [tc, -1, 'Armbekleding achter']]) {
+      for (const [vv, dv, naam] of /** @type {[number, number, string][]} */ ([[D - tc, 1, 'Armbekleding voor'], [tc, -1, 'Armbekleding achter']])) {
         const pl = blok(sw, naam, plank, [u0, dv > 0 ? vv : vv - tc, 50], [L - tc, dv > 0 ? vv + tc : vv, hA], { rip: wA - tc < wP - 0.01 ? wA - tc : undefined, ripSneden: 1 });
         for (const uu of [ui, uo]) for (const z of [140, hA - 100]) { const ver = dv > 0 ? vv - 45 : vv + 45; void pl; schroef(sw, [uu + 22.5, ver, z], [0, dv, 0], { door: 45, ontvang: tc, inslag: tc - 6, type: 'traskruv', label: `${naam.toLowerCase()}–hoekbalkje (van binnenuit)` }); }
       }
@@ -341,7 +341,7 @@ export const hoekloungebank = {
     const fStart = kubus || (hoekOpslag && !zitOpslag) ? D : D - tc;
     for (const { sw, L } of zijden) {
       const u1 = eindZ(L);
-      let ucs = 'auto', lids = null;
+      let ucs = /** @type {'auto' | number[]} */ ('auto'), lids = null;
       if (zitOpslag) {
         const a = D, n = Math.max(1, Math.ceil((u1 - a) / 1000)), w = (u1 - a - (n - 1) * 5) / n;
         ucs = Array.from({ length: n - 1 }, (_, i) => a + (i + 1) * (w + 5) - 2.5);

@@ -15,8 +15,8 @@ export default {
   beschrijving: 'Stapelbed of hoogslaper voor een matras van 80–90 × 190–200 cm: staanders met balken (verbonden met hoekklossen aan de binnenkant), dichte kopschotten, valbeveiliging en een ladder.',
   parameters: [
     { id: 'type', label: 'Uitvoering', groep: 'Afmetingen', type: 'keuze', standaard: 'stapelbed', opties: [{ waarde: 'stapelbed', label: 'Stapelbed (2 bedden)' }, { waarde: 'hoogslaper', label: 'Hoogslaper (1 bed boven)' }] },
-    { id: 'matrasB', label: 'Matrasbreedte', groep: 'Afmetingen', type: 'keuze', standaard: '900', opties: ['800', '900'].map((m) => ({ waarde: m, label: `${m / 10} cm` })) },
-    { id: 'matrasL', label: 'Matraslengte', groep: 'Afmetingen', type: 'keuze', standaard: '2000', opties: ['1900', '2000'].map((m) => ({ waarde: m, label: `${m / 10} cm` })) },
+    { id: 'matrasB', label: 'Matrasbreedte', groep: 'Afmetingen', type: 'keuze', standaard: '900', opties: ['800', '900'].map((m) => ({ waarde: m, label: `${Number(m) / 10} cm` })) },
+    { id: 'matrasL', label: 'Matraslengte', groep: 'Afmetingen', type: 'keuze', standaard: '2000', opties: ['1900', '2000'].map((m) => ({ waarde: m, label: `${Number(m) / 10} cm` })) },
     { id: 'hoogte', label: 'Hoogte latten bovenbed', groep: 'Afmetingen', type: 'getal', eenheid: 'mm', min: 1150, max: 1600, stap: 10, standaard: 1300, hint: 'stapelbed: ± 1300; hoogslaper met bureau eronder: ± 1500' },
     { id: 'matras', label: 'Matrasdikte', groep: 'Afmetingen', type: 'getal', eenheid: 'mm', min: 80, max: 160, stap: 10, standaard: 120, hint: 'max. dikte voor de valbeveiliging' },
     { id: 'ladderPlaats', label: 'Ladder', groep: 'Afmetingen', type: 'keuze', standaard: 'voeteneinde', opties: [{ waarde: 'voeteneinde', label: 'langs de zijkant, bij het voeteneinde' }, { waarde: 'midden', label: 'langs de zijkant, in het midden' }] },

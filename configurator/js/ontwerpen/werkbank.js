@@ -177,7 +177,7 @@ export default {
       // onderplanken van onderaf door het balkje – geen 100 mm door de regel
       // ook tegen de binnenkant van de korte onderregels, tussen de balkjes van de lange regels
       const yK = Y - tr - HOEKBALKJE.binnen.b - 2;
-      const hbK = [1, -1].map((sx) => [sx, hoekbalkje(assen(b, { u: [0, 1, 0], v: [1, 0, 0] }), { naam: 'Hoekbalkje onderregel kort', u0: -yK, u1: yK, v: sx * xInner, kant: -sx, z: zTop, buiten: false, ontvang: tr, label: 'hoekbalkje–onderregel (+ lijm)' })]);
+      const hbK = [1, -1].map((sx) => /** @type {[number, ReturnType<typeof hoekbalkje>]} */ ([sx, hoekbalkje(assen(b, { u: [0, 1, 0], v: [1, 0, 0] }), { naam: 'Hoekbalkje onderregel kort', u0: -yK, u1: yK, v: sx * xInner, kant: -sx, z: zTop, buiten: false, ontvang: tr, label: 'hoekbalkje–onderregel (+ lijm)' })]));
       const hbs = [1, -1].map((sy) => hoekbalkje(assen(b), { naam: 'Hoekbalkje onderregel', u0: -xInner, u1: xInner, v: sy * (Y - tr), kant: -sy, z: zTop, buiten: false, ontvang: tr, label: 'hoekbalkje–onderregel (+ lijm)' }));
       for (const q of verdeelPlanken(-(X - wl), X - wl, wsP, 5, 80)) {   // geen strook < 80 mm: de buitenste plank ligt dan over het balkje
         const x0 = q.a0, wq = q.a1 - q.a0;

@@ -48,7 +48,7 @@ export default {
     for (let k = 0; k <= n; k++) {
       const gavel = k === 0 || k === n, x0 = xp[k];
       b.begin(gavel ? 'Gavel' : 'Tussenwand', `2 palen ${paal.replace('x', ' × ')} met liggende planken ${plank.replace('x', ' × ')}, ${g} mm luchtspleet`);
-      for (const [y0, naam] of [[yv, 'Paal voor'], [ya - pw, 'Paal achter']]) b.blok({ naam, doorsnede: paal, min: [x0, y0, 0], max: [x0 + pw, y0 + pw, H], opmerking: 'op een tegel of in een grondhuls; bovenkant onder de afdekregel' });
+      for (const [y0, naam] of /** @type {[number, string][]} */ ([[yv, 'Paal voor'], [ya - pw, 'Paal achter']])) b.blok({ naam, doorsnede: paal, min: [x0, y0, 0], max: [x0 + pw, y0 + pw, H], opmerking: 'op een tegel of in een grondhuls; bovenkant onder de afdekregel' });
       // planken aan de buitenkant van de gavels; tussenwand: aan de rechterkant van de paal (de compost drukt ze tegen de paal)
       const xa = k === 0 ? x0 - tp : x0 + pw, kant = k === 0 ? 1 : -1;
       const y1 = gavel ? ya + tp : ya;                                           // gavels dekken de kopse kanten van de achterwand

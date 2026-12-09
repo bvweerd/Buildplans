@@ -1,23 +1,6 @@
 {
-  // Bestanden die foutloos door de typecontrole moeten (CI: npm run typen). Voeg een bestand toe zodra het schoon is.
+  // Typecontrole voor CI (npm run typen): alle bestanden. js-yaml uit node_modules niet meecontroleren.
   "extends": "./jsconfig.json",
-  "include": [
-    "configurator/js/typen.d.ts",
-    "configurator/js/kern/*.js",
-    "configurator/js/bereken.js",
-    "configurator/js/analyse/*.js",
-    "configurator/js/valuta.js",
-    "configurator/js/bouwstenen/*.js",
-    "configurator/js/uitvoer/svg.js",
-    "configurator/js/uitvoer/aanzicht.js",
-    "configurator/js/uitvoer/tekening2d.js",
-    "configurator/js/uitvoer/handleiding.js",
-    "configurator/js/app/params.js",
-    "configurator/js/app/opmaak.js",
-    "configurator/js/app/afgeleid.js",
-    "configurator/js/app/staat.js",
-    "configurator/js/app/formulier.js",
-    "configurator/js/app/downloads.js",
-    "configurator/js/app/tabs/*.js"
-  ]
+  "compilerOptions": { "maxNodeModuleJsDepth": 0 },
+  "include": ["configurator/js/**/*.js", "configurator/js/**/*.d.ts"]
 }

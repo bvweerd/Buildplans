@@ -81,7 +81,7 @@ export default {
       b.begin('Hoekframe', 'radiale regel 45 × 145 met twee poten 45 × 95, slotbouten');
       const R0 = add(V(rA, phi, zRb), q, -22.5), R1 = add(V(rB, phi, zRb), q, -22.5);
       b.deel({ naam: 'Hoekregel', doorsnede: '45x145', poly: [R0, R1, add(R1, [0, 0, 145]), add(R0, [0, 0, 145])], n: q, as: c, lengte: rB - rA, opmerking: 'onder de verstekvoeg van de zitplanken' + (rug ? '; loopt naar binnen door tot achter de rugstijlen' : '') });
-      for (const [naam, r] of [['Binnenpoot', pootMin], ['Buitenpoot', rB - 30 - 95]]) {
+      for (const [naam, r] of /** @type {[string, number][]} */ ([['Binnenpoot', pootMin], ['Buitenpoot', rB - 30 - 95]])) {
         const P0 = add(V(r, phi, 0), q, 22.5), P1 = add(V(r + 95, phi, 0), q, 22.5);
         b.deel({ naam, doorsnede: '45x95', poly: [P0, P1, add(P1, [0, 0, zRt]), add(P0, [0, 0, zRt])], n: q, as: [0, 0, 1], lengte: zRt });
         for (const [dr, z] of [[30, zRt - 40], [65, zRb + 40]]) b.bout({ pos: add(V(r + dr, phi, z), q, 67.5), dir: q.map((v) => -v), klem: 90, d: 10, label: 'poot–hoekregel' });

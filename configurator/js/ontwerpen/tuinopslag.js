@@ -102,11 +102,11 @@ export const houtopslag = { // #27
     const xs = Array.from({ length: nVeld + 1 }, (_, i) => -L / 2 + (i * (L - pw)) / nVeld); // linkerkant palen
     // palen
     // palen tot onder de sporen (bovenkant waterpas, raakt het spoor aan de achterkant van de paal)
-    for (const x0 of xs) for (const [ya, zTop, naam] of [[y0, zOnder(y0 + pw), 'Paal voor'], [y1 - pw, zOnder(y1), 'Paal achter']]) {
+    for (const x0 of xs) for (const [ya, zTop, naam] of /** @type {[number, number, string][]} */ ([[y0, zOnder(y0 + pw), 'Paal voor'], [y1 - pw, zOnder(y1), 'Paal achter']])) {
       b.blok({ naam, doorsnede: paal, min: [x0, ya, 0], max: [x0 + pw, ya + pw, zTop] });
     }
     // bovenbalken (staand) tegen de binnenkant van de palen, 2 slotbouten M10 per paal
-    for (const [ya, zTop, naam, yPaal, dir] of [[yBV, zBV, 'Bovenbalk voor', y0, 1], [yBA, zBA, 'Bovenbalk achter', y1, -1]]) {
+    for (const [ya, zTop, naam, yPaal, dir] of /** @type {[number, number, string, number, number][]} */ ([[yBV, zBV, 'Bovenbalk voor', y0, 1], [yBA, zBA, 'Bovenbalk achter', y1, -1]])) {
       b.blok({ naam, doorsnede: bovenbalk, afschuin: { richting: [0, 0, -1], maat: 40 }, min: [-L / 2 - 60, ya, zTop - 145], max: [L / 2 + 60, ya + 45, zTop], opmerking: '60 mm voorbij de hoekpalen, onderhoek 45° afgeschuind' });
       const zPaal = zOnder(dir > 0 ? y0 + pw : y1);
       for (const x0 of xs) for (const z of [Math.min(zTop, zPaal) - 45, zTop - 105]) b.bout({ pos: [x0 + pw / 2, yPaal, z], dir: [0, dir, 0], klem: pw + 45, d: 10, label: 'paal–bovenbalk' });
