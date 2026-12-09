@@ -22,7 +22,7 @@ const LIGGERS = ['45x95', '45x120', '45x145'];
 
 /** @type {import('../typen').Ontwerp} */
 export default {
-  id: 'palletstelling', naam: 'Houten palletstelling voor boxen', sv: 'Pallställ i trä för förvaringslådor', categorie: 'Opbergen', buiten: false,
+  id: 'palletstelling', naam: 'Palletstelling voor boxen', sv: 'Pallställ i trä för förvaringslådor', categorie: 'Opbergen', buiten: false,
   beschrijving: 'Open stelling zoals een palletstelling: staanderframes met schoren, liggers voor en achter met slotbouten, legborden van dekplanken. Op maat van IKEA SAMLA-boxen.',
   parameters: [
     ...boxParameters(),
