@@ -25,7 +25,8 @@ catalogus/*.yaml ─► ontwerp.bouw(p, b) ─► correcties ─► lijsten ─�
 
 `bereken.js` voert dit uit en geeft `res` terug: `{ ontwerp, params, cat, model, stuklijst, zaagplan, bevestiging,
 afwerking, kosten, grenzen, gewicht, controle, verkoop }`. `res.model` is de Bouwer zelf (geen aparte kopie);
-de uitvoer leest er alleen uit.
+de uitvoer leest er alleen uit: `npm run snapshot` bevriest het model diep vóór tekeningen en handleiding, zodat een
+schrijfpoging opvalt.
 
 ## Lagen
 
@@ -98,5 +99,3 @@ Object.assign(k, fundering(b, p, k));
 - **Typecontrole van de ontwerpen** (`ontwerpen/`, ± 100 meldingen, vooral `string | number` uit parameters en
   optionele opties van bouwstenen), en `uitvoer/viewer3d.js` en `app/start.js`. Per bestand toevoegen aan
   `tsconfig.typen.json` zodra het schoon is.
-- **`res.model` is de Bouwer**: een plat, bevroren model (`b.alsModel()`) is niet gemaakt; het kost nu niets, maar de
-  uitvoer zou methodes kunnen aanroepen. Eventueel in de check-modus bevriezen.
