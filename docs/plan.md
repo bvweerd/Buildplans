@@ -94,7 +94,7 @@ catalogus/*.yaml  ──►  ontwerp (parametrisch JS)  ──►  model (onderd
 
 ## 4. Mappenstructuur
 
-Analyse, lagen en stand van de refactor: [architectuur-herontwerp.md](architectuur-herontwerp.md).
+Lagen, model en afspraken in de code: [architectuur.md](architectuur.md).
 
 ```
 Bouwtekeningen/
@@ -110,8 +110,7 @@ Bouwtekeningen/
         ├── kern/              ← geo (vectoren, binnen, knip), catalogus, model (Bouwer-API), beslagvorm
         ├── bouwstenen/        ← basis, parameters, blad, verdeel, schoor, deur, raam, dak, deksel, frame, …
         ├── ontwerpen/         ← index.js (register), één bestand per ontwerp of familie, mappen voor grote ontwerpen
-        ├── analyse/           ← correcties, controle, stabiliteit
-        ├── lijsten.js         ← stuklijst, zaagplan, bevestiging, afwerking, kosten
+        ├── analyse/           ← correcties, controle, stabiliteit, lijsten (stuklijst, zaagplan, …, kosten), verkoop
         ├── bereken.js         ← ontwerp → model → correcties → controle → lijsten
         ├── uitvoer/           ← svg, aanzicht, tekening2d (A3/A4-werktekeningen), handleiding, viewer3d
         ├── app/               ← start, staat, formulier, downloads, tabs/*.js
@@ -155,8 +154,8 @@ Bouwtekeningen/
 ## 7. Stand en open punten
 
 Gebouwd: catalogus (Byggmax 2026-11-30, aangevuld met Hornbach/Bauhaus), configurator met 3D, werktekeningen,
-handleiding, zaagplan, inkoop, afwerking, kosten, verkoopprijs, galerij, en 101 ontwerpen in 9 categorieën
-(zie de galerij). Lopend werk en de refactor: [open_work.md](open_work.md) (ook ideeën voor nieuwe ontwerpen).
+handleiding, zaagplan, inkoop, afwerking, kosten, verkoopprijs, galerij, en 115 ontwerpen in 9 categorieën
+(zie de galerij). Lopend werk en ideeën: [open_work.md](open_work.md).
 
 Catalogus, praktisch:
 - Byggmax-hout: lengtes 2,7–5,4 m (stappen van 30 cm, gemengd in de winkel), *kortregel* ≈ 2,5 m.
@@ -164,21 +163,9 @@ Catalogus, praktisch:
 - Geïmpregneerd 45×145 (44,95 kr/m) is goedkoper dan onbehandeld C24 (51,65 kr/m).
 - Byggmax verkoopt geen limfog; prijzen daarvan komen van Bauhaus.
 
-Nog open:
-- [ ] Bij verhuizing: de lokale winkel controleren (assortiment en prijzen verschillen per vestiging).
-- [ ] Winkelkeuze: prijzen per winkel in de catalogus.
-- [ ] Uitsparingen, inkepingen en halfhoutse verbindingen (niet-convexe contouren).
-- [ ] 2D-nesting voor plaatmateriaal (meerdere delen uit één plaat).
-- [ ] STEP-export (OpenCascade.js).
-- [ ] Na het bouwen: foto's en lessen bij elk ontwerp.
-
 ## 8. Checklist per ontwerp (Definition of Done)
 
-De review en de ontwerpregels staan in CLAUDE.md. In het kort:
-- Alle doorsneden en plaatmaten uit de catalogus; elk onderdeel past in een verkrijgbare standaardlengte.
-- Geen botsingen, alles verbonden; stabiliteit en sterkte gecontroleerd (niet kiepen, schoren aanwezig).
-- Werktekening met alle maten, deeltekeningen per samenstelling, handleiding, zaag-, inkoop- en bevestigingslijst.
-- Buiten: houtklasse, afwerking en roestvrije bevestiging gespecificeerd.
+De ontwerpregels, guards en de verplichte review staan in CLAUDE.md; de controles die ze bewaken in §10.
 
 ## 9. Risico's
 

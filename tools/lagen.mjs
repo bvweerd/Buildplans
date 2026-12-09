@@ -1,7 +1,7 @@
 // Lagencheck: importeert elke module alleen uit dezelfde of een lagere laag, en zijn er geen cycli? Gebruiken
 // bouwstenen en ontwerpen de Bouwer-API (b.kantel, b.afbreken, b.lijmen, b.artikel) in plaats van velden te zetten?
 // En blijft elke functie onder MAX_REGELS (monolieten opbreken in deelfuncties per bouwdeel)?
-// Zie docs/architectuur-herontwerp.md §3 (lagen met één richting).
+// Zie docs/architectuur.md (lagen met één richting).
 //
 //   node tools/lagen.mjs        exitcode 1 bij een import tegen de richting in of een cyclus
 //

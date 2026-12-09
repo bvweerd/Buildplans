@@ -2,7 +2,7 @@
 
 Bouwtekeningen en een webconfigurator voor eenvoudige meubels en tuinbouw van vurenhout, met standaardmaten van
 Zweedse bouwmarkten (Byggmax, Bauhaus, Hornbach). Zie README.md en in `docs/`: `plan.md` (aanpak, techniek),
-`open_work.md` (lopend werk en ideeën), `architectuur-herontwerp.md` (refactor). Taal van code, UI en
+`open_work.md` (lopend werk en ideeën), `architectuur.md` (lagen, model, afspraken in de code). Taal van code, UI en
 documentatie: Nederlands.
 
 ## Voorkeuren voor ontwerpen
@@ -232,7 +232,7 @@ door `analyse/controle.js` (regelnummer erbij) of een tool.
 - Statische webapp zonder build in `configurator/` (ES-modules, three.js en js-yaml via importmap). Lokaal:
   `python3 -m http.server` in de hoofdmap. Catalogus (maten, prijzen) in `catalogus/*.yaml`.
 - Lagen met één richting (`npm run lagen`): `kern/` (`geo.js` → `catalogus.js` → `model.js` met de Bouwer) →
-  `bouwstenen/` → `ontwerpen/` → `analyse/` (`correcties`, `controle`, `stabiliteit`) + `lijsten.js` → `bereken.js`
+  `bouwstenen/` → `ontwerpen/` → `analyse/` (`correcties`, `controle`, `stabiliteit`, `lijsten`, `verkoop`) → `bereken.js`
   → `uitvoer/` (`svg`, `aanzicht`, `tekening2d`, `handleiding`, `viewer3d`) → `app/`. Geometrie (`binnen`,
   `omhullende`, `knip`, vectoren) altijd uit `kern/geo.js`.
 - Ontwerpen in `configurator/js/ontwerpen/`, geregistreerd in `index.js`: één ontwerp → default export, een familie
@@ -240,4 +240,5 @@ door `analyse/controle.js` (regelnummer erbij) of een tool.
 - Onderdelen zijn convexe veelhoeken die worden geëxtrudeerd (`b.blok`, `b.deel`, `b.plaat`). Bouwer-API verder:
   `b.schroef`/`b.bout`, `b.beslag`, `b.begin`/`b.eind`, `b.melding(type, tekst, code)`, `b.aangepast`,
   `b.kantel`, `b.buiging`, `b.lijmen`, `b.afbreken`. Vorm van het model: `configurator/js/typen.d.ts`.
-- Architectuur en stand van de refactor: [docs/architectuur-herontwerp.md](docs/architectuur-herontwerp.md) (§9).
+- Architectuur, conventies (`rol`, `zicht`, `code`) en wat nog openstaat: [docs/architectuur.md](docs/architectuur.md).
+  Grote ontwerpen als map met een functie per bouwdeel; `npm run lagen` keurt functies boven 150 regels af.

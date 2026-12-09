@@ -1,5 +1,5 @@
 // Geometrie zonder afhankelijkheden: vectoren, punt-in-onderdeel, omhullende, oppervlakken en knippen.
-// Onderste laag van de architectuur (docs/architectuur-herontwerp.md §3): dit bestand importeert niets.
+// Onderste laag van de architectuur (docs/architectuur.md): dit bestand importeert niets.
 //
 // Wereldassen: X = lengte meubel, Y = diepte, Z = omhoog. Eenheid mm.
 

@@ -4,13 +4,13 @@ Eenmalig: `npm install` (js-yaml, playwright, typescript) en `npx playwright ins
 
 | Commando | Wat |
 |---|---|
-| `node tools/check.mjs` | alle ontwerpen: standaard + 40 willekeurige instellingen, parallel (± 45 s) |
+| `node tools/check.mjs` | alle ontwerpen: standaard + 40 willekeurige instellingen, parallel (± 1,5 min) |
 | `node tools/check.mjs kast dressoir -n 300` | gerichte sweep van enkele ontwerpen |
-| `npm run snapshot` | elk ontwerp (standaard + 6 vaste instellingen) gelijk aan `tools/snapshot.json`? Moet na elke refactor gelijk blijven (± 12 s) |
+| `npm run snapshot` | elk ontwerp (standaard + 6 vaste instellingen) gelijk aan `tools/snapshot.json`? Moet na elke refactor gelijk blijven (± 35 s) |
 | `npm run snapshot -- --bijwerken` | snapshot opnieuw vastleggen na een bewuste verandering; eigen commit, met de veranderde ontwerpen in het bericht |
 | `node tools/snapshot.mjs --toon dressoir 0` | genormaliseerde uitvoer van één geval (0 = standaard), om het verschil met `main` te bekijken |
 | `npm run typen` | typecontrole (JSDoc) op de bestanden in `tsconfig.typen.json` |
-| `npm run lagen` | importeert elke module alleen uit dezelfde of een lagere laag, en geen cycli (lagen staan in `tools/lagen.mjs`) |
+| `npm run lagen` | importeert elke module alleen uit dezelfde of een lagere laag, geen cycli, Bouwer-API in plaats van velden, geen functie boven 150 regels (lagen en uitzonderingen staan in `tools/lagen.mjs`) |
 | `node tools/beeld.mjs dressoir ["kolommen=4"]` | 3D vanuit 4 hoeken, werktekeningen, UI-test (alle velden, alle tabs gevuld, elke download niet leeg, geen console-fouten of 404's) → `tools/out/` |
 | `node tools/review.mjs dressoir --variant "kolommen=4"` | alles achter elkaar, in de vaste volgorde |
 | `node tools/nacorrectie.mjs` | welke ontwerpen nog op verbergSchroeven/verdubbelSchroeven leunen (doel: 0) |
