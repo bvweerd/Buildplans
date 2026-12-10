@@ -5,6 +5,7 @@
 // Wereldassen: X = lengte meubel, Y = diepte, Z = omhoog. Eenheid mm.
 
 import { parseMaat } from './catalogus.js';
+import { sjabloon } from '../taal.js';
 import { beslagVorm } from './beslagvorm.js';
 import { add, sub, mul, dot, cross, len, norm, gem, binnen, omhullende } from './geo.js';
 
@@ -648,8 +649,10 @@ export class Bouwer {
     const r = { naam, L, soort, P, n, doorbuiging: d, max, sigma, fmd, ok: sigma <= fmd && d <= max };
     (this.sterkte ??= []).push(r);
     const kg = Math.round(P / 10);
-    if (sigma > fmd) this.melding('fout', `Sterkte: ${naam} is te zwak – ${midden ? 'overspanning' : 'uitkraging'} ${Math.round(L)} mm, ${kg} kg geeft ${sigma.toFixed(1).replace('.', ',')} N/mm² (max ${fmd}). Kies dikker hout of een kortere overspanning.`, 'sterkte.breuk');
-    else if (d > max) this.melding('let op', `Sterkte: ${naam} buigt ${d.toFixed(1).replace('.', ',')} mm door bij ${kg} kg (comfortgrens ${max.toFixed(1).replace('.', ',')} mm) – voelt verend. Dikker hout of kortere ${midden ? 'overspanning' : 'uitkraging'} helpt.`, 'sterkte.doorbuiging');
+    // sjabloon(): de naam (met lastgeval) los vertalen, niet elke combinatie als eigen sleutel (taal.js)
+    const komma = (x) => x.toFixed(1).replace('.', ','), soortTekst = midden ? 'overspanning' : 'uitkraging';
+    if (sigma > fmd) this.melding('fout', sjabloon('Sterkte: {naam} is te zwak – {soort} {L} mm, {kg} kg geeft {sigma} N/mm² (max {fmd}). Kies dikker hout of een kortere overspanning.', { naam, soort: soortTekst, L: Math.round(L), kg, sigma: komma(sigma), fmd }), 'sterkte.breuk');
+    else if (d > max) this.melding('let op', sjabloon('Sterkte: {naam} buigt {d} mm door bij {kg} kg (comfortgrens {max} mm) – voelt verend. Dikker hout of kortere {soort} helpt.', { naam, d: komma(d), kg, max: komma(max), soort: soortTekst }), 'sterkte.doorbuiging');
     return r;
   }
   infoRegel(label, waarde) { this.info.push({ label, waarde }); }

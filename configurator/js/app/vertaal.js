@@ -16,7 +16,7 @@ export async function laadTaal(map) {
   try { opgeslagen = JSON.parse(localStorage.getItem(OPSLAG) ?? 'null'); } catch { /* privémodus */ }
   const gevraagd = new URLSearchParams(location.search).get('taal');
   const code = kiesTaal(gevraagd, opgeslagen, navigator.languages ?? [navigator.language]);
-  if (gevraagd && code === gevraagd) bewaarTaal(code);
+  if (gevraagd && gevraagd.toLowerCase().slice(0, 2) === code) bewaarTaal(code);
   let boek = {};
   if (code !== 'nl') {
     try { const r = await fetch(`${map}${code}.json`, { cache: 'no-cache' }); if (r.ok) boek = await r.json(); } catch { /* dan Nederlands als terugval */ }

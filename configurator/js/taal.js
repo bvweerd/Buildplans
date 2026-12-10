@@ -65,7 +65,7 @@ export function t(tekst, vars) {
   const s = String(tekst);
   let uit = s;
   if (taal !== 'nl' && /\p{L}/u.test(s)) {
-    uit = cache.get(s) ?? vertaalDeel(s);
+    uit = cache.get(s) ?? vertaalSjabloon(s) ?? vertaalDeel(s);
     cache.set(s, uit);
   }
   if (vars) uit = uit.replace(/\{(\w+)\}/g, (m, k) => (k in vars ? String(vars[k]) : m));
@@ -81,6 +81,47 @@ export function t(tekst, vars) {
 export const eenmaal = (tekst) => (taal === 'nl' || klaar.has(String(tekst ?? '')) ? String(tekst ?? '') : t(tekst));
 /** Markeert regels als vertaald (afgebroken stukken van een vertaalde tekst). @param {string[]} regels */
 export const markeer = (regels) => { if (taal !== 'nl') for (const r of regels) klaar.add(r); return regels; };
+
+/** @param {string} s @param {Record<string, any>} vars */
+const vul = (s, vars) => s.replace(/\{(\w+)\}/g, (m, k) => (k in vars ? String(vars[k]) : m));
+/** @type {Map<string, { nl: string, vars: Record<string, any> }>} tekst → het sjabloon waar hij uit kwam */
+const sjablonen = new Map();
+/** @type {string[] | null} vangt ontbrekende teksten op in plaats van ze te noteren (vertaalSjabloon) */
+let vang = null;
+
+/**
+ * Samengestelde tekst bij de bron (een melding met een onderdeelnaam erin): geeft de Nederlandse tekst, precies als een
+ * template literal, en onthoudt het sjabloon. t() vertaalt hem later als sjabloon met los vertaalde delen, zodat niet
+ * elke combinatie van naam en zin een eigen sleutel nodig heeft. Getallen geef je als (Nederlandse) tekst of getal.
+ *
+ *   b.melding('fout', sjabloon('{naam} is te zwak', { naam }))   → nl 'Zitplank is te zwak', en 'Seat board is too weak'
+ * @param {string} nl @param {Record<string, any>} vars
+ */
+export function sjabloon(nl, vars) {
+  const s = vul(nl, vars);
+  if (sjablonen.size > 5000) sjablonen.clear();   // schuifjes maken steeds nieuwe getallen: niet eindeloos laten groeien
+  sjablonen.set(s, { nl, vars });
+  return s;
+}
+
+/**
+ * Vertaling van een tekst uit sjabloon(), of null. Eerst zoals elke tekst (geheel of in delen): een vertaling met de
+ * naam erin is vaak beter (meervoud: 'Slats … are too weak'). Ontbreekt daarbij iets, dan het sjabloon met de delen
+ * los vertaald; ontbreekt ook het sjabloon, dan wordt het sjabloon als geheel genoteerd, niet de brokjes.
+ * @param {string} s
+ */
+function vertaalSjabloon(s) {
+  const sj = sjablonen.get(s);
+  if (!sj) return null;
+  // stil: vertalen zonder te noteren; compleet = er ontbrak niets (ook niet wat eerder al genoteerd was)
+  const stil = (f) => { const oud = vang; vang = []; try { const uit = f(); return { uit, compleet: !vang.length }; } finally { vang = oud; } };
+  const gewoon = stil(() => vertaalDeel(s));
+  if (gewoon.compleet) return gewoon.uit;
+  const vars = Object.fromEntries(Object.entries(sj.vars).map(([k, v]) => [k, typeof v === 'string' && /\p{L}/u.test(v) ? vertaalDeel(v) : getalTekst(String(v))]));
+  if (boek[sj.nl]) return vul(boek[sj.nl], vars);
+  ontbreekt.add(sj.nl);
+  return vul(stil(() => vertaalDeel(sj.nl)).uit, vars);
+}
 
 /** @type {Map<string, string>} */
 const cache = new Map();
@@ -130,6 +171,9 @@ function splits(s, re) {
   return uit;
 }
 
+/** Een opsomming van korte delen ('Voorwand 1, Voorwand 2, Achterwand 3, …'), ook langer dan 80 tekens. @param {string} s */
+const isLijst = (s) => { const d = splits(s, /(,\s+)/).filter((x, i) => !(i % 2)); return d.length >= 3 && d.every((x) => x.length <= 30); };
+
 /** Een maat of aantal vooraan ('45 × 95 constructiehout', '2× schroef', '1 × fp 50'): alleen de rest vertalen. */
 const MAAT_VOOR = /^((?:[±~]\s*)?\d+(?:[.,]\d+)?(?:\s*[×x]\s*\d+(?:[.,]\d+)?)*\s*(?:×|mm|m)?\s+)(\S[\s\S]*)$/u;
 
@@ -157,11 +201,12 @@ function vertaalDeel(s) {
   if (m) return `(${vertaalDeel(m[1])})`;
   m = s.match(/^([^:]{1,40}):\s+([\s\S]+)$/);
   if (m) return `${vertaalDeel(m[1])}: ${vertaalDeel(m[2])}`;
-  for (const [ok, sep] of /** @type {[boolean, RegExp][]} */ ([[s.length <= 80 && !/[.!?]$/.test(s), /(,\s+)/], [!/\s–\s/.test(s), /((?<=\p{L})–(?=\p{L}))/u]])) {
+  for (const [ok, sep] of /** @type {[boolean, RegExp][]} */ ([[(s.length <= 80 || isLijst(s)) && !/[.!?]$/.test(s), /(,\s+)/], [!/\s–\s/.test(s), /((?<=\p{L})–(?=\p{L}))/u]])) {
     const delen = ok ? splits(s, sep) : [];
     if (delen.length > 1) return delen.map((d, i) => (i % 2 ? d : vertaalDeel(d))).join('');
   }
-  ontbreekt.add(s.replace(GETAL, (() => { let n = 0; return () => `{${n++}}`; })()));
+  const k = s.replace(GETAL, (() => { let n = 0; return () => `{${n++}}`; })());
+  if (vang) vang.push(k); else ontbreekt.add(k);
   return s;
 }
 

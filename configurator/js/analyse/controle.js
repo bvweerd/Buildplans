@@ -15,6 +15,7 @@
 
 import { dot, sub, add, mul, len, binnen, omhullende, doordringing, ruimteIndex } from '../kern/geo.js';
 import { delenVan, houtDelen, overigeVormen } from '../kern/model.js';
+import { sjabloon } from '../taal.js';
 
 function bboxOverlap(a, b, marge = 1) {
   const bb = omhullende;
@@ -109,7 +110,7 @@ function samenhang(res, k) {
     const a = delen[i], b = delen[j];
     if (!bboxOverlap(a, b)) continue;
     const d = doordringing(a, b);
-    if (d > 1) melding('fout', `Controle: ${naam(a)} en ${naam(b)} overlappen ${Math.round(d)} mm.`, 'controle.doordringing');
+    if (d > 1) melding('fout', sjabloon('Controle: {a} en {b} overlappen {d} mm.', { a: naam(a), b: naam(b), d: Math.round(d) }), 'controle.doordringing');
     buren[i].add(j); buren[j].add(i); // raken of overlappen
   }
   // kettingen verbinden de onderdelen bij hun eindpunten (ketting-netwerk als één verbinding)
@@ -181,8 +182,8 @@ function bevestigingen(res, k) {
             return best;
           };
           const kop = Math.min(straal(1, 0), straal(-1, 0)), zij = Math.min(straal(0, 1), straal(0, -1));
-          if (zij < 2 * f.d) melding('let op', `Controle: boutgat in ${naam(d)} ligt ${Math.round(zij)} mm van de zijkant (min. ${2 * f.d}).`, 'controle.randafstandZij');
-          if (kop < 4 * f.d) melding('fout', `Controle: boutgat in ${naam(d)} ligt ${Math.round(kop)} mm van de kopse kant (min. ${4 * f.d}) – splijtgevaar.`, 'controle.randafstandKop');
+          if (zij < 2 * f.d) melding('let op', sjabloon('Controle: boutgat in {deel} ligt {zij} mm van de zijkant (min. {min}).', { deel: naam(d), zij: Math.round(zij), min: 2 * f.d }), 'controle.randafstandZij');
+          if (kop < 4 * f.d) melding('fout', sjabloon('Controle: boutgat in {deel} ligt {kop} mm van de kopse kant (min. {min}) – splijtgevaar.', { deel: naam(d), kop: Math.round(kop), min: 4 * f.d }), 'controle.randafstandKop');
         }
       }
     } else {

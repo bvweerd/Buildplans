@@ -427,7 +427,9 @@ function detail(res, r, x, y, s, breedte) {
   for (const g of boorgaten) { const k = `${g.b.d}|${g.b.label}`; if (!soorten.has(k)) soorten.set(k, []); soorten.get(k).push(g); }
   [...soorten.values()].forEach((lijst, i) => {
     const g = lijst[0];
-    out += txt(ox + Lu * s + 12, oy - 7 + i * 3.2, `${lijst.length}× gat Ø${g.b.d} (${g.b.label}) – hart ${rnd(g.v)} mm van de onderrand`, { size: 2.2, fill: '#1d6b3a' });
+    // het label (met eigen haakjes, ':' en '+') los vertalen: in de zin geplakt knipt t() het verkeerd op
+    const regel = vt('{n}× gat Ø{d} ({label}) – hart {v} mm van de onderrand', { n: lijst.length, d: g.b.d, label: vt(g.b.label), v: rnd(g.v) });
+    out += txt(ox + Lu * s + 12, oy - 7 + i * 3.2, klaar(regel), { size: 2.2, fill: '#1d6b3a' });
   });
   for (const g of bouten) {
     const [gx, gy] = map([g.u, g.v]);
