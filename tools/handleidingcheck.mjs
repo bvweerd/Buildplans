@@ -1,11 +1,16 @@
 // Controle van de montagehandleidingen: valt er iets buiten de pagina of buiten het kader van een stap?
 // Rendert alle bladen in de browser en meet elk element (tekst, vlak, lijn).
-//   node tools/handleidingcheck.mjs [id …]
+//   node tools/handleidingcheck.mjs [id …]              Nederlands
+//   TAAL=en node tools/handleidingcheck.mjs [id …]      Engels of Zweeds (TAAL=sv): langere teksten
+import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { ontwerpen, zoek, draai, ROOT } from './lib.mjs';
 import { startBrowser } from './server.mjs';
 const { maakHandleiding } = await import(pathToFileURL(path.join(ROOT, 'configurator/js/uitvoer/handleiding.js')).href);
+const { zetTaal } = await import(pathToFileURL(path.join(ROOT, 'configurator/js/taal.js')).href);
+const taal = ['en', 'sv'].includes(process.env.TAAL) ? process.env.TAAL : 'nl';
+if (taal !== 'nl') zetTaal(taal, JSON.parse(fs.readFileSync(path.join(ROOT, `configurator/i18n/${taal}.json`), 'utf8')));
 const ids = process.argv.slice(2).length ? process.argv.slice(2) : ontwerpen.map((o) => o.id);
 const b = await startBrowser(), pg = await b.newPage({ viewport: { width: 794, height: 1123 } });
 let slecht = 0;
@@ -33,5 +38,5 @@ for (const id of ids) {
   if (fouten.length) { slecht++; console.log(`✗ ${id}\n  ${fouten.slice(0, 8).join('\n  ')}${fouten.length > 8 ? `\n  … en nog ${fouten.length - 8}` : ''}`); }
 }
 await b.close();
-console.log(`\n${ids.length} handleiding(en): ${slecht ? `${slecht} met elementen buiten de pagina/het kader` : 'alles past'}.`);
+console.log(`\n${ids.length} handleiding(en) (${taal}): ${slecht ? `${slecht} met elementen buiten de pagina/het kader` : 'alles past'}.`);
 process.exit(slecht ? 1 : 0);

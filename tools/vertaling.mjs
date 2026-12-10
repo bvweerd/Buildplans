@@ -10,10 +10,11 @@
 // ontwerpen te bouwen. Hier alleen hun plaatshouders.
 import fs from 'node:fs';
 import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { ROOT, ontwerpen } from './lib.mjs';
 
-const { CATEGORIEEN } = await import(path.join(ROOT, 'configurator/js/ontwerpen/index.js'));
-const lees = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
+const { CATEGORIEEN } = await import(pathToFileURL(path.join(ROOT, 'configurator/js/ontwerpen/index.js')).href);
+const lees = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8').replace(/\r\n/g, '\n');   // ook met CRLF (Windows)
 const ontsnap = (s) => s.replace(/\\'/g, "'").replace(/&amp;/g, '&');
 
 /** @type {Map<string, string>} sleutel → waar gevonden */

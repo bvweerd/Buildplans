@@ -52,3 +52,23 @@ jobs:
       - if: steps.pw-cache.outputs.cache-hit == 'true'
         run: npx playwright install-deps chromium
       - run: npm run handleidingcheck
+
+  vertaling-model:
+    name: Teksten uit het model vertaald (${{ matrix.taal }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        taal: [en, sv]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      # alle ontwerpen (standaard + 10 willekeurige instellingen) door formulier, tabbladen, tekeningen en handleiding:
+      # geen tekst uit het model zonder vertaling (docs/plan-vertaling.md, fase 5). Met 3 instellingen bleven
+      # ± 200 teksten van minder gangbare keuzes buiten beeld.
+      - run: node tools/vertaalverzamel.mjs ${{ matrix.taal }} -n 10 --streng

@@ -4,6 +4,7 @@
 //
 //   node tools/vertaalverzamel.mjs [en|sv] [-n 3] [ontwerp …]    dekking per taal (+ de meest voorkomende gaten)
 //   node tools/vertaalverzamel.mjs sv --schrijf                  ontbrekende sleutels → tools/out/vertaling-sv.json
+//   node tools/vertaalverzamel.mjs en --streng                   exitcode 1 als er een tekst ontbreekt (CI)
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -64,3 +65,4 @@ if (args.includes('--schrijf')) {
   fs.writeFileSync(uit, JSON.stringify(Object.fromEntries(lijst.map(([k, v]) => [k, [...v.waar][0]])), null, 1));
   console.log(`→ ${path.relative(ROOT, uit)}`);
 } else for (const [k, v] of lijst.slice(0, 25)) console.log(`  ${JSON.stringify(k)}  (${[...v.waar][0]})`);
+if (args.includes('--streng') && lijst.length) process.exit(1);
