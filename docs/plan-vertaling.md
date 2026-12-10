@@ -22,10 +22,10 @@ browser (Zweedse browser → Zweeds, Nederlandse → Nederlands, anders Engels),
 |---|---|---|---|
 | 0 | Afspraken | CLAUDE.md, architectuur.md, dit plan | ✅ |
 | 1 | Basis + vaste UI | `taal.js`, `app/vertaal.js`, taalkeuze in de kop, `data-t` in `index.html`, alle tabbladen via `t()`, getallen en bedragen per taal, CSV en bestandsnamen, galerij vertaalt zichzelf, ontwerpnamen en categorieën, `npm run vertaling` in CI | ✅ |
-| 2 | Teksten uit het model tonen via `t()` | formulier: labels, groepen, opties, hints, beschrijvingen ✅ (aanroep; vertaling volgt in fase 3); meldingen, stuklijst, inkoop ✅ (aanroep); nog: koppen, ballonnen en labels van de werktekeningen (`uitvoer/tekening2d.js`, `aanzicht.js`), stappen en teksten van de handleiding (`uitvoer/handleiding.js`), catalogusnamen (`naam_nl`), decimaalteken in `uitvoer/` | open |
-| 3 | Vertalen | per familie (gedeelde parameters in `bouwstenen/parameters.js` eerst, dan tuin, kasten, gebouwen, kassen …) Engels en Zweeds; Engelse kolom in `woordenlijst.md`; `tools/vertaling.mjs` uitbreiden met een sweep die alle teksten uit het model verzamelt en de dekking per taal toont | open |
+| 2 | Teksten uit het model tonen via `t()` | formulier, meldingen, stuklijst, inkoop, werktekeningen (koppen, ballonnen, tabellen, notities), handleiding (stappen, ijzerwaren, notities), decimaalteken in `uitvoer/`. Al vertaalde uitvoer wordt gemarkeerd (`eenmaal`, `markeer`, `klaar`), zodat een ingekorte of samengevoegde tekst niet nog eens door `t()` gaat | ✅ |
+| 3 | Vertalen | alle 5 417 teksten uit het model in het Engels en Zweeds (sectie `model` in `configurator/i18n/*.json`), woordenlijst met drie kolommen; `tools/vertaalverzamel.mjs` bouwt alle ontwerpen (formulier, tabs, tekeningen, handleiding) en toont wat nog ontbreekt: 0 per taal | ✅ |
 | 4 | Samengestelde teksten bij de bron | waar fase 2 niet volstaat: melding met `code` + parameters, schroeflabel als delen; de Nederlandse tekst blijft gelijk (snapshot) | open |
-| 5 | Controles | vertaalcontrole ook voor teksten uit het model (sweep) in CI; `handleidingcheck.mjs` en `review.mjs` per taal (langere teksten in ballonnen en stappen); UI-test in drie talen | deels (vaste UI in CI) |
+| 5 | Controles | `npm run vertaling` (CI): vaste teksten, ook `t()`/`vt()` in `uitvoer/`, plaatshouders van alle secties; `vertaalverzamel.mjs` voor de modelteksten (± 6 min per taal, nog niet in CI); `handleidingcheck.mjs` past in nl/en/sv; `review.mjs`/`beeld.mjs` werken met `TAAL=` | deels |
 | 6 | Engels als standaard live | pas mergen naar `main` als fase 2–3 de zichtbare teksten dekken; links met `?taal=nl` blijven werken | open |
 
 ## Let op
