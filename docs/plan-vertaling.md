@@ -26,7 +26,7 @@ browser (Zweedse browser → Zweeds, Nederlandse → Nederlands, anders Engels),
 | 3 | Vertalen | alle 5 417 teksten uit het model in het Engels en Zweeds (sectie `model` in `configurator/i18n/*.json`), woordenlijst met drie kolommen; `tools/vertaalverzamel.mjs` bouwt alle ontwerpen (formulier, tabs, tekeningen, handleiding) en toont wat nog ontbreekt: 0 per taal | ✅ |
 | 4 | Samengestelde teksten bij de bron | `sjabloon(nl, vars)` uit `taal.js`: geeft de Nederlandse tekst precies als een template literal (snapshot gelijk) en onthoudt het sjabloon; `t()` probeert eerst de gewone weg (geheel of in delen, behoudt bv. meervoud), en anders het sjabloon met los vertaalde delen. Gebruikt voor sterktemeldingen (`b.buiging`) en controlemeldingen met onderdeelnamen (`controle.js`); het gatlabel in de tekening via een `vt()`-sjabloon; lange opsommingen van korte delen worden ook op komma's gesplitst | ✅ |
 | 5 | Controles | `npm run vertaling` (CI): vaste teksten, ook `t()`/`vt()` in `uitvoer/`, plaatshouders van alle secties; `vertaalverzamel.mjs <taal> -n 10 --streng` in CI (matrix en/sv, ± 7 min per taal); `TAAL=en\|sv node tools/handleidingcheck.mjs`: alle 115 handleidingen passen ook in het Engels en Zweeds; `review.mjs`/`beeld.mjs` werken met `TAAL=`; taalreview en/sv (± 140 correcties) | ✅ |
-| 6 | Engels als standaard live | pas mergen naar `main` als fase 2–3 de zichtbare teksten dekken; links met `?taal=nl` blijven werken | open |
+| 6 | Engels als standaard live | gemerged naar `main` (december 2026) na de UI-test in en/sv; links met `?taal=nl` blijven werken | ✅ |
 
 ## Let op
 
