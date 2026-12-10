@@ -97,7 +97,7 @@ catalogus/*.yaml  ──►  ontwerp (parametrisch JS)  ──►  model (onderd
 Analyse, lagen en stand van de refactor: [architectuur-herontwerp.md](architectuur-herontwerp.md).
 
 ```
-Bouwtekeningen/
+Buildplans/
 ├── index.html                 ← doorverwijzing naar de configurator (GitHub Pages)
 ├── README.md · CLAUDE.md · LICENSE
 ├── catalogus/                 ← virke_se, bevestiging_se, afwerking_se (.yaml): maten, lengtes, prijzen

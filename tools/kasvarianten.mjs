@@ -4,7 +4,7 @@
 import { zoek, draai, standaardParams } from './lib.mjs';
 
 const [lengte = 10550, breedte = 5000] = process.argv.slice(2).map(Number);
-const SITE = 'https://bvweerd.github.io/Bouwtekeningen/configurator/';
+const SITE = 'https://bvweerd.github.io/Buildplans/configurator/';
 const kr = (x) => `${Math.round(x).toLocaleString('nl-NL')} kr`;
 const perM2 = (v) => kr(v.kosten.totaal / v.m2);
 const VORM = { tunnelkas: 'rond', 'tunnelkas-gotisch': 'gotisch' };

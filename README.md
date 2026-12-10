@@ -1,12 +1,12 @@
-# Bouwtekeningen
+# Buildplans
 
-[![CI](https://github.com/bvweerd/Bouwtekeningen/actions/workflows/ci.yml/badge.svg)](https://github.com/bvweerd/Bouwtekeningen/actions/workflows/ci.yml) [![Ko-fi](https://img.shields.io/badge/Ko--fi-steunen-ff5e5b?logo=ko-fi&logoColor=white)](https://ko-fi.com/bvweerd)
+[![CI](https://github.com/bvweerd/Buildplans/actions/workflows/ci.yml/badge.svg)](https://github.com/bvweerd/Buildplans/actions/workflows/ci.yml) [![Ko-fi](https://img.shields.io/badge/Ko--fi-steunen-ff5e5b?logo=ko-fi&logoColor=white)](https://ko-fi.com/bvweerd)
 
 Webconfigurator voor parametrische bouwtekeningen van houten meubels en tuinbouw, met de standaardmaten en prijzen
 van Zweedse bouwmarkten. Per ontwerp: 3D-model, werktekeningen, montagehandleiding, zaagplan, inkooplijst en
 kostenraming, plus automatische controle van constructie en sterkte.
 
-**Online:** https://bvweerd.github.io/Bouwtekeningen/ · **Galerij:** [`galerij/`](galerij/)
+**Online:** https://bvweerd.github.io/Buildplans/ · **Galerij:** [`galerij/`](galerij/)
 
 ## Lokaal
 
