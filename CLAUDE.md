@@ -5,7 +5,8 @@ Zweedse bouwmarkten (Byggmax, Bauhaus, Hornbach). Zie README.md en in `docs/`: `
 `open_work.md` (lopend werk en ideeën), `architectuur.md` (lagen, model, afspraken in de code). Taal van code, model en
 documentatie: Nederlands. De UI is Engels (standaard), Nederlands en Zweeds naar de taal van de browser; de
 Nederlandse tekst is de sleutel (`t()` uit `taal.js`, woordenboeken in `configurator/i18n/`, plan in
-`docs/plan-vertaling.md`). Een nieuwe tekst in de UI krijgt meteen een Engelse en Zweedse vertaling (`npm run vertaling`).
+`docs/plan-vertaling.md`). Een nieuwe tekst in de UI krijgt meteen een Engelse en Zweedse vertaling (`npm run vertaling`);
+een melding met een onderdeelnaam erin via `sjabloon('… {naam} …', { naam })` (`taal.js`), niet als template literal.
 
 ## Voorkeuren voor ontwerpen
 
@@ -51,7 +52,7 @@ Nederlandse tekst is de sleutel (`t()` uit `taal.js`, woordenboeken in `configur
 4. **Vóór elke commit schoon** (ook in CI; los draaien, niet door een pijp):
    `npm run check` (alle ontwerpen × 40 instellingen), `npm run snapshot`, `npm run typen`, `npm run lagen`,
    `npm run vertaling`; bij
-   wijzigingen aan de handleiding ook `node tools/handleidingcheck.mjs`. Bij de standaardinstelling telt elke rode
+   wijzigingen aan de handleiding ook `node tools/handleidingcheck.mjs` (en met `TAAL=en` en `TAAL=sv`). Bij de standaardinstelling telt elke rode
    melding (ook sterkte/kantelen) en elke gele "aangepast" (de standaard moet kloppen zonder aanpassing); in de sweep tellen controlefouten, excepties en niet-koopbaar materiaal.
    Verandert een ontwerp bewust: eerst de codecommit, dan `npm run snapshot -- --bijwerken` in een eigen commit met
    de veranderde ontwerpen in het bericht. Verschil onderzoeken: `node tools/snapshot.mjs --toon <id> <geval>`.

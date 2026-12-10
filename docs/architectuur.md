@@ -52,7 +52,8 @@ of `?taal=en|nl|sv` (onthouden). De Nederlandse tekst is de sleutel in `configur
 vars)` uit `taal.js` vertaalt pas bij het tonen (`app/`, later `uitvoer/`), zodat namen in de logica, de controle en
 de snapshot Nederlands blijven. Zonder woordenboek (tools, snapshot) staat de taal op `nl`. Vaste teksten in de HTML
 krijgen `data-t` (of `data-t-html`, `data-t-title`, …), sjablonen benoemde plaatshouders (`t('{n} onderdelen', { n })`);
-getallen in teksten uit het model worden `{0}`, `{1}` in de sleutel. `npm run vertaling` keurt een vaste tekst zonder
+getallen in teksten uit het model worden `{0}`, `{1}` in de sleutel. Een tekst uit het model met een vrij deel erin (onderdeelnaam in
+een melding) maak je met `sjabloon(nl, vars)`: de Nederlandse tekst blijft gelijk, `t()` vertaalt hem als sjabloon. `npm run vertaling` keurt een vaste tekst zonder
 Engelse of Zweedse vertaling af. De Zweedse winkelnamen (`naam_sv`) blijven in elke taal staan. Plan en stand:
 [plan-vertaling.md](plan-vertaling.md).
 
