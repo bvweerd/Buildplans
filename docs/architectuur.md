@@ -36,14 +36,25 @@ importcycli.
 | Laag | Map | Inhoud |
 |---|---|---|
 | 0 kern | `kern/geo.js` | vectoren, `binnen`, `omhullende`, `grenzen`, `oppervlak`, `knip`, `doordringing`, `ruimteIndex` (importeert niets) |
-| 1 catalogus | `kern/catalogus.js`, `valuta.js` | maten, lengtes, prijzen, dichtheid; valuta |
+| 1 catalogus | `kern/catalogus.js`, `valuta.js`, `taal.js` | maten, lengtes, prijzen, dichtheid; valuta; taal van de UI (`t()`, woordenboek in `configurator/i18n/`) |
 | 2 model | `kern/model.js`, `kern/beslagvorm.js` | de Bouwer-API en de vormen van ijzerwaren |
 | 3 bouwstenen | `bouwstenen/` | gedeelde constructies (zie CLAUDE.md voor de lijst) |
 | 4 ontwerpen | `ontwerpen/` | één bestand per ontwerp of familie, een map voor grote ontwerpen; register in `index.js` |
 | 5 analyse | `analyse/` | `correcties` (muteert, draait eerst), `controle` (puur), `stabiliteit`, `lijsten`, `verkoop` |
 | 6 pijplijn | `bereken.js` | ontwerp → model → correcties → lijsten → controle |
 | 7 uitvoer | `uitvoer/` | `svg` (gedeelde helpers, A3/A4-raster), `aanzicht`, `tekening2d`, `handleiding`, `viewer3d` |
-| 8 app | `app/` | `start`, `staat` (URL en instellingen), `formulier`, `downloads`, `tabs/*.js` |
+| 8 app | `app/` | `start`, `staat` (URL en instellingen), `formulier`, `downloads`, `vertaal` (taal laden, `data-t` in de HTML), `tabs/*.js` |
+
+## Taal van de UI
+
+Code, model en ontwerpen zijn Nederlands; de UI is Engels (standaard), Nederlands of Zweeds, naar de taal van de browser
+of `?taal=en|nl|sv` (onthouden). De Nederlandse tekst is de sleutel in `configurator/i18n/<taal>.json`; `t(tekst,
+vars)` uit `taal.js` vertaalt pas bij het tonen (`app/`, later `uitvoer/`), zodat namen in de logica, de controle en
+de snapshot Nederlands blijven. Zonder woordenboek (tools, snapshot) staat de taal op `nl`. Vaste teksten in de HTML
+krijgen `data-t` (of `data-t-html`, `data-t-title`, …), sjablonen benoemde plaatshouders (`t('{n} onderdelen', { n })`);
+getallen in teksten uit het model worden `{0}`, `{1}` in de sleutel. `npm run vertaling` keurt een vaste tekst zonder
+Engelse of Zweedse vertaling af. De Zweedse winkelnamen (`naam_sv`) blijven in elke taal staan. Plan en stand:
+[plan-vertaling.md](plan-vertaling.md).
 
 ## Het model
 

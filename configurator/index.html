@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="nl">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Meubelconfigurator</title>
-  <meta name="description" content="Configureer eenvoudige houten meubels met Zweedse standaardmaten en krijg 3D-model, werktekening, zaaglijst, bevestigingsmiddelen en kosten.">
+  <title data-t>Meubelconfigurator</title>
+  <meta name="description" data-t-content content="Configureer eenvoudige houten meubels met Zweedse standaardmaten en krijg 3D-model, werktekening, zaaglijst, bevestigingsmiddelen en kosten.">
   <link rel="stylesheet" href="css/style.css">
   <script type="importmap">
   {
@@ -21,15 +21,16 @@
     <div class="merk">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h18v3H3zM5 12l-2 8M19 12l2 8M7 12l-1 8M17 12l1 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
       <div>
-        <h1>Meubelconfigurator</h1>
-        <p>Vurenhout · Zweedse standaardmaten</p>
+        <h1 data-t>Meubelconfigurator</h1>
+        <p data-t>Vurenhout · Zweedse standaardmaten</p>
       </div>
     </div>
-    <a class="galerijlink" href="../galerij/">Galerij</a>
-    <label class="valutakeuze"><span>Valuta</span><select id="valuta"><option value="SEK">kr (SEK)</option><option value="EUR">€ (EUR)</option></select></label>
-    <label class="valutakeuze" title="indicatieve wisselkoers, pas aan"><span>1 € =</span><input type="number" id="koers" min="5" max="20" step="0.05" style="width:5.5em"><span>kr</span></label>
+    <a class="galerijlink" href="../galerij/" data-t>Galerij</a>
+    <label class="valutakeuze"><span data-t>Taal</span><select id="taal"></select></label>
+    <label class="valutakeuze"><span data-t>Valuta</span><select id="valuta"><option value="SEK">kr (SEK)</option><option value="EUR">€ (EUR)</option></select></label>
+    <label class="valutakeuze" data-t-title title="indicatieve wisselkoers, pas aan"><span>1 € =</span><input type="number" id="koers" min="5" max="20" step="0.05" style="width:5.5em"><span>kr</span></label>
     <label class="ontwerpkeuze">
-      <span>Ontwerp</span>
+      <span data-t>Ontwerp</span>
       <select id="ontwerp"></select>
     </label>
   </header>
@@ -41,43 +42,43 @@
       <section class="kaart" id="info"></section>
       <section id="controle"></section>
       <details class="extra" id="voorraadBlok">
-        <summary>Eigen reststukken gebruiken</summary>
-        <p class="hint">Eén regel per doorsnede, lengtes in mm. Deze worden eerst gebruikt (gratis).</p>
+        <summary data-t>Eigen reststukken gebruiken</summary>
+        <p class="hint" data-t>Eén regel per doorsnede, lengtes in mm. Deze worden eerst gebruikt (gratis).</p>
         <textarea id="voorraad" rows="3" placeholder="45x95 1200, 800&#10;45x145 2000"></textarea>
       </details>
       <details class="extra" id="verkoopBlok">
-        <summary>Verkoopinstellingen (hobby)</summary>
-        <div class="veld"><label for="v_uurtarief">Uurtarief</label><span><input type="number" id="v_uurtarief" min="0" step="10"><span class="eenheid">kr/u</span></span></div>
-        <div class="veld"><label for="v_opslag">Opslag materiaal</label><span><input type="number" id="v_opslag" min="0" step="5"><span class="eenheid">%</span></span><span class="hint">ophalen, transport, afkeur</span></div>
-        <div class="veld"><label for="v_slijtage">Slijtage gereedschap</label><span><input type="number" id="v_slijtage" min="0" step="5"><span class="eenheid">kr/u</span></span><span class="hint">zaagbladen, boren, schuurschijven, stroom</span></div>
-        <div class="veld"><label for="v_efficientie">Werktempo</label><span><input type="number" id="v_efficientie" min="25" max="200" step="5"><span class="eenheid">%</span></span><span class="hint">100 % = tijdschatting; beginner ± 60 %, routine ± 130 %</span></div>
+        <summary data-t>Verkoopinstellingen (hobby)</summary>
+        <div class="veld"><label for="v_uurtarief" data-t>Uurtarief</label><span><input type="number" id="v_uurtarief" min="0" step="10"><span class="eenheid">kr/u</span></span></div>
+        <div class="veld"><label for="v_opslag" data-t>Opslag materiaal</label><span><input type="number" id="v_opslag" min="0" step="5"><span class="eenheid">%</span></span><span class="hint" data-t>ophalen, transport, afkeur</span></div>
+        <div class="veld"><label for="v_slijtage" data-t>Slijtage gereedschap</label><span><input type="number" id="v_slijtage" min="0" step="5"><span class="eenheid">kr/u</span></span><span class="hint" data-t>zaagbladen, boren, schuurschijven, stroom</span></div>
+        <div class="veld"><label for="v_efficientie" data-t>Werktempo</label><span><input type="number" id="v_efficientie" min="25" max="200" step="5"><span class="eenheid">%</span></span><span class="hint" data-t>100 % = tijdschatting; beginner ± 60 %, routine ± 130 %</span></div>
       </details>
       <section id="meldingen"></section>
       <div class="acties">
-        <button type="button" id="reset" class="knop stil">Standaardwaarden</button>
-        <button type="button" id="deel" class="knop stil">Link kopiëren</button>
+        <button type="button" id="reset" class="knop stil" data-t>Standaardwaarden</button>
+        <button type="button" id="deel" class="knop stil" data-t>Link kopiëren</button>
       </div>
     </aside>
 
     <section class="werkvlak">
       <nav class="tabs" role="tablist">
         <button role="tab" data-tab="3d" aria-selected="true">3D</button>
-        <button role="tab" data-tab="tekening">Werktekening</button>
-        <button role="tab" data-tab="handleiding">Handleiding</button>
-        <button role="tab" data-tab="zaag">Zaaglijst</button>
-        <button role="tab" data-tab="inkoop">Inkoop &amp; kosten</button>
-        <button role="tab" data-tab="verkoop">Verkoop</button>
-        <button role="tab" data-tab="montage">Montage &amp; controle</button>
+        <button role="tab" data-tab="tekening" data-t>Werktekening</button>
+        <button role="tab" data-tab="handleiding" data-t>Handleiding</button>
+        <button role="tab" data-tab="zaag" data-t>Zaaglijst</button>
+        <button role="tab" data-tab="inkoop" data-t>Inkoop &amp; kosten</button>
+        <button role="tab" data-tab="verkoop" data-t>Verkoop</button>
+        <button role="tab" data-tab="montage" data-t>Montage &amp; controle</button>
         <span class="totaal" id="totaal"></span>
       </nav>
 
       <div class="tab" data-tab="3d">
         <div class="viewer" id="viewer"></div>
         <div class="balk">
-          <label class="schuif">Explosie <input type="range" id="explode" min="0" max="1" step="0.01" value="0"></label>
-          <label class="vink"><input type="checkbox" id="toonBev" checked> Schroeven &amp; bouten</label>
+          <label class="schuif"><span data-t>Explosie</span> <input type="range" id="explode" min="0" max="1" step="0.01" value="0"></label>
+          <label class="vink"><input type="checkbox" id="toonBev" checked> <span data-t>Schroeven &amp; bouten</span></label>
           <span class="ruimte"></span>
-          <button class="knop stil" id="passend">Zicht herstellen</button>
+          <button class="knop stil" id="passend" data-t>Zicht herstellen</button>
           <button class="knop stil" id="dlPng">PNG</button>
           <button class="knop stil" id="dlGlb">GLB</button>
           <button class="knop stil" id="dlObj">OBJ</button>
@@ -86,19 +87,19 @@
 
       <div class="tab" data-tab="tekening" hidden>
         <div class="balk">
-          <span class="hint">A3 liggend · maten in mm · Europese projectie</span>
+          <span class="hint" data-t>A3 liggend · maten in mm · Europese projectie</span>
           <span class="ruimte"></span>
-          <button class="knop" id="print">Afdrukken / PDF</button>
-          <button class="knop stil" id="dlSvg">SVG's</button>
+          <button class="knop" id="print" data-t>Afdrukken / PDF</button>
+          <button class="knop stil" id="dlSvg" data-t>SVG's</button>
         </div>
         <div id="bladen" class="bladen"></div>
       </div>
 
       <div class="tab" data-tab="handleiding" hidden>
         <div class="balk">
-          <span class="hint">Montagehandleiding · A4 staand · stappen uit de bouwvolgorde</span>
+          <span class="hint" data-t>Montagehandleiding · A4 staand · stappen uit de bouwvolgorde</span>
           <span class="ruimte"></span>
-          <button class="knop" id="printHl">Afdrukken / PDF</button>
+          <button class="knop" id="printHl" data-t>Afdrukken / PDF</button>
         </div>
         <div id="handleiding" class="bladen handleiding"></div>
       </div>
@@ -109,7 +110,7 @@
       </div>
 
       <div class="tab" data-tab="inkoop" hidden>
-        <div class="balk"><span class="hint">Prijzen zijn indicatief – pas ze aan in <code>catalogus/*.yaml</code></span><span class="ruimte"></span><button class="knop stil" id="dlInkoop">CSV</button></div>
+        <div class="balk"><span class="hint" data-t-html>Prijzen zijn indicatief – pas ze aan in <code>catalogus/*.yaml</code></span><span class="ruimte"></span><button class="knop stil" id="dlInkoop">CSV</button></div>
         <div id="inkoop" class="inhoud"></div>
       </div>
 

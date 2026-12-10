@@ -8,6 +8,7 @@
     "snapshot": "node tools/snapshot.mjs",
     "typen": "tsc -p tsconfig.typen.json",
     "lagen": "node tools/lagen.mjs",
+    "vertaling": "node tools/vertaling.mjs",
     "review": "node tools/review.mjs",
     "handleidingcheck": "node tools/handleidingcheck.mjs",
     "galerij": "node tools/galerij.mjs"

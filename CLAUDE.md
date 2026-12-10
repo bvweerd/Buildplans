@@ -2,8 +2,10 @@
 
 Bouwtekeningen en een webconfigurator voor eenvoudige meubels en tuinbouw van vurenhout, met standaardmaten van
 Zweedse bouwmarkten (Byggmax, Bauhaus, Hornbach). Zie README.md en in `docs/`: `plan.md` (aanpak, techniek),
-`open_work.md` (lopend werk en ideeën), `architectuur.md` (lagen, model, afspraken in de code). Taal van code, UI en
-documentatie: Nederlands.
+`open_work.md` (lopend werk en ideeën), `architectuur.md` (lagen, model, afspraken in de code). Taal van code, model en
+documentatie: Nederlands. De UI is Engels (standaard), Nederlands en Zweeds naar de taal van de browser; de
+Nederlandse tekst is de sleutel (`t()` uit `taal.js`, woordenboeken in `configurator/i18n/`, plan in
+`docs/plan-vertaling.md`). Een nieuwe tekst in de UI krijgt meteen een Engelse en Zweedse vertaling (`npm run vertaling`).
 
 ## Voorkeuren voor ontwerpen
 
@@ -47,7 +49,8 @@ documentatie: Nederlands.
 3. **`node tools/review.mjs <id> [--variant "a=1&b=2"]`**: controle + gerichte sweep (300 instellingen), 3D vanuit 4
    hoeken, werktekeningen en UI-test (`tools/out/<id>/`). Bekijk de beelden zelf.
 4. **Vóór elke commit schoon** (ook in CI; los draaien, niet door een pijp):
-   `npm run check` (alle ontwerpen × 40 instellingen), `npm run snapshot`, `npm run typen`, `npm run lagen`; bij
+   `npm run check` (alle ontwerpen × 40 instellingen), `npm run snapshot`, `npm run typen`, `npm run lagen`,
+   `npm run vertaling`; bij
    wijzigingen aan de handleiding ook `node tools/handleidingcheck.mjs`. Bij de standaardinstelling telt elke rode
    melding (ook sterkte/kantelen) en elke gele "aangepast" (de standaard moet kloppen zonder aanpassing); in de sweep tellen controlefouten, excepties en niet-koopbaar materiaal.
    Verandert een ontwerp bewust: eerst de codecommit, dan `npm run snapshot -- --bijwerken` in een eigen commit met
@@ -66,7 +69,8 @@ documentatie: Nederlands.
    samengedrukt, niets buiten het blad. Elke samenstelling die je los in elkaar zet (deur, deksel, legplank met
    klosjes, A-frame, zijframe) krijgt een deeltekening via `b.begin(naam)`/`b.eind()`.
 5. **UI-test in de browser**: elke keuzelijst en de uitersten van de schuifjes; de preview wordt nooit leeg en
-   verandert zichtbaar; geen console-fouten.
+   verandert zichtbaar; geen console-fouten. Ook in het Engels en Zweeds (`?taal=en`, `TAAL=en` voor de tools): past
+   de langere tekst?
 6. **Technisch**: krachtsoverdracht, bevestiging, stabiliteit en bouwvolgorde nalopen alsof je het zelf bouwt.
 7. Elke opmerking van de opdrachtgever over één ontwerp ook op alle andere ontwerpen nalopen.
 

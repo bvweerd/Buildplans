@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Galerij · Meubelconfigurator</title>
+<title data-t>Galerij · Meubelconfigurator</title>
 <style>
   :root { --bg:#f6f4ef; --kaart:#fff; --tekst:#222; --zacht:#6b665c; --accent:#8a5a2b; }
   @media (prefers-color-scheme: dark) { :root { --bg:#1d1b18; --kaart:#2a2723; --tekst:#eee; --zacht:#aaa39a; --accent:#d9a066; } }
@@ -16,429 +16,479 @@
   .naam { font-weight:600; padding:8px 10px 0; } .sv { color:var(--zacht); font-size:13px; padding:0 10px; }
   .feit { color:var(--zacht); font-size:12px; padding:4px 10px 10px; }
 </style></head><body>
-<header><h1>Galerij</h1><p>106 ontwerpen van vurenhout in Zweedse standaardmaten. Klik op een ontwerp om het in de <a href="../configurator/">configurator</a> aan te passen. Prijzen zijn indicatief (materiaal, standaardinstelling).</p></header>
-<main><h2>Werkplaats</h2><div class="rooster"><a class="kaart" href="../configurator/#werkbank">
-  <img src="img/werkbank.jpg" alt="Werkbank" loading="lazy" width="550" height="380">
-  <span class="naam">Werkbank</span><span class="sv">Arbetsbänk</span>
-  <span class="feit">± 1.540 kr materiaal · ca. 56 kg</span></a>
+<header><h1 data-t>Galerij</h1><p id="intro" data-n="115">115 ontwerpen van vurenhout in Zweedse standaardmaten. Klik op een ontwerp om het in de <a href="../configurator/">configurator</a> aan te passen. Prijzen zijn indicatief (materiaal, standaardinstelling).</p></header>
+<main><h2 data-t>Werkplaats</h2><div class="rooster"><a class="kaart" href="../configurator/#werkbank">
+  <img src="img/werkbank.jpg" alt="Werkbank" data-t-alt loading="lazy" width="550" height="380">
+  <span class="naam" data-t>Werkbank</span><span class="sv">Arbetsbänk</span>
+  <span class="feit" data-kr="1540" data-kg="56">± 1.540 kr materiaal · ca. 56 kg</span></a>
 <a class="kaart" href="../configurator/#klapzaagbok">
-  <img src="img/klapzaagbok.jpg" alt="Zaagbokken, inklapbaar (set)" loading="lazy" width="550" height="380">
-  <span class="naam">Zaagbokken, inklapbaar (set)</span><span class="sv">Fällbara sågbockar</span>
-  <span class="feit">± 793 kr materiaal · ca. 24 kg</span></a>
+  <img src="img/klapzaagbok.jpg" alt="Zaagbokken, inklapbaar (set)" data-t-alt loading="lazy" width="550" height="380">
+  <span class="naam" data-t>Zaagbokken, inklapbaar (set)</span><span class="sv">Fällbara sågbockar</span>
+  <span class="feit" data-kr="793" data-kg="24">± 793 kr materiaal · ca. 24 kg</span></a>
 <a class="kaart" href="../configurator/#skiwasbank">
-  <img src="img/skiwasbank.jpg" alt="Skiwas-werkbankje" loading="lazy" width="550" height="380">
-  <span class="naam">Skiwas-werkbankje</span><span class="sv">Vallabänk</span>
-  <span class="feit">± 1.020 kr materiaal · ca. 27 kg</span></a>
+  <img src="img/skiwasbank.jpg" alt="Skiwas-werkbankje" data-t-alt loading="lazy" width="550" height="380">
+  <span class="naam" data-t>Skiwas-werkbankje</span><span class="sv">Vallabänk</span>
+  <span class="feit" data-kr="1020" data-kg="27">± 1.020 kr materiaal · ca. 27 kg</span></a>
 <a class="kaart" href="../configurator/#voorraadstelling">
-  <img src="img/voorraadstelling.jpg" alt="Voorraadstelling (schuur/kelder)" loading="lazy" width="550" height="380">
-  <span class="naam">Voorraadstelling (schuur/kelder)</span><span class="sv">Förrådshylla</span>
-  <span class="feit">± 1.773 kr materiaal · ca. 55 kg</span></a>
+  <img src="img/voorraadstelling.jpg" alt="Voorraadstelling (schuur/kelder)" data-t-alt loading="lazy" width="550" height="380">
+  <span class="naam" data-t>Voorraadstelling (schuur/kelder)</span><span class="sv">Förrådshylla</span>
+  <span class="feit" data-kr="1773" data-kg="55">± 1.773 kr materiaal · ca. 55 kg</span></a>
 <a class="kaart" href="../configurator/#restenrek">
-  <img src="img/restenrek.jpg" alt="Rek voor restmateriaal" loading="lazy" width="550" height="380">
-  <span class="naam">Rek voor restmateriaal</span><span class="sv">Virkesställ</span>
-  <span class="feit">± 2.894 kr materiaal · ca. 120 kg</span></a>
+  <img src="img/restenrek.jpg" alt="Rek voor restmateriaal" data-t-alt loading="lazy" width="550" height="380">
+  <span class="naam" data-t>Rek voor restmateriaal</span><span class="sv">Virkesställ</span>
+  <span class="feit" data-kr="2894" data-kg="120">± 2.894 kr materiaal · ca. 120 kg</span></a>
 <a class="kaart" href="../configurator/#zaagbok">
-  <img src="img/zaagbok.jpg" alt="Zaagbok / schraag" loading="lazy" width="550" height="380">
-  <span class="naam">Zaagbok / schraag</span><span class="sv">Sågbock</span>
-  <span class="feit">± 312 kr materiaal · ca. 8 kg</span></a>
+  <img src="img/zaagbok.jpg" alt="Zaagbok / schraag" data-t-alt loading="lazy" width="550" height="380">
+  <span class="naam" data-t>Zaagbok / schraag</span><span class="sv">Sågbock</span>
+  <span class="feit" data-kr="312" data-kg="8">± 312 kr materiaal · ca. 8 kg</span></a>
 <a class="kaart" href="../configurator/#afkortzaagtafel">
-  <img src="img/afkortzaagtafel.jpg" alt="Afkortzaagtafel met verlenging" loading="lazy" width="550" height="380">
-  <span class="naam">Afkortzaagtafel met verlenging</span><span class="sv">Kapsågsbänk</span>
-  <span class="feit">± 2.130 kr materiaal · ca. 74 kg</span></a>
+  <img src="img/afkortzaagtafel.jpg" alt="Afkortzaagtafel met verlenging" data-t-alt loading="lazy" width="550" height="380">
+  <span class="naam" data-t>Afkortzaagtafel met verlenging</span><span class="sv">Kapsågsbänk</span>
+  <span class="feit" data-kr="2130" data-kg="74">± 2.130 kr materiaal · ca. 74 kg</span></a>
 <a class="kaart" href="../configurator/#gereedschapswand">
-  <img src="img/gereedschapswand.jpg" alt="Gereedschapswand (latwand)" loading="lazy" width="550" height="380">
-  <span class="naam">Gereedschapswand (latwand)</span><span class="sv">Verktygstavla av ribbor</span>
-  <span class="feit">± 1.049 kr materiaal · ca. 11 kg</span></a></div>
-<h2>Tuin &amp; terras</h2><div class="rooster"><a class="kaart" href="../configurator/#picknicktafel">
-  <img src="img/picknicktafel.jpg" alt="Picknicktafel" loading="lazy" width="550" height="380">
-  <span class="naam">Picknicktafel</span><span class="sv">Picknickbord</span>
-  <span class="feit">± 2.340 kr materiaal · ca. 89 kg · buiten</span></a>
+  <img src="img/gereedschapswand.jpg" alt="Gereedschapswand (latwand)" data-t-alt loading="lazy" width="550" height="380">
+  <span class="naam" data-t>Gereedschapswand (latwand)</span><span class="sv">Verktygstavla av ribbor</span>
+  <span class="feit" data-kr="1049" data-kg="11">± 1.049 kr materiaal · ca. 11 kg</span></a></div>
+<h2 data-t>Tuin &amp; terras</h2><div class="rooster"><a class="kaart" href="../configurator/#picknicktafel">
+  <img src="img/picknicktafel.jpg" alt="Picknicktafel" data-t-alt loading="lazy" width="550" height="380">
+  <span class="naam" data-t>Picknicktafel</span><span class="sv">Picknickbord</span>
+  <span class="feit" data-kr="2340" data-kg="89" data-buiten>± 2.340 kr materiaal · ca. 89 kg · buiten</span></a>
 <a class="kaart" href="../configurator/#klappicknicktafel">
-  <img src="img/klappicknicktafel.jpg" alt="Klap-picknicktafel (2 banken ↔ tafel)" loading="lazy" width="550" height="380">
-  <span class="naam">Klap-picknicktafel (2 banken ↔ tafel)</span><span class="sv">Fällbart picknickbord / bänk</span>
-  <span class="feit">± 2.492 kr materiaal · ca. 91 kg · buiten</span></a>
+  <img src="img/klappicknicktafel.jpg" alt="Klap-picknicktafel (2 banken ↔ tafel)" data-t-alt loading="lazy" width="550" height="380">
+  <span class="naam" data-t>Klap-picknicktafel (2 banken ↔ tafel)</span><span class="sv">Fällbart picknickbord / bänk</span>
+  <span class="feit" data-kr="2492" data-kg="91" data-buiten>± 2.492 kr materiaal · ca. 91 kg · buiten</span></a>
 <a class="kaart" href="../configurator/#tuinbank">
-  <img src="img/tuinbank.jpg" alt="Tuinbank met rugleuning" loading="lazy" width="550" height="380">
-  <span class="naam">Tuinbank met rugleuning</span><span class="sv">Trädgårdsbänk med ryggstöd</span>
-  <span class="feit">± 1.796 kr materiaal · ca. 49 kg · buiten</span></a>
+  <img src="img/tuinbank.jpg" alt="Tuinbank met rugleuning" data-t-alt loading="lazy" width="550" height="380">
+  <span class="naam" data-t>Tuinbank met rugleuning</span><span class="sv">Trädgårdsbänk med ryggstöd</span>
+  <span class="feit" data-kr="1796" data-kg="49" data-buiten>± 1.796 kr materiaal · ca. 49 kg · buiten</span></a>
 <a class="kaart" href="../configurator/#loungebank">
-  <img src="img/loungebank.jpg" alt="Loungebank buiten" loading="lazy" width="550" height="380">
-  <span class="naam">Loungebank buiten</span><span class="sv">Loungesoffa utomhus</span>
-  <span class="feit">± 1.945 kr materiaal · ca. 59 kg · buiten</span></a>
+  <img src="img/loungebank.jpg" alt="Loungebank buiten" data-t-alt loading="lazy" width="550" height="380">
+  <span class="naam" data-t>Loungebank buiten</span><span class="sv">Loungesoffa utomhus</span>
+  <span class="feit" data-kr="1945" data-kg="59" data-buiten>± 1.945 kr materiaal · ca. 59 kg · buiten</span></a>
 <a class="kaart" href="../configurator/#hoekloungebank">
-  <img src="img/hoekloungebank.jpg" alt="Hoek-loungebank buiten" loading="lazy" width="550" height="380">
-  <span class="naam">Hoek-loungebank buiten</span><span class="sv">Loungehörna / hörnsoffa utomhus</span>
-  <span class="feit">± 7.586 kr materiaal · ca. 254 kg · buiten</span></a>
+  <img src="img/hoekloungebank.jpg" alt="Hoek-loungebank buiten" data-t-alt loading="lazy" width="550" height="380">
+  <span class="naam" data-t>Hoek-loungebank buiten</span><span class="sv">Loungehörna / hörnsoffa utomhus</span>
+  <span class="feit" data-kr="7520" data-kg="261" data-buiten>± 7.520 kr materiaal · ca. 261 kg · buiten</span></a>
 <a class="kaart" href="../configurator/#ligbed">
-  <img src="img/ligbed.jpg" alt="Ligbed met verstelbare rug" loading="lazy" width="550" height="380">
-  <span class="naam">Ligbed met verstelbare rug</span><span class="sv">Solsäng</span>
-  <span class="feit">± 1.629 kr materiaal · ca. 47 kg · buiten</span></a>
+  <img src="img/ligbed.jpg" alt="Ligbed met verstelbare rug" data-t-alt loading="lazy" width="550" height="380">
+  <span class="naam" data-t>Ligbed met verstelbare rug</span><span class="sv">Solsäng</span>
+  <span class="feit" data-kr="1629" data-kg="47" data-buiten>± 1.629 kr materiaal · ca. 47 kg · buiten</span></a>
 <a class="kaart" href="../configurator/#boomrondbank">
-  <img src="img/boomrondbank.jpg" alt="Boomrondbank (zeshoekig)" loading="lazy" width="550" height="380">
-  <span class="naam">Boomrondbank (zeshoekig)</span><span class="sv">Trädbänk / runt träd</span>
-  <span class="feit">± 2.134 kr materiaal · ca. 69 kg · buiten</span></a>
+  <img src="img/boomrondbank.jpg" alt="Boomrondbank (zeshoekig)" data-t-alt loading="lazy" width="550" height="380">
+  <span class="naam" data-t>Boomrondbank (zeshoekig)</span><span class="sv">Trädbänk / runt träd</span>
+  <span class="feit" data-kr="2134" data-kg="69" data-buiten>± 2.134 kr materiaal · ca. 69 kg · buiten</span></a>
 <a class="kaart" href="../configurator/#schommelbank">
-  <img src="img/schommelbank.jpg" alt="Schommelbank" loading="lazy" width="550" height="380">
-  <span class="naam">Schommelbank</span><span class="sv">Hammock / gungställning med bänk</span>
-  <span class="feit">± 4.852 kr materiaal · ca. 138 kg · buiten</span></a>
+  <img src="img/schommelbank.jpg" alt="Schommelbank" data-t-alt loading="lazy" width="550" height="380">
+  <span class="naam" data-t>Schommelbank</span><span class="sv">Hammock / gungställning med bänk</span>
+  <span class="feit" data-kr="4852" data-kg="138" data-buiten>± 4.852 kr materiaal · ca. 138 kg · buiten</span></a>
 <a class="kaart" href="../configurator/#plantenbak">
-  <img src="img/plantenbak.jpg" alt="Plantenbak / moestuinbak" loading="lazy" width="550" height="380">
-  <span class="naam">Plantenbak / moestuinbak</span><span class="sv">Odlingslåda / pallkrage-stil</span>
-  <span class="feit">± 1.531 kr materiaal · ca. 41 kg · buiten</span></a>
+  <img src="img/plantenbak.jpg" alt="Plantenbak / moestuinbak" data-t-alt loading="lazy" width="550" height="380">
+  <span class="naam" data-t>Plantenbak / moestuinbak</span><span class="sv">Odlingslåda / pallkrage-stil</span>
+  <span class="feit" data-kr="1531" data-kg="41" data-buiten>± 1.531 kr materiaal · ca. 41 kg · buiten</span></a>
 <a class="kaart" href="../configurator/#bartafel">
-  <img src="img/bartafel.jpg" alt="Bar-/statafel buiten" loading="lazy" width="550" height="380">
-  <span class="naam">Bar-/statafel buiten</span><span class="sv">Barbord utomhus</span>
-  <span class="feit">± 1.406 kr materiaal · ca. 44 kg · buiten</span></a>
+  <img src="img/bartafel.jpg" alt="Bar-/statafel buiten" data-t-alt loading="lazy" width="550" height="380">
+  <span class="naam" data-t>Bar-/statafel buiten</span><span class="sv">Barbord utomhus</span>
+  <span class="feit" data-kr="1406" data-kg="44" data-buiten>± 1.406 kr materiaal · ca. 44 kg · buiten</span></a>
 <a class="kaart" href="../configurator/#tuintafel">
-  <img src="img/tuintafel.jpg" alt="Tuintafel" loading="lazy" width="550" height="380">
-  <span class="naam">Tuintafel</span><span class="sv">Trädgårdsbord</span>
-  <span class="feit">± 1.260 kr materiaal · ca. 42 kg · buiten</span></a>
+  <img src="img/tuintafel.jpg" alt="Tuintafel" data-t-alt loading="lazy" width="550" height="380">
+  <span class="naam" data-t>Tuintafel</span><span class="sv">Trädgårdsbord</span>
+  <span class="feit" data-kr="1260" data-kg="42" data-buiten>± 1.260 kr materiaal · ca. 42 kg · buiten</span></a>
 <a class="kaart" href="../configurator/#krukbuiten">
-  <img src="img/krukbuiten.jpg" alt="Kruk / voetenbank buiten" loading="lazy" width="550" height="380">
-  <span class="naam">Kruk / voetenbank buiten</span><span class="sv">Pall utomhus</span>
-  <span class="feit">± 851 kr materiaal · ca. 11 kg · buiten</span></a>
+  <img src="img/krukbuiten.jpg" alt="Kruk / voetenbank buiten" data-t-alt loading="lazy" width="550" height="380">
+  <span class="naam" data-t>Kruk / voetenbank buiten</span><span class="sv">Pall utomhus</span>
+  <span class="feit" data-kr="851" data-kg="11" data-buiten>± 851 kr materiaal · ca. 11 kg · buiten</span></a>
 <a class="kaart" href="../configurator/#tuinbankzonderrug">
-  <img src="img/tuinbankzonderrug.jpg" alt="Tuinbank zonder leuning" loading="lazy" width="550" height="380">
-  <span class="naam">Tuinbank zonder leuning</span><span class="sv">Bänk utan ryggstöd</span>
-  <span class="feit">± 1.170 kr materiaal · ca. 33 kg · buiten</span></a>
+  <img src="img/tuinbankzonderrug.jpg" alt="Tuinbank zonder leuning" data-t-alt loading="lazy" width="550" height="380">
+  <span class="naam" data-t>Tuinbank zonder leuning</span><span class="sv">Bänk utan ryggstöd</span>
+  <span class="feit" data-kr="1170" data-kg="33" data-buiten>± 1.170 kr materiaal · ca. 33 kg · buiten</span></a>
 <a class="kaart" href="../configurator/#pottafel">
-  <img src="img/pottafel.jpg" alt="Pottafel / planteringsbord" loading="lazy" width="550" height="380">
-  <span class="naam">Pottafel / planteringsbord</span><span class="sv">Planteringsbord</span>
-  <span class="feit">± 1.351 kr materiaal · ca. 43 kg · buiten</span></a>
+  <img src="img/pottafel.jpg" alt="Pottafel / planteringsbord" data-t-alt loading="lazy" width="550" height="380">
+  <span class="naam" data-t>Pottafel / planteringsbord</span><span class="sv">Planteringsbord</span>
+  <span class="feit" data-kr="1351" data-kg="43" data-buiten>± 1.351 kr materiaal · ca. 43 kg · buiten</span></a>
 <a class="kaart" href="../configurator/#grilltafel">
-  <img src="img/grilltafel.jpg" alt="Grilltafel / buitenkeuken-werkblad" loading="lazy" width="550" height="380">
-  <span class="naam">Grilltafel / buitenkeuken-werkblad</span><span class="sv">Grillbord</span>
-  <span class="feit">± 1.390 kr materiaal · ca. 43 kg · buiten</span></a>
+  <img src="img/grilltafel.jpg" alt="Grilltafel / buitenkeuken-werkblad" data-t-alt loading="lazy" width="550" height="380">
+  <span class="naam" data-t>Grilltafel / buitenkeuken-werkblad</span><span class="sv">Grillbord</span>
+  <span class="feit" data-kr="1390" data-kg="43" data-buiten>± 1.390 kr materiaal · ca. 43 kg · buiten</span></a>
 <a class="kaart" href="../configurator/#steigerbank">
-  <img src="img/steigerbank.jpg" alt="Steigerbankje (brygga)" loading="lazy" width="550" height="380">
-  <span class="naam">Steigerbankje (brygga)</span><span class="sv">Bryggbänk</span>
-  <span class="feit">± 1.092 kr materiaal · ca. 39 kg · buiten</span></a>
+  <img src="img/steigerbank.jpg" alt="Steigerbankje (brygga)" data-t-alt loading="lazy" width="550" height="380">
+  <span class="naam" data-t>Steigerbankje (brygga)</span><span class="sv">Bryggbänk</span>
+  <span class="feit" data-kr="1092" data-kg="39" data-buiten>± 1.092 kr materiaal · ca. 39 kg · buiten</span></a>
 <a class="kaart" href="../configurator/#loungestoel">
-  <img src="img/loungestoel.jpg" alt="Loungestoel (Adirondack-stijl)" loading="lazy" width="550" height="380">
-  <span class="naam">Loungestoel (Adirondack-stijl)</span><span class="sv">Loungestol / Adirondackstol</span>
-  <span class="feit">± 1.361 kr materiaal · ca. 32 kg · buiten</span></a>
+  <img src="img/loungestoel.jpg" alt="Loungestoel (Adirondack-stijl)" data-t-alt loading="lazy" width="550" height="380">
+  <span class="naam" data-t>Loungestoel (Adirondack-stijl)</span><span class="sv">Loungestol / Adirondackstol</span>
+  <span class="feit" data-kr="1361" data-kg="32" data-buiten>± 1.361 kr materiaal · ca. 32 kg · buiten</span></a>
 <a class="kaart" href="../configurator/#kussenkist">
-  <img src="img/kussenkist.jpg" alt="Kussenkist / tuinkist" loading="lazy" width="550" height="380">
-  <span class="naam">Kussenkist / tuinkist</span><span class="sv">Dynbox</span>
-  <span class="feit">± 2.415 kr materiaal · ca. 71 kg · buiten</span></a>
+  <img src="img/kussenkist.jpg" alt="Kussenkist / tuinkist" data-t-alt loading="lazy" width="550" height="380">
+  <span class="naam" data-t>Kussenkist / tuinkist</span><span class="sv">Dynbox</span>
+  <span class="feit" data-kr="2415" data-kg="71" data-buiten>± 2.415 kr materiaal · ca. 71 kg · buiten</span></a>
 <a class="kaart" href="../configurator/#opbergbank">
-  <img src="img/opbergbank.jpg" alt="Bank met opbergruimte" loading="lazy" width="550" height="380">
-  <span class="naam">Bank met opbergruimte</span><span class="sv">Förvaringsbänk</span>
-  <span class="feit">± 2.188 kr materiaal · ca. 59 kg · buiten</span></a>
+  <img src="img/opbergbank.jpg" alt="Bank met opbergruimte" data-t-alt loading="lazy" width="550" height="380">
+  <span class="naam" data-t>Bank met opbergruimte</span><span class="sv">Förvaringsbänk</span>
+  <span class="feit" data-kr="2188" data-kg="59" data-buiten>± 2.188 kr materiaal · ca. 59 kg · buiten</span></a>
 <a class="kaart" href="../configurator/#laarzenrek">
-  <img src="img/laarzenrek.jpg" alt="Laarzen-/schoenenrek buiten" loading="lazy" width="550" height="380">
-  <span class="naam">Laarzen-/schoenenrek buiten</span><span class="sv">Skohylla utomhus</span>
-  <span class="feit">± 509 kr materiaal · ca. 11 kg · buiten</span></a>
+  <img src="img/laarzenrek.jpg" alt="Laarzen-/schoenenrek buiten" data-t-alt loading="lazy" width="550" height="380">
+  <span class="naam" data-t>Laarzen-/schoenenrek buiten</span><span class="sv">Skohylla utomhus</span>
+  <span class="feit" data-kr="509" data-kg="11" data-buiten>± 509 kr materiaal · ca. 11 kg · buiten</span></a>
 <a class="kaart" href="../configurator/#plantentrap">
-  <img src="img/plantentrap.jpg" alt="Plantentrap / etagère" loading="lazy" width="550" height="380">
-  <span class="naam">Plantentrap / etagère</span><span class="sv">Blomtrappa</span>
-  <span class="feit">± 1.100 kr materiaal · ca. 24 kg · buiten</span></a>
+  <img src="img/plantentrap.jpg" alt="Plantentrap / etagère" data-t-alt loading="lazy" width="550" height="380">
+  <span class="naam" data-t>Plantentrap / etagère</span><span class="sv">Blomtrappa</span>
+  <span class="feit" data-kr="1100" data-kg="24" data-buiten>± 1.100 kr materiaal · ca. 24 kg · buiten</span></a>
 <a class="kaart" href="../configurator/#vlonder">
-  <img src="img/vlonder.jpg" alt="Vlonder / tegelvlonder" loading="lazy" width="550" height="380">
-  <span class="naam">Vlonder / tegelvlonder</span><span class="sv">Trallruta</span>
-  <span class="feit">± 627 kr materiaal · ca. 22 kg · buiten</span></a>
+  <img src="img/vlonder.jpg" alt="Vlonder / tegelvlonder" data-t-alt loading="lazy" width="550" height="380">
+  <span class="naam" data-t>Vlonder / tegelvlonder</span><span class="sv">Trallruta</span>
+  <span class="feit" data-kr="627" data-kg="22" data-buiten>± 627 kr materiaal · ca. 22 kg · buiten</span></a>
 <a class="kaart" href="../configurator/#fietsenrek">
-  <img src="img/fietsenrek.jpg" alt="Fietsenrek" loading="lazy" width="550" height="380">
-  <span class="naam">Fietsenrek</span><span class="sv">Cykelställ</span>
-  <span class="feit">± 845 kr materiaal · ca. 28 kg · buiten</span></a>
+  <img src="img/fietsenrek.jpg" alt="Fietsenrek" data-t-alt loading="lazy" width="550" height="380">
+  <span class="naam" data-t>Fietsenrek</span><span class="sv">Cykelställ</span>
+  <span class="feit" data-kr="845" data-kg="28" data-buiten>± 845 kr materiaal · ca. 28 kg · buiten</span></a>
 <a class="kaart" href="../configurator/#houtopslag">
-  <img src="img/houtopslag.jpg" alt="Houtopslag (vedförråd)" loading="lazy" width="550" height="380">
-  <span class="naam">Houtopslag (vedförråd)</span><span class="sv">Vedförråd</span>
-  <span class="feit">± 4.852 kr materiaal · ca. 181 kg · buiten</span></a>
+  <img src="img/houtopslag.jpg" alt="Houtopslag (vedförråd)" data-t-alt loading="lazy" width="550" height="380">
+  <span class="naam" data-t>Houtopslag (vedförråd)</span><span class="sv">Vedförråd</span>
+  <span class="feit" data-kr="4852" data-kg="181" data-buiten>± 4.852 kr materiaal · ca. 181 kg · buiten</span></a>
 <a class="kaart" href="../configurator/#pergola">
-  <img src="img/pergola.jpg" alt="Pergola" loading="lazy" width="550" height="380">
-  <span class="naam">Pergola</span><span class="sv">Pergola</span>
-  <span class="feit">± 3.933 kr materiaal · ca. 221 kg · buiten</span></a>
+  <img src="img/pergola.jpg" alt="Pergola" data-t-alt loading="lazy" width="550" height="380">
+  <span class="naam" data-t>Pergola</span><span class="sv">Pergola</span>
+  <span class="feit" data-kr="3933" data-kg="221" data-buiten>± 3.933 kr materiaal · ca. 221 kg · buiten</span></a>
 <a class="kaart" href="../configurator/#vogelhuisje">
-  <img src="img/vogelhuisje.jpg" alt="Vogelhuisje / nestkast" loading="lazy" width="550" height="380">
-  <span class="naam">Vogelhuisje / nestkast</span><span class="sv">Fågelholk</span>
-  <span class="feit">± 347 kr materiaal · ca. 5 kg · buiten</span></a>
+  <img src="img/vogelhuisje.jpg" alt="Vogelhuisje / nestkast" data-t-alt loading="lazy" width="550" height="380">
+  <span class="naam" data-t>Vogelhuisje / nestkast</span><span class="sv">Fågelholk</span>
+  <span class="feit" data-kr="347" data-kg="5" data-buiten>± 347 kr materiaal · ca. 5 kg · buiten</span></a>
 <a class="kaart" href="../configurator/#zandbak">
-  <img src="img/zandbak.jpg" alt="Zandbak met zitrand en deksel" loading="lazy" width="550" height="380">
-  <span class="naam">Zandbak met zitrand en deksel</span><span class="sv">Sandlåda med lock</span>
-  <span class="feit">± 1.930 kr materiaal · ca. 97 kg · buiten</span></a>
+  <img src="img/zandbak.jpg" alt="Zandbak met zitrand en deksel" data-t-alt loading="lazy" width="550" height="380">
+  <span class="naam" data-t>Zandbak met zitrand en deksel</span><span class="sv">Sandlåda med lock</span>
+  <span class="feit" data-kr="1930" data-kg="97" data-buiten>± 1.930 kr materiaal · ca. 97 kg · buiten</span></a>
 <a class="kaart" href="../configurator/#compostbak">
-  <img src="img/compostbak.jpg" alt="Compostbak met 3 vakken" loading="lazy" width="550" height="380">
-  <span class="naam">Compostbak met 3 vakken</span><span class="sv">Trädgårdskompost, tre fack</span>
-  <span class="feit">± 3.775 kr materiaal · ca. 173 kg · buiten</span></a>
+  <img src="img/compostbak.jpg" alt="Compostbak met 3 vakken" data-t-alt loading="lazy" width="550" height="380">
+  <span class="naam" data-t>Compostbak met 3 vakken</span><span class="sv">Trädgårdskompost, tre fack</span>
+  <span class="feit" data-kr="3775" data-kg="173" data-buiten>± 3.775 kr materiaal · ca. 173 kg · buiten</span></a>
 <a class="kaart" href="../configurator/#spalje">
-  <img src="img/spalje.jpg" alt="Spaljé / plantenscherm" loading="lazy" width="550" height="380">
-  <span class="naam">Spaljé / plantenscherm</span><span class="sv">Spaljé</span>
-  <span class="feit">± 1.464 kr materiaal · ca. 50 kg · buiten</span></a>
+  <img src="img/spalje.jpg" alt="Spaljé / plantenscherm" data-t-alt loading="lazy" width="550" height="380">
+  <span class="naam" data-t>Spaljé / plantenscherm</span><span class="sv">Spaljé</span>
+  <span class="feit" data-kr="1464" data-kg="50" data-buiten>± 1.464 kr materiaal · ca. 50 kg · buiten</span></a>
 <a class="kaart" href="../configurator/#insectenhotel">
-  <img src="img/insectenhotel.jpg" alt="Insectenhotel" loading="lazy" width="550" height="380">
-  <span class="naam">Insectenhotel</span><span class="sv">Insektshotell</span>
-  <span class="feit">± 398 kr materiaal · ca. 11 kg · buiten</span></a>
+  <img src="img/insectenhotel.jpg" alt="Insectenhotel" data-t-alt loading="lazy" width="550" height="380">
+  <span class="naam" data-t>Insectenhotel</span><span class="sv">Insektshotell</span>
+  <span class="feit" data-kr="398" data-kg="11" data-buiten>± 398 kr materiaal · ca. 11 kg · buiten</span></a>
 <a class="kaart" href="../configurator/#kanorek">
-  <img src="img/kanorek.jpg" alt="Kano-/kajakrek" loading="lazy" width="550" height="380">
-  <span class="naam">Kano-/kajakrek</span><span class="sv">Kajakställ</span>
-  <span class="feit">± 1.262 kr materiaal · ca. 50 kg · buiten</span></a>
+  <img src="img/kanorek.jpg" alt="Kano-/kajakrek" data-t-alt loading="lazy" width="550" height="380">
+  <span class="naam" data-t>Kano-/kajakrek</span><span class="sv">Kajakställ</span>
+  <span class="feit" data-kr="1262" data-kg="50" data-buiten>± 1.262 kr materiaal · ca. 50 kg · buiten</span></a>
 <a class="kaart" href="../configurator/#tuinhuis">
-  <img src="img/tuinhuis.jpg" alt="Tuinhuis (friggebod)" loading="lazy" width="550" height="380">
-  <span class="naam">Tuinhuis (friggebod)</span><span class="sv">Friggebod / trädgårdsstuga</span>
-  <span class="feit">± 39.581 kr materiaal · ca. 1212 kg · buiten</span></a>
+  <img src="img/tuinhuis.jpg" alt="Tuinhuis (friggebod)" data-t-alt loading="lazy" width="550" height="380">
+  <span class="naam" data-t>Tuinhuis (friggebod)</span><span class="sv">Friggebod / trädgårdsstuga</span>
+  <span class="feit" data-kr="39581" data-kg="1212" data-buiten>± 39.581 kr materiaal · ca. 1212 kg · buiten</span></a>
 <a class="kaart" href="../configurator/#overkapping">
-  <img src="img/overkapping.jpg" alt="Overkapping douglas (carport / berging)" loading="lazy" width="550" height="380">
-  <span class="naam">Overkapping douglas (carport / berging)</span><span class="sv">Carport / skärmtak av douglas med förråd</span>
-  <span class="feit">± 63.291 kr materiaal · ca. 1469 kg · buiten</span></a>
+  <img src="img/overkapping.jpg" alt="Overkapping douglas (carport / berging)" data-t-alt loading="lazy" width="550" height="380">
+  <span class="naam" data-t>Overkapping douglas (carport / berging)</span><span class="sv">Carport / skärmtak av douglas med förråd</span>
+  <span class="feit" data-kr="63291" data-kg="1469" data-buiten>± 63.291 kr materiaal · ca. 1469 kg · buiten</span></a>
 <a class="kaart" href="../configurator/#kas">
-  <img src="img/kas.jpg" alt="Kas (tuinkas) met uitzetramen" loading="lazy" width="550" height="380">
-  <span class="naam">Kas (tuinkas) met uitzetramen</span><span class="sv">Växthus med takluckor</span>
-  <span class="feit">± 97.701 kr materiaal · ca. 1072 kg · buiten</span></a>
+  <img src="img/kas.jpg" alt="Kas (tuinkas) met uitzetramen" data-t-alt loading="lazy" width="550" height="380">
+  <span class="naam" data-t>Kas (tuinkas) met uitzetramen</span><span class="sv">Växthus med takluckor</span>
+  <span class="feit" data-kr="104620" data-kg="1081" data-buiten>± 104.620 kr materiaal · ca. 1081 kg · buiten</span></a>
+<a class="kaart" href="../configurator/#tunnelkas">
+  <img src="img/tunnelkas.jpg" alt="Tunnelkas met gebogen houten bogen" data-t-alt loading="lazy" width="550" height="380">
+  <span class="naam" data-t>Tunnelkas met gebogen houten bogen</span><span class="sv">Tunnelväxthus med böjda träbågar</span>
+  <span class="feit" data-kr="34152" data-kg="473" data-buiten>± 34.152 kr materiaal · ca. 473 kg · buiten</span></a>
+<a class="kaart" href="../configurator/#tunnelkas-gotisch">
+  <img src="img/tunnelkas-gotisch.jpg" alt="Gotische tunnelkas met spitse houten bogen" data-t-alt loading="lazy" width="550" height="380">
+  <span class="naam" data-t>Gotische tunnelkas met spitse houten bogen</span><span class="sv">Gotiskt tunnelväxthus med spetsiga träbågar</span>
+  <span class="feit" data-kr="43634" data-kg="653" data-buiten>± 43.634 kr materiaal · ca. 653 kg · buiten</span></a>
 <a class="kaart" href="../configurator/#wandklaptafel">
-  <img src="img/wandklaptafel.jpg" alt="Opklapbare wandtafel (balkon)" loading="lazy" width="550" height="380">
-  <span class="naam">Opklapbare wandtafel (balkon)</span><span class="sv">Fällbart väggbord</span>
-  <span class="feit">± 789 kr materiaal · ca. 7 kg · buiten</span></a>
+  <img src="img/wandklaptafel.jpg" alt="Opklapbare wandtafel (balkon)" data-t-alt loading="lazy" width="550" height="380">
+  <span class="naam" data-t>Opklapbare wandtafel (balkon)</span><span class="sv">Fällbart väggbord</span>
+  <span class="feit" data-kr="789" data-kg="7" data-buiten>± 789 kr materiaal · ca. 7 kg · buiten</span></a>
 <a class="kaart" href="../configurator/#palletbank">
-  <img src="img/palletbank.jpg" alt="Palletbank (pallet-stijl)" loading="lazy" width="550" height="380">
-  <span class="naam">Palletbank (pallet-stijl)</span><span class="sv">Pallsoffa</span>
-  <span class="feit">± 1.661 kr materiaal · ca. 62 kg · buiten</span></a>
+  <img src="img/palletbank.jpg" alt="Palletbank (pallet-stijl)" data-t-alt loading="lazy" width="550" height="380">
+  <span class="naam" data-t>Palletbank (pallet-stijl)</span><span class="sv">Pallsoffa</span>
+  <span class="feit" data-kr="1661" data-kg="62" data-buiten>± 1.661 kr materiaal · ca. 62 kg · buiten</span></a>
 <a class="kaart" href="../configurator/#containerberging">
-  <img src="img/containerberging.jpg" alt="Containerberging" loading="lazy" width="550" height="380">
-  <span class="naam">Containerberging</span><span class="sv">Soptunnegömma</span>
-  <span class="feit">± 5.837 kr materiaal · ca. 134 kg · buiten</span></a>
+  <img src="img/containerberging.jpg" alt="Containerberging" data-t-alt loading="lazy" width="550" height="380">
+  <span class="naam" data-t>Containerberging</span><span class="sv">Soptunnegömma</span>
+  <span class="feit" data-kr="5837" data-kg="134" data-buiten>± 5.837 kr materiaal · ca. 134 kg · buiten</span></a>
 <a class="kaart" href="../configurator/#kinderpicknicktafel">
-  <img src="img/kinderpicknicktafel.jpg" alt="Picknicktafel voor kinderen" loading="lazy" width="550" height="380">
-  <span class="naam">Picknicktafel voor kinderen</span><span class="sv">Picknickbord för barn</span>
-  <span class="feit">± 1.438 kr materiaal · ca. 38 kg · buiten</span></a>
+  <img src="img/kinderpicknicktafel.jpg" alt="Picknicktafel voor kinderen" data-t-alt loading="lazy" width="550" height="380">
+  <span class="naam" data-t>Picknicktafel voor kinderen</span><span class="sv">Picknickbord för barn</span>
+  <span class="feit" data-kr="1438" data-kg="38" data-buiten>± 1.438 kr materiaal · ca. 38 kg · buiten</span></a>
 <a class="kaart" href="../configurator/#hangschommel">
-  <img src="img/hangschommel.jpg" alt="Hangende schommelbank (zonder frame)" loading="lazy" width="550" height="380">
-  <span class="naam">Hangende schommelbank (zonder frame)</span><span class="sv">Hängsoffa / verandagunga</span>
-  <span class="feit">± 2.755 kr materiaal · ca. 39 kg · buiten</span></a>
+  <img src="img/hangschommel.jpg" alt="Hangende schommelbank (zonder frame)" data-t-alt loading="lazy" width="550" height="380">
+  <span class="naam" data-t>Hangende schommelbank (zonder frame)</span><span class="sv">Hängsoffa / verandagunga</span>
+  <span class="feit" data-kr="2755" data-kg="39" data-buiten>± 2.755 kr materiaal · ca. 39 kg · buiten</span></a>
 <a class="kaart" href="../configurator/#loungetafel">
-  <img src="img/loungetafel.jpg" alt="Loungetafel buiten" loading="lazy" width="550" height="380">
-  <span class="naam">Loungetafel buiten</span><span class="sv">Loungebord</span>
-  <span class="feit">± 1.298 kr materiaal · ca. 33 kg · buiten</span></a>
+  <img src="img/loungetafel.jpg" alt="Loungetafel buiten" data-t-alt loading="lazy" width="550" height="380">
+  <span class="naam" data-t>Loungetafel buiten</span><span class="sv">Loungebord</span>
+  <span class="feit" data-kr="1298" data-kg="33" data-buiten>± 1.298 kr materiaal · ca. 33 kg · buiten</span></a>
 <a class="kaart" href="../configurator/#vuurplaatsbank">
-  <img src="img/vuurplaatsbank.jpg" alt="Bankje voor de vuurplaats" loading="lazy" width="550" height="380">
-  <span class="naam">Bankje voor de vuurplaats</span><span class="sv">Bänk vid grillplatsen</span>
-  <span class="feit">± 945 kr materiaal · ca. 23 kg · buiten</span></a></div>
-<h2>Opbergen</h2><div class="rooster"><a class="kaart" href="../configurator/#skistandaard">
-  <img src="img/skistandaard.jpg" alt="Skirek (vrijstaand)" loading="lazy" width="550" height="380">
-  <span class="naam">Skirek (vrijstaand)</span><span class="sv">Fristående skidställ</span>
-  <span class="feit">± 1.100 kr materiaal · ca. 32 kg · buiten</span></a>
+  <img src="img/vuurplaatsbank.jpg" alt="Bankje voor de vuurplaats" data-t-alt loading="lazy" width="550" height="380">
+  <span class="naam" data-t>Bankje voor de vuurplaats</span><span class="sv">Bänk vid grillplatsen</span>
+  <span class="feit" data-kr="945" data-kg="23" data-buiten>± 945 kr materiaal · ca. 23 kg · buiten</span></a></div>
+<h2 data-t>Opbergen</h2><div class="rooster"><a class="kaart" href="../configurator/#skistandaard">
+  <img src="img/skistandaard.jpg" alt="Skirek (vrijstaand)" data-t-alt loading="lazy" width="550" height="380">
+  <span class="naam" data-t>Skirek (vrijstaand)</span><span class="sv">Fristående skidställ</span>
+  <span class="feit" data-kr="1100" data-kg="32" data-buiten>± 1.100 kr materiaal · ca. 32 kg · buiten</span></a>
 <a class="kaart" href="../configurator/#halbankje">
-  <img src="img/halbankje.jpg" alt="Halbankje met schoenenrek" loading="lazy" width="550" height="380">
-  <span class="naam">Halbankje met schoenenrek</span><span class="sv">Hallbänk med skohylla</span>
-  <span class="feit">± 1.358 kr materiaal · ca. 10 kg</span></a>
+  <img src="img/halbankje.jpg" alt="Halbankje met schoenenrek" data-t-alt loading="lazy" width="550" height="380">
+  <span class="naam" data-t>Halbankje met schoenenrek</span><span class="sv">Hallbänk med skohylla</span>
+  <span class="feit" data-kr="1358" data-kg="10">± 1.358 kr materiaal · ca. 10 kg</span></a>
 <a class="kaart" href="../configurator/#vakkenkast">
-  <img src="img/vakkenkast.jpg" alt="Vakkenkast / kubuskast" loading="lazy" width="550" height="380">
-  <span class="naam">Vakkenkast / kubuskast</span><span class="sv">Kubhylla</span>
-  <span class="feit">± 5.154 kr materiaal · ca. 56 kg</span></a>
+  <img src="img/vakkenkast.jpg" alt="Vakkenkast / kubuskast" data-t-alt loading="lazy" width="550" height="380">
+  <span class="naam" data-t>Vakkenkast / kubuskast</span><span class="sv">Kubhylla</span>
+  <span class="feit" data-kr="5154" data-kg="56">± 5.154 kr materiaal · ca. 56 kg</span></a>
 <a class="kaart" href="../configurator/#schoenenkast">
-  <img src="img/schoenenkast.jpg" alt="Schoenenkast (open)" loading="lazy" width="550" height="380">
-  <span class="naam">Schoenenkast (open)</span><span class="sv">Skohylla</span>
-  <span class="feit">± 3.124 kr materiaal · ca. 30 kg</span></a>
+  <img src="img/schoenenkast.jpg" alt="Schoenenkast (open)" data-t-alt loading="lazy" width="550" height="380">
+  <span class="naam" data-t>Schoenenkast (open)</span><span class="sv">Skohylla</span>
+  <span class="feit" data-kr="3124" data-kg="30">± 3.124 kr materiaal · ca. 30 kg</span></a>
+<a class="kaart" href="../configurator/#boxenstelling">
+  <img src="img/boxenstelling.jpg" alt="Stellingkast voor opbergboxen (IKEA SAMLA)" data-t-alt loading="lazy" width="550" height="380">
+  <span class="naam" data-t>Stellingkast voor opbergboxen (IKEA SAMLA)</span><span class="sv">Hylla för förvaringslådor</span>
+  <span class="feit" data-kr="7957" data-kg="76">± 7.957 kr materiaal · ca. 76 kg</span></a>
 <a class="kaart" href="../configurator/#opbergkist">
-  <img src="img/opbergkist.jpg" alt="Opbergkist (schuur/terras)" loading="lazy" width="550" height="380">
-  <span class="naam">Opbergkist (schuur/terras)</span><span class="sv">Förvaringslåda</span>
-  <span class="feit">± 2.008 kr materiaal · ca. 40 kg · buiten</span></a>
+  <img src="img/opbergkist.jpg" alt="Opbergkist (schuur/terras)" data-t-alt loading="lazy" width="550" height="380">
+  <span class="naam" data-t>Opbergkist (schuur/terras)</span><span class="sv">Förvaringslåda</span>
+  <span class="feit" data-kr="2008" data-kg="40" data-buiten>± 2.008 kr materiaal · ca. 40 kg · buiten</span></a>
 <a class="kaart" href="../configurator/#kapstok">
-  <img src="img/kapstok.jpg" alt="Kapstok met hoedenplank" loading="lazy" width="550" height="380">
-  <span class="naam">Kapstok met hoedenplank</span><span class="sv">Hatthylla med krokar</span>
-  <span class="feit">± 1.079 kr materiaal · ca. 4 kg</span></a>
+  <img src="img/kapstok.jpg" alt="Kapstok met hoedenplank" data-t-alt loading="lazy" width="550" height="380">
+  <span class="naam" data-t>Kapstok met hoedenplank</span><span class="sv">Hatthylla med krokar</span>
+  <span class="feit" data-kr="1079" data-kg="4">± 1.079 kr materiaal · ca. 4 kg</span></a>
 <a class="kaart" href="../configurator/#skirek">
-  <img src="img/skirek.jpg" alt="Ski- en stokkenrek (wand)" loading="lazy" width="550" height="380">
-  <span class="naam">Ski- en stokkenrek (wand)</span><span class="sv">Skidställ för vägg</span>
-  <span class="feit">± 527 kr materiaal · ca. 10 kg · buiten</span></a>
+  <img src="img/skirek.jpg" alt="Ski- en stokkenrek (wand)" data-t-alt loading="lazy" width="550" height="380">
+  <span class="naam" data-t>Ski- en stokkenrek (wand)</span><span class="sv">Skidställ för vägg</span>
+  <span class="feit" data-kr="527" data-kg="10" data-buiten>± 527 kr materiaal · ca. 10 kg · buiten</span></a>
 <a class="kaart" href="../configurator/#droogrek">
-  <img src="img/droogrek.jpg" alt="Laarzen- en handschoendroogrek" loading="lazy" width="550" height="380">
-  <span class="naam">Laarzen- en handschoendroogrek</span><span class="sv">Torkställ för stövlar och vantar</span>
-  <span class="feit">± 1.006 kr materiaal · ca. 6 kg</span></a>
+  <img src="img/droogrek.jpg" alt="Laarzen- en handschoendroogrek" data-t-alt loading="lazy" width="550" height="380">
+  <span class="naam" data-t>Laarzen- en handschoendroogrek</span><span class="sv">Torkställ för stövlar och vantar</span>
+  <span class="feit" data-kr="1006" data-kg="6">± 1.006 kr materiaal · ca. 6 kg</span></a>
 <a class="kaart" href="../configurator/#berghok">
-  <img src="img/berghok.jpg" alt="Berghok tegen de muur" loading="lazy" width="550" height="380">
-  <span class="naam">Berghok tegen de muur</span><span class="sv">Väggförråd / redskapsskåp</span>
-  <span class="feit">± 7.989 kr materiaal · ca. 223 kg · buiten</span></a>
+  <img src="img/berghok.jpg" alt="Berghok tegen de muur" data-t-alt loading="lazy" width="550" height="380">
+  <span class="naam" data-t>Berghok tegen de muur</span><span class="sv">Väggförråd / redskapsskåp</span>
+  <span class="feit" data-kr="7989" data-kg="223" data-buiten>± 7.989 kr materiaal · ca. 223 kg · buiten</span></a>
 <a class="kaart" href="../configurator/#berghokbreed">
-  <img src="img/berghokbreed.jpg" alt="Berghok breed (4 deuren)" loading="lazy" width="550" height="380">
-  <span class="naam">Berghok breed (4 deuren)</span><span class="sv">Väggförråd, 4 dörrar</span>
-  <span class="feit">± 13.455 kr materiaal · ca. 403 kg · buiten</span></a></div>
-<h2>Deuren &amp; ramen</h2><div class="rooster"><a class="kaart" href="../configurator/#binnendeur">
-  <img src="img/binnendeur.jpg" alt="Binnendeur met kozijn" loading="lazy" width="550" height="380">
-  <span class="naam">Binnendeur met kozijn</span><span class="sv">Innerdörr med karm</span>
-  <span class="feit">± 5.129 kr materiaal · ca. 37 kg</span></a>
+  <img src="img/berghokbreed.jpg" alt="Berghok breed (4 deuren)" data-t-alt loading="lazy" width="550" height="380">
+  <span class="naam" data-t>Berghok breed (4 deuren)</span><span class="sv">Väggförråd, 4 dörrar</span>
+  <span class="feit" data-kr="13455" data-kg="403" data-buiten>± 13.455 kr materiaal · ca. 403 kg · buiten</span></a>
+<a class="kaart" href="../configurator/#palletstelling">
+  <img src="img/palletstelling.jpg" alt="Palletstelling voor boxen" data-t-alt loading="lazy" width="550" height="380">
+  <span class="naam" data-t>Palletstelling voor boxen</span><span class="sv">Pallställ i trä för förvaringslådor</span>
+  <span class="feit" data-kr="4634" data-kg="91">± 4.634 kr materiaal · ca. 91 kg</span></a></div>
+<h2 data-t>Deuren &amp; ramen</h2><div class="rooster"><a class="kaart" href="../configurator/#binnendeur">
+  <img src="img/binnendeur.jpg" alt="Binnendeur met kozijn" data-t-alt loading="lazy" width="550" height="380">
+  <span class="naam" data-t>Binnendeur met kozijn</span><span class="sv">Innerdörr med karm</span>
+  <span class="feit" data-kr="5129" data-kg="37">± 5.129 kr materiaal · ca. 37 kg</span></a>
 <a class="kaart" href="../configurator/#buitendeur">
-  <img src="img/buitendeur.jpg" alt="Buitendeur met kozijn (schuur/berging)" loading="lazy" width="550" height="380">
-  <span class="naam">Buitendeur met kozijn (schuur/berging)</span><span class="sv">Ytterdörr med karm</span>
-  <span class="feit">± 7.249 kr materiaal · ca. 65 kg · buiten</span></a>
+  <img src="img/buitendeur.jpg" alt="Buitendeur met kozijn (schuur/berging)" data-t-alt loading="lazy" width="550" height="380">
+  <span class="naam" data-t>Buitendeur met kozijn (schuur/berging)</span><span class="sv">Ytterdörr med karm</span>
+  <span class="feit" data-kr="7249" data-kg="65" data-buiten>± 7.249 kr materiaal · ca. 65 kg · buiten</span></a>
 <a class="kaart" href="../configurator/#raam">
-  <img src="img/raam.jpg" alt="Raam met kozijn" loading="lazy" width="550" height="380">
-  <span class="naam">Raam met kozijn</span><span class="sv">Fönster med karm</span>
-  <span class="feit">± 3.826 kr materiaal · ca. 35 kg · buiten</span></a></div>
-<h2>Woonkamer</h2><div class="rooster"><a class="kaart" href="../configurator/#bijzettafel">
-  <img src="img/bijzettafel.jpg" alt="Bijzettafel" loading="lazy" width="550" height="380">
-  <span class="naam">Bijzettafel</span><span class="sv">Sidobord</span>
-  <span class="feit">± 1.263 kr materiaal · ca. 8 kg</span></a>
+  <img src="img/raam.jpg" alt="Raam met kozijn" data-t-alt loading="lazy" width="550" height="380">
+  <span class="naam" data-t>Raam met kozijn</span><span class="sv">Fönster med karm</span>
+  <span class="feit" data-kr="3826" data-kg="35" data-buiten>± 3.826 kr materiaal · ca. 35 kg · buiten</span></a></div>
+<h2 data-t>Woonkamer</h2><div class="rooster"><a class="kaart" href="../configurator/#bijzettafel">
+  <img src="img/bijzettafel.jpg" alt="Bijzettafel" data-t-alt loading="lazy" width="550" height="380">
+  <span class="naam" data-t>Bijzettafel</span><span class="sv">Sidobord</span>
+  <span class="feit" data-kr="1263" data-kg="8">± 1.263 kr materiaal · ca. 8 kg</span></a>
 <a class="kaart" href="../configurator/#tvmeubel">
-  <img src="img/tvmeubel.jpg" alt="TV-meubel" loading="lazy" width="550" height="380">
-  <span class="naam">TV-meubel</span><span class="sv">TV-bänk</span>
-  <span class="feit">± 4.637 kr materiaal · ca. 42 kg</span></a>
+  <img src="img/tvmeubel.jpg" alt="TV-meubel" data-t-alt loading="lazy" width="550" height="380">
+  <span class="naam" data-t>TV-meubel</span><span class="sv">TV-bänk</span>
+  <span class="feit" data-kr="4637" data-kg="42">± 4.637 kr materiaal · ca. 42 kg</span></a>
 <a class="kaart" href="../configurator/#salontafelklep">
-  <img src="img/salontafelklep.jpg" alt="Salontafel met opbergvak (klep)" loading="lazy" width="550" height="380">
-  <span class="naam">Salontafel met opbergvak (klep)</span><span class="sv">Soffbord med förvaring</span>
-  <span class="feit">± 2.950 kr materiaal · ca. 23 kg</span></a>
+  <img src="img/salontafelklep.jpg" alt="Salontafel met opbergvak (klep)" data-t-alt loading="lazy" width="550" height="380">
+  <span class="naam" data-t>Salontafel met opbergvak (klep)</span><span class="sv">Soffbord med förvaring</span>
+  <span class="feit" data-kr="2950" data-kg="23">± 2.950 kr materiaal · ca. 23 kg</span></a>
 <a class="kaart" href="../configurator/#salontafel">
-  <img src="img/salontafel.jpg" alt="Salontafel" loading="lazy" width="550" height="380">
-  <span class="naam">Salontafel</span><span class="sv">Soffbord</span>
-  <span class="feit">± 2.428 kr materiaal · ca. 20 kg</span></a>
+  <img src="img/salontafel.jpg" alt="Salontafel" data-t-alt loading="lazy" width="550" height="380">
+  <span class="naam" data-t>Salontafel</span><span class="sv">Soffbord</span>
+  <span class="feit" data-kr="2428" data-kg="20">± 2.428 kr materiaal · ca. 20 kg</span></a>
 <a class="kaart" href="../configurator/#kruk">
-  <img src="img/kruk.jpg" alt="Kruk / opstapje" loading="lazy" width="550" height="380">
-  <span class="naam">Kruk / opstapje</span><span class="sv">Pall</span>
-  <span class="feit">± 902 kr materiaal · ca. 4 kg</span></a>
+  <img src="img/kruk.jpg" alt="Kruk / opstapje" data-t-alt loading="lazy" width="550" height="380">
+  <span class="naam" data-t>Kruk / opstapje</span><span class="sv">Pall</span>
+  <span class="feit" data-kr="902" data-kg="4">± 902 kr materiaal · ca. 4 kg</span></a>
 <a class="kaart" href="../configurator/#voetenbank">
-  <img src="img/voetenbank.jpg" alt="Voetenbank" loading="lazy" width="550" height="380">
-  <span class="naam">Voetenbank</span><span class="sv">Fotpall</span>
-  <span class="feit">± 930 kr materiaal · ca. 5 kg</span></a>
+  <img src="img/voetenbank.jpg" alt="Voetenbank" data-t-alt loading="lazy" width="550" height="380">
+  <span class="naam" data-t>Voetenbank</span><span class="sv">Fotpall</span>
+  <span class="feit" data-kr="930" data-kg="5">± 930 kr materiaal · ca. 5 kg</span></a>
 <a class="kaart" href="../configurator/#plantentafel">
-  <img src="img/plantentafel.jpg" alt="Plantentafel binnen" loading="lazy" width="550" height="380">
-  <span class="naam">Plantentafel binnen</span><span class="sv">Blombord</span>
-  <span class="feit">± 1.451 kr materiaal · ca. 9 kg</span></a>
+  <img src="img/plantentafel.jpg" alt="Plantentafel binnen" data-t-alt loading="lazy" width="550" height="380">
+  <span class="naam" data-t>Plantentafel binnen</span><span class="sv">Blombord</span>
+  <span class="feit" data-kr="1451" data-kg="9">± 1.451 kr materiaal · ca. 9 kg</span></a>
 <a class="kaart" href="../configurator/#boekenkast">
-  <img src="img/boekenkast.jpg" alt="Boekenkast" loading="lazy" width="550" height="380">
-  <span class="naam">Boekenkast</span><span class="sv">Bokhylla</span>
-  <span class="feit">± 5.463 kr materiaal · ca. 46 kg</span></a>
+  <img src="img/boekenkast.jpg" alt="Boekenkast" data-t-alt loading="lazy" width="550" height="380">
+  <span class="naam" data-t>Boekenkast</span><span class="sv">Bokhylla</span>
+  <span class="feit" data-kr="5463" data-kg="46">± 5.463 kr materiaal · ca. 46 kg</span></a>
 <a class="kaart" href="../configurator/#platenkast">
-  <img src="img/platenkast.jpg" alt="Platenkast (LP's)" loading="lazy" width="550" height="380">
-  <span class="naam">Platenkast (LP's)</span><span class="sv">Skivhylla</span>
-  <span class="feit">± 3.206 kr materiaal · ca. 31 kg</span></a>
+  <img src="img/platenkast.jpg" alt="Platenkast (LP's)" data-t-alt loading="lazy" width="550" height="380">
+  <span class="naam" data-t>Platenkast (LP's)</span><span class="sv">Skivhylla</span>
+  <span class="feit" data-kr="3206" data-kg="31">± 3.206 kr materiaal · ca. 31 kg</span></a>
 <a class="kaart" href="../configurator/#dressoir">
-  <img src="img/dressoir.jpg" alt="Dressoir / lage kast met deuren" loading="lazy" width="550" height="380">
-  <span class="naam">Dressoir / lage kast met deuren</span><span class="sv">Skänk</span>
-  <span class="feit">± 6.510 kr materiaal · ca. 60 kg</span></a>
+  <img src="img/dressoir.jpg" alt="Dressoir / lage kast met deuren" data-t-alt loading="lazy" width="550" height="380">
+  <span class="naam" data-t>Dressoir / lage kast met deuren</span><span class="sv">Skänk</span>
+  <span class="feit" data-kr="6510" data-kg="60">± 6.510 kr materiaal · ca. 60 kg</span></a>
 <a class="kaart" href="../configurator/#haardhoutrek">
-  <img src="img/haardhoutrek.jpg" alt="Haardhoutrek binnen" loading="lazy" width="550" height="380">
-  <span class="naam">Haardhoutrek binnen</span><span class="sv">Vedställ</span>
-  <span class="feit">± 907 kr materiaal · ca. 11 kg</span></a>
+  <img src="img/haardhoutrek.jpg" alt="Haardhoutrek binnen" data-t-alt loading="lazy" width="550" height="380">
+  <span class="naam" data-t>Haardhoutrek binnen</span><span class="sv">Vedställ</span>
+  <span class="feit" data-kr="907" data-kg="11">± 907 kr materiaal · ca. 11 kg</span></a>
 <a class="kaart" href="../configurator/#ladderrek">
-  <img src="img/ladderrek.jpg" alt="Ladderrek" loading="lazy" width="550" height="380">
-  <span class="naam">Ladderrek</span><span class="sv">Stegehylla</span>
-  <span class="feit">± 1.703 kr materiaal · ca. 15 kg</span></a>
+  <img src="img/ladderrek.jpg" alt="Ladderrek" data-t-alt loading="lazy" width="550" height="380">
+  <span class="naam" data-t>Ladderrek</span><span class="sv">Stegehylla</span>
+  <span class="feit" data-kr="1703" data-kg="15">± 1.703 kr materiaal · ca. 15 kg</span></a>
 <a class="kaart" href="../configurator/#wandplank">
-  <img src="img/wandplank.jpg" alt="Wandplank met consoles" loading="lazy" width="550" height="380">
-  <span class="naam">Wandplank met consoles</span><span class="sv">Vägghylla med konsoler</span>
-  <span class="feit">± 864 kr materiaal · ca. 1 kg</span></a>
+  <img src="img/wandplank.jpg" alt="Wandplank met consoles" data-t-alt loading="lazy" width="550" height="380">
+  <span class="naam" data-t>Wandplank met consoles</span><span class="sv">Vägghylla med konsoler</span>
+  <span class="feit" data-kr="864" data-kg="1">± 864 kr materiaal · ca. 1 kg</span></a>
 <a class="kaart" href="../configurator/#cbijzettafel">
-  <img src="img/cbijzettafel.jpg" alt="Bijzettafel C-vorm" loading="lazy" width="550" height="380">
-  <span class="naam">Bijzettafel C-vorm</span><span class="sv">Soffbord C-format</span>
-  <span class="feit">± 1.001 kr materiaal · ca. 5 kg</span></a></div>
-<h2>Keuken &amp; eetkamer</h2><div class="rooster"><a class="kaart" href="../configurator/#stoelslank">
-  <img src="img/stoelslank.jpg" alt="Stoel met slanke rug" loading="lazy" width="550" height="380">
-  <span class="naam">Stoel met slanke rug</span><span class="sv">Köksstol</span>
-  <span class="feit">± 1.019 kr materiaal · ca. 7 kg</span></a>
+  <img src="img/cbijzettafel.jpg" alt="Bijzettafel C-vorm" data-t-alt loading="lazy" width="550" height="380">
+  <span class="naam" data-t>Bijzettafel C-vorm</span><span class="sv">Soffbord C-format</span>
+  <span class="feit" data-kr="1001" data-kg="5">± 1.001 kr materiaal · ca. 5 kg</span></a></div>
+<h2 data-t>Keuken &amp; eetkamer</h2><div class="rooster"><a class="kaart" href="../configurator/#stoelslank">
+  <img src="img/stoelslank.jpg" alt="Stoel met slanke rug" data-t-alt loading="lazy" width="550" height="380">
+  <span class="naam" data-t>Stoel met slanke rug</span><span class="sv">Köksstol</span>
+  <span class="feit" data-kr="1019" data-kg="7">± 1.019 kr materiaal · ca. 7 kg</span></a>
 <a class="kaart" href="../configurator/#wijnrek">
-  <img src="img/wijnrek.jpg" alt="Wijnrek" loading="lazy" width="550" height="380">
-  <span class="naam">Wijnrek</span><span class="sv">Vinställ</span>
-  <span class="feit">± 1.559 kr materiaal · ca. 11 kg</span></a>
+  <img src="img/wijnrek.jpg" alt="Wijnrek" data-t-alt loading="lazy" width="550" height="380">
+  <span class="naam" data-t>Wijnrek</span><span class="sv">Vinställ</span>
+  <span class="feit" data-kr="1559" data-kg="11">± 1.559 kr materiaal · ca. 11 kg</span></a>
 <a class="kaart" href="../configurator/#wandwijnrek">
-  <img src="img/wandwijnrek.jpg" alt="Wandwijnrek (flessen schuin)" loading="lazy" width="550" height="380">
-  <span class="naam">Wandwijnrek (flessen schuin)</span><span class="sv">Vinhållare för vägg</span>
-  <span class="feit">± 463 kr materiaal · ca. 2 kg</span></a>
+  <img src="img/wandwijnrek.jpg" alt="Wandwijnrek (flessen schuin)" data-t-alt loading="lazy" width="550" height="380">
+  <span class="naam" data-t>Wandwijnrek (flessen schuin)</span><span class="sv">Vinhållare för vägg</span>
+  <span class="feit" data-kr="463" data-kg="2">± 463 kr materiaal · ca. 2 kg</span></a>
 <a class="kaart" href="../configurator/#eettafel">
-  <img src="img/eettafel.jpg" alt="Eettafel" loading="lazy" width="550" height="380">
-  <span class="naam">Eettafel</span><span class="sv">Matbord</span>
-  <span class="feit">± 2.259 kr materiaal · ca. 58 kg</span></a>
+  <img src="img/eettafel.jpg" alt="Eettafel" data-t-alt loading="lazy" width="550" height="380">
+  <span class="naam" data-t>Eettafel</span><span class="sv">Matbord</span>
+  <span class="feit" data-kr="2259" data-kg="58">± 2.259 kr materiaal · ca. 58 kg</span></a>
 <a class="kaart" href="../configurator/#eetbank">
-  <img src="img/eetbank.jpg" alt="Eetbank" loading="lazy" width="550" height="380">
-  <span class="naam">Eetbank</span><span class="sv">Matbänk</span>
-  <span class="feit">± 1.658 kr materiaal · ca. 13 kg</span></a>
+  <img src="img/eetbank.jpg" alt="Eetbank" data-t-alt loading="lazy" width="550" height="380">
+  <span class="naam" data-t>Eetbank</span><span class="sv">Matbänk</span>
+  <span class="feit" data-kr="1658" data-kg="13">± 1.658 kr materiaal · ca. 13 kg</span></a>
 <a class="kaart" href="../configurator/#keukentrolley">
-  <img src="img/keukentrolley.jpg" alt="Keukentrolley / kookeiland op wielen" loading="lazy" width="550" height="380">
-  <span class="naam">Keukentrolley / kookeiland op wielen</span><span class="sv">Köksvagn</span>
-  <span class="feit">± 1.787 kr materiaal · ca. 19 kg</span></a>
+  <img src="img/keukentrolley.jpg" alt="Keukentrolley / kookeiland op wielen" data-t-alt loading="lazy" width="550" height="380">
+  <span class="naam" data-t>Keukentrolley / kookeiland op wielen</span><span class="sv">Köksvagn</span>
+  <span class="feit" data-kr="1787" data-kg="19">± 1.787 kr materiaal · ca. 19 kg</span></a>
 <a class="kaart" href="../configurator/#stoel">
-  <img src="img/stoel.jpg" alt="Stoel" loading="lazy" width="550" height="380">
-  <span class="naam">Stoel</span><span class="sv">Stol</span>
-  <span class="feit">± 1.050 kr materiaal · ca. 8 kg</span></a>
+  <img src="img/stoel.jpg" alt="Stoel" data-t-alt loading="lazy" width="550" height="380">
+  <span class="naam" data-t>Stoel</span><span class="sv">Stol</span>
+  <span class="feit" data-kr="1050" data-kg="8">± 1.050 kr materiaal · ca. 8 kg</span></a>
+<a class="kaart" href="../configurator/#keuken-onderkast">
+  <img src="img/keuken-onderkast.jpg" alt="Keuken: onderkast" data-t-alt loading="lazy" width="550" height="380">
+  <span class="naam" data-t>Keuken: onderkast</span><span class="sv">Köksskåp: bänkskåp</span>
+  <span class="feit" data-kr="8118" data-kg="23">± 8.118 kr materiaal · ca. 23 kg</span></a>
+<a class="kaart" href="../configurator/#keuken-bovenkast">
+  <img src="img/keuken-bovenkast.jpg" alt="Keuken: bovenkast" data-t-alt loading="lazy" width="550" height="380">
+  <span class="naam" data-t>Keuken: bovenkast</span><span class="sv">Köksskåp: överskåp</span>
+  <span class="feit" data-kr="2446" data-kg="13">± 2.446 kr materiaal · ca. 13 kg</span></a>
+<a class="kaart" href="../configurator/#keuken-hogekast">
+  <img src="img/keuken-hogekast.jpg" alt="Keuken: hoge kast" data-t-alt loading="lazy" width="550" height="380">
+  <span class="naam" data-t>Keuken: hoge kast</span><span class="sv">Köksskåp: högskåp</span>
+  <span class="feit" data-kr="5991" data-kg="48">± 5.991 kr materiaal · ca. 48 kg</span></a>
+<a class="kaart" href="../configurator/#keuken-hoekkast">
+  <img src="img/keuken-hoekkast.jpg" alt="Keuken: hoekkast (blind)" data-t-alt loading="lazy" width="550" height="380">
+  <span class="naam" data-t>Keuken: hoekkast (blind)</span><span class="sv">Köksskåp: hörnskåp</span>
+  <span class="feit" data-kr="4552" data-kg="30">± 4.552 kr materiaal · ca. 30 kg</span></a>
+<a class="kaart" href="../configurator/#keuken-blok">
+  <img src="img/keuken-blok.jpg" alt="Keuken: keukenblok met werkblad" data-t-alt loading="lazy" width="550" height="380">
+  <span class="naam" data-t>Keuken: keukenblok met werkblad</span><span class="sv">Köksskåp: köksrad med bänkskiva</span>
+  <span class="feit" data-kr="17877" data-kg="85">± 17.877 kr materiaal · ca. 85 kg</span></a>
 <a class="kaart" href="../configurator/#opbergkistje">
-  <img src="img/opbergkistje.jpg" alt="Opbergkistje / broodtrommel" loading="lazy" width="550" height="380">
-  <span class="naam">Opbergkistje / broodtrommel</span><span class="sv">Förvaringslåda / brödlåda</span>
-  <span class="feit">± 1.950 kr materiaal · ca. 9 kg</span></a>
+  <img src="img/opbergkistje.jpg" alt="Opbergkistje / broodtrommel" data-t-alt loading="lazy" width="550" height="380">
+  <span class="naam" data-t>Opbergkistje / broodtrommel</span><span class="sv">Förvaringslåda / brödlåda</span>
+  <span class="feit" data-kr="1950" data-kg="9">± 1.950 kr materiaal · ca. 9 kg</span></a>
 <a class="kaart" href="../configurator/#kruidenrek">
-  <img src="img/kruidenrek.jpg" alt="Kruidenrek" loading="lazy" width="550" height="380">
-  <span class="naam">Kruidenrek</span><span class="sv">Kryddhylla</span>
-  <span class="feit">± 773 kr materiaal · ca. 2 kg</span></a>
+  <img src="img/kruidenrek.jpg" alt="Kruidenrek" data-t-alt loading="lazy" width="550" height="380">
+  <span class="naam" data-t>Kruidenrek</span><span class="sv">Kryddhylla</span>
+  <span class="feit" data-kr="773" data-kg="2">± 773 kr materiaal · ca. 2 kg</span></a>
 <a class="kaart" href="../configurator/#keukenwandrek">
-  <img src="img/keukenwandrek.jpg" alt="Keukenwandrek met haken" loading="lazy" width="550" height="380">
-  <span class="naam">Keukenwandrek met haken</span><span class="sv">Kökshylla med krokar</span>
-  <span class="feit">± 874 kr materiaal · ca. 3 kg</span></a>
+  <img src="img/keukenwandrek.jpg" alt="Keukenwandrek met haken" data-t-alt loading="lazy" width="550" height="380">
+  <span class="naam" data-t>Keukenwandrek met haken</span><span class="sv">Kökshylla med krokar</span>
+  <span class="feit" data-kr="874" data-kg="3">± 874 kr materiaal · ca. 3 kg</span></a>
 <a class="kaart" href="../configurator/#snijplankrek">
-  <img src="img/snijplankrek.jpg" alt="Snijplank-/pannendekselrek" loading="lazy" width="550" height="380">
-  <span class="naam">Snijplank-/pannendekselrek</span><span class="sv">Skärbräda- och lockställ</span>
-  <span class="feit">± 820 kr materiaal · ca. 1 kg</span></a>
+  <img src="img/snijplankrek.jpg" alt="Snijplank-/pannendekselrek" data-t-alt loading="lazy" width="550" height="380">
+  <span class="naam" data-t>Snijplank-/pannendekselrek</span><span class="sv">Skärbräda- och lockställ</span>
+  <span class="feit" data-kr="820" data-kg="1">± 820 kr materiaal · ca. 1 kg</span></a>
 <a class="kaart" href="../configurator/#dienblad">
-  <img src="img/dienblad.jpg" alt="Dienblad met handgrepen" loading="lazy" width="550" height="380">
-  <span class="naam">Dienblad met handgrepen</span><span class="sv">Serveringsbricka</span>
-  <span class="feit">± 714 kr materiaal · ca. 2 kg</span></a></div>
-<h2>Slaapkamer &amp; kinderkamer</h2><div class="rooster"><a class="kaart" href="../configurator/#kindertafel">
-  <img src="img/kindertafel.jpg" alt="Kindertafel" loading="lazy" width="550" height="380">
-  <span class="naam">Kindertafel</span><span class="sv">Barnbord</span>
-  <span class="feit">± 1.048 kr materiaal · ca. 9 kg</span></a>
+  <img src="img/dienblad.jpg" alt="Dienblad met handgrepen" data-t-alt loading="lazy" width="550" height="380">
+  <span class="naam" data-t>Dienblad met handgrepen</span><span class="sv">Serveringsbricka</span>
+  <span class="feit" data-kr="714" data-kg="2">± 714 kr materiaal · ca. 2 kg</span></a></div>
+<h2 data-t>Slaapkamer &amp; kinderkamer</h2><div class="rooster"><a class="kaart" href="../configurator/#kindertafel">
+  <img src="img/kindertafel.jpg" alt="Kindertafel" data-t-alt loading="lazy" width="550" height="380">
+  <span class="naam" data-t>Kindertafel</span><span class="sv">Barnbord</span>
+  <span class="feit" data-kr="1048" data-kg="9">± 1.048 kr materiaal · ca. 9 kg</span></a>
 <a class="kaart" href="../configurator/#nachtkastje">
-  <img src="img/nachtkastje.jpg" alt="Nachtkastje" loading="lazy" width="550" height="380">
-  <span class="naam">Nachtkastje</span><span class="sv">Sängbord</span>
-  <span class="feit">± 1.782 kr materiaal · ca. 13 kg</span></a>
+  <img src="img/nachtkastje.jpg" alt="Nachtkastje" data-t-alt loading="lazy" width="550" height="380">
+  <span class="naam" data-t>Nachtkastje</span><span class="sv">Sängbord</span>
+  <span class="feit" data-kr="1782" data-kg="13">± 1.782 kr materiaal · ca. 13 kg</span></a>
 <a class="kaart" href="../configurator/#speelgoedkist">
-  <img src="img/speelgoedkist.jpg" alt="Speelgoedkist" loading="lazy" width="550" height="380">
-  <span class="naam">Speelgoedkist</span><span class="sv">Leksakslåda</span>
-  <span class="feit">± 3.106 kr materiaal · ca. 23 kg</span></a>
+  <img src="img/speelgoedkist.jpg" alt="Speelgoedkist" data-t-alt loading="lazy" width="550" height="380">
+  <span class="naam" data-t>Speelgoedkist</span><span class="sv">Leksakslåda</span>
+  <span class="feit" data-kr="3106" data-kg="23">± 3.106 kr materiaal · ca. 23 kg</span></a>
 <a class="kaart" href="../configurator/#kledingrek">
-  <img src="img/kledingrek.jpg" alt="Kledingrek (open garderobe)" loading="lazy" width="550" height="380">
-  <span class="naam">Kledingrek (open garderobe)</span><span class="sv">Klädställning</span>
-  <span class="feit">± 1.062 kr materiaal · ca. 11 kg</span></a>
+  <img src="img/kledingrek.jpg" alt="Kledingrek (open garderobe)" data-t-alt loading="lazy" width="550" height="380">
+  <span class="naam" data-t>Kledingrek (open garderobe)</span><span class="sv">Klädställning</span>
+  <span class="feit" data-kr="1062" data-kg="11">± 1.062 kr materiaal · ca. 11 kg</span></a>
 <a class="kaart" href="../configurator/#bedframe">
-  <img src="img/bedframe.jpg" alt="Bedframe met lattenbodem" loading="lazy" width="550" height="380">
-  <span class="naam">Bedframe met lattenbodem</span><span class="sv">Sängram med ribbotten</span>
-  <span class="feit">± 3.701 kr materiaal · ca. 78 kg</span></a>
+  <img src="img/bedframe.jpg" alt="Bedframe met lattenbodem" data-t-alt loading="lazy" width="550" height="380">
+  <span class="naam" data-t>Bedframe met lattenbodem</span><span class="sv">Sängram med ribbotten</span>
+  <span class="feit" data-kr="3701" data-kg="78">± 3.701 kr materiaal · ca. 78 kg</span></a>
 <a class="kaart" href="../configurator/#hoofdeinde">
-  <img src="img/hoofdeinde.jpg" alt="Hoofdeinde (sänggavel)" loading="lazy" width="550" height="380">
-  <span class="naam">Hoofdeinde (sänggavel)</span><span class="sv">Sänggavel</span>
-  <span class="feit">± 2.278 kr materiaal · ca. 24 kg</span></a>
+  <img src="img/hoofdeinde.jpg" alt="Hoofdeinde (sänggavel)" data-t-alt loading="lazy" width="550" height="380">
+  <span class="naam" data-t>Hoofdeinde (sänggavel)</span><span class="sv">Sänggavel</span>
+  <span class="feit" data-kr="2278" data-kg="24">± 2.278 kr materiaal · ca. 24 kg</span></a>
 <a class="kaart" href="../configurator/#stapelbed">
-  <img src="img/stapelbed.jpg" alt="Stapelbed / hoogslaper" loading="lazy" width="550" height="380">
-  <span class="naam">Stapelbed / hoogslaper</span><span class="sv">Våningssäng / loftsäng</span>
-  <span class="feit">± 7.416 kr materiaal · ca. 137 kg</span></a></div>
-<h2>Badkamer &amp; sauna</h2><div class="rooster"><a class="kaart" href="../configurator/#handdoekenladder">
-  <img src="img/handdoekenladder.jpg" alt="Handdoekenladder" loading="lazy" width="550" height="380">
-  <span class="naam">Handdoekenladder</span><span class="sv">Handdukssteg</span>
-  <span class="feit">± 857 kr materiaal · ca. 3 kg</span></a>
+  <img src="img/stapelbed.jpg" alt="Stapelbed / hoogslaper" data-t-alt loading="lazy" width="550" height="380">
+  <span class="naam" data-t>Stapelbed / hoogslaper</span><span class="sv">Våningssäng / loftsäng</span>
+  <span class="feit" data-kr="7416" data-kg="137">± 7.416 kr materiaal · ca. 137 kg</span></a></div>
+<h2 data-t>Badkamer &amp; sauna</h2><div class="rooster"><a class="kaart" href="../configurator/#handdoekenladder">
+  <img src="img/handdoekenladder.jpg" alt="Handdoekenladder" data-t-alt loading="lazy" width="550" height="380">
+  <span class="naam" data-t>Handdoekenladder</span><span class="sv">Handdukssteg</span>
+  <span class="feit" data-kr="857" data-kg="3">± 857 kr materiaal · ca. 3 kg</span></a>
 <a class="kaart" href="../configurator/#douchemat">
-  <img src="img/douchemat.jpg" alt="Douchemat / badmat van latten" loading="lazy" width="550" height="380">
-  <span class="naam">Douchemat / badmat van latten</span><span class="sv">Duschmatta / trall</span>
-  <span class="feit">± 688 kr materiaal · ca. 3 kg</span></a>
+  <img src="img/douchemat.jpg" alt="Douchemat / badmat van latten" data-t-alt loading="lazy" width="550" height="380">
+  <span class="naam" data-t>Douchemat / badmat van latten</span><span class="sv">Duschmatta / trall</span>
+  <span class="feit" data-kr="688" data-kg="3">± 688 kr materiaal · ca. 3 kg</span></a>
 <a class="kaart" href="../configurator/#saunabank">
-  <img src="img/saunabank.jpg" alt="Saunabank (bovenbank + opstap)" loading="lazy" width="550" height="380">
-  <span class="naam">Saunabank (bovenbank + opstap)</span><span class="sv">Bastulave</span>
-  <span class="feit">± 5.746 kr materiaal · ca. 57 kg</span></a>
+  <img src="img/saunabank.jpg" alt="Saunabank (bovenbank + opstap)" data-t-alt loading="lazy" width="550" height="380">
+  <span class="naam" data-t>Saunabank (bovenbank + opstap)</span><span class="sv">Bastulave</span>
+  <span class="feit" data-kr="5746" data-kg="57">± 5.746 kr materiaal · ca. 57 kg</span></a>
 <a class="kaart" href="../configurator/#badkamerkrukje">
-  <img src="img/badkamerkrukje.jpg" alt="Badkamerkrukje / douchebank" loading="lazy" width="550" height="380">
-  <span class="naam">Badkamerkrukje / douchebank</span><span class="sv">Badrumspall</span>
-  <span class="feit">± 832 kr materiaal · ca. 4 kg</span></a>
+  <img src="img/badkamerkrukje.jpg" alt="Badkamerkrukje / douchebank" data-t-alt loading="lazy" width="550" height="380">
+  <span class="naam" data-t>Badkamerkrukje / douchebank</span><span class="sv">Badrumspall</span>
+  <span class="feit" data-kr="832" data-kg="4">± 832 kr materiaal · ca. 4 kg</span></a>
 <a class="kaart" href="../configurator/#saunatafel">
-  <img src="img/saunatafel.jpg" alt="Tafel voor de sauna-veranda" loading="lazy" width="550" height="380">
-  <span class="naam">Tafel voor de sauna-veranda</span><span class="sv">Bord för bastuverandan</span>
-  <span class="feit">± 893 kr materiaal · ca. 21 kg · buiten</span></a></div>
-<h2>Seizoen &amp; decoratie</h2><div class="rooster"><a class="kaart" href="../configurator/#fotolijst">
-  <img src="img/fotolijst.jpg" alt="Fotolijst / spiegellijst" loading="lazy" width="550" height="380">
-  <span class="naam">Fotolijst / spiegellijst</span><span class="sv">Tavelram</span>
-  <span class="feit">± 557 kr materiaal · ca. 1 kg</span></a>
+  <img src="img/saunatafel.jpg" alt="Tafel voor de sauna-veranda" data-t-alt loading="lazy" width="550" height="380">
+  <span class="naam" data-t>Tafel voor de sauna-veranda</span><span class="sv">Bord för bastuverandan</span>
+  <span class="feit" data-kr="893" data-kg="21" data-buiten>± 893 kr materiaal · ca. 21 kg · buiten</span></a></div>
+<h2 data-t>Seizoen &amp; decoratie</h2><div class="rooster"><a class="kaart" href="../configurator/#fotolijst">
+  <img src="img/fotolijst.jpg" alt="Fotolijst / spiegellijst" data-t-alt loading="lazy" width="550" height="380">
+  <span class="naam" data-t>Fotolijst / spiegellijst</span><span class="sv">Tavelram</span>
+  <span class="feit" data-kr="557" data-kg="1">± 557 kr materiaal · ca. 1 kg</span></a>
 <a class="kaart" href="../configurator/#kerstboom">
-  <img src="img/kerstboom.jpg" alt="Houten kerstboom" loading="lazy" width="550" height="380">
-  <span class="naam">Houten kerstboom</span><span class="sv">Julgran i trä</span>
-  <span class="feit">± 462 kr materiaal · ca. 4 kg</span></a>
+  <img src="img/kerstboom.jpg" alt="Kerstboom" data-t-alt loading="lazy" width="550" height="380">
+  <span class="naam" data-t>Kerstboom</span><span class="sv">Julgran i trä</span>
+  <span class="feit" data-kr="462" data-kg="4">± 462 kr materiaal · ca. 4 kg</span></a>
 <a class="kaart" href="../configurator/#adventskandelaar">
-  <img src="img/adventskandelaar.jpg" alt="Adventskandelaar" loading="lazy" width="550" height="380">
-  <span class="naam">Adventskandelaar</span><span class="sv">Adventsljusstake</span>
-  <span class="feit">± 560 kr materiaal · ca. 1 kg</span></a>
+  <img src="img/adventskandelaar.jpg" alt="Adventskandelaar" data-t-alt loading="lazy" width="550" height="380">
+  <span class="naam" data-t>Adventskandelaar</span><span class="sv">Adventsljusstake</span>
+  <span class="feit" data-kr="560" data-kg="1">± 560 kr materiaal · ca. 1 kg</span></a>
 <a class="kaart" href="../configurator/#kerststal">
-  <img src="img/kerststal.jpg" alt="Kerststal" loading="lazy" width="550" height="380">
-  <span class="naam">Kerststal</span><span class="sv">Julkrubba</span>
-  <span class="feit">± 675 kr materiaal · ca. 4 kg</span></a>
+  <img src="img/kerststal.jpg" alt="Kerststal" data-t-alt loading="lazy" width="550" height="380">
+  <span class="naam" data-t>Kerststal</span><span class="sv">Julkrubba</span>
+  <span class="feit" data-kr="675" data-kg="4">± 675 kr materiaal · ca. 4 kg</span></a>
 <a class="kaart" href="../configurator/#midzomerstang">
-  <img src="img/midzomerstang.jpg" alt="Midzomerstang (majstång)" loading="lazy" width="550" height="380">
-  <span class="naam">Midzomerstang (majstång)</span><span class="sv">Midsommarstång</span>
-  <span class="feit">± 460 kr materiaal · ca. 24 kg · buiten</span></a>
+  <img src="img/midzomerstang.jpg" alt="Midzomerstang (majstång)" data-t-alt loading="lazy" width="550" height="380">
+  <span class="naam" data-t>Midzomerstang (majstång)</span><span class="sv">Midsommarstång</span>
+  <span class="feit" data-kr="460" data-kg="24" data-buiten>± 460 kr materiaal · ca. 24 kg · buiten</span></a>
 <a class="kaart" href="../configurator/#kraftskiva">
-  <img src="img/kraftskiva.jpg" alt="Kräftskiva-tafel (extra lang)" loading="lazy" width="550" height="380">
-  <span class="naam">Kräftskiva-tafel (extra lang)</span><span class="sv">Långbord för kräftskiva</span>
-  <span class="feit">± 3.344 kr materiaal · ca. 134 kg · buiten</span></a></div></main>
+  <img src="img/kraftskiva.jpg" alt="Kräftskiva-tafel (extra lang)" data-t-alt loading="lazy" width="550" height="380">
+  <span class="naam" data-t>Kräftskiva-tafel (extra lang)</span><span class="sv">Långbord för kräftskiva</span>
+  <span class="feit" data-kr="3344" data-kg="134" data-buiten>± 3.344 kr materiaal · ca. 134 kg · buiten</span></a></div></main>
+<script type="module">
+  import { laadTaal, vertaalDom } from '../configurator/js/app/vertaal.js';
+  import { t, huidigeTaal, locale } from '../configurator/js/taal.js';
+  await laadTaal('../configurator/i18n/');
+  vertaalDom();
+  const intro = document.querySelector('#intro');
+  intro.innerHTML = t('{n} ontwerpen van vurenhout in Zweedse standaardmaten. Klik op een ontwerp om het in de <a href="../configurator/">configurator</a> aan te passen. Prijzen zijn indicatief (materiaal, standaardinstelling).', { n: intro.dataset.n });
+  for (const el of document.querySelectorAll('.feit')) {
+    const { kr, kg } = el.dataset;
+    el.textContent = [kr && t('± {kr} materiaal', { kr: Number(kr).toLocaleString(locale()) + ' kr' }), kg && t('ca. {n} kg', { n: kg }), el.hasAttribute('data-buiten') && t('buiten')].filter(Boolean).join(' · ');
+  }
+  // de Zweedse naam staat er al als titel
+  if (huidigeTaal() === 'sv') for (const el of document.querySelectorAll('.sv')) el.hidden = true;
+</script>
 </body></html>

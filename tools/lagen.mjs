@@ -18,6 +18,7 @@ const LAGEN = [
   // eerst de losse bestanden in kern/, dan de rest van de map (de eerste treffer telt)
   ['kern/catalogus.js', 1, 'catalogus'],
   ['valuta.js', 1, 'catalogus'],
+  ['taal.js', 1, 'catalogus'],
   ['kern/model.js', 2, 'model'],
   ['kern/beslagvorm.js', 2, 'model'],
   ['kern/', 0, 'kern'],

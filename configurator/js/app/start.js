@@ -13,7 +13,9 @@ import { zetValuta, STANDAARD_KOERS } from '../valuta.js';
 import { toestand, opslag, leesHash, schrijfHash } from './staat.js';
 import { bouwFormulier, zichtbaarheid } from './formulier.js';
 import { koppelDownloads } from './downloads.js';
-import { esc, kr } from './opmaak.js';
+import { esc, kr, t as tl } from './opmaak.js';
+import { laadTaal, koppelTaalkeuze, vertaalDom } from './vertaal.js';
+import { locale, ontbrekend } from '../taal.js';
 import { infoHtml, controleHtml, meldingenHtml, afgekeurd } from './tabs/info.js';
 import { zaagHtml } from './tabs/zaag.js';
 import { inkoopHtml } from './tabs/inkoop.js';
@@ -37,7 +39,7 @@ async function laadCatalogus() {
       return new Catalogus(...teksten.map((x) => yaml.load(x)));
     } catch { /* probeer volgende map */ }
   }
-  throw new Error('Catalogus niet gevonden. Start een webserver in de hoofdmap van de repository (bijv. python3 -m http.server) en open /configurator/.');
+  throw new Error(tl('Catalogus niet gevonden. Start een webserver in de hoofdmap van de repository (bijv. python3 -m http.server) en open /configurator/.'));
 }
 
 // ---------- berekenen + tonen ----------
@@ -61,7 +63,7 @@ function update() {
   $('#inkoop').innerHTML = inkoopHtml(res, ctx);
   $('#montage').innerHTML = montageHtml(res, ctx);
   $('#verkoop').innerHTML = verkoopHtml(res);
-  $('#totaal').innerHTML = `${kr(res.kosten.totaal)} <small>indicatief</small>`;
+  $('#totaal').innerHTML = `${kr(res.kosten.totaal)} <small>${tl('indicatief')}</small>`;
 }
 
 /** Melding over de 3D-weergave (aangepast / niet te bouwen). */
@@ -117,8 +119,8 @@ function valutaInstellen() {
 function ontwerpKeuzeHtml() {
   const cats = [...CATEGORIEEN, ...new Set(ontwerpen.map((o) => o.categorie))].filter((c, i, a) => a.indexOf(c) === i);
   return cats.map((c) => {
-    const lijst = ontwerpen.filter((o) => (o.categorie ?? 'Overig') === c).sort((a, b) => a.naam.localeCompare(b.naam, 'nl'));
-    return lijst.length ? `<optgroup label="${esc(c)}">${lijst.map((o) => `<option value="${o.id}">${esc(o.naam)}</option>`).join('')}</optgroup>` : '';
+    const lijst = ontwerpen.filter((o) => (o.categorie ?? 'Overig') === c).map((o) => ({ id: o.id, naam: tl(o.naam) })).sort((a, b) => a.naam.localeCompare(b.naam, locale()));
+    return lijst.length ? `<optgroup label="${esc(tl(c))}">${lijst.map((o) => `<option value="${o.id}">${esc(o.naam)}</option>`).join('')}</optgroup>` : '';
   }).join('');
 }
 
@@ -143,8 +145,8 @@ function koppelInstellingen() {
 
 function koppelViewer() {
   $('#deel').addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText(location.href); $('#deel').textContent = 'Gekopieerd ✓'; } catch { $('#deel').textContent = 'Kopiëren mislukt'; }
-    setTimeout(() => ($('#deel').textContent = 'Link kopiëren'), 1600);
+    try { await navigator.clipboard.writeText(location.href); $('#deel').textContent = tl('Gekopieerd ✓'); } catch { $('#deel').textContent = tl('Kopiëren mislukt'); }
+    setTimeout(() => ($('#deel').textContent = tl('Link kopiëren')), 1600);
   });
   $('#explode').addEventListener('input', (e) => t.viewer.zetExplode(Number(e.target.value)));
   $('#toonBev').addEventListener('change', (e) => t.viewer.zetBevestiging(e.target.checked));
@@ -165,10 +167,14 @@ function koppelAfdrukken() {
 }
 
 async function start() {
+  await laadTaal('i18n/');
+  vertaalDom();
+  koppelTaalkeuze($('#taal'));
+  /** @type {any} */ (window).ontbrekend = ontbrekend; // in de console: ontbrekend() = teksten zonder vertaling
   beheerModus();
   valutaInstellen();
   try { t.cat = await laadCatalogus(); }
-  catch (e) { document.body.innerHTML = `<div style="padding:24px;max-width:640px"><h2>Kan niet starten</h2><p>${esc(e.message)}</p></div>`; return; }
+  catch (e) { document.body.innerHTML = `<div style="padding:24px;max-width:640px"><h2>${tl('Kan niet starten')}</h2><p>${esc(e.message)}</p></div>`; return; }
   const kopHoogte = () => document.documentElement.style.setProperty('--kop', `${$('.kop').offsetHeight}px`);
   kopHoogte(); window.addEventListener('resize', kopHoogte);
   t.viewer = new Viewer($('#viewer'));

@@ -57,6 +57,7 @@ code { font-size: 0.9em; background: var(--vlak-2); padding: 1px 4px; border-rad
 .galerijlink:hover { text-decoration: underline; }
 .valutakeuze { display: flex; align-items: center; gap: 6px; margin-right: 12px; }
 .valutakeuze span { color: var(--zacht); }
+.valutakeuze[hidden] { display: none; }
 
 select, input[type="number"] {
   background: var(--vlak); border: 1px solid var(--lijn); border-radius: 8px; padding: 6px 8px;

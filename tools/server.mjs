@@ -33,9 +33,14 @@ export async function startServer() {
  * als de browser van de gepinde playwright-versie niet is geïnstalleerd.
  */
 export async function startBrowser() {
-  try { return await chromium.launch(); } catch (e) {
+  let b;
+  try { b = await chromium.launch(); } catch (e) {
     const pad = [process.env.PW_CHROMIUM, '/opt/pw-browsers/chromium'].find((p) => p && fs.existsSync(p));
     if (!pad) throw e;
-    return chromium.launch({ executablePath: pad });
+    b = await chromium.launch({ executablePath: pad });
   }
+  // de configurator neemt de taal van de browser over: de tools zien de Nederlandse UI, tenzij TAAL=en|sv
+  const nieuw = b.newPage.bind(b), locale = { en: 'en-GB', sv: 'sv-SE' }[process.env.TAAL] ?? 'nl-NL';
+  b.newPage = (/** @type {any} */ opties = {}) => nieuw({ locale, ...opties });
+  return b;
 }

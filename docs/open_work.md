@@ -15,6 +15,10 @@ Levende lijst: alleen wat nog openstaat. Afgerond werk staat in de git-geschiede
 - [ ] **Afwerking, volgende ronde**: sierdetails waar het past (kraal, schaduwvoeg) en houten grepen als keuze naast
       zwart beslag. Ronde 1–3 (close-ups van alle families) zijn gedaan.
 
+- [ ] **UI in het Engels, met Nederlands en Zweeds** ([plan-vertaling.md](plan-vertaling.md)): fase 0–1 klaar (taalkeuze,
+      vaste UI, galerij, ontwerpnamen). Nog: werktekeningen en handleiding via `t()`, teksten uit het model vertalen
+      (parameters, onderdelen, meldingen, beschrijvingen), controles per taal; pas daarna naar `main`.
+
 ## Wensen
 
 - [ ] Kussens: een tweede merk naast IKEA FRÖSÖN/DUVHOLMEN (bv. Jysk) zodra de maten betrouwbaar online staan.

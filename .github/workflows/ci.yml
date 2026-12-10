@@ -27,6 +27,8 @@ jobs:
       - run: npm run typen
       # lagen met één richting en geen importcycli (docs/architectuur-herontwerp.md §3)
       - run: npm run lagen
+      # elke vaste UI-tekst heeft een Engelse en Zweedse vertaling (configurator/i18n/)
+      - run: npm run vertaling
 
   handleiding:
     name: Handleiding past op de pagina
