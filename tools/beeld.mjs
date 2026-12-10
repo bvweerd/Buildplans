@@ -54,7 +54,7 @@ if (!id) { console.error('gebruik: node tools/beeld.mjs <ontwerp-id> ["param=waa
   await m.close();
 
   // ---- werktekeningen ----
-  await p.click('text=Werktekening'); await p.waitForTimeout(1300);
+  await p.click('button[data-tab="tekening"]'); await p.waitForTimeout(1300);
   const bladen = await p.$$('#bladen .blad');
   for (let i = 0; i < bladen.length; i++) await bladen[i].screenshot({ path: path.join(map, `tekening-${i + 1}.png`) });
   const maten = await p.$$eval('#bladen .blad', (els) => els.map((e) => { const r = e.getBoundingClientRect(), s = e.querySelector('svg')?.getBoundingClientRect(); return s && s.height < r.height * 0.5 ? 'samengedrukt' : 'ok'; }));

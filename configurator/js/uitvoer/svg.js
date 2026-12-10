@@ -1,7 +1,9 @@
 // Gedeelde SVG-bouwstenen voor de werktekeningen (A3) en de handleiding (A4): escapen, getallen, tekst, lijnen,
 // bladen met paginanummering, het layoutraster per formaat en de uitvoeropties (valuta, datum, idPrefix).
-// Alle maten in mm op het papier.
+// Alle maten in mm op het papier. Teksten worden hier vertaald (taal.js): tekst() en ombreek() roepen t() aan, zodat
+// werktekening en handleiding de taal van de UI volgen; in het Nederlands verandert er niets.
 import { huidigeValuta } from '../valuta.js';
+import { dec, eenmaal, markeer } from '../taal.js';
 
 export const FONT = "font-family='Helvetica, Arial, sans-serif'";
 
@@ -9,8 +11,8 @@ export const FONT = "font-family='Helvetica, Arial, sans-serif'";
 export const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 /** Getal voor een SVG-attribuut: afgerond op 0,01 mm. @param {number} x */
 export const f = (x) => (Math.round(x * 100) / 100).toString();
-/** Getal met een komma (Nederlandse notatie). @param {number|string} x */
-export const nl = (x) => String(x).replace('.', ',');
+/** Getal met het decimaalteken van de taal (komma in het Nederlands en Zweeds). @param {number|string} x */
+export const nl = dec;
 /** @param {number} x */
 export const rnd = (x) => Math.round(x);
 
@@ -21,7 +23,7 @@ export const rnd = (x) => Math.round(x);
  */
 export function tekst(x, y, s, { size = 3, anchor = 'start', weight = 'normal', rot = 0, fill = '#111' } = {}) {
   const tr = rot ? ` transform='rotate(${rot} ${f(x)} ${f(y)})'` : '';
-  return `<text x='${f(x)}' y='${f(y)}' font-size='${size}' text-anchor='${anchor}' font-weight='${weight}' fill='${fill}' ${FONT}${tr}>${esc(s)}</text>`;
+  return `<text x='${f(x)}' y='${f(y)}' font-size='${size}' text-anchor='${anchor}' font-weight='${weight}' fill='${fill}' ${FONT}${tr}>${esc(eenmaal(s))}</text>`;
 }
 
 /** Lijn; zonder `stroke=` in `extra` zwart. */
@@ -29,12 +31,12 @@ export const lijn = (x1, y1, x2, y2, sw = 0.25, extra = '') => `<line x1='${f(x1
 /** Rechthoek; standaard een dunne zwarte omtrek zonder vulling. */
 export const rechthoek = (x, y, w, h, extra = "fill='none' stroke='#111' stroke-width='0.3'") => `<rect x='${f(x)}' y='${f(y)}' width='${f(w)}' height='${f(h)}' ${extra}/>`;
 
-/** Breekt een tekst af op `n` tekens per regel; vervolgregels springen in. @param {string} s @param {number} n */
-export function ombreek(s, n) {
-  const woorden = s.split(' '); const regels = []; let r = '';
+/** Vertaalt een tekst (niet met `ruw`) en breekt hem af op `n` tekens per regel; vervolgregels springen in. @param {string} s @param {number} n */
+export function ombreek(s, n, { ruw = false } = {}) {
+  const woorden = (ruw ? String(s) : eenmaal(s)).split(' '); const regels = []; let r = '';
   for (const w of woorden) { if ((r + ' ' + w).length > n) { regels.push(r); r = '   ' + w; } else r = r ? r + ' ' + w : w; }
   if (r) regels.push(r);
-  return regels;
+  return markeer(regels);
 }
 
 // ---------- layoutraster ----------

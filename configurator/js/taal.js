@@ -26,7 +26,7 @@ const ontbreekt = new Set();
 export function zetTaal(code, woordenboek = {}) {
   taal = code in TALEN ? code : 'nl';
   boek = plat(woordenboek);
-  ontbreekt.clear();
+  ontbreekt.clear(); cache.clear(); klaar.clear();
 }
 export const huidigeTaal = () => taal;
 /** Teksten die bij het tonen geen vertaling hadden (voor tools/vertaling.mjs en de console). */
@@ -63,21 +63,105 @@ export function kiesTaal(gevraagd, opgeslagen, browser = []) {
 export function t(tekst, vars) {
   if (tekst == null || tekst === '') return '';
   const s = String(tekst);
-  const uit = taal === 'nl' || !/\p{L}/u.test(s) ? s : opzoeken(s);
-  return vars ? uit.replace(/\{(\w+)\}/g, (m, k) => (k in vars ? String(vars[k]) : m)) : uit;
+  let uit = s;
+  if (taal !== 'nl' && /\p{L}/u.test(s)) {
+    uit = cache.get(s) ?? vertaalDeel(s);
+    cache.set(s, uit);
+  }
+  if (vars) uit = uit.replace(/\{(\w+)\}/g, (m, k) => (k in vars ? String(vars[k]) : m));
+  if (taal !== 'nl') klaar.add(uit);
+  return uit;
 }
 
-const GETAL = /\d+(?:[.,]\d+)?/g;
+/**
+ * Als t(), maar een tekst die al uit t() kwam blijft zoals hij is (de SVG-laag vertaalt zelf, ook teksten die de
+ * aanroeper al vertaalde of afbrak met ombreek).
+ * @param {any} tekst
+ */
+export const eenmaal = (tekst) => (taal === 'nl' || klaar.has(String(tekst ?? '')) ? String(tekst ?? '') : t(tekst));
+/** Markeert regels als vertaald (afgebroken stukken van een vertaalde tekst). @param {string[]} regels */
+export const markeer = (regels) => { if (taal !== 'nl') for (const r of regels) klaar.add(r); return regels; };
 
-/** @param {string} s */
-function opzoeken(s) {
-  const hit = boek[s];
-  if (hit) return hit;
-  // getallen als {0}, {1}, … (maten en aantallen in teksten uit het model)
-  const getallen = [];
-  const sleutel = s.replace(GETAL, (g) => `{${getallen.push(g) - 1}}`);
-  if (getallen.length && boek[sleutel]) return boek[sleutel].replace(/\{(\d+)\}/g, (m, i) => (getallen[i] != null ? getalTekst(getallen[i]) : m));
-  ontbreekt.add(s);
+/** @type {Map<string, string>} */
+const cache = new Map();
+/** Uitvoer van t(): niet nog eens vertalen. */
+const klaar = new Set();
+
+const GETAL = /\d{1,3}(?:[\u00a0\u202f]\d{3})+(?:[.,]\d+)?|\d+(?:[.,]\d+)?/g;   // ook 12 345 (met een harde spatie)
+/** Eenheden en codes die in elke taal hetzelfde zijn (een tekst met alleen deze letters wordt niet vertaald). */
+const EENHEID = /(?<!\p{L})(?:mm|cm|m|m²|m³|kg|kr|ml|N|kN|V|W|Ø|x|M\d+|[A-Z]\d|N\/mm²|kr\/m|kr\/u|SEK|EUR|€)(?!\p{L})/gu;
+const groot = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+const klein = (s) => s.charAt(0).toLowerCase() + s.slice(1);
+
+/**
+ * Zoekt een tekst als geheel: letterlijk, met hoofdletter (labels als 'hoekbalkje lang' bij de naam 'Hoekbalkje lang'),
+ * en met de getallen als {0}, {1}. null als hij er niet in staat.
+ * @param {string} s @returns {string | null}
+ */
+function zoek(s) {
+  for (const [k, terug] of [[s, (x) => x], [groot(s), klein]]) {
+    if (boek[k]) return terug(boek[k]);
+    const getallen = [];
+    const sleutel = k.replace(GETAL, (g) => `{${getallen.push(g) - 1}}`);
+    if (getallen.length && boek[sleutel]) return terug(boek[sleutel].replace(/\{(\d+)\}/g, (m, i) => (getallen[i] != null ? getalTekst(getallen[i]) : m)));
+  }
+  return null;
+}
+
+/** Scheidingen waarop een samengestelde tekst in delen wordt vertaald, van grof naar fijn. */
+const SCHEIDING = [
+  /((?<=[.!?])\s+(?=[\p{Lu}\d"(]))/u,    // zinnen
+  /(\s+·\s+)/, /(\s+[–—]\s+)/, /(;\s+)/, /(\s*\n\s*)/, /(\s+\+\s+)/, /(\s+\/\s+)/, /(\s+\|\s+)/,
+];
+/**
+ * Splitst op een scheiding (met vangende groep) alleen buiten haakjes: ['deel', 'scheiding', 'deel', …].
+ * @param {string} s @param {RegExp} re
+ */
+function splits(s, re) {
+  const g = new RegExp(re.source, re.flags.includes('g') ? re.flags : re.flags + 'g');
+  const uit = []; let van = 0;
+  for (const m of s.matchAll(g)) {
+    const voor = s.slice(0, m.index);
+    if ((voor.match(/\(/g) ?? []).length !== (voor.match(/\)/g) ?? []).length) continue;
+    uit.push(s.slice(van, m.index), m[0]); van = m.index + m[0].length;
+  }
+  if (!uit.length) return [s];
+  uit.push(s.slice(van));
+  return uit;
+}
+
+/** Een maat of aantal vooraan ('45 × 95 constructiehout', '2× schroef', '1 × fp 50'): alleen de rest vertalen. */
+const MAAT_VOOR = /^((?:[±~]\s*)?\d+(?:[.,]\d+)?(?:\s*[×x]\s*\d+(?:[.,]\d+)?)*\s*(?:×|mm|m)?\s+)(\S[\s\S]*)$/u;
+
+/**
+ * Vertaalt een tekst; lukt dat niet als geheel, dan in delen (zinnen, ' · ', ' – ', '; ', een haakje aan het eind,
+ * 'kop: rest', korte opsommingen met komma's, 'a–b'). Wat dan nog ontbreekt, wordt genoteerd (getallen als {0}).
+ * @param {string} s @returns {string}
+ */
+function vertaalDeel(s) {
+  if (!/\p{L}/u.test(s.replace(EENHEID, ''))) return s;
+  const heel = zoek(s);
+  if (heel != null) return heel;
+  const r = s.match(/^(\s*)([\s\S]*?)(\s*)$/);
+  if (r[1] || r[3]) return r[1] + vertaalDeel(r[2]) + r[3];
+  const mv = s.match(MAAT_VOOR);
+  if (mv && /\p{L}/u.test(mv[2])) return mv[1] + vertaalDeel(mv[2]);
+  for (const sep of SCHEIDING) {
+    const delen = splits(s, sep);
+    if (delen.length > 1) return delen.map((d, i) => (i % 2 ? d : vertaalDeel(d))).join('');
+  }
+  if (/[.:]$/.test(s) && zoek(s.slice(0, -1)) != null) return zoek(s.slice(0, -1)) + s.slice(-1);
+  let m = s.match(/^([\s\S]*\S)\s*\(([^()]+)\)([.:]?)$/);
+  if (m) return `${vertaalDeel(m[1])} (${vertaalDeel(m[2])})${m[3]}`;
+  m = s.match(/^\(([^()]+)\)$/);
+  if (m) return `(${vertaalDeel(m[1])})`;
+  m = s.match(/^([^:]{1,40}):\s+([\s\S]+)$/);
+  if (m) return `${vertaalDeel(m[1])}: ${vertaalDeel(m[2])}`;
+  for (const [ok, sep] of /** @type {[boolean, RegExp][]} */ ([[s.length <= 80 && !/[.!?]$/.test(s), /(,\s+)/], [!/\s–\s/.test(s), /((?<=\p{L})–(?=\p{L}))/u]])) {
+    const delen = ok ? splits(s, sep) : [];
+    if (delen.length > 1) return delen.map((d, i) => (i % 2 ? d : vertaalDeel(d))).join('');
+  }
+  ontbreekt.add(s.replace(GETAL, (() => { let n = 0; return () => `{${n++}}`; })()));
   return s;
 }
 

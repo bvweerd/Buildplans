@@ -11,7 +11,8 @@ Eenmalig: `npm install` (js-yaml, playwright, typescript) en `npx playwright ins
 | `node tools/snapshot.mjs --toon dressoir 0` | genormaliseerde uitvoer van één geval (0 = standaard), om het verschil met `main` te bekijken |
 | `npm run typen` | typecontrole (JSDoc) op alle bestanden |
 | `npm run lagen` | importeert elke module alleen uit dezelfde of een lagere laag, geen cycli, Bouwer-API in plaats van velden, geen functie boven 150 regels (lagen en uitzonderingen staan in `tools/lagen.mjs`) |
-| `npm run vertaling` | elke vaste UI-tekst (HTML, `app/`, galerij, ontwerpnamen) heeft een Engelse en Zweedse vertaling in `configurator/i18n/`, plaatshouders gelijk |
+| `npm run vertaling` | elke vaste UI-tekst (HTML, `app/`, `uitvoer/`, galerij, ontwerpnamen) heeft een Engelse en Zweedse vertaling in `configurator/i18n/`, plaatshouders gelijk (ook in de sectie `model`) |
+| `node tools/vertaalverzamel.mjs sv [-n 3] [ontwerp…] [--schrijf]` | bouwt de ontwerpen (formulier, tabs, tekeningen, handleiding) in die taal en toont de teksten uit het model zonder vertaling (± 6 min voor alles) |
 | `node tools/beeld.mjs dressoir ["kolommen=4"]` | 3D vanuit 4 hoeken, werktekeningen, UI-test (alle velden, alle tabs gevuld, elke download niet leeg, geen console-fouten of 404's) → `tools/out/` |
 | `node tools/review.mjs dressoir --variant "kolommen=4"` | alles achter elkaar, in de vaste volgorde |
 | `node tools/nacorrectie.mjs` | welke ontwerpen nog op verbergSchroeven/verdubbelSchroeven leunen (doel: 0) |

@@ -8,6 +8,10 @@ import { VIEWS, proj, tekenVolgorde, verborgen } from './aanzicht.js';
 import { geld, huidigeValuta } from '../valuta.js';
 import { isHout, alleVormen, inVolgorde } from '../kern/model.js';
 import { A3, f, nl, rnd, tekst, lijn as line, rechthoek as rect, ombreek as wrap, alsBladen, svgBlad, TOTAAL, uitvoerOpties } from './svg.js';
+import { t as vt, eenmaal, markeer } from '../taal.js';
+
+/** Vertaalde tekst die hier is samengesteld of afgekapt: niet nog eens vertalen. @param {string} s */
+const klaar = (s) => markeer([s])[0];
 
 const { W, H } = A3;
 
@@ -134,18 +138,18 @@ function titelblok(res, { x, y, w, h }, { blad, totaal, schaal, titel }, { datum
   let s = rect(x, y, w, h, "fill='#fff' stroke='#111' stroke-width='0.4'");
   s += line(x, y + 12, x + w, y + 12, 0.3) + line(x, y + 20, x + w, y + 20, 0.2) + line(x, y + 28, x + w, y + 28, 0.2);
   s += line(x + w * 0.5, y + 12, x + w * 0.5, y + h, 0.2);
-  s += txt(x + 2, y + 5.2, o.naam.toUpperCase(), { size: 4.2, weight: 'bold' });
-  s += txt(x + 2, y + 10, `${o.sv} – ${titel}`, { size: 2.6 });
-  s += txt(x + w - 2, y + 5.2, `Blad ${blad}/${totaal}`, { size: 3, anchor: 'end', weight: 'bold' });
+  s += txt(x + 2, y + 5.2, klaar(vt(o.naam).toUpperCase()), { size: 4.2, weight: 'bold' });
+  s += txt(x + 2, y + 10, klaar(`${o.sv} – ${eenmaal(titel)}`), { size: 2.6 });
+  s += txt(x + w - 2, y + 5.2, vt('Blad {blad}/{totaal}', { blad, totaal }), { size: 3, anchor: 'end', weight: 'bold' });
   const kv = (cx, cy, k, v) => txt(cx + 2, cy + 3, k, { size: 1.9, fill: '#555' }) + txt(cx + 2, cy + 6.8, v, { size: 2.6 });
   s += kv(x, y + 12, 'Buitenmaat', info);
   s += kv(x + w * 0.5, y + 12, 'Schaal', schaal ?? '—');
   s += kv(x, y + 20, 'Datum', datum);
   s += kv(x + w * 0.5, y + 20, 'Maten', 'mm – Europese projectie');
-  s += kv(x, y + 28, 'Hout', [...new Set(res.stuklijst.map((r) => r.groep))].map((g) => res.cat.naamGroep(g).split(/[,(/]/)[0].trim()).join(', ').slice(0, 48));
+  s += kv(x, y + 28, 'Hout', klaar([...new Set(res.stuklijst.map((r) => r.groep))].map((g) => vt(res.cat.naamGroep(g)).split(/[,(/]/)[0].trim()).join(', ').slice(0, 48)));
   const pt = paramTekst(res);
   s += txt(x + w * 0.5 + 2, y + 31, 'Configuratie', { size: 1.9, fill: '#555' });
-  wrap(pt, 50).slice(0, 4).forEach((r, i) => (s += txt(x + w * 0.5 + 2, y + 34.6 + i * 2.8, r.trim(), { size: 2.1 })));
+  wrap(pt, 50, { ruw: true }).slice(0, 4).forEach((r, i) => (s += txt(x + w * 0.5 + 2, y + 34.6 + i * 2.8, klaar(r.trim()), { size: 2.1 })));
   return s;
 }
 
@@ -309,8 +313,8 @@ function bladSamenstelling(res, sam, blad, opties) {
   const nS = sam.bev.filter((b) => b.soort === 'schroef').length, nB = sam.bev.filter((b) => b.soort === 'bout').length;
   const nL = (res.model.lijmnaden ?? []).filter((n) => set.has(n.a) && set.has(n.b)).length;
   if (nL) out += line(16, 276.5, 22, 276.5, 0.7, "stroke='#2e8b57'") + txt(24, 277.4, `lijmnaad (${nL}×): lijm op beide vlakken, klemmen, overtollige lijm na 30 min afsteken`, { size: 2.3 });
-  out += txt(16, 282, `${sam.aantal}× te maken${nS ? ` · ${nS} schroeven` : ''}${nB ? ` · ${nB} bouten` : ''} per stuk${sam.toelichting ? ' · ' + sam.toelichting : ''}`.slice(0, 140), { size: 2.4, weight: 'bold' });
-  out += titelblok(res, A3.titelblok, { blad, totaal: TOTAAL, schaal: `1:${nl(dS)}`, titel: `Deeltekening: ${sam.naam}${sam.aantal > 1 ? ` (${sam.aantal}×)` : ''}` }, opties);
+  out += txt(16, 282, klaar(`${vt('{n}× te maken', { n: sam.aantal })}${nS ? ` · ${vt('{n} schroeven', { n: nS })}` : ''}${nB ? ` · ${vt('{n} bouten', { n: nB })}` : ''} ${vt('per stuk')}${sam.toelichting ? ' · ' + vt(sam.toelichting) : ''}`.slice(0, 140)), { size: 2.4, weight: 'bold' });
+  out += titelblok(res, A3.titelblok, { blad, totaal: TOTAAL, schaal: `1:${nl(dS)}`, titel: klaar(`${vt('Deeltekening')}: ${vt(sam.naam)}${sam.aantal > 1 ? ` (${sam.aantal}×)` : ''}`) }, opties);
   return out;
 }
 
@@ -372,8 +376,8 @@ function detail(res, r, x, y, s, breedte) {
   let out = '';
   // kop
   out += `<circle cx='${f(x + 3.5)}' cy='${f(y + 3.2)}' r='3' fill='#fff' stroke='#111' stroke-width='0.3'/>` + txt(x + 3.5, y + 4.2, r.pos, { size: 2.8, anchor: 'middle', weight: 'bold' });
-  const titel = r.soort === 'plaat' ? `${r.naam} – plaat ${r.t} mm` : `${r.naam} – ${r.doorsnede.replace('x', '×')}`;
-  out += txt(x + 8, y + 4.2, `${titel}   ${r.aantal}×`, { size: 3, weight: 'bold' });
+  const titel = klaar(r.soort === 'plaat' ? `${vt(r.naam)} – ${vt('plaat {t} mm', { t: r.t })}` : `${vt(r.naam)} – ${r.doorsnede.replace('x', '×')}`);
+  out += txt(x + 8, y + 4.2, klaar(`${titel}   ${r.aantal}×`), { size: 3, weight: 'bold' });
   if (r.opmerking) out += txt(x + 8, y + 8, r.opmerking, { size: 2.3, fill: '#444' });
   out += `<polygon points='${prof.map(map).map(([a, b]) => `${f(a)},${f(b)}`).join(' ')}' fill='#faf5ea' stroke='#111' stroke-width='0.35'/>`;
   // hartlijn
@@ -490,9 +494,9 @@ function tabel(x, y, kolommen, rijen, { size = 2.3, rijH = 4.2, kop = true } = {
     out += rect(x, y, totW, rijH, "fill='none' stroke='#999' stroke-width='0.15'");
     let cx = x;
     kolommen.forEach((k, i) => {
-      const v = String(r[i] ?? '');
+      const v = eenmaal(String(r[i] ?? ''));
       const max = Math.floor(k.w / (size * 0.52));
-      out += txt(k.r ? cx + k.w - 1 : cx + 1, y + rijH - 1.3, v.length > max ? v.slice(0, max - 1) + '…' : v, { size, anchor: k.r ? 'end' : 'start' });
+      out += txt(k.r ? cx + k.w - 1 : cx + 1, y + rijH - 1.3, klaar(v.length > max ? v.slice(0, max - 1) + '…' : v), { size, anchor: k.r ? 'end' : 'start' });
       cx += k.w;
     });
     y += rijH;
@@ -543,10 +547,10 @@ function bladenOnderdelen(res, start, opties) {
   };
   stroom('STUKLIJST', kol, rows);
   const kb = [{ t: 'Omschrijving', w: 52 }, { t: 'Aantal', w: 12, r: true }, { t: 'Kopen', w: 22 }, { t: 'Materiaal', w: 42 }];
-  stroom('BEVESTIGING', kb, res.bevestiging.map((b) => [b.naam, b.aantal, b.kopen, (b.mat || '').split(' (')[0]]));
+  stroom('BEVESTIGING', kb, res.bevestiging.map((b) => [b.naam, b.aantal, b.kopen, klaar(vt(b.mat || '').split(' (')[0])]));
   y -= 4;
   const notities = [...new Set(res.bevestiging.map((b) => b.toelichting).filter(Boolean))];
-  for (const n of notities.slice(0, 8)) { if (y > yMax) verder(); extra[k] += txt(tx, y, '• ' + n.slice(0, 80), { size: 2 }); y += 3.2; }
+  for (const n of notities.slice(0, 8)) { if (y > yMax) verder(); extra[k] += txt(tx, y, klaar('• ' + vt(n).slice(0, 80)), { size: 2 }); y += 3.2; }
   while (bladen.length < extra.length) bladen.push('');
   // detailtekeningen beperkt tot links (breedte 250)
   const res2 = bladen.map((b, j) => kader() + b + (extra[j] ?? '') +
@@ -563,7 +567,7 @@ function bladZaagplan(res, blad, opties) {
   const sx = 230 / 5400;
   for (const sec of res.zaagplan.secties) {
     if (y > 225) break;
-    out += txt(16, y + 3, `${sec.doorsnede.replace('x', '×')} – ${res.cat.naamGroep(sec.groep).split(/[,(]/)[0]}: ${sec.inkoop.map((i) => `${i.aantal}× ${nl(i.lengte / 1000)} m`).join(' + ')}  (benutting ${Math.round(sec.benutting * 100)}%)`, { size: 2.5, weight: 'bold' });
+    out += txt(16, y + 3, klaar(`${sec.doorsnede.replace('x', '×')} – ${vt(res.cat.naamGroep(sec.groep)).split(/[,(]/)[0]}: ${sec.inkoop.map((i) => `${i.aantal}× ${nl(i.lengte / 1000)} m`).join(' + ')}  (${vt('benutting {n}%', { n: Math.round(sec.benutting * 100) })})`), { size: 2.5, weight: 'bold' });
     y += 5;
     for (const p of sec.planken) {
       if (y > 228) break;
@@ -581,14 +585,14 @@ function bladZaagplan(res, blad, opties) {
     y += 2;
   }
   for (const p of res.zaagplan.platen.filter((x) => !x.fout)) {
-    out += txt(16, y + 3, `${p.aantal}× plaat ${p.dikte}×${p.formaat.b}×${p.formaat.l}: ${p.stroken.map((st) => st.stukken.map((x) => `${x.pos}:${rnd(x.b)}×${rnd(x.l)}`).join(' + ')).join(' | ')}`.slice(0, 150), { size: 2.3 });
+    out += txt(16, y + 3, klaar(`${p.aantal}× ${vt('plaat')} ${p.dikte}×${p.formaat.b}×${p.formaat.l}: ${p.stroken.map((st) => st.stukken.map((x) => `${x.pos}:${rnd(x.b)}×${rnd(x.l)}`).join(' + ')).join(' | ')}`.slice(0, 150)), { size: 2.3 });
     y += 4.5;
   }
   // inkooplijst + kosten rechts
   const tx = 290; let ty = 18;
   out += txt(tx, ty, 'INKOOPLIJST HOUT', { size: 3, weight: 'bold' }); ty += 2;
   const rows = [];
-  for (const s of res.zaagplan.secties) for (const i of s.inkoop) rows.push([`${s.doorsnede.replace('x', '×')} ${res.cat.naamGroep(s.groep).split(/[,(]/)[0]}`.slice(0, 40), `${i.aantal}× ${nl(i.lengte / 1000)} m${i.kort ? ' kort' : ''}`, kr(i.aantal * i.lengte / 1000 * i.prijsPerM)]);
+  for (const s of res.zaagplan.secties) for (const i of s.inkoop) rows.push([klaar(`${s.doorsnede.replace('x', '×')} ${vt(res.cat.naamGroep(s.groep)).split(/[,(]/)[0]}`.slice(0, 40)), klaar(`${i.aantal}× ${nl(i.lengte / 1000)} m${i.kort ? ' ' + vt('kort') : ''}`), kr(i.aantal * i.lengte / 1000 * i.prijsPerM)]);
   for (const p of res.zaagplan.platen.filter((x) => !x.fout)) rows.push([`Plaat ${p.dikte}×${p.formaat.b}×${p.formaat.l}`, `${p.aantal}×`, kr(p.prijs)]);
   let t = tabel(tx, ty, [{ t: 'Artikel', w: 70 }, { t: 'Aantal', w: 22 }, { t: 'Prijs*', w: 20, r: true }], rows, { size: 2.2, rijH: 3.9 });
   out += t.svg; ty = t.y + 7;
@@ -612,14 +616,14 @@ function bladZaagplan(res, blad, opties) {
   ], { size: 2.2, rijH: 3.9, kop: false }).svg;
   ty += 18;
   const v = res.verkoop;
-  if (v) out += txt(tx, ty, `Werktijd ± ${nl(v.uren.toFixed(1))} u · adviesprijs verkoop ${kr(v.advies)}`, { size: 2.4, weight: 'bold' });
+  if (v) out += txt(tx, ty, klaar(`${vt('Werktijd ± {n} u', { n: nl(v.uren.toFixed(1)) })} · ${vt('adviesprijs verkoop {prijs}', { prijs: kr(v.advies) })}`), { size: 2.4, weight: 'bold' });
   // montage
   let my = Math.max(y + 6, 236);
   if (my > 236) my = 236;
   out += txt(16, my - 1, 'MONTAGE', { size: 3, weight: 'bold' });
   let yy = my + 3;
   res.model.stappen.forEach((s, i) => {
-    const regels = wrap(`${i + 1}. ${s}`, 150);
+    const regels = wrap(klaar(`${i + 1}. ${vt(s)}`), 150);
     for (const r of regels) { if (yy < 286) out += txt(16, yy, r, { size: 2.1 }); yy += 2.9; }
   });
   out += titelblok(res, A3.titelblok, { blad, totaal: TOTAAL, schaal: '—', titel: 'Zaagplan & inkoop' }, opties);
@@ -636,7 +640,7 @@ export function maakTekeningen(res, opties) {
   if (!res.model.delen.length) {
     const fout = res.model.meldingen.filter((m) => m.type === 'fout').map((m) => m.tekst);
     let inner = kader() + txt(30, 60, 'Geen tekening: deze configuratie kan niet gebouwd worden.', { size: 6, weight: 'bold' });
-    fout.forEach((f, i) => (inner += txt(30, 75 + i * 8, '• ' + f.slice(0, 120), { size: 3.5 })));
+    fout.forEach((f, i) => (inner += txt(30, 75 + i * 8, klaar('• ' + vt(f).slice(0, 120)), { size: 3.5 })));
     return [svgBlad(A3, inner)];
   }
   const b1 = bladOverzicht(res, 1, TOTAAL, o);

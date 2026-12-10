@@ -8,6 +8,7 @@ import { dot, sub, add, mul, binnen as binnenGeo } from '../kern/geo.js';
 import { VIEWS, tekenVolgorde } from './aanzicht.js';
 import { isHout, houtDelen, beslagDelen, alleVormen } from '../kern/model.js';
 import { A4, f, tekst, alsBladen, uitvoerOpties, idTeller } from './svg.js';
+import { t as vt, eenmaal, markeer } from '../taal.js';
 
 const { W, H } = A4, MAX_STAPPEN = 14;
 /** Tekst in de handleiding (standaard 3 mm, nooit gedraaid). */
@@ -129,7 +130,8 @@ export function maakStappen(res) {
     const hoofd = bsl.filter((d) => !d.beslag.vorm), soorten = [...new Set(hoofd.map((d) => d.beslag.label))];
     const sch = soorten.some((x) => /scharnier/i.test(x));
     for (let k2 = k; k2 >= 0 && stappen[k2].groep === g.groep && stappen[k2].soort === 'groep'; k2--) stappen[k2].uitgesteld = true;
-    stappen.splice(k + 1, 0, { soort: 'beslag', naam: (sch ? `${basis(g.naam).replace(/:.*$/, '')} ophangen: ${soorten.join(', ')}` : `${basis(g.naam).replace(/:.*$/, '')}: ${soorten.join(', ')} monteren`).slice(0, 80), delen: alle, beslag: bsl, aantal: g.aantal, namen: new Set() });
+    const wat = vt(basis(g.naam).replace(/:.*$/, '')), lijst = soorten.map((x) => vt(x)).join(', ');
+    stappen.splice(k + 1, 0, { soort: 'beslag', naam: markeer([(sch ? vt('{wat} ophangen: {lijst}', { wat, lijst }) : vt('{wat}: {lijst} monteren', { wat, lijst })).slice(0, 80)])[0], delen: alle, beslag: bsl, aantal: g.aantal, namen: new Set() });
   }
   const stapVan = new Map();
   stappen.forEach((s, k) => { if (s.soort !== 'plaats' && s.soort !== 'beslag') s.delen.forEach((d) => stapVan.set(d, k)); });
@@ -303,7 +305,7 @@ export function maakHandleiding(res, opties) {
 
   // voorblad
   {
-    let o = txt(14, 26, res.ontwerp.naam, { size: 9, weight: 'bold' }) + txt(14, 34, res.ontwerp.sv ?? '', { size: 4.5, fill: '#666' });
+    let o = txt(14, 26, res.ontwerp.naam, { size: 9, weight: 'bold' }) + txt(14, 34, markeer([res.ontwerp.sv ?? ''])[0], { size: 4.5, fill: '#666' });
     o += iso(delen, delen, { x: 10, y: 45, w: 190, h: 150 }, { ballonnen: false });
     // gereedschap
     /** @type {[string, (x: number, y: number) => string][]} */
@@ -369,7 +371,7 @@ export function maakHandleiding(res, opties) {
       o += `<rect x='${x}' y='${y}' width='${cw}' height='${chh}' fill='none' stroke='#ddd' stroke-width='0.3'/>`;
       o += txt(x + 3, y + 11, nr, { size: 10, weight: 'bold' });
       if ((s.soort === 'groep' || s.soort === 'beslag') && s.aantal > 1) o += txt(x + cw - 3, y + 10, `${s.aantal}×`, { size: 6, anchor: 'end', weight: 'bold' });
-      o += txt(x + 3, y + 16, s.naam.slice(0, 52), { size: 2.3, fill: '#888' });
+      o += txt(x + 3, y + 16, markeer([eenmaal(s.naam).slice(0, 52)])[0], { size: 2.3, fill: '#888' });
       const rep = s.items.find((e) => e.soort === 'bout') ?? s.items[0];
       // onderste blok: bevestiging (2 per rij, 9 hoog) en ijzerwaren (5,5 per regel); niets weglaten
       const alleBev = [...s.bev.values()].sort((a, c) => c.n - a.n), lijst = alleBev.slice(0, 8);
@@ -420,11 +422,11 @@ export function maakHandleiding(res, opties) {
       const per = s.soort === 'beslag' && s.aantal > 1 ? s.aantal : 1;
       telL.forEach(([lab, n], i) => {
         const yy = by + Math.ceil(lijst.length / 2) * 9 + i * 5.5 + (lijst.length ? 0 : 2);
-        const t = n % per === 0 ? `${n / per}× ${lab} per stuk` : `${n}× ${lab} (totaal)`;
-        o += `<rect x='${f(x + 4)}' y='${f(yy - 2.6)}' width='7' height='3' rx='0.6' fill='#3a3a3a'/>` + txt(x + 13, yy, per > 1 ? t : `${n}× ${lab}`, { size: 2.8, weight: 'bold' });
+        const l = vt(lab), tk = n % per === 0 ? vt('{n}× {lab} per stuk', { n: n / per, lab: l }) : vt('{n}× {lab} (totaal)', { n, lab: l });
+        o += `<rect x='${f(x + 4)}' y='${f(yy - 2.6)}' width='7' height='3' rx='0.6' fill='#3a3a3a'/>` + txt(x + 13, yy, markeer([per > 1 ? tk : `${n}× ${l}`])[0], { size: 2.8, weight: 'bold' });
       });
       const rest = alleBev.length - lijst.length + tel.size - telL.length;
-      if (rest > 0) o += txt(x + 4, y + chh - 3, `+ ${rest} soort(en) meer: zie de lijst met bevestigingsmiddelen`, { size: 2.2, fill: '#666' });
+      if (rest > 0) o += txt(x + 4, y + chh - 3, vt('+ {n} soort(en) meer: zie de lijst met bevestigingsmiddelen', { n: rest }), { size: 2.2, fill: '#666' });
       if (s.lijm) o += lijmIcoon(x + cw - 9, y + chh - 8);
       if (!s.apart && !s.uitgesteld) { geplaatst = nu; beslagTot = bslNu; }
       o = o.slice(0, o0) + `<g data-cel='${x},${y},${cw},${chh}'>` + o.slice(o0) + '</g>';   // data-cel: voor tools/handleiding.mjs --check
