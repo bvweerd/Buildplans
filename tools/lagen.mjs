@@ -1,6 +1,7 @@
-// Lagencheck: importeert elke module alleen uit dezelfde of een lagere laag, en zijn er geen cycli? En gebruiken
-// bouwstenen en ontwerpen de Bouwer-API (b.kantel, b.afbreken, b.lijmen) in plaats van velden te zetten?
-// Zie docs/architectuur-herontwerp.md §3 (lagen met één richting).
+// Lagencheck: importeert elke module alleen uit dezelfde of een lagere laag, en zijn er geen cycli? Gebruiken
+// bouwstenen en ontwerpen de Bouwer-API (b.kantel, b.afbreken, b.lijmen, b.artikel) in plaats van velden te zetten?
+// En blijft elke functie onder MAX_REGELS (monolieten opbreken in deelfuncties per bouwdeel)?
+// Zie docs/architectuur.md (lagen met één richting).
 //
 //   node tools/lagen.mjs        exitcode 1 bij een import tegen de richting in of een cyclus
 //
@@ -22,9 +23,6 @@ const LAGEN = [
   ['kern/', 0, 'kern'],
   ['bouwstenen/', 3, 'bouwstenen'],
   ['ontwerpen/', 4, 'ontwerpen'],
-  ['controle.js', 5, 'analyse'],
-  ['lijsten.js', 5, 'analyse'],
-  ['verkoop.js', 5, 'analyse'],
   ['analyse/', 5, 'analyse'],
   ['bereken.js', 6, 'pijplijn'],
   ['uitvoer/', 7, 'uitvoer'],
@@ -47,7 +45,26 @@ const VEROUDERD = [
   [/\.kantel\s*\?\?=|\.kantel\.push\(/, 'b.kantel({...})'],
   [/\.afgebroken\s*=(?!=)/, 'b.afbreken()'],
   [/\.lijm\s*(\+=|=(?!=)|\+\+)/, 'b.lijmen(n)'],
+  [/\bb\.(overig|delen|bevestiging)\.(push|splice)\(/, 'b.artikel / b.deel / b.schroef / b.verwijder'],
 ];
+
+/** Functies op het hoogste niveau (en methodes/pijlfuncties van een ontwerpobject) mogen hooguit MAX_REGELS lang zijn. */
+const MAX_REGELS = 150;
+const START = [
+  [/^(?:export )?(?:async )?function\*? ?(\w+)/, /^\}/],
+  [/^(?:export )?const (\w+) = (?:\([^)]*\)|\w+) => \{$/, /^\};?$/],
+  [/^  (?:async )?(\w+)\([^)]*\) \{$/, /^  \},?$/],
+  [/^  (\w+): (?:\([^)]*\)|\w+) => \{$/, /^  \},?$/],
+];
+/** Lengte van de functies in een bestand (op inspringing: de code gebruikt overal 2 spaties). */
+function functieLengtes(bron) {
+  const uit = []; let open = null;
+  bron.split('\n').forEach((l, i) => {
+    if (!open) { for (const [re, eind] of START) { const m = l.match(re); if (m && (l.match(/\{/g) ?? []).length > (l.match(/\}/g) ?? []).length) { open = { naam: m[1], i, eind }; break; } } return; }
+    if (open.eind.test(l)) { uit.push({ naam: open.naam, regel: open.i + 1, n: i - open.i + 1 }); open = null; }
+  });
+  return uit;
+}
 
 const rel = (p) => path.relative(JS, p).split(path.sep).join('/');
 const fouten = [], graaf = new Map();
@@ -60,6 +77,9 @@ for (const f of bestanden) {
   if (van[1] === 3 || van[1] === 4) bron.split('\n').forEach((regel, i) => {
     for (const [re, nieuw] of VEROUDERD) if (re.test(regel)) fouten.push(`${r}:${i + 1}: gebruik ${nieuw} in plaats van een veld te zetten`);
   });
+  for (const fn of functieLengtes(bron)) {
+    if (fn.n > MAX_REGELS) fouten.push(`${r}:${fn.regel}: functie ${fn.naam} is ${fn.n} regels (max. ${MAX_REGELS}): splits hem in deelfuncties per bouwdeel`);
+  }
   for (const d of doelen) {
     const doel = rel(path.resolve(path.dirname(f), d));
     graaf.get(r).push(doel);

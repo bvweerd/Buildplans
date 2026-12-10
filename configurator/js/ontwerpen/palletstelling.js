@@ -84,7 +84,7 @@ function bouwPalletstelling(p, b) {
   const zBout = (zt) => [zt - 35, zt - hL + 25 + (hL - 95) / 2];   // 4d tot de belaste bovenrand, ≥ 3d tot de onderrand
   for (let i = 0; i < N; i++) {
     const zt = zDek(i);
-    for (const [ya, sy, naam] of [[-Y, 1, 'Ligger voor'], [Y - TL, -1, 'Ligger achter']]) {
+    for (const [ya, sy, naam] of /** @type {[number, number, string][]} */ ([[-Y, 1, 'Ligger voor'], [Y - TL, -1, 'Ligger achter']])) {
       b.blok({ naam, doorsnede: ligger, min: [-X, ya, zt - hL], max: [X, ya + TL, zt], opmerking: 'kopse kanten licht afronden' });
       for (const x0 of frameX) for (const z of zBout(zt)) b.bout({ pos: [x0 + sX / 2, sy > 0 ? -Y : Y, z], dir: [0, sy, 0], klem: TL + SY, d: 8, label: 'ligger–staander' });
     }

@@ -97,6 +97,14 @@ function samenvatting(gevallen) {
   return { groepen, gevallen: perGeval.join(' ') };
 }
 
+/** Diep bevriezen (de catalogus niet): na de analyse is het model alleen nog om te lezen. */
+function bevries(v, gezien = new WeakSet()) {
+  if (v === null || typeof v !== 'object' || gezien.has(v) || v.constructor?.name === 'Catalogus') return;
+  gezien.add(v);
+  for (const k of Object.keys(v)) bevries(v[k], gezien);
+  Object.freeze(v);
+}
+
 /** Alle secties van één doorrekening, genormaliseerd. */
 function secties(x, tekenen) {
   if (x.exceptie) return { exceptie: String(x.exceptie.message) };
@@ -110,6 +118,7 @@ function secties(x, tekenen) {
     if (r[k] !== undefined) s[k] = normaliseer(r[k]);
   }
   if (tekenen) {
+    bevries(r.model);                           // de uitvoer leest het model alleen (docs/architectuur.md): een schrijfpoging werpt
     s.tekeningen = tekenen.maakTekeningen(r, UITVOER);
     s.handleiding = tekenen.maakHandleiding(r, UITVOER);
   }

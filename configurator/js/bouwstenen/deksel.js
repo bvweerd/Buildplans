@@ -21,7 +21,7 @@ import { schroefType } from './parameters.js';
 export function deksel(A, {
   naam = 'Dekselplank', maat, s: [s0, s1], planken, vlak,
   klampen, kv: [k0, k1], klampNaam = 'Dekselklamp', klampMaat = '45x70', plat = false, klampExtra = {},
-  label = 'klamp–dekselplank (van onderaf)', buiten = false, extra = { opmerking: 'randen afronden' }, zicht = 'boven',
+  label = 'klamp–dekselplank (van onderaf)', buiten = false, extra = /** @type {Record<string, any>} */ ({ opmerking: 'randen afronden' }), zicht = 'boven',
 }) {
   const { t } = parseMaat(maat), km = parseMaat(klampMaat);
   const [kb, kh] = plat ? [km.w, km.t] : [km.t, km.w];

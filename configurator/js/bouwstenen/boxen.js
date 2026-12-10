@@ -15,6 +15,7 @@ export const BOXEN = {
 export const SPELING = { zij: 15, boven: 30, achter: 10 };
 
 /** Parameters: welke box, hoe hij in het vak staat en hoeveel naast elkaar. */
+/** @returns {import('../typen').ParameterDef[]} */
 export function boxParameters({ standaard = 'samla22', perVak = 2 } = {}) {
   return [
     { id: 'box', label: 'Box', groep: 'Boxen', type: 'keuze', standaard, opties: Object.entries(BOXEN).map(([waarde, x]) => ({ waarde, label: `${x.naam} – ${x.L / 10} × ${x.W / 10} × ${x.H / 10} cm` })) },

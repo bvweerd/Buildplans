@@ -8,7 +8,7 @@ const r0 = (x) => Math.round(x);
  * Parameters voor het blad. `binnen` bepaalt welke opties zinvol zijn.
  * Gebruik in ontwerp.parameters: ...bladParameters({...})
  */
-export function bladParameters({ binnen = true, standaardType = 'verlijmd', doorsneden, standaardDoorsnede, richting = true, groep = 'Blad' }) {
+export function bladParameters({ binnen = true, standaardType = 'verlijmd', doorsneden = undefined, standaardDoorsnede = undefined, richting = true, groep = 'Blad' }) {
   const types = binnen
     ? [{ waarde: 'verlijmd', label: 'Zelf verlijmde planken' }, { waarde: 'planken', label: 'Losse planken (met spleet)' }, { waarde: 'plaat', label: 'Plaatmateriaal (limfog / multiplex)' }]
     : [{ waarde: 'planken', label: 'Losse planken (met spleet)' }, { waarde: 'verlijmd', label: 'Zelf verlijmde planken (buitenlijm)' }];
@@ -45,14 +45,14 @@ export function bladDikte(p) {
  *  richting       : 'lengte' (planken langs X) of 'breedte' (planken langs Y)
  * Geeft terug: {t, x0, x1, y0, y1, planken:[{a0,a1}] (positie dwars op de planken), richting, type}
  */
-export function bouwBlad(b, p, { x0, x1, y0, y1, z, aantal, richting, naam = 'Bladplank', buiten = false, overstek = 0 }) {
+export function bouwBlad(b, p, { x0, x1, y0, y1, z, aantal = undefined, richting = undefined, naam = 'Bladplank', buiten = false, overstek = 0 }) {
   const type = p.bladType;
   richting = richting ?? p.bladRichting ?? 'breedte';
   if (type === 'plaat') {
     const pl = PLATEN[p.bladPlaat];
     b.plaat({ naam: naam.replace('plank', '').trim() || 'Blad', soort: pl.soort, dikte: pl.dikte, min: [x0, y0, z], max: [x1, y1, z + pl.dikte], zicht: 'boven' });
     if (p.bladPlaat === 'plywood15') b.melding('info', 'Multiplex: zichtbare randen afwerken met een lijst (bv. 15×27 planhyvlad) of afronden en goed lakken.');
-    return { t: pl.dikte, x0, x1, y0, y1, planken: [], richting, type };
+    return { t: pl.dikte, x0, x1, y0, y1, planken: [], richting, type, wSterkte: undefined };
   }
   const { t, w } = parseMaat(p.bladDoorsnede);
   const verlijmd = type === 'verlijmd';
@@ -127,9 +127,8 @@ export function bouwBlad(b, p, { x0, x1, y0, y1, z, aantal, richting, naam = 'Bl
     b.infoRegel('Verlijmen', `${naden} naden · ${klemmen} lijmklemmen ≥ ${r0(S + 100)} mm`);
     b.extraTijd.push({ label: `Blad verlijmen (${naden} naden) + vlak schuren`, min: 15 + naden * 6 + (S * L * 1e-6) * 25 });
     if (p.bladDeuvels) {
-      const d = b.cat.bev.overig.houtdeuvel;
       const n = naden * Math.max(2, Math.ceil(L / 250));
-      b.overig.push({ naam: d.naam_nl, sv: 'Träplugg', aantal: n, prijsSt: d.prijs_st, verpakkingen: d.verpakkingen, toelichting: `Ø8, elke 25 cm per naad – deuvelmal of markeerpinnen` });
+      b.artikel('houtdeuvel', n, 'Ø8, elke 25 cm per naad – deuvelmal of markeerpinnen', { verpakt: true });
       b.extraTijd.push({ label: `${n} deuvelgaten boren`, min: n * 1.5 });
     }
     if (!p.bladRippen && /konstruktionsvirke|tryck/.test(b.cat.zoekDoorsnede(p.bladDoorsnede, b.groepen)?.groep ?? '')) b.melding('let op', 'Constructiehout heeft afgeronde randen: zonder rippen krijg je zichtbare groeven in de lijmnaden.');

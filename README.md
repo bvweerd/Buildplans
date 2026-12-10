@@ -22,7 +22,7 @@ npm run check                   # alle ontwerpen doorrekenen (ook: snapshot, typ
 - [docs/plan.md](docs/plan.md): aanpak, techniek, mappenstructuur, nieuw ontwerp toevoegen
 - [docs/open_work.md](docs/open_work.md): lopend werk en ideeën
 - [docs/basisvoorraad.md](docs/basisvoorraad.md): basisvoorraad schroeven, bouten en beslag (met tekeningen)
-- [docs/architectuur-herontwerp.md](docs/architectuur-herontwerp.md): architectuur en refactor
+- [docs/architectuur.md](docs/architectuur.md): pijplijn, lagen, model en afspraken in de code
 - [tools/README.md](tools/README.md): controles en review-gereedschap
 
 ## Licentie

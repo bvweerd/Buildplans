@@ -29,7 +29,10 @@ export const HOUT_BUITEN_TRALL = {
   gran: { label: 'Onbehandeld vuren (verven)', groepen: ['konstruktionsvirke', 'panel', 'trall', 'trall_gran', 'lakt'] },
 };
 
-/** Keuze van de houtsoort uit een tabel {waarde: {label, groepen}}; het ontwerp leest de groepen met tabel[p.materiaal]. */
+/**
+ * Keuze van de houtsoort uit een tabel {waarde: {label, groepen}}; het ontwerp leest de groepen met tabel[p.materiaal].
+ * @param {Record<string, {label: string, groepen: string[]}>} [tabel]
+ */
 export function houtsoortParameter(tabel = HOUT_BUITEN, standaard = 'tryck', extra = {}) {
   return { id: 'materiaal', label: 'Houtsoort', groep: 'Materiaal', type: 'keuze', standaard, opties: Object.entries(tabel).map(([waarde, m]) => ({ waarde, label: m.label })), ...extra };
 }
@@ -44,7 +47,8 @@ export function bevMatParameter(standaard = 'rvs_a2', { a4 = false, rvs = 'RVS A
   return { id: 'bevMat', label: 'Bevestiging', groep: 'Materiaal', type: 'keuze', standaard, opties: [opties[i], ...opties.filter((_, j) => j !== i)] };
 }
 
-/** Afwerking (olie, lak, beits …; de opties komen uit catalogus/afwerking_se.yaml). */
+/** Afwerking (olie, lak, beits …; de opties komen uit catalogus/afwerking_se.yaml).
+ * @returns {import('../typen').ParameterDef} */
 export const afwerkingParameter = (standaard = 'mobelolja', extra = {}) => ({ id: 'afwerking', label: 'Afwerking', groep: 'Materiaal', type: 'afwerking', standaard, ...extra });
 
 /** Schroefsoort bij een lengte: houtschroef (buiten: trallskruv) tot 60 mm, daarboven konstruktionsskruv 5 of 6. */

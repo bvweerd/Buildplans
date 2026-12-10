@@ -39,7 +39,7 @@ export default {
     const hoekNu = p.stand === 'bank' ? th : 0;
     const zr1 = Hs - tz, zr0 = zr1 - 95;
 
-    for (const [kant, naamB] of [[1, 'A'], [-1, 'B']]) {
+    for (const [kant, naamB] of /** @type {[number, string][]} */ ([[1, 'A'], [-1, 'B']])) {
       if (kant < 0 && p.stand === 'bank') b.nieuweEenheid();   // twee losse banken
       // bank B is bank A 180° gedraaid om het hart van de tafel
       const W = (x, y, z) => (kant > 0 ? [x, y, z] : [-x, 2 * midden - y, z]);
@@ -62,7 +62,7 @@ export default {
         blok('Zitregel', '45x95', [xr, -Ds, zr0], [xr + 45, 0, zr1]);
         for (const y of [yV, yD, yA]) b.bout({ pos: W(sx > 0 ? X : -X, y, (zr0 + zr1) / 2), dir: dirW([-sx, 0, 0]), klem: 90, d: 10, label: 'poot–zitregel' });
         // aanslagklossen aan de buitenkant van voor- en achterpoot (in het vlak van de arm)
-        for (const [naam, y, h] of [['Aanslag tafelstand', yV, hV], ['Aanslag bankstand', yA, hA]]) {
+        for (const [naam, y, h] of /** @type {[string, number, number][]} */ ([['Aanslag tafelstand', yV, hV], ['Aanslag bankstand', yA, hA]])) {
           blok(naam, '45x95', [xo, y - 22.5, h - 160], [xo + 45, y + 22.5, h], { rip: 45, ripSneden: 1, opmerking: 'bovenkant afschuinen evenwijdig aan de arm' });
           for (const dz of [-120, -40]) b.schroef({ pos: W(sx > 0 ? X + 45 : -X - 45, y, h + dz), dir: dirW([-sx, 0, 0]), door: 45, ontvang: 45, inslag: 35, type: 'konstruktionsskruv5', label: 'aanslagklos–poot (+ lijm)' });
           b.lijmen(1);

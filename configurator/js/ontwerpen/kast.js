@@ -121,7 +121,7 @@ function bouwKast(p, b, preset) {
   // onderkant
   if (p.onderkant === 'plint') {
     const pm = '45x70';
-    for (const [naam, ya] of [['Plint voor', y0 + 20], ['Plint achter', y1 - 65]]) {
+    for (const [naam, ya] of /** @type {[string, number][]} */ ([['Plint voor', y0 + 20], ['Plint achter', y1 - 65]])) {
       b.blok({ naam, doorsnede: pm, min: [-B / 2 + 20, ya, 0], max: [B / 2 - 20, ya + 45, 70] });
       for (const x of [-B / 2 + 80, 0, B / 2 - 80]) b.schroef({ pos: [x, ya + 22.5, zb + t], dir: [0, 0, -1], door: t, ontvang: 70, type: 'konstruktionsskruv5', label: 'bodem–plint' });
     }

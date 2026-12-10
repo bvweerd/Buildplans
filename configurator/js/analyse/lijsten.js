@@ -1,7 +1,7 @@
 // Stuklijst, zaagplan (optimalisatie op standaardlengtes), bevestigingsmiddelen,
 // afwerking en kostenraming.
 
-import { oppervlak } from './kern/geo.js';
+import { oppervlak } from '../kern/geo.js';
 
 const rnd = (x) => Math.round(x);
 const r1 = (x) => Math.round(x * 10) / 10;

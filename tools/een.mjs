@@ -6,7 +6,7 @@ if (x.exceptie) console.log('EXCEPTIE', x.exceptie.stack);
 for (const m of x.meldingen ?? []) console.log(m.type.padEnd(7), m.tekst);
 // details: schroeven die niet goed zitten (positie, richting, label)
 if (process.argv.includes('--schroeven') && x.model) {
-  const { binnen } = await import('../configurator/js/controle.js');
+  const { binnen } = await import('../configurator/js/kern/geo.js');
   const delen = x.model.delen;
   const r = (v) => v.map((c) => Math.round(c)).join(',');
   for (const f of x.model.bevestiging.filter((f) => f.soort !== 'bout')) {

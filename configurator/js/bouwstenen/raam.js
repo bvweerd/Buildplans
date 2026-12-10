@@ -154,7 +154,7 @@ export function glazing(b, { gx0, gx1, gz0, gz1, y0, diep, glas, sh = 0 }) {
   // glas tegen de vaste buitenlat (3 mm kit), binnenlat er direct achter (in een diep raamhout dus niet gelijk met de achterkant)
   const g = GLAS[glas], yg = y0 + 15, ylB = Math.min(y0 + diep - 12, yg + g.t + 3);
   const [hx0, hx1, hz0, hz1] = [gx0 + 3, gx1 - 3, gz0 + 3, gz1 - 3];
-  b.bekleding({ naam: `Glas (${g.naam})`, poly: [[hx0, yg, hz0], [hx1, yg, hz0], [hx1, yg, hz1], [hx0, yg, hz1]], n: [0, 1, 0], as: [1, 0, 0], t: g.t, kleur: '#a9cfe0', kg: ((hx1 - hx0) * (hz1 - hz0) * g.kg) / 1e6 });
+  b.bekleding({ naam: `Glas (${g.naam})`, rol: 'glas', poly: [[hx0, yg, hz0], [hx1, yg, hz0], [hx1, yg, hz1], [hx0, yg, hz1]], n: [0, 1, 0], as: [1, 0, 0], t: g.t, kleur: '#a9cfe0', kg: ((hx1 - hx0) * (hz1 - hz0) * g.kg) / 1e6 });
   klotsning(b, { gx0: hx0, gx1: hx1, gz0: hz0, gz1: hz1, yg, t: g.t, sh });
   // buitenste lat vast gelijmd en genageld: vormt de sponning (glasfals); binnenste lat met RVS-schroefjes,
   // uitneembaar om het glas te vervangen. Glas op glasblokjes (klotsning), kit tussen glas en latten.
@@ -198,7 +198,7 @@ function raamhoutGefreesd(b, { x0, x1, za, zc, y0, G, glas, sh = 0 }) {
   lip(x0 + 55, x1 - 55, za + 55, za + 70); lip(x0 + 55, x1 - 55, zc - 70, zc - 55);
   // glas in de sponning (3 mm speling rondom, kit buiten), glaslat binnen tegen de sponningwand
   const gx0 = x0 + 58, gx1 = x1 - 58, gz0 = za + 58, gz1 = zc - 58, yg = y0 + lipD + 3;
-  b.bekleding({ naam: `Glas (${g.naam})`, poly: [[gx0, yg, gz0], [gx1, yg, gz0], [gx1, yg, gz1], [gx0, yg, gz1]], n: [0, 1, 0], as: [1, 0, 0], t: g.t, kleur: '#a9cfe0', kg: ((gx1 - gx0) * (gz1 - gz0) * g.kg) / 1e6 });
+  b.bekleding({ naam: `Glas (${g.naam})`, rol: 'glas', poly: [[gx0, yg, gz0], [gx1, yg, gz0], [gx1, yg, gz1], [gx0, yg, gz1]], n: [0, 1, 0], as: [1, 0, 0], t: g.t, kleur: '#a9cfe0', kg: ((gx1 - gx0) * (gz1 - gz0) * g.kg) / 1e6 });
   klotsning(b, { gx0, gx1, gz0, gz1, yg, t: g.t, sh });
   const yl = y0 + diep - 12, a = 21, sx0 = x0 + 55, sx1 = x1 - 55, sz0 = za + 55, sz1 = zc - 55;
   const L = (naam, pts, as, lengte, gat) => {

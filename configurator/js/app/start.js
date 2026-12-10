@@ -8,7 +8,7 @@ import { bereken, standaardParams } from '../bereken.js';
 import { maakTekeningen } from '../uitvoer/tekening2d.js';
 import { maakHandleiding } from '../uitvoer/handleiding.js';
 import { Viewer } from '../uitvoer/viewer3d.js';
-import { STANDAARD_VERKOOP } from '../verkoop.js';
+import { STANDAARD_VERKOOP } from '../analyse/verkoop.js';
 import { zetValuta, STANDAARD_KOERS } from '../valuta.js';
 import { toestand, opslag, leesHash, schrijfHash } from './staat.js';
 import { bouwFormulier, zichtbaarheid } from './formulier.js';
@@ -125,7 +125,7 @@ function ontwerpKeuzeHtml() {
 function kiesTab(knop) {
   t.tab = knop.dataset.tab;
   document.querySelectorAll('.tabs button').forEach((x) => x.setAttribute('aria-selected', String(x === knop)));
-  document.querySelectorAll('.tab').forEach((x) => (x.hidden = x.dataset.tab !== t.tab));
+  document.querySelectorAll('.tab').forEach((/** @type {HTMLElement} */ x) => (x.hidden = x.dataset.tab !== t.tab));
   if (t.tab === 'tekening') toonTekeningen();
   if (t.tab === 'handleiding') toonHandleiding();
   if (t.tab === '3d') t.viewer.resize();

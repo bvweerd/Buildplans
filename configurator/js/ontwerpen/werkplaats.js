@@ -32,7 +32,7 @@ export const zaagbok = { // #29 / #83
         const poly = [[x0, sy * (yF + d), 0], [x0, sy * (yF - d), 0], [x0, sy * (yT - d), Hk], [x0, sy * (yT + d), Hk]];
         b.deel({ naam: 'Poot', doorsnede: poot, poly, n: [1, 0, 0], as: norm([0, sy * (yT - yF), Hk]), lengte: Hk / ca + wp * ta, hoekA: p.spreiding, hoekB: p.spreiding, opmerking: 'uiteinden parallel' });
       }
-      for (const [naam, z0] of [['Kopregel', Hk - 95], ['Dwarsregel', 0.3 * Hk]]) {
+      for (const [naam, z0] of /** @type {[string, number][]} */ ([['Kopregel', Hk - 95], ['Dwarsregel', 0.3 * Hk]])) {
         const ext = yc(z0) + d;
         b.blok({ naam, doorsnede: regel, min: [xr, -ext, z0], max: [xr + 45, ext, z0 + 95] });
         for (const sy of [1, -1]) for (const dz of [-22, 22]) b.schroef({ pos: [s * xf, sy * yc(z0 + 47.5 + dz), z0 + 47.5 + dz], dir: [-s, 0, 0], door: 45, ontvang: 45, inslag: 40, type: 'konstruktionsskruv5', label: 'poot–regel' });
@@ -72,7 +72,7 @@ export const afkortzaagtafel = { // #81
     for (const x0 of potenX) for (const y0 of [yv, ya - 70]) b.blok({ naam: 'Poot', doorsnede: poot, min: [x0, y0, 0], max: [x0 + 45, y0 + 70, H - tb] });
     // dwarsregels (in de diepte) tussen voor- en achterpoot; bij het zaagvak een extra lagere regel binnen het vak
     for (const [i, x0] of potenX.entries()) {
-      for (const [z, naam] of [[H - tb - 95, 'Dwarsregel vleugel'], [150, 'Dwarsregel onder']]) {
+      for (const [z, naam] of /** @type {[number, string][]} */ ([[H - tb - 95, 'Dwarsregel vleugel'], [150, 'Dwarsregel onder']])) {
         b.blok({ naam, doorsnede: reg, min: [x0, yv + 70, z], max: [x0 + 45, ya - 70, z + 95] });
         for (const [y, d] of [[yv, 1], [ya, -1]]) b.schroef({ pos: [x0 + 22.5, y, z + 47.5], dir: [0, d, 0], door: 70, ontvang: D - 140, inslag: 80, type: 'konstruktionsskruv6', label: 'poot–dwarsregel' });
       }
@@ -88,7 +88,7 @@ export const afkortzaagtafel = { // #81
       for (const [x, d] of [[a - 45, 1], [c + 45, -1]]) for (const z of [H - tb - 70, H - tb - 25]) b.schroef({ pos: [x, y0 + 22.5, z], dir: [d, 0, 0], door: 45, ontvang: c - a, inslag: 80, type: 'konstruktionsskruv6', label: 'poot–langsregel' });
     }
     // bladen: vleugels en verlaagd platform, planken 45×145 in de lengte
-    for (const [a, c, z, naam] of [[-X, -xm, H - tb, 'Vleugelplank'], [xm, X, H - tb, 'Vleugelplank'], [-xm, xm, zp - tb, 'Platformplank']]) {
+    for (const [a, c, z, naam] of /** @type {[number, number, number, string][]} */ ([[-X, -xm, H - tb, 'Vleugelplank'], [xm, X, H - tb, 'Vleugelplank'], [-xm, xm, zp - tb, 'Platformplank']])) {
       for (const [y0, y1] of gelijkePlanken(yv, ya, 145, 3)) {
         b.blok({ naam, zicht: 'boven', doorsnede: pl, min: [a, y0, z], max: [c, y1, z + tb], rip: ripMaat(y1 - y0, 145), ripSneden: 1 });
         const xsch = naam === 'Platformplank' ? [a + 22.5, c - 22.5] : a < 0 ? [-X + 22.5, -xm - 22.5] : [xm + 22.5, X - 22.5];

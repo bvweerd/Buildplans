@@ -16,7 +16,9 @@ export function sterkte(c) {
 export function afwerking(c) {
   const { b } = c;
   const zicht = { Staander: 1, 'Ringbalk voor': 1, 'Ringbalk achter': 1, 'Ringbalk vleugel': 1, 'Kopbalk links': 1, 'Kopbalk rechts': 1, Korbeel: 1, Boeideel: 1, Sierlijst: 1, Rabat: 0.6, Deurrabat: 0.6, 'Rabat binnen': 0.6, Vogelschroot: 0.5 };
-  for (const d of b.delen) { if (d.naam in zicht) d.afwerkFactor = zicht[d.naam]; else if (/^(Afschotlat|Dakbeschot|Onderregel|Bovenregel|Stijl|Latei|Kreupele|Wandschoor|Deurstijl|Deurregel|Deurschoor|Balklaag|Zijbalk|Kopbalk tussenwand)/.test(d.naam)) d.afwerken = false; }
+  // alleen wat in zicht is wordt geschilderd (de rest is regelwerk, beschot of balklaag): geen lijst van namen die het
+  // níet zijn, want die raakt bij elk nieuw onderdeel (of een naam uit een bouwsteen) uit de pas
+  for (const d of b.delen) { if (d.naam in zicht) d.afwerkFactor = zicht[d.naam]; else d.afwerken = false; }
 }
 
 export function matenEnInfo(c) {
