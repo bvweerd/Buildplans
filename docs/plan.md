@@ -154,7 +154,7 @@ Buildplans/
 ## 7. Stand en open punten
 
 Gebouwd: catalogus (Byggmax 2026-11-30, aangevuld met Hornbach/Bauhaus), configurator met 3D, werktekeningen,
-handleiding, zaagplan, inkoop, afwerking, kosten, verkoopprijs, galerij, en 115 ontwerpen in 9 categorieën
+handleiding, zaagplan, inkoop, afwerking, kosten, verkoopprijs, galerij, en 116 ontwerpen in 9 categorieën
 (zie de galerij). Lopend werk en ideeën: [open_work.md](open_work.md).
 
 Catalogus, praktisch:

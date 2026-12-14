@@ -243,7 +243,7 @@ function deksels(G, { alle, w }) {
     const lx0 = k === 0 ? -X - 11 : xp[k] + pw / 2 + 2, lx1 = k === n - 1 ? X + 11 : xp[k + 1] + pw / 2 - 2;
     const kx0 = (k === 0 ? xp[0] + pw + 11 : xp[k] + 120) + 10, kx1 = (k === n - 1 ? xp[n] - 11 : xp[k + 1] - 25) - 10;
     b.begin(w && k === 0 ? 'Deksel wintervak' : 'Deksel', 'planken op twee klampen, schort met greep voor, scharnieren achter');
-    deksel(A, { maat: '28x120', s: [yS, yAchter], planken: verdeelPlanken(lx0, lx1, 120, 2, 60), vlak, klampen: kl, kv: kl.map((_, i) => (i === 0 ? [lx0 + 5, lx1 - 5] : [kx0, kx1])), klampMaat: '28x70', plat: true, buiten: true, extra: { opmerking: 'randen afronden; 2 mm spleet' } });
+    deksel(A, { maat: '28x120', s: [yS, yAchter], planken: verdeelPlanken(lx0, lx1, 120, 2, 60), vlak, klampen: kl, kv: /** @type {any} */ (kl.map((_, i) => (i === 0 ? [lx0 + 5, lx1 - 5] : [kx0, kx1]))), klampMaat: '28x70', plat: true, buiten: true, extra: { opmerking: 'randen afronden; 2 mm spleet' } });
     b.blok({ naam: 'Schort deksel', doorsnede: '28x70', min: [lx0, yS, vlak - 70], max: [lx1, yS + tp, vlak], afschuin: { richting: [0, -1, -1], maat: 6 }, opmerking: 'hangt vóór de voorlatten: sluit de bak aan de voorkant' });
     for (const x of [kx0 + 60, (kx0 + kx1) / 2, kx1 - 60]) b.schroef({ pos: [x, yS, vlak - tp / 2], dir: [0, 1, 0], door: tp, ontvang: 70, inslag: 40, type: 'konstruktionsskruv5', label: 'schort–klamp' });
     b.beslag({ id: 'greepstang', pos: [(lx0 + lx1) / 2, yS, vlak - 35], n: [0, -1, 0], as: [1, 0, 0], maat: [180, 12, 30], label: 'greep 160', toelichting: 'deksel optillen' });
@@ -275,7 +275,7 @@ function bodemPlanken(G, w) {
     const y0 = winter ? w.y0 : yv - 17, y1 = winter ? w.y1 : ya;
     b.begin('Bodem', 'planken met 5 mm spleet op drie regels');
     for (const x of [x0 + 10, (x0 + x1) / 2 - 35, x1 - 80]) A.blok('Bodemregel', '45x70', [x, y0, 0], [x + 70, y1, 45], { opmerking: 'plat op de grond (of op een paar tegels)' });
-    laag(A, { naam: 'Bodemplank', maat: '28x120', s: [x0, x1], r: [y0, y1], vlak: 45, spleet: 5, bevestiging: 'buiten', buiten: true, extra: { opmerking: '5 mm spleet: water loopt weg, wormen kunnen erdoor' } });
+    laag(A, { naam: 'Bodemplank', maat: '28x120', s: [x0, x1], r: [y0, y1], vlak: 45, spleet: 5, label: undefined, bevestiging: 'buiten', buiten: true, extra: { opmerking: '5 mm spleet: water loopt weg, wormen kunnen erdoor' } });
     b.eind();
   }
 }

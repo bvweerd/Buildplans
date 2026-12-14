@@ -78,3 +78,14 @@
 | slotbout M10 | slottbult M10 | M10 carriage bolt |
 | voorboren | förborra | pre-drill |
 | afschuinen | fasa | chamfer |
+| muurplaat | hammarband | wall plate |
+| graat (schilddak, piramidedak) | grat | hip (rafter) |
+| keper | sparre | rafter |
+| nokpaal (piramidedak) | kungsstolpe | king post |
+| legnest | värpholk | nest box |
+| zitstok | sittpinne | perch |
+| ren (kippen) | rastgård | run |
+| volièregaas | voliärnät | aviary mesh |
+| wintervak (compost) | vinterfack | winter bay |
+| strövak (compost) | ströfack | litter bay |
+| muisdicht | musäker, skadedjurssäker | mouse-proof, pest-proof |

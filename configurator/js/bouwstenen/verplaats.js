@@ -5,9 +5,11 @@
 //   bouwDeur(p, Bd, { buiten: true, los: false });
 // Het lokale assenstelsel is dat van kozijn.js: de muur ligt in het xz-vlak, de buitenkant aan −y.
 
-let teller = 0;
+// teller per model (op de builder, via de proxy ook bij geneste stukken): scharniergroepen per verplaatst stuk uniek
+// houden, en hetzelfde ontwerp geeft altijd dezelfde nummers, wat er ook eerder in het proces gebouwd is
+const TELLER = Symbol('verplaatst');
 export function verplaatst(b, { o = [0, 0, 0], rot = 0 } = {}) {
-  const id = ++teller;                                    // scharniergroepen per verplaatst stuk uniek houden
+  const id = (b[TELLER] = (b[TELLER] ?? 0) + 1);
   const r = ((Math.round(rot / 90) % 4) + 4) % 4;
   const R = (v) => {
     if (!v) return v;
