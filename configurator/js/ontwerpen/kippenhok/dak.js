@@ -38,7 +38,7 @@ export function dak(c) {
 
   b.begin('Dakconstructie', 'graten van de hoeken naar de nokpaal, kepers op de muurplaten');
   // nokpaal: 120 × 120 op de punt (vlakken haaks op de graten), hangt aan graten en kepers
-  const zNb = Math.min(zgo(sN), zu(rN)) - 40, zNt = zt(0) + RASP / C + 80;
+  const zNb = Math.min(zgo(sN), zu(rN)) - 40, zNt = zt(sN) + (RASP + 11) / C + 150;   // opstand kraag ≥ 125 mm boven de graat
   const m0 = [Math.SQRT1_2, Math.SQRT1_2, 0], w0 = [Math.SQRT1_2, -Math.SQRT1_2, 0], hp = NP / 2;
   const basis = (q, z) => add(add(mul(m0, -hp), mul(w0, q)), [0, 0, z]);
   b.deel({ naam: 'Nokpaal', doorsnede: '120x120', groepen: ['douglas'], poly: [basis(-hp, zNb), basis(hp, zNb), basis(hp, zNt), basis(-hp, zNt)], n: m0, as: [0, 0, 1], opmerking: 'op de punt gezet; de bovenkant steekt door het dak, met een zinken kap' });
@@ -83,28 +83,64 @@ export function dak(c) {
     // onderlaag + shingles op het beschot
     const hS = (l, r, sg) => add(add(P(f, l, r, zt(r)), mul(n, RASP)), mul(f.e, sg * sv));
     b.bekleding({ naam: 'Shingles op onderlaag', poly: [hS(-re, re, -1), hS(re, re, 1), hS(rTop, rTop, 1), hS(-rTop, rTop, -1)], n, as: f.e, t: 5, kleur: '#2f3033', kg: ((re * re - rTop * rTop) / C / 1e6) * 11 });
-    // kraag van zink om de nokpaal
-    const hK = (l, r) => add(add(P(f, l, r, zt(r)), mul(n, RASP + 5)), [0, 0, 0]);
-    b.bekleding({ naam: 'Kraag nokpaal (zink)', poly: [hK(-rTop - 100, rTop + 100), hK(rTop + 100, rTop + 100), hK(sN, sN), hK(-sN, sN)], n, as: f.e, t: 1, kleur: '#8a8f93', kg: 0.3 });
+    // nokstroken: shingles over de graten, van onder naar boven gelegd (de kraag ligt over de bovenste)
+    const hN = (l, r, sg) => add(add(P(f, l, r, zt(r)), mul(n, RASP + 6)), mul(f.e, sg * (RASP + 6) * S));
+    for (const sg of [-1, 1]) b.bekleding({ naam: 'Nokstroken op de graten', poly: [hN(sg * (rN + 40), rN + 40, sg), hN(sg * re, re, sg), hN(sg * (re - 120), re, sg), hN(sg * (rN - 80), rN + 40, sg)], n, as: f.e, t: 4, kleur: '#26272a', kg: 0 });
     // ventilatie: de spleet tussen muurplaat en beschot onder de dakrand, met gaas
     gaas(b, 'Ventilatiegaas dakrand', [P(f, -h, h, Zs), P(f, h, h, Zs), P(f, h, h, zt(h)), P(f, -h, h, zt(h))]);
   }
-  b.bekleding({ naam: 'Kap nokpaal (zink)', poly: [[hp * Math.SQRT2 + 10, 0, zNt], [0, hp * Math.SQRT2 + 10, zNt], [-hp * Math.SQRT2 - 10, 0, zNt], [0, -hp * Math.SQRT2 - 10, zNt]], n: [0, 0, 1], as: [1, 0, 0], t: 1, kleur: '#8a8f93', kg: 0.3 });
+  nokKraag(c, { zt, zNt, rN, sN, n0: (f) => add(mul(f.o, S), [0, 0, C]), P, C });
   b.eind();
 
   const m2 = (4 * (re * re - rTop * rTop)) / C / 1e6;
   dakArtikelen(b, 'shingles', m2);
   b.artikel('droppkant', Math.ceil((8 * re) / 1900), 'druiplijst langs de dakrand, op de hoeken in verstek');
-  b.artikel('fonsterbleck', 1, 'kraag om de nokpaal en kap erop: op maat knippen en zetten');
+  b.artikel('fonsterbleck', 2, 'kraag met opstand om de nokpaal en de kap met schort erop: op maat knippen en zetten');
   b.artikel('kippengaas', Math.ceil((8 * h * (wK / C)) / 1e5) / 10, 'ventilatiestrook onder de dakrand');
   // sterkte: råspont tussen de kepers, kepers en muurplaten (sneeuw Torsby ± 3 kN/m²)
   const q = 3e-3;
   b.buiging({ naam: 'Dakbeschot råspont (sneeuw)', L: hoh, t: RASP, w: 95, P: 0.625 * q * 95 * hoh });
   b.buiging({ naam: 'Keper (sneeuw)', L: (h - rN) / C, t: 45, w: wK, P: 0.625 * q * hoh * (h - rN) });
   b.buiging({ naam: 'Muurplaat (sneeuw)', L: 2 * h - 2 * 95, t: 95, w: 95, P: 0.625 * 0.5 * q * re * re });
-  c.zTop = zNt + 1;
+  c.zTop = zNt + 36;
   c.zEave = zt(re);
   c.dakM2 = m2;
+}
+
+/**
+ * Waterdichting bij de nokpaal, zoals een schoorsteen: een zinken kraag per dakvlak over de shingles en de bovenste
+ * nokstroken, met een opstand van ≥ 125 mm tegen de vlakken van de nokpaal (de onderlaag zit daaronder ook 100 mm
+ * omhoog); daaroverheen een piramidevormige kap die het kopshout afdekt en met een schort van 60 mm over de
+ * opstand valt. Water van de kap loopt over de opstand op de kraag en zo op de shingles.
+ * @param {Hok} c
+ * @param {{ zt: (r: number) => number, zNt: number, rN: number, sN: number, n0: (f: any) => number[], P: Function, C: number }} o
+ */
+function nokKraag(c, { zt, zNt, rN, sN, n0, P, C }) {
+  const { b } = c, d = RASP + 11, zR = (x, y) => zt(Math.max(Math.abs(x), Math.abs(y))) + d / C, zU = zNt - 25;
+  const zink = (naam, poly, nrm, as) => b.bekleding({ naam, poly, n: nrm, as, t: 1, kleur: '#8a8f93', kg: 0.2 });
+  // vlak deel per dakvlak (twee delen: de hoek van de nokpaal wijst naar het midden van het dakvlak)
+  for (const f of VLAKKEN) {
+    const n = n0(f), a = rN + 100;
+    const hK = (l, r) => P(f, l, r, zt(r) + d / C);                     // verticaal verschoven: sluit op de opstand aan
+    zink('Kraag nokpaal (zink)', [hK(-a, a), hK(0, a), hK(0, rN), hK(-sN, sN)], n, f.e);
+    zink('Kraag nokpaal (zink)', [hK(0, a), hK(a, a), hK(sN, sN), hK(0, rN)], n, f.e);
+  }
+  // opstand tegen de vier vlakken van de nokpaal (normaal = richting van de graat), en de kap met schort
+  const hoeken = [];
+  for (const [dx, dy] of [[1, 1], [-1, 1], [-1, -1], [1, -1]]) {
+    const D = [dx * Math.SQRT1_2, dy * Math.SQRT1_2, 0], W = [-D[1], D[0], 0], hp = NP / 2;
+    const m = add(mul(D, hp + 1), [0, 0, 0]), q1 = add(m, mul(W, -hp)), q2 = add(m, mul(W, hp));
+    const at = (q, z) => [q[0], q[1], z];
+    for (const q of [q1, q2]) zink('Opstand kraag (zink)', [at(q, zR(q[0], q[1])), at(m, zR(m[0], m[1])), at(m, zU), at(q, zU)], D, [0, 0, 1]);
+    const s = add(mul(D, hp + 4), [0, 0, 0]), s1 = add(s, mul(W, -hp - 4)), s2 = add(s, mul(W, hp + 4));
+    zink('Kap nokpaal (zink)', [at(s1, zNt - 60), at(s2, zNt - 60), at(s2, zNt), at(s1, zNt)], D, W);
+    hoeken.push(at(s1, zNt));
+  }
+  const top = [0, 0, zNt + 35];
+  for (let i = 0; i < 4; i++) {
+    const A = hoeken[i], B = hoeken[(i + 1) % 4], nrm = norm([(A[0] + B[0]) / 2, (A[1] + B[1]) / 2, 60]);
+    zink('Kap nokpaal (zink)', [A, B, top], nrm, norm([B[0] - A[0], B[1] - A[1], 0]));
+  }
 }
 
 /** Muurplaten 95 × 95: voor en achter over de volle breedte op de palen, de zijplaten ertussen. @param {Hok} c */
