@@ -10,9 +10,12 @@
 // cellplast in de spouw tussen de palen, een binnenwand van planken, een geïsoleerde voorkant en deksel) en strövak.
 import { verdeelPlanken } from '../bouwstenen/verdeel.js';
 import { assen, laag } from '../bouwstenen/basis.js';
-import { deksel, scharnier } from '../bouwstenen/deksel.js';
+import { scharnier } from '../bouwstenen/deksel.js';
+import { dakArtikelen } from '../bouwstenen/dak.js';
 import { sjabloon } from '../taal.js';
-import { afwerkingParameter, bevMatParameter, houtsoortParameter, HOUT_BUITEN } from '../bouwstenen/parameters.js';
+import { afwerkingParameter, bevMatParameter, houtsoortParameter, schroefType, HOUT_BUITEN } from '../bouwstenen/parameters.js';
+
+const add = (a, c) => a.map((v, i) => v + c[i]), mul = (a, s) => a.map((v) => v * s);
 
 const MATERIAAL = {
   gran: { ...HOUT_BUITEN.gran, label: 'Onbehandeld vuren (aanbevolen voor compost voor de moestuin, ± 6–10 jaar)' },
@@ -38,6 +41,8 @@ export default {
     { id: 'muisdicht', label: 'Muisdicht (skadedjurssäker)', groep: 'Gebruik', type: 'vink', standaard: false, hint: 'spleten ≤ 5 mm, bodem met gaas 5 × 5 mm eronder, deksels op alle vakken' },
     { id: 'bodem', label: 'Bodem', groep: 'Gebruik', type: 'keuze', standaard: 'open', opties: [{ waarde: 'open', label: 'open (wormen komen van onderen)' }, { waarde: 'gaas', label: 'gaas 5 × 5 mm' }, { waarde: 'planken', label: 'planken met 5 mm spleet op regels (zoals Torsby)' }], hint: 'muisdicht: altijd een bodem, met gaas eronder' },
     { id: 'deksels', label: 'Deksels (scharnierend)', groep: 'Gebruik', type: 'vink', standaard: false, hint: 'houdt regen en dieren buiten' },
+    { id: 'dekselSoort', label: 'Deksel', groep: 'Gebruik', type: 'keuze', standaard: 'gedeeld', opties: [{ waarde: 'gedeeld', label: 'in twee delen: de voorste helft klapt naar achteren (licht, voor de dagelijkse emmer)' }, { waarde: 'heel', label: 'één deel' }], zichtbaar: (p) => p.deksels || p.muisdicht || p.wintervak || p.gebruik === 'mat', hint: 'onder afschot met dakleer; een ketting houdt het open deksel tegen' },
+    { id: 'voorkant', label: 'Voorkant', groep: 'Gebruik', type: 'keuze', standaard: 'planken', opties: [{ waarde: 'planken', label: 'losse planken (één voor één eruit)' }, { waarde: 'borden', label: 'borden van drie planken met klampen (minder vaak tillen)' }] },
     { id: 'wintervak', label: 'Wintervak (eerste vak geïsoleerd)', groep: 'Gebruik', type: 'vink', standaard: false, hint: '50 mm cellplast in de wanden, voorkant en deksel: de compost blijft in de winter warm' },
     { id: 'strovak', label: 'Laatste vak als strövak', groep: 'Gebruik', type: 'vink', standaard: false, hint: 'voor strooisel (zaagsel, bladeren) bij elke emmer matavfall; dichte tussenwand, zoals de Torsby-tekening' },
     houtsoortParameter(MATERIAAL, 'gran'),
@@ -108,23 +113,7 @@ export default {
       for (const z of [120, H / 2, H - 120]) b.schroef({ paar: true, pos: [xm, yv - ta - tp, z], dir: [0, 1, 0], door: ta + tp, ontvang: pw, inslag: 40, type: 'konstruktionsskruv5', label: 'voorlat–afstandslat–paal' });
     }
     b.eind();
-    const vRijen = verdeelPlanken(0, H, wp, 0);
-    let nVoor = 0;
-    for (let k = 0; k < n; k++) {
-      // van 10 mm vóór de ene paal tot 10 mm vóór de volgende: 2,5 mm vrij van de afstandslat, 35 mm achter de voorlat
-      const xa = xp[k] + pw - 10, xb = xp[k + 1] + 10;
-      for (const r of vRijen) {
-        if (winter && k === 0) b.bekleding({ naam: 'Cellplast EPS 50 (op de voorplank gelijmd)', poly: [[xp[0] + pw + tp + 3, yv - 17, r.a0], [xp[1] - tp - 3, yv - 17, r.a0], [xp[1] - tp - 3, yv - 17, r.a1], [xp[0] + pw + tp + 3, yv - 17, r.a1]], n: [0, 1, 0], as: [1, 0, 0], t: 50, kleur: '#eef0f2', kg: 0.1 });
-        b.blok({ naam: winter && k === 0 ? 'Voorplank wintervak (los, met cellplast)' : 'Voorplank (los)', doorsnede: voorplank, rip: r.rip, ripSneden: 1, min: [xa, yv - ta, r.a0], max: [xb, yv - ta + tv, r.a1], los: 'schuift in de sponning achter de voorlatten', opmerking: muis ? 'los: met het deksel open er van boven uit te tillen' : 'los: er van boven uit te tillen; twee greepgaten' });
-        nVoor++;
-        // twee greepgaten (2× Ø30 h.o.h. 70, ertussen uitzagen) bij de uiteinden: daar is het buigend moment klein
-        if (r.a1 - r.a0 < 80 || muis) continue;                            // muisdicht: geen gaten > 5 mm, van boven uittillen
-        const zm = (r.a0 + r.a1) / 2;
-        for (const xc of [xp[k] + pw + 25 + 110, xp[k + 1] - 25 - 110])
-          b.gat({ pos: [xc - 35, yv - ta, zm], dir: [0, 1, 0], d: 30, L: tv, tot: [xc + 35, yv - ta, zm], label: 'greepgat 30 × 100 (2× Ø30 hart op hart 70, ertussen uitzagen)' });
-      }
-    }
-    void nVoor;
+    voorkant({ b, n, H, xp, yv, pw, tp, ta, wp }, { borden: p.voorkant === 'borden', winter, muis, bodemZ: bodem === 'planken' ? 80 : 0 });
 
     // ---- afdekregels: over de gavels/tussenwanden en de achterwand ----
     if (afdek) {
@@ -144,9 +133,9 @@ export default {
     }
 
     // ---- wintervak, deksels, gaasbodem en de regels van de gemeente ----
-    const G = { b, n, vb, D, H, xp, X, yv, ya, pw, tp, ta, wp, z0, rijen };
+    const G = { b, n, vb, D, H, xp, X, yv, ya, pw, tp, ta, wp, z0, rijen, kStoot, xStoot };
     const w = winter ? wintervak(G) : null;
-    if (metDeksel) deksels(G, { alle: muis || p.deksels, w });
+    if (metDeksel) deksels(G, { alle: muis || p.deksels, w, gedeeld: p.dekselSoort !== 'heel', rho: p.materiaal === 'tryck' ? 600 : 500 });
     if (bodem === 'planken') bodemPlanken(G, w);
     if (bodem === 'gaas' || muis) gaasbodem(G);
     torsby(G, { p, mat, muis, w, strovak });
@@ -166,18 +155,23 @@ export default {
     b.stap('Zaag palen, planken, latten en afdekregels volgens de zaaglijst.');
     b.stap(`Bouw de gavels en tussenwanden plat op de grond: 2 palen, planken met ${g} mm spleet (een latje als afstandhouder), 2 schroeven per paal.`);
     b.stap('Zet de wanden rechtop op tegels of in grondhulzen, haaks en waterpas, en schroef de achterwandplanken achter op de achterpalen (de gavelplanken dekken de uiteinden).');
-    b.stap(muis ? 'Schroef per voorpaal een afstandslat en een voorlat op de voorkant: de voorplanken schuiven er van boven in (geen greepgaten: de bak blijft muisdicht).' : 'Schroef per voorpaal een afstandslat en een voorlat op de voorkant: de voorplanken schuiven er van boven in. Boor in elke voorplank twee greepgaten (2× Ø30, ertussen uitzagen) ± 135 mm van de uiteinden, zodat je ze er uit kunt tillen.');
+    b.stap(muis ? 'Schroef per voorpaal een afstandslat en een voorlat op de voorkant: de voorplanken schuiven er van boven in (geen greepgaten: de bak blijft muisdicht).' : 'Schroef per voorpaal een afstandslat en een voorlat op de voorkant: de voorplanken schuiven er van boven in. Boor in elke ' + (p.voorkant === 'borden' ? 'bovenste plank van een bord' : 'voorplank') + ' twee greepgaten (2× Ø30, ertussen uitzagen) ± 135 mm van de uiteinden, zodat je ze er uit kunt tillen.');
+    if (p.voorkant === 'borden') b.stap('Schroef de voorplanken per drie (of twee) tot een bord: twee klampen 28 × 70 aan de binnenkant, van binnenuit geschroefd. Een bord schuif je in één keer uit de sponning.');
     if (winter) b.stap('Wintervak: schroef de stijlen tegen de achterwand, zet 50 mm cellplast in de spouw tussen de palen en tussen de stijlen, en schroef de binnenwanden er dicht tegen elkaar op. Lijm cellplast op de achterkant van de voorplanken van het wintervak (cellplastlim).');
-    if (metDeksel) b.stap('Schroef de deksels: planken op de klampen (van onderaf), de schort voor op de voorste klamp, de greep op de schort en twee scharnieren achter op deksel en afdekregel.' + (winter ? ' Lijm cellplast onder het deksel van het wintervak, tussen de klampen.' : ''));
+    if (metDeksel) {
+      b.stap('Zaag de opdikkingen schuin (twee uit één plank 45 × 145) en schroef ze op de afdekregels; schroef de dekselregel op zijn kant achter op de afdekregel. Zo ligt het deksel onder afschot: regen loopt naar voren af en drupt via de schort vóór de bak.');
+      b.stap((p.dekselSoort !== 'heel' ? 'Maak per vak twee dekseldelen: ' : 'Maak per vak een deksel: ') + 'planken dwars op twee klampen (van onderaf geschroefd), voor de voorklamp met de schort en de greep. Spijker dakleer (ytpapp) over het deksel en zet het 100 mm om de randen.' + (winter ? ' Lijm cellplast onder het deksel van het wintervak, tussen de klampen.' : ''));
+      b.stap((p.dekselSoort !== 'heel' ? 'Zet twee scharnieren bovenop over de naad (de voorste helft klapt naar achteren op de achterste) en twee achter op dekselregel en deksel. ' : 'Zet twee scharnieren achter op dekselregel en deksel. ') + 'Draai een oogschroef in de achterste klamp en een in de dekselregel en hang de ketting ertussen: open blijft het deksel net over de loodlijn staan en klapt het niet naar achteren.');
+    }
     if (bodem === 'planken') b.stap('Bodem: leg per vak drie regels 45 × 70 plat van voor naar achter en schroef de bodemplanken erop, 5 mm spleet (water loopt weg, wormen kunnen erdoor).');
     if (bodem === 'gaas' || muis) b.stap('Gaas: leg gaas 5 × 5 mm onder de bak, zet het rondom 100 mm omhoog tegen de onderste planken en niet het om de 100 mm vast.' + (muis ? ' Controleer dat nergens een opening groter dan 5 mm blijft.' : ''));
     if (afdek) b.stap('Schroef de afdekregels op de palen: eerst achter over de hele lengte, dan over elke wand tot aan de voorkant van de paal.');
-    b.stap('Schuif de voorplanken in de sponningen. Vul het eerste vak; zet het om naar het tweede als het warm is geworden, en laat het rijpen in het derde.');
+    b.stap((p.voorkant === 'borden' ? 'Schuif de borden in de sponningen.' : 'Schuif de voorplanken in de sponningen.') + ' Vul het eerste vak; zet het om naar het tweede als het warm is geworden, en laat het rijpen in het derde.');
   },
 };
 
 /** Geometrie van de bak, gedeeld door de onderdelen hieronder. */
-/** @typedef {{ b: any, n: number, vb: number, D: number, H: number, xp: number[], X: number, yv: number, ya: number, pw: number, tp: number, ta: number, wp: number, z0: number, rijen: {a0: number, a1: number}[] }} Bak */
+/** @typedef {{ b: any, n: number, vb: number, D: number, H: number, xp: number[], X: number, yv: number, ya: number, pw: number, tp: number, ta: number, wp: number, z0: number, rijen: {a0: number, a1: number}[], kStoot: number, xStoot: number | null }} Bak */
 
 /**
  * Wintervak (vak 1): 50 mm cellplast in de spouw tussen de palen (gavel en tussenwand) en achter (tussen stijlen
@@ -224,39 +218,160 @@ function wintervak(G) {
 }
 
 /**
- * Deksels: per vak (alle) of alleen op het wintervak. Planken 28 × 120 van voor naar achter op twee klampen 28 × 70
- * (plat): voor op de voorplanken, achter vóór de afdekregel – zo zit elke plank op beide klampen. Achter twee
- * scharnieren op de achterkant van deksel en afdekregel (één vlak), voor een schort 28 × 70 over de voorlatten met een
- * greep. Tussen de planken 2 mm, tussen twee deksels 4 mm (≤ 5 mm, muisdicht).
- * @param {Bak} G
- * @param {{ alle: boolean, w: {x0: number, x1: number, y0: number, y1: number} | null }} o
+ * Voorkant per vak: losse planken die achter de voorlatten in de sponning schuiven, of borden van (hooguit) drie
+ * planken met twee klampen 28 × 70 aan de binnenkant (binnen de opening, vrij van palen en afdekregels): minder
+ * vaak tillen. Wintervak: cellplast op de achterkant, bij borden tussen de klampen. Zonder muisdicht twee greepgaten
+ * (in de bovenste plank van elk bord); muisdicht: met het deksel open van boven eruit tillen.
+ * @param {{ b: any, n: number, H: number, xp: number[], yv: number, pw: number, tp: number, ta: number, wp: number }} G
+ * @param {{ borden: boolean, winter: boolean, muis: boolean, bodemZ: number }} o
  */
-function deksels(G, { alle, w }) {
-  const { b, n, H, xp, X, yv, ya, pw, tp, ta } = G;
-  const A = assen(b, { u: [0, 1, 0], v: [1, 0, 0] }), ya0 = ya - pw - 11, yAchter = ya + 39, vlak = H + tp;
-  const yS = yv - ta - 2 * tp - 3;                                    // voorkant schort: 3 mm vóór de voorlatten
-  // klampen langs x: voor (over de volle breedte, vóór de afdekregels), achter (binnen de opening) en bij een diepe bak
-  // een in het midden (sneeuw)
-  const yK0 = yS + tp, yK1 = ya0 - 5 - 70, kl = yK1 - yK0 - 70 > 900 ? [yK0, (yK0 + yK1) / 2, yK1] : [yK0, yK1];
+function voorkant(G, { borden, winter, muis, bodemZ }) {
+  const { b, n, H, xp, yv, pw, tp, ta, wp } = G;
+  const vRijen = verdeelPlanken(0, H, wp, 0), m = vRijen.length;
+  // borden: zo gelijk mogelijk verdeeld, hooguit drie planken per bord
+  const nB = Math.ceil(m / 3), groepen = [];
+  for (let i = 0, j = 0; i < nB; i++) { const k = Math.round(((i + 1) * m) / nB); groepen.push(vRijen.slice(j, k)); j = k; }
+  for (let k = 0; k < n; k++) {
+    const xa = xp[k] + pw - 10, xb = xp[k + 1] + 10, wv = winter && k === 0;
+    const xi0 = xp[k] + pw + (k >= 1 ? tp : 0) + (wv ? tp : 0), xi1 = xp[k + 1] - (wv ? tp : 0);
+    const kl = [xi0 + 15, xi1 - 85];                                     // klampen 70 breed, 15 mm van de wanden
+    const e0 = xp[0] + pw + tp + 3, e1 = xp[1] - tp - 3;                 // cellplast wintervak
+    const naam = wv ? 'Voorplank wintervak (met cellplast)' : 'Voorplank';
+    for (const rij of borden ? groepen : vRijen.map((r) => [r])) {
+      const z0 = rij[0].a0, z1 = rij[rij.length - 1].a1;
+      if (borden) b.begin(wv ? 'Voorbord wintervak' : 'Voorbord', 'planken op twee klampen aan de binnenkant; als één bord in de sponning');
+      for (const r of rij) {
+        if (wv) {
+          const stukken = borden ? [[e0, kl[0] - 2], [kl[0] + 72, kl[1] - 2], [kl[1] + 72, e1]] : [[e0, e1]];
+          for (const [c0, c1] of stukken) b.bekleding({ naam: 'Cellplast EPS 50 (op de voorplank gelijmd)', poly: [[c0, yv - 17, r.a0], [c1, yv - 17, r.a0], [c1, yv - 17, r.a1], [c0, yv - 17, r.a1]], n: [0, 1, 0], as: [1, 0, 0], t: 50, kleur: '#eef0f2', kg: 0.1 });
+        }
+        b.blok({ naam: borden ? naam : `${naam} (los)`, doorsnede: '28x120', rip: r.rip, ripSneden: 1, min: [xa, yv - ta, r.a0], max: [xb, yv - ta + tp, r.a1], los: borden ? 'bord: schuift met de klampen in de sponning achter de voorlatten' : 'schuift in de sponning achter de voorlatten', opmerking: muis ? 'met het deksel open er van boven uit te tillen' : r === rij[rij.length - 1] ? 'twee greepgaten' : undefined });
+        // twee greepgaten (2× Ø30 h.o.h. 70, ertussen uitzagen) bij de uiteinden: daar is het buigend moment klein
+        if (r.a1 - r.a0 < 80 || muis || r !== rij[rij.length - 1]) continue;
+        const zm = (r.a0 + r.a1) / 2;
+        for (const xc of [xp[k] + pw + 25 + 110, xp[k + 1] - 25 - 110])
+          b.gat({ pos: [xc - 35, yv - ta, zm], dir: [0, 1, 0], d: 30, L: tp, tot: [xc + 35, yv - ta, zm], label: 'greepgat 30 × 100 (2× Ø30 hart op hart 70, ertussen uitzagen)' });
+      }
+      if (!borden) continue;
+      const zk0 = Math.max(z0, bodemZ);                                  // vrij van de bodem
+      for (const x0 of kl) {
+        b.blok({ naam: 'Klamp voorbord', doorsnede: '28x70', min: [x0, yv - 17, zk0], max: [x0 + 70, yv + 11, z1], los: 'hoort bij het bord', opmerking: 'aan de binnenkant, binnen de opening' });
+        for (const r of rij) {
+          const a = Math.max(r.a0, zk0), c = Math.min(r.a1, z1);
+          if (c - a > 20) b.schroef({ paar: true, pos: [x0 + 35, yv + 11, (a + c) / 2], dir: [0, -1, 0], door: 28, ontvang: tp, inslag: 20, type: 'trallskruv', label: 'klamp–voorplank (van binnenuit)' });
+        }
+      }
+      b.eind();
+    }
+  }
+}
+
+/**
+ * Deksels: per vak (alle) of alleen op het wintervak, onder afschot met dakleer zodat de regen eraf loopt. Op de
+ * afdekregels van de wanden een opdikking (45 breed, voor 20, achter 120 mm), achter een dekselregel 45 × 120 op
+ * zijn kant; het deksel ligt daarop. Planken 28 × 120 van voor naar achter op klampen; voor een voorklamp die op de
+ * voorlatten rust (dicht: geen muizengat tussen deksel en voorkant) en een schort met greep. Gedeeld: de voorste helft
+ * klapt met twee scharnieren bovenop naar achteren op de achterste (de dagelijkse emmer), het hele deksel draait
+ * achter om de dekselregel. Een ketting tussen de achterste klamp en de dekselregel houdt het open deksel net voorbij
+ * verticaal vast: het klapt niet naar achteren.
+ * @param {Bak} G
+ * @param {{ alle: boolean, w: {x0: number, x1: number, y0: number, y1: number} | null, gedeeld: boolean, rho: number }} o
+ */
+function deksels(G, { alle, w, gedeeld, rho }) {
+  const { b, n, H, xp, X, yv, ya, pw, tp, ta, kStoot, xStoot } = G;
+  const ya0 = ya - pw - 11, yB = ya0 + 45, yS = yv - ta - 2 * tp - 3, zA = H + tp, h0 = 20, hR = 120;
+  const tg = (hR - h0) / (ya0 - yv), cf = Math.cos(Math.atan(tg)), sf = Math.sin(Math.atan(tg));
+  const zu = (y) => zA + h0 + (y - yv) * tg, dz = tp / cf;                 // onderkant deksel; dikte verticaal
+  const nL = [0, -sf, cf], vs = [0, tp * sf, tp * sf * tg];                // normaal; verschuiving: eindvlakken loodrecht
+  const Q = (y, x, h = 0) => [x, y - h * sf, zu(y) + h * cf];
+  
+  // ---- steun: dekselregel achter en opdikkingen op de afdekregels ----
+  b.begin('Afschotregels', 'opdikkingen op de afdekregels en een regel achter: het deksel ligt onder afschot');
+  for (const [a, c] of xStoot === null ? [[-X - 11, X + 11]] : [[-X - 11, xStoot], [xStoot, X + 11]]) b.blok({ naam: 'Dekselregel achter', doorsnede: '45x120', min: [a, ya0, zA], max: [c, yB, zA + hR], opmerking: xStoot === null ? 'op zijn kant op de afdekregel achter' : 'op zijn kant; stoot op het midden van een paal' });
+  for (const [k, x0] of xp.entries()) for (const dx of k === kStoot ? [-24, 24] : [0]) b.schroef({ paar: k !== kStoot, pos: [x0 + pw / 2 + dx, ya0 + 22.5, zA + hR], dir: [0, 0, -1], door: hR, ontvang: H + tp, inslag: tp + 50, type: 'konstruktionsskruv6', label: 'dekselregel–afdekregel–paal' });
+  for (let k = 0; k <= n; k++) {
+    const xw = k === 0 ? -X - 11 : k === n ? X + 11 - 45 : xp[k] + pw / 2 - 22.5, P = (y, z) => [xw, y, z];
+    b.deel({ naam: 'Opdikking deksel', doorsnede: '45x145', poly: [P(yv, zA), P(ya0, zA), P(ya0, zu(ya0)), P(yv, zu(yv))], n: [1, 0, 0], as: [0, 1, 0], opmerking: `schuin gezaagd: ${h0} mm voor, ${hR} mm achter (twee uit één plank)` });
+    for (const y of [yv + 100, Math.min((yv + ya0) / 2 + 60, yv + (70 - h0) / tg)]) b.schroef({ pos: [xw + 22.5, y, zu(y)], dir: [0, 0, -1], door: zu(y) - zA, ontvang: tp, inslag: 20, type: schroefType(zu(y) - zA + 20, true), label: 'opdikking–afdekregel' });
+  }
+  b.eind();
+
+  // ---- deksels: planken dwars (langs x) op twee klampen van voor naar achter, binnen de opening ----
+  const yM = (yS + yB) / 2, kg = { voor: 0, heel: 0, ketting: 0 };
+  const delen = gedeeld ? [{ y0: yS, y1: yM - 2, voor: true }, { y0: yM + 2, y1: yB, voor: false }] : [{ y0: yS, y1: yB, voor: true }];
+  const zT = (y) => zu(y) + dz;
+  let m2 = 0, overspanning = 0;
   for (let k = 0; k < n; k++) {
     if (!alle && !(w && k === 0)) continue;
-    const lx0 = k === 0 ? -X - 11 : xp[k] + pw / 2 + 2, lx1 = k === n - 1 ? X + 11 : xp[k + 1] + pw / 2 - 2;
+    const lx0 = k === 0 ? -X - 11 : xp[k] + pw / 2 + 2, lx1 = k === n - 1 ? X + 11 : xp[k + 1] + pw / 2 - 2, Wl = lx1 - lx0;
     const kx0 = (k === 0 ? xp[0] + pw + 11 : xp[k] + 120) + 10, kx1 = (k === n - 1 ? xp[n] - 11 : xp[k + 1] - 25) - 10;
-    b.begin(w && k === 0 ? 'Deksel wintervak' : 'Deksel', 'planken op twee klampen, schort met greep voor, scharnieren achter');
-    deksel(A, { maat: '28x120', s: [yS, yAchter], planken: verdeelPlanken(lx0, lx1, 120, 2, 60), vlak, klampen: kl, kv: /** @type {any} */ (kl.map((_, i) => (i === 0 ? [lx0 + 5, lx1 - 5] : [kx0, kx1]))), klampMaat: '28x70', plat: true, buiten: true, extra: { opmerking: 'randen afronden; 2 mm spleet' } });
-    b.blok({ naam: 'Schort deksel', doorsnede: '28x70', min: [lx0, yS, vlak - 70], max: [lx1, yS + tp, vlak], afschuin: { richting: [0, -1, -1], maat: 6 }, opmerking: 'hangt vóór de voorlatten: sluit de bak aan de voorkant' });
-    for (const x of [kx0 + 60, (kx0 + kx1) / 2, kx1 - 60]) b.schroef({ pos: [x, yS, vlak - tp / 2], dir: [0, 1, 0], door: tp, ontvang: 70, inslag: 40, type: 'konstruktionsskruv5', label: 'schort–klamp' });
-    b.beslag({ id: 'greepstang', pos: [(lx0 + lx1) / 2, yS, vlak - 35], n: [0, -1, 0], as: [1, 0, 0], maat: [180, 12, 30], label: 'greep 160', toelichting: 'deksel optillen' });
-    for (const x of [lx0 + 150, lx1 - 150]) scharnier(b, { soort: 'gangjarn75', pos: [x, yAchter, vlak], n: [0, 1, 0], as: [1, 0, 0], draaias: [1, 0, 0], groep: 'deksel', toelichting: 'deksel aan de afdekregel achter' });
-    if (w && k === 0) {
-      const y0 = Math.max(kl[0] + 70, w.y0 + 5), y1 = Math.min(kl[kl.length - 1], w.y1 - 5);
-      for (const [a, c] of kl.length === 3 ? [[y0, kl[1]], [kl[1] + 70, y1]] : [[y0, y1]]) b.bekleding({ naam: 'Cellplast EPS 50 (onder het deksel gelijmd)', poly: [[w.x0 + 3, a, vlak - 50], [w.x1 - 3, a, vlak - 50], [w.x1 - 3, c, vlak - 50], [w.x0 + 3, c, vlak - 50]], n: [0, 0, 1], as: [1, 0, 0], t: 50, kleur: '#eef0f2', kg: 0.3 });
+    const kl = [kx0, kx1 - 70];
+    overspanning = Math.max(overspanning, kl[1] - kl[0] - 70);
+    b.begin(w && k === 0 ? 'Deksel wintervak' : 'Deksel', gedeeld ? 'twee delen: de voorste helft klapt bovenop naar achteren, het geheel draait achter' : 'planken op klampen, schort met greep voor, scharnieren achter');
+    let gewHeel = 0;
+    for (const d of delen) {
+      // klampen van voor naar achter: achter de voorklamp (of de naad) tot vóór de dekselregel (of de naad)
+      const ky0 = d.voor ? yv + 2 : d.y0 + 3, ky1 = d.voor && gedeeld ? d.y1 - 3 : ya0 - 3 - 28 * sf;
+      for (const x0 of kl) b.deel({ naam: 'Dekselklamp', doorsnede: '28x70', poly: [Q(ky0, x0), Q(ky0, x0 + 70), Q(ky1, x0 + 70), Q(ky1, x0)], n: mul(nL, -1), as: [0, cf, sf], opmerking: 'plat onder de planken, binnen de opening' });
+      let vol = 2 * 28 * 70 * ((ky1 - ky0) / cf);
+      if (d.voor) {
+        // voorklamp: onderkant plat op voorlatten en voorplanken (dicht), bovenkant onder het deksel
+        const f0 = yS + tp, f1 = yv - 1, z0 = H, o0 = zu(f0) - z0 - 45, o1 = zu(f1) - z0 - 45;
+        b.deel({ naam: 'Voorklamp deksel', doorsnede: '45x95', rip: f1 - f0, ripSneden: 1, poly: [[lx0, f0, z0], [lx1, f0, z0], [lx1, f1, z0], [lx0, f1, z0]], n: [0, 0, 1], as: [1, 0, 0], verschuif: [[0, 0, o0], [0, 0, o0], [0, 0, o1], [0, 0, o1]], opmerking: 'bovenkant schuin (afschot); ligt dicht op de voorlatten' });
+        b.blok({ naam: 'Schort deksel', doorsnede: '28x70', min: [lx0, yS, zu(yS) - 70], max: [lx1, yS + tp, zu(yS)], afschuin: { richting: [0, -1, -1], maat: 6 }, opmerking: 'hangt vóór de voorlatten' });
+        for (const x of [lx0 + 60, (lx0 + lx1) / 2, lx1 - 60]) b.schroef({ pos: [x, yS, zu(yS) - 20], dir: [0, 1, 0], door: tp, ontvang: f1 - f0, inslag: 40, type: 'konstruktionsskruv5', label: 'schort–voorklamp' });
+        b.beslag({ id: 'greepstang', pos: [(lx0 + lx1) / 2, yS, zu(yS) - 40], n: [0, -1, 0], as: [1, 0, 0], maat: [180, 12, 30], label: 'greep 160', toelichting: gedeeld ? 'voorste helft optillen' : 'deksel optillen' });
+        vol += 45 * (f1 - f0) * Wl + 28 * 70 * Wl;
+      }
+      // planken dwars, rijen langs de helling (2 mm spleet), elk op beide klampen en voor op de voorklamp
+      // achteraan een hele plank (ook boven de dekselregel nog op de klampen), een eventuele smalle voor
+      const Ld = (d.y1 - d.y0) / cf;
+      for (const r of verdeelPlanken(0, Ld, 120, 2, 60)) {
+        const y0 = d.y1 - r.a1 * cf, y1 = d.y1 - r.a0 * cf;
+        b.deel({ naam: 'Dekselplank', doorsnede: '28x120', rip: r.rip, ripSneden: 1, poly: [Q(y0, lx0), Q(y0, lx1), Q(y1, lx1), Q(y1, lx0)], n: nL, as: [1, 0, 0], verschuif: [vs, vs, vs, vs], opmerking: 'onder dakleer; 2 mm spleet' });
+        const o0 = Math.max(y0, ky0), o1 = Math.min(y1, ky1 - 30 * sf), yk = (o0 + o1) / 2;
+        if (o1 - o0 > 25) for (const x0 of kl) b.schroef({ paar: o1 - o0 > 60, pos: Q(yk, x0 + 35, -28), dir: nL, door: 28, ontvang: tp, inslag: 20, type: 'trallskruv', label: 'klamp–dekselplank (van onderaf)' });
+        if (d.voor && y0 < yv - 1 && y1 > yS + tp) {
+          const yq = (Math.max(y0, yS + tp) + Math.min(y1, yv - 1)) / 2, door = zu(yq) - H;
+          for (const x of [lx0 + 60, lx1 - 60]) b.schroef({ paar: true, pos: [x, yq, H], dir: [0, 0, 1], door, ontvang: tp, inslag: 20, type: schroefType(door + 20, true), label: 'voorklamp–dekselplank (van onderaf)' });
+        }
+      }
+      // wintervak: 50 mm cellplast onder de planken, tussen de klampen
+      if (w && k === 0) b.bekleding({ naam: 'Cellplast EPS 50 (onder het deksel)', poly: [Q(ky0, kl[0] + 72), Q(ky0, kl[1] - 2), Q(ky1, kl[1] - 2), Q(ky1, kl[0] + 72)], n: mul(nL, -1), as: [1, 0, 0], t: 50, kleur: '#eef0f2', kg: 0.3 });
+      // dakleer over het deel, 100 mm om de randen gezet
+      const T = (y, x) => add(Q(y, x, tp), vs);
+      b.bekleding({ naam: 'Dakleer (ytpapp) op het deksel', poly: [T(d.y0, lx0), T(d.y0, lx1), T(d.y1, lx1), T(d.y1, lx0)], n: nL, as: [1, 0, 0], t: 3, kleur: '#2f3033', kg: 0 });
+      const opp = (Wl * (d.y1 - d.y0)) / cf / 1e6;
+      m2 += ((Wl + 200) * ((d.y1 - d.y0) / cf + 200)) / 1e6;
+      vol += tp * Wl * ((d.y1 - d.y0) / cf);
+      const gew = (vol / 1e9) * rho + opp * 4;
+      if (d.voor) kg.voor = gew;
+      gewHeel += gew;
     }
+    kg.heel = Math.max(kg.heel, gewHeel);
+    // scharnieren: achter op dekselregel en deksel (één vlak), gedeeld ook bovenop over de naad
+    for (const x of [lx0 + 150, lx1 - 150]) scharnier(b, { soort: 'gangjarn75', pos: [x, yB, zT(yB) - 18], n: [0, 1, 0], as: [1, 0, 0], draaias: [1, 0, 0], groep: 'deksel', toelichting: 'deksel aan de dekselregel achter' });
+    if (gedeeld) for (const x of [lx0 + 150, lx1 - 150]) scharnier(b, { soort: 'gangjarn75', pos: add(Q(yM, x, tp), vs), n: nL, as: [1, 0, 0], draaias: [1, 0, 0], groep: 'vouwnaad', toelichting: 'bovenop over de naad: de voorste helft klapt naar achteren' });
+    // ketting: van het achtereind van een klamp naar de voorkant van de dekselregel, lengte zo dat het deksel 100° opengaat
+    const xc = kl[0] + 35, ka = ya0 - 3 - 28 * sf - 40, L0 = Q(ka, xc, -28), Wk = [xc, ya0, zA + 30];
+    const ay = yB, az = zT(yB) - 18, th = (100 * Math.PI) / 180, dy = L0[1] - ay, dzz = L0[2] - az;
+    const Lo = [ay + dy * Math.cos(th) + dzz * Math.sin(th), az - dy * Math.sin(th) + dzz * Math.cos(th)];
+    const lang = Math.hypot(Lo[0] - Wk[1], Lo[1] - Wk[2]), kort = Math.hypot(L0[1] - Wk[1], L0[2] - Wk[2]);
+    const zak = Math.sqrt(Math.max(0, (lang / 2) ** 2 - (kort / 2) ** 2));
+    b.ketting([L0, [xc, (L0[1] + Wk[1]) / 2, (L0[2] + Wk[2]) / 2 - zak], Wk]);
+    kg.ketting = lang;
     b.eind();
   }
+  const nD = alle ? n : 1;
+  b.artikel('katting8', Math.ceil((nD * (kg.ketting + 60)) / 2000), sjabloon('ketting ± {l} cm per deksel: houdt het open deksel tegen (klapt niet naar achteren)', { l: Math.round((kg.ketting + 60) / 10) }));
+  b.artikel('oogschroef', 2 * nD, 'ketting aan de achterste klamp en de dekselregel');
+  dakArtikelen(b, 'ytpapp', m2);
+  b.infoRegel('Deksel', gedeeld
+    ? sjabloon('voorste helft ± {v} kg (optillen ± {fv} kg), heel ± {h} kg (± {fh} kg); afschot {a}°, dakleer', { v: Math.round(kg.voor), fv: Math.round(kg.voor / 2), h: Math.round(kg.heel), fh: Math.round(kg.heel / 2), a: Math.round((Math.atan(tg) * 180) / Math.PI) })
+    : sjabloon('± {h} kg (optillen ± {fh} kg); afschot {a}°, dakleer', { h: Math.round(kg.heel), fh: Math.round(kg.heel / 2), a: Math.round((Math.atan(tg) * 180) / Math.PI) }));
+  if (!gedeeld && kg.heel / 2 > 10) b.melding('let op', sjabloon('Het deksel weegt ± {h} kg: je tilt ± {f} kg aan de greep. Kies een gedeeld deksel: dan til je voor de dagelijkse emmer alleen de voorste helft.', { h: Math.round(kg.heel), f: Math.round(kg.heel / 2) }));
   // sneeuw op het deksel (Torsby ± 3 kN/m²): een dekselplank tussen de klampen
-  const L = kl[1] - kl[0] - 70;   // de grootste overspanning (gelijke vakken)
-  b.buiging({ naam: 'Dekselplank (sneeuw)', L, t: 28, w: 120, n: 1, P: 3e-3 * 120 * L });
+  b.buiging({ naam: 'Dekselplank (sneeuw)', L: overspanning, t: 28, w: 120, n: 1, P: 3e-3 * 120 * overspanning });
 }
 
 /**
