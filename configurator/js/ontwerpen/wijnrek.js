@@ -84,8 +84,8 @@ export default {
     }
 
     // ---- sterkte en stabiliteit ----
-    b.buiging({ naam: 'Regel met volle rij flessen', L: Wi + pt, t: lw, w: lt, n: 1, P: k * FLES.kg * 10 * 0.5 * 1.5 });
-    b.buiging({ naam: 'Ligger (2 flessen)', L: D - 2 * pw - lt, t: lig.t, w: lig.w, n: 1, P: 2 * FLES.kg * 10 * 1.5 });
+    b.buiging({ naam: 'Regel met volle rij flessen', L: Wi + pt, t: lw, w: lt, n: 1, P: k * FLES.kg * 10 * 0.5 * 1.5, duration: 'long' });
+    b.buiging({ naam: 'Ligger (2 flessen)', L: D - 2 * pw - lt, t: lig.t, w: lig.w, n: 1, P: 2 * FLES.kg * 10 * 1.5, duration: 'long' });
     const breedte = 2 * X + 2 * lt;
     if (Htot > 3 * D) {
       b.melding('let op', `Hoog en ondiep (${Htot} mm hoog, ${D} mm diep): zet het rek met 2 hoekijzers vast aan de muur.`);

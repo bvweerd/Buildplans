@@ -232,7 +232,7 @@ function ophanging(p, b, k) {
 /** Sterkte, maten, info en bouwstappen. */
 function sterkteEnInfo(p, b, k) {
   const { Hb, Hs, Lb, X, Xbalk, Xp, cb, d, midden, nr, nz, pw, rugTop, tz, voorvlak, wz, xKett, yA, yF, yR0, yV, zArm } = k;
-  if (p.metFrame) b.buiging({ naam: 'Bovenbalk (2 personen + bank, schommelen ×1,5)', L: 2 * (Xp - pw / 2), t: 195, w: 45, n: 2, P: 1.5 * (1600 + 400) * 0.75 });
+  if (p.metFrame) b.buiging({ naam: 'Bovenbalk (2 personen + bank, schommelen ×1,5)', L: 2 * (Xp - pw / 2), t: 195, w: 45, n: 2, P: 1.5 * (1600 + 400) * 0.75, consequence: 'high' });
   b.buiging({ naam: 'Zitplanken (1 persoon midden)', L: midden ? xKett : 2 * xKett, t: tz, w: wz, n: 2, P: 1000 });
   b.buiging({ naam: 'Rugplank (achterover leunen)', L: 2 * (X - 67.5), t: tz, w: wz, n: 2, P: 400 });
   const perKetting = ((1600 + 400) * 2) / 4 / 10;

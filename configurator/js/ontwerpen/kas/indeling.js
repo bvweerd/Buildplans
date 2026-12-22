@@ -1,6 +1,7 @@
 // Kas: belastingen, spantafstand en -doorsnede, dakgeometrie en de posities van de spanten.
 // Alles komt in één object `c` dat de andere bouwdelen lezen en aanvullen.
 import { rad } from '../../kern/geo.js';
+import { CP, snowShape } from '../../kern/loads.js';
 import { KLEM, SPANT, past, plaatMag, MAXL, PB, NAAD, spantHoh, eindVak, kasLengte } from './maten.js';
 import { WIND_QP, kasNorm } from '../../bouwstenen/parameters.js';
 
@@ -37,10 +38,10 @@ export function indeling(p, b) {
   const a = rad(p.dakhelling), ta = Math.tan(a), ca = Math.cos(a), sa = Math.sin(a);
   // ---- belastingen (Eurocode 1, vereenvoudigd; EN 13031-1: kleinere sneeuw/wind en KFI op γ) ----
   const N = kasNorm(p), g = 1.5 * N.kfi;
-  const sk = +p.sneeuw * N.s, mu = p.dakhelling <= 30 ? 0.8 : (0.8 * (60 - p.dakhelling)) / 30;
+  const sk = +p.sneeuw * N.s, mu = snowShape(p.dakhelling);
   const sD = mu * sk;                                    // sneeuw op het dak, kN/m² (Ce = Ct = 1, onverwarmd)
   const gD = 0.15;                                       // eigen gewicht dak (kanaalplaat + latten), kN/m²
-  const qp = (WIND_QP[p.wind] ?? 0.55) * N.w;           // stuwdruk wind, kN/m² (vb ± 24 m/s, h ± 4 m)
+  const qp = (WIND_QP[p.wind] ?? 0.55) * N.w;           // stuwdruk wind, kN/m² (zie WIND_QP)
   const { k, hoh, lastPlaat, Lsp, S } = spantKeuze(p, b, sD, gD, qp, ca, B, g);
   const SD = +S.split('x')[1];
   const KL = KLEM[p.materiaal], KLT = +KL.lat.split('x')[0];
@@ -69,7 +70,7 @@ export function indeling(p, b) {
 
   // ---- stabiliteit in de lengte: windschoren in de langswanden ----
   const Agevel = (B * H + (B * (Ztop - H)) / 2) / 1e6;   // m²
-  const Fgevel = g * qp * 0.85 * Agevel;               // kN, wind op de kopgevel (rekenwaarde)
+  const Fgevel = g * qp * CP.wall * Agevel;               // kN, wind op de kopgevel (rekenwaarde)
   const schoorKap = 2 * 1.0 * Math.SQRT1_2;              // kN horizontaal per windschoor (2 schroeven 5 mm per eind)
   const vakkenNodig = Math.max(1, Math.ceil(Fgevel / 2 / (2 * schoorKap) - 1e-9));   // per langswand; 2 schoren (onder + boven) per vak
   return {

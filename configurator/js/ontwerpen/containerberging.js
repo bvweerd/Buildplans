@@ -1,7 +1,7 @@
 // Containerberging (soptunnegömma): lattenwanden, kaderdeuren en klepdeksels voor 1–3 containers.
 import { norm, rad } from '../kern/geo.js';
 import { assen, schuinVlak } from '../bouwstenen/basis.js';
-import { HOUT_BUITEN_TRALL, afwerkingParameter, bevMatParameter, getal, houtsoortParameter } from '../bouwstenen/parameters.js';
+import { HOUT_BUITEN_TRALL, afwerkingParameter, bevMatParameter, getal, houtsoortParameter, sneeuwParameter } from '../bouwstenen/parameters.js';
 import { greepgat } from '../bouwstenen/deksel.js';
 import { kaderdeur } from '../bouwstenen/deur.js';
 import { gelijkePlanken, ripMaat } from '../bouwstenen/verdeel.js';
@@ -23,7 +23,7 @@ export const containerberging = { // #26
   parameters: [{ id: 'bakken', label: 'Containers', groep: 'Afmetingen', type: 'getal', min: 1, max: 3, stap: 1, standaard: 2 }, { id: 'type', label: 'Containermaat', groep: 'Afmetingen', type: 'keuze', standaard: '240', opties: Object.entries(BAKKEN).map(([waarde, x]) => ({ waarde, label: x.label })), hint: 'meet je eigen kärl na: de maten verschillen per kommun' },
     { id: 'eigenB', label: 'Breedte container', groep: 'Afmetingen', type: 'getal', eenheid: 'mm', min: 400, max: 900, stap: 5, standaard: 580, zichtbaar: (p) => p.type === 'eigen' },
     { id: 'eigenD', label: 'Diepte container (met handgreep)', groep: 'Afmetingen', type: 'getal', eenheid: 'mm', min: 450, max: 1000, stap: 5, standaard: 740, zichtbaar: (p) => p.type === 'eigen' },
-    { id: 'eigenH', label: 'Hoogte container (met deksel)', groep: 'Afmetingen', type: 'getal', eenheid: 'mm', min: 800, max: 1250, stap: 5, standaard: 1075, zichtbaar: (p) => p.type === 'eigen' }, houtsoortParameter(HOUT_BUITEN_TRALL), bevMatParameter('varmforzinkad'), afwerkingParameter('linoljefarg')],
+    { id: 'eigenH', label: 'Hoogte container (met deksel)', groep: 'Afmetingen', type: 'getal', eenheid: 'mm', min: 800, max: 1250, stap: 5, standaard: 1075, zichtbaar: (p) => p.type === 'eigen' }, houtsoortParameter(HOUT_BUITEN_TRALL), sneeuwParameter(), bevMatParameter('varmforzinkad'), afwerkingParameter('linoljefarg')],
   groepen: (p) => HOUT_BUITEN_TRALL[p.materiaal].groepen,
   bouw(p, b) {
     const bak = p.type === 'eigen' ? { b: p.eigenB, d: p.eigenD, h: p.eigenH } : BAKKEN[p.type] ?? BAKKEN['240'], n = p.bakken;
@@ -125,7 +125,7 @@ export const containerberging = { // #26
       for (const x0 of xf) for (const dx of [12, 33]) b.schroef({ pos: Q(Ls - 47.5, x0 + dx, 22), dir: nn.map((v) => -v), door: 22, ontvang: 70, inslag: 40, type: 'trallskruv', label: 'achterlijst–zijregel' });
     }
     b.melding('info', `Containers ${bak.label} (${bak.b} × ${bak.d} × ${bak.h} mm) passen met ± 70 mm speling opzij. Zet de palen op tegels; verankeren tegen wind kan met grondpennen. Een dekselketting of -stop voorkomt dat het deksel doorslaat.`);
-    b.buiging({ naam: 'Dekselplank (sneeuw 2,5 kN/m²)', L: vak, t: 22, w: 95, n: 1, P: 0.625 * 2.5e-3 * 95 * vak * 1.5 });
+    b.buiging({ naam: 'Dekselplank (sneeuw)', L: vak, t: 22, w: 95, n: 1, P: 0.625 * +p.sneeuw * 1e-3 * 95 * vak * 1.5, duration: 'medium' });
     b.maat('voor', [-X - 22, 0, 0], [X + 22, 0, 0], 'h', 'onder', 0);
     b.maat('voor', [-X - 22, 0, 0], [-X - 22, 0, zT(yv)], 'v', 'links', 0);
     b.maat('zij', [0, yv - 44, 0], [0, ya + 22, 0], 'h', 'onder', 0);

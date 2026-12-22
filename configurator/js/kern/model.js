@@ -7,6 +7,7 @@
 import { parseMaat } from './catalogus.js';
 import { sjabloon } from '../taal.js';
 import { beslagVorm } from './beslagvorm.js';
+import { bendingStrength, creep, GAMMA_D } from './strength.js';
 import { add, sub, mul, dot, cross, len, norm, gem, binnen, omhullende } from './geo.js';
 
 /** Scharnieren: binnen één groep (deur, deksel, raam) moeten ze op één draaias liggen. */
@@ -138,6 +139,7 @@ export class Bouwer {
   /** @type {number} laatst uitgedeelde samenstelling-id */ _samTeller = 0;
   /** @type {import('../typen').Deel[] | undefined} */ _eenheden;   // eerste deel van elke losse eenheid na de eerste
   /** @type {boolean | undefined} */ _eenheidOpen;
+  /** @type {boolean} */ buiten;
   // gezet door bereken.js na de opbouw
   /** @type {number | undefined} */ verdubbeld;
   /** @type {{omgedraaid: number, klossen: number, pockets: number} | undefined} */ verborgen;
@@ -149,10 +151,12 @@ export class Bouwer {
    * @param groepen   toegestane houtgroepen (volgorde = voorkeur)
    * @param bevMat    materiaal bevestiging (rvs_a2, varmforzinkad, ...)
    */
-  constructor(cat, { groepen, bevMat }) {
+  constructor(cat, { groepen, bevMat, buiten = false }) {
     this.cat = cat;
     this.groepen = groepen;
     this.bevMat = bevMat;
+    // staat het ontwerp buiten (klimaatklasse 3 bij de sterktecontrole)? Invoer, geen deel van het model: niet opsombaar
+    Object.defineProperty(this, 'buiten', { value: buiten, enumerable: false });
     /** @type {import('../typen').Deel[]} hout en plaat */
     this.delen = [];
     /** @type {import('../typen').Deel[]} vormen van ijzerwaren (b.beslag, beslagvorm.js) */
@@ -531,9 +535,10 @@ export class Bouwer {
    * Sterktecontrole van een plank op buiging (vereenvoudigd, Eurocode 5-achtig).
    *  soort 'midden'      : puntlast P midden tussen twee steunpunten (overspanning L)
    *  soort 'uitkraging'  : puntlast P op het vrije uiteinde (uitkraging L)
-   *  n planken delen de last. E = 9000 N/mm² (vuren, vochtig buiten), fm,d = 12 N/mm²
-   *  (C24 24 N/mm² × kmod 0,8 / γM 1,3 ≈ 14,8, afgerond voor C14/onbekende klasse),
-   *  belastingfactor 1,5. Doorbuiging max L/200 (overspanning) of L/100 (uitkraging).
+   *  n planken delen de last. E = 9000 N/mm² (aanname tussen C14 en C24), fm,d uit strength.js: sterkteklasse (grade),
+   *  belastingduur (duration: short/medium/long/permanent) en klimaatklasse (serviceClass 1–3, buiten standaard 3).
+   *  Belastingfactor 1,5 × γd: consequence 'low' (meubel, 0,83) of 'high' (dak, bed op hoogte, gebouw: 1).
+   *  Doorbuiging (met kruip bij een blijvende last) max L/200 (overspanning; L/150 met kruip) of L/100 (uitkraging).
    */
   /** Vanaf hier begint een losse eenheid (bv. de tweede bank van een set): eigen samenhang-controle. */
   // Het deel zelf wordt bewaard (geen index in delen): verwijder() verschuift de indexen.
@@ -638,20 +643,21 @@ export class Bouwer {
     }
   }
 
-  buiging({ naam, L, t, w, n = 1, P = 1000, soort = 'midden', E = 9000, fmd = 12, g = 1.5 }) {
+  buiging({ naam, L, t, w, n = 1, P = 1000, soort = 'midden', E = 9000, fmd: eigen, g = 1.5, grade, duration = 'short', serviceClass = this.buiten ? 3 : 1, consequence = 'low', limit = creep(duration, 1) > 1 ? 150 : 200 }) {
     if (!(L > 0)) return;
+    const fmd = eigen ?? Math.round(bendingStrength({ t, w, grade, duration, serviceClass, outdoor: this.buiten }) * 10) / 10;
     const I = (n * w * t ** 3) / 12, W = (n * w * t ** 2) / 6;
     const midden = soort === 'midden';
-    const d = midden ? (P * L ** 3) / (48 * E * I) : (P * L ** 3) / (3 * E * I);
+    const d = (midden ? (P * L ** 3) / (48 * E * I) : (P * L ** 3) / (3 * E * I)) * creep(duration, serviceClass);
     const M = midden ? (P * L) / 4 : P * L;
-    const sigma = (g * M) / W;                        // g: belastingsfactor γ (EN 13031-1: γ·KFI)
-    const max = Math.max(2, midden ? L / 200 : L / 100);
+    const sigma = (g * GAMMA_D[consequence] * M) / W;                        // g: belastingsfactor γ (EN 13031-1: γ·KFI)
+    const max = Math.max(2, midden ? L / limit : L / 100);
     const r = { naam, L, soort, P, n, doorbuiging: d, max, sigma, fmd, ok: sigma <= fmd && d <= max };
     (this.sterkte ??= []).push(r);
     const kg = Math.round(P / 10);
     // sjabloon(): de naam (met lastgeval) los vertalen, niet elke combinatie als eigen sleutel (taal.js)
     const komma = (x) => x.toFixed(1).replace('.', ','), soortTekst = midden ? 'overspanning' : 'uitkraging';
-    if (sigma > fmd) this.melding('fout', sjabloon('Sterkte: {naam} is te zwak – {soort} {L} mm, {kg} kg geeft {sigma} N/mm² (max {fmd}). Kies dikker hout of een kortere overspanning.', { naam, soort: soortTekst, L: Math.round(L), kg, sigma: komma(sigma), fmd }), 'sterkte.breuk');
+    if (sigma > fmd) this.melding('fout', sjabloon('Sterkte: {naam} is te zwak – {soort} {L} mm, {kg} kg geeft {sigma} N/mm² (max {fmd}). Kies dikker hout of een kortere overspanning.', { naam, soort: soortTekst, L: Math.round(L), kg, sigma: komma(sigma), fmd: komma(fmd) }), 'sterkte.breuk');
     else if (d > max) this.melding('let op', sjabloon('Sterkte: {naam} buigt {d} mm door bij {kg} kg (comfortgrens {max} mm) – voelt verend. Dikker hout of kortere {soort} helpt.', { naam, d: komma(d), kg, max: komma(max), soort: soortTekst }), 'sterkte.doorbuiging');
     return r;
   }

@@ -24,6 +24,7 @@ export function bereken(ontwerp, params, cat, opties = {}) {
   const b = new Bouwer(cat, {
     groepen: ontwerp.groepen(p),
     bevMat: p.bevMat ?? ontwerp.bevMat?.(p) ?? 'rvs_a2',
+    buiten: !!ontwerp.buiten,
   });
   try {
     ontwerp.bouw(p, b);

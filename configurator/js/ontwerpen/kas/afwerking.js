@@ -1,5 +1,6 @@
 // Kas: constructieve controle (sterkte, spatkracht, wind, opwaaien), windverband, maten, info en bouwstappen.
 import { norm, volume } from '../../kern/geo.js';
+import { CP } from '../../kern/loads.js';
 import { PLAAT, plaatMag } from './maten.js';
 
 const kN = (v) => v.toFixed(1).replace('.', ',');
@@ -9,19 +10,19 @@ export function constructie(c) {
   const { p, b, g, L, B, H, S, SD, ca, sD, gD, qp, Lsp, Ztop, hoh, xs, tieEvery, m2, ovR, gevels, dl, dr } = c;
   // 1. dakspant op sneeuw (loodrecht op de spant), overspanning = lengte van de spant
   const qSp = ((sD * ca + gD) * ca * hoh) / 1000;
-  b.buiging({ naam: `Dakspant ${S.replace('x', ' × ')} om de ${Math.round(hoh)} mm (sneeuw ${sD.toFixed(2).replace('.', ',')} kN/m² op het dak)`, L: Lsp, t: SD, w: 45, n: 1, P: 0.625 * qSp * Lsp, g });
+  b.buiging({ naam: `Dakspant ${S.replace('x', ' × ')} om de ${Math.round(hoh)} mm (sneeuw ${sD.toFixed(2).replace('.', ',')} kN/m² op het dak)`, L: Lsp, t: SD, w: 45, n: 1, P: 0.625 * qSp * Lsp, g, grade: 'C24', duration: 'medium', serviceClass: 2, consequence: 'high' });
   // 2. spatkracht: per spant H = q·B²/(8·f); spanten zonder dwarsverbinding duwen de bovenregel (plat) opzij
   const qH = ((sD + gD / ca) * hoh) / 1000, fH = Ztop - H;
   const Hsp = (qH * B * B) / (8 * fH);                   // N per spant
-  b.buiging({ naam: `Bovenregel plat (spatkracht ${kN(Hsp / 1000)} kN van een spant tussen twee dwarsverbindingen)`, L: tieEvery * hoh, t: SD, w: 45, n: 1, P: g * Hsp, g });
+  b.buiging({ naam: `Bovenregel plat (spatkracht ${kN(Hsp / 1000)} kN van een spant tussen twee dwarsverbindingen)`, L: tieEvery * hoh, t: SD, w: 45, n: 1, P: g * Hsp, g, grade: 'C24', duration: 'medium', serviceClass: 2, consequence: 'high' });
   const boutKap = 2 * 3.0;                               // kN: 2 bouten M10 in enkelsnede, 45 mm hout (indicatief)
   if ((g * Hsp * tieEvery) / 1000 > boutKap) b.melding('fout', `Dwarsverbinding: spatkracht ${kN((g * Hsp * tieEvery) / 1000)} kN per eind, 2 bouten M10 houden ± ${boutKap} kN. Zet een dwarsverbinding op elk spant.`);
   // 3. stijlen op wind (wand), gevelstijlen op wind (gevel)
-  b.buiging({ naam: `Stijl langswand ${S.replace('x', ' × ')} op wind (qp ${qp.toFixed(2).replace(".", ",")} kN/m²)`, L: H - 90, t: SD, w: 45, n: 1, P: 0.625 * ((g * qp * 0.85 * hoh) / 1000) * (H - 90), g });
-  b.buiging({ naam: `Gevelstijl ${S.replace('x', ' × ')} op wind`, L: H - 90, t: SD, w: 45, n: 1, P: 0.625 * ((g * qp * 0.85 * 500) / 1000) * (H - 90), g });
+  b.buiging({ naam: `Stijl langswand ${S.replace('x', ' × ')} op wind (qp ${qp.toFixed(2).replace(".", ",")} kN/m²)`, L: H - 90, t: SD, w: 45, n: 1, P: 0.625 * ((g * qp * CP.wall * hoh) / 1000) * (H - 90), g, grade: 'C24', serviceClass: 2, consequence: 'high' });
+  b.buiging({ naam: `Gevelstijl ${S.replace('x', ' × ')} op wind`, L: H - 90, t: SD, w: 45, n: 1, P: 0.625 * ((g * qp * CP.wall * 500) / 1000) * (H - 90), g, grade: 'C24', serviceClass: 2, consequence: 'high' });
   // 4. stabiliteit dwars: wind op de langswand → dakvlak → kopgevels (windverband)
   const Alang = (L * (H + (Ztop - H) / 2)) / 1e6;
-  const Fdwars = (g * qp * 0.85 * Alang) / 2;          // kN per kopgevel
+  const Fdwars = (g * qp * CP.wall * Alang) / 2;          // kN per kopgevel
   // 5. fundering: poeren onder elke stijl van de langswanden (de platte voetregel overspant niets) en onder de
   // gevelstijlen om de ≤ 1200 mm (altijd de deurstijlen), of een doorlopende betonband rondom. De poer staat 50 mm
   // naar binnen, zodat het hoekanker aan de binnenkant van stijl + voetregel er ook op ligt.
@@ -63,7 +64,7 @@ export function constructie(c) {
   for (const d of b.delen) G += (volume(d) * 1e-9 * b.cat.dichtheid(d.groep) * 9.81) / 1000;   // kN (dichtheid uit de catalogus)
   G += (m2 * 2.7 * 9.81) / 1000 + bandM3 * 24;
   const Aplan = ((L + 2 * PLAAT) * (B + 2 * ovR)) / 1e6;
-  const Up = Math.max(0, g * qp * 0.6 * Aplan - 0.9 * G);   // kN netto opwaarts (cp,net ± 0,6)
+  const Up = Math.max(0, g * qp * CP.roof * Aplan - 0.9 * G);   // kN netto opwaarts (cp,net 0,9)
   const ankerKap = 2.0;                                  // kN per hoekanker (indicatief, 1 betonschroef + 4 ankerschroeven)
   if (Up / ankers.length > ankerKap) b.melding('let op', `Opwaaien: ${kN(Up)} kN netto opwaarts op ${ankers.length} ankers (${kN(Up / ankers.length)} kN per stuk): gebruik versterkte hoekankers en ${band ? 'een zwaardere band' : 'grotere poeren (≥ 0,1 m³)'}.`);
   if (!band) b.artikel('betongplint', poeren.length, `${poeren.length} poeren ø200 onder de stijlen van de langswanden en onder de gevel- en deurstijlen, tot onder de vorstgrens`);
@@ -122,11 +123,11 @@ export function windverband(c) {
   b.infoRegel('Spatkracht', `${kN(Hsp / 1000)} kN per spant; dwarsverbinding om de ${tieEvery} spanten met 2 × 2 bouten M10`);
   b.infoRegel('Stabiliteit lengte', `wind op de kopgevel ${kN(Fgevel)} kN → ${Math.min(vakkenNodig, nV)} vak(ken) met windschoren per langswand (± ${kN(2 * schoorKap * Math.min(vakkenNodig, nV))} kN per wand)`);
   b.infoRegel('Stabiliteit dwars', `wind op de langswand ${kN(2 * Fdwars)} kN → ${kN(Fdwars)} kN per kopgevel via windverbandstrips (± ${kN(gevelKap)} kN) en het dakverband`);
-  b.infoRegel('Verankering', `${band ? `betonband ${300} × ${400} rondom (${nl2(bandM3)} m³)` : `${nPoer} betonpoeren ø200`}, ${nAnker} hoekankers 90 × 90 × 40; eigen gewicht ± ${kN(G)} kN, opwaartse wind ${kN(g * qp * 0.6 * Aplan)} kN (netto ${kN(Up)} kN, ± ${ankerKap} kN per anker)`);
+  b.infoRegel('Verankering', `${band ? `betonband ${300} × ${400} rondom (${nl2(bandM3)} m³)` : `${nPoer} betonpoeren ø200`}, ${nAnker} hoekankers 90 × 90 × 40; eigen gewicht ± ${kN(G)} kN, opwaartse wind ${kN(g * qp * CP.roof * Aplan)} kN (netto ${kN(Up)} kN, ± ${ankerKap} kN per anker)`);
   // sterkte als % van wat de norm vraagt (zwakste onderdeel; 100 % = precies genoeg)
   const zwak = (b.sterkte ?? []).map((r) => ({ r, pct: Math.min(r.fmd / r.sigma, r.max / r.doorbuiging) * 100 })).sort((a2, c2) => a2.pct - c2.pct)[0];
   if (zwak) b.infoRegel('Sterkte', `${zwak.pct > 300 ? 'ruim (> 300 %)' : `${Math.floor(zwak.pct)} %`} van wat de norm vraagt (100 % = precies genoeg); zwakste: ${zwak.r.naam.split(' (')[0].toLowerCase()}`);
-  b.melding('info', `Doorrekening is vereenvoudigd (${N.kfi < 1 ? 'EN 13031-1' : 'Eurocode'}-achtig, indicatief) – laat bij een bygglov of bij twijfel een constructeur meekijken. Sneeuwzone: kaart van Boverket (EKS). De kas draagt de volle sneeuwlast: vegen is niet nodig, maar een dak zonder sneeuw laat in de winter meer licht door.`);
+  b.melding('info', `Doorrekening is vereenvoudigd (${N.kfi < 1 ? 'EN 13031-1' : 'Eurocode'}-achtig, indicatief) – laat bij een bygglov of bij twijfel een constructeur meekijken. Sneeuwzone: kaart van Boverket (BFS 2024:6). De kas draagt de volle sneeuwlast: vegen is niet nodig, maar een dak zonder sneeuw laat in de winter meer licht door.`);
   if (N.kfi < 1) b.melding('info', `Rekenbasis ${N.naam}: de kas is berekend op een ontwerplevensduur van 15 jaar (minder sneeuw en wind dan bij een gebouw). Klasse A: de doorbuiging blijft begrensd, zodat de kanaalplaat in de profielen blijft. Vraagt de gemeente een bouwvergunning, dan rekent zij meestal met de Eurocode (EKS).`);
 }
 

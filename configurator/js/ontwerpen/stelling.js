@@ -113,7 +113,7 @@ function bouwStelling(p, b, preset) {
   // sterkte
   const veld = (B - st) / nVelden;
   const q = preset.lastPerM ?? 0.5;
-  b.buiging({ naam: `Legbordplank (${preset.lastNaam ?? '50 kg/m'})`, L: veld, t: tp, w: breedte, n: 1, P: 0.625 * q * veld * (breedte / D) * 2 });
+  b.buiging({ naam: `Legbordplank (${preset.lastNaam ?? '50 kg/m'})`, L: veld, t: tp, w: breedte, n: 1, P: 0.625 * q * veld * (breedte / D) * 2, duration: 'long' });
   if (H > 1000) { b.melding('let op', 'Hoge stelling: aan de muur verankeren met 2 hoekijzers.'); b.muuranker({ kant: 1, toelichting: 'stelling aan de muur' }); }
 
   b.maat('voor', [-B / 2, 0, H], [B / 2, 0, H], 'h', 'boven', 0);

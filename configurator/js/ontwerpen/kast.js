@@ -140,7 +140,7 @@ function bouwKast(p, b, preset) {
 
   // sterkte: verdeelde last (boeken) → equivalente puntlast 0,625·q·L
   const q = preset.lastPerM ?? 0.25;
-  b.buiging({ naam: `Legplank vol ${preset.lastNaam ?? 'boeken'}`, L: wc + t, t, w: Dk, n: 1, P: 0.625 * q * (wc + t) * (Dk / 300) });
+  b.buiging({ naam: `Legplank vol ${preset.lastNaam ?? 'boeken'}`, L: wc + t, t, w: Dk, n: 1, P: 0.625 * q * (wc + t) * (Dk / 300), duration: 'long' });
   if (H > 1000 || H > 3 * D) {
     b.melding('let op', 'Hoge kast: zet hem met 2 hoekijzers aan de muur vast (kantelgevaar, zeker met kinderen).');
     b.muuranker({ kant: 1, toelichting: 'kast aan de muur verankeren' });
@@ -451,7 +451,7 @@ function massiefSterkteEnInfo(c) {
   const { p, b, preset, D, H, k, R, X, tp, wp, ov, cw, hr, zbot, xL, yv, bw, xT, yTa } = c;
   // ---- sterkte, stabiliteit ----
   const q = preset.lastPerM ?? 0.25;
-  b.buiging({ naam: `Legplank vol ${preset.lastNaam ?? 'boeken'}`, L: cw, t: tp, w: p.verlijmd ? D : bw, n: 1, P: 0.625 * q * cw * ((p.verlijmd ? D : bw) / 300) });
+  b.buiging({ naam: `Legplank vol ${preset.lastNaam ?? 'boeken'}`, L: cw, t: tp, w: p.verlijmd ? D : bw, n: 1, P: 0.625 * q * cw * ((p.verlijmd ? D : bw) / 300), duration: 'long' });
   if (H > 1000 || H > 3 * D) {
     b.melding('let op', 'Hoge kast: zet hem met 2 hoekijzers aan de muur vast (kantelgevaar, zeker met kinderen).');
     b.muuranker({ kant: 1, toelichting: 'kast aan de muur verankeren' });

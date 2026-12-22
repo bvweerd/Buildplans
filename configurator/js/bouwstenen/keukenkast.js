@@ -246,7 +246,7 @@ function frontenMaken(b, o, k) {
       const Lv = vakken[0][1] - vakken[0][0], w = D - 30;
       // met voorlat: gelijkwaardige dikte uit I = w·t³/12 + t·(t + 40)³/12
       const tEq = Lv > 900 ? Math.cbrt(t ** 3 + (t * (t + 40) ** 3) / w) : t;
-      b.buiging({ naam: Lv > 900 ? 'Legplank met voorlat (borden, pannen)' : 'Legplank (borden, pannen)', L: Lv, t: tEq, w, P: 0.625 * 0.5 * Lv, E: pl.soort === 'mdf' ? 3500 : 8000, fmd: pl.soort === 'mdf' ? 8 : 20 });
+      b.buiging({ naam: Lv > 900 ? 'Legplank met voorlat (borden, pannen)' : 'Legplank (borden, pannen)', L: Lv, t: tEq, w, P: 0.625 * 0.5 * Lv, E: pl.soort === 'mdf' ? 3500 : 8000, fmd: pl.soort === 'mdf' ? 8 : 20, duration: 'long' });
     }
   };
   for (const [i, f] of uit.entries()) {

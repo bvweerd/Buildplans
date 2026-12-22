@@ -76,8 +76,8 @@ export const saunabank = { // #86
         for (const x0 of xs) b.schroef({ pos: [x0 + 22.5, 0, (q.a0 + q.a1) / 2], dir: [0, -1, 0], door: 45, ontvang: tl, inslag: 18, type: 'konstruktionsskruv5', label: 'ruglat van achteren (vóór montage op de wand)' });
       }
     }
-    b.buiging({ naam: 'Zitlat (persoon 100 kg op 2 latten)', L: (L - 85) / (n - 1), t: tl, w: 90, n: 2, P: 1000 });
-    b.buiging({ naam: 'Ligger boven (persoon 100 kg)', L: Db - 110, t: 70, w: 45, n: 1, P: 1000 });
+    b.buiging({ naam: 'Zitlat (persoon 100 kg op 2 latten)', L: (L - 85) / (n - 1), t: tl, w: 90, n: 2, P: 1000, consequence: 'high' });
+    b.buiging({ naam: 'Ligger boven (persoon 100 kg)', L: Db - 110, t: 70, w: 45, n: 1, P: 1000, consequence: 'high' });
     b.melding('info', 'In de sauna: zitlatten van espen of els (geen vuren – hars en heet), RVS-schroeven en alleen van onderaf, onbehandeld laten of met saunaolie (paraffine). Houd 10 mm tussen latten en wand voor luchtcirculatie.');
     b.maat('zij', [0, -(onder ? Db + Do : Db), 0], [0, 0, 0], 'h', 'onder', 0);
     b.maat('zij', [0, 0, 0], [0, 0, Hb], 'v', 'rechts', 0);

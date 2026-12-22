@@ -9,7 +9,7 @@ export function fundering(c) {
     b.blok({ naam: 'Staander', doorsnede: '150x150', min: [x0, y0, 0], max: [x0 + P, y0 + P, hP], afschuin: { richting: [0, 0, -1], maat: 5 }, opmerking: 'voet vrij van de grond op een paalvoet; kopse kant onder verzegelen' });
     b.beslag({ id: 'stolpsko', pos: [x0 + 75, y0 + 75, 0], n: [0, 0, -1], as: [1, 0, 0], maat: [150, 150, 5], label: 'paalvoet', toelichting: 'staander op de betonpoer' });
   }
-  b.artikel('betongplint', palen.size, `${palen.size} poeren ø200, 600 diep (onder de vorstgrens), paalvoet met ankerstaaf ingieten`);
+  b.artikel('betongplint', palen.size, `${palen.size} poeren tot onder de vorstgrens, met voetplaat en gewicht volgens de info (Poer per paal), paalvoet met ankerstaaf ingieten`);
 }
 
 /** Ringbalken voor/achter, kopbalken (ook de tussenwand van de berging) en de balken van de vleugel. */

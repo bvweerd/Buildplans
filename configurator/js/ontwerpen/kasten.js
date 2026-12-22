@@ -2,7 +2,7 @@
 import { maakKast } from './kast.js';
 import { parseMaat } from '../kern/catalogus.js';
 import { boxParameters, boxVak, boxInfo } from '../bouwstenen/boxen.js';
-import { past } from '../bouwstenen/balk.js';
+import { past, blijvend } from '../bouwstenen/balk.js';
 
 export const boekenkast = maakKast({ // #49
   id: 'boekenkast', naam: 'Boekenkast', sv: 'Bokhylla', categorie: 'Woonkamer',
@@ -69,7 +69,7 @@ export const boxenstelling = maakKast({
       const { t: ps, w: pd } = parseMaat(p.staander);
       // legplank: dikker als de gekozen plank onder de volle boxen te veel doorbuigt (4 grote boxen op een rij)
       const dBox = Math.max(d, 2 * pd + 60);
-      const houdt = (m) => { const { t, w } = parseMaat(m); return past(t, w, cw, (q * w) / dBox); };
+      const houdt = (m) => { const { t, w } = parseMaat(m); return past(t, w, cw, (q * w) / dBox, 1.5, blijvend(t, w)); };
       const legplank = [p.legplank, '45x95', '45x120'].find(houdt) ?? '45x120';
       if (legplank !== p.legplank) b.aangepast(`Legplanken ${legplank.replace('x', ' × ')}: ${p.legplank.replace('x', ' × ')} buigt onder ${p.perVak} volle ${x.naam} over ${Math.round(cw)} mm te veel door.`);
       const tp = parseMaat(legplank).t;
