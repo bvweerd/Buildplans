@@ -8,7 +8,7 @@ import { createRequire } from 'node:module';
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const { chromium } = createRequire(import.meta.url)('playwright');
-export const { leesParams } = await import(pathToFileURL(path.join(ROOT, 'configurator/js/app/params.js')).href);
+export const { readParams } = await import(pathToFileURL(path.join(ROOT, 'configurator/js/app/params.js')).href);
 
 const TYPES = {
   '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css',
@@ -25,7 +25,7 @@ export async function startServer() {
     fs.createReadStream(f).pipe(res);
   });
   await new Promise((ok) => server.listen(0, ok));
-  return { basis: `http://localhost:${server.address().port}/configurator/`, sluit: () => server.close() };
+  return { basis: `http://localhost:${server.address().port}/configurator/`, close: () => server.close() };
 }
 
 /**
@@ -40,7 +40,7 @@ export async function startBrowser() {
     b = await chromium.launch({ executablePath: pad });
   }
   // de configurator neemt de taal van de browser over: de tools zien de Nederlandse UI, tenzij TAAL=en|sv
-  const nieuw = b.newPage.bind(b), locale = { en: 'en-GB', sv: 'sv-SE' }[process.env.TAAL] ?? 'nl-NL';
-  b.newPage = (/** @type {any} */ opties = {}) => nieuw({ locale, ...opties });
+  const fresh = b.newPage.bind(b), locale = { en: 'en-GB', sv: 'sv-SE' }[process.env.UI_LANG] ?? 'nl-NL';
+  b.newPage = (/** @type {any} */ options = {}) => fresh({ locale, ...options });
   return b;
 }

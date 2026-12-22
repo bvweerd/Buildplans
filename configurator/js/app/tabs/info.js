@@ -1,35 +1,35 @@
 // Zijbalk onder het formulier: kerngegevens, samenvatting van de controle en de meldingen; plus de
 // melding over de 3D-weergave. Zuivere functies res → html.
-import { esc, kr, t } from '../opmaak.js';
+import { esc, kr, t } from '../markup.js';
 
 export function infoHtml(res) {
-  return `<dl>${res.model.info.map((i) => `<dt>${esc(t(i.label))}</dt><dd>${esc(t(i.waarde))}</dd>`).join('')}
-    <dt>${t('Hout')}</dt><dd>${kr(res.kosten.hout)}</dd><dt>${t('Bevestiging')}</dt><dd>${kr(res.kosten.bevestiging)}</dd><dt>${t('Afwerking')}</dt><dd>${kr(res.kosten.afwerking)}</dd></dl>`;
+  return `<dl>${res.model.info.map((i) => `<dt>${esc(t(i.label))}</dt><dd>${esc(t(i.value))}</dd>`).join('')}
+    <dt>${t('Timber')}</dt><dd>${kr(res.costs.wood)}</dd><dt>${t('Fasteners')}</dt><dd>${kr(res.costs.fastening)}</dd><dt>${t('Finish')}</dt><dd>${kr(res.costs.finish)}</dd></dl>`;
 }
 
-export function controleHtml(res) {
-  const c = res.controle, nFout = c.meldingen.filter((m) => m.type === 'fout').length;
-  const uitkomst = nFout ? t('{n} probleem/problemen (zie hieronder)', { n: nFout }) : t('geen problemen gevonden');
-  return `<div class="melding ${nFout ? 'fout' : 'ok'}"><strong>${t('Controle:')}</strong> ${t('{delen} onderdelen, {bouten} bouten en {schroeven} schroeven nagelopen op overlap, uitstekende of missende schroeven, randafstand en samenhang', c.telling)} – ${uitkomst}.</div>`;
+export function verifyHtml(res) {
+  const c = res.verify, nError = c.messages.filter((m) => m.type === 'error').length;
+  const outcome = nError ? t('{n} problem(s) (see below)', { n: nError }) : t('no problems found');
+  return `<div class="message ${nError ? 'error' : 'ok'}"><strong>${t('Check:')}</strong> ${t('{parts} parts, {bolts} bolts and {screws} screws checked for overlap, protruding or missing screws, edge distances and connectivity', c.tallyList)} – ${outcome}.</div>`;
 }
 
-const KLASSE = { fout: 'fout', 'let op': 'letop', info: 'info' };
-const KOP = { fout: 'Fout', 'let op': 'Let op' };
+const GRADE = { error: 'error', 'warning': 'warning', info: 'info' };
+const HEAD = { error: 'Error', 'warning': 'Note' };
 
-export function meldingenHtml(res) {
-  return res.model.meldingen.map((x) => `<div class="melding ${KLASSE[x.type] ?? 'info'}"><strong>${esc(t(KOP[x.type] ?? 'Info'))}:</strong> ${esc(t(x.tekst))}</div>`).join('');
+export function messagesHtml(res) {
+  return res.model.messages.map((x) => `<div class="message ${GRADE[x.type] ?? 'info'}"><strong>${esc(t(HEAD[x.type] ?? 'Info'))}:</strong> ${esc(t(x.text))}</div>`).join('');
 }
 
 /**
  * Melding over de 3D-weergave: geel als een instelling is aangepast, rood als het ontwerp niet te bouwen is
  * (er staat dan nog het laatste geldige ontwerp). null als er niets te melden is.
- * @returns {{ klasse: string, html: string } | null}
+ * @returns {{ grade: string, html: string } | null}
  */
-export function afgekeurd(res) {
-  if (res.model.delen.length) {
-    const aan = res.model.aanpassingen ?? [];
-    return aan.length ? { klasse: 'afgekeurd aangepast', html: `<strong>${t('Instelling aangepast')}</strong><br>${aan.map((a) => esc(t(a))).join('<br>')}` } : null;
+export function rejected(res) {
+  if (res.model.parts.length) {
+    const on = res.model.adjustments ?? [];
+    return on.length ? { grade: 'rejected adjusted', html: `<strong>${t('Setting adjusted')}</strong><br>${on.map((a) => esc(t(a))).join('<br>')}` } : null;
   }
-  const fouten = res.model.meldingen.filter((m) => m.type === 'fout').map((m) => esc(t(m.tekst)));
-  return { klasse: 'afgekeurd', html: `<strong>${t('Deze instellingen zijn niet te bouwen')}</strong>${fouten.length ? `<br>${fouten.join('<br>')}` : ''}<br><small>${t('Je ziet nog het laatste geldige ontwerp.')}</small>` };
+  const errors = res.model.messages.filter((m) => m.type === 'error').map((m) => esc(t(m.text)));
+  return { grade: 'rejected', html: `<strong>${t('These settings cannot be built')}</strong>${errors.length ? `<br>${errors.join('<br>')}` : ''}<br><small>${t('You are still seeing the last valid design.')}</small>` };
 }

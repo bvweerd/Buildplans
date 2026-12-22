@@ -1,0 +1,128 @@
+// Leunende ladder tegen de muur: twee schuine stijlen (parallellogram), met
+// horizontale legplanken op klosjes (ladderrek, plantentrap) of sporten van rondhout
+// (handdoekenladder). Bovenregel achter voor stijfheid, bovenkant aan de muur zetten.
+import { parseSize } from '../core/catalogue.js';
+import { rad, norm } from '../core/geo.js';
+import { finishParameter, speciesParameter, WOOD_OUTSIDE } from '../blocks/parameters.js';
+
+const MAT_OUTSIDE = WOOD_OUTSIDE;
+
+/** preset: {id,naam,sv,categorie,beschrijving,buiten,soort:'legplank'|'sport',std,bereik} */
+export function makeLadder(preset) {
+  const s = preset.std, r = preset.range, outside = !!preset.outside;
+  const rung = preset.kind === 'rung';
+  return {
+    id: preset.id, name: preset.name, sv: preset.sv, category: preset.category, outside, description: preset.description,
+    parameters: [
+      { id: 'height', label: 'Height', group: 'Dimensions', type: 'number', unit: 'mm', min: r.height[0], max: r.height[1], step: 10, defaultValue: s.height },
+      { id: 'width', label: 'Width', group: 'Dimensions', type: 'number', unit: 'mm', min: r.width[0], max: r.width[1], step: 10, defaultValue: s.width },
+      { id: 'corner', label: 'Angle to the wall', group: 'Dimensions', type: 'number', unit: '°', min: 8, max: 25, step: 1, defaultValue: s.corner },
+      { id: 'treads', label: rung ? 'Number of rungs' : 'Number of shelves', group: 'Dimensions', type: 'number', min: 2, max: r.treads ?? 8, step: 1, defaultValue: s.treads },
+      ...(outside ? [speciesParameter(MAT_OUTSIDE)] : []),
+      { id: 'stile', label: 'Stiles', group: 'Material', type: 'choice', defaultValue: s.stile, options: (outside ? ['45x70', '45x95'] : ['45x45', '45x70', '21x69', '21x95']).map((m) => ({ value: m, label: m.replace('x', ' × ') + ' mm' })) },
+      ...(rung ? [] : [{ id: 'board', label: 'Shelves', group: 'Material', type: 'choice', defaultValue: s.board, options: (outside ? ['28x120', '28x145', '22x95'] : ['21x95', '21x118', '22x145']).map((m) => ({ value: m, label: m.replace('x', ' × ') + ' mm' })) }]),
+      finishParameter(outside ? 'woodOil' : 'furnitureOil'),
+    ],
+    groups: (p) => (outside ? MAT_OUTSIDE[p.material].groups : ['planed', 'structural', 'panel', 'dowelRod']),
+    fixMat: () => (outside ? 'stainless_a2' : 'galvanised'),
+    build(p, b) { buildLadder(p, b, preset); },
+  };
+}
+
+function buildLadder(p, b, preset) {
+  const outside = !!preset.outside, rung = preset.kind === 'rung';
+  const { t: ts, w: ws } = parseSize(p.stile);              // ts langs X, ws in het schuine vlak
+  const H = p.height, Bw = p.width, a = rad(p.corner), ta = Math.tan(a), ca = Math.cos(a);
+  const wh = ws / ca;
+  const yA = (z) => -(H - z) * ta;                           // achterkant stijl; muur op y = 0
+  const yV = (z) => yA(z) - wh;                              // voorkant stijl
+  const xi = Bw / 2 - ts;                                    // binnenkant stijl
+  const screw = outside ? 'structuralScrew5' : 'woodScrew';
+
+  for (const s of [1, -1]) {
+    const x0 = s > 0 ? xi : -Bw / 2;
+    const poly = [[x0, yV(0), 0], [x0, yA(0), 0], [x0, yA(H), H], [x0, yV(H), H]];
+    b.part({ name: 'Stile', section: p.stile, poly, n: [1, 0, 0], as: norm([0, ta, 1]), length: H / ca + ws * ta, angleA: p.corner, angleB: p.corner, remark: 'both ends parallel, horizontal when installed' });
+  }
+  // bovenregel achter tegen de muur
+  const zBR = H - 80;
+  const br = rung ? '21x43' : '21x69';
+  const { t: tbr, w: wbr } = parseSize(br);
+  // bovenregel binnen de stijl op zijn laagste punt (stijl helt naar achter)
+  const yBR = yA(zBR) - 2;
+  b.block({ name: 'Top rail', section: br, groups: outside ? ['pressureTreated', 'deckingBoards', 'planed'] : ['planed'], min: [-xi, yBR - tbr, zBR], max: [xi, yBR, zBR + wbr] });
+  // twee deuvels Ø8 per uiteinde + lijm (geen schroefkoppen in de zijkant van de stijlen)
+  for (const s of [1, -1]) for (const dz of [-0.25, 0.25]) b.hole({ pos: [s * (xi - 25), yBR - tbr / 2, zBR + wbr / 2 + dz * wbr], dir: [s, 0, 0], d: 8, L: 25 + Math.min(25, ts - 8), label: 'dowel Ø8 + glue (top rail–stile)' });
+  b.glue(2);
+  b.article('woodDowel', 4, 'top rail in the stiles');
+
+  const z0 = rung ? 300 : 250, zN = H - (rung ? 150 : 250);
+  const minDist = rung ? 180 : 200;                       // vrije ruimte voor potten / handdoeken
+  const nMax = Math.max(1, Math.floor((zN - z0) / minDist) + 1);
+  let n = p.treads;
+  if (n > nMax) { b.adjusted( `At ${H} mm height at most ${nMax} ${rung ? 'rungs' : 'shelves'} fit (at least ${minDist} mm between them): ${nMax} used.`); n = nMax; }
+  // gelijkmatig verdeeld tussen onderste en bovenste positie; één legplank halverwege
+  const zs = n === 1 ? [Math.round((z0 + zN) / 2)] : Array.from({ length: n }, (_, i) => Math.round(z0 + (i * (zN - z0)) / (n - 1)));
+
+  if (rung) {
+    const r = '27x27';
+    for (const z of zs) {
+      const yc = (yA(z) + yV(z)) / 2;
+      const rungPart = b.block({ name: 'Rung (round rod ø27)', section: r, groups: ['dowelRod'], min: [-xi, yc - 13.5, z - 13.5], max: [xi, yc + 13.5, z + 13.5] });
+      // sport 15 mm in een geboord gat in elke stijl (pen-in-gat) + lijm: niets zichtbaar aan de buitenkant
+      rungPart.length += 2 * Math.min(15, ts - 10); rungPart.remark = `${2 * Math.min(15, ts - 10)} mm longer: ${Math.min(15, ts - 10)} mm in each stile (hole Ø27)`;
+      for (const s of [1, -1]) b.hole({ pos: [s * (xi - 10), yc, z], dir: [s, 0, 0], d: 27, L: 10 + Math.min(15, ts - 10), label: 'hole Ø27 for the rung (+ glue)' });
+      b.glue(2);
+    }
+    b.bending({ name: 'Rung (wet towels, 5 kg)', L: 2 * xi, t: 27, w: 27, n: 1, P: 50 });
+  } else {
+    const { t: tp, w: wp } = parseSize(p.board);
+    const kl = '21x43', { t: tk, w: wk } = parseSize(kl);
+    for (const [iz, z] of zs.entries()) {
+      b.begin(`Shelf ${iz + 1} (from the bottom)`, 'boards on two blocks; blocks against the stiles');
+      // klosje aan de binnenkant van elke stijl, binnen het stijl-bereik op die hoogte
+      // klosje loopt van de voorkant van de stijl tot tegen de muur; vast in het deel dat tegen de stijl ligt
+      const za = z - wk, ya0 = yV(z) + 3, ya1 = -5, yStile = (yV(z) + yA(za)) / 2;
+      for (const s of [1, -1]) {
+        const x0 = s > 0 ? xi - tk : -xi;
+        b.block({ name: 'Small block', section: kl, groups: outside ? ['pressureTreated', 'deckingBoards', 'planed'] : ['planed'], min: [x0, ya0, za], max: [x0 + tk, ya1, z] });
+        b.screw({ pos: [s > 0 ? x0 : x0 + tk, yStile, za + wk / 2], dir: [s, 0, 0], through: tk, receive: ts, type: outside ? 'structuralScrew5' : 'woodScrew', label: 'small block–stile (+ glue)' });
+        b.glue(1);
+      }
+      // legplanken van voorkant stijl tot tegen de muur
+      const D = -5 - yV(z);
+      // volle planken; de achterste plank in de lengte rippen zodat de legplank tot tegen de muur loopt
+      let np = Math.max(1, Math.ceil((D + 5) / (wp + 5) - 1e-6)), gap = 5;
+      let final = D - (np - 1) * (wp + gap);
+      if (final < 25 && np > 1) { np -= 1; final = D - (np - 1) * (wp + gap); }
+      if (final > wp) { gap = 5 + (final - wp) / Math.max(1, np - 1); final = wp; }
+      const widths = Array.from({ length: np }, (_, i) => (i === np - 1 ? Math.min(wp, final) : wp));
+      let y0 = yV(z);
+      for (const wE of widths) {
+        b.block({ name: 'Shelf', visible: 'upper', section: p.board, min: [-xi, y0, z], max: [xi, y0 + wE, z + tp], rip: Math.abs(wE - wp) > 0.01 ? wE : undefined, ripCuts: 1 });
+        const ys = Math.min(ya1 - 8, Math.max(ya0 + 8, y0 + wE / 2));
+        if (ys > y0 + 5 && ys < y0 + wE - 5) for (const s of [1, -1]) b.screw({ fromRear: true, pos: [s * (xi - tk / 2), ys, z + tp], dir: [0, 0, -1], through: tp, receive: wk, type: outside ? 'deckScrew' : 'woodScrew', label: 'shelf–small block' });
+        else b.message('warning', 'A shelf lies in front of/behind the cleat: glue it or put an extra lath under it.');
+        y0 += wE + gap;
+      }
+      b.end();
+    }
+    const Dmax = -5 - yV(zs[0]);
+    b.bending({ name: 'Shelf (10 kg pots/books)', L: 2 * xi - tk, t: tp, w: Math.min(wp, Dmax), n: 1, P: 100, duration: 'long' });
+    b.infoLine('Shelf depth', `${Math.round(-5 - yV(zs[zs.length - 1]))}–${Math.round(Dmax)} mm (deeper at the bottom)`);
+  }
+  b.message('warning', 'Fix the ladder to the wall at the top (angle bracket or hanging eye), certainly with children or cats in the house.');
+  b.wallAnchor({ side: 1, explanation: 'top against the wall' });
+
+  b.size('side', [0, yV(0), 0], [0, 0, 0], 'h', 'lower', 0);
+  b.size('side', [0, 0, 0], [0, 0, H], 'v', 'right', 0);
+  b.size('front', [-Bw / 2, 0, H], [Bw / 2, 0, H], 'h', 'upper', 0);
+  b.text('side', [0, yV(0) + 30, 150], `${p.corner}°`);
+  b.infoLine('Outside dimension (W × D × H)', `${Bw} × ${Math.round(-yV(0))} × ${H} mm`);
+
+  b.step('Cut the stiles with both ends parallel at the angle (cut one, use that as a template).');
+  b.step(rung ? 'Drill holes in the stiles for the rungs (Ø4, screw from outside into the end of the round rod) and glue.' : 'Glue and screw the blocks to the inside of the stiles, measured level (the stiles are angled!).');
+  b.step('Join the stiles with the top rail and check that the ladder is not skewed.');
+  if (!rung) b.step('Lay the shelves on the blocks and screw them on.');
+  b.step('Set the ladder against the wall and fix the top.');
+}

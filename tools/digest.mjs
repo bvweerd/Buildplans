@@ -10,13 +10,13 @@ const hash = (rows) => crypto.createHash('sha1').update(JSON.stringify(rows)).di
 export function digest(r) {
   const m = r.model;
   return {
-    parts: m.delen.length,
-    geometry: hash(m.delen.map((d) => [num(d.t), num(d.w), num(d.lengte), num(d.hoekA), num(d.hoekB), ...flat(d.onder), ...flat(d.boven)])),
-    fastenings: hash(m.bevestiging.map((s) => [num(s.d), num(s.L), ...flat(s.pos), ...flat(s.dir)])),
-    strength: hash((m.sterkte ?? []).map((s) => [num(s.L), num(s.P), num(s.doorbuiging), num(s.max), num(s.sigma), num(s.fmd)])),
-    messages: ['fout', 'let op', 'info'].map((x) => m.meldingen.filter((q) => q.type === x).length),
-    cutLengths: hash(r.zaagplan.secties.map((s) => s.stukken.map((p) => num(p.lengte)).sort((a, b) => a - b)).sort((a, b) => String(a).localeCompare(String(b)))),
-    weight: Math.round(r.gewicht * 100) / 100,
-    price: r.kosten.totaal,
+    parts: m.parts.length,
+    geometry: hash(m.parts.map((d) => [num(d.t), num(d.w), num(d.length), num(d.angleA), num(d.angleB), ...flat(d.lower), ...flat(d.upper)])),
+    fastenings: hash(m.fastening.map((s) => [num(s.d), num(s.L), ...flat(s.pos), ...flat(s.dir)])),
+    strength: hash((m.strength ?? []).map((s) => [num(s.L), num(s.P), num(s.deflection), num(s.max), num(s.sigma), num(s.fmd)])),
+    messages: ['error', 'warning', 'info'].map((x) => m.messages.filter((q) => q.type === x).length),
+    cutLengths: hash(r.cutPlan.sections.map((s) => s.pieces.map((p) => num(p.length)).sort((a, b) => a - b)).sort((a, b) => String(a).localeCompare(String(b)))),
+    weight: Math.round(r.weight * 100) / 100,
+    price: r.costs.total,
   };
 }

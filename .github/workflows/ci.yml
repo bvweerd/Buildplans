@@ -30,14 +30,14 @@ jobs:
       - run: npm test
       # every design × random settings: no exceptions, no check errors, defaults without red messages
       - run: npm run check
-      # every design equal to tools/snapshot.json (a deliberate change: npm run snapshot -- --bijwerken)
+      # every design equal to tools/snapshot.json (a deliberate change: npm run snapshot -- --update)
       - run: npm run snapshot
       # type check (JSDoc)
-      - run: npm run typen
+      - run: npm run types
       # layers with one direction and no import cycles (docs/architectuur.md)
-      - run: npm run lagen
-      # every fixed UI text has an English and a Swedish translation (configurator/i18n/)
-      - run: npm run vertaling
+      - run: npm run layers
+      # every fixed UI text has a Dutch and a Swedish translation (configurator/i18n/)
+      - run: npm run translation
 
   browser:
     name: Manual fits the page
@@ -58,18 +58,18 @@ jobs:
         run: npx playwright install --with-deps chromium
       - if: steps.pw-cache.outputs.cache-hit == 'true'
         run: npx playwright install-deps chromium
-      - run: npm run handleidingcheck
+      - run: npm run manualcheck
       # the real page loads and draws, without console errors or failed requests (also catches a wrong CSP or import map)
-      - run: node tools/beeld.mjs nachtkastje
+      - run: node tools/images.mjs nightstand
 
   model-texts:
-    name: Texts from the model translated (${{ matrix.taal }})
+    name: Texts from the model translated (${{ matrix.language }})
     runs-on: ubuntu-latest
     timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
-        taal: [en, sv]
+        language: [nl, sv]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
@@ -77,7 +77,7 @@ jobs:
       - run: npm ci
       # every design (default + 10 random settings) through form, tabs, drawings and manual: no text from the model
       # without a translation. With 3 settings about 200 texts of less common choices stayed out of sight.
-      - run: node tools/vertaalverzamel.mjs ${{ matrix.taal }} -n 10 --streng
+      - run: node tools/translationgaps.mjs ${{ matrix.language }} -n 10 --strict
 
   secrets:
     name: Secret scan
