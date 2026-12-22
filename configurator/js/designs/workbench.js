@@ -19,7 +19,7 @@ export default {
     { id: 'height', label: 'Working height', group: 'Dimensions', type: 'number', unit: 'mm', min: 750, max: 1050, step: 10, defaultValue: 900, hint: 'rule of thumb: wrist height with arms hanging' },
     { id: 'overhang', label: 'Top overhang', group: 'Dimensions', type: 'number', unit: 'mm', min: 0, max: 100, step: 5, defaultValue: 40, hint: 'handy for clamping to the top' },
     ...topParameters({ inside: true, defaultValueType: 'glued', defaultValueSection: '45x145', sectionList: [
-      ['45x145', 'structuralTimber'], ['45x120', 'structuralTimber'], ['45x95', 'structuralTimber'], ['21x118', 'planed pine'], ['22x145', 'baspanel (rough)']] }).map((x) => (x.id === 'topDirection' ? { ...x, defaultValue: 'length' } : x)),
+      ['45x145', 'structural timber'], ['45x120', 'structural timber'], ['45x95', 'structural timber'], ['21x118', 'planed pine'], ['22x145', 'baspanel (rough)']] }).map((x) => (x.id === 'topDirection' ? { ...x, defaultValue: 'length' } : x)),
     { id: 'leg', label: 'Legs', group: 'Base', type: 'choice', defaultValue: '45x95', options: [{ value: '45x95', label: '45 × 95 mm' }, { value: '70x70', label: '70 × 70 mm' }, { value: '95x95', label: '95 × 95 mm' }] },
     { id: 'rail', label: 'Rails', group: 'Base', type: 'choice', defaultValue: '45x95', options: [{ value: '45x95', label: '45 × 95 mm' }, { value: '45x120', label: '45 × 120 mm' }, { value: '45x145', label: '45 × 145 mm' }] },
     { id: 'lowerBoard', label: 'Lower shelf', group: 'Base', type: 'tick', defaultValue: true },

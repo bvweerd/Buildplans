@@ -39,7 +39,7 @@ function build(p, b) {
     b.block({ name: 'Foot beam', visible: 'upper', section: '45x145', min: [xc - 22.5, -D / 2, 0], max: [xc + 22.5, D / 2, zV], chamfer: { direction: [0, 0, 1], size: 40 } });
     b.block({ name: 'Upright', section: '70x70', min: [xc - 35, -35, zV], max: [xc + 35, 35, zR] });
     b.hole({ pos: [xc, 0, zV + 60], dir: [0, 0, -1], d: 16, L: 120, label: 'dowel Ø16 × 120 + glue (upright–foot beam)' });
-    b.glueLineStrokeLine([xc - 35, 0, zV], [xc + 35, 0, zV]);
+    b.glueSeamLine([xc - 35, 0, zV], [xc + 35, 0, zV]);
     for (const e of [1, -1]) {
       const Y = (d) => e * (35 + d);
       knee(b, { name: 'Foot knee brace', size: '45x70', corner: [xc - 22.5, Y(0), zV], post: [0, 0, 1], beam: [0, e, 0], r: k, n: [1, 0, 0],
@@ -53,7 +53,7 @@ function build(p, b) {
   b.block({ name: 'Top rail', section: '45x95', min: [-X, -22.5, zR], max: [X, 22.5, H] });
   for (const s of [1, -1]) {
     b.hole({ pos: [xs(s), 0, zR + 60], dir: [0, 0, -1], d: 16, L: 120, label: 'dowel Ø16 × 120 + glue (top rail–upright)' });
-    b.glueLineStrokeLine([xs(s) - 35, 0, zR], [xs(s) + 35, 0, zR]);
+    b.glueSeamLine([xs(s) - 35, 0, zR], [xs(s) + 35, 0, zR]);
     const Xk = (d) => s * (X - 70 - d), k = Math.min(220, X - 70 - 25);
     knee(b, { name: 'Upper knee brace', size: '45x70', corner: [Xk(0), -22.5, zR], post: [0, 0, -1], beam: [-s, 0, 0], r: k, n: [0, 1, 0],
       fastening: { a: 55, post: { receive: 70, insertion: 40, type: 'structuralScrew5', label: 'knee brace–upright' }, beam: { receive: 95, insertion: 45, type: 'structuralScrew5', label: 'knee brace–top rail' } } });

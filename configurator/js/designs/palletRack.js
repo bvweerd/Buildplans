@@ -142,10 +142,10 @@ function buildPalletRack(p, b) {
       d.glued = true;
       for (const ys of [yF + SY / 2, yB + SY / 2]) {
         for (const dx of [-22, 22]) b.hole({ pos: [x0 + sX / 2 + dx, ys, zt + Math.min(12, tp - 9)], dir: [0, 0, -1], d: 8, L: 40, label: 'dowel Ø8 × 40 + glue (capping board–upright)' });
-        b.glueLineStrokeLine([x0 + 8, ys, zt], [x0 + sX - 8, ys, zt]);
+        b.glueSeamLine([x0 + 8, ys, zt], [x0 + sX - 8, ys, zt]);
         nDowel += 2;
       }
-      for (const yl of [-Y + TL / 2, Y - TL / 2]) b.glueLineStrokeLine([x0 + 8, yl, zt], [x0 + sX - 8, yl, zt]);
+      for (const yl of [-Y + TL / 2, Y - TL / 2]) b.glueSeamLine([x0 + 8, yl, zt], [x0 + sX - 8, yl, zt]);
       b.glue(1);
     }
     b.article('woodDowel', nDowel, 'dowels Ø8 × 40 capping board–upright (fluted, with wood glue)');

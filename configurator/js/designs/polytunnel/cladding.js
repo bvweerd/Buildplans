@@ -53,13 +53,13 @@ export function roofCladding(b, p, k) {
 // around a post 95 × 95 on its own footing (within the curve of the side wall, clear of the door); control box with thermostat inside
 // on the door post of the rear end wall
 export function rollMotor(b, p, k) {
-  const { B, L, R, V, jaw, archM, outsideFacet, cs, doorTop, doorH, dl, dr, facadeOpp, got, hRole, spacing, nB, seamStiles, sheet, role, sR } = k;
+  const { B, L, R, V, jaw, archM, outsideFacet, cs, doorTop, doorH, dl, dr, facadeOpp, got, hRole, spacing, nB, seamStuds, sheet, role, sR } = k;
   const motor = role && p.rollingUp === 'motor';
   const MOT = { out: 140, x: L + 80, off: Math.min(1000, dl - 140 - 250), hP: 700 };
   const motorSideWall = (side, ys) => {
     const yb = side < 0 ? 0 : B, yP = yb - side * MOT.off, xP = MOT.x, PW = 95;
     b.begin('Roller motor', 'roller motor on the end of the roller tube, climbing arm on the motor post on a post base');
-    b.newOnesUnit();                                  // the post stands free of the tunnel on its own footing
+    b.newUnit();                                  // the post stands free of the tunnel on its own footing
     b.block({ name: 'Motor post', section: '95x95', ...(b.cat.searchSection('95x95', MAT[p.material].groups) ? {} : { groups: ['pressureTreated'] }), min: [xP - PW / 2, yP - PW / 2, 0], max: [xP + PW / 2, yP + PW / 2, MOT.hP], chamfer: { direction: [0, 0, 1], size: 10 }, remark: 'on a post base on its own concrete footing, outside the rear gable; pivot point of the climbing arm at the top' });
     b.hardware({ id: 'postShoe96', pos: [xP, yP, 0], n: [0, 0, -1], as: [1, 0, 0], size: [100, 100, 5], label: 'motor post base', explanation: 'on the concrete footing (anchor rod cast in)' });
     b.hole({ pos: [xP - PW / 2, yP, 60], dir: [1, 0, 0], d: 11, L: PW, label: 'hole Ø11 carriage bolt M10 through post base and post (at the post base)' });
@@ -133,13 +133,13 @@ export function rollMotor(b, p, k) {
     const lText = `${got ? '2 × ' : ''}${pieces.length > 1 ? `(${PB} × ${pieces[0]} + ${PB} × ${pieces[1]})` : `${PB} × ${pieces[0]}`}`;
     // end walls: vertical strips PB wide, up to below the arch; a sheet above the door, the strips next to it from a second sheet (together
     // ≤ PB) or each from its own sheet
-    const sideB = R - (PB + 10) / 2, nStrip = seamStiles.length ? (2 * sideB + 10 <= PB ? 2 : 3) : Math.ceil((2 * R) / PB), facadeL = sheetL(V.top), nFacade = 2 * nStrip;
+    const sideB = R - (PB + 10) / 2, nStrip = seamStuds.length ? (2 * sideB + 10 <= PB ? 2 : 3) : Math.ceil((2 * R) / PB), facadeL = sheetL(V.top), nFacade = 2 * nStrip;
     const roofM2 = (nH * widths.length * PB * pieces.reduce((x, y) => x + y, 0)) / 1e6, facadeM2 = (nFacade * PB * facadeL) / 1e6;
     m2 = roofM2 + facadeM2;
-    const prof = (nH * seams.length * Lb + (pieces.length > 1 ? nH * widths.length * PB : 0) + 2 * (archM + 2 * ZC) + 2 * L + 2 * (2 * doorH + doorTop) + 2 * 2 * R + 2 * seamStiles.length * V.top) / 1000;
+    const prof = (nH * seams.length * Lb + (pieces.length > 1 ? nH * widths.length * PB : 0) + 2 * (archM + 2 * ZC) + 2 * L + 2 * (2 * doorH + doorTop) + 2 * 2 * R + 2 * seamStuds.length * V.top) / 1000;
     b.article('multiwall10', Math.ceil(m2), `roof ${widths.length} × ${lText} (${k} bays per sheet${sawn ? `, ${sawn} sawn in width` : ''}${pieces.length > 1 ? ', horizontal seam on a purlin' : ''}), end walls ${nFacade} sheets ${PB} × ${facadeL} (per end one above the door, the strips beside it ${nStrip === 2 ? 'from one sheet' : 'each from one sheet'}; seams on a facade stud); channels along the arch, vertical in the end wall`);
-    b.article('pcprofiel', Math.ceil(prof), `H-profile on the ${seams.length} sheet seams (on an arch)${pieces.length > 1 ? ' and the horizontal seam' : ''} and in the end wall, U-profile + anti-dust tape at the edges`);
-    if (got) b.article('pcprofiel', Math.ceil(L / 1000), 'ridge profile (hinged ridge profile or two U-profiles under a cover strip) over the ridge, screwed to the ridge purlin');
+    b.article('pcProfile', Math.ceil(prof), `H-profile on the ${seams.length} sheet seams (on an arch)${pieces.length > 1 ? ' and the horizontal seam' : ''} and in the end wall, U-profile + anti-dust tape at the edges`);
+    if (got) b.article('pcProfile', Math.ceil(L / 1000), 'ridge profile (hinged ridge profile or two U-profiles under a cover strip) over the ridge, screwed to the ridge purlin');
     b.article('sheetScrew', Math.ceil((m2 * 6) / 100), '± 6 screws per m², pre-drill hole 2 mm larger (set out)');
     b.infoLine('Polycarbonate sheet', `${sheet.b} wide over ${k} bays of ${Math.round(spacing)} mm; seams with an H-profile on ${seams.length} arches, screwed through the sheet on the other arches`);
     if (Lb > 7000) b.message('info', `Multiwall sheet: the arch is ${nl(Lb / 1000, 1)} m long (from sill plate to ${got ? 'ridge' : 'sill'}); longer than 7 m: two sheets with a horizontal seam (H-profile) on a purlin.`);

@@ -28,7 +28,7 @@ export default {
     const A = axes(b, {});
     const ML = +p.mattressL, MB = +p.mattressB, zB = p.height, stack = p.type === 'bunkBed';
     const xm = ML / 2 + 10, ym = MB / 2 + 10;          // inside of the posts (10 mm play around the mattress)
-    const lat = '34x70', { t: tl, w: wl } = parseSize(lat);
+    const lath = '34x70', { t: tl, w: wl } = parseSize(lath);
     const zRail = zB + Math.max(320, p.mattress + 160 + 10);   // top of the guard rail
     const H = zRail;                                     // posts up to the top of the guard rail
     const zLower = 300;                                  // slats of the lower bed
@@ -61,7 +61,7 @@ export default {
       }
     };
 
-    const ctx = { A, H, endGrain, along, lat, stack, tl, wl, xm, ym, zB, zLower, zRail };
+    const ctx = { A, H, endGrain, along, lath, stack, tl, wl, xm, ym, zB, zLower, zRail };
     Object.assign(ctx, beds(p, b, ctx));
     endPanels(p, b, ctx);
     ladder(p, b, ctx);
@@ -72,7 +72,7 @@ export default {
 
 /** Bed below and/or above: side beams, end beams, slats; the loft bed has an end rail below. */
 function beds(p, b, ctx) {
-  const { A, endGrain, along, lat, stack, tl, wl, xm, ym, zB, zLower, zRail } = ctx;
+  const { A, endGrain, along, lath, stack, tl, wl, xm, ym, zB, zLower, zRail } = ctx;
   const ladderX = p.ladderPlace === 'middle' ? 0 : xm - 70 - 330;   // centre of the ladder
   const xa = ladderX - 200, xb = ladderX + 200;                       // opening between the ladder stiles
   const bed = (zL, upper) => {
@@ -95,7 +95,7 @@ function beds(p, b, ctx) {
     // slatted base: ± 50 mm between slats, slats up to the posts
     const ylat = ym + 25;
     for (const q of distribution(-xm, xm, wl, 50, 'equal')) {
-      b.block({ name: 'Slat', section: lat, rip: q.rip, ripCuts: q.rip ? 1 : 0, min: [q.a0, -ylat, zL - tl], max: [q.a1, ylat, zL] });
+      b.block({ name: 'Slat', section: lath, rip: q.rip, ripCuts: q.rip ? 1 : 0, min: [q.a0, -ylat, zL - tl], max: [q.a1, ylat, zL] });
       for (const s of [1, -1]) b.screw({ fromRear: true, pos: [(q.a0 + q.a1) / 2, s * (ym + 2.5), zL], dir: [0, 0, -1], through: tl, receive: 45, type: 'woodScrew', label: 'slat–slat rail (from below)' });
     }
     if (upper) {
@@ -219,7 +219,7 @@ function strengthAndInfo(p, b, ctx) {
 
   b.step('Cut all parts (cut-list), sand and round over all edges (children\'s hands!). Varnish or oil preferably before assembly.');
   b.step('Glue and screw the corner blocks against the ends of the beams and guard rails (2 screws into the beam).');
-  b.step('Make the two end frames: 2 uprights + end beam (and) + end panel battens; screw the blocks into the uprights and the end panel boards from inside through the battens.');
+  b.step('Make the two end frames: 2 uprights + end beam(s) + end panel battens; screw the blocks into the uprights and the end panel boards from inside through the battens.');
   b.step('Stand the end frames up and join them with the side beams (blocks in the uprights). Measure the diagonals. Screw the slat rails against the side beams.');
   b.step('Fit guard rails; on the ladder side they end at the ladder stiles. Screw the ladder stiles from inside through the side beam(s), rungs on the blocks.');
   b.step('Fix the slats from below through the slat rails. Anchor the bed to the wall with angle brackets.');

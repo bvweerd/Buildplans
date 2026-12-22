@@ -226,7 +226,7 @@ function solidCarcass(c) {
       for (const sx of [-1, 1]) {
         const xv = sx < 0 ? -X + ps : X - ps;
         for (const z of [zr0 + 17, zbot - 17]) A.hole([xv - sx * 25, y0 + 10.5, z], [sx, 0, 0], { d: 8, L: 50, label: 'dowel Ø8 × 50 + glue (bottom rail–upright, 25 mm into each part)' });
-        b.glueLineStrokeLine(A.p(xv, y0 + 10.5, zr0 + 3), A.p(xv, y0 + 10.5, zbot - 3));
+        b.glueSeamLine(A.p(xv, y0 + 10.5, zr0 + 3), A.p(xv, y0 + 10.5, zbot - 3));
         b.glue(1);
         c.nDowel = (c.nDowel ?? 0) + 2;
       }

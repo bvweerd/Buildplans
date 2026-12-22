@@ -26,7 +26,7 @@ export const pictureFrame = { // #57
     piece('Top rail', [[-B / 2, Ho - w], [B / 2, Ho - w], [Bo / 2, Ho], [-Bo / 2, Ho]], [1, 0, 0], Bo);
     piece('Side batten', [[-Bo / 2, 0], [-B / 2, w], [-B / 2, Ho - w], [-Bo / 2, Ho]], [0, 0, 1], Ho);
     piece('Side batten', [[Bo / 2, 0], [Bo / 2, Ho], [B / 2, Ho - w], [B / 2, w]], [0, 0, 1], Ho);
-    for (const [sx, sz] of [[-1, 0], [1, 0], [-1, 1], [1, 1]]) b.glueLineStrokeLine([sx * B / 2, 0, sz ? Ho - w : w], [sx * Bo / 2, 0, sz ? Ho : 0]);   // mitres
+    for (const [sx, sz] of [[-1, 0], [1, 0], [-1, 1], [1, 1]]) b.glueSeamLine([sx * B / 2, 0, sz ? Ho - w : w], [sx * Bo / 2, 0, sz ? Ho : 0]);   // mitres
     b.glue(4);
     b.message('info', `Rout a 8 × ${Math.min(10, t - 6)} mm rebate on the back (router, rebate bit). Have the glass/mirror and backing board (e.g. plywood 4 mm) cut to ${B + 16} × ${H + 16} mm.`);
     b.size('front', [-Bo / 2, 0, Ho], [Bo / 2, 0, Ho], 'h', 'upper', 0);
@@ -53,7 +53,7 @@ export const christmasTree = { // #91
   fixMat: () => 'galvanised',
   build(p, b) {
     const H = p.height, Bmax = p.width, n = p.laths;
-    const foot = '45x45', post = '45x45', lat = '21x43';
+    const foot = '45x45', post = '45x45', lath = '21x43';
     const Lv = Math.max(400, Bmax * 0.6);
     // cross foot: continuous piece along X, two half pieces along Y against it (same level)
     b.begin('Cross base', 'continuous piece with two half pieces against it');
@@ -80,11 +80,11 @@ export const christmasTree = { // #91
       const [fx, fy] = surfaces[i % 4];
       if (fy !== 0) {
         const y0 = fy < 0 ? -22.5 - 21 : 22.5;
-        b.block({ name: 'Slat', section: lat, min: [-L / 2, y0, z - 21.5], max: [L / 2, y0 + 21, z + 21.5] });
+        b.block({ name: 'Slat', section: lath, min: [-L / 2, y0, z - 21.5], max: [L / 2, y0 + 21, z + 21.5] });
         b.screw({ fromRear: true, pos: [0, fy < 0 ? y0 : y0 + 21, z], dir: [0, -fy, 0], through: 21, receive: 45, type: 'woodScrew', label: 'slat–post' });
       } else {
         const x0 = fx < 0 ? -22.5 - 21 : 22.5;
-        b.block({ name: 'Slat', section: lat, min: [x0, -L / 2, z - 21.5], max: [x0 + 21, L / 2, z + 21.5] });
+        b.block({ name: 'Slat', section: lath, min: [x0, -L / 2, z - 21.5], max: [x0 + 21, L / 2, z + 21.5] });
         b.screw({ fromRear: true, pos: [fx < 0 ? x0 : x0 + 21, 0, z], dir: [-fx, 0, 0], through: 21, receive: 45, type: 'woodScrew', label: 'slat–post' });
       }
     }

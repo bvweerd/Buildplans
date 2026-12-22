@@ -36,7 +36,7 @@ export function structure(c) {
   for (const gv of facades) {
     const xi = gv.nx < 0 ? gv.x0 + SD : gv.x0, xp = gv.x0 + SD / 2 - gv.nx * 50;
     const door = (y) => [dl - 45, dr].some((yd) => Math.abs(y - 22.5 - yd) < 0.5);
-    const candidate = gv.stiles.map((y) => y + 22.5);
+    const candidate = gv.studs.map((y) => y + 22.5);
     let last = SD / 2;
     candidate.forEach((y, q) => {
       const next = q + 1 < candidate.length ? candidate[q + 1] : B - SD / 2;

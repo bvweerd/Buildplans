@@ -20,9 +20,9 @@ if (isMainThread) {
   const tasks = ids.flatMap((id) => Array.from({ length: parts }, (_, k) => ({ id, k, d: parts })));
   const chunks = Array.from({ length: Math.min(cores, tasks.length) }, (_, i) => tasks.filter((_, j) => j % cores === i));
   const t0 = Date.now();
-  const looseOnes = (await Promise.all(chunks.map((b) => new Promise((ok, ridge) => {
+  const looseOnes = (await Promise.all(chunks.map((b) => new Promise((ok, fail) => {
     const w = new Worker(fileURLToPath(import.meta.url), { workerData: { tasks: b, n, seed } });
-    w.on('message', ok); w.on('error', ridge);
+    w.on('message', ok); w.on('error', fail);
   })))).flat();
   // join the parts of the same design
   const per = new Map();

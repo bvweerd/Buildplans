@@ -166,7 +166,7 @@ function wall(c, name, A, u0, u1, open) {
   A.block('Top rail', '45x95', [u0, 0, zb0], [u1, ws, zTop], KV);
   ld.push({ h: true, u0, u1, z0: zb0, z1: zTop });
   // studs
-  const stile = (name2, su, za, zc, opts = {}) => {
+  const stud = (name2, su, za, zc, opts = {}) => {
     A.block(name2, '45x95', [su, 0, za], [su + ts, ws, zc], KV);
     ld.push({ u0: su, u1: su + ts, z0: za, z1: zc });
     if (opts.lower !== false) for (const dv of [-25, 25]) A.screw([su + 22.5, 47.5 + dv, za - (opts.lowerThrough ?? ts)], [0, 0, 1], { through: opts.lowerThrough ?? ts, receive: zc - za, insertion: 60, type: kskr((opts.lowerThrough ?? ts) + 60), label: `${name2.toLowerCase()}–${opts.lowerName ?? 'bottom rail'} (from below)` });
@@ -174,29 +174,29 @@ function wall(c, name, A, u0, u1, open) {
   };
   const free = (su) => open.every((o) => su + ts <= o.u0 - 2 * ts - 5 || su >= o.u1 + 2 * ts + 5);
   const regPos = spacing(u0, u1, ts);
-  for (const su of regPos) if (free(su)) stile('Stile', su, zs1, zb0);
+  for (const su of regPos) if (free(su)) stud('Stud', su, zs1, zb0);
   for (const o of open) {
-    const hO = hOv(o.u1 - o.u0), zo0 = zV + o.z0, zo1 = zV + o.z1, zh1 = zo1 + hO;
+    const hO = hOv(o.u1 - o.u0), zLow0 = zV + o.z0, zLow1 = zV + o.z1, zh1 = zLow1 + hO;
     // full studs and cripple studs (up to the lintel)
     for (const [su, sk] of [[o.u0 - 2 * ts, o.u0 - ts], [o.u1 + ts, o.u1]]) {
-      stile('King stud', su, o.kind === 'door' ? zV : zs1, zb0, o.kind === 'door' ? { lowerThrough: 28, lowerName: 'floor' } : {});
-      stile('Jack stud', sk, o.kind === 'door' ? zV : zs1, zo1, { upper: false, ...(o.kind === 'door' ? { lowerThrough: 28, lowerName: 'floor' } : {}) });
-      for (const dz of [-400, 0, 400]) A.screw([su === o.u0 - 2 * ts ? su : su + ts, 47.5, (zs1 + zo1) / 2 + dz], [su === o.u0 - 2 * ts ? 1 : -1, 0, 0], { through: ts, receive: ts, insertion: 35, type: 'structuralScrew5', label: 'king stud–jack stud', pair: true });
+      stud('King stud', su, o.kind === 'door' ? zV : zs1, zb0, o.kind === 'door' ? { lowerThrough: 28, lowerName: 'floor' } : {});
+      stud('Jack stud', sk, o.kind === 'door' ? zV : zs1, zLow1, { upper: false, ...(o.kind === 'door' ? { lowerThrough: 28, lowerName: 'floor' } : {}) });
+      for (const dz of [-400, 0, 400]) A.screw([su === o.u0 - 2 * ts ? su : su + ts, 47.5, (zs1 + zLow1) / 2 + dz], [su === o.u0 - 2 * ts ? 1 : -1, 0, 0], { through: ts, receive: ts, insertion: 35, type: 'structuralScrew5', label: 'king stud–jack stud', pair: true });
     }
     // double lintel on edge, over the cripple studs (2 × 45 = 90 wide in a wall of 95)
     for (const [v0, v1] of [[2.5, 2.5 + ts], [2.5 + ts, 2.5 + 2 * ts]]) {
-      A.block('Header', `45x${hO}`, [o.u0 - ts, v0, zo1], [o.u1 + ts, v1, zh1], KV);
-      for (const [ue, d] of [[o.u0 - 2 * ts, 1], [o.u1 + 2 * ts, -1]]) for (const dz of [-hO / 4, hO / 4]) A.screw([ue, (v0 + v1) / 2, zo1 + hO / 2 + dz], [d, 0, 0], { through: ts, receive: o.u1 - o.u0, insertion: 70, type: 'structuralScrew6', label: 'king stud–header' });
+      A.block('Header', `45x${hO}`, [o.u0 - ts, v0, zLow1], [o.u1 + ts, v1, zh1], KV);
+      for (const [ue, d] of [[o.u0 - 2 * ts, 1], [o.u1 + 2 * ts, -1]]) for (const dz of [-hO / 4, hO / 4]) A.screw([ue, (v0 + v1) / 2, zLow1 + hO / 2 + dz], [d, 0, 0], { through: ts, receive: o.u1 - o.u0, insertion: 70, type: 'structuralScrew6', label: 'king stud–header' });
     }
-    ld.push({ h: true, u0: o.u0 - ts, u1: o.u1 + ts, z0: zo1, z1: zh1 });
+    ld.push({ h: true, u0: o.u0 - ts, u1: o.u1 + ts, z0: zLow1, z1: zh1 });
     // noggings above the lintel up to the top rail
-    for (const su of regPos) if (su > o.u0 - ts + 5 && su + ts < o.u1 + ts - 5 && zb0 - zh1 > 60) stile('Upper cripple', su, zh1, zb0, { lowerThrough: hO, lowerName: 'header' });
+    for (const su of regPos) if (su > o.u0 - ts + 5 && su + ts < o.u1 + ts - 5 && zb0 - zh1 > 60) stud('Upper cripple', su, zh1, zb0, { lowerThrough: hO, lowerName: 'header' });
     if (o.kind === 'window') {
       // sill rail under the window and noggings below it
-      A.block('Sill rail', '45x95', [o.u0, 0, zo0 - ts], [o.u1, ws, zo0], KV);
-      ld.push({ h: true, u0: o.u0, u1: o.u1, z0: zo0 - ts, z1: zo0 });
-      for (const [ue, d] of [[o.u0 - ts, 1], [o.u1 + ts, -1]]) for (const dv of [-25, 25]) A.screw([ue, 47.5 + dv, zo0 - 22.5], [d, 0, 0], { through: ts, receive: o.u1 - o.u0, insertion: 70, type: 'structuralScrew6', label: 'jack stud–sill rail' });
-      for (const su of regPos) if (su > o.u0 + 5 && su + ts < o.u1 - 5) stile('Lower cripple', su, zs1, zo0 - ts, { upperName: 'sill rail' });
+      A.block('Sill rail', '45x95', [o.u0, 0, zLow0 - ts], [o.u1, ws, zLow0], KV);
+      ld.push({ h: true, u0: o.u0, u1: o.u1, z0: zLow0 - ts, z1: zLow0 });
+      for (const [ue, d] of [[o.u0 - ts, 1], [o.u1 + ts, -1]]) for (const dv of [-25, 25]) A.screw([ue, 47.5 + dv, zLow0 - 22.5], [d, 0, 0], { through: ts, receive: o.u1 - o.u0, insertion: 70, type: 'structuralScrew6', label: 'jack stud–sill rail' });
+      for (const su of regPos) if (su > o.u0 + 5 && su + ts < o.u1 - 5) stud('Lower cripple', su, zs1, zLow0 - ts, { upperName: 'sill rail' });
     }
   }
   b.end();
@@ -272,7 +272,7 @@ function roof(c) {
   for (const s of [-1, 1]) {
     const d = [0, s * ca, -sa], nD = [0, s * sa, ca];
     const Q = bevelledSurface([0, 0, zR(0)], d, nD);
-    roofBoarding(b, Q, { rows: distribution(0, Lsl, 95, 0, 'full'), x0: xD0, x1: xD1, n: nD, part: { name: 'Roof boarding (tongue-and-groove boarding)', section: '20x95', ...PANEL, works: true, remark: 'tongue and groove' },
+    roofBoarding(b, Q, { rows: distribution(0, Lsl, 95, 0, 'full'), x0: xD0, x1: xD1, n: nD, part: { name: 'Roof boarding (råspont)', section: '20x95', ...PANEL, works: true, remark: 'tongue and groove' },
       attach: (um) => { for (const xs of xSp) b.screw({ pos: Q(um, xs + 22.5, 20), dir: nD.map((v) => -v), through: 20, receive: hS, insertion: 40, type: 'deckScrew', label: 'tongue-and-groove boarding–rafter' }); } });
     roofCovering(b, Q, { kind: 'shingles', s0: -30, s1: Lsl + 10, x0: xD0 - 10, x1: xD1 + 10, h: 20, n: nD });
     dripEdge(b, Q, { s0: 0, s1: Lsl, x0: xD0 - 10, x1: xD1 + 10, hTop: 25, flap: 50, edges: ['end', 'left', 'right'], dir: d });
@@ -322,7 +322,7 @@ function clothe(c, A, u0, u1, open, facade = null) {
     for (const [s0, s1] of pieces) {
       const poly = clip(clip(row, [-1, 0], -s0), [1, 0], s1);
       if (poly.length < 3 || Math.max(...poly.map((q2) => q2[1])) - Math.min(...poly.map((q2) => q2[1])) < 40) continue;   // slivers in the ridge: the bargeboard covers those
-      A.part('Gable board', '22x95', poly.map(([u, z]) => [u, -tP, z]), [0, 1, 0], [1, 0, 0], { ...PANEL, rip: q.rip, ripCuts: q.rip ? 1 : 0, works: true, length: s1 - s0, remark: 'horizontal cladding, tongue up' });
+      A.part('Cladding board', '22x95', poly.map(([u, z]) => [u, -tP, z]), [0, 1, 0], [1, 0, 0], { ...PANEL, rip: q.rip, ripCuts: q.rip ? 1 : 0, works: true, length: s1 - s0, remark: 'horizontal cladding, tongue up' });
       const zs = poly.map((q2) => q2[1]), zc = (Math.min(...zs) + Math.max(...zs)) / 2;   // centre of this piece (sloping gable!)
       // screws into what is behind the board: one per stud/rail, every ± 400 in a horizontal beam; search at the centre of the board, or
       // a little above/below when that falls exactly on a seam between two rails
@@ -341,7 +341,7 @@ function clothe(c, A, u0, u1, open, facade = null) {
       for (const dz of [0, 10, -10, 18, -18]) { runs = search(zc + dz); zz = zc + dz; if (runs.length) break; }
       for (const r of runs) {
         const n = Math.max(1, Math.round((r.u1 - r.u0) / 400));
-        for (let i = 0; i < n; i++) A.screw([r.u0 + ((i + 0.5) * (r.u1 - r.u0)) / n, -tP, zz], [0, 1, 0], { through: tP, receive: 40, insertion: 30, type: 'deckScrew', label: 'gable board–rail (countersunk)' });
+        for (let i = 0; i < n; i++) A.screw([r.u0 + ((i + 0.5) * (r.u1 - r.u0)) / n, -tP, zz], [0, 1, 0], { through: tP, receive: 40, insertion: 30, type: 'deckScrew', label: 'cladding board–rail (countersunk)' });
       }
     }
   }
@@ -434,7 +434,7 @@ function strengthAndInfo(c) {
   b.size('side', [0, -Y, 0], [0, -Y, zTop], 'v', 'left', 0);
   b.step('Footings: dig the holes to frost-free depth, lay a base plate under each footing (size in the info), set the form tubes level at height (equal diagonals) and fill them with concrete. Lay the edge beams on them and fix them with angle brackets and expansion bolts.');
   b.step('Joists: floor joists c/c ≤ 600 between the edge beams (2 structural screws per end), check for square; screw the floorboards on.');
-  b.step('Make the walls flat on the floor: bottom rail, stiles, top rail; round door and windows king and jack studs with a double header. Raise the walls, plumb them and screw them together. Nail the bracing straps crosswise and tight on the inside of the closed walls; brace temporarily until the roof is closed.');
+  b.step('Make the walls flat on the floor: bottom rail, studs, top rail; round door and windows king and jack studs with a double header. Raise the walls, plumb them and screw them together. Nail the bracing straps crosswise and tight on the inside of the closed walls; brace temporarily until the roof is closed.');
   b.step('Make the trusses on the ground (two rafters + tie beam, carriage bolts, nail plate at the ridge), set them every 600 on the top plates and screw them on. Gable rails under the end trusses.');
   b.step('Roof boarding on the rafters, underlay over it (from bottom to top, 10 cm overlap), drip edge along the edges, shingles and ridge strips. Fascia and bargeboards.');
   b.step('Gable: horizontal cladding from bottom to top (tongue up), one countersunk screw per stud; corner boards on the corners.');

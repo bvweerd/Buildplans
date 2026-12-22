@@ -32,7 +32,7 @@ export const polytunnel = {
     { id: 'archSpacing', label: 'Arch spacing', group: 'Load', type: 'choice', defaultValue: 'auto', options: [{ value: 'auto', label: 'automatic (as wide as the strength allows)' }, { value: '2', label: `${Math.round(SPACING[0])} mm (2 bays per polycarbonate sheet)` }, { value: '3', label: `${Math.round(SPACING[1])} mm (3 bays per polycarbonate sheet)` }, { value: '4', label: `${Math.round(SPACING[2])} mm (4 bays per polycarbonate sheet)` }], hint: 'closer = more arches and a lower utilisation' },
     { id: 'strength', label: 'Minimum arch strength', group: 'Load', type: 'number', unit: '%', min: 70, max: 200, step: 5, defaultValue: 100, hint: 'how much the arch must at least be able to carry, in % of what the chosen design basis requires (with the safety factors): 100 % = just enough, 125 % = 25 % reserve; below 100 % lighter than the standard, at your own risk (70 % ≈ without safety factor on the load)' },
     { id: 'laths', label: 'Arch laths', group: 'Load', type: 'choice', defaultValue: 'glued', options: [{ value: 'glued', label: 'two glued layers where needed (fewer arches)' }, { value: 'single', label: 'one layer (less wood and no gluing, more arches)' }], hint: 'one layer often only works with blocks in every segment and the arches closer together' },
-    { id: 'tieRod', label: 'Cross tie in the arches', group: 'Load', type: 'choice', defaultValue: 'no', options: [{ value: 'ja', label: 'cross tie at ± 2 m (stiffer arch: with a lot of snow or a wide greenhouse fewer arches or footings; plant strings on it)' }, { value: 'no', label: 'free space up to the ridge' }], hint: 'a tie in every intermediate arch keeps the feet together: the arch pushes outwards less; with a large tensile force double (on both sides of the arch) with carriage bolts' },
+    { id: 'tieRod', label: 'Cross tie in the arches', group: 'Load', type: 'choice', defaultValue: 'no', options: [{ value: 'yes', label: 'cross tie at ± 2 m (stiffer arch: with a lot of snow or a wide greenhouse fewer arches or footings; plant strings on it)' }, { value: 'no', label: 'free space up to the ridge' }], hint: 'a tie in every intermediate arch keeps the feet together: the arch pushes outwards less; with a large tensile force double (on both sides of the arch) with carriage bolts' },
     normParameter(['b15', 'b5'], 'EN 13031-1 is the standard for (production) greenhouses: shorter design life, so less snow and wind and lighter arches'),
     snowParameter(),
     windParameter({ sheltered: true, defaultValue: 'sheltered' }),
@@ -47,7 +47,7 @@ export const polytunnel = {
     const { choice, messages } = chooseArch(p, b.cat);
     for (const [kind, text] of messages) if (kind === 'adjusted') b.adjusted(text); else b.message(kind, text, kind === 'error' ? 'strength.failure' : undefined);
     const { R, t, layers, strips, hk, h, spacing: spacingMax, sheet, check, tension, support, rows, sR, V } = choice;
-    const tl = t / layers, latText = layers > 1 ? `${layers} × ${tl} × 45 glued` : `${t} × 45`;
+    const tl = t / layers, lathText = layers > 1 ? `${layers} × ${tl} × 45 glued` : `${t} × 45`;
     p = choice.p;                                          // with the chosen tie/support row
     const role = p.sideWall === 'rollUp' && p.cladding === 'film';
     const got = V.gothic;
@@ -59,7 +59,7 @@ export const polytunnel = {
 
 
     // parts in building order; each gets the shared sizes in k and returns what the next ones need
-    const k = { B, L, R, V, jaw, cs, got, h, hk, spacing, cleatWood, cleatL, layers, latText, nB, sheet, rows, role, sR, support, strips, t, tl, check, tension, xs, yL, yR, ym };
+    const k = { B, L, R, V, jaw, cs, got, h, hk, spacing, cleatWood, cleatL, layers, lathText, nB, sheet, rows, role, sR, support, strips, t, tl, check, tension, xs, yL, yR, ym };
     Object.assign(k, solePlate(b, p, k));
     Object.assign(k, foundation(b, p, k));
     Object.assign(k, arches(b, p, k));
@@ -90,7 +90,7 @@ export const gothicPolytunnel = {
   // default: snow stays on (that is what the shape is for), with a double tie: 9 instead of 13 arches and fewer footings
   parameters: polytunnel.parameters.map((q) => ({
     width: { ...q, hint: 'pointed arch: the ridge is ± 0.6 × the width high' },
-    tieRod: { ...q, defaultValue: 'ja' },
+    tieRod: { ...q, defaultValue: 'yes' },
     winter: { ...q, defaultValue: 'stand', hint: 'the snow slides off the steep flanks: calculated as a gable roof with the local pitch' },
   })[q.id] ?? q),
   build: (p, b) => polytunnel.build({ ...p, shape: 'gothic' }, b),

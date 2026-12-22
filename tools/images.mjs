@@ -22,14 +22,14 @@ if (!id) { console.error('usage: node tools/images.mjs <design> ["param=value&â€
   // Every phase in a fresh page: after screenshots of large drawings (greenhouse, shed) Chromium sometimes cannot navigate
   // away from the page. admin=on also shows the Sales tab.
   let p;
-  const open = async (admin = 'out') => {
+  const open = async (admin = 'off') => {
     p?.close().catch(() => {});
     p = await b.newPage({ viewport: { width: 1200, height: 860 } });
     p.on('pageerror', (e) => errors.push(e.message));
     // 'Failed to load resource' does not say which URL: that comes from the response
     p.on('console', (m) => { if (m.type() === 'error' && !m.text().startsWith('Failed to load resource')) errors.push(m.text()); });
     p.on('response', (r) => { if (r.status() >= 400) errors.push(`${r.status()} ${r.url()}`); });
-    await p.goto(`${basis}?admin=${admin}#${id}${query ? '?' + query : ''}`, { waitUntil: 'load', timeout: 60000 });
+    await p.goto(`${basis}?admin=${admin}#${id}${query ? '?v=2&' + query : ''}`, { waitUntil: 'load', timeout: 60000 });
     await p.waitForSelector('#viewer canvas', { timeout: 60000 }).catch(() => {});
     await p.waitForTimeout(1200);
   };
@@ -49,7 +49,7 @@ if (!id) { console.error('usage: node tools/images.mjs <design> ["param=value&â€
   // sometimes cannot capture the second page otherwise
   await p.close();
   const m = await b.newPage({ viewport: { width: 1200, height: 900 } });
-  await m.setContent(`<body style="margin:0;display:grid;grid-template-columns:1fr 1fr;background:#fff">${shots.map((s, i) => `<div style="position:relative"><img style="width:600px;height:450px;object-fit:cover" src="data:image/png;base64,${s.toString('base64')}"><span style="position:absolute;left:6px;top:4px;font:12px sans-serif;color:#c00">${['front', 'sideways', 'rear', 'below/above'][i]}</span></div>`).join('')}</body>`);
+  await m.setContent(`<body style="margin:0;display:grid;grid-template-columns:1fr 1fr;background:#fff">${shots.map((s, i) => `<div style="position:relative"><img style="width:600px;height:450px;object-fit:cover" src="data:image/png;base64,${s.toString('base64')}"><span style="position:absolute;left:6px;top:4px;font:12px sans-serif;color:#c00">${['front', 'side', 'rear', 'below/above'][i]}</span></div>`).join('')}</body>`);
   await m.screenshot({ path: path.join(map, '3d.png') });
   await m.close();
 

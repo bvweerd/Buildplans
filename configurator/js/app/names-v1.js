@@ -73,7 +73,7 @@ export const PARAMETERS_V1 = {
   wandVleugelRechts: 'wallWingRight', bekleding: 'cladding', balkAfstand: 'beamDistance', afschot: 'fall',
   isolatie: 'insulation', spanten: 'trusses', fundering: 'foundation', ramen: 'windows', ramenDak: 'windowsRoof',
   raamLengte: 'windowLength', zijwand: 'sideWall', oprollen: 'rollingUp', boogafstand: 'archSpacing',
-  sterkte: 'strength', latten: 'laths', trekband: 'tieRod', vak: 'bay', lagen: 'layers', rug: 'back', dek: 'deck',
+  sterkte: 'strength', latten: 'laths', lat: 'slat', trekband: 'tieRod', vak: 'bay', lagen: 'layers', rug: 'back', dek: 'deck',
   bakken: 'bins', eigenB: 'ownB', eigenD: 'ownD', eigenH: 'ownH', hoogteBoven: 'heightUpper',
   diepteBoven: 'depthUpper', onderbank: 'lowerBench', hoogteOnder: 'heightLower', diepteOnder: 'depthLower',
   binnenB: 'insideB', binnenH: 'insideH', lijst: 'list', blok: 'block', dwarsbalk: 'crossBeam',
@@ -96,7 +96,7 @@ export const VALUES_V1 = {
   hoogslaper: 'loftBed', voeteneinde: 'footboard', midden: 'middle', talgoxe: 'greatTit', sparv: 'sparrow',
   tuin: 'garden', gaas: 'mesh', gedeeld: 'shared', heel: 'whole', borden: 'plates', buiten: 'outside',
   binnen: 'inside', beide: 'both', kust: 'coast', poeren: 'footings', een: 'one', automatisch: 'automatic',
-  stormhaak: 'cabinHook', folie: 'film', oprolbaar: 'rollUp', vegen: 'sweep', staan: 'stand', nee: 'no',
+  stormhaak: 'cabinHook', folie: 'film', oprolbaar: 'rollUp', vegen: 'sweep', staan: 'stand', nee: 'no', ja: 'yes',
   beschut: 'sheltered', fyrfack: 'fourBay', eigen: 'own',
 };
 

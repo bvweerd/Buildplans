@@ -31,7 +31,7 @@ export const binStore = { // #26
     const B = n * bay + 45, X = B / 2, yv = -D / 2, ya = D / 2;
     const zT = (y) => Hf + (y - yv) * Math.tan(slope);   // top of the side rails (rising to the rear)
     const zB = (y) => zT(y) - 70 / Math.cos(slope);
-    const st = '45x70', lat = '22x95', g = 10;
+    const st = '45x70', lath = '22x95', g = 10;
     const xf = Array.from({ length: n + 1 }, (_, i) => -X + i * bay);   // left side of each frame
     for (const x0 of xf) {
       b.block({ name: 'Front post', section: st, min: [x0, yv, 0], max: [x0 + 45, yv + 70, zB(yv)] });
@@ -52,14 +52,14 @@ export const binStore = { // #26
     const hBevelled = 35, zW = zT(yv) - hBevelled;              // underside of the sloping strip (35 mm high in front)
     const sideLaths = equalBoards(60, zW - g, 95, g), rearLaths = equalBoards(60, zT(ya), 95, g);
     for (const [z0, z1] of rearLaths) {
-      b.block({ name: 'Rear batten', section: lat, min: [-X, ya, z0], max: [X, ya + 22, z1], rip: ripSize(z1 - z0, 95), ripCuts: 1 });
+      b.block({ name: 'Rear batten', section: lath, min: [-X, ya, z0], max: [X, ya + 22, z1], rip: ripSize(z1 - z0, 95), ripCuts: 1 });
       // top slat: into the side rail (the rear post stops below it)
       for (const x0 of xf) b.screw({ fromRear: true, pos: [x0 + 22.5, ya + 22, (z0 + z1) / 2], dir: [0, -1, 0], through: 22, receive: 70, insertion: 30, type: 'deckScrew', label: z0 >= zB(ya) - 10 ? 'slat–side rail' : 'slat–post' });
     }
     for (const s of [1, -1]) {
       const xl = s > 0 ? X : -X - 22;
       for (const [z0, z1] of sideLaths) {
-        b.block({ name: 'Side batten', section: lat, min: [xl, yv, z0], max: [xl + 22, ya + 22, z1], rip: ripSize(z1 - z0, 95), ripCuts: 1 });
+        b.block({ name: 'Side batten', section: lath, min: [xl, yv, z0], max: [xl + 22, ya + 22, z1], rip: ripSize(z1 - z0, 95), ripCuts: 1 });
         for (const y of [yv + 35, ya - 35]) b.screw({ fromRear: true, pair: true, pos: [s * (X + 22), y, (z0 + z1) / 2], dir: [-s, 0, 0], through: 22, receive: 45, insertion: 16, type: 'deckScrew', label: 'side batten–post (from inside)' });
       }
       // sloping strip: sawn at an angle from a board 22 × 145, against the side rail
@@ -75,12 +75,12 @@ export const binStore = { // #26
     const AS = xf.map((x0, i) => (i === 0 ? [-X - 22, -X + 73] : i === n ? [X - 73, X + 22] : [x0 - 25, x0 + 70]));
     const zA1 = zB(yv) - 5;
     AS.forEach(([a0, a1], i) => {
-      for (const [y0, name] of /** @type {[number, string][]} */ ([[yv - 22, 'Door stop stile'], [yv - 44, 'Front door stop stile']])) b.block({ name, section: lat, min: [a0, y0, 60], max: [a1, y0 + 22, zA1], remark: 'on the front post: short leaf of the T-hinges' });
-      b.glueLineStrokeLine([a0, yv - 22, 60], [a0, yv - 22, zA1]); b.glue(1);
+      for (const [y0, name] of /** @type {[number, string][]} */ ([[yv - 22, 'Door stop stile'], [yv - 44, 'Front door stop stile']])) b.block({ name, section: lath, min: [a0, y0, 60], max: [a1, y0 + 22, zA1], remark: 'on the front post: short leaf of the T-hinges' });
+      b.glueSeamLine([a0, yv - 22, 60], [a0, yv - 22, zA1]); b.glue(1);
       for (const z of [150, (60 + zA1) / 2, zA1 - 120]) b.screw({ pos: [xf[i] + 22.5, yv - 44, z], dir: [0, 1, 0], through: 44, receive: 70, insertion: 40, type: 'deckScrew', label: 'door stop stile–front post' });
       if (i > 0) {
         const l1 = a0 + 25;
-        b.block({ name: 'Door stop', section: lat, rip: 50, ripCuts: 1, min: [a0 - 25, yv, 120], max: [l1, yv + 22, zB(yv) - 100], remark: '22 × 95 ripped to 50: the closed door rests against this' });
+        b.block({ name: 'Door stop', section: lath, rip: 50, ripCuts: 1, min: [a0 - 25, yv, 120], max: [l1, yv + 22, zB(yv) - 100], remark: '22 × 95 ripped to 50: the closed door rests against this' });
         for (const z of [200, zB(yv) - 180]) b.screw({ pos: [a0 + 12, yv + 22, z], dir: [0, -1, 0], through: 22, receive: 22, insertion: 13, type: 'woodScrew', label: 'door stop–door stop stile (from inside)' });
       }
     });
@@ -88,8 +88,8 @@ export const binStore = { // #26
     for (let k = 0; k < n; k++) {
       b.begin('Door', 'slats with a frame (stiles, rails, brace) on the outside');
       const xa = AS[k][1] + 3, xb = AS[k + 1][0] - 3, zd0 = 60, zd1 = zB(yv) - 5;
-      const { yF } = framedDoor(axes(b), { u0: xa, u1: xb, z0: zd0, z1: zd1, v: yv, size: lat, boards: equalBoards(xa, xb, 95, 8), boardName: 'Door slat', hingeExplanation: 'door on the front post, on the rails' });
-      b.hardware({ id: 'overfallshake', pos: [xb, yF, (zd0 + zd1) / 2], n: [0, -1, 0], as: [1, 0, 0], size: [160, 35, 4], label: 'hasp', explanation: 'little doors closed (or a turn button)' });
+      const { yF } = framedDoor(axes(b), { u0: xa, u1: xb, z0: zd0, z1: zd1, v: yv, size: lath, boards: equalBoards(xa, xb, 95, 8), boardName: 'Door slat', hingeExplanation: 'door on the front post, on the rails' });
+      b.hardware({ id: 'hasp', pos: [xb, yF, (zd0 + zd1) / 2], n: [0, -1, 0], as: [1, 0, 0], size: [160, 35, 4], label: 'hasp', explanation: 'little doors closed (or a turn button)' });
       b.end();
       b.begin('Lid', 'slats on two ledges, hinges at the back');
       // lid: slats across in the sloping plane, on two ledges
@@ -100,7 +100,7 @@ export const binStore = { // #26
       const dx0 = xf[k] + 25, dx1 = xf[k + 1] + 20;
       const Q = bevelledSurface(P0, d, nn);
       for (const [s0, s1] of equalBoards(0, LsD, 95, 5)) {
-        b.part({ name: 'Lid board', visible: 'upper', section: lat, poly: [Q(s0, dx0), Q(s0, dx1), Q(s1, dx1), Q(s1, dx0)], n: nn, as: [1, 0, 0], length: dx1 - dx0, rip: ripSize(s1 - s0, 95), ripCuts: 1, remark: 'round the front' });
+        b.part({ name: 'Lid board', visible: 'upper', section: lath, poly: [Q(s0, dx0), Q(s0, dx1), Q(s1, dx1), Q(s1, dx0)], n: nn, as: [1, 0, 0], length: dx1 - dx0, rip: ripSize(s1 - s0, 95), ripCuts: 1, remark: 'round the front' });
       }
       for (const xk of [xf[k] + 45 + 10, xf[k + 1] - 10 - 22]) {
         const pk = [[xk, ys0 + 60, zT(ys0 + 60)], [xk, yKl, zT(yKl)], [xk, yKl, zT(yKl) - 70 / ca], [xk, ys0 + 60, zT(ys0 + 60) - 70 / ca]];
@@ -120,10 +120,10 @@ export const binStore = { // #26
       const ca = Math.cos(slope), sa = Math.sin(slope), d = [0, ca, sa], nn = [0, -sa, ca];
       const ys0 = yv - 40, Ls = (ya + 22 - ys0) / ca, P0 = [0, ys0, zT(ys0)];
       const Q = bevelledSurface(P0, d, nn);
-      b.part({ name: 'Rear trim (fixed)', section: lat, poly: [Q(Ls - 95, -X - 22), Q(Ls - 95, X + 22), Q(Ls, X + 22), Q(Ls, -X - 22)], n: nn, as: [1, 0, 0], length: B + 44, remark: 'fixed to the side rails; the lids hinge against this' });
+      b.part({ name: 'Rear trim (fixed)', section: lath, poly: [Q(Ls - 95, -X - 22), Q(Ls - 95, X + 22), Q(Ls, X + 22), Q(Ls, -X - 22)], n: nn, as: [1, 0, 0], length: B + 44, remark: 'fixed to the side rails; the lids hinge against this' });
       for (const x0 of xf) for (const dx of [12, 33]) b.screw({ pos: Q(Ls - 47.5, x0 + dx, 22), dir: nn.map((v) => -v), through: 22, receive: 70, insertion: 40, type: 'deckScrew', label: 'rear trim–side rail' });
     }
-    b.message('info', `Containers ${bin.label} (${bin.b} × ${bin.d} × ${bin.h} mm) fit with ± 70 mm clearance at the sides. Put the posts on paving slabs; ground pins can anchor it against wind. A lid chain or stop keeps the lid from falling over backwards.`);
+    b.message('info', `Bins of ${bin.b} × ${bin.d} × ${bin.h} mm fit with ± 70 mm clearance at the sides. Put the posts on paving slabs; ground pins can anchor it against wind. A lid chain or stop keeps the lid from falling over backwards.`);
     b.bending({ name: 'Lid board (snow)', L: bay, t: 22, w: 95, n: 1, P: 0.625 * +p.snow * 1e-3 * 95 * bay * 1.5, duration: 'medium' });
     b.size('front', [-X - 22, 0, 0], [X + 22, 0, 0], 'h', 'lower', 0);
     b.size('front', [-X - 22, 0, 0], [-X - 22, 0, zT(yv)], 'v', 'left', 0);

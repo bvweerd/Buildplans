@@ -44,7 +44,7 @@ export function layout(p, b) {
   const qp = (WIND_QP[p.wind] ?? 0.55) * N.w;           // peak velocity pressure, kN/m² (see WIND_QP)
   const { k, spacing, loadSheet, Lsp, S } = trussChoice(p, b, sD, gD, qp, ca, B, g);
   const SD = +S.split('x')[1];
-  const KL = CLAMP[p.material], KLT = +KL.lat.split('x')[0];
+  const KL = CLAMP[p.material], KLT = +KL.lath.split('x')[0];
   const bS = 50;                                         // birdsmouth: seat of the rafter on the top rail
   const yr = B / 2 - 22.5;                               // side face of the ridge beam
   const dV = SD / ca;                                    // vertical height of the rafter

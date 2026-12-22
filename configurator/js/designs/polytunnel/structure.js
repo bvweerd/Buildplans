@@ -8,12 +8,12 @@
 // Loads: snow on a curved roof (EN 1991-1-3 §5.3.5: μ1 = 0.8 uniform; asymmetric μ3 = 0.2 + 10·h/b ≤ 2.0, triangular, only where the slope
 // ≤ 60°), also for the gothic shape (the standard does not count sliding off); wind simplified (windward lowest quarter cpe +0.6, middle
 // −1.1, leeward −0.4, square to the arch).
-import { archAnalysis, archShape, cleatMax, cleatU, latThickness } from '../../blocks/arch.js';
+import { archAnalysis, archShape, cleatMax, cleatU, lathThickness } from '../../blocks/arch.js';
 import { WIND_QP, greenhouseNorm } from '../../blocks/parameters.js';
 
 export const MAT = {
   douglas: { label: 'Douglas fir (untreated)', groups: ['douglas'] },
-  treated: { label: 'Pressure-treated spruce (pressure-treated)', groups: ['pressureTreated', 'panel'] },
+  treated: { label: 'Pressure-treated spruce (tryckimpregnerat)', groups: ['pressureTreated', 'panel'] },
   spruce: { label: 'Untreated spruce (paint/oil)', groups: ['structural', 'panel', 'deckingBoards_spruce', 'batten'] },
 };
 export const CLADDING = {
@@ -23,7 +23,7 @@ export const CLADDING = {
 export const ZC = 145;                                    // hinges of the arch: top of the sill
 export const BX = 45;                                     // width of the arch (along x)
 export const LAT = '45x95';
-export const CLEAT_L = [60, 100, 150];                    // standard lengths of a block along the arch (above that: the whole segment)
+export const cleat_L = [60, 100, 150];                    // standard lengths of a block along the arch (above that: the whole segment)
 export const PC_B = 2100;                                // multiwall sheet 10 mm, standard width 2100
 /** Basis of calculation: Eurocode or EN 13031-1 (block parameters.js). */
 export const normFrom = greenhouseNorm;
@@ -136,11 +136,11 @@ function loading(p, strokeLine, { spacing, t, hk, gOpp, rho }) {
 function cleatScheme(V, t, hk, freeMax, mandatory) {
   const n = V.nS, dm = V.h / 2, mirror = (s) => n - 1 - s;
   const lmax = Array.from({ length: n }, (_, s) => cleatMax(V, s, t, hk));
-  const options = (s) => [...CLEAT_L.filter((l) => l < lmax[s]), lmax[s]];
+  const options = (s) => [...cleat_L.filter((l) => l < lmax[s]), lmax[s]];
   const L = Array(n).fill(0);
   const set = (s, l) => { for (const q of [s, mirror(s)]) L[q] = Math.max(L[q], Math.min(l, lmax[q])); };
   const basis = V.gothic ? (s) => (s < V.nH ? s % 2 === 0 : mirror(s) % 2 === 0) : (s) => s % 2 === 0;
-  for (let s = 0; s < n; s++) if (basis(s)) set(s, CLEAT_L[0]);
+  for (let s = 0; s < n; s++) if (basis(s)) set(s, cleat_L[0]);
   for (const [s, l] of mandatory) set(s, l);
   // position of the centre of every block along the arch (on the centre line)
   const start = []; let acc = 0;
@@ -162,9 +162,9 @@ function cleatScheme(V, t, hk, freeMax, mandatory) {
     const bad = holes.filter((g) => g.free > g.max + 0.5).sort((g1, g2) => g2.free / g2.max - g1.free / g1.max)[0];
     if (!bad) return L;
     const { a, c } = bad;
-    if (a !== null && c !== null && c - a >= 2) { set(Math.floor((a + c) / 2), CLEAT_L[0]); continue; }
-    if (a === null && c > 0) { set(0, CLEAT_L[0]); continue; }
-    if (c === null && a < n - 1) { set(n - 1, CLEAT_L[0]); continue; }
+    if (a !== null && c !== null && c - a >= 2) { set(Math.floor((a + c) / 2), cleat_L[0]); continue; }
+    if (a === null && c > 0) { set(0, cleat_L[0]); continue; }
+    if (c === null && a < n - 1) { set(n - 1, cleat_L[0]); continue; }
     // no empty segment between them: the shorter of the two blocks one size longer
     const growth = [a, c].filter((s) => s !== null && L[s] < lmax[s]).sort((s1, s2) => L[s1] - L[s2])[0];
     if (growth === undefined) return null;
@@ -257,7 +257,7 @@ export function chooseArch(p, cat) {
   const B = p.width, R = B / 2 - 45, ym = B / 2, shape = p.shape ?? 'round';
   const jaw = CLADDING[p.cladding], rho = cat.density(MAT[p.material].groups[0]);
   const V0 = archShape({ ym, zc: ZC, R, h: 100, shape });
-  const { t: t1, strips } = latThickness(V0.rIn - 100);
+  const { t: t1, strips } = lathThickness(V0.rIn - 100);
   // blocks always 45 × 45 (a piece of lath makes the arch lower and weaker, with more blocks and a risk of splitting)
   const hks = [45];
   const role = p.sideWall === 'rollUp' && p.cladding === 'film';
@@ -271,8 +271,8 @@ export function chooseArch(p, cat) {
     // clamping rail of the roll-up side: outside ± 1 m above the sill, screws into a block
     const half = V.gothic ? V.nH : (V.nS - 1) / 2;
     const sR = role ? Array.from({ length: half }, (_, s) => s).reduce((a, s) => (Math.abs(V.atChord(0, s, 0)[2] - 1000) < Math.abs(V.atChord(0, a, 0)[2] - 1000) ? s : a), 0) : null;
-    const mandatory = [...rows.map((s) => [s, CLEAT_L[0]]), ...(sR !== null ? [[sR, CLEAT_L[0]]] : []), ...(support ? [[support.s, CLEAT_L[0]]] : []), ...(tension ? [[tension.s, CLEAT_L[2]]] : []),
-      ...(V.gothic ? [[V.ridgeS - 1, 999], [V.ridgeS - 2, CLEAT_L[0]]] : [])];
+    const mandatory = [...rows.map((s) => [s, cleat_L[0]]), ...(sR !== null ? [[sR, cleat_L[0]]] : []), ...(support ? [[support.s, cleat_L[0]]] : []), ...(tension ? [[tension.s, cleat_L[2]]] : []),
+      ...(V.gothic ? [[V.ridgeS - 1, 999], [V.ridgeS - 2, cleat_L[0]]] : [])];
     const r = checkArch(p2, V, { t, hk, spacing: spacing2, gOpp: jaw.g, rho, tension, support, mandatory, forceIt, layers, utilised });
     return r && { R, shape, t, layers, strips, hk, h, spacing: spacing2, sheet, check: r, tension, support, rows, sR, V, p: p2 };
   };
@@ -289,7 +289,7 @@ export function chooseArch(p, cat) {
   const order = /** @type {[any, any][]} */ ([...dist.map((a) => [first, a]), ...(wantTension ? dist.map((a) => [then, a]) : []), ...dist.map((a) => [supportRow, a]), ...(wantTension ? [] : dist.map((a) => [then, a]))]);
   const chosen = (k) => {
     if (k.p.collarTie !== wantTension && !k.p.supportRow) messages.push(['adjusted', wantTension
-      ? 'Cross tie: the tension becomes too large, even for a double collar tie with carriage bolts; the arch stands without a collar tie (free space up to the ridge).'
+      ? 'Cross tie: the tension becomes too large, even for a double cross tie with carriage bolts; the arch stands without a cross tie (free space up to the ridge).'
       : 'Clear space: without cross tie the arch does not reach the strength; there is a cross tie at ± 2 m in every intermediate arch.']);
     return { choice: k, messages };
   };
@@ -319,7 +319,7 @@ export function chooseArch(p, cat) {
         if (ok) return upper(ok);
         const lam = withLam ? trial(p2, 45, a, false, 2, g) : null;
         if (lam && inside(lam, g)) {
-          if (single) messages.push(['adjusted', 'Slats: with one layer the arch does not make it; the laths are of two glued layers.']);
+          if (single) messages.push(['adjusted', 'Laths: with one layer the arch does not make it; the laths are of two glued layers.']);
           return upper(lam);
         }
         spare ??= ks[0] ?? lam ?? null;                  // strong enough, but deforms too much
@@ -330,7 +330,7 @@ export function chooseArch(p, cat) {
   // fails: draw the heaviest arch (last system, 495, 45 × 45 everywhere), with a suggestion
   const p2 = { ...p, ...(winter === 'stand' ? systems[2] : systems[1]), collarTieHeight: 1950 };
   const heavy = trial(p2, 45, load, true, 2) ?? trial({ ...p, collarTie: false, supportRow: false }, 45, load, true, 2);
-  const zt = heavy.check, why = zt.sigma > zt.fmd ? `the ladder arch does not reach the ${zt.name} (${zt.sigma.toFixed(1)} / ${zt.fmd.toFixed(1)} N/mm²)` : `the collar tie gets too much tension (${(zt.T / 1000).toFixed(1)} kN)`;
-  messages.push(['error', `Strength: ${why}, not even with glued laths (two layers), cleats 45 × 45 without gaps everywhere, arches every ${Math.round(load.spacing)} mm${winter === 'stand' ? ' and support rows' : ' and a collar tie'}. ${fixed ? 'Choose a smaller arch spacing or "automatic". ' : ''}${winter === 'stand' ? 'Choose "sweep snow" or make the tunnel narrower.' : 'Make the tunnel narrower.'}`]);
+  const zt = heavy.check, why = zt.sigma > zt.fmd ? `the ladder arch does not reach the ${zt.name} (${zt.sigma.toFixed(1)} / ${zt.fmd.toFixed(1)} N/mm²)` : `the cross tie gets too much tension (${(zt.T / 1000).toFixed(1)} kN)`;
+  messages.push(['error', `Strength: ${why}, not even with glued laths (two layers), blocks 45 × 45 without gaps everywhere, arches every ${Math.round(load.spacing)} mm${winter === 'stand' ? ' and support rows' : ' and a cross tie'}. ${fixed ? 'Choose a smaller arch spacing or "automatic". ' : ''}${winter === 'stand' ? 'Choose "sweep snow" or make the tunnel narrower.' : 'Make the tunnel narrower.'}`]);
   return { choice: heavy, messages };
 }

@@ -74,7 +74,7 @@ export function backDoor(c) {
   b.begin('Door', 'overlay door with the frame on the inside (in the opening), T-hinges left, hasp right');
   const boards = distributeBoards(u0, u1, 95, 2, 40).map((r) => /** @type {[number, number]} */ ([r.a0, r.a1]));
   framedDoor(A, { u0, u1, z0, z1, v: 0, size: '22x95', boards, casing: 'inside', casingU: [xd0 + 3, xd1 - 3], casingZ: [z0 + 10, z1 - 10], hingeLeft: true, hingeExplanation: 'on the rails; short leaf on the wall board with the door post behind' });
-  b.hardware({ id: 'overfallshake', pos: [u1 - 20, yB + 22, (z0 + z1) / 2], n: [0, 1, 0], as: [1, 0, 0], size: [120, 40, 4], label: 'hasp', explanation: 'with a padlock or snap hook (marten, fox)' });
+  b.hardware({ id: 'hasp', pos: [u1 - 20, yB + 22, (z0 + z1) / 2], n: [0, 1, 0], as: [1, 0, 0], size: [120, 40, 4], label: 'hasp', explanation: 'with a padlock or snap hook (marten, fox)' });
   b.end();
 }
 

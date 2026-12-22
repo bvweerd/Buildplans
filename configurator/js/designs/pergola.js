@@ -72,7 +72,7 @@ export const pergola = { // #35
     const field = (L - 600 - pw) / nField;
     b.bending({ name: 'Double top beam (bearers + 1 person doing maintenance)', L: field, t: 195, w: 45, n: 2, P: 1000, consequence: 'high' });
     b.bending({ name: 'Bearer (span + cantilever)', L: D - 600 - pw, t: 145, w: 45, n: 1, P: 1000, consequence: 'high' });
-    b.message('info', 'Posts on concrete footings or ground screws with post base (post base). A pergola catches a lot of wind once climbing plants or fabric are on it – do not omit the knee braces.');
+    b.message('info', 'Posts on concrete footings or ground screws with post base (stolpsko). A pergola catches a lot of wind once climbing plants or fabric are on it – do not omit the knee braces.');
     b.size('front', [-L / 2, 0, 0], [L / 2, 0, 0], 'h', 'lower', 0);
     b.size('front', [-L / 2, 0, 0], [-L / 2, 0, zT + 145], 'v', 'left', 0);
     b.size('front', [-L / 2, 0, 0], [-L / 2, 0, zP], 'v', 'left', 1);
@@ -97,7 +97,7 @@ export const trellis = { // #36
   ],
   groups: (p) => WOOD_OUTSIDE_PANEL[p.material].groups,
   build(p, b) {
-    const X = p.width / 2, H = p.height, post = '95x95', pw = 95, rail = '45x70', lat = '28x45';
+    const X = p.width / 2, H = p.height, post = '95x95', pw = 95, rail = '45x70', lath = '28x45';
     const pf = -pw / 2;                                    // front of the posts; rails and trellis flush with it
     const hb = 100;                                        // bottom rail clear of the ground
     const zLower = hb, zUpper = H - 45;                    // bottom rail z [hb, hb+45], top rail z [H-45, H]
@@ -135,7 +135,7 @@ export const trellis = { // #36
         const along = poly.map((q) => q[0] * dir2[0] + q[1] * dir2[1]);
         const L = Math.max(...along) - Math.min(...along);
         if (L < 120) continue;
-        const part = b.part({ name: 'Trellis slat', section: lat, poly: poly.map(([x, z]) => [x, layer.y0, z]), n: [0, 1, 0], as: r, length: L, angleA: 45, angleB: 45, remark: 'ends 45°' });
+        const part = b.part({ name: 'Trellis slat', section: lath, poly: poly.map(([x, z]) => [x, layer.y0, z]), n: [0, 1, 0], as: r, length: L, angleA: 45, angleB: 45, remark: 'ends 45°' });
         if (li === 1) layer2.push({ part, poly });
         list.push({ c });
         if (li === 0) {
@@ -180,7 +180,7 @@ export const trellis = { // #36
     // cover lath all round over the lath ends (mitred corners): a neat edge as on a bought trellis
     {
       const yl = pf - 84, o0 = [xa - 10, za - 10, xb + 10, zb + 10], i0 = [xa + 35, za + 35, xb - 35, zb - 35];
-      const piece = (name, pts, as, L) => b.part({ name, section: lat, poly: pts.map(([x, z]) => [x, yl, z]), n: [0, 1, 0], as, length: L, angleA: 45, angleB: 45, remark: 'mitre 45°, covers the slat ends' });
+      const piece = (name, pts, as, L) => b.part({ name, section: lath, poly: pts.map(([x, z]) => [x, yl, z]), n: [0, 1, 0], as, length: L, angleA: 45, angleB: 45, remark: 'mitre 45°, covers the slat ends' });
       piece('Bottom cover strip', [[o0[0], o0[1]], [o0[2], o0[1]], [i0[2], i0[1]], [i0[0], i0[1]]], [1, 0, 0], o0[2] - o0[0]);
       piece('Top cover strip', [[i0[0], i0[3]], [i0[2], i0[3]], [o0[2], o0[3]], [o0[0], o0[3]]], [1, 0, 0], o0[2] - o0[0]);
       piece('Side cover strip', [[o0[0], o0[1]], [i0[0], i0[1]], [i0[0], i0[3]], [o0[0], o0[3]]], [0, 0, 1], o0[3] - o0[1]);
@@ -188,14 +188,14 @@ export const trellis = { // #36
       // stainless screws countersunk through cover lath and both layers into posts and rails (every ± 400 mm); screw position: where both
       // layers lie under the cover lath (not in a diamond opening)
       const laths = b.parts.filter((e) => e.name === 'Trellis slat');
-      const atLat = (x, z) => [pf - 42, pf - 14].every((y) => laths.some((e) => insidePart(e, [x, y, z], -4)));
+      const atLath = (x, z) => [pf - 42, pf - 14].every((y) => laths.some((e) => insidePart(e, [x, y, z], -4)));
       // search the strip under the cover lath (2D) for a spot above a crossing of both layers, close to the target
       const searchSpot = (x, z, as) => {
         const band = as === 'x' ? (z < (za + zb) / 2 ? [za - 2, za + 27, zLower + 4, zLower + 41] : [zb - 27, zb + 2, zUpper + 4, zUpper + 41]) : [0, 0, 0, 0];
         for (let k = 0; k < 260; k += 3) for (const sg of [1, -1]) for (let t = -10; t <= 10; t += 2) {
           const q = as === 'x' ? [x + sg * k, z + t] : [x + t, z + sg * k];
           if (as === 'x' && (q[1] < Math.max(band[0], band[2]) || q[1] > Math.min(band[1], band[3]))) continue;
-          if (atLat(...q)) return q;
+          if (atLath(...q)) return q;
         }
         return null;
       };
@@ -204,7 +204,7 @@ export const trellis = { // #36
       for (const [x0, z0, x1, z1] of [[xa + 12, za + 12, xb - 12, za + 12], [xa + 12, zb - 12, xb - 12, zb - 12], [xa + 12, za + 12, xa + 12, zb - 12], [xb - 12, za + 12, xb - 12, zb - 12]]) {
         const n = Math.max(2, Math.round(Math.hypot(x1 - x0, z1 - z0) / 250));
         for (let i = 0; i <= n; i++) b.hole({ pos: [x0 + (i * (x1 - x0)) / n, yl, z0 + (i * (z1 - z0)) / n], dir: [0, 1, 0], d: 2, L: 28 + 28, label: 'stainless nail + exterior glue (cover strip on the trellis)' });
-        b.glueLineStrokeLine([x0, yl + 28, z0], [x1, yl + 28, z1]);
+        b.glueSeamLine([x0, yl + 28, z0], [x1, yl + 28, z1]);
       }
       b.glue(1);
       for (const z of [zLower + 22.5, zUpper + 22.5]) { const n = Math.max(2, Math.round((xb - xa) / 400)); for (let i = 0; i <= n; i++) { const q = searchSpot(xa + 80 + (i * (xb - xa - 160)) / n, z, 'x'); if (q) b.screw({ pos: [q[0], yl, q[1]], dir: [0, 1, 0], through: 84, receive: 70, insertion: 25, type: 'deckScrew', label: 'cover strip–rail (stainless, countersunk)' }); } }

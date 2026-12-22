@@ -31,7 +31,7 @@ export default {
       for (const dy of [-sw / 4, sw / 4]) b.screw({ pos: [x0 + st / 2, dy, 0], dir: [0, 0, 1], through: wv, receive: 200, insertion: 70, type: 'structuralScrew6', label: 'foot beam–upright (from below)' });
       // dowel + glue between the screws (no visible brackets); the braces take the twisting
       b.hole({ pos: [x0 + st / 2, 0, wv - 30], dir: [0, 0, 1], d: 10, L: 60, label: 'dowel Ø10 × 60 + glue (foot beam–upright, between the two screws)' });
-      b.glueLineStrokeLine([x0 + st / 2, -sw / 2 + 3, wv], [x0 + st / 2, sw / 2 - 3, wv]);
+      b.glueSeamLine([x0 + st / 2, -sw / 2 + 3, wv], [x0 + st / 2, sw / 2 - 3, wv]);
       b.glue(1);
       // braces (45°) on the outside of post and foot beam, front and rear
       const xb = s > 0 ? B / 2 : -B / 2 - 21;

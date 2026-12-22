@@ -13,19 +13,19 @@ export const sizeChoice = (/** @type {string} */ id, /** @type {string} */ label
 
 /** Outdoor timber: treated or untreated spruce (groups in order of preference). */
 export const WOOD_OUTSIDE = {
-  treated: { label: 'Pressure-treated (pressure-treated)', groups: ['pressureTreated', 'deckingBoards'] },
+  treated: { label: 'Pressure-treated (tryckimpregnerat)', groups: ['pressureTreated', 'deckingBoards'] },
   spruce: { label: 'Untreated spruce (paint/oil)', groups: ['structural', 'panel', 'deckingBoards_spruce', 'batten'] },
 };
 
 /** Outdoors with cladding (ytterpanel): treated or untreated, panel in both. */
 export const WOOD_OUTSIDE_PANEL = {
-  treated: { label: 'Pressure-treated (pressure-treated)', groups: ['pressureTreated', 'deckingBoards', 'panel'] },
+  treated: { label: 'Pressure-treated (tryckimpregnerat)', groups: ['pressureTreated', 'deckingBoards', 'panel'] },
   spruce: { label: 'Untreated spruce (paint)', groups: ['structural', 'panel', 'deckingBoards_spruce', 'batten'] },
 };
 
 /** Like WOOD_OUTSIDE_PANEL, but untreated also with decking boards (trall). */
 export const WOOD_OUTSIDE_DECKING_BOARDS = {
-  treated: { label: 'Pressure-treated (pressure-treated)', groups: ['pressureTreated', 'deckingBoards', 'panel'] },
+  treated: { label: 'Pressure-treated (tryckimpregnerat)', groups: ['pressureTreated', 'deckingBoards', 'panel'] },
   spruce: { label: 'Untreated spruce (paint)', groups: ['structural', 'panel', 'deckingBoards', 'deckingBoards_spruce', 'batten'] },
 };
 
@@ -58,14 +58,14 @@ export const screwType = (L, outside = false) => (L <= 60 ? (outside ? 'deckScre
 
 /** Snow zones: characteristic snow load on the ground sk (kN/m²). Sweden: map in BFS 2024:6, figure 4:2 (1.0–5.5). */
 export const SNOW_ZONES = [
-  { value: '0.7', label: 'Netherlands / Belgium (0,7 kN/m²)' },
-  { value: '1.5', label: 'Sweden south and coast: zone 1–1.5 (1,5 kN/m²)' },
-  { value: '2.0', label: 'Sweden: zone 2 (2,0 kN/m²)' },
-  { value: '2.5', label: 'Sweden: zone 2.5, e.g. Karlstad, Hagfors (2,5 kN/m²)' },
-  { value: '3.0', label: 'Sweden: zone 3 (3,0 kN/m²)' },
-  { value: '3.5', label: 'Sweden: zone 3.5 (3,5 kN/m²)' },
-  { value: '4.5', label: 'Sweden: zone 4–4.5, mountains and north (4,5 kN/m²)' },
-  { value: '5.5', label: 'Sweden: zone 5.5, northern inland (5,5 kN/m²)' },
+  { value: '0.7', label: 'Netherlands / Belgium (0.7 kN/m²)' },
+  { value: '1.5', label: 'Sweden south and coast: zone 1–1.5 (1.5 kN/m²)' },
+  { value: '2.0', label: 'Sweden: zone 2 (2.0 kN/m²)' },
+  { value: '2.5', label: 'Sweden: zone 2.5, e.g. Karlstad, Hagfors (2.5 kN/m²)' },
+  { value: '3.0', label: 'Sweden: zone 3 (3.0 kN/m²)' },
+  { value: '3.5', label: 'Sweden: zone 3.5 (3.5 kN/m²)' },
+  { value: '4.5', label: 'Sweden: zone 4–4.5, mountains and north (4.5 kN/m²)' },
+  { value: '5.5', label: 'Sweden: zone 5.5, northern inland (5.5 kN/m²)' },
 ];
 /** Snow load on the ground sk in kN/m²: value as text ('2.5'). */
 export const snowParameter = (defaultValue = '2.5', extra = {}) => ({ id: 'snow', label: 'Ground snow load (sk)', group: 'Load', type: 'choice', defaultValue, options: SNOW_ZONES, hint: 'find your place on Boverket\'s snow map (BFS 2024:6) or ask your municipality', ...extra });

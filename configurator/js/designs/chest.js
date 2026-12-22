@@ -11,7 +11,7 @@ const opt = (l) => l.map(([m, n]) => ({ value: m, label: `${m.replace('x', ' × 
 /** preset: id, name, sv, category, description, outside, defaults (length, width, height, board), range, to sit on, safety */
 export function makeChest(preset) {
   const s = preset.std, r = preset.range, outside = !!preset.outside;
-  const boards = outside ? [['28x120', 'deckingBoards'], ['28x145', 'deckingBoards'], ['22x95', 'deckingBoards'], ['22x120', 'basicPanel'], ['22x145', 'basicPanel']]
+  const boards = outside ? [['28x120', 'decking board'], ['28x145', 'decking board'], ['22x95', 'decking board'], ['22x120', 'baspanel'], ['22x145', 'baspanel']]
     : [['21x118', 'planed pine'], ['21x95', 'planed pine'], ['22x120', 'baspanel (rough)'], ['22x145', 'baspanel (rough)']];
   return {
     id: preset.id, name: preset.name, sv: preset.sv, category: preset.category, outside, description: preset.description,
@@ -90,8 +90,8 @@ function buildChest(p, b, preset) {
   b.end();
   // ---- bottom ----
   if (outside) {
-    const lat = '28x120';
-    layer(A.sub({ u: [0, 1, 0], v: [1, 0, 0] }), { name: 'Bottom slat', size: lat, s: [-yi, yi], r: [-xb, xb], surface: rs, gap: 10, label: 'bottom slat–rail', filter: /Bottom rail/, outside, extra: { groups: ['deckingBoards', 'pressureTreated', 'panel'] } });
+    const lath = '28x120';
+    layer(A.sub({ u: [0, 1, 0], v: [1, 0, 0] }), { name: 'Bottom slat', size: lath, s: [-yi, yi], r: [-xb, xb], surface: rs, gap: 10, label: 'bottom slat–rail', filter: /Bottom rail/, outside, extra: { groups: ['deckingBoards', 'pressureTreated', 'panel'] } });
   } else {
     b.sheet({ name: 'Bottom', kind: 'plywood', thickness: 12, min: [-xb, -yi, rs], max: [xb, yi, rs + 12] });
     for (const sy of [1, -1]) for (const x of [-xb + 40, 0, xb - 40]) b.screw({ pos: [x, sy * (yi - rs / 2), 0], dir: [0, 0, 1], through: rs, receive: 12, insertion: 8, type: 'woodScrew', label: 'bottom rail–bottom (from below)' });
@@ -101,15 +101,15 @@ function buildChest(p, b, preset) {
   // Without them the end grain of the long boards shows and the chest looks like a crate; a plinth all round and a lath on
   // every corner (flush with the plinth) make it furniture; both screwed from the inside through corner post/bottom rail +
   // wall board (+ glue), no screw heads outside.
-  const [latM, plinthM] = outside ? ['28x45', '28x70'] : ['21x43', '21x69'];
-  const { t: tl } = parseSize(latM), { w: hp } = parseSize(plinthM);
-  const extraLat = outside ? {} : { groups: ['planed'] };
+  const [lathM, plinthM] = outside ? ['28x45', '28x70'] : ['21x43', '21x69'];
+  const { t: tl } = parseSize(lathM), { w: hp } = parseSize(plinthM);
+  const extraLath = outside ? {} : { groups: ['planed'] };
   // screw length: as long as possible, point ≥ 5 mm below the visible face (lengths per 10 mm)
   const insertion = (through) => Math.floor((through + tl - 5) / 10) * 10 - through;
   b.begin('Plinth and corner trims', 'mitred plinth all round and corner trims over the end grain, screwed from inside + glue');
   for (const sy of [1, -1]) {
     const y = sy * B / 2;
-    b.part({ name: 'Long plinth', section: plinthM, ...extraLat, poly: [[-L / 2, y, 0], [L / 2, y, 0], [L / 2, y, hp], [-L / 2, y, hp]], n: [0, sy, 0], as: [1, 0, 0], length: L + 2 * tl, angleA: 45, angleB: 45, translate: [[-tl, 0, 0], [tl, 0, 0], [tl, 0, 0], [-tl, 0, 0]], remark: 'both ends 45° mitre, top edge lightly rounded' });
+    b.part({ name: 'Long plinth', section: plinthM, ...extraLath, poly: [[-L / 2, y, 0], [L / 2, y, 0], [L / 2, y, hp], [-L / 2, y, hp]], n: [0, sy, 0], as: [1, 0, 0], length: L + 2 * tl, angleA: 45, angleB: 45, translate: [[-tl, 0, 0], [tl, 0, 0], [tl, 0, 0], [-tl, 0, 0]], remark: 'both ends 45° mitre, top edge lightly rounded' });
     const nx = Math.max(2, Math.ceil((2 * xb) / 450) + 1);
     for (let i = 0; i < nx; i++) {
       const x = -xb + 60 + (i * (2 * xb - 120)) / (nx - 1);
@@ -118,15 +118,15 @@ function buildChest(p, b, preset) {
   }
   for (const sx of [1, -1]) {
     const x = sx * L / 2;
-    b.part({ name: 'Short plinth', section: plinthM, ...extraLat, poly: [[x, -B / 2, 0], [x, B / 2, 0], [x, B / 2, hp], [x, -B / 2, hp]], n: [sx, 0, 0], as: [0, 1, 0], length: B + 2 * tl, angleA: 45, angleB: 45, translate: [[0, -tl, 0], [0, tl, 0], [0, tl, 0], [0, -tl, 0]], remark: 'both ends 45° mitre, top edge lightly rounded' });
+    b.part({ name: 'Short plinth', section: plinthM, ...extraLath, poly: [[x, -B / 2, 0], [x, B / 2, 0], [x, B / 2, hp], [x, -B / 2, hp]], n: [sx, 0, 0], as: [0, 1, 0], length: B + 2 * tl, angleA: 45, angleB: 45, translate: [[0, -tl, 0], [0, tl, 0], [0, tl, 0], [0, -tl, 0]], remark: 'both ends 45° mitre, top edge lightly rounded' });
     for (const sy of [1, -1]) {
-      b.glueLineStrokeLine([sx * L / 2, sy * B / 2, 0], [sx * (L / 2 + tl), sy * (B / 2 + tl), hp]);
+      b.glueSeamLine([sx * L / 2, sy * B / 2, 0], [sx * (L / 2 + tl), sy * (B / 2 + tl), hp]);
       const yS = sy * (yi - pp / 2);
       b.screw({ pos: [sx * (xi - pp), yS, hp / 2], dir: [sx, 0, 0], through: pp + t, insertion: insertion(pp + t), type: 'structuralScrew5', label: 'corner post–plinth (from inside, + glue)' });
     }
   }
   // corner lath on the end, flush with the long wall: covers the end grain of the long boards
-  cornerLaths(b, { L, B, t, pp, z0: hp, z1: hb, size: latM, extra: extraLat });
+  cornerLaths(b, { L, B, t, pp, z0: hp, z1: hb, size: lathM, extra: extraLath });
   b.glue(4);
   b.end();
 
@@ -135,18 +135,18 @@ function buildChest(p, b, preset) {
     // overhang past plinth and corner laths; limited in front and at the rear: the outer board needs ≥ 32 mm on the lid rail
     // (which lies inside the wall)
     const ov = tl + 12, gap = outside ? 5 : 2;
-    const lat = outside ? '45x45' : '21x69';
-    const { t: tla, w: wla } = parseSize(lat);
+    const lath = outside ? '45x45' : '21x69';
+    const { t: tla, w: wla } = parseSize(lath);
     const hl = outside ? tla : wla;
     const dx = xb - 40;
-    const latX = L > (preset.sitting ? 600 : 1000) ? [-dx, 0, dx] : [-dx, dx];
-    const latLen = 2 * (yi - 8);
+    const lathX = L > (preset.sitting ? 600 : 1000) ? [-dx, 0, dx] : [-dx, dx];
+    const lathLen = 2 * (yi - 8);
     b.begin('Lid', 'boards on lid ledges (screwed from below), hinges at the back');
     let ovY = ov, boards = distribution(-B / 2 - ovY, B / 2 + ovY, w, gap, 'equal');
     while (ovY > 15 && boards[0].a1 - (-(yi - 8)) < 32) { ovY -= 3; boards = distribution(-B / 2 - ovY, B / 2 + ovY, w, gap, 'equal'); }
     lid(A, {
-      size: p.board, s: [-L / 2 - ov, L / 2 + ov], boards, surface: hb, ledges: latX.map((x) => x - tla / 2), kv: [-latLen / 2, latLen / 2],
-      ledgeName: 'Lid ledge', ledgeSize: lat, ledgeExtra: outside ? { groups: groupPost } : {}, label: 'lid board–rail (from below)', outside, extra: {},
+      size: p.board, s: [-L / 2 - ov, L / 2 + ov], boards, surface: hb, ledges: lathX.map((x) => x - tla / 2), kv: [-lathLen / 2, lathLen / 2],
+      ledgeName: 'Lid ledge', ledgeSize: lath, ledgeExtra: outside ? { groups: groupPost } : {}, label: 'lid board–rail (from below)', outside, extra: {},
     });
     // grip hole in the front lid board (2 holes Ø30, saw out between them): lift the lid without hardware
     gripHole(A, { pos: [0, (boards[0].a0 + boards[0].a1) / 2, hb + t], L: t });
@@ -158,7 +158,7 @@ function buildChest(p, b, preset) {
     // lid stay (gas spring/lockstöd) on both short walls, in front of the rear corner post: the lid stays open and does not fall
     // shut (soft close on children's chests), as on bought cushion boxes
     for (const sx of [1, -1]) b.hardware({ id: 'lidStay', count: sx > 0 ? 1 : 0, pos: [sx * xi, yi - pp - 70, hb - 110], n: [-sx, 0, 0], as: [0, 0, 1], size: [140, 25, 4], label: 'lid stay (gas strut)', explanation: preset.safety ? 'soft-close: lid does not fall on fingers' : 'holds the lid open' });
-    b.bending({ name: preset.sitting ? 'Lid board (someone sitting on it)' : 'Lid board (leaning)', L: latX.length === 3 ? dx : 2 * dx, t, w: wReal, n: 2, P: preset.sitting ? 1000 : 500 });
+    b.bending({ name: preset.sitting ? 'Lid board (someone sitting on it)' : 'Lid board (leaning)', L: lathX.length === 3 ? dx : 2 * dx, t, w: wReal, n: 2, P: preset.sitting ? 1000 : 500 });
     if (preset.safety) b.message('warning', preset.safety);
   }
   const liter = Math.round(((2 * xi) * (2 * yi) * (hb - rs)) / 1e6);
@@ -169,7 +169,7 @@ function buildChest(p, b, preset) {
   b.size('side', [0, -B / 2, 0], [0, B / 2, 0], 'h', 'lower', 0);
   b.step('Cut wall boards, corner posts, bottom rails and lid parts to length; the top wall board is ripped lengthwise to width so the height is exactly right.');
   b.step('Set up the corner posts and bottom rails and screw the wall boards on from inside (2 screws per board per post, + glue): no screw heads on the outside.');
-  b.step(`Finish: saw the plinth (${plinthM.replace('x', ' × ')}) in mitre all round and glue + screw it from inside through base rails and corner posts; above it on every corner a corner lath (${latM.replace('x', ' × ')}) over the end grain, flush with the long wall, also screwed from inside through the corner post. Round the visible edges slightly.`);
+  b.step(`Finish: saw the plinth (${plinthM.replace('x', ' × ')}) in mitre all round and glue + screw it from inside through base rails and corner posts; above it on every corner a corner lath (${lathM.replace('x', ' × ')}) over the end grain, flush with the long wall, also screwed from inside through the corner post. Round the visible edges slightly.`);
   b.step(`Lay the ${outside ? 'base laths (gap for drainage)' : 'base sheet'} on the base rails and screw them from below.`);
   if (p.lid) b.step('Lid: screw the boards from below through the lid ledges (which fall exactly inside the walls) and fit the hinges at the back. On both short walls fit a lid stay (gas strut) between wall and lid ledge.');
 }

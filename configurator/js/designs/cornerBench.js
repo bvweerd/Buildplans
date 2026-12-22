@@ -188,7 +188,7 @@ function makeSeatFrame(p, b, k) {
 /** Makes the bottom of a storage bay, and a helper for screws from below into a board. */
 function makeBase(p, b, k) {
   const { AA, HL, block, ext, ok, screw, v0, v1 } = k;
-  const lat = ['28x70', '22x95', '45x70'].find(ok) ?? '45x70', { t: tl, w: wl } = parseSize(lat);
+  const lath = ['28x70', '22x95', '45x70'].find(ok) ?? '45x70', { t: tl, w: wl } = parseSize(lath);
   // bottom: two continuous bottom rails next to the posts (at the rear against the rear posts, in front behind the front posts),
   // each with two screws per post; slats per bay between the posts
   const base = (sw, { u0, u1, posts }) => {
@@ -200,7 +200,7 @@ function makeBase(p, b, k) {
     for (let i = 0; i + 1 < pl.length; i++) {
       const a0 = pl[i][1], a1 = pl[i + 1][0];
       if (a1 - a0 < 80) continue;
-      slattedBase(AA(sw), { size: lat, u: [a0, a1], v: [v0, v1 - 70], z: 85, rails: [v0 + 22.5, v1 - 92.5], label: 'bottom slat–bottom rail' });
+      slattedBase(AA(sw), { size: lath, u: [a0, a1], v: [v0, v1 - 70], z: 85, rails: [v0 + 22.5, v1 - 92.5], label: 'bottom slat–bottom rail' });
     }
   };
 
@@ -210,7 +210,7 @@ function makeBase(p, b, k) {
     if (through <= 0 || through > 75) return;                 // only through a rail/cleat of at most ± 70 (no long screws)
     screw(sw, [u, v, zl], [0, 0, 1], { through, receive: thickness, insertion: ins, type: screwType(through + ins), label: `${label} (from below)` });
   };
-  return { base, lat, tl, fromLower };
+  return { base, lath, tl, fromLower };
 }
 
 /** Makes the seat, the lids and the support laths under the lid ledges. */
@@ -256,13 +256,13 @@ function makeSeating(p, b, k) {
 /** Makes the back wall: straight outer wall, sloping back panel, end panel and capping board. */
 function makeBackPanel(p, b, k) {
   const { AA, HL, Hr, Hz, P, block, cA, ext, hTop, kap, lying, ovC, board, sA, screw, support, tA, tc, v0, vF, vTop, wP, zr1 } = k;
-  const backPanel = (sw, { uOutside0, uLat0, uStile0, uBack0, uEnd, uKap0, uKap1 }) => {
+  const backPanel = (sw, { uOutside0, uLath0, uStile0, uBack0, uEnd, uKap0, uKap1 }) => {
     b.begin(`Back panel ${sw ? 'B' : 'A'}`, `outer wall on corner battens, back panel on angled stiles (${p.backAngle ?? 12}°), capping board`);
     const uLast = uEnd - tc - 45;
     const n = Math.max(2, Math.ceil((uLast - uStile0) / 600) + 1);
     const us = Array.from({ length: n }, (_, i) => uStile0 + (i * (uLast - uStile0)) / (n - 1));
-    const lat = uLat0 < uStile0 - 45 ? [uLat0, ...us] : us;
-    for (const u of lat) block(sw, 'Back wall corner batten', HL, [u, tc, 0], [u + 45, tc + 45, hTop], { role: 'backCarrier' });
+    const lath = uLath0 < uStile0 - 45 ? [uLath0, ...us] : us;
+    for (const u of lath) block(sw, 'Back wall corner batten', HL, [u, tc, 0], [u + 45, tc + 45, hTop], { role: 'backCarrier' });
     lying(sw, 'Rear back cladding', uOutside0, uEnd, tc, -1, 50, hTop, 'back board–corner batten');
     // sloping stiles
     const zb = zr1, vFb = vF(zb) - tc / cA;
@@ -272,7 +272,7 @@ function makeBackPanel(p, b, k) {
       const rs = support(P(sw, u + 22.5, v0 + 22.5, zb - 10), []), zl = rs ? ext(sw, rs, 'z')[0] : 0;
       const ins = Math.min(45, 100 - (zb - zl));            // screw at most 100 mm
       if (rs && ins >= 25) for (const dv of [-10, 10]) screw(sw, [u + 22.5, v0 + 22.5 + dv, zl], [0, 0, 1], { through: zb - zl, receive: 100, insertion: ins, type: screwType(zb - zl + ins), label: 'seat frame–back stile (from below)' });
-      if (lat.includes(u)) {
+      if (lath.includes(u)) {
         // wedge between corner lath and sloping stile; at an angle through stile and wedge into the corner lath
         const h = 150;
         b.part({ name: 'Packing block', role: 'backCarrier', section: '45x45', poly: [[u, tc + 45, hTop], [u, tc + 45, hTop - h], [u, tc + 45 + h * tA, hTop - h]].map((q) => P(sw, ...q)), n: P(sw, 1, 0, 0), as: [0, 0, 1], length: h, remark: `wedge ${p.backAngle ?? 12}°, glue` });
@@ -320,14 +320,14 @@ function makeBackPanel(p, b, k) {
     // capping board
     block(sw, 'Capping board', kap.size, [uKap0, -ovC, hTop], [uKap1, vTop + ovC, Hr], { visible: 'upper', rip: kap.rip, ripCuts: kap.rip ? 1 : 0, remark: 'round the edges, end angled' });
     // capping board from below: a corner block next to every corner lath, into the lath and up into the capping board
-    for (const u of lat) {
-      const toward = u + 90 <= uEnd - tc - 2 && !lat.some((x) => x > u && x < u + 95) ? 1 : -1;
+    for (const u of lath) {
+      const toward = u + 90 <= uEnd - tc - 2 && !lath.some((x) => x > u && x < u + 95) ? 1 : -1;
       const ku = toward > 0 ? u + 45 : u - 45;
       if (ku < uKap0 + 5 || ku + 45 > uKap1 - 5) continue;
       cornerBlock(AA(sw), { from: [ku, tc, hTop - 70], to: [ku + 45, tc + 45, hTop], size: '45x45', targets: [{ dir: [-toward, 0, 0], thickness: 45, label: 'block–corner batten' }, { dir: [0, 0, 1], thickness: kap.t, label: 'block–capping board' }] });
     }
     b.end();
-    return { us, lat };
+    return { us, lath };
   };
   return { backPanel };
 }
@@ -363,7 +363,7 @@ function makeArmBox(p, b, k) {
 
 /** Build-up of the corner: corner frame or storage cube. */
 function cornerBuildUp(p, b, k) {
-  const { AA, D, HL, Hr, La, Lb, P, R, REG70, block, base, frame, screw, cornerStorage, cube, lat, lying, ovC, board, supportLaths, tc, tl, v0, v1, vSupport, vStrip, wP, seatStorage, zr1 } = k;
+  const { AA, D, HL, Hr, La, Lb, P, R, REG70, block, base, frame, screw, cornerStorage, cube, lath, lying, ovC, board, supportLaths, tc, tl, v0, v1, vSupport, vStrip, wP, seatStorage, zr1 } = k;
   const flanks = [{ sw: false, L: La }, { sw: true, L: Lb }];
   let C = null;
   // ---- corner ----
@@ -378,7 +378,7 @@ function cornerBuildUp(p, b, k) {
     lying(true, 'Cube wall', tc, D, tc, -1, 50, hK, 'cube board–corner cleat');
     lying(true, 'Cube wall', tc, D, D - tc, 1, 50, hK, 'cube board–corner cleat');
     lying(false, 'Cube wall', tc, D - tc, D - tc, 1, 50, hK, 'cube board–corner cleat');
-    slattedBase(AA(false), { size: lat, u: [tc + 45, D - tc - 45], v: [tc, D - tc], z: 85, rails: [tc + 22.5, D - tc - 22.5], label: 'bottom slat–cube rail' });
+    slattedBase(AA(false), { size: lath, u: [tc + 45, D - tc - 45], v: [tc, D - tc], z: 85, rails: [tc + 22.5, D - tc - 22.5], label: 'bottom slat–cube rail' });
     b.end();
     b.begin('Cube lid', 'boards on two ledges; hinges at the back on the outer wall');
     const kl = [tc + 60, D - tc - 60 - 45];
@@ -455,7 +455,7 @@ function flanksBuildUp(p, b, k) {
     const uEnd = arm ? L - wA : L;
     backPanel(sw, {
       uOutside0: cube ? D : sw ? tc : 0,
-      uLat0: cube ? D : sw ? tc + 45 : tc,
+      uLath0: cube ? D : sw ? tc + 45 : tc,
       uStile0: cube ? D : vF(zr1) + 10,
       uBack0: cube ? D : sw ? (z) => vF(z) + 3 + tc * sA * tA : tc + 45,   // play so the sloping boards do not overlap in the corner
       uEnd,

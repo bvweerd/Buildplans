@@ -229,7 +229,7 @@ export function roofTrim(c) {
   }
   const bars = [];
   for (const t of [...between].sort((x, y) => y - x)) { const st = bars.find((r2) => r2 >= t + 5); if (st !== undefined) bars[bars.indexOf(st)] -= t + 5; else bars.push(TRIM - t - 5); }
-  b.article('roofTrim', nFull + bars.length, `${nFull} whole lengths${between.length ? ` + ${between.length} spacer${between.length > 1 ? 's' : ''} cut to size (${between.map((t) => Math.round(t)).join(', ')} mm) from ${bars.length} length${bars.length > 1 ? 's' : ''}` : ''}`);
+  b.article('roofTrim', nFull + bars.length, `${nFull} whole lengths${between.length ? ` + ${between.length} spacer${between.length > 1 ? 's' : ''} cut to size from ${bars.length} length${bars.length > 1 ? 's' : ''} (${between.map((t) => Math.round(t)).join(' + ')} mm)` : ''}`);
   b.article('roofTrimCorner', nCornerOut + nCornerIn, `ready-made L-piece, do not saw: ${nCornerOut} external${nCornerIn ? `, ${nCornerIn} internal` : ''} (legs ± ${BEEN} mm)`);
   b.article('roofTrimJoint', nCouple, 'one per joint between corner pieces, whole lengths and in-between pieces');
   const layer = W ? 2 : 1;

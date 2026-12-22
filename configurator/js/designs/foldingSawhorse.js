@@ -32,7 +32,7 @@ export default {
     const yTrestle = (k) => (k - (p.count - 1) / 2) * 900;
 
     for (let k = 0; k < p.count; k++) {
-      if (k > 0) b.newOnesUnit();                      // second horse: its own coherence
+      if (k > 0) b.newUnit();                      // second horse: its own coherence
       const y0 = yTrestle(k);
       const nPoints = [];
       b.begin('Trestle', 'two halves on top with 2 hinges on the ridge, spreader cord through the lower rails');

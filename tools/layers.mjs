@@ -100,5 +100,5 @@ function visit(n) {
 for (const n of dig.keys()) if (!colour.get(n)) visit(n);
 
 for (const f of errors) console.log(`✗ ${f}`);
-console.log(`${files.length} modules: ${errors.length ? `${errors.length} error (and)` : 'layers and import direction in order, no cycles'}.`);
+console.log(`${files.length} modules: ${errors.length ? `${errors.length} error(s)` : 'layers and import direction in order, no cycles'}.`);
 process.exit(errors.length ? 1 : 0);

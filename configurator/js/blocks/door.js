@@ -1,7 +1,7 @@
 // Doors for sheds, storage and greenhouses (see the guards in CLAUDE.md):
 //  - framedDoor:     upright boards with a frame of boards (stiles over the full height, rails between them, braces from
 //                    corner to corner), screwed from the inside; T-hinges on every rail;
-//  - stileFrameDoor: frame of battens (stiles, three rails, Z-braces) that takes the cladding (weatherboarding, multiwall
+//  - framedPanelDoor: frame of battens (stiles, three rails, Z-braces) that takes the cladding (weatherboarding, multiwall
 //                    sheet); the design adds butt hinges on the edge of the door stile.
 // Both work in axes A (axes in basis.js): u along the width, v the depth (inwards), z up. Handle, latch and bolts differ per
 // design and stay there; the block returns the sizes.
@@ -76,7 +76,7 @@ export function framedDoor(A, {
  * u0/u1, z0/z1: the leaf; v: back of the frame (it lies from v to v + t); size: '45x70' …
  * Returns { rails: [[z0, z1], …], w (width of stile/rail), t } (the hinges belong at the height of the rails).
  */
-export function stileFrameDoor(A, { u0: ua, u1: ub, z0, z1, v = 0, size, hingeLeft = true }) {
+export function framedPanelDoor(A, { u0: ua, u1: ub, z0, z1, v = 0, size, hingeLeft = true }) {
   const b = A.b, { t, w } = parseSize(size), db = ub - ua, vm = v + t / 2;
   for (const [a, c] of [[ua, ua + w], [ub - w, ub]]) A.block('Door stile', size, [a, v, z0], [c, v + t, z1]);
   const zm = Math.round((z0 + z1) / 2 - w / 2);
@@ -111,14 +111,14 @@ export function greenhouseDoor(b, { xOutside, nx, dl, doorTop, z0, z1, cladding,
   const A = axes(b, { o: [xOutside, 0, 0], u: [0, 1, 0], v: [-nx, 0, 0] });   // v = inwards
   const ua = dl + 1, ub = ua + doorTop;                                      // gap 1 mm at the hinge side, 3 mm at the lock side
   b.begin(`Greenhouse door ${doorTop} × ${Math.round(z1 - z0)}`, `frame 45 × 70 with Z-braces, ${cladding.wording} on the outside of the frame`);
-  const { rails } = stileFrameDoor(A, { u0: ua, u1: ub, z0, z1, v: 0, size: '45x70', hingeLeft: true });
+  const { rails } = framedPanelDoor(A, { u0: ua, u1: ub, z0, z1, v: 0, size: '45x70', hingeLeft: true });
   // cladding on the inside of the door frame: outside the timber stays flat (hinges, handle, latch)
   const xIn = xOutside - nx * 45;
   b.cladding({ name: cladding.name, poly: [[xIn, ua, z0], [xIn, ub, z0], [xIn, ub, z1], [xIn, ua, z1]], n: [-nx, 0, 0], as: [0, 1, 0], t: cladding.t, colour: cladding.colour, seeThrough: cladding.seeThrough, kg: ((ub - ua) * (z1 - z0) * (cladding.kgM2 ?? 2.7)) / 1e6 });
   // butt hinges on the edge of the door stile (counter leaf on the gable's door post), hinge axis on the outside
   for (const [r0, r1] of rails) b.hardware({ id: 'exteriorHinge', pos: A.p(ua, 22.5, (r0 + r1) / 2), n: A.d(-1, 0, 0), as: A.d(0, 0, 1), hingeAxis: [0, 0, 1], pin: A.p(ua, 0, (r0 + r1) / 2), size: [100, 40, 3], label: 'lift-off hinge (door hinge)', explanation: 'on the edge of the door stile, at the height of the door rails; striking leaf on the gable door post' });
   b.hardware({ id: 'pullHandle', pos: A.p(ub - 35, 0, 1000), n: A.d(0, -1, 0), as: A.d(0, 0, 1), size: [150, 25, 4], label: 'door handle' });
-  b.hardware({ id: 'overfallshake', pos: A.p(ub + 1.5, 0, 1150), n: A.d(0, -1, 0), as: A.d(1, 0, 0), size: [110, 35, 4], label: 'hasp', explanation: 'with hook or padlock, on door stile and gable door post' });
+  b.hardware({ id: 'hasp', pos: A.p(ub + 1.5, 0, 1150), n: A.d(0, -1, 0), as: A.d(1, 0, 0), size: [110, 35, 4], label: 'hasp', explanation: 'with hook or padlock, on door stile and gable door post' });
   clamp?.({ ua, ub, z0, z1, xIn });                     // e.g. clamping laths over film (polytunnel)
   b.end();
   return { ua, ub, rails };
@@ -221,10 +221,10 @@ function doorSurface(b, { x0, x1, z0, z1, y0, lockSide, filling = 'ribs' }) {
       }
     }
     b.article(V.article, Math.ceil(m2 * 1.15 * 10) / 10, 'flush door panel (sheet 1200 × 600, with cutting waste)');
-    b.article('purlim', 1, 'expanding PU adhesive: foam boards on the hardboard');
+    b.article('puGlue', 1, 'expanding PU adhesive: foam boards on the hardboard');
   }
   for (const yb of [y0, y0 + 37]) { const d = b.sheet({ name: 'Door skin', role: 'sheathing', kind: 'hardFibreboard', thickness: 3, min: [x0, yb, z0], max: [x1, yb + 3, z1] }); if (d) d.glued = true; }
-  b.glueLineStrokeLine([x0, y0 + 3, z0], [x0, y0 + 3, z1]); b.glueLineStrokeLine([x1, y0 + 37, z0], [x1, y0 + 37, z1]);
+  b.glueSeamLine([x0, y0 + 3, z0], [x0, y0 + 3, z1]); b.glueSeamLine([x1, y0 + 37, z0], [x1, y0 + 37, z1]);
   b.glue(6);
   b.article('woodDowel', 8, 'flush door frame');
   b.end();
@@ -270,7 +270,7 @@ function doorInsulated(b, { x0, x1, z0, z1, y0, glass }) {
     }
   }
   // inside: plywood 9 mm, around the glass opening
-  const ply = (a, c, za, zc) => { const d = b.sheet({ name: 'Inner skin', role: 'sheathing', kind: 'plywood', thickness: 12, min: [a, yb, za], max: [c, yb + 12, zc] }); if (d) d.glued = true; b.glueLineStrokeLine([a, yb, za], [c, yb, za]); };
+  const ply = (a, c, za, zc) => { const d = b.sheet({ name: 'Inner skin', role: 'sheathing', kind: 'plywood', thickness: 12, min: [a, yb, za], max: [c, yb + 12, zc] }); if (d) d.glued = true; b.glueSeamLine([a, yb, za], [c, yb, za]); };
   if (!having) ply(x0, x1, z0, z1);
   else { ply(x0, x1, z0, oz0); ply(x0, x1, oz1, z1); ply(x0, ox0, oz0, oz1); ply(ox1, x1, oz0, oz1); }
   b.glue(2);
@@ -298,7 +298,7 @@ function doorU(b, { topAsm, type, filling, glass, x0, x1, z0, z1, B, Hk, D }) {
   const ug = glass && GLASS[glass] ? GLASS[glass].ug : GLASS.double.ug, uK = uWood(D, 1.1);
   const { U } = uWeighted([{ name: 'door frame', A: (B * Hk) / 1e6 - Ab, U: uK }, { name: 'frame', A: woodA, U: uWindow }, { name: 'panel', A: Ab - woodA - glassA, U: uFill }, { name: 'glass', A: glassA, U: ug }],
     [{ l: (2 * (x1 - x0 + z1 - z0)) / 1000, psi: PSI.chink }, { l: glassL, psi: PSI.glassEdge }]);
-  reportU(b, { what: 'door', U, parts: [['frame Uf', uK], ['stileFrame', uWindow], [fillName, uFill], ...(glassA > 0 ? [['glass Ug', ug]] : [])] });
+  reportU(b, { what: 'door', U, parts: [['frame Uf', uK], ['stile frame', uWindow], [fillName, uFill], ...(glassA > 0 ? [['glass Ug', ug]] : [])] });
 }
 
 /**
@@ -328,7 +328,7 @@ export function buildDoor(p, b, { outside, loose = true }) {
     for (const z of [z1 - 200, (z0 + z1) / 2 + 100, z0 + 200]) b.hardware({ id: 'exteriorHinge', leafId: topAsm, pos: [sk > 0 ? x1 : x0, -D / 2 + thickness / 2, z], hingeAxis: [0, 0, 1], group: 'door', n: [sk, 0, 0], as: [0, 0, 1], size: [100, 30, 3], label: 'door hinge', explanation: 'hinges 200 mm from top and bottom + middle' });
     // mortise lock (låshus/låskista) as a cassette in the lock edge of the leaf, backset 50 mm
     const zk = (zMid[0] + zMid[1]) / 2, xe = -sk * x1, xk = -sk * (x1 - 50), ym = -D / 2 + thickness / 2;
-    const lot = outside ? 'rimLock' : 'innerSplice', zc = zk - 45;   // cassette 180 high: 45 above the lever, 135 below
+    const lot = outside ? 'rimLock' : 'mortiseLock', zc = zk - 45;   // cassette 180 high: 45 above the lever, 135 below
     b.hole({ pos: [xe, ym, zc], dir: [sk, 0, 0], d: 16, L: 82, label: 'lock mortise 180 × 16, 82 deep: drill a row of holes Ø16 and chisel out; let in faceplate 235 × 24 × 3' });
     b.hardware({ id: lot, count: 0, shape: false, pos: [xe + sk * 3, ym, zc], n: [sk, 0, 0], as: [0, 0, 1], size: [180, 16, 77], colour: '#8a8a8a', label: 'lock mortise 180 × 16, 82 deep (mortise case)', explanation: 'lock case in the mortise' });
     b.hardware({ id: lot, count: 0, shape: false, pos: [xe + sk * 3, ym, zc], n: [-sk, 0, 0], as: [0, 0, 1], size: [235, 24, 3], colour: '#b8b8b8', label: 'lock faceplate 235 × 24, 3 mm let in', explanation: 'front plate let in 3 mm' });

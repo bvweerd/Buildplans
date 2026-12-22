@@ -257,7 +257,7 @@ export const dryingRack = { // #85
       const y0 = -42, P = (l, h) => [x - d / 2, y0 - l * dy, z + l * dz + h];
       b.part({ name: len > 200 ? 'Boot peg (round rod Ø27)' : 'Glove peg (round rod Ø27)', section: '27x27', groups: ['dowelRod'], poly: [P(0, -d / 2), P(len, -d / 2 - 0), P(len, d / 2), P(0, d / 2)].map((q, i) => (i < 2 ? q : q)), n: [1, 0, 0], as: norm([0, -dy, dz]), length: len, angleA: 20, remark: '15 mm deep in a hole Ø27 at 20°, glued; round over the end' });
       b.glue(1);
-      b.glueLineStrokeLine([x - d / 2, y0, z], [x + d / 2, y0, z]);   // peg glued in the hole
+      b.glueSeamLine([x - d / 2, y0, z], [x + d / 2, y0, z]);   // peg glued in the hole
     };
     const nMax = Math.max(1, Math.floor((L - 240) / 60) + 1);
     if (n > nMax) b.adjusted(`At most ${nMax} pins per row at ${L} mm (at least 60 mm between them); ${nMax} used.`);

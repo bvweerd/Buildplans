@@ -71,7 +71,7 @@ export default {
         b.screw({ pos: [s * X, (y0 + y1) / 2, z], dir: [-s, 0, 0], through: pp, insertion: 25, type: 'structuralScrew5', label: 'rear leg–back stile (from outside, countersunk + wood plug, + glue)' });
         plugs.push(z);
       }
-      b.glueLineStrokeLine([s * (X - pp), yo - pp / 2, zS], [s * (X - pp), yo - pp / 2, H]);
+      b.glueSeamLine([s * (X - pp), yo - pp / 2, zS], [s * (X - pp), yo - pp / 2, H]);
       b.glue(1);
       b.end();
     }

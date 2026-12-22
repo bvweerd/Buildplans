@@ -24,7 +24,7 @@ export default {
     { id: 'liner', label: 'Liner (EPDM)', group: 'Dimensions', type: 'choice', defaultValue: 'auto', options: [{ value: 'auto', label: 'automatic (raised: planter, on the ground: walls)' }, { value: 'bin', label: 'bottom + walls from 1 piece (holes in the bottom)' }, { value: 'walls', label: 'only the walls (open bottom)' }, { value: 'none', label: 'none' }], hint: 'EPDM liner in one piece, corners folded, fixed under the rim: the wood stays dry' },
     speciesParameter(MATERIAL),
     { id: 'board', label: 'Boards', group: 'Material', type: 'choice', defaultValue: '28x145', options: [
-      ['28x145', 'deckingBoards'], ['28x120', 'deckingBoards'], ['34x145', 'deckingBoards'], ['22x95', 'deckingBoards'], ['45x145', 'rail (heavy)'], ['22x145', 'baspanel (untreated)'], ['22x120', 'baspanel (untreated)']].map(([m, l]) => ({ value: m, label: `${m.replace('x', ' × ')} ${l}` })) },
+      ['28x145', 'decking board'], ['28x120', 'decking board'], ['34x145', 'decking board'], ['22x95', 'decking board'], ['45x145', 'rail (heavy)'], ['22x145', 'baspanel (untreated)'], ['22x120', 'baspanel (untreated)']].map(([m, l]) => ({ value: m, label: `${m.replace('x', ' × ')} ${l}` })) },
     { id: 'post', label: 'Corner posts / legs', group: 'Material', type: 'choice', defaultValue: '45x45', options: [{ value: '45x45', label: '45 × 45 mm' }, { value: '70x70', label: '70 × 70 mm' }, { value: '95x95', label: '95 × 95 mm' }] },
     fixMatParameter('stainless_a2'),
     finishParameter('none'),
@@ -49,9 +49,9 @@ export default {
     const screwType = t <= 28 ? 'deckScrew' : 'structuralScrew5';
 
     // ---- posts: corners + middle posts ----
-    const nLang = Math.max(0, Math.ceil((2 * (xi - pp)) / 900) - 1);
+    const nLong = Math.max(0, Math.ceil((2 * (xi - pp)) / 900) - 1);
     const nShort = Math.max(0, Math.ceil((2 * (yi - pp)) / 900) - 1);
-    const xsMid = Array.from({ length: nLang }, (_, i) => -xi + pp + ((i + 1) * (2 * (xi - pp))) / (nLang + 1) - pp / 2);
+    const xsMid = Array.from({ length: nLong }, (_, i) => -xi + pp + ((i + 1) * (2 * (xi - pp))) / (nLong + 1) - pp / 2);
     const ysMid = Array.from({ length: nShort }, (_, i) => -yi + pp + ((i + 1) * (2 * (yi - pp))) / (nShort + 1) - pp / 2);
     const postH = H;
     const posts = []; // for the bottom rails: x ranges along the long sides
@@ -59,7 +59,7 @@ export default {
     const postYShort = [yi - pp / 2, -(yi - pp / 2), ...ysMid.map((y) => y + pp / 2)];
     const nScrew = w >= 95 ? [0.27, 0.73] : [0.5];
     const nameMiddle = p.raised ? 'Leg (middle)' : 'Intermediate post';
-    const k = { B, H, L, hb, nShort, nLang, nScrew, nameMiddle, postH, postXLong, postYShort, posts, pp, screwType, t, w, xi, xsMid, yi, ysMid, z0 };
+    const k = { B, H, L, hb, nShort, nLong, nScrew, nameMiddle, postH, postXLong, postYShort, posts, pp, screwType, t, w, xi, xsMid, yi, ysMid, z0 };
     shortOnesFlanks(p, b, k);
     longFlanks(p, b, k);
     cornerLathsAndEdge(p, b, k);
@@ -158,30 +158,30 @@ function base(p, b, k) {
     }
     // slats across, not where the posts are
     const { t: tlat, w: wLath } = parseSize('28x120');
-    const latGroup = ['deckingBoards', 'pressureTreated', 'panel', 'structural'];
+    const lathGroup = ['deckingBoards', 'pressureTreated', 'panel', 'structural'];
     const gap = 10;
     const free = [];
     for (let i = 0; i < limits.length; i += 2) free.push([limits[i], limits[i + 1]]);
-    let nLat = 0;
+    let nLath = 0;
     for (const [a0, a1] of free) {
       if (a1 - a0 < 60) continue;
       for (const q of distributeBoards(a0, a1, wLath, gap)) {
         const x0 = q.a0, wq = q.a1 - q.a0;
-        b.block({ name: 'Bottom slat', section: '28x120', groups: latGroup, rip: q.rip, ripCuts: 1, min: [x0, -yi, z0 + rs], max: [x0 + wq, yi, z0 + rs + tlat] });
+        b.block({ name: 'Bottom slat', section: '28x120', groups: lathGroup, rip: q.rip, ripCuts: 1, min: [x0, -yi, z0 + rs], max: [x0 + wq, yi, z0 + rs + tlat] });
         for (const s of [1, -1]) b.screw({ pos: [x0 + wq / 2, s * (yi - rs / 2), z0 + rs + tlat], dir: [0, 0, -1], through: tlat, receive: rs, type: 'deckScrew', label: 'bottom slat–bottom rail' });
-        nLat++;
+        nLath++;
       }
     }
     // strength of a bottom slat under wet soil (uniform load → equivalent point load 0.625·q·L)
-    const spanLat = 2 * yi - rs;
+    const spanLath = 2 * yi - rs;
     const q = 1800 * 9.81 * (hb / 1000) * (wLath / 1e6); // N/mm
-    b.bending({ name: 'Bottom slat under wet soil', L: spanLat, t: tlat, w: wLath, n: 1, P: 0.625 * q * spanLat, duration: 'long' });
+    b.bending({ name: 'Bottom slat under wet soil', L: spanLath, t: tlat, w: wLath, n: 1, P: 0.625 * q * spanLath, duration: 'long' });
     // the bottom rail is screwed to the side board every 25 cm: the lowest side board (on edge) carries half the soil load over the bay
     // between two posts
     const fieldB = Math.max(...free.map(([a0, a1]) => a1 - a0)) + pp;
-    const qLang = (1800 * 9.81 * (hb / 1000) * (yi / 1000)) / 1000; // N/mm along the side
-    b.bending({ name: 'Bottom side board on edge (weight of soil)', L: fieldB, t: w, w: t, n: 1, P: 0.625 * qLang * fieldB, duration: 'long' });
-    b.infoLine('Bottom', `${nLat} slats with ${gap} mm gap (drainage); lay weed fabric on it`);
+    const qLong = (1800 * 9.81 * (hb / 1000) * (yi / 1000)) / 1000; // N/mm along the side
+    b.bending({ name: 'Bottom side board on edge (weight of soil)', L: fieldB, t: w, w: t, n: 1, P: 0.625 * qLong * fieldB, duration: 'long' });
+    b.infoLine('Bottom', `${nLath} slats with ${gap} mm gap (drainage); lay weed fabric on it`);
   }
 }
 
@@ -239,7 +239,7 @@ function linerLay(p, b, k) {
 
 /** Soil pressure on the side boards, sizes, info and steps. */
 function strengthAndInfo(p, b, k) {
-  const { B, H, L, hb, nShort, nLang, pp, t, liner, w, xi, xsMid, yi, z0 } = k;
+  const { B, H, L, hb, nShort, nLong, pp, t, liner, w, xi, xsMid, yi, z0 } = k;
   const field = Math.max(...[-xi + pp, ...xsMid.flatMap((x) => [x, x + pp]), xi - pp].sort((a, c) => a - c).map((x, i, a) => (i ? x - a[i - 1] : 0)));
   const pLower = 0.5 * 1800 * 9.81 * (hb / 1000) / 1e6; // N/mm² (active soil pressure, wet soil)
   b.bending({ name: 'Bottom side board (soil pressure)', L: field + pp, t, w, n: 1, P: 0.625 * pLower * w * (field + pp), duration: 'long' });
@@ -261,7 +261,7 @@ function strengthAndInfo(p, b, k) {
   b.step('For each short side screw the boards onto two corner posts (2 screws per board per post, pre-drill near the end grain).');
   b.step('Stand the two short sides up and screw the long side boards to them. Check for square with the diagonals.');
   b.step('Glue and screw a corner trim 28 × 45 on the short side at every corner, flush with the long wall: it covers the end grain of the long boards. From inside through the corner post (with posts 95 × 95 from outside, countersunk and filled).');
-  if (nLang || nShort) b.step('Screw the intermediate posts to the inside of the long (and wide) sides.');
+  if (nLong || nShort) b.step('Screw the intermediate posts to the inside of the long (and wide) sides.');
   if (liner !== 'none') b.step(liner === 'bin'
     ? 'Liner: lay the EPDM in one piece in the planter, push it into the corners and fold the surplus at each corner flat against the short wall as a triangle (do not cut). Fold the excess length over the top of the wall and fix it there with roofing nails every 150 mm. Punch holes Ø10 in the bottom between the slats.'
     : 'Liner: lay the EPDM strip round against the walls (150 mm overlap at a corner, folded 100 mm inwards at the bottom), fold the excess length over the top of the wall and fix it with roofing nails every 150 mm.');

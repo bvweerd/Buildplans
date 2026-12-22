@@ -3,7 +3,7 @@
 import { distributeBoards } from '../../blocks/distribute.js';
 import { axes } from '../../blocks/basis.js';
 import { lid, gripHole, hinge } from '../../blocks/lid.js';
-import { stileFrameDoor } from '../../blocks/door.js';
+import { framedPanelDoor } from '../../blocks/door.js';
 
 /** @typedef {import('./index.js').Hok} Hok */
 
@@ -132,9 +132,9 @@ export function run(c) {
   // mesh door: overlay door on the outside, 40 mm over the studs, which are its stop
   const A = axes(b), zd0 = hr + 5, zd1 = zr - 5, u0 = xd0 - 40, u1 = xd1 + 40, yd = yF - 45;
   b.begin('Mesh door', '45 × 70 frame with braces, aviary mesh on the outside, 40 mm over the run posts');
-  const { rails } = stileFrameDoor(A, { u0, u1, z0: zd0, z1: zd1, v: yd, size: '45x70' });
+  const { rails } = framedPanelDoor(A, { u0, u1, z0: zd0, z1: zd1, v: yd, size: '45x70' });
   for (const [r0, r1] of rails) b.hardware({ id: 'teeHinge', pos: [u0 + 150, yd, (r0 + r1) / 2], n: [0, -1, 0], as: [1, 0, 0], hingeAxis: [0, 0, 1], pin: [u0, yd, (r0 + r1) / 2], size: [300, 40, 3], label: 'T-hinge', explanation: 'mesh door: short leaf around the corner on the run stud' });
-  b.hardware({ id: 'overfallshake', pos: [u1 - 20, yd, (zd0 + zd1) / 2], n: [0, -1, 0], as: [1, 0, 0], size: [120, 40, 4], label: 'hasp', explanation: 'mesh door closed (with a carabiner: foxes and raccoons open a loose bolt)' });
+  b.hardware({ id: 'hasp', pos: [u1 - 20, yd, (zd0 + zd1) / 2], n: [0, -1, 0], as: [1, 0, 0], size: [120, 40, 4], label: 'hasp', explanation: 'mesh door closed (with a carabiner: foxes and raccoons open a loose bolt)' });
   mesh(b, 'Mesh door netting', [[u0, yd - 1, zd0], [u1, yd - 1, zd0], [u1, yd - 1, zd1], [u0, yd - 1, zd1]]);
   b.end();
   // mesh all round (outside of ground rails and floor beams) and the digging strip

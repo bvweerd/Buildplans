@@ -63,7 +63,7 @@ export default {
         b.block({ name, section: `21x${hw}`, glued: true, min: [min[0], min[1], z], max: [max[0], max[1], z + hw], remark: i === 0 ? 'bottom board of the apron; glued to the top one' : 'top board of the apron, top flush with the legs' });
         z += hw;
       });
-      b.glueLineStrokeLine([min[0], (min[1] + max[1]) / 2, min[2] + zp[0]], [max[0], (min[1] + max[1]) / 2, min[2] + zp[0]]);
+      b.glueSeamLine([min[0], (min[1] + max[1]) / 2, min[2] + zp[0]], [max[0], (min[1] + max[1]) / 2, min[2] + zp[0]]);
     };
     const legs = (sx) => {
       for (const sy of [1, -1]) {
@@ -93,7 +93,7 @@ export default {
 
     // ---- bottom: laths against the aprons, boards across; end strips between the legs ----
     b.begin('Bottom', 'bottom slats against the aprons, boards across them, screwed from below');
-    const lat = (min, max, dir, n, lang) => {
+    const lath = (min, max, dir, n, lang) => {
       b.block({ name: 'Bottom slat', section: '21x33', min, max, remark: 'bottom flush with the apron; glue and screw' });
       for (let i = 0; i < n; i++) {
         const f = (i + 0.5) / n;
@@ -103,11 +103,11 @@ export default {
     };
     for (const sy of [1, -1]) {
       const y0 = sy > 0 ? yIn - 21 : -yIn;
-      lat([-lx / 2, y0, z0], [lx / 2, y0 + 21, z0 + hl], [0, sy, 0], Math.max(2, Math.ceil(lx / 250)), true);
+      lath([-lx / 2, y0, z0], [lx / 2, y0 + 21, z0 + hl], [0, sy, 0], Math.max(2, Math.ceil(lx / 250)), true);
     }
     for (const sx of [1, -1]) {
       const x0 = sx > 0 ? xIn - 21 : -xIn;
-      lat([x0, -ly / 2, z0], [x0 + 21, ly / 2, z0 + hl], [sx, 0, 0], Math.max(2, Math.ceil(ly / 250)), false);
+      lath([x0, -ly / 2, z0], [x0 + 21, ly / 2, z0 + hl], [sx, 0, 0], Math.max(2, Math.ceil(ly / 250)), false);
     }
     const zBo = z0 + hl;
     const base = distribution(-lx / 2, lx / 2, 95, 2, 'full');
@@ -127,17 +127,17 @@ export default {
 
     // ---- flap: boards on ledges, hinges at the rear, lid stays, grip hole ----
     const kx = X - pp - 45 - 40;                      // ledges clear of the corner blocks
-    const latX = L > 1150 ? [-kx, 0, kx] : [-kx, kx];
+    const lathX = L > 1150 ? [-kx, 0, kx] : [-kx, kx];
     const { t: tk, w: hk } = parseSize('21x69');
     if (hp - hk < zb + 20) { b.message('error', 'Bay too shallow for the ledges of the flap.'); b.abort(); return; }
     b.begin('Flap', 'boards on ledges (screwed from below); hinges at the back');
-    lid(A, { name: 'Flap board', size: p.board, s: [-L / 2, L / 2], boards, surface: hp, ledges: latX.map((x) => x - tk / 2), kv: [-(yIn - 8), yIn - 8], ledgeName: 'Flap ledge', ledgeSize: '21x69', label: 'flap board–ledge (from below)', extra: { remark: 'round the edges; front of the front board rounded' } });
+    lid(A, { name: 'Flap board', size: p.board, s: [-L / 2, L / 2], boards, surface: hp, ledges: lathX.map((x) => x - tk / 2), kv: [-(yIn - 8), yIn - 8], ledgeName: 'Flap ledge', ledgeSize: '21x69', label: 'flap board–ledge (from below)', extra: { remark: 'round the edges; front of the front board rounded' } });
     gripHole(A, { pos: [0, (boards[0].a0 + boards[0].a1) / 2, hp + t], L: t });
     b.end();
     const xsch = L > 1000 ? [-(lx / 2 - 100), 0, lx / 2 - 100] : [-(lx / 2 - 100), lx / 2 - 100];
     for (const x of xsch) hinge(b, { kind: 'hinge75', pos: [x, Y - recess, hp - 40], n: [0, 1, 0], as: [0, 0, 1], hingeAxis: [1, 0, 0], group: 'flap', explanation: 'flap on the rear apron: top on the apron, the other leaf under the flap' });
     for (const sx of [1, -1]) b.hardware({ id: 'lidStay', count: sx > 0 ? 1 : 0, pos: [sx * xIn, yIn - kdk - 120, hp - 30], n: [-sx, 0, 0], as: [0, 1, 0], size: [140, 25, 4], label: 'flap stay (gas strut)', explanation: 'holds the flap open and slows its closing (soft-close)' });
-    b.bending({ name: 'Flap board (leaning, feet on it)', L: latX.length === 3 ? kx : 2 * kx, t, w: bw, n: 2, P: 500 });
+    b.bending({ name: 'Flap board (leaning, feet on it)', L: lathX.length === 3 ? kx : 2 * kx, t, w: bw, n: 2, P: 500 });
 
     // ---- sizes and info ----
     const liter = Math.round((2 * xIn * 2 * yIn * (hp - hk - zb)) / 1e6);

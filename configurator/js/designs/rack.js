@@ -8,7 +8,7 @@ const opt = (l) => l.map(([m, n]) => ({ value: m, label: `${m.replace('x', ' × 
 
 export function makeRack(preset) {
   const s = preset.std, r = preset.range, outside = !!preset.outside;
-  const boards = outside ? [['28x120', 'deckingBoards'], ['28x145', 'deckingBoards'], ['28x70', 'picket'], ['22x95', 'deckingBoards'], ['45x95', '']] : [['22x145', 'basicPanel'], ['22x120', 'basicPanel'], ['20x120', 'tongue-and-groove boarding'], ['21x95', 'planed'], ['45x95', '']];
+  const boards = outside ? [['28x120', 'decking board'], ['28x145', 'decking board'], ['28x70', 'picket'], ['22x95', 'decking board'], ['45x95', '']] : [['22x145', 'baspanel'], ['22x120', 'baspanel'], ['20x120', 'tongue-and-groove boarding'], ['21x95', 'planed'], ['45x95', '']];
   return {
     id: preset.id, name: preset.name, sv: preset.sv, category: preset.category, outside, description: preset.description,
     parameters: [

@@ -53,5 +53,5 @@ finishes:
 
 sandpaper:
   name: Sandpaper P80 + K120 (sanding discs)
-  m2_per_pak: 3
-  price_per_pak: 89
+  m2_per_pack: 3
+  price_per_pack: 89

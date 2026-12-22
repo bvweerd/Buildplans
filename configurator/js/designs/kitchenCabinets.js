@@ -51,7 +51,7 @@ export const baseCabinet = {
     sizes(b, { B, D, z0: hP, H, tF: KITCHEN.tF });
     b.infoLine('Outside dimension', `${B} wide × ${D + KITCHEN.tF} deep (with front) × ${H + hP} high`);
     b.infoLine('Working height', `${H + hP + 30} mm with a worktop of 30 mm`);
-    b.infoLine('Fronts', r.fronts.map((f) => `${f.kind} ${Math.round(f.z1 - f.z0)}`).join(', ') + ` mm high (bottom → top), ${p.front === 'casing' ? 'framed fronts' : 'flat fronts'}, seams 3 mm`);
+    b.infoLine('Fronts', r.fronts.map((f) => `${f.kind} ${Math.round(f.z1 - f.z0)}`).join(', ') + ` mm high (bottom → top); ${p.front === 'casing' ? 'framed fronts' : 'flat fronts'}; seams 3 mm`);
     common(p, b, { drawers });
     steps(b, p, { drawers, kind: 'lower' });
   },
@@ -63,7 +63,7 @@ export const wallCabinet = {
   parameters: [
     width(600),
     { id: 'height', label: 'Height', group: 'Dimensions', type: 'choice', defaultValue: 720, options: choices(KITCHEN.upperHeights) },
-    { id: 'layout', label: 'Front', group: 'Fronts', type: 'choice', defaultValue: 'door', options: [{ value: 'door', label: 'door (and)' }, { value: 'flap', label: 'flap up (AVENTOS HK top, up to 600 high)' }] },
+    { id: 'layout', label: 'Front', group: 'Fronts', type: 'choice', defaultValue: 'door', options: [{ value: 'door', label: 'door(s)' }, { value: 'flap', label: 'flap up (AVENTOS HK top, up to 600 high)' }] },
     HINGE, ...COMMON,
   ],
   groups: () => ['planed'],
@@ -220,7 +220,7 @@ export const kitchenBlock = {
       const xc = x + k.B / 2, Bd = translated(b, { o: [xc, 0, 0] }), ind = LAYOUT[k.ind] ?? DISHWASHER;
       if (k.ind === 'dishwasher') {
         // niche without cabinet: the front sits on the door of the dishwasher, which is fixed under the worktop with brackets
-        b.newOnesUnit();                                  // the front hangs on the appliance, not on the cabinets
+        b.newUnit();                                  // the front hangs on the appliance, not on the cabinets
         b.begin(`Dishwasher front ${k.B - N} × ${H - N}`, 'front on the door of the fully integrated dishwasher, with the supplied screws');
         const fr = frontPanel(Bd, { x0: -k.B / 2 + N / 2, x1: k.B / 2 - N / 2, z0: hP, z1: zTop - N, y0: yv - tF, front: p.front, rail: 70, extra: { loose: 'on the dishwasher door (screws supplied)' } });
         Bd.hardware({ id: 'barHandle', pos: [0, yv - tF, fr.casing ? zTop - N - fr.rail / 2 : zTop - N - 50], n: [0, -1, 0], as: [1, 0, 0], size: [180, 12, 30], label: 'handle 160' });
@@ -253,7 +253,7 @@ export const kitchenBlock = {
         b.end();
       } else if (end[s] === 'sidePlinth') {
         plinthPiece(b, { x0: yPlinth + 16, x1: ya - 2, y0: s < 0 ? xe : xe - 16, hP, clips: [], name: 'Side plinth', as: 'y' });
-        b.glueLineStrokeLine([s < 0 ? xe + 8 : xe - 8, yPlinth + 16, 10], [s < 0 ? xe + 8 : xe - 8, yPlinth + 16, hP - 10]); b.glue(1);
+        b.glueSeamLine([s < 0 ? xe + 8 : xe - 8, yPlinth + 16, 10], [s < 0 ? xe + 8 : xe - 8, yPlinth + 16, hP - 10]); b.glue(1);
         if (s < 0) xW0 -= 20; else xW1 += 20;
       }
     }
@@ -267,7 +267,7 @@ export const kitchenBlock = {
     for (const k of cabinets.filter((k2) => k2.ind !== 'dishwasher')) for (const xx of [k.x0 + 60, k.x0 + k.B - 60]) for (const y of [yv + 50, ya - 50]) b.screw({ pos: [xx, y, zTop - 19], dir: [0, 0, 1], through: 19, receive: wb.t, insertion: wb.t - 8, type: 'woodScrew', label: 'rail–worktop (from below, slotted hole)' });
     for (const xn of seamsW) {
       for (const y of [yW0 + 100, (yW0 + ya) / 2, ya - 100]) b.hardware({ id: 'worktopConnector', pos: [xn, y, zTop], n: [0, 0, -1], as: [1, 0, 0], size: [150, 30, 20], label: 'worktop connector', explanation: 'in a routed recess on the underside, pulls the joint tight' });
-      b.glueLineStrokeLine([xn, yW0 + 20, zTop + wb.t / 2], [xn, ya - 20, zTop + wb.t / 2]); b.glue(1);
+      b.glueSeamLine([xn, yW0 + 20, zTop + wb.t / 2], [xn, ya - 20, zTop + wb.t / 2]); b.glue(1);
     }
     b.end();
     // ---- sizes and info ----

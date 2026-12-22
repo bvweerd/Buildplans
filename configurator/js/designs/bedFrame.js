@@ -25,13 +25,13 @@ export const bedFrame = {
     const MB = +p.mattressB, ML = +p.mattressL;
     const { t: pt } = parseSize(p.leg);
     const beam = '45x145', { t: tb, w: wb } = parseSize(beam);
-    const slatRail = '45x45', lat = '34x70', { t: tl, w: wl } = parseSize(lat);
+    const slatRail = '45x45', lath = '34x70', { t: tl, w: wl } = parseSize(lath);
     const space = 10;                                     // play for the mattress
     const Xi = ML / 2 + space, Yi = MB / 2 + space;      // inside of the beams (X = length, Y = width)
     const Xo = Xi + tb, Yo = Yi + tb;
-    const zLat = p.height;                                 // top of the slats
-    const zBeamTop = zLat + 40, zBeamBottomZ = zBeamTop - wb;   // the beam sticks out 40 mm above the slats (keeps the mattress in place)
-    const zRailTop = zLat - tl, zRailBottomZ = zRailTop - 45;
+    const zLath = p.height;                                 // top of the slats
+    const zBeamTop = zLath + 40, zBeamBottomZ = zBeamTop - wb;   // the beam sticks out 40 mm above the slats (keeps the mattress in place)
+    const zRailTop = zLath - tl, zRailBottomZ = zRailTop - 45;
     if (zBeamBottomZ < 60) { b.message('error', 'Bed too low for beams of 145 mm.'); b.abort(); return; }
     const hMain = p.headboard ? p.headHeight : zBeamTop;
     // first the two end frames: 2 legs (inside the beams) + end beam outside, screwed from the inside
@@ -66,9 +66,9 @@ export const bedFrame = {
     const middle = MB >= 1200;
     if (middle) {
       b.block({ name: 'Centre beam', section: beam, min: [-Xi, -tb / 2, zRailTop - wb], max: [Xi, tb / 2, zRailTop] });
-      const zo0 = Math.max(zBeamBottomZ, zRailTop - wb), zo1 = Math.min(zBeamTop, zRailTop);   // overlap end beam/middle beam
+      const zLow0 = Math.max(zBeamBottomZ, zRailTop - wb), zLow1 = Math.min(zBeamTop, zRailTop);   // overlap end beam/middle beam
       // corner blocks next to the end of the middle beam, against the end beam
-      for (const s of [1, -1]) for (const e of [1, -1]) cornerBlock(A, { from: [s * (Xi - 45), e * tb / 2, zo0], to: [s * Xi, e * (tb / 2 + 45), zo1], targets: [{ dir: [s, 0, 0], thickness: tb, label: 'block–end beam' }, { dir: [0, -e, 0], thickness: tb, label: 'block–centre beam' }] });
+      for (const s of [1, -1]) for (const e of [1, -1]) cornerBlock(A, { from: [s * (Xi - 45), e * tb / 2, zLow0], to: [s * Xi, e * (tb / 2 + 45), zLow1], targets: [{ dir: [s, 0, 0], thickness: tb, label: 'block–end beam' }, { dir: [0, -e, 0], thickness: tb, label: 'block–centre beam' }] });
       for (const x of [-ML / 4, ML / 4]) {
         b.block({ name: 'Centre leg', section: p.leg, min: [x - pt / 2, tb / 2, 0], max: [x + pt / 2, tb / 2 + pt, zRailTop] });
         for (const dz of [-25, 25]) b.screw({ pos: [x, -tb / 2, zRailTop - wb / 2 + dz], dir: [0, 1, 0], through: tb, receive: pt, type: 'structuralScrew6', label: 'centre beam–centre leg' });
@@ -76,12 +76,12 @@ export const bedFrame = {
     }
     // slats across (along Y) on the slat rails, ± 70 mm between them
     const xa = -(Xi - pt), xb = Xi - pt;
-    const nLat = Math.floor((xb - xa + 70) / (wl + 70));
-    const sp = (xb - xa - nLat * wl) / (nLat - 1);
-    for (let i = 0; i < nLat; i++) {
+    const nLath = Math.floor((xb - xa + 70) / (wl + 70));
+    const sp = (xb - xa - nLath * wl) / (nLath - 1);
+    for (let i = 0; i < nLath; i++) {
       const x0 = xa + i * (wl + sp);
-      b.block({ name: 'Slat', section: lat, min: [x0, -Yi, zRailTop], max: [x0 + wl, Yi, zLat] });
-      for (const y of [-(Yi - 22.5), Yi - 22.5, ...(middle ? [0] : [])]) b.screw({ pos: [x0 + wl / 2, y, zLat], dir: [0, 0, -1], through: tl, receive: 45, type: 'woodScrew', label: 'slat–rail' });
+      b.block({ name: 'Slat', section: lath, min: [x0, -Yi, zRailTop], max: [x0 + wl, Yi, zLath] });
+      for (const y of [-(Yi - 22.5), Yi - 22.5, ...(middle ? [0] : [])]) b.screw({ pos: [x0 + wl / 2, y, zLath], dir: [0, 0, -1], through: tl, receive: 45, type: 'woodScrew', label: 'slat–rail' });
     }
     // headboard: vertical boards between the headboard legs, on two cross rails
     if (p.headboard) {
@@ -102,17 +102,17 @@ export const bedFrame = {
       }
     }
     // strength
-    b.bending({ name: 'Slat (2 people, 200 kg distributed)', L: middle ? Yi : 2 * Yi, t: tl, w: wl, n: 1, P: (2000 / nLat) * 2, duration: 'medium' });
+    b.bending({ name: 'Slat (2 people, 200 kg distributed)', L: middle ? Yi : 2 * Yi, t: tl, w: wl, n: 1, P: (2000 / nLath) * 2, duration: 'medium' });
     b.bending({ name: 'Side beam (upright, person on the edge)', L: 2 * (Xi - pt), t: wb, w: tb, n: 1, P: 1000, duration: 'medium' });
     if (middle) b.bending({ name: 'Centre beam', L: ML / 2, t: wb, w: tb, n: 1, P: 2000 * 0.625, duration: 'medium' });
 
     b.size('front', [-Xo, 0, zBeamTop], [Xo, 0, zBeamTop], 'h', 'upper', 0);
     b.size('front', [-Xo, 0, 0], [-Xo, 0, hMain], 'v', 'left', 0);
-    b.size('front', [-Xo, 0, 0], [-Xo, 0, zLat], 'v', 'left', 1);
+    b.size('front', [-Xo, 0, 0], [-Xo, 0, zLath], 'v', 'left', 1);
     b.size('side', [0, -Yo, zBeamTop], [0, Yo, zBeamTop], 'h', 'upper', 0);
     b.infoLine('Outside dimension (L × W)', `${Math.round(2 * Xo)} × ${Math.round(2 * Yo)} mm`);
     b.infoLine('Mattress', `${MB / 10} × ${ML / 10} cm, edge stands 40 mm above the slats`);
-    b.infoLine('Slats', `${nLat} pieces 34 × 70, spacing ${Math.round(sp)} mm`);
+    b.infoLine('Slats', `${nLath} pieces 34 × 70, spacing ${Math.round(sp)} mm`);
     b.step('Cut the legs, beams, slat rails and slats to length (cut-list). Round over the top edges of the beams.');
     b.step('Screw the end beams to the legs (2 structural screws per leg, pre-drill), then the side beams. Measure the diagonals.');
     b.step('Glue and screw the slat rails to the inside of the side beams.' + (middle ? ' Fit the centre beam with centre legs.' : ''));

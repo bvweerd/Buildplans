@@ -25,7 +25,7 @@ export function dripEdge(b, Q, { s0, s1, x0, x1, hTop, flap = 45, edges = ['end'
       length += Math.abs(s1 - s0);
     }
   }
-  if (article) b.article('droppkant', Math.ceil(length / 1900), `${edges.map((r) => ({ begin: 'front', end: 'back', left: 'left side', right: 'right side' })[r]).join(', ')} of the roof (${(length / 1000).toFixed(1)} m, 2 m pieces with 100 mm overlap)`);
+  if (article) b.article('dripEdge', Math.ceil(length / 1900), `${edges.map((r) => ({ begin: 'front', end: 'back', left: 'left side', right: 'right side' })[r]).join(', ')} of the roof (${(length / 1000).toFixed(1)} m, 2 m pieces with 100 mm overlap)`);
   return length;
 }
 

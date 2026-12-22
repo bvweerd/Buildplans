@@ -128,7 +128,7 @@ export const kitchenTrolley = makeTable({ // #64
   description: 'Mobile worktop of glued spruce (chopping-block thick), with a lower shelf for pans. Two wheels with brake.',
   std: { length: 800, width: 500, height: 900, overhang: 40, leg: '45x70', apron: '21x95', topType: 'glued', topSection: '45x95', topDirection: 'length', lowerBoard: true },
   range: { length: [500, 1400], width: [400, 700], height: [800, 950] },
-  info: () => [['Leaf', 'finish with cooking oil (food-safe); do not varnish if you cut on it']],
+  info: () => [['Board', 'finish with cooking oil (food-safe); do not varnish if you cut on it']],
 });
 
 export const designs = [coffeeTable, diningTable, kidsTable, barTable, gardenTable, stoolInside, stoolOutside, footstool, benchWithoutBack, diningBench, hallBench, plantTable, pottingBench, skiWaxBench, grillTable, scaffoldBench, kitchenTrolley];

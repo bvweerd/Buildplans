@@ -15,7 +15,7 @@ import { structure, bracing, sizesAndInfo } from './finish.js';
 
 const MAT = {
   douglas: { label: 'Douglas fir (untreated)', groups: ['douglas'] },
-  treated: { label: 'Pressure-treated spruce (pressure-treated)', groups: ['pressureTreated', 'panel'] },
+  treated: { label: 'Pressure-treated spruce (tryckimpregnerat)', groups: ['pressureTreated', 'panel'] },
 };
 
 export const greenhouse = {

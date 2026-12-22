@@ -4,7 +4,7 @@ import { parseSize } from '../core/catalogue.js';
 const r0 = (x) => Math.round(x);
 
 /** Parameters of the top. `inside` decides which options make sense. In design.parameters: ...topParameters({...}) */
-export function topParameters({ inside = true, defaultValueType = 'glued', sectionList = undefined, defaultValueSection = undefined, direction = true, group = 'Leaf' }) {
+export function topParameters({ inside = true, defaultValueType = 'glued', sectionList = undefined, defaultValueSection = undefined, direction = true, group = 'Table top' }) {
   const types = inside
     ? [{ value: 'glued', label: 'Self-glued boards' }, { value: 'boards', label: 'Loose boards (with gap)' }, { value: 'sheet', label: 'Sheet material (glued laminated panel / plywood)' }]
     : [{ value: 'boards', label: 'Loose boards (with gap)' }, { value: 'glued', label: 'Self-glued boards (exterior glue)' }];
@@ -46,7 +46,7 @@ export function buildTop(b, p, { x0, x1, y0, y1, z, count = undefined, direction
   direction = direction ?? p.topDirection ?? 'width';
   if (type === 'sheet') {
     const pl = SHEETS[p.topSheet];
-    b.sheet({ name: name.replace('board', '').trim() || 'Leaf', kind: pl.kind, thickness: pl.thickness, min: [x0, y0, z], max: [x1, y1, z + pl.thickness], visible: 'upper' });
+    b.sheet({ name: name.replace('board', '').trim() || 'Table top', kind: pl.kind, thickness: pl.thickness, min: [x0, y0, z], max: [x1, y1, z + pl.thickness], visible: 'upper' });
     if (p.topSheet === 'plywood15') b.message('info', 'Plywood: finish visible edges with a moulding (e.g. 15×27 planed) or round them over and varnish well.');
     return { t: pl.thickness, x0, x1, y0, y1, boards: [], direction, type, wStrength: undefined };
   }

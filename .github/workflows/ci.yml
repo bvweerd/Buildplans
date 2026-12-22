@@ -34,7 +34,7 @@ jobs:
       - run: npm run snapshot
       # type check (JSDoc)
       - run: npm run types
-      # layers with one direction and no import cycles (docs/architectuur.md)
+      # layers with one direction and no import cycles (docs/architecture.md)
       - run: npm run layers
       # every fixed UI text has a Dutch and a Swedish translation (configurator/i18n/)
       - run: npm run translation

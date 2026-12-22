@@ -7,8 +7,8 @@ import { topParameters, topThickness, buildTop } from '../blocks/top.js';
 import { finishParameter, fixMatParameter, speciesParameter, WOOD_OUTSIDE } from '../blocks/parameters.js';
 
 const MATERIAL_OUTSIDE = WOOD_OUTSIDE;
-const TOP_INSIDE = [['21x118', 'planed pine'], ['21x95', 'planed pine'], ['21x69', 'planed pine'], ['45x95', 'structuralTimber'], ['45x145', 'structuralTimber'], ['22x145', 'baspanel (rough)']];
-const TOP_OUTSIDE = [['28x145', 'deckingBoards'], ['28x120', 'deckingBoards'], ['34x145', 'deckingBoards'], ['22x95', 'deckingBoards'], ['45x95', 'rail'], ['45x145', 'rail']];
+const TOP_INSIDE = [['21x118', 'planed pine'], ['21x95', 'planed pine'], ['21x69', 'planed pine'], ['45x95', 'structural timber'], ['45x145', 'structural timber'], ['22x145', 'baspanel (rough)']];
+const TOP_OUTSIDE = [['28x145', 'decking board'], ['28x120', 'decking board'], ['34x145', 'decking board'], ['22x95', 'decking board'], ['45x95', 'rail'], ['45x145', 'rail']];
 const opt = (list) => list.map((m) => ({ value: m, label: m.replace('x', ' × ') + ' mm' }));
 
 /**
@@ -25,7 +25,7 @@ export function makeTable(preset) {
     ...(preset.extraParameters ?? []),
     ...(preset.handHole ? [{ id: 'handHole', label: 'Hand hole in the seat (for lifting)', group: 'Options', type: 'tick', defaultValue: true }] : []),
     { id: 'overhang', label: preset.overhangLabel ?? 'Top overhang', group: 'Dimensions', type: 'number', unit: 'mm', min: 0, max: preset.maxOverhang ?? 100, step: 5, defaultValue: s.overhang ?? 20 },
-    ...topParameters({ inside: !outside, defaultValueType: s.topType ?? (outside ? 'boards' : 'glued'), defaultValueSection: s.topSection ?? (outside ? '28x145' : '21x118'), sectionList: outside ? TOP_OUTSIDE : TOP_INSIDE, group: preset.sitting ? 'Seat' : 'Leaf' })
+    ...topParameters({ inside: !outside, defaultValueType: s.topType ?? (outside ? 'boards' : 'glued'), defaultValueSection: s.topSection ?? (outside ? '28x145' : '21x118'), sectionList: outside ? TOP_OUTSIDE : TOP_INSIDE, group: preset.sitting ? 'Seat' : 'Table top' })
       .map((x) => (x.id === 'topDirection' ? { ...x, defaultValue: s.topDirection ?? 'length' } : x)),
     ...(outside ? [speciesParameter(MATERIAL_OUTSIDE)] : []),
     { id: 'leg', label: 'Legs', group: 'Material', type: 'choice', defaultValue: s.leg ?? (outside ? '70x70' : '45x45'), options: opt(outside ? ['70x70', '95x95'] : ['45x45', '45x70', '70x70', '95x95']) },
@@ -135,7 +135,7 @@ function connections(p, b, preset, k) {
       dowelCounter.n++;
     }
     const v = long ? (z) => [e * surface, mid, z] : (z) => [mid, e * surface, z];
-    b.glueLineStrokeLine(v(z0 + 3), v(z0 + w - 3));
+    b.glueSeamLine(v(z0 + 3), v(z0 + w - 3));
     b.glue(1);
   };
   const A = axes(b, {});
@@ -214,9 +214,9 @@ function connections(p, b, preset, k) {
 /** Bottom rail, the two side frames and the long aprons. */
 function frames(p, b, preset, k) {
   const { outside, dowelCounter, dowels, hp, legs, tz, wz, apron, heavy } = k;
-  const railLower = heavy ? '45x45' : '21x43', latLower = outside ? '28x120' : heavy ? '22x145' : '21x95';
+  const railLower = heavy ? '45x45' : '21x43', lathLower = outside ? '28x120' : heavy ? '22x145' : '21x95';
   const zrLower = Math.min(preset.lowerBoardHeight ?? 120, hp * 0.25);
-  const withLower = p.lowerBoard && zrLower + parseSize(railLower).w + parseSize(latLower).t <= hp - wz - 40;
+  const withLower = p.lowerBoard && zrLower + parseSize(railLower).w + parseSize(lathLower).t <= hp - wz - 40;
   if (p.lowerBoard && !withLower) b.message('warning', 'No room for a lower shelf under the apron (too low) – omitted.');
   // first the two side frames (2 legs + short apron [+ short bottom rail] with corner blocks), then the long aprons
   for (const sx of [1, -1]) {
@@ -228,7 +228,7 @@ function frames(p, b, preset, k) {
   }
   apron(hp - wz, p.apron, 'Apron', true, 'long');
   if (dowelCounter.n) b.article('woodDowel', dowelCounter.n, `dowels Ø${tz <= 22 ? 8 : 10} apron–leg (fluted, with wood glue)`);
-  return { latLower, withLower, railLower, zrLower };
+  return { lathLower, withLower, railLower, zrLower };
 }
 
 /** Boards of the top between the fixed screw positions: from below through the corner cleat or the apron. */
@@ -241,7 +241,7 @@ function topFasten(p, b, preset, k) {
     const pts = [...d.lower, ...d.upper], lo = [0, 1].map((i) => Math.min(...pts.map((q) => q[i]))), hi = [0, 1].map((i) => Math.max(...pts.map((q) => q[i])));
     const surfaces = (rects, edge) => rects.map(([r0, r1]) => [[0, 1].map((i) => Math.max(lo[i], r0[i]) + edge), [0, 1].map((i) => Math.min(hi[i], r1[i]) - edge)]).filter(([a0, a1]) => a0[0] <= a1[0] && a0[1] <= a1[1]);
     const atBatten = surfaces(bRects, 8);
-    const [rects, receive, toward] = atBatten.length ? [atBatten, HBb.h, 'cornerCleat'] : [surfaces(zRects, 7), wz, 'apron'];
+    const [rects, receive, toward] = atBatten.length ? [atBatten, HBb.h, 'corner cleat'] : [surfaces(zRects, 7), wz, 'apron'];
     // glued top: a board outside the cleat is glued to its neighbours – no long screw through the apron
     if (!atBatten.length && top.type === 'glued') continue;
     let n = 0;
@@ -275,12 +275,12 @@ function topFasten(p, b, preset, k) {
 
 /** Bottom shelf. */
 function lowerBoard(p, b, preset, k) {
-  const { outside, latLower, ly, withLower, px, railLower, recess, xo, yo, apron, zrLower } = k;
+  const { outside, lathLower, ly, withLower, px, railLower, recess, xo, yo, apron, zrLower } = k;
   if (withLower) lowerBoard();
   function lowerBoard() {
-    const rail = railLower, lat = latLower, zr = zrLower;
+    const rail = railLower, lath = lathLower, zr = zrLower;
     const { w: wr } = parseSize(rail);
-    const { t: ts, w: ws } = parseSize(lat);
+    const { t: ts, w: ws } = parseSize(lath);
     apron(zr, rail, 'Bottom rail', false, 'long');
     const zTop = zr + wr;
     const insideX = 2 * xo - 2 * px;
@@ -290,10 +290,10 @@ function lowerBoard(p, b, preset, k) {
     const wl = Math.min(ws, (insideX - (n - 1) * g) / n);         // rip the slats to width if necessary
     const sp = n > 1 ? (insideX - n * wl) / (n - 1) : 0;
     const ly2 = 2 * yo - 2 * recess;
-    const groupsLat = outside ? ['deckingBoards', 'pressureTreated', 'panel'] : undefined;
+    const groupsLath = outside ? ['deckingBoards', 'pressureTreated', 'panel'] : undefined;
     for (let i = 0; i < n; i++) {
       const x0 = -insideX / 2 + i * (wl + sp) + (n === 1 ? (insideX - wl) / 2 : 0);
-      b.block({ name: 'Lower shelf slat', visible: 'upper', section: lat, groups: groupsLat, rip: wl < ws - 0.01 ? wl : undefined, ripCuts: 1, min: [x0, -ly2 / 2, zTop], max: [x0 + wl, ly2 / 2, zTop + ts] });
+      b.block({ name: 'Lower shelf slat', visible: 'upper', section: lath, groups: groupsLath, rip: wl < ws - 0.01 ? wl : undefined, ripCuts: 1, min: [x0, -ly2 / 2, zTop], max: [x0 + wl, ly2 / 2, zTop + ts] });
       for (const s2 of [1, -1]) b.screw({ fromRear: true, pos: [x0 + wl / 2, s2 * (ly2 / 2 - parseSize(rail).t / 2), zTop + ts], dir: [0, 0, -1], through: ts, receive: wr, type: outside ? 'deckScrew' : 'woodScrew', label: 'lower shelf–bottom rail' });
     }
     if (n > 1 && sp > 40) b.message('info', `Gap between the lower laths is ${Math.round(sp)} mm.`);
@@ -319,7 +319,7 @@ function strengthAndInfo(p, b, preset, k) {
   const load = preset.load ?? { P: 500, name: 'seated child / heavy pot' };
   // loose boards carry in their own direction; a glued top/sheet rests on all four aprons → shortest span
   const spanTop = top.type === 'boards' ? (top.direction === 'length' ? 2 * xo : 2 * yo) : Math.min(2 * xo, 2 * yo);
-  b.bending({ name: `${top.type === 'boards' ? (preset.sitting ? 'Seat board' : 'Top board') : preset.sitting ? 'Seat' : 'Leaf'} (${load.name})`, L: spanTop, t: tt, w: top.wStrength ?? 300, n: top.type === 'boards' ? 2 : 1, P: load.P });
+  b.bending({ name: `${top.type === 'boards' ? (preset.sitting ? 'Seat board' : 'Top board') : preset.sitting ? 'Seat' : 'Table top'} (${load.name})`, L: spanTop, t: tt, w: top.wStrength ?? 300, n: top.type === 'boards' ? 2 : 1, P: load.P });
   b.bending({ name: `Long apron (${load.name})`, L: lx, t: wz, w: tz, n: 2, P: load.P });
   // the centre of gravity of someone sitting on the end is ± 150 mm inside the edge
   if (preset.sitting) b.tilt({ name: 'sit on the end', P: 1000, armLoad: Math.max(0, L / 2 - 150 - xo), armWeight: xo, advice: 'Smaller overhang at the short sides.' });

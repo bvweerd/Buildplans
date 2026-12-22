@@ -35,9 +35,9 @@ export default {
     { id: 'height', label: 'Height', group: 'Dimensions', type: 'number', unit: 'mm', min: 600, max: 1200, step: 10, defaultValue: 900, hint: 'above ± 1 m turning gets heavy' },
     { id: 'gap', label: 'Wall air gap', group: 'Dimensions', type: 'number', unit: 'mm', min: 5, max: 30, step: 1, defaultValue: 15 },
     { id: 'coverPart', label: 'Capping rails on top', group: 'Dimensions', type: 'tick', defaultValue: true },
-    { id: 'use', label: 'Use', group: 'Use', type: 'choice', defaultValue: 'garden', options: [{ value: 'garden', label: 'garden waste (without notification (anmälan))' }, { value: 'mat', label: 'food waste (pest-proof (skadedjurssäker), notify the municipality)' }], hint: 'Torsby kommun: report composting food waste and use a pest-proof bin' },
+    { id: 'use', label: 'Use', group: 'Use', type: 'choice', defaultValue: 'garden', options: [{ value: 'garden', label: 'garden waste (no notification needed)' }, { value: 'mat', label: 'food waste (mouse-proof, notify the municipality)' }], hint: 'Torsby kommun: report composting food waste and use a pest-proof bin' },
     { id: 'persons', label: 'People in the household', group: 'Use', type: 'number', min: 1, max: 10, step: 1, defaultValue: 4, isVisible: (p) => p.use === 'mat', hint: 'for the contents: ≥ 50 l per person insulated, ≥ 100 l uninsulated' },
-    { id: 'mouseProof', label: 'Mouse-proof (pest-proof (skadedjurssäker))', group: 'Use', type: 'tick', defaultValue: false, hint: 'gaps ≤ 5 mm, bottom with 5 × 5 mm mesh underneath, lids on all bays' },
+    { id: 'mouseProof', label: 'Mouse-proof (skadedjurssäker)', group: 'Use', type: 'tick', defaultValue: false, hint: 'gaps ≤ 5 mm, bottom with 5 × 5 mm mesh underneath, lids on all bays' },
     { id: 'base', label: 'Bottom', group: 'Use', type: 'choice', defaultValue: 'open', options: [{ value: 'open', label: 'open (worms come in from below)' }, { value: 'mesh', label: 'mesh 5 × 5 mm' }, { value: 'boards', label: 'boards with 5 mm gap on rails (like Torsby)' }], hint: 'mouse-proof: always a bottom, with mesh underneath' },
     { id: 'lids', label: 'Lids (hinged)', group: 'Use', type: 'tick', defaultValue: false, hint: 'keeps rain and animals out' },
     { id: 'lidKind', label: 'Lid', group: 'Use', type: 'choice', defaultValue: 'shared', options: [{ value: 'shared', label: 'in two parts: the front half folds back (light, for the daily bucket)' }, { value: 'whole', label: 'one piece' }], isVisible: (p) => p.lids || p.mouseProof || p.winterBay || p.use === 'mat', hint: 'sloped with roofing felt; a chain holds the open lid' },
@@ -156,7 +156,7 @@ export default {
     b.step('Stand the walls upright on slabs or in ground sockets, square and level, and screw the back wall boards to the back of the rear posts (the end wall boards cover the ends).');
     b.step(mouse ? 'Screw a spacer batten and a front batten to the front of each front post: the front boards slide in from above (no hand holes: the bin stays mouse-proof).' : 'On each front post, screw a spacer lath and a front lath on the front: the front boards slide in from above. Drill in every ' + (p.frontSide === 'plates' ? 'top board of a panel' : 'front board') + ' two hand holes (2× Ø30, saw out in between) ± 135 mm from the ends, so that you can lift them out.');
     if (p.frontSide === 'plates') b.step('Screw the front boards in threes (or twos) into a panel: two battens 28 × 70 on the inside, screwed from the inside. You slide a panel out of the groove in one go.');
-    if (winter) b.step('Winter bay: screw the studs to the back wall, put 50 mm EPS in the cavity between the posts and between the studs, and screw the inner walls on, tight together. Glue EPS to the back of the front boards of the winter bay (EPS adhesive (cellplastlim)).');
+    if (winter) b.step('Winter bay: screw the studs to the back wall, put 50 mm EPS in the cavity between the posts and between the studs, and screw the inner walls on, tight together. Glue EPS to the back of the front boards of the winter bay (cellplastlim).');
     if (withLid) {
       b.step('Saw the firrings at an angle (two from one board 45 × 145) and screw them onto the cover rails; screw the lid rail on edge at the back of the cover rail. This gives the lid a slope: rain runs off to the front and drips off the apron in front of the bin.');
       b.step((p.lidKind !== 'whole' ? 'Make two lid parts per bay: ' : 'Make one lid per bay: ') + 'boards crosswise on two battens (screwed from below), at the front the front cleat with the apron and the handle. Nail roofing felt (ytpapp) over the lid and fold it 100 mm around the edges.' + (winter ? ' Glue EPS under the lid of the winter bay, between the battens.' : ''));
@@ -212,7 +212,7 @@ function winterBay(G) {
   const bi = { x0: xs0, x1: xs1, y0: yv + 33, y1: yA };
   const m2 = (2 * (ya - yv) * (H - z0) + (xs1 - xs0) * (H - z0) + (xs1 - xs0 - 6) * H + (xs1 - xs0) * (bi.y1 - bi.y0)) / 1e6;
   b.article('eps50', Math.ceil(m2 * 10) / 10, 'EPS 50 mm: cavity of the winter bay, behind the front boards and under the lid');
-  b.article('purlim', 1, 'glue EPS to the front boards and under the lid');
+  b.article('puGlue', 1, 'glue EPS to the front boards and under the lid');
   return bi;
 }
 

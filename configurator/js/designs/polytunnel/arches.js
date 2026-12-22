@@ -7,10 +7,10 @@ import { RG, parts, kN } from './helpers.js';
 // Arches. Blocks per segment follow the block pattern (structure.js): short where the shear is small, long at the feet, the support
 // posts and the ridge.
 export function arches(b, p, k) {
-  const { B, R, got, h, hk, cleatWood, cleatL, layers, latText, nB, atF, footingX, strips, t, xs, yL, yR, ym } = k;
+  const { B, R, got, h, hk, cleatWood, cleatL, layers, lathText, nB, atF, footingX, strips, t, xs, yL, yR, ym } = k;
   let archInfo = null;
   for (const x of xs) {
-    b.begin(got ? 'Gothic ladder arch' : 'Ladder arch', `outer lath and inner lath ${latText} bent over the jig, cleats ${cleatWood} between them by the cleat plan (long where the shear force is high); seams on a long cleat, staggered${got ? '; two halves, cut square at the ridge' : ''}`);
+    b.begin(got ? 'Gothic ladder arch' : 'Ladder arch', `outer lath and inner lath ${lathText} bent over the jig, blocks ${cleatWood} between them by the block pattern (long where the shear force is high); seams on a long block, staggered${got ? '; two halves, cut square at the ridge' : ''}`);
     archInfo = arch(b, { x0: x, ym, zc: ZC, R, shape: p.shape, t, hk, size: LAT, strips, cleatSize: `45x${hk}`, cleatL, layers });
     b.end();
     // arch foot against the inside of the sill: 2 carriage bolts M10 per foot (not at the end arches: too close to the end of the sill; there
@@ -87,7 +87,7 @@ export function ridge(b, p, k) {
     for (const x of xs) {
       const endL = x === xs[0], endR = x === xs[nB];
       const sides = endL ? [x + BX] : endR ? [x - KT] : [x - KT, x + BX];
-      b.begin('Ridge joint', `ridge ledges ${LEDGE.replace('x', ' × ')} ${sides.length === 2 ? 'on both sides' : 'on the inside'} over the ridge, ${sides.length === 2 ? `2 carriage bolts M${dB} per arch part` : '2 screws per arch part'} through the cleat`);
+      b.begin('Ridge joint', `ridge cleats ${LEDGE.replace('x', ' × ')} ${sides.length === 2 ? 'on both sides' : 'on the inside'} over the ridge, ${sides.length === 2 ? `2 carriage bolts M${dB} per arch part` : '2 screws per arch part'} through the block`);
       for (const xk of sides) {
         let head = null;
         for (const poly of ledgeShape(xk, dA)) {
@@ -99,8 +99,8 @@ export function ridge(b, p, k) {
         // 2 per half arch: 65 and 145 mm from the ridge plane (in the ridge block, ≥ 4·d from the ends)
         for (const off of [65, Math.min(145, cleatL[s] - 50)]) {
           const q = V.atChord(0, s, h / 2, uK(s, h / 2, off));
-          if (sides.length === 2) b.bolt({ pos: [x - KT, q[1], q[2]], dir: [1, 0, 0], clamp: 2 * KT + BX, d: dB, label: 'ridge cleat–small block–ridge cleat' });
-          else b.screw({ pos: [endL ? x + BX + KT : x - KT, q[1], q[2]], dir: [endL ? -1 : 1, 0, 0], through: KT, receive: BX, insertion: 35, type: kskr(KT + 35), label: 'ridge cleat–small block' });
+          if (sides.length === 2) b.bolt({ pos: [x - KT, q[1], q[2]], dir: [1, 0, 0], clamp: 2 * KT + BX, d: dB, label: 'ridge cleat–ridge block–ridge cleat' });
+          else b.screw({ pos: [endL ? x + BX + KT : x - KT, q[1], q[2]], dir: [endL ? -1 : 1, 0, 0], through: KT, receive: BX, insertion: 35, type: kskr(KT + 35), label: 'ridge cleat–ridge block' });
         }
       }
       b.end();

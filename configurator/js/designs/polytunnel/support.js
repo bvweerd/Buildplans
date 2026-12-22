@@ -27,11 +27,11 @@ export function collarTie(b, p, k) {
     const dz = (u) => Math.abs(V.atChord(0, tension.s, h / 2, u)[2] - zt);
     const a = double ? Math.max(20, Math.min(35, cleatL[tension.s] / 2 - 40, ...[35, 30, 25, 20].filter((u) => dz(u) <= HT / 2 - 20))) : Math.max(8, Math.min(cleatL[tension.s] / 2 - 12, 14.5 / Math.cos(pm), 25));
     const us = double ? (nBolt === 2 ? [-a, a] : [0]) : nS === 3 ? [-a, 0, a] : [-a, a];
-    const conn = double ? `${nBolt} carriage bolt${nBolt > 1 ? 's' : ''} M10 per side through the cleat` : `${nS} screws per side into the block`;
+    const conn = double ? `${nBolt} carriage bolt${nBolt > 1 ? 's' : ''} M10 per side through the block` : `${nS} screws per side into the block`;
     for (const x of xs.slice(1, -1)) {
-      if (double) b.begin('Cross tie', `double collar tie ${TENSION.replace('x', ' × ')} on both sides of the arch, ${conn}`);
+      if (double) b.begin('Cross tie', `double cross tie ${TENSION.replace('x', ' × ')} on both sides of the arch, ${conn}`);
       for (const xa of double ? [x - tT, x + BX] : [x + BX]) {
-        b.part({ name: 'Arch cross tie', section: TENSION, poly: [[xa, y1, z1], [xa, B - y1, z1], [xa, B - y2, z2], [xa, y2, z2]], n: [1, 0, 0], as: [0, 1, 0], length, angleA: cornerK, angleB: cornerK, remark: `trekband op zijn kant tegen de zijkant van de boog${double ? ' (one on both sides)' : ''}, uiteinden ${nl(cornerK, 1)}° schuin (evenwijdig aan de boog); ${conn}` });
+        b.part({ name: 'Arch cross tie', section: TENSION, poly: [[xa, y1, z1], [xa, B - y1, z1], [xa, B - y2, z2], [xa, y2, z2]], n: [1, 0, 0], as: [0, 1, 0], length, angleA: cornerK, angleB: cornerK, remark: `tie on edge against the side of the arch${double ? ' (one on both sides)' : ''}, ends at ${nl(cornerK, 1)}° (parallel to the arch); ${conn}` });
       }
       for (const side of [-1, 1]) for (const u of us) {
         const q = V.atChord(x + BX, tension.s, h / 2, u), yq = side < 0 ? q[1] : B - q[1];
@@ -92,7 +92,7 @@ export function supportRows(b, p, k) {
     for (const side of [-1, 1]) {
       const yc = ym + side * Math.abs(support.y), y0 = yc - PW / 2;
       const zTop = Math.min(V.zInside(yc - 92.5), V.zInside(yc + 92.5)) - 40, zLower = zTop - hL;
-      b.begin(side < 0 ? 'Left support row' : 'Right support row', `posts 95 × 95 between a double joist 2 × ${LIE.replace('x', ' × ')} (carriage bolts M12), knee braces lengthwise; saddle cleat under every intermediate arch`);
+      b.begin(side < 0 ? 'Left support row' : 'Right support row', `posts 95 × 95 between a double joist 2 × ${LIE.replace('x', ' × ')} (carriage bolts M12), knee braces lengthwise; saddle block under every intermediate arch`);
       // beam: two planks; joints halfway between two posts with a splice plate on the outside (staggered)
       for (const [i, yb] of [[0, yc - 92.5], [1, yc + PW / 2]]) {
         const off = (a, c) => Math.max(reach + 350, (c - a) / 4);   // splice plate clear of the braces

@@ -279,7 +279,7 @@ export function makeFasteningList(fix, cat, { glueLine = 0, outside = true, othe
       lines.push({ name: `Carriage bolt M${e.d}×${e.L}`, sv: 'Slottbult', mat: matName(e.mat), count: e.count, buying: `${e.count} pcs`, priceSt: price, price: r1(price * e.count), explanation: `drill hole Ø${e.hole} mm – ${[...e.labels].join(', ')}` });
       const b = cat.fix.bolts;
       lines.push({ name: `Washer M${e.d} (large)`, sv: 'Bricka', mat: matName(e.mat), count: e.count, buying: `${e.count} pcs`, priceSt: b.washer.price_st[e.mat], price: r1(b.washer.price_st[e.mat] * e.count), explanation: 'under the nut' });
-      lines.push({ name: `Nut M${e.d}`, sv: 'Mutter', mat: matName(e.mat), count: e.count, buying: `${e.count} pcs`, priceSt: b.mutter.price_st[e.mat], price: r1(b.mutter.price_st[e.mat] * e.count), explanation: '' });
+      lines.push({ name: `Nut M${e.d}`, sv: 'Mutter', mat: matName(e.mat), count: e.count, buying: `${e.count} pcs`, priceSt: b.nutHex.price_st[e.mat], price: r1(b.nutHex.price_st[e.mat] * e.count), explanation: '' });
     } else {
       const s = cat.fix.screws[e.type];
       const spare = Math.ceil(e.count * 1.1);
@@ -324,8 +324,8 @@ export function makeFinish(parts, cat, finishId) {
     lines.push({ name: a.name, count: `${r1(liter)} l`, buying: [...tallyList].map(([l, n]) => `${n} × ${String(l)} l`).join(' + '), price: Math.round(best[N]), explanation: `${r1(m2)} m² × ${a.layers} coats, ${a.coverage_m2_per_l} m²/l${a.remark ? ' – ' + a.remark : ''}` });
   }
   const sp = cat.fin.sandpaper;
-  const packets = Math.max(1, Math.ceil(m2 / sp.m2_per_pak));
-  lines.push({ name: sp.name, count: `${r1(m2)} m²`, buying: `${packets} pack`, price: packets * sp.price_per_pak, explanation: 'round the edges, remove splinters' });
+  const packets = Math.max(1, Math.ceil(m2 / sp.m2_per_pack));
+  lines.push({ name: sp.name, count: `${r1(m2)} m²`, buying: `${packets} pack`, price: packets * sp.price_per_pack, explanation: 'round the edges, remove splinters' });
   return { m2, lines };
 }
 

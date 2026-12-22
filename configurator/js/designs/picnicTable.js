@@ -6,7 +6,7 @@ import { axes, cornerCleat, CORNER_CLEAT, clip } from '../blocks/basis.js';
 import { finishParameter, fixMatParameter, speciesParameter, WOOD_OUTSIDE } from '../blocks/parameters.js';
 
 const MATERIAL = {
-  treated: { label: 'Pressure-treated (pressure-treated NTR/AB)', groups: ['pressureTreated', 'deckingBoards'] },
+  treated: { label: 'Pressure-treated (NTR/AB)', groups: ['pressureTreated', 'deckingBoards'] },
   spruce: { label: 'Untreated spruce C24 (paint/oil)', groups: WOOD_OUTSIDE.spruce.groups },
 };
 
@@ -28,7 +28,7 @@ export default {
     { id: 'personKg', label: 'Weight of heaviest person', group: 'Construction', type: 'number', unit: 'kg', min: 30, max: 150, step: 5, defaultValue: 100, hint: 'for the strength and tipping calculation' },
     speciesParameter(MATERIAL),
     { id: 'topSection', label: 'Top boards + seat', group: 'Material', type: 'choice', defaultValue: '45x145', options: ['45x145', '45x120', '45x195', '34x145', '28x145', '28x120'].map((m) => ({ value: m, label: m.replace('x', ' × ') + ' mm' })) },
-    ...topParameters({ inside: false, defaultValueType: 'boards', sectionList: [], direction: false, group: 'Leaf' }).filter((x) => !['topSheet', 'topSection'].includes(x.id)),
+    ...topParameters({ inside: false, defaultValueType: 'boards', sectionList: [], direction: false, group: 'Table top' }).filter((x) => !['topSheet', 'topSection'].includes(x.id)),
     { id: 'frameSection', label: 'Legs, rails, braces', group: 'Material', type: 'choice', defaultValue: '45x95', options: ['45x95', '45x120', '45x145'].map((m) => ({ value: m, label: m.replace('x', ' × ') + ' mm' })) },
     fixMatParameter('stainless_a2', { a4: true }),
     finishParameter('woodOil'),

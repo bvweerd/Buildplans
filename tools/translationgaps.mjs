@@ -33,10 +33,10 @@ const t0 = Date.now();
 
 // spread over the processor cores: every worker a part of the designs
 const ids = designs.map((o) => o.id).filter((id) => !only.length || only.includes(id));
-const cores = Math.max(1, Math.min(os.cpus().length, 8, ids.length));
-const perWorker = isMainThread ? await Promise.all(Array.from({ length: cores }, (_, i) => new Promise((ok, ridge) => {
+const cores = Math.max(1, Math.min(os.cpus().length, 4, ids.length));
+const perWorker = isMainThread ? await Promise.all(Array.from({ length: cores }, (_, i) => new Promise((ok, fail) => {
   const w = new Worker(fileURLToPath(import.meta.url), { workerData: { args, ids: ids.filter((_, j) => j % cores === i) } });
-  w.on('message', ok); w.on('error', ridge);
+  w.on('message', ok); w.on('error', fail);
 }))) : [];
 for (const [k, v] of perWorker.flat()) { const g = holes.get(k); if (g) g.n += v.n; else holes.set(k, v); }
 let errors = 0;

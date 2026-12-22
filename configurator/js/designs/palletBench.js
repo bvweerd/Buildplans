@@ -29,7 +29,7 @@ export const palletBench = { // #14
     };
     for (let i = 0; i < p.layers; i++) pallet(i * 139, `layer ${i + 1}`);
     const Hs = p.layers * 139;
-    for (let i = 1; i < p.layers; i++) for (const x of [-X + 200, X - 200]) for (const sy of [1, -1]) b.angleBracket({ c: [x, sy * 47.5, i * 139], nA: [0, 0, 1], nB: [0, sy, 0], been: [35, 20], explanation: 'layers joined together (inside)' });
+    for (let i = 1; i < p.layers; i++) for (const x of [-X + 200, X - 200]) for (const sy of [1, -1]) b.angleBracket({ c: [x, sy * 47.5, i * 139], nA: [0, 0, 1], nB: [0, sy, 0], leg: [35, 20], explanation: 'layers joined together (inside)' });
     if (p.back) {
       // upright pallet behind the seat: beams vertical, deck boards to the front
       const ya = D / 2, Hr = Math.max(Hs + 400, 750);

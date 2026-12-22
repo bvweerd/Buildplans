@@ -62,7 +62,7 @@ export function kitchenCabinet(b, o) {
       const f = (i + 0.5) / n, p = from.map((v, k) => v + f * (to[k] - v));
       b.hole({ pos: p.map((v, k) => v - dir[k] * 12), dir, d: 8, L: 35, label: `dowel Ø8 × 35 + glue (${label})` });
     }
-    b.glueLineStrokeLine(from, to); b.glue(1); nDowel += n;
+    b.glueSeamLine(from, to); b.glue(1); nDowel += n;
   };
   // pocket holes (15°) in the hidden side of the attached part; dir points from the receiving part into the attached part (as
   // with dowels). Screw 32 mm: ± 20 in the attached part, 12 in the receiving one.
@@ -75,7 +75,7 @@ export function kitchenCabinet(b, o) {
       const f = (i + 0.5) / n, p = from.map((v, k) => v + f * (to[k] - v));
       b.screw({ pos: p.map((v, k) => v + dir[k] * 19 + side[k] * 19 * tan), dir: d, through: 19 / Math.cos(Math.PI / 12), receive: tOnt, insertion: Math.min(12, tOnt - 6), type: 'skewScrew', label: `pocket hole + glue (${label})` });
     }
-    b.glueLineStrokeLine(from, to); b.glue(1); nPocket += n;
+    b.glueSeamLine(from, to); b.glue(1); nPocket += n;
   };
   const pocket = connection === 'pocket';
   const connect = (from, to, dir, label, side, tOnt) => (pocket && side ? pockets(from, to, dir, label, side, tOnt) : dowels(from, to, dir, label));
@@ -106,13 +106,13 @@ export function frontPanel(b, { x0, x1, z0, z1, y0, front, rail = 70, drawer = f
     for (const s of [-1, 1]) {
       const xs = s < 0 ? x0 + st : x1 - st;
       for (const dz of [rail * 0.3, rail * 0.7]) b.hole({ pos: [xs + s * 12, y0 + tF / 2, za + dz], dir: [-s, 0, 0], d: 8, L: 35, label: 'dowel Ø8 × 35 + glue (stile–rail)' });
-      b.glueLineStrokeLine([xs, y0 + tF / 2, za + 3], [xs, y0 + tF / 2, zb - 3]);
+      b.glueSeamLine([xs, y0 + tF / 2, za + 3], [xs, y0 + tF / 2, zb - 3]);
     }
   }
   b.glue(4);
   // panel: 6 mm, 6.5 mm back from the front (recessed), glued in the groove
   b.sheet({ name: `${name} panel`, kind: 'mdf', thickness: 6, min: [x0 + st, y0 + 6.5, z0 + rail], max: [x1 - st, y0 + 12.5, z1 - rail], visible: 'front', remark: 'in the groove of stiles and rails (+ 2 × 10 mm), glued' });
-  b.glueLineStrokeLine([x0 + st, y0 + 9.5, z0 + rail + 5], [x0 + st, y0 + 9.5, z1 - rail - 5]);
+  b.glueSeamLine([x0 + st, y0 + 9.5, z0 + rail + 5], [x0 + st, y0 + 9.5, z1 - rail - 5]);
   b.article('woodDowel', 8, 'dowels Ø8 × 35 in the framed front');
   return { casing: true, rail };
 }
@@ -198,8 +198,8 @@ function frontHeights(b, o, k) {
   for (const [a, c] of open) pieces = pieces.flatMap(([p, q]) => [[p, Math.min(q, a)], [Math.max(p, c), q]]).filter(([p, q]) => q - p > 40);
   for (const [p, q] of pieces) {
     b.sheet({ name: 'Back panel', kind: 'mdf', thickness: tA, min: [-xi, yA - tA, p], max: [xi, yA, q], remark: open.length ? 'in the groove of the side panels (8 deep), glued; open behind the appliance' : 'in the groove of sides, bottom and top (8 deep), glued: squares up the cabinet' });
-    for (const s of [-1, 1]) b.glueLineStrokeLine([s * xi, yA - tA / 2, p + 20], [s * xi, yA - tA / 2, q - 20]);
-    if (p <= z0 + t + 1) b.glueLineStrokeLine([-xi + 20, yA - tA / 2, z0 + t], [xi - 20, yA - tA / 2, z0 + t]);
+    for (const s of [-1, 1]) b.glueSeamLine([s * xi, yA - tA / 2, p + 20], [s * xi, yA - tA / 2, q - 20]);
+    if (p <= z0 + t + 1) b.glueSeamLine([-xi + 20, yA - tA / 2, z0 + t], [xi - 20, yA - tA / 2, z0 + t]);
     b.glue(2);
   }
   b.end();                                                // carcass
@@ -238,7 +238,7 @@ function makeFronts(b, o, k) {
         // long shelf (> 900): front lath 40 high glued under the front edge to stiffen it
         if (xb - xa > 900) {
           b.sheet({ name: 'Shelf front strip', kind: pl.kind, thickness: t, min: [xa + 1, yv + 3, z - 40], max: [xb - 1, yv + 3 + t, z], remark: 'glued under the front of the shelf (+ 3 pocket holes or dowels)' });
-          b.glueLineStrokeLine([xa + 20, yv + 3 + t / 2, z], [xb - 20, yv + 3 + t / 2, z]); b.glue(1);
+          b.glueSeamLine([xa + 20, yv + 3 + t / 2, z], [xb - 20, yv + 3 + t / 2, z]); b.glue(1);
         }
         shelfCounter++;
       }

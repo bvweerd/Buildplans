@@ -227,7 +227,7 @@ export function clampLaths(c) {
       const kl0 = Math.max(c2 - 22.5, lo ?? -Infinity), kl1 = Math.min(c2 + 22.5, hi ?? Infinity);
       if (kl1 - kl0 < 12) continue;
       if (tl1 - tl0 >= 8) b.part({ name: 'Spacer batten', section: KL.between, poly: [P(right, tl0, s0, 0), P(right, tl1, s0, 0), P(right, tl1, s1, 0), P(right, tl0, s1, 0)], n: nD(right), as: dS(right), length: s1 - s0, rip: Math.round(tl1 - tl0), ripCuts: 1 });
-      b.part({ name: 'Clamping batten', section: KL.lat, poly: [P(right, kl0, s0, KL.tt), P(right, kl1, s0, KL.tt), P(right, kl1, s1, KL.tt), P(right, kl0, s1, KL.tt)], n: nD(right), as: dS(right), length: s1 - s0, rip: kl1 - kl0 < 44.5 ? Math.round(kl1 - kl0) : undefined, ripCuts: kl1 - kl0 < 44.5 ? 1 : 0, remark: 'EPDM strip underneath; top rounded' });
+      b.part({ name: 'Clamping batten', section: KL.lath, poly: [P(right, kl0, s0, KL.tt), P(right, kl1, s0, KL.tt), P(right, kl1, s1, KL.tt), P(right, kl0, s1, KL.tt)], n: nD(right), as: dS(right), length: s1 - s0, rip: kl1 - kl0 < 44.5 ? Math.round(kl1 - kl0) : undefined, ripCuts: kl1 - kl0 < 44.5 ? 1 : 0, remark: 'EPDM strip underneath; top rounded' });
       clampM += (s1 - s0) / 1000;
       const sMax = Math.min(s1 - 25, yr / ca - 40), sMin = s0 + 25;
       if (sMax <= sMin) continue;
@@ -239,9 +239,9 @@ export function clampLaths(c) {
   for (const right of [false, true]) for (let i = 1; i < nV; i++) {
     const c2 = cs[i], sg = right ? 1 : -1, y0 = right ? B : 0, top = zt(-(KL.tt + KLT)) - 2;   // up to the roof sheet
     b.block({ name: 'Spacer batten', section: KL.between, rip: 20, ripCuts: 1, min: [c2 - 10, y0, 0], max: [c2 + 10, y0 + sg * KL.tt, top] });
-    b.block({ name: 'Clamping batten', section: KL.lat, min: [c2 - 22.5, y0 + sg * KL.tt, 0], max: [c2 + 22.5, y0 + sg * (KL.tt + KLT), top], remark: 'EPDM strip underneath' });
+    b.block({ name: 'Clamping batten', section: KL.lath, min: [c2 - 22.5, y0 + sg * KL.tt, 0], max: [c2 + 22.5, y0 + sg * (KL.tt + KLT), top], remark: 'EPDM strip underneath' });
     clampM += top / 1000;
-    for (let z = 150; z < top - 100; z += 450) b.screw({ pos: [c2, y0 + sg * (KL.tt + KLT), z], dir: [0, -sg, 0], through: KLT + KL.tt, receive: SD, insertion: 45, type: kskr(KLT + KL.tt + 45), label: 'clamping batten + spacer batten–stile' });
+    for (let z = 150; z < top - 100; z += 450) b.screw({ pos: [c2, y0 + sg * (KL.tt + KLT), z], dir: [0, -sg, 0], through: KLT + KL.tt, receive: SD, insertion: 45, type: kskr(KLT + KL.tt + 45), label: 'clamping batten + spacer batten–stud' });
   }
   b.article('sealStrip', Math.ceil((clampM * 2) / 6), `EPDM strip under the clamping battens (2 strips, ${clampM.toFixed(1)} m slat)`);
 }

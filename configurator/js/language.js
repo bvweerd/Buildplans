@@ -131,7 +131,7 @@ const done = new Set();
 
 const NUMBER = /\d{1,3}(?:[\u00a0\u202f]\d{3})+(?:[.,]\d+)?|\d+(?:\.\d+){2,}|\d+(?:[.,]\d+)?/g;   // also 12 345 (hard space) and section 5.3.6
 /** Units and codes that are the same in every language (a text with only these letters is not translated). */
-const UNIT = /(?<!\p{L})(?:mm|cm|m|m²|m³|kg|kr|ml|N|kN|V|W|Ø|x|M\d+|[A-Z]\d|N\/mm²|kr\/m|kr\/u|SEK|EUR|€)(?!\p{L})/gu;
+const UNIT = /(?<!\p{L})(?:mm|cm|m|m²|m³|kg|kr|ml|N|kN|V|W|Ø|x|M\d+|[A-Z]\d|v(?==)|N\/mm²|kr\/m|kr\/u|SEK|EUR|€)(?!\p{L})/gu;
 const upper = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 const lower = (s) => s.charAt(0).toLowerCase() + s.slice(1);
 

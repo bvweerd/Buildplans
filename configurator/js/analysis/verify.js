@@ -21,7 +21,7 @@ function bboxOverlap(a, b, margin = 1) {
   return A.every(([lo, hi], i) => lo <= B[i][1] + margin && B[i][0] <= hi + margin);
 }
 
-export function checkUp(res) {
+export function verify(res) {
   const parts = woodParts(res.model);   // roofing, hooks, wheels: 3D and drawing only
   const idx = spaceIndex(parts);       // same result as searching all parts, but faster
   const errors = [];

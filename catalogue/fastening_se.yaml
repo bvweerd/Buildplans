@@ -69,7 +69,7 @@ screws:
     predrill_mm: 0            # the pocket-hole drill makes the hole
     price_per_100mm: {stainless_a2: 2.5, stainless_a4: 4.0, hotDipGalvanised: 1.4, galvanised: 0.9}
     packs: [100, 250, 500]
-    rail: "board thickness 18-22 mm: 32 mm in end grain / 25 mm in face (top 18 mm). 45 mm: 63 mm"
+    rule: "board thickness 18-22 mm: 32 mm in end grain / 25 mm in face (top 18 mm). 45 mm: 63 mm"
     remark: "Not seen at Byggmax - tool shop (Kreg)."
 
 bolts:
@@ -87,7 +87,7 @@ bolts:
     name: Washer (large)
     name_sv: Bricka
     price_st: {stainless_a2: 1.5, stainless_a4: 2.5, hotDipGalvanised: 0.8, galvanised: 0.5}
-  mutter:
+  nutHex:
     name: Nut (hexagonal)
     name_sv: Mutter
     price_st: {stainless_a2: 2.0, stainless_a4: 3.0, hotDipGalvanised: 1.0, galvanised: 0.6}
@@ -109,8 +109,8 @@ hardware:   # Byggmax 2026-11-30 (krok-och-ogla, katting, vinkeljarn); "från" p
   underlayFelt: {name: "Roofing felt underlay YAP 2200, roll 0.67 × 15 m (± 10 m²)", name_sv: "Underlagspapp YAP 2200 0,67×15 m", price_st: 419, remark: "Hornbach/Bauhaus ± 400–430 kr"}
   capSheet:       {name: "Roofing felt top layer YEP 2500, roll 1 × 8 m", name_sv: "Ytpapp YEP 2500 1×8 m", price_st: 649, remark: "Byggmax/Bauhaus indicative; single layer on small roofs"}
   roofingNail:  {name: "Hot-dip galvanised roofing nails 2.8 × 20 mm, 1 kg", name_sv: "Takpappspik varmförzinkad 2,8×20 mm 1 kg", price_st: 99, remark: "indicative"}
-  droppkant:    {name: "Drip edge / bargeboard flashing, black steel, 2 m", name_sv: "Droppkantsplåt svart 2 m", price_st: 89, remark: "indicative"}
-  overfallshake: {name: "Hasp with padlock eye, galvanised", name_sv: "Överfallshake förzinkad", price_st: 59, remark: "indicative"}
+  dripEdge:    {name: "Drip edge / bargeboard flashing, black steel, 2 m", name_sv: "Droppkantsplåt svart 2 m", price_st: 89, remark: "indicative"}
+  hasp: {name: "Hasp with padlock eye, galvanised", name_sv: "Överfallshake förzinkad", price_st: 59, remark: "indicative"}
   towerBolt:   {name: "Sliding bolt 100 mm (fixed door top and bottom)", name_sv: "Skjutregel 100 mm", price_st: 45, remark: "indicative"}
   pullHandle:    {name: "Outside door handle, black", name_sv: "Dörrgrepp svart", price_st: 69, remark: "indicative"}
 
@@ -122,11 +122,11 @@ hardware:   # Byggmax 2026-11-30 (krok-och-ogla, katting, vinkeljarn); "från" p
   ikea_seatCushion: {name: "Outdoor seat cushion 62 × 62 cm (IKEA FRÖSÖN cover + DUVHOLMEN inner cushion)", name_sv: "FRÖSÖN/DUVHOLMEN sittdyna utomhus 62x62", price_st: 449, remark: "indicative, ikea.se"}
   ikea_backCushion: {name: "Outdoor back cushion 62 × 44 cm (IKEA FRÖSÖN cover + DUVHOLMEN inner cushion)", name_sv: "FRÖSÖN/DUVHOLMEN ryggdyna utomhus 62x44", price_st: 399, remark: "indicative, ikea.se"}
   exteriorHinge: {name: "Lift-off door hinge (lyftgångjärn) 100 mm, each", name_sv: "Lyftgångjärn 100 mm", price_st: 59, remark: "indicative"}
-  innerSplice:     {name: "Interior door lock (lock case (låshus)) + door handle", name_sv: "Låshus innerdörr + trycke", price_st: 349, remark: "indicative"}
+  mortiseLock:     {name: "Interior door lock (låshus) + door handle", name_sv: "Låshus innerdörr + trycke", price_st: 349, remark: "indicative"}
   rimLock:     {name: "Exterior door lock: mortise case (låskista), cylinder and handle (burglary resistance class)", name_sv: "Låskista + cylinder + trycke ytterdörr", price_st: 1290, remark: "indicative"}
   sealStrip: {name: "EPDM draught strip (tätningslist), roll 6 m", name_sv: "Tätningslist EPDM 6 m", price_st: 89, remark: "indicative"}
   sealingStrip:    {name: "Mineral wool sealing strip (drevremsa) for frames, roll 10 m", name_sv: "Drevremsa mineralull 10 m", price_st: 79, remark: "indicative; joint max. 20 mm"}
-  sealant:     {name: "Vapour-tight sealant / sealant (inside of the joint), tube", name_sv: "Fogmassa diffusionstät, patron", price_st: 89, remark: "indicative"}
+  sealant:     {name: "Vapour-tight sealant (inside of the joint), tube", name_sv: "Fogmassa diffusionstät, patron", price_st: 89, remark: "indicative"}
   wedges:        {name: "Adjusting wedges (kilar) hardwood/plastic, bag 20 pcs", name_sv: "Kilar 20 st", price_st: 49, remark: "indicative; in pairs, one from inside and one from outside"}
   bearerBlock:     {name: "Plastic setting blocks under the window frame, set", name_sv: "Bärklossar plast, sats", price_st: 39, remark: "indicative"}
   glassBlocks:  {name: "Glazing blocks for the glass in the window, set", name_sv: "Klotsar för glas, sats", price_st: 39, remark: "indicative"}
@@ -134,13 +134,13 @@ hardware:   # Byggmax 2026-11-30 (krok-och-ogla, katting, vinkeljarn); "från" p
   lidStay:     {name: "Lid stay / gas strut for chest lid, pair (holds the lid open, slows the closing)", name_sv: "Lockstöd / gasfjäder för lock, par", price_st: 249, remark: "indicative; soft-close for children's chests"}
   frameScrew:    {name: "Frame screw (karmskruv) 5 × 100, with adjusting screw", name_sv: "Karmskruv 5x100", price_st: 6, remark: "indicative"}
   panelPin:      {name: "Finishing nails (dyckert) 1.6 × 40, box", name_sv: "Dyckert 1,6x40", price_st: 39, remark: "indicative"}
-  windowHinge: {name: "Window hinge (window hinge), pair", name_sv: "Fönstergångjärn par", price_st: 129, remark: "indicative"}
-  cabinHook:    {name: "Window stay / casement stay", name_sv: "Stormhake", price_st: 49, remark: "indicative"}
+  windowHinge: {name: "Window hinge, pair", name_sv: "Fönstergångjärn par", price_st: 129, remark: "indicative"}
+  cabinHook:    {name: "Casement stay", name_sv: "Stormhake", price_st: 49, remark: "indicative"}
   espagnolette:   {name: "Window catch (espagnolette/window handle)", name_sv: "Fönsterhandtag / spanjolett", price_st: 149, remark: "indicative"}
   sillFlashing: {name: "Coated steel window sill flashing, per m", name_sv: "Fönsterbleck per m", price_st: 129, remark: "indicative, bent to size"}
   insulatedGlass:   {name: "Insulated glazing 2-pane 4-12-4, per m²", name_sv: "Isolerruta 2-glas per m²", price_st: 950, remark: "indicative, order to size at a glazier"}
   insulatedGlass3:  {name: "Insulated glazing 3-pane 4-12-4-12-4, per m²", name_sv: "Isolerruta 3-glas per m²", price_st: 1450, remark: "indicative, order to size at a glazier"}
-  edgeRail:    {name: "Flush bolt (kantregel) for double casement window/door", name_sv: "Kantregel", price_st: 89, remark: "indicative"}
+  flushBolt:    {name: "Flush bolt (kantregel) for double casement window/door", name_sv: "Kantregel", price_st: 89, remark: "indicative"}
   pir45:        {name: "PIR insulation board 45 mm, per m² (door panel)", name_sv: "PIR-isolering 45 mm per m²", price_st: 180, remark: "indicative"}
   eps30:        {name: "EPS insulation (cellplast) S80 30 mm (1200 × 600), per m²", name_sv: "Cellplast EPS S80 30 mm per m²", price_st: 45, remark: "indicative; pack of 14.4 m² (Bauhaus, Hornbach, Byggmax)"}
   eps50:        {name: "EPS insulation (cellplast) S80 50 mm (1200 × 600), per m²", name_sv: "Cellplast EPS S80 50 mm per m²", price_st: 70, remark: "indicative; pack of 7.2 m² (Bauhaus, Hornbach, Byggmax)"}
@@ -172,7 +172,7 @@ hardware:   # Byggmax 2026-11-30 (krok-och-ogla, katting, vinkeljarn); "från" p
   ridgeProfile:   {name: "Aluminium ridge profile greenhouse, per m", name_sv: "Nockprofil aluminium växthus, per m", price_st: 119, remark: "indicative"}
   sheetScrew: {name: "Screws for polycarbonate sheet with EPDM washer (100 pcs)", name_sv: "Skruv för kanalplast med tätningsbricka 100 st", price_st: 199, remark: "indicative; pre-drill hole 2 mm larger"}
   bracing: {name: "Perforated wind bracing strip 40 × 2 mm, galvanised, roll 10 m", name_sv: "Vindtrådsband / perforerat band 40x2 mm 10 m", price_st: 229, remark: "indicative; per end ± 10 anchor nails 4 × 40"}
-  anchorNail:    {name: "Ring-shank nails (connector nails) 4 × 40 mm, 250 pieces", name_sv: "Ankarspik 4x40 mm 250 st", price_st: 189, remark: "indicative"}
+  anchorNail:    {name: "Ring-shank nails 4 × 40 mm, 250 pieces", name_sv: "Ankarspik 4x40 mm 250 st", price_st: 189, remark: "indicative"}
   # polytunnel (bent arches): film or bendable polycarbonate – indicative (greenhouse shops, Bauhaus, Granngården 2026-12)
   greenhouseFilm:     {name: "UV-stabilised greenhouse film 200 µm, 4-season, per m²", name_sv: "Växthusplast UV-stabiliserad 200 my per m²", price_st: 29, remark: "indicative; order in one piece over the whole tunnel, end walls apart"}
   clampProfile:  {name: "Aluminium clamping profile for greenhouse film, bendable, per m", name_sv: "Fästprofil aluminium för växthusplast per m", price_st: 59, remark: "indicative; screwed every 300 mm, film held with the wiggle wire"}
@@ -187,17 +187,17 @@ hardware:   # Byggmax 2026-11-30 (krok-och-ogla, katting, vinkeljarn); "från" p
   wiggleWire:   {name: "PVC-coated zigzag spring wire for clamping profile, per m", name_sv: "Fjädertråd plastad för fästprofil per m", price_st: 15, remark: "indicative; 1 wire per profile, 2 where roof film and end wall film meet"}
   hotspottape:  {name: "Anti-hotspot tape (white foam tape) on the arches under the film, roll 25 m", name_sv: "Anti hot spot-tejp växthus 25 m", price_st: 249, remark: "indicative; keeps the film from burning on the warm wood"}
   multiwall10: {name: "Polycarbonate sheet 10 mm, cold-bendable (R ≥ 1750 mm), per m²", name_sv: "Kanalplast polykarbonat 10 mm per m²", price_st: 259, remark: "indicative; channels along the arch"}
-  pcprofiel:    {name: "Polycarbonate H- and U-profile for polycarbonate sheet (bendable), per m", name_sv: "H-/U-profil polykarbonat för kanalplast per m", price_st: 49, remark: "indicative; H-profile on every arch, U-profile + anti-dust tape at the edges"}
+  pcProfile:    {name: "Polycarbonate H- and U-profile for polycarbonate sheet (bendable), per m", name_sv: "H-/U-profil polykarbonat för kanalplast per m", price_st: 49, remark: "indicative; H-profile on every arch, U-profile + anti-dust tape at the edges"}
   windowOpener:   {name: "Automatic window opener (wax cylinder), up to 7 kg", name_sv: "Automatisk fönsteröppnare växthus", price_st: 449, remark: "indicative; opens from ± 17 °C"}
   pir30:        {name: "PIR insulation board 30 mm, per m²", name_sv: "PIR-isolering 30 mm per m²", price_st: 140, remark: "indicative"}
-  purlim:       {name: "Expanding PU adhesive for insulation boards (EPS adhesive (cellplastlim)), sleeve", name_sv: "Cellplastlim PU-skum, burk", price_st: 129, remark: "indicative"}
+  puGlue:       {name: "Expanding PU adhesive for insulation boards (cellplastlim), sleeve", name_sv: "Cellplastlim PU-skum, burk", price_st: 129, remark: "indicative"}
   honeycomb:   {name: "Honeycomb filling (cardboard) for a flat door, per m²", name_sv: "Wellpappkärna per m²", price_st: 40, remark: "indicative"}
   singleGlazing:    {name: "Glass 4 mm (interior door, safety glass), per m²", name_sv: "Härdat glas 4 mm per m²", price_st: 650, remark: "indicative, to size"}
-  foldingConsole:   {name: "Folding bracket (folding), 300 mm, each", name_sv: "Hyllkonsol fällbar 300 mm", price_st: 149, remark: "indicative"}
+  foldingConsole:   {name: "Folding bracket, 300 mm, each", name_sv: "Hyllkonsol fällbar 300 mm", price_st: 149, remark: "indicative"}
   # kitchen cabinets (luxury): Blum hardware from a kitchen hardware shop – indicative 2026-12
   cupHinge: {name: "Blum CLIP top BLUMOTION 110° overlay, concealed hinge Ø35 with mounting plate (soft-close)", name_sv: "Blum CLIP top BLUMOTION 110° gångjärn med montageplatta", price_st: 129, remark: "indicative; per hinge"}
-  legrabox_m:  {name: "Blum LEGRABOX pure M (90,5 high): sides + full-extension runners BLUMOTION + front fixing, set per drawer", name_sv: "Blum LEGRABOX pure M låda, sats", price_st: 1490, remark: "indicative; NL 500"}
-  legrabox_k:  {name: "Blum LEGRABOX pure K (128,5 high), set per drawer", name_sv: "Blum LEGRABOX pure K låda, sats", price_st: 1590, remark: "indicative; NL 500"}
+  legrabox_m:  {name: "Blum LEGRABOX pure M (90.5 high): sides + full-extension runners BLUMOTION + front fixing, set per drawer", name_sv: "Blum LEGRABOX pure M låda, sats", price_st: 1490, remark: "indicative; NL 500"}
+  legrabox_k:  {name: "Blum LEGRABOX pure K (128.5 high), set per drawer", name_sv: "Blum LEGRABOX pure K låda, sats", price_st: 1590, remark: "indicative; NL 500"}
   legrabox_c:  {name: "Blum LEGRABOX pure C (177 high), set per drawer", name_sv: "Blum LEGRABOX pure C låda, sats", price_st: 1790, remark: "indicative; NL 500"}
   legrabox_f:  {name: "Blum LEGRABOX pure F (241 high), set per drawer", name_sv: "Blum LEGRABOX pure F låda, sats", price_st: 1990, remark: "indicative; NL 500"}
   levelFoot:    {name: "Plastic adjustable leg 100–170 mm (plinth leg) with plinth clip", name_sv: "Ställbart sockelben 100–170 mm med sockelclips", price_st: 25, remark: "indicative"}
@@ -213,11 +213,11 @@ hardware:   # Byggmax 2026-11-30 (krok-och-ogla, katting, vinkeljarn); "från" p
   plinthGrille: {name: "Ventilation grille in the plinth (aluminium, 500 × 80)", name_sv: "Ventilationsgaller för sockel", price_st: 99, remark: "indicative; under a fridge or oven"}
 
 other:
-  glueLine_outside: {name: "Exterior wood glue D3 (exterior wood glue)", content_ml: 750, price: 79.95, ml_per_connection: 5}
-  glueLine_inside: {name: "Indoor wood glue (indoor wood glue)", content_ml: 750, price: 59.95, ml_per_connection: 5}
-  woodDowel:  {name: "Wooden dowel (wooden dowel (träplugg))", name_sv: "Träplugg", price_st: 0.8, packs: [25]}
+  glueLine_outside: {name: "Exterior wood glue D3", content_ml: 750, price: 79.95, ml_per_connection: 5}
+  glueLine_inside: {name: "Indoor wood glue", content_ml: 750, price: 59.95, ml_per_connection: 5}
+  woodDowel:  {name: "Wooden dowel (träplugg)", name_sv: "Träplugg", price_st: 0.8, packs: [25]}
 
-rails:
-  screw_insertion: "inslag in tweede deel >= max(8 x diameter, dikte eerste deel)"
-  edgeDistance: "schroef >= 5 x d van de rand, >= 10 x d van kopse kant (anders voorboren)"
-  bolt_edgeDistance: "bout >= 4 x d van de rand (M10: 40 mm), >= 7 x d van kopse kant"
+rules:
+  screw_insertion: "point in the second part >= max(8 x diameter, thickness of the first part)"
+  edgeDistance: "screw >= 5 x d from the edge, >= 10 x d from the end (otherwise pre-drill)"
+  bolt_edgeDistance: "bolt >= 4 x d from the edge (M10: 40 mm), >= 7 x d from the end"

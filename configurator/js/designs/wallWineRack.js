@@ -47,7 +47,7 @@ export default {
       cylinder('Bottle', c, 60, 60 + 220, BOTTLE.d, '#1f3d2b');
     };
     for (const xc of xs) {
-      if (xc !== xs[0]) b.newOnesUnit();               // every upright hangs on the wall by itself
+      if (xc !== xs[0]) b.newUnit();               // every upright hangs on the wall by itself
       b.block({ name: 'Upright', section: p.beam, min: [xc - w / 2, -t, z0], max: [xc + w / 2, 0, z0 + L], chamfer: [{ direction: [0, 0, 1], size: 20 }, { direction: [0, 0, -1], size: 20 }], remark: `lightly round over all edges; ${n} holes Ø${dHole} at ${p.corner}°` });
       // neck holes: drilled from the front down to the rear, so the bottle sticks up to the front
       for (let i = 0; i < n; i++) {

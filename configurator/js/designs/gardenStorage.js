@@ -119,10 +119,10 @@ export const logStore = { // #27
         for (const [x, d] of [[xa - pw, 1], [xb + pw, -1]]) b.screw({ pos: [x, ya + 22.5, 47.5], dir: [d, 0, 0], through: pw, receive: 80, insertion: 60, type: 'structuralScrew6', label: 'post–floor joist' });
         void s;
       }
-      const lat = '28x120', w = 120, gap = 15;
+      const lath = '28x120', w = 120, gap = 15;
       for (const q of distributeBoards(xa, xb, w, gap)) {
         const x0 = q.a0, wq = q.a1 - q.a0;
-        b.block({ name: 'Floor slat', section: lat, groups: ['deckingBoards', 'pressureTreated', 'panel'], rip: q.rip, ripCuts: 1, min: [x0, y0, 95], max: [x0 + wq, y1, 123] });
+        b.block({ name: 'Floor slat', section: lath, groups: ['deckingBoards', 'pressureTreated', 'panel'], rip: q.rip, ripCuts: 1, min: [x0, y0, 95], max: [x0 + wq, y1, 123] });
         for (const yy of [y0 + 22.5, y1 - 22.5]) b.screw({ fromRear: true, pos: [x0 + wq / 2, yy, 123], dir: [0, 0, -1], through: 28, receive: 95, type: 'deckScrew', label: 'floor slat–floor joist' });
       }
     }
@@ -155,15 +155,15 @@ export const logStore = { // #27
     dripEdge(b, Qh, { s0: 0, s1: sLen, x0: -L / 2 - 100, x1: L / 2 + 100, hTop: td + 3, flap: 45, edges: ['begin', 'end', 'left', 'right'], dir });
     b.infoLine('Roof covering', `± ${roofM2.toFixed(1)} m² roofing felt (top layer) with drip edge all round`);
     // rear and side walls: horizontal slats 28×70 with a gap of 25 mm
-    const latW = '28x70', gapW = 25;
+    const lathW = '28x70', gapW = 25;
     const wall = (name, make) => { for (let z = 150; z + 70 < zBA - 160; z += 70 + gapW) make(z); void name; };
     wall('rear', (z) => {
-      b.block({ name: 'Rear wall slat', section: latW, groups: ['pressureTreated', 'deckingBoards', 'panel'], min: [-L / 2, y1, z], max: [L / 2, y1 + 28, z + 70] });
+      b.block({ name: 'Rear wall slat', section: lathW, groups: ['pressureTreated', 'deckingBoards', 'panel'], min: [-L / 2, y1, z], max: [L / 2, y1 + 28, z + 70] });
       for (const x0 of xs) b.screw({ pair: true, pos: [x0 + pw / 2, y1 + 28, z + 35], dir: [0, -1, 0], through: 28, receive: pw, type: 'deckScrew', label: 'wall slat–post' });
     });
     if (p.sideWalls) for (const s of [1, -1]) wall('side', (z) => {
       const x0 = s > 0 ? L / 2 : -L / 2 - 28;
-      b.block({ name: 'Side wall slat', section: latW, groups: ['pressureTreated', 'deckingBoards', 'panel'], min: [x0, y0, z], max: [x0 + 28, y1, z + 70] });
+      b.block({ name: 'Side wall slat', section: lathW, groups: ['pressureTreated', 'deckingBoards', 'panel'], min: [x0, y0, z], max: [x0 + 28, y1, z + 70] });
       for (const yy of [y0 + pw / 2, y1 - pw / 2]) b.screw({ pair: true, pos: [s > 0 ? x0 + 28 : x0, yy, z + 35], dir: [-s, 0, 0], through: 28, receive: pw, type: 'deckScrew', label: 'wall slat–post' });
     });
     // strength under snow load

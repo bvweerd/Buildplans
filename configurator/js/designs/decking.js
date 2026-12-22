@@ -9,14 +9,14 @@ function makeDecking(preset) {
     parameters: [
       { id: 'length', label: 'Length', group: 'Dimensions', type: 'number', unit: 'mm', min: preset.range.length[0], max: preset.range.length[1], step: 10, defaultValue: s.length },
       { id: 'width', label: 'Width', group: 'Dimensions', type: 'number', unit: 'mm', min: preset.range.width[0], max: preset.range.width[1], step: 10, defaultValue: s.width },
-      { id: 'lat', label: 'Slats', group: 'Material', type: 'choice', defaultValue: s.lat, options: (outside ? ['28x120', '28x145', '22x95', '34x145'] : ['21x43', '21x69', '21x95']).map((m) => ({ value: m, label: m.replace('x', ' × ') + ' mm' })) },
+      { id: 'slat', label: 'Slats', group: 'Material', type: 'choice', defaultValue: s.slat, options: (outside ? ['28x120', '28x145', '22x95', '34x145'] : ['21x43', '21x69', '21x95']).map((m) => ({ value: m, label: m.replace('x', ' × ') + ' mm' })) },
       { id: 'gap', label: 'Gap', group: 'Material', type: 'number', unit: 'mm', min: 3, max: 15, step: 1, defaultValue: s.gap },
       finishParameter(outside ? 'woodOil' : 'lacquer'),
     ],
     groups: () => (outside ? ['deckingBoards', 'pressureTreated'] : ['planed', 'structural']),
     fixMat: () => (outside ? 'stainless_a2' : 'stainless_a2'),
     build(p, b) {
-      const { t, w } = parseSize(p.lat);
+      const { t, w } = parseSize(p.slat);
       const rail = outside ? '45x70' : '21x43', { t: tr, w: wr } = parseSize(rail);
       const L = p.length, B = p.width;
       const nR = Math.max(2, Math.ceil(B / (outside ? 600 : 350)) + 1);
@@ -35,7 +35,7 @@ function makeDecking(preset) {
       }
       for (let i = 0; i < n; i++) {
         const x0 = -L2 / 2 + i * (w + sp);
-        b.block({ name: 'Slat', section: p.lat, min: [x0, -B / 2, hr], max: [x0 + w, B / 2, hr + t] });
+        b.block({ name: 'Slat', section: p.slat, min: [x0, -B / 2, hr], max: [x0 + w, B / 2, hr + t] });
         // every slat fixed, the outer ones too (bearers start 20 mm inside the edge)
         const xs = Math.min(Math.max(x0 + w / 2, -LR / 2 + 10), LR / 2 - 10);
         for (const y of ys) if (xs > x0 + 6 && xs < x0 + w - 6) b.screw({ fromRear: true, pos: [xs, y, hr + t], dir: [0, 0, -1], through: t, receive: hr, type: outside ? 'deckScrew' : 'woodScrew', label: 'slat–bottom rail' });
@@ -54,13 +54,13 @@ function makeDecking(preset) {
 
 export const showerMat = makeDecking({ // #89
   id: 'showerMat', name: 'Slatted shower / bath mat', sv: 'Duschmatta / trall', category: 'Bathroom & sauna',
-  description: 'Wooden mat for in or next to the shower or sauna.', std: { length: 600, width: 450, lat: '21x43', gap: 8 },
+  description: 'Wooden mat for in or next to the shower or sauna.', std: { length: 600, width: 450, slat: '21x43', gap: 8 },
   range: { length: [300, 1200], width: [300, 800] },
 });
 
 export const decking = makeDecking({ // small decking panel
   id: 'decking', name: 'Deck tile / duckboard', sv: 'Trallruta', category: 'Garden & patio', outside: true,
-  description: 'Loose deck tile of decking boards on bearers, for tiles, balcony or grass.', std: { length: 1000, width: 1000, lat: '28x120', gap: 6 },
+  description: 'Loose deck tile of decking boards on bearers, for tiles, balcony or grass.', std: { length: 1000, width: 1000, slat: '28x120', gap: 6 },
   range: { length: [400, 2400], width: [400, 1800] },
 });
 

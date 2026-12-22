@@ -148,7 +148,7 @@ groups:
       - {size: 27x27, certainty: high, type: round ø27, price_per_m: 39.95}
 
   joinery:
-    name: Joinery-grade pine (snickerivirke) (knot-free, for frames, doors and windows)
+    name: Joinery-grade pine (snickerivirke), knot-free, for frames, doors and windows
     name_sv: Snickerivirke furu (kvistren/kvistfri)
     source: indicative (Byggmax/Beijer snickerivirke 2026) – check in the shop
     remark: "Free of knots, dried to ± 12 %: stable for frames and doors."
@@ -173,7 +173,7 @@ groups:
       - {size: 12x21,  certainty: medium, type: glaslist, price_per_m: 12}
 
   saunaRoom:
-    name: Aspen sauna slats (aspen) – resin-free
+    name: Aspen sauna slats – resin-free
     name_sv: Bastulav asp SHP
     source: Bygghemma/Bauhaus 2026-12-01 (± 130–146 kr/m)
     remark: "Do not use spruce/pine for seats in the sauna (resin, gets hot)."
@@ -218,7 +218,7 @@ groups:
 
 sheets:
   gluedPanel_pine:
-    name: Edge-glued pine panel (furniture panel)
+    name: Edge-glued pine panel (limfog)
     name_sv: Limfogskiva / hyllplan limfog furu
     source: Bauhaus 2026 (Byggmax sells no limfog)
     colour: "#efd29b"
@@ -250,7 +250,7 @@ sheets:
       27x635x3020: 1995
       27x635x3620: 2495
   hardFibreboard:
-    name: Hardboard (hardboard (masonite)) – flush door skin
+    name: Hardboard (masonite) – flush door skin
     name_sv: Hårdfiberskiva / masonit
     source: indicative (Byggmax hårdfiberskiva 3.2 mm 2026) – check in the shop
     colour: "#c9a57a"
@@ -288,7 +288,7 @@ sheets:
       19: [[1220, 2440]]
     price_per_m2: {6: 85, 12: 145, 16: 185, 19: 200}
   birchPlywood:
-    name: Birch plywood (birch plywood, furniture grade B/BB)
+    name: Birch plywood (furniture grade B/BB)
     name_sv: Björkplywood
     source: indicative (building/sheet merchant 2026-12) – check in the shop
     colour: "#e6cfa0"

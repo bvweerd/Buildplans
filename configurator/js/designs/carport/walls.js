@@ -2,7 +2,7 @@
 import { norm } from '../../core/geo.js';
 import { axes } from '../../blocks/basis.js';
 import { knee } from '../../blocks/brace.js';
-import { stileFrameDoor } from '../../blocks/door.js';
+import { framedPanelDoor } from '../../blocks/door.js';
 import { P, RAIL, WEATHERBOARD, RAB_W, RAB_THICK, RAB_WEDGE } from './sizes.js';
 
 /** Which walls there are (storage + closed sides), with their axes; messages about open/closed. */
@@ -81,18 +81,18 @@ function weatherboardBoard(b, A, name, u0, u1, z0, z1, inside) {
  * One screw per stud in the thick bottom edge, ± 25 mm above the visible lower edge (above the rebate, so only through this
  * board): the board has to be able to move; two screws side by side would split it.
  */
-function weatherboardScrews(b, A, u0, u1, z0, inside, stiles) {
+function weatherboardScrews(b, A, u0, u1, z0, inside, studs) {
   const dz = 25, zc = z0 + dz, thick = RAB_THICK - (RAB_WEDGE * dz) / RAB_W, tS = inside ? 112 + thick : 37 - thick;
-  for (const s of stiles) {
+  for (const s of studs) {
     const lo = Math.max(u0, s), hi = Math.min(u1, s + 45);
     if (hi - lo < 30) continue;
-    b.screw({ pos: A.p((lo + hi) / 2, tS, zc), dir: A.d(0, inside ? -1 : 1, 0), through: thick, receive: 75, insertion: 30, type: 'deckScrew', label: 'weatherboarding–stile (1 per stile, thick edge)' });
+    b.screw({ pos: A.p((lo + hi) / 2, tS, zc), dir: A.d(0, inside ? -1 : 1, 0), through: thick, receive: 75, insertion: 30, type: 'deckScrew', label: 'weatherboarding–stud (1 per stud, thick edge)' });
   }
 }
 function cornerBrace(b, A, name, uc, zc, du, dz, r) {
   const h45 = 75 * Math.SQRT2;
-  knee(b, { name, size: RAIL, corner: A.p(uc, 37, zc), post: A.d(0, 0, dz), beam: A.d(du, 0, 0), r, n: A.d(0, 1, 0), remark: 'both ends 45°: flat against stile and rail' });
-  b.screw({ pair: true, pos: A.p(uc - du * 45, 59.5, zc + dz * (r - h45 + 30)), dir: A.d(du, 0, 0), through: 45, receive: 75, insertion: 40, type: 'structuralScrew5', label: 'stile–brace' });
+  knee(b, { name, size: RAIL, corner: A.p(uc, 37, zc), post: A.d(0, 0, dz), beam: A.d(du, 0, 0), r, n: A.d(0, 1, 0), remark: 'both ends 45°: flat against stud and rail' });
+  b.screw({ pair: true, pos: A.p(uc - du * 45, 59.5, zc + dz * (r - h45 + 30)), dir: A.d(du, 0, 0), through: 45, receive: 75, insertion: 40, type: 'structuralScrew5', label: 'stud–brace' });
   b.screw({ pair: true, pos: A.p(uc + du * (r - h45 + 30), 59.5, zc - dz * 45), dir: A.d(0, 0, dz), through: 45, receive: 75, insertion: 40, type: 'structuralScrew5', label: 'rail–brace' });
 }
 
@@ -124,44 +124,44 @@ function framing(c, w, opening) {
   c.wallNames.push(w.name);
   // studs
   const fixedS = opening ? [u0, opening.dl - 45, opening.dr, u1 - 45] : [u0, u1 - 45];
-  const stiles = [];
+  const studs = [];
   for (let k = 0; k + 1 < fixedS.length; k++) {
     const a = fixedS[k], c2 = fixedS[k + 1];
-    stiles.push(a);
+    studs.push(a);
     if (opening && a === opening.dl - 45) continue;      // no studs in the doorway
     const n = Math.ceil((c2 - a) / 600 - 1e-9);
-    for (let j = 1; j < n; j++) stiles.push(a + (j * (c2 - a)) / n);
+    for (let j = 1; j < n; j++) studs.push(a + (j * (c2 - a)) / n);
   }
-  stiles.push(u1 - 45);
+  studs.push(u1 - 45);
   // bottom rail (interrupted at the door) and top rail
   const lower = opening ? [[u0, opening.dl - 45], [opening.dr + 45, u1]] : [[u0, u1]];
   for (const [a, c2] of lower) if (c2 - a > 50) A.block('Bottom rail', RAIL, [a, 37, 0], [c2, 112, 45], { remark: 'on a concrete strip footing / kerb edging, not on the ground' });
   A.block('Top rail', RAIL, [u0, 37, hP - 45], [u1, 112, hP]);
-  for (const s of stiles) {
-    const doorStile = opening && (Math.abs(s - (opening.dl - 45)) < 0.5 || Math.abs(s - opening.dr) < 0.5);
-    const z0 = doorStile ? 0 : 45;
-    A.block(doorStile ? 'Door stile (outer frame)' : 'Stile', RAIL, [s, 37, z0], [s + 45, 112, hP - 45]);
-    if (!doorStile) b.screw({ pair: true, pos: A.p(s + 22.5, 74.5, 0), dir: A.d(0, 0, 1), through: 45, receive: 2000, insertion: 60, type: 'structuralScrew6', label: 'bottom rail–stile' });
-    b.screw({ pair: true, pos: A.p(s + 22.5, 74.5, hP), dir: A.d(0, 0, -1), through: 45, receive: 2000, insertion: 60, type: 'structuralScrew6', label: 'top rail–stile' });
+  for (const s of studs) {
+    const doorStud = opening && (Math.abs(s - (opening.dl - 45)) < 0.5 || Math.abs(s - opening.dr) < 0.5);
+    const z0 = doorStud ? 0 : 45;
+    A.block(doorStud ? 'Door stud (outer frame)' : 'Stud', RAIL, [s, 37, z0], [s + 45, 112, hP - 45]);
+    if (!doorStud) b.screw({ pair: true, pos: A.p(s + 22.5, 74.5, 0), dir: A.d(0, 0, 1), through: 45, receive: 2000, insertion: 60, type: 'structuralScrew6', label: 'bottom rail–stud' });
+    b.screw({ pair: true, pos: A.p(s + 22.5, 74.5, hP), dir: A.d(0, 0, -1), through: 45, receive: 2000, insertion: 60, type: 'structuralScrew6', label: 'top rail–stud' });
     // studs against a post: screw into the post
-    for (const [edge, d] of [[u0, -1], [u1 - 45, 1]]) if (Math.abs(s - edge) < 0.5) for (const z of [300, hP / 2, hP - 300]) for (const dz of [0, 40]) b.screw({ pos: A.p(d < 0 ? s + 45 : s, 52, z + dz), dir: A.d(d, 0, 0), through: 45, receive: P, insertion: 70, type: 'structuralScrew6', label: 'stile–upright' });
-    if (doorStile) for (const [a, c2] of lower) { const e = Math.abs(c2 - s) < 0.5 ? c2 : Math.abs(a - (s + 45)) < 0.5 ? a : null; if (e !== null) b.screw({ pair: true, pos: A.p(e === c2 ? s + 45 : s, 74.5, 22.5), dir: A.d(e === c2 ? -1 : 1, 0, 0), through: 45, receive: 300, insertion: 60, type: 'structuralScrew6', label: 'door stile–bottom rail' }); }
+    for (const [edge, d] of [[u0, -1], [u1 - 45, 1]]) if (Math.abs(s - edge) < 0.5) for (const z of [300, hP / 2, hP - 300]) for (const dz of [0, 40]) b.screw({ pos: A.p(d < 0 ? s + 45 : s, 52, z + dz), dir: A.d(d, 0, 0), through: 45, receive: P, insertion: 70, type: 'structuralScrew6', label: 'stud–upright' });
+    if (doorStud) for (const [a, c2] of lower) { const e = Math.abs(c2 - s) < 0.5 ? c2 : Math.abs(a - (s + 45)) < 0.5 ? a : null; if (e !== null) b.screw({ pair: true, pos: A.p(e === c2 ? s + 45 : s, 74.5, 22.5), dir: A.d(e === c2 ? -1 : 1, 0, 0), through: 45, receive: 300, insertion: 60, type: 'structuralScrew6', label: 'door stud–bottom rail' }); }
   }
   if (opening) {
     const { dl, dr, zO } = opening;
     A.block('Lintel', RAIL, [dl, 37, zO], [dr, 112, zO + 45]);
-    for (const [s, d] of [[dl - 45, 1], [dr + 45, -1]]) b.screw({ pair: true, pos: A.p(s, 74.5, zO + 22.5), dir: A.d(d, 0, 0), through: 45, receive: dr - dl, insertion: 60, type: 'structuralScrew6', label: 'door stile–lintel' });
+    for (const [s, d] of [[dl - 45, 1], [dr + 45, -1]]) b.screw({ pair: true, pos: A.p(s, 74.5, zO + 22.5), dir: A.d(d, 0, 0), through: 45, receive: dr - dl, insertion: 60, type: 'structuralScrew6', label: 'door stud–lintel' });
     const hk = hP - 45 - (zO + 45), nk = hk >= 100 ? Math.ceil((dr - dl) / 600) - 1 : 0;
     for (let j = 1; j <= nk; j++) {
       const s = dl + (j * (dr - dl)) / (nk + 1) - 22.5;
       A.block('Cripple stud', RAIL, [s, 37, zO + 45], [s + 45, 112, hP - 45]);
       b.screw({ pair: true, pos: A.p(s + 22.5, 74.5, zO), dir: A.d(0, 0, 1), through: 45, receive: hk, insertion: 60, type: 'structuralScrew6', label: 'lintel–cripple stud' });
       b.screw({ pair: true, pos: A.p(s + 22.5, 74.5, hP), dir: A.d(0, 0, -1), through: 45, receive: hk, insertion: 60, type: 'structuralScrew6', label: 'top rail–cripple stud' });
-      stiles.push(s);
+      studs.push(s);
     }
   }
   // braces in the first and last bay (bottom and top)
-  const ss = [...new Set(stiles.map((s) => Math.round(s * 10) / 10))].sort((a2, c2) => a2 - c2);
+  const ss = [...new Set(studs.map((s) => Math.round(s * 10) / 10))].sort((a2, c2) => a2 - c2);
   const bay1 = ss[1] - (ss[0] + 45), bayN = ss[ss.length - 1] - (ss[ss.length - 2] + 45);
   const same = ss.length === 2;
   const r1 = Math.min(450, (same ? bay1 / 2 : bay1) - 10), rN = Math.min(450, (same ? bayN / 2 : bayN) - 10);
@@ -182,7 +182,7 @@ function doorPages(c, A, opening, rowZ) {
     const ua = k === 0 ? dl + 1 : dl + 1 + db + 3, ub = ua + db;
     const hingeLeft = k === 0, lock = !(nTop === 2 && k === 0);
     b.begin(`Door ${db} × ${Math.round(z1 - z0)}`, 'boarded door: frame 45 × 75 with Z-braces, Swedish weatherboarding outside in line with the wall');
-    const { rails } = stileFrameDoor(A, { u0: ua, u1: ub, z0, z1, v: 37, size: RAIL, hingeLeft });
+    const { rails } = framedPanelDoor(A, { u0: ua, u1: ub, z0, z1, v: 37, size: RAIL, hingeLeft });
     for (const [r0, r1] of rowZ) {
       const ra = Math.max(r0, z0), rb = Math.min(r1, z1);
       if (rb - ra < 20) continue;
@@ -191,11 +191,11 @@ function doorPages(c, A, opening, rowZ) {
     }
     // hinges on every door rail, handle and latch on the lock side
     const xe = hingeLeft ? ua : ub, sg = hingeLeft ? 1 : -1;
-    // lift-off hinges on the edge: leaf on the edge of door stile + cladding, counter leaf on the door stud of the wall – both flat
+    // lift-off hinges on the edge: leaf on the edge of door stud + cladding, counter leaf on the door stud of the wall – both flat
     // timber; hinge axis on the outside, so the door opens outwards freely
-    for (const [a, c2] of rails) b.hardware({ id: 'exteriorHinge', pos: A.p(xe, 37, (a + c2) / 2), n: A.d(-sg, 0, 0), as: A.d(0, 0, 1), hingeAxis: [0, 0, 1], pin: A.p(xe, 12, (a + c2) / 2), size: [100, 50, 3], label: 'lift-off hinge (door hinge)', explanation: 'on the edge of the door, at the height of the door rails; striking leaf on the wall door stile' });
+    for (const [a, c2] of rails) b.hardware({ id: 'exteriorHinge', pos: A.p(xe, 37, (a + c2) / 2), n: A.d(-sg, 0, 0), as: A.d(0, 0, 1), hingeAxis: [0, 0, 1], pin: A.p(xe, 12, (a + c2) / 2), size: [100, 50, 3], label: 'lift-off hinge (door hinge)', explanation: 'on the edge of the door, at the height of the door rails; striking leaf on the wall door stud' });
     b.hardware({ id: 'pullHandle', pos: A.p(hingeLeft ? ub - 70 : ua + 70, weatherboardT(rowZ, 1000), 1000), n: A.d(0, -1, 0), as: A.d(0, 0, 1), size: [150, 25, 4], label: 'door handle' });
-    if (lock) b.hardware({ id: 'overfallshake', pos: A.p(hingeLeft ? ub : ua, weatherboardT(rowZ, 1150), 1150), n: A.d(0, -1, 0), as: A.d(1, 0, 0), size: [180, 40, 4], label: 'hasp', explanation: 'with padlock' });
+    if (lock) b.hardware({ id: 'hasp', pos: A.p(hingeLeft ? ub : ua, weatherboardT(rowZ, 1150), 1150), n: A.d(0, -1, 0), as: A.d(1, 0, 0), size: [180, 40, 4], label: 'hasp', explanation: 'with padlock' });
     else for (const z of [z0 + 120, z1 - 120]) b.hardware({ id: 'towerBolt', pos: A.p(ub - 40, 82, z), n: A.d(0, 1, 0), as: A.d(0, 0, 1), size: [100, 30, 3], label: 'sliding bolt', explanation: 'fix the inactive door at top and bottom' });
     b.end();
   }

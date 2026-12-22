@@ -71,7 +71,7 @@ export function sizesAndInfo(c) {
   b.step('Set the posts 150 × 150 on the post bases and brace them temporarily. Cut them to one height (laser).');
   b.step('Lay the ring beams 70 × 200 on the posts (front and back continuous to the roof edge, end beams between them) and screw them from above into the posts with structural screws 8 mm; angle brackets on the intermediate posts.' + (W ? ' Hang the side beams of the wing from the front ring beam with joist hangers.' : ''));
   b.step('Fit the knee braces 50 × 150 (45°) between post and ring beam in the open bays, in both directions.');
-  b.step(`Lay the joists ${beam.replace('x', ' × ')} on the ring beams (± ${Math.round(spacing)} centres, edge joists on the roof edge) and fix every joist with a screw and a storm anchor.` + (i > 0 ? ` Screw the firring strips on top (${Math.round(fTop)} → ${hMin} mm, low at the outer edge${W ? 'and' : ''}).` : ''));
+  b.step(`Lay the joists ${beam.replace('x', ' × ')} on the ring beams (± ${Math.round(spacing)} centres, edge joists on the roof edge) and fix every joist with a screw and a storm anchor.` + (i > 0 ? ` Screw the firring strips on top (${Math.round(fTop)} → ${hMin} mm, low at the outer edge${W ? 's' : ''}).` : ''));
   b.step('Cut the bird blocks to size (top following the fall) and set them between the joists on the ring beams.');
   b.step('Screw the roof boarding 18 × 150 (tongue and groove) across the joists, joints staggered on the centre of a joist.');
   b.step('Fit the fascia against the joist ends and the edge beams, then the trim (mitred corners).');

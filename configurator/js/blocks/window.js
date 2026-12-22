@@ -34,20 +34,20 @@ export function jambFrame(b, { B, Hk, D, z0 = 0, sill = null, stopY, post = fals
   }
   // stop lath 15 × 27 all round (behind the leaf/window), with brads + glue
   const stops = [];
-  const lat = (min, max, hole) => { stops.push(b.block({ name: 'Door stop', section: '15x27', groups: ['planed'], min, max })); b.hole(hole); };
+  const lath = (min, max, hole) => { stops.push(b.block({ name: 'Door stop', section: '15x27', groups: ['planed'], min, max })); b.hole(hole); };
   for (const s of [1, -1]) {
     const x0 = s > 0 ? xi - 15 : -xi;
-    lat([x0, stopY, zBin + (sill ? 0 : 0)], [x0 + 15, stopY + 27, zTop], { pos: [s * (xi - 15), stopY + 13.5, (zBin + zTop) / 2], dir: [s, 0, 0], d: 1.6, L: 40, label: 'finishing nail + glue (door stop)' });
+    lath([x0, stopY, zBin + (sill ? 0 : 0)], [x0 + 15, stopY + 27, zTop], { pos: [s * (xi - 15), stopY + 13.5, (zBin + zTop) / 2], dir: [s, 0, 0], d: 1.6, L: 40, label: 'finishing nail + glue (door stop)' });
     if (post) {
       const xp = s > 0 ? 22.5 : -37.5;
-      lat([xp, stopY, zBin], [xp + 15, stopY + 27, zTop], { pos: [s > 0 ? 37.5 : -37.5, stopY + 13.5, (zBin + zTop) / 2], dir: [-s, 0, 0], d: 1.6, L: 35, label: 'finishing nail + glue (door stop)' });
+      lath([xp, stopY, zBin], [xp + 15, stopY + 27, zTop], { pos: [s > 0 ? 37.5 : -37.5, stopY + 13.5, (zBin + zTop) / 2], dir: [-s, 0, 0], d: 1.6, L: 35, label: 'finishing nail + glue (door stop)' });
     }
   }
   const xl = xi - 15;
   const between = post ? [[-xl, -37.5], [37.5, xl]] : [[-xl, xl]];
   for (const [xa, xc] of between) {
-    lat([xa, stopY, zTop - 15], [xc, stopY + 27, zTop], { pos: [(xa + xc) / 2, stopY + 13.5, zTop - 15], dir: [0, 0, 1], d: 1.6, L: 40, label: 'finishing nail + glue (door stop)' });
-    if (sill) lat([xa, stopY, zBin], [xc, stopY + 27, zBin + 15], { pos: [(xa + xc) / 2, stopY + 13.5, zBin + 15], dir: [0, 0, -1], d: 1.6, L: 40, label: 'finishing nail + glue (door stop)' });
+    lath([xa, stopY, zTop - 15], [xc, stopY + 27, zTop], { pos: [(xa + xc) / 2, stopY + 13.5, zTop - 15], dir: [0, 0, 1], d: 1.6, L: 40, label: 'finishing nail + glue (door stop)' });
+    if (sill) lath([xa, stopY, zBin], [xc, stopY + 27, zBin + 15], { pos: [(xa + xc) / 2, stopY + 13.5, zBin + 15], dir: [0, 0, -1], d: 1.6, L: 40, label: 'finishing nail + glue (door stop)' });
   }
   b.glue(stops.length);
   // frame screws behind the stop lath, each right next to a wedge pair (one wedge from inside, one from outside), so the frame
@@ -92,12 +92,12 @@ export function jambFrame(b, { B, Hk, D, z0 = 0, sill = null, stopY, post = fals
       }
       b.part({ name: 'Top architrave', section: '12x70', groups: ['joinery'], poly: [[-xa, y0, zt], [xa, y0, zt], [xb, y0, zb], [-xb, y0, zb]], n: [0, 1, 0], as: [1, 0, 0], length: 2 * xb, angleA: 45, angleB: 45, remark: 'both ends 45° mitre' });
       b.hole({ pos: [0, y0 + (side < 0 ? 0 : 12), zt + 20], dir: [0, -side, 0], d: 1.6, L: 40, label: 'finishing nail (dyckert) + glue' });
-      b.glueLineStrokeLine([xa, y0, zt], [xb, y0, zb]); b.glueLineStrokeLine([-xa, y0, zt], [-xb, y0, zb]);
+      b.glueSeamLine([xa, y0, zt], [xb, y0, zb]); b.glueSeamLine([-xa, y0, zt], [-xb, y0, zb]);
       if (lowerArchitraves && side > 0) {
         const zt2 = zBin - 5, zb2 = zt2 - 70;
         b.part({ name: 'Bottom architrave', section: '12x70', groups: ['joinery'], poly: [[-xb, y0, zb2], [xb, y0, zb2], [xa, y0, zt2], [-xa, y0, zt2]], n: [0, 1, 0], as: [1, 0, 0], length: 2 * xb, angleA: 45, angleB: 45, remark: 'under the window (inside), both ends 45° mitre' });
         b.hole({ pos: [0, y0 + 12, zb2 + 20], dir: [0, -1, 0], d: 1.6, L: 40, label: 'finishing nail (dyckert) + glue' });
-        b.glueLineStrokeLine([xa, y0, zt2], [xb, y0, zb2]); b.glueLineStrokeLine([-xa, y0, zt2], [-xb, y0, zb2]);
+        b.glueSeamLine([xa, y0, zt2], [xb, y0, zb2]); b.glueSeamLine([-xa, y0, zt2], [-xb, y0, zb2]);
       }
     }
     b.article('panelPin', 1, 'architraves and door stops');
@@ -266,7 +266,7 @@ export function buildWindow(p, b, { loose = true } = {}) {
         // side hung: hinges on the outside of the bay; French casement: the left fixed with edge bolts, the right opens with a latch
         const sh = xa < -1 ? -1 : 1, xe = sh < 0 ? x0 : x1, xo = sh < 0 ? x1 - 35 : x0 + 35;
         for (const z of [za + 150, zc - 150]) b.hardware({ id: 'windowHinge', count: 0.5, pos: [xe, y0 + deep / 2, z], n: [sh, 0, 0], as: [0, 0, 1], hingeAxis: [0, 0, 1], group: grp, size: [80, 25, 3], label: 'window hinge', explanation: '1 pair per window' });
-        if (doubleCasement && k === 0) for (const z of [za + 40, zc - 40]) b.hardware({ id: 'edgeRail', pos: [x1 - 10, y0 + deep, z], n: [0, 1, 0], as: [0, 0, 1], size: [120, 20, 3], label: 'flush bolt', explanation: 'fixed double-casement sash at top and bottom' });
+        if (doubleCasement && k === 0) for (const z of [za + 40, zc - 40]) b.hardware({ id: 'flushBolt', pos: [x1 - 10, y0 + deep, z], n: [0, 1, 0], as: [0, 0, 1], size: [120, 20, 3], label: 'flush bolt', explanation: 'fixed double-casement sash at top and bottom' });
         else b.hardware({ id: 'espagnolette', pos: [xo, y0 + deep, (za + zc) / 2], n: [0, 1, 0], as: [0, 0, 1], size: [140, 30, 6], label: 'window catch', explanation: 'per window' });
         b.hardware({ id: 'cabinHook', pos: [xm, y0 + deep, za + 35], n: [0, 1, 0], as: [1, 0, 0], size: [200, 15, 3], label: 'casement stay', explanation: 'per window' });
         if (doubleCasement && k === 1) {

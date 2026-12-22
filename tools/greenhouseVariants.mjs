@@ -5,7 +5,7 @@ import { search, runDesign, defaultParams } from './lib.mjs';
 
 const [length = 10550, width = 5000] = process.argv.slice(2).map(Number);
 const SITE = 'https://bvweerd.github.io/Buildplans/configurator/';
-const kr = (x) => `${Math.round(x).toLocaleString('nl-NL')} kr`;
+const kr = (x) => `${Math.round(x).toLocaleString('en-GB')} kr`;
 const perM2 = (v) => kr(v.costs.total / v.m2);
 const SHAPE = { polytunnel: 'round', 'polytunnel-gothic': 'gothic' };
 const WINTER = { sweep: 'sweep snow', stand: 'snow stays on the roof' };
@@ -19,12 +19,12 @@ function compute(id, extra, size = { length, width }) {
   const arches = info('Arches').match(/^(\d+) ladder arches every (\d+) mm, (\d+) mm high/);
   const errors = m.messages.filter((mm) => mm.type === 'error');
   const adjusted = m.adjustments ?? [];
-  const url = `${SITE}#${id}?${Object.entries(p).filter(([k, v]) => k !== 'shape' && String(v) !== String(std[k])).map(([k, v]) => `${k}=${encodeURIComponent(v)}`).join('&')}`;
+  const url = `${SITE}#${id}?v=2&${Object.entries(p).filter(([k, v]) => k !== 'shape' && String(v) !== String(std[k])).map(([k, v]) => `${k}=${encodeURIComponent(v)}`).join('&')}`;
   return {
     p, url, costs: r.costs, weight: r.weight, m2: (p.length * p.width) / 1e6, info,
     n: arches ? +arches[1] : '?', spacing: arches ? +arches[2] : '?', h: arches ? +arches[3] : '?',
     layers: /glued/.test(info('Arches')) ? 2 : 1,
-    system: info('Support row') ? 'supportRows' : info('Cross tie') ? (/double/.test(info('Cross tie')) ? 'double collar tie' : 'collarTie') : 'free',
+    system: info('Support row') ? 'support rows' : info('Cross tie') ? (/double/.test(info('Cross tie')) ? 'double cross tie' : 'cross tie') : 'free',
     strength: (info('Arch strength').match(/^(ample \(> 300 %\)|\d+ %)/) ?? ['?'])[0],
     note: [...errors.map((f) => `**does not hold**: ${f.text.split('.')[0]}`), ...adjusted.map((a) => `adjusted: ${a.split(';')[0]}`)].join('; '),
   };
@@ -34,7 +34,7 @@ const out = [];
 const line = (s = '') => out.push(s);
 line(`# Polytunnel ${length} × ${width} mm: variants and prices (with the timber greenhouse for comparison)`);
 line();
-line(`Generated with \`node tools/greenhousevariants.mjs ${length} ${width}\` (${new Date().toISOString().slice(0, 10)}). Prices in Swedish kronor`);
+line(`Generated with \`node tools/greenhouseVariants.mjs ${length} ${width}\` (${new Date().toISOString().slice(0, 10)}). Prices in Swedish kronor`);
 line('from the catalogue (`catalogue/*.yaml`), including timber, fastenings, cladding, concrete and finish; excluding tools and');
 line('labour. All other settings are the defaults of the design (douglas, greenhouse film with roll-up side walls, footings,');
 line('automatic arch spacing, minimum strength 100 %). Click a price to open the variant in the configurator;');
@@ -44,22 +44,22 @@ line('- **Shape**: round (half circle) or gothic (pointed arch, higher in the mi
 line('- **Winter**: sweep snow (the arch carries ± 10 cm of snow) or snow stays (full snow load, Sweden sk 2.5 kN/m²).');
 line('- **Design basis**: Eurocode (50 years, like a building), EN 13031-1 B15 (greenhouse, 15 years) or B5 (temporary tunnel, 5 years).');
 line('- **Laths**: glued where needed (two layers if that gives fewer arches) or one layer (no glue, more arches).');
-line('- **Collar tie**: a lath at ± 2 m in every arch (stiffer: fewer arches; plant strings on it) or free space.');
-line('- **System**: free, collar tie, double collar tie (with bolts) or support rows (posts under the arches) – the configurator chooses.');
+line('- **Cross tie**: a lath at ± 2 m in every arch (stiffer: fewer arches; plant strings on it) or free space.');
+line('- **System**: free, cross tie, double cross tie (with bolts) or support rows (posts under the arches) – the configurator chooses.');
 line();
 
 for (const id of Object.keys(SHAPE)) for (const winter of Object.keys(WINTER)) {
   line(`## ${SHAPE[id] === 'round' ? 'Round' : 'Gothic'}, ${WINTER[winter]}`);
   line();
-  line('| Design basis | Laths: choice → chosen | Collar tie | Arches | Spacing | Arch height | System | Strength | Timber | Total | Per m² floor | Remark |');
+  line('| Design basis | Laths: choice → chosen | Cross tie | Arches | Spacing | Arch height | System | Strength | Timber | Total | Per m² floor | Remark |');
   line('|---|---|---|---:|---:|---:|---|---:|---:|---:|---:|---|');
   const rows = [];
-  for (const norm of Object.keys(NORM)) for (const laths of ['glued', 'single']) for (const tieRod of ['no', 'ja']) rows.push({ norm, laths, tieRod, v: compute(id, { winter, norm, laths, tieRod }) });
+  for (const norm of Object.keys(NORM)) for (const laths of ['glued', 'single']) for (const tieRod of ['no', 'yes']) rows.push({ norm, laths, tieRod, v: compute(id, { winter, norm, laths, tieRod }) });
   // cheapest per basis of calculation in bold
   const min = (norm) => Math.min(...rows.filter((x) => x.norm === norm).map((x) => x.v.costs.total));
   for (const { norm, laths, tieRod, v } of rows) {
     const boldFace = v.costs.total === min(norm) ? '**' : '';
-    line(`| ${NORM[norm]} | ${laths === 'single' ? 'one layer' : 'where needed'} → ${v.layers === 2 ? '2 layers' : '1 low'} | ${tieRod} | ${v.n} | ${v.spacing} | ${v.h} | ${v.system} | ${v.strength} | ${kr(v.costs.wood)} | ${boldFace}[${kr(v.costs.total)}](${v.url})${boldFace} | ${perM2(v)} | ${v.note} |`);
+    line(`| ${NORM[norm]} | ${laths === 'single' ? 'one layer' : 'where needed'} → ${v.layers === 2 ? '2 layers' : '1 layer'} | ${tieRod} | ${v.n} | ${v.spacing} | ${v.h} | ${v.system} | ${v.strength} | ${kr(v.costs.wood)} | ${boldFace}[${kr(v.costs.total)}](${v.url})${boldFace} | ${perM2(v)} | ${v.note} |`);
   }
   line();
 }
@@ -116,7 +116,7 @@ const kRows = [];
 for (const norm of Object.keys(kNorm)) for (const trusses of ['auto', '2']) for (const foundation of ['footings', 'band']) kRows.push({ norm, trusses, foundation, v: compute('greenhouse', { norm, trusses, foundation }, greenhouseSize) });
 const kMin = (norm) => Math.min(...kRows.filter((x) => x.norm === norm).map((x) => x.v.costs.total));
 for (const { norm, trusses, foundation, v } of kRows) {
-  const sp = v.info('Rafters').match(/^(\d+) × om de (\d+) mm.*?, (45 × \d+)/), boldFace = v.costs.total === kMin(norm) ? '**' : '';
+  const sp = v.info('Rafters').match(/^(\d+) × every (\d+) mm.*?, (45 × \d+)/), boldFace = v.costs.total === kMin(norm) ? '**' : '';
   const strength = (v.info('Strength').match(/^(ample \(> 300 %\)|\d+ %)/) ?? ['?'])[0];
   line(`| ${kNorm[norm]} | ${kSp[trusses]} → ${sp && +sp[2] > 800 ? 'one' : 'two'} | ${foundation === 'band' ? 'concrete kerb' : 'footings'} | ${sp ? `${sp[1]} × every ${sp[2]}, ${sp[3]}` : '?'} | ${strength} | ${kr(v.costs.wood)} | ${boldFace}[${kr(v.costs.total)}](${v.url})${boldFace} | ${perM2(v)} | ${v.note} |`);
 }

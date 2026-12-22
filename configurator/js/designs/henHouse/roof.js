@@ -66,7 +66,7 @@ export function roof(c) {
       const r1 = re - i * bR * C, r0 = re - (i + 1) * bR * C, rm = (r0 + r1) / 2;
       const poly = [P(f, -r1, r1, zt(r1)), P(f, r1, r1, zt(r1)), P(f, r0, r0, zt(r0)), P(f, -r0, r0, zt(r0))];
       const translate = [mul(f.e, -sv), mul(f.e, sv), mul(f.e, sv), mul(f.e, -sv)];
-      b.part({ name: 'Roof boarding (tongue-and-groove boarding)', section: '20x95', rip: bR < 94.99 ? bR : undefined, ripCuts: 1, poly, n, as: f.e, translate, remark: 'both ends 45° (in the roof plane) and mitred on the hip' });
+      b.part({ name: 'Roof boarding (råspont)', section: '20x95', rip: bR < 94.99 ? bR : undefined, ripCuts: 1, poly, n, as: f.e, translate, remark: 'both ends 45° (in the roof plane) and mitred on the hip' });
       // into the rafters (two side by side) and into both hips (two above each other, close to the edge of the hip)
       for (const lc of ledgers) {
         const rMin = lc === 0 ? rN : Math.abs(lc) + 22.5 + 2 * g;
@@ -93,7 +93,7 @@ export function roof(c) {
 
   const m2 = (4 * (re * re - rTop * rTop)) / C / 1e6;
   roofArticles(b, 'shingles', m2);
-  b.article('droppkant', Math.ceil((8 * re) / 1900), 'drip edge along the eaves, mitred at the corners');
+  b.article('dripEdge', Math.ceil((8 * re) / 1900), 'drip edge along the eaves, mitred at the corners');
   b.article('sillFlashing', 2, 'collar with upstand around the king post and the cap with skirt on top: cut and fold to size');
   b.article('chickenWire', Math.ceil((8 * h * (wK / C)) / 1e5) / 10, 'ventilation strip under the roof edge');
   // strength: råspont between the rafters, rafters and wall plates (snow: shape 0.8 and ± 0.3 kN/m² of roof < sk)
@@ -156,7 +156,7 @@ function wallPlates(c, Zs, re) {
     b.block({ name: 'Side wall plate', section: '95x95', min: [x0, -h + 95, He], max: [x0 + 95, h - 95, Zs], remark: 'between the front and back wall plates' });
     for (const sy of [-1, 1]) {
       b.screw({ pair: true, pos: [x0 + 47.5, sy * h, He + 47.5], dir: [0, -sy, 0], through: 95, receive: 300, insertion: 90, type: kskr(185), label: 'wall plate–wall plate (T, from outside)' });
-      b.angleBracket({ c: [sx < 0 ? x0 + 95 : x0, sy * (h - 95), He + 47.5], nA: [-sx, 0, 0], nB: [0, -sy, 0], id: 'bracket70', been: 70, explanation: 'inside corner of the wall plates' });
+      b.angleBracket({ c: [sx < 0 ? x0 + 95 : x0, sy * (h - 95), He + 47.5], nA: [-sx, 0, 0], nB: [0, -sy, 0], id: 'bracket70', leg: 70, explanation: 'inside corner of the wall plates' });
     }
   }
   b.end();
@@ -177,7 +177,7 @@ function ledger(c, f, lc, { P, zu, zt, re, rN, g, wK, T, C, Zs }) {
   b.part({ name: lc === 0 ? 'Middle rafter' : 'Roof rafter', section: '45x145', rip: wK, ripCuts: 1, poly, n: f.e, as: norm([f.o[0], f.o[1], -T]), translate: [shift, [0, 0, 0], [0, 0, 0], shift], remark: lc === 0 ? 'top cut plumb against the point of the king post, bottom cut plumb' : 'top against the hip: plumb and 45° in plan; bottom cut plumb' });
   // storm anchor on the wall plate, on the side away from the hip
   const lA = lc > 0 ? l0 : l0 + 45, eA = lc > 0 ? mul(f.e, -1) : f.e;
-  b.angleBracket({ c: P(f, lA, h - 10, Zs), nA: [0, 0, 1], nB: eA, id: 'bracket70', been: 70, explanation: 'storm anchor (takstolsankare): ledger on the wall plate' });
+  b.angleBracket({ c: P(f, lA, h - 10, Zs), nA: [0, 0, 1], nB: eA, id: 'bracket70', leg: 70, explanation: 'storm anchor (takstolsankare): ledger on the wall plate' });
   // top: at an angle into the ridge post or the hip
   const rS = lc === 0 ? rN + 40 : (sg > 0 ? lc : -lc) + 2 * g + 40;
   const dir = norm([-f.o[0], -f.o[1], -1]);

@@ -72,7 +72,7 @@ export const designs = [
 ];
 
 /** Checks on loading whether every design has the fields the rest of the app expects. */
-export function checkUpRegister(list) {
+export function verifyRegister(list) {
   const errors = [], seen = new Set();
   for (const [i, o] of list.entries()) {
     const who = o?.id ?? `#${i}`;
@@ -89,4 +89,4 @@ export function checkUpRegister(list) {
   if (errors.length) throw new Error(`The register of designs is wrong:
 ${errors.join('\n')}`);
 }
-checkUpRegister(designs);
+verifyRegister(designs);

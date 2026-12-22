@@ -16,7 +16,7 @@ import { parseSize } from '../core/catalogue.js';
 import { MAXL, kskr } from './beam.js';
 
 /** Lath thickness for an inner radius (≈ r/120, whole mm, 12 … 22) and the number of strips from the board width. */
-export function latThickness(r, size = '45x95', saw = 3) {
+export function lathThickness(r, size = '45x95', saw = 3) {
   const t = Math.max(12, Math.min(22, Math.floor(r / 120)));
   const { w } = parseSize(size);
   return { t, strips: Math.floor((w + saw) / (t + saw)) };
@@ -116,7 +116,7 @@ export function archShape({ ym, zc, R, h, shape = 'round' }) {
  * Screw through a lath and a thin cleat (hk < 30) into the other lath: the shortest outdoor screw that goes ≥ 8 mm into
  * that lath and stays ≥ 5 mm below the surface. null when none fits (then this cleat is not possible).
  */
-export function latScrew(t, hk) {
+export function lathScrew(t, hk) {
   const through = t + hk;
   return [...[42, 55, 75].map((L) => ({ type: 'deckScrew', L })), ...[50, 60, 70, 80].map((L) => ({ type: 'structuralScrew5', L }))]
     .filter(({ L }) => L >= through + 8 && L <= 2 * t + hk - 5).sort((a, c) => a.L - c.L)[0] ?? null;
@@ -179,35 +179,35 @@ export function arch(b, { x0, ym, zc, R, shape = 'round', t, hk, size = '45x95',
   };
   // per lath one layer, or two glued layers with staggered joints (each on a different cleat)
   const laths = [0, 1].flatMap((k) => Array.from({ length: layers }, (_, j) => ({
-    name: k === 0 ? 'Arch outer lath' : 'Arch inner lath', lat: k, layer: j,
+    name: k === 0 ? 'Arch outer lath' : 'Arch inner lath', lath: k, layer: j,
     d0: (k === 0 ? 0 : t + hk) + j * tl, d1: (k === 0 ? 0 : t + hk) + (j + 1) * tl, translate: (k === 0 ? -1 : 1) * (1 + 2 * j), pieces: 0,
   })));
   const seams = [[], []];
-  for (const lat of laths) {
-    const dm = (lat.d0 + lat.d1) / 2, seam = seamChoice(dm, lat.translate);
-    seams[lat.lat].push(...seam);
+  for (const lath of laths) {
+    const dm = (lath.d0 + lath.d1) / 2, seam = seamChoice(dm, lath.translate);
+    seams[lath.lath].push(...seam);
     // shapes: left foot, segments (a joint segment in two halves), right foot; a shape with `break` starts a new piece
-    const shapes = [{ poly: [[x0, ym - R + lat.d0, 0], [x0, ym - R + lat.d1, 0], [x0, ym - R + lat.d1, zc], [x0, ym - R + lat.d0, zc]], as: [0, 0, 1], L: zc }];
+    const shapes = [{ poly: [[x0, ym - R + lath.d0, 0], [x0, ym - R + lath.d1, 0], [x0, ym - R + lath.d1, zc], [x0, ym - R + lath.d0, zc]], as: [0, 0, 1], L: zc }];
     for (let s = 0; s < n; s++) {
-      const [A1, C1] = edge(x0, s, lat.d0), [A2, C2] = edge(x0, s, lat.d1), L = V.chord(s, dm), as = norm([0, C1[1] - A1[1], C1[2] - A1[2]]);
+      const [A1, C1] = edge(x0, s, lath.d0), [A2, C2] = edge(x0, s, lath.d1), L = V.chord(s, dm), as = norm([0, C1[1] - A1[1], C1[2] - A1[2]]);
       if (seam.includes(s)) {
         const M1 = A1.map((v, i) => (v + C1[i]) / 2), M2 = A2.map((v, i) => (v + C2[i]) / 2);
         shapes.push({ poly: [A1, A2, M2, M1], as, L: L / 2 });
         shapes.push({ poly: [M1, M2, C2, C1], as, L: L / 2, breakUp: true });
       } else shapes.push({ poly: [A1, A2, C2, C1], as, L, breakUp: s === V.ridgeS });
     }
-    shapes.push({ poly: [[x0, ym + R - lat.d0, zc], [x0, ym + R - lat.d1, zc], [x0, ym + R - lat.d1, 0], [x0, ym + R - lat.d0, 0]], as: [0, 0, -1], L: zc });
+    shapes.push({ poly: [[x0, ym + R - lath.d0, zc], [x0, ym + R - lath.d1, zc], [x0, ym + R - lath.d1, 0], [x0, ym + R - lath.d0, 0]], as: [0, 0, -1], L: zc });
     const pieces = [[]];
     for (const v of shapes) { if (v.breakUp) pieces.push([]); pieces[pieces.length - 1].push(v); }
     for (const part of pieces) {
       const L = Math.round(part.reduce((s2, v) => s2 + v.L, 0));
       let head = null;
       for (const v of part) {
-        const d = b.part({ name: lat.name, role: 'arch', section: size, poly: v.poly, n: [1, 0, 0], as: v.as, length: head ? v.L : L, rip: tl, ripCuts: 1, ...(layers > 1 ? { glued: true } : {}), remark: head ? undefined : `lath ${tl} × ${bx} (${strips} per ${size.replace('x', ' × ')} ripped), bent cold over the jig${layers > 1 ? `; layer ${lat.layer + 1} of ${layers}, glued on the jig (joints staggered)` : ''}${V.gothic ? '; cut square at the ridge' : ''}` });
+        const d = b.part({ name: lath.name, role: 'arch', section: size, poly: v.poly, n: [1, 0, 0], as: v.as, length: head ? v.L : L, rip: tl, ripCuts: 1, ...(layers > 1 ? { glued: true } : {}), remark: head ? undefined : `lath ${tl} × ${bx} (${strips} per ${size.replace('x', ' × ')} ripped), bent cold over the jig${layers > 1 ? `; layer ${lath.layer + 1} of ${layers}, glued on the jig (joints staggered)` : ''}${V.gothic ? '; cut square at the ridge' : ''}` });
         if (head) d.continuationFrom = head; else { head = d; d.bent = true; d.strips = strips; }
       }
     }
-    lat.pieces = pieces.length;
+    lath.pieces = pieces.length;
   }
   // ---- cleats between the laths (chords of the segment), and a full cleat in each foot ----
   // under a joint a long cleat (both lath ends ± 75 mm on it)
@@ -224,13 +224,13 @@ export function arch(b, { x0, ym, zc, R, shape = 'round', t, hk, size = '45x95',
   // thin cleat (< 30): the screw goes through lath and cleat into the other lath (point 5 mm below the surface)
   const thin = hk < 30, through = thin ? t + hk : t, receive = thin ? t : hk;
   let insertion = thin ? t - 5 : Math.min(45, hk - 10), type = kskr(through + insertion);
-  if (thin) { const k = latScrew(t, hk); if (k) { type = k.type; insertion = k.L - through; } }
+  if (thin) { const k = lathScrew(t, hk); if (k) { type = k.type; insertion = k.L - through; } }
   for (const s of cleats) {
     const l = lkS(s), u0 = cleatU(V, s, t, hk, l);
-    for (const [lat, d, outside] of [[0, 0, true], [1, h, false]]) {   // outer lath from outside, inner lath from inside
-      const us = seams[lat].includes(s) ? [-l / 2 + 20, -l / 2 + 50, l / 2 - 50, l / 2 - 20] : [-l / 4, l / 4];
+    for (const [lath, d, outside] of [[0, 0, true], [1, h, false]]) {   // outer lath from outside, inner lath from inside
+      const us = seams[lath].includes(s) ? [-l / 2 + 20, -l / 2 + 50, l / 2 - 50, l / 2 - 20] : [-l / 4, l / 4];
       const f = V.facet(s, xm, d), dir = outside ? f.nIn : f.nOut;
-      for (const u of us) b.screw({ pos: V.atChord(xm, s, d, u0 + u), dir, through, receive, insertion, type, label: lat === 0 ? 'outer lath–small block' : 'inner lath–small block' });
+      for (const u of us) b.screw({ pos: V.atChord(xm, s, d, u0 + u), dir, through, receive, insertion, type, label: lath === 0 ? 'outer lath–small block' : 'inner lath–small block' });
     }
   }
   for (const side of [-1, 1]) for (const [d, direction] of [[0, -side], [h, side]]) for (const z of [zc * 0.35, zc * 0.8]) {

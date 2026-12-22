@@ -31,7 +31,7 @@ export function translated(b, { o = [0, 0, 0], rot = 0 } = {}) {
     hole: (x) => b.hole({ ...x, pos: T(x.pos), dir: R(x.dir) }),
     hardware: (x) => b.hardware({ ...x, pos: T(x.pos), n: R(x.n), as: R(x.as), hingeAxis: R(x.hingeAxis), pin: T(x.pin), group: x.group && `${x.group} #${id}` }),
     angleBracket: (x) => b.angleBracket({ ...x, c: T(x.c), nA: R(x.nA), nB: R(x.nB) }),
-    glueLineStrokeLine: (p1, p2) => b.glueLineStrokeLine(T(p1), T(p2)),
+    glueSeamLine: (p1, p2) => b.glueSeamLine(T(p1), T(p2)),
     size: () => {},                                       // dimension lines belong to the separate design
   };
   return new Proxy(b, {

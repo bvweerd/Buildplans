@@ -140,9 +140,9 @@ if (isMainThread) {
   const t0 = Date.now();
   const cores = Math.max(1, Math.min(os.cpus().length, ids.length));
   const chunks = Array.from({ length: cores }, (_, i) => ids.filter((_, j) => j % cores === i));
-  const res = (await Promise.all(chunks.map((b) => new Promise((ok, ridge) => {
+  const res = (await Promise.all(chunks.map((b) => new Promise((ok, fail) => {
     const w = new Worker(fileURLToPath(import.meta.url), { workerData: { ids: b } });
-    w.on('message', ok); w.on('error', ridge);
+    w.on('message', ok); w.on('error', fail);
   })))).flat();
   const fresh = Object.fromEntries(res.map((r) => [r.id, r.hashes]));
   const old = fs.existsSync(FILE) ? JSON.parse(fs.readFileSync(FILE, 'utf8')).designs : {};

@@ -11,7 +11,7 @@ import { add, sub, mul, dot, cross, len, norm, mean, inside, bounds } from './ge
 /** Hinges: within one group (door, lid, window) they have to share one axis. */
 const HINGES = new Set(['hinge75', 'teeHinge', 'exteriorHinge', 'windowHinge', 'cupHinge']);
 /** Hardware that always needs a place on the drawing (through b.hardware). */
-const PLACE_BOUND = new Set(['bracket70', 'bracket40', 'lidStay', 'postShoe', 'postShoe96', 'joistShoe', 'windowOpener', 'hinge75', 'teeHinge', 'exteriorHinge', 'windowHinge', 'espagnolette', 'cabinHook', 'innerSplice', 'rimLock', 'pullHandle', 'overfallshake', 'towerBolt', 'castor', 'hookSmall', 'liftingEye', 'foldingConsole', 'candleCup', 'footPad', 'footingAnchor40', 'footingAnchor65', 'edgeRail', 'cupHinge', 'legrabox_m', 'legrabox_k', 'legrabox_c', 'legrabox_f', 'levelFoot', 'shelfPin', 'cabinetHanger', 'barHandle', 'barHandle320', 'aventos_hk', 'cabinetConnector', 'worktopConnector', 'slidingDoorHardware', 'plinthGrille']);
+const PLACE_BOUND = new Set(['bracket70', 'bracket40', 'lidStay', 'postShoe', 'postShoe96', 'joistShoe', 'windowOpener', 'hinge75', 'teeHinge', 'exteriorHinge', 'windowHinge', 'espagnolette', 'cabinHook', 'mortiseLock', 'rimLock', 'pullHandle', 'hasp', 'towerBolt', 'castor', 'hookSmall', 'liftingEye', 'foldingConsole', 'candleCup', 'footPad', 'footingAnchor40', 'footingAnchor65', 'flushBolt', 'cupHinge', 'legrabox_m', 'legrabox_k', 'legrabox_c', 'legrabox_f', 'levelFoot', 'shelfPin', 'cabinetHanger', 'barHandle', 'barHandle320', 'aventos_hk', 'cabinetConnector', 'worktopConnector', 'slidingDoorHardware', 'plinthGrille']);
 
 const EPS = 0.01;
 
@@ -207,7 +207,7 @@ export class Builder {
   _asmPad() { return this._asm?.length ? this._asm.map((x) => x.id) : undefined; }
 
   /** After design.build: assemblies that were not closed with end() lapse; corrections fall outside them. */
-  closeBuildUp() { this._asm = undefined; }
+  closeAssemblies() { this._asm = undefined; }
 
   /** Takes a part away again (e.g. a cleat that fits nowhere); fastenings through it are up to the caller. */
   removeItem(part) {
@@ -272,7 +272,7 @@ export class Builder {
   }
 
   /** Glue line as a line (mitre, mortise and tenon): shown on the drawings. */
-  glueLineStrokeLine(p1, p2) { (this.glueLineLines ??= []).push([p1, p2]); }
+  glueSeamLine(p1, p2) { (this.glueLineLines ??= []).push([p1, p2]); }
 
   /**
    * Tipping case: a load P (N) at `armLoad` from the tipping line, against the own weight (+ extraKg) at `armWeight`.
@@ -529,7 +529,7 @@ export class Builder {
    */
   /** A separate unit starts here (e.g. the second bench of a set): it gets its own coherence check. */
   // The part itself is kept, not an index in `parts`: removing parts shifts the indexes.
-  newOnesUnit() { this._unitOpen = true; }
+  newUnit() { this._unitOpen = true; }
   get units() { return (this._units ?? []).filter((d) => this.parts.includes(d)); }
 
   /** Chain (display only): polyline of points. */
@@ -574,8 +574,8 @@ export class Builder {
    * the legs lie on (e.g. top of the foot beam [0,0,1] and side of the post [1,0,0]).
    * nB = null: against the wall (only the leg on the furniture counts as a position).
    */
-  angleBracket({ c, nA, nB, explanation = '', id = 'bracket70', been = 70, wide = 40 }) {
-    const A = norm(nA), B = norm(nB), [bA, bB] = Array.isArray(been) ? been : [been, been];
+  angleBracket({ c, nA, nB, explanation = '', id = 'bracket70', leg = 70, wide = 40 }) {
+    const A = norm(nA), B = norm(nB), [bA, bB] = Array.isArray(leg) ? leg : [leg, leg];
     this.hardware({ id, pos: add(c, mul(B, bA / 2)), n: A, as: B, size: [bA, wide, 3], label: `angle bracket ${Math.max(bA, bB)}`, explanation });
     this.hardware({ id, count: 0, pos: add(c, mul(A, bB / 2)), n: B, as: A, size: [bB, wide, 3], label: `angle bracket ${Math.max(bA, bB)}`, explanation });
   }
@@ -617,12 +617,12 @@ export class Builder {
             if (a >= 70) continue;
             if (!inD(d, [x, yIn(a + 2), z + dz])) continue;
             let deep = 0; while (deep < 75 && inD(d, [x, yIn(a + deep + 3), z + dz])) deep += 1;
-            const been = deep >= 72 ? 70 : deep >= 42 ? 40 : 0, wide = been === 70 ? 40 : 20;
-            if (!been || ![-1, 1].every((s2) => inD(d, [x + s2 * wide / 2, yIn(a + been - 2), z + dz]) && inD(d, [x + s2 * wide / 2, yIn(a + 2), z + dz]))) continue;
+            const leg = deep >= 72 ? 70 : deep >= 42 ? 40 : 0, wide = leg === 70 ? 40 : 20;
+            if (!leg || ![-1, 1].every((s2) => inD(d, [x + s2 * wide / 2, yIn(a + leg - 2), z + dz]) && inD(d, [x + s2 * wide / 2, yIn(a + 2), z + dz]))) continue;
             // under: the upright leg needs free space (no rail or board between)
-            if (lower && ![-1, 0, 1].every((s2) => [3, been / 2, been - 2].every((k) => free([x + s2 * wide / 2, yIn(a + 1.5), z - k])))) continue;
+            if (lower && ![-1, 0, 1].every((s2) => [3, leg / 2, leg - 2].every((k) => free([x + s2 * wide / 2, yIn(a + 1.5), z - k])))) continue;
             if (used.some((g) => Math.abs(g - x) < 60)) continue;
-            chosen = { x, z, been, wide, lower, a }; break;
+            chosen = { x, z, leg, wide, lower, a }; break;
           }
           if (chosen) break;
         }
@@ -630,7 +630,7 @@ export class Builder {
       }
       if (!chosen) { this.message('warning', `Wall anchor at x = ${Math.round(xw)}: no part against the wall with room for an angle bracket – fix the furniture to the wall with a hanging eye or a strap.`, 'wallAnchor'); continue; }
       used.push(chosen.x);
-      this.angleBracket({ c: [chosen.x, yIn(chosen.a ?? 0), chosen.z], nA: [0, 0, chosen.lower ? -1 : 1], nB: [0, -side, 0], explanation: chosen.lower ? `${explanation} (under the part${chosen.a ? ', through the back panel' : ''}, invisible)` : explanation, id: chosen.been === 70 ? 'bracket70' : 'bracket40', been: chosen.been, wide: chosen.wide });
+      this.angleBracket({ c: [chosen.x, yIn(chosen.a ?? 0), chosen.z], nA: [0, 0, chosen.lower ? -1 : 1], nB: [0, -side, 0], explanation: chosen.lower ? `${explanation} (under the part${chosen.a ? ', through the back panel' : ''}, invisible)` : explanation, id: chosen.leg === 70 ? 'bracket70' : 'bracket40', leg: chosen.leg, wide: chosen.wide });
     }
   }
 

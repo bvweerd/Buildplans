@@ -17,7 +17,7 @@ export default {
     { id: 'rows', label: 'Number of rows', group: 'Dimensions', type: 'number', min: 2, max: 12, step: 1, defaultValue: 5 },
     { id: 'depth', label: 'Depth', group: 'Dimensions', type: 'number', unit: 'mm', min: 200, max: 320, step: 10, defaultValue: 250, hint: 'bottle ± 300 mm: the neck sticks out slightly' },
     { id: 'upright', label: 'Uprights', group: 'Material', type: 'choice', defaultValue: '45x45', options: [{ value: '45x45', label: '45 × 45 mm (spruce)' }, { value: '34x70', label: '34 × 70 mm (spruce)' }] },
-    { id: 'lat', label: 'Slats', group: 'Material', type: 'choice', defaultValue: '21x43', options: [{ value: '21x43', label: '21 × 43 mm planed pine' }, { value: '21x69', label: '21 × 69 mm planed pine' }] },
+    { id: 'slat', label: 'Slats', group: 'Material', type: 'choice', defaultValue: '21x43', options: [{ value: '21x43', label: '21 × 43 mm planed pine' }, { value: '21x69', label: '21 × 69 mm planed pine' }] },
     finishParameter('furnitureOil'),
   ],
   groups: () => ['planed', 'structural'],
@@ -25,7 +25,7 @@ export default {
 
   build(p, b) {
     const { t: pw, w: pt } = parseSize(p.upright);   // narrow side to the front: pt along X (wide), pw along Y
-    const { t: lt, w: lw } = parseSize(p.lat);          // rail on edge: lt thick (Y), lw high (Z)
+    const { t: lt, w: lw } = parseSize(p.slat);          // rail on edge: lt thick (Y), lw high (Z)
     const lie = { size: '21x43', t: 21, w: 43 };        // bearer flat (21 high, 43 wide)
     const k = p.columns, R = p.rows, D = p.depth;
     const gap = 55;                                  // space between two bearers: the bottle sinks into it
@@ -50,8 +50,8 @@ export default {
       }
       for (let r = 0; r < R; r++) {
         const zr = z0 + r * pitchZ;
-        if (sy < 0) b.block({ name: 'Front rail', section: p.lat, min: [-X, yV, zr], max: [X, yV + lt, zr + lw] });
-        else b.block({ name: 'Rear rail', section: p.lat, min: [-X, yA - lt, zr], max: [X, yA, zr + lw] });
+        if (sy < 0) b.block({ name: 'Front rail', section: p.slat, min: [-X, yV, zr], max: [X, yV + lt, zr + lw] });
+        else b.block({ name: 'Rear rail', section: p.slat, min: [-X, yA - lt, zr], max: [X, yA, zr + lw] });
         for (const sx of [1, -1]) b.screw({ pos: [sx * (X - pt / 2), sy < 0 ? yV + lt : yA - lt, zr + lw / 2], dir: [0, sy, 0], through: lt, receive: pw, type: 'woodScrew', label: 'rail–upright (+ glue)' });
         b.glue(2);
       }
@@ -62,7 +62,7 @@ export default {
     if (Htot > 900) zSide.splice(1, 0, Math.round(Htot / 2 - lw / 2));
     for (const sx of [1, -1]) for (const z of zSide) {
       const x0 = sx > 0 ? X : -X - lt;
-      b.block({ name: 'Side batten', section: p.lat, min: [x0, -D / 2, z], max: [x0 + lt, D / 2, z + lw] });
+      b.block({ name: 'Side batten', section: p.slat, min: [x0, -D / 2, z], max: [x0 + lt, D / 2, z + lw] });
       for (const sy of [1, -1]) b.screw({ pos: [sx * (X + lt), sy * (D / 2 - pw / 2), z + lw / 2], dir: [-sx, 0, 0], through: lt, receive: pt, type: 'woodScrew', label: 'side batten–upright (+ glue)' });
       b.glue(2);
     }

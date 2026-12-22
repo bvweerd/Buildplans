@@ -1,6 +1,7 @@
 // Stability after building: weight of the furniture and the tipping cases the design gave with b.tilt().
 import { volume } from '../core/geo.js';
 import { isWood, everyShapes } from '../core/model.js';
+import { template } from '../language.js';
 
 /**
  * Weight in kg: timber and sheets as volume × density from the catalogue; cladding with its own weight (shingles, glass,
@@ -20,7 +21,8 @@ export function checkTipping(model, kg) {
   for (const k of model.tiltCases ?? []) {
     const G = (kg + (k.extraKg ?? 0)) * 9.81;
     const safety = (G * k.armWeight) / (k.P * k.armLoad);
-    if (safety < 1) model.message('error', `Tipping risk at ${k.name}: the furniture (${Math.round(kg)} kg) tips over. ${k.advice ?? 'Smaller overhang or legs further out.'}`, 'stability.tipping');
+    if (safety < 1) model.message('error', template('Tipping risk at {load}: the furniture ({kg} kg) tips over. {advice}',
+      { load: k.name, kg: Math.round(kg), advice: k.advice ?? 'Smaller overhang or legs further out.' }), 'stability.tipping');
     else if (safety < 1.5) model.message('warning', `Tipping: ${k.name} – safety ${safety.toFixed(2)} (desired ≥ 1.5).`, 'stability.tipping');
   }
 }

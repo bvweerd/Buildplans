@@ -28,7 +28,7 @@ export default {
   groups: (p) => WOOD_OUTSIDE[p.material].groups,
   build(p, b) {
     const L = p.length, Yo = p.width / 2, Yi = Yo - 45, zL = p.height, Lr = p.backLength;
-    const lat = p.material === 'treated' ? '28x120' : '34x70', { t: tl, w: wl } = parseSize(lat);   // 22×95 is too weak over ± 550 mm
+    const lath = p.material === 'treated' ? '28x120' : '34x70', { t: tl, w: wl } = parseSize(lath);   // 22×95 is too weak over ± 550 mm
     const zR = zL - tl - 70;                            // underside of the back rails (flat): top of the head legs and end beam
     if (zR - 95 < 80) { b.message('error', 'Lying surface too low for this frame.'); b.abort(); return; }
     const xK = -L / 2;                                  // head end
@@ -69,7 +69,7 @@ export default {
     }
     const fixed = distribution(xl0, xV, wl, 20, 'equal');
     for (const q of fixed) {
-      b.block({ name: 'Slat', section: lat, rip: q.rip, ripCuts: q.rip ? 1 : 0, min: [q.a0, -Yi, zL - tl], max: [q.a1, Yi, zL] });
+      b.block({ name: 'Slat', section: lath, rip: q.rip, ripCuts: q.rip ? 1 : 0, min: [q.a0, -Yi, zL - tl], max: [q.a1, Yi, zL] });
       for (const s of [1, -1]) b.screw({ fromRear: true, pair: true, pos: [(q.a0 + q.a1) / 2, s * (Yi - 22.5), zL], dir: [0, 0, -1], through: tl, receive: 45, type: 'deckScrew', label: 'slat–slat rail (from below)' });
     }
 
@@ -86,10 +86,10 @@ export default {
       const head = Array.from({ length: 9 }, (_, i) => { const t = Math.PI / 2 + (i * Math.PI) / 8; return W(-10 + 35 * Math.cos(t), 35 * Math.sin(t), y0); });
       b.part({ name: 'Back rail', section: '45x70', poly: [W(Lr, -35, y0), W(Lr, 35, y0), ...head], n: [0, 1, 0], as: u, length: Lr + 45, remark: 'end at the hinge rounded (R 35)' });
     }
-    const backLat = distribution(-25, Lr - 5, wl, 20, 'equal');
-    for (const q of backLat) {
+    const backLath = distribution(-25, Lr - 5, wl, 20, 'equal');
+    for (const q of backLath) {
       const yl = q.a0 < Math.hypot(50, 35) + 2 ? yR : Yi - 5;   // at the hinge: clear of the packer
-      b.part({ name: 'Back slat', section: lat, rip: q.rip, ripCuts: q.rip ? 1 : 0, poly: [W(q.a0, 35, -yl), W(q.a1, 35, -yl), W(q.a1, 35, yl), W(q.a0, 35, yl)], n: nn, as: [0, 1, 0], length: 2 * yl, remark: yl === yR ? 'shorter: turns past the packing blocks' : undefined });
+      b.part({ name: 'Back slat', section: lath, rip: q.rip, ripCuts: q.rip ? 1 : 0, poly: [W(q.a0, 35, -yl), W(q.a1, 35, -yl), W(q.a1, 35, yl), W(q.a0, 35, yl)], n: nn, as: [0, 1, 0], length: 2 * yl, remark: yl === yR ? 'shorter: turns past the packing blocks' : undefined });
       const am = (q.a0 + q.a1) / 2, da = (q.a1 - q.a0) >= 60 ? [-14, 14] : [0];
       for (const s of [1, -1]) for (const d of da) b.screw({ pos: W(Math.max(am + d, 4), -35, s * (yR - 22.5)), dir: nn, through: 70, receive: tl, insertion: tl - 6, type: 'structuralScrew5', label: 'back rail–slat (from below)' });
     }

@@ -13,11 +13,11 @@ export function longWalls(c) {
     for (const [a2, c2] of foot) b.block({ name: 'Sole plate', visible: 'upper', section: S, min: [a2, y0, 0], max: [c2, y0 + SD, 45], remark: foot.length > 1 ? 'butt joint on the centre of a stud' : undefined });
     for (const [a2, c2] of upper) b.block({ name: 'Top rail', section: S, min: [a2, y0, H - 45], max: [c2, y0 + SD, H], remark: upper.length > 1 ? 'butt joint on the centre of a stud' : undefined });
     for (const x of xs) {
-      b.block({ name: 'Stile', section: S, min: [x, y0, 45], max: [x + 45, y0 + SD, H - 45] });
+      b.block({ name: 'Stud', section: S, min: [x, y0, 45], max: [x + 45, y0 + SD, H - 45] });
       const seam = (lst) => lst.some(([a2, c2]) => Math.abs(a2 - (x + 22.5)) < 1 || Math.abs(c2 - (x + 22.5)) < 1);
       for (const [z, d, lst] of [[0, 1, foot], [H, -1, upper]]) {
         const xx = seam(lst) ? [x + 11, x + 34] : [x + 22.5];
-        for (const xp of xx) b.screw({ pair: xx.length === 1, pos: [xp, y0 + SD / 2, z], dir: [0, 0, d], through: 45, receive: 1000, insertion: 70, type: 'structuralScrew6', label: d > 0 ? 'sole plate–stile' : 'top rail–stile' });
+        for (const xp of xx) b.screw({ pair: xx.length === 1, pos: [xp, y0 + SD / 2, z], dir: [0, 0, d], through: 45, receive: 1000, insertion: 70, type: 'structuralScrew6', label: d > 0 ? 'sole plate–stud' : 'top rail–stud' });
       }
     }
     // wind braces 45 × 95 in the end bays, bottom and top, on the inside
@@ -30,8 +30,8 @@ export function longWalls(c) {
       if (r < 300) continue;
       for (const [zc, dz] of [[45, 1], [H - 45, -1]]) {
         const P2 = (dd, z) => [xF + du * dd, yb, z];
-        knee(b, { name: 'Wind brace', size: '45x95', corner: P2(0, zc), post: [0, 0, dz], beam: [du, 0, 0], r, n: [0, 1, 0], remark: 'both ends 45°: flat against stile and rail' });
-        b.screw({ pair: true, pos: [xF - du * 45, yb + 22.5, zc + dz * (r - h45 + 30)], dir: [du, 0, 0], through: 45, receive: 95, insertion: 40, type: 'structuralScrew5', label: 'stile–wind brace' });
+        knee(b, { name: 'Wind brace', size: '45x95', corner: P2(0, zc), post: [0, 0, dz], beam: [du, 0, 0], r, n: [0, 1, 0], remark: 'both ends 45°: flat against stud and rail' });
+        b.screw({ pair: true, pos: [xF - du * 45, yb + 22.5, zc + dz * (r - h45 + 30)], dir: [du, 0, 0], through: 45, receive: 95, insertion: 40, type: 'structuralScrew5', label: 'stud–wind brace' });
         b.screw({ pair: true, pos: [xF + du * (r - h45 + 30), yb + 22.5, zc - dz * 45], dir: [0, 0, dz], through: 45, receive: 95, insertion: 40, type: 'structuralScrew5', label: 'rail–wind brace' });
       }
     }
@@ -57,11 +57,11 @@ function facadeFraming(c, g, withDoor) {
     for (let q = 1; q < n; q++) ys.push(a2 + (q * (c2 - a2)) / n);
   }
   ys.push(B - SD - 45);
-  g.stiles = ys;                                        // (for the footings under the gable)
+  g.studs = ys;                                        // (for the footings under the gable)
   for (const y of ys) {
-    const doorStile = withDoor && (Math.abs(y - (dl - 45)) < 0.5 || Math.abs(y - dr) < 0.5);
-    b.block({ name: doorStile ? 'Door stile' : 'Gable stud', section: S, min: [xg, y, 45], max: [xg + SD, y + 45, H - 45] });
-    for (const [z, d] of [[0, 1], [H, -1]]) b.screw({ pair: true, pos: [xg + SD / 2, y + 22.5, z], dir: [0, 0, d], through: 45, receive: 1000, insertion: 70, type: 'structuralScrew6', label: 'gable rail–stile' });
+    const doorStud = withDoor && (Math.abs(y - (dl - 45)) < 0.5 || Math.abs(y - dr) < 0.5);
+    b.block({ name: doorStud ? 'Door stud' : 'Gable stud', section: S, min: [xg, y, 45], max: [xg + SD, y + 45, H - 45] });
+    for (const [z, d] of [[0, 1], [H, -1]]) b.screw({ pair: true, pos: [xg + SD / 2, y + 22.5, z], dir: [0, 0, d], through: 45, receive: 1000, insertion: 70, type: 'structuralScrew6', label: 'gable rail–stud' });
   }
   // corner studs to the end stud of the long wall
   const xe = g.nx < 0 ? xs[0] : xs[xs.length - 1];

@@ -39,7 +39,7 @@ export default {
     const zr1 = Hs - tz, zr0 = zr1 - 95;
 
     for (const [side, nameB] of /** @type {[number, string][]} */ ([[1, 'A'], [-1, 'B']])) {
-      if (side < 0 && p.stand === 'bench') b.newOnesUnit();   // two separate benches
+      if (side < 0 && p.stand === 'bench') b.newUnit();   // two separate benches
       // bench B is bench A turned 180° around the centre of the table
       const W = (x, y, z) => (side > 0 ? [x, y, z] : [-x, 2 * middle - y, z]);
       const box = (a, c2) => ({ min: W(...a).map((v, i) => Math.min(v, W(...c2)[i])), max: W(...a).map((v, i) => Math.max(v, W(...c2)[i])) });

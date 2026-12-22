@@ -2,7 +2,7 @@
 import { Builder, everyShapes } from './core/model.js';
 import { limits } from './core/geo.js';
 import { makePartsList, makeCutPlan, makeFasteningList, makeFinish, makeCosts, parseStock } from './analysis/lists.js';
-import { checkUp, glueSeams } from './analysis/verify.js';
+import { verify, glueSeams } from './analysis/verify.js';
 import { doubleUpScrews, hideScrews } from './analysis/corrections.js';
 import { weight, checkTipping, checkHinges } from './analysis/stability.js';
 import { makeSales } from './analysis/sales.js';
@@ -32,7 +32,7 @@ export function calculate(design, params, cat, options = {}) {
     b.message('error', `The design could not be built: ${e.message}`, 'buildUp.exception');
     console.error(e);
   }
-  b.closeBuildUp();
+  b.closeAssemblies();
   b.doubled = doubleUpScrews(b);                // rule: at least 2 screws per crossing in wide boards (safety net)
   b.hidden = hideScrews(b);                   // rule: no screw heads in visible faces
   b.deriveAssemblies();                           // part drawings, after the corrections (with their screws)
@@ -48,7 +48,7 @@ export function calculate(design, params, cat, options = {}) {
   if (b.parts.length) b.infoLine('Weight', `approx. ${Math.round(res.weight)} kg`);
   checkTipping(b, res.weight);
   checkHinges(b);
-  res.verify = checkUp(res);
+  res.verify = verify(res);
   for (const m of res.verify.messages) b.message(m.type, m.text, m.code);
   res.sales = makeSales(res, options.sales);
   return res;

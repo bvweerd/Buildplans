@@ -3,7 +3,7 @@ import { defaultParams } from '../calculate.js';
 import { esc, t } from './markup.js';
 
 /** Builds the form for state.design again. Every change goes into state.params, then the callback runs. */
-export function buildSettingsForm(state, atChangeSet) {
+export function buildSettingsForm(state, onChange) {
   const { design } = state;
   const form = document.querySelector('#form');
   form.innerHTML = '';
@@ -16,7 +16,7 @@ export function buildSettingsForm(state, atChangeSet) {
   for (const [name, list] of groups) {
     const fs = document.createElement('fieldset');
     fs.innerHTML = `<legend>${esc(t(name))}</legend>`;
-    for (const p of list) { const el = field(p, state, atChangeSet); el.dataset.param = p.id; fs.appendChild(el); }
+    for (const p of list) { const el = field(p, state, onChange); el.dataset.param = p.id; fs.appendChild(el); }
     form.appendChild(fs);
   }
   visibility(state);
@@ -31,7 +31,7 @@ export function visibility({ design, params }) {
   }
 }
 
-function field(p, state, atChangeSet) {
+function field(p, state, onChange) {
   const { params, cat, design } = state;
   const d = document.createElement('div');
   d.className = 'field';
@@ -49,7 +49,7 @@ function field(p, state, atChangeSet) {
       if (Number.isNaN(v)) return;
       if (source !== num) num.value = String(v);
       if (source !== rng) rng.value = String(v);
-      params[p.id] = v; atChangeSet();
+      params[p.id] = v; onChange();
     };
     rng.addEventListener('input', () => set(rng.value, rng));
     num.addEventListener('change', () => set(num.value, num));
@@ -57,11 +57,11 @@ function field(p, state, atChangeSet) {
     const options = p.type === 'finish' ? cat.finishes(design.outside) : p.options;
     d.innerHTML = `<label for="${id}">${esc(t(p.label))}</label><select id="${id}">${options.map((o) => `<option value="${esc(o.value)}"${o.value === value ? ' selected' : ''}>${esc(t(o.label))}</option>`).join('')}</select>`;
     const sel = d.querySelector('select');
-    sel.addEventListener('change', () => { params[p.id] = options.find((o) => String(o.value) === sel.value)?.value ?? sel.value; atChangeSet(); });
+    sel.addEventListener('change', () => { params[p.id] = options.find((o) => String(o.value) === sel.value)?.value ?? sel.value; onChange(); });
   } else if (p.type === 'tick') {
     d.innerHTML = `<label for="${id}">${esc(t(p.label))}</label><input type="checkbox" id="${id}"${value ? ' checked' : ''}>`;
     const tick = d.querySelector('input');
-    tick.addEventListener('change', () => { params[p.id] = tick.checked; atChangeSet(); });
+    tick.addEventListener('change', () => { params[p.id] = tick.checked; onChange(); });
   }
   return d;
 }

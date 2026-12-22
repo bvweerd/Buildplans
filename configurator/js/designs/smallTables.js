@@ -16,7 +16,7 @@ export const cSideTable = { // #42
     const panel = (name, x0, x1, z0, z1, alongX, visible = undefined) => {
       for (const [y0, y1] of equalBoards(-W / 2, W / 2, 118, 0)) b.block({ name, visible, section: pl, glued: true, min: [x0, y0, z0], max: [x1, y1, z1], rip: ripSize(y1 - y0, 118), ripCuts: 2, remark: alongX ? 'glued panel' : 'glued panel, grain vertical' });
     };
-    panel('Leaf', -L / 2, L / 2, H - t, H, true, 'upper');
+    panel('Table top', -L / 2, L / 2, H - t, H, true, 'upper');
     panel('Upright', xs, L / 2, t, H - t, false);
     panel('Foot', -L / 2, L / 2, 0, t, true, 'upper');
     const ys = equalBoards(-W / 2, W / 2, 118, 0).map(([a, c]) => (a + c) / 2);
@@ -71,7 +71,7 @@ export const wallFoldingTable = { // #18
     b.size('front', [-L / 2, 0, H], [L / 2, 0, H], 'h', 'upper', 0);
     b.size('side', [0, -D, H], [0, 0, H], 'h', 'upper', 0);
     b.size('side', [0, -D, 0], [0, -D, H], 'v', 'left', 0);
-    b.infoLine('Leaf', `${L} × ${D} mm at ${H} mm height, ${nk} folding brackets`);
+    b.infoLine('Table top', `${L} × ${D} mm at ${H} mm height, ${nk} folding brackets`);
     b.step('Cut wall rail, top boards and ledges; round over all edges.');
     b.step('Screw the top boards onto the ledges (5 mm gap) – this makes the top one whole.');
     b.step('Fix the wall rail level; fix the top to the wall rail with two hinges and fit the folding brackets underneath.');

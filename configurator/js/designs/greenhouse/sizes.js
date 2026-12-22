@@ -1,5 +1,5 @@
 // Greenhouse: fixed sizes, sections and the strength rules for rafter and multiwall sheet.
-export const CLAMP = { douglas: { lat: '22x45', between: '18x150', tt: 18 }, treated: { lat: '28x45', between: '17x95', tt: 17 } };
+export const CLAMP = { douglas: { lath: '22x45', between: '18x150', tt: 18 }, treated: { lath: '28x45', between: '17x95', tt: 17 } };
 export const TRUSS = ['45x145', '45x170', '45x195'];
 export { MAXL, kskr, fits } from '../../blocks/beam.js';
 // multiwall sheet 16 mm: allowed uniform load (kN/m²) for a clear span (indicative, manufacturer's table)

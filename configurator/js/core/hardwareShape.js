@@ -32,7 +32,7 @@ export function hardwareShape(b, e) {
   if (id === 'bracket70' || id === 'bracket40') heads([[-l * 0.1, 0], [l * 0.25, 0]]);                       // leg: corner at u = −l/2
   if (['hinge75', 'exteriorHinge', 'windowHinge'].includes(id)) heads([[-l * 0.3, 0], [0, 0], [l * 0.3, 0]]);
   if (id === 'teeHinge') heads([[-l * 0.35, 0], [0, 0], [l * 0.35, 0]]);
-  if (['overfallshake', 'towerBolt', 'edgeRail', 'cabinHook', 'foldingConsole', 'footPad', 'castor', 'innerSplice', 'rimLock'].includes(id)) heads([[-l * 0.4, 0], [l * 0.4, 0]]);
+  if (['hasp', 'towerBolt', 'flushBolt', 'cabinHook', 'foldingConsole', 'footPad', 'castor', 'mortiseLock', 'rimLock'].includes(id)) heads([[-l * 0.4, 0], [l * 0.4, 0]]);
   switch (id) {
     case 'hinge75': case 'exteriorHinge': case 'windowHinge': case 'teeHinge': {
       // hinge knuckle (pin) along the hinge axis, at the pin position (usually the edge of the door or lid)
@@ -51,7 +51,7 @@ export function hardwareShape(b, e) {
       cylinder(b, 'handle', add(add(top, mul(n, 28)), mul(as, -l / 2.2)), as, 6, l / 1.1, DARK);
       break;
     }
-    case 'innerSplice': case 'rimLock': {
+    case 'mortiseLock': case 'rimLock': {
       // long plate + lever (horizontal, pointing away to the hinge side) + cylinder on an outside door
       const z = add(top, mul(as, l * 0.12));
       cylinder(b, 'handle neck', z, n, 8, 45, DARK);
@@ -72,12 +72,12 @@ export function hardwareShape(b, e) {
       cylinder(b, 'eyelet', add(top, mul(as, l / 2)), n, 6, 15, DARK);
       break;
     }
-    case 'towerBolt': case 'edgeRail': {
+    case 'towerBolt': case 'flushBolt': {
       cylinder(b, 'boltLatch', add(top, mul(as, -l / 2)), as, 5, l + 25, DARK);
       cylinder(b, 'boltKnob', top, n, 5, 18, DARK);
       break;
     }
-    case 'overfallshake': {
+    case 'hasp': {
       cylinder(b, 'padlockEye', add(top, mul(as, l * 0.35)), n, 9, 20, DARK);
       break;
     }
