@@ -1,5 +1,4 @@
-// Catalogus: Zweedse houtmaten, bevestigingsmiddelen en afwerkingen.
-// Pure logica (geen fetch/yaml) zodat het ook in Node getest kan worden.
+// Catalogue: Swedish timber sizes, fastenings and finishes. Pure logic (no fetch/yaml), so Node can test it too.
 
 export function parseSize(size) {
   const [t, w] = String(size).split('x').map(Number);
@@ -22,7 +21,7 @@ export class Catalogue {
 
   item(group, size) { return this.timber.groups[group]?.sectionList.find((d) => d.size === size); }
 
-  /** Koopbare lengtes voor een doorsnede: [{lengte, prijsPerM, kort}] */
+  /** Lengths for sale of a section: [{length, pricePerM, short}] */
   lengthOptions(group, size) {
     const gr = this.timber.groups[group];
     const it = this.item(group, size);
@@ -37,7 +36,7 @@ export class Catalogue {
 
   group(id) { return this.timber.groups[id]; }
 
-  /** Zoek doorsnede in (een van) de groepen. Geeft {groep, item} of null. */
+  /** Looks up a section in (one of) the groups. Returns {group, item} or null. */
   searchSection(size, groups) {
     for (const g of groups) {
       const gr = this.timber.groups[g];
@@ -48,7 +47,7 @@ export class Catalogue {
     return null;
   }
 
-  /** Alle doorsneden die in de gegeven groepen bestaan (voor keuzelijsten). */
+  /** All sections in the given groups (for select lists). */
   sectionList(groups) {
     const s = new Set();
     for (const g of groups) for (const d of this.timber.groups[g]?.sectionList ?? []) s.add(d.size);
@@ -67,7 +66,7 @@ export class Catalogue {
     return this.timber.groups[group]?.colour ?? this.timber.sheets?.[group]?.colour ?? '#e6c88f';
   }
 
-  /** Dichtheid in kg/m³ van een houtgroep of plaatsoort (voor gewicht en kantelen). */
+  /** Density in kg/m³ of a timber group or kind of sheet (for weight and tipping). */
   density(group) {
     return this.timber.groups[group]?.density_kg_m3 ?? this.timber.sheets?.[group]?.density_kg_m3 ?? this.timber.density_kg_m3 ?? 480;
   }
@@ -76,10 +75,10 @@ export class Catalogue {
     return this.timber.groups[group]?.name ?? this.timber.sheets?.[group]?.name ?? this.timber.sheets?.[group]?.name_sv ?? group;
   }
 
-  // ---------- platen ----------
+  // ---------- sheets ----------
   sheet(kind) { return this.timber.sheets[kind]; }
 
-  /** Standaardformaten [b, l] voor een plaatsoort en dikte. */
+  /** Standard formats [b, l] of a kind of sheet and thickness. */
   sheetFormats(kind, thickness) {
     const p = this.timber.sheets[kind];
     const f = p.formats_per_thickness?.[thickness] ?? p.formats ?? p.widths.flatMap((bb) => p.lengths.map((ll) => [bb, ll]));
@@ -87,7 +86,7 @@ export class Catalogue {
   }
   sheetIsStrips(kind) { const p = this.timber.sheets[kind]; return !!(p.formats || p.formats_per_thickness); }
 
-  /** Kies het goedkoopste standaardformaat waar b x l uit gezaagd kan worden. */
+  /** Chooses the cheapest standard format that b x l can be sawn from. */
   chooseSheetFormat(kind, thickness, b, l) {
     const p = this.timber.sheets[kind];
     if (!p) return null;
@@ -112,8 +111,8 @@ export class Catalogue {
     return Math.round((b * l) / 1e6 * (p.price_per_m2?.[thickness] ?? 500));
   }
 
-  // ---------- bevestiging ----------
-  /** Kortste schroef van type die minstens minLengte is. */
+  // ---------- fastening ----------
+  /** Shortest screw of a type that is at least minLength long. */
   chooseScrew(type, minLength) {
     const s = this.fix.screws[type];
     if (!s) throw new Error(`Unknown screw type ${type}`);
@@ -138,7 +137,7 @@ export class Catalogue {
     return r1((b.price_per_100mm[mat] ?? 7) * (b.diameterFactor[d] ?? 1) * L / 100);
   }
 
-  // ---------- afwerking ----------
+  // ---------- finish ----------
   finishes(outside) {
     return Object.entries(this.fin.finishes)
       .filter(([, a]) => (outside ? a.outside : a.inside))

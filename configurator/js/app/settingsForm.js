@@ -1,11 +1,8 @@
-// Het formulier met de instellingen van het ontwerp: één veld per parameter, gegroepeerd in fieldsets.
+// The form with the settings of the design: one field per parameter, grouped in fieldsets.
 import { defaultParams } from '../calculate.js';
 import { esc, t } from './markup.js';
 
-/**
- * Bouwt het formulier voor toestand.ontwerp opnieuw op. Elke wijziging komt in toestand.params,
- * daarna wordt opWijziging() aangeroepen.
- */
+/** Builds the form for state.design again. Every change goes into state.params, then the callback runs. */
 export function buildSettingsForm(state, atChangeSet) {
   const { design } = state;
   const form = document.querySelector('#form');
@@ -25,7 +22,7 @@ export function buildSettingsForm(state, atChangeSet) {
   visibility(state);
 }
 
-/** Velden die bij de huidige keuzes niet van toepassing zijn, verbergen. */
+/** Hides fields that do not apply to the current choices. */
 export function visibility({ design, params }) {
   const pp = { ...defaultParams(design), ...params };
   for (const def of design.parameters) {

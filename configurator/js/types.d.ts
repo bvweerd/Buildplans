@@ -1,21 +1,20 @@
-// Typen van het model (alleen voor de editor en `npm run typen`; de browser laadt dit bestand niet).
-// Gebruik in JS: /** @typedef {import('./typen').Deel} Deel */  of  /** @param {import('./typen').Deel} d */
-//
-// Wereldassen: X = lengte meubel, Y = diepte, Z = omhoog. Eenheid mm.
+// Types of the model (only for the editor and `npm run types`; the browser does not load this file).
+// Use in JS: /** @typedef {import('./types').Part} Part */  or  /** @param {import('./types').Part} d */
+// World axes: X = length of the design, Y = depth, Z = up. Unit mm.
 
-/** Punt of richting [x, y, z]. Geen tuple-type: de vectorhulpjes in model.js geven gewone arrays terug. */
+/** Point or direction [x, y, z]. Not a tuple type: the vector helpers in geo.js return plain arrays. */
 export type Vec3 = number[];
-/** Punt [u, v] in een vlak. */
+/** Point [u, v] in a plane. */
 export type Vec2 = number[];
 
-/** Een onderdeel: convexe contour (`onder`) die over dikte `t` langs normaal `n` is geëxtrudeerd. */
+/** A part: convex outline (`lower`) extruded over thickness `t` along normal `n`. */
 export interface Part {
   name: string;
-  /** Functie van het onderdeel (standaard gelijk aan de naam). */
+  /** Function of the part (the name by default). */
   role: string;
-  /** Zichtvlak: 'boven' (bovenkant) of 'voor' (voor-/buitenkant); geen schroefkoppen daarin (correcties.js). */
+  /** Visible face: 'upper' (top) or 'front' (front or outside); no screw heads in it (corrections.js). */
   visible?: 'upper' | 'front';
-  /** 'bekleding' = geen hout: beslag, kussens, dakleer, glas (staat in beslagVormen/overigeVormen, niet in delen). */
+  /** 'cladding' = not timber: hardware, cushions, felt, glass (in hardwareShapes/otherShapes, not in parts). */
   kind: 'beam' | 'sheet' | 'cladding';
   section?: string;
   group?: string;
@@ -26,12 +25,12 @@ export interface Part {
   angleB: number;
   sheet?: { kind: string; thickness: number; b: number; l: number };
   remark?: string;
-  /** Normaal (diktericht), lengteas en breedteas van het lokale assenstelsel; U × V = n. */
+  /** Normal (thickness), length axis and width axis of the local axes; U × V = n. */
   n: Vec3;
   U: Vec3;
   V: Vec3;
   origin: Vec3;
-  /** Contour in lokale (u, v)-coördinaten, linksonder op (0, 0). */
+  /** Outline in local (u, v) coordinates, bottom left at (0, 0). */
   profile: Vec2[];
   lower: Vec3[];
   upper: Vec3[];
@@ -40,33 +39,33 @@ export interface Part {
   rip?: number;
   ripCuts?: number;
   glued?: boolean;
-  /** Uitneembaar deel dat in een sponning of geleider ligt (bewust zonder bevestiging); de tekst zegt waarin. */
+  /** Removable part in a rebate or runner (deliberately not fixed); the text says in what. */
   loose?: string;
-  /** Werkend hout (rabat, potdekselwerk): bewust 1 bevestiging per kruising. */
+  /** Timber that moves (weatherboarding, lap boarding): deliberately 1 fastener per crossing. */
   works?: boolean;
-  /** Gebogen lamel (bouwsteen boog): deze vorm is de eerste van het stuk; lengte = ontwikkelde lengte. */
+  /** Bent lamination (block arch): this shape is the first of the piece; length = developed length. */
   bent?: boolean;
-  /** Volgende vorm van een gebogen lamel: telt niet apart in de stuklijst, zit vast als het stuk vastzit. */
+  /** Next shape of a bent lamination: not counted separately in the parts list, fixed when the piece is fixed. */
   continuationFrom?: Part;
-  /** Aantal stroken dat in de lengte uit één plank wordt gezaagd (zaagplan: n stroken per plank). */
+  /** Number of strips ripped from one board (cutting plan: n strips per board). */
   strips?: number;
-  /** rondhout (groep rundstav): in 3D als cilinder langs U */
+  /** round timber (group rundstav): a cylinder along U in 3D */
   round?: boolean;
   finishing?: boolean;
   applyFinishFactor?: number;
-  /** Alleen bij soort 'bekleding'. */
+  /** Only for kind 'cladding'. */
   hardware?: { id: string; label: string; shape?: boolean };
   colour?: string;
-  /** opening van een gat (bekleding, alleen weergave) */
+  /** opening of a hole (cladding, display only) */
   hole?: boolean;
-  /** het deel waar die opening in zit (deeltekeningen) */
+  /** the part that opening is in (part drawings) */
   holeIn?: Part;
   kg?: number;
   seeThrough?: number;
-  /** Positienummer, gezet door maakStuklijst. */
+  /** Position number, set by makePartsList. */
   pos?: number;
   [extra: string]: unknown;
-  /** Pad van samenstelling-id's (buiten → binnen) als het binnen b.begin/b.eind is gemaakt. */
+  /** Path of assembly ids (outer → inner) when made between b.begin and b.end. */
   assembly?: number[];
 }
 
@@ -82,7 +81,7 @@ export interface Bolt {
   hole: number;
   doubled?: boolean;
   hidden?: boolean;
-  /** Pad van samenstelling-id's (buiten → binnen) als het binnen b.begin/b.eind is gemaakt. */
+  /** Path of assembly ids (outer → inner) when made between b.begin and b.end. */
   assembly?: number[];
 }
 
@@ -98,7 +97,7 @@ export interface Screw {
   pilot?: number;
   doubled?: boolean;
   hidden?: boolean;
-  /** Pad van samenstelling-id's (buiten → binnen) als het binnen b.begin/b.eind is gemaakt. */
+  /** Path of assembly ids (outer → inner) when made between b.begin and b.end. */
   assembly?: number[];
 }
 
@@ -112,11 +111,11 @@ export interface Hole {
   L: number;
   hole: number;
   label?: string;
-  /** tweede middelpunt: een sleuf (handgat: 2 gaten Ø d, ertussen uitzagen) */
+  /** second centre: a slot (hand hole: 2 holes Ø d, saw out between them) */
   to?: Vec3;
 }
 
-/** IJzerwaar met een vaste plaats (scharnier, greep, hoekijzer, …). */
+/** Hardware with a fixed place (hinge, handle, bracket, …). */
 export interface Hardware {
   id: string;
   pos: Vec3;
@@ -125,20 +124,20 @@ export interface Hardware {
   size: number[];
   label: string;
   explanation?: string;
-  /** Het 'bekleding'-deel dat het beslag in 3D voorstelt. */
+  /** The 'cladding' part that shows the hardware in 3D. */
   part: Part;
-  /** Alleen bij scharnieren: alle scharnieren van één groep liggen op één draaias. */
+  /** Hinges only: all hinges of one group share one axis. */
   hingeAxis?: Vec3;
   group?: string;
   pin?: Vec3;
-  /** samenstelling-id van het blad (deur/raam) als het scharnier buiten die samenstelling gezet is */
+  /** assembly id of the leaf (door/window) when the hinge was set outside that assembly */
   leafId?: number;
 }
 
 export interface Message {
   type: 'error' | 'warning' | 'info';
   text: string;
-  /** Herkomst: 'ontwerp', 'aangepast', 'controle.greep', 'materiaal.doorsnede', 'stabiliteit.kantelen' … */
+  /** Origin: 'design', 'adjusted', 'verify.handle', 'material.section', 'stability.tilt' … */
   code?: string;
 }
 
@@ -165,27 +164,27 @@ export interface Text {
 export interface Assembly {
   name: string;
   explanation: string;
-  /** Hout en plaat. */
+  /** Timber and sheets. */
   parts: Part[];
-  /** IJzerwaren en bekleding (scharnieren, glas …). */
+  /** Hardware and cladding (hinges, glass …). */
   shapes: Part[];
   fix: Fastening[];
   count: number;
 }
 
-/** Elk exemplaar van een samenstelling (b.begin/b.eind); de delen dragen de id in `samenstelling`. */
+/** Every copy of an assembly (b.begin/b.end); its parts carry the id in `assembly`. */
 export interface BuildGroup {
   id: number;
   name: string;
   explanation: string;
-  /** Aantal open samenstellingen eromheen (0 = hoogste niveau). */
+  /** Number of open assemblies around it (0 = top level). */
   depth: number;
 }
 
-/** Een kantelgeval; bereken.js toetst G · armGewicht ≥ 1,5 · P · armLast. */
+/** A tipping case; calculate.js checks G · armWeight ≥ 1.5 · P · armLoad. */
 export interface Tilt {
   name: string;
-  /** Kantelende kracht in N. */
+  /** Tipping force in N. */
   P: number;
   armLoad: number;
   armWeight: number;
@@ -230,7 +229,7 @@ export interface ParameterDef {
   unit?: string;
 }
 
-/** Een ontwerp zoals het register (ontwerpen/index.js) het verwacht. */
+/** A design as the register (designs/index.js) expects it. */
 export interface Design {
   id: string;
   name: string;

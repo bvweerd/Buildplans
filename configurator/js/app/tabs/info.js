@@ -1,5 +1,5 @@
-// Zijbalk onder het formulier: kerngegevens, samenvatting van de controle en de meldingen; plus de
-// melding over de 3D-weergave. Zuivere functies res → html.
+// Sidebar under the form: key facts, summary of the checks and the messages; plus the message over the 3D view. Pure functions
+// res → html.
 import { esc, kr, t } from '../markup.js';
 
 export function infoHtml(res) {
@@ -21,8 +21,8 @@ export function messagesHtml(res) {
 }
 
 /**
- * Melding over de 3D-weergave: geel als een instelling is aangepast, rood als het ontwerp niet te bouwen is
- * (er staat dan nog het laatste geldige ontwerp). null als er niets te melden is.
+ * Message over the 3D view: yellow when a setting was adjusted, red when the design cannot be built (the last valid design is
+ * still shown then). null when there is nothing to say.
  * @returns {{ grade: string, html: string } | null}
  */
 export function rejected(res) {

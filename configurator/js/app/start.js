@@ -1,6 +1,5 @@
-// Configurator: laden, koppelen en bij elke wijziging opnieuw rekenen en tonen.
-// De onderdelen: staat.js (toestand, opslag, adresbalk), formulier.js, tabs/*.js (res → html),
-// downloads.js, afgeleid.js (zuivere afleidingen: restwaarde, CSV).
+// Configurator: loads, connects, and calculates and shows again on every change. The parts: state.js (state, storage, address
+// bar), settingsForm.js, tabs/*.js (res → html), downloads.js, derived.js (pure: value of offcuts, CSV).
 import { load } from 'js-yaml';
 import { Catalogue } from '../core/catalogue.js';
 import { designs, CATEGORIES } from '../designs/index.js';
@@ -27,7 +26,7 @@ import { drawingHtml, manualHtml } from './tabs/pages.js';
 const $ = (s) => document.querySelector(s);
 const t = state;
 
-// ---------- laden ----------
+// ---------- loading ----------
 async function loadCatalogue() {
   const files = ['timber_se.yaml', 'fastening_se.yaml', 'finish_se.yaml'];
   for (const basis of ['../catalogue/', './catalogue/']) {
@@ -38,14 +37,14 @@ async function loadCatalogue() {
         return r.text();
       }));
       return new Catalogue(...texts.map((x) => load(x)));
-    } catch { /* probeer volgende map */ }
+    } catch { /* try the next folder */ }
   }
   throw new Error(tl('Catalogue not found. Start a web server in the root of the repository (e.g. python3 -m http.server) and open /configurator/.'));
 }
 
-// ---------- berekenen + tonen ----------
+// ---------- calculate + show ----------
 let timer = null;
-/** Na een wijziging: velden bijwerken en (kort uitgesteld) opnieuw rekenen. */
+/** After a change: update the fields and calculate again (after a short delay). */
 function plan() { visibility(t); clearTimeout(timer); timer = setTimeout(update, 60); }
 
 function update() {
@@ -67,7 +66,7 @@ function update() {
   $('#total').innerHTML = `${kr(res.costs.total)} <small>${tl('indicative')}</small>`;
 }
 
-/** Melding over de 3D-weergave (aangepast / niet te bouwen). */
+/** Message over the 3D view (adjusted / cannot be built). */
 function showRejected() {
   const host = $('#viewer');
   let el = host.querySelector('.rejected');
@@ -78,7 +77,7 @@ function showRejected() {
   el.innerHTML = a.html;
 }
 
-// werktekeningen en handleiding zijn duur: alleen maken als de tab open is (of bij afdrukken/download)
+// drawings and manual are expensive: made only when their tab is open (or for printing and downloads)
 function showDrawings() {
   if (!t.drawingOutdated) return;
   t.svgs = makeDrawings(t.res);
@@ -94,9 +93,8 @@ function showManual() {
 }
 
 // ---------- start ----------
-// Verkoopprijs-berekening alleen voor de beheerder. Let op: dit is een statische site zonder login,
-// dus dit verbergt de functie alleen (geen echte beveiliging). Aanzetten: open de configurator met
-// ?beheer=aan in de adresbalk (wordt onthouden in deze browser), uitzetten met ?beheer=uit.
+// The price calculation is only for the administrator. This is a static site without login, so it only hides the function
+// (no real security). Turn on: open the configurator with ?admin=on (remembered in this browser), off with ?admin=off.
 function adminMode() {
   const { admin } = readSearch(location.search);
   if (admin !== null) storage.write('admin', admin);
@@ -105,7 +103,7 @@ function adminMode() {
   return on;
 }
 
-// valuta: kr of € (koers instelbaar, onthouden in de browser)
+// currency: kr or € (rate adjustable, remembered in the browser)
 function currencyAdjusting() {
   const sel = $('#currency'), kIn = $('#rate');
   sel.value = storage.read('currency', 'SEK'); kIn.value = storage.read('rate', DEFAULT_VALUE_RATE);
@@ -115,7 +113,7 @@ function currencyAdjusting() {
   kIn.addEventListener('change', () => { storage.write('rate', Number(kIn.value) || DEFAULT_VALUE_RATE); set(); plan(); });
 }
 
-/** Keuzelijst met ontwerpen, per categorie op naam gesorteerd. */
+/** Select list with designs, sorted by name per category. */
 function designChoiceHtml() {
   const cats = [...CATEGORIES, ...new Set(designs.map((o) => o.category))].filter((c, i, a) => a.indexOf(c) === i);
   return cats.map((c) => {
@@ -153,7 +151,7 @@ function coupleViewer() {
   $('#resetView').addEventListener('click', () => t.viewer.fitting(t.res));
 }
 
-// afdrukken: op de handleiding-tab de handleiding (A4 staand), anders de werktekeningen (A3 liggend)
+// printing: the manual on its own tab (A4 portrait), otherwise the working drawings (A3 landscape)
 function couplePrint() {
   const prepared = () => {
     const hl = t.tab === 'manual';
@@ -170,7 +168,7 @@ async function start() {
   await loadLanguage('i18n/');
   translateDom();
   coupleLanguageChoice($('#language'));
-  /** @type {any} */ (window).missing = missing; // in de console: ontbrekend() = teksten zonder vertaling
+  /** @type {any} */ (window).missing = missing; // in the console: missing() = texts without a translation
   adminMode();
   currencyAdjusting();
   try { t.cat = await loadCatalogue(); }
@@ -183,7 +181,7 @@ async function start() {
   const choose = (o, p = {}) => { t.design = o; t.params = { ...defaultParams(o), ...p }; sel.value = o.id; buildSettingsForm(t, plan); update(); };
   const h = readHash(designs); choose(h.o, h.p);
   sel.addEventListener('change', () => choose(designs.find((o) => o.id === sel.value)));
-  window.addEventListener('hashchange', () => { const x = readHash(designs); choose(x.o, x.p); });   // schrijfHash() geeft geen hashchange
+  window.addEventListener('hashchange', () => { const x = readHash(designs); choose(x.o, x.p); });   // writeHash() causes no hashchange
   document.querySelectorAll('.tabs button').forEach((b) => b.addEventListener('click', () => chooseTab(b)));
   $('#reset').addEventListener('click', () => choose(t.design));
   coupleSettings();

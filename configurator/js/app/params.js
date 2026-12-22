@@ -1,9 +1,9 @@
-// Instellingen van een ontwerp als URL-parameters ("lengte=1800&poten=4"), in beide richtingen.
-// Zuiver (geen DOM): gedeeld door de configurator en de tools.
+// Settings of a design as URL parameters ("length=1800&legs=4"), both ways. Pure (no DOM): shared by the configurator and the
+// tools.
 
 /**
- * Leest de URL-parameters van een ontwerp. Onbekende parameters en ongeldige waarden vallen weg (dan geldt de
- * standaard); getallen worden begrensd zoals in het formulier; vinkjes: "1" = aan.
+ * Reads the URL parameters of a design. Unknown parameters and invalid values are dropped (the default applies); numbers are
+ * limited as in the form; tick boxes: "1" = on.
  * @param {{ parameters: { id: string, type: string, min?: number, max?: number, options?: any[] }[] }} design
  * @param {string | URLSearchParams} [query]
  * @returns {Record<string, any>}
@@ -24,7 +24,7 @@ export function readParams(design, query = '') {
 }
 
 /**
- * Schrijft de instellingen die afwijken van de standaard als query ("" als alles standaard is).
+ * Writes the settings that differ from the default as a query ("" when everything is default).
  * @param {Record<string, any>} params
  * @param {Record<string, any>} defaultValue
  */

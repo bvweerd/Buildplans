@@ -1,43 +1,43 @@
-// Bouwsteen: ladderboog (tunnelkas). Twee gebogen latten – een buitenlat en een binnenlat – met klosjes ertussen: lat,
-// klosjes, lat. De latten buigen koud over een mal; de klosjes houden ze op afstand, zodat de boog stijf is als een
-// ligger met twee flenzen. Zo wordt een boog veel langer dan een plank uit de bouwmarkt.
-//  - vorm 'rond': halve cirkel (straal R, middelpunt op hoogte zc); vorm 'gotisch': twee cirkelbogen (straal R + e,
-//    middelpunt e voorbij het midden) die elkaar in de nok raken, loodrecht afgezaagd in het nokvlak; nokhoogte ± 1,2·R.
-//    Beide met rechte voeten van z = 0 tot zc en een volle klos tussen de latten in de voet (bouten door de syll);
-//  - latten t × 45 (t ≈ r/120: buigen zonder breken), in de lengte gerept uit 45 × 95 (`maat`); per lat stuiknaden midden
-//    op een klosje, die van de binnen- en buitenlat verspringend; een gotische boog is per helft één stuk;
-//  - klosjes 45 × hk (hk = afstand tussen de latten), per segment een eigen lengte (`klosL[s]`, 0 = geen klosje): kort
-//    waar de dwarskracht klein is, bijna aaneengesloten waar hij groot is (bij de voeten en de steunpalen);
-//  - een gebogen lat is één stuk in de stuklijst (de eerste vorm draagt de ontwikkelde lengte, de rest `vervolgVan`).
-// De boog ligt in het vlak x0 … x0 + 45 (n = [1, 0, 0]). Diepte d wordt gemeten vanaf de buitenkant (0 = buitenvlak,
-// h = binnenvlak). Segmenten van ± 5°; de vlakken van latten en klosjes liggen op de koorden van die segmenten.
+// Block: ladder arch (polytunnel). Two bent laths – an outer and an inner one – with cleats between them. The laths bend
+// cold over a form; the cleats keep them apart, so the arch is as stiff as a beam with two flanges. That makes an arch
+// much longer than a board from the shop.
+//  - shape 'round': half a circle (radius R, centre at height zc); shape 'gothic': two arcs (radius R + e, centre e past
+//    the middle) that meet in the ridge, cut plumb in the ridge plane; ridge height ± 1.2·R. Both have straight feet from
+//    z = 0 to zc with a full cleat between the laths in the foot (bolts through the sole plate);
+//  - laths t × 45 (t ≈ r/120: bend without breaking), ripped from 45 × 95 (`size`); butt joints per lath in the middle of a
+//    cleat, staggered between the inner and outer lath; a gothic arch is one piece per half;
+//  - cleats 45 × hk (hk = distance between the laths) with their own length per segment (`cleatL[s]`, 0 = no cleat): short
+//    where the shear force is small, nearly continuous where it is large (at the feet and the support posts);
+//  - a bent lath is one piece in the parts list (the first shape has the developed length, the rest `continuationFrom`).
+// The arch lies in the plane x0 … x0 + 45 (n = [1, 0, 0]). Depth d is measured from the outside (0 = outer face, h = inner
+// face). Segments of ± 5°; the faces of laths and cleats lie on the chords of those segments.
 import { norm } from '../core/geo.js';
 import { parseSize } from '../core/catalogue.js';
 import { MAXL, kskr } from './beam.js';
 
-/** Latdikte voor een binnenstraal (≈ r/120, hele mm, 12 … 22) en het aantal stroken uit de plankbreedte. */
+/** Lath thickness for an inner radius (≈ r/120, whole mm, 12 … 22) and the number of strips from the board width. */
 export function latThickness(r, size = '45x95', saw = 3) {
   const t = Math.max(12, Math.min(22, Math.floor(r / 120)));
   const { w } = parseSize(size);
   return { t, strips: Math.floor((w + saw) / (t + saw)) };
 }
 
-/** Nokhoogte van een gotische boog als veelvoud van de halve breedte (buitenkant). */
+/** Ridge height of a gothic arch as a multiple of half the width (outside). */
 export const GOTHIC_RIDGE = 1.2;
 
 /**
- * Geometrie van een boog (zonder onderdelen). R = halve breedte buitenkant (voet op ym ± R), h = totale dikte.
- * Geeft per segment de randen (koorden) op elke diepte, het binnen- en buitenvlak als functie van y, de hartlijn voor
- * de krachtberekening en een paar maten.
+ * Geometry of an arch (without parts). R = half the outside width (foot at ym ± R), h = total thickness. Gives per
+ * segment the edges (chords) at every depth, the inner and outer face as a function of y, the centre line for the
+ * force calculation and a few sizes.
  */
 export function archShape({ ym, zc, R, h, shape = 'round' }) {
   const gothic = shape === 'gothic';
-  const e = gothic ? ((GOTHIC_RIDGE * R) ** 2 - R * R) / (2 * R) : 0, Ro = R + e;   // straal van een boogdeel (buitenkant)
-  const phiN = gothic ? Math.acos(e / Ro) : Math.PI / 2;                          // hoek van de nok (buitenkant)
+  const e = gothic ? ((GOTHIC_RIDGE * R) ** 2 - R * R) / (2 * R) : 0, Ro = R + e;   // radius of one arc (outside)
+  const phiN = gothic ? Math.acos(e / Ro) : Math.PI / 2;                          // angle of the ridge (outside)
   const nH = gothic ? Math.max(8, Math.round(phiN / ((5 * Math.PI) / 180))) : null;
   const nS = gothic ? 2 * nH : 37, dphi = gothic ? phiN / nH : Math.PI / nS;
-  const ridgeS = gothic ? nH : null;                       // eerste segment van de rechterhelft
-  // segment s: middelpunt cy en de hoeken a(r), c(r) (op straal r; in de nok tot het nokvlak y = ym)
+  const ridgeS = gothic ? nH : null;                       // first segment of the right half
+  // segment s: centre cy and the angles a(r), c(r) (at radius r; in the ridge up to the ridge plane y = ym)
   const seg = (s) => {
     if (!gothic) return { cy: ym, a: () => s * dphi, c: () => (s + 1) * dphi };
     if (s < nH) return { cy: ym + e, a: () => s * dphi, c: (r) => (s === nH - 1 ? Math.acos(e / r) : (s + 1) * dphi) };
@@ -45,16 +45,16 @@ export function archShape({ ym, zc, R, h, shape = 'round' }) {
     return { cy: ym - e, a: (r) => (s === nH ? Math.PI - Math.acos(e / r) : Math.PI - (m + 1) * dphi), c: () => Math.PI - m * dphi };
   };
   const yz = (cy, r, phi) => [cy - r * Math.cos(phi), zc + r * Math.sin(phi)];
-  /** De twee hoekpunten [A, C] van segment s op diepte d (als [x, y, z]). */
+  /** The two corners [A, C] of segment s at depth d (as [x, y, z]). */
   const edge = (x, s, d) => { const g = seg(s), r = Ro - d; return [g.a(r), g.c(r)].map((phi) => [x, ...yz(g.cy, r, phi)]); };
-  /** Punt op het koord van segment s op diepte d: midden + u langs het koord. */
+  /** Point on the chord of segment s at depth d: middle + u along the chord. */
   const atChord = (x, s, d, u = 0) => {
     const [A, C] = edge(x, s, d), L = Math.hypot(C[1] - A[1], C[2] - A[2]);
     return [x, (A[1] + C[1]) / 2 + (u * (C[1] - A[1])) / L, (A[2] + C[2]) / 2 + (u * (C[2] - A[2])) / L];
   };
-  /** Koordlengte van segment s op diepte d. */
+  /** Chord length of segment s at depth d. */
   const chord = (s, d) => { const [A, C] = edge(0, s, d); return Math.hypot(C[1] - A[1], C[2] - A[2]); };
-  /** Vlak van segment s op diepte d: midden p, raaklijn tan (van links naar rechts), normaal naar binnen en buiten. */
+  /** Face of segment s at depth d: middle p, tangent tan (left to right), normals to the inside and outside. */
   const facet = (s, x, d) => {
     const [A, C] = edge(x, s, d), L = Math.hypot(C[1] - A[1], C[2] - A[2]);
     const tan = [0, (C[1] - A[1]) / L, (C[2] - A[2]) / L], nIn = [0, tan[2], -tan[1]];
@@ -62,9 +62,9 @@ export function archShape({ ym, zc, R, h, shape = 'round' }) {
   };
   const insideFacet = (s, x) => facet(s, x, h);
   const outsideFacet = (s, x) => facet(s, x, 0);
-  /** Hoek van de buitennormaal van segment s (0 = naar links, π/2 = omhoog, π = naar rechts). */
+  /** Angle of the outward normal of segment s (0 = left, π/2 = up, π = right). */
   const normalVecCorner = (s) => { const f = facet(s, 0, h / 2); return Math.atan2(f.nOut[2], -f.nOut[1]); };
-  // binnenvlak als veelhoek (hoekpunten van links naar rechts)
+  // inner face as a polygon (corners from left to right)
   const insidePoints = [];
   for (let s = 0; s < nS; s++) { const [A, C] = edge(0, s, h); if (s === 0) insidePoints.push([A[1], A[2]]); insidePoints.push([C[1], C[2]]); }
   const between = (pts, y) => {
@@ -72,25 +72,25 @@ export function archShape({ ym, zc, R, h, shape = 'round' }) {
     for (let i = 1; i < pts.length; i++) if (y <= pts[i][0]) { const [y0, z0] = pts[i - 1], [y1, z1] = pts[i]; return z0 + ((y - y0) * (z1 - z0)) / (y1 - y0 || 1); }
     return zc;
   };
-  /** z van het binnenvlak bij y (gefacetteerd; buiten de boog: de voet). */
+  /** z of the inner face at y (faceted; outside the arch: the foot). */
   const zInside = (y) => between(insidePoints, y);
-  /** z van het buitenvlak bij y (de echte cirkel). */
+  /** z of the outer face at y (the true circle). */
   const zOutside = (y) => {
     if (Math.abs(y - ym) >= R) return zc;
     const cy = !gothic ? ym : y < ym ? ym + e : ym - e;
     return zc + Math.sqrt(Math.max(0, Ro * Ro - (y - cy) ** 2));
   };
-  /** Punt op het binnenvlak bij segmentpositie f (0 … nS; 2,5 = midden van segment 2). */
+  /** Point on the inner face at segment position f (0 … nS; 2.5 = middle of segment 2). */
   const atInside = (x, f) => {
     const s = Math.min(nS - 1, Math.max(0, Math.floor(f))), [A, C] = edge(x, s, h), q = Math.min(1, Math.max(0, f - s));
     return A.map((v, i) => v + q * (C[i] - v));
   };
-  /** Ontwikkelde lengte van de boog (zonder de voeten) op diepte d. */
+  /** Developed length of the arch (without the feet) at depth d. */
   const length = (d) => Array.from({ length: nS }, (_, s) => chord(s, d)).reduce((a, c) => a + c, 0);
-  const top = gothic ? zc + Math.sqrt(Ro * Ro - e * e) : zc + R;          // hoogste punt buitenkant
+  const top = gothic ? zc + Math.sqrt(Ro * Ro - e * e) : zc + R;          // highest point outside
   /**
-   * Hartlijn voor de krachtberekening: N elementen van voet tot voet (scharnieren op de hoogte zc). Per element
-   * x (horizontaal t.o.v. het midden), y (boven de scharnieren), ds, psi (hoek van de buitennormaal), s (segment).
+   * Centre line for the force calculation: N elements from foot to foot (hinges at height zc). Per element x (horizontal
+   * from the middle), y (above the hinges), ds, psi (angle of the outward normal), s (segment).
    */
   const centreLine = (N = 180) => {
     /** @type {any} */
@@ -113,8 +113,8 @@ export function archShape({ ym, zc, R, h, shape = 'round' }) {
 }
 
 /**
- * Schroef door lat en dun klosje (hk < 30) tot in de andere lat: de kortste buitenschroef die ≥ 8 mm in die lat gaat
- * en ≥ 5 mm onder het oppervlak blijft. null als er geen past (dan kan dit klosje niet).
+ * Screw through a lath and a thin cleat (hk < 30) into the other lath: the shortest outdoor screw that goes ≥ 8 mm into
+ * that lath and stays ≥ 5 mm below the surface. null when none fits (then this cleat is not possible).
  */
 export function latScrew(t, hk) {
   const through = t + hk;
@@ -122,17 +122,17 @@ export function latScrew(t, hk) {
     .filter(({ L }) => L >= through + 8 && L <= 2 * t + hk - 5).sort((a, c) => a.L - c.L)[0] ?? null;
 }
 
-/** Grootste pijl (mm) tussen een recht klosje en de gebogen lat: dan sluit het nog aan (schroeven trekken de lat aan). */
+/** Largest gap (mm) between a straight cleat and the bent lath that still closes (the screws pull the lath tight). */
 export const CLEAT_ARROW = 1;
 /**
- * Grootste klosjeslengte in segment s: binnen het koord (min 10) én zo kort dat het rechte klosje de bocht volgt – de
- * pijl l²/8r tegen de binnenlat (kleinste straal) ≤ KLOS_PIJL; langer en de lat ligt hol of wordt plat getrokken.
+ * Longest cleat in segment s: within the chord (minus 10) and so short that the straight cleat follows the bend: the gap
+ * l²/8r at the inner lath (smallest radius) ≤ CLEAT_ARROW; any longer and the lath is hollow or gets pulled flat.
  */
 export const cleatMax = (V, s, t, hk) => Math.floor(Math.min(V.chord(s, t) - 10, V.chord(s, t + hk) - 10, Math.floor(Math.sqrt(8 * (V.rIn + t) * CLEAT_ARROW) / 10) * 10));
 
 /**
- * Plek van een klosje (lengte l) in segment s langs het koord: midden in het segment; in een noksegment (gotisch)
- * tegen het nokvlak aan, zodat de nokplaat erop vastgebout kan worden.
+ * Place of a cleat (length l) in segment s along the chord: in the middle; in a ridge segment (gothic) against the ridge
+ * plane, so the ridge plate can be bolted to it.
  */
 export function cleatU(V, s, t, hk, l) {
   if (!V.gothic || (s !== V.ridgeS - 1 && s !== V.ridgeS)) return 0;
@@ -141,10 +141,10 @@ export function cleatU(V, s, t, hk, l) {
 }
 
 /**
- * Ladderboog als onderdelen. o: { x0, ym, zc, R, vorm, t (latdikte), hk (afstand tussen de latten), maat ('45x95'),
- * stroken, klosMaat ('45x95' …: 45 langs x, hk radiaal; hk = t: een stukje lat), klosL (lengte per segment, 0 = geen),
- * lagen (1, of 2: elke lat uit twee verlijmde lagen van t/2 – sterker, de buigstraal blijft per laag gelden) }.
- * Geeft de vorm terug met h, de naden per lat, de stukken en de ontwikkelde lengte van de buitenlat (Lt).
+ * Ladder arch as parts. o: { x0, ym, zc, R, shape, t (lath thickness), hk (distance between the laths), size ('45x95'),
+ * strips, cleatSize ('45x95' …: 45 along x, hk radial; hk = t: a piece of lath), cleatL (length per segment, 0 = none),
+ * layers (1, or 2: every lath from two glued layers of t/2 – stronger, the bending radius still counts per layer) }.
+ * Returns the shape with h, the joints per lath, the pieces and the developed length of the outer lath (Lt).
  */
 export function arch(b, { x0, ym, zc, R, shape = 'round', t, hk, size = '45x95', strips = 1, cleatSize, cleatL, layers = 1 }) {
   const h = 2 * t + hk, bx = parseSize(size).t, tl = t / layers;
@@ -153,7 +153,7 @@ export function arch(b, { x0, ym, zc, R, shape = 'round', t, hk, size = '45x95',
   const xm = x0 + bx / 2;
   const cleats = cleatL.map((l, s) => (l > 0 ? s : null)).filter((s) => s !== null);
   const cleatWood = hk === t ? { section: size, rip: t, ripCuts: 1 } : { section: cleatSize };
-  // ---- naden: midden op een klosje, de buitenlat iets vóór en de binnenlat iets na het doel; de nok is altijd een eind ----
+  // ---- joints: in the middle of a cleat, the outer lath just before and the inner lath just after the target; the ridge is always an end ----
   const runs = V.gothic ? [[0, V.ridgeS], [V.ridgeS, n]] : [[0, n]];
   const seamChoice = (d, translate) => {
     const choose = [];
@@ -177,7 +177,7 @@ export function arch(b, { x0, ym, zc, R, shape = 'round', t, hk, size = '45x95',
     }
     return choose;
   };
-  // per lat één laag, of twee verlijmde lagen met verspringende naden (elk op een ander klosje)
+  // per lath one layer, or two glued layers with staggered joints (each on a different cleat)
   const laths = [0, 1].flatMap((k) => Array.from({ length: layers }, (_, j) => ({
     name: k === 0 ? 'Arch outer lath' : 'Arch inner lath', lat: k, layer: j,
     d0: (k === 0 ? 0 : t + hk) + j * tl, d1: (k === 0 ? 0 : t + hk) + (j + 1) * tl, translate: (k === 0 ? -1 : 1) * (1 + 2 * j), pieces: 0,
@@ -186,7 +186,7 @@ export function arch(b, { x0, ym, zc, R, shape = 'round', t, hk, size = '45x95',
   for (const lat of laths) {
     const dm = (lat.d0 + lat.d1) / 2, seam = seamChoice(dm, lat.translate);
     seams[lat.lat].push(...seam);
-    // vormen: voet links, segmenten (een naadsegment in twee helften), voet rechts; een vorm met `breek` begint een nieuw stuk
+    // shapes: left foot, segments (a joint segment in two halves), right foot; a shape with `break` starts a new piece
     const shapes = [{ poly: [[x0, ym - R + lat.d0, 0], [x0, ym - R + lat.d1, 0], [x0, ym - R + lat.d1, zc], [x0, ym - R + lat.d0, zc]], as: [0, 0, 1], L: zc }];
     for (let s = 0; s < n; s++) {
       const [A1, C1] = edge(x0, s, lat.d0), [A2, C2] = edge(x0, s, lat.d1), L = V.chord(s, dm), as = norm([0, C1[1] - A1[1], C1[2] - A1[2]]);
@@ -209,8 +209,8 @@ export function arch(b, { x0, ym, zc, R, shape = 'round', t, hk, size = '45x95',
     }
     lat.pieces = pieces.length;
   }
-  // ---- klosjes tussen de latten (koorden van het segment), en een volle klos in elke voet ----
-  // onder een naad een lang klosje (beide latuiteinden ± 75 mm erop)
+  // ---- cleats between the laths (chords of the segment), and a full cleat in each foot ----
+  // under a joint a long cleat (both lath ends ± 75 mm on it)
   const lkS = (s) => (seams.some((nd) => nd.includes(s)) ? Math.max(cleatL[s], Math.min(150, cleatMax(V, s, t, hk))) : cleatL[s]);
   for (const s of cleats) {
     const l = lkS(s), u = cleatU(V, s, t, hk, l), f = V.facet(s, x0, t);
@@ -220,14 +220,14 @@ export function arch(b, { x0, ym, zc, R, shape = 'round', t, hk, size = '45x95',
     const ya = ym + side * (R - t), yb = ym + side * (R - t - hk);
     b.part({ name: 'Arch foot block', ...cleatWood, poly: [[x0, ya, 0], [x0, yb, 0], [x0, yb, zc], [x0, ya, zc]], n: [1, 0, 0], as: [0, 0, 1], length: zc, remark: 'solid block between the laths in the foot (bolts through the sill)' });
   }
-  // ---- schroeven: beide latten in elk klosje (2 per lat, 4 waar een naad op het klosje valt) ----
-  // dun klosje (< 30): de schroef gaat door lat en klosje tot in de andere lat (punt 5 mm onder het oppervlak)
+  // ---- screws: both laths into every cleat (2 per lath, 4 where a joint falls on the cleat) ----
+  // thin cleat (< 30): the screw goes through lath and cleat into the other lath (point 5 mm below the surface)
   const thin = hk < 30, through = thin ? t + hk : t, receive = thin ? t : hk;
   let insertion = thin ? t - 5 : Math.min(45, hk - 10), type = kskr(through + insertion);
   if (thin) { const k = latScrew(t, hk); if (k) { type = k.type; insertion = k.L - through; } }
   for (const s of cleats) {
     const l = lkS(s), u0 = cleatU(V, s, t, hk, l);
-    for (const [lat, d, outside] of [[0, 0, true], [1, h, false]]) {   // buitenlat van buiten, binnenlat van binnen
+    for (const [lat, d, outside] of [[0, 0, true], [1, h, false]]) {   // outer lath from outside, inner lath from inside
       const us = seams[lat].includes(s) ? [-l / 2 + 20, -l / 2 + 50, l / 2 - 50, l / 2 - 20] : [-l / 4, l / 4];
       const f = V.facet(s, xm, d), dir = outside ? f.nIn : f.nOut;
       for (const u of us) b.screw({ pos: V.atChord(xm, s, d, u0 + u), dir, through, receive, insertion, type, label: lat === 0 ? 'outer lath–small block' : 'inner lath–small block' });
@@ -241,12 +241,11 @@ export function arch(b, { x0, ym, zc, R, shape = 'round', t, hk, size = '45x95',
 }
 
 /**
- * Krachten in een boog (krachtenmethode, constante EI), op de hartlijn van boogVorm().hartlijn(). belast(e) geeft
- * [verticaal omlaag, horizontaal in +x] in N per mm booglengte. Tweescharnierboog (rond) of driescharnierboog
- * (gotisch: scharnier in de nok, `nok`). Overtallig: spatkracht H, met trekY een dwarslat tussen de twee boogpunten op
- * die hoogte (T ≥ 0: op druk werkt hij niet mee), met steunX palen onder de boog op die x (P ≥ 0: een paal op trek
- * komt los). Geeft per element M (Nmm) en dwarskracht V (N), H, T, P, oplegreacties en de grootste verticale
- * verplaatsing (mm) bij buigstijfheid EI.
+ * Forces in an arch (force method, constant EI) along the centre line. loaded(e) gives [vertical down, horizontal in +x]
+ * in N per mm of arch. Two-hinged arch (round) or three-hinged arch (gothic: hinge in the ridge). Redundants: thrust H,
+ * with tensionY a cross lath between the two arch points at that height (T ≥ 0: it does not work in compression), with
+ * supportX posts under the arch at that x (P ≥ 0: a post in tension comes loose). Gives per element M (Nmm) and shear
+ * force V (N), H, T, P, reactions and the largest vertical displacement (mm) for bending stiffness EI.
  */
 export function archAnalysis(strokeLine, loaded, { EI = Infinity, tensionY = null, supportX = [] } = {}) {
   const els = strokeLine.map((e) => { const [fv, fh] = loaded(e); return { ...e, Fv: fv * e.ds, Fh: fh * e.ds }; });
@@ -254,7 +253,7 @@ export function archAnalysis(strokeLine, loaded, { EI = Infinity, tensionY = nul
   const SFv = els.reduce((s, e) => s + e.Fv, 0), SFh = els.reduce((s, e) => s + e.Fh, 0);
   let VB = els.reduce((s, e) => s + e.Fv * (e.x - xA) + e.Fh * e.y, 0) / Lx, VA = SFv - VB;
   const HA = -SFh;
-  // moment in het vrij opgelegde basissysteem op een punt (x, y)
+  // moment in the simply supported base system at a point (x, y)
   const m0At = (x, y) => { let m = VA * (x - xA) - HA * y; for (const e of els) if (e.x < x - 1e-9) m += -e.Fv * (x - e.x) + e.Fh * (e.y - y); return m; };
   const m0 = els.map((e) => m0At(e.x, e.y));
   const unit = [{ f: (x, y) => -y, kind: 'H' }];
@@ -265,11 +264,11 @@ export function archAnalysis(strokeLine, loaded, { EI = Infinity, tensionY = nul
   let active = unit.map(() => true), X = unit.map(() => 0), theta = 0;
   for (let rounded = 0; rounded < unit.length + 1; rounded++) {
     const idx = unit.map((_, i) => i).filter((i) => active[i]), n = idx.length + (ridge ? 1 : 0);
-    // vergelijkingen: verplaatsing in de richting van elke overtallige = 0 (met de hoekverdraaiing θ in het nokscharnier),
-    // en bij een nokscharnier: moment in de nok = 0
+    // equations: displacement in the direction of every redundant = 0 (with the rotation θ in the ridge hinge), and with a
+    // ridge hinge: moment in the ridge = 0
     const A = idx.map((i) => [...idx.map((j) => dot(unit[i].m, unit[j].m)), ...(ridge ? [unit[i].f(ridge.x, ridge.y)] : []), -dot(m0, unit[i].m)]);
     if (ridge) A.push([...idx.map((j) => unit[j].f(ridge.x, ridge.y)), 0, -m0At(ridge.x, ridge.y)]);
-    for (let c = 0; c < n; c++) {                          // Gauss met pivot
+    for (let c = 0; c < n; c++) {                          // Gauss with pivoting
       let pv = c; for (let r = c + 1; r < n; r++) if (Math.abs(A[r][c]) > Math.abs(A[pv][c])) pv = r;
       [A[c], A[pv]] = [A[pv], A[c]];
       for (let r = 0; r < n; r++) if (r !== c) { const f = A[r][c] / A[c][c]; for (let q = c; q <= n; q++) A[r][q] -= f * A[c][q]; }
@@ -285,8 +284,8 @@ export function archAnalysis(strokeLine, loaded, { EI = Infinity, tensionY = nul
   unit.forEach((u, i) => { if (u.kind === 'P') { VA -= (X[i] * (xB - u.xp)) / Lx; VB -= (X[i] * (u.xp - xA)) / Lx; } });
   const M = els.map((e, i) => m0[i] + unit.reduce((s, u, k2) => s + X[k2] * u.m[i], 0));
   const V = M.map((m, i) => (i ? Math.abs(m - M[i - 1]) / els[i].ds : Math.abs(M[1] - m) / els[1].ds));
-  // verplaatsing: hoekverdraaiing en verplaatsing langs de hartlijn integreren (κ = M/EI), beginhoek zó dat de
-  // rechtervoet niet zakt; bij een nokscharnier de sprong θ in de nok
+  // displacement: integrate rotation and displacement along the centre line (κ = M/EI), start angle such that the right
+  // foot does not sink; with a ridge hinge the jump θ in the ridge
   let dMax = 0;
   if (Number.isFinite(EI)) {
     const loop = (th0) => {
@@ -294,7 +293,7 @@ export function archAnalysis(strokeLine, loaded, { EI = Infinity, tensionY = nul
       for (const [i, e] of els.entries()) {
         if (ridge && i > 0 && els[i - 1].x < 0 && e.x >= 0) th += theta / EI;
         th += (M[i] / EI) * e.ds;
-        dy += th * e.t[0] * e.ds;                        // verticale verplaatsing: θ × horizontale component van de raaklijn
+        dy += th * e.t[0] * e.ds;                        // vertical displacement: θ × horizontal component of the tangent
         out.push(dy);
       }
       return out;

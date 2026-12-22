@@ -1,8 +1,7 @@
-// Taal laden (adresbalk, eerdere keuze, browser) en de vaste teksten in de HTML vertalen. Gedeeld door de
-// configurator en de galerij. Zie taal.js voor het woordenboek en t().
-//
-// In de HTML: data-t (tekst van het element), data-t-html (inhoud met opmaak), data-t-title, data-t-placeholder,
-// data-t-aria (aria-label), data-t-content (meta), data-t-alt. De Nederlandse tekst in de HTML is de sleutel.
+// Loads the language (address bar, earlier choice, browser) and translates the fixed texts in the HTML. Shared by the
+// configurator and the gallery. See language.js for the dictionary and t().
+// In the HTML: data-t (text of the element), data-t-html (content with markup), data-t-title, data-t-placeholder,
+// data-t-aria (aria-label), data-t-content (meta), data-t-alt. The English text in the HTML is the key.
 import { LANGUAGES, DEFAULT_LANGUAGE, chooseLanguage, setLanguage, currentLanguage, t } from '../language.js';
 import { migrateStorage, readSearch } from './migrate.js';
 
@@ -11,18 +10,18 @@ try { migrateStorage(localStorage); } catch { /* private mode */ }
 const STORAGE_KEY = 'buildplans.language';
 
 /**
- * Bepaalt de taal en laadt het woordenboek uit `map` (bv. 'i18n/'). Nederlands heeft geen woordenboek nodig.
+ * Decides the language and loads its dictionary from folder `map` (e.g. 'i18n/'). English needs no dictionary.
  * @param {string} map
  */
 export async function loadLanguage(map) {
   let saved = null;
-  try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? 'null'); } catch { /* privémodus */ }
+  try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? 'null'); } catch { /* private mode */ }
   const requested = readSearch(location.search).language;
   const code = chooseLanguage(requested, saved, navigator.languages ?? [navigator.language]);
   if (requested && requested.toLowerCase().slice(0, 2) === code) keepLanguage(code);
   let book = {};
   if (code !== DEFAULT_LANGUAGE) {
-    try { const r = await fetch(`${map}${code}.json`, { cache: 'no-cache' }); if (r.ok) book = await r.json(); } catch { /* dan Nederlands als terugval */ }
+    try { const r = await fetch(`${map}${code}.json`, { cache: 'no-cache' }); if (r.ok) book = await r.json(); } catch { /* then English */ }
   }
   setLanguage(code, book);
   document.documentElement.lang = code;
@@ -31,11 +30,11 @@ export async function loadLanguage(map) {
 
 /** @param {string} code */
 export function keepLanguage(code) {
-  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(code)); } catch { /* privémodus */ }
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(code)); } catch { /* private mode */ }
 }
 
 /**
- * Keuzelijst met de talen; bij een andere keuze wordt de pagina opnieuw geladen (adres en hash blijven).
+ * Select list with the languages; another choice loads the page again (address and hash stay).
  * @param {HTMLSelectElement} sel
  */
 export function coupleLanguageChoice(sel) {
@@ -48,7 +47,7 @@ export function coupleLanguageChoice(sel) {
   });
 }
 
-/** Vertaalt de vaste teksten onder root (de Nederlandse tekst wordt bewaard, dus herhalen kan). @param {ParentNode} root */
+/** Translates the fixed texts under root (the English text is kept, so it can be repeated). @param {ParentNode} root */
 export function translateDom(root = document) {
   for (const el of /** @type {NodeListOf<HTMLElement>} */ (root.querySelectorAll('[data-t]'))) {
     el.dataset.t ||= el.textContent.trim();

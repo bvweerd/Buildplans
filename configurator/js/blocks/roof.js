@@ -1,15 +1,14 @@
-// Dakafwerking: druiprand / dakrandprofiel (droppkantsplåt) langs de randen van een dakvlak.
-// Q(s, x, h) geeft een punt in het dakvlak: s langs de helling (0 = hoge kant), x dwars, h loodrecht op het vlak.
-// Het profiel is een L: een lip over de dakrand en een flap die over de kopse kant van het dakbeschot valt,
-// zodat het water vrij van de boeiboord/windveer afdruppelt.
+// Roof finish: drip edge (droppkantsplåt) along the edges of a roof plane. Q(s, x, h) gives a point in the roof plane: s along
+// the slope (0 = high side), x across, h square to the plane. The profile is an L: a lip over the edge and a flap over the
+// end grain of the boarding, so water drips clear of the fascia or bargeboard.
 import { norm } from '../core/geo.js';
 
 /**
- * @param {any} b      Bouwer
- * @param {any} Q      (s, x, h) → punt
- * @param {any} opt    { s0, s1, x0, x1, hTop, flap, randen: ['begin','eind','links','rechts'], dir, artikel }
- *                begin = rand bij s0, eind = rand bij s1 (welke de lage kant is hangt van het ontwerp af)
- *                dir: richting langs de helling (eenheidsvector, van s0 naar s1), voor de normaal van de lage rand
+ * @param {any} b      Builder
+ * @param {any} Q      (s, x, h) → point
+ * @param {any} opt    { s0, s1, x0, x1, hTop, flap, edges: ['begin','end','left','right'], dir, article }
+ * begin = edge at s0, end = edge at s1 (which one is low depends on the design)
+ * dir: direction along the slope (unit vector, from s0 to s1), for the normal of the low edge
  */
 export function dripEdge(b, Q, { s0, s1, x0, x1, hTop, flap = 45, edges = ['end', 'left', 'right'], dir, article = true, label = 'Drip edge (droppkantsplåt)' }) {
   const colour = '#1f2022', t = 1.5;
@@ -31,14 +30,14 @@ export function dripEdge(b, Q, { s0, s1, x0, x1, hTop, flap = 45, edges = ['end'
 }
 
 /**
- * Dakbeschot (råspont, dakplanken): rijen dwars op de helling, elk een deel langs x van x0 tot x1 in het vlak Q.
- * `rijen` komen uit `verdeling` of zijn per ontwerp opgebouwd ({a0, a1, rip}); `bevestig(sm, q)` wordt per rij
- * direct na het deel aangeroepen (sm = midden van de rij langs de helling), zodat de volgorde gelijk blijft.
+ * Roof boarding: rows across the slope, each one part along x from x0 to x1 in plane Q. `rows` come from `distribution` or are
+ * made by the design ({a0, a1, rip}); `attach(sm, q)` is called right after each part (sm = middle of the row along the
+ * slope), so the order stays the same.
  * @param {any} b
  * @param {(s: number, x: number, h?: number) => number[]} Q
  * @param {{ rows: {a0: number, a1: number, rip?: number}[], x0: number, x1: number, n: number[], part: any,
- *           attach?: (sm: number, q: {a0: number, a1: number, rip?: number}) => void }} o
- * @returns {any[]} de gemaakte delen
+ * attach?: (sm: number, q: {a0: number, a1: number, rip?: number}) => void }} o
+ * @returns {any[]} the parts made
  */
 export function roofBoarding(b, Q, { rows, x0, x1, n, part, attach }) {
   const parts = [];
@@ -49,7 +48,7 @@ export function roofBoarding(b, Q, { rows, x0, x1, n, part, attach }) {
   return parts;
 }
 
-/** Soorten dakbedekking: naam, dikte en gewicht per m² (als het ontwerp geen kg opgeeft). */
+/** Kinds of roof covering: name, thickness and weight per m² (when the design gives no kg). */
 const COVERING = {
   shingles: { name: 'Shingles on underlay', t: 5, kgM2: 11 },
   capSheet: { name: 'Roofing felt (ytpapp)', t: 3, kgM2: 4 },
@@ -57,14 +56,14 @@ const COVERING = {
 };
 
 /**
- * Dakbedekking als bekleding op hoogte h boven het vlak Q, van s0 tot s1 langs de helling en x0 tot x1 dwars.
- * Met `artikelen` komen de bestelartikelen mee (`dakArtikelen`), op basis van `m2` (standaard het oppervlak van het
- * vlak). Een dak met twee vlakken roept `dakArtikelen` één keer aan met het totaal.
+ * Roof covering as cladding at height h above plane Q, from s0 to s1 along the slope and x0 to x1 across. `articles` also adds
+ * the articles to order (`roofArticles`), based on `m2` (default: the area of the plane). A roof with two planes calls
+ * `roofArticles` once with the total.
  * @param {any} b
  * @param {(s: number, x: number, h?: number) => number[]} Q
  * @param {{ kind: 'shingles'|'capSheet'|'roofingFelt', s0: number, s1: number, x0: number, x1: number, h: number,
- *           n: number[], kg?: number, m2?: number, articles?: boolean }} o
- * @returns {number} het oppervlak in m² (zoals voor de artikelen gebruikt)
+ * n: number[], kg?: number, m2?: number, articles?: boolean }} o
+ * @returns {number} the area in m² (as used for the articles)
  */
 export function roofCovering(b, Q, { kind, s0, s1, x0, x1, h, n, kg, m2, articles = false }) {
   const s = COVERING[kind];
@@ -75,8 +74,8 @@ export function roofCovering(b, Q, { kind, s0, s1, x0, x1, h, n, kg, m2, article
 }
 
 /**
- * Bestelartikelen voor de dakbedekking over `m2` m² dak: shingles → onderlaag, shingles, nagels; ytpapp → rollen
- * dakleer en nagels. Dakleer op kleine daken (stroken) zit in het ontwerp zelf.
+ * Articles to order for `m2` m² of roof: shingles → underlay, shingles, nails; ytpapp → rolls of felt and nails. Felt on small
+ * roofs (strips) is in the design itself.
  * @param {any} b @param {'shingles'|'capSheet'|'roofingFelt'} kind @param {number} m2
  */
 export function roofArticles(b, kind, m2) {
@@ -92,9 +91,9 @@ export function roofArticles(b, kind, m2) {
 }
 
 /**
- * Windveer langs de schuine dakrand van een gevel: een plank in het vlak x (dikte langs n), van y0 tot y1, met de
- * bovenkant op zTop(y) (onder het beschot) en h verticaal hoog. De richting volgt de helling.
- *   windveer(b, { x, y0, y1, zTop, h: 145 / cos, doorsnede: '22x145', lengte, hoekA, hoekB, opmerking })
+ * Bargeboard along the sloping edge of a gable: a board in plane x (thickness along n), from y0 to y1, with its top at
+ * zTop(y) (under the boarding) and h high vertically. The direction follows the slope.
+ * bargeboard(b, { x, y0, y1, zTop, h: 145 / cos, section: '22x145', length, angleA, angleB, remark })
  */
 export function bargeboard(b, { name = 'Bargeboard', x, y0, y1, zTop, h, n = [1, 0, 0], section, extra = {}, length, angleA, angleB, remark }) {
   const P = (y, z) => [x, y, z];

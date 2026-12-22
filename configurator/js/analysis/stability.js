@@ -1,10 +1,10 @@
-// Stabiliteit na de opbouw: gewicht van het meubel en de kantelgevallen die het ontwerp met b.kantel() opgaf.
+// Stability after building: weight of the furniture and the tipping cases the design gave with b.tilt().
 import { volume } from '../core/geo.js';
 import { isWood, everyShapes } from '../core/model.js';
 
 /**
- * Gewicht in kg: hout en plaat als volume × dichtheid uit de catalogus; bekleding met haar eigen gewicht (shingles,
- * glas, kussens), ijzerwaren verwaarloosbaar.
+ * Weight in kg: timber and sheets as volume × density from the catalogue; cladding with its own weight (shingles, glass,
+ * cushions), hardware negligible.
  * @param {import('../core/model.js').Builder} model
  */
 export function weight(model) {
@@ -12,9 +12,9 @@ export function weight(model) {
 }
 
 /**
- * Kantelgevallen toetsen: G · armGewicht ≥ 1,5 · P · armLast. Meldt een fout onder 1 en een waarschuwing onder 1,5.
+ * Checks the tipping cases: G · armWeight ≥ 1.5 · P · armLoad. Error below 1, warning below 1.5.
  * @param {import('../core/model.js').Builder} model
- * @param {number} kg  gewicht van het meubel
+ * @param {number} kg  weight of the furniture
  */
 export function checkTipping(model, kg) {
   for (const k of model.tiltCases ?? []) {
@@ -25,29 +25,29 @@ export function checkTipping(model, kg) {
   }
 }
 
-// Scharnierschroeven per blad (aantal × Ø × lengte); rekenwaarde uittrekken f_ax,d ≈ 3 N/mm² × d × l (vuren,
-// permanente last: f_ax,k ± 10 × k_mod 0,6 / γ_M 1,3 en wat reserve voor schroeven dicht bij de kopse kant).
+// Hinge screws per leaf (number × Ø × length); design value for withdrawal f_ax,d ≈ 3 N/mm² × d × l (spruce, permanent
+// load: f_ax,k ± 10 × k_mod 0.6 / γ_M 1.3 and some reserve for screws close to the end grain).
 const HINGE_SCREWS = {
-  hinge75: { n: 3, d: 3.5, l: 16, extra: 100 },          // meubeldeur 21 mm: korte schroefjes; 10 kg aan de open deur
-  windowHinge: { n: 3, d: 4, l: 30, extra: 0 },          // raam: alleen eigen gewicht
-  exteriorHinge: { n: 4, d: 4, l: 40, extra: 400 },           // gebouwdeur: EN 1192 klasse 1, 40 kg aan de vrije hoek
+  hinge75: { n: 3, d: 3.5, l: 16, extra: 100 },          // furniture door 21 mm: short screws; 10 kg on the open door
+  windowHinge: { n: 3, d: 4, l: 30, extra: 0 },          // window: own weight only
+  exteriorHinge: { n: 4, d: 4, l: 40, extra: 400 },           // building door: EN 1192 class 1, 40 kg at the free corner
   teeHinge: { n: 4, d: 5, l: 40, extra: 400 },
 };
 const FAX = 3;
 
 /**
- * Uitzakken van deuren en ramen (scharnieren met een verticale draaias): het blad hangt aan het bovenste scharnier,
- * dat naar buiten getrokken wordt met H = G · e / a (e = afstand zwaartepunt–draaias, a = afstand tussen het hoogste en
- * het laagste scharnier); het onderste drukt. Aan de vrije hoek komt er een last bij (gebouwdeur 40 kg, EN 1192
- * klasse 1: iemand hangt aan de open deur; meubeldeur 10 kg; raam niets). Getoetst tegen het uittrekken van de schroeven van het bovenste scharnier.
- * Het blad = de samenstelling waarin de scharnieren gezet zijn (deur, raam).
+ * Sagging of doors and windows (hinges with a vertical axis): the leaf hangs on the top hinge, which is pulled outwards with
+ * H = G · e / a (e = distance from centre of gravity to hinge axis, a = distance between the highest and lowest hinge);
+ * the bottom one pushes. A load is added at the free corner (building door 40 kg, EN 1192 class 1: someone hangs on the
+ * open door; furniture door 10 kg; window none). Checked against withdrawal of the screws of the top hinge.
+ * The leaf = the assembly in which the hinges were set (door, window).
  * @param {import('../core/model.js').Builder} model
  */
 export function checkHinges(model) {
   const groups = new Map();
   for (const s of model.hardwareItems ?? []) {
     if (!s.hingeAxis || Math.abs(s.hingeAxis[2]) < 0.95 || !HINGE_SCREWS[s.id]) continue;
-    const asm = s.leafId ?? s.part.assembly?.at(-1);   // blad: samenstelling van het blad als het scharnier erbuiten gezet is
+    const asm = s.leafId ?? s.part.assembly?.at(-1);   // leafId: assembly of the leaf when the hinge was set outside it
     if (asm == null) continue;
     (groups.get(s.group) ?? groups.set(s.group, { asm, list: [] }).get(s.group)).list.push(s);
   }

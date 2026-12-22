@@ -1,13 +1,9 @@
-// Gedeeld onderdeel: tafelblad / zitting als plaat, losse planken of zelf
-// verlijmde planken. Bruikbaar in elk ontwerp.
+// Table top or seat as a sheet, loose boards or boards glued at home. For any design.
 import { parseSize } from '../core/catalogue.js';
 
 const r0 = (x) => Math.round(x);
 
-/**
- * Parameters voor het blad. `binnen` bepaalt welke opties zinvol zijn.
- * Gebruik in ontwerp.parameters: ...bladParameters({...})
- */
+/** Parameters of the top. `inside` decides which options make sense. In design.parameters: ...topParameters({...}) */
 export function topParameters({ inside = true, defaultValueType = 'glued', sectionList = undefined, defaultValueSection = undefined, direction = true, group = 'Leaf' }) {
   const types = inside
     ? [{ value: 'glued', label: 'Self-glued boards' }, { value: 'boards', label: 'Loose boards (with gap)' }, { value: 'sheet', label: 'Sheet material (glued laminated panel / plywood)' }]
@@ -33,17 +29,17 @@ const SHEETS = {
   plywood15: { kind: 'plywood', thickness: 15 },
 };
 
-/** Dikte van het blad vóór het bouwen (nodig om de rest te positioneren). */
+/** Thickness of the top before it is built (needed to place the rest). */
 export function topThickness(p) {
   return p.topType === 'sheet' ? SHEETS[p.topSheet].thickness : parseSize(p.topSection).t;
 }
 
 /**
- * Bouw het blad.
- *  x0..x1, y0..y1 : gewenste buitenmaat; z = onderkant blad
- *  aantal         : vast aantal planken (dan volgt de breedte daaruit)
- *  richting       : 'lengte' (planken langs X) of 'breedte' (planken langs Y)
- * Geeft terug: {t, x0, x1, y0, y1, planken:[{a0,a1}] (positie dwars op de planken), richting, type}
+ * Builds the top.
+ * x0..x1, y0..y1 : wanted outside size; z = underside of the top
+ * count          : fixed number of boards (the width follows from it)
+ * direction      : boards along X (length) or along Y (width)
+ * Returns {t, x0, x1, y0, y1, planks: [{a0,a1}] (position across the boards), direction, type}
  */
 export function buildTop(b, p, { x0, x1, y0, y1, z, count = undefined, direction = undefined, name = 'Top board', outside = false, overhang = 0 }) {
   const type = p.topType;
@@ -59,7 +55,7 @@ export function buildTop(b, p, { x0, x1, y0, y1, z, count = undefined, direction
   const rip = glued && p.topRipping ? 3 : 0;
   const wEff = w - 2 * rip;
   let gap = glued ? 0 : p.topGap ?? 2;
-  // as dwars op de planken: 'a'; as langs de planken: 'l'
+  // axis across the boards: 'a'; axis along the boards: 'l'
   const alongX = direction === 'length';
   let [a0, a1] = alongX ? [y0, y1] : [x0, x1];
   const [l0, l1] = alongX ? [x0, x1] : [y0, y1];
@@ -68,14 +64,13 @@ export function buildTop(b, p, { x0, x1, y0, y1, z, count = undefined, direction
   if (count) {
     for (let i = 0; i < count; i++) widths.push(wEff);
   } else if (!glued) {
-    // losse planken: het vlak precies vullen (nooit afronden). Bij voorkeur de twee buitenste planken
-    // gelijk rippen; valt een buitenplank dan te weinig op het onderstel (overstek), dan blijven de
-    // buitenste planken vol en komt de gerepte plank in het midden.
+    // loose boards: fill the face exactly (never round). Preferably rip the two outer boards equally; if an outer board then has
+    // too little support (overhang), the outer boards stay whole and the ripped one goes in the middle.
     const n = Math.max(1, Math.ceil((S + gap) / (w + gap) - 1e-6));
     const outside2 = n >= 2 ? (S - (n - 1) * gap - (n - 2) * w) / 2 : S;
     const rest = S - (n - 1) * (w + gap);
-    // komt één plank minder net een paar mm tekort: die mm over de spleten verdelen (max. 3 mm per spleet)
-    // in plaats van een extra smalle strook – zoals een timmerman dat doet
+    // one board fewer falls just a few mm short: spread those over the gaps (at most 3 mm each) instead of an extra narrow
+    // strip, as a carpenter does
     const m = n - 1, shortfall = S - m * w - (m - 1) * gap;
     if (m >= 2 && shortfall > 0 && shortfall <= 3 * (m - 1)) { gap += shortfall / (m - 1); for (let i = 0; i < m; i++) widths.push(w); }
     else if (n === 1) widths.push(S);
@@ -85,16 +80,16 @@ export function buildTop(b, p, { x0, x1, y0, y1, z, count = undefined, direction
       const mid = Math.floor((n - 1) / 2);
       for (let i = 0; i < n; i++) widths.push(w);
       if (rest >= 0.5 * w) widths[mid] = rest;
-      else if (n >= 3) { widths[mid] = (w + rest) / 2; widths[mid + 1] = (w + rest) / 2; }   // n planken: niets weglaten
+      else if (n >= 3) { widths[mid] = (w + rest) / 2; widths[mid + 1] = (w + rest) / 2; }   // n boards: leave nothing out
       else widths.splice(0, 2, S / 2 - gap / 2, S / 2 - gap / 2);
     }
   } else {
-    // verlijmd: exacte maat; buitenste planken op breedte rippen
+    // glued: exact size; rip the outer boards to width
     const n = Math.max(1, Math.ceil(S / wEff - 1e-6));
     const rest = S - (n - 2) * wEff;
     if (n === 1) widths.push(S);
     else if (rest / 2 >= 0.5 * wEff) { for (let i = 0; i < n; i++) widths.push(i === 0 || i === n - 1 ? rest / 2 : wEff); }
-    else { // te smalle buitenplanken: één plank minder, alle planken iets smaller is niet mogelijk → laatste plank ripppen
+    else { // outer boards too narrow: one board fewer, rip the last board
       for (let i = 0; i < n - 1; i++) widths.push(wEff);
       widths.push(S - (n - 1) * wEff);
     }
@@ -113,7 +108,7 @@ export function buildTop(b, p, { x0, x1, y0, y1, z, count = undefined, direction
     const ripB = Math.abs(bw - w) > 0.01 ? bw : undefined;
     const cuts = ripB ? (Math.abs(bw - wEff) < 0.5 ? 2 : (rip ? 2 : 1)) : 0;
     const dl = b.block({ name, section: p.topSection, min: lo, max: hi, rip: ripB, ripCuts: cuts, visible: 'upper' });
-    if (glued && widths.length > 1) dl.glued = true;   // één paneel: 2-schroevenregel per plank geldt niet
+    if (glued && widths.length > 1) dl.glued = true;   // one panel: the rule of 2 screws per board does not apply
     boards.push({ a0: a, a1: a + bw });
     a += bw + gap;
   }
@@ -121,7 +116,7 @@ export function buildTop(b, p, { x0, x1, y0, y1, z, count = undefined, direction
   const L = l1 - l0;
   if (glued && widths.length > 1) {
     const seams = widths.length - 1;
-    // lijm ± 200 g/m² lijmvlak, in eenheden van 5 ml
+    // glue ± 200 g/m² of glue surface, in units of 5 ml
     b.glue(Math.ceil((seams * t * L * 1e-6 * 200) / 5));
     const clamps = Math.max(2, Math.ceil(L / 300) + 1);
     b.infoLine('Gluing', `${seams} joints · ${clamps} clamps ≥ ${r0(S + 100)} mm`);
@@ -136,25 +131,23 @@ export function buildTop(b, p, { x0, x1, y0, y1, z, count = undefined, direction
     else if (S > 400) b.message('info', `A solid glued top moves ± ${r0(S * 0.01)} mm in width per season: fix it with some play (oval holes in the top blocks).`);
     b.step(`Glue up the top: ${rip ? 'rip the edges straight (3 mm per side), ' : ''}lay the boards with alternating growth rings, ${p.topDowels ? 'drill dowel holes, ' : ''}glue the seams and place ${Math.max(2, Math.ceil(L / 300) + 1)} clamps alternately above/below. Scrape off the glue after 30 min, sand flat after 24 hours (K80 → K120).`);
   }
-  // sterkte: last op één plank (los) of op een strook van 300 mm (verlijmd/plaat)
+  // strength: load on one board (loose) or on a strip of 300 mm (glued/sheet)
   const topOut = alongX ? { x0: l0, x1: l1, y0: a0, y1: a1 } : { x0: a0, x1: a1, y0: l0, y1: l1 };
   return { t, ...topOut, boards, direction, type, wStrength: glued ? Math.min(300, S) : w };
 }
 
-/**
- * Geeft een punt [x, y] terug dat zeker op een plank ligt (niet in een spleet).
- */
+/** Returns a point [x, y] that is certainly on a board (not in a gap). */
 export function atTop(top, x, y, margin = 15) {
   if (!top.boards.length || top.type !== 'boards') return [x, y];
   const alongX = top.direction === 'length';
   const v = alongX ? y : x;
   const pl = top.boards.reduce((best, q) => (Math.abs((q.a0 + q.a1) / 2 - v) < Math.abs((best.a0 + best.a1) / 2 - v) ? q : best));
-  const r = Math.min(margin, (pl.a1 - pl.a0) / 2);       // standaard ≥ 15 mm van de rand van de plank
+  const r = Math.min(margin, (pl.a1 - pl.a0) / 2);       // ≥ 15 mm from the edge of the board by default
   const v2 = Math.min(pl.a1 - r, Math.max(pl.a0 + r, v));
   return alongX ? [x, v2] : [v2, y];
 }
 
-/** Middens van de planken (dwars-coördinaat), bv. om per plank te schroeven. */
+/** Middles of the boards (across), e.g. to screw each board. */
 export function boardCentres(top) {
   return top.boards.map((q) => (q.a0 + q.a1) / 2);
 }

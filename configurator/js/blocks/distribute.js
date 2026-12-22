@@ -1,5 +1,5 @@
 /**
- * a0..a1 verdelen over n even brede planken van max. w breed met spleet g (alle planken gerept als het niet past).
+ * Divides a0..a1 over n equally wide boards of at most w with gap g (all ripped if it does not fit).
  * @param {number} a0 @param {number} a1 @param {number} w @param {number} g
  * @returns {[number, number][]}
  */
@@ -8,13 +8,11 @@ export function equalBoards(a0, a1, w, g) {
   return Array.from({ length: n }, (_, i) => /** @type {[number, number]} */ ([a0 + i * (b + g), a0 + i * (b + g) + b]));
 }
 
-/** Gerepte breedte als b smaller is dan de handelsmaat w, anders undefined. @param {number} b @param {number} w */
+/** Ripped width when b is smaller than the shop size w, otherwise undefined. @param {number} b @param {number} w */
 export const ripSize = (b, w) => (b < w - 0.01 ? b : undefined);
 
-// Gedeelde hulpfunctie: een vlak vullen met planken.
-// Volle planken met een vaste spleet; de laatste plank wordt in de lengte gerept
-// zodat het vlak helemaal vol is. Is die reststrook < min, dan worden de laatste twee planken gelijk gerept.
-// Geeft [{ a0, a1, rip }] terug (rip = gerepte breedte of undefined).
+// Fills a face with whole boards with a fixed gap; the last board is ripped so the face is completely full. If that strip
+// is < min, the last two boards are ripped equally. Returns [{ a0, a1, rip }] (rip = ripped width or undefined).
 export function distributeBoards(a0, a1, w, gap, min = 25) {
   const S = a1 - a0;
   if (S <= w) return [{ a0, a1, rip: S < w - 0.01 ? S : undefined }];
@@ -22,11 +20,11 @@ export function distributeBoards(a0, a1, w, gap, min = 25) {
   let final = S - (n - 1) * (w + gap);
   let g = gap;
   if (final < min) {
-    if (n === 2) {                                   // twee planken: beide even breed rippen, zodat het vlak vol is
+    if (n === 2) {                                   // two boards: rip both equally, so the face is full
       const b2 = (S - gap) / 2;
       return [{ a0, a1: a0 + b2, rip: b2 < w - 0.01 ? b2 : undefined }, { a0: a1 - b2, a1, rip: b2 < w - 0.01 ? b2 : undefined }];
     }
-    // laatste twee planken gelijk rippen (spleten blijven gelijk, geen smal reepje)
+    // rip the last two boards equally (gaps stay equal, no narrow strip)
     const b2 = (w + final) / 2, out = [];
     for (let i = 0; i < n; i++) { const a = a0 + i * (w + gap) - (i === n - 1 ? w - b2 : 0), b = i >= n - 2 ? b2 : w; out.push({ a0: a, a1: a + b, rip: b < w - 0.01 ? b : undefined }); }
     return out;

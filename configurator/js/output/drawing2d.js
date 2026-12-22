@@ -1,7 +1,7 @@
-// 2D-werktekeningen (SVG, A3 liggend, maten in mm, Europese projectie).
-//  Blad 1: vooraanzicht, zijaanzicht, bovenaanzicht, isometrie, titelblok
-//  Blad 2+: onderdelen met maten, hoeken en boorgaten + stuklijst + bevestiging
-//  Blad n: zaagplan, inkooplijst, kosten, montagestappen
+// 2D working drawings (SVG, A3 landscape, sizes in mm, first-angle projection).
+//  Sheet 1: front, side, top, isometric view, title block
+//  Sheet 2+: parts with sizes, angles and holes + parts list + fastenings
+//  Sheet n: cutting plan, shopping list, costs, assembly steps
 
 import { dot, sub, add, mul, len, inside, insideStrict } from '../core/geo.js';
 import { VIEWS, proj, drawOrder, hidden } from './elevation.js';
@@ -10,14 +10,14 @@ import { isWood, everyShapes, inOrder } from '../core/model.js';
 import { A3, f, nl, rnd, text, strokeLine as line, rectangle as rect, wrapText as wrap, asPages, svgPage, TOTAL, outputOptions } from './svg.js';
 import { t as vt, once, mark } from '../language.js';
 
-/** Vertaalde tekst die hier is samengesteld of afgekapt: niet nog eens vertalen. @param {string} s */
+/** Translated text composed or cut off here: do not translate again. @param {string} s */
 const done = (s) => mark([s])[0];
 
 const { W, H } = A3;
 
 const SCALES = [1, 2, 2.5, 5, 10, 15, 20, 25, 50];
 
-/** Tekst op de werktekening (standaard 2,8 mm). */
+/** Text on the working drawing (2.8 mm by default). */
 const txt = (x, y, s, o = {}) => text(x, y, s, { size: 2.8, ...o });
 
 function modelBBox(parts, V, extra = []) {
@@ -29,19 +29,19 @@ function modelBBox(parts, V, extra = []) {
   return { a0, a1, b0, b1, wa: a1 - a0, hb: b1 - b0 };
 }
 
-// ---------- aanzicht ----------
+// ---------- elevation ----------
 function elevation(res, V, s, ox, oy, { filling = true, fastening = true, parts = everyShapes(res.model), fix = res.model.fastening, chains = true } = {}) {
   const map = (p) => { const [a, b] = proj(p, V); return [ox + a * s, oy - b * s]; };
   let out = '';
   for (const d of drawOrder(parts, V)) for (const v of d.surfaces) {
-    if (dot(v.n, V.d) > -1e-6) continue; // achterkant
+    if (dot(v.n, V.d) > -1e-6) continue; // rear side
     const pts = v.pts.map(map).map(([x, y]) => `${f(x)},${f(y)}`).join(' ');
     if (d.hardware) { out += `<polygon points='${pts}' fill='#4a4a4a' stroke='#111' stroke-width='0.2' stroke-linejoin='round'/>`; continue; }
     if (d.hole) { out += `<polygon points='${pts}' fill='#2a2622' stroke='#111' stroke-width='0.2' stroke-linejoin='round'/>`; continue; }
     const shade = filling ? Math.round(255 - 18 * (1 - Math.abs(dot(v.n, V.d)))) : 255;
     out += `<polygon points='${pts}' fill='rgb(${shade},${shade},${Math.max(shade - 4, 0)})' stroke='#111' stroke-width='0.3' stroke-linejoin='round'/>`;
   }
-  // lijmnaden: alleen waar het contactvlak als lijn (op zijn kant) te zien is
+  // glue lines: only where the contact face shows as a line (edge on)
   const whole = parts === everyShapes(res.model);
   const set = whole ? null : new Set(parts);
   for (const n of res.model.glueSeams ?? []) {
@@ -51,7 +51,7 @@ function elevation(res, V, s, ox, oy, { filling = true, fastening = true, parts 
     const xs = corners.map((p) => p[0]), ys = corners.map((p) => p[1]);
     const w = Math.max(...xs) - Math.min(...xs), h = Math.max(...ys) - Math.min(...ys);
     if (Math.min(w, h) > 0.3 || Math.max(w, h) < 1) continue;
-    // verborgen? zit er (ander) hout tussen de naad en de kijker
+    // hidden? is there other timber between the seam and the viewer
     const mid = [0, 1, 2].map((i) => (n.min[i] + n.max[i]) / 2);
     if (hidden(n, mid, V, parts, { start: 3, step: 5, filter: (d) => d !== n.a && d !== n.b && isWood(d) })) continue;
     const [x1, y1, x2, y2] = w >= h ? [Math.min(...xs), (Math.min(...ys) + Math.max(...ys)) / 2, Math.max(...xs), (Math.min(...ys) + Math.max(...ys)) / 2] : [(Math.min(...xs) + Math.max(...xs)) / 2, Math.min(...ys), (Math.min(...xs) + Math.max(...xs)) / 2, Math.max(...ys)];
@@ -63,13 +63,13 @@ function elevation(res, V, s, ox, oy, { filling = true, fastening = true, parts 
     out += `<polyline points='${pts}' fill='none' stroke='#555' stroke-width='0.35' stroke-dasharray='1.2 0.6'/>`;
   }
   if (fastening) {
-    // verborgen? kijk vanaf de kop richting kijker of er hout tussen zit
+    // hidden? look from the head towards the viewer for timber in between
     const isVisible = (b) => !hidden(b, b.pos, V, parts, { start: 2, step: 4 });
     for (const g of whole ? res.model.holes ?? [] : (res.model.holes ?? []).filter((g) => parts.some((d) => insideStrict(d, add(g.pos, mul(g.dir, 2)), 0.6)))) {
       if (Math.abs(dot(g.dir, V.d)) < 0.98) continue;
       const [x, y] = map(g.pos), r = Math.max(0.8, (g.d * s) / 2);
       if (g.to) {
-        // sleuf (handgat): omtrek + de twee boorpunten
+        // slot (hand hole): outline + the two drill points
         const [tx, ty] = map(g.to), L2 = Math.hypot(tx - x, ty - y) || 1, nx = (-(ty - y) / L2) * r, ny = ((tx - x) / L2) * r;
         out += `<path d='M${f(x + nx)},${f(y + ny)} L${f(tx + nx)},${f(ty + ny)} A${f(r)},${f(r)} 0 0 0 ${f(tx - nx)},${f(ty - ny)} L${f(x - nx)},${f(y - ny)} A${f(r)},${f(r)} 0 0 0 ${f(x + nx)},${f(y + ny)} Z' fill='#fff' stroke='#1d6b3a' stroke-width='0.3'/>`;
         for (const [cx, cy] of [[x, y], [tx, ty]]) out += line(cx - r * 0.5, cy, cx + r * 0.5, cy, 0.12, "stroke='#1d6b3a'") + line(cx, cy - r * 0.5, cx, cy + r * 0.5, 0.12, "stroke='#1d6b3a'");
@@ -79,7 +79,7 @@ function elevation(res, V, s, ox, oy, { filling = true, fastening = true, parts 
     }
     for (const b of fix) {
       const c = dot(b.dir, V.d);
-      if (c < 0.98 || b.type === 'skewScrew') continue; // alleen kop naar kijker; pocket holes zitten binnen
+      if (c < 0.98 || b.type === 'skewScrew') continue; // only heads facing the viewer; pocket holes are inside
       if (!isVisible(b)) continue;
       const [x, y] = map(b.pos);
       if (b.kind === 'bolt') {
@@ -102,7 +102,7 @@ function arrow(x, y, dx, dy) {
   return `<polygon points='${f(x)},${f(y)} ${f(p1[0])},${f(p1[1])} ${f(p2[0])},${f(p2[1])}' fill='#111'/>`;
 }
 
-/** Maatlijn tussen papierpunten A en B. */
+/** Dimension line between paper points A and B. */
 function dimLine(A, B, direction, flank, level, bb, value, text) {
   const first = 7, step = 7, gap = 1.2, over = 1.5;
   let out = '';
@@ -159,10 +159,10 @@ function paramText(res) {
 
 function chooseScale(maxS) { return SCALES.find((d) => 1 / d <= maxS + 1e-9) ?? 100; }
 
-// ---------- blad 1: overzicht ----------
+// ---------- sheet 1: overview ----------
 function pageOverview(res, page, total, options) {
   const parts = everyShapes(res.model);
-  const kp = (res.model.chains ?? []).flat();          // kettingen moeten ook op het blad passen
+  const kp = (res.model.chains ?? []).flat();          // chains have to fit on the sheet too
   const bv = modelBBox(parts, VIEWS.front, kp), bz = modelBBox(parts, VIEWS.side, kp), bt = modelBBox(parts, VIEWS.upper, kp);
   const M = A3.dimSpace;
   const { x0, x1, y0, ymid, y1, gapX } = A3.field;
@@ -175,7 +175,7 @@ function pageOverview(res, page, total, options) {
     (frontW - 2 * M) / bt.wa, (y1 - ymid - 2 * M) / bt.hb,
   );
   const d = chooseScale(maxS), s = 1 / d;
-  // posities: vooraanzicht gecentreerd in cel; zij uitgelijnd op hoogte; boven uitgelijnd op x
+  // positions: front centred in its cell; side aligned on height; top aligned on x
   const cxV = x0 + frontW / 2, cyV = (y0 + ymid) / 2;
   const oxV = cxV - ((bv.a0 + bv.a1) / 2) * s, oyV = cyV + ((bv.b0 + bv.b1) / 2) * s;
   const cxZ = x0 + frontW + gapX + sideW / 2;
@@ -193,7 +193,7 @@ function pageOverview(res, page, total, options) {
     const bb = bbs[v];
     out += txt((bb.x0 + bb.x1) / 2, v === 'upper' ? bb.y1 + 20 : bb.y1 + 20, VIEWS[v].title, { anchor: 'middle', size: 2.6, weight: 'bold' });
   }
-  // maatvoering
+  // dimensions
   for (const m of res.model.sizes) {
     const V = VIEWS[m.view]; const [ox, oy] = pos[m.view];
     const map = (p) => { const [a, b] = proj(p, V); return [ox + a * s, oy - b * s]; };
@@ -205,11 +205,11 @@ function pageOverview(res, page, total, options) {
     const [a, b] = proj(t.p, V);
     out += txt(ox + a * s + t.dx, oy - b * s + t.dy, t.text, { size: 2.8, anchor: 'middle', weight: 'bold' });
   }
-  // scheidingslijnen
+  // dividing lines
   out += line(x0 + frontW + gapX / 2, 12, x0 + frontW + gapX / 2, ymid, 0.15, "stroke-dasharray='1.5 1'");
   out += line(12, ymid, x0 + frontW + gapX / 2, ymid, 0.15, "stroke-dasharray='1.5 1'");
 
-  // isometrie + positienummers
+  // isometric view + position numbers
   const isoX0 = x0 + frontW + gapX, isoX1 = x1, isoY0 = ymid + 2, isoY1 = A3.field.isoY1;
   const bi = modelBBox(parts, VIEWS.iso, kp);
   const si = Math.min((isoX1 - isoX0 - 20) / bi.wa, (isoY1 - isoY0 - 14) / bi.hb);
@@ -230,7 +230,7 @@ function pageOverview(res, page, total, options) {
     out += line(px, py, bx, by, 0.15) + `<circle cx='${f(px)}' cy='${f(py)}' r='0.5' fill='#111'/>`;
     out += `<circle cx='${f(bx)}' cy='${f(by)}' r='3' fill='#fff' stroke='#111' stroke-width='0.3'/>` + txt(bx, by + 1, r.pos, { size: 2.8, anchor: 'middle', weight: 'bold' });
   }
-  // legenda
+  // legend
   out += `<circle cx='16' cy='282.5' r='1' fill='#fff' stroke='#c0392b' stroke-width='0.25'/>` + txt(18.5, 283.4, 'carriage bolt (drill hole)', { size: 2.2 });
   out += line(42, 281.7, 43.6, 283.3, 0.2, "stroke='#1f5fa8'") + line(42, 283.3, 43.6, 281.7, 0.2, "stroke='#1f5fa8'") + txt(45.5, 283.4, 'screw position', { size: 2.2 });
   if ((res.model.holes ?? []).length) out += `<circle cx='70' cy='282.5' r='1' fill='#fff' stroke='#1d6b3a' stroke-width='0.3'/>` + txt(72.5, 283.4, 'drill hole (eye bolt, pass-through)', { size: 2.2 });
@@ -240,9 +240,9 @@ function pageOverview(res, page, total, options) {
   return out;
 }
 
-// ---------- deeltekening per samenstelling ----------
+// ---------- part drawing per assembly ----------
 function pageAssembly(res, asm, page, options) {
-  // openingen van gaten (handgat, invlieggat) in deze samenstelling tekenen mee
+  // openings of holes (hand hole, nest entrance) in this assembly are drawn too
   const openings = everyShapes(res.model).filter((v) => v.holeIn && asm.parts.includes(v.holeIn) && !(asm.shapes ?? []).includes(v));
   const parts = inOrder(res.model, [...asm.parts, ...(asm.shapes ?? []), ...openings]), opt = { parts, fix: asm.fix, chains: false };
   const bv = modelBBox(parts, VIEWS.front), bz = modelBBox(parts, VIEWS.side), bt = modelBBox(parts, VIEWS.upper);
@@ -258,15 +258,15 @@ function pageAssembly(res, asm, page, options) {
   const bbP = (b, [ox, oy]) => ({ x0: ox + b.a0 * s, x1: ox + b.a1 * s, y0: oy - b.b1 * s, y1: oy - b.b0 * s });
   const bbs = { front: bbP(bv, pos.front), side: bbP(bz, pos.side), upper: bbP(bt, pos.upper) };
   let out = casing();
-  // samenstelling met beplating (vlakke deur, geïsoleerde deur): vooraanzicht zonder beplating, zodat het
-  // raamwerk (stijlen, regels, ribben, slotklos) te zien is
+  // assembly with sheets (flush door, insulated door): front without the sheets, so the frame (stiles, rails, ribs, lock block)
+  // shows
   const sheathe = parts.filter((d) => d.role === 'sheathing');
   for (const v of ['front', 'side', 'upper']) {
     const without = v === 'front' && sheathe.length;
     out += elevation(res, VIEWS[v], s, ...pos[v], without ? { ...opt, parts: parts.filter((d) => !sheathe.includes(d)) } : opt);
     out += txt((bbs[v].x0 + bbs[v].x1) / 2, bbs[v].y1 + 20, without ? `${VIEWS[v].title} (WITHOUT SKIN)` : VIEWS[v].title, { anchor: 'middle', size: 2.6, weight: 'bold' });
   }
-  // hoofdmaten van de samenstelling (omhullende in 3D)
+  // main sizes of the assembly (bounds in 3D)
   const pts = parts.flatMap((d) => d.surfaces.flatMap((v) => v.pts));
   const mn = [0, 1, 2].map((i) => Math.min(...pts.map((p) => p[i]))), mx = [0, 1, 2].map((i) => Math.max(...pts.map((p) => p[i])));
   const size = (view, p1, p2, r, flank) => {
@@ -280,7 +280,7 @@ function pageAssembly(res, asm, page, options) {
   out += size('upper', [mn[0], mn[1], mx[2]], [mn[0], mx[1], mx[2]], 'v', 'left');
   out += line(x0 + frontW + gapX / 2, 12, x0 + frontW + gapX / 2, ymid, 0.15, "stroke-dasharray='1.5 1'");
   out += line(12, ymid, x0 + frontW + gapX / 2, ymid, 0.15, "stroke-dasharray='1.5 1'");
-  // isometrie met positienummers
+  // isometric view with position numbers
   const isoX0 = x0 + frontW + gapX, isoX1 = x1, isoY0 = ymid + 2, isoY1 = A3.field.isoY1;
   const bi = modelBBox(parts, VIEWS.iso);
   const si = Math.min((isoX1 - isoX0 - 60) / bi.wa, (isoY1 - isoY0 - 16) / bi.hb);
@@ -302,11 +302,11 @@ function pageAssembly(res, asm, page, options) {
     out += line(px, py, bx, by, 0.15) + `<circle cx='${f(px)}' cy='${f(py)}' r='0.5' fill='#111'/>`;
     out += `<circle cx='${f(bx)}' cy='${f(by)}' r='3' fill='#fff' stroke='#111' stroke-width='0.3'/>` + txt(bx, by + 1, r.pos, { size: 2.8, anchor: 'middle', weight: 'bold' });
   }
-  // onderdelen van deze samenstelling
+  // parts of this assembly
   const tx = isoX1 - 40;
   out += txt(tx, isoY0 + 4, 'PARTS', { size: 2.4, weight: 'bold' });
   out += tableData(tx, isoY0 + 6, [{ t: 'Pos', w: 7 }, { t: 'Qty', w: 6, r: true }, { t: 'Part', w: 27 }], rows.map(({ r, ds }) => [r.pos, ds.length, r.name]), { size: 2, rowH: 3.6 }).svg;
-  // ijzerwaren in deze samenstelling, met positie op het onderdeel
+  // hardware in this assembly, with its position on the part
   const bsl = [];
   for (const { r, ds } of rows) { const l = hardwareAtPart(res, ds[0]); if (l.length) { const per = new Map(); for (const e of l) (per.get(e.label) ?? per.set(e.label, []).get(e.label)).push(rnd(e.u)); for (const [lab, us] of per) bsl.push(`${us.length}× ${lab} on pos ${r.pos}: centre at ${us.sort((a, c) => a - c).join(' / ')} mm`); } }
   bsl.slice(0, 4).forEach((t, i) => (out += txt(16, 262 - i * 3.6, t, { size: 2.2, weight: 'bold', fill: '#333' })));
@@ -318,12 +318,12 @@ function pageAssembly(res, asm, page, options) {
   return out;
 }
 
-// ---------- detail per onderdeel ----------
+// ---------- detail per part ----------
 function holesInPart(res, d) {
   const holes = [];
   for (const b of [...res.model.fastening, ...(res.model.holes ?? [])]) {
     const c = dot(b.dir, d.n);
-    // schuin geboorde gaten (bv. halsgaten van een wijnrek, onder 15–30°) ook: op het intreepunt
+    // holes drilled at an angle (e.g. neck holes of a wine rack, 15–30°) too: at the entry point
     if (Math.abs(c) < (b.kind === 'hole' ? 0.5 : 0.98) || b.type === 'skewScrew') continue;
     const q = sub(b.pos, d.origin);
     const sN = dot(q, d.n), eN = sN + c * b.L;
@@ -331,7 +331,7 @@ function holesInPart(res, d) {
     if (Math.min(hi, d.t) - Math.max(lo, 0) < 1) continue;
     const u = dot(q, d.U), v = dot(q, d.V);
     if (!inPoly([u, v], d.profile)) continue;
-    // alleen het deel waar de kop doorheen gaat krijgt een gat (bout: allemaal)
+    // only the part the head goes through gets a hole (bolt: all of them)
     const headPart = (c > 0 && sN <= 0.5) || (c < 0 && sN >= d.t - 0.5);
     if (b.kind === 'screw' && !headPart) continue;
     if (b.kind === 'hole' && Math.min(hi, d.t) - Math.max(lo, 0) < 5) continue;
@@ -340,7 +340,7 @@ function holesInPart(res, d) {
   return holes;
 }
 
-/** IJzerwaren waarvan het contactvlak op dit onderdeel ligt (u/v in het profiel van het deel). */
+/** Hardware whose contact face lies on this part (u/v in the profile of the part). */
 function hardwareAtPart(res, d) {
   const out = [];
   for (const e of res.model.hardwareItems ?? []) {
@@ -366,29 +366,29 @@ function inPoly([x, y], poly) {
 
 function detail(res, r, x, y, s, width) {
   const d = r.parts[0];
-  // gebogen lamel: vóór het buigen een rechte strook van de ontwikkelde lengte (gaten komen pas na het lamineren)
+  // bent lamination: before bending a straight strip of the developed length (holes come after laminating)
   const prof = d.bent ? [[0, 0], [d.length, 0], [d.length, d.w], [0, d.w]] : d.profile;
   const Lu = Math.max(...prof.map((p) => p[0])), Wv = Math.max(...prof.map((p) => p[1]));
   const height = Wv * s;
   const top = r.remark ? 20 : 16;
-  const ox = x + 10, oy = y + top + height; // v omhoog
+  const ox = x + 10, oy = y + top + height; // v up
   const map = ([u, v]) => [ox + u * s, oy - v * s];
   let out = '';
-  // kop
+  // heading
   out += `<circle cx='${f(x + 3.5)}' cy='${f(y + 3.2)}' r='3' fill='#fff' stroke='#111' stroke-width='0.3'/>` + txt(x + 3.5, y + 4.2, r.pos, { size: 2.8, anchor: 'middle', weight: 'bold' });
   const title = done(r.kind === 'sheet' ? `${vt(r.name)} – ${vt('sheet {t} mm', { t: r.t })}` : `${vt(r.name)} – ${r.section.replace('x', '×')}`);
   out += txt(x + 8, y + 4.2, done(`${title}   ${r.count}×`), { size: 3, weight: 'bold' });
   if (r.remark) out += txt(x + 8, y + 8, r.remark, { size: 2.3, fill: '#444' });
   out += `<polygon points='${prof.map(map).map(([a, b]) => `${f(a)},${f(b)}`).join(' ')}' fill='#faf5ea' stroke='#111' stroke-width='0.35'/>`;
-  // hartlijn
+  // centre line
   out += line(ox - 2, oy - (Wv / 2) * s, ox + Lu * s + 2, oy - (Wv / 2) * s, 0.12, "stroke-dasharray='4 1 0.6 1'");
   const bb = { x0: ox, x1: ox + Lu * s, y0: oy - Wv * s, y1: oy };
   out += dimLine(map([0, Wv]), map([Lu, Wv]), 'h', 'upper', 0, { ...bb, y0: bb.y0 + 2 }, Lu);
   out += dimLine(map([Lu, 0]), map([Lu, Wv]), 'v', 'right', 0, { ...bb, x1: bb.x1 - 2 }, Wv);
-  // hoeken
+  // angles
   if (Math.abs(d.angleA) > 0.05) out += txt(ox - 1, oy + 3.5, `∠${nl(Math.abs(d.angleA))}°`, { size: 2.5, anchor: 'end', fill: '#a00' });
   if (Math.abs(d.angleB) > 0.05) out += txt(ox + Lu * s + 1, oy + 3.5, `∠${nl(Math.abs(d.angleB))}°`, { size: 2.5, fill: '#a00' });
-  // gaten
+  // holes
   const holes = d.bent ? [] : holesInPart(res, d);
   const bolts = holes.filter((g) => g.b.kind === 'bolt');
   const screws = holes.filter((g) => g.b.kind === 'screw');
@@ -397,7 +397,7 @@ function detail(res, r, x, y, s, width) {
     const [gx, gy] = map([g.u, g.v]);
     const rr = Math.max(0.7, (g.b.d * s) / 2);
     if (g.b.to) {
-      // sleuf (handgat, greepgat): de hele uitsparing, met maten
+      // slot (hand hole, grip hole): the whole cut-out, with sizes
       const q = sub(g.b.to, d.origin), [tx, ty] = map([dot(q, d.U), dot(q, d.V)]);
       const L2 = Math.hypot(tx - gx, ty - gy), ex = (tx - gx) / L2, ey = (ty - gy) / L2, nx = -ey * rr, ny = ex * rr;
       out += `<path d='M${f(gx + nx)},${f(gy + ny)} L${f(tx + nx)},${f(ty + ny)} A${f(rr)},${f(rr)} 0 0 0 ${f(tx - nx)},${f(ty - ny)} L${f(gx - nx)},${f(gy - ny)} A${f(rr)},${f(rr)} 0 0 0 ${f(gx + nx)},${f(gy + ny)} Z' fill='#e9f3ec' stroke='#1d6b3a' stroke-width='0.35'/>`;
@@ -408,7 +408,7 @@ function detail(res, r, x, y, s, width) {
     }
     out += `<circle cx='${f(gx)}' cy='${f(gy)}' r='${f(rr)}' fill='#fff' stroke='#1d6b3a' stroke-width='0.3'/>`;
   }
-  // boorgaten die in het vlak van de tekening lopen (bv. verticaal door een regel): gestippeld (verborgen)
+  // holes that run in the plane of the drawing (e.g. vertically through a rail): dashed (hidden)
   for (const g of d.bent ? [] : res.model.holes ?? []) {
     if (Math.abs(dot(g.dir, d.n)) > 0.02) continue;
     const q = sub(g.pos, d.origin), t0 = dot(q, d.n);
@@ -422,12 +422,12 @@ function detail(res, r, x, y, s, width) {
     out += txt(hx + 1.5, hy - 1, `Ø${g.d}`, { size: 2, fill: '#1d6b3a' });
     drillHoles.push({ u: u0, v: v0, b: g });
   }
-  // één regel per soort gat (label + diameter)
+  // one line per kind of hole (label + diameter)
   const kinds = new Map();
   for (const g of drillHoles) { const k = `${g.b.d}|${g.b.label}`; if (!kinds.has(k)) kinds.set(k, []); kinds.get(k).push(g); }
   [...kinds.values()].forEach((list, i) => {
     const g = list[0];
-    // het label (met eigen haakjes, ':' en '+') los vertalen: in de zin geplakt knipt t() het verkeerd op
+    // translate the label (with its own parentheses, ':' and '+') separately: inside the sentence t() would split it wrongly
     const line = vt('{n}× hole Ø{d} ({label}) – centre {v} mm from the bottom edge', { n: list.length, d: g.b.d, label: vt(g.b.label), v: rnd(g.v) });
     out += txt(ox + Lu * s + 12, oy - 7 + i * 3.2, done(line), { size: 2.2, fill: '#1d6b3a' });
   });
@@ -440,9 +440,9 @@ function detail(res, r, x, y, s, width) {
     const [gx, gy] = map([g.u, g.v]);
     out += line(gx - 0.6, gy - 0.6, gx + 0.6, gy + 0.6, 0.18, "stroke='#1f5fa8'") + line(gx - 0.6, gy + 0.6, gx + 0.6, gy - 0.6, 0.18, "stroke='#1f5fa8'");
   }
-  // maatvoering gaten (bouten): basismaat vanaf u=0 links onder
+  // dimensions of holes (bolts): from u=0 at the bottom left
   let level = 0;
-  // maatvoering bouten en boorgaten: elke positie op een eigen niveau (geen overlappende maatlijnen)
+  // dimensions of bolts and drilled holes: every position on its own level (no overlapping dimension lines)
   const mg = [...bolts, ...drillHoles];
   const us = [...new Set(mg.map((g) => rnd(g.u)))].sort((a, b) => a - b);
   for (const u of us) {
@@ -458,8 +458,8 @@ function detail(res, r, x, y, s, width) {
     const sp = screws[0].b;
     out += txt(ox + Lu * s + 12, oy - (bolts.length ? 4 : 1), `${screws.length}× screw ${nl(sp.d)}×${sp.L}`, { size: 2.2, fill: '#1f5fa8' });
   }
-  // ijzerwaren op dit onderdeel: positie tekenen en maten vanaf het uiteinde (u = 0)
-  // (van alle gelijke exemplaren: bv. scharnieren op de ene deurstijl, het slot op de andere)
+  // hardware on this part: draw its position and measure from the end (u = 0) (of all equal copies: e.g. hinges on one door
+  // stile, the lock on the other)
   const hardware = [];
   if (!d.bent) r.parts.forEach((dd) => { for (const e of hardwareAtPart(res, dd)) hardware.push({ ...e, copyItem: dd }); });
   for (const [k, e] of hardware.entries()) {
@@ -529,11 +529,11 @@ function pagesComponents(res, start, options) {
     out += detail(res, r, colX[k], ys[k], s).svg; ys[k] += h + 3;
   }
   flush();
-  // stuklijst rechts op eerste blad
+  // parts list at the right of the first sheet
   const col = [{ t: 'Pos', w: 8 }, { t: 'Qty', w: 7, r: true }, { t: 'Part', w: 30 }, { t: 'Section', w: 20 }, { t: 'Length', w: 14, r: true }, { t: 'Angle', w: 18 }, { t: 'Timber', w: 31 }];
   const tableRows = rows.map((r) => [r.pos, r.count, r.name, r.kind === 'sheet' ? `${r.t}×${rnd(r.sheet.b)}` : r.section.replace('x', '×') + (r.rip ? `→${rnd(r.rip)}` : ''), rnd(r.length), cornerText(r), res.cat.nameGroup(r.group).split(/[,(]/)[0]]);
-  // stuklijst en bevestiging rechts (naast de detailtekeningen, boven het titelblok); past het niet, dan verder op het
-  // volgende blad (vervolg), zo nodig op een extra blad
+  // parts list and fastenings at the right (next to the details, above the title block); if they do not fit, on the next sheet,
+  // if needed on an extra one
   const tx = 270, yMax = A3.titleBlock.y - 4, rowH = 4.2, extra = [''];
   let k = 0, y = 16;
   const further = () => { k++; y = 16; extra[k] ??= ''; };
@@ -554,7 +554,7 @@ function pagesComponents(res, start, options) {
   const notes = [...new Set(res.fastening.map((b) => b.explanation).filter(Boolean))];
   for (const n of notes.slice(0, 8)) { if (y > yMax) further(); extra[k] += txt(tx, y, done('• ' + vt(n).slice(0, 80)), { size: 2 }); y += 3.2; }
   while (pages.length < extra.length) pages.push('');
-  // detailtekeningen beperkt tot links (breedte 250)
+  // details limited to the left (width 250)
   const res2 = pages.map((b, j) => casing() + b + (extra[j] ?? '') +
     titleBlock(res, A3.titleBlock, { page: start + j, total: TOTAL, scale: `1:${nl(1 / s)}`, title: 'Parts' }, options));
   return res2;
@@ -590,7 +590,7 @@ function pageCutPlan(res, page, options) {
     out += txt(16, y + 3, done(`${p.count}× ${vt('sheet')} ${p.thickness}×${p.format.b}×${p.format.l}: ${p.strips.map((st) => st.pieces.map((x) => `${x.pos}:${rnd(x.b)}×${rnd(x.l)}`).join(' + ')).join(' | ')}`.slice(0, 150)), { size: 2.3 });
     y += 4.5;
   }
-  // inkooplijst + kosten rechts
+  // shopping list + costs at the right
   const tx = 290; let ty = 18;
   out += txt(tx, ty, 'TIMBER SHOPPING LIST', { size: 3, weight: 'bold' }); ty += 2;
   const tableRows = [];
@@ -619,7 +619,7 @@ function pageCutPlan(res, page, options) {
   ty += 18;
   const v = res.sales;
   if (v) out += txt(tx, ty, done(`${vt('Working time ± {n} h', { n: nl(v.hours.toFixed(1)) })} · ${vt('suggested sales price {price}', { price: kr(v.advice) })}`), { size: 2.4, weight: 'bold' });
-  // montage
+  // assembly
   let my = Math.max(y + 6, 236);
   if (my > 236) my = 236;
   out += txt(16, my - 1, 'ASSEMBLY', { size: 3, weight: 'bold' });
@@ -633,8 +633,8 @@ function pageCutPlan(res, page, options) {
 }
 
 /**
- * Geeft een lijst van SVG-strings (één per blad). Met vaste `opties` (valuta, datum) is de uitvoer reproduceerbaar;
- * zonder neemt hij de valuta uit de configurator en de datum van vandaag.
+ * Returns a list of SVG strings (one per sheet). With fixed `options` (currency, date) the output is reproducible; without
+ * them it takes the currency from the configurator and today's date.
  * @param {any} res @param {import('./svg.js').OutputOptions} [options]
  */
 export function makeDrawings(res, options) {

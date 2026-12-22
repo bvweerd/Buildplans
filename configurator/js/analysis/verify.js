@@ -1,17 +1,15 @@
-// Automatische controle van het model (de "review" die bij elke wijziging draait). Puur: leest het model en geeft
-// meldingen terug; wat het model aanpast (tweede schroef, schroeven verbergen) staat in correcties.js.
-//  1. onderdelen mogen elkaar niet doordringen
-//  2. elke bout moet over zijn hele klemlengte door hout gaan
-//  3. elke schroef moet met zijn punt in een ander onderdeel eindigen en mag
-//     er niet uitsteken
-//  4. boutgaten niet te dicht bij de rand
-//  5. alle onderdelen vormen één geheel (raken elkaar of zijn verbonden)
-//  6. een plank van ≥ 70 mm breed zit per kruising met minstens 2 schroeven vast
-//  7. elk onderdeel zit ergens aan vast (schroef, bout, lijm of muurgat)
-//  8. een schroef loopt niet deels door de lucht
-//     (anders draait hij om de schroef en splijt hij); bouten tellen mee
-//  9. wat open moet heeft een greep; 10. ijzerwaren steken niet buiten het meubel uit
-// 11. een plank zit niet vast met een lange schroef dwars door een hoge regel (hoekbalkje gebruiken)
+// Automatic check of the model (the "review" that runs on every change). Pure: reads the model and returns messages; what
+// changes the model (second screw, hiding screws) is in corrections.js.
+//  1. parts must not run into each other
+//  2. every bolt goes through timber over its whole clamp length
+//  3. the point of every screw ends in another part and does not stick out
+//  4. bolt holes not too close to the edge
+//  5. all parts form one whole (touch or are connected)
+//  6. a board ≥ 70 mm wide has at least 2 screws per crossing (otherwise it turns on the screw and splits); bolts count
+//  7. every part is fixed to something (screw, bolt, glue or wall hole)
+//  8. a screw does not run partly through air; hinges of one leaf share one axis
+//  9. what opens has a handle; 10. hardware does not stick out of the furniture
+// 11. no board is fixed with a long screw through a high rail (use a corner cleat)
 
 import { dot, sub, add, mul, len, inside, bounds, protrusion, spaceIndex } from '../core/geo.js';
 import { partsFrom, woodParts, otherShapes } from '../core/model.js';
@@ -24,8 +22,8 @@ function bboxOverlap(a, b, margin = 1) {
 }
 
 export function checkUp(res) {
-  const parts = woodParts(res.model);   // dakbedekking, haken, wielen: alleen 3D/tekening
-  const idx = spaceIndex(parts);       // zelfde uitkomst als zoeken over alle delen, maar sneller
+  const parts = woodParts(res.model);   // roofing, hooks, wheels: 3D and drawing only
+  const idx = spaceIndex(parts);       // same result as searching all parts, but faster
   const errors = [];
   const message = (type, text, code) => { if (!errors.some((f) => f.text === text)) errors.push({ type, text, code }); };
   const name = (d) => `${d.name} (pos ${d.pos})`;
@@ -40,8 +38,8 @@ export function checkUp(res) {
 }
 
 /**
- * Schroeven die door een hoge regel heen een plank vastzetten: de schroef gaat ≥ minDoor mm door het deel waar de
- * kop in zit en de punt zit in een plank van ≤ maxPlank mm dik. CLAUDE.md: van onderaf hooguit door ± 70 mm.
+ * Screws that fix a board through a high rail: the screw goes ≥ minThrough mm through the part that holds the head, and its
+ * point is in a board ≤ maxBoard mm thick. CLAUDE.md: from below through at most ± 70 mm.
  * @param {any} model
  * @returns {{ screw: any, head: any, point: any, through: number }[]}
  */
@@ -60,9 +58,8 @@ export function longScrews(model, { minThrough = 80, maxBoard = 28 } = {}) {
 }
 
 /**
- * Lijmnaden bepalen: (1) planken van een verlijmd paneel die tegen elkaar liggen,
- * (2) verbindingen waarvan een schroef/label "lijm" noemt. Geeft [{a, b, min, max}]
- * met het contactvlak als (platte) doos in wereldcoördinaten.
+ * Finds the glue lines: (1) boards of a glued panel that lie against each other, (2) joints whose screw or label mentions
+ * glue. Returns [{a, b, min, max}] with the contact face as a (flat) box in world coordinates.
  */
 export function glueSeams(model) {
   const parts = woodParts(model);
@@ -90,7 +87,7 @@ export function glueSeams(model) {
     seen.add(k); out.push({ a, b: b2, ...c2 });
   };
   const vl = parts.filter((d) => d.glued);
-  // in de oorspronkelijke volgorde; paren waarvan de omhullenden elkaar niet raken meteen overslaan
+  // in the original order; skip pairs whose bounds do not touch
   const vb = vl.map(bb), farOff = (A, B) => [0, 1, 2].some((k) => A[k][0] > B[k][1] + 0.8 || B[k][0] > A[k][1] + 0.8);
   for (let i = 0; i < vl.length; i++) for (let j = i + 1; j < vl.length; j++) if (!farOff(vb[i], vb[j])) addTo(vl[i], vl[j]);
   for (const f of model.fastening) {
@@ -102,7 +99,7 @@ export function glueSeams(model) {
   return out;
 }
 
-/** Regel 1 en 5: doordringing en samenhang (ook kettingen en losse eenheden). */
+/** Rules 1 and 5: overlap and coherence (chains and separate units too). */
 function coherence(res, k) {
   const { parts, message, name } = k;
   const neighbours = parts.map(() => new Set());
@@ -111,9 +108,9 @@ function coherence(res, k) {
     if (!bboxOverlap(a, b)) continue;
     const d = protrusion(a, b);
     if (d > 1) message('error', template('Check: {a} and {b} overlap by {d} mm.', { a: name(a), b: name(b), d: Math.round(d) }), 'verify.protrusion');
-    neighbours[i].add(j); neighbours[j].add(i); // raken of overlappen
+    neighbours[i].add(j); neighbours[j].add(i); // touch or overlap
   }
-  // kettingen verbinden de onderdelen bij hun eindpunten (ketting-netwerk als één verbinding)
+  // chains connect the parts at their ends (a chain network counts as one connection)
   const chains = res.model.chains ?? [];
   if (chains.length) {
     const key = (q) => q.map((v) => Math.round(v)).join(',');
@@ -129,7 +126,7 @@ function coherence(res, k) {
     }
     for (const set of perNet.values()) { const list = [...set]; for (const i of list) for (const j of list) if (i !== j) neighbours[i].add(j); }
   }
-  // meerdere losse eenheden (bv. twee banken): zoek vanaf het eerste deel van elke eenheid
+  // several separate units (e.g. two benches): search from the first part of each unit
   const starts = [0, ...(res.model.units ?? []).map((d) => parts.indexOf(d)).filter((i) => i > 0)];
   const seen = new Set(parts.length ? starts : []), stack = parts.length ? [...starts] : [];
   while (stack.length) for (const j of neighbours[stack.pop()]) if (!seen.has(j)) { seen.add(j); stack.push(j); }
@@ -139,11 +136,11 @@ function coherence(res, k) {
   }
 }
 
-/** Regels 2–4: elke schroef en bout grijpt in hout, met genoeg randafstand en inslag. */
+/** Rules 2–4: every screw and bolt grips in timber, with enough edge distance and depth. */
 function fastenings(res, k) {
   const { parts, idx, message, name } = k;
   let nB = 0, nS = 0;
-  const pairs = new Map();   // 'i|j' → aantal verbindingsmiddelen tussen kop-deel i en ontvangend deel j
+  const pairs = new Map();   // 'i|j' → number of fasteners between head part i and receiving part j
   for (const f of res.model.fastening) {
     if (f.kind === 'bolt') {
       nB++;
@@ -156,7 +153,7 @@ function fastenings(res, k) {
         if (d) partsAtPad.add(d); else air++;
       }
       if (air > 1 || partsAtPad.size < 2) message('error', `Check: bolt (${f.label}) does not go fully through wood.`, 'verify.bolt');
-      // regel 6: een bout telt als verbindingsmiddel tussen elk paar opeenvolgende delen op zijn pad
+      // rule 6: a bolt counts as a fastener between every pair of successive parts on its path
       const pad = [...partsAtPad];
       for (let i = 0; i + 1 < pad.length; i++) for (const [a, c] of [[pad[i], pad[i + 1]], [pad[i + 1], pad[i]]]) {
         const k = `${parts.indexOf(a)}|${parts.indexOf(c)}`;
@@ -166,10 +163,10 @@ function fastenings(res, k) {
       for (const d of partsAtPad) {
         const q = sub(f.pos, d.origin);
         if (Math.abs(dot(f.dir, d.n)) > 0.98) {
-          // afstand tot elke rand van de contour: zijkant (∥ lengte) en kopse kant
+          // distance to every edge of the outline: side (∥ length) and end grain
           const P = [dot(q, d.U) - dot(sub(d.origin, d.origin), d.U), dot(q, d.V)];
           const pr = d.profile;
-          // afstanden langs de vezel (kopse kant) en haaks erop (zijkant): straal vanaf het boutgat tot de contour
+          // distances along the grain (end) and across it (side): a ray from the bolt hole to the outline
           const radius = (dx, dy) => {
             let best = Infinity;
             for (let i = 0; i < pr.length; i++) {
@@ -191,17 +188,17 @@ function fastenings(res, k) {
       const head = idx.at(add(f.pos, mul(f.dir, 1)));
       const point = add(f.pos, mul(f.dir, f.L - 1));
       const receiver = idx.at(point, 0.6, head);
-      // regel 6: de plank kan het kop-deel zijn (schroef van boven) of het ontvangende deel (van onderaf, onzichtbaar)
+      // rule 6: the board can be the head part (screw from above) or the receiving part (from below, invisible)
       const isBoard = (x) => Math.abs(dot(f.dir, x.n)) > 0.9 && x.kind === 'beam' && x.t <= 45 && (x.rip ?? x.w) >= 70 && !x.glued;
       const board = head && receiver && f.type !== 'skewScrew' && !/hinge/i.test(f.label) ? (isBoard(head) ? head : f.hidden && isBoard(receiver) ? receiver : null) : null;
       if (board) {
         const otherOne = board === head ? receiver : head;
         const k = `${parts.indexOf(board)}|${parts.indexOf(otherOne)}`;
-        // past er een tweede schroef in het contactvlak? (± 20 mm opzij, kop en punt nog in hout)
+        // does a second screw fit in the contact face? (± 20 mm sideways, head and point still in timber)
         const space = [mul(board.U, 20), mul(board.U, -20), mul(board.V, 20), mul(board.V, -20)].some((o) => inside(receiver, add(add(f.pos, o), mul(f.dir, f.L - 1))) && inside(head, add(add(f.pos, o), mul(f.dir, 1))));
         pairs.set(k, { head: board, receiver: otherOne, n: (pairs.get(k)?.n ?? 0) + 1, space: (pairs.get(k)?.space ?? false) || space });
       }
-      // de schacht moet over de hele lengte in hout zitten (geen stuk door de lucht, langs een vlak of door een spleet)
+      // the shank has to be in timber over its whole length (not through air, along a face or through a gap)
       if (head && receiver) { let air = 0; for (let k = 1; k < f.L - 1; k += 2) if (!idx.somewhere(add(f.pos, mul(f.dir, k)))) air++; if (air >= 3) message('error', `Check: screw (${f.label}) runs partly through air (± ${air * 2} mm).`, 'verify.screwAir'); }
       if (!head) message('error', `Check: screw (${f.label}) does not start in wood.`, 'verify.screwBegin');
       else if (!receiver) {
@@ -213,7 +210,7 @@ function fastenings(res, k) {
   return { nB, nS, pairs };
 }
 
-/** Regels 6, 8, 9 en 10: twee schroeven per kruising, scharnieren op één as, grepen, ijzerwaren op hout. */
+/** Rules 6, 8, 9 and 10: two screws per crossing, hinges on one axis, handles, hardware on timber. */
 function crossingsAndHardware(res, k) {
   const { parts, message, name, pairs } = k;
   const single = [...pairs.values()].filter(({ head, n, space }) => n < 2 && space && !head.glued && !head.works && head.kind === 'beam' && head.t <= 45 && (head.rip ?? head.w) >= 70);
@@ -221,7 +218,7 @@ function crossingsAndHardware(res, k) {
     const examples = [...new Set(single.map(({ head, receiver }) => `${name(head)} on ${name(receiver)}`))];
     message('error', `Check: ${single.length} crossing(s) with only 1 screw in a board ≥ 70 mm wide (min. 2, otherwise the board turns or splits): ${examples.slice(0, 3).join(', ')}${examples.length > 3 ? ' …' : ''}.`, 'verify.twoScrews');
   }
-  // 8. scharnieren van één deur/deksel/raam: zelfde vlak en op één draaias (anders draait het niet)
+  // 8. hinges of one door/lid/window: same face and one hinge axis (otherwise it does not turn)
   {
     const groups = new Map();
     for (const e of res.model.hardwareItems ?? []) if (e.hingeAxis) (groups.get(e.group) ?? groups.set(e.group, []).get(e.group)).push(e);
@@ -235,7 +232,7 @@ function crossingsAndHardware(res, k) {
       if (error) message('error', `Check: hinges (${l[0].label}, ${l.length}×, ${g}) are not on one hinge axis – same face and line needed (packer under the hinge that is off).`, 'verify.hingeAxis');
     }
   }
-  // 9. wat open moet (deur, deksel, klep, la, raam) heeft een greep, kruk, knop of handgat
+  // 9. what opens (door, lid, flap, drawer, window) has a handle, lever, knob or hand hole
   {
     const MOTION = /door|\blid\b|flap|drawer|wing|sash|opening window|casement window|double casement/i, HANDLE = /handle|knob|catch|lock|hasp|hand hole|opener|\bstay\b|bolt/i;
     const seenName = new Set();
@@ -248,10 +245,10 @@ function crossingsAndHardware(res, k) {
       if (!ok) { seenName.add(g.name); message('error', `Check: ${g.name} has no handle, knob or hand hole (what must open, you must be able to grip).`, 'verify.handle'); }
     }
   }
-  // 10. ijzerwaren steken niet buiten het meubel uit (een hoekijzer of scharnierblad in de lucht naast het
-  //     meubel is fout); uitgezonderd: wat tegen een muur/gevel komt, voetplaten en klapconsoles
+  // 10. hardware does not stick out of the furniture (a bracket or hinge leaf in the air is wrong); except what goes against a
+  // wall, foot plates and folding brackets
   if (!res.model.aborted && parts.length) {
-    // omhulling: hout én bekleding (plaat, dakleer, glas) – geen ijzerwaren zelf
+    // envelope: timber and cladding (sheet, felt, glass) – not the hardware itself
     const P = [...woodParts(res.model), ...otherShapes(res.model)].flatMap((d) => [...d.lower, ...d.upper]);
     const lo = [0, 1, 2].map((i) => Math.min(...P.map((p) => p[i]))), hi = [0, 1, 2].map((i) => Math.max(...P.map((p) => p[i])));
     const out = new Set();
@@ -265,24 +262,24 @@ function crossingsAndHardware(res, k) {
   }
 }
 
-/** Regel 7 en 11: elk onderdeel zit vast; geen lange schroef dwars door een hoge regel. */
+/** Rules 7 and 11: every part is fixed; no long screw through a high rail. */
 function fixedAndLong(res, k) {
   const { parts, idx, message, name } = k;
   if (!res.model.aborted && parts.length > 1) {
-    // los: uitneembaar deel dat in een sponning/geleider ligt (voorplanken compostbak) – bewust zonder bevestiging
+    // loose: removable part in a rebate or runner (front boards of a compost bin) – deliberately not fixed
     const fixed = new Set(parts.filter((d) => d.glued || d.loose));
     const mark = (p, tol) => { for (const d of idx.candidates(p, tol)) if (!fixed.has(d) && inside(d, p, tol)) fixed.add(d); };
     const pad = (p0, dir, L, tol = 0) => { for (let k = 0.5; k <= L; k += 3) mark(add(p0, mul(dir, k)), tol); };
     for (const f of res.model.fastening) if (f.pos && f.dir) pad(f.pos, f.dir, f.L ?? f.clamp ?? 0);
     for (const g of res.model.holes ?? []) pad(g.pos, g.dir, g.L ?? 0);
     for (const [p1, p2] of res.model.glueLineLines ?? []) { const d = sub(p2, p1), L = len(d); for (let k = 0; k <= L; k += 3) mark(add(p1, mul(d, k / (L || 1))), 3); }
-    // een gebogen lamel (vervolgVan: vormen van één stuk) zit vast als één van zijn vormen vastzit
+    // a bent lamination (continuationFrom: shapes of one piece) is fixed when one of its shapes is
     for (const d of parts) if (d.continuationFrom && fixed.has(d)) fixed.add(/** @type {any} */ (d.continuationFrom));
     for (const d of parts) if (d.continuationFrom && fixed.has(/** @type {any} */ (d.continuationFrom))) fixed.add(d);
     const loose = parts.filter((d) => !fixed.has(d));
     if (loose.length) message('error', `Check: ${loose.length} part(s) are not fixed to anything (no screw, bolt, glue or hole): ${[...new Set(loose.map(name))].slice(0, 4).join(', ')}${loose.length > 4 ? ' …' : ''}.`, 'verify.fixed');
   }
-  // 11. geen lange schroef dwars door een hoge regel om een plank vast te zetten (hoekbalkje-les in CLAUDE.md)
+  // 11. no long screw through a high rail to fix a board (corner cleat, see CLAUDE.md)
   const lang = longScrews(res.model);
   if (lang.length) {
     const kinds = [...new Set(lang.map((x) => `${x.head.name} → ${x.point.name} (${x.screw.L} mm)`))];

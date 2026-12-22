@@ -1,10 +1,9 @@
-// Bouwstenen – basis: lokaal assenstelsel, vastzetten van planken op wat erachter zit,
-// en panelen van planken. De guards uit CLAUDE.md zitten hierin ingebouwd:
-//  - planken vullen een vlak exact (volle planken, rest gerept; of allemaal gelijk);
-//  - elke plank zit vast op elk onderdeel erachter, met 2 schroeven per kruising waar dat kan;
-//  - standaard van binnenuit geschroefd (door het hoekbalkje/de regel/paal heen), dus geen
-//    schroefkoppen in het zichtvlak;
-//  - schroeflengte zo dat de punt ≥ 6 mm onder het zichtvlak blijft.
+// Basic blocks: local axes, fixing boards to whatever is behind them, and panels of boards. The guards of CLAUDE.md are
+// built in:
+//  - boards fill a face exactly (whole boards, the last one ripped; or all equal);
+//  - every board is fixed to every part behind it, with 2 screws per crossing where possible;
+//  - screwed from the inside by default (through the corner cleat, rail or post), so no screw heads in the visible face;
+//  - screw length such that the point stays ≥ 6 mm below the visible face.
 import { inside, norm, clip } from '../core/geo.js';
 import { parseSize } from '../core/catalogue.js';
 import { distributeBoards } from './distribute.js';
@@ -13,12 +12,12 @@ import { screwType } from './parameters.js';
 const dot = (a, c) => a[0] * c[0] + a[1] * c[1] + a[2] * c[2];
 
 /**
- * Lokaal assenstelsel: u en v horizontaal (as-parallel), z omhoog.
- *   const A = assen(b, { o: [x, y, z], u: [1, 0, 0], v: [0, 1, 0] });
- *   A.blok('Regel', '45x70', [u0, v0, z0], [u1, v1, z1]);
+ * Local axes: u and v horizontal (parallel to the world axes), z up.
+ * const A = axes(b, { o: [x, y, z], u: [1, 0, 0], v: [0, 1, 0] });
+ * A.block('Rail', '45x70', [u0, v0, z0], [u1, v1, z1]);
  */
 export function axes(b, { o = [0, 0, 0], u = [1, 0, 0], v = [0, 1, 0], w = null } = {}) {
-  const Z = w ?? [0, 0, 1];                                // w: derde as (standaard omhoog; schuin voor een rugvlak)
+  const Z = w ?? [0, 0, 1];                                // w: third axis (up by default; sloping for a backrest)
   const p = (a, c, z) => [0, 1, 2].map((i) => o[i] + a * u[i] + c * v[i] + z * Z[i]);
   const d = (a, c, z) => [0, 1, 2].map((i) => a * u[i] + c * v[i] + z * Z[i]);
   const rel = (q) => [q[0] - o[0], q[1] - o[1], q[2] - o[2]];
@@ -34,28 +33,28 @@ export function axes(b, { o = [0, 0, 0], u = [1, 0, 0], v = [0, 1, 0], w = null 
     },
     screw(pos, dir, o2) { return b.screw({ pos: p(...pos), dir: norm(d(...dir)), ...o2 }); },
     hole(pos, dir, o2) { return b.hole({ pos: p(...pos), dir: norm(d(...dir)), ...o2 }); },
-    /** omvang [min, max] van een onderdeel langs een lokale as ('u' | 'v' | 'z') */
+    /** extent [min, max] of a part along a local axis ('u' | 'v' | 'z') */
     extent(part, as) { const f = A[as + 'Of']; const xs = [...part.lower, ...part.upper].map(f); return [Math.min(...xs), Math.max(...xs)]; },
-    /** nieuw assenstelsel binnen dit (verschoven en/of met andere u/v-richting) */
+    /** new axes within these (shifted and/or with another u/v direction) */
     sub({ o: o2 = [0, 0, 0], u: u2 = [1, 0, 0], v: v2 = [0, 1, 0] } = {}) { return axes(b, { o: p(...o2), u: d(...u2), v: d(...v2) }); },
   };
   return A;
 }
 
 /**
- * Schuin vlak met de nok langs x (dakvlak, deksel op een schuin dak): Q(s, x, h) is het punt op afstand s langs de
- * helling d (in het yz-vlak, vanaf o), op x langs de nok en h langs de normaal n (bv. de dikte van het beschot).
- *   const Q = schuinVlak(P0, [0, cos, sin], [0, -sin, cos]);
- *   b.deel({ poly: [Q(s0, x0), Q(s0, x1), Q(s1, x1), Q(s1, x0)], n, … });
+ * Sloping plane with the ridge along x (roof plane, lid on a sloping roof): Q(s, x, h) is the point at distance s along
+ * slope d (in the yz plane, from o), at x along the ridge and h along normal n (e.g. the thickness of the boarding).
+ * const Q = bevelledSurface(P0, [0, cos, sin], [0, -sin, cos]);
+ * b.part({ poly: [Q(s0, x0), Q(s0, x1), Q(s1, x1), Q(s1, x0)], n, … });
  */
 export function bevelledSurface(o, d, n = [0, 0, 0]) {
   return (s, x, h = 0) => [x, o[1] + s * d[1] + h * n[1], o[2] + s * d[2] + h * n[2]];
 }
 
 /**
- * Hoekbalkje, gangbare maten rond 30 mm: buiten geïmpregneerde läkt 28 × 45 liggend (28 hoog, 45 tegen de regel),
- * binnen geschaafd grenen 21 × 33 rechtop (33 hoog, 21 tegen de regel). h = hoogte (de schroef van onderaf gaat
- * daardoor), b = maat dwars op de regel.
+ * Corner cleat, common sizes around 30 mm: outdoors treated läkt 28 × 45 flat (28 high, 45 against the rail), indoors planed
+ * pine 21 × 33 upright (33 high, 21 against the rail). h = height (the screw from below goes through it), b = size across
+ * the rail.
  */
 export const CORNER_CLEAT = {
   outside: { size: '28x45', h: 28, b: 45, groups: ['pressureTreated', 'batten'] },
@@ -63,20 +62,20 @@ export const CORNER_CLEAT = {
 };
 
 /**
- * Hoekbalkje (liggend) tegen een regel of wand, bovenkant gelijk met de bovenkant ervan: een plank erop wordt van
- * onderaf met een korte schroef door het balkje vastgezet – nooit een lange schroef dwars door een hoge regel
- * (hoekbalkje-les). Gelijmd en om de ≤ 250 mm opzij in de regel geschroefd. Werkt in elk assenstelsel (ook schuin).
- *   A: assen (u langs de regel, v dwars, z omhoog); u0/u1: lengte; v: vlak van de regelzijde; kant: ±1 (het balkje
- *   ligt aan die kant van het vlak); z: bovenkant; buiten: läkt 28 × 45, anders grenen 21 × 33;
- *   ontvang: hoeveel hout de regel achter het vlak heeft (voor de schroeflengte)
- * Geeft { deel, h, b, onder(u, {ontvang, label, dv}) }: onder() zet een schroef van onderaf door het balkje in de plank
- * (dv: verschuiving dwars vanaf het hart van het balkje).
+ * Corner cleat (lying) against a rail or wall, flush with its top: a board on it is fixed from below with a short screw
+ * through the cleat, never with a long screw through a high rail. Glued and screwed sideways into the rail every ≤ 250 mm.
+ * Works in any axes (sloping too).
+ * A: axes (u along the rail, v across, z up); u0/u1: length; v: plane of the rail side; side: ±1 (the cleat lies on that
+ * side of the plane); z: top; outside: läkt 28 × 45, otherwise pine 21 × 33; receive: how much timber the rail has
+ * behind the plane (for the screw length)
+ * Returns { part, h, b, lower(u, {receive, label, dv}) }: lower() drives a screw from below through the cleat into the board
+ * (dv: shift across from the centre of the cleat).
  */
 export function cornerCleat(A, { name = 'Corner cleat', u0, u1, v, side = 1, z, outside = true, receive = 45, label = 'corner cleat–rail (+ glue)', remark = 'against the rail, top flush; glue and screw' }) {
   const m = outside ? CORNER_CLEAT.outside : CORNER_CLEAT.inside, { h, b: bb } = m;
   const va = side > 0 ? v : v - bb;
-  // geëxtrudeerd over de dikte van de lat: liggend (h is de dikte) vanaf de onderkant omhoog, rechtop (b is de dikte)
-  // vanaf het zijvlak tegen de regel
+  // extruded over the thickness of the lath: flat (h is the thickness) from the underside up, upright (b is the thickness)
+  // from the side face against the rail
   const poly = h <= bb ? [[u0, va, z - h], [u1, va, z - h], [u1, va + bb, z - h], [u0, va + bb, z - h]] : [[u0, va, z - h], [u1, va, z - h], [u1, va, z], [u0, va, z]];
   const part = A.part(name, m.size, poly, h <= bb ? [0, 0, 1] : [0, 1, 0], [1, 0, 0], { groups: m.groups, length: u1 - u0, remark });
   const n = Math.max(2, Math.ceil((u1 - u0 - 40) / 250) + 1), ins = Math.min(30, receive - 6);
@@ -85,7 +84,7 @@ export function cornerCleat(A, { name = 'Corner cleat', u0, u1, v, side = 1, z, 
     A.b.screw({ pos: A.p(u, v + side * bb, z - h / 2), dir: A.d(0, -side, 0), through: bb, receive, insertion: ins, type: screwType(bb + ins, outside), label });
   }
   A.b.glue(1);
-  // dv: verschuiving dwars op het balkje vanaf het hart (bv. een smalle plank die maar half over het balkje ligt)
+  // dv: shift across the cleat from its centre (e.g. a narrow board that covers only half the cleat)
   const lower = (u, { receive: tp, label: lb = 'board–corner cleat (from below)', dv = 0 }) => {
     const ins2 = Math.max(9, Math.min(tp - 6, 25));
     A.b.screw({ pos: A.p(u, v + side * bb / 2 + dv, z - h), dir: A.d(0, 0, 1), through: h, receive: tp, insertion: ins2, type: screwType(h + ins2, outside), label: lb });
@@ -93,12 +92,12 @@ export function cornerCleat(A, { name = 'Corner cleat', u0, u1, v, side = 1, z, 
   return { part, h, b: bb, lower };
 }
 
-/** Onderdeel op een punt (wereldcoördinaten), behalve de genoemde. */
+/** Part at a point (world coordinates), except the given ones. */
 export function componentAt(b, pt, except = [], filter = null) {
   return b.parts.find((x) => !except.includes(x) && (!filter || filter.test(x.name)) && inside(x, pt, -2));
 }
 
-/** Aaneengesloten stukken langs s waar hetzelfde onderdeel achter het punt f(s) zit. */
+/** Continuous stretches along s where the same part lies behind the point f(s). */
 function pieces(b, f, s0, s1, except, filter) {
   const out = []; let cur = null;
   for (let s = s0 + 5; s <= s1 - 5; s += 2) {
@@ -112,10 +111,9 @@ function pieces(b, f, s0, s1, except, filter) {
 const positions = (a, c) => { const L = c - a; if (L < 260) return [(a + c) / 2]; const n = Math.max(2, Math.ceil(L / 500) + 1); return Array.from({ length: n }, (_, i) => a + 40 + (i * (L - 80)) / (n - 1)); };
 
 /**
- * Plank vastzetten op alles wat erachter zit. De plank beslaat [r0, r1] dwars en [s0, s1] in de lengte;
- * achter(s, r) geeft het wereldpunt net achter de plank, rOf(wereldpunt) de r-coördinaat.
- * plaats(s, r, onderdeel) zet de schroef. Per onderdeel 2 schroeven binnen de overlap
- * (boven elkaar als het past, anders naast elkaar), lange overlappen om de ± 50 cm.
+ * Fixes a board to everything behind it. The board covers [r0, r1] across and [s0, s1] along; rear(s, r) gives the world
+ * point just behind the board, rOf(world point) the r coordinate, place(s, r, part) drives the screw. 2 screws per part
+ * within the overlap (above each other if possible, otherwise side by side), long overlaps every ± 50 cm.
  */
 export function fasten(b, { r0, r1, s0, s1, rear, rOf, place, except = [], filter = null }) {
   const hw = r1 - r0, mid = (r0 + r1) / 2, per = new Map();
@@ -136,10 +134,10 @@ export function fasten(b, { r0, r1, s0, s1, rear, rOf, place, except = [], filte
   return n;
 }
 
-/** Schroeftype bij een totale lengte (houtschroef binnen, terras-/constructieschroef langer). */
-export { screwType };   // staat in parameters.js
+/** Screw type for a total length (wood screw indoors, decking or structural screw when longer). */
+export { screwType };   // is in parameters.js
 
-/** Verdeling van planken over [a0, a1]: 'vol' = volle planken + laatste gerept, 'gelijk' = allemaal even breed. */
+/** Distribution of boards over [a0, a1]: 'full' = whole boards + the last one ripped, 'equal' = all the same width. */
 export function distribution(a0, a1, w, gap, kind = 'full') {
   if (kind === 'full') return distributeBoards(a0, a1, w, gap, 60);
   let n = Math.max(1, Math.ceil((a1 - a0 + gap) / (w + gap) - 1e-9));
@@ -149,11 +147,11 @@ export function distribution(a0, a1, w, gap, kind = 'full') {
 }
 
 /**
- * Paneel van planken in het vlak v = vlak; de planken liggen aan de kant `kant` (+1/−1) van dat vlak,
- * de ondergrond (regels, hoekbalkjes, palen) aan de andere kant.
- *   richting 'liggend': planken lang langs u (s = u), gestapeld langs z (r = z)
- *   richting 'staand' : planken lang langs z (s = z), naast elkaar langs u (r = u)
- * bevestiging 'binnen' (standaard): van achteren door de ondergrond in de plank; 'buiten': door de plank.
+ * Panel of boards in the plane v = surface; the boards lie on side `side` (+1/−1) of it, the support (rails, corner
+ * cleats, posts) on the other side.
+ * direction 'lying'  : boards along u (s = u), stacked along z (r = z)
+ * direction 'upright': boards along z (s = z), side by side along u (r = u)
+ * fastening 'inside' (default): from behind through the support into the board; 'outside': through the board.
  */
 export function panel(A, { name, size, s: [s0, s1], r: [r0, r1], surface, side = 1, direction = 'lying', distribution: kind = 'full', gap = 3, fastening = 'inside', label = undefined, filter = null, extra = {}, outside = false, visible = undefined }) {
   if (visible !== undefined) extra = { ...extra, visible };
@@ -179,7 +177,7 @@ export function panel(A, { name, size, s: [s0, s1], r: [r0, r1], surface, side =
         if (through + ins > 160) return;
         A.screw(loc(farOff), [0, side, 0], { through, receive: t, insertion: ins, type: screwType(through + ins, outside), label: `${label ?? name.toLowerCase()} (from inside)` });
       } else if (fastening === 'rear') {
-        // van de buitenkant door de plank in de steun (achterwand tegen de muur): korte schroef, punt binnen de steun
+        // from outside through the board into the support (back panel against the wall): short screw, point within the support
         const [a, c] = A.extent(d, 'v'), deep = Math.abs((side > 0 ? a : c) - surface), ins = Math.max(9, Math.min(30, deep - 5));
         A.screw(loc(surface + side * t), [0, -side, 0], { through: t, receive: deep, insertion: ins, type: screwType(t + ins, outside), label: `${label ?? name.toLowerCase()} (from behind)` });
       } else {
@@ -191,9 +189,8 @@ export function panel(A, { name, size, s: [s0, s1], r: [r0, r1], surface, side =
 }
 
 /**
- * Horizontale laag planken (bodem, legplank, bovenblad, zitting) in het vlak z = vlak; planken lang
- * langs u, naast elkaar langs v; kant +1 = de planken liggen bovenop het vlak.
- * bevestiging 'binnen': van onderaf door de ondergrond (regel, lat, balkje) omhoog in de plank.
+ * Horizontal layer of boards (bottom, shelf, top, seat) in the plane z = surface; boards along u, side by side along v;
+ * side +1 = the boards lie on top of the plane. fastening 'inside': from below through the support (rail, lath, cleat).
  */
 export function layer(A, { name, size, s: [s0, s1], r: [r0, r1], surface, side = 1, distribution: kind = 'full', gap = 3, fastening = 'inside', label, filter = null, extra = {}, glued = false, outside = false, visible = undefined }) {
   if (visible !== undefined) extra = { ...extra, visible };
@@ -210,7 +207,7 @@ export function layer(A, { name, size, s: [s0, s1], r: [r0, r1], surface, side =
     place: (s, r, d) => {
       if (fastening === 'inside') {
         const [a, c] = A.extent(d, 'z'), farOff = side > 0 ? a : c, through = Math.abs(surface - farOff), ins = Math.max(9, t - 6);
-        if (through + ins > 160) return;                   // ondergrond te hoog (bv. een paal tot de vloer): daar niet
+        if (through + ins > 160) return;                   // support too high (e.g. a post down to the floor): not there
         A.screw([s, r, farOff], [0, 0, side], { through, receive: t, insertion: ins, type: screwType(through + ins, outside), label: `${label ?? name.toLowerCase()} (from below)` });
       } else A.screw([s, r, surface + side * t], [0, 0, -side], { through: t, receive: 45, insertion: 30, type: screwType(t + 30, outside), label: label ?? name.toLowerCase() });
     },
@@ -218,18 +215,18 @@ export function layer(A, { name, size, s: [s0, s1], r: [r0, r1], surface, side =
   return { boards: every, distribution: pl.map((x) => x.q) };
 }
 
-/** Pocket-hole schroeven aan het eind van een regel, in het naastliggende onderdeel (onzichtbaar aan de binnenkant). */
+/** Pocket-hole screws at the end of a rail into the part next to it (invisible on the inside). */
 export function pocket(A, { pos, dir, n = 2, dz = 20, label, through = 12, receiveThickness = 45 }) {
-  const insertion = Math.max(10, Math.min(25, receiveThickness - 7));   // punt blijft binnen het ontvangende deel
+  const insertion = Math.max(10, Math.min(25, receiveThickness - 7));   // the point stays within the receiving part
   for (let i = 0; i < n; i++) A.screw([pos[0], pos[1], pos[2] + (n > 1 ? (i - (n - 1) / 2) * dz : 0)], dir, { through, receive: receiveThickness, insertion, type: 'skewScrew', label: `${label} (pocket hole, inside)` });
 }
 
 /**
- * Hoekklos (hoekbalkje): een balkje in de binnenhoek van twee (of meer) onderdelen, van binnenuit
- * in elk onderdeel geschroefd – in plaats van pocket holes of schroeven door een zichtvlak.
- *   hoekklos(A, { van: [u0, v0, z0], tot: [u1, v1, z1], doelen: [{ dir: [-1, 0, 0], dikte: 45, label }] })
- * dir = richting van de klos naar het onderdeel; dikte = dikte van dat onderdeel in die richting.
- * Per doel twee schroeven (verdeeld over de langste zijde van het contactvlak), + lijm.
+ * Corner block: a batten in the inside corner of two or more parts, screwed into each from the inside, instead of pocket
+ * holes or screws through a visible face.
+ * cornerBlock(A, { from: [u0, v0, z0], to: [u1, v1, z1], targets: [{ dir: [-1, 0, 0], thickness: 45, label }] })
+ * dir = direction from the block to the part; thickness = thickness of that part in that direction. Two screws per target
+ * (spread over the longest side of the contact face), + glue.
  */
 export function cornerBlock(A, { from, to, targets, name = 'Corner block', size = '45x45', remark = 'glue and screw', extra = {} }) {
   const k = A.block(name, size, from, to, { remark, ...extra });
@@ -247,30 +244,30 @@ export function cornerBlock(A, { from, to, targets, name = 'Corner block', size 
   return k;
 }
 
-export { clip };   // knip staat in kern/geo.js; ontwerpen importeren hem ook via de bouwstenen
+export { clip };   // clip is in core/geo.js; designs import it through the blocks too
 
 
 /**
- * Hoeklatten over de vier verticale hoeken van een rechthoekige bak/kist (romp L × B, wanden t dik, de lange wanden
- * over de volle lengte): een lat op de kopse kant (x = ±L/2), gelijk met de lange wand, dekt de kopse kanten van de
- * lange wandplanken (kist-les). Van binnenuit vastgeschroefd door de hoekpaal (pp × pp, in de hoek binnen de wanden)
- * en de kopse wandplank; de punt blijft ≥ 5 mm onder het zichtvlak. Bij een paal ≥ 80 van buiten met houtplugjes.
+ * Corner laths over the four vertical corners of a rectangular box (body L × B, walls t thick, the long walls over the full
+ * length): a lath on the end (x = ±L/2), flush with the long wall, covers the end grain of the long boards. Screwed from
+ * the inside through the corner post (pp × pp, in the corner inside the walls) and the end board; the point stays ≥ 5 mm
+ * below the visible face. With a post ≥ 80 from outside, with wood plugs.
  * @param {any} b
  * @param {{ L: number, B: number, t: number, pp: number, z0: number, z1: number, size: string, extra?: any,
- *           type?: string, label?: string }} o
- * @returns {number} de dikte van de lat (zoveel steekt hij buiten de romp)
+ * type?: string, label?: string }} o
+ * @returns {number} thickness of the lath (how far it sticks out of the body)
  */
 export function cornerLaths(b, { L, B, t, pp, z0, z1, size, extra = {}, type = 'structuralScrew5', label = 'corner post–corner batten (from inside, + glue)' }) {
   const { t: tl, w: wl } = parseSize(size);
   const xi = L / 2 - t, yi = B / 2 - t;
-  // langste constructieschroef (50–100 per 10, dan 120) waarvan de punt ≥ 5 mm onder het zichtvlak blijft
+  // longest structural screw (50–100 by 10, then 120) whose point stays ≥ 5 mm below the visible face
   const through = pp + t, insertion = Math.max(...[50, 60, 70, 80, 90, 100, 120].filter((l) => l <= through + tl - 5)) - through;
   const zs = z1 - z0 > 260 ? [z0 + 50, (z0 + z1) / 2, z1 - 50] : [z0 + 40, z1 - 40];
   for (const sx of [1, -1]) for (const sy of [1, -1]) {
     const y0 = sy > 0 ? B / 2 - wl : -B / 2;
     b.block({ name: 'Corner trim', section: size, ...extra, min: [sx > 0 ? L / 2 : -L / 2 - tl, y0, z0], max: [sx > 0 ? L / 2 + tl : -L / 2, y0 + wl, z1], remark: 'edges lightly rounded; covers the end grain of the long wall' });
-    const yS = sy * ((B / 2 - wl + yi) / 2);                 // in de hoekpaal én de lat
-    // een dikke paal (≥ 80) kun je niet van binnenuit door: dan van buiten, verzonken en gestopt met een houtplugje
+    const yS = sy * ((B / 2 - wl + yi) / 2);                 // in the corner post and the lath
+    // a thick post (≥ 80) cannot be screwed through from inside: then from outside, countersunk and filled with a wood plug
     if (pp >= 80) for (const z of zs) b.screw({ pos: [sx * (L / 2 + tl), yS, z], dir: [-sx, 0, 0], through: tl, insertion: 50, type, label: 'corner batten–corner post (from outside, countersunk + wood plug, + glue)' });
     else for (const z of zs) b.screw({ pos: [sx * (xi - pp), yS, z], dir: [sx, 0, 0], through, insertion, type, label });
   }

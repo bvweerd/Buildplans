@@ -1,5 +1,5 @@
-// Opbergboxen: maten van IKEA SAMLA en de vakmaat die erbij hoort (boxenstelling in kasten.js, open stelling in
-// palletstelling.js). Maten lengte × breedte × hoogte mét deksel (mm, ikea.com), met een ruime vulmassa per box.
+// Storage boxes: sizes of IKEA SAMLA and the bay they need (box rack in cabinets.js, open rack in palletRack.js). Sizes
+// length × width × height with lid (mm, ikea.com), with a generous filled weight per box.
 
 export const BOXES = {
   samla5: { name: 'SAMLA 5 l', L: 280, W: 200, H: 140, kg: 3 },
@@ -11,10 +11,10 @@ export const BOXES = {
   samla130: { name: 'SAMLA 130 l', L: 790, W: 570, H: 430, kg: 35 },
 };
 
-/** Ruimte tussen de boxen en de wanden, boven het deksel (eruit kantelen) en achter de box. */
+/** Space between the boxes and the walls, above the lid (to tip it out) and behind the box. */
 export const CLEARANCE = { side: 15, upper: 30, rear: 10 };
 
-/** Parameters: welke box, hoe hij in het vak staat en hoeveel naast elkaar. */
+/** Parameters: which box, how it stands in the bay and how many side by side. */
 /** @returns {import('../types').ParameterDef[]} */
 export function boxParameters({ defaultValue = 'samla22', perBay = 2 } = {}) {
   return [
@@ -25,9 +25,8 @@ export function boxParameters({ defaultValue = 'samla22', perBay = 2 } = {}) {
 }
 
 /**
- * Vak voor de gekozen boxen: bw/bd = breedte/diepte van één box zoals hij in het vak staat, cw = vrije breedte van
- * het vak, hr = vrije hoogte, d = benodigde diepte; last(D) = lijnlast (N/mm) op een legplank van D diep, per 300 mm
- * diepte (zoals b.buiging in kast.js rekent).
+ * Bay for the chosen boxes: bw/bd = width/depth of one box as it stands in the bay, cw = clear width, hr = clear height,
+ * d = depth needed; load(D) = line load (N/mm) on a shelf D deep, per 300 mm depth (as b.bending in cabinet.js does).
  */
 export function boxBay(p) {
   const x = BOXES[p.box], wide = p.direction === 'wide';
@@ -37,12 +36,12 @@ export function boxBay(p) {
     cw: p.perBay * bw + (p.perBay + 1) * CLEARANCE.side,
     hr: x.H + CLEARANCE.upper,
     d: bd + CLEARANCE.rear,
-    /** gewicht per mm vakbreedte (N/mm) als het vak vol staat */
+    /** weight per mm of bay width (N/mm) when the bay is full */
     q: (x.kg * 9.81) / (bw + CLEARANCE.side),
   };
 }
 
-/** Inforegel: hoeveel boxen, en hoeveel ruimte ertussen en erboven. */
+/** Info line: how many boxes, and how much space between and above them. */
 export function boxInfo(p, n, cw, hr) {
   const { x, bw } = boxBay(p);
   return ['Boxes', `${n} × ${x.name} (${x.L / 10} × ${x.W / 10} × ${x.H / 10} cm), ${p.perBay} per bay, ${Math.round((cw - p.perBay * bw) / (p.perBay + 1))} mm in between, ${Math.round(hr - x.H)} mm above the lid`];

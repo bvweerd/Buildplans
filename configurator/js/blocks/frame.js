@@ -1,15 +1,15 @@
-// Frames: regels tussen poten (zitframe, onderstel, bodemregels) en een lattenbodem met spleten.
-//  - regel:       horizontale regel als blok, per eind schroeven door de poot/regel ervoor in de kopse kant;
-//  - lattenbodem: latten naast elkaar op twee (of meer) regels, van boven op elke regel geschroefd.
+// Frames: rails between legs (seat frame, underframe, bottom rails) and a slatted base with gaps.
+//  - rail:        horizontal rail as a block, per end screws through the leg/rail in front of it into the end grain;
+//  - slattedBase: slats side by side on two or more rails, screwed from above to every rail.
 import { parseSize } from '../core/catalogue.js';
 import { distributeBoards } from './distribute.js';
 
 /**
- * Regel langs u of v (lokaal assenstelsel A uit basis.js) van van = [u, v, z] tot tot = [u, v, z]. Per eind een rij
- * schroeven op de hoogtes zs, midden op de regel: `eindes` = [[a, richting], …] met a de buitenkant van het stuk
- * waar de schroef doorheen gaat (langs de regel) en richting ±1 naar de regel toe; door = dikte van dat stuk.
- *   regel(A, { naam: 'Langsregel', maat: '45x95', van: [70, 0, 305], tot: [1130, 45, 400], langs: 'u',
- *              eindes: [[0, 1], [1200, -1]], door: 70, zs: [328, 376], label: 'poot–langsregel' })
+ * Rail along u or v (axes A from basis.js) from `from` = [u, v, z] to `to` = [u, v, z]. Per end a row of screws at heights
+ * zs, in the middle of the rail: `ends` = [[a, direction], …] with a the outside of the piece the screw goes through (along
+ * the rail) and direction ±1 towards the rail; through = thickness of that piece.
+ * rail(A, { name: 'Long rail', size: '45x95', from: [70, 0, 305], to: [1130, 45, 400], along: 'u',
+ * ends: [[0, 1], [1200, -1]], through: 70, zs: [328, 376], label: 'leg–long rail' })
  */
 export function rail(A, { name, size, from, to, along = 'u', ends = [], through, zs, receive = 300, insertion = 60, type = 'structuralScrew6', label, extra = {} }) {
   const d = A.block(name, size, from, to, extra);
@@ -21,10 +21,9 @@ export function rail(A, { name, size, from, to, along = 'u', ends = [], through,
 }
 
 /**
- * Lattenbodem (opslagvak, kist): latten naast elkaar langs u over [a0, a1] (volle latten, de laatste gerept; spleet
- * voor afwatering), elk over v = [v0, v1], onderkant in z. Elke lat wordt van boven op elke regel geschroefd
- * (regels = v van het midden van elke regel): 2 schroeven naast elkaar als de lat ≥ 70 breed is (perRegel 2), anders 1.
- * Geeft de latten terug.
+ * Slatted base (storage bay, box): slats side by side along u over [a0, a1] (whole slats, the last one ripped; gap for
+ * drainage), each over v = [v0, v1], underside at z. Every slat is screwed from above to every rail (rails = v of the middle
+ * of each rail): 2 screws side by side when the slat is ≥ 70 wide (perRail 2), otherwise 1. Returns the slats.
  */
 export function slattedBase(A, { name = 'Bottom slat', size, u: [a0, a1], v: [v0, v1], z, gap = 15, rails, perRail = 2, receive = 45, insertion = 25, type = 'structuralScrew5', label }) {
   const { t, w } = parseSize(size);

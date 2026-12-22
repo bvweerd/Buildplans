@@ -1,5 +1,4 @@
-// Stuklijst, zaagplan (optimalisatie op standaardlengtes), bevestigingsmiddelen,
-// afwerking en kostenraming.
+// Parts list, cutting plan (optimised for standard lengths), fastenings, finish and cost estimate.
 
 import { area } from '../core/geo.js';
 
@@ -10,10 +9,10 @@ const r1 = (x) => Math.round(x * 10) / 10;
 const GROUP_ORDER = ['worktop_oak', 'saunaRoom', 'birchPlywood', 'douglas', 'hardFibreboard', 'structural', 'batten', 'gluedPanel_pine', 'mdf', 'panel', 'planed', 'plywood', 'dowelRod', 'joinery', 'deckingBoards', 'deckingBoards_spruce', 'pressureTreated'];
 const groupRang = (id) => { const i = GROUP_ORDER.indexOf(id); return i < 0 ? GROUP_ORDER.length : i; };
 
-// ---------- stuklijst ----------
+// ---------- parts list ----------
 export function makePartsList(parts) {
   const map = new Map();
-  // een gebogen lamel bestaat uit meerdere rechte vormen; alleen de eerste (met de ontwikkelde lengte) telt als stuk
+  // a bent lamination consists of several straight shapes; only the first (with the developed length) counts as a piece
   for (const d of parts.filter((x) => !x.continuationFrom)) {
     const hk = [Math.abs(d.angleA), Math.abs(d.angleB)].map((h) => h.toFixed(1)).sort().join('/');
     const key = d.kind === 'sheet'
@@ -30,8 +29,8 @@ export function makePartsList(parts) {
   return list;
 }
 
-// ---------- zaagplan ----------
-/** Voorraad-tekst "45x95 1200, 800\n45x145: 2000" → [{maat, lengte}] */
+// ---------- cutting plan ----------
+/** Stock text "45x95 1200, 800\n45x145: 2000" → [{size, length}] */
 export function parseStock(text) {
   const out = [];
   for (const line of String(text ?? '').split(/\n|;/)) {
@@ -43,14 +42,13 @@ export function parseStock(text) {
 }
 
 /**
- * Per (groep, doorsnede): verdeel alle stukken over planken.
- *  - eerst eigen reststukken (voorraad, gratis), daarna koopbare lengtes
- *  - zaagsnede (3 mm) per snede, gemeten langs de plank (schuine snede: /cos α)
- *  - afkortverlies (10 mm) aan het begin van elke gekochte plank
- *  - stukken met parallelle verstekken (poten, schoren) worden in elkaar
- *    genest: de schuine snede wordt gedeeld (bespaart w·tan α per stuk)
- *  - first-fit-decreasing voor elke kandidaatlengte, daarna elke plank naar de
- *    goedkoopste passende lengte; de goedkoopste totaaloplossing wint
+ * Per (group, section): divides all pieces over boards.
+ * - first your own offcuts (stock, free), then lengths for sale
+ * - kerf (3 mm) per cut, measured along the board (angled cut: /cos α)
+ * - trimming loss (10 mm) at the start of every bought board
+ * - pieces with parallel mitres (legs, braces) are nested: they share the angled cut (saves w·tan α per piece)
+ * - first-fit-decreasing for every candidate length, then every board to the cheapest length that fits; the cheapest
+ * total wins
  */
 export function makeCutPlan(partsList, cat, stockList = []) {
   const kerf = cat.sawCut, head = cat.trimLoss, minRest = cat.offcutUsable;
@@ -63,7 +61,7 @@ export function makeCutPlan(partsList, cat, stockList = []) {
     if (r.strips > 1) { (perSegmentPart.get(k).strips ??= []).push(...Array.from({ length: r.count }, () => ({ pos: r.pos, length: r.length, name: r.name, n: r.strips }))); continue; }
     for (let i = 0; i < r.count; i++) perSegmentPart.get(k).pieces.push({ pos: r.pos, length: r.length, name: r.name, corner: par ? Math.abs(r.angleA) : 0, angleA: Math.abs(r.angleA), angleB: Math.abs(r.angleB), w: r.w });
   }
-  // stroken (lamellen) die in de lengte uit één plank worden gezaagd: per n even lange stroken één stuk plank
+  // strips (laminations) ripped from one board: per n strips of the same length one piece of board
   for (const sec of perSegmentPart.values()) {
     if (!sec.strips) continue;
     const st = sec.strips.sort((a, b) => b.length - a.length);
@@ -73,7 +71,7 @@ export function makeCutPlan(partsList, cat, stockList = []) {
     }
     delete sec.strips;
   }
-  // benodigde lengte als `s` na `vorige` op dezelfde plank komt
+  // length needed when `s` follows the previous piece on the same board
   const needed = (previous, s) => {
     if (previous && s.corner > 0 && Math.abs(previous.corner - s.corner) < 0.05) {
       const t = Math.tan(rad(s.corner));
@@ -101,13 +99,13 @@ export function makeCutPlan(partsList, cat, stockList = []) {
     const pieces = sec.pieces.slice().sort((a, b) => b.length - a.length);
     const options = cat.lengthOptions(sec.group, sec.section);
     const maxL = options[options.length - 1].length;
-    // 1. eigen voorraad
+    // 1. own stock
     const vr = stockList.filter((v) => v.size === sec.section).map((v) => ({ cap: v.length, length: v.length, used: 0, pieces: [], stock: true, pricePerM: 0 }))
       .sort((a, b) => a.cap - b.cap);
     const rest = [];
     for (const s of pieces) if (!place(vr, s, null)) rest.push(s);
     const vrUsed = vr.filter((p) => p.pieces.length);
-    // 2. kopen
+    // 2. buy
     let best = { boards: [], costs: 0, total: 0 };
     if (rest.length) {
       best = null;
@@ -153,8 +151,8 @@ export function makeCutPlan(partsList, cat, stockList = []) {
       utilisation: bought ? netBought / bought : 1,
     });
   }
-  // platen: per stuk de smalste passende plaatbreedte (limfog) of stroken uit een
-  // plaat (multiplex); daarna de lengtes FFD over de borden/stroken verdelen
+  // sheets: per piece the narrowest board width that fits (limfog) or strips from a sheet (plywood); then divide the lengths
+  // over the boards or strips (FFD)
   const sheets = makeSheetPlan(partsList, cat);
   const sum = (f) => result.reduce((t, x) => t + f(x), 0);
   const total = {
@@ -166,7 +164,7 @@ export function makeCutPlan(partsList, cat, stockList = []) {
   return { sections: result, sheets, total, stockUsed };
 }
 
-// ---------- plaatplan ----------
+// ---------- sheet plan ----------
 function makeSheetPlan(partsList, cat) {
   const kerf = cat.sawCut;
   const groups = new Map();
@@ -177,12 +175,12 @@ function makeSheetPlan(partsList, cat) {
   }
   const out = [];
   for (const g of groups.values()) {
-    // formaten [breedte, lengte]
+    // formats [width, length]
     const formats = cat.sheetFormats(g.kind, g.thickness);
-    const stripsModel = cat.sheetIsStrips(g.kind); // multiplex: stroken naast elkaar uit één plaat
+    const stripsModel = cat.sheetIsStrips(g.kind); // plywood: strips side by side from one sheet
     if (stripsModel) {
-      // multiplex: per formaat stroken maken (per breedte, lengtes FFD), daarna
-      // stroken van verschillende breedte naast elkaar op platen verdelen (FFD)
+      // plywood: make strips per format (per width, lengths FFD), then divide strips of different widths side by side over the
+      // sheets (FFD)
       let best = null;
       for (const [fb, fl] of formats) {
         const pieces = g.pieces.slice().sort((a, b) => b.b - a.b || b.l - a.l);
@@ -218,7 +216,7 @@ function makeSheetPlan(partsList, cat) {
       });
       continue;
     }
-    // limfog (vaste breedtes): per stuk de smalste passende breedte, lengtes FFD
+    // limfog (fixed widths): per piece the narrowest width that fits, lengths FFD
     const perB = new Map();
     for (const s of g.pieces.sort((a, b) => b.l - a.l)) {
       const candidate = formats.filter(([fb, fl]) => fb >= s.b && fl >= s.l);
@@ -231,7 +229,7 @@ function makeSheetPlan(partsList, cat) {
       const lengths = formats.filter(([fb]) => fb === sb).map(([, fl]) => fl).sort((a, c) => a - c);
       const maxL = lengths[lengths.length - 1];
       if (pieces.some((s) => s.l > maxL)) continue;
-      // FFD in panelen van maximale lengte, daarna elk paneel naar de goedkoopste passende lengte
+      // FFD in panels of the largest length, then every panel to the cheapest length that fits
       const strips = [];
       for (const s of pieces) {
         let st = strips.find((x) => x.used + s.l <= maxL + 1e-6);
@@ -255,7 +253,7 @@ function makeSheetPlan(partsList, cat) {
   return out;
 }
 
-// ---------- bevestiging ----------
+// ---------- fastening ----------
 function packaging(count, options) {
   if (!options?.length) return { text: `${count} pcs`, pcs: count };
   const o = [...options].sort((a, b) => a - b);
@@ -303,9 +301,9 @@ export function makeFasteningList(fix, cat, { glueLine = 0, outside = true, othe
   return lines;
 }
 
-// ---------- afwerking ----------
+// ---------- finish ----------
 export function makeFinish(parts, cat, finishId) {
-  // d.afwerken === false: niet schilderen (regelwerk); d.afwerkFactor: deel van het oppervlak (bv. alleen buitenkant)
+  // d.finishing === false: do not paint (framing); d.applyFinishFactor: share of the surface (e.g. only the outside)
   parts = parts.filter((d) => d.finishing !== false);
   const m2 = parts.reduce((s, d) => s + area(d) * (d.applyFinishFactor ?? 1), 0) / 1e6;
   const lines = [];
@@ -313,7 +311,7 @@ export function makeFinish(parts, cat, finishId) {
   if (a && finishId !== 'none') {
     const liter = (m2 * a.layers) / a.coverage_m2_per_l * 1.1;
     const vp = a.packs ?? [];
-    // goedkoopste combinatie (kleine knapzak op 0,05 l nauwkeurig)
+    // cheapest combination (small knapsack, accurate to 0.05 l)
     const step = 0.05, N = Math.ceil(liter / step);
     const best = new Array(N + 1).fill(Infinity), choice = new Array(N + 1).fill(null);
     best[0] = 0;

@@ -1,5 +1,5 @@
-// Tab Inkoop: hout, plaat, bevestigingsmiddelen, afwerking en totaal. Zuiver: res → html.
-// De Zweedse winkelnaam (naam_sv) staat er in elke taal bij: daarmee vind je het artikel in de bouwmarkt.
+// Shopping tab: timber, sheets, fastenings, finish and total. Pure: res → html. The Swedish shop name (name_sv) is shown in
+// every language: that is how you find the article in the shop.
 import { esc, dec, m, short, kr, section, t } from '../markup.js';
 
 const tableData = (heads, rows) => `<div class="tableWrap"><table><thead><tr>${heads.map(([k, n]) => `<th${n ? ' class="n"' : ''}>${t(k)}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>`;

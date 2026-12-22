@@ -1,8 +1,8 @@
-// Downloads: 3D (PNG, GLB, OBJ), werktekeningen (SVG) en lijsten (CSV).
+// Downloads: 3D (PNG, GLB, OBJ), working drawings (SVG) and lists (CSV).
 import { fileName, csvText, sawRows, purchaseRows } from './derived.js';
 import { t } from './markup.js';
 
-/** Biedt een blob aan als download. */
+/** Offers a blob as a download. */
 export function download(blob, name) {
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob); a.download = name;
@@ -13,7 +13,7 @@ export function download(blob, name) {
 const csv = (rows) => new Blob([csvText(rows)], { type: 'text/csv' });
 
 /**
- * Koppelt de downloadknoppen. maakTekeningen() zorgt dat toestand.svgs actueel is.
+ * Connects the download buttons. makeDrawings() makes sure state.svgs is up to date.
  * @param {any} state
  * @param {{ makeDrawings: () => void }} actions
  */
@@ -28,7 +28,7 @@ export function coupleDownloads(state, { makeDrawings }) {
   $('#dlPurchase').addEventListener('click', () => download(csv(purchaseRows(state.res, state.cat)), name(`${t('shopping-list')}.csv`)));
   $('#dlSvg').addEventListener('click', () => {
     makeDrawings();
-    // na elkaar, anders blokkeert de browser de meervoudige download
+    // one after the other, otherwise the browser blocks the multiple download
     state.svgs.forEach((s, i) => setTimeout(() => download(new Blob([s], { type: 'image/svg+xml' }), name(`${t('sheet')}${i + 1}.svg`)), i * 300));
   });
 }

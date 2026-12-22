@@ -1,7 +1,7 @@
-// Tab Montage: montagestappen, sterkte en de uitleg en uitkomst van de automatische controle. Zuiver: res → html.
+// Assembly tab: steps, strength, and the explanation and result of the automatic check. Pure: res → html.
 import { esc, dec, t } from '../markup.js';
 
-/** Wat de automatische controle (controle.js) naloopt, in gewone taal. */
+/** What the automatic check (verify.js) looks at, in plain words. */
 const CHECK_RULES = [
   'Parts must not intersect (3D collision test).',
   'Every bolt must pass through wood along its full length; bolt holes ≥ 2·d from the edge and ≥ 4·d from the end grain.',

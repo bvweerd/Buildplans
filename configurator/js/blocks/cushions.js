@@ -1,6 +1,5 @@
-// Standaardkussens bij banken: een rij zitkussens (+ rugkussens) in 3D en in de bestellijst.
-// Werkt met een afbeelding van lokale coördinaten naar de wereld, zodat ook gedraaide zitvlakken
-// (hoekbank) en schuine ruggen (tuinbank, schommelbank) kunnen.
+// Standard cushions on benches: a row of seat cushions (+ back cushions) in 3D and in the shopping list. Works with a mapping
+// from local coordinates to the world, so turned seats (corner bench) and sloping backs work too.
 import { norm } from '../core/geo.js';
 
 export const MARKS = {
@@ -13,17 +12,17 @@ export const cushionParameter = (defaultValue = 'none') => ({
 });
 
 /**
- * Rij kussens langs een zitting.
- *   lengte: beschikbare lengte (mm) langs u · diepte: beschikbare zitdiepte vanaf de voorkant
- *   zit(u, v): wereldpunt op de bovenkant zitting (u langs de bank vanaf het begin, v vanaf de voorkant naar achter)
- *   rug(u, s): wereldpunt op de voorkant van de rug, s langs de rug omhoog vanaf de zitting (optioneel)
- *   nRug: normaal van de rug naar voren (wereld) · as: lengterichting (wereld)
- * Geeft het aantal kussens terug.
+ * Row of cushions along a seat.
+ * length: available length (mm) along u · depth: available seat depth from the front
+ * seat(u, v): world point on top of the seat (u along the bench from its start, v from the front to the back)
+ * back(u, s): world point on the front of the back, s up along the back from the seat (optional)
+ * nBack: normal of the back to the front (world) · as: long direction (world)
+ * Returns the number of cushions.
  */
 export function cushionRow(b, { mark = 'ikea', length, depth, seat, back = null, nBack = null, as, label = '' }) {
   const m = MARKS[mark];
   if (!m) return 0;
-  // kussens mogen samen 40 mm breder zijn dan de zitting (ze drukken iets in); dan worden ze 1–2 cm smaller getekend
+  // the cushions together may be 40 mm wider than the seat (they give a little); then they are drawn 1–2 cm smaller
   const [kb0, kd, kh] = m.seat, n = Math.floor((length + 40) / kb0);
   if (n < 1) return 0;
   const kb = Math.min(kb0, (length - 4) / n);

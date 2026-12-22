@@ -1,4 +1,4 @@
-// Tabs Werktekening en Handleiding: de SVG-bladen in een omhulsel. Zuiver: svg's → html.
+// Tabs with drawings and manual: the SVG pages in a wrapper. Pure: svgs → html.
 import { t } from '../markup.js';
 
 /** @param {string[]} svgs */

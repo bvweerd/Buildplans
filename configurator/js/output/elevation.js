@@ -1,13 +1,11 @@
-// Aanzichten en zichtbaarheid, gedeeld door de werktekeningen en de handleiding:
-//  - VIEWS (voor, zij, boven, iso) en de projectie op het papier;
-//  - tekenVolgorde: schildersalgoritme met scheidingsvlakken;
-//  - verborgen: ligt er hout tussen een punt (schroefkop, lijmnaad) en de kijker (ray-marching langs de kijkrichting).
-//
-// Wat per onderdeel en per aanzicht vastligt, wordt één keer berekend en onthouden: de projectie en omhulling per
-// deel, de onderlinge volgorde per paar delen, en per punt en deel of het deel de zichtlijn blokkeert. Tekening en
-// handleiding vragen dat voor verschillende deelverzamelingen (hele model, samenstelling, stap) en delen het zo.
-// De caches zijn WeakMaps op de (onveranderlijke) onderdelen en punten: ze verdwijnen met het model en veranderen
-// de uitvoer niet – het resultaat is bit voor bit hetzelfde als zonder cache.
+// Views and visibility, shared by the working drawings and the manual:
+//  - VIEWS (front, side, upper, iso) and the projection on paper;
+//  - drawOrder: painter's algorithm with separating planes;
+//  - hidden: is there timber between a point (screw head, glue line) and the viewer (ray marching along the view).
+// What is fixed per part and view is calculated once: projection and hull per part, order per pair, and per point and part
+// whether the part blocks the line of sight. Drawing and manual ask this for different sets of parts (whole model,
+// assembly, step) and share it. The caches are WeakMaps on the (immutable) parts and points: they vanish with the model
+// and do not change the output.
 import { dot, sub, add, mul, norm, insideStrict } from '../core/geo.js';
 
 export const VIEWS = {
@@ -17,10 +15,10 @@ export const VIEWS = {
   iso: { d: norm([-1, 1, -1]), r: norm([1, 1, 0]), u: norm([-1, 1, 2]), title: 'ISOMETRIC' },
 };
 
-/** Projectie op het papiervlak van aanzicht V: [rechts, omhoog]. */
+/** Projection on the paper plane of view V: [right, up]. */
 export const proj = (p, V) => [dot(p, V.r), dot(p, V.u)];
 
-/** Cache per sleutelobject, per aanzicht: WeakMap(obj) → Map(V) → waarde. */
+/** Cache per key object, per view: WeakMap(obj) → Map(V) → value. */
 function perElevation() {
   const wm = new WeakMap();
   return {
@@ -29,11 +27,10 @@ function perElevation() {
   };
 }
 
-// ---------- tekenvolgorde (schildersalgoritme met scheidingsvlakken) ----------
-// Voor twee convexe, niet-overlappende delen bestaat er een vlak (een zijvlak
-// van een van beide) dat ze scheidt. Het deel aan de kant van de kijker wordt
-// later getekend. Daarna topologisch sorteren; bij een cyclus valt het terug op diepte.
-function enclosure(pts) { // convexe omhulling 2D (monotone chain)
+// ---------- drawing order (painter's algorithm with separating planes) ----------
+// For two convex parts that do not overlap there is a plane (a face of one of them) that separates them. The part on the
+// viewer's side is drawn later. Then a topological sort; with a cycle it falls back on depth.
+function enclosure(pts) { // convex hull 2D (monotone chain)
   const p = pts.slice().sort((a, b) => a[0] - b[0] || a[1] - b[1]);
   const kr = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
   const lo = [], hi = [];
@@ -42,7 +39,7 @@ function enclosure(pts) { // convexe omhulling 2D (monotone chain)
   return lo.slice(0, -1).concat(hi.slice(0, -1));
 }
 
-function overlap2D(A, B, eps = 0.5) { // scheidende-as-test; geeft overlapdiepte (0 = los)
+function overlap2D(A, B, eps = 0.5) { // separating axis test; returns the overlap depth (0 = apart)
   let min = Infinity;
   for (const P of [A, B]) for (let i = 0; i < P.length; i++) {
     const a = P[i], b = P[(i + 1) % P.length];
@@ -56,7 +53,7 @@ function overlap2D(A, B, eps = 0.5) { // scheidende-as-test; geeft overlapdiepte
 }
 
 const infoCache = perElevation();
-/** Projectie, omhulling en diepte van één deel in aanzicht V. */
+/** Projection, hull and depth of one part in view V. */
 function info(d, V) {
   const c = infoCache.get(d, V);
   if (c) return c;
@@ -69,7 +66,7 @@ function info(d, V) {
   });
 }
 
-/** 1: B ligt vóór A (B later tekenen), -1: andersom, 0: onbekend. */
+/** 1: B lies in front of A (draw B later), -1: the reverse, 0: unknown. */
 function front(A, B, V) {
   for (const [P, Q, sg] of [[A, B, 1], [B, A, -1]]) {
     const qPts = info(Q, V).pts;
@@ -84,7 +81,7 @@ function front(A, B, V) {
 }
 
 const pairCache = perElevation();
-/** Overlap op het papier en volgorde van het geordende paar (A, B); null als de omhullende rechthoeken los liggen. */
+/** Overlap on paper and order of the pair (A, B); null when the bounding rectangles are apart. */
 function pair(A, B, V) {
   let m = pairCache.get(A, V);
   if (!m) m = pairCache.set(A, V, new WeakMap());
@@ -99,16 +96,16 @@ function pair(A, B, V) {
   return out;
 }
 
-/** Statistiek: hoe vaak de volgorde een kring had die op overlap werd gebroken (alleen ter informatie). */
+/** How often the order had a cycle that was broken on overlap (information only). */
 export const statistics = { cycles: 0 };
 
-/** Tekenvolgorde (achter → voor) van `delen` in aanzicht V. */
+/** Drawing order (rear → front) of `parts` in view V. */
 export function drawOrder(parts, V) {
   const n = parts.length;
   const inf = parts.map((d) => info(d, V));
   const na = Array.from({ length: n }, () => []);
   const inDegrees = new Array(n).fill(0);
-  const weight = Array.from({ length: n }, () => []); // inkomende eisen met overlapdiepte
+  const weight = Array.from({ length: n }, () => []); // incoming demands with overlap depth
   for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) {
     const p = pair(parts[i], parts[j], V);
     if (!p) continue;
@@ -119,7 +116,7 @@ export function drawOrder(parts, V) {
   for (let k = 0; k < n; k++) {
     let choose = -1;
     for (let i = 0; i < n; i++) if (!done[i] && inDegrees[i] === 0 && (choose < 0 || inf[i].depth > inf[choose].depth)) choose = i;
-    if (choose < 0) { // kring: breek de zwakste eisen (kleinste zichtbare overlap)
+    if (choose < 0) { // cycle: break the weakest demands (smallest visible overlap)
       statistics.cycles++;
       let best = Infinity;
       for (let i = 0; i < n; i++) if (!done[i]) {
@@ -133,16 +130,15 @@ export function drawOrder(parts, V) {
   return follow;
 }
 
-// ---------- zichtbaarheid (ray-marching) ----------
-// Een punt is verborgen als een monsterpunt op de zichtlijn naar de kijker (p − k·V.d, k = start, start + stap, …
-// < 1500 mm) strikt in een deel ligt. Per (punt, aanzicht, monstering) en per deel wordt dat één keer bepaald.
-// Snel en toch exact: per zijvlak is "monsterpunt binnen" lineair in k; dat geeft een k-interval waarbuiten geen
-// monster kan liggen (met ruime marge voor afronding). Alleen de monsters binnen dat interval worden echt getoetst,
-// met precies dezelfde berekening als voorheen.
+// ---------- visibility (ray marching) ----------
+// A point is hidden when a sample on the line of sight to the viewer (p − k·V.d, k = start, start + step, … < 1500 mm) lies
+// strictly inside a part; determined once per (point, view, sampling) and part. Fast yet exact: per face "sample inside" is
+// linear in k, which gives an interval of k outside which no sample can lie (with a wide margin for rounding). Only the
+// samples within it are really tested.
 const TOL = -0.5, MARGIN = 1e-3, RANGE = 1500;
 
 const blockCache = perElevation();
-/** Blokkeert deel d de zichtlijn vanaf `pos` (sleutel: het object `item`) in aanzicht V? */
+/** Does part d block the line of sight from `pos` (key: object `item`) in view V? */
 function blocks(item, pos, V, start, step, d) {
   const key = `${start}/${step}`;
   let per = blockCache.get(item, V);
@@ -150,7 +146,7 @@ function blocks(item, pos, V, start, step, d) {
   let m = per.get(key);
   if (!m) per.set(key, (m = new WeakMap()));
   if (m.has(d)) return m.get(d);
-  // k-interval waarin het punt binnen alle zijvlakken kan liggen: a + b·k < TOL (+ marge)
+  // interval of k in which the point can lie inside all faces: a + b·k < TOL (+ margin)
   let lo = -Infinity, hi = Infinity;
   for (const v of d.surfaces) {
     const a = dot(sub(pos, v.c), v.n), b = -dot(V.d, v.n), limit = TOL + MARGIN - a;
@@ -167,10 +163,10 @@ function blocks(item, pos, V, start, step, d) {
 }
 
 /**
- * Ligt er een deel uit `delen` (dat door `filter` komt) tussen `pos` en de kijker? `item` is het object waar het
- * punt bij hoort (bevestiging, lijmnaad) en dient als cachesleutel.
+ * Is there a part of `parts` (that passes `filter`) between `pos` and the viewer? `item` is the object the point belongs to
+ * (fastening, glue line) and is the cache key.
  * @param {object} item @param {number[]} pos @param {any} V @param {any[]} parts
- * @param {{ start: number, step: number, filter?: (d: any) => boolean }} monstering
+ * @param {{ start: number, step: number, filter?: (d: any) => boolean }} sampling
  */
 export function hidden(item, pos, V, parts, { start, step, filter }) {
   return parts.some((d) => (!filter || filter(d)) && blocks(item, pos, V, start, step, d));

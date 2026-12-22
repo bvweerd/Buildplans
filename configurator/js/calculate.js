@@ -1,4 +1,4 @@
-// Koppelt een ontwerp + parameters aan model, lijsten, controle en kosten.
+// Connects a design + parameters to model, lists, checks and costs.
 import { Builder, everyShapes } from './core/model.js';
 import { limits } from './core/geo.js';
 import { makePartsList, makeCutPlan, makeFasteningList, makeFinish, makeCosts, parseStock } from './analysis/lists.js';
@@ -13,11 +13,11 @@ export function defaultParams(design) {
 
 /**
  * @param {import('./types').Design} design
- * @param {Record<string, any>} params   instellingen (ontbrekende krijgen de standaardwaarde)
+ * @param {Record<string, any>} params   settings (missing ones get the default)
  * @param {import('./core/catalogue.js').Catalogue} cat
  * @param {object} [options]
- * @param {string} [options.stock]  tekst met eigen reststukken, bv. "45x95 1200, 800"
- * @param {any} [options.sales]   {uurtarief, opslag, slijtage, efficientie} (zie analyse/verkoop.js)
+ * @param {string} [options.stock]  text with own offcuts, e.g. "45x95 1200, 800"
+ * @param {any} [options.sales]   {hourlyRate, markup, wear, efficiency} (see analysis/sales.js)
  */
 export function calculate(design, params, cat, options = {}) {
   const p = { ...defaultParams(design), ...params };
@@ -33,10 +33,10 @@ export function calculate(design, params, cat, options = {}) {
     console.error(e);
   }
   b.closeBuildUp();
-  b.doubled = doubleUpScrews(b);                // regel: min. 2 schroeven per kruising bij brede planken (vangnet)
-  b.hidden = hideScrews(b);                   // regel: geen schroefkoppen in zichtvlakken
-  b.deriveAssemblies();                           // deeltekeningen, na de correcties (met hun schroeven)
-  b.glueSeams = glueSeams(b);                          // voor de tekeningen
+  b.doubled = doubleUpScrews(b);                // rule: at least 2 screws per crossing in wide boards (safety net)
+  b.hidden = hideScrews(b);                   // rule: no screw heads in visible faces
+  b.deriveAssemblies();                           // part drawings, after the corrections (with their screws)
+  b.glueSeams = glueSeams(b);                          // for the drawings
   const partsList = makePartsList(b.parts);
   const cutPlan = makeCutPlan(partsList, cat, parseStock(options.stock));
   for (const s of cutPlan.sections) for (const pl of s.boards) if (pl.too_long) b.message('error', `Piece ${s.section} does not fit in a length you can buy.`, 'material.sawLength');

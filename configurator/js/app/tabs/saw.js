@@ -1,4 +1,4 @@
-// Tab Zaaglijst: stuklijst, materiaalbalans, zaagplan, reststukken en plaatindeling. Zuiver: res → html.
+// Cut list tab: parts list, material balance, cutting plan, offcuts and sheet layout. Pure: res → html.
 import { esc, dec, m, short, section, t } from '../markup.js';
 import { offcuts } from '../derived.js';
 

@@ -1,5 +1,5 @@
-// Toestand van de configurator (één object in plaats van losse globals), instellingen per gebruiker
-// (localStorage) en het ontwerp + de instellingen in de adresbalk (#id?a=1&b=2).
+// State of the configurator, settings per user (localStorage) and the design + its settings in the address bar
+// (#id?v=2&a=1&b=2).
 import { DEFAULT_VALUE_SALES } from '../analysis/sales.js';
 import { defaultParams } from '../calculate.js';
 import { readParams, writeParams } from './params.js';
@@ -7,10 +7,10 @@ import { migrateStorage, readLink, writeLink } from './migrate.js';
 
 try { migrateStorage(localStorage); } catch { /* private mode */ }
 
-/** Instellingen per gebruiker, onthouden in deze browser. */
+/** Settings per user, remembered in this browser. */
 export const storage = {
   read(k, std) { try { const v = localStorage.getItem('buildplans.' + k); return v == null ? std : JSON.parse(v); } catch { return std; } },
-  write(k, v) { try { localStorage.setItem('buildplans.' + k, JSON.stringify(v)); } catch { /* privémodus */ } },
+  write(k, v) { try { localStorage.setItem('buildplans.' + k, JSON.stringify(v)); } catch { /* private mode */ } },
 };
 
 export const state = {
@@ -18,24 +18,24 @@ export const state = {
   /** @type {any} */ viewer: null,
   /** @type {any} */ design: null,
   /** @type {Record<string, any>} */ params: {},
-  /** resultaat van bereken() @type {any} */ res: null,
+  /** result of calculate() @type {any} */ res: null,
   tab: '3d',
-  /** werktekeningen en handleiding (SVG), pas gemaakt als de tab open gaat @type {string[]} */ svgs: [],
+  /** working drawings and manual (SVG), made only when their tab opens @type {string[]} */ svgs: [],
   /** @type {string[]} */ hlSvgs: [],
   drawingOutdated: true,
   manualOutdated: true,
   sales: { ...DEFAULT_VALUE_SALES, ...storage.read('sales', {}) },
-  /** eigen reststukken, één per regel @type {string} */ stock: storage.read('stock', ''),
+  /** own offcuts, one per line @type {string} */ stock: storage.read('stock', ''),
 };
 
-/** Ontwerp en instellingen uit de adresbalk; onbekend ontwerp → het eerste. */
+/** Design and settings from the address bar; unknown design → the first one. */
 export function readHash(designs) {
   const { id, query } = readLink(location.hash);
   const o = designs.find((x) => x.id === id) ?? designs[0];
   return { o, p: readParams(o, query) };
 }
 
-/** Zet het huidige ontwerp en de afwijkende instellingen in de adresbalk (zonder geschiedenis). */
+/** Puts the current design and its changed settings in the address bar (without history). */
 export function writeHash({ design, params }) {
   const h = writeLink(design.id, writeParams(params, defaultParams(design)));
   if (location.hash !== h) history.replaceState(null, '', h);

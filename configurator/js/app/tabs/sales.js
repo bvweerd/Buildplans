@@ -1,8 +1,8 @@
-// Tab Verkoop (alleen in beheermodus): adviesprijs, prijsopbouw en tijdschatting. Zuiver: res → html.
+// Sales tab (administrator only): suggested price, its build-up and the estimate of time. Pure: res → html.
 import { esc, dec, kr, t } from '../markup.js';
 import { residualValue } from '../derived.js';
 
-/** Minuten als "u:mm". @param {number} min */
+/** Minutes as "h:mm". @param {number} min */
 const hours = (min) => `${Math.floor(min / 60)}:${String(Math.round(min % 60)).padStart(2, '0')}`;
 
 const KNOW = [

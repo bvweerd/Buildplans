@@ -1,24 +1,23 @@
-// Werktijd-schatting en verkoopprijs-suggestie (hobbymatig).
-// Tijden zijn vuistregels voor één persoon met afkortzaag, accuboor en
-// schuurmachine; pas ze aan na je eerste eigen bouwervaringen.
+// Estimate of working time and suggested price (as a hobby). The times are rules of thumb for one person with a mitre saw,
+// cordless drill and sander; adjust them to your own experience.
 import { woodParts } from '../core/model.js';
 
 
 export const DEFAULT_VALUE_SALES = { hourlyRate: 150, markup: 15, wear: 15, efficiency: 100 };
 
 const MIN = {
-  setup: 30,          // materiaal halen uit schuur, opstellen, opruimen
-  markOut: 1.5,     // per onderdeel
-  squareCut: 1,     // per snede
-  mitreCut: 3,    // per snede (instellen + proefsnede)
-  ripping: 4,          // per meter in de lengte zagen
-  bolt: 6,            // boren Ø11, inkloppen, aandraaien
-  screw: 0.8,       // incl. voorboren waar nodig
-  pocket: 1.5,        // pocket-gat boren + schroef
-  glueLine: 1,            // per verbinding
-  sandingPerM2: 15,   // K80 + K120, randen afronden
+  setup: 30,          // fetch material, set up, clear up
+  markOut: 1.5,     // per part
+  squareCut: 1,     // per cut
+  mitreCut: 3,    // per cut (setting + test cut)
+  ripping: 4,          // per metre of ripping
+  bolt: 6,            // drill Ø11, knock in, tighten
+  screw: 0.8,       // including pilot holes where needed
+  pocket: 1.5,        // drill pocket hole + screw
+  glueLine: 1,            // per joint
+  sandingPerM2: 15,   // grit 80 + 120, round the edges
   finishingPerM2PerLayer: 8,
-  mountingSurcharge: 0.2, // 20 % extra voor passen, haaks zetten, klemmen
+  mountingSurcharge: 0.2, // 20 % extra for fitting, squaring, clamping
 };
 
 export function estimateHours(res) {

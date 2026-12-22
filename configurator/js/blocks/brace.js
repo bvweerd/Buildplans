@@ -1,16 +1,16 @@
-// Schuine verbindingen (schuine-verbinding-les in CLAUDE.md): elk schuin stuk ligt met beide eindvlakken volledig aan.
-//  - schoor:  diagonaal tussen twee klampen/regels in een vlak (Z-deur, staldeur, hek);
-//  - korbeel: 45° in de hoek tussen paal en balk (A-frame, pergola, stelling, console), haaks op beide afgezaagd.
+// Sloping joints: every sloping piece bears fully with both end faces.
+//  - brace: diagonal between two ledges or rails in one plane (Z door, stable door, gate);
+//  - knee:  45° in the corner between post and beam (A-frame, pergola, rack, bracket), cut square to both.
 import { add, mul, sub, norm, clip } from '../core/geo.js';
 import { parseSize } from '../core/catalogue.js';
 
 /**
- * Schoor tussen twee klampen/regels in een vlak (Z-deur, staldeur, hek): de hartlijn loopt van de binnenhoek
- * onder (u0, v0) naar de binnenhoek boven (u1, v1); de uiteinden zijn zó afgezaagd dat de schoor met een vlakke
- * snede óp de klamp drukt (geen puntcontact) en met een korte haakse neus gelijk ligt met het eind van de klamp.
- *   A: assen (u = langs de klamp, v = dikte-richting, z = omhoog); (u0, v0)/(u1, v1) = (u, z) van de binnenhoeken
- *   vlak: v van de achterkant van de schoor (hij wordt in +v geëxtrudeerd); maat: doorsnede (bv. '22x95')
- * Geeft { deel, hart(u) → v } terug (hart: hartlijn, voor de schroefposities).
+ * Brace between two ledges or rails in one plane: the centre line runs from the inside corner below (u0, v0) to the inside
+ * corner above (u1, v1); the ends are cut so that the brace presses on the ledge with a flat face (no point contact) and
+ * ends flush with the ledge with a short square nose.
+ * A: axes (u = along the ledge, v = thickness, z = up); (u0, v0)/(u1, v1) = (u, z) of the inside corners
+ * surface: v of the back of the brace (extruded in +v); size: section (e.g. '22x95')
+ * Returns { part, centre(u) → v } (centre line, for the screw positions).
  */
 export function brace(A, { name = 'Brace', size, u0, v0, u1, v1, surface = 0, remark = undefined, extra = {} }) {
   const { t, w } = parseSize(size);
@@ -30,17 +30,17 @@ export function brace(A, { name = 'Brace', size, u0, v0, u1, v1, surface = 0, re
 }
 
 /**
- * Korbeel onder 45° in de binnenhoek tussen paal en balk. Beide benen zijn r lang (gemeten vanaf de hoek); de
- * uiteinden zijn haaks op paal en balk afgezaagd, dus de korbeel ligt met een vlakke snede van w·√2 tegen elk.
- *   hoek: de binnenhoek (punt op het vlak van de paal én het vlak van de balk, aan de achterkant van de korbeel)
- *   paal / balk: eenheidsvectoren vanuit de hoek langs de paal (van de balk af) en langs de balk (van de paal af)
- *   n: extrusierichting (dikte van de korbeel), r: beenlengte, maat: doorsnede (breedte = de kant in het vlak)
- *   breedte: werkelijke breedte als die afwijkt (gerept: geef dan ook extra.rip)
- *   bevestiging (optioneel, de gangbare regel): schroeven dóór de korbeel, haaks op de snede, k mm van de paal of
- *     balk en a mm van het uiteinde, in het hart van de dikte (± spreid); per eind { ontvang, inslag, type, label }:
- *       bevestiging: { a: 55, paal: { ontvang: 70, inslag: 35, type, label }, balk: { … } }
- *     Zonder bevestiging doet het ontwerp het zelf (bv. door de paal in de korbeel + een hoekijzer aan de balk).
- * Geeft { deel, h45, punt(dir, k) } terug.
+ * Knee brace at 45° in the inside corner between post and beam. Both legs are r long (from the corner); the ends are square
+ * to post and beam, so the brace bears with a flat face of w·√2 on each.
+ * corner: the inside corner (on the face of the post and of the beam, at the back of the brace)
+ * post / beam: unit vectors from the corner along the post (away from the beam) and along the beam (away from the post)
+ * n: extrusion direction (thickness), r: leg length, size: section (width = the side in the plane)
+ * width: real width when it differs (ripped: then also pass extra.rip)
+ * fastening (optional, the usual rule): screws through the brace, square to the cut, k mm from the post or beam and a mm
+ * from the end, in the middle of the thickness (± spread); per end { receive, insertion, type, label }:
+ * fastening: { a: 55, post: { receive: 70, insertion: 35, type, label }, beam: { … } }
+ * Without fastening the design does it itself (e.g. through the post into the brace + a bracket on the beam).
+ * Returns { part, h45, point(dir, k) }.
  */
 export function knee(b, { name = 'Knee brace', size, corner, post, beam, r, n, width = undefined, remark = 'both ends 45°', extra = {}, fastening = null }) {
   const h45 = (width ?? parseSize(size).w) * Math.SQRT2;

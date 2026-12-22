@@ -1,8 +1,6 @@
-// Geometriemodel: elk onderdeel is een vlakke (convexe) contour die over een
-// dikte wordt geëxtrudeerd. Daarmee zijn rechte balken, schuin afgekorte
-// poten (parallellogram) en platen allemaal hetzelfde soort object.
-//
-// Wereldassen: X = lengte meubel, Y = diepte, Z = omhoog. Eenheid mm.
+// Geometry model: every part is a flat (convex) outline extruded over a thickness. Straight beams, legs cut at an
+// angle (parallelogram) and sheets are therefore all the same kind of object.
+// World axes: X = length of the design, Y = depth, Z = up. Unit mm.
 
 import { parseSize } from './catalogue.js';
 import { template } from '../language.js';
@@ -10,20 +8,19 @@ import { hardwareShape } from './hardwareShape.js';
 import { bendingStrength, creep, GAMMA_D } from './strength.js';
 import { add, sub, mul, dot, cross, len, norm, mean, inside, bounds } from './geo.js';
 
-/** Scharnieren: binnen één groep (deur, deksel, raam) moeten ze op één draaias liggen. */
+/** Hinges: within one group (door, lid, window) they have to share one axis. */
 const HINGES = new Set(['hinge75', 'teeHinge', 'exteriorHinge', 'windowHinge', 'cupHinge']);
-/** IJzerwaren die altijd een plaats op de tekening moeten hebben (via b.beslag). */
+/** Hardware that always needs a place on the drawing (through b.hardware). */
 const PLACE_BOUND = new Set(['bracket70', 'bracket40', 'lidStay', 'postShoe', 'postShoe96', 'joistShoe', 'windowOpener', 'hinge75', 'teeHinge', 'exteriorHinge', 'windowHinge', 'espagnolette', 'cabinHook', 'innerSplice', 'rimLock', 'pullHandle', 'overfallshake', 'towerBolt', 'castor', 'hookSmall', 'liftingEye', 'foldingConsole', 'candleCup', 'footPad', 'footingAnchor40', 'footingAnchor65', 'edgeRail', 'cupHinge', 'legrabox_m', 'legrabox_k', 'legrabox_c', 'legrabox_f', 'levelFoot', 'shelfPin', 'cabinetHanger', 'barHandle', 'barHandle320', 'aventos_hk', 'cabinetConnector', 'worktopConnector', 'slidingDoorHardware', 'plinthGrille']);
 
 const EPS = 0.01;
 
-// ---------- onderdeel ----------
+// ---------- part ----------
 /**
- * Maak een onderdeel uit een vlakke contour (wereldcoördinaten), geëxtrudeerd
- * langs normaal n over dikte t.
- *  as     : richting van de lengte van de plank (voor zaaglijst/detailtekening)
- *  lengte : zaaglengte (punt tot punt). Standaard: lengte van de contour langs `as`.
- *  hoekA/hoekB : afkorthoek t.o.v. haaks (graden) aan begin/eind.
+ * Makes a part from a flat outline (world coordinates), extruded over thickness t along normal n.
+ * as     : direction of the length of the board (for the cut list and the part drawing)
+ * length : sawn length (point to point); default: length of the outline along `as`
+ * angleA/angleB : cutting angle from square (degrees) at start/end
  */
 /** @returns {import('../types').Part} */
 export function makePart(o) {
@@ -31,8 +28,8 @@ export function makePart(o) {
   const U = norm(o.as);
   const V = cross(n, U); // U x V = n
   const lower = o.poly.map((p) => [...p]);
-  // o.verschuif[i]: extra verschuiving van hoekpunt i aan de achterkant (schuin afgezaagde uiteinden,
-  // bv. een schuin staande plank met verticale eindvlakken); zijvlakken moeten vlak blijven
+  // o.shift[i]: extra shift of corner i at the back (bevelled ends, e.g. a sloping board with vertical end faces);
+  // the side faces have to stay flat
   const upper = lower.map((p, i) => add(add(p, mul(n, o.t)), o.translate?.[i] ?? [0, 0, 0]));
   const p0 = lower[0];
   let prof = lower.map((p) => [dot(sub(p, p0), U), dot(sub(p, p0), V)]);
@@ -42,7 +39,7 @@ export function makePart(o) {
   const vmax = Math.max(...prof.map((q) => q[1]));
   prof = prof.map(([u, v]) => [u - umin, v - vmin]);
   const origin = add(p0, add(mul(U, umin), mul(V, vmin)));
-  const part = /** @type {import('../types').Part} */ ({   // vlakken en midden volgen hieronder
+  const part = /** @type {import('../types').Part} */ ({   // faces and middle follow below
     name: o.name,
     role: o.role ?? o.name,
     kind: o.kind ?? 'beam',
@@ -53,7 +50,7 @@ export function makePart(o) {
     length: o.length ?? umax - umin,
     angleA: o.angleA ?? 0,
     angleB: o.angleB ?? 0,
-    sheet: o.sheet, // {soort, dikte, b, l}
+    sheet: o.sheet, // {kind, thickness, b, l}
     n, U, V, origin,
     profile: prof,
     lower, upper,
@@ -90,80 +87,78 @@ function newell(pts) {
   return norm(n);
 }
 
-// ---------- soorten onderdelen ----------
-// `delen` bevat alleen hout en plaat: dat wordt gezaagd, geschroefd, geteld en gecontroleerd. Bekleding (soort
-// 'bekleding') is alleen weergave en gewicht en staat apart: ijzerwaren (met d.beslag) in `beslagVormen`, kussens,
-// dakleer, glas en isolatie in `overigeVormen`. Wat getekend wordt (2D, 3D, handleiding) komt uit alleVormen(): alles in
-// de volgorde van maken (die telt bij de dieptesortering en bij het koppelen van ijzerwaren aan het deel ervóór).
+// ---------- kinds of parts ----------
+// `parts` holds only timber and sheets: those are sawn, screwed, counted and checked. Cladding (kind 'cladding') is only
+// for display and weight and kept apart: hardware (with d.hardware) in `hardwareShapes`; cushions, roofing felt, glass
+// and insulation in `otherShapes`. What is drawn (2D, 3D, manual) comes from everyShapes(): everything in the order it
+// was made (which matters for depth sorting and for linking hardware to the part before it).
 
-/** Is dit onderdeel hout of plaat (geen ijzerwaren, kussen, dakleer, glas)? */
+/** Is this part timber or sheet (not hardware, cushion, roofing felt, glass)? */
 export const isWood = (d) => d.kind !== 'cladding';
-/** Alle onderdelen van hout en plaat. */
 export const woodParts = (model) => model.parts;
-/** Vormen van ijzerwaren: het plaatje uit b.beslag en de extra vormen uit beslagvorm.js (d.beslag.vorm). */
+/** Shapes of hardware: the plate from b.hardware and the extra shapes from hardwareShape.js (d.hardware.shape). */
 export const hardwareParts = (model) => model.hardwareShapes ?? [];
-/** Overige vormen: kussens, dakleer, glas, isolatie, muur ter oriëntatie. */
+/** Other shapes: cushions, roofing felt, glass, insulation, a wall for orientation. */
 export const otherShapes = (model) => model.otherShapes ?? [];
-/** Alles wat getekend wordt (hout, plaat, ijzerwaren, bekleding), in de volgorde van maken. */
+/** Everything that is drawn, in the order it was made. */
 export const everyShapes = (model) => model._order ?? [...model.parts, ...hardwareParts(model), ...otherShapes(model)];
-/** Een deelverzameling in de volgorde van maken (bv. delen + vormen van een samenstelling). */
+/** A subset in the order it was made (e.g. parts + shapes of an assembly). */
 export function inOrder(model, list) {
   const every = everyShapes(model), idx = new Map(every.map((d, i) => [d, i]));
   return [...list].sort((a, b) => (idx.get(a) ?? 0) - (idx.get(b) ?? 0));
 }
 
-/** Alle delen van samenstelling `id` (ook die van geneste samenstellingen erin). */
+/** All parts of assembly `id`, including those of nested assemblies. */
 export function partsFrom(model, id) { return model.parts.filter((d) => d.assembly?.includes(id)); }
-/** Alle vormen (ijzerwaren, bekleding) van samenstelling `id`. */
+/** All shapes (hardware, cladding) of assembly `id`. */
 export function shapesFrom(model, id) { return [...hardwareParts(model), ...otherShapes(model)].filter((d) => d.assembly?.includes(id)); }
 
-// ---------- zichtvlakken ----------
-// Een deel met `zicht` krijgt geen schroefkoppen in zijn zichtvlak (analyse/correcties.js draait ze om):
-//   'boven' – de bovenkant is zichtvlak (blad, zitting, legplank, deksel): schroeven van bovenaf worden verborgen;
-//   'voor'  – de voor-/buitenkant is zichtvlak (rugleuning, paneel, zijplank): schroeven door de dikte worden verborgen.
-// Het ontwerp of de bouwsteen zet `zicht` op b.deel/b.blok/b.plaat; zonder `zicht` geen zichtvlak.
+// ---------- visible faces ----------
+// A part with `visible` gets no screw heads in its visible face (analysis/corrections.js turns them round):
+//   'upper' – the top is visible (table top, seat, shelf, lid): screws from above are hidden;
+//   'front' – the front or outside is visible (backrest, panel, side board): screws through the thickness are hidden.
+// The design or block sets `visible` on b.part/b.block/b.sheet; without it no face counts as visible.
 
-// ---------- Bouwer: API voor ontwerpen ----------
+// ---------- Builder: API for designs ----------
 export class Builder {
-  // Velden die pas ontstaan als een ontwerp ze gebruikt. Declaraties zonder waarde: ze blijven undefined tot
-  // het eerste gebruik (`??=`), net als voorheen; ze staan hier voor de typecontrole en als overzicht.
+  // Fields that exist only when a design uses them (`??=` on first use); declared here for the type check and as overview.
   /** @type {import('../types').Hardware[] | undefined} */ hardwareItems;
   /** @type {import('../types').BuildGroup[] | undefined} */ buildGroups;
   /** @type {import('../types').Strength[] | undefined} */ strength;
-  /** @type {import('../types').Tilt[] | undefined} via kantel(), getoetst in bereken.js */ tiltCases;
+  /** @type {import('../types').Tilt[] | undefined} through tilt(), checked in calculate.js */ tiltCases;
   /** @type {string[] | undefined} */ adjustments;
   /** @type {import('../types').Vec3[][] | undefined} */ chains;
   /** @type {[import('../types').Vec3, import('../types').Vec3][] | undefined} */ glueLineLines;
-  /** @type {boolean | undefined} via afbreken(): de opbouw is gestopt (de controle slaat dan regels over) */ aborted;
-  /** @type {{id: number, name: string, explanation: string, start: number}[] | undefined} open samenstellingen (stapel) */ _asm;
-  /** @type {number} laatst uitgedeelde samenstelling-id */ _asmCounter = 0;
-  /** @type {import('../types').Part[] | undefined} */ _units;   // eerste deel van elke losse eenheid na de eerste
+  /** @type {boolean | undefined} through abort(): building stopped, the checks then skip some rules */ aborted;
+  /** @type {{id: number, name: string, explanation: string, start: number}[] | undefined} open assemblies (stack) */ _asm;
+  /** @type {number} last assembly id given out */ _asmCounter = 0;
+  /** @type {import('../types').Part[] | undefined} */ _units;   // first part of every separate unit after the first
   /** @type {boolean | undefined} */ _unitOpen;
   /** @type {boolean} */ outside;
-  // gezet door bereken.js na de opbouw
+  // set by calculate.js after building
   /** @type {number | undefined} */ doubled;
   /** @type {{flipped: number, cleats: number, pockets: number} | undefined} */ hidden;
   /** @type {unknown[] | undefined} */ glueSeams;
-  /** @type {{name: string, kg: number, e: number, a: number, wide: number, extra: number, H: number, Rd: number, screws: string, door: boolean, ok: boolean}[] | undefined} via toetsScharnieren */ hingeCheck;
+  /** @type {{name: string, kg: number, e: number, a: number, wide: number, extra: number, H: number, Rd: number, screws: string, door: boolean, ok: boolean}[] | undefined} through checkHinges */ hingeCheck;
 
   /**
-   * @param cat       Catalogus
-   * @param groups   toegestane houtgroepen (volgorde = voorkeur)
-   * @param fixMat    materiaal bevestiging (rvs_a2, varmforzinkad, ...)
+   * @param cat      Catalogue
+   * @param groups   allowed timber groups (in order of preference)
+   * @param fixMat   material of the fastenings (stainless_a2, hotDipGalvanised, ...)
    */
   constructor(cat, { groups, fixMat, outside = false }) {
     this.cat = cat;
     this.groups = groups;
     this.fixMat = fixMat;
-    // staat het ontwerp buiten (klimaatklasse 3 bij de sterktecontrole)? Invoer, geen deel van het model: niet opsombaar
+    // does the design stand outside (service class 3 in the strength check)? Input, not part of the model: not enumerable
     Object.defineProperty(this, 'outside', { value: outside, enumerable: false });
-    /** @type {import('../types').Part[]} hout en plaat */
+    /** @type {import('../types').Part[]} timber and sheets */
     this.parts = [];
-    /** @type {import('../types').Part[]} vormen van ijzerwaren (b.beslag, beslagvorm.js) */
+    /** @type {import('../types').Part[]} shapes of hardware (b.hardware, hardwareShape.js) */
     this.hardwareShapes = [];
-    /** @type {import('../types').Part[]} kussens, dakleer, glas, isolatie … (alleen weergave en gewicht) */
+    /** @type {import('../types').Part[]} cushions, roofing felt, glass, insulation … (display and weight only) */
     this.otherShapes = [];
-    /** @type {import('../types').Part[]} alles in de volgorde van maken (zie alleVormen) */
+    /** @type {import('../types').Part[]} everything in the order it was made (see everyShapes) */
     this._order = [];
     /** @type {import('../types').Fastening[]} */
     this.fastening = [];
@@ -178,25 +173,23 @@ export class Builder {
     /** @type {{label: string, value: string}[]} */
     this.info = [];
     /** @type {import('../types').Article[]} */
-    this.other = [];       // extra artikelen: {naam, aantal, prijsSt, verpakkingen, toelichting}
+    this.other = [];       // extra articles: {name, count, unit price, packs, explanation}
     /** @type {{label: string, min: number}[]} */
-    this.extraTime = [];    // extra werk: {label, min}
-    this.glueLine = 0;          // aantal lijmverbindingen (à 5 ml)
+    this.extraTime = [];    // extra work: {label, min}
+    this.glueLine = 0;          // number of glued joints (5 ml each)
     /** @type {import('../types').Assembly[]} */
-    this.assemblies = []; // deeltekeningen: {naam, delen, bev, aantal}
+    this.assemblies = []; // part drawings: {name, parts, fix, count}
     /** @type {import('../types').Hole[]} */
-    this.holes = [];        // boorgaten zonder bevestigingsmiddel (doorvoer ketting, oogbout, kabel): {pos, dir, d, L, label}
+    this.holes = [];        // holes without a fastener (chain, eye bolt, cable): {pos, dir, d, L, label}
   }
 
   /**
-   * Samenstelling (deeltekening): alles wat tussen begin() en eind() wordt gemaakt,
-   * hoort bij die samenstelling. Een tweede samenstelling met dezelfde naam telt
-   * alleen mee in het aantal (wordt één keer getekend).
+   * Assembly (part drawing): everything made between begin() and end() belongs to it. A second assembly with the same
+   * name only adds to the count (it is drawn once).
    */
   /**
-   * Geeft de id van de samenstelling. Elk deel en elke bevestiging die daarna wordt gemaakt, krijgt in
-   * `samenstelling` het pad van open samenstelling-id's (buiten → binnen); geneste samenstellingen (bv. een verlijmd
-   * blad binnen een frame) zijn toegestaan.
+   * Returns the id of the assembly. Every part and fastening made after it gets the path of open assembly ids
+   * (outer → inner) in `assembly`; assemblies may be nested (e.g. a glued top inside a frame).
    * @returns {number}
    */
   begin(name, explanation = '') {
@@ -207,16 +200,16 @@ export class Builder {
   end() {
     const s = this._asm?.pop();
     if (!s) return;
-    (this.buildGroups ??= []).push({ id: s.id, name: s.name, explanation: s.explanation, depth: this._asm.length });   // alle exemplaren (handleiding)
+    (this.buildGroups ??= []).push({ id: s.id, name: s.name, explanation: s.explanation, depth: this._asm.length });   // every copy (manual)
   }
 
-  /** Pad van open samenstellingen voor een nieuw deel of een nieuwe bevestiging (undefined buiten een samenstelling). */
+  /** Path of open assemblies for a new part or fastening (undefined outside an assembly). */
   _asmPad() { return this._asm?.length ? this._asm.map((x) => x.id) : undefined; }
 
-  /** Na ontwerp.bouw: open (niet met eind() gesloten) samenstellingen vervallen; correcties vallen erbuiten. */
+  /** After design.build: assemblies that were not closed with end() lapse; corrections fall outside them. */
   closeBuildUp() { this._asm = undefined; }
 
-  /** Onderdeel weer weghalen (bv. een klos die nergens past); bevestigingen erdoor moet de aanroeper zelf laten. */
+  /** Takes a part away again (e.g. a cleat that fits nowhere); fastenings through it are up to the caller. */
   removeItem(part) {
     for (const list of [this.parts, this.hardwareShapes, this.otherShapes, this._order]) {
       const i = list.indexOf(part);
@@ -225,8 +218,8 @@ export class Builder {
   }
 
   /**
-   * Na de opbouw en de correcties: de deeltekeningen (`samenstellingen`) afleiden uit de id's. Een tweede exemplaar
-   * met dezelfde naam telt alleen mee in het aantal (wordt één keer getekend). Niet-gesloten samenstellingen vervallen.
+   * After building and the corrections: derives the part drawings (`assemblies`) from the ids. A second copy with the
+   * same name only adds to the count (drawn once).
    */
   deriveAssemblies() {
     this.assemblies = [];
@@ -238,11 +231,11 @@ export class Builder {
     }
   }
 
-  /** Boorgat (komt op de tekeningen, niet in de bestellijst): pos = begin, dir = boorrichting, L = diepte. */
+  /** Drilled hole (on the drawings, not in the shopping list): pos = start, dir = drilling direction, L = depth. */
   /**
-   * Boorgat zonder bevestigingsmiddel. `tot`: tweede middelpunt → een sleuf (handgat/greepgat: 2 gaten Ø d, ertussen
-   * uitzagen). Gaten vanaf Ø20 (invlieggat, handgat, kabelgat) worden ook als opening getekend (3D en aanzichten):
-   * een donkere vorm op het intree- en uittreevlak van het deel waar het gat in zit.
+   * Hole without a fastener. `to`: second centre → a slot (hand hole: 2 holes Ø d, saw out between them). Holes from Ø20
+   * (nest box entrance, hand hole, cable hole) are also drawn as an opening (3D and elevations): a dark shape on the face
+   * of the part where the hole goes in and comes out.
    */
   hole({ pos, dir, d, L, label, to }) {
     /** @type {import('../types').Hole} */
@@ -252,7 +245,7 @@ export class Builder {
     if (d >= 20) this._holeOpening(g);
   }
 
-  /** Opening van een gat (alleen weergave): de omtrek loodrecht op het gat, geprojecteerd op het zijvlak van het deel. */
+  /** Opening of a hole (display only): the outline square to the hole, projected on the face of the part. */
   _holeOpening(g) {
     const part = this.parts.find((dd) => inside(dd, add(g.pos, mul(g.dir, 1.5)), 0.3));
     if (!part) return;
@@ -266,10 +259,10 @@ export class Builder {
       for (let i = 0; i <= n; i++) { const a = Math.PI / 2 + (i * Math.PI) / n; outline.push([r * Math.cos(a), r * Math.sin(a)]); }
     }
     for (const [basis, sgn] of [[g.pos, -1], [add(g.pos, mul(g.dir, g.L ?? 0)), 1]]) {
-      // zijvlak van het deel waar het gat in- of uitkomt
+      // face of the part where the hole goes in or comes out
       const v = part.surfaces.reduce((a, c) => (dot(c.n, g.dir) * sgn > dot(a.n, g.dir) * sgn ? c : a));
       const c = dot(v.n, g.dir);
-      if (Math.abs(c) < 0.3 || Math.abs(dot(sub(basis, v.c), v.n)) > 2) continue;   // blind gat of geen vlak
+      if (Math.abs(c) < 0.3 || Math.abs(dot(sub(basis, v.c), v.n)) > 2) continue;   // blind hole or no face
       const pts = outline.map(([a, b2]) => {
         const p = add(basis, add(mul(e1, a), mul(e2, b2)));
         return add(add(p, mul(g.dir, dot(sub(v.c, p), v.n) / c)), mul(v.n, 0.2));
@@ -278,29 +271,28 @@ export class Builder {
     }
   }
 
-  /** Lijmnaad als lijn (verstek, pen in een gat): komt op de tekeningen. */
+  /** Glue line as a line (mitre, mortise and tenon): shown on the drawings. */
   glueLineStrokeLine(p1, p2) { (this.glueLineLines ??= []).push([p1, p2]); }
 
   /**
-   * Kantelgeval: een last P (N) op arm `armLast` om de kantellijn, tegen het eigen gewicht (+ extraKg) op arm
-   * `armGewicht`. bereken.js toetst het na de opbouw (veiligheid ≥ 1,5).
+   * Tipping case: a load P (N) at `armLoad` from the tipping line, against the own weight (+ extraKg) at `armWeight`.
+   * calculate.js checks it after building (safety ≥ 1.5).
    * @param {import('../types').Tilt} scenario
    */
   tilt(scenario) { (this.tiltCases ??= []).push(scenario); }
 
-  /** Opbouw afgebroken (ongeldige combinatie, met een melding): de controle slaat de samenhangregels over. */
+  /** Building stopped (impossible combination, with a message): the checks skip the coherence rules. */
   abort() { this.aborted = true; }
 
-  /** Lijmverbindingen tellen (à 5 ml; de lijmnaad zelf komt via `verlijmd`, het schroeflabel of lijmLijn). */
+  /** Counts glued joints (5 ml each; the glue line itself comes from `glued`, the screw label or a glue line stroke). */
   glue(n = 1) { this.glueLine += n; }
 
-  /** Instelling automatisch aangepast: melding + zichtbaar boven de 3D-weergave. */
+  /** A setting was adjusted automatically: message + shown above the 3D view. */
   adjusted(text) { this.message('warning', text, 'adjusted'); (this.adjustments ??= []).push(text); }
 
   /**
-   * Melding voor de gebruiker (eenmaal per tekst). `code` zegt waar hij vandaan komt, zodat tools erop kunnen filteren:
-   * 'ontwerp' (het ontwerp keurt een instelling af of waarschuwt), 'aangepast', 'controle.*', 'materiaal.*',
-   * 'sterkte.*', 'stabiliteit.*', 'opbouw.exceptie' …
+   * Message for the user (once per text). `code` says where it comes from, so tools can filter on it: 'design' (the design
+   * rejects a setting or warns), 'adjusted', 'verify.*', 'material.*', 'strength.*', 'stability.*', 'buildUp.exception' …
    * @param {'error' | 'warning' | 'info'} type
    * @param {string} text
    * @param {string} [code]
@@ -319,23 +311,23 @@ export class Builder {
     return r.group;
   }
 
-  /** Algemeen onderdeel uit contour. */
+  /** General part from an outline. */
   part(o) {
     const { t, w } = parseSize(o.section);
     const group = o.group ?? this._group(o.section, o.groups);
     const d = makePart({ ...o, t, w: o.rip ?? w, group });
     if (o.rip) { d.rip = o.rip; d.ripCuts = o.ripCuts ?? 1; }
-    if (o.glued) d.glued = true;             // deel van een verlijmd paneel (lijmnaden op de tekening)
-    if (o.works) d.works = true;                   // werkend hout (rabat, potdekselwerk): bewust 1 bevestiging per kruising
-    if (o.loose) d.loose = o.loose;                      // uitneembaar, ligt in een sponning/geleider (geen bevestiging)
-    if (group === 'dowelRod') d.round = true;       // rondhout: in 3D als cilinder langs d.as (de 4-hoek blijft voor maten/controle)
+    if (o.glued) d.glued = true;             // part of a glued panel (glue lines on the drawing)
+    if (o.works) d.works = true;                   // timber that moves (weatherboarding, lap boarding): deliberately 1 fastener per crossing
+    if (o.loose) d.loose = o.loose;                      // removable, lies in a rebate or runner (no fastening)
+    if (group === 'dowelRod') d.round = true;       // round timber: a cylinder along d.as in 3D (the 4-corner outline stays for sizes and checks)
     this._checkLength(d);
     this._freshPart(d);
     return d;
   }
 
-  /** As-parallel blok tussen min en max; de doorsnede bepaalt de oriëntatie. */
-  /** o.rip = werkelijke breedte na rippen (in de lengte zagen) op de tafelzaag */
+  /** Block parallel to the axes between min and max; the section decides the orientation. */
+  /** o.rip = real width after ripping (sawing lengthwise) on the table saw */
   block(o) {
     const { t, w: w0 } = parseSize(o.section);
     const w = o.rip ?? w0;
@@ -343,10 +335,10 @@ export class Builder {
     const m = sub(o.max, o.min).map(Math.abs);
     const idx = [0, 1, 2].sort((a, b) => m[a] - m[b]);
     let [iT, iW, iL] = idx;
-    // dikte/breedte kunnen gelijk zijn (45x45) – zoek de juiste toewijzing
+    // thickness and width can be equal (45x45): find the right match
     if (Math.abs(m[iT] - t) > EPS && Math.abs(m[iW] - t) < EPS) [iT, iW] = [iW, iT];
     if (Math.abs(m[iT] - t) > EPS || Math.abs(m[iW] - w) > EPS) {
-      // lengte kan korter zijn dan breedte (korte klosjes)
+      // the length can be shorter than the width (short cleats)
       const alt = [0, 1, 2].find((i) => Math.abs(m[i] - t) < EPS);
       const altW = [0, 1, 2].find((i) => i !== alt && Math.abs(m[i] - w) < EPS);
       if (alt === undefined || altW === undefined) throw new Error(`Block ${o.name}: sizes ${m.map(Math.round)} do not match ${o.section}`);
@@ -357,15 +349,15 @@ export class Builder {
     const hi = o.min.map((x, i) => Math.max(x, o.max[i]));
     const P = (a, b) => { const p = [...lo]; p[iL] = a ? hi[iL] : lo[iL]; p[iW] = b ? hi[iW] : lo[iW]; return p; };
     let poly = [P(0, 0), P(1, 0), P(1, 1), P(0, 1)];
-    // afgeschuinde hoeken (45°): o.afschuin = { richting: [x,y,z], maat } of een lijst daarvan.
-    // richting langs de breedte → beide hoeken aan die kant (bv. onderkant van een regel, aan beide uiteinden);
-    // richting langs de lengte → beide hoeken aan dat uiteinde (bv. voorkant van een armleuning);
-    // richting langs lengte én breedte (bv. [0, -1, -1]) → alleen die ene hoek (vrije voorkant onder).
+    // bevelled corners (45°): o.bevel = { direction: [x,y,z], size } or a list of them.
+    // direction across the width → both corners on that side (e.g. underside of a rail, at both ends);
+    // direction along the length → both corners at that end (e.g. front of an armrest);
+    // direction along both (e.g. [0, -1, -1]) → only that corner (free front at the bottom).
     const list = o.chamfer ? (Array.isArray(o.chamfer) ? o.chamfer : [o.chamfer]) : [];
     if (list.length) {
       const corners = [[0, 0], [1, 0], [1, 1], [0, 1]], bevelled = new Map();
       for (const a of list) {
-        // richting met twee componenten (langs lengte én breedte, bv. [0, -1, -1]): alleen die ene hoek
+        // direction with two components (length and width): only that corner
         if (Math.abs(a.direction[iL]) > 0.3 && Math.abs(a.direction[iW]) > 0.3) {
           const pL = a.direction[iL] > 0 ? 1 : 0, pW = a.direction[iW] > 0 ? 1 : 0;
           const size = Math.min(a.size ?? 25, m[iW] / 2 - 1, m[iL] / 2 - 1);
@@ -390,21 +382,19 @@ export class Builder {
     return this.part({ ...o, poly, n: e(iT), as: e(iL), length: m[iL] });
   }
 
+  /** Sheet (limfog/plywood) as a block parallel to the axes. b/l follow from the sizes. */
   /**
-   * Plaat (limfog/plywood) als as-parallel blok. b/l worden bepaald uit de maten.
-   */
-  /**
-   * Bekleding (bv. dakshingels): alleen zichtbaar in 3D en op de tekening, niet in
-   * stuklijst/zaagplan/afwerking. Het materiaal komt via b.artikel() in de bestellijst.
-   * o: {naam, poly, n, as, t, kleur}
+   * Cladding (e.g. roof shingles): only shown in 3D and on the drawing, not in the parts list, cutting plan or finish.
+   * The material goes into the shopping list through b.article().
+   * o: {name, poly, n, as, t, colour}
    */
   cladding(o) {
     const d = makePart({ ...o, kind: 'cladding', group: 'cladding', w: o.w, length: o.length });
     d.colour = o.colour ?? '#333333';
-    d.kg = o.kg ?? 0;                               // gewicht expliciet (bv. shingles); 0 = verwaarloosbaar
-    if (o.seeThrough != null) d.seeThrough = o.seeThrough;   // doorzichtig in 3D (glas, kanaalplaat)
-    if (o.hole) d.hole = true;                        // opening van een gat (alleen weergave)
-    if (o.hardware) d.hardware = o.hardware;              // ijzerwaren: {id, label, vorm?} (komt in beslagVormen)
+    d.kg = o.kg ?? 0;                               // explicit weight (e.g. shingles); 0 = negligible
+    if (o.seeThrough != null) d.seeThrough = o.seeThrough;   // see-through in 3D (glass, multiwall sheet)
+    if (o.hole) d.hole = true;                        // opening of a hole (display only)
+    if (o.hardware) d.hardware = o.hardware;              // hardware: {id, label, shape?} (goes into hardwareShapes)
     this._freshPart(d);
     return d;
   }
@@ -429,7 +419,7 @@ export class Builder {
       ...o, kind: 'sheet', section: `${o.thickness}`, group: o.kind, t: o.thickness, w: m[iW],
       poly: [P(0, 0), P(1, 0), P(1, 1), P(0, 1)], n: e(iT), as: e(iL), length: m[iL], sheet,
     });
-    if (o.loose) d.loose = o.loose;                      // uitneembaar of op een apparaat (geen eigen bevestiging)
+    if (o.loose) d.loose = o.loose;                      // removable or on an appliance (no fastening of its own)
     this._freshPart(d);
     return d;
   }
@@ -453,20 +443,17 @@ export class Builder {
     if (d.length > max) this.message('error', `${d.name} is ${Math.round(d.length)} mm – longer than the longest standard length (${max} mm).`, 'material.length');
   }
 
-  // ---------- bevestiging ----------
-  /** Slotbout door `klem` mm hout. pos = kopzijde, dir = richting in het hout. */
+  // ---------- fastening ----------
+  /** Carriage bolt through `clamp` mm of timber. pos = head side, dir = direction into the timber. */
   bolt({ pos, dir, clamp, d = 10, label }) {
     const b = this.cat.chooseBolt(d, clamp);
     if (b.too_short) this.message('error', `No carriage bolt M${d} long enough for ${clamp} mm.`, 'material.bolt');
     this._newFastening({ kind: 'bolt', d, L: b.L, clamp, pos, dir: norm(dir), mat: this.fixMat, label, hole: d + this.cat.fix.bolts.carriageBolt.holeClearance_mm });
   }
 
-  /**
-   * Schroef. door = dikte van het eerste (vast te zetten) deel,
-   * ontvang = beschikbare diepte in het tweede deel.
-   */
+  /** Screw. through = thickness of the first part (the one being fixed), receive = available depth in the second part. */
   screw(o) {
-    // paar: twee schroeven naast elkaar (regel: min. 2 per kruising), binnen beide onderdelen
+    // pair: two screws side by side (rule: at least 2 per crossing), within both parts
     if (o.pair) {
       const { pair, ...r } = o, n = norm(o.dir);
       const insideD = (d, pt, tol = -3) => inside(d, pt, tol);
@@ -490,16 +477,16 @@ export class Builder {
   }
 
   _screw({ pos, dir, through, receive = Infinity, type, label, insertion, fromRear = false }) {
-    // vanAchter: de schroef is getekend door de zichtplank (pos op het zichtvlak, dir naar de ondergrond).
-    // Hij wordt van de andere kant gezet: door de ondergrond heen, met de punt ≥ 6 mm onder het zichtvlak.
+    // fromBehind: the screw is drawn through the visible board (pos on the visible face, dir to the support). It is driven
+    // from the other side: through the support, with the point ≥ 6 mm below the visible face.
     if (fromRear) {
       const n = norm(dir), at = (k) => pos.map((v, i) => v + n[i] * k);
       const insideD = (d, pt) => inside(d, pt, 0.3);
       const support = this.parts.find((d) => insideD(d, at(through + 2)) && !insideD(d, at(through / 2)));
       if (support) {
         let T = 2; while (T < 400 && insideD(support, at(through + T + 0.5))) T += 0.5;
-        // lengte uit de catalogus die ≥ 8 mm in de plank grijpt en ≥ 6 mm onder het zichtvlak blijft;
-        // past er geen, dan wordt de kop van onderaf verzonken (verzinkgat Ø10)
+        // length from the catalogue that grips ≥ 8 mm in the board and stays ≥ 6 mm below the visible face;
+        // if none fits, the head is countersunk from below (hole Ø10)
         const gMin = Math.min(8, through - 6), gMax = through - 6;
         const kinds = [...(['woodScrew', 'deckScrew'].includes(type) ? [type] : []), 'structuralScrew5', 'structuralScrew6'];
         let choice = null;
@@ -523,8 +510,8 @@ export class Builder {
     this._newFastening({ kind: 'screw', type, d: s.d, L: s.L, pos, dir: norm(dir), mat: this.fixMat, label, pilot: s0.predrill_mm });
   }
 
-  // ---------- annotaties ----------
-  /** Maatlijn. view: voor|zij|boven ; richting: h|v ; zijde: boven|onder|links|rechts */
+  // ---------- annotations ----------
+  /** Dimension line. view: front|side|upper ; direction: h|v ; flank: upper|lower|left|right */
   size(view, p1, p2, direction, flank, level = 0, text) {
     this.sizes.push({ view, p1, p2, direction, flank, level, text });
   }
@@ -532,25 +519,27 @@ export class Builder {
   step(text) { this.steps.push(text); }
 
   /**
-   * Sterktecontrole van een plank op buiging (vereenvoudigd, Eurocode 5-achtig).
-   *  soort 'midden'      : puntlast P midden tussen twee steunpunten (overspanning L)
-   *  soort 'uitkraging'  : puntlast P op het vrije uiteinde (uitkraging L)
-   *  n planken delen de last. E = 9000 N/mm² (aanname tussen C14 en C24), fm,d uit strength.js: sterkteklasse (grade),
-   *  belastingduur (duration: short/medium/long/permanent) en klimaatklasse (serviceClass 1–3, buiten standaard 3).
-   *  Belastingfactor 1,5 × γd: consequence 'low' (meubel, 0,83) of 'high' (dak, bed op hoogte, gebouw: 1).
-   *  Doorbuiging (met kruip bij een blijvende last) max L/200 (overspanning; L/150 met kruip) of L/100 (uitkraging).
+   * Bending check of a board (simplified, in the manner of Eurocode 5).
+   * kind 'middle'      : point load P halfway between two supports (span L)
+   * kind 'cantilever'  : point load P at the free end (cantilever L)
+   * n boards share the load. E = 9000 N/mm² (assumption between C14 and C24), fm,d from strength.js: strength class
+   * (grade), load duration (short/medium/long/permanent) and service class (1–3, outdoors 3 by default).
+   * Load factor 1.5 × γd: consequence 'low' (furniture, 0.83) or 'high' (roof, raised bed, building: 1).
+   * Deflection (with creep under a permanent load) at most L/200 (span; L/150 with creep) or L/100 (cantilever).
    */
-  /** Vanaf hier begint een losse eenheid (bv. de tweede bank van een set): eigen samenhang-controle. */
-  // Het deel zelf wordt bewaard (geen index in delen): verwijder() verschuift de indexen.
+  /** A separate unit starts here (e.g. the second bench of a set): it gets its own coherence check. */
+  // The part itself is kept, not an index in `parts`: removing parts shifts the indexes.
   newOnesUnit() { this._unitOpen = true; }
   get units() { return (this._units ?? []).filter((d) => this.parts.includes(d)); }
 
-  /** Ketting (alleen weergave): polylijn van punten. */
+  /** Chain (display only): polyline of points. */
   chain(points) { (this.chains ??= []).push(points); }
 
-  /** Los artikel uit catalogus bevestiging.beslag (ketting, dakleer, lijm …). IJzerwaren met een vaste plek
-   *  (scharnier, slot, hoekijzer, wiel, haak …) horen via b.beslag/b.hoekijzer/b.muuranker, zodat de positie
-   *  op de tekening staat – anders een controlefout. verpakt: kopen per verpakking uit de catalogus (verpakkingen). */
+  /**
+   * Loose article from the catalogue, fastening.hardware (chain, roofing felt, glue …). Hardware with a fixed place
+   * (hinge, lock, bracket, wheel, hook …) goes through b.hardware/b.angleBracket/b.wallAnchor, so its position is on the
+   * drawing; otherwise a check fails. packed: buy per pack from the catalogue.
+   */
   article(id, count, explanation = '', { withPlace = false, packed = false } = {}) {
     if (!withPlace && PLACE_BOUND.has(id)) this.message('error', `Check: ${id} is ironmongery with a fixed place – use b.hardware/b.angleBracket/b.wallAnchor (position on the drawing).`, 'verify.ironmongeryPlace');
     const a = this.cat.fix.hardware?.[id] ?? this.cat.fix.other?.[id];
@@ -561,10 +550,10 @@ export class Builder {
   }
 
   /**
-   * IJzerwaren mét plaats (scharnier, slot, hoekijzer, wiel, haak …): komt in de bestellijst (artikel),
-   * in 3D en op de tekeningen (positie gemaat op het onderdeel waar het op zit).
-   *   pos: midden van het contactvlak · n: normaal van dat vlak, naar buiten (het beslag ligt aan die kant)
-   *   as: lengterichting van het beslag · maat: [lengte, breedte, dikte] in mm
+   * Hardware with a place (hinge, lock, bracket, wheel, hook …): goes into the shopping list, the 3D view and the drawings
+   * (dimensioned on the part it sits on).
+   * pos: middle of the contact face · n: outward normal of that face (the hardware lies on that side)
+   * as: long direction of the hardware · size: [length, width, thickness] in mm
    */
   hardware({ id, pos, n, as, size = [60, 30, 3], label = '', colour = '#3b3b3b', count = 1, explanation, hingeAxis = null, group = null, pin = null, shape = true, top = undefined }) {
     this.article(id, count, explanation ?? label, { withPlace: true });
@@ -572,7 +561,7 @@ export class Builder {
     const corner = (a, c) => add(pos, add(mul(A, a * l / 2), mul(B, c * w / 2)));
     const name = label || this.cat.fix.hardware?.[id]?.name || id;
     const d = this.cladding({ name, poly: [corner(-1, -1), corner(1, -1), corner(1, 1), corner(-1, 1)], n: N, as: A, t, colour, kg: 0, hardware: { id, label: name } });
-    // scharnieren: draaias + groep (één deur/deksel) voor de controle "alle scharnieren op één as"
+    // hinges: hinge axis + group (one door/lid) for the check "all hinges on one axis"
     const sch = HINGES.has(id);
     const grp = group ?? (this._asm?.length ? `asm${this._asm[this._asm.length - 1].start}` : explanation ?? label);
     (this.hardwareItems ??= []).push({ id, pos, n: N, as: A, size, label: d.hardware.label, explanation, part: d, ...(sch ? { hingeAxis: norm(hingeAxis ?? as), group: grp, pin: pin ?? pos, ...(top != null ? { top } : {}) } : {}) });
@@ -581,9 +570,9 @@ export class Builder {
   }
 
   /**
-   * Hoekijzer (vinkel 70 × 70) in een binnenhoek: c = punt op de hoeklijn, nA/nB = buitennormalen van de
-   * twee vlakken waar de benen op liggen (bv. bovenkant voetbalk [0,0,1] en zijkant staander [1,0,0]).
-   * nB = null: tegen de muur (alleen het been op het meubel telt als onderdeel-positie).
+   * Angle bracket (70 × 70) in an inside corner: c = point on the corner line, nA/nB = outward normals of the two faces
+   * the legs lie on (e.g. top of the foot beam [0,0,1] and side of the post [1,0,0]).
+   * nB = null: against the wall (only the leg on the furniture counts as a position).
    */
   angleBracket({ c, nA, nB, explanation = '', id = 'bracket70', been = 70, wide = 40 }) {
     const A = norm(nA), B = norm(nB), [bA, bB] = Array.isArray(been) ? been : [been, been];
@@ -591,10 +580,12 @@ export class Builder {
     this.hardware({ id, count: 0, pos: add(c, mul(A, bB / 2)), n: B, as: A, size: [bB, wide, 3], label: `angle bracket ${Math.max(bA, bB)}`, explanation });
   }
 
-  /** Hoekijzers om het meubel aan de muur te zetten (muur aan kant +y of −y), op een deel dat tegen de muur staat
-   *  (hoogste eerst). Liefst onzichtbaar: onder dat deel, het staande been tegen de muur in een vrije ruimte (geen
-   *  achterwand ertussen); anders op de bovenkant. Het liggende blad ligt helemaal op het hout: diep genoeg →
-   *  hoekijzer 70, anders een klein hoekijzer 40; x schuift zo nodig naar het midden van het deel. */
+  /**
+   * Brackets that fix the furniture to the wall (wall at +y or −y), on a part that stands against the wall (highest
+   * first). Preferably invisible: under that part, the upright leg against the wall in free space (no back panel between);
+   * otherwise on top. The flat leg lies completely on timber: deep enough → bracket 70, otherwise a small bracket 40;
+   * x shifts towards the middle of the part when needed.
+   */
   wallAnchor({ side = 1, xs = null, count = 2, explanation = 'anchor to the wall' }) {
     const parts = woodParts(this), bb = bounds;
     const B = parts.map(bb), yW = side > 0 ? Math.max(...B.map((b) => b[1][1])) : Math.min(...B.map((b) => b[1][0]));
@@ -606,21 +597,21 @@ export class Builder {
     const zMin = Math.min(...B.map((b) => b[2][0])), zMax = Math.max(...B.map((b) => b[2][1]));
     const used = [];
     for (const xw of list) {
-      // kandidaten: delen die tegen de muur staan, hoogste bovenkant eerst; x eventueel naar het midden van het deel
+      // candidates: parts against the wall, highest top first; x shifted to the middle of the part if needed
       const candidate = parts.map((d, i) => ({ d, b: B[i] })).filter(({ b }) => Math.abs((side > 0 ? b[1][1] : b[1][0]) - yW) < 25 && b[0][0] - 150 <= xw && b[0][1] + 150 >= xw)
         .sort((p1, p2) => p2.b[2][1] - p1.b[2][1]);
       let chosen = null;
-      // eerst overal onder het deel proberen (onzichtbaar), dan pas op de bovenkant
+      // first try under the part everywhere (invisible), only then on top
       for (const lower of [true, false]) {
         for (const { d, b } of candidate) {
           const z = lower ? b[2][0] : b[2][1], dz = lower ? 1 : -1;
-          // onder: alleen bovenin het meubel (niet onder een poot op de vloer)
+          // under: only high up in the furniture (not under a leg on the floor)
           if (lower && (z - 75 < zMin + 100 || z < zMin + 0.6 * (zMax - zMin))) continue;
           const xm = Math.min(Math.max(xw, b[0][0] + 12), b[0][1] - 12);
           const mid = (b[0][0] + b[0][1]) / 2, towardMiddle = Math.sign(mid - xm);
           for (const x of lower ? [xm, xm + towardMiddle * 60, xm + towardMiddle * 120, mid] : [xm, mid]) {
-            // onder: staan er een achterwand (en achterregel) tegen de muur, dan komt het staande been tegen de
-            // binnenkant daarvan (lange schroef erdoor in de muur)
+            // under: with a back panel (and rear rail) against the wall, the upright leg goes against its inside
+            // (long screw through it into the wall)
             let a = 0;
             if (lower) while (a < 70 && !free([x, yIn(a + 1), z - 5])) a += 1;
             if (a >= 70) continue;
@@ -628,7 +619,7 @@ export class Builder {
             let deep = 0; while (deep < 75 && inD(d, [x, yIn(a + deep + 3), z + dz])) deep += 1;
             const been = deep >= 72 ? 70 : deep >= 42 ? 40 : 0, wide = been === 70 ? 40 : 20;
             if (!been || ![-1, 1].every((s2) => inD(d, [x + s2 * wide / 2, yIn(a + been - 2), z + dz]) && inD(d, [x + s2 * wide / 2, yIn(a + 2), z + dz]))) continue;
-            // onder: het staande been moet in vrije ruimte vallen (geen regel of plank ertussen)
+            // under: the upright leg needs free space (no rail or board between)
             if (lower && ![-1, 0, 1].every((s2) => [3, been / 2, been - 2].every((k) => free([x + s2 * wide / 2, yIn(a + 1.5), z - k])))) continue;
             if (used.some((g) => Math.abs(g - x) < 60)) continue;
             chosen = { x, z, been, wide, lower, a }; break;
@@ -650,12 +641,12 @@ export class Builder {
     const middle = kind === 'middle';
     const d = (middle ? (P * L ** 3) / (48 * E * I) : (P * L ** 3) / (3 * E * I)) * creep(duration, serviceClass);
     const M = middle ? (P * L) / 4 : P * L;
-    const sigma = (g * GAMMA_D[consequence] * M) / W;                        // g: belastingsfactor γ (EN 13031-1: γ·KFI)
+    const sigma = (g * GAMMA_D[consequence] * M) / W;                        // g: load factor γ (EN 13031-1: γ·KFI)
     const max = Math.max(2, middle ? L / limit : L / 100);
     const r = { name, L, kind, P, n, deflection: d, max, sigma, fmd, ok: sigma <= fmd && d <= max };
     (this.strength ??= []).push(r);
     const kg = Math.round(P / 10);
-    // sjabloon(): de naam (met lastgeval) los vertalen, niet elke combinatie als eigen sleutel (taal.js)
+    // template(): translate the name (with load case) separately, not every combination as its own key (language.js)
     const comma = (x) => x.toFixed(1), kindText = middle ? 'span' : 'cantilever';
     if (sigma > fmd) this.message('error', template('Strength: {name} is too weak – {kind} {L} mm, {kg} kg gives {sigma} N/mm² (max {fmd}). Choose thicker wood or a shorter span.', { name, kind: kindText, L: Math.round(L), kg, sigma: comma(sigma), fmd: comma(fmd) }), 'strength.failure');
     else if (d > max) this.message('warning', template('Strength: {name} deflects {d} mm at {kg} kg (comfort limit {max} mm) – feels springy. Thicker wood or a shorter {kind} helps.', { name, d: comma(d), kg, max: comma(max), kind: kindText }), 'strength.deflection');

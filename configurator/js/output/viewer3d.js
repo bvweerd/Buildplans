@@ -1,4 +1,4 @@
-// 3D-weergave met three.js: onderdelen, bevestigingsmiddelen, explosie en export.
+// 3D view with three.js: parts, fastenings, exploded view and export.
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFExporter } from 'three/addons/exporters/GLTFExporter.js';
@@ -60,7 +60,7 @@ export class Viewer {
   render() { this.renderer.render(this.scene, this.camera); }
 
   show(res) {
-    // lege (afgekeurde) configuratie: het vorige model blijft staan, de app toont een melding
+    // empty (rejected) configuration: the previous model stays, the app shows a message
     if (!res.model.parts.length && this.model.children.length) { this.render(); return; }
     if (res.model.parts.length) this.final = res;
     for (const g of [this.model, this.fix]) {
@@ -71,7 +71,7 @@ export class Viewer {
     const { min, max } = res.limits;
     this.centreOf = new THREE.Vector3((min[0] + max[0]) / 2, (min[1] + max[1]) / 2, (min[2] + max[2]) / 2);
     const strokeLineMat = new THREE.LineBasicMaterial({ color: 0x3b2f22, transparent: true, opacity: 0.45 });
-    for (const d of everyShapes(res.model)) {   // hout, ijzerwaren en bekleding
+    for (const d of everyShapes(res.model)) {   // timber, hardware and cladding
       const pos = [], nor = [], strokeLine = [];
       for (const v of d.surfaces) {
         for (let i = 1; i < v.pts.length - 1; i++) for (const p of [v.pts[0], v.pts[i], v.pts[i + 1]]) { pos.push(...p); nor.push(...v.n); }
@@ -81,7 +81,7 @@ export class Viewer {
       geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
       geo.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3));
       if (d.round && d.U) {
-        // rondhout: cilinder langs de as, even lang als het deel, diameter = de kleinste maat van de doorsnede
+        // round timber: cylinder along the axis, as long as the part, diameter = the smallest size of the section
         const as = new THREE.Vector3(...d.U).normalize(), P = [...d.lower, ...d.upper].map((q) => new THREE.Vector3(...q));
         const k = P.map((q) => q.dot(as)), k0 = Math.min(...k), k1 = Math.max(...k);
         const m = P.reduce((s, q) => s.add(q), new THREE.Vector3()).multiplyScalar(1 / P.length);
@@ -95,7 +95,7 @@ export class Viewer {
       const colour = new THREE.Color(d.kind === 'cladding' ? d.colour : res.cat.colour(d.group));
       const hsl = {}; colour.getHSL(hsl);
       colour.setHSL(hsl.h, hsl.s, hsl.l * (0.94 + (((d.pos ?? 0) * 37) % 10) / 100));
-      // doorzichtige bekleding (glas, kanaalplaat): d.doorzicht = dekking 0…1
+      // see-through cladding (glass, multiwall sheet): d.seeThrough = opacity 0…1
       const seeThrough = d.kind === 'cladding' && d.seeThrough != null;
       const mesh = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: colour, roughness: seeThrough ? 0.2 : 0.85, metalness: 0, ...(seeThrough ? { transparent: true, opacity: d.seeThrough, depthWrite: false } : {}) }));
       mesh.castShadow = !seeThrough; mesh.receiveShadow = true;
@@ -125,7 +125,7 @@ export class Viewer {
       head.position.set(...b.pos).addScaledVector(dir, b.kind === 'bolt' ? -2.5 : -0.5);
       this.fix.add(head);
     }
-    // kettingen
+    // chains
     const chainRefMat = new THREE.MeshStandardMaterial({ color: 0x6f7880, metalness: 0.8, roughness: 0.4 });
     for (const k of res.model.chains ?? []) for (let i = 1; i < k.length; i++) {
       const a = new THREE.Vector3(...k[i - 1]), c = new THREE.Vector3(...k[i]);
@@ -135,7 +135,7 @@ export class Viewer {
       m.position.copy(a).add(c).multiplyScalar(0.5);
       this.fix.add(m);
     }
-    // vloer
+    // floor
     const R = Math.hypot(max[0] - min[0], max[1] - min[1]) * 0.9;
     this.floor.scale.setScalar(R);
     this.floor.position.set(this.centreOf.x, this.centreOf.y, min[2] - 0.5);
@@ -152,7 +152,7 @@ export class Viewer {
   }
 
   fitting(res) {
-    if (!res.model.parts.length) res = this.final ?? res;   // afgekeurde instelling: zicht op het laatst getoonde model
+    if (!res.model.parts.length) res = this.final ?? res;   // rejected setting: view of the model shown last
     if (!res.model.parts.length) return;
     const { min, max } = res.limits;
     const diag = Math.hypot(max[0] - min[0], max[1] - min[1], max[2] - min[2]);
@@ -179,8 +179,8 @@ export class Viewer {
     m.children.forEach((g) => g.position.set(0, 0, 0));
     root.add(m);
     if (this.showFix) root.add(this.fix.clone(true));
-    root.rotation.x = -Math.PI / 2; // glTF/OBJ: Y omhoog
-    root.scale.setScalar(0.001); // meters
+    root.rotation.x = -Math.PI / 2; // glTF/OBJ: Y up
+    root.scale.setScalar(0.001); // metres
     root.updateMatrixWorld(true);
     return root;
   }
