@@ -25,3 +25,8 @@ test('writing and reading give the same settings', () => {
   const std = { lengte: 1000, hout: 'a', deur: false }, p = { lengte: 1500, hout: 'b', deur: true };
   assert.deepEqual(leesParams(ontwerp, schrijfParams(p, std)), p);
 });
+test('a choice with numbers (width of a kitchen cabinet) survives the link and stays a number', () => {
+  const o = { parameters: [{ id: 'breedte', type: 'keuze', opties: [{ waarde: 500 }, { waarde: 600 }] }] };
+  assert.deepEqual(leesParams(o, schrijfParams({ breedte: 500 }, { breedte: 600 })), { breedte: 500 });
+  assert.deepEqual(leesParams(o, 'breedte=501'), {});
+});
