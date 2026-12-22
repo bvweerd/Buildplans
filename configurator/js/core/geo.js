@@ -29,18 +29,23 @@ export const rad = (g) => (g * Math.PI) / 180;
 export const deg = (r) => (r * 180) / Math.PI;
 
 // ---------- point and part ----------
+/** Bounds per part (cache for inside; parts do not change shape after they are made). */
+const BB = new WeakMap();
+/** Bounds of a part, calculated once. @param {Part} d @returns {[number, number][]} */
+export function boundsOf(d) {
+  let bb = BB.get(d);
+  if (!bb) { bb = bounds(d); BB.set(d, bb); }
+  return bb;
+}
 /**
  * Is p inside part d? Per face the distance from p to that face (positive = outside) ≤ tol.
  * tol > 0 also counts points just outside the surface, tol < 0 demands that p is really in the timber.
  * @param {Part} d @param {Vec3} p @param {number} [tol]
  */
-/** Bounds per part (cache for inside; parts do not change shape after they are made). */
-const BB = new WeakMap();
 export function inside(d, p, tol = 0.6) {
   // quick rejection outside the bounds (wide margin for tol > 0: at a sharp corner the enlarged body reaches further
   // outside the bounds than tol)
-  let bb = BB.get(d);
-  if (!bb) { bb = bounds(d); BB.set(d, bb); }
+  const bb = boundsOf(d);
   const m = tol > 0 ? tol * 50 + 1 : tol;
   for (let i = 0; i < 3; i++) if (p[i] < bb[i][0] - m || p[i] > bb[i][1] + m) return false;
   return d.surfaces.every((v) => dot(sub(p, v.c), v.n) <= tol);

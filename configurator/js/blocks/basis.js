@@ -4,7 +4,7 @@
 //  - every board is fixed to every part behind it, with 2 screws per crossing where possible;
 //  - screwed from the inside by default (through the corner cleat, rail or post), so no screw heads in the visible face;
 //  - screw length such that the point stays ≥ 6 mm below the visible face.
-import { inside, norm, clip } from '../core/geo.js';
+import { inside, boundsOf, norm, clip } from '../core/geo.js';
 import { parseSize } from '../core/catalogue.js';
 import { distributeBoards } from './distribute.js';
 import { screwType } from './parameters.js';
@@ -97,11 +97,22 @@ export function componentAt(b, pt, except = [], filter = null) {
   return b.parts.find((x) => !except.includes(x) && (!filter || filter.test(x.name)) && inside(x, pt, -2));
 }
 
+/**
+ * Finds the part at a point of the line A–B quickly: only parts whose bounds touch the box around the line can contain one.
+ * Same answer as componentAt() for every point of the line.
+ */
+export function partsAlong(b, A, B, except = [], filter = null) {
+  const near = b.parts.filter((x) => !except.includes(x) && (!filter || filter.test(x.name))
+    && boundsOf(x).every(([lo, hi], i) => Math.min(A[i], B[i]) <= hi + 1 && Math.max(A[i], B[i]) >= lo - 1));
+  return (pt) => near.find((x) => inside(x, pt, -2));
+}
+
 /** Continuous stretches along s where the same part lies behind the point f(s). */
 function pieces(b, f, s0, s1, except, filter) {
   const out = []; let cur = null;
+  const at = partsAlong(b, f(s0 + 5), f(s1 - 5), except, filter);   // f is a straight line
   for (let s = s0 + 5; s <= s1 - 5; s += 2) {
-    const d = componentAt(b, f(s), except, filter);
+    const d = at(f(s));
     if (d && cur && cur.d === d) cur.c = s;
     else { if (cur) out.push(cur); cur = d ? { d, a: s, c: s } : null; }
   }

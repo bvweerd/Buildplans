@@ -7,7 +7,7 @@
 //    ridge; råspont, underlay + shingles, drip edge, bargeboards and fascia
 //  - cladding: horizontal ytterpanel 22 × 95 (tongue and groove: one screw per stud), corner boards on the corners; the side
 //    gables run up to the roof (gable rails under the end trusses)
-import { axes, distribution, clip, componentAt, bevelledSurface } from '../blocks/basis.js';
+import { axes, distribution, clip, partsAlong, bevelledSurface } from '../blocks/basis.js';
 import { translated } from '../blocks/moveTo.js';
 import { buildDoor } from '../blocks/door.js';
 import { buildWindow, glassParameter } from '../blocks/window.js';
@@ -327,11 +327,12 @@ function clothe(c, A, u0, u1, open, facade = null) {
       // screws into what is behind the board: one per stud/rail, every ± 400 in a horizontal beam; search at the centre of the board, or
       // a little above/below when that falls exactly on a seam between two rails
       const search = (zz) => {
+        const at = partsAlong(b, A.p(s0, 12, zz), A.p(s1, 12, zz), [], /^(?!Roof boarding|Bargeboard)/);
         let run = null; const runs = [];
         for (let u = s0 + 15; u <= s1 - 15; u += 5) {
           const strip = clip(clip(poly, [1, 0], u + 12), [-1, 0], -(u - 12));
           const inBoard = strip.some(([, z]) => z >= zz + 12) && strip.some(([, z]) => z <= zz - 12);
-          const d = inBoard ? componentAt(b, A.p(u, 12, zz), [], /^(?!Roof boarding|Bargeboard)/) : null;
+          const d = inBoard ? at(A.p(u, 12, zz)) : null;
           if (d && run && run.d === d) run.u1 = u; else { if (run) runs.push(run); run = d ? { d, u0: u, u1: u } : null; }
         }
         if (run) runs.push(run);
