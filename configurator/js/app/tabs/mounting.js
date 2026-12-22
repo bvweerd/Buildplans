@@ -18,7 +18,7 @@ function strengthHtml(st) {
   return `<h2>${t('Strength')}</h2>
     <p class="hint" style="color:var(--muted)">${t('Simplified calculation based on Eurocode 5: E = 9 000 N/mm²; allowable bending stress per part (C24 for graded structural timber, otherwise C14; duration of the load; indoors, under a roof or in the rain); load × 1.5, for furniture × 0.83 (low consequence class). Deflection comfort limit L/200 (span), L/150 with creep under a lasting load, L/100 (cantilever).')}</p>
     <p class="hint" style="color:var(--muted)">${t('Not calculated: every connection, shear, buckling and vibration, the bearing capacity of your ground, fire and sliding snow. Ask a structural engineer for a building where people stand or sleep under it, on a site with much snow or wind, or when you change the design. The calculation does not replace approval by a qualified professional.')}</p>
-    <div class="tableWrap"><table><thead><tr>${head([['Case'], ['Span', 1], ['Load', 1], ['Deflection', 1], ['Stress', 1], ['']])}</tr></thead><tbody>
+    <div class="tableWrap" tabindex="0"><table><thead><tr>${head([['Case'], ['Span', 1], ['Load', 1], ['Deflection', 1], ['Stress', 1], ['']])}</tr></thead><tbody>
     ${st.map((r) => `<tr><td>${esc(t(r.name))}</td><td class="n">${Math.round(r.L)} mm${r.kind === 'cantilever' ? ` (${t('cantilever')})` : ''}</td><td class="n">${Math.round(r.P / 10)} kg</td><td class="n">${nl1(r.deflection)} / ${nl1(r.max)} mm</td><td class="n">${nl1(r.sigma)} / ${nl1(r.fmd)} N/mm²</td><td>${r.sigma > r.fmd ? `❌ ${t('too weak')}` : r.deflection > r.max ? `⚠️ ${t('springy')}` : '✅'}</td></tr>`).join('')}
     </tbody></table></div>`;
 }
@@ -27,7 +27,7 @@ function hingeHtml(st) {
   if (!st?.length) return '';
   return `<h2>${t('Hinges (sagging)')}</h2>
     <p class="hint" style="color:var(--muted)">${t('The leaf hangs from the top hinge: pull-out force = (1.35 × self-weight × distance to centre of gravity + 1.5 × load at the free corner × width) / distance between the hinges, checked against pull-out of the hinge screws (± 3 N/mm² × Ø × length per screw). Load at the free corner: building door 40 kg (someone hanging on the open door), furniture door 10 kg, window none.')}</p>
-    <div class="tableWrap"><table><thead><tr>${head([['Leaf'], ['Weight', 1], ['Width', 1], ['Hinge spacing', 1], ['Load at free corner', 1], ['Pull-out / holds', 1], ['']])}</tr></thead><tbody>
+    <div class="tableWrap" tabindex="0"><table><thead><tr>${head([['Leaf'], ['Weight', 1], ['Width', 1], ['Hinge spacing', 1], ['Load at free corner', 1], ['Pull-out / holds', 1], ['']])}</tr></thead><tbody>
     ${st.map((r) => `<tr><td>${esc(t(r.name))}</td><td class="n">${Math.round(r.kg)} kg</td><td class="n">${Math.round(r.wide)} mm</td><td class="n">${Math.round(r.a)} mm</td><td class="n">${Math.round(r.extra / 10)} kg</td><td class="n">${Math.round(r.H)} / ${Math.round(r.Rd)} N (${esc(t(r.screws))})</td><td>${r.ok ? '✅' : `❌ ${t('sags')}`}</td></tr>`).join('')}
     </tbody></table></div>`;
 }

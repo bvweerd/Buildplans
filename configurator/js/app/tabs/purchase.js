@@ -2,7 +2,7 @@
 // every language: that is how you find the article in the shop.
 import { esc, dec, m, short, kr, section, t } from '../markup.js';
 
-const tableData = (heads, rows) => `<div class="tableWrap"><table><thead><tr>${heads.map(([k, n]) => `<th${n ? ' class="n"' : ''}>${t(k)}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>`;
+const tableData = (heads, rows) => `<div class="tableWrap" tabindex="0"><table><thead><tr>${heads.map(([k, n]) => `<th${n ? ' class="n"' : ''}>${t(k)}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>`;
 const sum = (n, text, amount) => `<tr class="sum"><td colspan="${n}">${t(text)}</td><td class="n">${kr(amount)}</td></tr>`;
 
 function woodRows(res, cat) {
@@ -22,7 +22,7 @@ export function purchaseHtml(res, { cat }) {
     <h2>${t('Timber')}</h2>${tableData([['Item'], ['Qty', 1], ['Length / size', 1], ['Price', 1], ['Total', 1]], woodRows(res, cat) + sum(4, 'Subtotal timber', k.wood))}
     <h2>${t('Fasteners')}</h2>${tableData([['Item'], ['Material'], ['Needed', 1], ['Buy', 1], ['Total', 1]], fix + sum(4, 'Subtotal fasteners', k.fastening))}
     <h2>${t('Finish')}</h2>${tableData([['Item'], ['Needed', 1], ['Buy', 1], ['Total', 1]], fin + sum(3, 'Subtotal finish', k.finish))}
-    <h2>${t('Total')}</h2><div class="tableWrap"><table><tbody>
+    <h2>${t('Total')}</h2><div class="tableWrap" tabindex="0"><table><tbody>
       <tr><td>${t('Timber and sheet material')}</td><td class="n">${kr(k.wood)}</td></tr><tr><td>${t('Fasteners')}</td><td class="n">${kr(k.fastening)}</td></tr>
       <tr><td>${t('Finish + sandpaper')}</td><td class="n">${kr(k.finish)}</td></tr><tr class="sum"><td>${t('Total (indicative)')}</td><td class="n">${kr(k.total)}</td></tr><tr><td>${t('Estimated total weight (wood, without cushions)')}</td><td class="n">${t('approx. {n} kg', { n: Math.round(res.weight) })}</td></tr></tbody></table></div>`;
 }

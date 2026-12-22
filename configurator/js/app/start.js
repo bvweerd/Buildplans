@@ -11,12 +11,14 @@ import { DEFAULT_VALUE_SALES } from '../analysis/sales.js';
 import { setCurrency, DEFAULT_VALUE_RATE } from '../currency.js';
 import { state, storage, readHash, writeHash } from './state.js';
 import { readSearch } from './migrate.js';
-import { buildSettingsForm, visibility } from './settingsForm.js';
+import { buildSettingsForm, syncFields } from './settingsForm.js';
+import { History } from './history.js';
+import { Picking, partCount } from './picking.js';
 import { coupleDownloads } from './downloads.js';
 import { esc, kr, t as tl } from './markup.js';
 import { loadLanguage, coupleLanguageChoice, translateDom } from './translate.js';
 import { locale, missing } from '../language.js';
-import { infoHtml, verifyHtml, messagesHtml, rejected } from './tabs/info.js';
+import { infoHtml, verifyHtml, messagesHtml, statusOf, rejected } from './tabs/info.js';
 import { sawHtml } from './tabs/saw.js';
 import { purchaseHtml } from './tabs/purchase.js';
 import { salesHtml } from './tabs/sales.js';
@@ -43,19 +45,43 @@ async function loadCatalogue() {
 }
 
 // ---------- calculate + show ----------
-let timer = null;
-/** After a change: update the fields and calculate again (after a short delay). */
-function plan() { visibility(t); clearTimeout(timer); timer = setTimeout(update, 60); }
+const past = new History();
+/** @type {Picking} */ let picking;
+let timer = 0, linkTimer = 0;
+/** After a change: update the fields and calculate again. While dragging it keeps calculating, at the pace the design allows. */
+function plan() { delete document.body.dataset.ready; syncFields(t); if (!timer) timer = window.setTimeout(update, 30); }
+
+/** One setting gets another value. `run` = name of an action that is still going on (drag, held key): together one undo step. */
+function change(id, value, run = null) {
+  t.params[id] = value;
+  past.commit(t.params, run);
+  if (!run) past.end();
+  showUndo();
+  plan();
+}
+
+function showUndo() { $('#undo').disabled = !past.past.length; $('#redo').disabled = !past.future.length; }
+
+/** @param {Record<string, any> | null} params settings of an earlier or later moment */
+function restore(params) {
+  if (!params) return;
+  t.params = params; showUndo(); plan();
+}
+
+/** The address bar follows with a delay: browsers allow only so many changes per second. */
+function flushLink() { clearTimeout(linkTimer); linkTimer = 0; if (t.design) writeHash(t); }
 
 function update() {
+  clearTimeout(timer); timer = 0;
   t.res = calculate(t.design, t.params, t.cat, { stock: t.stock, sales: t.sales });
   const { res } = t, ctx = { cat: t.cat, design: t.design };
-  writeHash(t);
+  if (!linkTimer) linkTimer = window.setTimeout(flushLink, 150);
   $('#info').innerHTML = infoHtml(res);
   $('#verify').innerHTML = verifyHtml(res);
   $('#messages').innerHTML = messagesHtml(res);
   t.viewer.show(res);
   showRejected();
+  showStatus();
   t.drawingOutdated = true; t.manualOutdated = true;
   if (t.tab === 'drawing') showDrawings();
   if (t.tab === 'manual') showManual();
@@ -64,13 +90,27 @@ function update() {
   $('#mounting').innerHTML = mountingHtml(res, ctx);
   $('#sales').innerHTML = salesHtml(res);
   $('#total').innerHTML = `${kr(res.costs.total)} <small>${tl('indicative')}</small>`;
+  if (res.model.parts.length) $('#partsCount').textContent = `(${partCount(res.model)})`;
+  picking.changed();
+}
+
+/** One line above every tab: does the design pass the check? Leads to the messages. */
+function showStatus() {
+  const { grade, text } = statusOf(t.res);
+  $('#status').className = `status ${grade}`; $('#status').textContent = text; $('#status').title = text;
+}
+
+/** To the messages in the side panel; on a phone that is under the model. */
+function toChecks() {
+  if (!$('#panel').offsetParent) chooseTab($('#tab_3d'));
+  $('#checks').scrollIntoView({ block: 'start' }); $('#checks').focus({ preventScroll: true });
 }
 
 /** Message over the 3D view (adjusted / cannot be built). */
 function showRejected() {
   const host = $('#viewer');
   let el = host.querySelector('.rejected');
-  const a = rejected(t.res);
+  const a = rejected(t.res, !!t.viewer.final);
   if (!a) { el?.remove(); return; }
   if (!el) { el = document.createElement('div'); host.appendChild(el); }
   el.className = a.grade;
@@ -80,8 +120,9 @@ function showRejected() {
 // drawings and manual are expensive: made only when their tab is open (or for printing and downloads)
 function showDrawings() {
   if (!t.drawingOutdated) return;
-  t.svgs = makeDrawings(t.res);
-  $('#pages').innerHTML = drawingHtml(t.svgs);
+  const sheets = makeDrawings(t.res, { pick: true });
+  t.svgs = sheets.map((s) => s.replace(/ data-part='\d+'/g, ''));   // for printing and downloads
+  $('#pages').innerHTML = drawingHtml(sheets);
   t.drawingOutdated = false;
 }
 
@@ -123,12 +164,38 @@ function designChoiceHtml() {
 }
 
 function chooseTab(button) {
-  t.tab = button.dataset.tab;
-  document.querySelectorAll('.tabs button').forEach((x) => x.setAttribute('aria-selected', String(x === button)));
+  t.tab = document.body.dataset.tab = button.dataset.tab;
+  document.querySelectorAll('.tabs button').forEach((/** @type {HTMLElement} */ x) => { x.setAttribute('aria-selected', String(x === button)); x.tabIndex = x === button ? 0 : -1; });
   document.querySelectorAll('.tab').forEach((/** @type {HTMLElement} */ x) => (x.hidden = x.dataset.tab !== t.tab));
-  if (t.tab === 'drawing') showDrawings();
+  if (t.tab === 'drawing') { showDrawings(); picking.show(); }
   if (t.tab === 'manual') showManual();
   if (t.tab === '3d') t.viewer.resize();
+}
+
+/** Tabs with the keyboard: arrows, Home and End. */
+function coupleTabs() {
+  const row = $('.tabs');
+  row.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => chooseTab(b)));
+  row.addEventListener('keydown', (e) => {
+    const list = [...row.querySelectorAll('button')].filter((b) => !b.hidden), i = list.indexOf(document.activeElement);
+    const to = { ArrowRight: list[(i + 1) % list.length], ArrowLeft: list[(i - 1 + list.length) % list.length], Home: list[0], End: list[list.length - 1] }[e.key];
+    if (to) { e.preventDefault(); chooseTab(to); to.focus(); }
+  });
+  chooseTab(row.querySelector('button'));
+}
+
+/** Undo and redo; Ctrl+Z works everywhere except in the text box for offcuts. */
+function coupleUndo() {
+  $('#undo').addEventListener('click', () => restore(past.undo()));
+  $('#redo').addEventListener('click', () => restore(past.redo()));
+  document.addEventListener('keydown', (e) => {
+    if (!(e.ctrlKey || e.metaKey) || e.target instanceof HTMLTextAreaElement) return;
+    const k = e.key.toLowerCase(), back = k === 'z' && !e.shiftKey, on = k === 'y' || (k === 'z' && e.shiftKey);
+    if (!back && !on) return;
+    e.preventDefault();
+    if (document.activeElement instanceof HTMLInputElement) document.activeElement.blur();   // shows the old value again
+    restore(back ? past.undo() : past.redo());
+  });
 }
 
 function coupleSettings() {
@@ -143,6 +210,7 @@ function coupleSettings() {
 
 function coupleViewer() {
   $('#share').addEventListener('click', async () => {
+    flushLink();
     try { await navigator.clipboard.writeText(location.href); $('#share').textContent = tl('Copied ✓'); } catch { $('#share').textContent = tl('Copy failed'); }
     setTimeout(() => ($('#share').textContent = tl('Copy link')), 1600);
   });
@@ -178,12 +246,19 @@ async function start() {
   t.viewer = new Viewer($('#viewer'));
   const sel = $('#design');
   sel.innerHTML = designChoiceHtml();
-  const choose = (o, p = {}) => { t.design = o; t.params = { ...defaultParams(o), ...p }; sel.value = o.id; buildSettingsForm(t, plan); update(); };
+  picking = new Picking(t, change);
+  const choose = (o, p = {}) => {
+    delete document.body.dataset.ready;
+    t.design = o; t.params = { ...defaultParams(o), ...p }; sel.value = o.id;
+    past.clear(t.params); showUndo(); picking.reset(); buildSettingsForm(t, change); update();
+  };
+  coupleTabs(); coupleUndo();
+  window.addEventListener('pagehide', flushLink);
+  $('#status').addEventListener('click', toChecks);
   const h = readHash(designs); choose(h.o, h.p);
   sel.addEventListener('change', () => choose(designs.find((o) => o.id === sel.value)));
   window.addEventListener('hashchange', () => { const x = readHash(designs); choose(x.o, x.p); });   // writeHash() causes no hashchange
-  document.querySelectorAll('.tabs button').forEach((b) => b.addEventListener('click', () => chooseTab(b)));
-  $('#reset').addEventListener('click', () => choose(t.design));
+  $('#reset').addEventListener('click', () => { t.params = defaultParams(t.design); past.commit(t.params); showUndo(); plan(); });
   coupleSettings();
   coupleViewer();
   coupleDownloads(t, { makeDrawings: showDrawings });

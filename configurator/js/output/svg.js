@@ -86,6 +86,7 @@ export function asPages(pages, format, { head, fillTotalIn = false } = {}) {
  * @property {string} [date]     date in the title block, YYYY-MM-DD (default: today)
  * @property {string} [idPrefix]  prefix of the ids in the SVG (clip paths); choose one per document when a page holds more
  * manuals (default 'dc')
+ * @property {boolean} [pick]     give every face `data-part` (index in everyShapes), so a click on the sheet finds the part
  */
 
 /**
@@ -98,6 +99,7 @@ export function outputOptions(o = {}) {
     currency: o.currency ?? currentCurrency(),
     date: o.date ?? new Date().toISOString().slice(0, 10),
     idPrefix: o.idPrefix ?? 'dc',
+    pick: o.pick ?? false,
   };
 }
 

@@ -21,7 +21,7 @@ function partsList(res, cat) {
   const rows = res.partsList.map((r) => `<tr><td class="n">${r.pos}</td><td class="n">${r.count}×</td><td>${esc(t(r.name))}${r.remark ? `<br><small>${esc(t(r.remark))}</small>` : ''}</td>
     <td>${r.kind === 'sheet' ? t('sheet {t} mm', { t: r.t }) : esc(section(r.section)) + (r.rip ? ` → <strong>${Math.round(r.rip)}</strong>` : '')}</td><td class="n">${r.kind === 'sheet' ? `${Math.round(r.sheet.b)} × ${Math.round(r.sheet.l)}` : Math.round(r.length)}</td><td>${corner(r)}</td><td>${esc(short(t(cat.nameGroup(r.group))))}</td></tr>`).join('');
   return `<h2>${t('Parts list')}</h2>
-    <div class="tableWrap"><table><thead><tr>${head([['Pos', 1], ['Qty', 1], ['Part'], ['Section'], ['Length mm', 1], ['Cut angle'], ['Timber']])}</tr></thead><tbody>${rows}</tbody></table></div>`;
+    <div class="tableWrap" tabindex="0"><table><thead><tr>${head([['Pos', 1], ['Qty', 1], ['Part'], ['Section'], ['Length mm', 1], ['Cut angle'], ['Timber']])}</tr></thead><tbody>${rows}</tbody></table></div>`;
 }
 
 function balance(res, cat) {
@@ -31,7 +31,7 @@ function balance(res, cat) {
   const row = (text, x, p = pct(x)) => `<tr><td>${text}</td><td class="n">${mm(x)}</td><td class="n">${p}</td></tr>`;
   const small = (text, x) => `<tr><td><small>${text}</small></td><td class="n"><small>${mm(x)}</small></td><td></td></tr>`;
   return `<h2>${t('Material balance (running metres)')}</h2>
-    <div class="tableWrap"><table><tbody>
+    <div class="tableWrap" tabindex="0"><table><tbody>
       ${row(t('Bought'), tt.boughtM, '100%')}
       ${row(t('In parts'), tt.neededM - tt.outStockM)}
       ${row(t('Saw kerfs ({saw} mm) + squaring ends ({crossCut} mm/board)', { saw: cat.sawCut, crossCut: cat.trimLoss }), tt.sawM)}
@@ -55,7 +55,7 @@ function cutPlan(res, cat) {
 function sheetsHtml(res, cat) {
   const sheets = res.cutPlan.sheets.map((p) => p.error ? `<tr><td colspan="4"><strong>${t('Does not fit any standard sheet:')}</strong> pos ${p.pieces[0].pos} (${Math.round(p.pieces[0].b)} × ${Math.round(p.pieces[0].l)})</td></tr>` :
     `<tr><td>${esc(t(cat.sheet(p.kind)?.name ?? p.kind))} ${p.thickness} × ${p.format.b} × ${p.format.l}</td><td class="n">${p.count}×</td><td>${p.strips.map((st) => st.pieces.map((x) => `${x.pos}: ${Math.round(x.b)}×${Math.round(x.l)}`).join(' + ')).join('<br>')}${p.perSheet > 1 ? `<br><small>${t('{n} strips of {b} mm per sheet', { n: p.perSheet, b: Math.round(p.stripWidth) })}</small>` : p.stripWidth < p.format.b ? `<br><small>${t('rip to width: {b} mm', { b: Math.round(p.stripWidth) })}</small>` : ''}</td><td class="n">${dec(p.restM2.toFixed(2))} m²</td></tr>`).join('');
-  return sheets ? `<h2>${t('Sheet material – layout')}</h2><div class="tableWrap"><table><thead><tr>${head([['Sheet (to buy)'], ['Qty', 1], ['Parts per sheet/strip (pos: w × l)'], ['Offcut', 1]])}</tr></thead><tbody>${sheets}</tbody></table></div>` : '';
+  return sheets ? `<h2>${t('Sheet material – layout')}</h2><div class="tableWrap" tabindex="0"><table><thead><tr>${head([['Sheet (to buy)'], ['Qty', 1], ['Parts per sheet/strip (pos: w × l)'], ['Offcut', 1]])}</tr></thead><tbody>${sheets}</tbody></table></div>` : '';
 }
 
 export function sawHtml(res, { cat }) {
