@@ -1,9 +1,9 @@
-// Overkapping: dakvlakken (beschot, PIR, EPDM), dakranden (boeideel, sierlijst), daktrim en vogelschroten.
+// Carport: roof planes (boarding, PIR, EPDM), edges (fascia, trim lath), roof trim and bird boards.
 import { norm } from '../../core/geo.js';
 import { distributeBoards } from '../../blocks/distribute.js';
 import { BOARDING, ORNAMENTAL, MAXL, kskr } from './sizes.js';
 
-/** Dakbeschot in stukken (naden op een balk, om en om verspringend), PIR en EPDM per dakvlak. */
+/** Boarding in pieces (joints on a joist, staggered), PIR and EPDM per roof plane. */
 export function roofFaces(c) {
   const { b, p, L, D, ov, wing, inWingX, beamX, bw, hR, yK, fMain, fWing, zTopF } = c;
   const tPir = p.insulation ? 30 : 0, tEpdm = 2;
@@ -20,7 +20,7 @@ export function roofFaces(c) {
     const cs = beamX.filter((x) => x >= v.x0 - 1 && x + bw <= v.x1 + 1 && (v.name !== 'wing' || inWingX(x, x + bw))).map((x) => x + bw / 2);
     for (const q of distributeBoards(v.y0, v.y1, 150, 0, 60)) {
       const ya = q.a0, yb = q.a1, n = normalVec(v.f, (ya + yb) / 2);
-      // lengte in stukken tot 5,4 m, naad op het hart van een balk, om en om verspringend
+      // length in pieces up to 5.4 m, joint on the centre of a joist, staggered
       const lim = row++ % 2 ? MAXL - 1100 : MAXL;
       const parts = [];
       let s = v.x0;
@@ -38,7 +38,7 @@ export function roofFaces(c) {
         }
       }
     }
-    // PIR en EPDM als bekleding
+    // PIR and EPDM as cladding
     const Zt = (y, h) => zTopF(v.f(y)) + h;
     const n = normalVec(v.f, (v.y0 + v.y1) / 2);
     const surface = (h) => [[v.x0, v.y0, Zt(v.y0, h)], [v.x1, v.y0, Zt(v.y0, h)], [v.x1, v.y1, Zt(v.y1, h)], [v.x0, v.y1, Zt(v.y1, h)]];
@@ -46,11 +46,11 @@ export function roofFaces(c) {
     b.cladding({ name: 'EPDM roof covering', poly: surface(18 + tPir), n, as: [1, 0, 0], t: tEpdm, colour: '#26272a', kg: ((v.x1 - v.x0) * (v.y1 - v.y0)) / 1e6 * 1.3 });
     roofM2 += ((v.x1 - v.x0) * (v.y1 - v.y0)) / 1e6;
   }
-  const zS = (f, y) => zTopF(f(y)) + 18 + tPir + tEpdm;   // bovenkant dak
+  const zS = (f, y) => zTopF(f(y)) + 18 + tPir + tEpdm;   // top of the roof
   Object.assign(c, { tPir, tEpdm, roofM2, zS });
 }
 
-/** Omtrek van het dak (rechthoek of L), de randen met hun hoeken, en het afschot per plek. */
+/** Outline of the roof (rectangle or L), its edges with their corners, and the fall at each place. */
 export function roofOutline(c) {
   const { L, D, ov, wing: W, yK, fMain, fWing } = c;
   const outline = !W ? [[-ov, -ov], [L + ov, -ov], [L + ov, D + ov], [-ov, D + ov]]
@@ -68,7 +68,7 @@ export function roofOutline(c) {
     const dir = norm([c2[0] - a[0], c2[1] - a[1], 0]), out = [dir[1], -dir[0], 0];
     const cr = (p1, p2, p3) => (p2[0] - p1[0]) * (p3[1] - p2[1]) - (p2[1] - p1[1]) * (p3[0] - p2[0]);
     const vexA = cr(A0, a, c2) > 0, vexB = cr(a, c2, C2) > 0;
-    // y-randen die door de vleugel én het hoofddak lopen: splitsen bij de voorlijn (knik in het afschot)
+    // y edges through both wing and main roof: split at the front line (kink in the fall)
     if (W && Math.abs(dir[0]) < 0.5 && Math.min(a[1], c2[1]) < yK - 1 && Math.max(a[1], c2[1]) > yK + 1) {
       const m = [a[0], yK];
       edges.push({ a, c: m, dir, out, vexA, vexB: null }, { a: m, c: c2, dir, out, vexA: null, vexB });
@@ -78,7 +78,7 @@ export function roofOutline(c) {
   Object.assign(c, { outline, nV, edges, fAt });
 }
 
-/** Boeideel tegen de balkkoppen en randbalken, met een sierlijst erover (hoeken in verstek). */
+/** Fascia against the joist ends and edge joists, with a trim lath over it (mitred corners). */
 export function fasciaBoardAndTrimMoulding(c) {
   const { b, ov, wing: W, zR, zt, beamX, bw, fMain, zS, edges, fAt } = c;
   let outlineL = 0;
@@ -101,11 +101,11 @@ export function fasciaBoardAndTrimMoulding(c) {
   const splitAlong = (pA, pB, dir, centra, translate) => {
     const Ltot = Math.hypot(pB[0] - pA[0], pB[1] - pA[1]);
     const s0 = 0, out = []; let s = s0;
-    // naad op het hart van een balk (rand langs x) of vrij te kiezen (rand langs y, op de randbalk); nooit een stompje < 600
+    // joint on the centre of a joist (edge along x) or anywhere (edge along y, on the edge joist); never a stub < 600
     const sc = Math.abs(dir[0]) > 0.5
       ? centra.map((c2) => (c2 - pA[0]) * dir[0]).filter((x) => x > 0 && x < Ltot).sort((a2, c2) => a2 - c2)
       : Array.from({ length: Math.floor(Ltot / 50) }, (_, q) => q * 50).filter((x) => x > 0);
-    const lim = MAXL - translate - 60;                 // 60: ruimte voor verstek en afkorten
+    const lim = MAXL - translate - 60;                 // 60: room for the mitre and trimming
     while (Ltot - s > lim) {
       const c2 = sc.filter((x) => x > s + 600 && x - s <= lim && Ltot - x >= 600).pop() ?? sc.filter((x) => x > s + 600 && x - s <= lim).pop();
       if (c2 === undefined) break; out.push([s, c2]); s = c2;
@@ -116,7 +116,7 @@ export function fasciaBoardAndTrimMoulding(c) {
   const beamC = beamX.map((x) => x + bw / 2);
   if (zFasciaLower > zR + 30) b.message('warning', `The fascia (max. ${fascia.replace('x', ' × ')}) does not cover the joist ends completely: the lowest ${Math.round(zFasciaLower - zR)} mm of the joist stays visible. Less fall or a lower joist helps; or put a second board under it.`);
   for (const r of edges) {
-    // boeideel (25 dik) tegen de balkkoppen / de randbalk
+    // fascia (25 thick) against the joist ends / the edge joist
     layerEdge(r, 0, 25, ({ pA, pB, alongX, f }) => {
       for (const [qa, qb] of splitAlong(pA, pB, r.dir, beamC, 0)) {
         const za = zS(f, qa[1]), zb = zS(f, qb[1]);
@@ -124,8 +124,7 @@ export function fasciaBoardAndTrimMoulding(c) {
         const h = Math.max(za, zb) - zFasciaLower;
         b.part({ name: 'Fascia', section: fascia, poly: [[qa[0], qa[1], zFasciaLower], [qb[0], qb[1], zFasciaLower], [qb[0], qb[1], zb], [qa[0], qa[1], za]], n: r.out, as: r.dir, length: Ls, rip: h < fasciaH - 0.5 ? Math.ceil(h) : undefined, ripCuts: h < fasciaH - 0.5 ? 1 : 0, remark: Math.abs(za - zb) > 1 ? `top following the fall: ${Math.round(za - zFasciaLower)} → ${Math.round(zb - zFasciaLower)} mm` : undefined });
         outlineL += Ls;
-        // schroeven: in de balkkoppen (rand langs x) of in de randbalk (rand langs y)
-        // schroeven boven elkaar op het hart van de balk(kop), verdeeld over de hoogte die boeideel en balk delen
+        // screws above each other on the centre of the joist (end), spread over the height that fascia and joist share
         const zLo = Math.max(zR, zFasciaLower), zHo = zt, zMid = (zLo + zHo) / 2, zOff = Math.min(45, (zHo - zLo) / 4);
         const posAt = (s2, dz = 0) => [qa[0] + r.dir[0] * s2 + r.out[0] * 25, qa[1] + r.dir[1] * s2 + r.out[1] * 25, zMid + dz];
         if (alongX) {
@@ -146,13 +145,13 @@ export function fasciaBoardAndTrimMoulding(c) {
   Object.assign(c, { outlineL, fascia });
 }
 
-/** Sierlijst over de bovenkant van het boeideel langs één rand. */
+/** Trim lath over the top of the fascia along one edge. */
 function trimMoulding(c, r, splitAlong, beamC) {
   const { b, zS, fAt } = c;
-  // binnenkant (tegen het boeideel, 25 uit de rand) en buitenkant (50) met een verstek van 45° op de hoeken
+  // inside (against the fascia, 25 from the edge) and outside (50) with a 45° mitre at the corners
   const f = fAt((r.a[0] + r.c[0]) / 2, (r.a[1] + r.c[1]) / 2);
-  const eI = (vex) => (vex === null ? 0 : vex ? 25 : -25);        // binnenkant: uitwendige hoek +25, inwendige −25
-  const eV = (vex) => (vex === null ? 0 : vex ? 25 : -25);        // buitenkant steekt daar nog 25 verder (of minder)
+  const eI = (vex) => (vex === null ? 0 : vex ? 25 : -25);        // inside: external corner +25, internal −25
+  const eV = (vex) => (vex === null ? 0 : vex ? 25 : -25);        // the outside sticks out another 25 there (or less)
   const pt = (q, e) => [q[0] + r.dir[0] * e + r.out[0] * 25, q[1] + r.dir[1] * e + r.out[1] * 25];
   const pA = pt(r.a, -eI(r.vexA)), pB = pt(r.c, eI(r.vexB));
   const pieces = splitAlong(pA, pB, r.dir, beamC, 900);
@@ -173,8 +172,8 @@ function trimMoulding(c, r, splitAlong, beamC) {
 }
 
 /**
- * Daktrim (aluminium): hoekstuk op elke hoek (benen 400), rechte stukken van 2,5 m, het restant als tussenstuk op
- * maat; koppelplaatje op elke naad. Tussenstukken worden uit hele lengtes gezaagd. Daarna de dakartikelen.
+ * Roof trim (aluminium): corner piece on every corner (legs 400), straight pieces of 2.5 m, the rest as a piece cut to size; a
+ * joint plate on every seam. Pieces are cut from whole lengths. Then the roof articles.
  */
 export function roofTrim(c) {
   const { b, wing: W, yK, zS, outline, nV, fAt, roofM2, outlineL, tPir } = c;
@@ -185,8 +184,8 @@ export function roofTrim(c) {
     const a0 = outline[(k - 1 + nV) % nV], c0 = outline[(k + 1) % nV];
     return (v[0] - a0[0]) * (c0[1] - v[1]) - (v[1] - a0[1]) * (c0[0] - v[0]) > 0;
   });
-  // één stuk daktrim tussen s0 en s1 langs de rand; aan een hoek (mA/mB = 'uit' | 'in') in verstek op de hoeklijn
-  const TI = -60, TU = 55;                               // binnen- en buitenrand van de daktrim t.o.v. de dakrand
+  // one piece of trim between s0 and s1 along the edge; at a corner mitred on the corner line
+  const TI = -60, TU = 55;                               // inner and outer edge of the trim from the roof edge
   const trimPiece = (a, dir, out, f, s0, s1, corner, mA = null, mB = null) => {
     const kink = Math.abs(dir[1]) > 0.5 ? (yK - a[1]) / dir[1] : null;
     const limits = [s0, ...(kink !== null && kink > s0 + 1 && kink < s1 - 1 ? [kink] : []), s1];
@@ -194,7 +193,7 @@ export function roofTrim(c) {
     const Q = (s2, o, z) => [a[0] + dir[0] * s2 + out[0] * o, a[1] + dir[1] * s2 + out[1] * o, z];
     for (let q = 0; q + 1 < limits.length; q++) {
       const sa = limits[q], sb = limits[q + 1], za = Z(sa), zb = Z(sb);
-      // verstek: uitwendige hoek → buitenrand langer, binnenrand korter; inwendige hoek andersom
+      // mitre: external corner → outer edge longer, inner edge shorter; internal corner the reverse
       const iA = q === 0 && mA ? (mA === 'out' ? -TI : TI) : 0, uA = q === 0 && mA ? (mA === 'out' ? -TU : TU) : 0;
       const load = q + 2 === limits.length;
       const iB = load && mB ? (mB === 'out' ? TI : -TI) : 0, uB = load && mB ? (mB === 'out' ? TU : -TU) : 0;
@@ -207,7 +206,7 @@ export function roofTrim(c) {
     if (vexAt[k]) nCornerOut++; else nCornerIn++;
     const f = fAt((a[0] + c2[0]) / 2 - out[0] * 5, (a[1] + c2[1]) / 2 - out[1] * 5);
     const bA = Math.min(BEEN, len / 2), bC = Math.min(BEEN, len / 2);
-    // hoekbenen: langs x tot de buitenhoek doortrekken (over de rand van het boeideel)
+    // corner legs: along x continue to the outer corner (over the edge of the fascia)
     trimPiece(a, dir, out, f, 0, bA - ADD_TO / 2, true, vexAt[k] ? 'out' : 'in', null);
     trimPiece(a, dir, out, f, len - bC + ADD_TO / 2, len, true, null, vexAt[(k + 1) % nV] ? 'out' : 'in');
     const mid = len - bA - bC;
@@ -241,11 +240,11 @@ export function roofTrim(c) {
   c.layer = layer;
 }
 
-/** Vogelschroten op de ringbalken, tussen de balken (bovenkant mee onder het afschot). */
+/** Bird boards on the ring beams, between the joists (top follows the fall). */
 export function birdMeshes(c) {
   const { b, L, D, ov, i, wing: W, zR, beamX, bw, fMain, fWing, zTopF } = c;
   const bird = (yOutside, sgn, x0, x1, f, nameV) => {
-    // ringbalk langs x; buitenkant op y = yBuiten, plank 25 dik naar binnen (sgn = +1: naar +y)
+    // ring beam along x; board 25 thick to the inside from its outer face (sgn = +1: to +y)
     const cs = beamX.filter((x) => x + bw > x0 - 1 && x < x1 + 1).sort((a2, c2) => a2 - c2);
     for (let k = 0; k + 1 < cs.length; k++) {
       const a = cs[k] + bw, c2 = cs[k + 1];

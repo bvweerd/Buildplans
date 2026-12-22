@@ -1,43 +1,42 @@
-// Kas: keuze van de uitzetramen, spanten met nok, hanenbalken en dwarsverbindingen, de uitzetramen zelf,
-// de beplating (kanaalplaat), dakvoetregels en klemlatten.
+// Greenhouse: choice of the roof vents, trusses with ridge, collar ties and ties, the vents themselves, the multiwall sheets,
+// eaves rails and clamping laths.
 import { norm } from '../../core/geo.js';
 import { SHEET, kskr } from './sizes.js';
 
 /**
- * Dakvlak-helpers en de vakken met een uitzetraam. De onderste raveelregel van een raam hangt 95 mm onder het
- * dakvlak; bij een lage helling en een lang raam zakt hij tot in de dwarsverbinding naast het spant. Die komt dan
- * aan de kant van het spant zonder raam; hebben beide vakken een raam, dan vervalt het raam rechts van het spant.
+ * Helpers for the roof planes and the bays with a vent. The lower trimmer of a vent hangs 95 mm below the roof plane; with a low
+ * slope and a long vent it reaches the tie next to the rafter. The tie then goes on the side without a vent; when both bays
+ * have one, the vent to the right of the truss is dropped.
  */
 export function chooseWindows(c) {
   const { p, b, g, B, H, SD, ca, sa, yr, Ztop, ovR, nV, sD, gD, spacing } = c;
-  // punt in een dakvlak: s = afstand langs de helling vanaf de nok omlaag, h = loodrecht naar buiten
+  // point in a roof plane: s = distance along the slope down from the ridge, h = square outwards
   const P = (right, x, s, h) => { const y = yr - s * ca - h * sa, z = Ztop - s * sa + h * ca; return [x, right ? B - y : y, z]; };
   const dS = (right) => [0, right ? ca : -ca, -sa], nD = (right) => [0, right ? sa : -sa, ca];
-  const sEave = (yr + ovR) / ca;                         // nok → onderrand dakplaat
-  // dwarsverbinding (trekbalk) om het andere spant, of op elk spant als de bovenregel (plat) de spatkracht van het
-  // spant ertussen niet haalt of de bouten te veel trek krijgen (zelfde toets als constructie() in afwerking.js)
+  const sEave = (yr + ovR) / ca;                         // ridge → lower edge of the roof sheet
+  // tie on every other truss, or on every truss when the top rail (flat) cannot carry the thrust of the truss between, or the bolts
+  // get too much tension (same test as in finish.js)
   const Hsp = ((((sD + gD / ca) * spacing) / 1000) * B * B) / (8 * (Ztop - H));
   const railOk = (n) => { const Lr = n * spacing, P2 = g * Hsp, W = (SD * 45 * 45) / 6, I = (SD * 45 ** 3) / 12; return (g * P2 * Lr) / 4 / W <= 12 && (P2 * Lr ** 3) / (48 * 9000 * I) <= Math.max(2, Lr / 200) && (g * Hsp * n) / 1000 <= 6; };
   const tieEvery = railOk(2) ? 2 : 1;
   const Lv = p.windowLength, sT = 160, sB = sT + Lv;
-  const windows = /** @type {Record<string, Set<number>>} */ ({ false: new Set(), true: new Set() });   // per dakvlak: indices van vakken met raam
+  const windows = /** @type {Record<string, Set<number>>} */ ({ false: new Set(), true: new Set() });   // per roof plane: indices of bays with a vent
   if (p.windows > 0) {
     if (sB + 200 > yr / ca) b.adjusted(`Opening window ${Lv} mm is too long for this roof slope: make it shorter.`);
-    const inside = Array.from({ length: nV - 2 }, (_, k) => k + 1);   // geen ramen in de eindvakken
+    const inside = Array.from({ length: nV - 2 }, (_, k) => k + 1);   // no vents in the end bays
     const choose = (n, offset) => { const out = []; if (!inside.length) return out; for (let k = 0; k < n; k++) out.push(inside[Math.min(inside.length - 1, Math.floor(((k + 0.5 + offset) * inside.length) / n))]); return [...new Set(out)]; };
     let n = p.windows;
     if (n > inside.length) { b.adjusted(`${n} awning windows per roof face do not fit (${inside.length} bays without end bay): ${inside.length} used.`); n = inside.length; }
     if (p.windowsRoof !== 'both') for (const k of choose(n, 0)) windows.false.add(k);
     else if (2 * n <= inside.length) {
-      // om en om over beide dakvlakken: 2n plekken gelijkmatig verdeeld, afwisselend links en rechts
+      // alternating over both roof planes: 2n places spread evenly, in turn left and right
       choose(2 * n, 0).forEach((k, i) => windows[String(i % 2 === 1)].add(k));
     } else {
-      // meer ramen dan vakken: eerst om en om (links de oneven, rechts de even vakken), de rest per dakvlak
-      // gelijkmatig over de vakken die daar nog vrij zijn
+      // more vents than bays: first alternating (left the odd, right the even bays), the rest per roof plane evenly over the free bays
       inside.forEach((k, i) => windows[String(i % 2 === 1)].add(k));
       for (const side of [false, true]) {
         const free = inside.filter((k) => !windows[String(side)].has(k)), extra = n - windows[String(side)].size;
-        // één extra raam aan het eind (links achteraan, rechts vooraan): dan staan er per dakvlak maar twee naast elkaar
+        // one extra vent at the end (left at the rear, right in front): then only two are side by side per roof plane
         const spot = (j) => (extra === 1 ? 0 : Math.floor(((j + 0.5) * free.length) / extra));
         for (let j = 0; j < extra; j++) windows[String(side)].add(free[side ? spot(j) : free.length - 1 - spot(j)]);
       }
@@ -55,33 +54,33 @@ export function chooseWindows(c) {
   Object.assign(c, { P, dS, nD, sEave, tieEvery, Lv, sT, sB, windows, crossLeft });
 }
 
-/** Spanten (twee dakspanten per spant), nokbalk, hanenbalken en dwarsverbindingen om het andere spant. */
+/** Trusses (two rafters each), ridge beam, collar ties and ties on every other truss. */
 export function trusses(c) {
   const { p, b, L, B, H, S, SD, ta, ca, sa, bS, yr, dV, Ztop, zt, zu, xs, parts, windows, sB, tieEvery, crossLeft } = c;
   const truss = (x, right) => {
     const Y = (y) => (right ? B - y : y);
     const pts = [[0, H], [bS, H], [yr, zu(yr)], [yr, Ztop], [0, zt(0)]].map(([y, z]) => [x, Y(y), z]);
     b.part({ name: 'Rafter', section: S, poly: right ? pts.reverse() : pts, n: [1, 0, 0], as: norm([0, right ? -ca : ca, sa]), length: yr / ca + 10, angleA: p.roofPitch, angleB: p.roofPitch, remark: `birdsmouth ${bS} mm on the top plate, ridge side perpendicular (${p.roofPitch}°)` });
-    // vogelbek: van bovenaf door de spant in bovenregel en stijl
+    // birdsmouth: from above through the rafter into top rail and stud
     const yv = Y(bS / 2), dv = zt(bS / 2) - H;
     b.screw({ pos: [x + 22.5, yv, zt(bS / 2)], dir: [0, 0, -1], through: dv, receive: 45 + 200, insertion: 60, type: kskr(dv + 60), label: 'rafter–top rail' });
-    // houtskeletbouw: twee schuine schroeven (van beide zijvlakken) door de vogelbek in de bovenregel, geen hoekijzers
+    // timber frame: two angled screws (from both side faces) through the birdsmouth into the top rail, no brackets
     for (const sx of [-1, 1]) b.screw({ pos: [sx < 0 ? x : x + 45, Y(bS - 15), H + 45], dir: norm([-sx * 0.45, 0, -0.9]), through: 50, receive: 45, insertion: 40, type: 'structuralScrew5', label: 'rafter–top rail (angled)' });
-    // schuin in de nokbalk
+    // at an angle into the ridge beam
     const yn = Y(yr - 40), dn = norm([0, right ? -1 : 1, -1]);
     b.screw({ pair: true, pos: [x + 22.5, yn, zt(yr - 40)], dir: dn, through: 57, receive: 45, insertion: 40, type: 'structuralScrew5', label: 'rafter–ridge beam (angled)' });
   };
   const ridge = parts(0, L, 500);
   for (const [a2, c2] of ridge) b.block({ name: 'Ridge beam', section: S, min: [a2, yr, Ztop - SD], max: [c2, yr + 45, Ztop], remark: ridge.length > 1 ? 'butt joint on the centre of a rafter' : undefined });
-  // hanenbalk: naast de spant, uiteinden mee onder de dakhelling
+  // collar tie: beside the rafter, ends follow the roof slope
   const zc1 = Ztop - dV - 60;
-  const yt = (z) => yr - (Ztop - z) / ta;                 // bovenkant spant op hoogte z (links)
-  const yuL = (z) => (z <= H ? bS : yr - (Ztop - dV - z) / ta);   // onderkant spant op hoogte z
+  const yt = (z) => yr - (Ztop - z) / ta;                 // top of the rafter at height z (left)
+  const yuL = (z) => (z <= H ? bS : yr - (Ztop - dV - z) / ta);   // underside of the rafter at height z
   for (const [i, x] of xs.entries()) {
     const end = i === 0 || i === xs.length - 1;
     b.begin(end ? 'End rafter' : 'Rafter', 'two rafters against the ridge beam' + (end ? '' : ', collar tie between them'));
     truss(x, false); truss(x, true);
-    // hanenbalk aan de kant zonder uitzetraam; zitten er aan beide kanten ramen, dan zakt hij tot onder de raveelregels
+    // collar tie on the side without a vent; with vents on both sides it goes below the trimmers
     const windowIn = (k) => windows.false.has(k) || windows.true.has(k);
     const sideH = !windowIn(i - 1) ? -1 : !windowIn(i) ? 1 : -1;
     const zLayer = Ztop - sB * sa - 95 * ca - 20;
@@ -97,7 +96,7 @@ export function trusses(c) {
       }
     }
     b.end();
-    // dwarsverbinding (trekbalk) op de bovenregels, om het andere spant
+    // tie on the top rails, on every other truss
     if (!end && i % tieEvery === 0) {
       const left = crossLeft.has(i), xd = left ? x - 45 : x + 45, top = H + SD;
       let pts;
@@ -113,7 +112,7 @@ export function trusses(c) {
   }
 }
 
-/** Uitzetramen: raveelregels, vaste kopregel, raamkader met kanaalplaat, scharnieren en opener of stormhaak. */
+/** Roof vents: trimmers, fixed head rail, sash with multiwall sheet, hinges and opener or stay. */
 export function awningWindows(c) {
   const { p, b, SD, ca, yr, xs, windows, P, dS, nD, sT, sB, Lv } = c;
   let nWindows = 0;
@@ -121,16 +120,16 @@ export function awningWindows(c) {
     if (sB + 200 > yr / ca) continue;
     nWindows++;
     const x0 = xs[k], x1 = xs[k + 1], xa = x0 + 22.5 + 2, xb = x1 + 22.5 - 2;
-    // raveelregels tussen de spanten (bovenkant gelijk met de spanten)
+    // trimmers between the trusses (top flush with the rafters)
     for (const [name, s0] of /** @type {[string, number][]} */ ([['Upper trimmer', sT - 24], ['Lower trimmer', sB - 45]])) {
       b.part({ name, section: '45x95', poly: [P(right, x0 + 45, s0, 0), P(right, x1, s0, 0), P(right, x1, s0, -95), P(right, x0 + 45, s0, -95)], n: dS(right), as: [1, 0, 0], length: x1 - x0 - 45 });
       for (const [xf, d] of /** @type {[number, number][]} */ ([[x0, 1], [x1 + 45, -1]])) b.screw({ pair: true, pos: P(right, xf, s0 + 22.5, -47.5), dir: [d, 0, 0], through: 45, receive: 95, insertion: 60, type: 'structuralScrew5', label: 'rafter–trimmer' });
     }
-    // vaste kopregel boven het raam (scharnierkant)
+    // fixed head rail above the vent (hinge side)
     b.part({ name: 'Opening window head rail', section: '45x45', poly: [P(right, xa, sT - 48, 0), P(right, xb, sT - 48, 0), P(right, xb, sT - 3, 0), P(right, xa, sT - 3, 0)], n: nD(right), as: [1, 0, 0], length: xb - xa });
     for (const xc of [x0 + 22.5, x1 + 22.5]) b.screw({ pos: P(right, xc + (xc < (xa + xb) / 2 ? 8 : -8), sT - 25.5, 45), dir: nD(right).map((v) => -v), through: 45, receive: SD, insertion: 60, type: 'structuralScrew5', label: 'end rail–rafter' });
     b.screw({ pos: P(right, (xa + xb) / 2, sT - 14, 45), dir: nD(right).map((v) => -v), through: 45, receive: 95, insertion: 40, type: 'structuralScrew5', label: 'end rail–trimmer' });
-    // raam: kader 45 × 45, kanaalplaat erop
+    // vent: sash 45 × 45 with multiwall sheet on it
     b.begin(`Opening window ${Math.round(xb - xa)} × ${Lv}`, 'frame 45 × 45 with polycarbonate sheet 16 mm, hinges on the head rail, opener on the bottom rail');
     b.part({ name: 'Sash stile', section: '45x45', poly: [P(right, xa, sT, 0), P(right, xa + 45, sT, 0), P(right, xa + 45, sB, 0), P(right, xa, sB, 0)], n: nD(right), as: dS(right), length: Lv });
     b.part({ name: 'Sash stile', section: '45x45', poly: [P(right, xb - 45, sT, 0), P(right, xb, sT, 0), P(right, xb, sB, 0), P(right, xb - 45, sB, 0)], n: nD(right), as: dS(right), length: Lv });
@@ -153,13 +152,13 @@ export function awningWindows(c) {
   c.nWindows = nWindows;
 }
 
-/** Kanaalplaat op dak en langswanden, nokprofiel en de plaatartikelen. */
+/** Multiwall sheet on roof and long walls, ridge profile and the sheet articles. */
 export function sheathing(c) {
   const { b, L, B, H, ca, yr, Ztop, zt, nV, cs, windows, P, nD, sEave, sT, sB } = c;
   let m2 = 0;
   const sheet = (name, poly, n, as) => {
     b.cladding({ name, poly, n, as, t: SHEET, colour: '#d9ecf2', seeThrough: 0.35, kg: 0 });
-    // oppervlak van een vlakke veelhoek
+    // area of a flat polygon
     let A2 = [0, 0, 0];
     for (let q = 0; q < poly.length; q++) { const u = poly[q], v = poly[(q + 1) % poly.length]; A2 = [A2[0] + u[1] * v[2] - u[2] * v[1], A2[1] + u[2] * v[0] - u[0] * v[2], A2[2] + u[0] * v[1] - u[1] * v[0]]; }
     m2 += Math.hypot(...A2) / 2 / 1e6;
@@ -170,17 +169,17 @@ export function sheathing(c) {
       const pieces = windows[String(right)].has(k) && sB + 200 <= yr / ca ? [[0, sT - 48], [sB + 2, sEave]] : [[0, sEave]];
       for (const [s0, s1] of pieces) sheet('Multiwall sheet roof', [P(right, xa, s0, 0), P(right, xb, s0, 0), P(right, xb, s1, 0), P(right, xa, s1, 0)], nD(right), [1, 0, 0]);
     }
-    // langswand
+    // long wall
     const yW = right ? B : 0;
     for (let k = 0; k < nV; k++) {
       const xa = k === 0 ? -SHEET : cs[k] + 10, xb = k === nV - 1 ? L + SHEET : cs[k + 1] - 10;
       sheet('Multiwall sheet wall', [[xa, yW, 0], [xb, yW, 0], [xb, yW, zt(0)], [xa, yW, zt(0)]], [0, right ? 1 : -1, 0], [1, 0, 0]);
     }
   }
-  // kopgevels (oppervlak, de vlakken zelf staan hierboven)
+  // end gables (area; the faces themselves are above)
   const facadeM2 = 2 * (B * H + (B / 2) * (Ztop - H)) / 1e6;
   m2 += facadeM2;
-  const profile = (2 * 2 * L + 4 * sEave + 2 * 2 * H) / 1000 + (2 * Math.max(0, Math.ceil(B / 1050) - 1) * H) / 1000;   // U-profielen randen + H-profielen gevels
+  const profile = (2 * 2 * L + 4 * sEave + 2 * 2 * H) / 1000 + (2 * Math.max(0, Math.ceil(B / 1050) - 1) * H) / 1000;   // U-profiles for edges + H-profiles for gables
   b.cladding({ name: 'Ridge profile', poly: [[-SHEET, yr - 60, Ztop + SHEET], [L + SHEET, yr - 60, Ztop + SHEET], [L + SHEET, B - yr + 60, Ztop + SHEET], [-SHEET, B - yr + 60, Ztop + SHEET]], n: [0, 0, 1], as: [1, 0, 0], t: 6, colour: '#b9bdc1', kg: 0 });
   b.article('multiwall16', Math.ceil(m2 * 1.1), `${m2.toFixed(1)} m² roof, walls and gables + 10 % cutting waste (sheets 1000/1050 wide)`);
   b.article('channelProfile', Math.ceil(profile), 'U-profiles + anti-dust tape on the edges, H-profiles on the joints in the gables (roof and long walls: clamping battens)');
@@ -190,8 +189,8 @@ export function sheathing(c) {
 }
 
 /**
- * Dakvoetregels: afsluiting tussen wand en dak. Tussen de spanten op de bovenregel, buitenkant gelijk met de wand,
- * bovenkant onder de dakhelling: de dakplaat rust erop en de wandplaat wordt eraan vastgezet (geen open spleet).
+ * Eaves rails: close the gap between wall and roof. Between the trusses on the top rail, outside flush with the wall, top under the
+ * roof slope: the roof sheet rests on them and the wall sheet is fixed to them (no open gap).
  */
 export function eavesRails(c) {
   const { p, b, B, H, S, SD, ta, zt, xs, nV, tieEvery, crossLeft } = c;
@@ -211,9 +210,8 @@ export function eavesRails(c) {
 }
 
 /**
- * Klemlatten op de naden: op elke tussenspant en tussenstijl een tussenlat (even dik als de plaat) tussen de
- * plaatranden, klemlat erover met EPDM-band eronder; geschroefd door klemlat en tussenlat in de spant/stijl.
- * Randen: U-profiel.
+ * Clamping laths on the seams: on every middle truss and stud a spacer (as thick as the sheet) between the sheet edges, clamping
+ * lath over it with EPDM tape below; screwed through both into the rafter/stud. Edges: U-profile.
  */
 export function clampLaths(c) {
   const { b, B, SD, ca, yr, zt, nV, cs, KL, KLT, windows, P, dS, nD, sEave, sT, sB } = c;
@@ -239,7 +237,7 @@ export function clampLaths(c) {
     }
   }
   for (const right of [false, true]) for (let i = 1; i < nV; i++) {
-    const c2 = cs[i], sg = right ? 1 : -1, y0 = right ? B : 0, top = zt(-(KL.tt + KLT)) - 2;   // tot onder de dakplaat
+    const c2 = cs[i], sg = right ? 1 : -1, y0 = right ? B : 0, top = zt(-(KL.tt + KLT)) - 2;   // up to the roof sheet
     b.block({ name: 'Spacer batten', section: KL.between, rip: 20, ripCuts: 1, min: [c2 - 10, y0, 0], max: [c2 + 10, y0 + sg * KL.tt, top] });
     b.block({ name: 'Clamping batten', section: KL.lat, min: [c2 - 22.5, y0 + sg * KL.tt, 0], max: [c2 + 22.5, y0 + sg * (KL.tt + KLT), top], remark: 'EPDM strip underneath' });
     clampM += top / 1000;

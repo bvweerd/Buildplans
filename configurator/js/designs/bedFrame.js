@@ -1,7 +1,6 @@
-// Bedden: bedframe met lattenbodem en los hoofdeinde (sänggavel).
-// Bedframe met lattenbodem: zijbalken en kopbalken 45×145 tussen vier poten,
-// middenbalk met middenpoten, latregels aan de binnenkant, latten 34×70,
-// optioneel hoofdeinde van verticale planken op verlengde hoofdpoten.
+// Beds: bed frame with slatted base, and a separate headboard (sänggavel). Bed frame: side and end beams 45×145 between four
+// legs, middle beam with middle legs, slat rails on the inside, slats 34×70, optional headboard of vertical boards on
+// longer legs.
 import { distributeBoards, equalBoards, ripSize } from '../blocks/distribute.js';
 import { parseSize } from '../core/catalogue.js';
 import { axes, cornerBlock } from '../blocks/basis.js';
@@ -27,18 +26,18 @@ export const bedFrame = {
     const { t: pt } = parseSize(p.leg);
     const beam = '45x145', { t: tb, w: wb } = parseSize(beam);
     const slatRail = '45x45', lat = '34x70', { t: tl, w: wl } = parseSize(lat);
-    const space = 10;                                     // speling matras
-    const Xi = ML / 2 + space, Yi = MB / 2 + space;      // binnenkant balken (X = lengte, Y = breedte)
+    const space = 10;                                     // play for the mattress
+    const Xi = ML / 2 + space, Yi = MB / 2 + space;      // inside of the beams (X = length, Y = width)
     const Xo = Xi + tb, Yo = Yi + tb;
-    const zLat = p.height;                                 // bovenkant latten
-    const zBeamTop = zLat + 40, zBeamBottomZ = zBeamTop - wb;   // balk steekt 40 mm boven de latten uit (matras blijft liggen)
+    const zLat = p.height;                                 // top of the slats
+    const zBeamTop = zLat + 40, zBeamBottomZ = zBeamTop - wb;   // the beam sticks out 40 mm above the slats (keeps the mattress in place)
     const zRailTop = zLat - tl, zRailBottomZ = zRailTop - 45;
     if (zBeamBottomZ < 60) { b.message('error', 'Bed too low for beams of 145 mm.'); b.abort(); return; }
     const hMain = p.headboard ? p.headHeight : zBeamTop;
-    // eerst de twee kopframes: 2 poten (binnen de balken) + kopbalk aan de buitenkant, van binnenuit geschroefd
+    // first the two end frames: 2 legs (inside the beams) + end beam outside, screwed from the inside
     const zMiddle = (dz) => (zBeamTop + zBeamBottomZ) / 2 + dz * wb;
     for (const sx of [-1, 1]) {
-      const main = sx < 0;                                // hoofdeinde aan -X
+      const main = sx < 0;                                // headboard at -X
       b.begin(main ? 'Head end frame' : 'Foot end frame', `2 legs${main && p.headboard ? ' (running through to the headboard)' : ''} + head beam, screwed from inside through the leg`);
       for (const sy of [1, -1]) {
         const x0 = sx > 0 ? Xi - pt : -Xi, y0 = sy > 0 ? Yi - pt : -Yi;
@@ -50,32 +49,32 @@ export const bedFrame = {
         b.screw({ pos: [sx * (Xi - pt), e * (Yi - pt / 2), zMiddle(dz)], dir: [sx, 0, 0], through: pt, receive: tb, insertion: 35, type: 'structuralScrew6', label: 'leg–end beam (from inside)' });
       b.end();
     }
-    // dan de zijbalken (langs X) aan de buitenkant van de poten
+    // then the side beams (along X) on the outside of the legs
     for (const s of [1, -1]) {
       const y0 = s > 0 ? Yi : -Yo;
       b.block({ name: 'Side beam', section: beam, min: [-Xo, y0, zBeamBottomZ], max: [Xo, y0 + tb, zBeamTop] });
-      // van binnenuit door de poot in de balk: geen schroefkop aan de buitenkant
+      // from the inside through the leg into the beam: no screw head outside
       for (const e of [1, -1]) for (const dz of [-0.25, 0.25])
         b.screw({ pos: [e * (Xi - pt / 2), s * (Yi - pt), zMiddle(dz)], dir: [0, s, 0], through: pt, receive: tb, insertion: 35, type: 'structuralScrew6', label: 'leg–side beam (from inside)' });
-      // latregel aan de binnenkant van de zijbalk, tussen de poten
+      // slat rail on the inside of the side beam, between the legs
       const yr = s > 0 ? Yi - 45 : -Yi;
       b.block({ name: 'Slat rail', section: slatRail, min: [-(Xi - pt), yr, zRailBottomZ], max: [Xi - pt, yr + 45, zRailTop] });
       const n = Math.max(2, Math.round((2 * (Xi - pt)) / 300));
       for (let i = 0; i < n; i++) b.screw({ pos: [-(Xi - pt) + 50 + (i * (2 * (Xi - pt) - 100)) / (n - 1), s > 0 ? yr : yr + 45, zRailBottomZ + 22.5], dir: [0, s, 0], through: 45, receive: tb, insertion: 35, type: 'structuralScrew5', label: 'slat rail–side beam (from inside + glue)' });
     }
-    // middenbalk met middenpoten (breedte ≥ 1200)
+    // middle beam with middle legs (width ≥ 1200)
     const middle = MB >= 1200;
     if (middle) {
       b.block({ name: 'Centre beam', section: beam, min: [-Xi, -tb / 2, zRailTop - wb], max: [Xi, tb / 2, zRailTop] });
-      const zo0 = Math.max(zBeamBottomZ, zRailTop - wb), zo1 = Math.min(zBeamTop, zRailTop);   // overlap kopbalk/middenbalk
-      // hoekklossen naast het uiteinde van de middenbalk, tegen de kopbalk
+      const zo0 = Math.max(zBeamBottomZ, zRailTop - wb), zo1 = Math.min(zBeamTop, zRailTop);   // overlap end beam/middle beam
+      // corner blocks next to the end of the middle beam, against the end beam
       for (const s of [1, -1]) for (const e of [1, -1]) cornerBlock(A, { from: [s * (Xi - 45), e * tb / 2, zo0], to: [s * Xi, e * (tb / 2 + 45), zo1], targets: [{ dir: [s, 0, 0], thickness: tb, label: 'block–end beam' }, { dir: [0, -e, 0], thickness: tb, label: 'block–centre beam' }] });
       for (const x of [-ML / 4, ML / 4]) {
         b.block({ name: 'Centre leg', section: p.leg, min: [x - pt / 2, tb / 2, 0], max: [x + pt / 2, tb / 2 + pt, zRailTop] });
         for (const dz of [-25, 25]) b.screw({ pos: [x, -tb / 2, zRailTop - wb / 2 + dz], dir: [0, 1, 0], through: tb, receive: pt, type: 'structuralScrew6', label: 'centre beam–centre leg' });
       }
     }
-    // latten dwars (langs Y) op de latregels, ± 70 mm tussenruimte
+    // slats across (along Y) on the slat rails, ± 70 mm between them
     const xa = -(Xi - pt), xb = Xi - pt;
     const nLat = Math.floor((xb - xa + 70) / (wl + 70));
     const sp = (xb - xa - nLat * wl) / (nLat - 1);
@@ -84,25 +83,25 @@ export const bedFrame = {
       b.block({ name: 'Slat', section: lat, min: [x0, -Yi, zRailTop], max: [x0 + wl, Yi, zLat] });
       for (const y of [-(Yi - 22.5), Yi - 22.5, ...(middle ? [0] : [])]) b.screw({ pos: [x0 + wl / 2, y, zLat], dir: [0, 0, -1], through: tl, receive: 45, type: 'woodScrew', label: 'slat–rail' });
     }
-    // hoofdeinde: verticale planken tussen de hoofdpoten, op twee dwarsregels
+    // headboard: vertical boards between the headboard legs, on two cross rails
     if (p.headboard) {
-      const x0 = -Xi;                                       // tegen de binnenkant van de hoofdpoten? → buitenkant kopbalk-zijde
-      const zr = hMain - 120 >= zBeamTop + 40 + 70 + 60 ? [zBeamTop + 40, hMain - 120] : [Math.round((zBeamTop + 20 + hMain - 20) / 2 - 35)];   // laag hoofdeinde: één regel
+      const x0 = -Xi;
+      const zr = hMain - 120 >= zBeamTop + 40 + 70 + 60 ? [zBeamTop + 40, hMain - 120] : [Math.round((zBeamTop + 20 + hMain - 20) / 2 - 35)];   // low headboard: one rail
       for (const z of zr) {
         b.block({ name: 'Headboard rail', section: '45x70', min: [x0, -(Yi - pt), z], max: [x0 + 45, Yi - pt, z + 70] });
-        // hoekklos onder het uiteinde van de regel, tegen de binnenkant van de hoofdpoot
+        // corner block under the end of the rail, against the inside of the leg
         for (const s of [1, -1]) cornerBlock(A, { from: [x0, s * (Yi - pt), z - 45], to: [x0 + 45, s * (Yi - pt - 45), z], targets: [{ dir: [0, s, 0], thickness: pt, label: 'block–head leg' }, { dir: [0, 0, 1], thickness: 70, label: 'block–rail' }] });
       }
       const pl = '21x95', { t: tp, w: wp } = parseSize(pl);
       const gap = 8;
       for (const q of distributeBoards(-(Yi - pt), Yi - pt, wp, gap)) {
         const y0 = q.a0, wq = q.a1 - q.a0;
-        // planken aan de buitenkant (muurzijde); binnen ligt de matras
+        // boards on the outside (wall side); the mattress is inside
         b.block({ name: 'Headboard board', visible: 'front', section: pl, rip: q.rip, ripCuts: 1, min: [x0 - tp, y0, zBeamTop + 20], max: [x0, y0 + wq, hMain - 20] });
         for (const z of zr) for (const fy of wq >= 40 ? [0.25, 0.75] : wq >= 30 ? [10 / wq, 1 - 10 / wq] : [0.5]) b.screw({ fromRear: true, pos: [x0 - tp, y0 + wq * fy, z + 35], dir: [1, 0, 0], through: tp, receive: 45, type: 'woodScrew', label: 'board–rail' });
       }
     }
-    // sterkte
+    // strength
     b.bending({ name: 'Slat (2 people, 200 kg distributed)', L: middle ? Yi : 2 * Yi, t: tl, w: wl, n: 1, P: (2000 / nLat) * 2, duration: 'medium' });
     b.bending({ name: 'Side beam (upright, person on the edge)', L: 2 * (Xi - pt), t: wb, w: tb, n: 1, P: 1000, duration: 'medium' });
     if (middle) b.bending({ name: 'Centre beam', L: ML / 2, t: wb, w: tb, n: 1, P: 2000 * 0.625, duration: 'medium' });
@@ -122,7 +121,7 @@ export const bedFrame = {
   },
 };
 
-// ===================================================================== hoofdeinde
+// ===================================================================== headboard
 export const headboard = { // #72
   id: 'headboard', name: 'Headboard', sv: 'Sänggavel', category: 'Bedroom & kids\' room', outside: false,
   description: 'Free-standing headboard against the wall behind the bed: two uprights, vertical panels and a capping board.',

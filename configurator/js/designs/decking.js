@@ -1,4 +1,4 @@
-// Vlonder / douchemat / plantenvlonder: latten op 2–4 onderregels.
+// Decking panel / shower mat / plant stand: slats on 2–4 bearers.
 import { parseSize } from '../core/catalogue.js';
 import { finishParameter } from '../blocks/parameters.js';
 
@@ -21,14 +21,14 @@ function makeDecking(preset) {
       const L = p.length, B = p.width;
       const nR = Math.max(2, Math.ceil(B / (outside ? 600 : 350)) + 1);
       const ys = Array.from({ length: nR }, (_, i) => -B / 2 + 40 + (i * (B - 80)) / (nR - 1));
-      const hr = outside ? wr : tr;                           // regel staand (buiten) of plat (binnen)
+      const hr = outside ? wr : tr;                           // bearer on edge (outdoors) or flat (indoors)
       const br = outside ? tr : wr;
-      // hele latten over precies de ingestelde lengte: de spleet wordt iets aangepast (nooit de maat afronden)
+      // whole slats over exactly the length set: the gap is adjusted a little (never round the size)
       let n = Math.max(1, Math.round((L + p.gap) / (w + p.gap)));
       if (n > 1 && (L - n * w) / (n - 1) < 2) n--;
       const sp = n > 1 ? (L - n * w) / (n - 1) : 0, L2 = n > 1 ? L : w;
       if (n > 1 && Math.abs(sp - p.gap) > 0.5) b.adjusted(`Gap ${p.gap} → ${sp.toFixed(1)} mm, so that ${n} whole slats fill exactly ${L} mm.`);
-      const LR = L2 - 40;                                  // onderregels 20 mm binnen de buitenste latten
+      const LR = L2 - 40;                                  // bearers 20 mm inside the outer slats
       for (const y of ys) {
         if (outside) b.block({ name: 'Bottom rail', section: rail, min: [-LR / 2, y - br / 2, 0], max: [LR / 2, y + br / 2, hr] });
         else b.block({ name: 'Bottom rail', section: rail, min: [-LR / 2, y - br / 2, 0], max: [LR / 2, y + br / 2, hr] });
@@ -36,7 +36,7 @@ function makeDecking(preset) {
       for (let i = 0; i < n; i++) {
         const x0 = -L2 / 2 + i * (w + sp);
         b.block({ name: 'Slat', section: p.lat, min: [x0, -B / 2, hr], max: [x0 + w, B / 2, hr + t] });
-        // elke lat vast, ook de buitenste (onderregels beginnen 20 mm binnen de rand)
+        // every slat fixed, the outer ones too (bearers start 20 mm inside the edge)
         const xs = Math.min(Math.max(x0 + w / 2, -LR / 2 + 10), LR / 2 - 10);
         for (const y of ys) if (xs > x0 + 6 && xs < x0 + w - 6) b.screw({ fromRear: true, pos: [xs, y, hr + t], dir: [0, 0, -1], through: t, receive: hr, type: outside ? 'deckScrew' : 'woodScrew', label: 'slat–bottom rail' });
       }
@@ -58,11 +58,10 @@ export const showerMat = makeDecking({ // #89
   range: { length: [300, 1200], width: [300, 800] },
 });
 
-export const decking = makeDecking({ // terrasvlonder klein
+export const decking = makeDecking({ // small decking panel
   id: 'decking', name: 'Deck tile / duckboard', sv: 'Trallruta', category: 'Garden & patio', outside: true,
   description: 'Loose deck tile of decking boards on bearers, for tiles, balcony or grass.', std: { length: 1000, width: 1000, lat: '28x120', gap: 6 },
   range: { length: [400, 2400], width: [400, 1800] },
 });
 
-/** De ontwerpen in dit bestand (voor het register in index.js). */
 export const designs = [showerMat, decking];

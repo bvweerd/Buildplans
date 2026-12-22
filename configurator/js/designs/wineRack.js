@@ -1,6 +1,5 @@
-// Wijnrek: twee ladderframes (staanders + regels voor en achter). Per rij liggen
-// liggers in de diepte op de regels; elke fles ligt tussen twee liggers (geen
-// inkepingen nodig) en de liggers houden de flessen ook uit elkaar. Bovenblad van planken.
+// Wine rack: two ladder frames (posts + rails, front and rear). Per row bearers lie on the rails from front to rear; every bottle lies between two
+// bearers (no notches needed), which also keep the bottles apart. Top of boards.
 import { parseSize } from '../core/catalogue.js';
 import { finishParameter } from '../blocks/parameters.js';
 
@@ -25,23 +24,23 @@ export default {
   fixMat: () => 'galvanised',
 
   build(p, b) {
-    const { t: pw, w: pt } = parseSize(p.upright);   // smalle kant naar voren: pt langs X (breed), pw langs Y
-    const { t: lt, w: lw } = parseSize(p.lat);          // regel op zijn kant: lt dik (Y), lw hoog (Z)
-    const lie = { size: '21x43', t: 21, w: 43 };        // ligger plat (21 hoog, 43 breed)
+    const { t: pw, w: pt } = parseSize(p.upright);   // narrow side to the front: pt along X (wide), pw along Y
+    const { t: lt, w: lw } = parseSize(p.lat);          // rail on edge: lt thick (Y), lw high (Z)
+    const lie = { size: '21x43', t: 21, w: 43 };        // bearer flat (21 high, 43 wide)
     const k = p.columns, R = p.rows, D = p.depth;
-    const gap = 55;                                  // ruimte tussen twee liggers: fles zakt erin
-    const bay = gap + lie.w;                         // hart-op-hart liggers = afstand tussen flessen
-    const Wi = k * bay + lie.w;                         // k + 1 liggers
+    const gap = 55;                                  // space between two bearers: the bottle sinks into it
+    const bay = gap + lie.w;                         // bearer centres = distance between bottles
+    const Wi = k * bay + lie.w;                         // k + 1 bearers
     const X = Wi / 2 + pt;
-    const bag = Math.sqrt((BOTTLE.d / 2) ** 2 - (gap / 2) ** 2);   // hart fles boven de liggers
+    const bag = Math.sqrt((BOTTLE.d / 2) ** 2 - (gap / 2) ** 2);   // centre of the bottle above the bearers
     const pitchZ = Math.ceil(lw + lie.t + bag + BOTTLE.d / 2 + 15);
     const z0 = 60;
     if (D - 2 * pw - 2 * lt < 100) { b.message('error', `Depth ${D} mm too small for these uprights and rails.`); b.abort(); return; }
-    const Hp = z0 + (R - 1) * pitchZ + lw + lie.t + bag + BOTTLE.d / 2 + 25;   // ruimte voor de bovenste fles
+    const Hp = z0 + (R - 1) * pitchZ + lw + lie.t + bag + BOTTLE.d / 2 + 25;   // room for the top bottle
     const Htot = Math.round(Hp);
 
-    // ---- voor- en achterframe: 2 staanders + per rij een regel (lijm + schroef); daarna de liggers erop ----
-    const yV = -D / 2 + pw, yA = D / 2 - pw;            // binnenkant staanders
+    // ---- front and rear frame: 2 posts + a rail per row (glue + screw); then the bearers on them ----
+    const yV = -D / 2 + pw, yA = D / 2 - pw;            // inside of the posts
     const xs = Array.from({ length: k + 1 }, (_, i) => -Wi / 2 + lie.w / 2 + i * bay);
     for (const sy of [-1, 1]) {
       b.begin(sy < 0 ? 'Front frame' : 'Rear frame', `2 uprights + ${R} rails on the inside (glue + screw)`);
@@ -58,7 +57,7 @@ export default {
       }
       b.end();
     }
-    // ---- zijlatten (stijfheid in de diepte); bovenste gelijk met de bovenkant ----
+    // ---- side laths (stiffness in the depth); the top one flush with the top ----
     const zSide = [20, Htot - lw];
     if (Htot > 900) zSide.splice(1, 0, Math.round(Htot / 2 - lw / 2));
     for (const sx of [1, -1]) for (const z of zSide) {
@@ -67,7 +66,7 @@ export default {
       for (const sy of [1, -1]) b.screw({ pos: [sx * (X + lt), sy * (D / 2 - pw / 2), z + lw / 2], dir: [-sx, 0, 0], through: lt, receive: pt, type: 'woodScrew', label: 'side batten–upright (+ glue)' });
       b.glue(2);
     }
-    // ---- liggers op de regels (na de zijlatten: het rek staat dan al haaks) ----
+    // ---- bearers on the rails (after the side laths: the rack is square by then) ----
     for (let r = 0; r < R; r++) {
       const zr = z0 + r * pitchZ;
       for (const x of xs) {
@@ -75,7 +74,7 @@ export default {
         for (const y of [yV + lt / 2, yA - lt / 2]) b.screw({ pos: [x, y, zr + lw + lie.t], dir: [0, 0, -1], through: lie.t, receive: lw, insertion: 20, type: 'woodScrew', label: 'bearer–rail (pre-drill)' });
       }
     }
-    // ---- bovenblad van planken (dwars, 10 mm overstek rondom) ----
+    // ---- top of boards (across, 10 mm overhang all round) ----
     const Lt = 2 * (X + lt) + 20, Dt = D + 20, nb = Math.ceil((Dt + 3) / (95 + 3)), bw = Math.floor((Dt - (nb - 1) * 3) / nb);
     for (let i = 0; i < nb; i++) {
       const y0 = -Dt / 2 + i * (bw + 3);
@@ -83,7 +82,7 @@ export default {
       for (const sx of [1, -1]) b.screw({ fromRear: true, pos: [sx * (X + lt / 2), y0 + bw / 2, Htot + 21], dir: [0, 0, -1], through: 21, receive: lw, insertion: 25, type: 'woodScrew', label: 'top board–side batten' });
     }
 
-    // ---- sterkte en stabiliteit ----
+    // ---- strength and stability ----
     b.bending({ name: 'Rail with full row of bottles', L: Wi + pt, t: lw, w: lt, n: 1, P: k * BOTTLE.kg * 10 * 0.5 * 1.5, duration: 'long' });
     b.bending({ name: 'Bearer (2 bottles)', L: D - 2 * pw - lt, t: lie.t, w: lie.w, n: 1, P: 2 * BOTTLE.kg * 10 * 1.5, duration: 'long' });
     const width = 2 * X + 2 * lt;

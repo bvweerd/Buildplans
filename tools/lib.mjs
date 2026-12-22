@@ -1,5 +1,4 @@
-// Gedeelde hulpfuncties voor de review-tools: catalogus laden, ontwerp doorrekenen,
-// willekeurige (maar reproduceerbare) instellingen maken.
+// Shared helpers of the review tools: load the catalogue, calculate a design, make random but reproducible settings.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -22,9 +21,9 @@ export const search = (id) => {
   return o;
 };
 
-/** Rekent een ontwerp door; geeft { meldingen, model } of { exceptie }. */
+/** Calculates a design; returns { messages, model } or { exception }. */
 export function runDesign(o, p = {}) {
-  const ce = console.error; console.error = () => {};      // bereken logt excepties zelf; die komen via de meldingen
+  const ce = console.error; console.error = () => {};      // calculate logs exceptions itself; they come through the messages
   try {
     const r = calculate(o, p, cat, {});
     return { messages: r.model.messages, model: r.model, r };
@@ -33,13 +32,13 @@ export function runDesign(o, p = {}) {
   } finally { console.error = ce; }
 }
 
-/** Reproduceerbare toevalsgenerator (mulberry32). */
+/** Reproducible random generator (mulberry32). */
 export function rng(seed) {
   let a = seed >>> 0;
   return () => { a = (a + 0x6d2b79f5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
 }
 
-/** Willekeurige instellingen binnen de grenzen van de parameters (uitersten komen vaker voor). */
+/** Random settings within the limits of the parameters (the extremes come up more often). */
 export function random(o, r) {
   const p = {};
   for (const q of o.parameters) {
@@ -53,10 +52,10 @@ export function random(o, r) {
   return p;
 }
 
-/** Codes van technische fouten: controle, excepties en niet-koopbaar materiaal (zie Bouwer.melding). */
+/** Codes of technical errors: checks, exceptions and material that is not for sale (see Builder.message). */
 const TECHNICAL = new Set(['buildUp.exception', 'material.section', 'material.sheetType', 'material.sheetThickness', 'material.length', 'material.bolt', 'material.sawLength']);
-/** Terugval voor meldingen zonder code (oude tekstherkenning). */
+/** Fallback for messages without a code (recognises the text). */
 const TECHNICAL_TEXT = /^(Check:|The design could not|Section .* not a standard|Sheet type|.*thickness .* not in the catalogue|.*longer than the longest standard length|No carriage bolt|Piece .* does not fit)/;
-/** Controle-meldingen die op een fout in het ontwerp wijzen (niet: het ontwerp keurt de instelling zelf af). */
+/** Check messages that point to an error in the design (not: the design rejects the setting itself). */
 export const isVerifyError = (m) => m.type === 'error' && (m.code ? m.code.startsWith('verify.') || TECHNICAL.has(m.code) : TECHNICAL_TEXT.test(m.text));
 export const key = (t) => t.replace(/\d+([.,]\d+)?/g, '#').replace(/\(pos #\)/g, '').slice(0, 160);

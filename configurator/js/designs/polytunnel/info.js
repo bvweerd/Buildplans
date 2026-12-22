@@ -2,7 +2,7 @@ import { volume } from '../../core/geo.js';
 import { LAT, S_SWEEP, ZC } from './structure.js';
 import { kN, nl } from './helpers.js';
 
-// sterkte, verankering
+// strength, anchoring
 export function strength(b, p, k) {
   const { B, BH, Hst, L, NB, R, bW, bWk, band, bandL, bandM3, jaw, deep, h, hk, spacing, latText, m2, motor, footingText, footingX, qp, sp, stileP, check } = k;
   const r = check;
@@ -12,7 +12,7 @@ export function strength(b, p, k) {
   let G = 0;
   for (const d of b.parts) G += (volume(d) * 1e-9 * b.cat.density(d.group) * 9.81) / 1000;
   G += (m2 * jaw.kgM2 * 9.81) / 1000;
-  G += bandM3 * 24;                                     // de betonband houdt de kas mee omlaag
+  G += bandM3 * 24;                                     // the concrete strip helps to hold the tunnel down
   const Up = Math.max(0, 1.5 * NB.kfi * qp * 0.8 * ((L * B) / 1e6) - 0.9 * G), nAnchor = 2 * footingX.size + 4 + 4, nFooting = band ? (motor ? 2 : 0) : 2 * footingX.size + 4 + (motor ? 2 : 0);
   if (Up / nAnchor > 2.0) b.message('warning', `Uplift: ${kN(Up)} kN net upward on ${nAnchor} anchors (${kN(Up / nAnchor)} kN each): use heavier anchors and ${band ? 'a heavier kerb' : 'larger footings (≥ 0.1 m³), or more footings'}.`);
   if (nFooting) b.article('concreteFooting', nFooting, band ? `${nFooting} footings ø200 for the motor posts, to below frost depth` : `${nFooting} footings ø200: ${footingText} under the sill plate and under the door posts (bottom rail end wall)${motor ? ', two for the motor posts' : ''}, to below the frost line`);
@@ -28,7 +28,7 @@ export function strength(b, p, k) {
   return { G, Up, nAnchor, nFooting, r };
 }
 
-// maten, info, meldingen, stappen
+// sizes, info, messages, steps
 export function info(b, p, k) {
   const { B, BH, G, L, MOT, NB, R, Up, V, bW, bWk, band, bandM3, jaw, archInfo, cs, doorTop, doorH, dl, dr, got, h, hRole, spacing, cleatWood, layers, latText, hatch, hatchH, motor, nAnchor, nB, nFooting, ridgeInfo, sheet, footingText, r, rows, role, support, supportInfo, strips, tl, tension, tensionInfo, xs, ym, z0d, z1d } = k;
   for (const d of b.parts) d.applyFinishFactor = 1;
@@ -43,7 +43,7 @@ export function info(b, p, k) {
 
   const floor = (L * B) / 1e6, doorM2 = (2 * doorTop * doorH) / 1e6;
   b.infoLine('Outside dimension', `${Math.round(L)} × ${Math.round(B)} mm, height ${Math.round(Ztop + jaw.t)} mm (${got ? `gothic: two arch parts R ${Math.round(V.Ro)} outside, centre ${Math.round(V.e)} mm beyond the middle` : `semicircle, R ${Math.round(R)} outside`})`);
-  // klosjesschema in woorden: aantal per lengte
+  // block pattern in words: number per length
   const tallyL = new Map();
   for (const l of archInfo.cleatL) tallyL.set(l, (tallyL.get(l) ?? 0) + 1);
   const scheme = [...tallyL.keys()].sort((a, c) => a - c).map((l) => `${tallyL.get(l)} × ${l}`).join(', ');
@@ -55,7 +55,7 @@ export function info(b, p, k) {
   if (p.norm === 'b15') b.message('info', `Design basis EN 13031-1 class B15: the standard for greenhouses, with a design life of 15 years. Snow and wind are the values that occur on average once every 15 instead of 50 years (snow × ${nl(NB.s)}, wind × ${nl(NB.w)}), the safety factors × ${nl(NB.kfi, 1)}. Snow variation and KFI are the German values (DIN-NA); the standard is intended for commercial greenhouses – a hobby greenhouse formally falls outside it.`, 'norm');
   if (p.norm === 'b5') b.message('warning', `Design basis EN 13031-1 class B5: only for temporary tunnels with a life of at most ± 5 years (snow × ${nl(NB.s)}, wind × ${nl(NB.w)}, safety factors × ${nl(NB.kfi, 1)}). A severe winter or storm that occurs once every 15–50 years is more than the greenhouse can take; replace or reinforce it after 5 years.`, 'norm');
   if (r.winter === 'sweep') b.message('warning', `Sweep snow: the ladder arch is calculated for at most ± 10 cm wet or 20 cm fresh snow (${nl(S_SWEEP, 1)} kN/m²), not for the full snow load (sk ${nl(r.sk, 1)} kN/m²). Sweep the tunnel clean after every snowfall (soft broom${p.cladding === 'film' ? ', tap the film from inside), or take the film off before the first snow and put it back in spring.' : ').'}`, 'winter');
-  // sterkte: hoeveel de boog kan dragen in % van wat de norm vraagt (rekenwaarden, Eurocode 5; ± lineair met de last)
+  // strength: how much the arch can carry as % of what the standard asks (design values, Eurocode 5; ± linear with the load)
   const pct = (a, c) => (a > 3 * c ? 'ample (> 300 %)' : `${Math.round((a / c) * 100)} %`);
   b.infoLine('Arch strength', `${pct(r.fmd, r.sigma)} of the required strength (100 % = exactly by the standard; governing: ${r.name}, ${nl(r.sigma, 1)} / ${nl(r.fmd, 1)} N/mm²), deflection ${Math.round(r.deflection)} mm (max. ${Math.round(r.max)})${tensionInfo ? `, collar tie joint ${pct(tensionInfo.cap, tensionInfo.T)}` : ''}${ridgeInfo ? `, ridge bolts ${pct(ridgeInfo.cap, ridgeInfo.F)}` : ''}; thrust ± ${kN(Math.abs(r.Hk) / 1000)} kN per arch foot (characteristic)`);
   if (tensionInfo) b.infoLine('Cross tie', `${tensionInfo.TENSION.replace('x', ' × ')} on edge in every intermediate arch, ${Math.round(tensionInfo.zt)} mm above the ground (${nl(tensionInfo.length / 1000, 2)} m): tension ± ${kN(tensionInfo.T / 1000)} kN (design value)${tensionInfo.double ? ', double (on both sides of the arch)' : ''}, ${tensionInfo.conn}`);

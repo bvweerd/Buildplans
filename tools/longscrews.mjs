@@ -1,6 +1,6 @@
-// Inventaris van controle 11 (analyse/controle.js, code 'controle.langeSchroef'): lange schroeven die dwars door
-// een hoge regel een plank vastzetten (hoekbalkje-les in CLAUDE.md). Bij de standaardinstelling per ontwerp.
-// Gebruik: node tools/langeschroeven.mjs [id …]
+// Lists findings of check 11 (analysis/verify.js): long screws through a high rail that fix a board (corner cleat, see
+// CLAUDE.md), at the defaults of every design.
+//   node tools/longscrews.mjs [id …]
 import { designs, runDesign } from './lib.mjs';
 import { longScrews } from '../configurator/js/analysis/verify.js';
 

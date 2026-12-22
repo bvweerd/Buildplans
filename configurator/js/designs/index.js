@@ -1,9 +1,7 @@
-// Register van alle ontwerpen.
-//
-// Nieuw ontwerp: een bestand met één ontwerp exporteert het als default; een bestand met meer ontwerpen (een
-// familie of bundel) exporteert `ontwerpen`, een lijst. Registreer het bestand hieronder. `categorie` staat
-// altijd op het ontwerp zelf en bepaalt de groep in de keuzelijst (de lijst sorteert binnen een groep op naam).
-// Hulpfuncties die een bestand ook exporteert, komen zo nooit per ongeluk in het register.
+// Register of all designs.
+// New design: a file with one design exports it as default; a file with more designs (a family or bundle) exports `designs`, a list.
+// Register the file below. `category` is always on the design itself and decides the group in the select list (sorted by name within
+// a group). Helpers that a file also exports can never end up in the register by accident.
 import picnicTable from './picnicTable.js';
 import sideTable from './sideTable.js';
 import workbench from './workbench.js';
@@ -73,7 +71,7 @@ export const designs = [
   gardenStorage[0], gardenStorage[1], pergolas[0], animals[0], sandpit, compostBin, ...henHouse, pergolas[1], animals[1], gardenStorage[2], ...storageShed, gardenHouse, ...carport, ...greenhouse, ...polytunnel, ...kitchen, ...smallTables, palletBench, palletRack, binStore, ...sauna, ...decorations, ...variants,
 ];
 
-/** Controleert bij het laden of elk ontwerp de velden heeft die de rest van de app verwacht. */
+/** Checks on loading whether every design has the fields the rest of the app expects. */
 export function checkUpRegister(list) {
   const errors = [], seen = new Set();
   for (const [i, o] of list.entries()) {

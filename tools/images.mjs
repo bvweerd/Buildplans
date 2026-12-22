@@ -1,11 +1,9 @@
-// Visuele review en UI-test van een ontwerp in de echte configurator (Playwright + eigen webserver).
-//
-//   node tools/beeld.mjs dressoir                    3D (4 hoeken), werktekeningen, UI-test
-//   node tools/beeld.mjs dressoir "kolommen=4"       zelfde met afwijkende instellingen (URL-parameters)
-//   node tools/beeld.mjs dressoir --zonder-ui        alleen beelden
-//
-// Uitvoer in tools/out/<id>[-variant]/: 3d.png (2Ã—2 montage), tekening-1.png â€¦, en op de console
-// de UI-bevindingen (meldingen per veld, lege tabs, mislukte downloads, console-fouten en 404's).
+// Visual review and UI test of a design in the real configurator (Playwright + its own web server).
+//   node tools/images.mjs sideboard                3D (4 corners), working drawings, UI test
+//   node tools/images.mjs sideboard "columns=4"    the same with other settings (URL parameters)
+//   node tools/images.mjs sideboard --without-ui   images only
+// Output in tools/out/<id>[-variant]/: 3d.png (2Ã—2), drawing-1.png â€¦, and on the console the findings of the UI test
+// (messages per field, empty tabs, failed downloads, console errors and 404s).
 import fs from 'node:fs';
 import path from 'node:path';
 import { ROOT, startServer, startBrowser } from './server.mjs';
@@ -21,14 +19,14 @@ if (!id) { console.error('usage: node tools/images.mjs <design> ["param=value&â€
   fs.mkdirSync(map, { recursive: true });
   const b = await startBrowser();
   const errors = [];
-  // Elke fase in een verse pagina: na de schermafdrukken van grote werktekeningen (kas, berghok) kan Chromium
-  // soms niet meer van de pagina weg navigeren. beheer=aan toont ook de tab Verkoop.
+  // Every phase in a fresh page: after screenshots of large drawings (greenhouse, shed) Chromium sometimes cannot navigate
+  // away from the page. admin=on also shows the Sales tab.
   let p;
   const open = async (admin = 'out') => {
     p?.close().catch(() => {});
     p = await b.newPage({ viewport: { width: 1200, height: 860 } });
     p.on('pageerror', (e) => errors.push(e.message));
-    // 'Failed to load resource' zegt niet welke URL: die komt via de response
+    // 'Failed to load resource' does not say which URL: that comes from the response
     p.on('console', (m) => { if (m.type() === 'error' && !m.text().startsWith('Failed to load resource')) errors.push(m.text()); });
     p.on('response', (r) => { if (r.status() >= 400) errors.push(`${r.status()} ${r.url()}`); });
     await p.goto(`${basis}?admin=${admin}#${id}${query ? '?' + query : ''}`, { waitUntil: 'load', timeout: 60000 });
@@ -36,7 +34,7 @@ if (!id) { console.error('usage: node tools/images.mjs <design> ["param=value&â€
     await p.waitForTimeout(1200);
   };
 
-  // ---- 3D vanuit vier hoeken ----
+  // ---- 3D from four corners ----
   await open();
   const banner = await p.evaluate(() => document.querySelector('#viewer .rejected')?.innerText ?? null);
   const v = await p.$('#viewer'), bb = await v.boundingBox();
@@ -47,22 +45,22 @@ if (!id) { console.error('usage: node tools/images.mjs <design> ["param=value&â€
   await runDesign(260, 0); shots.push(await v.screenshot());
   await runDesign(260, 0); shots.push(await v.screenshot());
   await runDesign(-260, -220); shots.push(await v.screenshot());
-  // montage in de browser (geen extra afhankelijkheden); eerst de 3D-pagina dicht, want met WebGL in software (CI)
-  // kan Chromium anders de tweede pagina soms niet vastleggen
+  // join the images in the browser (no extra dependencies); close the 3D page first, because with software WebGL (CI) Chromium
+  // sometimes cannot capture the second page otherwise
   await p.close();
   const m = await b.newPage({ viewport: { width: 1200, height: 900 } });
   await m.setContent(`<body style="margin:0;display:grid;grid-template-columns:1fr 1fr;background:#fff">${shots.map((s, i) => `<div style="position:relative"><img style="width:600px;height:450px;object-fit:cover" src="data:image/png;base64,${s.toString('base64')}"><span style="position:absolute;left:6px;top:4px;font:12px sans-serif;color:#c00">${['front', 'sideways', 'rear', 'below/above'][i]}</span></div>`).join('')}</body>`);
   await m.screenshot({ path: path.join(map, '3d.png') });
   await m.close();
 
-  // ---- werktekeningen ----
+  // ---- working drawings ----
   await open();
   await p.click('button[data-tab="drawing"]'); await p.waitForTimeout(1300);
   const pages = await p.$$('#pages .page');
   for (let i = 0; i < pages.length; i++) await pages[i].screenshot({ path: path.join(map, `drawing-${i + 1}.png`) });
   const sizes = await p.$$eval('#pages .page', (els) => els.map((e) => { const r = e.getBoundingClientRect(), s = e.querySelector('svg')?.getBoundingClientRect(); return s && s.height < r.height * 0.5 ? 'squashed' : 'ok'; }));
 
-  // ---- tabs en downloads: elke tab heeft inhoud, elke download levert een niet-leeg bestand ----
+  // ---- tabs and downloads: every tab has content, every download gives a file that is not empty ----
   const tabs = [], downloads = [];
   if (!withoutUi) {
     await open('on');
@@ -83,7 +81,7 @@ if (!id) { console.error('usage: node tools/images.mjs <design> ["param=value&â€
     }
   }
 
-  // ---- UI-test: elke keuzelijst, uitersten van elk getal, elke vink ----
+  // ---- UI test: every select list, both ends of every number, every tick box ----
   const ui = [];
   if (!withoutUi) {
     await open();
@@ -100,7 +98,7 @@ if (!id) { console.error('usage: node tools/images.mjs <design> ["param=value&â€
         const empty = await p.evaluate(() => !document.querySelector('#viewer canvas'));
         if (t || empty) ui.push(`${field.id.slice(2)}=${w}: ${empty ? 'PREVIEW EMPTY ' : ''}${t ?? ''}`);
       }
-      // veld terugzetten (sneller dan de pagina herladen)
+      // put the field back (faster than loading the page again)
       await p.$eval('#' + field.id, (e, old) => {
         if (e.type === 'checkbox') { if (e.checked !== old) { e.checked = old; e.dispatchEvent(new Event('change', { bubbles: true })); } return; }
         e.value = old; e.dispatchEvent(new Event('input', { bubbles: true })); e.dispatchEvent(new Event('change', { bubbles: true }));

@@ -1,10 +1,10 @@
-// Ligbed (solsäng) met verstelbare rug.
-//  - frame: zijbalken 45x145 buiten, kopbalken ertussen, poten 70x70 in de hoeken (van binnenuit
-//    door de poot in balk en kopbalk geschroefd: geen schroefkop aan de buitenkant)
-//  - vast ligvlak: latten 22x95 op latregels 45x45 (van onderaf door de latregel)
-//  - rugdeel: twee rugregels 45x70 met latten, scharnierend op een slotbout door zijbalk + vulklos
-//  - steunbeugel: twee armen 45x45 met een dwarsregel, scharnierend aan de zijbalk; de dwarsregel
-//    valt achter een nokklos onder de rugregels (standen 20°, 40°, 60°); plat: beugel ligt op de grond
+// Sun lounger (solsäng) with an adjustable back.
+//  - frame: side beams 45x145 outside, end beams between them, legs 70x70 in the corners (screwed from the inside through the leg into side
+//    and end beam: no screw head outside)
+//  - fixed part: slats 22x95 on slat rails 45x45 (from below through the slat rail)
+//  - back part: two back rails 45x70 with slats, hinging on a carriage bolt through side beam + packer
+//  - prop: two arms 45x45 with a cross rail, hinging on the side beam; the cross rail drops behind a notch block under the back rails
+//    (positions 20°, 40°, 60°); flat: the prop lies on the ground
 import { parseSize } from '../core/catalogue.js';
 import { distribution } from '../blocks/basis.js';
 import { rad } from '../core/geo.js';
@@ -28,17 +28,17 @@ export default {
   groups: (p) => WOOD_OUTSIDE[p.material].groups,
   build(p, b) {
     const L = p.length, Yo = p.width / 2, Yi = Yo - 45, zL = p.height, Lr = p.backLength;
-    const lat = p.material === 'treated' ? '28x120' : '34x70', { t: tl, w: wl } = parseSize(lat);   // 22×95 is te slap over ± 550 mm
-    const zR = zL - tl - 70;                            // onderkant rugregels (plat): bovenkant hoofdpoten en kopbalk
+    const lat = p.material === 'treated' ? '28x120' : '34x70', { t: tl, w: wl } = parseSize(lat);   // 22×95 is too weak over ± 550 mm
+    const zR = zL - tl - 70;                            // underside of the back rails (flat): top of the head legs and end beam
     if (zR - 95 < 80) { b.message('error', 'Lying surface too low for this frame.'); b.abort(); return; }
-    const xK = -L / 2;                                  // hoofdeinde
-    const xh = xK + 70 + 5 + Lr - 40;                   // scharnier rug (rug begint 5 mm na de hoofdpoten)
-    const zh = zL - tl - 35;                            // hart rugregel als de rug plat ligt
-    const qx = -0.357 * Lr, qz = -50, lA = 0.5 * Lr;     // draaipunt steunbeugel t.o.v. het scharnier, armlengte
+    const xK = -L / 2;                                  // head end
+    const xh = xK + 70 + 5 + Lr - 40;                   // hinge of the back (the back starts 5 mm past the head legs)
+    const zh = zL - tl - 35;                            // centre of the back rail when the back lies flat
+    const qx = -0.357 * Lr, qz = -50, lA = 0.5 * Lr;     // pivot of the prop from the hinge, arm length
     const Q = [xh + qx, zh + qz];
-    // plat: beugel naar het voeteneinde geklapt, dwarsregel op de grond
+    // flat: prop folded to the foot end, cross rail on the ground
     const sinP = Math.min(1, (Q[1] - 22.5) / lA), Cplat = [Q[0] + lA * Math.sqrt(1 - sinP * sinP), 22.5];
-    const xM = Math.max(xh + 150, Cplat[0] + 22.5 + 15), xV = L / 2 - 45;   // middenpoot, binnenkant voeteneinde
+    const xM = Math.max(xh + 150, Cplat[0] + 22.5 + 15), xV = L / 2 - 45;   // middle leg, inside of the foot end
 
     // ---- frame ----
     b.begin('Frame', 'side beams, end beams and legs; screwed from inside through the legs');
@@ -59,8 +59,8 @@ export default {
     leg('Centre leg', xM, zL - tl - 45, null);
     b.end();
 
-    // ---- vast ligvlak ----
-    const xl0 = xh + 80;                                  // vrij van het draaiende rugdeel
+    // ---- fixed part ----
+    const xl0 = xh + 80;                                  // clear of the turning back
     for (const s of [1, -1]) {
       const y0 = s > 0 ? Yi - 45 : -Yi;
       b.block({ name: 'Slat rail', section: '45x45', min: [xl0, y0, zL - tl - 45], max: [xV, y0 + 45, zL - tl] });
@@ -73,31 +73,31 @@ export default {
       for (const s of [1, -1]) b.screw({ fromRear: true, pair: true, pos: [(q.a0 + q.a1) / 2, s * (Yi - 22.5), zL], dir: [0, 0, -1], through: tl, receive: 45, type: 'deckScrew', label: 'slat–slat rail (from below)' });
     }
 
-    // ---- rugdeel ----
+    // ---- back part ----
     const al = rad(+p.backPosition);
     const u = [-Math.cos(al), 0, Math.sin(al)], nn = [Math.sin(al), 0, Math.cos(al)];
     const W = (a, n2, y) => [xh + a * u[0] + n2 * nn[0], y, zh + a * u[2] + n2 * nn[2]];
-    const yR = Yi - 45;                                   // binnenkant vulklos / buitenkant rugregel
+    const yR = Yi - 45;                                   // inside of the packer / outside of the back rail
     b.begin('Back section', 'two back rails with slats; hinges on carriage bolts, notch blocks for the positions');
     for (const s of [1, -1]) {
       const y0 = s > 0 ? yR - 45 : -yR;
-      // ronde kop om de scharnierbout (R 35): draait vrij en heeft geen scherpe hoek
-      // middelpunt 10 mm achter de bout: 45 mm hout achter de bout (≥ 4·d), draaicirkel 45 i.p.v. 57 mm
+      // round end around the hinge bolt (R 35): turns freely and has no sharp corner; centre 10 mm behind the bolt: 45 mm of timber behind the
+      // bolt (≥ 4·d), turning circle 45 instead of 57 mm
       const head = Array.from({ length: 9 }, (_, i) => { const t = Math.PI / 2 + (i * Math.PI) / 8; return W(-10 + 35 * Math.cos(t), 35 * Math.sin(t), y0); });
       b.part({ name: 'Back rail', section: '45x70', poly: [W(Lr, -35, y0), W(Lr, 35, y0), ...head], n: [0, 1, 0], as: u, length: Lr + 45, remark: 'end at the hinge rounded (R 35)' });
     }
     const backLat = distribution(-25, Lr - 5, wl, 20, 'equal');
     for (const q of backLat) {
-      const yl = q.a0 < Math.hypot(50, 35) + 2 ? yR : Yi - 5;   // bij het scharnier: vrij van de vulklos
+      const yl = q.a0 < Math.hypot(50, 35) + 2 ? yR : Yi - 5;   // at the hinge: clear of the packer
       b.part({ name: 'Back slat', section: lat, rip: q.rip, ripCuts: q.rip ? 1 : 0, poly: [W(q.a0, 35, -yl), W(q.a1, 35, -yl), W(q.a1, 35, yl), W(q.a0, 35, yl)], n: nn, as: [0, 1, 0], length: 2 * yl, remark: yl === yR ? 'shorter: turns past the packing blocks' : undefined });
       const am = (q.a0 + q.a1) / 2, da = (q.a1 - q.a0) >= 60 ? [-14, 14] : [0];
       for (const s of [1, -1]) for (const d of da) b.screw({ pos: W(Math.max(am + d, 4), -35, s * (yR - 22.5)), dir: nn, through: 70, receive: tl, insertion: tl - 6, type: 'structuralScrew5', label: 'back rail–slat (from below)' });
     }
-    // nokklossen onder de rugregels: de dwarsregel van de steunbeugel valt erachter
+    // notch blocks under the back rails: the cross rail of the prop drops behind them
     const aFrom = (deg) => {
       const r = rad(deg), uu = [-Math.cos(r), Math.sin(r)], n2 = [Math.sin(r), Math.cos(r)];
       const C = (a) => [xh + a * uu[0] - 57.5 * n2[0], zh + a * uu[1] - 57.5 * n2[1]];
-      let lo = 0, hi = Lr;                                // afstand tot Q neemt toe met a
+      let lo = 0, hi = Lr;                                // the distance to Q grows with a
       for (let i = 0; i < 50; i++) { const m = (lo + hi) / 2; const c = C(m); if (Math.hypot(c[0] - Q[0], c[1] - Q[1]) < lA) lo = m; else hi = m; }
       return lo;
     };
@@ -112,7 +112,7 @@ export default {
       b.glue(2);
     }
     b.end();
-    // scharnier: vulklos tegen de zijbalk, slotbout door zijbalk + vulklos + rugregel
+    // hinge: packer against the side beam, carriage bolt through side beam + packer + back rail
     for (const s of [1, -1]) {
       const y0 = s > 0 ? yR : -Yi;
       b.block({ name: 'Hinge packing block', section: '45x70', min: [xh - 50, y0, zh - 35], max: [xh + 50, y0 + 45, zh + 35] });
@@ -121,7 +121,7 @@ export default {
       b.bolt({ pos: [xh, s * Yo, zh], dir: [0, -s, 0], clamp: 135, d: 10, label: 'back hinge (carriage bolt, washer between packing block and back rail)' });
     }
 
-    // ---- steunbeugel ----
+    // ---- prop ----
     b.begin('Support bracket', 'two arms 45 × 45 and a cross rail; pivots on carriage bolts through the side beams');
     let C, rich;
     if (+p.backPosition > 0) {
@@ -150,12 +150,12 @@ export default {
     b.glue(2);
     b.end();
 
-    // ---- sterkte ----
+    // ---- strength ----
     b.bending({ name: 'Slat (person 120 kg, 2 carry slats)', L: 2 * Yi - 45, t: tl, w: wl, n: 1, P: 600 });
     b.bending({ name: 'Side beam between centre leg and foot end', L: xV - 70 - xM - 70, t: 145, w: 45, n: 2, P: 1200 });
     b.bending({ name: 'Back rail (leaning)', L: Lr * 0.6, t: 70, w: 45, n: 2, P: 600 });
 
-    // ---- maten ----
+    // ---- sizes ----
     b.size('front', [-L / 2, 0, zL], [L / 2, 0, zL], 'h', 'upper', 0);
     b.size('front', [L / 2, 0, 0], [L / 2, 0, zL], 'v', 'right', 0);
     b.size('front', [xK, 0, 0], [xh, 0, 0], 'h', 'lower', 0);

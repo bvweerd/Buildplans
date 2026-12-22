@@ -1,9 +1,9 @@
-// Kleine tafels: C-bijzettafel (schuift over de bank) en wandklaptafel (balkon).
+// Small tables: C-shaped side table (slides over the sofa) and folding wall table (balcony).
 import { axes, cornerBlock } from '../blocks/basis.js';
 import { WOOD_OUTSIDE_DECKING_BOARDS, finishParameter, fixMatParameter, number, speciesParameter } from '../blocks/parameters.js';
 import { equalBoards, ripSize } from '../blocks/distribute.js';
 
-// ===================================================================== C-bijzettafel
+// ===================================================================== C-shaped side table
 export const cSideTable = { // #42
   id: 'cSideTable', name: 'C-shaped side table', sv: 'Soffbord C-format', category: 'Living room', outside: false,
   description: 'C-shaped small table of glued boards: the foot slides under the sofa, the top hangs above the seat – for a laptop or coffee.',
@@ -12,7 +12,7 @@ export const cSideTable = { // #42
   fixMat: () => 'galvanised',
   build(p, b) {
     const L = p.length, W = p.width, H = p.height, t = 21, pl = '21x118';
-    const xs = L / 2 - t;                                  // staander aan de +x-kant
+    const xs = L / 2 - t;                                  // post on the +x side
     const panel = (name, x0, x1, z0, z1, alongX, visible = undefined) => {
       for (const [y0, y1] of equalBoards(-W / 2, W / 2, 118, 0)) b.block({ name, visible, section: pl, glued: true, min: [x0, y0, z0], max: [x1, y1, z1], rip: ripSize(y1 - y0, 118), ripCuts: 2, remark: alongX ? 'glued panel' : 'glued panel, grain vertical' });
     };
@@ -20,7 +20,7 @@ export const cSideTable = { // #42
     panel('Upright', xs, L / 2, t, H - t, false);
     panel('Foot', -L / 2, L / 2, 0, t, true, 'upper');
     const ys = equalBoards(-W / 2, W / 2, 118, 0).map(([a, c]) => (a + c) / 2);
-    // blad aan de staander: hoekklos in de binnenhoek (van binnenuit, geen schroef door het blad)
+    // top to the post: corner block in the inner corner (from the inside, no screw through the top)
     cornerBlock(axes(b), { from: [L / 2 - t - 21, -W / 2 + 20, H - t - 43], to: [L / 2 - t, W / 2 - 20, H - t], size: '21x43', targets: [{ dir: [1, 0, 0], thickness: t, label: 'block–upright' }, { dir: [0, 0, 1], thickness: t, label: 'block–sheet' }] });
     for (const y of ys) {
       b.screw({ pos: [L / 2 - t / 2, y, 0], dir: [0, 0, 1], through: t, receive: H - 2 * t, insertion: 35, type: 'woodScrew', label: 'foot–upright (from below) + 2 dowels' });
@@ -39,7 +39,7 @@ export const cSideTable = { // #42
     b.step('Glue and clamp the top and foot to the upright; check for square. Round over the edges and finish.');
   },
 };
-// ===================================================================== wandklaptafel
+// ===================================================================== folding wall table
 export const wallFoldingTable = { // #18
   id: 'wallFoldingTable', name: 'Fold-down wall table (balcony)', sv: 'Fällbart väggbord', category: 'Garden & patio', outside: true,
   description: 'Table top on a wall rail with hinges, on two folding brackets. Folded down, almost nothing of it remains – ideal for a small balcony.',
@@ -48,12 +48,12 @@ export const wallFoldingTable = { // #18
   build(p, b) {
     const L = p.length, D = p.depth, H = p.height, tb = 28;
     b.block({ name: 'Wall rail', section: '45x70', min: [-L / 2, -45, H - tb - 70], max: [L / 2, 0, H - tb], remark: 'chamfer the top 2° towards the front' });
-    // blad: planken in de lengte, met twee klampen eronder
+    // top: boards lengthwise, with two ledges below
     const kl = [-L / 2 + 60, L / 2 - 60 - 28];
     for (const x of kl) b.block({ name: 'Ledge', section: '28x70', min: [x, -D + 20, H - tb - 70], max: [x + 28, -45, H - tb] });
     for (const [y0, y1] of equalBoards(-D, 0, 120, 5)) {
       b.block({ name: 'Top board', visible: 'upper', section: '28x120', min: [-L / 2, y0, H - tb], max: [L / 2, y1, H], rip: ripSize(y1 - y0, 120), ripCuts: 1, remark: 'round the edges' });
-      const lo = Math.max(y0 + 8, -D + 28), hi = Math.min(y1 - 8, -53);   // deel van de plank boven de klamp
+      const lo = Math.max(y0 + 8, -D + 28), hi = Math.min(y1 - 8, -53);   // part of the board above the ledge
       const ys2 = hi - lo >= 16 ? [lo + (hi - lo) * 0.2, lo + (hi - lo) * 0.8].map((v, k2, a) => (k2 === 1 && a[1] - a[0] < 16 ? Math.min(hi, a[0] + 16) : v)) : hi >= lo ? [(lo + hi) / 2] : [];
       for (const x of kl) for (const y of ys2) b.screw({ fromRear: true, pos: [x + 14, y, H], dir: [0, 0, -1], through: tb, receive: 70, insertion: 30, type: 'deckScrew', label: 'top board–ledge' });
     }
@@ -78,5 +78,4 @@ export const wallFoldingTable = { // #18
   },
 };
 
-/** De ontwerpen in dit bestand (voor het register in index.js). */
 export const designs = [cSideTable, wallFoldingTable];

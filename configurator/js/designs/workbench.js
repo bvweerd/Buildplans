@@ -1,5 +1,4 @@
-// Werkbank: poten met regels die aan de buitenkant op de poten geschroefd
-// worden (sterk, eenvoudig), tussenregels onder het blad, optionele onderplank.
+// Workbench: legs with rails screwed to their outside (strong, simple), cross rails under the top, optional bottom shelf.
 import { distributeBoards } from '../blocks/distribute.js';
 import { parseSize } from '../core/catalogue.js';
 import { inside } from '../core/geo.js';
@@ -31,46 +30,46 @@ export default {
 
   build(p, b) {
     const H = p.height, ov = p.overhang;
-    const { t: tl, w: wl } = parseSize(p.leg);           // poot: wl langs X, tl langs Y
-    const { t: tr, w: wr } = parseSize(p.rail);           // regel: tr dik, wr hoog
+    const { t: tl, w: wl } = parseSize(p.leg);           // leg: wl along X, tl along Y
+    const { t: tr, w: wr } = parseSize(p.rail);           // rail: tr thick, wr high
     const tt = topThickness(p);
     const hp = H - tt;
 
-    // ---- blad ----
-    // dunne losse planken: de buitenste plank moet tot op het hoekbalkje reiken (aan de korte kant over de poot
-    // heen, aan de lange kant over de regel) – dan blijven de buitenste planken vol en komt de gerepte in het midden
+    // ---- top ----
+    // thin loose boards: the outer board has to reach onto the corner cleat (over the leg on the short side, over the rail on the long side) – so the
+    // outer boards stay whole and the ripped one goes in the middle
     const reach = tt <= 28 ? (p.topDirection === 'width' ? wl - CORNER_CLEAT.inside.b : tr) + 22 : 0;
     const nTop0 = b.parts.length;
     const top = buildTop(b, p, { x0: -p.length / 2, x1: p.length / 2, y0: -p.depth / 2, y1: p.depth / 2, z: hp, overhang: p.overhang + Math.max(0, reach - 30) });
     const nTop1 = b.parts.length;
     const L = top.x1 - top.x0, B = top.y1 - top.y0;
     let ovX = ov, ovY = ov;
-    if (top.type === 'boards') { // buitenste plank moet op een regel rusten
-      const pl = top.boards, wpl = Math.min(pl[0].a1 - pl[0].a0, pl[pl.length - 1].a1 - pl[pl.length - 1].a0);   // buitenste planken
-      // ≥ 35 mm van de buitenste plank op de regel; dunne planken ook ≥ 22 mm op het hoekbalkje (zie onder)
+    if (top.type === 'boards') { // the outer board has to rest on a rail
+      const pl = top.boards, wpl = Math.min(pl[0].a1 - pl[0].a0, pl[pl.length - 1].a1 - pl[pl.length - 1].a0);   // outer boards
+      // ≥ 35 mm of the outer board on the rail; thin boards also ≥ 22 mm on the corner cleat (see below)
       const thinP = tt <= 28, hbB = CORNER_CLEAT.inside.b;
       const maxY = Math.max(0, Math.floor(Math.min(wpl - 35, thinP ? wpl - tr - 22 : Infinity)));
       const maxX = Math.max(0, Math.floor(Math.min(wpl - 35, thinP ? wpl - wl + hbB - 22 : Infinity)));
       if (top.direction === 'length' && ov > maxY) { ovY = maxY; b.adjusted(`Overhang at the long sides limited to ${maxY} mm (outermost board must rest on the rail${thinP ? ' and the corner cleat' : ''}).`); }
       if (top.direction === 'width' && ov > maxX) { ovX = maxX; b.adjusted(`Overhang at the short sides limited to ${maxX} mm (outermost board must rest on the rail${thinP ? ' and the corner cleat' : ''}).`); }
     }
-    const X = L / 2 - ovX, Y = B / 2 - ovY;                // buitenkant regels
+    const X = L / 2 - ovX, Y = B / 2 - ovY;                // outside of the rails
     if (X - wl - tr < 150 || Y - tr - tl < 40) { b.message('error', 'Workbench too small for these legs and rails.'); b.abort(); return; }
 
-    // ---- poten ----
+    // ---- legs ----
     const legs = (sx) => { for (const sy of [1, -1]) {
       const x0 = sx > 0 ? X - wl : -X, y0 = sy > 0 ? Y - tr - tl : -(Y - tr);
       b.block({ name: 'Leg', section: p.leg, min: [x0, y0, 0], max: [x0 + wl, y0 + tl, hp] });
     } };
 
-    // ---- regels (boven en onder) ----
+    // ---- rails (top and bottom) ----
     const zb = 150;
-    const xInner = X - wl - tr;                             // hart korte regel = xInner + tr/2
+    const xInner = X - wl - tr;                             // centre of the short rail = xInner + tr/2
     const span = 2 * xInner;
     const nMid = Math.max(0, Math.ceil(span / 800) - 1);
     const midX = Array.from({ length: nMid }, (_, i) => -xInner + ((i + 1) * span) / (nMid + 1) - tr / 2);
-    const upperRails = []; // [x0,x1,y0,y1] voetafdruk voor bladschroeven
-    // korte regel van zijframe s: tegen de binnenkant van de poten, door de poot heen geschroefd
+    const upperRails = []; // [x0,x1,y0,y1] footprint for the screws of the top
+    // short rail of side frame s: against the inside of the legs, screwed through the leg
     const short = (s, z0, nameK, withMiddle) => {
       const x0 = s > 0 ? xInner : -xInner - tr;
       b.block({ name: nameK, section: p.rail, min: [x0, -(Y - tr), z0], max: [x0 + tr, Y - tr, z0 + wr] });
@@ -78,13 +77,13 @@ export default {
       for (const sy of [1, -1]) for (const dz of [-0.25, 0.25])
         b.screw({ pos: [s * X, sy * (Y - tr - tl / 2), z0 + wr / 2 + dz * wr], dir: [-s, 0, 0], through: wl, receive: tr, insertion: 40, type: 'structuralScrew6', label: 'leg–short rail' });
     };
-    // lange regels aan de buitenkant op de poten, ook in de kopse kant van de korte regels geschroefd
+    // long rails on the outside of the legs, also screwed into the ends of the short rails
     const lang = (z0, nameL, withMiddle) => {
       for (const s of [1, -1]) {
         const y0 = s > 0 ? Y - tr : -Y;
         b.block({ name: nameL, section: p.rail, min: [-X, y0, z0], max: [X, y0 + tr, z0 + wr], remark: 'screwed onto the legs (outside)' });
         if (withMiddle) upperRails.push([-X, X, y0, y0 + tr]);
-        // lange regel → poot: 2 schroeven per kruising
+        // long rail → leg: 2 screws per crossing
         for (const sx of [1, -1]) for (const dz of [-0.25, 0.25])
           b.screw({ pos: [sx * (X - wl / 2), s * Y, z0 + wr / 2 + dz * wr], dir: [0, -s, 0], through: tr, receive: tl, type: 'structuralScrew6', label: 'long rail–leg' });
         for (const sx of [1, -1]) for (const dz of [-0.25, 0.25]) {
@@ -99,7 +98,7 @@ export default {
           b.screw({ pos: [x0 + tr / 2, sy * Y, z0 + wr / 2 + dz * wr], dir: [0, -sy, 0], through: tr, receive: 80, type: 'structuralScrew6', label: 'long rail–intermediate rail' });
       }
     };
-    // eerst de twee zijframes (2 poten + korte regel boven [+ onder]), dan de lange regels
+    // first the two side frames (2 legs + short top rail [+ bottom]), then the long rails
     for (const sx of [1, -1]) {
       b.begin('Side frame', `2 legs + short top rail${p.lowerBoard ? ' and bottom' : ''}, screwed through the leg`);
       legs(sx);
@@ -117,21 +116,21 @@ export default {
   },
 };
 
-/** Blad op de regels: dun blad van onderaf door hoekbalkjes, dik blad met een lange schroef door de regel. */
+/** Top on the rails: a thin top from below through corner cleats, a thick one with a long screw through the rail. */
 function topFasten(p, b, k) {
   const { H, X, Y, top, upperRails, hp, midX, nTop0, nTop1, tl, tr, tt, wr, xInner } = k;
   const thin = tt <= 28, hb = CORNER_CLEAT.inside;
   const carriers = thin ? [] : upperRails;
   if (thin) {
     const yB = Y - tr - hb.b - 2;
-    // korte regels: balkje aan de buitenkant, tussen de poten – daar ligt de buitenste plank (boven poot en regel)
+    // short rails: cleat on the outside, between the legs – the outer board is there (above leg and rail)
     const yP = Y - tr - tl - 2;
     const dw = [[xInner + tr, 1, yP], [-xInner - tr, -1, yP], ...midX.map((x0) => [x0 + tr, 1, yB])];
     for (const [v, side, half] of dw) {
       cornerCleat(axes(b, { u: [0, 1, 0], v: [1, 0, 0] }), { name: 'Short top rail corner cleat', u0: -half, u1: half, v, side, z: hp, outside: false, receive: tr, label: 'corner cleat–top rail (+ glue)' });
       carriers.push([Math.min(v, v + side * hb.b), Math.max(v, v + side * hb.b), -half, half]);
     }
-    // lange balkjes in stukken tussen de tussenregels (+ hun balkje)
+    // long cleats in pieces between the cross rails (+ their cleat)
     const cuts = midX.map((x0) => [x0, x0 + tr + hb.b]).sort((a, c) => a[0] - c[0]);
     let x = -xInner;
     for (const [c0, c1] of [...cuts, [xInner, xInner]]) {
@@ -145,7 +144,7 @@ function topFasten(p, b, k) {
   const atRail = (x, y) => carriers.some(([a0, a1, c0, c1]) => x >= a0 + 8 && x <= a1 - 8 && y >= c0 + 8 && y <= c1 - 8);
   const screwTop = (x, y) => {
     let [x2, y2] = atTop(top, x, y);
-    // verlijmd blad: niet precies op een lijmnaad schroeven
+    // glued top: do not screw exactly on a glue line
     if (top.type === 'glued') for (const q of top.boards) {
       const along = top.direction === 'length', v = along ? y2 : x2;
       for (const seam of [q.a0, q.a1]) if (Math.abs(v - seam) < 12) { const v2 = seam + (v >= seam ? 12 : -12); if (along) y2 = v2; else x2 = v2; }
@@ -160,7 +159,7 @@ function topFasten(p, b, k) {
   const cross = thin ? [-xInner - tr - hb.b / 2, xInner + tr + hb.b / 2, ...midX.map((x) => x + tr + hb.b / 2)] : [-xInner - tr / 2, xInner + tr / 2, ...midX.map((x) => x + tr / 2)];
   const ys = perBoardY ? boardCentres(top).map((y) => Math.min(Math.max(y, -Y + 12), Y - 12)) : [-(Y - tr) / 2, (Y - tr) / 2];
   for (const x of cross) for (const y of ys) screwTop(x, y);
-  // planken die tussen deze posities vallen: 2 schroeven door de drager (balkje of regel) eronder
+  // boards that fall between these positions: 2 screws through the support (cleat or rail) below
   for (const d of b.parts.slice(nTop0, nTop1)) {
     if (b.fastening.some((f) => f.pos && inside(d, f.pos.map((v, i) => v + f.dir[i] * (f.L - 2))))) continue;
     const pts = [...d.lower, ...d.upper], lo = [0, 1].map((i) => Math.min(...pts.map((q) => q[i]))), hi = [0, 1].map((i) => Math.max(...pts.map((q) => q[i])));
@@ -179,23 +178,22 @@ function topFasten(p, b, k) {
   return { thin };
 }
 
-/** Onderplank op hoekbalkjes tegen de onderregels. */
+/** Bottom shelf on corner cleats against the bottom rails. */
 function lowerBoard(p, b, k) {
   const { X, Y, tr, wl, wr, xInner, zb } = k;
   if (p.lowerBoard) {
     const zTop = zb + wr, tsP = 22, wsP = 145;
-    // hoekbalkje (grenen 21 × 33) tegen de binnenkant van elke lange onderregel, tussen de korte regels: de
-    // onderplanken van onderaf door het balkje – geen 100 mm door de regel
-    // ook tegen de binnenkant van de korte onderregels, tussen de balkjes van de lange regels
+    // corner cleat (pine 21 × 33) against the inside of every long bottom rail, between the short rails: the shelf boards from below through the cleat –
+    // no 100 mm through the rail; also against the inside of the short bottom rails, between the cleats of the long rails
     const yK = Y - tr - CORNER_CLEAT.inside.b - 2;
     const hbK = [1, -1].map((sx) => /** @type {[number, ReturnType<typeof cornerCleat>]} */ ([sx, cornerCleat(axes(b, { u: [0, 1, 0], v: [1, 0, 0] }), { name: 'Short bottom rail corner cleat', u0: -yK, u1: yK, v: sx * xInner, side: -sx, z: zTop, outside: false, receive: tr, label: 'corner cleat–bottom rail (+ glue)' })]));
     const hbs = [1, -1].map((sy) => cornerCleat(axes(b), { name: 'Bottom rail corner cleat', u0: -xInner, u1: xInner, v: sy * (Y - tr), side: -sy, z: zTop, outside: false, receive: tr, label: 'corner cleat–bottom rail (+ glue)' }));
-    for (const q of distributeBoards(-(X - wl), X - wl, wsP, 5, 80)) {   // geen strook < 80 mm: de buitenste plank ligt dan over het balkje
+    for (const q of distributeBoards(-(X - wl), X - wl, wsP, 5, 80)) {   // no strip < 80 mm: the outer board then lies over the cleat
       const x0 = q.a0, wq = q.a1 - q.a0;
       b.block({ name: 'Lower shelf', visible: 'upper', section: '22x145', rip: q.rip, ripCuts: 1, min: [x0, -Y, zTop], max: [x0 + wq, Y, zTop + tsP] });
       const a0 = Math.max(x0 + 10, -xInner + 15), a1 = Math.min(x0 + wq - 10, xInner - 15);
       if (a1 >= a0) for (const hb of hbs) for (const x of a1 - a0 >= 30 ? [a0 + 0.15 * (a1 - a0), a1 - 0.15 * (a1 - a0)] : [(a0 + a1) / 2]) hb.lower(x, { receive: tsP, label: 'lower shelf–corner cleat (from below)' });
-      // buitenste planken (boven de korte onderregel): door het balkje tegen de korte regel
+      // outer boards (above the short bottom rail): through the cleat against the short rail
       for (const [sx, hk] of hbK) {
         const lo = Math.max(x0 + 4, sx > 0 ? xInner - hk.b + 3 : -xInner + 3), hi = Math.min(x0 + wq - 4, sx > 0 ? xInner - 3 : -xInner + hk.b - 3);
         if (hi >= lo) for (const y of [-yK / 2, yK / 2]) hk.lower(y, { receive: tsP, label: 'lower shelf–corner cleat (from below)', dv: (lo + hi) / 2 - sx * (xInner - hk.b / 2) });
@@ -205,7 +203,7 @@ function lowerBoard(p, b, k) {
   }
 }
 
-/** Sterkte, maten, info en bouwstappen. */
+/** Strength, sizes, info and steps. */
 function strengthAndInfo(p, b, k) {
   const { B, H, L, X, Y, top, thin, midX, nMid, tr, tt, wl, wr, xInner, zb } = k;
   const steps = [-xInner, ...midX.map((x) => x + tr / 2), xInner].sort((a, c) => a - c);
@@ -214,7 +212,7 @@ function strengthAndInfo(p, b, k) {
   b.bending({ name: 'Leaf (100 kg / hammer in the middle of a span)', L: spanTop, t: tt, w: top.wStrength ?? 300, n: top.type === 'boards' ? 2 : 1, P: 1000 });
   b.bending({ name: 'Long top rail', L: 2 * (X - wl), t: wr, w: tr, n: 2, P: 2000 });
 
-  // ---- maten ----
+  // ---- sizes ----
   b.size('front', [-L / 2, 0, H], [L / 2, 0, H], 'h', 'upper', 0);
   b.size('front', [-X, 0, 0], [X, 0, 0], 'h', 'lower', 0);
   b.size('front', [-L / 2, 0, 0], [-L / 2, 0, H], 'v', 'left', 0);

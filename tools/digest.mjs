@@ -6,7 +6,7 @@ const num = (x) => { const r = Math.round(x * 1e4) / 1e4; return Object.is(r, -0
 const flat = (v) => (Array.isArray(v) ? v.flatMap(flat) : [num(v)]);
 const hash = (rows) => crypto.createHash('sha1').update(JSON.stringify(rows)).digest('hex').slice(0, 12);
 
-/** @param {any} r result of bereken() */
+/** @param {any} r result of calculate() */
 export function digest(r) {
   const m = r.model;
   return {

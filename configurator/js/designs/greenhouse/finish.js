@@ -1,31 +1,31 @@
-// Kas: constructieve controle (sterkte, spatkracht, wind, opwaaien), windverband, maten, info en bouwstappen.
+// Greenhouse: structural check (strength, thrust, wind, uplift), wind bracing, sizes, info and steps.
 import { norm, volume } from '../../core/geo.js';
 import { ballast, CP, footingSide } from '../../core/loads.js';
 import { SHEET, sheetAllowed } from './sizes.js';
 
 const kN = (v) => v.toFixed(1);
 
-/** Sterkte (spant, bovenregel, stijlen), spatkracht op de dwarsverbinding en grondankers tegen opwaaien. */
+/** Strength (rafter, top rail, studs), thrust on the tie and ground anchors against uplift. */
 export function structure(c) {
   const { p, b, g, L, B, H, S, SD, ca, sD, gD, qp, Lsp, Ztop, spacing, xs, tieEvery, m2, ovR, facades, dl, dr } = c;
-  // 1. dakspant op sneeuw (loodrecht op de spant), overspanning = lengte van de spant
+  // 1. rafter under snow (square to the rafter), span = length of the rafter
   const qSp = ((sD * ca + gD) * ca * spacing) / 1000;
   b.bending({ name: `Rafter ${S.replace('x', ' × ')} every ${Math.round(spacing)} mm (snow ${sD.toFixed(2)} kN/m² on the roof)`, L: Lsp, t: SD, w: 45, n: 1, P: 0.625 * qSp * Lsp, g, grade: 'C24', duration: 'medium', serviceClass: 2, consequence: 'high' });
-  // 2. spatkracht: per spant H = q·B²/(8·f); spanten zonder dwarsverbinding duwen de bovenregel (plat) opzij
+  // 2. thrust: per truss H = q·B²/(8·f); trusses without a tie push the top rail (flat) sideways
   const qH = ((sD + gD / ca) * spacing) / 1000, fH = Ztop - H;
-  const Hsp = (qH * B * B) / (8 * fH);                   // N per spant
+  const Hsp = (qH * B * B) / (8 * fH);                   // N per truss
   b.bending({ name: `Top plate flat (spreading force ${kN(Hsp / 1000)} kN from a rafter between two cross ties)`, L: tieEvery * spacing, t: SD, w: 45, n: 1, P: g * Hsp, g, grade: 'C24', duration: 'medium', serviceClass: 2, consequence: 'high' });
-  const boltKap = 2 * 3.0;                               // kN: 2 bouten M10 in enkelsnede, 45 mm hout (indicatief)
+  const boltKap = 2 * 3.0;                               // kN: 2 bolts M10 in single shear, 45 mm timber (indicative)
   if ((g * Hsp * tieEvery) / 1000 > boltKap) b.message('error', `Cross tie: thrust ${kN((g * Hsp * tieEvery) / 1000)} kN per end, 2 bolts M10 hold ± ${boltKap} kN. Put a cross tie on every truss.`);
-  // 3. stijlen op wind (wand), gevelstijlen op wind (gevel)
+  // 3. wall studs under wind, gable studs under wind
   b.bending({ name: `Stud long wall ${S.replace('x', ' × ')} for wind (qp ${qp.toFixed(2).replace(".", ",")} kN/m²)`, L: H - 90, t: SD, w: 45, n: 1, P: 0.625 * ((g * qp * CP.wall * spacing) / 1000) * (H - 90), g, grade: 'C24', serviceClass: 2, consequence: 'high' });
   b.bending({ name: `Facade stud ${S.replace('x', ' × ')} for wind`, L: H - 90, t: SD, w: 45, n: 1, P: 0.625 * ((g * qp * CP.wall * 500) / 1000) * (H - 90), g, grade: 'C24', serviceClass: 2, consequence: 'high' });
-  // 4. stabiliteit dwars: wind op de langswand → dakvlak → kopgevels (windverband)
+  // 4. stability across: wind on the long wall → roof plane → end gables (wind bracing)
   const Alang = (L * (H + (Ztop - H) / 2)) / 1e6;
-  const FCross = (g * qp * CP.wall * Alang) / 2;          // kN per kopgevel
-  // 5. fundering: poeren onder elke stijl van de langswanden (de platte voetregel overspant niets) en onder de
-  // gevelstijlen om de ≤ 1200 mm (altijd de deurstijlen), of een doorlopende betonband rondom. De poer staat 50 mm
-  // naar binnen, zodat het hoekanker aan de binnenkant van stijl + voetregel er ook op ligt.
+  const FCross = (g * qp * CP.wall * Alang) / 2;          // kN per end gable
+  // 5. foundation: footings under every stud of the long walls (the flat bottom rail spans nothing) and under the gable studs every
+  // ≤ 1200 mm (always the door studs), or a continuous concrete strip. The footing stands 50 mm further in, so the anchor on
+  // the inside of stud + bottom rail lies on it too.
   const band = p.foundation === 'band', atF = band ? 'band' : 'footing';
   const footings = [], anchors = [];
   for (const side of [-1, 1]) for (const x of xs) {
@@ -59,13 +59,13 @@ export function structure(c) {
     const r = 100, poly = Array.from({ length: 8 }, (_, q) => [px + r * Math.cos((q + 0.5) * Math.PI / 4), py + r * Math.sin((q + 0.5) * Math.PI / 4), 0]);
     b.cladding({ name: 'Concrete footing (top, rest in the ground)', poly, n: [0, 0, -1], as: [1, 0, 0], t: 100, colour: '#a7a9ab', kg: 0 });
   }
-  // 6. opwaaien: zuiging op het dak tegen het eigen gewicht (en de band) → ankers
+  // 6. uplift: suction on the roof against its own weight (and the strip) → anchors
   let G = 0;
-  for (const d of b.parts) G += (volume(d) * 1e-9 * b.cat.density(d.group) * 9.81) / 1000;   // kN (dichtheid uit de catalogus)
+  for (const d of b.parts) G += (volume(d) * 1e-9 * b.cat.density(d.group) * 9.81) / 1000;   // kN (density from the catalogue)
   G += (m2 * 2.7 * 9.81) / 1000 + bandM3 * 24;
   const Aplan = ((L + 2 * SHEET) * (B + 2 * ovR)) / 1e6;
-  const Up = Math.max(0, g * qp * CP.roof * Aplan - 0.9 * G);   // kN netto opwaarts (cp,net 0,9)
-  const anchorKap = 2.0;                                  // kN per hoekanker (indicatief, 1 betonschroef + 4 ankerschroeven)
+  const Up = Math.max(0, g * qp * CP.roof * Aplan - 0.9 * G);   // kN net upwards (cp,net 0.9)
+  const anchorKap = 2.0;                                  // kN per corner anchor (indicative, 1 concrete screw + 4 anchor screws)
   if (Up / anchors.length > anchorKap) b.message('warning', `Uplift: ${kN(Up)} kN net upward on ${anchors.length} anchors (${kN(Up / anchors.length)} kN each): use reinforced angle anchors and ${band ? 'a heavier kerb' : 'larger footings (≥ 0.1 m³)'}.`);
   if (!band) b.article('concreteFooting', footings.length, `${footings.length} footings ø200 under the long-wall studs and under the gable and door studs, to below frost depth`);
   else {
@@ -81,12 +81,12 @@ export function structure(c) {
 }
 
 /**
- * Windverband: geperforeerde stalen strip, kruislings aan de binnenkant van de kopgevels (naast de deur) en op de
- * spanten van de eindvakken van het dak (onder de plaat). Daarna de info over belasting en stabiliteit.
+ * Wind bracing: perforated steel strap, crossed on the inside of the end gables (next to the door) and on the trusses of the end
+ * bays of the roof (under the sheet). Then the info about loads and stability.
  */
 export function bracing(c) {
   const { p, b, N, g, L, B, H, SD, ca, mu, sD, qp, loadSheet, yr, spacing, xs, nV, tieEvery, FGable, braceKap, baysNeeded, facades, doorIn, dl, dr, P, nD, Hsp, FCross, G, Aplan, anchorKap, nAnchor, nFooting, band, bandM3, Up } = c;
-  const stripKap = 8.0;                                  // kN trek per strip (40 × 2 mm, ± 10 kamnagels per eind; indicatief)
+  const stripKap = 8.0;                                  // kN tension per strap (40 × 2 mm, ± 10 anchor nails per end; indicative)
   let stripM = 0, nStrip = 0, facadeKap = Infinity;
   const strip = (pa, pc, nrm, label) => {
     const d = [pc[0] - pa[0], pc[1] - pa[1], pc[2] - pa[2]], Ls = Math.hypot(...d);
@@ -125,14 +125,14 @@ export function bracing(c) {
   b.infoLine('Transverse stability', `wind on the long wall ${kN(2 * FCross)} kN → ${kN(FCross)} kN per end gable via wind bracing strips (± ${kN(facadeKap)} kN) and the roof bracing`);
   if (!band) b.infoLine('Footings', `each footing at least ${ballast(Up / nFooting)} kg against uplift and a base plate of ${footingSide(((sD + 0.15) * spacing * B) / 2e6)} × ${footingSide(((sD + 0.15) * spacing * B) / 2e6)} mm (bearing capacity of the ground 100 kN/m²)`);
   b.infoLine('Anchoring', `${band ? `concrete strip footing ${300} × ${400} all round (${nl2(bandM3)} m³)` : `${nFooting} concrete footings ø200`}, ${nAnchor} angle anchors 90 × 90 × 40; self-weight ± ${kN(G)} kN, upward wind ${kN(g * qp * CP.roof * Aplan)} kN (net ${kN(Up)} kN, ± ${anchorKap} kN per anchor)`);
-  // sterkte als % van wat de norm vraagt (zwakste onderdeel; 100 % = precies genoeg)
+  // strength as % of what the standard asks (weakest part; 100 % = exactly enough)
   const weakPart = (b.strength ?? []).map((r) => ({ r, pct: Math.min(r.fmd / r.sigma, r.max / r.deflection) * 100 })).sort((a2, c2) => a2.pct - c2.pct)[0];
   if (weakPart) b.infoLine('Strength', `${weakPart.pct > 300 ? 'ample (> 300 %)' : `${Math.floor(weakPart.pct)} %`} of what the standard asks (100 % = exactly enough); weakest: ${weakPart.r.name.split(' (')[0].toLowerCase()}`);
   b.message('info', `The calculation is simplified (${N.kfi < 1 ? 'EN 13031-1' : 'Eurocode'}-like, indicative) – have a structural engineer check it for a building permit (bygglov) or in case of doubt. Snow zone: map of Boverket (BFS 2024:6). The greenhouse carries the full snow load: sweeping is not needed, but a roof without snow lets in more light in winter.`);
   if (N.kfi < 1) b.message('info', `Design basis ${N.name}: the greenhouse is calculated for a design life of 15 years (less snow and wind than a building). Class A: the deflection stays limited, so that the multiwall sheet stays in its profiles. If the municipality asks for a building permit, it usually calculates with the Eurocode.`);
 }
 
-/** Afwerking, maten, info, meldingen en bouwstappen. */
+/** Finish, sizes, info, messages and steps. */
 export function sizesAndInfo(c) {
   const { p, b, k, L, B, H, S, Ztop, spacing, xs, cs, tieEvery, Lv, nWindows, m2 } = c;
   for (const d of b.parts) d.applyFinishFactor = 1;

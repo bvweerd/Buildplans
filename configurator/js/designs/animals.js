@@ -1,10 +1,10 @@
-// Voor dieren in de tuin: vogelhuisje (nestkast) en insectenhotel.
+// For animals in the garden: nest box and insect hotel.
 import { roofCovering, roofBoarding, dripEdge } from '../blocks/roof.js';
 import { rad } from '../core/geo.js';
 import { bevelledSurface } from '../blocks/basis.js';
 import { WOOD_OUTSIDE_PANEL, finishParameter, fixMatParameter, number, speciesParameter } from '../blocks/parameters.js';
 
-// ===================================================================== vogelhuisje
+// ===================================================================== nest box
 export const nestBox = { // #33
   id: 'nestBox', name: 'Nest box / birdhouse', sv: 'Fågelholk', category: 'Garden & patio', outside: true,
   description: 'Nest box with angled roof for tits, made of untreated boards. Hole according to bird species.',
@@ -18,14 +18,14 @@ export const nestBox = { // #33
   build(p, b) {
     const t = 22, w = 145, board = '22x145';
     const hole = p.kind === 'blames' ? 28 : p.kind === 'greatTit' ? 32 : 45;
-    const D = p.kind === 'sparrow' ? 140 : 120;               // binnendiepte
-    const Bi = w - 2 * t;                                     // binnenbreedte 101
-    const hf = p.kind === 'sparrow' ? 300 : 250;               // hoogte voorkant (bovenkant)
+    const D = p.kind === 'sparrow' ? 140 : 120;               // inside depth
+    const Bi = w - 2 * t;                                     // inside width 101
+    const hf = p.kind === 'sparrow' ? 300 : 250;               // height of the front (top)
     const a = rad(p.roofPitch), tan = Math.tan(a), ct = Math.cos(a), st = Math.sin(a);
     const yF = -D / 2 - t, yB = D / 2 + t;
-    // onderkant dak: rust op de voorbovenkant van de voorkant en loopt op naar achter
+    // underside of the roof: rests on the top of the front and rises to the rear
     const r = (y) => hf + (y - yF) * tan;
-    // voorkant en achterkant over de volle breedte; bovenkant schuin zodat het dak sluit
+    // front and rear over the full width; top bevelled so the roof closes
     b.part({ name: 'Front', section: board, poly: [[-w / 2, yF, 0], [w / 2, yF, 0], [w / 2, yF, hf], [-w / 2, yF, hf]], n: [0, 1, 0], as: [0, 0, 1], length: hf, remark: `entrance hole ø${hole} at ${hf - 70} mm (centre); roughen the inside below the hole` });
     b.part({ name: 'Rear side', section: board, poly: [[-w / 2, D / 2, 0], [w / 2, D / 2, 0], [w / 2, D / 2, r(D / 2)], [-w / 2, D / 2, r(D / 2)]], n: [0, 1, 0], as: [0, 0, 1], length: r(D / 2), remark: 'top angled under the roof pitch' });
     for (const s of [1, -1]) {
@@ -33,7 +33,7 @@ export const nestBox = { // #33
       const poly = [[x0, -D / 2, 0], [x0, D / 2, 0], [x0, D / 2, r(D / 2)], [x0, -D / 2, r(-D / 2)]];
       b.part({ name: s > 0 ? 'Side' : 'Side (opens, cleaning)', section: board, poly, n: [1, 0, 0], as: [0, 0, 1], length: r(D / 2), angleA: p.roofPitch, angleB: 0, remark: s > 0 ? 'top angled under the roof pitch' : 'pivots on 2 nails at the top, at the bottom a locking screw front and back', rip: D, ripCuts: 1 });
       for (const [y, d] of [[yF, 1], [yB, -1]]) for (const z of [40, r(-D / 2) - 40]) {
-        // scharnierende zijkant: bovenaan de draaipunten, onderaan een borgschroef die je eruit draait om te openen
+        // hinged side: pivots at the top, at the bottom a locking screw you take out to open it
         const label = s > 0 ? 'front/back–side' : z === 40 ? 'locking screw (turn it out to open the side)' : 'hinge nail (side opens)';
         b.screw({ pos: [s * (Bi / 2 + t / 2), y, z], dir: [0, d, 0], through: t, receive: D, insertion: 20, type: 'woodScrew', label });
       }
@@ -41,17 +41,17 @@ export const nestBox = { // #33
     b.block({ name: 'Bottom', section: board, min: [-Bi / 2, -D / 2, 5], max: [Bi / 2, D / 2, 5 + t], remark: '5 mm higher (drip edge), 4 drainage holes ø6', rip: Bi, ripCuts: 1 });
     b.screw({ pair: true, pos: [Bi / 2 + t, 0, 5 + t / 2], dir: [-1, 0, 0], through: t, receive: Bi, insertion: 20, type: 'woodScrew', label: 'side–bottom' });
     for (const y of [yF, yB]) b.screw({ pair: true, pos: [0, y, 5 + t / 2], dir: [0, y < 0 ? 1 : -1, 0], through: t, receive: D, insertion: 20, type: 'woodScrew', label: 'front/back–bottom' });
-    // dak: twee planken 22×95 naast elkaar (30 mm overstek opzij), 60 mm overstek voor, met een strook dakleer
+    // roof: two boards 22×95 side by side (30 mm side overhang), 60 mm overhang in front, with a strip of roofing felt
     const ya = yF - 60, ye = D / 2 + t;
     const d = [0, ct, st], nrm = [0, -st, ct];
     const P0 = [0, ya, r(ya)], Ls = (ye - ya) / ct, xd = w / 2 + 30;
     const Q = bevelledSurface(P0, d, nrm);
     for (const [x0, x1] of [[-xd, 0], [0, xd]]) b.part({ name: 'Roof board', section: '22x95', poly: [Q(0, x0), Q(0, x1), Q(Ls, x1), Q(Ls, x0)], n: nrm, as: [0, ct, st], length: Ls, angleA: p.roofPitch, angleB: p.roofPitch, rip: xd < 94.99 ? xd : undefined, ripCuts: 1, remark: 'joint is covered with roofing felt' });
     roofCovering(b, Q, { kind: 'roofingFelt', s0: -5, s1: Ls, x0: -xd - 5, x1: xd + 5, h: t, n: nrm });
-    // dakleer rondom 15 mm omgevouwen over de kopse kanten (werkt als druiprand)
+    // roofing felt folded 15 mm over the end grain all round (works as a drip edge)
     dripEdge(b, Q, { s0: -5, s1: Ls, x0: -xd - 5, x1: xd + 5, hTop: t + 2, flap: 17, edges: ['begin', 'end', 'left', 'right'], dir: d, article: false, label: 'Roofing felt (folded edge)' });
     for (const x of [-w / 2 + t / 2, -w / 4, w / 4, w / 2 - t / 2]) for (const y of [yF + t / 2, D / 2 + t / 2]) b.screw({ pos: Q((y - ya) / ct, x, t), dir: [0, st, -ct], through: t, receive: 40, insertion: 20, type: 'woodScrew', label: 'roof–front/back' });
-    // invlieggat (zichtbaar in 3D) en ophanglat achter
+    // entrance hole (visible in 3D) and hanging lath at the rear
     const zg = hf - 70;
     b.hole({ pos: [0, yF, zg], dir: [0, 1, 0], d: hole, L: t, label: `entrance hole Ø${hole} (hole saw)` });
     const zl0 = -100, zl1 = r(ye) + 100;
@@ -71,8 +71,7 @@ export const nestBox = { // #33
   },
 };
 
-/** De ontwerpen in dit bestand (voor het register in index.js). */
-// ===================================================================== insectenhotel
+// ===================================================================== insect hotel
 export const insectHotel = { // #34
   id: 'insectHotel', name: 'Insect hotel', sv: 'Insektshotell', category: 'Garden & patio', outside: true,
   description: 'Box with compartments for bees and other insects, with an angled roof with a large overhang. Fill with hollow stems, drilled blocks and pine cones.',
@@ -88,53 +87,53 @@ export const insectHotel = { // #34
     const W = p.width, Hf = p.height, t = 22, D = 145, pl = '22x145', rear = '22x95';
     const slope = rad(15), tg = Math.tan(slope), cs = Math.cos(slope), sn = Math.sin(slope);
     const yv = -D / 2, ya = D / 2;
-    const zTop = (y) => Hf - (y - yv) * tg;                 // bovenkant zijwand (aflopend naar achter)
+    const zTop = (y) => Hf - (y - yv) * tg;                 // top of the side (sloping down to the rear)
     const Hb = zTop(ya);
     const zBase = 0;
-    const R = p.rows, hr = (Hb - t - (R - 1) * t - 20) / R; // vrije hoogte per rij (onder de schuine kant 20 mm extra)
+    const R = p.rows, hr = (Hb - t - (R - 1) * t - 20) / R; // clear height per row (20 mm extra under the sloping side)
     if (hr < 90) { b.message('error', 'Too many rows for this height (min. 90 mm per bay).'); b.abort(); return; }
-    // zijwanden (trapezium)
+    // sides (trapezium)
     for (const s of [1, -1]) {
       const x0 = s > 0 ? W / 2 - t : -W / 2;
       b.part({ name: 'Side panel', section: pl, poly: [[x0, yv, 0], [x0, ya, 0], [x0, ya, Hb], [x0, yv, Hf]], n: [1, 0, 0], as: [0, 0, 1], length: Hf, angleB: 15, remark: 'top 15° angled' });
     }
     const xi = W / 2 - t;
-    // bodem en tussenbodems, achterwand
+    // bottom and shelves, back
     const zs = Array.from({ length: R }, (_, i) => zBase + i * (hr + t));
     for (const [i, z] of zs.entries()) {
       b.block({ name: i === 0 ? 'Bottom' : 'Intermediate bottom', section: pl, min: [-xi, yv, z], max: [xi, ya, z + t] });
       for (const s of [1, -1]) for (const y of [yv + 35, ya - 35]) b.screw({ pos: [s * W / 2, y, z + t / 2], dir: [-s, 0, 0], through: t, receive: W / 2, insertion: 30, type: 'deckScrew', label: 'side panel–bottom' });
-      // verticale scheiding in elke tweede rij
+      // vertical divider in every other row
       if (i % 2 === 1 || R === 2 && i === 0) {
         b.block({ name: 'Divider', section: pl, rip: D - 10, ripCuts: 1, min: [-t / 2, yv + 10, z + t], max: [t / 2, ya, z + t + hr] });
         if (i < R - 1) for (const dy of [-30, 30]) b.screw({ pos: [0, (yv + ya) / 2 + dy, z + t + hr + t], dir: [0, 0, -1], through: t, receive: hr, insertion: 30, type: 'deckScrew', label: 'intermediate bottom–divider' });
         else b.screw({ pos: [0, (yv + ya) / 2, z], dir: [0, 0, 1], through: t, receive: hr, insertion: 30, type: 'deckScrew', label: 'bottom–divider (from below)' });
       }
     }
-    // achterwand: verticale planken achter de zijwanden
+    // back: vertical boards behind the sides
     const nA = Math.ceil((W + 3) / (95 + 3) - 1e-6), bA = (W - (nA - 1) * 3) / nA;
     for (let i = 0; i < nA; i++) {
       const x0 = -W / 2 + i * (bA + 3);
       b.block({ name: 'Back panel board', section: rear, rip: bA < 94.99 ? bA : undefined, ripCuts: 1, min: [x0, ya, 0], max: [x0 + bA, ya + t, zTop(ya + t)], remark: 'top 15° angled' });
       for (const z of zs) for (const xs of bA >= 50 ? [x0 + bA / 2 - 12, x0 + bA / 2 + 12] : [x0 + bA / 2]) b.screw({ pos: [xs, ya + t, z + t / 2], dir: [0, -1, 0], through: t, receive: 100, insertion: 25, type: 'deckScrew', label: 'back panel–bottom' });
     }
-    // dak: planken in het schuine vlak, 60 mm overstek voor en opzij, 30 mm achter
+    // roof: boards in the sloping plane, 60 mm overhang in front and at the sides, 30 mm at the rear
     const ov = 60, yA = yv - ov * cs, yB = ya + t + 30;
-    const d = [0, cs, -sn];                                  // langs de helling (naar achter, omlaag)
-    const nrm = [0, sn, cs];                                 // normaal naar boven
+    const d = [0, cs, -sn];                                  // along the slope (to the rear, down)
+    const nrm = [0, sn, cs];                                 // normal upwards
     const P0 = [0, yA, zTop(yA)];
     const Ls = (yB - yA) / cs;
     const nD = Math.ceil((Ls + 3) / (145 + 3) - 1e-6), bD = (Ls - (nD - 1) * 3) / nD;
     const rows = Array.from({ length: nD }, (_, i) => ({ a0: i * (bD + 3), a1: i * (bD + 3) + bD, rip: bD < 144.99 ? bD : undefined }));
     roofBoarding(b, bevelledSurface(P0, d), { rows, x0: -W / 2 - ov, x1: W / 2 + ov, n: nrm, part: { name: 'Roof board', section: pl }, attach: (_, { a0: s0, a1: s1 }) => {
-      // elke dakplank vast: in de zijwanden waar de plank erboven ligt, anders in de achterwandplanken
+      // every roof board fixed: into the sides where it lies above them, otherwise into the back boards
       const y0p = P0[1] + s0 * d[1], y1p = P0[1] + s1 * d[1];
       const lo = Math.max(y0p, yv) + 12, hi = Math.min(y1p, ya) - 12;
       const atBoard = (y, x, label) => { const sm = (y - P0[1]) / d[1]; b.screw({ pos: [x, y + nrm[1] * t, P0[2] + sm * d[2] + nrm[2] * t], dir: [0, -nrm[1], -nrm[2]], through: t, receive: 100, insertion: 30, type: 'deckScrew', label }); };
       if (hi - lo >= 0) for (const sx of [1, -1]) for (const y of hi - lo >= 30 ? [lo + 5, hi - 5] : [(lo + hi) / 2]) atBoard(y, sx * (W / 2 - t / 2), 'roof board–side panel');
       else if (y1p > ya + 5) for (let k = 0; k < nA; k++) atBoard(ya + t / 2, -W / 2 + k * (bA + 3) + bA / 2, 'roof board–back panel');
     } });
-    // dakleer over de dakplanken (de spleten lekken anders), rondom omgevouwen als druiprand
+    // roofing felt over the boards (the gaps leak otherwise), folded over all round as a drip edge
     { const Qh = bevelledSurface(P0, d, nrm);
       roofCovering(b, Qh, { kind: 'roofingFelt', s0: -5, s1: Ls + 5, x0: -W / 2 - ov - 5, x1: W / 2 + ov + 5, h: t, n: nrm });
       dripEdge(b, Qh, { s0: -5, s1: Ls + 5, x0: -W / 2 - ov - 5, x1: W / 2 + ov + 5, hTop: t + 2, flap: 17, edges: ['begin', 'end', 'left', 'right'], dir: d, article: false, label: 'Roofing felt (folded edge)' });
@@ -152,5 +151,4 @@ export const insectHotel = { // #34
   },
 };
 
-/** De ontwerpen in dit bestand (voor het register in index.js). */
 export const designs = [nestBox, insectHotel];

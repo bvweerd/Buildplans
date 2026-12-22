@@ -1,6 +1,6 @@
 {
-  // Typecontrole op JS met JSDoc (geen build-stap), in de editor en met `npm run typen`
-  // (tsconfig.typen.json; three.js komt uit de importmap, zie configurator/js/extern.d.ts).
+  // Type check of JS with JSDoc (no build step), in the editor and with `npm run types` (tsconfig.types.json; three.js comes from
+  // the import map, see configurator/js/extern.d.ts).
   "compilerOptions": {
     "target": "es2023",
     "module": "esnext",

@@ -1,12 +1,9 @@
-// Automatische controle van ontwerpen: standaardinstelling + N willekeurige instellingen per ontwerp,
-// parallel over alle processorkernen (ook de runs van één ontwerp worden over de kernen verdeeld).
-//
-//   node tools/check.mjs                      alle ontwerpen, 40 runs elk
-//   node tools/check.mjs kast dressoir -n 300 alleen deze ontwerpen, 300 runs
-//   node tools/check.mjs --seed 7             andere reeks willekeurige instellingen
-//
-// Uitvoer: per ontwerp de meldingen bij de standaardinstelling en elke soort controlefout of
-// exceptie (met een voorbeeld-instelling om te reproduceren). Exitcode 1 als er iets fout is.
+// Automatic check of designs: defaults + N random settings per design, parallel over all processor cores.
+//   node tools/check.mjs                         all designs, 40 runs each
+//   node tools/check.mjs bookcase sideboard -n 300   only these designs, 300 runs
+//   node tools/check.mjs --seed 7                another series of random settings
+// Output: per design the messages at the defaults and every kind of check error or exception (with an example setting to
+// reproduce it). Exit code 1 when something is wrong.
 import os from 'node:os';
 import { Worker, isMainThread, parentPort, workerData } from 'node:worker_threads';
 import { fileURLToPath } from 'node:url';
@@ -18,7 +15,7 @@ if (isMainThread) {
   const n = opt('-n', 40), seed = opt('--seed', 1);
   const { designs } = await import('./lib.mjs');
   const ids = args.length ? args : designs.map((o) => o.id);
-  // werk in stukken: (ontwerp, deel k van d); bij weinig ontwerpen krijgt elk ontwerp meerdere delen
+  // work in pieces: (design, part k of d); with few designs each one is split up
   const cores = Math.max(1, os.cpus().length), parts = Math.max(1, Math.min(n + 1, Math.ceil(cores / ids.length)));
   const tasks = ids.flatMap((id) => Array.from({ length: parts }, (_, k) => ({ id, k, d: parts })));
   const chunks = Array.from({ length: Math.min(cores, tasks.length) }, (_, i) => tasks.filter((_, j) => j % cores === i));
@@ -27,7 +24,7 @@ if (isMainThread) {
     const w = new Worker(fileURLToPath(import.meta.url), { workerData: { tasks: b, n, seed } });
     w.on('message', ok); w.on('error', ridge);
   })))).flat();
-  // delen van hetzelfde ontwerp samenvoegen
+  // join the parts of the same design
   const per = new Map();
   for (const r of looseOnes.sort((a, c) => a.k - c.k)) {
     const t = per.get(r.id) ?? per.set(r.id, { id: r.id, std: [], errors: {}, runs: 0 }).get(r.id);
@@ -52,10 +49,10 @@ ${ids.length} design(s), ${to} runs in ${((Date.now() - t0) / 1000).toFixed(1)} 
   const out = [];
   for (const { id, k, d } of workerData.tasks) {
     const o = search(id), r = rng(workerData.seed * 7919 + id.length * 31 + id.charCodeAt(0));
-    // deel 0 draait de standaardinstelling; elk deel draait run i met i % d === k (zelfde reeks instellingen)
+    // part 0 runs the defaults; every part runs run i with i % d === k (same series of settings)
     const std = k === 0 ? runDesign(o, {}) : { messages: [] };
-    // bij de standaardinstelling telt elke rode melding (ook sterkte en kantelen): die moet foutloos zijn
-    // en geen gele "instelling aangepast": de standaard moet zonder aanpassing kloppen
+    // at the defaults every red message counts (strength and tipping too), and so does a yellow "adjusted": the defaults have to
+    // be right without adjustment
     const stdError = std.exception ? [`EXCEPTION ${std.exception.message}`] : std.messages.filter((m) => m.type === 'error' || m.code === 'adjusted').map((m) => (m.code === 'adjusted' ? 'adjusted: ' : '') + m.text.slice(0, 200));
     const errors = {};
     let runs = k === 0 ? 1 : 0;

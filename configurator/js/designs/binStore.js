@@ -1,4 +1,4 @@
-// Containerberging (soptunnegömma): lattenwanden, kaderdeuren en klepdeksels voor 1–3 containers.
+// Bin store (soptunnegömma): slatted walls, framed doors and hinged lids for 1–3 bins.
 import { norm, rad } from '../core/geo.js';
 import { axes, bevelledSurface } from '../blocks/basis.js';
 import { WOOD_OUTSIDE_DECKING_BOARDS, finishParameter, fixMatParameter, number, speciesParameter, snowParameter } from '../blocks/parameters.js';
@@ -6,9 +6,9 @@ import { gripHole } from '../blocks/lid.js';
 import { framedDoor } from '../blocks/door.js';
 import { equalBoards, ripSize } from '../blocks/distribute.js';
 
-// ===================================================================== containerberging
-// buitenmaten (b × d × h, incl. handgreep en deksel) van Zweedse kärl; per kommun en fabrikant verschillen ze een paar
-// cm, dus hier de ruimste maat (Danderyd måttguide, Stena Recycling, Bollebygd/Skurup/Okrab voor fyrfack)
+// ===================================================================== bin store
+// outside sizes (w × d × h, with handle and lid) of Swedish bins; they differ a few cm per municipality and make, so the
+// largest is used (Danderyd måttguide, Stena Recycling, Bollebygd/Skurup/Okrab for fyrfack)
 const BINS = {
   '140': { b: 480, d: 555, h: 1070, label: '140 litres (480 × 555 × 1070)' },
   '190': { b: 575, d: 710, h: 1075, label: '190 litres (575 × 710 × 1075)' },
@@ -29,10 +29,10 @@ export const binStore = { // #26
     const bin = p.type === 'own' ? { b: p.ownB, d: p.ownD, h: p.ownH } : BINS[p.type] ?? BINS['240'], n = p.bins;
     const bay = bin.b + 200, D = bin.d + 120, Hf = bin.h + 150, slope = rad(6);
     const B = n * bay + 45, X = B / 2, yv = -D / 2, ya = D / 2;
-    const zT = (y) => Hf + (y - yv) * Math.tan(slope);   // bovenkant zijregels (oplopend naar achter)
+    const zT = (y) => Hf + (y - yv) * Math.tan(slope);   // top of the side rails (rising to the rear)
     const zB = (y) => zT(y) - 70 / Math.cos(slope);
     const st = '45x70', lat = '22x95', g = 10;
-    const xf = Array.from({ length: n + 1 }, (_, i) => -X + i * bay);   // linkerkant van elk frame
+    const xf = Array.from({ length: n + 1 }, (_, i) => -X + i * bay);   // left side of each frame
     for (const x0 of xf) {
       b.block({ name: 'Front post', section: st, min: [x0, yv, 0], max: [x0 + 45, yv + 70, zB(yv)] });
       b.block({ name: 'Rear post', section: st, min: [x0, ya - 70, 0], max: [x0 + 45, ya, zB(ya - 70)] });
@@ -41,20 +41,19 @@ export const binStore = { // #26
       b.block({ name: 'Bottom side rail', section: st, min: [x0, yv + 70, 150], max: [x0 + 45, ya - 70, 220] });
       for (const [y, d] of [[yv, 1], [ya, -1]]) b.screw({ pos: [x0 + 22.5, y, 185], dir: [0, d, 0], through: 70, receive: D - 140, insertion: 80, type: 'structuralScrew6', label: 'post–side rail' });
     }
-    // voordorpel per vak (deuren slaan ertegen)
+    // front sill per bay (the doors close against it)
     for (let k = 0; k < n; k++) {
       const a = xf[k] + 45, c = xf[k + 1];
       b.block({ name: 'Front sill', section: '45x95', min: [a, yv, zB(yv) - 95], max: [c, yv + 45, zB(yv)] });
       for (const [x, d] of [[a - 45, 1], [c + 45, -1]]) b.screw({ pair: true, pos: [x, yv + 22.5, zB(yv) - 47.5], dir: [d, 0, 0], through: 45, receive: 300, insertion: 80, type: 'structuralScrew6', label: 'post–front sill' });
     }
-    // lattenwanden: achter en de twee buitenzijden, 10 mm luchtspleet. Ze zijn dicht tot onder het deksel: opzij
-    // komt boven de liggende latten een schuin gezaagde strook (evenwijdig aan het deksel, 6°), de achterwand loopt
-    // door tot onder de achterlijst (containerberging-les: geen open driehoek of strook onder het deksel)
-    const hBevelled = 35, zW = zT(yv) - hBevelled;              // onderkant van de schuine strook (voor 35 mm hoog)
+    // slatted walls: rear and both outer sides, 10 mm air gap. Closed up to the lid: at the sides a strip sawn at an angle
+    // (parallel to the lid, 6°) comes above the lying slats, and the rear wall runs up to the rear bar
+    const hBevelled = 35, zW = zT(yv) - hBevelled;              // underside of the sloping strip (35 mm high in front)
     const sideLaths = equalBoards(60, zW - g, 95, g), rearLaths = equalBoards(60, zT(ya), 95, g);
     for (const [z0, z1] of rearLaths) {
       b.block({ name: 'Rear batten', section: lat, min: [-X, ya, z0], max: [X, ya + 22, z1], rip: ripSize(z1 - z0, 95), ripCuts: 1 });
-      // bovenste lat: in de zijregel (de achterpaal stopt eronder)
+      // top slat: into the side rail (the rear post stops below it)
       for (const x0 of xf) b.screw({ fromRear: true, pos: [x0 + 22.5, ya + 22, (z0 + z1) / 2], dir: [0, -1, 0], through: 22, receive: 70, insertion: 30, type: 'deckScrew', label: z0 >= zB(ya) - 10 ? 'slat–side rail' : 'slat–post' });
     }
     for (const s of [1, -1]) {
@@ -63,16 +62,16 @@ export const binStore = { // #26
         b.block({ name: 'Side batten', section: lat, min: [xl, yv, z0], max: [xl + 22, ya + 22, z1], rip: ripSize(z1 - z0, 95), ripCuts: 1 });
         for (const y of [yv + 35, ya - 35]) b.screw({ fromRear: true, pair: true, pos: [s * (X + 22), y, (z0 + z1) / 2], dir: [-s, 0, 0], through: 22, receive: 45, insertion: 16, type: 'deckScrew', label: 'side batten–post (from inside)' });
       }
-      // schuine strook: uit een plank 22 × 145 in de lengte schuin gezaagd, tegen de zijregel
+      // sloping strip: sawn at an angle from a board 22 × 145, against the side rail
       const y1 = ya + 22, hRear = zT(y1) - zW;
       b.part({ name: 'Angled side slat', section: '22x145', groups: ['panel'], poly: [[xl, yv, zW], [xl, y1, zW], [xl, y1, zT(y1)], [xl, yv, zT(yv)]], n: [1, 0, 0], as: [0, 1, 0], length: y1 - yv, rip: Math.ceil(hRear), ripCuts: 1, remark: `top edge sawn at an angle (6°, parallel to the lid): front ${hBevelled}, rear ${Math.round(hRear)} mm` });
       for (const y of [yv + 60, ya - 95]) b.screw({ fromRear: true, pair: true, pos: [s * (X + 22), y, (Math.max(zW, zB(y)) + zT(y)) / 2], dir: [-s, 0, 0], through: 22, receive: 45, insertion: 16, type: 'deckScrew', label: 'side batten–side rail (from inside)' });
-      // valt de strook onderaan nog over de achterpaal (hoge container): daar ook 2 schroeven in de paal
+      // if the strip still overlaps the rear post at the bottom (high bin): 2 screws into the post there too
       const zPa = zB(ya - 70);
       if (zPa - zW >= 30) b.screw({ fromRear: true, pair: true, pos: [s * (X + 22), ya - 35, (zW + zPa) / 2], dir: [-s, 0, 0], through: 22, receive: 45, insertion: 16, type: 'deckScrew', label: 'side batten–rear post (from inside)' });
     }
-    // aanslagstijlen op de voorpalen (2 lagen: in het vlak van het deurkader) voor het korte blad van de
-    // T-scharnieren en de overvalsluiting; achter de slotkant van elke deur een smalle deuraanslag
+    // stop stiles on the front posts (2 layers: in the plane of the door frame) for the short leaf of the T-hinges and the hasp;
+    // behind the lock side of each door a narrow stop
     const AS = xf.map((x0, i) => (i === 0 ? [-X - 22, -X + 73] : i === n ? [X - 73, X + 22] : [x0 - 25, x0 + 70]));
     const zA1 = zB(yv) - 5;
     AS.forEach(([a0, a1], i) => {
@@ -85,7 +84,7 @@ export const binStore = { // #26
         for (const z of [200, zB(yv) - 180]) b.screw({ pos: [a0 + 12, yv + 22, z], dir: [0, -1, 0], through: 22, receive: 22, insertion: 13, type: 'woodScrew', label: 'door stop–door stop stile (from inside)' });
       }
     });
-    // per vak: deur (verticale latten met kader) en klepdeksel
+    // per bay: door (vertical slats with frame) and hinged lid
     for (let k = 0; k < n; k++) {
       b.begin('Door', 'slats with a frame (stiles, rails, brace) on the outside');
       const xa = AS[k][1] + 3, xb = AS[k + 1][0] - 3, zd0 = 60, zd1 = zB(yv) - 5;
@@ -93,10 +92,10 @@ export const binStore = { // #26
       b.hardware({ id: 'overfallshake', pos: [xb, yF, (zd0 + zd1) / 2], n: [0, -1, 0], as: [1, 0, 0], size: [160, 35, 4], label: 'hasp', explanation: 'little doors closed (or a turn button)' });
       b.end();
       b.begin('Lid', 'slats on two ledges, hinges at the back');
-      // deksel: latten dwars in het hellende vlak, op twee klampen
+      // lid: slats across in the sloping plane, on two ledges
       const ca = Math.cos(slope), sa = Math.sin(slope), d = [0, ca, sa], nn = [0, -sa, ca];
       const ys0 = yv - 40, Ls = (ya + 22 - ys0) / ca, P0 = [0, ys0, zT(ys0)];
-      // deksel stopt 3 mm vóór de vaste achterlijst (95 breed); de scharnieren lopen over die naad
+      // the lid stops 3 mm before the fixed rear bar (95 wide); the hinges cross that seam
       const LsD = Ls - 95 - 3, yKl = P0[1] + LsD * ca - 15;
       const dx0 = xf[k] + 25, dx1 = xf[k + 1] + 20;
       const Q = bevelledSurface(P0, d, nn);
@@ -112,11 +111,11 @@ export const binStore = { // #26
         }
       }
       gripHole(axes(b, { o: P0, u: [1, 0, 0], v: d, w: nn }), { pos: [(dx0 + dx1) / 2, 47.5, 22], L: 22 });
-      // T-scharnier: lang blad op het deksel, kort blad op de vaste achterlijst, pen in de naad
+      // T-hinge: long leaf on the lid, short leaf on the fixed rear bar, pin in the seam
       for (const x of [dx0 + 80, dx1 - 80]) b.hardware({ id: 'teeHinge', pos: Q(LsD - 100, x, 22), n: nn, as: d.map((v) => -v), hingeAxis: [1, 0, 0], pin: Q(LsD + 1.5, x, 22), size: [200, 40, 3], label: 'T-hinge', explanation: 'long leaf on the lid, short leaf on the fixed rear strip' });
       b.end();
     }
-    // vaste achterlijst bovenop over de volle breedte: hier scharnieren de deksels tegen
+    // fixed rear bar on top over the full width: the lids hinge on it
     {
       const ca = Math.cos(slope), sa = Math.sin(slope), d = [0, ca, sa], nn = [0, -sa, ca];
       const ys0 = yv - 40, Ls = (ya + 22 - ys0) / ca, P0 = [0, ys0, zT(ys0)];

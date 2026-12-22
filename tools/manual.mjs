@@ -1,5 +1,5 @@
-// Montagehandleiding van een ontwerp als PNG's (tools/out/<id>/handleiding-N.png) om te bekijken.
-//   node tools/handleiding.mjs stapelbed ["param=waarde&…"]
+// Assembly manual of a design as PNGs (tools/out/<id>/) to look at.
+//   node tools/manual.mjs bunkBed ["param=value&…"]
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';

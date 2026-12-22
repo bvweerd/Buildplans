@@ -1,6 +1,5 @@
-// TV-meubel: lage kast uit de kastfamilie (kast.js), standaard massief vuren
-// (staanders, draaglatten, legplanken van planken, achterwand van verticale planken).
-// Plaatmateriaal (limfog/multiplex met pocket holes) blijft als optie beschikbaar.
+// TV unit: low cabinet from the cabinet family (cabinet.js), solid pine by default (posts, support laths, shelves of boards, back of vertical
+// boards). Sheet material (limfog/plywood with pocket holes) stays available as an option.
 import { makeCabinet } from './cabinet.js';
 
 export default makeCabinet({ // #45

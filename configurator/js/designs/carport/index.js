@@ -1,15 +1,12 @@
-// Overkapping (carport / terrasoverkapping) van douglas, naar de plattegrond Plattegrond.step:
-// staanders 150 × 150 op betonpoeren met paalvoet, ringbalk 70 × 200 óp de staanders, balklaag 50 × …
-// óp de ringbalk, korbelen 50 × 150 tegen scheefstand, plat dak met afschot (afschotlatten),
-// dakbeschot 18 × 150 (messing en groef), PIR 30, EPDM, aluminium daktrim, boeideel 25 × 250 met
-// sierlijst 25 × 82 en vogelschroten. Configureerbaar: met of zonder berging (links/rechts) met
-// rabatdeur(en), elke wand (ook van de vleugel) open of dicht, enkel of dubbel beklede wanden (Zweeds rabat
-// 25/11 × 195), en een L-vorm (vleugel naar voren).
-// Assen: x = lengte (0 … L), y = diepte (voorkant 0, achterkant D; L-vleugel bij y < 0), z = hoogte.
-//
-// Opbouw per bouwdeel: indeling.js (berging, vleugel, balklaag, palen) → frame.js (fundering, ringbalken, balklaag,
-// korbelen) → dak.js (beschot, PIR/EPDM, boeideel, sierlijst, daktrim, vogelschroten) → wanden.js (regelwerk, rabat,
-// deuren) → afwerking.js (sterkte, afwerking, maten, info, stappen). Gedeelde tussenwaarden staan in één object `c`.
+// Carport / patio roof of douglas: posts 150 × 150 on concrete footings with post bases, ring beam 70 × 200 on the posts,
+// joists 50 × … on the ring beam, knee braces 50 × 150 against leaning, flat roof with a fall (firring strips), boarding
+// 18 × 150 (tongue and groove), PIR 30, EPDM, aluminium roof trim, fascia 25 × 250 with trim lath 25 × 82 and bird boards.
+// Configurable: with or without storage (left/right) with weatherboarded door(s), every wall (also of the wing) open or
+// closed, walls clad on one or both sides (Swedish weatherboarding 25/11 × 195), and an L-shape (wing to the front).
+// Axes: x = length (0 … L), y = depth (front 0, rear D; L-wing at y < 0), z = height.
+// Order: layout.js (storage, wing, joists, posts) → frame.js (foundation, ring beams, joists, knee braces) → roof.js
+// (boarding, PIR/EPDM, fascia, trim, bird boards) → walls.js (framing, weatherboarding, doors) → finish.js (strength,
+// finish, sizes, info, steps). Shared values are in one object `c`.
 import { finishParameter, fixMatParameter, SNOW_ZONES, windParameter } from '../../blocks/parameters.js';
 import { layout } from './layout.js';
 import { foundation, ringBeams, joistLayer, knees } from './frame.js';
@@ -67,5 +64,4 @@ export const carport = {
   },
 };
 
-/** De ontwerpen in dit bestand (voor het register in index.js). */
 export const designs = [carport];

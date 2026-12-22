@@ -1,4 +1,4 @@
-// Wandmodellen (muur op y = 0, het meubel steekt uit naar −y): wandplank, kruidenrek, keukenwandrek, kapstok, ski-rek, droogrek, gereedschapswand.
+// Wall models (wall at y = 0, the piece sticks out to −y): wall shelf, spice rack, kitchen wall rack, coat rack, ski rack, drying rack, tool wall.
 import { parseSize } from '../core/catalogue.js';
 import { knee } from '../blocks/brace.js';
 import { finishParameter, number } from '../blocks/parameters.js';
@@ -19,26 +19,26 @@ export const wallShelf = { // #47
   build(p, b) {
     const { t: tp, w: D } = parseSize(p.board);
     const L = p.length, c = D <= 150 ? '21x43' : '21x69', { t: tc, w: wc } = parseSize(c);
-    const zs = 1500;                                        // onderkant plank (voorbeeldhoogte)
+    const zs = 1500;                                        // underside of the shelf (example height)
     const n = Math.max(2, Math.ceil(L / 600) + (L > 600 ? 0 : 0));
     const xs = Array.from({ length: n }, (_, i) => -L / 2 + 100 + (i * (L - 200)) / (n - 1));
     const armL = D - 10;
-    const reach = armL - wc - 10;                          // horizontale reikwijdte schoor
-    const bs = Math.min(40, Math.floor((reach - 8) * Math.SQRT1_2));   // breedte schoor (gerept)
+    const reach = armL - wc - 10;                          // horizontal reach of the brace
+    const bs = Math.min(40, Math.floor((reach - 8) * Math.SQRT1_2));   // width of the brace (ripped)
     if (bs < 20) { b.message('error', 'Board too narrow for a bracket with a brace.'); b.abort(); return; }
-    const hMasonry = wc + reach + 20;                         // muurdeel loopt 20 mm onder de schoor door
+    const hMasonry = wc + reach + 20;                         // the wall part runs 20 mm below the brace
     for (const xc of xs) {
       const x0 = xc - tc / 2;
       b.begin('Bracket', 'wall piece, arm and brace (glue + screws)');
       b.block({ name: 'Bracket wall piece', section: c, min: [x0, -wc, zs - hMasonry], max: [x0 + tc, 0, zs] });
       b.block({ name: 'Bracket arm', section: c, chamfer: { direction: [0, -1, -1], size: Math.round(wc * 0.3) },   min: [x0, -armL, zs - wc], max: [x0 + tc, -wc, zs] });
-      // schoor 45°: van muurdeel (voorvlak y=-wc) naar onderkant arm (z = zs - wc)
-      const s0 = zs - wc - reach;                          // onderkant schoor op het muurdeel (45°)
-      const h45 = Math.SQRT2 * bs;                         // schoor gerept uit 21×43
+      // brace 45°: from the wall part (front y=-wc) to the underside of the arm (z = zs - wc)
+      const s0 = zs - wc - reach;                          // underside of the brace on the wall part (45°)
+      const h45 = Math.SQRT2 * bs;                         // brace ripped from 21×43
       knee(b, { name: 'Bracket brace', size: '21x43', width: bs, corner: [x0, -wc, zs - wc], post: [0, 0, -1], beam: [0, -1, 0], r: reach, n: [1, 0, 0], remark: 'ends 45°, one vertical, one horizontal', extra: { rip: bs, ripCuts: 1 } });
       b.screw({ pos: [xc, 0, zs - wc / 2], dir: [0, -1, 0], through: wc, receive: armL - wc, insertion: Math.min(40, armL - wc - 12), type: wc > 50 ? 'structuralScrew5' : 'woodScrew', label: 'wall piece–arm (+ glue)' });
-      // schoor: lijm + een schroef door de arm (van boven, onder de plank) en door het muurdeel (van achteren)
-      // op 70 % van de snede: daar is de schoor (45°) diep genoeg voor de schroefpunt
+      // brace: glue + a screw through the arm (from above, under the shelf) and through the wall part (from behind) at 70 % of the cut: there the
+      // brace (45°) is deep enough for the screw point
       const u = 0.7 * h45, ins = Math.max(10, Math.min(30, Math.floor(u - 4))), ty = wc + ins <= 60 ? 'woodScrew' : 'structuralScrew5';
       b.screw({ pos: [xc, -wc - reach + u, zs], dir: [0, 0, -1], through: wc, receive: ins + 4, insertion: ins, type: ty, label: 'arm–brace (+ glue)' });
       b.screw({ pos: [xc, 0, s0 + u], dir: [0, -1, 0], through: wc, receive: ins + 4, insertion: ins, type: ty, label: 'wall piece–brace (+ glue)' });
@@ -92,7 +92,7 @@ function makeWallRack(preset) {
           b.glue(2);
         }
       }
-      // ophanglat achter, onder de bovenste plank
+      // hanging lath at the rear, under the top shelf
       const zl = H - t - 43;
       b.block({ name: 'Hanging batten', section: '21x43', min: [-B / 2 + t, -21, zl], max: [B / 2 - t, 0, zl + 43] });
       for (const sx of [1, -1]) for (const dz of [-10, 10]) b.hole({ pos: [sx * (B / 2 - 4), -10.5, zl + 21.5 + dz], dir: [-sx, 0, 0], d: 6, L: t - 4 + 25, label: 'blind dowel Ø6 + glue (side–hanging batten)' });
@@ -129,8 +129,7 @@ export const kitchenWallRack = makeWallRack({ // #67
   std: { width: 800, height: 350, boards: 2, depth: '21x118', edge: false },
 });
 
-/** De ontwerpen in dit bestand (voor het register in index.js). */
-// ===================================================================== kapstok
+// ===================================================================== coat rack
 export const coatRack = { // #55
   id: 'coatRack', name: 'Coat rack with hat shelf', sv: 'Hatthylla med krokar', category: 'Storage', outside: false,
   description: 'Wall coat rack: hanging board with hooks and above it a hat shelf on triangular brackets.',
@@ -140,26 +139,26 @@ export const coatRack = { // #55
   build(p, b) {
     const L = p.length, zh = 1600, hp = 118, t = 21, zt = zh + hp;
     b.block({ name: 'Hanging board', section: '21x118', min: [-L / 2, -t, zh], max: [L / 2, 0, zt], remark: 'round the edges' });
-    // hoedenplank: twee planken 21×118, over de hangplank heen
+    // hat shelf: two boards 21×118, over the hanging board
     const D = 2 * 118 + 3;
     for (const [y0, y1] of [[-D, -D + 118], [-118, 0]]) {
       b.block({ name: 'Hat shelf', visible: 'upper', section: '21x118', min: [-L / 2 - 20, y0, zt], max: [L / 2 + 20, y1, zt + t], remark: 'round the front' });
     }
-    const nc = L > 1200 ? 3 : 2, k = hp;                 // console even hoog als de hangplank
+    const nc = L > 1200 ? 3 : 2, k = hp;                 // bracket as high as the hanging board
     const xs = Array.from({ length: nc }, (_, i) => -L / 2 + 80 + (i * (L - 160)) / (nc - 1));
     for (const x of xs) {
       const x0 = x - t / 2;
-      // console reikt tot onder de voorste hoedenplank (anders ligt die los)
+      // bracket reaches under the front hat shelf board (otherwise that one is loose)
       const kh = D - t - 10, hyp = Math.hypot(kh, k), a1 = Math.atan2(k, kh) * 180 / Math.PI;
       b.part({ name: 'Bracket', section: '21x118', poly: [[x0, -t, zt], [x0, -t - kh, zt], [x0, -t, zt - k]], n: [1, 0, 0], as: norm([0, -kh, -k]), length: hyp, angleA: +a1.toFixed(1), angleB: +(90 - a1).toFixed(1), remark: 'triangle from 21×118, round the angled edge', rip: Math.round(kh * k / hyp) });
       b.screw({ pair: true, pos: [x, 0, zt - 40], dir: [0, -1, 0], through: t, receive: 100, insertion: 30, type: 'woodScrew', label: 'hanging board–bracket (from behind, + glue)' });
-      // voorste hoedenplank: van onderaf schuin door de console (dik genoeg: ≥ 25 mm hout)
+      // front hat shelf board: from below at an angle through the bracket (thick enough: ≥ 25 mm of timber)
       const deep = (y) => k * (1 - (-t - y) / kh);
       for (const y of [-t - kh * (1 - 28 / k), -D + 118 - 25]) b.screw({ pos: [x, y, zt - deep(y)], dir: [0, 0, 1], through: deep(y), receive: t, insertion: 15, type: 'woodScrew', label: 'bracket–front hat shelf (from below)' });
       b.glue(2);
     }
-    // hoekbalkje (grenen 21 × 33) vóór tegen de bovenkant van de hangplank, tussen de consoles: de achterste
-    // hoedenplank van onderaf door het balkje – geen 100–120 mm door de console of de hangplank
+    // corner cleat (pine 21 × 33) in front against the top of the hanging board, between the brackets: the rear hat shelf board from below
+    // through the cleat – no 100–120 mm through the bracket or the hanging board
     const edges = [-L / 2, ...xs.flatMap((x) => [x - t / 2 - 3, x + t / 2 + 3]), L / 2];
     for (let i = 0; i + 1 < edges.length; i += 2) {
       const [u0, u1] = [edges[i], edges[i + 1]];
@@ -168,11 +167,11 @@ export const coatRack = { // #55
       const n = Math.max(2, Math.ceil((u1 - u0 - 40) / 250) + 1);
       for (let j = 0; j < n; j++) hb.lower(u0 + 20 + (j * (u1 - u0 - 40)) / (n - 1), { receive: t, label: 'hat shelf–corner cleat (from below)' });
     }
-    for (let i = 0; i < p.hooks; i++) {           // haken zichtbaar in 3D (niet in de stuklijst), niet op een console
+    for (let i = 0; i < p.hooks; i++) {           // hooks visible in 3D (not in the cut list), not on a bracket
       let x = -L / 2 + (L / p.hooks) * (i + 0.5);
       const c = xs.find((q) => Math.abs(q - x) < 30);
       if (c !== undefined) {
-        const opz = Math.min(30, L / p.hooks / 2 - 8);           // niet verder dan halverwege de buurhaak
+        const opz = Math.min(30, L / p.hooks / 2 - 8);           // not further than halfway to the next hook
         x = c + (x >= c ? opz : -opz);
       }
       x = Math.max(-L / 2 + 12, Math.min(L / 2 - 12, x));
@@ -190,7 +189,7 @@ export const coatRack = { // #55
   },
 };
 
-// ===================================================================== ski-/sleerek
+// ===================================================================== ski/sledge rack
 export const skiRack = { // #84
   id: 'skiRack', name: 'Ski and pole rack (wall)', sv: 'Skidställ för vägg', category: 'Storage', outside: true,
   description: 'Wall rack for skis: pairs of pegs between which the skis hang (tip up), with a pole shelf underneath. Also for the shed or carport.',
@@ -198,7 +197,7 @@ export const skiRack = { // #84
   groups: () => ['pressureTreated', 'structural'],
   fixMat: () => 'galvanised',
   build(p, b) {
-    const n = p.pairs, g = p.groove, a = g + 45 + 110;      // h.o.h. per paar (pen + gleuf + ruimte voor de binding)
+    const n = p.pairs, g = p.groove, a = g + 45 + 110;      // centres per pair (peg + slot + room for the binding)
     const L = n * a + 60, zl = 1500;
     b.block({ name: 'Wall rail', section: '45x95', chamfer: { direction: [0, 0, -1], size: 25 },  min: [-L / 2, -45, zl], max: [L / 2, 0, zl + 95], remark: 'cut the ends at an angle' });
     for (let i = 0; i < n; i++) {
@@ -209,13 +208,13 @@ export const skiRack = { // #84
         b.screw({ pair: true, pos: [x0 + 22.5, 0, zl + 47.5], dir: [0, -1, 0], through: 45, receive: 180, insertion: 80, type: 'structuralScrew6', label: 'wall rail–peg (from behind, + glue)' });
       }
     }
-    // stokkenplank met gaten, lager
+    // pole board with holes, lower
     const zs = 900;
     b.block({ name: 'Pole rail', section: '45x95', min: [-L / 2, -45, zs], max: [L / 2, 0, zs + 95] });
     b.block({ name: 'Pole shelf', section: '28x120', groups: ['deckingBoards', 'pressureTreated'], min: [-L / 2 + 45, -120, zs + 95], max: [L / 2 - 45, 0, zs + 123], remark: `${2 * n} holes Ø 30 for the poles` });
     for (const x of [-L / 2 + 100, 0, L / 2 - 100]) b.screw({ pos: [x, -22, zs + 123], dir: [0, 0, -1], through: 28, receive: 95, insertion: 40, type: 'structuralScrew5', label: 'pole shelf–rail' });
     for (let i = 0; i < n; i++) for (const dx of [-20, 20]) b.hole({ pos: [-L / 2 + 30 + a / 2 + i * a + dx, -60, zs + 123], dir: [0, 0, -1], d: 30, L: 28, label: 'ski pole' });
-    // staande zijregels verbinden boven- en onderregel (één geheel, makkelijk op te hangen)
+    // upright side rails join the top and bottom rail (one piece, easy to hang)
     for (const s of [1, -1]) {
       const x0 = s > 0 ? L / 2 - 45 : -L / 2;
       b.block({ name: 'Side rail', section: '45x45', min: [x0, -90, zs], max: [x0 + 45, -45, zl + 95] });
@@ -233,7 +232,7 @@ export const skiRack = { // #84
   },
 };
 
-// ===================================================================== laarzen-/handschoendroogrek
+// ===================================================================== boot/glove drying rack
 export const dryingRack = { // #85
   id: 'dryingRack', name: 'Boot and glove drying rack', sv: 'Torkställ för stövlar och vantar', category: 'Storage', outside: false,
   description: 'Wall rack with round pegs angled upwards: bottom for boots (upside down), top for gloves and hats. By the radiator or in the utility room.',
@@ -242,14 +241,14 @@ export const dryingRack = { // #85
   fixMat: () => 'galvanised',
   build(p, b) {
     const L = p.length, n = p.pins, z0 = 400, H = 600, a = rad(20);
-    // bord van liggende planken (zichtzijde voor), met twee draagregels erachter tegen de muur: de planken worden
-    // van achteren door de regels geschroefd – geen schroefkoppen aan de voorkant
+    // panel of lying boards (visible side in front), with two support rails behind it against the wall: the boards are screwed from behind through
+    // the rails – no screw heads in front
     const boards = equalBoards(z0, z0 + H, 118, 3);
     for (const [z1, z2] of boards) b.block({ name: 'Back board', visible: 'front', section: '21x118', min: [-L / 2, -42, z1], max: [L / 2, -21, z2], rip: ripSize(z2 - z1, 118), ripCuts: 1, chamfer: { direction: [0, -1, 0], size: 2 }, remark: 'front edges lightly chamfered (V-groove between the boards)' });
     for (const x of [-L / 2 + 60, L / 2 - 60]) {
       b.block({ name: 'Support rail', section: '21x43', min: [x - 21.5, -21, z0], max: [x + 21.5, 0, z0 + H], remark: 'behind the boards, against the wall' });
       for (const [z1, z2] of boards) for (const dz of [-25, 25]) b.screw({ pos: [x, 0, (z1 + z2) / 2 + dz], dir: [0, -1, 0], through: 21, receive: 21, insertion: 15, type: 'woodScrew', label: 'support rail–board (from behind)' });
-      // ophangen: door plank en draagregel in de muur, verzonken en gestopt met een houtplugje
+      // hanging: through board and support rail into the wall, countersunk and filled with a wood plug
       for (const z of [z0 + 60, z0 + H - 60]) b.hole({ pos: [x, -42, z], dir: [0, 1, 0], d: 10, L: 42, label: 'wall: screw 6 × 80 + plug, Ø10 countersunk and filled with a wood plug' });
     }
     b.article('woodDowel', 4, 'wooden plug Ø10 over the countersunk wall screws (glue in, plane flush)');
@@ -258,7 +257,7 @@ export const dryingRack = { // #85
       const y0 = -42, P = (l, h) => [x - d / 2, y0 - l * dy, z + l * dz + h];
       b.part({ name: len > 200 ? 'Boot peg (round rod Ø27)' : 'Glove peg (round rod Ø27)', section: '27x27', groups: ['dowelRod'], poly: [P(0, -d / 2), P(len, -d / 2 - 0), P(len, d / 2), P(0, d / 2)].map((q, i) => (i < 2 ? q : q)), n: [1, 0, 0], as: norm([0, -dy, dz]), length: len, angleA: 20, remark: '15 mm deep in a hole Ø27 at 20°, glued; round over the end' });
       b.glue(1);
-      b.glueLineStrokeLine([x - d / 2, y0, z], [x + d / 2, y0, z]);   // pen in het gat gelijmd
+      b.glueLineStrokeLine([x - d / 2, y0, z], [x + d / 2, y0, z]);   // peg glued in the hole
     };
     const nMax = Math.max(1, Math.floor((L - 240) / 60) + 1);
     if (n > nMax) b.adjusted(`At most ${nMax} pins per row at ${L} mm (at least 60 mm between them); ${nMax} used.`);
@@ -278,7 +277,7 @@ export const dryingRack = { // #85
   },
 };
 
-// ===================================================================== gereedschapswand
+// ===================================================================== tool wall
 export const toolWall = { // #79
   id: 'toolWall', name: 'Tool wall (slatted)', sv: 'Verktygstavla av ribbor', category: 'Workshop', outside: false,
   description: 'Wall of horizontal slats with gaps on vertical rails: hooks and holders slide in anywhere. Simpler alternative to French cleats.',

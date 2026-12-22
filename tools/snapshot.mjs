@@ -1,17 +1,13 @@
-// Snapshot van alle ontwerpen: bewijst dat een refactor niets verandert.
-//
-// Per ontwerp worden de standaardinstelling en een vaste reeks willekeurige instellingen doorgerekend. Het hele
-// resultaat (model, stuklijst, zaagplan, kosten, controle; bij de standaardinstelling ook de werktekeningen en de
-// handleiding, met vaste uitvoeropties UITVOER) wordt genormaliseerd en gehasht, per groep (delen, bevestiging, lijsten, …) en per geval, en
-// vergeleken met tools/snapshot.json. Het verschil zelf zie je met --toon, hier en op main.
-//
-//   node tools/snapshot.mjs                 vergelijken met tools/snapshot.json (exitcode 1 bij verschil)
-//   node tools/snapshot.mjs kast dressoir   alleen deze ontwerpen vergelijken
-//   node tools/snapshot.mjs --bijwerken     snapshot opnieuw vastleggen (na een bewuste gedragsverandering)
-//   node tools/snapshot.mjs --toon kast 2   genormaliseerde JSON van één geval (0 = standaard) naar stdout
-//
-// Een ombouwcommit hoort de snapshot ongewijzigd te laten. Verandert hij bewust, leg hem dan opnieuw vast in een
-// eigen commit en zet de lijst van veranderde ontwerpen in het commitbericht.
+// Snapshot of all designs: proves that a refactor changes nothing.
+// Per design the defaults and a fixed series of random settings are calculated. The whole result (model, parts list,
+// cutting plan, costs, checks; at the defaults also drawings and manual with fixed output options) is normalised, hashed
+// per group and per case, and compared with tools/snapshot.json.
+//   node tools/snapshot.mjs                     compare (exit code 1 when something differs)
+//   node tools/snapshot.mjs bookcase sideboard  only these designs
+//   node tools/snapshot.mjs --update            record again (after a deliberate change)
+//   node tools/snapshot.mjs --show bookcase 2   normalised JSON of one case (0 = defaults) to stdout
+// A refactor leaves the snapshot unchanged. After a deliberate change: record it in its own commit and name the changed
+// designs in the message.
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -19,19 +15,19 @@ import crypto from 'node:crypto';
 import { Worker, isMainThread, parentPort, workerData } from 'node:worker_threads';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
-const SCENARIOS = 7;        // standaard + 6 willekeurige instellingen per ontwerp
+const SCENARIOS = 7;        // defaults + 6 random settings per design
 const SEED = 20261202;
 const FILE = path.join(path.dirname(fileURLToPath(import.meta.url)), 'snapshot.json');
 
-// ---------- normaliseren en hashen ----------
+// ---------- normalise and hash ----------
 
 /**
- * Boekhoudvelden die niets aan het ontwerp veranderen: de samenstelling-id's op delen en bevestigingen (fase 2). Wat
- * ervan afhangt (deeltekeningen, bouwGroepen, handleiding) wordt wel gehasht.
+ * Bookkeeping that does not change the design: the assembly ids on parts and fastenings. What depends on them (part drawings,
+ * building groups, manual) is hashed.
  */
 const NOT_HASHED = new Set(['assembly']);
 
-/** Maakt een waarde vergelijkbaar: getallen afgerond op 1e-6, geen functies, geen catalogus, cycli afgekapt. */
+/** Makes a value comparable: numbers rounded to 1e-6, no functions, no catalogue, cycles cut off. */
 export function normalise(v, pad = new WeakSet()) {
   if (typeof v === 'number') {
     if (!Number.isFinite(v)) return String(v);
@@ -55,15 +51,12 @@ export function normalise(v, pad = new WeakSet()) {
   return out;
 }
 
-/**
- * Vaste uitvoeropties (fase 4.2): met een vaste valuta, datum en id-voorvoegsel zijn werktekeningen en handleiding
- * reproduceerbaar en wordt de SVG ongewijzigd gehasht (geen normalisatie van datum of id's meer nodig).
- */
+/** Fixed currency, date and id prefix, so drawings and manual are reproducible. */
 export const OUTPUT = Object.freeze({ currency: Object.freeze({ currency: 'SEK', rate: 11 }), date: '2026-01-01', idPrefix: 'dc' });
 
 const hash = (x) => crypto.createHash('sha1').update(typeof x === 'string' ? x : JSON.stringify(x)).digest('hex').slice(0, 8);
 
-/** Secties per groep: een verschil zegt dan waar je moet kijken, zonder een hash per veld op te slaan. */
+/** Sections per group: a difference then says where to look, without storing a hash per field. */
 const GROUPS = {
   parts: ['model.parts', 'model.hardwareShapes', 'model.othersShapes', 'model.groups', 'limits', 'weight'],
   fastening: ['model.fastening', 'model.holes', 'model.hardwareItems', 'model.chains', 'model.doubled', 'model.hidden', 'model.fixMat'],
@@ -77,13 +70,13 @@ const GROUPS = {
   drawings: ['drawings'],
   manual: ['manual'],
 };
-/** Velden die alleen van naam veranderden (fase 2): onder de oude naam gehasht, zodat de snapshot gelijk blijft. */
+/** Sections that are hashed under another name. */
 const OLD_ONES_NAME = { tiltCases: 'tilt' };
 const groupFrom = (k) => Object.keys(GROUPS).find((g) => GROUPS[g].includes(k)) ?? 'other';
 
 /**
- * Per ontwerp: per groep één hash over alle gevallen, en per geval één hash over alle secties.
- * Samen laten ze zien wélk deel en bij wélke instelling er iets veranderde.
+ * Per design: one hash per group over all cases, and one hash per case over all sections. Together they show which part
+ * changed and at which setting.
  */
 function summary(scenarios) {
   const perGroup = {}, perScenario = [];
@@ -97,7 +90,7 @@ function summary(scenarios) {
   return { groups, scenarios: perScenario.join(' ') };
 }
 
-/** Diep bevriezen (de catalogus niet): na de analyse is het model alleen nog om te lezen. */
+/** Freezes deeply (not the catalogue): after the analysis the model is only read. */
 function freezeAll(v, seen = new WeakSet()) {
   if (v === null || typeof v !== 'object' || seen.has(v) || v.constructor?.name === 'Catalogue') return;
   seen.add(v);
@@ -105,7 +98,7 @@ function freezeAll(v, seen = new WeakSet()) {
   Object.freeze(v);
 }
 
-/** Alle secties van één doorrekening, genormaliseerd. */
+/** All sections of one calculation, normalised. */
 function sections(x, drawAll) {
   if (x.exception) return { exception: String(x.exception.message) };
   const { r } = x, s = {};
@@ -118,14 +111,14 @@ function sections(x, drawAll) {
     if (r[k] !== undefined) s[k] = normalise(r[k]);
   }
   if (drawAll) {
-    freezeAll(r.model);                           // de uitvoer leest het model alleen (docs/architectuur.md): een schrijfpoging werpt
+    freezeAll(r.model);                           // the output only reads the model (docs/architecture.md): an attempt to write throws
     s.drawings = drawAll.makeDrawings(r, OUTPUT);
     s.manual = drawAll.makeManual(r, OUTPUT);
   }
   return s;
 }
 
-// ---------- hoofdproces ----------
+// ---------- main process ----------
 
 if (isMainThread) {
   const args = process.argv.slice(2);
@@ -181,7 +174,7 @@ ${ids.length} design(s) × ${SCENARIOS} cases in ${time}: ${diff ? `${diff} with
   parentPort.postMessage(out.map((u) => ({ id: u.id, hashes: summary(u.scenarios) })));
 }
 
-/** Rekent de gevallen van de gegeven ontwerpen door (alleen geval `alleen` als dat is opgegeven). */
+/** Calculates the cases of the given designs (only one case when it is given). */
 async function rotateScenarios(ids, only) {
   const { search, runDesign, rng, random, ROOT } = await import('./lib.mjs');
   const imp = (p) => import(pathToFileURL(path.join(ROOT, p)).href);
@@ -195,7 +188,7 @@ async function rotateScenarios(ids, only) {
     for (let g = 0; g < SCENARIOS; g++) {
       if (only !== undefined && g !== only) continue;
       const x = runDesign(o, settings[g]);
-      // werktekeningen en handleiding alleen bij de standaardinstelling (de rest is te traag en voegt weinig toe)
+      // drawings and manual only at the defaults (the rest is too slow and adds little)
       console.error = () => {};
       let s;
       try { s = sections(x, g === 0 ? drawAll : null); } catch (e) { s = { exception: `while drawing: ${e.message}` }; } finally { console.error = ce; }
@@ -205,7 +198,7 @@ async function rotateScenarios(ids, only) {
   });
 }
 
-/** Eén regel per ontwerp, zodat een verschil in git direct laat zien welk ontwerp veranderde. */
+/** One line per design, so a difference in git shows at once which design changed. */
 function write(all) {
   const ids = Object.keys(all).sort();
   const lines = ids.map((id, i) => `  ${JSON.stringify(id)}: ${JSON.stringify(all[id])}${i < ids.length - 1 ? ',' : ''}`);

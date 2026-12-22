@@ -1,6 +1,6 @@
-// Close-ups voor de afwerkingsreview: per ontwerp twee orthogonale aanzichten (langs y en langs x) van alle delen,
-// vlakken van achter naar voor getekend, schuine delen donkerder. Vier ontwerpen per vel → tools/out/closeup-N.png
-//   node tools/closeup.mjs id1 id2 … ["param=waarde&…" per id met id@query]
+// Close-ups for the review of the finish: per design two orthogonal views (along y and along x) of all parts, faces drawn from
+// rear to front, sloping parts darker. Four designs per sheet → tools/out/closeup-N.png
+//   node tools/closeup.mjs id1 id2@param=value …
 import fs from 'node:fs';
 import path from 'node:path';
 import { search, runDesign, ROOT } from './lib.mjs';

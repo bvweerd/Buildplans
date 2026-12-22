@@ -1,9 +1,9 @@
-// Varianten van bestaande ontwerpen met andere standaardwaarden/bereiken.
+// Variants of existing designs with other defaults/ranges.
 import picnicTable from './picnicTable.js';
 import swingBench from './swingBench.js';
 import { makeTable } from './table.js';
 
-/** Kopie van een ontwerp met nieuwe id/naam en aangepaste parameters ({id: {standaard, min, max}}). */
+/** Copy of a design with a new id/name and changed parameters ({id: {default, min, max}}). */
 function variant(basis, { id, name, sv = undefined, category = undefined, description = undefined, marketPrice = undefined }, modify) {
   return {
     ...basis, id, name, sv: sv ?? basis.sv, category: category ?? basis.category, description: description ?? basis.description, marketPrice,
@@ -59,5 +59,4 @@ export const saunaVerandaTable = makeTable({ // #38
   range: { length: [500, 1400], width: [400, 800], height: [650, 760] },
 });
 
-/** De ontwerpen in dit bestand (voor het register in index.js). */
 export const designs = [kidsPicnicTable, crayfishTable, hangingSwing, loungeTable, bathroomStool, firePitBench, saunaVerandaTable];

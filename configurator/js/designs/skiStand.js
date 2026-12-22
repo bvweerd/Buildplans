@@ -1,9 +1,9 @@
-// Vrijstaand skirek (skistandaard) voor buiten of in de garage.
-//  - twee eindframes: staander 70x70 op een voetbalk 45x145, korbelen in de breedte (y)
-//  - bovenregel 45x95 op de staanders met korbelen in de lengte (x) en een afdekplank
-//  - pennen 45x45 aan beide kanten van de bovenregel (paren met een gleuf voor een paar ski's),
-//    van de andere kant door de regel geschroefd; kanten verspringen zodat de schroeven vrij zijn
-//  - staartlatten met opstaande rand op de voetbalken: de skistaarten staan erop
+// Free-standing ski rack (skistandaard) for outdoors or the garage.
+//  - two end frames: post 70x70 on a foot beam 45x145, braces across the width (y)
+//  - top rail 45x95 on the posts with braces lengthwise (x) and a capping board
+//  - pegs 45x45 on both sides of the top rail (pairs with a slot for a pair of skis), screwed through the rail from the other side; the sides
+//    are staggered so the screws stay clear
+//  - tail laths with an upstand on the foot beams: the ski tails stand on them
 import { knee } from '../blocks/brace.js';
 import { finishParameter, fixMatParameter } from '../blocks/parameters.js';
 
@@ -25,13 +25,13 @@ export default {
 function build(p, b) {
   const n = p.pairs, g = p.groove, a = g + 45 + 110, H = p.height;
   const sides = p.doubleSided ? [1, -1] : [1];
-  const X = (n * a + (p.doubleSided ? a / 2 : 0)) / 2 + 70 + 20;   // halve lengte (buitenkant staanders)
-  const zV = 145, zR = H - 95;                          // bovenkant voetbalk, onderkant bovenregel
-  const corner = 12 * Math.PI / 180;                      // ski's leunen ± 12°
-  const ys = Math.max(22.5 + (H - zV - 45) * Math.tan(corner), 35 + 220 + 15 + 47.5);   // hart staartlat, vrij van de korbelen
-  const D = 2 * (ys + 47.5 + 60);                      // lengte voetbalk
-  const k = 220;                                        // korbeel: 220 mm langs beide benen, 45°
-  const xs = (s) => s * (X - 35);                       // hart staander
+  const X = (n * a + (p.doubleSided ? a / 2 : 0)) / 2 + 70 + 20;   // half the length (outside of the posts)
+  const zV = 145, zR = H - 95;                          // top of the foot beam, underside of the top rail
+  const corner = 12 * Math.PI / 180;                      // skis lean ± 12°
+  const ys = Math.max(22.5 + (H - zV - 45) * Math.tan(corner), 35 + 220 + 15 + 47.5);   // centre of the tail lath, clear of the braces
+  const D = 2 * (ys + 47.5 + 60);                      // length of the foot beam
+  const k = 220;                                        // brace: 220 mm along both legs, 45°
+  const xs = (s) => s * (X - 35);                       // centre of the post
 
   for (const s of [1, -1]) {
     b.begin('End frame', 'foot beam, upright and two knee braces');
@@ -49,7 +49,7 @@ function build(p, b) {
     b.end();
   }
 
-  // ---- bovenregel met afdekplank en korbelen in de lengte ----
+  // ---- top rail with capping board and braces lengthwise ----
   b.block({ name: 'Top rail', section: '45x95', min: [-X, -22.5, zR], max: [X, 22.5, H] });
   for (const s of [1, -1]) {
     b.hole({ pos: [xs(s), 0, zR + 60], dir: [0, 0, -1], d: 16, L: 120, label: 'dowel Ø16 × 120 + glue (top rail–upright)' });
@@ -63,7 +63,7 @@ function build(p, b) {
   const nA = Math.max(3, Math.round((2 * X) / 400));
   for (let i = 0; i < nA; i++) b.screw({ fromRear: true, pos: [-X + 60 + (i * (2 * X - 120)) / (nA - 1), 0, H + 28], dir: [0, 0, -1], through: 28, receive: 95, type: 'deckScrew', label: 'capping board–top rail (from below)' });
 
-  // ---- pennen: per paar ski's twee pennen met een gleuf ertussen ----
+  // ---- pegs: per pair of skis two pegs with a slot between them ----
   const x0 = -X + 70 + 20;
   for (const side of sides) {
     const off = side < 0 ? a / 2 : 0;
@@ -78,7 +78,7 @@ function build(p, b) {
     }
   }
 
-  // ---- staartlatten met opstaande rand ----
+  // ---- tail laths with upstand ----
   for (const side of sides) {
     const y0 = side * ys - 47.5;
     b.block({ name: 'Tail batten', section: '45x95', min: [-X, y0, zV], max: [X, y0 + 95, zV + 45] });
@@ -89,7 +89,7 @@ function build(p, b) {
     for (let i = 0; i < nR; i++) b.screw({ fromRear: true, pos: [-X + 50 + (i * (2 * X - 100)) / (nR - 1), yr + 14, zV + 90], dir: [0, 0, -1], through: 45, receive: 45, type: 'structuralScrew5', label: 'rim–tail batten (from below)' });
   }
 
-  // ---- sterkte & stabiliteit ----
+  // ---- strength & stability ----
   b.bending({ name: 'Top rail (skis lean against it)', L: 2 * X - 140, t: 95, w: 45, n: 1, P: sides.length * n * 2 * 40 });
   b.bending({ name: 'Peg (pair of skis)', L: 120, t: 45, w: 45, n: 1, P: 80, kind: 'cantilever' });
   b.tilt({ name: 'skis on one side + 6 kg push against the top rail', P: 60, armLoad: H, armWeight: D / 2, advice: 'Longer foot beams or anchor the rack.' });

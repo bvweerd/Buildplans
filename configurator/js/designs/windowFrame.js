@@ -1,13 +1,13 @@
-// Kozijnen met binnendeur, buitendeur of raam (Zweedse modulmaten).
-//  - maten vanuit de muuropening (modul = hålmått): karmyttermått = modul − 20 (± 10 mm drevmått rondom,
-//    zoals Nordiska Fönster/Bauhaus: gat 15–20 mm groter dan de karm, voeg max. 20 mm)
-//  - karm van snickerivirke 45 × muurdikte, stoplat 15 × 27, foderlijsten 12 × 70 met verstek aan beide
-//    kanten (dekt karm + voeg), karmskruv achter de stoplat direct bij een kilpaar; drevremsa in de voeg
-//    met diffusiedichte kit aan de binnenkant; raam op bärklossar; de muur wordt grijs getoond
-//  - deur: stijl-en-regel 45 mm met vullingen van verlijmde planken 15 × 95 tussen latten 15 × 27
-//    (of glas boven), blinde deuvels + lijm, 3 scharnieren, slot op 1000 mm
-//  - buitendeur: tröskel met afschot en waterhol, regenlat, tochtstrip, draait naar buiten (Zweeds)
-//  - raam: schuine onderdorpel met waterslag, draairaam 45 × 70, 2-glas tussen glaslatten 12 × 44
+// Frames with an interior door, exterior door or window (Swedish modular sizes).
+//  - sizes from the wall opening (module = hålmått): karmyttermått = module − 20 (± 10 mm drevmått all round, as Nordiska Fönster/Bauhaus: opening
+//    15–20 mm larger than the frame, joint max. 20 mm)
+//  - frame of snickerivirke 45 × wall thickness, stop lath 15 × 27, architraves 12 × 70 mitred on both sides (cover frame + joint), karmskruv behind
+//    the stop lath right at a pair of wedges; drevremsa in the joint with vapour-tight sealant on the inside; window on bärklossar; the wall is
+//    shown in grey
+//  - door: stile and rail 45 mm with panels of glued boards 15 × 95 between laths 15 × 27 (or glass at the top), blind dowels + glue, 3 hinges, lock
+//    at 1000 mm
+//  - exterior door: tröskel with a fall and drip groove, weather bar, draught seal, opens outwards (Swedish)
+//  - window: sloping sill with flashing, casement 45 × 70, double glazing between glazing beads 12 × 44
 import { FILLING, buildDoor } from '../blocks/door.js';
 import { glassParameter, rebateParameter, WINDOW_TYPES, buildWindow } from '../blocks/window.js';
 import { finishParameter } from '../blocks/parameters.js';
@@ -69,5 +69,4 @@ export const window = {
   build(p, b) { buildWindow(p, b); },
 };
 
-/** De ontwerpen in dit bestand (voor het register in index.js). */
 export const designs = [interiorDoor, exteriorDoor, window];

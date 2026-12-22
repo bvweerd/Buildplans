@@ -1,5 +1,5 @@
-// Plantenbak / moestuinbak (odlingslåda): liggende planken rond hoekpalen,
-// tussenpalen bij lange zijden, optioneel verhoogd op poten met latten-bodem.
+// Planter / raised bed (odlingslåda): lying boards around corner posts, middle posts on long sides, optionally raised on legs with a
+// slatted bottom.
 import { axes, cornerBlock, cornerLaths } from '../blocks/basis.js';
 import { distributeBoards } from '../blocks/distribute.js';
 import { parseSize } from '../core/catalogue.js';
@@ -40,21 +40,21 @@ export default {
     const { t, w } = parseSize(p.board);
     const { t: pp } = parseSize(p.post);
     const L = p.length, B = p.width;
-    const hb = p.rows * w;                          // hoogte bak
+    const hb = p.rows * w;                          // height of the box
     const H = p.raised ? Math.max(p.workHeight, hb + 250) : hb;
     if (p.raised && p.workHeight < hb + 250) b.adjusted(`Height increased to ${H} mm (box ${hb} mm + at least 250 mm of leg).`);
-    const z0 = H - hb;                                // onderkant bak
-    const xi = L / 2 - t, yi = B / 2 - t;             // binnenkant planken
+    const z0 = H - hb;                                // underside of the box
+    const xi = L / 2 - t, yi = B / 2 - t;             // inside of the boards
     if (xi - pp < 60 || yi - pp < 60) { b.message('error', 'Planter too small for these posts.'); b.abort(); return; }
     const screwType = t <= 28 ? 'deckScrew' : 'structuralScrew5';
 
-    // ---- palen: hoeken + tussenpalen ----
+    // ---- posts: corners + middle posts ----
     const nLang = Math.max(0, Math.ceil((2 * (xi - pp)) / 900) - 1);
     const nShort = Math.max(0, Math.ceil((2 * (yi - pp)) / 900) - 1);
     const xsMid = Array.from({ length: nLang }, (_, i) => -xi + pp + ((i + 1) * (2 * (xi - pp))) / (nLang + 1) - pp / 2);
     const ysMid = Array.from({ length: nShort }, (_, i) => -yi + pp + ((i + 1) * (2 * (yi - pp))) / (nShort + 1) - pp / 2);
     const postH = H;
-    const posts = []; // voor bodemregels: x-bereiken langs de lange zijden
+    const posts = []; // for the bottom rails: x ranges along the long sides
     const postXLong = [xi - pp / 2, -(xi - pp / 2), ...xsMid.map((x) => x + pp / 2)];
     const postYShort = [yi - pp / 2, -(yi - pp / 2), ...ysMid.map((y) => y + pp / 2)];
     const nScrew = w >= 95 ? [0.27, 0.73] : [0.5];
@@ -69,7 +69,7 @@ export default {
   },
 };
 
-/** Korte zijden: hoekpalen (+ tussenpalen) met de korte zijplanken. */
+/** Short sides: corner posts (+ middle posts) with the short side boards. */
 function shortOnesFlanks(p, b, k) {
   const { L, nShort, nScrew, nameMiddle, postH, postYShort, pp, screwType, t, w, xi, yi, ysMid, z0 } = k;
   for (const s of [1, -1]) {
@@ -91,7 +91,7 @@ function shortOnesFlanks(p, b, k) {
   }
 }
 
-/** Tussenpalen in de lange zijden en de lange zijplanken. */
+/** Middle posts in the long sides and the long side boards. */
 function longFlanks(p, b, k) {
   const { B, L, nScrew, nameMiddle, postH, postXLong, posts, pp, screwType, t, w, xsMid, yi, z0 } = k;
   for (const x0 of xsMid) for (const sy of [1, -1]) {
@@ -109,13 +109,13 @@ function longFlanks(p, b, k) {
   }
 }
 
-/** Hoeklatten over de kopse kanten en de afdekrand met verstekhoeken. */
+/** Corner laths over the end grain and the capping board with mitred corners. */
 function cornerLathsAndEdge(p, b, k) {
   const { B, H, L, pp, t, xi, xsMid, yi, ysMid, z0 } = k;
   const tl = cornerLaths(b, { L, B, t, pp, z0, z1: H, size: '28x45', extra: { groups: ['pressureTreated', 'batten'] }, type: 'structuralScrew5' });
   b.glue(2);
 
-  // ---- afdekrand met verstekhoeken (20 mm overstek voorbij de hoeklatten) ----
+  // ---- capping board with mitred corners (20 mm overhang past the corner laths) ----
   if (p.coverEdge) {
     const [ra, wr] = t > 28 ? ['28x145', 145] : ['28x120', 120], ov = 20, Xo = L / 2 + tl + ov, Yo = B / 2 + ov, Xi = Xo - wr, Yi = Yo - wr;
     const edge = (name, pts, as, Lr) => b.part({ name, visible: 'upper', section: ra, groups: ['deckingBoards', 'pressureTreated', 'structural'], poly: pts.map(([x, y]) => [x, y, H]), n: [0, 0, 1], as, length: Lr, angleA: 45, angleB: 45, remark: 'mitre 45°, round the edges' });
@@ -123,17 +123,17 @@ function cornerLathsAndEdge(p, b, k) {
     edge('Long capping rim', [[-Xi, Yi], [Xi, Yi], [Xo, Yo], [-Xo, Yo]], [1, 0, 0], 2 * Xo);
     edge('Short capping rim', [[-Xo, -Yo], [-Xi, -Yi], [-Xi, Yi], [-Xo, Yo]], [0, 1, 0], 2 * Yo);
     edge('Short capping rim', [[Xo, -Yo], [Xo, Yo], [Xi, Yi], [Xi, -Yi]], [0, 1, 0], 2 * Yo);
-    // vastzetten van binnenuit: per paal een hoekklos naast de paal, tegen de wand en onder de afdekrand
-    // (in de paal en omhoog in de rand geschroefd; geen schroeven in de bovenkant van de rand)
+    // fixed from the inside: per post a corner block next to it, against the wall and under the capping board (screwed into the post and up
+    // into the board; no screws in the top of the board)
     const A = axes(b);
-    const hK = Math.max(30, Math.min(70, H - z0 - 45 - 28 - 5));   // lage bak: klos boven de bodemlatten houden
+    const hK = Math.max(30, Math.min(70, H - z0 - 45 - 28 - 5));   // low box: keep the block above the bottom slats
     const cleat = (from, to, dirPost) => cornerBlock(A, { from: [from[0], from[1], H - hK], to, size: '45x45', targets: [{ dir: dirPost, thickness: pp, label: 'block–post' }, { dir: [0, 0, 1], thickness: 28, label: 'block–capping rim' }] });
-    for (const sy of [1, -1]) for (const x0 of [-xi, xi - pp, ...xsMid]) {              // lange wanden
+    for (const sy of [1, -1]) for (const x0 of [-xi, xi - pp, ...xsMid]) {              // long walls
       const toward = x0 + pp + 45 <= xi - pp - 2 ? 1 : -1, xk = toward > 0 ? x0 + pp : x0 - 45;
       const yk = sy > 0 ? yi - 45 : -yi;
       cleat([xk, yk, H - 70], [xk + 45, yk + 45, H], [-toward, 0, 0]);
     }
-    for (const sx of [1, -1]) for (const y0 of [-yi, yi - pp, ...ysMid]) {              // korte wanden
+    for (const sx of [1, -1]) for (const y0 of [-yi, yi - pp, ...ysMid]) {              // short walls
       const toward = y0 + pp + 45 <= yi - pp - 2 ? 1 : -1, yk = toward > 0 ? y0 + pp : y0 - 45;
       const xk = sx > 0 ? xi - 45 : -xi;
       cleat([xk, yk, H - 70], [xk + 45, yk + 45, H], [0, -toward, 0]);
@@ -142,11 +142,11 @@ function cornerLathsAndEdge(p, b, k) {
   }
 }
 
-/** Bodem van de verhoogde bak. */
+/** Bottom of the raised box. */
 function base(p, b, k) {
   const { B, hb, pp, t, w, xi, xsMid, yi, z0 } = k;
   if (p.raised) {
-    const rs = 45; // bodemregel 45x45
+    const rs = 45; // bottom rail 45x45
     const limits = [-xi + pp, ...xsMid.flatMap((x) => [x, x + pp]), xi - pp].sort((a, c) => a - c);
     for (const s of [1, -1]) for (let i = 0; i < limits.length; i += 2) {
       const a0 = limits[i], a1 = limits[i + 1];
@@ -156,7 +156,7 @@ function base(p, b, k) {
       const n = Math.max(2, Math.round((a1 - a0) / 250));
       for (let k = 0; k < n; k++) b.screw({ fromRear: true, pos: [a0 + 30 + (k * (a1 - a0 - 60)) / (n - 1), s * B / 2, z0 + rs / 2], dir: [0, -s, 0], through: t, receive: rs, type: 'structuralScrew5', label: 'side board–bottom rail' });
     }
-    // latten dwars, niet ter plaatse van palen
+    // slats across, not where the posts are
     const { t: tlat, w: wLath } = parseSize('28x120');
     const latGroup = ['deckingBoards', 'pressureTreated', 'panel', 'structural'];
     const gap = 10;
@@ -172,29 +172,29 @@ function base(p, b, k) {
         nLat++;
       }
     }
-    // sterkte bodemlat onder natte aarde (gelijkmatige last → equivalente puntlast 0,625·q·L)
+    // strength of a bottom slat under wet soil (uniform load → equivalent point load 0.625·q·L)
     const spanLat = 2 * yi - rs;
     const q = 1800 * 9.81 * (hb / 1000) * (wLath / 1e6); // N/mm
     b.bending({ name: 'Bottom slat under wet soil', L: spanLat, t: tlat, w: wLath, n: 1, P: 0.625 * q * spanLat, duration: 'long' });
-    // de bodemregel is elke 25 cm aan de zijplank geschroefd: de onderste zijplank
-    // (op zijn kant) draagt de halve aardlast over het veld tussen twee palen
+    // the bottom rail is screwed to the side board every 25 cm: the lowest side board (on edge) carries half the soil load over the bay
+    // between two posts
     const fieldB = Math.max(...free.map(([a0, a1]) => a1 - a0)) + pp;
-    const qLang = (1800 * 9.81 * (hb / 1000) * (yi / 1000)) / 1000; // N/mm langs de zijde
+    const qLang = (1800 * 9.81 * (hb / 1000) * (yi / 1000)) / 1000; // N/mm along the side
     b.bending({ name: 'Bottom side board on edge (weight of soil)', L: fieldB, t: w, w: t, n: 1, P: 0.625 * qLang * fieldB, duration: 'long' });
     b.infoLine('Bottom', `${nLat} slats with ${gap} mm gap (drainage); lay weed fabric on it`);
   }
 }
 
-/** Voering: EPDM uit één stuk, hoeken gevouwen, over de bovenkant van de wand. */
+/** Lining: EPDM in one piece, corners folded, over the top of the wall. */
 function linerLay(p, b, k) {
   const { H, pp, t, xi, xsMid, yi, ysMid, z0 } = k;
   const liner = p.liner === 'auto' || !p.liner ? (p.raised ? 'bin' : 'walls') : p.liner;
   if (liner !== 'none') {
     const te = 1.2, zb = p.raised ? z0 + 45 + 28 : z0, kl = '#2a2a2a';
     const sheetPage = (name, pts, n, as) => b.cladding({ name, poly: pts, n, as, t: te, colour: kl, kg: 0 });
-    // per wand: stukken tussen de palen tegen de wand, en om elke paal heen (binnenvlak + zijvlakken)
+    // per wall: pieces between the posts against the wall, and around every post (inner face + side faces)
     const wall = (asU, posU, s, postsU) => {
-      // asU: 'x' of 'y' (richting langs de wand); vlak op ± (as loodrecht) = s * binnen
+      // asU: 'x' or 'y' (direction along the wall); face at ± (axis square to it) = s * inside
       const surface = asU === 'x' ? yi : xi, P = (u, v, z) => (asU === 'x' ? [u, s * v, z] : [s * v, u, z]);
       const nIn = asU === 'x' ? [0, -s, 0] : [-s, 0, 0], asV = asU === 'x' ? [1, 0, 0] : [0, 1, 0];
       const upright = [...postsU].sort((a, c) => a[0] - c[0]);
@@ -205,13 +205,13 @@ function linerLay(p, b, k) {
       for (const [u0, u1] of upright) {
         sheetPage('EPDM liner', [P(u0, surface - pp, zb), P(u1, surface - pp, zb), P(u1, surface - pp, H), P(u0, surface - pp, H)], nIn, asV);
       }
-      // overlengte over de bovenkant van de wandplanken (onder de afdekrand)
+      // extra length over the top of the wall boards (under the capping board)
       sheetPage('EPDM liner (over the edge)', [P(posU[0], surface, H), P(posU[1], surface, H), P(posU[1], surface + t - 3, H), P(posU[0], surface + t - 3, H)], [0, 0, 1], asV);
     };
     const postsX = [[-xi, -xi + pp], [xi - pp, xi], ...xsMid.map((x) => [x, x + pp])];
     const postsY = [[-yi, -yi + pp], [yi - pp, yi], ...ysMid.map((y) => [y, y + pp])];
     for (const s2 of [1, -1]) { wall('x', [-xi, xi], s2, postsX); wall('y', [-yi, yi], s2, postsY); }
-    const over = t - 3 + 20;                                       // over de bovenkant + 20 mm reserve
+    const over = t - 3 + 20;                                       // over the top + 20 mm spare
     let m2;
     if (liner === 'bin') {
       sheetPage('EPDM liner (base)', [[-xi, -yi, zb], [xi, -yi, zb], [xi, yi, zb], [-xi, yi, zb]], [0, 0, 1], [1, 0, 0]);
@@ -220,13 +220,13 @@ function linerLay(p, b, k) {
       for (let x = -xi + 100; x < xi - 50; x += 200) for (let y = -yi + 100; y < yi - 50; y += 200) b.hole({ pos: [x, y, zb + te], dir: [0, 0, -1], d: 10, L: te + 28, label: 'drainage hole Ø10 in the EPDM bottom (between the slats)' });
       b.infoLine('Liner', `EPDM 1.14 mm in 1 piece ${Math.round(vL)} × ${Math.round(vB)} mm: base + walls, corners folded (do not cut), ${Math.round(over)} mm over the top of the wall; holes Ø10 in the base`);
     } else {
-      const outline = 4 * xi + 4 * yi + 150;                         // 150 mm overlap op één hoek
-      m2 = (outline * (H - zb + over + 100)) / 1e6;                  // + 100 mm onderaan naar binnen omgevouwen
+      const outline = 4 * xi + 4 * yi + 150;                         // 150 mm overlap at one corner
+      m2 = (outline * (H - zb + over + 100)) / 1e6;                  // + 100 mm folded inwards at the bottom
       b.infoLine('Liner', `EPDM 1.14 mm from 1 strip ${Math.round(outline)} × ${Math.round(H - zb + over + 100)} mm round the walls (overlap 150 mm at a corner), open bottom`);
     }
     b.article('epdm', Math.ceil(m2 * 10) / 10, 'planter liner, 1 piece to size');
-    // pappspik (dakleerspijker, verzinkt, brede kop) om de 150 mm op de bovenkant van de wand, onder de afdekrand;
-    // zonder afdekrand aan de binnenkant 25 mm onder de bovenrand (folie daar strak afsnijden)
+    // pappspik (galvanised clout nail) every 150 mm on the top of the wall, under the capping board; without a capping board on the inside
+    // 25 mm below the upper edge (cut the liner off neatly there)
     const outlineB = 4 * xi + 4 * yi, nSp = Math.ceil(outlineB / 150);
     for (const s2 of [1, -1]) {
       for (const x of [-xi + 75, 0, xi - 75]) b.hole(p.coverEdge ? { pos: [x, s2 * (yi + t / 2), H + te], dir: [0, 0, -1], d: 3, L: 20, label: 'roofing nail (pappspik) 2.8 × 20 every 150 mm (EPDM on the wall, under the capping rim)' } : { pos: [x, s2 * (yi - te), H - 25], dir: [0, s2, 0], d: 3, L: 20, label: 'roofing nail (pappspik) 2.8 × 20 every 150 mm (EPDM inside, 25 under the rim)' });
@@ -237,11 +237,11 @@ function linerLay(p, b, k) {
   return { liner };
 }
 
-/** Gronddruk op de zijplanken, maten, info en bouwstappen. */
+/** Soil pressure on the side boards, sizes, info and steps. */
 function strengthAndInfo(p, b, k) {
   const { B, H, L, hb, nShort, nLang, pp, t, liner, w, xi, xsMid, yi, z0 } = k;
   const field = Math.max(...[-xi + pp, ...xsMid.flatMap((x) => [x, x + pp]), xi - pp].sort((a, c) => a - c).map((x, i, a) => (i ? x - a[i - 1] : 0)));
-  const pLower = 0.5 * 1800 * 9.81 * (hb / 1000) / 1e6; // N/mm² (actieve gronddruk, natte aarde)
+  const pLower = 0.5 * 1800 * 9.81 * (hb / 1000) / 1e6; // N/mm² (active soil pressure, wet soil)
   b.bending({ name: 'Bottom side board (soil pressure)', L: field + pp, t, w, n: 1, P: 0.625 * pLower * w * (field + pp), duration: 'long' });
 
   const liter = Math.round(((2 * xi) * (2 * yi) * hb) / 1e6);
@@ -250,7 +250,7 @@ function strengthAndInfo(p, b, k) {
   if (liner === 'none') b.message('info', 'Tip: choose an EPDM liner: the wood stays drier and lasts much longer.');
   if (p.raised && pp < 70) b.message('warning', 'Raised planter with 45×45 legs: with wet soil it gets heavy – 70×70 or 95×95 is sturdier.');
 
-  // ---- maten ----
+  // ---- sizes ----
   b.size('front', [-L / 2, 0, H], [L / 2, 0, H], 'h', 'upper', 0);
   b.size('front', [-L / 2, 0, 0], [-L / 2, 0, H], 'v', 'left', 0);
   if (p.raised) b.size('front', [-L / 2, 0, z0], [-L / 2, 0, H], 'v', 'left', 1);

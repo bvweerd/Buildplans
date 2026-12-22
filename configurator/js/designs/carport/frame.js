@@ -1,8 +1,8 @@
-// Overkapping: fundering en staanders, ringbalken, balklaag met afschotlatten, en de korbelen.
+// Carport: foundation and posts, ring beams, joists with firring strips, and knee braces.
 import { knee } from '../../blocks/brace.js';
 import { P, RB, RBT, RBH, KNEE, MAXL, kskr } from './sizes.js';
 
-/** Staanders op paalvoeten en betonpoeren. */
+/** Posts on post bases and concrete footings. */
 export function foundation(c) {
   const { b, hP, posts } = c;
   for (const [x0, y0] of posts.values()) {
@@ -12,7 +12,7 @@ export function foundation(c) {
   b.article('concreteFooting', posts.size, `${posts.size} footings to below the frost line, with base plate and weight as in the info (Footing per post), cast in the post base with its anchor rod`);
 }
 
-/** Ringbalken voor/achter, kopbalken (ook de tussenwand van de berging) en de balken van de vleugel. */
+/** Ring beams front/rear, end beams (also the storage divider) and the beams of the wing. */
 export function ringBeams(c) {
   const { b, L, D, hP, ov, zR, shed, wing, frontX, backX, wingX, wingY, jSlide, posts } = c;
   const towardCentreOf = (list) => list.map((x) => x + P / 2);
@@ -26,7 +26,7 @@ export function ringBeams(c) {
     out.push([s, s1]);
     return out;
   };
-  // ringbalk langs x: band y0..y0+70; palen (linkerkant) xs; op elke paal vastschroeven
+  // ring beam along x: strip y0..y0+70; posts (left side) xs; screwed onto every post
   const ringX = (name, y0, x0, x1, xs) => {
     const cs = towardCentreOf(xs);
     const seg = segments(x0, x1, cs);
@@ -49,11 +49,11 @@ export function ringBeams(c) {
   ringY('Right end beam', L - RBT, RBT, D - RBT, [110, D - 110]);
   let xHead = null;
   if (shed) {
-    xHead = shed.side === 'left' ? shed.xp + P - RBT : shed.xp;   // gelijk met de kant van het open deel
+    xHead = shed.side === 'left' ? shed.xp + P - RBT : shed.xp;   // flush with the side of the open part
     ringY('Partition end beam', xHead, RBT, D - RBT, [110, D - 110]);
   }
   c.xHead = xHead;
-  // hoekijzers aan de binnenkant van de ringbalk op de tussenpalen
+  // brackets on the inside of the ring beam on the middle posts
   for (const [x0, y0] of posts.values()) {
     const corner = x0 < 1 || x0 > L - P - 1;
     if (corner) continue;
@@ -68,7 +68,7 @@ export function ringBeams(c) {
       ringY(name, x0, -L2 + RBT, 0, ysW.map((y) => (y < -L2 + P ? -L2 + 110 : y)));
       const atPost = jSlide < 0 && Math.abs((x0 === xa ? xa : xb - P) - wing.xj) < 1;
       if (atPost) {
-        // rust op de aansluitpaal: van bovenaf in de paal schroeven, en tegen de ringbalk voor
+        // rests on the connecting post: screwed from above into the post, and against the front ring beam
         b.screw({ pair: true, pos: [x0 + RBT / 2, -40, zR], dir: [0, 0, -1], through: RBH, receive: hP, insertion: 80, type: 'structuralScrew8', label: 'wing side beam–connecting post' });
         b.screw({ pos: [x0 + RBT / 2, RBT, hP + 100], dir: [0, -1, 0], through: RBT, receive: L2, insertion: 120, type: 'structuralScrew8', label: 'ring beam–wing side beam' });
         continue;
@@ -80,7 +80,7 @@ export function ringBeams(c) {
   }
 }
 
-/** Balklaag op de ringbalken, met stormankers, en afschotlatten erop (hoog bij de voorlijn). */
+/** Joists on the ring beams, with storm anchors, and firring strips on them (high at the front line). */
 export function joistLayer(c) {
   const { b, L, D, ov, zR, i, hMin, wing, inWingX, spacing, beam, bw, hR, zt, xHead } = c;
   const fixedB = [-ov, L + ov - bw, RBT / 2 - bw / 2, L - RBT / 2 - bw / 2];
@@ -94,7 +94,7 @@ export function joistLayer(c) {
     for (let j = 1; j < n; j++) beamX.push(a + (j * (c2 - a)) / n);
     beamX.push(c2);
   }
-  // afschot: hoog bij de voorlijn (y = 0 … 35), laag aan de buitenranden
+  // fall: high at the front line (y = 0 … 35), low at the outer edges
   const yK = wing ? RBT / 2 : -ov;
   const fTop = hMin + (wing ? Math.max(D + ov - yK, wing.L2 + ov + yK) : D + ov - yK) * i;
   const fMain = (y) => fTop - Math.max(0, y - yK) * i;
@@ -117,7 +117,7 @@ export function joistLayer(c) {
       const side = s.x + bw / 2 < L / 2 ? 1 : -1;
       b.angleBracket({ c: [side > 0 ? s.x + bw : s.x, y, zR], nA: [0, 0, 1], nB: [side, 0, 0], explanation: 'storm anchor: joist on ring beam' });
     }
-    // balken op een kopbalk (zelfde lijn): om de ± 600 vastzetten
+    // joists on an end beam (same line): fix every ± 600
     const atHead = [[RBT / 2, 0], [L - RBT / 2, L - RBT], ...(xHead !== null ? [[xHead + RBT / 2, xHead]] : []), ...(wing ? [[wing.xa + RBT / 2, wing.xa], [wing.xb - RBT / 2, wing.xb - RBT]] : [])];
     for (const [cx, kx] of atHead) {
       if (Math.abs(s.x + bw / 2 - cx) > 1) continue;
@@ -126,7 +126,7 @@ export function joistLayer(c) {
       const n = Math.ceil((ky1 - ky0) / 700);
       for (let j = 1; j < n; j++) b.screw({ pos: [cx, ky0 + (j * (ky1 - ky0)) / n, zt], dir: [0, 0, -1], through: hR, receive: RBH, insertion: 70, type: kskr(hR + 70), label: 'beam–end beam' });
     }
-    // afschotlat
+    // firring strip
     if (i > 0) {
       const ys = [s.y0, ...(yK > s.y0 + 1 && yK < s.y1 - 1 ? [yK] : []), s.y1];
       const top = ys.map((y) => [s.x, y, zt + s.f(y)]).reverse();
@@ -140,20 +140,20 @@ export function joistLayer(c) {
       }
     }
   }
-  const zTopF = (f) => zt + f;                        // bovenkant afschotlat / balk
+  const zTopF = (f) => zt + f;                        // top of firring strip / joist
   Object.assign(c, { beamX, yK, fTop, fMain, fWing, pieces, zTopF });
 }
 
-/** Korbelen tussen staander en ringbalk in elk open vak, in beide richtingen. */
+/** Knee braces between post and ring beam in every open bay, in both directions. */
 export function knees(c) {
   const { b, L, D, hP, wing: W, frontX, backX, wingX, wingYSide, walls, YFront, YBack, ALeft, ARight, Avv, Avl, Avr } = c;
   const reach = 600;
-  // lijnen met ringbalk: as 'x' of 'y', band (vlak van de korbeel), palen langs de lijn, open vakken
+  // lines with a ring beam: axis 'x' or 'y', strip (plane of the brace), posts along the line, open bays
   const closed = (strokeLineA, a, c2) => walls.some((w) => w.A === strokeLineA && w.u0 <= a + 1 && w.u1 >= c2 - 1);
   const kneeStrokeLine = ({ along, surface, positions, strokeLineA }) => {
     const s = [...positions].sort((a, c2) => a - c2);
     for (let k = 0; k + 1 < s.length; k++) {
-      const a = s[k] + P, c2 = s[k + 1];                  // vrije ruimte tussen twee palen
+      const a = s[k] + P, c2 = s[k + 1];                  // clear space between two posts
       if (strokeLineA && closed(strokeLineA, a, c2)) continue;
       const r = Math.min(reach, (c2 - a) / 2 - 50);
       if (r < 350) continue;
@@ -161,7 +161,7 @@ export function knees(c) {
         const zt2 = hP;
         const Q = (dd, z) => (along === 'x' ? [face + side * dd, surface, z] : [surface, face + side * dd, z]);
         const nrm = along === 'x' ? [0, 1, 0] : [1, 0, 0];
-        // door de korbeel heen (haaks op paal en balk), niet in de kopse kant: twee schroeven per eind
+        // through the brace (square to post and beam), not into the end grain: two screws per end
         knee(b, { size: KNEE, corner: Q(0, zt2), post: [0, 0, -1], beam: along === 'x' ? [side, 0, 0] : [0, side, 0], r, n: nrm, remark: 'cut square to post and ring beam (45°), bottom chamfered',
           fastening: { spread: [-12, 12], post: { receive: P, insertion: 70, type: 'structuralScrew5', label: 'knee brace–upright (through the knee brace)' }, beam: { receive: RBH, insertion: 80, type: 'structuralScrew6', label: 'knee brace–ring beam (through the knee brace)' } } });
       }

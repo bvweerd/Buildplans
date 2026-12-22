@@ -1,11 +1,11 @@
-// Overkapping: sterktecontrole, afwerking per onderdeel, maten, info, meldingen en bouwstappen.
+// Carport: strength check, finish per part, sizes, info, messages and steps.
 import { P, RBT, RBH } from './sizes.js';
 import { template } from '../../language.js';
 import { reportPermit } from '../../blocks/permit.js';
 import { ballast, CP, footingSide, uplift } from '../../core/loads.js';
 import { WIND_QP } from '../../blocks/parameters.js';
 
-/** Grootste veld (hart op hart) tussen de palen van een lijn. */
+/** Largest span (centre to centre) between the posts of a line. */
 const field = (xs) => { const s = [...xs].sort((a, c) => a - c); let m = 0; for (let k = 1; k < s.length; k++) m = Math.max(m, s[k] - s[k - 1]); return m; };
 
 export function strength(c) {
@@ -17,11 +17,11 @@ export function strength(c) {
   b.bending({ name: 'Roof boarding 18 mm (person 100 kg, tongue and groove spreads over 3 boards)', L: spacing, t: 18, w: 150, n: 3, P: 1000, serviceClass: 2, consequence: 'high' });
 }
 
-/** Kracht op één paal: de zwaarst belaste paal op sneeuw (naar beneden) en op wind onder het dak (omhoog). */
+/** Force on one post: the most heavily loaded post under snow (down) and under wind below the roof (up). */
 export function postForce(c) {
   const { b, p, qA, wing: W, tribFront, tribMain, tribWing, frontX, backX, wingX } = c;
-  const A = Math.max(tribFront * field(frontX), tribMain * field(backX), W ? tribWing * field(wingX) : 0) / 1e6;   // m² dak per paal
-  const N = qA * 1e3 * A + 1.5, U = uplift({ qp: WIND_QP[p.wind] ?? 0.55, cp: CP.canopy, area: A, g: 0.35 });   // 1,5 kN: paal, ringbalk en poer
+  const A = Math.max(tribFront * field(frontX), tribMain * field(backX), W ? tribWing * field(wingX) : 0) / 1e6;   // m² of roof per post
+  const N = qA * 1e3 * A + 1.5, U = uplift({ qp: WIND_QP[p.wind] ?? 0.55, cp: CP.canopy, area: A, g: 0.35 });   // 1.5 kN: post, ring beam and footing
   c.foot = { N, U, flank: Math.max(300, footingSide(N)), kg: ballast(U) };
   const nl = (v) => v.toFixed(1);
   b.infoLine('Force per post', `snow and roof ${nl(N)} kN down, wind under the roof ${nl(U)} kN up (design value)`);
@@ -32,8 +32,8 @@ export function postForce(c) {
 export function finish(c) {
   const { b } = c;
   const visible = { Upright: 1, 'Front ring beam': 1, 'Rear ring beam': 1, 'Wing ring beam': 1, 'Left end beam': 1, 'Right end beam': 1, 'Knee brace': 1, Fascia: 1, Trim: 1, Weatherboarding: 0.6, 'Door weatherboarding': 0.6, 'Inside weatherboarding': 0.6, 'Bird block': 0.5 };
-  // alleen wat in zicht is wordt geschilderd (de rest is regelwerk, beschot of balklaag): geen lijst van namen die het
-  // níet zijn, want die raakt bij elk nieuw onderdeel (of een naam uit een bouwsteen) uit de pas
+  // only what is visible gets painted (the rest is framing, boarding or joists): not a list of names that are left out, because
+  // that goes stale with every new part
   for (const d of b.parts) { if (d.name in visible) d.applyFinishFactor = visible[d.name]; else d.finishing = false; }
 }
 

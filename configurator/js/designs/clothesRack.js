@@ -1,5 +1,5 @@
-// Kledingrek (open garderobe): twee T-vormige zijframes (staander + voetbalk),
-// rondhouten roede bovenaan, onderplank voor schoenen/manden op twee langsregels.
+// Clothes rack (open wardrobe): two T-shaped side frames (post + foot beam), round rail at the top, shelf for shoes or baskets
+// on two long rails.
 import { parseSize } from '../core/catalogue.js';
 import { knee } from '../blocks/brace.js';
 import { finishParameter } from '../blocks/parameters.js';
@@ -18,22 +18,22 @@ export default {
   groups: () => ['structural', 'planed', 'dowelRod', 'panel'],
   fixMat: () => 'galvanised',
   build(p, b) {
-    const { t: st, w: sw } = parseSize(p.upright);   // st langs X, sw langs Y
+    const { t: st, w: sw } = parseSize(p.upright);   // st along X, sw along Y
     const B = p.width, H = p.height, D = p.depth;
     const foot = '45x70', { t: tv, w: wv } = parseSize(foot);
-    const y0s = Math.max(3, sw / 2 - 30), R = Math.min(300, D / 2 - y0s - 10), h45 = 69 * Math.SQRT2;   // schoren aan de voet (bovenkant overlapt de staander 50 mm)
+    const y0s = Math.max(3, sw / 2 - 30), R = Math.min(300, D / 2 - y0s - 10), h45 = 69 * Math.SQRT2;   // braces at the foot (top overlaps the post 50 mm)
     for (const s of [1, -1]) {
       b.begin('Side frame', 'foot beam, upright with screws from below + dowels and glue, braces at the foot');
       const x0 = s > 0 ? B / 2 - st : -B / 2;
-      // voetbalk (staand, 70 hoog) onder de staander
+      // foot beam (on edge, 70 high) under the post
       b.block({ name: 'Foot beam', visible: 'upper', section: foot, chamfer: { direction: [0, 0, 1], size: 25 },  min: [x0 + (st - tv) / 2, -D / 2, 0], max: [x0 + (st + tv) / 2, D / 2, wv] });
       b.block({ name: 'Upright', section: p.upright, min: [x0, -sw / 2, wv], max: [x0 + st, sw / 2, H] });
       for (const dy of [-sw / 4, sw / 4]) b.screw({ pos: [x0 + st / 2, dy, 0], dir: [0, 0, 1], through: wv, receive: 200, insertion: 70, type: 'structuralScrew6', label: 'foot beam–upright (from below)' });
-      // deuvel + lijm tussen de schroeven (geen hoekijzers in zicht – hoekijzer-les 2); de schoren nemen het wringen op
+      // dowel + glue between the screws (no visible brackets); the braces take the twisting
       b.hole({ pos: [x0 + st / 2, 0, wv - 30], dir: [0, 0, 1], d: 10, L: 60, label: 'dowel Ø10 × 60 + glue (foot beam–upright, between the two screws)' });
       b.glueLineStrokeLine([x0 + st / 2, -sw / 2 + 3, wv], [x0 + st / 2, sw / 2 - 3, wv]);
       b.glue(1);
-      // schoren (45°) aan de buitenkant van staander en voetbalk, voor en achter
+      // braces (45°) on the outside of post and foot beam, front and rear
       const xb = s > 0 ? B / 2 : -B / 2 - 21;
       for (const sy of [1, -1]) {
         const P = (dy, z) => [xb, sy * (y0s + dy), z];
@@ -43,12 +43,12 @@ export default {
       }
       b.end();
     }
-    // roede: rondhout tussen de staanders, door een gat ø28 of met schroef vanaf buiten
+    // rail: round timber between the posts, through a hole ø28 or with a screw from outside
     const zr = H - 60;
     b.block({ name: 'Rod (round rod ø27)', section: '27x27', groups: ['dowelRod'], min: [-(B / 2 - st), -13.5, zr - 13.5], max: [B / 2 - st, 13.5, zr + 13.5] });
     for (const s of [1, -1]) b.screw({ pair: true, pos: [s * B / 2, 0, zr], dir: [-s, 0, 0], through: st, receive: 60, insertion: 30, type: 'woodScrew', label: 'upright–rod (+ glue)' });
     b.glue(2);
-    // langsregel tussen de staanders (stijfheid) + onderplank op de voetbalken
+    // long rail between the posts (stiffness) + shelf on the foot beams
     const zl = wv + 150;
     b.block({ name: 'Long rail', section: '45x45', min: [-(B / 2 - st), -22.5, zl], max: [B / 2 - st, 22.5, zl + 45] });
     for (const s of [1, -1]) b.screw({ pair: true, pos: [s * B / 2, 0, zl + 22.5], dir: [-s, 0, 0], through: st, receive: 80, type: 'structuralScrew5', label: 'upright–long rail' });

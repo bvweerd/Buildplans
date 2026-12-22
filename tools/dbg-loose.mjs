@@ -1,5 +1,5 @@
-// Debug: welke onderdelen zitten los, en welke schroeven/labels zijn er rond een naam.
-//   node tools/dbg-los.mjs dressoir '{}' Bodem
+// Debug: which parts are loose, and which screws and labels are near a name.
+//   node tools/dbg-loose.mjs sideboard '{}' Bottom
 import { search, runDesign } from './lib.mjs';
 const [id, pj = '{}', name = ''] = process.argv.slice(2);
 const x = runDesign(search(id), JSON.parse(pj));

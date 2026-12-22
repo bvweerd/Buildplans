@@ -2,10 +2,10 @@ import { norm } from '../../core/geo.js';
 import { BX, MAT, ZC } from './structure.js';
 import { FILM_B, PC_L, RG, nl } from './helpers.js';
 
-// oprolbare zijwand: klemregel tussen de bogen (± 1 m hoog), folie op een rolbuis
-// per vak een stuk 45 × 70 tussen de bogen, buitenkant gelijk met de buitenkant van de boog: de dakfolie blijft in één
-// vlak over boog en regel liggen (geen opstaande regel waar de folie los van komt en klappert). Elk eind met 2 schroeven
-// schuin van binnenuit door de regel in het klosje van de boog (de regel ligt op een segment met een klosje).
+// Roll-up side: clamping rail between the arches (± 1 m high), film on a roll tube. Per bay a piece 45 × 70 between the arches, outside
+// flush with the outside of the arch: the roof film stays in one plane over arch and rail (no raised rail that lifts the film and makes
+// it flap). Each end with 2 screws at an angle from the inside through the rail into the block of the arch (the rail is on a segment
+// with a block).
 export function sideWall(b, p, k) {
   const { L, V, hk, cleatL, nB, role, sR, t, xs } = k;
   const outsideFacet = (s) => {
@@ -18,8 +18,8 @@ export function sideWall(b, p, k) {
   for (const s of roleRows) {
     const { nOut, Q } = outsideFacet(s);
     hRole = Math.min(Q(0, -35)[2], Q(0, 35)[2]) - ZC;
-    // schroefinslag in de zijkant van de boog op ± 1/2 van het klosje (radiaal; bij een dikke verlijmde lat in de lat
-    // zelf), schroeven op ± 15 langs de boog
+    // screw entry in the side face of the arch at ± 1/2 of the block (radial; with a thick glued lath in the lath itself), screws at ± 15
+    // along the arch
     const dIn = t + 5 <= 40 ? Math.max(t + 5, Math.min(t + hk - 5, 33)) : Math.min(t - 8, 33), du = Math.min(15, cleatL[s] / 2 - 12), ax = 25;
     for (let i = 0; i < nB; i++) {
       const a = xs[i] + BX, c = xs[i + 1];
@@ -34,24 +34,24 @@ export function sideWall(b, p, k) {
   return { outsideFacet, hRole, roleRows };
 }
 
-// dakbekleding: folie of kanaalplaat over de bogen
+// roof cladding: film or multiwall sheet over the arches
 export function roofCladding(b, p, k) {
   const { L, R, V, jaw, role, roleRows, sR, ym } = k;
   for (let s = 0; s < V.nS; s++) {
-    if (roleRows.includes(s)) continue;                 // daar ligt de klemregel
+    if (roleRows.includes(s)) continue;                 // the clamping rail is there
     const [A0, C0] = V.edge(0, s, -0.5), [AL, CL] = V.edge(L, s, -0.5);
     b.cladding({ name: role && (s < sR || s > V.nS - 1 - sR) ? 'Greenhouse film side wall (roll-up)' : `${jaw.name} roof`, poly: [A0, AL, CL, C0], n: V.outsideFacet(s, 0).nOut, as: [1, 0, 0], t: jaw.t, colour: jaw.colour, seeThrough: jaw.seeThrough, kg: 0 });
   }
-  const archM = V.length(0);                             // booglengte buitenkant (zonder de voeten)
-  // oppervlak van een kopgevel (buitenkant boog, met de voeten) en ± 0,6 m extra rand
+  const archM = V.length(0);                             // arc length of the outside (without the feet)
+  // area of an end wall (outside of the arch, with the feet) and ± 0.6 m extra edge
   let facadeOpp = 2 * R * ZC;
   for (let i = 0; i < 200; i++) facadeOpp += (V.zOutside(ym - R + ((i + 0.5) * 2 * R) / 200) - ZC) * ((2 * R) / 200);
   return { archM, facadeOpp };
 }
 
-// oprolmotor (optie): 24 V-motor op het eind van de rolbuis, buiten de achtergevel; hij klimt mee
-// op een telescopische klimarm die draait om een paaltje 95 × 95 op een eigen poer (binnen de bocht van de zijwand,
-// los van de deur); besturingskast met thermostaat binnen aan de deurpost van de achtergevel
+// roll-up motor (option): 24 V motor on the end of the roll tube, outside the rear end wall; it climbs along on a telescopic arm that turns
+// around a post 95 × 95 on its own footing (within the curve of the side wall, clear of the door); control box with thermostat inside
+// on the door post of the rear end wall
 export function rollMotor(b, p, k) {
   const { B, L, R, V, jaw, archM, outsideFacet, cs, doorTop, doorH, dl, dr, facadeOpp, got, hRole, spacing, nB, seamStiles, sheet, role, sR } = k;
   const motor = role && p.rollingUp === 'motor';
@@ -59,11 +59,11 @@ export function rollMotor(b, p, k) {
   const motorSideWall = (side, ys) => {
     const yb = side < 0 ? 0 : B, yP = yb - side * MOT.off, xP = MOT.x, PW = 95;
     b.begin('Roller motor', 'roller motor on the end of the roller tube, climbing arm on the motor post on a post base');
-    b.newOnesUnit();                                  // het paaltje staat los van de kas op een eigen poer
+    b.newOnesUnit();                                  // the post stands free of the tunnel on its own footing
     b.block({ name: 'Motor post', section: '95x95', ...(b.cat.searchSection('95x95', MAT[p.material].groups) ? {} : { groups: ['pressureTreated'] }), min: [xP - PW / 2, yP - PW / 2, 0], max: [xP + PW / 2, yP + PW / 2, MOT.hP], chamfer: { direction: [0, 0, 1], size: 10 }, remark: 'on a post base on its own concrete footing, outside the rear gable; pivot point of the climbing arm at the top' });
     b.hardware({ id: 'postShoe96', pos: [xP, yP, 0], n: [0, 0, -1], as: [1, 0, 0], size: [100, 100, 5], label: 'motor post base', explanation: 'on the concrete footing (anchor rod cast in)' });
     b.hole({ pos: [xP - PW / 2, yP, 60], dir: [1, 0, 0], d: 11, L: PW, label: 'hole Ø11 carriage bolt M10 through post base and post (at the post base)' });
-    // motor (gesloten stand: rolbuis op de syll), klimarm van de motor naar het draaipunt aan de binnenkant van de paal
+    // motor (closed position: roll tube on the sill), climbing arm from the motor to the pivot on the inside of the post
     const pm = [L + MOT.out - 50, ys, 145], pivot = [xP, yP + side * (PW / 2), MOT.hP - 60];
     b.hardware({ id: 'tubeMotor', pos: [pm[0], ys, 145 - 60], n: [0, 0, 1], as: [1, 0, 0], size: [90, 120, 120], colour: '#3a3d40', label: 'roller motor 24 V', explanation: 'on the end of the roller tube, outside the rear gable along the side wall; limit switches: closed = roller tube on the sill, open = just below the clamping rail' });
     const d = [0, pivot[1] - pm[1], pivot[2] - pm[2]], lA = Math.hypot(...d), ua = d.map((v) => v / lA);
@@ -72,7 +72,7 @@ export function rollMotor(b, p, k) {
     b.end();
   };
   if (motor) {
-    // besturingskast aan de binnenkant van de buitenste deurpost (achtergevel), op 1400
+    // control box on the inside of the outer door post (rear end wall), at 1400
     const xK = L - BX;
     b.hardware({ id: 'motorControl', pos: [xK, dl - 105, 1400], n: [-1, 0, 0], as: [0, 0, 1], size: [200, 70, 90], colour: '#e6e6e6', label: 'roller motor control box', explanation: '230 V → 24 V, thermostat with sensor (at 1.5 m in the shade), manual/auto switch' });
     const cable = 2 * (1400 + Math.max(dl, B - dr) + MOT.out + 2000);
@@ -81,7 +81,7 @@ export function rollMotor(b, p, k) {
 
   let m2;
   if (p.cladding === 'film') {
-    // folie over de syll heen en aan de buitenkant van de syll in het klemprofiel; onderrand ingegraven
+    // film over the sill and into the clamping profile on the outside of the sill; lower edge buried
     for (const side of [-1, 1]) if (!role) {
       const yb = side < 0 ? 0 : B;
       b.cladding({ name: 'Greenhouse film over the sill plate', poly: [[0, side < 0 ? 0 : B - 45, 145.5], [L, side < 0 ? 0 : B - 45, 145.5], [L, side < 0 ? 45 : B, 145.5], [0, side < 0 ? 45 : B, 145.5]], n: [0, 0, 1], as: [1, 0, 0], t: 1, colour: jaw.colour, seeThrough: jaw.seeThrough, kg: 0 });
@@ -89,7 +89,7 @@ export function rollMotor(b, p, k) {
       b.cladding({ name: 'Clamp profile sill plate', poly: [[0, yb + side, 60], [L, yb + side, 60], [L, yb + side, 90], [0, yb + side, 90]], n: [0, side, 0], as: [1, 0, 0], t: 8, colour: '#b9bdc1', kg: 0 });
     }
     if (role) for (const side of [-1, 1]) {
-      // rolbuis op de syll (gesloten stand), slinger aan het achtereind, oogschroeven voor het koord (zigzag)
+      // roll tube on the sill (closed position), crank at the rear end, eye screws for the cord (zigzag)
       const ys = side < 0 ? 28 : B - 28, yb = side < 0 ? 0 : B, { tan, Q } = outsideFacet(side < 0 ? sR : V.nS - 1 - sR);
       const xEnd = motor ? L + MOT.out : L;
       b.hardware({ id: 'rollTube', count: 0, pos: [xEnd / 2, ys, 145], n: [0, 0, 1], as: [1, 0, 0], size: [xEnd, 32, 32], colour: '#c9ccd0', label: 'roller tube Ø 32', explanation: `lower edge of the roll film taped around it; closes tight on the sill plate${motor ? `; projects ${MOT.out} mm beyond the rear gable for the motor` : ''}` });
@@ -100,15 +100,15 @@ export function rollMotor(b, p, k) {
         if (xc < cs[nB]) b.hardware({ id: 'eyeScrew', pos: Q(xc + spacing / 2, -35, -22.5), n: tan.map((v) => -v), as: [1, 0, 0], size: [20, 20, 3], label: 'cord eye screw (clamping rail)' });
       }
     }
-    const roleArch = role ? hRole + 300 : 0;                  // rolfolie: van de syll tot in het klemprofiel + 300 om op te rollen
+    const roleArch = role ? hRole + 300 : 0;                  // roll film: from the sill into the clamping profile + 300 to roll up
     const facadeM2 = (2 * (facadeOpp + 0.6 * 2 * R)) / 1e6;
-    // dakfolie uit één stuk van een koopbare rolbreedte, ± 0,5 m extra rondom (in de grond, om de eindbogen)
+    // roof film in one piece of a width on sale, ± 0.5 m extra all round (in the ground, around the end arches)
     const roofW = role ? archM - 2 * roleArch + 2 * 150 : archM + 2 * (145 + 150 + 45), roofB = roofW + 1000;
     const roleB = FILM_B.find((w) => w >= roofB) ?? Math.ceil(roofB / 1000) * 1000;
     const roofL = Math.ceil((L + 1000) / 500) * 500;
-    const restM2 = role ? (2 * (roleArch + 150) * (L + 200)) / 1e6 : 0;      // rolfolie: twee stroken
+    const restM2 = role ? (2 * (roleArch + 150) * (L + 200)) / 1e6 : 0;      // roll film: two strips
     m2 = (roleB * roofL) / 1e6 + restM2 + facadeM2;
-    // klemprofiel alleen langs de syll (of op de klemregels): de gevelfolie zit onder klemlatten
+    // clamping profile only along the sill (or on the clamping rails): the end wall film is under clamping laths
     const prof = (2 * L) / 1000;
     b.article('greenhouseFilm', Math.ceil(m2), `roof in one piece ${nl(roleB / 1000, 1)} × ${nl(roofL / 1000, 1)} m (roll width; ± 0.5 m extra all round to dig in and to fold around the end arches)${restM2 > 0 ? `, roll film side walls ${nl(restM2, 1)} m²` : ''}, end walls ${nl(facadeM2, 1)} m²`);
     b.article('clampProfile', Math.ceil(prof), `${role ? 'on the clamping rails' : 'on the outside of the sill plate'}; screwed every 300 mm (the gable film is under clamping battens)`);
@@ -120,19 +120,19 @@ export function rollMotor(b, p, k) {
     }
     b.article('hotspottape', Math.ceil(((nB + 1) * archM) / 25000), 'on the outside of each arch under the film');
   } else {
-    // dak: platen van PB breed, kanalen langs de boog; elke plaat over k vakken, naad (H-profiel) midden op een boog
+    // roof: sheets PB wide, channels along the arch; every sheet over k bays, seam (H-profile) on the centre of an arch
     const PB = sheet.b, k = sheet.k, seams = [];
     for (let i = k; i < nB; i += k) seams.push(cs[i]);
     const limits = [cs[0], ...seams, cs[nB]], widths = limits.slice(1).map((c, i) => c - limits[i]);
-    // van syll tot syll (gotisch: van syll tot nok, twee platen per vak met een nokprofiel; de knik in de nok buigt een
-    // plaat niet); langer dan 7 m: twee lengtes (zo kort mogelijk samen, naad dicht bij de kruin) met een horizontale naad
+    // from sill to sill (gothic: from sill to ridge, two sheets per bay with a ridge profile; a sheet does not bend around the kink in the
+    // ridge); longer than 7 m: two lengths (as short as possible together, seam close to the crown) with a horizontal seam
     const nH = got ? 2 : 1, Lb = archM / nH + ZC * (2 / nH), sheetL = (l) => PC_L.find((x) => x >= l) ?? PC_L[PC_L.length - 1];
     const pieces = Lb <= PC_L[PC_L.length - 1] ? [sheetL(Lb)]
       : PC_L.flatMap((a) => PC_L.filter((c) => c >= a && a + c >= Lb).map((c) => [a, c])).sort((x, y) => x[0] + x[1] - y[0] - y[1] || x[1] - x[0] - (y[1] - y[0]))[0];
     const sawn = widths.filter((w) => w < PB + 10 - 30).length;
     const lText = `${got ? '2 × ' : ''}${pieces.length > 1 ? `(${PB} × ${pieces[0]} + ${PB} × ${pieces[1]})` : `${PB} × ${pieces[0]}`}`;
-    // kopgevels: verticale stroken van PB, hoogte tot onder de boog
-    // kopgevels: een plaat boven de deur, de stroken ernaast uit een tweede plaat (samen ≤ PB) of elk uit een eigen plaat
+    // end walls: vertical strips PB wide, up to below the arch; a sheet above the door, the strips next to it from a second sheet (together
+    // ≤ PB) or each from its own sheet
     const sideB = R - (PB + 10) / 2, nStrip = seamStiles.length ? (2 * sideB + 10 <= PB ? 2 : 3) : Math.ceil((2 * R) / PB), facadeL = sheetL(V.top), nFacade = 2 * nStrip;
     const roofM2 = (nH * widths.length * PB * pieces.reduce((x, y) => x + y, 0)) / 1e6, facadeM2 = (nFacade * PB * facadeL) / 1e6;
     m2 = roofM2 + facadeM2;
@@ -147,7 +147,7 @@ export function rollMotor(b, p, k) {
   return { MOT, m2, motor };
 }
 
-// windverband: kruislings in de eindvakken, tussen de gordingen, aan de binnenkant
+// wind bracing: crossed in the end bays, between the purlins, on the inside
 export function bracing(b, p, k) {
   const { V, got, h, nB, rows, xs, ym } = k;
   let stripM = 0, nStrip = 0;
@@ -157,14 +157,14 @@ export function bracing(b, p, k) {
     b.hardware({ id: 'bracing', count: 0, pos: m, n: nn, as: norm(d), size: [Ls, 40, 2], label, explanation: 'on the inside of the arches, pulled taut, ± 10 ring-shank nails per end' });
     stripM += Ls / 1000; nStrip++;
   };
-  // grenzen als segmentpositie (0 … nS): voeten, gordingen en (gotisch) de nokklampen
+  // limits as segment position (0 … nS): feet, purlins and (gothic) the ridge cleats
   const limitCorner = [0.12 / V.dphi, ...rows.map((s) => s + 0.5), ...(got ? [V.ridgeS - 1, V.ridgeS + 1] : []), V.nS - 0.12 / V.dphi].sort((a2, c2) => a2 - c2);
   const margin = (40 + 10) / V.chord(0, h);
   for (const [xa] of [[xs[0] + 1, xs[1] + BX - 1], [xs[nB - 1] + 1, xs[nB] + BX - 1]]) {
     for (let k = 0; k + 1 < limitCorner.length; k++) {
       const a = limitCorner[k] + (k ? margin : 0), c = limitCorner[k + 1] - (k + 1 < limitCorner.length - 1 ? margin : 0);
-      if (c - a < 0.15 / V.dphi || (a < V.nS / 2 && c > V.nS / 2)) continue;   // niet over de kruin of de nok
-      // van de binnenrand van de ene boog naar de rand van de volgende (vrij van het gevelstijlwerk)
+      if (c - a < 0.15 / V.dphi || (a < V.nS / 2 && c > V.nS / 2)) continue;   // not over the crown or the ridge
+      // from the inner edge of one arch to the edge of the next (clear of the end wall framing)
       const xa2 = xa < xs[1] ? xs[0] + BX - 3 : xs[nB - 1] + BX - 3, xb2 = xa < xs[1] ? xs[1] + 3 : xs[nB] + 3;
       strip(V.atInside(xa2, a), V.atInside(xb2, c), 'wind bracing strip');
       strip(V.atInside(xa2, c), V.atInside(xb2, a), 'wind bracing strip');

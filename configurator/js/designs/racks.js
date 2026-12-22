@@ -1,4 +1,4 @@
-// Presets van rekken, stellingen en ladders (zie stelling.js en ladder.js).
+// Presets of racks and ladders (see rack.js and ladder.js).
 import { makeRack } from './rack.js';
 import { makeLadder } from './ladder.js';
 
@@ -51,5 +51,4 @@ export const plantSteps = makeLadder({ // #23
   range: { height: [800, 1800], width: [500, 1400], treads: 6 },
 });
 
-/** De ontwerpen in dit bestand (voor het register in index.js). */
 export const designs = [storageRack, shoeRackOutside, firewoodRack, woodRack, ladderShelf, towelLadder, plantSteps];

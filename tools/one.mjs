@@ -1,10 +1,10 @@
-// Eén ontwerp draaien en alle meldingen tonen: node tools/een.mjs <id> ['{"param":waarde}']
+// Runs one design and shows all messages: node tools/one.mjs <id> ['{"param":value}'] [--screws]
 import { search, runDesign } from './lib.mjs';
 const [id, json] = process.argv.slice(2).filter((a) => !a.startsWith('--'));
 const x = runDesign(search(id), json ? JSON.parse(json) : {});
 if (x.exception) console.log('EXCEPTION', x.exception.stack);
 for (const m of x.messages ?? []) console.log(m.type.padEnd(7), m.text);
-// details: schroeven die niet goed zitten (positie, richting, label)
+// details: screws that are not right (position, direction, label)
 if (process.argv.includes('--screws') && x.model) {
   const { inside } = await import('../configurator/js/core/geo.js');
   const parts = x.model.parts;

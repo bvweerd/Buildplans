@@ -1,4 +1,4 @@
-// Presets van de kastfamilie (zie kast.js).
+// Presets of the cabinet family (see cabinet.js).
 import { makeCabinet } from './cabinet.js';
 import { parseSize } from '../core/catalogue.js';
 import { boxParameters, boxBay, boxInfo } from '../blocks/boxes.js';
@@ -38,7 +38,7 @@ export const recordCabinet = makeCabinet({ // #51
   info: (p, wc, hr) => [['LPs', hr >= 330 ? `± ${Math.round((wc / 1000) * 80 * p.columns * p.rows)} records` : 'compartments too low for LPs (min. 330 mm)']],
 });
 
-export const shoeCabinet = makeCabinet({ // #30 (binnen)
+export const shoeCabinet = makeCabinet({ // #30 (indoors)
   id: 'shoeCabinet', name: 'Shoe rack (open)', sv: 'Skohylla', category: 'Storage',
   description: 'Open shoe cabinet for the hall; shallow compartments, optionally without back for ventilation.',
   std: { width: 800, height: 900, depth: 320, columns: 2, rows: 4, underside: 'plinth', backWall: false },
@@ -55,7 +55,7 @@ export const sideboard = makeCabinet({ // #46
   loadPerM: 0.3, loadName: 'tableware (30 kg/m)',
 });
 
-const FRONT_RAIL = 69;                                            // voorregel onder het bovenblad hangt in het bovenste vak
+const FRONT_RAIL = 69;                                            // the front rail under the top hangs in the top bay
 
 export const boxRack = makeCabinet({
   id: 'boxRack', name: 'Shelving for storage boxes (IKEA SAMLA)', sv: 'Hylla för förvaringslådor', category: 'Storage',
@@ -67,7 +67,7 @@ export const boxRack = makeCabinet({
     sizes(p, b) {
       const { x, cw, hr, d, q } = boxBay(p);
       const { t: ps, w: pd } = parseSize(p.upright);
-      // legplank: dikker als de gekozen plank onder de volle boxen te veel doorbuigt (4 grote boxen op een rij)
+      // shelf: thicker when the chosen board bends too much under full boxes (4 large boxes in a row)
       const dBox = Math.max(d, 2 * pd + 60);
       const holds = (m) => { const { t, w } = parseSize(m); return fits(t, w, cw, (q * w) / dBox, 1.5, lasting(t, w)); };
       const shelf = [p.shelf, '45x95', '45x120'].find(holds) ?? '45x120';
@@ -95,5 +95,4 @@ export const boxRack = makeCabinet({
   },
 });
 
-/** De ontwerpen in dit bestand (voor het register in index.js). */
 export const designs = [bookcase, cubeShelf, nightstand, recordCabinet, shoeCabinet, sideboard, boxRack];

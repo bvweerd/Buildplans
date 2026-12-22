@@ -1,11 +1,11 @@
-# Bevestigingsmaterialen. Gelezen door de configurator.
-# Prijzen in SEK incl. moms. Prijs per stuk = prijs_per_100mm x lengte / 100.
-# BRONNEN (2026-11-30): Byggmax (trallskruv, träskruv, vagnsbult FAST, trälim),
-#   Hornbach (låsskruv/vagnsbult A2 DIN 603 M10x120: 428,50 kr / 25 st).
-#   Afgeleid: A4 trallskruv 4,2x55 250 st 179 kr; A2 trallskruv 5,0x100 100 st 189 kr;
-#   C4 träskruv 5,0x100 500 st 449 kr; C4 6,0x80 100 st 135 kr;
-#   vagnsbult varmförzinkad M10x110 25 st 278 kr, M10x130 25 st 312 kr.
-# C4 = corrosieklasse C4 (Byggmax-standaard voor buiten, ~ thermisch verzinkt).
+# Fastenings, read by the configurator.
+# Prices in SEK incl. VAT. Unit price = price_per_100mm x length / 100.
+# SOURCES (2026-11-30): Byggmax (trallskruv, träskruv, vagnsbult FAST, trälim),
+#   Hornbach (låsskruv/vagnsbult A2 DIN 603 M10x120: 428,50 kr / 25 pcs).
+#   Derived: A4 trallskruv 4,2x55 250 pcs 179 kr; A2 trallskruv 5,0x100 100 pcs 189 kr;
+#   C4 träskruv 5,0x100 500 pcs 449 kr; C4 6,0x80 100 pcs 135 kr;
+#   vagnsbult varmförzinkad M10x110 25 pcs 278 kr, M10x130 25 pcs 312 kr.
+# C4 = corrosion class C4 (Byggmax standard for outdoors, ~ hot-dip galvanised).
 
 materials:
   stainless_a2:        {name: "Stainless steel A2 (stainless)", outside: true}
@@ -66,7 +66,7 @@ screws:
     diameter: 4.0
     lengths: [25, 32, 38, 50, 63]
     head: flat head with collar
-    predrill_mm: 0            # pocket-hole boor maakt het gat
+    predrill_mm: 0            # the pocket-hole drill makes the hole
     price_per_100mm: {stainless_a2: 2.5, stainless_a4: 4.0, hotDipGalvanised: 1.4, galvanised: 0.9}
     packs: [100, 250, 500]
     rail: "board thickness 18-22 mm: 32 mm in end grain / 25 mm in face (top 18 mm). 45 mm: 63 mm"
@@ -93,7 +93,7 @@ bolts:
     price_st: {stainless_a2: 2.0, stainless_a4: 3.0, hotDipGalvanised: 1.0, galvanised: 0.6}
   height_nut_ring_mm: 12
 
-hardware:   # Byggmax 2026-11-30 (krok-och-ogla, katting, vinkeljarn); "från"-prijzen = indicatief
+hardware:   # Byggmax 2026-11-30 (krok-och-ogla, katting, vinkeljarn); "från" prices = indicative
   liftingEye:   {name: "Eye bolt M12 with nut, hot-dip galvanised (DIN 580)", name_sv: "Lyftögla LT varmförzinkad FAST", price_st: 45, remark: "Byggmax 'från 33 kr' - M12 indicative"}
   carabiner: {name: "Screw-lock carabiner", name_sv: "Karbinhake Habo 245", price_st: 110}
   chainRoll8:   {name: "Chain 8 mm galvanised, 2 m, max 320 kg", name_sv: "Kätting 8 mm Habo J8LL varmgalv", price_st: 319}
@@ -104,7 +104,7 @@ hardware:   # Byggmax 2026-11-30 (krok-och-ogla, katting, vinkeljarn); "från"-p
   teeHinge:  {name: "external T-hinge (Dacromet)", name_sv: "T-gångjärn T-424 Habo", price_st: 121, remark: "Byggmax 121 kr (check the pack)"}
   footPad:  {name: "Ground anchor / anchoring set (5 pcs)", name_sv: "Förankringssats Hestraplattan", price_st: 26}
 
-  # dak en deuren (berghok) – Hornbach/Bauhaus 2026-12-01; "indicatief" = geschat
+  # roof and doors (shed) – Hornbach/Bauhaus 2026-12-01; "indicative" = estimate
   shingle:      {name: "Rectangular roof shingle, black, 2 m² per pack", name_sv: "Takshingel Precit rektangulär svart 2 m²/pkt", price_st: 238, remark: "Hornbach 119 kr/m²; min. roof pitch 14°"}
   underlayFelt: {name: "Roofing felt underlay YAP 2200, roll 0.67 × 15 m (± 10 m²)", name_sv: "Underlagspapp YAP 2200 0,67×15 m", price_st: 419, remark: "Hornbach/Bauhaus ± 400–430 kr"}
   capSheet:       {name: "Roofing felt top layer YEP 2500, roll 1 × 8 m", name_sv: "Ytpapp YEP 2500 1×8 m", price_st: 649, remark: "Byggmax/Bauhaus indicative; single layer on small roofs"}
@@ -114,7 +114,7 @@ hardware:   # Byggmax 2026-11-30 (krok-och-ogla, katting, vinkeljarn); "från"-p
   towerBolt:   {name: "Sliding bolt 100 mm (fixed door top and bottom)", name_sv: "Skjutregel 100 mm", price_st: 45, remark: "indicative"}
   pullHandle:    {name: "Outside door handle, black", name_sv: "Dörrgrepp svart", price_st: 69, remark: "indicative"}
 
-  # klein beslag (groep 1/2) – indicatieve prijzen Byggmax/Clas Ohlson 2026-12
+  # small hardware (groups 1/2) – indicative prices Byggmax/Clas Ohlson 2026-12
   hookSmall:         {name: "Coat hook (double), black metal", name_sv: "Klädkrok dubbel svart", price_st: 39, remark: "indicative"}
   toolHook: {name: "Tool hook / S-hook for slat wall", name_sv: "Verktygskrok", price_st: 15, remark: "indicative"}
   candleCup:     {name: "Candle holder (metal cup) for candlestick", name_sv: "Ljusmanschett / ljushållare metall", price_st: 25, remark: "indicative"}
@@ -173,7 +173,7 @@ hardware:   # Byggmax 2026-11-30 (krok-och-ogla, katting, vinkeljarn); "från"-p
   sheetScrew: {name: "Screws for polycarbonate sheet with EPDM washer (100 pcs)", name_sv: "Skruv för kanalplast med tätningsbricka 100 st", price_st: 199, remark: "indicative; pre-drill hole 2 mm larger"}
   bracing: {name: "Perforated wind bracing strip 40 × 2 mm, galvanised, roll 10 m", name_sv: "Vindtrådsband / perforerat band 40x2 mm 10 m", price_st: 229, remark: "indicative; per end ± 10 anchor nails 4 × 40"}
   anchorNail:    {name: "Ring-shank nails (connector nails) 4 × 40 mm, 250 pieces", name_sv: "Ankarspik 4x40 mm 250 st", price_st: 189, remark: "indicative"}
-  # tunnelkas (gebogen bogen): folie of buigbaar polycarbonaat – indicatief (växthusbutiker, Bauhaus, Granngården 2026-12)
+  # polytunnel (bent arches): film or bendable polycarbonate – indicative (greenhouse shops, Bauhaus, Granngården 2026-12)
   greenhouseFilm:     {name: "UV-stabilised greenhouse film 200 µm, 4-season, per m²", name_sv: "Växthusplast UV-stabiliserad 200 my per m²", price_st: 29, remark: "indicative; order in one piece over the whole tunnel, end walls apart"}
   clampProfile:  {name: "Aluminium clamping profile for greenhouse film, bendable, per m", name_sv: "Fästprofil aluminium för växthusplast per m", price_st: 59, remark: "indicative; screwed every 300 mm, film held with the wiggle wire"}
   rollTube:      {name: "Aluminium roller tube Ø 32 mm for roll-up side wall (removable), per m", name_sv: "Rullrör aluminium 32 mm för sidovägg per m", price_st: 65, remark: "indicative; film with tape or clamp band around the tube"}
@@ -194,7 +194,7 @@ hardware:   # Byggmax 2026-11-30 (krok-och-ogla, katting, vinkeljarn); "från"-p
   honeycomb:   {name: "Honeycomb filling (cardboard) for a flat door, per m²", name_sv: "Wellpappkärna per m²", price_st: 40, remark: "indicative"}
   singleGlazing:    {name: "Glass 4 mm (interior door, safety glass), per m²", name_sv: "Härdat glas 4 mm per m²", price_st: 650, remark: "indicative, to size"}
   foldingConsole:   {name: "Folding bracket (folding), 300 mm, each", name_sv: "Hyllkonsol fällbar 300 mm", price_st: 149, remark: "indicative"}
-  # keukenkasten (luxe): Blum-beslag via een keukenbeslaghandel of bouwmarkt – indicatief 2026-12
+  # kitchen cabinets (luxury): Blum hardware from a kitchen hardware shop – indicative 2026-12
   cupHinge: {name: "Blum CLIP top BLUMOTION 110° overlay, concealed hinge Ø35 with mounting plate (soft-close)", name_sv: "Blum CLIP top BLUMOTION 110° gångjärn med montageplatta", price_st: 129, remark: "indicative; per hinge"}
   legrabox_m:  {name: "Blum LEGRABOX pure M (90,5 high): sides + full-extension runners BLUMOTION + front fixing, set per drawer", name_sv: "Blum LEGRABOX pure M låda, sats", price_st: 1490, remark: "indicative; NL 500"}
   legrabox_k:  {name: "Blum LEGRABOX pure K (128,5 high), set per drawer", name_sv: "Blum LEGRABOX pure K låda, sats", price_st: 1590, remark: "indicative; NL 500"}

@@ -1,4 +1,4 @@
-// Tuinopslag: fietsenrek, houtopslag (vedförråd) en kano-/kajakrek.
+// Garden storage: bicycle rack, firewood store (vedförråd) and canoe/kayak rack.
 import { distributeBoards } from '../blocks/distribute.js';
 import { roofCovering, roofBoarding, dripEdge } from '../blocks/roof.js';
 import { parseSize } from '../core/catalogue.js';
@@ -8,7 +8,7 @@ import { knee } from '../blocks/brace.js';
 import { WOOD_OUTSIDE, WOOD_OUTSIDE_PANEL, finishParameter, fixMatParameter, number, speciesParameter } from '../blocks/parameters.js';
 import { ballast, CP, uplift } from '../core/loads.js';
 
-// ===================================================================== fietsenrek
+// ===================================================================== bicycle rack
 export const bikeRack = { // #37
   id: 'bikeRack', name: 'Bike rack', sv: 'Cykelställ', category: 'Garden & patio', outside: true,
   description: 'Free-standing rack: wheel slots on the floor and a back rail at ± 40 cm for the front wheel to rest against, on posts with braces.',
@@ -23,19 +23,19 @@ export const bikeRack = { // #37
   groups: (p) => WOOD_OUTSIDE[p.material].groups,
   build(p, b) {
     const n = p.bikes, a = p.distance, g = p.groove, H = p.height;
-    const L = (n - 1) * a + 2 * (g / 2 + 45) + 2 * 160;   // buitenkant eindregels
+    const L = (n - 1) * a + 2 * (g / 2 + 45) + 2 * 160;   // outside of the end rails
     const rail = '45x95', sideCheekPart = '45x145';
-    const yF = -180, yB = 180;                             // hart onderregels
-    const R = 220, h45 = 95 * Math.SQRT2;                  // schoor achter de paal
-    const yP0 = yB - 47.5, yP1 = yB + 47.5;                // paal staat op de achterste onderregel-lijn
-    // eindregels (dwars) met de onderregels ertussen
+    const yF = -180, yB = 180;                             // centre of the bottom rails
+    const R = 220, h45 = 95 * Math.SQRT2;                  // brace behind the post
+    const yP0 = yB - 47.5, yP1 = yB + 47.5;                // the post stands on the line of the rear bottom rail
+    // end rails (across) with the bottom rails between them
     for (const s of [1, -1]) {
       const x0 = s > 0 ? L / 2 - 45 : -L / 2;
       b.block({ name: 'End rail', section: rail, chamfer: { direction: [0, 0, 1], size: 30 },  min: [x0, yF - 47.5, 0], max: [x0 + 45, yP1 + R, 95], remark: 'finish the rear corner angled or rounded' });
-      // hoekklos naast elke onderregel, tegen de binnenkant van de eindregel (geen koppen aan de kopse kant)
+      // corner block next to every bottom rail, against the inside of the end rail (no heads on the end)
       for (const [y, e] of [[yF, 1], [yB, -1]]) cornerBlock(axes(b), { from: [s * (L / 2 - 90), y + e * 47.5, 0], to: [s * (L / 2 - 45), y + e * 92.5, 45], targets: [{ dir: [s, 0, 0], thickness: 45, label: 'block–end rail' }, { dir: [0, -e, 0], thickness: 95, label: 'block–bottom rail' }] });
-      // paal náást de eindregel (buitenkant), vanaf de grond, met 2 slotbouten – geen lange schroef in de kopse kant
-      // (rugleuning-les); de schoor ligt in het vlak van de paal en is aangeplat tegen de eindregel
+      // post next to the end rail (outside), from the ground, with 2 carriage bolts – no long screw into end grain; the brace lies in the
+      // plane of the post and is cut flat against the end rail
       const xp = s > 0 ? L / 2 : -L / 2 - 45, xOutside = s > 0 ? xp + 45 : xp;
       b.block({ name: 'Post', section: rail, min: [xp, yP0, 0], max: [xp + 45, yP1, H], remark: 'next to the end rail, with 2 carriage bolts' });
       for (const z of [45, 75]) b.bolt({ pos: [xOutside, yB, z], dir: [-s, 0, 0], clamp: 90, d: 10, label: 'post–end rail' });
@@ -43,13 +43,13 @@ export const bikeRack = { // #37
       b.screw({ pos: [xp + 22.5, yP1 + 20, R - h45 / 2 - 10], dir: [0, -1, 0], through: 30, receive: 95, insertion: 50, type: 'structuralScrew6', label: 'brace–post' });
       for (const [y, z] of [[yP1 + 150, 35], [yP1 + 110, 60]]) b.screw({ pos: [xOutside, y, z], dir: [-s, 0, 0], through: 45, receive: 45, insertion: 35, type: 'structuralScrew5', label: 'brace–end rail (lapped)' });
     }
-    // onderregels (langs) tussen de eindregels, plat
+    // bottom rails (long) between the end rails, flat
     for (const y of [yF, yB]) b.block({ name: 'Bottom rail', section: rail, min: [-L / 2 + 45, y - 47.5, 0], max: [L / 2 - 45, y + 47.5, 45], remark: 'flat' });
-    // achterregel tegen de voorkant van de palen
+    // rear rail against the front of the posts
     const yR0 = yP0 - 45;
     b.block({ name: 'Back rail', section: rail, min: [-L / 2 - 45, yR0, H - 95], max: [L / 2 + 45, yP0, H], remark: 'round over the tops' });
     for (const s of [1, -1]) for (const dz of [-25, 25]) b.screw({ pos: [s * (L / 2 + 22.5), yR0, H - 47.5 + dz], dir: [0, 1, 0], through: 45, receive: 95, insertion: 70, type: 'structuralScrew6', label: 'back rail–post' });
-    // wangen (wielgleuven) op de onderregels
+    // cheeks (wheel slots) on the bottom rails
     for (let i = 0; i < n; i++) {
       const xc = -((n - 1) * a) / 2 + i * a;
       for (const e of [1, -1]) {
@@ -72,7 +72,7 @@ export const bikeRack = { // #37
     b.step(`Mark out the slots (${g} mm, centre to centre ${a} mm) and screw the cheeks from below through the lower rails.`);
   },
 };
-// ===================================================================== houtopslag
+// ===================================================================== firewood store
 export const logStore = { // #27
   id: 'logStore', name: 'Firewood shed', sv: 'Vedförråd', category: 'Garden & patio', outside: true,
   description: 'Covered firewood store with a mono-pitch roof, open front, slats at the back and sides for ventilation, and a slatted floor. Snow load adjustable per region.',
@@ -92,27 +92,26 @@ export const logStore = { // #27
     const post = '70x70', pw = 70, topBeam = '45x145', track = '45x95', floorJoist = '45x95';
     const th = rad(p.slope), tt = Math.tan(th), ct = Math.cos(th), st = Math.sin(th);
     const y0 = -D / 2, y1 = D / 2;
-    const zBV = Hv - 95 / ct - 22;                          // bovenkant voorste bovenbalk (onder spoor + dakbeschot)
-    // bovenbalken tegen de binnenkant van de palen, met 2 slotbouten per paal (geen hoekijzers – hoekijzer-les 2);
-    // de sporen rusten op de achterkant van de voorbalk en de achterkant van de achterbalk
-    const yBV = y0 + 70, yBA = y1 - 70 - 45;                 // voorkant van de bovenbalken (palen 70 diep)
-    const zLower = (y) => zBV - (y - (yBV + 45)) * tt;       // onderkant spoor
-    const zBA = zLower(yBA + 45);                            // bovenkant achterste bovenbalk
+    const zBV = Hv - 95 / ct - 22;                          // top of the front beam (under rafter + boarding)
+    // beams against the inside of the posts, 2 carriage bolts per post (no brackets); the rafters rest on the rear of the front beam
+    // and the rear of the rear beam
+    const yBV = y0 + 70, yBA = y1 - 70 - 45;                 // front of the beams (posts 70 deep)
+    const zLower = (y) => zBV - (y - (yBV + 45)) * tt;       // underside of the rafter
+    const zBA = zLower(yBA + 45);                            // top of the rear beam
     if (zBA - 145 < 600) { b.message('error', 'Too low for this depth and roof pitch.'); b.abort(); return; }
     const nField = Math.max(1, Math.ceil((L - 2 * pw) / 1600));
-    const xs = Array.from({ length: nField + 1 }, (_, i) => -L / 2 + (i * (L - pw)) / nField); // linkerkant palen
-    // palen
-    // palen tot onder de sporen (bovenkant waterpas, raakt het spoor aan de achterkant van de paal)
+    const xs = Array.from({ length: nField + 1 }, (_, i) => -L / 2 + (i * (L - pw)) / nField); // left side of the posts
+    // posts up to the rafters (top level, touches the rafter at the rear of the post)
     for (const x0 of xs) for (const [ya, zTop, name] of /** @type {[number, number, string][]} */ ([[y0, zLower(y0 + pw), 'Front post'], [y1 - pw, zLower(y1), 'Rear post']])) {
       b.block({ name, section: post, min: [x0, ya, 0], max: [x0 + pw, ya + pw, zTop] });
     }
-    // bovenbalken (staand) tegen de binnenkant van de palen, 2 slotbouten M10 per paal
+    // beams (on edge) against the inside of the posts, 2 carriage bolts M10 per post
     for (const [ya, zTop, name, yPost, dir] of /** @type {[number, number, string, number, number][]} */ ([[yBV, zBV, 'Front top beam', y0, 1], [yBA, zBA, 'Rear top beam', y1, -1]])) {
       b.block({ name, section: topBeam, chamfer: { direction: [0, 0, -1], size: 40 }, min: [-L / 2 - 60, ya, zTop - 145], max: [L / 2 + 60, ya + 45, zTop], remark: '60 mm beyond the corner posts, bottom corner chamfered 45°' });
       const zPost = zLower(dir > 0 ? y0 + pw : y1);
       for (const x0 of xs) for (const z of [Math.min(zTop, zPost) - 45, zTop - 105]) b.bolt({ pos: [x0 + pw / 2, yPost, z], dir: [0, dir, 0], clamp: pw + 45, d: 10, label: 'post–top beam' });
     }
-    // vloer: vloerbalken tussen de palen (per veld) + latten met ventilatiespleet
+    // floor: joists between the posts (per bay) + slats with a ventilation gap
     for (let v = 0; v < nField; v++) {
       const xa = xs[v] + pw, xb = xs[v + 1];
       for (const [ya, s] of [[y0, 1], [y1 - 45, -1]]) {
@@ -127,7 +126,7 @@ export const logStore = { // #27
         for (const yy of [y0 + 22.5, y1 - 22.5]) b.screw({ fromRear: true, pos: [x0 + wq / 2, yy, 123], dir: [0, 0, -1], through: 28, receive: 95, type: 'deckScrew', label: 'floor slat–floor joist' });
       }
     }
-    // sporen: schuin, rusten op de achterhoek van voor- en achterbalk
+    // rafters: sloping, rest on the rear corner of front and rear beam
     const yv = y0 - 150, ya = y1 + 100, hv = 95 / ct;
     const nSp = Math.max(2, Math.ceil(L / 600) + 1);
     const spX = Array.from({ length: nSp }, (_, i) => -L / 2 + (i * (L - 45)) / (nSp - 1));
@@ -136,12 +135,12 @@ export const logStore = { // #27
       b.part({ name: 'Rafter (roof beam)', section: track, poly, n: [1, 0, 0], as: norm([0, 1, -tt]), length: (ya - yv) / ct + 95 * tt, angleA: p.slope, angleB: p.slope, remark: 'ends vertical when installed (parallel)' });
       for (const [yy, zz] of [[yBV + 38, zLower(yBV + 38)], [yBA + 38, zLower(yBA + 38)]]) b.screw({ pos: [x0 + 22.5, yy, zz + hv], dir: [0, 0, -1], through: hv, receive: 145, insertion: 45, type: 'structuralScrew6', label: 'rafter–top beam' });
     }
-    // dakbeschot (råspont/panel) langs X op de sporen, in het schuine vlak
+    // boarding (råspont/panel) along X on the rafters, in the sloping plane
     const roof = '22x120', { t: td, w: wd } = parseSize(roof);
-    const dir = [0, ct, -st], nrm = [0, st, ct];              // langs de helling omlaag-naar-achter, normaal omhoog
+    const dir = [0, ct, -st], nrm = [0, st, ct];              // along the slope down to the rear, normal up
     const sLen = (ya - yv) / ct;
     const nD = Math.ceil(sLen / wd);
-    const P0 = [0, yv, zLower(yv) + hv];                      // bovenkant spoor aan de voorkant
+    const P0 = [0, yv, zLower(yv) + hv];                      // top of the rafter at the front
     const Q = bevelledSurface(P0, dir), Qh = bevelledSurface(P0, dir, nrm);
     const rows = [];
     for (let i = 0; i < nD; i++) {
@@ -151,11 +150,11 @@ export const logStore = { // #27
     }
     roofBoarding(b, Q, { rows, x0: -L / 2 - 100, x1: L / 2 + 100, n: nrm, part: { name: 'Roof boarding', section: roof, groups: ['panel', 'deckingBoards', 'pressureTreated'] },
       attach: (sm) => { for (const x0 of spX) b.screw({ pair: true, pos: Qh(sm, x0 + 22.5, td), dir: [0, -st, -ct], through: td, receive: 95, type: 'structuralScrew5', label: 'roof boarding–rafter' }); } });
-    // dakleer (ytpapp) over het beschot (± 4 kg/m²) en een druiprand rondom (water druipt vrij van het hout af)
+    // roofing felt (ytpapp) over the boarding (± 4 kg/m²) and a drip edge all round (water drips clear of the timber)
     const roofM2 = roofCovering(b, Qh, { kind: 'capSheet', s0: -10, s1: sLen + 10, x0: -L / 2 - 110, x1: L / 2 + 110, h: td, n: nrm, m2: ((L + 200) * sLen) / 1e6, articles: true });
     dripEdge(b, Qh, { s0: 0, s1: sLen, x0: -L / 2 - 100, x1: L / 2 + 100, hTop: td + 3, flap: 45, edges: ['begin', 'end', 'left', 'right'], dir });
     b.infoLine('Roof covering', `± ${roofM2.toFixed(1)} m² roofing felt (top layer) with drip edge all round`);
-    // achterwand en zijwanden: liggende latten 28×70 met 25 mm spleet
+    // rear and side walls: horizontal slats 28×70 with a gap of 25 mm
     const latW = '28x70', gapW = 25;
     const wall = (name, make) => { for (let z = 150; z + 70 < zBA - 160; z += 70 + gapW) make(z); void name; };
     wall('rear', (z) => {
@@ -167,7 +166,7 @@ export const logStore = { // #27
       b.block({ name: 'Side wall slat', section: latW, groups: ['pressureTreated', 'deckingBoards', 'panel'], min: [x0, y0, z], max: [x0 + 28, y1, z + 70] });
       for (const yy of [y0 + pw / 2, y1 - pw / 2]) b.screw({ pair: true, pos: [s > 0 ? x0 + 28 : x0, yy, z + 35], dir: [-s, 0, 0], through: 28, receive: pw, type: 'deckScrew', label: 'wall slat–post' });
     });
-    // sterkte met sneeuwlast
+    // strength under snow load
     const q = p.snow * 1000 / 1e6;                         // N/mm²
     const sSp = (L - 45) / (nSp - 1);
     const spanSp = D - 45;
@@ -193,7 +192,7 @@ export const logStore = { // #27
     b.step('Screw the wall slats with a 25 mm gap to the back (and sides) – ventilation keeps the wood dry.');
   },
 };
-// ===================================================================== kano-/kajakrek
+// ===================================================================== canoe/kayak rack
 export const canoeRack = { // #40
   id: 'canoeRack', name: 'Canoe/kayak rack', sv: 'Kajakställ', category: 'Garden & patio', outside: true,
   description: 'Free-standing rack of two A-frames with support arms on both sides (2 boats per level) and a ridge beam. Cover the arms with old carpet or foam.',
@@ -214,30 +213,30 @@ export const canoeRack = { // #40
     const zArm = Array.from({ length: p.levels }, (_, i) => H - 300 - i * 450);
     if (zArm[zArm.length - 1] < 350) { b.message('error', 'Too many levels for this height (450 mm between the arms).'); b.abort(); return; }
     for (const s of [1, -1]) {
-      const x0 = s > 0 ? Lr / 2 - 45 : -Lr / 2;            // poten
-      const xa = s > 0 ? Lr / 2 : -Lr / 2 - 45;            // armen aan de buitenkant
+      const x0 = s > 0 ? Lr / 2 - 45 : -Lr / 2;            // legs
+      const xa = s > 0 ? Lr / 2 : -Lr / 2 - 45;            // arms on the outside
       for (const sy of [1, -1]) {
         const poly = [[x0, sy * (yF + d), 0], [x0, sy * (yF - d), 0], [x0, sy * (yT - d), H], [x0, sy * (yT + d), H]];
         b.part({ name: 'Leg', section: leg, poly, n: [1, 0, 0], as: norm([0, sy * (yT - yF), H]), length: H / ca + 95 * ta, angleA: 15, angleB: 15, remark: 'both ends parallel, horizontal when installed' });
       }
       for (const z0 of zArm) {
         const e = yc(z0) + d + p.projection;
-        // arm met schuin afgezaagde onderhoeken aan de uiteinden
+        // arm with bevelled lower corners at the ends
         b.part({ name: 'Support arm', section: arm, poly: [[xa, -e, z0 + 45], [xa, -e + 50, z0], [xa, e - 50, z0], [xa, e, z0 + 45], [xa, e, z0 + 95], [xa, -e, z0 + 95]], n: [1, 0, 0], as: [0, 1, 0], length: 2 * e, remark: 'bottom corners angled, round over the top' });
         for (const sy of [1, -1]) for (const dz of [25, 70]) b.bolt({ pos: [s * (Lr / 2 + 45), sy * yc(z0 + dz), z0 + dz], dir: [-s, 0, 0], clamp: 90, d: 10, label: 'arm–leg' });
-        // stopklos op het uiteinde
+        // stop block at the end
         for (const sy of [1, -1]) {
           b.block({ name: 'Stop block', section: '45x45', chamfer: { direction: [0, 0, 1], size: 10 },  min: [xa, sy > 0 ? e - 45 : -e, z0 + 95], max: [xa + 45, sy > 0 ? e : -e + 45, z0 + 140], remark: 'round over' });
           b.screw({ pos: [xa + 22.5, sy * (e - 22.5), z0 + 140], dir: [0, 0, -1], through: 45, receive: 95, insertion: 50, type: 'structuralScrew6', label: 'stop block–arm' });
         }
       }
     }
-    // nokbalk op de toppen, uiteinden schuin
+    // ridge beam on the tops, ends bevelled
     const Xn = Lr / 2 + 45 + 120;
     b.part({ name: 'Ridge beam', section: ridge, poly: [[-Xn + 80, -22.5, H], [Xn - 80, -22.5, H], [Xn, -22.5, H + 80], [Xn, -22.5, H + 145], [-Xn, -22.5, H + 145], [-Xn, -22.5, H + 80]], n: [0, 1, 0], as: [1, 0, 0], length: 2 * Xn, remark: 'cut the bottom corners of the ends at an angle' });
     for (const s of [1, -1]) for (const sy of [1, -1]) b.hardware({ id: 'bracket70', pos: [s * (Lr / 2 - 22.5), sy * 22.5, H + 20], n: [0, sy, 0], as: [0, 0, 1], size: [70, 40, 3], label: 'angle bracket 70', explanation: 'ridge beam on the legs (2 per A-frame)' });
     for (const s of [1, -1]) for (const sy of [1, -1]) b.screw({ pos: [s * (Lr / 2 - 22.5), sy * 15, H + 145], dir: [0, 0, -1], through: 145, receive: 300, insertion: 80, type: 'structuralScrew6', label: 'ridge beam–leg' });
-    // langsregels laag tussen de A-frames (stijfheid in de lengte)
+    // long rails low between the A-frames (stiffness lengthwise)
     const zl = 300;
     for (const sy of [1, -1]) {
       const y = sy * yc(zl + 47.5);
@@ -245,7 +244,7 @@ export const canoeRack = { // #40
       for (const s of [1, -1]) for (const dz of [25, 70]) b.screw({ pos: [s * Lr / 2, y, zl + dz], dir: [-s, 0, 0], through: 45, receive: 300, insertion: 80, type: 'structuralScrew6', label: 'leg–long rail' });
     }
     b.bending({ name: 'Support arm (boat 30 kg per side)', L: p.projection + d, t: 95, w: 45, n: 1, P: 1.5 * 150, kind: 'cantilever', duration: 'long', consequence: 'high' });
-    const armLoad = yc(zArm[0]) + d + p.projection / 2 - (yF + d);   // boot buiten de voet?
+    const armLoad = yc(zArm[0]) + d + p.projection / 2 - (yF + d);   // boat outside the foot?
     if (armLoad > 0) b.tilt({ name: 'boat on one side on the top level', P: 300, armLoad, armWeight: yF + d, extraKg: 0, advice: 'Larger spread, shorter arms or anchor the rack.' });
     b.message('info', 'Cover the arms with old carpet, pipe insulation or foam so the boat is not damaged. Store kayaks hull up or on their side.');
     b.size('front', [-Xn, 0, H + 145], [Xn, 0, H + 145], 'h', 'upper', 0);
@@ -263,7 +262,5 @@ export const canoeRack = { // #40
   },
 };
 
-/** De ontwerpen in dit bestand (voor het register in index.js). */
 
-/** De ontwerpen in dit bestand (voor het register in index.js). */
 export const designs = [bikeRack, logStore, canoeRack];

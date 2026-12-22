@@ -1,10 +1,10 @@
-// Stoel met slanke rug: de rugstijlen staan binnen de achterpoten (de rug is niet breder dan de zitting), zoals bij
-// de meeste gekochte keukenstoelen; de rugplanken zijn even breed als de zitting. Naast de gewone `stoel` (rugstijlen buiten de poten).
-//  - achterpoten lopen door tot de bovenkant van de zitting (kopse kant gelijk met de zitting, randen gebroken);
-//  - rugstijl 45 × 45 tegen de binnenkant van de achterpoot, van buiten door de poot geschroefd (verzonken, gestopt
-//    met een houtplugje) en verlijmd; bovenkant achter afgeschuind;
-//  - achterzarge tussen de rugstijlen (schuin geschroefd + lijm), zij- en voorzarges met hoekklossen;
-//  - zitting verlijmd op hoekbalkjes; achter een gerepte strook tussen de stijlen (de uitsparing voor de stijlen).
+// Chair with a slim back: the back stiles stand inside the rear legs (the back is no wider than the seat), as in most bought kitchen chairs;
+// the back slats are as wide as the seat. Next to the ordinary `chair` (back stiles outside the legs).
+//  - rear legs run up to the top of the seat (end flush with the seat, edges broken);
+//  - back stile 45 × 45 against the inside of the rear leg, screwed from outside through the leg (countersunk, filled with a wood plug) and
+//    glued; bevelled at the top rear;
+//  - rear apron between the back stiles (angled screws + glue), side and front aprons with corner blocks;
+//  - seat glued on corner cleats; at the rear a ripped strip between the stiles (the notch for the stiles).
 import { parseSize } from '../core/catalogue.js';
 import { rad, norm } from '../core/geo.js';
 import { axes, cornerBlock, distribution } from '../blocks/basis.js';
@@ -31,20 +31,20 @@ export default {
   build(p, b) {
     const A = axes(b);
     const pp = 45, leg = '45x45', apron = '21x69', tz = 21, wz = 69, recess = 5, ov = 15, tt = 21;
-    const X = p.width / 2, H = p.height, hp = H - tt, zS = hp - wz;   // zS: onderkant zarges = onderkant rugstijl
-    const Ys0 = -p.depth / 2, yo = p.depth / 2, Yv = Ys0 + ov;          // voorkant zitting, achterkant, voorkant voorpoot
+    const X = p.width / 2, H = p.height, hp = H - tt, zS = hp - wz;   // zS: underside of the aprons = underside of the back stile
+    const Ys0 = -p.depth / 2, yo = p.depth / 2, Yv = Ys0 + ov;          // front of the seat, rear, front of the front leg
     const beta = rad(p.backAngle - 90), tb = Math.tan(beta), cb = Math.cos(beta), sb = Math.sin(beta);
-    const wh = pp / cb;                                                    // horizontale breedte van de schuine stijl
-    const frontFace = (z) => yo - pp + (z - hp) * tb;                       // voorkant rugstijl: bij de zarge gelijk met de poot
-    const kd = pp - tz - recess;                                            // hoekklos binnen de schaduw van de poot (19)
-    const zk = hp - 33;                                                    // hoekklossen eindigen onder de hoekbalkjes
+    const wh = pp / cb;                                                    // horizontal width of the sloping stile
+    const frontFace = (z) => yo - pp + (z - hp) * tb;                       // front of the back stile: at the apron flush with the leg
+    const kd = pp - tz - recess;                                            // corner block within the shadow of the leg (19)
+    const zk = hp - 33;                                                    // corner blocks end below the corner cleats
     const cleatExtra = { rip: kd, ripCuts: 1 };
-    const xIn = X - recess - tz;                                            // binnenkant zijzarge
-    // achterzarge: binnen het deel van de stijl dat over de hele zargehoogte bestaat
+    const xIn = X - recess - tz;                                            // inside of the side apron
+    // rear apron: within the part of the stile that exists over the whole apron height
     const ya1 = frontFace(zS) + wh - 1, ya0 = ya1 - tz;
     if (ya0 < frontFace(hp) + 0.5) { b.message('error', 'Back angle too large for the rear apron between the stiles.'); b.abort(); return; }
 
-    // ---- zijframes: voorpoot + achterpoot + zijzarge, rugstijl tegen de achterpoot ----
+    // ---- side frames: front leg + rear leg + side apron, back stile against the rear leg ----
     const nr0 = 60 / cb, rp = '21x95', { t: tr, w: wr } = parseSize(rp), sp = 10;
     const nr = Math.max(2, Math.floor((p.backHeight - 60 + sp) / (wr + sp)));
     const backTop = H + (nr0 + nr * (wr + sp) - sp) * cb;
@@ -60,12 +60,12 @@ export default {
         const xa = s > 0 ? xIn - kd : -xIn;
         cornerBlock(A, { from: [xa, ya, zS], to: [xa + kd, ya + 45, zk], extra: cleatExtra, targets: [{ dir: [s, 0, 0], thickness: tz, label: 'block–apron' }, { dir: [0, e, 0], thickness: pp, label: 'block–leg' }] });
       }
-      // rugstijl binnen tegen de achterpoot; bovenkant achter afgeschuind (c = 12)
+      // back stile inside against the rear leg; bevelled at the top rear (c = 12)
       const xs = s > 0 ? X - 2 * pp : -X + pp, c = 12;
       const F = [frontFace(backTop), backTop], Bk = [F[0] + pp * cb, F[1] - pp * sb];
       const P = (yz) => [xs, yz[0], yz[1]];
       b.part({ name: 'Back stile', section: leg, poly: [P([frontFace(zS), zS]), P([frontFace(zS) + wh, zS]), P([Bk[0] - c * sb, Bk[1] - c * cb]), P([Bk[0] - c * cb, Bk[1] + c * sb]), P(F)], n: [1, 0, 0], as: norm([0, tb, 1]), length: (backTop - zS) / cb, angleA: p.backAngle - 90, angleB: 0, remark: `bottom at ${p.backAngle - 90}° (horizontal when installed), top square with the rear corner chamfered 12 mm; inside against the rear leg` });
-      // van buiten door de achterpoot in de stijl, verzonken en gestopt (houtplugje) + lijm
+      // from outside through the rear leg into the stile, countersunk and filled (wood plug) + glue
       for (const z of [zS + 15, (zS + H) / 2, H - 15]) {
         const y0 = Math.max(frontFace(z), yo - pp) + 8, y1 = Math.min(frontFace(z) + wh, yo) - 8;
         b.screw({ pos: [s * X, (y0 + y1) / 2, z], dir: [-s, 0, 0], through: pp, insertion: 25, type: 'structuralScrew5', label: 'rear leg–back stile (from outside, countersunk + wood plug, + glue)' });
@@ -77,7 +77,7 @@ export default {
     }
     b.article('woodDowel', plugs.length, 'wood plugs Ø10 over the countersunk screws in the rear legs (glue in, plane flush)');
 
-    // ---- voorzarge (hoekklossen) en achterzarge tussen de stijlen (schuin geschroefd) ----
+    // ---- front apron (corner blocks) and rear apron between the stiles (angled screws) ----
     b.block({ name: 'Front apron', section: apron, min: [-(X - pp), Yv + recess, zS], max: [X - pp, Yv + recess + tz, hp] });
     for (const e of [1, -1]) {
       const xa = e > 0 ? X - pp - 45 : -(X - pp);
@@ -91,7 +91,7 @@ export default {
     }
     b.glue(2);
 
-    // ---- hoekbalkjes 21 × 33 onder de zitting (zij en voor); de zitting wordt er van onderaf door geschroefd ----
+    // ---- corner cleats 21 × 33 under the seat (sides and front); the seat is screwed through them from below ----
     const hb = (name, min, max, dir, n, lang) => {
       b.block({ name, section: '21x33', min, max, remark: 'against the apron, top flush; glue and screw' });
       for (let i = 0; i < n; i++) {
@@ -100,14 +100,14 @@ export default {
         b.screw({ pos, dir, through: 21, insertion: 14, type: 'woodScrew', label: 'corner cleat–apron (+ glue)' });
       }
     };
-    const yhb1 = frontFace(hp - 33) - 2;                                   // vrij van de schuine rugstijl
+    const yhb1 = frontFace(hp - 33) - 2;                                   // clear of the sloping back stile
     for (const s of [1, -1]) {
       const x0 = s > 0 ? xIn - 21 : -xIn;
       hb('Side corner cleat', [x0, Yv + recess + tz + 21, hp - 33], [x0 + 21, yhb1, hp], [s, 0, 0], 2, false);
     }
     hb('Front corner cleat', [-(xIn - 21), Yv + recess + tz, hp - 33], [xIn - 21, Yv + recess + tz + 21, hp], [0, -1, 0], 3, true);
 
-    // ---- zitting: verlijmde planken over de volle breedte tot de achterpoten, strook tussen de stijlen ----
+    // ---- seat: glued boards over the full width up to the rear legs, strip between the stiles ----
     b.begin('Seat', 'boards glued, at the back a ripped strip between the back stiles; screwed from below');
     const pl = distribution(Ys0, yo - pp, 95, 0, 'full');
     for (const q of pl) {
@@ -125,8 +125,8 @@ export default {
     b.glue(2);
     b.end();
 
-    // ---- rugplanken vóór de stijlen, van achteren geschroefd ----
-    const d = [0, sb, cb], nV = [0, -cb, sb], XR = X;                    // rug even breed als de zitting (boven de zitting zit de poot er niet)
+    // ---- back slats in front of the stiles, screwed from behind ----
+    const d = [0, sb, cb], nV = [0, -cb, sb], XR = X;                    // back as wide as the seat (above the seat the leg is not there)
     for (let i = 0; i < nr; i++) {
       const sa = nr0 + i * (wr + sp), se = sa + wr;
       const Q = (s2, x) => [x, frontFace(H) + s2 * d[1] + nV[1] * tr, H + s2 * d[2] + nV[2] * tr];
@@ -142,7 +142,7 @@ export default {
     b.bending({ name: 'Seat (person 100 kg)', L: 2 * (xIn - 10.5), t: tt, w: yo - pp - Ys0, n: 1, P: 1000 });
     b.tilt({ name: 'leaning back (20 kg horizontally against the back, with a person of 80 kg)', P: 200, armLoad: backTop, armWeight: Math.max(1, yo), extraKg: 80, advice: 'Smaller back angle or lower back.' });
 
-    // ---- maten en info ----
+    // ---- sizes and info ----
     b.size('front', [-X, 0, 0], [X, 0, 0], 'h', 'lower', 0);
     b.size('front', [-X, 0, 0], [-X, 0, H], 'v', 'left', 0);
     b.size('side', [0, Ys0, 0], [0, yo, 0], 'h', 'lower', 0);

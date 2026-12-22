@@ -1,10 +1,9 @@
-// Salontafel met opbergvak: vier poten met een diepe zarge (twee planken verlijmd), een bodem van planken op
-// bodemlatten en het blad als klep op klampen, aan de achterkant met scharnieren en twee dekselhouders (gasveer) –
-// zoals de gangbare "soffbord med förvaring" met een opklapbaar blad. Massief vuren, geen plaatmateriaal.
-//  - zijframes: 2 poten + korte zarge met hoekklossen (bouwsteen hoekklos), dan de lange zarges;
-//  - bodem: bodemlatten 21 × 33 tegen de onderkant van de zarges, planken dwars erop; tussen de poten een
-//    gerepte eindstrook, zodat de bodem helemaal dicht is (plantentrap-les);
-//  - klep: bouwsteen deksel (planken van onderaf door de klampen), greepgat, scharnier.
+// Coffee table with storage: four legs with a deep apron (two boards glued), a bottom of boards on laths and the top as a flap
+// on ledges, hinged at the rear with two lid stays (gas spring). Solid spruce, no sheets.
+//  - side frames: 2 legs + short apron with corner blocks, then the long aprons;
+//  - bottom: laths 21 × 33 against the lower edge of the aprons, boards across; between the legs a ripped end strip, so the
+//    bottom is completely closed;
+//  - flap: block lid (boards from below through the ledges), grip hole, hinge.
 import { parseSize } from '../core/catalogue.js';
 import { axes, cornerBlock, distribution } from '../blocks/basis.js';
 import { lid, gripHole, hinge } from '../blocks/lid.js';
@@ -34,30 +33,30 @@ export default {
 
   build(p, b) {
     const A = axes(b);
-    const { t, w } = parseSize(p.board);              // klepplank
+    const { t, w } = parseSize(p.board);              // flap board
     const { t: pp } = parseSize(p.leg);
-    const tz = 21, recess = 5;                         // zarge 21 dik, 5 mm terug van de buitenkant poot (schaduwvoeg)
+    const tz = 21, recess = 5;                         // apron 21 thick, 5 mm back from the outside of the leg (shadow gap)
     const zp = APRON[p.apron].boards, hz = zp[0] + zp[1];
-    const hl = 33, tb = 21;                           // bodemlat 21 × 33 rechtop, bodemplank 21 dik
-    // overstek: de buitenste klepplank moet ≥ 32 mm op de klamp liggen (die valt 8 mm binnen de zarge)
-    // (de planken worden gelijk verdeeld over de breedte, dus de echte plankbreedte telt)
+    const hl = 33, tb = 21;                           // bottom lath 21 × 33 upright, bottom board 21 thick
+    // overhang: the outer flap board needs ≥ 32 mm on the ledge (8 mm inside the apron); the boards are divided equally over the
+    // width, so the real board width counts
     const L = p.length, B = p.width;
     const boards = distribution(-B / 2, B / 2, w, 2, 'equal'), bw = boards[0].a1 - boards[0].a0;
     let ov = p.overhang;
     const maxOv = Math.floor((bw - recess - tz - 8 - 32) / 5) * 5;
     if (ov > maxOv) { ov = Math.max(10, maxOv); b.adjusted(`Flap overhang limited to ${ov} mm: the front and rear boards (${Math.round(bw)} mm wide) must still rest ≥ 32 mm on the ledges.`); }
     const X = L / 2 - ov, Y = B / 2 - ov;
-    const hp = p.height - t;                          // bovenkant poten en zarge = onderkant klep
-    const z0 = hp - hz;                               // onderkant zarge
+    const hp = p.height - t;                          // top of legs and apron = underside of the flap
+    const z0 = hp - hz;                               // underside of the apron
     if (z0 < 120) { b.message('error', `Too low for this apron: ${Math.round(z0)} mm is left under the apron (at least 120).`); b.abort(); return; }
-    const xIn = X - recess - tz, yIn = Y - recess - tz; // binnenkant zarges
-    const lx = 2 * (X - pp), ly = 2 * (Y - pp);       // tussen de poten
-    const kd = pp - tz - recess;                       // diepte hoekklos (binnen de schaduw van de poot)
-    const zb = z0 + hl + tb;                          // bovenkant bodem: de hoekklossen beginnen daar
+    const xIn = X - recess - tz, yIn = Y - recess - tz; // inside of the aprons
+    const lx = 2 * (X - pp), ly = 2 * (Y - pp);       // between the legs
+    const kd = pp - tz - recess;                       // depth of the corner block (within the shadow of the leg)
+    const zb = z0 + hl + tb;                          // top of the bottom: the corner blocks start there
     const cleatExtra = kd < 44.99 ? { rip: Math.min(45, kd), ripCuts: 1 } : {};
     const kdk = Math.min(45, kd);
 
-    // ---- zarge: twee planken op elkaar verlijmd, met hoekklossen aan de poten ----
+    // ---- apron: two boards glued on top of each other, with corner blocks on the legs ----
     const apron = (name, min, max) => {
       let z = min[2];
       zp.forEach((hw, i) => {
@@ -92,7 +91,7 @@ export default {
       }
     }
 
-    // ---- bodem: latten tegen de zarges, planken dwars erop; eindstroken tussen de poten ----
+    // ---- bottom: laths against the aprons, boards across; end strips between the legs ----
     b.begin('Bottom', 'bottom slats against the aprons, boards across them, screwed from below');
     const lat = (min, max, dir, n, lang) => {
       b.block({ name: 'Bottom slat', section: '21x33', min, max, remark: 'bottom flush with the apron; glue and screw' });
@@ -126,8 +125,8 @@ export default {
     b.glue(2);
     b.end();
 
-    // ---- klep: planken op klampen, scharnieren achter, dekselhouders, greepgat ----
-    const kx = X - pp - 45 - 40;                      // klampen vrij van de hoekklossen
+    // ---- flap: boards on ledges, hinges at the rear, lid stays, grip hole ----
+    const kx = X - pp - 45 - 40;                      // ledges clear of the corner blocks
     const latX = L > 1150 ? [-kx, 0, kx] : [-kx, kx];
     const { t: tk, w: hk } = parseSize('21x69');
     if (hp - hk < zb + 20) { b.message('error', 'Bay too shallow for the ledges of the flap.'); b.abort(); return; }
@@ -140,7 +139,7 @@ export default {
     for (const sx of [1, -1]) b.hardware({ id: 'lidStay', count: sx > 0 ? 1 : 0, pos: [sx * xIn, yIn - kdk - 120, hp - 30], n: [-sx, 0, 0], as: [0, 1, 0], size: [140, 25, 4], label: 'flap stay (gas strut)', explanation: 'holds the flap open and slows its closing (soft-close)' });
     b.bending({ name: 'Flap board (leaning, feet on it)', L: latX.length === 3 ? kx : 2 * kx, t, w: bw, n: 2, P: 500 });
 
-    // ---- maten en info ----
+    // ---- sizes and info ----
     const liter = Math.round((2 * xIn * 2 * yIn * (hp - hk - zb)) / 1e6);
     b.infoLine('Outside dimension (L × W × H)', `${L} × ${B} × ${p.height} mm`);
     b.infoLine('Storage compartment', `± ${liter} litres, ${Math.round(hp - zb)} mm high (under the ledges ${Math.round(hp - hk - zb)} mm)`);

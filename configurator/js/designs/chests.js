@@ -1,4 +1,4 @@
-// Presets van de kistfamilie (zie kist.js).
+// Presets of the chest family (see chest.js).
 import { makeChest } from './chest.js';
 
 export const cushionChest = makeChest({ // #25
@@ -16,7 +16,7 @@ export const toyChest = makeChest({ // #75
   safety: 'Children: the lid stays are soft-close (lid support), so the lid does not fall on fingers; leave a gap or drill ventilation holes.',
 });
 
-export const woodChest = makeChest({ // #27-klein / #84
+export const woodChest = makeChest({ // #27 small / #84
   id: 'storageChest', name: 'Storage chest (shed/patio)', sv: 'Förvaringslåda', category: 'Storage', outside: true,
   description: 'Simple chest for firewood, outdoor toys or tools.',
   std: { length: 900, width: 500, height: 500, board: '22x95', handles: 'handle' },
@@ -37,5 +37,4 @@ export const storageBox = makeChest({ // #68
   range: { length: [360, 700], width: [300, 450], height: [200, 400] },
 });
 
-/** De ontwerpen in dit bestand (voor het register in index.js). */
 export const designs = [cushionChest, toyChest, woodChest, storageBench, storageBox];

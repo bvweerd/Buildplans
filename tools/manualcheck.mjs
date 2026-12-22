@@ -1,7 +1,7 @@
-// Controle van de montagehandleidingen: valt er iets buiten de pagina of buiten het kader van een stap?
-// Rendert alle bladen in de browser en meet elk element (tekst, vlak, lijn).
-//   node tools/handleidingcheck.mjs [id …]              Nederlands
-//   TAAL=en node tools/handleidingcheck.mjs [id …]      Engels of Zweeds (TAAL=sv): langere teksten
+// Checks the assembly manuals: does anything fall outside the page or the frame of a step? Renders every page in the browser
+// and measures every element (text, face, line).
+//   node tools/manualcheck.mjs [id …]                English
+//   UI_LANG=nl node tools/manualcheck.mjs [id …]     Dutch or Swedish (UI_LANG=sv): longer texts
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';

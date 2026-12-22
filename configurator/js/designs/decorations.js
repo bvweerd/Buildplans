@@ -1,4 +1,4 @@
-// Seizoen en decoratie: fotolijst, kerstboom, adventskandelaar, kerststal, midzomerstang.
+// Seasonal and decorative: picture frame, Christmas tree, advent candle holder, nativity stable, midsummer pole.
 import { parseSize } from '../core/catalogue.js';
 import { finishParameter, number, sizeChoice } from '../blocks/parameters.js';
 import { inside, norm } from '../core/geo.js';
@@ -20,13 +20,13 @@ export const pictureFrame = { // #57
     const { t, w } = parseSize(p.list);
     const B = p.insideB, H = p.insideH;
     const Bo = B + 2 * w, Ho = H + 2 * w;
-    // lijst staat rechtop in het XZ-vlak, dikte langs Y
+    // the frame stands upright in the XZ plane, thickness along Y
     const piece = (name, pts, as, L) => b.part({ name, section: p.list, poly: pts.map(([x, z]) => [x, 0, z]), n: [0, 1, 0], as, length: L, angleA: 45, angleB: 45, remark: 'mitre 45° (trapezium)' });
     piece('Bottom rail', [[-Bo / 2, 0], [Bo / 2, 0], [B / 2, w], [-B / 2, w]], [1, 0, 0], Bo);
     piece('Top rail', [[-B / 2, Ho - w], [B / 2, Ho - w], [Bo / 2, Ho], [-Bo / 2, Ho]], [1, 0, 0], Bo);
     piece('Side batten', [[-Bo / 2, 0], [-B / 2, w], [-B / 2, Ho - w], [-Bo / 2, Ho]], [0, 0, 1], Ho);
     piece('Side batten', [[Bo / 2, 0], [Bo / 2, Ho], [B / 2, Ho - w], [B / 2, w]], [0, 0, 1], Ho);
-    for (const [sx, sz] of [[-1, 0], [1, 0], [-1, 1], [1, 1]]) b.glueLineStrokeLine([sx * B / 2, 0, sz ? Ho - w : w], [sx * Bo / 2, 0, sz ? Ho : 0]);   // verstekken
+    for (const [sx, sz] of [[-1, 0], [1, 0], [-1, 1], [1, 1]]) b.glueLineStrokeLine([sx * B / 2, 0, sz ? Ho - w : w], [sx * Bo / 2, 0, sz ? Ho : 0]);   // mitres
     b.glue(4);
     b.message('info', `Rout a 8 × ${Math.min(10, t - 6)} mm rebate on the back (router, rebate bit). Have the glass/mirror and backing board (e.g. plywood 4 mm) cut to ${B + 16} × ${H + 16} mm.`);
     b.size('front', [-Bo / 2, 0, Ho], [Bo / 2, 0, Ho], 'h', 'upper', 0);
@@ -55,7 +55,7 @@ export const christmasTree = { // #91
     const H = p.height, Bmax = p.width, n = p.laths;
     const foot = '45x45', post = '45x45', lat = '21x43';
     const Lv = Math.max(400, Bmax * 0.6);
-    // kruisvoet: doorlopend stuk langs X, twee halve stukken langs Y er tegenaan (zelfde niveau)
+    // cross foot: continuous piece along X, two half pieces along Y against it (same level)
     b.begin('Cross base', 'continuous piece with two half pieces against it');
     b.block({ name: 'Long base', visible: 'upper', section: foot, min: [-Lv / 2, -22.5, 0], max: [Lv / 2, 22.5, 45] });
     b.block({ name: 'Half base', visible: 'upper', section: foot, min: [-22.5, -Lv / 2, 0], max: [22.5, -22.5, 45] });
@@ -64,7 +64,7 @@ export const christmasTree = { // #91
     b.block({ name: 'Centre post', section: post, min: [-22.5, -22.5, 45], max: [22.5, 22.5, H] });
     b.screw({ pos: [0, 0, 0], dir: [0, 0, 1], through: 45, receive: 200, insertion: 60, type: 'structuralScrew6', label: 'foot–post (from below)' });
     for (const s of [1, -1]) b.screw({ fromRear: true, pos: [12, -s * 22.5, 22.5], dir: [0, s, 0], through: 45, receive: 100, insertion: 40, type: 'structuralScrew5', label: 'long base–half base' });
-    // vier schoortjes (45°) van de paal naar de voetarmen – geen hoekijzers (hoekijzer-les 2)
+    // four small braces (45°) from the pole to the feet – no brackets
     const rS = Math.min(160, Lv / 2 - 22.5 - 40);
     for (const d of [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0]]) {
       const n = d[0] ? [0, 1, 0] : [1, 0, 0];
@@ -73,7 +73,7 @@ export const christmasTree = { // #91
     }
     const z0 = 250, z1 = H - 80;
     if ((z1 - z0) / Math.max(1, n - 1) < 50) { b.message('error', `Too many slats for this height (min. 50 mm between the slats): max. ${Math.floor((z1 - z0) / 50) + 1}.`); b.abort(); return; }
-    const surfaces = [[0, -1], [1, 0], [0, 1], [-1, 0]];     // lat tegen voorkant, rechts, achter, links van de paal
+    const surfaces = [[0, -1], [1, 0], [0, 1], [-1, 0]];     // lath against the front, right, rear, left of the pole
     for (let i = 0; i < n; i++) {
       const z = z0 + (i * (z1 - z0)) / Math.max(1, n - 1);
       const L = Bmax * (1 - (i / n) * 0.9);
@@ -98,8 +98,7 @@ export const christmasTree = { // #91
   },
 };
 
-/** De ontwerpen in dit bestand (voor het register in index.js). */
-// ===================================================================== adventskandelaar
+// ===================================================================== advent candle holder
 export const adventCandlestick = { // #92
   id: 'adventCandlestick', name: 'Advent candle holder', sv: 'Adventsljusstake', category: 'Seasonal & decoration', outside: false,
   description: 'Wooden block for four Advent candles in metal candle cups. Simple, Scandinavian.',
@@ -126,7 +125,7 @@ export const adventCandlestick = { // #92
   },
 };
 
-// ===================================================================== kerststal
+// ===================================================================== nativity stable
 export const nativity = { // #90
   id: 'nativity', name: 'Nativity stable', sv: 'Julkrubba', category: 'Seasonal & decoration', outside: false,
   description: 'Open stable with a gable roof for Christmas figures: bottom, back wall with pointed gable, two front posts and roof boards.',
@@ -134,17 +133,17 @@ export const nativity = { // #90
   groups: () => ['planed'],
   fixMat: () => 'galvanised',
   build(p, b) {
-    const W = p.width, D = p.depth, X = W / 2, he = Math.round(W * 0.55), hn = he + Math.round(W * 0.3);   // goot- en nokhoogte
+    const W = p.width, D = p.depth, X = W / 2, he = Math.round(W * 0.55), hn = he + Math.round(W * 0.3);   // eaves and ridge height
     const tb = 15, a = Math.atan2(hn - he, X), ca = Math.cos(a), sa = Math.sin(a);
     for (const [y0, y1] of equalBoards(-D / 2, D / 2, 95, 0)) { const bd = b.block({ name: 'Bottom', section: '15x95', min: [-X - 20, y0, 0], max: [X + 20, y1, tb], rip: ripSize(y1 - y0, 95), ripCuts: 1, remark: 'glue boards into a panel' }); bd.glued = true; }
-    // achterwand: verticale planken, bovenkant volgt het dak
+    // rear wall: vertical boards, top follows the roof
     const yA = D / 2 - tb, zr = (x) => he + (hn - he) * (1 - Math.abs(x) / X);
     for (const [x0, x1] of equalBoards(-X, X, 95, 2)) {
       const pts = [[x0, yA, tb], [x1, yA, tb], [x1, yA, zr(x1)], ...(x0 < 0 && x1 > 0 ? [[0, yA, hn]] : []), [x0, yA, zr(x0)]];
       b.part({ name: 'Back panel board', section: '15x95', poly: pts, n: [0, 1, 0], as: [0, 0, 1], length: Math.max(zr(x0), zr(x1), x0 < 0 && x1 > 0 ? hn : 0) - tb, angleB: +(a * 180 / Math.PI).toFixed(0), rip: ripSize(x1 - x0, 95), ripCuts: 1 });
       b.screw({ pos: [(x0 + x1) / 2, D / 2 - 7.5, 0], dir: [0, 0, 1], through: tb, receive: 60, insertion: 12, type: 'woodScrew', label: 'bottom–back panel (from below)' });
     }
-    // voorpaaltjes en voorgevel-spanten
+    // front posts and rafters of the front gable
     for (const s of [1, -1]) {
       const x0 = s > 0 ? X - 21 : -X;
       const h = 30 / ca;
@@ -152,21 +151,21 @@ export const nativity = { // #90
       b.screw({ pos: [x0 + 10.5, -D / 2 + 21.5, 0], dir: [0, 0, 1], through: tb, receive: 100, insertion: 25, type: 'woodScrew', label: 'bottom–post (+ glue)' });
       const xr = s > 0 ? X : -X, xr2 = 0;
       b.part({ name: 'Front rafter', section: '21x43', poly: [[xr, -D / 2, he - h], [xr2, -D / 2, hn - h], [xr2, -D / 2, hn], [xr, -D / 2, he]], n: [0, 1, 0], as: norm([-s * X, 0, hn - he]), length: X / ca, angleA: +(a * 180 / Math.PI).toFixed(0), angleB: +(90 - a * 180 / Math.PI).toFixed(0), rip: 30, remark: 'ripped to 30, bottom rests on the post' });
-      { const xs = s * (X - 10.5), ztop = he + 10.5 * Math.tan(a);   // spant op het paaltje
+      { const xs = s * (X - 10.5), ztop = he + 10.5 * Math.tan(a);   // rafter on the post
         b.screw({ pos: [xs, -D / 2 + 10.5, ztop], dir: [0, 0, -1], through: h + 10.5 * Math.tan(a), receive: he - h - tb, insertion: 20, type: 'woodScrew', label: 'rafter–post (+ glue, under the roof)' }); }
     }
-    // dak: per kant planken langs de diepte, in het dakvlak
+    // roof: per side boards along the depth, in the roof plane
     for (const s of [1, -1]) {
       const d = [s * ca, 0, -sa], nrm = [s * sa, 0, ca];
       const Ls = X / ca + 30, R = [0, 0, hn];
-      // nok gesloten: de rechter helft loopt door tot over de linker, de linker stopt eronder (geen V-gleuf)
+      // ridge closed: the right half runs over the left one, the left stops below it (no V-groove)
       const s2a = Math.sin(2 * a), uStart = s > 0 ? -tb / s2a : (tb * Math.cos(2 * a)) / s2a;
       for (const [s0, s1] of equalBoards(uStart, Ls, 95, 0)) {
         const Q = (u, y) => [R[0] + u * d[0], y, R[2] + u * d[2]];
         b.part({ name: 'Roof board', section: '15x95', poly: [Q(s0, -D / 2 - 20), Q(s1, -D / 2 - 20), Q(s1, D / 2 + 10), Q(s0, D / 2 + 10)], n: nrm, as: [0, 1, 0], length: D + 30, rip: ripSize(s1 - s0, 95), ripCuts: 1 });
-        // op het voorspant en op de achterwand: 2 schroefjes per plank per steunpunt
-        const lo = s0 + 10, hi = Math.min(s1 - 10, Ls - 30 - 8);   // niet in de overstek voorbij de gevel
-        // twee schroefjes die in hetzelfde onderdeel eronder vallen (de achterwand bestaat uit losse planken)
+        // on the front rafter and on the rear wall: 2 small screws per board per support
+        const lo = s0 + 10, hi = Math.min(s1 - 10, Ls - 30 - 8);   // not in the overhang past the gable
+        // two screws that land in the same part below (the rear wall consists of loose boards)
         const lower = (u, y) => { const q = Q(u, y); return b.parts.find((e) => e.name !== 'Roof board' && inside(e, [q[0] - nrm[0] * 5, y, q[2] - nrm[2] * 5], -3) && inside(e, [q[0] - nrm[0] * 14, y, q[2] - nrm[2] * 14], -3)); };
         const pair = (y) => {
           const us = []; for (let u = lo; u <= hi + 0.01; u += 2) us.push(u);
@@ -189,7 +188,7 @@ export const nativity = { // #90
   },
 };
 
-// ===================================================================== midzomerstang
+// ===================================================================== midsummer pole
 export const midsummerPole = { // #93
   id: 'midsummerPole', name: 'Midsummer pole (maypole)', sv: 'Midsommarstång', category: 'Seasonal & decoration', outside: true,
   description: 'Upright pole with cross beam and two rings, to be covered with birch branches and flowers. Bottom 60 cm in the ground or in a ground socket.',
@@ -202,7 +201,7 @@ export const midsummerPole = { // #93
     b.block({ name: 'Cross beam', section: '45x95', chamfer: { direction: [0, 0, -1], size: 30 },  min: [-Lb / 2, -47.5 - 45, zd], max: [Lb / 2, -47.5, zd + 95], remark: 'round the ends' });
     b.bolt({ pos: [0, -92.5, zd + 30], dir: [0, 1, 0], clamp: 140, d: 10, label: 'cross beam–post' });
     b.bolt({ pos: [0, -92.5, zd + 70], dir: [0, 1, 0], clamp: 140, d: 10, label: 'cross beam–post' });
-    // twee ringen (groen, ijzerdraad + takken) aan de uiteinden
+    // two rings (green: wire + branches) at the ends
     const R = 330, r = 270, N = 16;
     for (const s of [1, -1]) {
       const xc = s * (Lb / 2 - 60), zc = zd - R;
@@ -223,5 +222,4 @@ export const midsummerPole = { // #93
   },
 };
 
-/** De ontwerpen in dit bestand (voor het register in index.js). */
 export const designs = [pictureFrame, christmasTree, adventCandlestick, nativity, midsummerPole];

@@ -1,6 +1,6 @@
-// Wandwijnrek: staande balken 45 × 95 tegen de muur met schuin geboorde gaten voor de flessenhals. De fles steekt
-// schuin omhoog naar voren (etiket zichtbaar), zoals de gangbare "vinhållare för vägg". Geen losse delen: elke
-// staander hangt met 2 verzonken muurschroeven + pluggen aan de muur, de gaten gestopt met een houtplugje.
+// Wall wine rack: upright beams 45 × 95 against the wall with holes for the bottle neck drilled at an angle. The bottle sticks up and out to the
+// front (label visible), like the usual "vinhållare för vägg". No loose parts: every upright hangs on the wall with 2 countersunk wall screws +
+// plugs, the holes filled with a wood plug.
 import { parseSize } from '../core/catalogue.js';
 import { finishParameter } from '../blocks/parameters.js';
 
@@ -25,20 +25,20 @@ export default {
   fixMat: () => 'galvanised',
 
   build(p, b) {
-    const { t, w } = parseSize(p.beam);                  // t = diepte (van de muur af), w = breedte (zichtvlak)
+    const { t, w } = parseSize(p.beam);                  // t = depth (from the wall), w = width (visible face)
     const a = (p.corner * Math.PI) / 180, ca = Math.cos(a), sa = Math.sin(a);
     const n = p.bottles, k = p.columns;
     const dHole = 32;
-    // hart-op-hart: de flessen liggen evenwijdig; loodrecht op hun as ≥ fles + 12 mm ruimte om te pakken
+    // centres: the bottles lie parallel; square to their axis ≥ bottle + 12 mm of room to grip
     const pitch = Math.ceil((BOTTLE.d + 12) / ca / 5) * 5;
-    const end = 70;                                    // hout boven het bovenste en onder het onderste gat
+    const end = 70;                                    // timber above the top and below the bottom hole
     const L = (n - 1) * pitch + 2 * end;
-    const column = Math.max(w, BOTTLE.d) + 60;             // hart-op-hart kolommen: flessen ernaast niet tegen elkaar
-    const z0 = 0;                                       // onderkant rek (aan de muur op ± 900 mm)
+    const column = Math.max(w, BOTTLE.d) + 60;             // column centres: neighbouring bottles do not touch
+    const z0 = 0;                                       // underside of the rack (on the wall at ± 900 mm)
     const xs = Array.from({ length: k }, (_, i) => (i - (k - 1) / 2) * column);
     if (w - dHole < 2 * 18) { b.message('error', `Beam ${p.beam} too narrow for holes Ø${dHole}.`); b.abort(); return; }
 
-    // fles ter illustratie (alleen 3D/tekening): hals door het gat tot vlak voor de muur, schouder ± 60 mm voor de balk
+    // bottle as an illustration (only 3D/drawing): neck through the hole to just before the wall, shoulder ± 60 mm in front of the beam
     const u = [0, -ca, sa], e1 = [1, 0, 0], e2 = [0, sa, ca];
     const at = (c, sAs, r, th) => c.map((v, i) => v + u[i] * sAs + r * (Math.cos(th) * e1[i] + Math.sin(th) * e2[i]));
     const cylinder = (name, c, s0, s1, d, colour) => b.cladding({ name, poly: Array.from({ length: 8 }, (_, j) => at(c, s0, d / 2, (j * Math.PI) / 4 + Math.PI / 8)), n: u, as: e1, t: s1 - s0, colour, seeThrough: 0.8 });
@@ -47,20 +47,20 @@ export default {
       cylinder('Bottle', c, 60, 60 + 220, BOTTLE.d, '#1f3d2b');
     };
     for (const xc of xs) {
-      if (xc !== xs[0]) b.newOnesUnit();               // elke staander hangt los aan de muur
+      if (xc !== xs[0]) b.newOnesUnit();               // every upright hangs on the wall by itself
       b.block({ name: 'Upright', section: p.beam, min: [xc - w / 2, -t, z0], max: [xc + w / 2, 0, z0 + L], chamfer: [{ direction: [0, 0, 1], size: 20 }, { direction: [0, 0, -1], size: 20 }], remark: `lightly round over all edges; ${n} holes Ø${dHole} at ${p.corner}°` });
-      // halsgaten: van voren schuin naar beneden-achter geboord, zodat de fles schuin omhoog naar voren steekt
+      // neck holes: drilled from the front down to the rear, so the bottle sticks up to the front
       for (let i = 0; i < n; i++) {
         const z = z0 + end + i * pitch;
         b.hole({ pos: [xc, -t, z], dir: [0, ca, -sa], d: dHole, L: t / ca, label: `neck hole Ø${dHole} at ${p.corner}° (Forstner bit, drilling jig)` });
         if (p.showBottles) bottle([xc, -t, z]);
       }
-      // ophangen: 2 verzonken muurschroeven tussen de gaten in (boven en onder), gat gestopt met een houtplugje
+      // hanging: 2 countersunk wall screws between the holes (top and bottom), hole filled with a wood plug
       for (const z of [z0 + end / 2, z0 + L - end / 2]) b.hole({ pos: [xc, -t, z], dir: [0, 1, 0], d: 10, L: t, label: 'wall: screw 6 × 80 + plug, Ø10 countersunk and filled with a wood plug' });
     }
     b.article('woodDowel', 2 * k, 'wood plug Ø10 over the countersunk wall screw (glue in, plane flush)');
 
-    // ---- maten en info ----
+    // ---- sizes and info ----
     const X0 = xs[0] - w / 2, X1 = xs[k - 1] + w / 2;
     b.size('front', [X0, 0, z0 + L], [X1, 0, z0 + L], 'h', 'upper', 0);
     if (k > 1) b.size('front', [xs[0], 0, z0], [xs[1], 0, z0], 'h', 'lower', 0);

@@ -1,9 +1,8 @@
 import { BX, PC_B } from './structure.js';
 import { SY, parts, nl } from './helpers.js';
 
-// syll (langs beide zijden, op zijn kant), naden midden in een vak met een lasplaat
-// de syll eindigt gelijk met de buitenkant van de eindbogen (geen stompje); daar geen bout (te dicht bij de kopse
-// kant): de eindboog en het eind van de syll staan elk met een eigen hoekanker op de poer
+// Sill (along both sides, on edge), joints in the middle of a bay with a splice plate. The sill ends flush with the outside of the end
+// arches (no stub); no bolt there (too close to the end): the end arch and the end of the sill each have their own bracket on the footing.
 export function solePlate(b, p, k) {
   const { B, L, spacing, xs } = k;
   const middle = xs.slice(0, -1).map((x) => x + BX + (spacing - BX) / 2), SO = 0;
@@ -20,19 +19,18 @@ export function solePlate(b, p, k) {
   return { middle };
 }
 
-// fundering: poeren onder de syll, om de ± 2 m
-// de syll (45 × 145 op zijn kant) loopt door over de poeren; de boogvoeten ertussen drukken erop (verticaal: sterke
-// as, spatkracht: zwakke as). Doorlopende ligger, de voeten als verdeelde last q = F / hoh: M ≈ q·Ls² / 10; tweeassige buiging met km 0,7. Eén anker
-// per poer (syll + boogvoet); de andere voeten zitten met twee slotbouten aan de syll vast.
+// foundation: footings under the sill, every ± 2 m. The sill (45 × 145 on edge) runs over the footings; the arch feet between them press on
+// it (vertical: strong axis, thrust: weak axis). Continuous beam, the feet as a uniform load q = F / spacing: M ≈ q·Ls² / 10; biaxial
+// bending with km 0.7. One anchor per footing (sill + arch foot); the other feet are fixed to the sill with two carriage bolts.
 export function foundation(b, p, k) {
   const { B, L, h, spacing, nB, check, xs } = k;
-  const solePlateOk = (st) => { const Ls = st * spacing, m = (F) => ((F / spacing) * Ls * Ls) / 10; return st === 1 || check.feet.every((v) => { const sy = m(v.V) / ((45 * 145 * 145) / 6), sz = m(v.H) / ((145 * 45 * 45) / 6); return Math.max(sy + 0.7 * sz, 0.7 * sy + sz) <= v.fmd; }); };   // EN 1995 6.1.6, km 0,7
-  // of een doorlopende betonband rondom (keuze): de syll ligt overal op, elke boogvoet met een hoekanker op de band
+  const solePlateOk = (st) => { const Ls = st * spacing, m = (F) => ((F / spacing) * Ls * Ls) / 10; return st === 1 || check.feet.every((v) => { const sy = m(v.V) / ((45 * 145 * 145) / 6), sz = m(v.H) / ((145 * 45 * 45) / 6); return Math.max(sy + 0.7 * sz, 0.7 * sy + sz) <= v.fmd; }); };   // EN 1995 6.1.6, km 0.7
+  // or a continuous concrete strip all round (choice): the sill is supported everywhere, every arch foot with a bracket on the strip
   const band = p.foundation === 'band', atF = band ? 'band' : 'footing';
   const stFooting = band ? 1 : [4, 3, 2, 1].find((st) => st === 1 || (st * spacing <= PC_B + 10 + 1 && solePlateOk(st)));
   const footingX = new Set([...xs.filter((_, i) => i % stFooting === 0), xs[nB]]);
   const footingText = band ? 'concrete kerb all round' : stFooting === 1 ? 'under every arch foot' : `every ${stFooting} arches (${nl((stFooting * spacing) / 1000, 2)} m)`;
-  // betonband 400 hoog (bovenkant = onderkant syll), onder de syll en de boogvoet (25 mm rand), dwars onder de voetregels
+  // concrete strip 400 high (top = underside of the sill), under the sill and the arch foot (25 mm edge), across under the bottom rails
   const BH = 400, bW = Math.max(200, Math.ceil((45 + h + 50) / 10) * 10), bWk = 200;
   let bandM3 = 0, bandL = 0;
   if (band) {

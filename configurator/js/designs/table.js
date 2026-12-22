@@ -1,6 +1,5 @@
-// Generieke tafel / kruk / bank zonder rug: vier poten, zarge met hoekklossen,
-// blad (plaat, losse planken of verlijmd), optioneel onderplank.
-// maakTafel(preset) levert een volledig ontwerp-object op.
+// Generic table / stool / backless bench: four legs, apron with corner blocks, top (sheet, loose boards or glued), optional bottom shelf.
+// makeTable(preset) returns a complete design object.
 import { parseSize } from '../core/catalogue.js';
 import { inside } from '../core/geo.js';
 import { axes, cornerCleat, cornerBlock, CORNER_CLEAT } from '../blocks/basis.js';
@@ -13,9 +12,8 @@ const TOP_OUTSIDE = [['28x145', 'deckingBoards'], ['28x120', 'deckingBoards'], [
 const opt = (list) => list.map((m) => ({ value: m, label: m.replace('x', ' × ') + ' mm' }));
 
 /**
- * preset: { id, naam, sv, categorie, beschrijving, buiten, marktprijs,
- *   std: {lengte, breedte, hoogte, overstek, bladType, bladDoorsnede, poot, zarge, onderplank, afwerking, bladRichting},
- *   bereik: {lengte:[min,max], breedte:[..], hoogte:[..]}, last: {P, naam}, zitten: bool }
+ * preset: { id, name, sv, category, description, outside, market price, defaults (length, width, height, overhang, top type and section, leg,
+ * apron, bottom shelf, finish, direction of the top), range (length, width, height: [min, max]), load (P and name), seat: bool }
  */
 export function makeTable(preset) {
   const b0 = preset.range, s = preset.std, outside = !!preset.outside;
@@ -48,13 +46,13 @@ export function makeTable(preset) {
 
 function buildTable(p, b, preset) {
   const outside = !!preset.outside;
-  // deuvels i.p.v. hoekklossen (alleen binnen): 2 deuvels per zarge-eind, verspringend met die van de haakse zarge
-  // zodat ze elkaar in de poot niet raken; de zarge moet hoog genoeg zijn voor de hefboom (zitmeubels > 1 m: ≥ 95)
+  // dowels instead of corner blocks (indoors only): 2 dowels per apron end, staggered with those of the apron at right angles so they do not
+  // meet in the leg; the apron has to be high enough for the lever arm (seats > 1 m: ≥ 95)
   let dowels = !outside && p.connection === 'dowels';
   const minW = preset.sitting && p.length > 1000 ? 95 : 69;
   if (dowels && parseSize(p.apron).w < minW) { b.adjusted(`Apron ${p.apron} is too low for dowels (≥ ${minW} mm needed for the stiffness): corner blocks used.`); dowels = false; }
-  // de hoekklossen moeten naast de zarge nog ≥ 19 mm op de poot vallen: zo nodig dikkere poot (niet bij deuvels)
-  if (!dowels || p.lowerBoard) {   // bij deuvels alleen nog klossen aan de onderregel
+  // the corner blocks need ≥ 19 mm on the leg next to the apron: a thicker leg if necessary (not with dowels)
+  if (!dowels || p.lowerBoard) {   // with dowels only blocks on the bottom rail
     const { t: t1, w: w1 } = parseSize(p.leg), { t: tz1 } = parseSize(p.apron), m = Math.min(t1, w1);
     if (m - tz1 - Math.max(0, Math.min(5, m - tz1)) < 19) {
       const fresh = tz1 + 24 <= 70 ? '70x70' : '95x95';
@@ -81,7 +79,7 @@ function buildTable(p, b, preset) {
   strengthAndInfo(p, b, preset, k);
 }
 
-/** Blad: losse of verlijmde planken of plaat; de buitenste plank reikt tot op het hoekbalkje. null als het niet past. */
+/** Top: loose or glued boards or a sheet; the outer board reaches onto the corner cleat. null when it does not fit. */
 function topMaking(p, b, preset, k) {
   const { H, outside, dowels, ov, recess, tp, tt, tz, wp, wz } = k;
   const reach = tt <= 28 ? recess + tz + Math.min(24, (outside ? CORNER_CLEAT.outside : CORNER_CLEAT.inside).b) : recess + tz / 2 + 15;
@@ -90,9 +88,9 @@ function topMaking(p, b, preset, k) {
   const L = top.x1 - top.x0, B = top.y1 - top.y0;
   let ovX = preset.sideOverhang0 ? 0 : ov, ovY = ov;
   if (top.type === 'boards') {
-    const pl = top.boards, wpl = Math.min(pl[0].a1 - pl[0].a0, pl[pl.length - 1].a1 - pl[pl.length - 1].a0);   // buitenste planken
-    // de buitenste plank moet ook op het hoekbalkje vallen (≥ 21 mm), zodat hij van onderaf met korte schroeven
-    // vast kan – niet alleen op de zarge (dan zou de schroef 120 mm door de zarge gaan)
+    const pl = top.boards, wpl = Math.min(pl[0].a1 - pl[0].a0, pl[pl.length - 1].a1 - pl[pl.length - 1].a0);   // outer boards
+    // the outer board also has to land on the corner cleat (≥ 21 mm), so it can be fixed from below with short screws – not only on the apron
+    // (the screw would then go 120 mm through the apron)
     const maxOv = Math.max(0, Math.floor(wpl - reach));
     if (top.direction === 'width' && ovX > maxOv) { ovX = maxOv; b.adjusted(`Overhang at the short sides limited to ${maxOv} mm, so that the outermost board rests ${tt <= 28 ? 'on the corner cleat beside the apron' : 'on the apron'}.`); }
     if (top.direction === 'length' && ov > maxOv) { ovY = maxOv; b.adjusted(`Overhang at the long sides limited to ${maxOv} mm, so that the outermost board rests ${tt <= 28 ? 'on the corner cleat beside the apron' : 'on the apron'}.`); }
@@ -106,7 +104,7 @@ function topMaking(p, b, preset, k) {
   const hp = H - tt;
   if (hp - wz < 100) { b.message('error', 'Too low for this apron.'); b.abort(); return null; }
 
-  const zW = preset.wheels ? 75 : 0;                   // zwenkwielen Ø50: ± 75 mm bouwhoogte
+  const zW = preset.wheels ? 75 : 0;                   // castors Ø50: ± 75 mm high
   const legs = (sx) => { for (const sy of [1, -1]) {
     const x0 = sx > 0 ? xo - px : -xo, y0 = sy > 0 ? yo - py : -yo;
     b.block({ name: 'Leg', section: p.leg, min: [x0, y0, zW], max: [x0 + px, y0 + py, hp] });
@@ -124,7 +122,7 @@ function topMaking(p, b, preset, k) {
   return { B, L, top, hp, cleatText, lx, ly, nTop1, legs, px, py, xo, yo };
 }
 
-/** Verbindingen zarge–poot (deuvels of hoekklossen) en het zijframe. */
+/** Joints apron–leg (dowels or corner blocks) and the side frame. */
 function connections(p, b, preset, k) {
   const { top, outside, dowels, cleatText, lx, ly, px, py, tt, xo, yo } = k;
   const dowelCounter = { n: 0 };
@@ -141,20 +139,20 @@ function connections(p, b, preset, k) {
     b.glue(1);
   };
   const A = axes(b, {});
-  // wat = 1 of -1: de korte zarge van dat zijframe; 'long': de twee lange zarges tussen de zijframes
+  // 1 or -1: the short apron of that side frame; 'long': the two long aprons between the side frames
   const apron = (z0, size, name, withTop, what) => {
     const { t, w } = parseSize(size);
-    // terugsprong: max 5 mm, maar de regel moet binnen de poot blijven (anders botsen de hoeken)
+    // setback: max 5 mm, but the rail has to stay inside the leg (otherwise the corners clash)
     const recess = Math.max(0, Math.min(5, Math.min(px, py) - t));
     if (t > Math.min(px, py)) { b.message('error', `${name} (${size}) is thicker than the leg – choose a thicker leg.`); return; }
     const dTop = withTop ? [{ dir: [0, 0, 1], thickness: tt, label: `block–${preset.sitting ? 'seat' : 'sheet'} (from below)` }] : [];
-    // hoekklos per zarge-uiteinde: tegen de binnenkant van de zarge én tegen de poot (binnen de
-    // schaduw van de poot, zodat de twee klossen in een hoek elkaar niet raken)
+    // corner block per apron end: against the inside of the apron and against the leg (within the shadow of the leg, so the two blocks in a
+    // corner do not touch)
     const cleat = (from, to, targets) => {
       const kd = Math.min(...[0, 1].map((i) => Math.abs(to[i] - from[i])));
       return cornerBlock(A, { from, to, targets, extra: kd < 44.99 ? { rip: kd, ripCuts: 1 } : {} });
     };
-    // onder het blad lopen de hoekbalkjes van poot tot poot door; de hoekklossen eindigen eronder
+    // under the top the corner cleats run from leg to leg; the corner blocks end below them
     const HB = outside ? CORNER_CLEAT.outside : CORNER_CLEAT.inside, zk = z0 + w - (withTop ? HB.h : 0);
     for (const s of what === 'long' ? [1, -1] : [what]) {
       const long = what === 'long';
@@ -176,30 +174,29 @@ function connections(p, b, preset, k) {
       }
       if (withTop) {
         zRects.push(long ? [[-lx / 2, y0], [lx / 2, y0 + t]] : [[x0, -ly / 2], [x0 + t, ly / 2]]);
-        // doorlopend hoekbalkje aan de binnenkant van elke zarge, bovenkant gelijk, van poot tot poot over de
-        // hoekklossen heen (bouwsteen hoekbalkje): het blad wordt er van onderaf door geschroefd, 2 schroeven per
-        // plank – geen losse klosjes, en ook de planken boven de hoeken liggen op een balkje
+        // continuous corner cleat on the inside of every apron, flush at the top, from leg to leg over the corner blocks (block cornerCleat): the top
+        // is screwed through it from below, 2 screws per board – no loose blocks, and the boards above the corners lie on a cleat too
         const dS = 0.22 * 60;
         const hit = (x, y) => top.type !== 'boards' || top.boards.some((q) => { const v = top.direction === 'length' ? y : x; return v >= q.a0 + 5 && v <= q.a1 - 5; });
         const series = (half, cross) => {
           const m = half - 20;
           if (m < 0) return [];
           let c;
-          // per plank die over het balkje loopt (ook bij een verlijmd blad: elke plank zijn eigen schroeven)
+          // per board that crosses the cleat (a glued top too: every board its own screws)
           if (top.boards?.length && top.direction === cross) c = top.boards.map((q) => [Math.max(q.a0 + 18, -m), Math.min(q.a1 - 18, m), (q.a0 + q.a1) / 2]).filter(([a0, a1]) => a0 <= a1).map(([a0, a1, mid]) => Math.min(a1, Math.max(a0, mid)));
           else { const n = Math.max(2, Math.ceil((2 * m) / 450) + 1); c = Array.from({ length: n }, (_, i) => -m + (2 * m * i) / (n - 1)); }
           const out = [];
           for (const x of c.sort((p1, p2) => p1 - p2)) if (!out.length || x - out[out.length - 1] >= 62) out.push(x);
           return out;
         };
-        // de hoekbalkjes komen pas na de lange zarges: ze lopen van poot tot poot over de hoekklossen
+        // the corner cleats come after the long aprons: they run from leg to leg over the corner blocks
         if (long && lx >= 40) {
           const hb = cornerCleat(A, { name: 'Apron corner cleat', u0: -lx / 2, u1: lx / 2, v: yIn, side: -s, z: z0 + w, outside, receive: t, label: 'corner cleat–apron (+ glue)' });
           const yk = yIn - s * HB.b / 2;
           bRects.push([[-lx / 2, Math.min(yIn, yIn - s * HB.b)], [lx / 2, Math.max(yIn, yIn - s * HB.b)]]);
           for (const x of series(lx / 2, 'width')) if (hit(x - dS, yk) && hit(x + dS, yk)) for (const dx of [-dS, dS]) hb.lower(x + dx, { receive: tt, label: `${preset.sitting ? 'seat' : 'sheet'}–corner cleat (from below)` });
         }
-        // het korte balkje stopt tegen de lange balkjes als die tot over de korte zarge reiken (dunne poot)
+        // the short cleat stops against the long cleats when those reach over the short apron (thin leg)
         const hy = px < recess + t + HB.b ? Math.min(ly / 2, yo - recess - t - HB.b) : ly / 2;
         if (long && 2 * hy >= 40) {
           const hb = cornerCleat(axes(b, { u: [0, 1, 0], v: [1, 0, 0] }), { name: 'Short apron corner cleat', u0: -hy, u1: hy, v: xIn, side: -s, z: z0 + w, outside, receive: t, label: 'corner cleat–apron (+ glue)' });
@@ -214,14 +211,14 @@ function connections(p, b, preset, k) {
   return { bRects, dowelCounter, zRects, apron };
 }
 
-/** Onderregel, de twee zijframes en de lange zarges. */
+/** Bottom rail, the two side frames and the long aprons. */
 function frames(p, b, preset, k) {
   const { outside, dowelCounter, dowels, hp, legs, tz, wz, apron, heavy } = k;
   const railLower = heavy ? '45x45' : '21x43', latLower = outside ? '28x120' : heavy ? '22x145' : '21x95';
   const zrLower = Math.min(preset.lowerBoardHeight ?? 120, hp * 0.25);
   const withLower = p.lowerBoard && zrLower + parseSize(railLower).w + parseSize(latLower).t <= hp - wz - 40;
   if (p.lowerBoard && !withLower) b.message('warning', 'No room for a lower shelf under the apron (too low) – omitted.');
-  // eerst de twee zijframes (2 poten + korte zarge [+ korte onderregel] met hoekklossen), dan de lange zarges
+  // first the two side frames (2 legs + short apron [+ short bottom rail] with corner blocks), then the long aprons
   for (const sx of [1, -1]) {
     b.begin('Side frame', `2 legs + short apron${withLower ? ' + short lower rail' : ''}, ${dowels ? 'apron with dowels + glue' + (withLower ? ', lower rail with corner blocks' : '') : 'corner blocks glued and screwed'}`);
     legs(sx);
@@ -234,7 +231,7 @@ function frames(p, b, preset, k) {
   return { latLower, withLower, railLower, zrLower };
 }
 
-/** Bladdelen tussen de vaste schroefposities: van onderaf door het hoekbalkje of de zarge. */
+/** Boards of the top between the fixed screw positions: from below through the corner cleat or the apron. */
 function topFasten(p, b, preset, k) {
   const { H, bRects, top, outside, hp, nTop0, nTop1, tt, wz, zRects } = k;
   const HBb = outside ? CORNER_CLEAT.outside : CORNER_CLEAT.inside;
@@ -245,10 +242,10 @@ function topFasten(p, b, preset, k) {
     const surfaces = (rects, edge) => rects.map(([r0, r1]) => [[0, 1].map((i) => Math.max(lo[i], r0[i]) + edge), [0, 1].map((i) => Math.min(hi[i], r1[i]) - edge)]).filter(([a0, a1]) => a0[0] <= a1[0] && a0[1] <= a1[1]);
     const atBatten = surfaces(bRects, 8);
     const [rects, receive, toward] = atBatten.length ? [atBatten, HBb.h, 'cornerCleat'] : [surfaces(zRects, 7), wz, 'apron'];
-    // verlijmd blad: een plank buiten het balkje zit met lijmnaden aan de buren – geen lange schroef door de zarge
+    // glued top: a board outside the cleat is glued to its neighbours – no long screw through the apron
     if (!atBatten.length && top.type === 'glued') continue;
     let n = 0;
-    // ligt de plank alleen op de kopse kant van de poten (dikke poot, smalle plank): een deuvel + lijm in elke poot
+    // when the board only lies on the ends of the legs (thick leg, narrow board): a dowel + glue in every leg
     if (!rects.length) {
       const dd = tt >= 28 ? 10 : 8, inTop = Math.min(25, tt - 6);
       for (const pt of b.parts.filter((q) => q.name === 'Leg')) {
@@ -261,7 +258,7 @@ function topFasten(p, b, preset, k) {
       continue;
     }
     for (const [a0, a1] of rects) {
-      // twee schroeven per plank: op één balkje uit elkaar langs het balkje, anders één per balkje/zarge
+      // two screws per board: on one cleat apart along the cleat, otherwise one per cleat/apron
       const long = a1[0] - a0[0] >= a1[1] - a0[1] ? 0 : 1, piece = a1[long] - a0[long];
       const positions = rects.length === 1 && piece >= 40 ? [a0[long] + piece * 0.25, a0[long] + piece * 0.75] : [(a0[long] + a1[long]) / 2];
       for (const q of positions) {
@@ -276,7 +273,7 @@ function topFasten(p, b, preset, k) {
   if (nLegDowel) { b.article('woodDowel', nLegDowel, 'dowels top board–leg (with wood glue)'); b.glue(nLegDowel); }
 }
 
-/** Onderplank. */
+/** Bottom shelf. */
 function lowerBoard(p, b, preset, k) {
   const { outside, latLower, ly, withLower, px, railLower, recess, xo, yo, apron, zrLower } = k;
   if (withLower) lowerBoard();
@@ -287,10 +284,10 @@ function lowerBoard(p, b, preset, k) {
     apron(zr, rail, 'Bottom rail', false, 'long');
     const zTop = zr + wr;
     const insideX = 2 * xo - 2 * px;
-    const g = outside ? 8 : 5;                                  // spleet tussen de latten
-    const n = insideX >= 60 ? Math.ceil((insideX + g) / (ws + g) - 1e-6) : 0;   // onderplank helemaal vol
+    const g = outside ? 8 : 5;                                  // gap between the slats
+    const n = insideX >= 60 ? Math.ceil((insideX + g) / (ws + g) - 1e-6) : 0;   // bottom shelf completely filled
     if (n < 1) b.message('warning', 'No room for a lower board between the legs – left out.');
-    const wl = Math.min(ws, (insideX - (n - 1) * g) / n);         // latten zo nodig op breedte rippen
+    const wl = Math.min(ws, (insideX - (n - 1) * g) / n);         // rip the slats to width if necessary
     const sp = n > 1 ? (insideX - n * wl) / (n - 1) : 0;
     const ly2 = 2 * yo - 2 * recess;
     const groupsLat = outside ? ['deckingBoards', 'pressureTreated', 'panel'] : undefined;
@@ -304,12 +301,12 @@ function lowerBoard(p, b, preset, k) {
   }
 }
 
-/** Sterkte, maten, info en bouwstappen. */
+/** Strength, sizes, info and steps. */
 function strengthAndInfo(p, b, preset, k) {
   const { B, H, L, top, outside, dowels, hp, lx, px, py, recess, tt, tz, wz, xo, yo } = k;
   if (preset.handHole && p.handHole && top.type !== 'sheet') {
-    // handgat in de zitting: 2 gaten Ø30 (hart op hart 70), ertussen uitzagen, in één plank, met vrije
-    // ruimte eronder voor de hand (niet boven een zarge of klos)
+    // hand hole in the seat: 2 holes Ø30 (70 centres), saw out between them, in one board, with free space below for the hand (not above an apron
+    // or block)
     const alongX = top.direction === 'length';
     const candidate = top.type === 'boards' ? top.boards.filter((q) => q.a1 - q.a0 >= 70).map((q) => (q.a0 + q.a1) / 2) : [0, -40, 40, -80, 80];
     candidate.sort((q, r) => Math.abs(q) - Math.abs(r));
@@ -320,16 +317,16 @@ function strengthAndInfo(p, b, preset, k) {
     else b.hole({ pos: pos(mid, -35), to: pos(mid, 35), dir: [0, 0, -1], d: 30, L: tt, label: 'hand hole 30 × 100 (2× Ø30 centre to centre 70, cut out in between, round the edges)' });
   }
   const load = preset.load ?? { P: 500, name: 'seated child / heavy pot' };
-  // losse planken dragen in hun eigen richting; verlijmd blad/plaat rust op alle vier de zarges → kortste overspanning
+  // loose boards carry in their own direction; a glued top/sheet rests on all four aprons → shortest span
   const spanTop = top.type === 'boards' ? (top.direction === 'length' ? 2 * xo : 2 * yo) : Math.min(2 * xo, 2 * yo);
   b.bending({ name: `${top.type === 'boards' ? (preset.sitting ? 'Seat board' : 'Top board') : preset.sitting ? 'Seat' : 'Leaf'} (${load.name})`, L: spanTop, t: tt, w: top.wStrength ?? 300, n: top.type === 'boards' ? 2 : 1, P: load.P });
   b.bending({ name: `Long apron (${load.name})`, L: lx, t: wz, w: tz, n: 2, P: load.P });
-  // zwaartepunt van iemand die op het uiteinde zit ligt ± 150 mm binnen de rand
+  // the centre of gravity of someone sitting on the end is ± 150 mm inside the edge
   if (preset.sitting) b.tilt({ name: 'sit on the end', P: 1000, armLoad: Math.max(0, L / 2 - 150 - xo), armWeight: xo, advice: 'Smaller overhang at the short sides.' });
 
   preset.na?.(p, b, { xo, yo, px, py, hp, H, tt, L, B, outside });
 
-  // ---- maten ----
+  // ---- sizes ----
   b.size('front', [-L / 2, 0, H], [L / 2, 0, H], 'h', 'upper', 0);
   b.size('front', [-xo, 0, 0], [xo, 0, 0], 'h', 'lower', 0);
   b.size('front', [-L / 2, 0, 0], [-L / 2, 0, H], 'v', 'left', 0);

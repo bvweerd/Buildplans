@@ -1,21 +1,18 @@
-// Lagencheck: importeert elke module alleen uit dezelfde of een lagere laag, en zijn er geen cycli? Gebruiken
-// bouwstenen en ontwerpen de Bouwer-API (b.kantel, b.afbreken, b.lijmen, b.artikel) in plaats van velden te zetten?
-// En blijft elke functie onder MAX_REGELS (monolieten opbreken in deelfuncties per bouwdeel)?
-// Zie docs/architectuur.md (lagen met één richting).
-//
-//   node tools/lagen.mjs        exitcode 1 bij een import tegen de richting in of een cyclus
-//
-// Een nieuw bestand komt automatisch in de laag van zijn map; een los bestand in configurator/js/ moet hieronder
-// in LAGEN staan, anders meldt de check het.
+// Layer check: does every module import only from its own or a lower layer, without cycles? Do blocks and designs use the
+// Builder API instead of setting its fields? And does every function stay under the maximum length? See
+// docs/architecture.md.
+//   node tools/layers.mjs        exit code 1 on an import in the wrong direction or a cycle
+// A new file gets the layer of its folder; a loose file in configurator/js/ has to be in the list below, otherwise the
+// check reports it.
 import fs from 'node:fs';
 import path from 'node:path';
 import { ROOT } from './lib.mjs';
 
 const JS = path.join(ROOT, 'configurator', 'js');
 
-/** Laag per map of bestand (relatief aan configurator/js). Lager getal = dieper. */
+/** Layer per folder or file (relative to configurator/js). Lower number = deeper. */
 const LAYERS = [
-  // eerst de losse bestanden in kern/, dan de rest van de map (de eerste treffer telt)
+  // first the separate files in core/, then the rest of the folder (the first match counts)
   ['core/catalogue.js', 1, 'catalogue'],
   ['currency.js', 1, 'catalogue'],
   ['language.js', 1, 'catalogue'],
@@ -41,7 +38,7 @@ const files = [];
   }
 })(JS);
 
-/** Oude ad-hoc vormen die via de Bouwer-API moeten (fase 2): patroon → vervanging. */
+/** Fields that have to go through the Builder API: pattern → replacement. */
 const OUTDATED = [
   [/\.tilt\s*\?\?=|\.tilt\.push\(/, 'b.tilt({...})'],
   [/\.aborted\s*=(?!=)/, 'b.abort()'],
@@ -49,7 +46,7 @@ const OUTDATED = [
   [/\bb\.(other|parts|fastening)\.(push|splice)\(/, 'b.article / b.part / b.screw / b.removeItem'],
 ];
 
-/** Functies op het hoogste niveau (en methodes/pijlfuncties van een ontwerpobject) mogen hooguit MAX_REGELS lang zijn. */
+/** Top-level functions (and methods or arrow functions of a design object) may have at most this many lines. */
 const MAX_LINES = 150;
 const START = [
   [/^(?:export )?(?:async )?function\*? ?(\w+)/, /^\}/],
@@ -57,7 +54,7 @@ const START = [
   [/^  (?:async )?(\w+)\([^)]*\) \{$/, /^  \},?$/],
   [/^  (\w+): (?:\([^)]*\)|\w+) => \{$/, /^  \},?$/],
 ];
-/** Lengte van de functies in een bestand (op inspringing: de code gebruikt overal 2 spaties). */
+/** Length of the functions in a file (by indentation: the code uses 2 spaces everywhere). */
 function funcLengths(source) {
   const out = []; let open = null;
   source.split('\n').forEach((l, i) => {
@@ -85,12 +82,12 @@ for (const f of files) {
     const target = rel(path.resolve(path.dirname(f), d));
     dig.get(r).push(target);
     const toward = layerFrom(target);
-    if (!toward) continue;   // gemeld bij het doelbestand zelf
+    if (!toward) continue;   // reported at the target file itself
     if (toward[1] > from[1]) errors.push(`${r} (${from[2]}) imports ${target} (${toward[2]}): against the direction of the layers`);
   }
 }
 
-// cycli (diepte-eerst)
+// cycles (depth first)
 const colour = new Map(), stack = [];
 function visit(n) {
   colour.set(n, 1); stack.push(n);

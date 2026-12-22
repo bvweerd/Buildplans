@@ -1,8 +1,7 @@
-// Generieke kast: raster van kolommen × rijen, in twee uitvoeringen.
-//  - massief (standaard): staanders 45×45 met draaglatten, legplanken van vuren
-//    planken (los of verlijmd), achterwand en evt. zijkanten van verticale planken.
-//  - plaat: limfog/multiplex met doorlopende legplanken, tussenwanden, achterwand
-//    (multiplex 12), plint of poten. Pocket holes, onzichtbaar.
+// Generic cabinet: grid of columns × rows, in two versions.
+//  - solid (default): posts 45×45 with support laths, shelves of spruce boards (loose or glued), back and optional sides
+//    of vertical boards;
+//  - sheet: limfog/plywood with continuous shelves, dividers, back (plywood 12), plinth or legs. Pocket holes, invisible.
 import { parseSize } from '../core/catalogue.js';
 import { axes, layer, panel, cornerBlock, distribution } from '../blocks/basis.js';
 import { finishParameter } from '../blocks/parameters.js';
@@ -13,7 +12,10 @@ const SHEET = {
   plywood15: { label: 'Plywood 15 mm', kind: 'plywood', t: 15 },
 };
 
-/** preset: {id, naam, sv, categorie, beschrijving, std:{breedte,hoogte,diepte,kolommen,rijen,onderkant,achterwand,plaat}, bereik:{...}, lastPerM (N/mm), lastNaam} */
+/**
+ * preset: id, name, sv, category, description, defaults (width, height, depth, columns, rows, underside, back, sheet), range,
+ * loadPerM (N/mm) and its name
+ */
 export function makeCabinet(preset) {
   const s = preset.std, r = preset.range;
   const cabinet = {
@@ -46,9 +48,9 @@ export function makeCabinet(preset) {
 }
 
 /**
- * Kast waarvan breedte, hoogte en diepte volgen uit wat erin moet (bv. opbergboxen): de maat-parameters vervallen,
- * `preset.afgeleid.parameters` komen erbij en `preset.afgeleid.maten(p, b)` geeft { breedte, hoogte, diepte, ... }
- * terug (overige velden komen als preset-overrides mee: lastPerM, lastNaam, info, extraBoven). Alleen massief.
+ * Cabinet whose width, height and depth follow from its content (e.g. storage boxes): the size parameters disappear, the
+ * preset adds its own parameters and a function that returns { width, height, depth, … } (other fields override the
+ * preset). Solid version only.
  */
 function derivativeSizes(cabinet, preset) {
   const away = new Set(['width', 'height', 'depth', 'structure', 'doors', ...(preset.derived.away ?? [])]);
@@ -75,14 +77,14 @@ function buildCabinet(p, b, preset) {
   const nP = Math.max(2, Math.round(Dk / 150));
   const ysP = Array.from({ length: nP }, (_, i) => y0 + (Dk * (i + 0.5)) / nP);
   const A = axes(b, {});
-  // hoekklos 21x43 in een binnenhoek: 21 breed tegen de wand, 43 hoog onder de plaat erboven
+  // corner block 21x43 in an inside corner: 21 wide against the wall, 43 high under the sheet above
   const cleat = (x0, x1, z0, z1, dirWall, label) => cornerBlock(A, {
     from: [x0, y0 + 15, z0], to: [x1, y1 - 15, z1], name: 'Corner block', size: '21x43',
     targets: [{ dir: dirWall, thickness: t, label }, { dir: [0, 0, 1], thickness: t, label: label.replace(/–.*/, '') + '–sheet above it' }],
   });
-  // van onderaf door de plaat in de kopse kant van de wand (onderkant is geen zichtvlak)
+  // from below through the sheet into the end of the wall (the underside is not a visible face)
   const fromLower = (x, zLower, label) => { for (const y of ysP) b.screw({ pos: [x, y, zLower], dir: [0, 0, 1], through: t, receive: 60, insertion: 35, type: 'woodScrew', label }); b.glue(1); };
-  const zb = hs;                                         // onderkant bodem
+  const zb = hs;                                         // underside of the bottom
 
   sheet('Bottom', [-B / 2, y0, zb], [B / 2, y1, zb + t]);
   sheet('Top', [-B / 2, y0, H - t], [B / 2, y1, H], 'upper');
@@ -92,14 +94,14 @@ function buildCabinet(p, b, preset) {
     cleat(xi - s * 21, xi, H - t - 43, H - t, [s, 0, 0], 'block–side panel');
     fromLower(x0 + t / 2, zb, 'bottom–side panel (from below + glue)');
   }
-  // legplanken (doorlopend) op een hoekklos aan elke zijwand
-  const zRow = (i) => zb + t + i * (hr + t);           // onderkant vak i (= bovenkant plank eronder)
+  // shelves (continuous) on a corner block on each side
+  const zRow = (i) => zb + t + i * (hr + t);           // underside of bay i (= top of the shelf below)
   for (let i = 1; i < R; i++) {
     const z = zRow(i) - t;
     sheet('Shelf', [-B / 2 + t, y0, z], [B / 2 - t, y1, z + t], 'upper');
     for (const s of [1, -1]) { const xi = s * (B / 2 - t); cleat(xi - s * 21, xi, z - 43, z, [s, 0, 0], 'block–side panel'); }
   }
-  // tussenwanden per rij: boven een hoekklos onder de plaat, onder van onderaf door de plaat eronder
+  // dividers per row: at the top a corner block under the sheet, at the bottom from below through the sheet
   for (let i = 0; i < R; i++) for (let j = 1; j < k; j++) {
     const x0 = -B / 2 + t + j * wc + (j - 1) * t;
     const za = zRow(i), ze = za + hr;
@@ -107,7 +109,7 @@ function buildCabinet(p, b, preset) {
     cleat(x0 + t, x0 + t + 21, ze - 43, ze, [-1, 0, 0], 'block–partition');
     fromLower(x0 + t / 2, za - t, 'sheet–partition (from below + glue)');
   }
-  // achterwand
+  // back
   if (p.backWall) {
     b.sheet({ name: 'Back panel', kind: 'plywood', thickness: 12, min: [-B / 2, y1, zb], max: [B / 2, D / 2, H] });
     const nx = Math.max(2, Math.round(B / 250));
@@ -118,7 +120,7 @@ function buildCabinet(p, b, preset) {
     for (let i = 1; i < R; i++) points.push([0 + (k % 2 === 1 ? 0 : wc / 2 + t / 2), zRow(i) - t / 2]);
     for (const [x, z] of points) b.screw({ pos: [x, D / 2, z], dir: [0, -1, 0], through: 12, receive: 40, type: 'woodScrew', label: 'back panel' });
   }
-  // onderkant
+  // underside
   if (p.underside === 'plinth') {
     const pm = '45x70';
     for (const [name, ya] of /** @type {[string, number][]} */ ([['Front plinth', y0 + 20], ['Rear plinth', y1 - 65]])) {
@@ -138,7 +140,7 @@ function buildCabinet(p, b, preset) {
     }
   }
 
-  // sterkte: verdeelde last (boeken) → equivalente puntlast 0,625·q·L
+  // strength: distributed load (books) → equivalent point load 0.625·q·L
   const q = preset.loadPerM ?? 0.25;
   b.bending({ name: `Shelf full ${preset.loadName ?? 'books'}`, L: wc + t, t, w: Dk, n: 1, P: 0.625 * q * (wc + t) * (Dk / 300), duration: 'long' });
   if (H > 1000 || H > 3 * D) {
@@ -164,13 +166,13 @@ function buildCabinet(p, b, preset) {
 }
 
 // ---------------------------------------------------------------------------
-// Massief: kastromp van vuren, opgebouwd uit bouwstenen.
-//  - vier hoekstaanders (lopen door tot de vloer: pootjes of achter de plint);
-//  - onderregels voor/achter en zijregels: de onderkant van voor- en zijkant ligt overal even hoog;
-//  - doorlopende bodem en bovenblad; tussen de vakken een dichte tussenwand (geen gat tussen twee staanders);
-//  - legplanken per vak op draaglatten; deuren als klampdeur per vak;
-//  - alle planken van binnenuit geschroefd (door regels, staanders, hoekbalkjes): geen schroefkoppen buiten.
-// De bouwdelen delen hun tussenwaarden via één object `c` (zie massiefIndeling).
+// Solid: cabinet body of spruce, made from blocks.
+//  - four corner posts (down to the floor: feet, or behind the plinth);
+//  - bottom rails front/rear and side rails: the underside of front and sides is at the same height everywhere;
+//  - continuous bottom and top; between the bays a closed divider (no gap between two posts);
+//  - shelves per bay on support laths; ledged doors per bay;
+//  - all boards screwed from the inside (through rails, posts, corner cleats): no screw heads outside.
+// The parts share their values through one object `c`.
 function buildSolid(p, b, preset) {
   const c = solidLayout(p, b, preset);
   if (!c) return;
@@ -185,42 +187,42 @@ function buildSolid(p, b, preset) {
   solidStrengthAndInfo(c);
 }
 
-/** Maten van de massieve kast; null (met een foutmelding) als de vakken te klein worden. */
+/** Sizes of the solid cabinet; null (with an error message) when the bays get too small. */
 function solidLayout(p, b, preset) {
   const A = axes(b);
-  const { t: ps, w: pd } = parseSize(p.upright);      // ps langs X, pd langs Y
+  const { t: ps, w: pd } = parseSize(p.upright);      // ps along X, pd along Y
   const { t: tp, w: wp } = parseSize(p.shelf);
   const B = p.width, D = p.depth, H = p.height, k = p.columns, R = p.rows, X = B / 2;
-  const tb = 15, rd = '15x95';                          // planken achterwand / zijkant
-  const tD = 45, wall = ['45x95', '45x120'].find((m) => b.cat.searchSection?.(m, b.groups)) ?? '45x95';   // tussenwand
-  const ov = 15, rH = 69;                               // overstek bovenblad, hoogte onder-/zijregels
+  const tb = 15, rd = '15x95';                          // boards of back / side
+  const tD = 45, wall = ['45x95', '45x120'].find((m) => b.cat.searchSection?.(m, b.groups)) ?? '45x95';   // divider
+  const ov = 15, rH = 69;                               // overhang of the top, height of bottom/side rails
   const hLeg = p.underside === 'legs' ? Math.max(60, p.legHeight) : p.underside === 'plinth' ? 70 : 0;
-  const zr0 = hLeg, zbot = zr0 + rH;                   // onderkant regels (= onderkant voor- en zijkant), onderkant bodem
-  const zTop = H - tp;                                  // onderkant bovenblad
-  const cw = (B - 2 * ps - (k - 1) * tD) / k;           // breedte vak
-  const extraUpper = preset.extraUpper ?? 0;            // bovenste vak zoveel hoger (bv. voor de voorregel boven)
-  const hr = (zTop - zbot - R * tp - extraUpper) / R;   // vrije hoogte per vak
+  const zr0 = hLeg, zbot = zr0 + rH;                   // underside of the rails (= underside of front and side), underside of the bottom
+  const zTop = H - tp;                                  // underside of the top
+  const cw = (B - 2 * ps - (k - 1) * tD) / k;           // width of a bay
+  const extraUpper = preset.extraUpper ?? 0;            // extra height of the top bay (e.g. for the front rail)
+  const hr = (zTop - zbot - R * tp - extraUpper) / R;   // clear height per bay
   if (cw < 150 || hr < 120) { b.message('error', `Compartments too small (${Math.round(cw)} × ${Math.round(hr)} mm): fewer rows/columns or a larger cabinet.`); b.abort(); return null; }
-  const xL = (j) => -X + ps + j * (cw + tD);            // linkerkant vak j
-  const zBoard = (i) => zbot + i * (tp + hr);           // onderkant plank i (0 = bodem)
-  const yv = -D / 2, ya = D / 2, yA = p.backWall ? ya - 21 : ya;   // draaglatten stoppen vóór de achterregels
+  const xL = (j) => -X + ps + j * (cw + tD);            // left side of bay j
+  const zBoard = (i) => zbot + i * (tp + hr);           // underside of shelf i (0 = bottom)
+  const yv = -D / 2, ya = D / 2, yA = p.backWall ? ya - 21 : ya;   // support laths stop before the rear rails
   const filterCarcass = /upright|rail|partition|corner cleat|support batten|rear cleat/i;
   const gap = p.glued ? 0 : 3;
   return { p, b, preset, A, ps, pd, tp, wp, B, D, H, k, R, X, tb, rd, tD, wall, ov, rH, zr0, zbot, zTop, cw, hr, xL, zBoard, yv, ya, yA, filterCarcass, gap };
 }
 
-/** Romp: hoekstaanders, onderregels met hoekklossen, zijregels, en dwarsregels onder de bodem. */
+/** Body: corner posts, bottom rails with corner blocks, side rails, and cross rails under the bottom. */
 function solidCarcass(c) {
   const { p, b, A, ps, pd, X, k, tD, zr0, zbot, zTop, rH, xL, yv, ya } = c;
-  // ---- hoekstaanders ----
+  // ---- corner posts ----
   b.begin('Carcass', 'corner uprights, lower, side and back rails');
   for (const x0 of [-X, X - ps]) for (const y0 of [yv, ya - pd]) A.block('Upright', p.upright, [x0, y0, 0], [x0 + ps, y0 + pd, zTop]);
-  // onderregels voor en achter tussen de staanders (pocket holes binnenkant)
+  // bottom rails front and rear between the posts (pocket holes inside)
   for (const [y0, name, sy] of [[yv, 'Front bottom rail', 1], [ya - 21, 'Rear bottom rail', -1]]) {
     A.block(name, '21x69', [-X + ps, y0, zr0], [X - ps, y0 + 21, zbot]);
-    const yk = sy > 0 ? y0 + 21 : y0 - 21;             // hoekklos achter de regel, tegen de staander
+    const yk = sy > 0 ? y0 + 21 : y0 - 21;             // corner block behind the rail, against the post
     if (p.connection === 'dowels') {
-      // 2 deuvels Ø8 × 50 per regeleind, 25 mm in de kopse kant van de regel en 25 mm in de staander
+      // 2 dowels Ø8 × 50 per rail end, 25 mm in the end grain and 25 mm in the post
       for (const sx of [-1, 1]) {
         const xv = sx < 0 ? -X + ps : X - ps;
         for (const z of [zr0 + 17, zbot - 17]) A.hole([xv - sx * 25, y0 + 10.5, z], [sx, 0, 0], { d: 8, L: 50, label: 'dowel Ø8 × 50 + glue (bottom rail–upright, 25 mm into each part)' });
@@ -236,33 +238,33 @@ function solidCarcass(c) {
     }
   }
   if (c.nDowel) b.article('woodDowel', c.nDowel, 'dowels Ø8 × 50 lower rail–upright (fluted, with wood glue)');
-  // zijregels onder en boven (in het vlak van de zijkant, tussen voor- en achterstaander)
+  // side rails at the bottom and top (in the plane of the side, between front and rear post)
   const zSide = [zr0, zTop - rH]; if (zTop - zr0 > 1300) zSide.push(Math.round((zr0 + zTop) / 2 - rH / 2));
-  // zijregels (alleen bij dichte zijkanten): de zijplanken zetten ze vast aan de staanders
+  // side rails (only with closed sides): the side boards fix them to the posts
   if (p.sidePanel === 'closed') for (const sx of [1, -1]) for (const z of zSide) {
     const x0 = sx > 0 ? X - 21 : -X;
     A.block('Side rail', '21x69', [x0, yv + pd, z], [x0 + 21, ya - pd, z + rH]);
   }
-  // achterregel boven (voor de achterwand) en tussenpoten onder lange kasten
+  // rear rail at the top (for the back) and middle feet under long cabinets
 
   b.end();
 
-  // dwarsregels onder de bodem: onder elke tussenwand en verder om de hooguit 60 cm
+  // cross rails under the bottom: under every divider and otherwise at most every 60 cm
   const xsWallM = Array.from({ length: k - 1 }, (_, j) => xL(j + 1) - tD / 2);
   const cross = [];
-  cross.push(-X + ps + 43 + 10.5, X - ps - 43 - 10.5);   // langs de zijkanten, naast de hoekklossen
+  cross.push(-X + ps + 43 + 10.5, X - ps - 43 - 10.5);   // along the sides, next to the corner blocks
   { const limit = [-X + ps + 64, ...xsWallM, X - ps - 64];
     for (let i = 0; i + 1 < limit.length; i++) { const a = limit[i], c2 = limit[i + 1], n = Math.ceil((c2 - a) / 600) - 1; for (let m = 1; m <= n; m++) cross.push(a + (m * (c2 - a)) / (n + 1)); }
     cross.push(...xsWallM); }
   for (const xm of cross) {
     A.block('Lower cross rail', '21x69', [xm - 10.5, yv + 21, zr0], [xm + 10.5, ya - 21, zbot]);
-    const sx = xm > 0 ? -1 : 1;                         // klos aan de binnenkant van de regel
+    const sx = xm > 0 ? -1 : 1;                         // block on the inside of the rail
     const xk = sx > 0 ? xm + 10.5 : xm - 10.5 - 43;
     for (const [yk, dy] of [[yv + 21, -1], [ya - 42, 1]]) cornerBlock(A, { from: [xk, yk, zr0], to: [xk + 43, yk + 21, zbot], size: '21x43', targets: [{ dir: [0, dy, 0], thickness: 21, label: 'cross rail–bottom rail' }, { dir: [-sx, 0, 0], thickness: 21, label: 'block–cross rail' }] });
   }
 }
 
-/** Bodem: doorlopend over de hele breedte. */
+/** Bottom: continuous over the full width. */
 function solidBase(c) {
   const { p, A, ps, X, zbot, yv, ya, gap, filterCarcass } = c;
   const bod = layer(A, { name: 'Bottom', size: p.shelf, s: [-X + ps, X - ps], r: [yv, ya], surface: zbot, glued: p.glued, gap: gap, label: 'bottom–rail', filter: filterCarcass });
@@ -270,7 +272,7 @@ function solidBase(c) {
   c.bw = bod.distribution[0].a1 - bod.distribution[0].a0;
 }
 
-/** Tussenwanden (dicht, tussen de vakken) met hoekbalkjes onder het bovenblad; tussenpoten onder lange kasten. */
+/** Dividers (closed, between the bays) with corner cleats under the top; middle feet under long cabinets. */
 function solidDividers(c) {
   const { p, b, A, B, k, tD, wall, tp, rH, zr0, zbot, zTop, xL, yv, ya, yA, bod } = c;
   const xsWall = Array.from({ length: k - 1 }, (_, j) => xL(j + 1) - tD);
@@ -279,16 +281,16 @@ function solidDividers(c) {
     const za = zbot + tp, zb = zTop;
     for (const q of distribution(yv, ya, parseSize(wall).w, 0, 'equal')) {
       const d = A.block('Partition', wall, [x0, q.a0, za], [x0 + tD, q.a1, zb], { rip: q.rip, ripCuts: q.rip ? 1 : 0 });
-      d.glued = true;                                // planken van de wand onderling verlijmd
+      d.glued = true;                                // boards of the divider glued together
     }
     b.glue(2);
-    // onderkant: van onderaf door de dwarsregel en de bodem in de tussenwand (geen balkjes op de bodem)
-    const yO = bod.distribution.map((q) => (q.a0 + q.a1) / 2).filter((y) => y > yv + 30 && y < ya - 30);   // midden op een bodemplank, niet in een spleet
+    // underside: from below through the cross rail and the bottom into the divider (no cleats on the bottom)
+    const yO = bod.distribution.map((q) => (q.a0 + q.a1) / 2).filter((y) => y > yv + 30 && y < ya - 30);   // in the middle of a bottom board, not in a gap
     for (const y of yO.length >= 2 ? yO : [yv + 50, ya - 50]) {
       A.screw([x0 + tD / 2, y, zr0], [0, 0, 1], { through: rH + tp, receive: 300, insertion: 40, type: 'structuralScrew6', label: 'cross rail–bottom–partition (from below, + glue)' });
     }
-    // bovenkant: hoekbalkjes onder het bovenblad (in de bovenhoek, zoals een kastbouwer dat doet)
-    // schroef naar het bovenblad: midden op een bladplank als hij anders in (of te dicht bij) een spleet valt
+    // top: corner cleats under the top, in the upper corner as a cabinet maker does; screw to the top in the middle of a board
+    // when it would fall in (or too close to) a gap
     const top = distribution(yv - c.ov - (p.doors ? 21 : 0), ya + (p.backWall ? c.tb : 0), c.wp, c.gap, 'equal');
     const atTop = (y) => {
       if (top.some((q) => y >= q.a0 + 12 && y <= q.a1 - 12)) return y;
@@ -296,7 +298,7 @@ function solidDividers(c) {
       return m.length ? m.reduce((a2, m2) => (Math.abs(m2 - y) < Math.abs(a2 - y) ? m2 : a2)) : y;
     };
     for (const [x1, d] of [[x0 - 45, 1], [x0 + tD, -1]]) for (const [z0, dz] of [[zb - 45, -1]]) {
-      A.block('Corner cleat', '45x45', [x1, yv + (p.doors ? 20 : 21), z0], [x1 + 45, yA - 20, z0 + 45]);   // open kast: achter de voorregel
+      A.block('Corner cleat', '45x45', [x1, yv + (p.doors ? 20 : 21), z0], [x1 + 45, yA - 20, z0 + 45]);   // open cabinet: behind the front rail
       const n = Math.max(2, Math.ceil((yA - yv - 40) / 250));
       for (let i = 0; i < n; i++) {
         const y = yv + 40 + (i * (yA - yv - 80)) / (n - 1);
@@ -305,7 +307,7 @@ function solidDividers(c) {
       }
       b.glue(1);
     }
-    if (p.underside === 'legs' && B > 1200) for (const [y0, yr] of [[yv, yv + 10.5], [ya - 45, ya - 10.5]]) {   // tussenpoot onder de onderregel
+    if (p.underside === 'legs' && B > 1200) for (const [y0, yr] of [[yv, yv + 10.5], [ya - 45, ya - 10.5]]) {   // middle foot under the bottom rail
       A.block('Intermediate leg', '45x45', [x0, y0, 0], [x0 + 45, y0 + 45, zr0]);
       A.screw([x0 + 22.5, yr, zbot], [0, 0, -1], { through: rH, receive: zr0, insertion: 40, type: 'structuralScrew5', label: 'bottom rail–intermediate leg (under the bottom)' });
     }
@@ -313,14 +315,13 @@ function solidDividers(c) {
   }
 }
 
-/** Legplanken per vak op draaglatten; draaglatten onder het bovenblad, voorregel (open kast) en achterregels. */
+/** Shelves per bay on support laths; support laths under the top, front rail (open cabinet) and rear rails. */
 function solidShelves(c) {
   const { p, b, A, ps, pd, k, R, tD, cw, rH, zTop, xL, zBoard, yv, ya, yA, gap } = c;
   for (let j = 0; j < k; j++) {
     const a = xL(j), c2 = a + cw;
-    // draaglat onder het bovenblad tegen de buitenste staanders (bij een tussenwand zit daar al een hoekbalkje)
-    // open kast: voorregel boven tussen de staanders, gelijk met de voorkant (verstijft het bovenblad en dekt
-    // de draaglatten af); de draaglatten beginnen erachter
+    // support lath under the top against the outer posts (at a divider there is a corner cleat already); open cabinet: front rail
+    // at the top between the posts, flush with the front (stiffens the top and covers the support laths, which start behind it)
     const open = !p.doors;
     if (open) A.block('Top front rail', '21x69', [a, yv, zTop - rH], [c2, yv + 21, zTop], { remark: 'flush with the front of the uprights; screwed from below into the top' });
     for (const [x0, sx, onUpright] of [[a, -1, j === 0], [c2 - 21, 1, j === k - 1]]) if (onUpright) {
@@ -328,21 +329,21 @@ function solidShelves(c) {
       for (const y of [yv + pd / 2, ya - pd / 2].filter((y) => y > yv + 13 && y < yA - 8)) A.screw([sx > 0 ? x0 : x0 + 21, y, zTop - 21.5], [sx, 0, 0], { through: 21, receive: ps, insertion: 25, type: 'woodScrew', label: 'support batten–upright (+ glue)' });
       b.glue(1);
     }
-    if (p.backWall) {                                 // achterregel boven (onder het bovenblad) per vak
+    if (p.backWall) {                                 // rear rail at the top (under the top) per bay
       A.block('Back rail', '21x69', [a + (j === 0 ? 21 : 0), ya - 21, zTop - rH], [c2 - (j === k - 1 ? 21 : 0), ya, zTop], { remark: 'screwed from below into the top' });
     }
     for (let i = 1; i < R; i++) {
       const z = zBoard(i);
       b.begin('Shelf', 'boards on two support battens');
       for (const [x0, neighbours] of [[a, j === 0 ? 'upright' : 'divider'], [c2 - 21, j === k - 1 ? 'upright' : 'divider']]) {
-        // draaglat 8 mm terug en voor-onder schuin afgezaagd: valt onder de legplank bijna weg
+        // support lath 8 mm back and bevelled at the front bottom: nearly disappears under the shelf
         A.block('Support batten', '21x43', [x0, yv + 8, z - 43], [x0 + 21, yA, z], { chamfer: { direction: [0, -1, -1], size: 12 }, remark: 'front chamfered at 45°' });
         const sx = x0 === a ? -1 : 1;
         const ys = neighbours === 'upright' ? [yv + pd / 2, ya - pd / 2].filter((y) => y > yv + 5 + 8 && y < yA - 8) : [yv + 60, (yv + yA) / 2, yA - 40];
         for (const y of ys) A.screw([sx > 0 ? x0 : x0 + 21, y, z - 21.5], [sx, 0, 0], { through: 21, receive: neighbours === 'upright' ? ps : tD, insertion: 25, type: 'woodScrew', label: `bearer lath–${neighbours} (+ glue)` });
         b.glue(1);
       }
-      if (p.backWall) {                               // achterregel onder de plank, voor de achterwand
+      if (p.backWall) {                               // rear rail under the shelf, for the back
         A.block('Back rail', '21x43', [a + 21, ya - 21, z - 43], [c2 - 21, ya, z], { remark: 'screwed from below into the shelf' });
       }
       layer(A, { name: 'Shelf', visible: 'upper', size: p.shelf, s: [a, c2], r: [yv, yA], surface: z, glued: p.glued, gap: gap, label: 'shelf–support batten', filter: /Support batten|Rear cleat|Back rail/ });
@@ -351,13 +352,13 @@ function solidShelves(c) {
   }
 }
 
-/** Achterwand en zijkanten: staande planken, van binnenuit door de regels en staanders. */
+/** Back and sides: upright boards, from the inside through the rails and posts. */
 function solidRearAndSidePanels(c) {
   const { p, b, preset, A, X, k, tb, rd, tp, cw, hr, zr0, zbot, zTop, xL, yv, ya, filterCarcass } = c;
-  // ---- achterwand: staande planken op de achterkant, van binnenuit door de regels ----
+  // ---- back: upright boards on the rear, from the inside through the rails ----
   if (p.backWall) {
-    // van achteren op de romp geschroefd (staanders, achterregels en de achterkant van de tussenwanden): de achterkant
-    // staat tegen de muur; van binnenuit zou de schroef 80–100 mm door de diepte van een tussenwand moeten
+    // screwed from behind on the body (posts, rear rails and the rear of the dividers): the rear stands against the wall, and from
+    // the inside the screw would have to go 80–100 mm through the depth of a divider
     b.begin('Back panel', 'vertical boards 15 × 95, screwed from behind onto uprights, back rails and partitions');
     const Ab = A.sub({ o: [0, ya, 0], u: [1, 0, 0], v: [0, 1, 0] });
     panel(Ab, { name: 'Back panel board', size: rd, s: [zr0, zTop], r: [-X, X], surface: 0, side: 1, direction: 'standing', distribution: 'equal', fastening: 'rear', label: 'back panel–carcass', filter: filterCarcass });
@@ -365,7 +366,7 @@ function solidRearAndSidePanels(c) {
     b.end();
   }
 
-  // ---- zijkanten: staande planken, onderkant gelijk met de onderregel aan de voorkant ----
+  // ---- sides: upright boards, underside flush with the front bottom rail ----
   if (p.sidePanel === 'closed') for (const sx of [1, -1]) {
     b.begin(`Side ${sx > 0 ? 'right' : 'left'}`, 'vertical boards 15 × 95 on the side rails, from inside');
     const As = A.sub({ o: [sx * X, 0, 0], u: [0, 1, 0], v: [sx, 0, 0] });
@@ -374,12 +375,12 @@ function solidRearAndSidePanels(c) {
   }
 }
 
-/** Bovenblad met overstek (ook vóór de opdekdeuren), van onderaf vastgezet. */
+/** Top with overhang (also past overlay doors), fixed from below. */
 function solidTabletop(c) {
   const { p, b, A, B, D, R, k, X, tb, tp, wp, ov, zTop, yv, ya, gap, filterCarcass } = c;
   const yTa = ya + (p.backWall ? tb : 0), xT = X + (p.sidePanel === 'closed' ? tb : 0) + ov;
-  const yTv = yv - ov - (p.doors ? 21 : 0);              // overstek ook vóór de opdekdeuren (21 mm)
-  layer(A, { name: 'Top', visible: 'upper', size: p.shelf, s: [-xT, xT], r: [yTv, yTa], surface: zTop, distribution: 'equal', glued: p.glued, gap: gap, label: 'top–upright/rail', filter: /upright|rail|corner cleat|support batten|rear cleat/i,   // niet dwars door een (lage) tussenwand: daar zitten hoekbalkjes
+  const yTv = yv - ov - (p.doors ? 21 : 0);              // overhang also past overlay doors (21 mm)
+  layer(A, { name: 'Top', visible: 'upper', size: p.shelf, s: [-xT, xT], r: [yTv, yTa], surface: zTop, distribution: 'equal', glued: p.glued, gap: gap, label: 'top–upright/rail', filter: /upright|rail|corner cleat|support batten|rear cleat/i,   // not through a (low) divider: there are corner cleats there
     extra: { remark: 'round the edges' } });
   if (p.glued) {
     b.glue(Math.ceil(((D / wp) * tp * B * 1e-6 * 200 * (R * k + 1)) / 5));
@@ -388,21 +389,21 @@ function solidTabletop(c) {
   Object.assign(c, { yTa, xT });
 }
 
-/** Deuren: klampdeur per vak, scharnieren aan de binnenkant, greep aan de andere kant. */
+/** Doors: ledged door per bay, hinges on the inside, handle on the other side. */
 function solidDoors(c) {
   const { b, A, X, k, R, tD, tp, cw, zbot, zTop, xL, zBoard, yv } = c;
   const zd0 = zbot, zd1 = zTop - 3, yd = yv - 21;
   for (let j = 0; j < k; j++) {
     const xA = (j === 0 ? -X : xL(j) - tD / 2) + 1.5, xB = (j === k - 1 ? X : xL(j) + cw + tD / 2) - 1.5;
-    // breed vak (> 650): paar deuren, elk met de scharnieren aan zijn buitenkant (anders hangt een brede, lage deur
-    // aan twee scharnieren dicht bij elkaar en zakt uit – scharniertoets)
+    // wide bay (> 650): a pair of doors, each hinged at its outer side (a wide low door on two hinges close together would sag,
+    // see the hinge check)
     const pair = xB - xA > 650, xm = (xA + xB) / 2;
     for (const [nr, xa, xb, left, ka, kb] of /** @type {[number, number, number, boolean, number, number][]} */ (pair
       ? [[1, xA, xm - 1.5, true, xL(j) + 3, xm - 30], [2, xm + 1.5, xB, false, xm + 30, xL(j) + cw - 3]]
       : [[0, xA, xB, j % 2 === 0, xL(j) + 3, xL(j) + cw - 3]])) {
       const asmD = b.begin(`Door (${Math.round(xb - xa)} × ${Math.round(zd1 - zd0)})`, 'vertical boards on two ledges on the inside');
       const Ad = A.sub({ o: [0, yv, 0], u: [1, 0, 0], v: [0, -1, 0] });
-      // klampen op een vrije hoogte: niet bij een legplank/draaglat of bij de hoekbalkjes van een tussenwand
+      // ledges at a clear height: not at a shelf or support lath or at the corner cleats of a divider
       const occupied = [[zbot, zbot + tp + 5], [zTop - 50, zTop + tp]];
       for (let i = 1; i < R; i++) occupied.push([zBoard(i) - 48, zBoard(i) + tp + 5]);
       const free = (z) => occupied.every(([lo, hi]) => z + 69 <= lo || z >= hi);
@@ -412,16 +413,16 @@ function solidDoors(c) {
       const zk = zk0 !== null && zk1 !== null && zk1 >= zk0 + 69 + 15 ? [zk0, zk1] : zk0 !== null ? [zk0] : [];
       if (zk.length < 2) b.message('warning', zk.length ? 'Door too low for two ledges: one ledge + glue the boards together.' : 'No room for a ledge (low bay): the door boards are glued into one panel.');
       for (const z of zk) A.block('Door ledge', '21x69', [ka, yv, z], [kb, yv + 21, z + 69]);
-      // de klampen liggen in het vlak v = 0 van Ad (voorkant romp); deurplanken ervoor, van binnenuit door de klampen
+      // the ledges lie in plane v = 0 of Ad (front of the body); boards in front, from the inside through the ledges
       if (zk.length) panel(Ad, { name: 'Door board', size: '21x95', s: [zd0, zd1], r: [xa, xb], surface: 0, side: 1, direction: 'standing', distribution: 'equal', gap: 2, label: 'ledge–door board', filter: /Door ledge/, extra: { remark: 'lightly chamfer the edges (V-groove)' } });
-      else {                                            // geen plek voor een klamp: deur als verlijmd paneel
+      else {                                            // no room for a ledge: door as a glued panel
         for (const d of panel(Ad, { name: 'Door board', size: '21x95', s: [zd0, zd1], r: [xa, xb], surface: 0, side: 1, direction: 'standing', distribution: 'equal', gap: 0, fastening: null })) d.glued = true;
         b.glue(1);
       }
       b.end();
-      // scharnieren op de binnenkant van de deur, 100 mm van boven en onder (lage deur: 15 %, min. 45); greep aan de andere kant
+      // hinges on the inside of the door, 100 mm from top and bottom (low door: 15 %, at least 45); handle on the other side
       const xh = left ? xa + 20 : xb - 20, xg = left ? xb - 40 : xa + 40;
-      const dS = Math.max(45, Math.min(100, 0.15 * (zd1 - zd0)));   // lage deur: scharnieren dichter bij de rand, verder uit elkaar
+      const dS = Math.max(45, Math.min(100, 0.15 * (zd1 - zd0)));   // low door: hinges closer to the edge, further apart
       for (const z of [zd0 + dS, zd1 - dS]) b.hardware({ id: 'hinge75', leafId: asmD, pos: [xh, yv, z], n: [0, 1, 0], as: [0, 0, 1], size: [75, 35, 2], label: 'hinge 75', explanation: `door ${j + 1}${nr ? (nr === 1 ? 'a' : 'b') : ''}: hinge ${left ? 'left' : 'right'}` });
       b.hardware({ id: 'pullHandle', pos: [xg, yd, Math.min(zd1 - 150, zbot + 900)], n: [0, -1, 0], as: [0, 0, 1], size: [120, 20, 4], label: 'door handle', explanation: 'knob/handle' });
     }
@@ -429,7 +430,7 @@ function solidDoors(c) {
   b.message('info', 'Ledged doors: the ledges keep the boards straight and sit inside the bay. A magnetic catch at the top keeps the door closed.');
 }
 
-/** Plint: tussen de staanders, 10 mm terug, voor en aan beide zijkanten, met hoekklossen aan de binnenkant. */
+/** Plinth: between the posts, 10 mm back, in front and on both sides, with corner blocks on the inside. */
 function solidPlinth(c) {
   const { b, A, ps, pd, X, zr0, yv, ya } = c;
   const recess = 10, tP = 15, hP = zr0;
@@ -446,10 +447,10 @@ function solidPlinth(c) {
   b.end();
 }
 
-/** Sterkte, stabiliteit, maten, info en bouwstappen. */
+/** Strength, stability, sizes, info and steps. */
 function solidStrengthAndInfo(c) {
   const { p, b, preset, D, H, k, R, X, tp, wp, ov, cw, hr, zbot, xL, yv, bw, xT, yTa } = c;
-  // ---- sterkte, stabiliteit ----
+  // ---- strength, stability ----
   const q = preset.loadPerM ?? 0.25;
   b.bending({ name: `Shelf full ${preset.loadName ?? 'books'}`, L: cw, t: tp, w: p.glued ? D : bw, n: 1, P: 0.625 * q * cw * ((p.glued ? D : bw) / 300), duration: 'long' });
   if (H > 1000 || H > 3 * D) {
@@ -458,7 +459,7 @@ function solidStrengthAndInfo(c) {
   }
   if (p.sidePanel === 'open' && !p.backWall && H > 600) b.message('warning', 'Without a back panel and sides the cabinet is not rigid (racking): fix it to the wall or choose a back panel.');
 
-  // ---- maten, info, stappen ----
+  // ---- sizes, info, steps ----
   const Bo = 2 * xT, Do = yTa - (yv - ov);
   b.size('front', [-xT, 0, H], [xT, 0, H], 'h', 'upper', 0);
   b.size('front', [xL(0), 0, zbot], [xL(0) + cw, 0, zbot], 'h', 'lower', 0);

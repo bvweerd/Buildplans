@@ -1,6 +1,6 @@
-// Overzicht van een tunnelkas in alle varianten met prijzen (en de houtskeletkas zo dicht mogelijk bij die maat), als
-// markdown, met de prijs per m² vloer.
-//   node tools/kasvarianten.mjs [lengte] [breedte] > docs/tunnelkas-<lengte>x<breedte>.md
+// Overview of a polytunnel in all variants with prices (and the timber-frame greenhouse as close to that size as possible) as
+// markdown, with the price per m² of floor.
+//   node tools/greenhouseVariants.mjs [length] [width] > docs/polytunnel-<length>x<width>.md
 import { search, runDesign, defaultParams } from './lib.mjs';
 
 const [length = 10550, width = 5000] = process.argv.slice(2).map(Number);
@@ -55,7 +55,7 @@ for (const id of Object.keys(SHAPE)) for (const winter of Object.keys(WINTER)) {
   line('|---|---|---|---:|---:|---:|---|---:|---:|---:|---:|---|');
   const rows = [];
   for (const norm of Object.keys(NORM)) for (const laths of ['glued', 'single']) for (const tieRod of ['no', 'ja']) rows.push({ norm, laths, tieRod, v: compute(id, { winter, norm, laths, tieRod }) });
-  // goedkoopste per rekenbasis vet
+  // cheapest per basis of calculation in bold
   const min = (norm) => Math.min(...rows.filter((x) => x.norm === norm).map((x) => x.v.costs.total));
   for (const { norm, laths, tieRod, v } of rows) {
     const boldFace = v.costs.total === min(norm) ? '**' : '';
@@ -92,7 +92,7 @@ line('Combinations add up roughly (the motor needs roll-up side walls with film)
 line('change, and sawing loss and offcuts are in the timber price (whole buyable lengths).');
 line();
 
-// ================= houtskeletkas (zadeldak, kanaalplaat 16 mm) =================
+// ================= timber-frame greenhouse (gable roof, multiwall sheet 16 mm) =================
 const GREENHOUSE = search('greenhouse'), kp = (id) => GREENHOUSE.parameters.find((q) => q.id === id);
 const kL = kp('length'), kB = kp('width');
 const greenhouseSize = {

@@ -1,26 +1,23 @@
-# Zweedse standaardmaten hout en plaatmateriaal. Gelezen door de configurator.
-#
-# Alle maten in mm. "maat" = dikte x breedte (echte, gehyvelde maat).
-# zekerheid: hoog = gezien in online assortiment · middel = gangbaar · laag = aanname
-# prijs_per_m: kr per lopende meter incl. moms, zoals gezien op de bron/datum.
-#
-# BRONNEN (gecontroleerd 2026-11-30):
-#   Byggmax  byggmax.se/hus-och-bygg/virke/... (trareglar, impregnerade-reglar,
-#            impregnerade-stolpar, impregnerad-trall, planhyvlat-virke, raspont,
-#            ytterpanel/baspanel). Byggmax-virke: "fallande längder 2,7-5,4 m
-#            med 30 cm intervaller"; kortregel = ca 2,5 m.
+# Swedish standard sizes of timber and sheets, read by the configurator.
+# All sizes in mm. "size" = thickness x width (real, planed size).
+# certainty: high = seen in an online range · medium = common · low = assumption
+# price_per_m: kr per running metre incl. VAT, as seen at the source and date.
+# SOURCES (checked 2026-11-30):
+#   Byggmax  byggmax.se/hus-och-bygg/virke/... (trareglar, impregnerade-reglar, impregnerade-stolpar,
+#            impregnerad-trall, planhyvlat-virke, raspont, ytterpanel/baspanel). Byggmax timber: "fallande
+#            längder 2,7-5,4 m med 30 cm intervaller"; kortregel = about 2.5 m.
 #   Hornbach hornbach.se (ytterpanel obehandlad 22x95; tryck 45x145 44,95 kr/m)
 #   Bauhaus  bauhaus.se (limfog / hyllplan furu)
-# Prijzen wijzigen per winkel en week - controleer vóór aankoop.
+# Prices differ per shop and week: check before you buy.
 
 standardLengths_mm: [2700, 3000, 3300, 3600, 3900, 4200, 4500, 4800, 5100, 5400]
 shortRail_mm: 2500
-sawCut_mm: 3          # dikte zaagblad (afkortzaag/cirkelzaag)
-trimLoss_mm: 10     # per plank: haaks afkorten van een beschadigd/krom uiteinde
-offcut_usable_mm: 300   # kortere resten = afval
-density_kg_m3: 480       # vuren/grenen droog; een groep of plaat met eigen dichtheid_kg_m3 gaat voor (gewicht, kantelen)
+sawCut_mm: 3          # thickness of the saw blade (mitre saw/circular saw)
+trimLoss_mm: 10     # per board: squaring off a damaged or crooked end
+offcut_usable_mm: 300   # shorter pieces = waste
+density_kg_m3: 480       # spruce/pine, dry; a group or sheet with its own density_kg_m3 takes precedence (weight, tipping)
 priceIndication:
-  kr_per_mm2_per_m: 0.0072   # alleen voor maten zonder eigen prijs
+  kr_per_mm2_per_m: 0.0072   # only for sizes without a price of their own
 
 groups:
 
@@ -60,7 +57,7 @@ groups:
       - {size: 21x69,  certainty: high, price_per_m: 52.45}
       - {size: 21x95,  certainty: high, price_per_m: 68.25}
       - {size: 21x118, certainty: high, price_per_m: 78.65}
-      - {size: 21x33,  certainty: high, source: "Bauhaus 2026-12 (Moelven planhyvlad list 21x33, 1.0 / 3.3 m)"}   # hoekbalkje binnen
+      - {size: 21x33,  certainty: high, source: "Bauhaus 2026-12 (Moelven planhyvlad list 21x33, 1.0 / 3.3 m)"}   # corner cleat indoors
 
   panel:
     name: Panels / rough-planed spruce (cheap)
@@ -83,7 +80,7 @@ groups:
     name_sv: Tryckimpregnerat virke (furu), NTR AB / NTR A
     source: Byggmax 2026-11-30
     outside: true
-    density_kg_m3: 600   # geïmpregneerd, vochtig
+    density_kg_m3: 600   # treated, damp
     priceFactor: 1.0
     colour: "#b9a46a"
     sectionList:
@@ -104,7 +101,7 @@ groups:
     name_sv: Trall, tryckimpregnerad furu
     source: Byggmax 2026-11-30
     outside: true
-    density_kg_m3: 600   # geïmpregneerd, vochtig
+    density_kg_m3: 600   # treated, damp
     priceFactor: 1.0
     colour: "#ad9a62"
     sectionList:
@@ -225,7 +222,7 @@ sheets:
     name_sv: Limfogskiva / hyllplan limfog furu
     source: Bauhaus 2026 (Byggmax sells no limfog)
     colour: "#efd29b"
-    thicknesses: [18, 28]                  # 18 bevestigd; 28 zekerheid middel
+    thicknesses: [18, 28]                  # 18 confirmed; 28 certainty medium
     widths: [200, 250, 300, 400, 600]
     lengths: [800, 1200, 2000, 2400]
     price_per_m2: {18: 580, 28: 900}
@@ -267,7 +264,7 @@ sheets:
     source: Byggmax 2026-11-30
     colour: "#dcc08a"
     thicknesses: [9, 12, 15]
-    formats_per_thickness:               # zoals Byggmax ze verkoopt
+    formats_per_thickness:               # as Byggmax sells them
       9: [[1220, 1220]]
       12: [[1200, 2500], [600, 1200]]
       15: [[900, 2500], [600, 1200]]

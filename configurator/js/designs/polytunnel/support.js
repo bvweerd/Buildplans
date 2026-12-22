@@ -5,14 +5,14 @@ import { norm } from '../../core/geo.js';
 import { BX, MAT, tensionConnection } from './structure.js';
 import { parts, kN, nl } from './helpers.js';
 
-// dwarslat (trekband) in elke tussenboog: tegen de zijkant, uiteinden evenwijdig aan de boog
-// in de eindbogen niet: daar houden de kopgevel en de deurposten de boog in vorm
+// Tie in every intermediate arch: against the side face, ends parallel to the arch. Not in the end arches: there the end wall and the door
+// posts keep the arch in shape.
 export function collarTie(b, p, k) {
   const { B, V, h, cleatL, t, check, tension, xs } = k;
   let tensionInfo = null;
   if (tension) {
-    // dubbel (met bouten): 95 hoog, zodat de bouten ≥ 2·d van de randen blijven, en tot 3 mm onder de buitenkant van de
-    // boog, voor genoeg hout voorbij de bout langs de vezel; enkel: 45 hoog, uiteinde op de binnenkant van de buitenlat
+    // double (with bolts): 95 high, so the bolts stay ≥ 2·d from the edges, and up to 3 mm below the outside of the arch, for enough timber
+    // past the bolt along the grain; single: 45 high, end on the inside of the outer lath
     const double = tensionConnection(check.T).double, HT = double ? 95 : 45;
     const TENSION = [22, 28, 45].map((d) => `${d}x${HT}`).find((m) => b.cat.searchSection(m, MAT[p.material].groups)) ?? `45x${HT}`;
     const tT = parseSize(TENSION).t, pm = V.normalVecCorner(tension.s);
@@ -20,10 +20,10 @@ export function collarTie(b, p, k) {
     const [TA, TC] = V.edge(0, tension.s, double ? 3 : t);
     const yAt = (z) => TA[1] + ((z - TA[2]) * (TC[1] - TA[1])) / (TC[2] - TA[2]);
     const y1 = yAt(z1), y2 = yAt(z2), length = Math.round(B - 2 * y1), cornerK = Math.round((90 - (pm * 180) / Math.PI) * 10) / 10;
-    // trekverbinding: tot ± 2,2 kN één dwarslat geschroefd in het klosje, daarboven een dubbele (aan beide kanten van
-    // de boog) met slotbouten M10 door het klosje
+    // tension joint: up to ± 2.2 kN a single tie screwed into the block, above that a double one (on both sides of the arch) with carriage bolts
+    // M10 through the block
     const T = check.T, { nB: nBolt, cap } = tensionConnection(T), nS = double ? nBolt : T > 1400 ? 3 : 2;
-    // twee bouten langs de boog: hart op hart ≥ 4·d, ≥ 2·d van de boven- en onderkant van de dwarslat
+    // two bolts along the arch: centres ≥ 4·d, ≥ 2·d from the top and bottom of the tie
     const dz = (u) => Math.abs(V.atChord(0, tension.s, h / 2, u)[2] - zt);
     const a = double ? Math.max(20, Math.min(35, cleatL[tension.s] / 2 - 40, ...[35, 30, 25, 20].filter((u) => dz(u) <= HT / 2 - 20))) : Math.max(8, Math.min(cleatL[tension.s] / 2 - 12, 14.5 / Math.cos(pm), 25));
     const us = double ? (nBolt === 2 ? [-a, a] : [0]) : nS === 3 ? [-a, 0, a] : [-a, a];
@@ -47,18 +47,17 @@ export function collarTie(b, p, k) {
   return { tensionInfo };
 }
 
-// steunrijen: palen 95 × 95 met een dubbele langsligger en een zadelklos onder elke tussenboog
-// de palen staan midden in een vak (niet in het vlak van een boog of dwarslat), de ligger klemt de paal (slotbouten),
-// korbelen in de lengte; onder elke tussenboog een zadelklos, bovenkant evenwijdig aan de boog
+// support rows: posts 95 × 95 with a double long beam and a saddle block under every intermediate arch. The posts stand in the middle of a
+// bay (not in the plane of an arch or tie), the beam clamps the post (carriage bolts), braces lengthwise; under every intermediate arch a
+// saddle block, top parallel to the arch
 export function supportRows(b, p, k) {
   const { L, V, h, hk, spacing, cleatL, middle, nB, support, t, check, xs, yL, ym } = k;
-  let supportInfo = null, supportFacade = [];                 // y-midden van de palen in de kopgevel
+  let supportInfo = null, supportFacade = [];                 // y centre of the posts in the end wall
   if (support) {
     const Pd = check.Pmax, q = Pd / spacing, PW = 95, fmdL = 12;
-    // eindpalen in de kopgevel (vervangen daar een gevelstijl; de ligger loopt tot in de gevel), daartussen zo weinig
-    // mogelijk palen midden in een vak, symmetrisch; ligger 2 × 45 × hL op sterkte en doorbuiging (L/300).
-    // Past de paal niet naast de deurposten of de boogvoet, dan net binnen de gevel (ligger-eind 100 mm vrij van de
-    // gevelstijlen, eindpaal 30 mm van het schuine eind).
+    // end posts in the end wall (they replace a stud there; the beam runs into the end wall), between them as few posts as possible in the
+    // middle of a bay, symmetrical; beam 2 × 45 × hL by strength and deflection (L/300). When the post does not fit next to the door posts or
+    // the arch foot, just inside the end wall (beam end 100 mm clear of the studs, end post 30 mm from the sloping end).
     const dlE = Math.round(ym - (p.doorWidth + 4) / 2) - 140, yc0 = ym - Math.abs(support.y);
     const inFacade = yc0 + 92.5 + 70 < dlE && yc0 - 92.5 - 70 > yL + h;
     const xA = inFacade ? 0 : BX + 100, xB = L - xA;
@@ -75,7 +74,7 @@ export function supportRows(b, p, k) {
         const ideal = x0 + (i * (x1 - x0)) / (n + 1);
         js.push(i <= n / 2 ? Math.round((ideal - BX) / spacing - 0.5) : null);
       }
-      if (n % 2 === 1 && nB % 2 === 0) continue;                   // geen vak precies in het midden
+      if (n % 2 === 1 && nB % 2 === 0) continue;                   // no bay exactly in the middle
       for (let i = 0; i < n; i++) if (js[i] === null) js[i] = i === (n - 1) / 2 ? (nB - 1) / 2 : nB - 1 - js[n - 1 - i];
       if (new Set(js).size < n || js.some((jj) => jj < 1 || jj > nB - 2)) continue;
       const xs2 = [x0, ...js.map((jj) => middle[jj]), x1], Lv = Math.max(...xs2.slice(1).map((x2, i) => x2 - xs2[i]));
@@ -85,25 +84,24 @@ export function supportRows(b, p, k) {
     }
     if (!pick) { const xs2 = [x0, ...middle.slice(1, -1), x1]; pick = { xP: xs2, hL: 220, Lmax: Math.max(...xs2.slice(1).map((x2, i) => x2 - xs2[i])) }; b.message('error', `Support row: the joist 2 × 45 × 220 does not hold ${kN(Pd / 1000)} kN per arch, not even with a post in every bay.`, 'strength.failure'); }
     const { xP, hL, Lmax } = pick, LIE = `45x${hL}`, k = Lmax / spacing;
-    // palen en korbelen 95 × 95: in de gekozen houtsoort, anders geïmpregneerd (staan op de poer)
+    // posts and braces 95 × 95: in the chosen timber, otherwise pressure-treated (they stand on the footing)
     const grp = (m) => (b.cat.searchSection(m, MAT[p.material].groups) ? {} : { groups: ['pressureTreated'] });
-    const rPost = q * Lmax;                                 // rekenwaarde per tussenpaal (N, ± twee halve velden)
+    const rPost = q * Lmax;                                 // design value per intermediate post (N, ± two half bays)
     const nBolt = Math.max(2, Math.min(3, Math.ceil(rPost / 7000)));
     const reach = Math.min(450, (spacing - BX) / 2 - PW / 2 - 5), h45 = PW * Math.SQRT2;
     for (const side of [-1, 1]) {
       const yc = ym + side * Math.abs(support.y), y0 = yc - PW / 2;
       const zTop = Math.min(V.zInside(yc - 92.5), V.zInside(yc + 92.5)) - 40, zLower = zTop - hL;
       b.begin(side < 0 ? 'Left support row' : 'Right support row', `posts 95 × 95 between a double joist 2 × ${LIE.replace('x', ' × ')} (carriage bolts M12), knee braces lengthwise; saddle cleat under every intermediate arch`);
-      // ligger: twee balken; naden midden tussen twee palen met een lasplaat aan de buitenkant (verspringend)
+      // beam: two planks; joints halfway between two posts with a splice plate on the outside (staggered)
       for (const [i, yb] of [[0, yc - 92.5], [1, yc + PW / 2]]) {
-        const off = (a, c) => Math.max(reach + 350, (c - a) / 4);   // lasplaat vrij van de korbelen
+        const off = (a, c) => Math.max(reach + 350, (c - a) / 4);   // splice plate clear of the braces
         const seams = xP.slice(1).map((x2, i2) => [xP[i2], x2]).filter(([a, c]) => c - a - off(a, c) >= 400).map(([a, c]) => (i === 0 ? a + off(a, c) : c - off(a, c)));
         const pieces = parts(xA, xB, seams);
         for (const [a, c] of pieces) b.block({ name: 'Support row beam', section: LIE, ...grp(LIE), ...(inFacade ? {} : { chamfer: { direction: [0, 0, -1], size: 60 } }), min: [a, yb, zLower], max: [c, yb + 45, zTop], remark: `on edge, ${inFacade ? 'up into the end gables (clamps the post in the gable)' : 'from end gable to end gable'}${pieces.length > 1 ? '; joint at ± 1/4 of a span (staggered), splice plate on the outside' : ''}` });
         for (const [, c] of pieces.slice(0, -1)) {
           const yl = i === 0 ? yb - 45 : yb + 45;
-          // bovenkant onder de boog (buiten de ligger zakt het binnenvlak van de boog)
-          // (anders iets lager dan de ligger: de bouten blijven erin)
+          // top under the arch (outside the beam the inner face of the arch drops); otherwise a little lower than the beam: the bolts stay in it
           const zL = Math.min(zTop, Math.floor(Math.min(V.zInside(yl), V.zInside(yl + 45)) - 5));
           b.block({ name: 'Beam splice plate', section: LIE, ...grp(LIE), min: [c - 300, yl, zL - hL], max: [c + 300, yl + 45, zL], remark: 'over the joint, outside against the beam' });
           const zb0 = Math.max(zLower, zL - hL), zb1 = Math.min(zTop, zL);
@@ -115,9 +113,9 @@ export function supportRows(b, p, k) {
         const endP = xc === xP[0] || xc === xP[xP.length - 1];
         b.block({ name: 'Support row post', section: '95x95', ...grp('95x95'), min: [xc - PW / 2, y0, 0], max: [xc + PW / 2, y0 + PW, zTop], remark: !endP ? 'on a post base on a concrete footing, top flush with the joist' : inFacade ? 'in the end gable (instead of a gable stud), outside flush with the gable; on a post base on a concrete footing, the sole plate connects to it on both sides' : 'against the inside of the end gable, on a post base on a concrete footing' });
         b.hardware({ id: 'postShoe96', pos: [xc, yc, 0], n: [0, 0, -1], as: [1, 0, 0], size: [100, 100, 5], label: 'post base', explanation: 'on the concrete footing (anchor rod cast in)' });
-        const xBolt = inFacade && endP ? xc + (xc < L / 2 ? 5 : -5) : xc;   // ≥ 4·d van het ligger-eind in de gevel
+        const xBolt = inFacade && endP ? xc + (xc < L / 2 ? 5 : -5) : xc;   // ≥ 4·d from the beam end in the end wall
         for (let n2 = 0; n2 < nBolt; n2++) b.bolt({ pos: [xBolt, y0 - 45, zLower + ((n2 + 1) * hL) / (nBolt + 1)], dir: [0, 1, 0], clamp: 45 + PW + 45, d: 12, label: 'bearer–post–bearer' });
-        // korbelen naar beide kanten (in het vlak van de paal, tussen de liggers)
+        // braces to both sides (in the plane of the post, between the beams)
         if (reach >= 200) for (const kk of [-1, 1]) {
           const xFace = kk > 0 ? xc + PW / 2 : xc - PW / 2;
           if ((kk < 0 && xFace - reach < xA + 20) || (kk > 0 && xFace + reach > xB - 20)) continue;
@@ -126,7 +124,7 @@ export function supportRows(b, p, k) {
           b.bolt({ pos: [xFace + kk * (reach - h45 / 2 - 40), y0 - 45, zTop - Math.min(70, hL / 2)], dir: [0, 1, 0], clamp: 45 + PW + 45, d: 10, label: 'bearer–knee brace–bearer' });
         }
       }
-      // zadelklos onder elke tussenboog: onderkant op de ligger, bovenkant langs het binnenvlak van de boog
+      // saddle block under every intermediate arch: underside on the beam, top along the inner face of the arch
       const sS = side < 0 ? support.s : V.nS - 1 - support.s, f = V.insideFacet(sS, 0), du = Math.max(10, Math.min(25, cleatL[sS] / 2 - 10));
       const ya = yc - 92.5, yb2 = yc + 92.5;
       const kink = V.insidePoints.filter((q2) => q2[0] > ya + 1 && q2[0] < yb2 - 1);
@@ -134,7 +132,7 @@ export function supportRows(b, p, k) {
       for (const x of xs.slice(1, -1)) {
         b.part({ name: 'Saddle block', section: '45x195', poly: [[x, ya, zTop], [x, yb2, zTop], ...upper.map(([yy, zz]) => [x, yy, zz])], n: [1, 0, 0], as: [0, 1, 0], length: 185, remark: 'from 45 × 195, top parallel to the arch; screwed onto the beam, skewed into the arch' });
         for (const yy of [yc - 70, yc + 70]) { const zz = V.zInside(yy) - 1; b.screw({ pos: [x + BX / 2, yy, zz], dir: [0, 0, -1], through: zz - zTop, receive: 45, insertion: 60, type: kskr(zz - zTop + 60), label: 'saddle block–bearer (from above, before the arch goes on)' }); }
-        // twee schuine schroeven vanaf de zijkanten door de binnenlat in het klosje
+        // two angled screws from the side faces through the inner lath into the block
         const dIn = f.nIn.map((v) => -v), c3 = Math.sqrt(1 - 0.3 ** 2);
         for (const [sx, u] of [[1, -du], [-1, du]]) {
           const F = [x, f.p[1] + f.tan[1] * u, f.p[2] + f.tan[2] * u];

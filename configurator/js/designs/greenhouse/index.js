@@ -1,14 +1,11 @@
-// Kas (tuinkas) met zadeldak, naar Kas_Final.step: houten frame 45 × 145 (voet- en bovenregels,
-// stijlen en dakspanten om de 1070 of 535 mm (kanaalplaat 1050 breed, naad op een spant), nokbalk, hanenbalken,
-// dwarsverbindingen om het andere (of elk) spant, poeren of een betonband met hoekankers,
-// windschoren in de langswanden), bekleed met polycarbonaat kanaalplaat 16 mm. Deur in één of beide
-// kopgevels (raamwerk 45 × 70 met Z-schoor, T-scharnieren) en uitzetramen in het dak: een raam tussen
-// twee spanten op raveelregels, opgehangen aan een vaste kopregel, met automatische opener of stormhaak.
-// Assen: x = lengte (0 … L), y = breedte (0 … B), z = hoogte; nok in het midden langs x.
-//
-// Opbouw per bouwdeel: indeling.js (belasting, spanten) → wanden.js (langswanden, kopgevels, deur) → dak.js
-// (uitzetramen kiezen, spanten, ramen, beplating, dakvoetregels, klemlatten) → afwerking.js (sterkte, windverband,
-// maten, info, stappen). Gedeelde tussenwaarden staan in één object `c`.
+// Garden greenhouse with gable roof: timber frame 45 × 145 (bottom and top rails, studs and rafters every 1070 or 535 mm:
+// multiwall sheet 1050 wide, seam on a rafter), ridge beam, collar ties, ties on every other (or every) truss, footings or a
+// concrete strip with corner anchors, wind braces in the long walls, clad with 16 mm polycarbonate multiwall sheet. Door in
+// one or both end gables (frame 45 × 70 with Z-brace, T-hinges) and roof vents: a sash between two trusses on trimmers, hung
+// on a fixed head rail, with an automatic opener or a stay.
+// Axes: x = length (0 … L), y = width (0 … B), z = height; ridge in the middle along x.
+// Order: layout.js (loads, trusses) → walls.js (long walls, end gables, door) → roof.js (vents, trusses, sheets, eaves rails,
+// clamping laths) → finish.js (strength, wind bracing, sizes, info, steps). Shared values are in one object `c`.
 import { finishParameter, fixMatParameter, speciesParameter, normParameter, snowParameter, windParameter } from '../../blocks/parameters.js';
 import { layout } from './layout.js';
 import { PB, SEAM, trussSpacing, greenhouseLength } from './sizes.js';
@@ -61,5 +58,4 @@ export const greenhouse = {
   },
 };
 
-/** De ontwerpen in dit bestand (voor het register in index.js). */
 export const designs = [greenhouse];

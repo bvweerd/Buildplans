@@ -1,5 +1,5 @@
-// Stoelen: eenvoudige stoel (onderstel als een kruk met zarge en hoekklossen + schuine rug) en een
-// loungestoel in Adirondack-stijl (zelfde constructie als de tuinbank, één zitplaats, brede armen).
+// Chairs: a simple chair (underframe like a stool with aprons and corner blocks + sloping back) and an Adirondack-style lounge
+// chair (same construction as the garden bench, one seat, wide arms).
 import { makeTable } from './table.js';
 import { benchParameters, benchGroups, buildBench } from './bench.js';
 import { rad, norm } from '../core/geo.js';
@@ -7,26 +7,28 @@ import { parseSize } from '../core/catalogue.js';
 
 const seat = { P: 1000, name: 'person 100 kg' };
 
-/** Schuine rug op een kruk-onderstel: rugstijlen aan de buitenkant van de achterpoten (van binnenuit
- *  vastgeschroefd), rugplanken van achteren door de rugstijlen. */
+/**
+ * Sloping back on a stool frame: back stiles on the outside of the rear legs (screwed from the inside), back boards from behind
+ * through the stiles.
+ */
 function chairBack(p, b, { xo, yo, py, px, hp, H, outside }) {
   const beta = rad(p.backAngle - 90), tb = Math.tan(beta), cb = Math.cos(beta), sb = Math.sin(beta);
   const stile = '45x70', ts = 45, ws = 70, wh = ws / cb;
   const rp = outside ? '22x95' : '21x95', { t: tr, w: wr } = parseSize(rp), sp = 10;
-  // rugstijl eindigt gelijk met de onderkant van de zarge (geen stomp onder de zitting)
+  // stile ends flush with the underside of the apron (no stub under the seat)
   const wzS = parseSize(p.apron ?? '21x69').w, zStile = Math.max(60, hp - wzS), zc = (zStile + hp) / 2;
   const yC = yo - py / 2;
-  const frontFace = (z) => yC - wh / 2 + (z - zc) * tb;       // y van het voorvlak van de rugstijl
+  const frontFace = (z) => yC - wh / 2 + (z - zc) * tb;       // y of the front face of the stile
   const nr = Math.max(2, Math.floor((p.backHeight - 60 + sp) / (wr + sp)));
   const sStart = 60 / cb;
   const backTop = H + (sStart + nr * (wr + sp) - sp) * cb;
-  const XR = xo + ts;                                          // buitenkant rugstijlen
+  const XR = xo + ts;                                          // outside of the stiles
   for (const s of [1, -1]) {
     b.begin('Side with back stile', 'rear leg + angled back stile, screwed and glued from inside');
     const xs = s > 0 ? xo : -xo - ts;
     const poly = [[xs, frontFace(zStile), zStile], [xs, frontFace(zStile) + wh, zStile], [xs, frontFace(backTop) + ws * cb, backTop - ws * sb], [xs, frontFace(backTop), backTop]];
     b.part({ name: 'Back stile', section: stile, poly, n: [1, 0, 0], as: norm([0, tb, 1]), length: (backTop - zStile) / cb, angleA: +(p.backAngle - 90).toFixed(1), angleB: 0, remark: 'bottom angled (horizontal when installed), top square; on the outside of the rear leg' });
-    // 2 schroeven van binnenuit door de achterpoot in de rugstijl (+ lijm)
+    // 2 screws from the inside through the rear leg into the stile (+ glue)
     for (const z of [zStile + 18, hp - 18]) {
       const y0 = Math.max(frontFace(z), yo - py) + 10, y1 = Math.min(frontFace(z) + wh, yo) - 10;
       b.screw({ pos: [s * (xo - px), (y0 + y1) / 2, z], dir: [s, 0, 0], through: px, receive: ts, insertion: 35, type: 'structuralScrew5', label: 'rear leg–back stile (from inside + glue)' });
@@ -77,5 +79,4 @@ export const loungeChair = { // #11
   build(p, b) { buildBench(b, p); b.infoLine('Stile', 'Adirondack-like: low seat, angled back, wide arms; seat horizontal instead of sloping back (more stable and easier to build)'); },
 };
 
-/** De ontwerpen in dit bestand (voor het register in index.js). */
 export const designs = [chair, loungeChair];

@@ -1,9 +1,9 @@
-// Kas: langswanden met windschoren, kopgevels met deur en de beplating van de gevels.
+// Greenhouse: long walls with wind braces, end gables with door and the sheets of the gables.
 import { knee } from '../../blocks/brace.js';
 import { greenhouseDoor } from '../../blocks/door.js';
 import { SHEET } from './sizes.js';
 
-/** Langswanden: voet- en bovenregel, stijlen op elk spant, windschoren in de eindvakken. */
+/** Long walls: bottom and top rail, studs at every truss, wind braces in the end bays. */
 export function longWalls(c) {
   const { b, L, B, H, S, SD, xs, nV, parts, baysNeeded } = c;
   for (const [y0, side] of [[0, -1], [B - SD, 1]]) {
@@ -20,7 +20,7 @@ export function longWalls(c) {
         for (const xp of xx) b.screw({ pair: xx.length === 1, pos: [xp, y0 + SD / 2, z], dir: [0, 0, d], through: 45, receive: 1000, insertion: 70, type: 'structuralScrew6', label: d > 0 ? 'sole plate–stile' : 'top rail–stile' });
       }
     }
-    // windschoren 45 × 95 in de eindvakken, onder en boven, tegen de binnenkant
+    // wind braces 45 × 95 in the end bays, bottom and top, on the inside
     const yb = side < 0 ? SD - 45 : B - SD;
     const bays = [];
     for (let j = 0; bays.length < Math.min(baysNeeded, nV); j++) bays.push(j % 2 === 0 ? Math.floor(j / 2) : nV - 1 - Math.floor(j / 2));
@@ -39,35 +39,34 @@ export function longWalls(c) {
   }
 }
 
-/** Regelwerk van één kopgevel (samenstelling): regels, gevelstijlen, deurstijlen, korte stijlen tot onder de spant. */
+/** Framing of one end gable (assembly): rails, gable studs, door studs, short studs up to the rafter. */
 function facadeFraming(c, g, withDoor) {
   const { b, p, B, H, S, SD, xs, Ztop, zu, dl, dr } = c;
   const xg = g.x0;
   b.begin(g.name, `bottom and top rail, studs 45 × 145 every ≤ 500 mm${withDoor ? ', door studs' : ''}, short studs up to the truss`);
   b.block({ name: 'End gable sole plate', visible: 'upper', section: S, min: [xg, SD, 0], max: [xg + SD, B - SD, 45] });
   b.block({ name: 'End gable top plate', section: S, min: [xg, SD, H - 45], max: [xg + SD, B - SD, H] });
-  // stijlen (y = linkerkant)
-  // deuropening: dubbele stijl aan elke kant (houtskeletbouw); de gevelplaat rust op de buitenste, de deurstijl blijft vrij hout
+  // studs (y = left side); doorway: double stud on each side; the gable sheet rests on the outer one, the door stud stays bare timber
   const fixed = [SD, B - SD - 45, ...(withDoor ? [dl - 90, dl - 45, dr, dr + 45] : [])].sort((a2, c2) => a2 - c2);
   const ys = [];
   for (let j = 0; j + 1 < fixed.length; j++) {
     const a2 = fixed[j], c2 = fixed[j + 1];
     ys.push(a2);
-    if (withDoor && Math.abs(a2 - (dl - 45)) < 0.5) continue;     // geen stijl in de deuropening
+    if (withDoor && Math.abs(a2 - (dl - 45)) < 0.5) continue;     // no stud in the doorway
     const n = Math.ceil((c2 - a2) / 500 - 1e-9);
     for (let q = 1; q < n; q++) ys.push(a2 + (q * (c2 - a2)) / n);
   }
   ys.push(B - SD - 45);
-  g.stiles = ys;                                        // (voor de poeren onder de gevel)
+  g.stiles = ys;                                        // (for the footings under the gable)
   for (const y of ys) {
     const doorStile = withDoor && (Math.abs(y - (dl - 45)) < 0.5 || Math.abs(y - dr) < 0.5);
     b.block({ name: doorStile ? 'Door stile' : 'Gable stud', section: S, min: [xg, y, 45], max: [xg + SD, y + 45, H - 45] });
     for (const [z, d] of [[0, 1], [H, -1]]) b.screw({ pair: true, pos: [xg + SD / 2, y + 22.5, z], dir: [0, 0, d], through: 45, receive: 1000, insertion: 70, type: 'structuralScrew6', label: 'gable rail–stile' });
   }
-  // hoekstijlen aan de eindstijl van de langswand
+  // corner studs to the end stud of the long wall
   const xe = g.nx < 0 ? xs[0] : xs[xs.length - 1];
   for (const [y, d] of [[0, 1], [B, -1]]) for (const z of [400, H / 2, H - 400]) b.screw({ pos: [xe + 22.5, y, z], dir: [0, d, 0], through: SD, receive: 45, insertion: 35, type: 'structuralScrew6', label: 'end stud–gable corner stud' });
-  // korte stijlen boven de bovenregel tot onder de eindspant, en een middenstijl onder de nok
+  // short studs above the top rail up to the end rafter, and a middle stud under the ridge
   const yMid = B / 2 - 22.5;
   const upper = ys.filter((y) => Math.abs(y - yMid) >= 60 && Math.min(zu(y), zu(y + 45)) - H >= 120);
   for (const y of [...upper, yMid]) {
@@ -81,12 +80,12 @@ function facadeFraming(c, g, withDoor) {
   b.end();
 }
 
-/** Kanaalplaat op een kopgevel (met of zonder deuropening). */
+/** Multiwall sheet on an end gable (with or without doorway). */
 function facadeSheathing(c, g, withDoor, xOutside) {
   const { b, B, H, yr, Ztop, zt, dl, dr } = c;
   const surface = (pts) => b.cladding({ name: 'Multiwall sheet end wall', poly: pts.map(([y, z]) => [xOutside, y, z]), n: [g.nx, 0, 0], as: [0, 1, 0], t: SHEET, colour: '#d9ecf2', seeThrough: 0.35, kg: 0 });
   if (withDoor) {
-    const pl = dl - 67.5, pr = dr + 67.5;                // plaat tot het hart van de tweede stijl naast de deur
+    const pl = dl - 67.5, pr = dr + 67.5;                // sheet up to the centre of the second stud next to the door
     surface([[0, 0], [pl, 0], [pl, zt(pl)], [0, zt(0)]]);
     surface([[pr, 0], [B, 0], [B, zt(B)], [pr, zt(pr)]]);
     surface([[pl, H - 45], [pr, H - 45], [pr, zt(pr)], [B - yr, Ztop], [yr, Ztop], [pl, zt(pl)]]);
@@ -96,7 +95,7 @@ function facadeSheathing(c, g, withDoor, xOutside) {
   }
 }
 
-/** Kopgevels: regelwerk, deur (één of beide gevels) en beplating. */
+/** End gables: framing, door (one or both gables) and sheets. */
 export function endWalls(c) {
   const { p, b, L, B, SD } = c;
   const doorTop = p.doorWidth, doorOpening = doorTop + 4;

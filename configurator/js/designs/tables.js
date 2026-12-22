@@ -1,4 +1,4 @@
-// Presets van de tafelfamilie (zie tafel.js). Nummers (#n) zijn de oude ideeënlijst (in de git-geschiedenis).
+// Presets of the table family (see table.js). Numbers (#n) are the old list of ideas (in the git history).
 import { makeTable } from './table.js';
 
 const seat = { P: 1000, name: 'person of 100 kg' };
@@ -131,5 +131,4 @@ export const kitchenTrolley = makeTable({ // #64
   info: () => [['Leaf', 'finish with cooking oil (food-safe); do not varnish if you cut on it']],
 });
 
-/** De ontwerpen in dit bestand (voor het register in index.js). */
 export const designs = [coffeeTable, diningTable, kidsTable, barTable, gardenTable, stoolInside, stoolOutside, footstool, benchWithoutBack, diningBench, hallBench, plantTable, pottingBench, skiWaxBench, grillTable, scaffoldBench, kitchenTrolley];

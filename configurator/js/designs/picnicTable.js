@@ -1,4 +1,4 @@
-// Klassieke picknicktafel met vaste banken (A-frame poten, slotbouten).
+// Classic picnic table with fixed benches (A-frame legs, carriage bolts).
 import { parseSize } from '../core/catalogue.js';
 import { rad, norm } from '../core/geo.js';
 import { topParameters, buildTop } from '../blocks/top.js';
@@ -44,19 +44,19 @@ export default {
     const n = p.topBoards;
     const wTop = glued && p.topRipping ? wb - 6 : wb;
     const L = p.length, H = p.tableHeight, Hs = p.seatHeight;
-    const B = n * wTop + (n - 1) * gap;          // breedte blad
-    const Hc = H - tb;                           // onderkant blad = bovenkant regel
-    const supTop = Hs - tb, supBottomZ = supTop - wf; // bankdrager
+    const B = n * wTop + (n - 1) * gap;          // width of the top
+    const Hc = H - tb;                           // underside of the top = top of the rail
+    const supTop = Hs - tb, supBottomZ = supTop - wf; // seat bearer
     const supMid = (supTop + supBottomZ) / 2;
-    const xf = L / 2 - p.overhang;               // buitenkant poten
+    const xf = L / 2 - p.overhang;               // outside of the legs
     const a = rad(p.legAngle);
-    const d = wf / (2 * Math.cos(a));            // halve horizontale pootbreedte
-    const Lc = B - 40;                           // lengte bladregel
-    const yT = Lc / 2 - 55 - d;                  // hart poot bovenaan (bout ≥ 4·d van kopse kant regel)
-    const yF = yT + Hc * Math.tan(a);            // hart poot onderaan
-    const yc = (z) => yF + (yT - yF) * (z / Hc); // hart poot op hoogte z
-    const yi = Math.max(B / 2 + 40, yc(Hs - tb) + d + 15); // binnenkant zitting (poot staat schuin: onderkant zitplank is maatgevend)
-    const yo = yi + 2 * wb + gapSeat;              // buitenkant zitting
+    const d = wf / (2 * Math.cos(a));            // half the horizontal leg width
+    const Lc = B - 40;                           // length of the top rail
+    const yT = Lc / 2 - 55 - d;                  // centre of the leg at the top (bolt ≥ 4·d from the end of the rail)
+    const yF = yT + Hc * Math.tan(a);            // centre of the leg at the bottom
+    const yc = (z) => yF + (yT - yF) * (z / Hc); // centre of the leg at height z
+    const yi = Math.max(B / 2 + 40, yc(Hs - tb) + d + 15); // inside of the seat (the leg slopes: the underside of the seat board decides)
+    const yo = yi + 2 * wb + gapSeat;              // outside of the seat
 
     const geoError = yT < d + 10 || supBottomZ < 120 || supTop > Hc - wf - 20 || xf < 300;
     if (yT < d + 10) b.message('error', `Top too narrow (${Math.round(B)} mm) for these legs: the legs touch each other at the top. More or wider top boards, or a smaller leg angle.`);
@@ -68,11 +68,11 @@ export default {
     if (yo - (yF + d) > 160) b.message('warning', `Seat projects ${Math.round(yo - (yF + d))} mm beyond the base – tipping risk. Increase the leg angle.`);
     if (yi > B / 2 + 140) b.message('warning', 'Seat is far from the top; do not increase the leg angle any further, or lower the seat height.');
     if (geoError) { b.abort(); return; }
-    if (2 * (xf - 1.5 * tf) > 1600 && yT - d < tf / 2 + 5) { b.message('error', `Top too narrow (${Math.round(B)} mm) for the middle A-frame: the legs hit the long beam. Choose more or wider top boards.`); b.abort(); return; }   // geometrie klopt niet: niet verder opbouwen
+    if (2 * (xf - 1.5 * tf) > 1600 && yT - d < tf / 2 + 5) { b.message('error', `Top too narrow (${Math.round(B)} mm) for the middle A-frame: the legs hit the long beam. Choose more or wider top boards.`); b.abort(); return; }   // geometry is not possible: do not build further
 
     const frames = [1, -1];
-    const xs = xf - 1.5 * tf;                      // hart bankdrager / bladregel
-    const middle = 2 * xs > 1600;                  // lange tafel: derde A-frame in het midden
+    const xs = xf - 1.5 * tf;                      // centre of the seat bearer / top rail
+    const middle = 2 * xs > 1600;                  // long table: third A-frame in the middle
     const railX = [], frameInfo = [];
     const k = { B, H, Hc, Hs, L, Lc, a, d, frameInfo, frames, gap, gapSeat, middle, n, railX, supBottomZ, supMid, supTop, tb, tf, glued, wb, wf, xf, xs, yF, yT, yc, yi, yo };
     aFrames(p, b, k);
@@ -85,13 +85,13 @@ export default {
   },
 };
 
-/** A-frames: poten, bladregel en bankdrager. */
+/** A-frames: legs, top rail and seat bearer. */
 function aFrames(p, b, k) {
   const { Hc, Lc, a, d, frameInfo, frames, middle, railX, supBottomZ, supMid, supTop, tf, wf, xf, yF, yT, yc, yo } = k;
   for (const f of middle ? [1, -1, 0] : frames) {
     b.begin(f === 0 ? 'A-frame (middle)' : 'A-frame', 'two legs with top rail and bench support, carriage bolts M10');
-    const legX0 = f > 0 ? xf - tf : f < 0 ? -xf : -tf;          // poot
-    const inX0 = f > 0 ? xf - 2 * tf : f < 0 ? -xf + tf : 0;   // regel + bankdrager (binnen poten)
+    const legX0 = f > 0 ? xf - tf : f < 0 ? -xf : -tf;          // leg
+    const inX0 = f > 0 ? xf - 2 * tf : f < 0 ? -xf + tf : 0;   // rail + seat bearer (inside the legs)
     railX.push(inX0 + tf / 2); frameInfo.push({ f, inX0 });
     b.block({ name: 'Top rail', visible: 'upper', section: p.frameSection, chamfer: { direction: [0, 0, -1], size: wf >= 120 ? 20 : Math.round(wf * 0.35) },  min: [inX0, -Lc / 2, Hc - wf], max: [inX0 + tf, Lc / 2, Hc] });
     b.block({ name: 'Bench support', section: p.frameSection, chamfer: { direction: [0, 0, -1], size: wf >= 120 ? 20 : Math.round(wf * 0.35) },  min: [inX0, -yo, supBottomZ], max: [inX0 + tf, yo, supTop] });
@@ -105,9 +105,9 @@ function aFrames(p, b, k) {
         length: Hc / Math.cos(a) + wf * Math.tan(a), angleA: p.legAngle, angleB: p.legAngle,
         remark: 'cut both ends parallel',
       });
-      // slotbouten: kop aan buitenkant poot
+      // carriage bolts: head on the outside of the leg
       const xHead = f > 0 ? xf : f < 0 ? -xf : -tf;
-      // ≥ 4·d (40 mm) van de kopse kant van de poot en ≥ 2·d van de randen van de regel
+      // ≥ 4·d (40 mm) from the end of the leg and ≥ 2·d from the edges of the rail
       const boltZ = wf >= 120 ? [Hc - 45, Hc - wf + 25] : [Hc - wf / 2];
       for (const z of boltZ) b.bolt({ pos: [xHead, s * yc(z), z], dir: [f > 0 ? -1 : 1, 0, 0], clamp: 2 * tf, label: 'leg–top rail' });
       for (const z of [supMid + wf * 0.23, supMid - wf * 0.23]) b.bolt({ pos: [xHead, s * yc(z), z], dir: [f > 0 ? -1 : 1, 0, 0], clamp: 2 * tf, label: 'leg–bench support' });
@@ -116,13 +116,13 @@ function aFrames(p, b, k) {
   }
 }
 
-/** Langsbalk op zijn kant in het midden, tussen de bladregels. */
+/** Long beam on edge in the middle, between the top rails. */
 function longBeam(p, b, k) {
   const { Hc, frames, middle, tf, wf, xf } = k;
-  const xb = xf - 2 * tf;                         // binnenkant bladregel / bankdrager
+  const xb = xf - 2 * tf;                         // inside of the top rail / seat bearer
   if (!middle) b.block({ name: 'Long beam', section: p.frameSection, min: [-xb, -tf / 2, Hc - wf], max: [xb, tf / 2, Hc], remark: 'on edge under the middle of the top, between the top rails' });
   else {
-    // twee delen: van elke buitenste bladregel tot de middelste; schuin (toog) in de middelste regel geschroefd
+    // two parts: from each outer top rail to the middle one; screwed at an angle (toe screw) into the middle rail
     b.block({ name: 'Long beam', section: p.frameSection, min: [-xb, -tf / 2, Hc - wf], max: [0, tf / 2, Hc], remark: 'on edge, between outer and middle top ledge' });
     b.block({ name: 'Long beam', section: p.frameSection, min: [tf, -tf / 2, Hc - wf], max: [xb, tf / 2, Hc], remark: 'on edge, between middle and outer top ledge' });
     for (const [x, sy, dx] of [[-70, -1, 1], [tf + 70, 1, -1]]) for (const z of [Hc - wf * 0.3, Hc - wf * 0.7])
@@ -132,18 +132,18 @@ function longBeam(p, b, k) {
   return { xb };
 }
 
-/** Hoekbalkjes, bladplanken en zittingen. */
+/** Corner cleats, top boards and seats. */
 function topAndSeatings(p, b, k) {
   const { B, Hc, Hs, L, Lc, d, frameInfo, gapSeat, n, supTop, tb, tf, wb, yT, yc, yi, yo } = k;
   const AY = axes(b, { u: [0, 1, 0], v: [1, 0, 0] });      // u = y, v = x
   const HB = CORNER_CLEAT.outside;
-  const yLeg = Math.min(yT, yc(Hc - HB.h)) - d - 3;       // binnenkant poot ter hoogte van het balkje
+  const yLeg = Math.min(yT, yc(Hc - HB.h)) - d - 3;       // inside of the leg at the height of the cleat
   const topBattens = [], seatBattens = [];
   for (const { f, inX0 } of frameInfo) {
-    // binnenkant (naar het midden): over de lengte, behalve rond de langsbalk en de schoren
+    // inside (towards the middle): over the length, except around the long beam and the braces
     const [vI, kI] = f > 0 ? [inX0, -1] : [inX0 + tf, 1], yM = tf / 2 + tf + 5;
     const segI = [[-Lc / 2 + 3, -yM], [yM, Lc / 2 - 3]];
-    // buitenkant (tegen de poten): een kort balkje in het midden, voor de planken boven de langsbalk
+    // outside (against the legs): a short cleat in the middle, for the boards above the long beam
     const [vO, kO] = f > 0 ? [inX0 + tf, 1] : f < 0 ? [inX0, -1] : [0, -1], yO = Math.min(yLeg, yM + 60);
     const segO = f === 0 ? [] : [[-yO, yO]];
     for (const [u0, u1, v, side] of [...segI.map(([a, c]) => [a, c, vI, kI]), ...segO.map(([a, c]) => [a, c, vO, kO])])
@@ -151,7 +151,7 @@ function topAndSeatings(p, b, k) {
     const [vZ, kZ] = f > 0 ? [inX0, -1] : [inX0 + tf, 1];
     for (const [u0, u1] of [[yi - 10, yo - 3], [-(yo - 3), -(yi - 10)]]) seatBattens.push({ u0, u1, hb: cornerCleat(AY, { name: 'Bench support corner cleat', u0, u1, v: vZ, side: kZ, z: supTop, receive: tf, label: 'corner cleat–bench support (+ glue)' }) });
   }
-  // twee schroeven per plank en balkje (binnen plank en balkje)
+  // two screws per board and cleat (within board and cleat)
   const fixedAt = (battens, a0, a1, label, tp) => {
     for (const { u0, u1, hb } of battens) {
       const lo = Math.max(a0 + 8, u0 + 10), hi = Math.min(a1 - 8, u1 - 10);
@@ -161,10 +161,10 @@ function topAndSeatings(p, b, k) {
     }
   };
 
-  // ---- blad ----
+  // ---- top ----
   const top = buildTop(b, p, { x0: -L / 2, x1: L / 2, y0: -B / 2, y1: B / 2, z: Hc, count: n, direction: 'length', outside: true });
   for (const pl of top.boards) fixedAt(topBattens, pl.a0, pl.a1, 'sheet–corner cleat (from below)', tb);
-  // ---- zittingen ----
+  // ---- seats ----
   for (const s of [1, -1]) for (let j = 0; j < 2; j++) {
     const ya = yi + j * (wb + gapSeat), yb = ya + wb;
     b.block({ name: 'Seat board', visible: 'upper', section: p.topSection, min: [-L / 2, s > 0 ? ya : -yb, supTop], max: [L / 2, s > 0 ? yb : -ya, Hs] });
@@ -173,7 +173,7 @@ function topAndSeatings(p, b, k) {
   return { top };
 }
 
-/** Schoren van de bankdrager schuin naar de langsbalk; false als ze te steil worden. */
+/** Braces from the seat bearer at an angle to the long beam; false when they get too steep. */
 function braces(p, b, k) {
   const { Hc, frames, supBottomZ, supMid, supTop, tf, wf, xb } = k;
   const xt = Math.max(120, xb - (Hc - wf / 2 - supMid));   // ± 45°
@@ -183,12 +183,12 @@ function braces(p, b, k) {
   h = wf / Math.cos(beta);
   const zb = supMid;
   if (beta * 180 / Math.PI > 60) { b.message('error', `Brace too steep (${Math.round(beta * 180 / Math.PI)}°): the table is too high relative to the seat or too short. Lower table, higher seat or smaller overhang.`); b.abort(); return null; }
-  // (u, z): u = afstand van de bankdrager naar binnen; onderrand z = supTop - h + u·tanβ, bovenrand + h
+  // (u, z): u = distance inwards from the seat bearer; lower edge z = supTop - h + u·tanβ, upper edge + h
   const tb2 = Math.tan(beta), A0 = supTop - h, E = 3 * wf;
   let band = [[-E, A0 - E * tb2], [U + E, A0 + (U + E) * tb2], [U + E, A0 + h + (U + E) * tb2], [-E, A0 + h - E * tb2]];
   band = clip(band, [-1, 0], 0); band = clip(band, [1, 0], U); band = clip(band, [0, -1], -supBottomZ); band = clip(band, [0, 1], Hc);
   for (const f of frames) {
-    const y0 = f > 0 ? tf / 2 : -tf / 2 - tf;           // naast de langsbalk, om en om
+    const y0 = f > 0 ? tf / 2 : -tf / 2 - tf;           // beside the long beam, alternating
     const poly = band.map(([u, z]) => [f * (xb - u), y0, z]);
     b.part({
       name: 'Brace', section: p.frameSection, poly, n: [0, 1, 0], as: norm([-f * Math.cos(beta), 0, Math.sin(beta)]),
@@ -196,7 +196,7 @@ function braces(p, b, k) {
       angleA: +(beta * 180 / Math.PI).toFixed(1), angleB: +(beta * 180 / Math.PI).toFixed(1),
       remark: 'two saw cuts per end: vertical against bench support/long beam (full height), horizontal flush with the underside of the support and against the underside of the top',
     });
-    // onder: horizontaal door de bankdrager in de schoor; boven: door de schoor in de langsbalk
+    // bottom: horizontally through the seat bearer into the brace; top: through the brace into the long beam
     const D = 55, sp = Math.min(0.18 * h, 0.3 * wf);
     const clamp = (z, lo, hi) => Math.min(hi - 12, Math.max(lo + 12, z));
     for (const dz of [-sp, sp]) {
@@ -210,11 +210,11 @@ function braces(p, b, k) {
   return { beta };
 }
 
-/** Sterkte, stabiliteit, maten, info en bouwstappen. */
+/** Strength, stability, sizes, info and steps. */
 function strengthAndInfo(p, b, k) {
   const { B, H, Hc, Hs, L, beta, top, d, gap, gapSeat, middle, n, supTop, tb, glued, wb, wf, xf, xs, yF, yi, yo } = k;
   const Pp = (p.personKg ?? 100) * 10;
-  const Lv = middle ? xs : 2 * xs;       // overspanning tussen de A-frames
+  const Lv = middle ? xs : 2 * xs;       // span between the A-frames
   const uitk = L / 2 - xs;
   b.bending({ name: 'Seat boards (1 person in the middle)', L: Lv, t: tb, w: wb, n: 2, P: Pp });
   b.bending({ name: 'Seat boards (someone on the end)', L: uitk, t: tb, w: wb, n: 2, P: Pp, kind: 'cantilever' });
@@ -223,7 +223,7 @@ function strengthAndInfo(p, b, k) {
   b.tilt({ name: 'sitting on the end of the bench', P: Pp, armLoad: L / 2 - xf, armWeight: xf });
   b.tilt({ name: 'sitting on the outer edge of the bench (across)', P: Pp, armLoad: Math.max(0, yo - (yF + d)), armWeight: yF + d });
 
-  // ---- maatvoering ----
+  // ---- dimensions ----
   b.size('front', [-L / 2, 0, H], [L / 2, 0, H], 'h', 'upper', 0);
   b.size('front', [-L / 2, 0, H], [-xf, 0, H], 'h', 'upper', 1);
   b.size('front', [-xf, 0, 0], [xf, 0, 0], 'h', 'lower', 0);
@@ -245,7 +245,7 @@ function strengthAndInfo(p, b, k) {
   b.infoLine('Seats', `${2 * Math.max(1, Math.floor(L / 550))} people`);
   b.infoLine('Leg angle / braces', `${p.legAngle}° / ${(beta * 180 / Math.PI).toFixed(1)}° (from square)`);
 
-  // ---- montagestappen ----
+  // ---- assembly steps ----
   b.step('Cut all parts according to the cut list. Legs: cut both ends parallel at the angle shown. Braces likewise. Round over all visible edges and sand.');
   b.step(`For each A-frame lay two legs on a flat floor. Lay the top rail (above) and bench support (below) on them; check the dimensions ${Math.round(2 * (yF + d))} mm (feet) and heights against the drawing. Fix with 2 clamps or temporary screws.`);
   b.step(`At each crossing drill ${wf >= 120 ? 2 : '1 (rail) or 2 (bench bearer)'} holes Ø${10 + 1} mm right through leg and rail. Fit carriage bolts M10 with the domed head on the outside; washer + nut on the inside. Tap the domed head into the wood before tightening.`);

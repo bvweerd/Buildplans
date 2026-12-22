@@ -1,14 +1,12 @@
-// Tunnelkas (boogkas) met houten ladderbogen: ronde of gotische bogen uit een buitenlat en een binnenlat, koud over een
-// mal gebogen, met klosjes ertussen (lat, klosjes, lat), op een syll 45 × 145 aan beide langszijden; gordingen 45 × 70
-// aan de binnenkant van de bogen, windverbandstrips in de eindvakken; kopgevels met een stijlwerk en een deur in beide
-// gevels. Bekleding: kasfolie in klemprofielen (standaard) of buigbaar polycarbonaat 10 mm met H-profielen op de bogen.
-// Assen: x = lengte (0 … L), y = breedte (0 … B), z = hoogte; de bogen staan in vlakken x = const.
-//
-// Concept: docs/tunnelkas-concept.md. De constructie (belasting, draagsysteem, boog en klosjesschema) staat in
-// constructie.js; hier de parameters en de keuze van de boog, daarna de bouwdelen in de volgorde van maken:
-// fundering.js (syll, poeren) → bogen.js (bogen, gordingen, nok) → steun.js (dwarslat of steunrijen) → bekleding.js
-// (zijwand) → gevels.js (kopgevels) → bekleding.js (dak, oprolmotor, windverband) → info.js (verankering, maten, info,
-// stappen). Elk bouwdeel krijgt de gedeelde maten in `k` en geeft terug wat de volgende nodig hebben.
+// Polytunnel (hoop house) with timber ladder arches: round or gothic arches of an outer and an inner lath, bent cold over a mould, with
+// blocks between them (lath, blocks, lath), on a sill 45 × 145 along both long sides; purlins 45 × 70 on the inside of the arches, wind
+// bracing straps in the end bays; end walls with framing and a door in both. Cladding: greenhouse film in clamping profiles (default) or
+// bendable polycarbonate 10 mm with H-profiles on the arches.
+// Axes: x = length (0 … L), y = width (0 … B), z = height; the arches stand in planes x = const.
+// Concept: docs/polytunnel-concept.md. The structure (loads, structural system, arch and block pattern) is in structure.js; here the parameters
+// and the choice of the arch, then the parts in building order: foundation.js (sill, footings) → arches.js (arches, purlins, ridge) →
+// support.js (tie or support rows) → cladding.js (side wall) → facades.js (end walls) → cladding.js (roof, roll-up motor, wind bracing) →
+// info.js (anchoring, sizes, info, steps). Every part gets the shared sizes in `k` and returns what the next ones need.
 import { finishParameter, fixMatParameter, speciesParameter, snowParameter, windParameter, normParameter } from '../../blocks/parameters.js';
 import { CLADDING, BX, SPACING, MAT, PC_B, chooseArch, sheetLength } from './structure.js';
 import { solePlate, foundation } from './foundation.js';
@@ -22,7 +20,7 @@ export const polytunnel = {
   id: 'polytunnel', name: 'Polytunnel with bent timber hoops', sv: 'Tunnelväxthus med böjda träbågar', category: 'Garden & patio', outside: true,
   description: 'Semicircular tunnel greenhouse: ladder arches of two laths with blocks between them, which you bend yourself over a jig, on a sill on both long sides, with purlins and wind bracing. End gables with a door at both ends; greenhouse film in clamping profiles or bendable polycarbonate.',
   parameters: [
-    // de lengte gaat in hele kanaalplaten van 2100 (+ 10 H-profiel): dan past elke boogafstand (2, 3 of 4 vakken per plaat)
+    // the length goes in whole multiwall sheets of 2100 (+ 10 H-profile): then every arch spacing fits (2, 3 or 4 bays per sheet)
     { id: 'length', label: 'Length', group: 'Dimensions', type: 'number', unit: 'mm', min: sheetLength(2), max: sheetLength(7), step: PC_B + 10, defaultValue: sheetLength(4), hint: `in whole polycarbonate sheets of ${PC_B} wide: the arches are every ${Math.round(SPACING[0])}, ${Math.round(SPACING[1])} or ${Math.round(SPACING[2])} mm (2, 3 or 4 bays per sheet), as the strength requires` },
     { id: 'width', label: 'Width (outside of the sill)', group: 'Dimensions', type: 'number', unit: 'mm', min: 4000, max: 6000, step: 100, defaultValue: 5000, hint: 'semicircle: the height is ± half the width' },
     { id: 'cladding', label: 'Covering', group: 'Covering and doors', type: 'choice', defaultValue: 'film', options: [{ value: 'film', label: 'greenhouse film 200 µm in clamping profiles' }, { value: 'pc', label: 'polycarbonate sheet 10 mm (curved)' }] },
@@ -50,17 +48,17 @@ export const polytunnel = {
     for (const [kind, text] of messages) if (kind === 'adjusted') b.adjusted(text); else b.message(kind, text, kind === 'error' ? 'strength.failure' : undefined);
     const { R, t, layers, strips, hk, h, spacing: spacingMax, sheet, check, tension, support, rows, sR, V } = choice;
     const tl = t / layers, latText = layers > 1 ? `${layers} × ${tl} × 45 glued` : `${t} × 45`;
-    p = choice.p;                                          // met de gekozen dwarslat/steunrij
+    p = choice.p;                                          // with the chosen tie/support row
     const role = p.sideWall === 'rollUp' && p.cladding === 'film';
     const got = V.gothic;
-    const yL = ym - (R - h), yR = ym + (R - h);           // binnenkant van de boogvoeten
+    const yL = ym - (R - h), yR = ym + (R - h);           // inside of the arch feet
     const nB = Math.max(2, Math.ceil((L - BX) / spacingMax - 1e-9)), spacing = (L - BX) / nB;
     const xs = Array.from({ length: nB + 1 }, (_, i) => i * spacing), cs = xs.map((x) => x + BX / 2);
-    const cleatWood = hk === t ? `pieces of lath ${t} × 45` : `45 × ${hk}`;   // (alleen bij één laag een stukje lat)
+    const cleatWood = hk === t ? `pieces of lath ${t} × 45` : `45 × ${hk}`;   // (a piece of lath only with a single layer)
     const cleatL = check.cleatL;
 
 
-    // bouwdelen in de volgorde van maken; elk krijgt de gedeelde maten in k en geeft terug wat de volgende nodig hebben
+    // parts in building order; each gets the shared sizes in k and returns what the next ones need
     const k = { B, L, R, V, jaw, cs, got, h, hk, spacing, cleatWood, cleatL, layers, latText, nB, sheet, rows, role, sR, support, strips, t, tl, check, tension, xs, yL, yR, ym };
     Object.assign(k, solePlate(b, p, k));
     Object.assign(k, foundation(b, p, k));
@@ -82,14 +80,14 @@ export const polytunnel = {
 };
 
 /**
- * Gotische tunnelkas: dezelfde kas met spitse bogen (twee boogdelen die elkaar in de nok raken, nokklampen en een staande
- * nokgording). Sneeuw glijdt van de steile flanken; gerekend als zadeldak met de helling ter plekke.
+ * Gothic polytunnel: the same tunnel with pointed arches (two half arches that meet in the ridge, ridge cleats and an upright ridge
+ * purlin). Snow slides off the steep flanks; calculated as a gable roof with the local slope.
  */
 export const gothicPolytunnel = {
   ...polytunnel,
   id: 'polytunnel-gothic', name: 'Gothic polytunnel with pointed timber arches', sv: 'Gotiskt tunnelväxthus med spetsiga träbågar',
   description: 'Tunnel greenhouse with pointed (gothic) arches: two ladder arches per frame that meet at the ridge, with ridge cleats and a ridge purlin. Higher in the middle and the snow slides off sooner – the shape for snowy regions. End gables with a door at both ends; greenhouse film in clamping profiles or bendable polycarbonate.',
-  // standaard: sneeuw blijft liggen (daar is de vorm voor), met een dubbele dwarslat: 9 i.p.v. 13 bogen en minder poeren
+  // default: snow stays on (that is what the shape is for), with a double tie: 9 instead of 13 arches and fewer footings
   parameters: polytunnel.parameters.map((q) => ({
     width: { ...q, hint: 'pointed arch: the ridge is ± 0.6 × the width high' },
     tieRod: { ...q, defaultValue: 'ja' },
@@ -98,5 +96,4 @@ export const gothicPolytunnel = {
   build: (p, b) => polytunnel.build({ ...p, shape: 'gothic' }, b),
 };
 
-/** De ontwerpen in dit bestand (voor het register in index.js). */
 export const designs = [polytunnel, gothicPolytunnel];

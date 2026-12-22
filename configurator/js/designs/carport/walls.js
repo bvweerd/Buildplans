@@ -1,14 +1,14 @@
-// Overkapping: wanden (berging en dichte kanten), regelwerk met schoren, Zweeds rabat en de rabatdeur(en).
+// Carport: walls (storage and closed sides), framing with braces, Swedish weatherboarding and its door(s).
 import { norm } from '../../core/geo.js';
 import { axes } from '../../blocks/basis.js';
 import { knee } from '../../blocks/brace.js';
 import { stileFrameDoor } from '../../blocks/door.js';
 import { P, RAIL, WEATHERBOARD, RAB_W, RAB_THICK, RAB_WEDGE } from './sizes.js';
 
-/** Welke wanden er zijn (berging + dichte kanten), met hun assenstelsels; meldingen over open/dicht. */
+/** Which walls there are (storage + closed sides), with their axes; messages about open/closed. */
 export function wallLayout(c) {
   const { p, b, L, D, shed, wing: W, frontX, backX, wingX, wingYSide } = c;
-  const walls = [];   // {naam, A, u0, u1, deur?}
+  const walls = [];   // {name, A, u0, u1, door?}
   const strokeLinePanels = (xs) => { const s = [...xs].sort((a2, c2) => a2 - c2); return s.slice(0, -1).map((x, k) => [x + P, s[k + 1]]); };
   const YFront = axes(b, { o: [0, 0, 0], u: [1, 0, 0], v: [0, 1, 0] });
   const YBack = axes(b, { o: [0, D, 0], u: [1, 0, 0], v: [0, -1, 0] });
@@ -24,9 +24,9 @@ export function wallLayout(c) {
     const Atus = shed.side === 'left' ? axes(b, { o: [shed.xp + P, 0, 0], u: [0, 1, 0], v: [-1, 0, 0] }) : axes(b, { o: [shed.xp, 0, 0], u: [0, 1, 0], v: [1, 0, 0] });
     walls.push({ name: 'Partition', A: Atus, u0: P, u1: D - P });
   }
-  // open of dicht per kant (buiten de berging); panelen tussen twee staanders
+  // open or closed per side (outside the storage); panels between two posts
   const outsideS = ([u0, u1]) => !shed || u1 <= shed.x0 + 1 || u0 >= shed.x1 - 1;
-  const notWing = ([u0, u1]) => !W || u1 <= W.xa + 1 || u0 >= W.xb - 1;   // voorlijn binnen de vleugel = binnenkant L
+  const notWing = ([u0, u1]) => !W || u1 <= W.xa + 1 || u0 >= W.xb - 1;   // front line inside the wing = inside of the L
   const setWall = (name, A, panels) => panels.forEach((pn, k, arr) => walls.push({ name: `${name}${arr.length > 1 ? ` ${k + 1}` : ''}`, A, u0: pn[0], u1: pn[1] }));
   if (p.wallFront === 'closed') setWall('Front wall', YFront, strokeLinePanels(frontX).filter(outsideS).filter(notWing));
   if (p.wallRear === 'closed') setWall('Back panel', YBack, strokeLinePanels(backX).filter(outsideS));
@@ -48,8 +48,10 @@ export function wallLayout(c) {
   Object.assign(c, { double: p.cladding === 'double', walls, YFront, YBack, ALeft, ARight, Avv, Avl, Avr });
 }
 
-/** Rijen rabat van onder naar boven (werkende breedte 175); de bovenste plank mag tot 195 zichtbaar zijn, een te
- * smalle reststrook wordt over de bovenste twee rijen verdeeld. */
+/**
+ * Rows of weatherboarding from bottom to top (working width 175); the top board may show up to 195, a strip that is too
+ * narrow is spread over the top two rows.
+ */
 function weatherboardRows(hP) {
   const z = [];
   let a = 0;
@@ -60,10 +62,10 @@ function weatherboardRows(hP) {
   else z.push([a, hP]);
   return z;
 }
-/** Dikte van het rabat (vanaf de stijl) op hoogte z. */
+/** Thickness of the weatherboarding (from the stud) at height z. */
 const weatherboardT = (rowZ, z) => { const r = rowZ.find(([a, c]) => z >= a - 0.1 && z <= c + 0.1) ?? rowZ[0]; return 37 - RAB_THICK + (RAB_WEDGE * (z - r[0])) / Math.max(RAB_W, r[1] - r[0]); };
 
-/** Wigvormig Zweeds rabat: dik (25) aan de onderkant, dun aan de bovenkant. */
+/** Tapered Swedish weatherboarding: thick (25) at the bottom, thin at the top. */
 function weatherboardBoard(b, A, name, u0, u1, z0, z1, inside) {
   const h = z1 - z0, tB = inside ? 112 : 37, side = inside ? 1 : -1;
   const wedge = (RAB_WEDGE * h) / Math.max(RAB_W, h);
@@ -75,8 +77,10 @@ function weatherboardBoard(b, A, name, u0, u1, z0, z1, inside) {
   });
   return d;
 }
-/** Zweeds rabat: één schroef per stijl in de dikke onderkant, ± 25 mm boven de zichtbare onderrand (boven de
- * sponning, dus alleen door deze plank) – de plank moet kunnen werken; twee schroeven naast elkaar scheuren hem. */
+/**
+ * One screw per stud in the thick bottom edge, ± 25 mm above the visible lower edge (above the rebate, so only through this
+ * board): the board has to be able to move; two screws side by side would split it.
+ */
 function weatherboardScrews(b, A, u0, u1, z0, inside, stiles) {
   const dz = 25, zc = z0 + dz, thick = RAB_THICK - (RAB_WEDGE * dz) / RAB_W, tS = inside ? 112 + thick : 37 - thick;
   for (const s of stiles) {
@@ -92,7 +96,7 @@ function cornerBrace(b, A, name, uc, zc, du, dz, r) {
   b.screw({ pair: true, pos: A.p(uc + du * (r - h45 + 30), 59.5, zc - dz * 45), dir: A.d(0, 0, dz), through: 45, receive: 75, insertion: 40, type: 'structuralScrew5', label: 'rail–brace' });
 }
 
-/** Deuropening in de breedste voorwand van de berging: aantal bladen en breedte begrensd. */
+/** Doorway in the widest front wall of the storage: number of leaves and width limited. */
 function doorOpening(c, w) {
   const { p, b, hP } = c;
   const { u0, u1 } = w;
@@ -109,25 +113,27 @@ function doorOpening(c, w) {
   return opening;
 }
 
-/** Regelwerk van één wand (samenstelling): onder-/bovenregel, stijlen, latei met kreupele stijlen, hoekschoren.
- * Geeft de stijlposities terug (afgerond, gesorteerd) voor de rabatschroeven. */
+/**
+ * Framing of one wall (assembly): bottom/top rail, studs, lintel with cripple studs, corner braces. Returns the stud
+ * positions (rounded, sorted) for the screws of the weatherboarding.
+ */
 function framing(c, w, opening) {
   const { b, hP } = c;
   const { A, u0, u1 } = w;
   b.begin(w.name, `framing ${RAIL.replace('x', ' × ')} between the posts, braces in the corners${opening ? ', doorway with lintel' : ''}`);
   c.wallNames.push(w.name);
-  // stijlen
+  // studs
   const fixedS = opening ? [u0, opening.dl - 45, opening.dr, u1 - 45] : [u0, u1 - 45];
   const stiles = [];
   for (let k = 0; k + 1 < fixedS.length; k++) {
     const a = fixedS[k], c2 = fixedS[k + 1];
     stiles.push(a);
-    if (opening && a === opening.dl - 45) continue;      // geen stijlen in de deuropening
+    if (opening && a === opening.dl - 45) continue;      // no studs in the doorway
     const n = Math.ceil((c2 - a) / 600 - 1e-9);
     for (let j = 1; j < n; j++) stiles.push(a + (j * (c2 - a)) / n);
   }
   stiles.push(u1 - 45);
-  // onderregel (onderbroken bij de deur) en bovenregel
+  // bottom rail (interrupted at the door) and top rail
   const lower = opening ? [[u0, opening.dl - 45], [opening.dr + 45, u1]] : [[u0, u1]];
   for (const [a, c2] of lower) if (c2 - a > 50) A.block('Bottom rail', RAIL, [a, 37, 0], [c2, 112, 45], { remark: 'on a concrete strip footing / kerb edging, not on the ground' });
   A.block('Top rail', RAIL, [u0, 37, hP - 45], [u1, 112, hP]);
@@ -137,7 +143,7 @@ function framing(c, w, opening) {
     A.block(doorStile ? 'Door stile (outer frame)' : 'Stile', RAIL, [s, 37, z0], [s + 45, 112, hP - 45]);
     if (!doorStile) b.screw({ pair: true, pos: A.p(s + 22.5, 74.5, 0), dir: A.d(0, 0, 1), through: 45, receive: 2000, insertion: 60, type: 'structuralScrew6', label: 'bottom rail–stile' });
     b.screw({ pair: true, pos: A.p(s + 22.5, 74.5, hP), dir: A.d(0, 0, -1), through: 45, receive: 2000, insertion: 60, type: 'structuralScrew6', label: 'top rail–stile' });
-    // stijlen tegen een staander: in de staander schroeven
+    // studs against a post: screw into the post
     for (const [edge, d] of [[u0, -1], [u1 - 45, 1]]) if (Math.abs(s - edge) < 0.5) for (const z of [300, hP / 2, hP - 300]) for (const dz of [0, 40]) b.screw({ pos: A.p(d < 0 ? s + 45 : s, 52, z + dz), dir: A.d(d, 0, 0), through: 45, receive: P, insertion: 70, type: 'structuralScrew6', label: 'stile–upright' });
     if (doorStile) for (const [a, c2] of lower) { const e = Math.abs(c2 - s) < 0.5 ? c2 : Math.abs(a - (s + 45)) < 0.5 ? a : null; if (e !== null) b.screw({ pair: true, pos: A.p(e === c2 ? s + 45 : s, 74.5, 22.5), dir: A.d(e === c2 ? -1 : 1, 0, 0), through: 45, receive: 300, insertion: 60, type: 'structuralScrew6', label: 'door stile–bottom rail' }); }
   }
@@ -154,7 +160,7 @@ function framing(c, w, opening) {
       stiles.push(s);
     }
   }
-  // schoren in het eerste en laatste vak (onder en boven)
+  // braces in the first and last bay (bottom and top)
   const ss = [...new Set(stiles.map((s) => Math.round(s * 10) / 10))].sort((a2, c2) => a2 - c2);
   const bay1 = ss[1] - (ss[0] + 45), bayN = ss[ss.length - 1] - (ss[ss.length - 2] + 45);
   const same = ss.length === 2;
@@ -166,13 +172,13 @@ function framing(c, w, opening) {
   return ss;
 }
 
-/** Rabatdeur(en) in de opening: raamwerkdeur met rabat in lijn met de wand, paumelles, greep, sluiting. */
+/** Weatherboarded door(s) in the opening: door frame with cladding in line with the wall, lift-off hinges, handle, latch. */
 function doorPages(c, A, opening, rowZ) {
   const { b } = c;
   const { dl, zO, nTop, db } = opening;
   const z0 = 15, z1 = zO - 3;
   for (let k = 0; k < nTop; k++) {
-    // kier: 1 mm aan de scharnierkant (T-scharnier buiten), 3 mm aan de slotkant en tussen de bladen
+    // gap: 1 mm on the hinge side (T-hinge outside), 3 mm on the lock side and between the leaves
     const ua = k === 0 ? dl + 1 : dl + 1 + db + 3, ub = ua + db;
     const hingeLeft = k === 0, lock = !(nTop === 2 && k === 0);
     b.begin(`Door ${db} × ${Math.round(z1 - z0)}`, 'boarded door: frame 45 × 75 with Z-braces, Swedish weatherboarding outside in line with the wall');
@@ -183,10 +189,10 @@ function doorPages(c, A, opening, rowZ) {
       weatherboardBoard(b, A, 'Door weatherboarding', ua, ub, ra, rb, false);
       weatherboardScrews(b, A, ua, ub, ra, false, [ua, ua + 15, ub - 75, ub - 60].filter((_, j2) => j2 % 2 === 0));
     }
-    // scharnieren op elke deurregel, greep en sluiting aan de slotkant
+    // hinges on every door rail, handle and latch on the lock side
     const xe = hingeLeft ? ua : ub, sg = hingeLeft ? 1 : -1;
-    // paumelles (lift-off scharnieren) op de kant: blad op de kopse kant van deurstijl + rabat, tegenblad op de
-    // deurstijl van de wand – beide vlak hout; draaias op de buitenkant, zodat de deur naar buiten vrij opendraait
+    // lift-off hinges on the edge: leaf on the edge of door stile + cladding, counter leaf on the door stud of the wall – both flat
+    // timber; hinge axis on the outside, so the door opens outwards freely
     for (const [a, c2] of rails) b.hardware({ id: 'exteriorHinge', pos: A.p(xe, 37, (a + c2) / 2), n: A.d(-sg, 0, 0), as: A.d(0, 0, 1), hingeAxis: [0, 0, 1], pin: A.p(xe, 12, (a + c2) / 2), size: [100, 50, 3], label: 'lift-off hinge (door hinge)', explanation: 'on the edge of the door, at the height of the door rails; striking leaf on the wall door stile' });
     b.hardware({ id: 'pullHandle', pos: A.p(hingeLeft ? ub - 70 : ua + 70, weatherboardT(rowZ, 1000), 1000), n: A.d(0, -1, 0), as: A.d(0, 0, 1), size: [150, 25, 4], label: 'door handle' });
     if (lock) b.hardware({ id: 'overfallshake', pos: A.p(hingeLeft ? ub : ua, weatherboardT(rowZ, 1150), 1150), n: A.d(0, -1, 0), as: A.d(1, 0, 0), size: [180, 40, 4], label: 'hasp', explanation: 'with padlock' });
@@ -196,7 +202,7 @@ function doorPages(c, A, opening, rowZ) {
   return `${nTop} × ${db} × ${Math.round(z1 - z0)} mm (opening ${opening.dr - opening.dl} × ${zO} mm)`;
 }
 
-/** Elke wand: regelwerk, rabat buiten (en binnen bij dubbel), en in de bergingsvoorwand de deur(en). */
+/** Every wall: framing, weatherboarding outside (and inside when clad on both sides), and the door(s) in the storage front. */
 export function buildWalls(c) {
   const { hP, double, walls } = c;
   const rowZ = weatherboardRows(hP);
@@ -206,7 +212,7 @@ export function buildWalls(c) {
     const { A, u0, u1 } = w;
     const opening = w.door ? doorOpening(c, w) : null;
     const ss = framing(c, w, opening);
-    // rabat buiten (en binnen bij dubbel)
+    // weatherboarding outside (and inside when clad on both sides)
     for (const inside of double ? [false, true] : [false]) {
       for (const [z0, z1] of rowZ) {
         const parts = opening && z0 < opening.zO - 1 ? [[u0, opening.dl], [opening.dr, u1]] : [[u0, u1]];

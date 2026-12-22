@@ -1,4 +1,4 @@
-// Tuinbank met rugleuning (zie bank.js voor de constructie).
+// Garden bench with backrest (see bench.js for the construction).
 import { benchParameters, benchGroups, buildBench } from './bench.js';
 
 export default {

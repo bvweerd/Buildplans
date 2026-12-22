@@ -1,10 +1,10 @@
-// Stapelbed / hoogslaper (kinderen).
-//  - vier staanders 70x70; balken 45x145 tussen de staanders, gelijk met de buitenkant;
-//    hoekklossen aan de binnenkant (onder de latten) – geen schroefkop aan de buitenkant
-//  - lattenbodem 34x70 op latregels; bovenbed met valbeveiliging volgens EN 747:
-//    bovenkant ≥ 160 mm boven de matras, openingen ≤ 75 mm, kopschotten dicht
-//  - ladder met sporten op klosjes, aan de buitenkant van de zijbalk(en)
-//  - korbelen onder het bovenbed in de lengte; hoogslaper ook in de breedte
+// Bunk bed / loft bed (children).
+//  - four posts 70x70; beams 45x145 between them, flush with the outside; corner blocks on the inside (under the slats), so
+//    no screw head outside
+//  - slatted base 34x70 on slat rails; upper bed with guard rail after EN 747: top ≥ 160 mm above the mattress, openings
+//    ≤ 75 mm, end panels closed
+//  - ladder with rungs on cleats, on the outside of the side beam(s)
+//  - knee braces under the upper bed lengthwise; the loft bed also across
 import { parseSize } from '../core/catalogue.js';
 import { axes, cornerBlock, distribution } from '../blocks/basis.js';
 import { knee } from '../blocks/brace.js';
@@ -27,17 +27,17 @@ export default {
   build(p, b) {
     const A = axes(b, {});
     const ML = +p.mattressL, MB = +p.mattressB, zB = p.height, stack = p.type === 'bunkBed';
-    const xm = ML / 2 + 10, ym = MB / 2 + 10;          // binnenkant staanders (10 mm speling rond de matras)
+    const xm = ML / 2 + 10, ym = MB / 2 + 10;          // inside of the posts (10 mm play around the mattress)
     const lat = '34x70', { t: tl, w: wl } = parseSize(lat);
-    const zRail = zB + Math.max(320, p.mattress + 160 + 10);   // bovenkant valbeveiliging
-    const H = zRail;                                     // staanders tot de bovenkant van de valbeveiliging
-    const zLower = 300;                                  // latten onderbed
+    const zRail = zB + Math.max(320, p.mattress + 160 + 10);   // top of the guard rail
+    const H = zRail;                                     // posts up to the top of the guard rail
+    const zLower = 300;                                  // slats of the lower bed
     if (stack && zB - 85 - (zLower + p.mattress) < 650) b.message('warning', `Little sitting height in the bottom bunk (${Math.round(zB - 85 - zLower - p.mattress)} mm to the underside of the top bunk); 750 mm or more is nicer.`);
 
-    // ---- staanders ----
+    // ---- posts ----
     for (const sx of [1, -1]) for (const sy of [1, -1]) b.block({ name: 'Upright', section: '70x70', min: [sx > 0 ? xm : -xm - 70, sy > 0 ? ym : -ym - 70, 0], max: [sx > 0 ? xm + 70 : -xm, sy > 0 ? ym + 70 : -ym, H] });
 
-    // balk/regel tussen de staanders, gelijk met de buitenkant, met hoekklossen aan de binnenkant
+    // beam/rail between the posts, flush with the outside, with corner blocks on the inside
     const cleatZ = (z0, z1) => [z0, Math.min(z1, z0 + Math.max(60, z1 - z0))];
     const along = (name, size, z0, z1, s, x0 = -xm, x1 = xm, end = [1, -1]) => {
       const { t } = parseSize(size);
@@ -70,36 +70,36 @@ export default {
   },
 };
 
-/** Bed onder en/of boven: zijbalken, kopbalken, latten; bij de hoogslaper een kopregel onder. */
+/** Bed below and/or above: side beams, end beams, slats; the loft bed has an end rail below. */
 function beds(p, b, ctx) {
   const { A, endGrain, along, lat, stack, tl, wl, xm, ym, zB, zLower, zRail } = ctx;
-  const ladderX = p.ladderPlace === 'middle' ? 0 : xm - 70 - 330;   // hart ladder
-  const xa = ladderX - 200, xb = ladderX + 200;                       // opening tussen de ladderstijlen
+  const ladderX = p.ladderPlace === 'middle' ? 0 : xm - 70 - 330;   // centre of the ladder
+  const xa = ladderX - 200, xb = ladderX + 200;                       // opening between the ladder stiles
   const bed = (zL, upper) => {
     b.begin(upper ? 'Top bunk' : 'Bottom bunk', 'beams with corner blocks between the uprights, slat rails and slatted base');
-    const z0 = zL + 60 - 145, z1 = zL + 60;          // balk steekt 60 mm boven de latten uit
-    // hoekklossen onder de latten (bovenkant = onderkant lat), zodat de latten erop doorlopen
+    const z0 = zL + 60 - 145, z1 = zL + 60;          // beam sticks out 60 mm above the slats
+    // corner blocks under the slats (top = underside of the slat), so the slats run over them
     const kz = zL - tl;
     for (const s of [1, -1]) {
       const { t } = parseSize('45x145');
       const ya = s > 0 ? ym + 70 - t : -ym - 70, yb = ya + t, yi = s > 0 ? ya : yb;
       b.block({ name: 'Side beam', section: '45x145', min: [-xm, ya, z0], max: [xm, yb, z1] });
       for (const e of [1, -1]) cornerBlock(A, { from: [e * (xm - 45), yi - s * 25, z0], to: [e * xm, yi, kz], extra: { rip: 25, ripCuts: 1 }, targets: [{ dir: [0, s, 0], thickness: 45, label: 'block–side beam' }, { dir: [e, 0, 0], thickness: 70, label: 'block–upright' }] });
-      // latregel tussen de hoekklossen, van binnenuit tegen de zijbalk
+      // slat rail between the corner blocks, from the inside against the side beam
       const yr0 = s > 0 ? yi - 45 : yi;
       b.block({ name: 'Slat rail', section: '45x45', min: [-(xm - 45), yr0, kz - 45], max: [xm - 45, yr0 + 45, kz] });
       const n = Math.max(3, Math.round(2 * xm / 400));
       for (let i = 0; i < n; i++) b.screw({ pos: [-(xm - 45) + 60 + (i * (2 * xm - 210)) / (n - 1), s > 0 ? yr0 : yr0 + 45, kz - 22.5], dir: [0, s, 0], through: 45, receive: 45, insertion: 35, type: 'structuralScrew5', label: 'slat rail–side beam (+ glue)' });
     }
     for (const e of [1, -1]) endGrain('End beam', '45x145', z0, z1, e);
-    // lattenbodem: ± 50 mm tussenruimte, latten tot tegen de staanders
+    // slatted base: ± 50 mm between slats, slats up to the posts
     const ylat = ym + 25;
     for (const q of distribution(-xm, xm, wl, 50, 'equal')) {
       b.block({ name: 'Slat', section: lat, rip: q.rip, ripCuts: q.rip ? 1 : 0, min: [q.a0, -ylat, zL - tl], max: [q.a1, ylat, zL] });
       for (const s of [1, -1]) b.screw({ fromRear: true, pos: [(q.a0 + q.a1) / 2, s * (ym + 2.5), zL], dir: [0, 0, -1], through: tl, receive: 45, type: 'woodScrew', label: 'slat–slat rail (from below)' });
     }
     if (upper) {
-      // valbeveiliging: twee regels 45x95 (openingen ≤ 75 mm), aan de ladderkant onderbroken
+      // guard: two rails 45x95 (openings ≤ 75 mm), interrupted at the ladder
       const hV = zRail - z1, nR = Math.max(1, Math.ceil((hV - 75) / (95 + 75))), g = (hV - nR * 95) / nR;
       const rr = Array.from({ length: nR }, (_, i) => [z1 + g + i * (95 + g), z1 + g + i * (95 + g) + 95]);
       for (const [za, zc] of rr) {
@@ -113,12 +113,12 @@ function beds(p, b, ctx) {
   };
   const upper = bed(zB, true);
   const lower = stack ? bed(zLower, false) : null;
-  // hoogslaper: onderaan een kopregel tussen de staanders (stijf in de breedte)
+  // loft bed: end rail between the posts at the bottom (stiff across)
   if (!stack) for (const e of [1, -1]) endGrain('Lower head rail', '45x95', 150, 245, e);
   return { upper, ladderX, lower, xa, xb };
 }
 
-/** Kopschotten: liggende planken tussen de staanders, op latten aan de binnenkant. */
+/** End panels: lying boards between the posts, on laths on the inside. */
 function endPanels(p, b, ctx) {
   const { upper, lower, xm, ym, zRail } = ctx;
   const board = '21x95';
@@ -130,7 +130,7 @@ function endPanels(p, b, ctx) {
       const xp = e > 0 ? xm + 70 - 21 : -xm - 70, xi = e > 0 ? xp : xp + 21;
       const pl = distribution(za, zc, 95, 3, 'equal');
       for (const s of [1, -1]) {
-        // staande lat 21x43 tegen de binnenkant van de staander, achter de planken
+        // upright lath 21x43 against the inside of the post, behind the boards
         const y0 = s > 0 ? ym - 43 : -ym;
         b.block({ name: 'End panel batten', section: '21x43', min: [xi - e * 21, y0, za], max: [xi, y0 + 43, zc] });
         for (const f of [0.25, 0.75]) b.screw({ pos: [xi - e * 10.5, s > 0 ? y0 : y0 + 43, za + f * (zc - za)], dir: [0, s, 0], through: 43, receive: 70, insertion: 35, type: 'woodScrew', label: 'end panel batten–upright (+ glue)' });
@@ -144,17 +144,17 @@ function endPanels(p, b, ctx) {
   }
 }
 
-/** Ladder: twee stijlen met sporten op klosjes. */
+/** Ladder: two stiles with rungs on cleats. */
 function ladder(p, b, ctx) {
   const { A, upper, lower, xa, xb, ym, zRail } = ctx;
   b.begin('Ladder', 'two stiles 45 × 70 with rungs on blocks; screwed from inside through the side beam');
-  const yL = ym + 70;                                  // buitenkant zijbalk
-  const zT = upper.z1;                                 // bovenste sport gelijk met de zijbalk
+  const yL = ym + 70;                                  // outside of the side beam
+  const zT = upper.z1;                                 // top rung flush with the side beam
   for (const [x0, e] of [[xa - 45, -1], [xb, 1]]) {
     b.block({ name: 'Ladder stile', section: '45x70', min: [x0, yL, 0], max: [x0 + 45, yL + 70, zRail], chamfer: { direction: [0, 0, 1], size: 10 } });
     const zs = [upper.z0 + 30, upper.z1 - 30, ...(lower ? [lower.z0 + 40, lower.z1 - 40] : [])];
     for (const z of zs) b.screw({ pos: [x0 + 22.5, ym + 25, z], dir: [0, 1, 0], through: 45, receive: 70, insertion: 35, type: 'structuralScrew5', label: 'side beam–ladder stile (from inside)' });
-    // valregels aan de ladderkant eindigen op de stijl: van binnenuit door de regel in de stijl
+    // guard rails on the ladder side end on the stile: from the inside through the rail into the stile
     for (const d of b.parts.filter((q) => q.name === 'Guard rail')) {
       const pts = [...d.lower, ...d.upper], lo = [0, 1, 2].map((i) => Math.min(...pts.map((q) => q[i]))), hi = [0, 1, 2].map((i) => Math.max(...pts.map((q) => q[i])));
       if (lo[1] < ym || hi[0] < x0 || lo[0] > x0 + 45) continue;
@@ -175,13 +175,13 @@ function ladder(p, b, ctx) {
   b.end();
 }
 
-/** Korbelen onder het bovenbed, in de lengte en (hoogslaper) in de breedte. */
+/** Knee braces under the upper bed, lengthwise and (loft bed) across. */
 function knees(p, b, ctx) {
   const { upper, ladderX, stack, xm, ym } = ctx;
   const k = 300, zb = upper.z0;
   let nK = 0;
   for (const s of [1, -1]) for (const e of [1, -1]) {
-    if (s > 0 && Math.abs(e * xm - ladderX) < k + 250) continue;   // niet in de weg van de ladder
+    if (s > 0 && Math.abs(e * xm - ladderX) < k + 250) continue;   // clear of the ladder
     const y0 = s > 0 ? ym + 25 : -ym - 70;
     const X = (dx) => e * (xm - dx);
     knee(b, { size: '45x70', corner: [X(0), y0, zb], post: [0, 0, -1], beam: [-e, 0, 0], r: k, n: [0, 1, 0],
@@ -198,7 +198,7 @@ function knees(p, b, ctx) {
   b.infoLine('Braces', `${nK} knee braces under the upper bed${stack ? ' (across the width the end panels of both beds stiffen the frame)' : ' (in length and width)'}; bed fixed to the wall with 2 angle brackets`);
 }
 
-/** Sterkte, veiligheid, maten, info en bouwstappen. */
+/** Strength, safety, sizes, info and steps. */
 function strengthAndInfo(p, b, ctx) {
   const { H, upper, lower, tl, wl, xa, xb, xm, ym, zB, zLower, zRail } = ctx;
   b.bending({ name: 'Slat (child 80 kg, spread over 2 slats)', L: 2 * ym, t: tl, w: wl, n: 2, P: 800, consequence: 'high' });

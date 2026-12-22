@@ -1,7 +1,6 @@
-// Berghok tegen een muur (väggförråd): ondiep kastje van regelwerk met rabatdelen,
-// Z-deuren aan de voorkant en een lessenaarsdak (hoog tegen de muur, laag aan de
-// voorkant) van råspont met onderlaag en shingles.
-// Assen: x = breedte, y = diepte (voorkant −, muur +), z = hoogte.
+// Storage shed against a wall (väggförråd): shallow timber-framed cabinet with shiplap boards, Z-doors in front and a lean-to roof (high
+// against the wall, low in front) of råspont with underlay and shingles.
+// Axes: x = width, y = depth (front −, wall +), z = height.
 import { dripEdge, roofBoarding, roofCovering, bargeboard } from '../blocks/roof.js';
 import { rad, norm } from '../core/geo.js';
 import { axes, bevelledSurface } from '../blocks/basis.js';
@@ -12,9 +11,9 @@ import { framedDoor } from '../blocks/door.js';
 import { glazing } from '../blocks/window.js';
 import { translated } from '../blocks/moveTo.js';
 
-const GROUPS = ['pressureTreated', 'panel', 'deckingBoards', 'joinery'];   // regelwerk geïmpregneerd, bekleding ytterpanel, vloer trall
+const GROUPS = ['pressureTreated', 'panel', 'deckingBoards', 'joinery'];   // framing pressure-treated, cladding ytterpanel, floor decking
 
-export const shed = { // #26-variant: berging tegen de garage
+export const shed = { // variant of #26: storage against the garage
   id: 'shed', name: 'Lean-to storage shed', sv: 'Väggförråd / redskapsskåp', category: 'Storage', outside: true,
   description: 'Shallow storage against the side wall of a garage or house: stud framing with vertical weatherboards, one or two Z-doors, shelves inside and a mono-pitch roof with shingles sloping forward away from the wall.',
   parameters: [
@@ -45,34 +44,34 @@ export const shed = { // #26-variant: berging tegen de garage
   },
 };
 
-// De bouwdelen delen hun tussenwaarden via één object `c` (zie indeling).
+// The parts share their values through one object `c` (see the layout function).
 
-/** Verdeel een breedte over planken van 95 met spleet g. */
+/** Divide a width over boards of 95 with gap g. */
 const slats = (x0, x1, g = 3) => {
   const n = Math.ceil((x1 - x0 + g) / (95 + g) - 1e-6), w = (x1 - x0 - (n - 1) * g) / n;
   return Array.from({ length: n }, (_, i) => [x0 + i * (w + g), x0 + i * (w + g) + w]);
 };
 
-/** Maten, dakgeometrie, aantal deuren en openingen, deurbalk op sneeuwlast; null (met fout) als het niet kan. */
+/** Sizes, roof geometry, number of doors and openings, door lintel by snow load; null (with an error) when not possible. */
 function layout(p, b) {
   const B = p.width, D = p.depth, X = B / 2, yv = -D / 2, ya = D / 2;
   const a = rad(p.roofPitch), ta = Math.tan(a), ca = Math.cos(a), sa = Math.sin(a);
   const st = '45x70', solePlate = '45x95', ball = '45x95', clad = '22x95', floor = '28x120', rasp = '20x95';
-  const ov = 150;                                     // dakoverstek voor (boven de deuren)
-  const zS = 95, zV = zS + 28;                        // bovenkant fundering / vloer
-  const tRoof = 20 + 5;                                // råspont + onderlaag/shingles
-  // onderkant spant gaat door de voorste bovenhoek van de deurbalk (y = yv, z = zF)
+  const ov = 150;                                     // roof overhang in front (above the doors)
+  const zS = 95, zV = zS + 28;                        // top of the foundation / floor
+  const tRoof = 20 + 5;                                // råspont + underlay/shingles
+  // the underside of the rafter passes through the front upper corner of the door lintel (y = yv, z = zF)
   const zF = Math.round(p.height - (-ov * ta + (95 + tRoof) / ca));
-  const zU = (y) => zF + (y - yv) * ta;              // onderkant spanten
-  const zT = (y) => zU(y) + 95 / ca;                  // bovenkant spanten
-  const yAch = ya + (p.backWall ? 22 : 0);          // achterkant (tegen de muur)
-  const zB = zU(ya - 45);                             // bovenkant achterste regel
-  // openingen: per opening 1 of 2 deuren, tussenstijlen ertussen
-  // aantal deuren: per deur 350–850 mm; past de keuze niet, kies het dichtstbijzijnde aantal dat wel past
+  const zU = (y) => zF + (y - yv) * ta;              // underside of the rafters
+  const zT = (y) => zU(y) + 95 / ca;                  // top of the rafters
+  const yAch = ya + (p.backWall ? 22 : 0);          // rear (against the wall)
+  const zB = zU(ya - 45);                             // top of the rear rail
+  // openings: 1 or 2 doors per opening, middle studs between them. Number of doors: 350–850 mm per door; when the choice does not fit, take
+  // the nearest number that does
   let nDoor = +p.doors;
-  // deurbreedte na aftrek van de aanslagstijlen (2 × 98 aan de buitenkant, 145 per tussenstijl) en kieren
+  // door width after the stop boards (2 × 98 on the outside, 145 per middle stud) and gaps
   const doorB = (n) => (B - 196 - (Math.ceil(n / 2) - 1) * 145 - 6 * n) / n;
-  // kader binnen: het kader moet ook vrij blijven van de deuraanslagen, dus iets bredere deuren nodig
+  // frame inside: the frame also has to stay clear of the door stops, so slightly wider doors are needed
   const bMin = p.doorCasing === 'inside' ? 420 : 350;
   const fits = (n) => doorB(n) >= bMin && doorB(n) <= 1000;
   if (!fits(nDoor)) {
@@ -82,32 +81,32 @@ function layout(p, b) {
     nDoor = fresh;
   }
   const m = Math.ceil(nDoor / 2);
-  // tussenstijlen: openingen naar verhouding van het aantal deuren (dubbel = 2, enkel = 1) → alle deuren even breed
+  // middle studs: openings in proportion to the number of doors (double = 2, single = 1) → all doors equally wide
   const perOpening = Array.from({ length: m }, (_, k) => (nDoor % 2 === 1 && k === m - 1 ? 1 : 2));
   const xc = Array.from({ length: m - 1 }, (_, j) => -X + (B * perOpening.slice(0, j + 1).reduce((a2, c2) => a2 + c2, 0)) / nDoor);
   const opening = (k) => [k === 0 ? -X + 45 : xc[k - 1] + 22.5, k === m - 1 ? X - 45 : xc[k] - 22.5];
   const oMax = Math.max(...Array.from({ length: m }, (_, k) => opening(k)[1] - opening(k)[0]));
-  // sneeuw op het dak: tegen een hoger gebouw waait sneeuw op (vormfactor tot 4, EN 1991-1-3 5.3.6; aanname: huis 10 m
-  // diep, 3 m hoger); plus eigen gewicht dak 0,3 kN/m² (γ 1,2/1,5)
+  // snow on the roof: against a taller building snow drifts (shape factor up to 4, EN 1991-1-3 5.3.6; assumption: house 10 m deep, 3 m
+  // higher); plus own weight of the roof 0.3 kN/m² (γ 1.2/1.5)
   const muSnow = Math.max(snowShape(p.roofPitch), driftShape({ b2: (yAch - yv + ov) / 1000, h: 3, sk: +p.snow })), qRoof = (muSnow * +p.snow + 0.24) * 1e-3;
-  // deurbalk: kleinste hoogte die de sneeuwlast op de halve dakdiepte draagt
+  // door lintel: smallest height that carries the snow load on half the roof depth
   const qS = qRoof * ((ya + (p.backWall ? 22 : 0) - (yv - ov)) / 2) * 1.5;
   const sig = (h) => 1.5 * (0.625 * qS * (oMax + 45) * (oMax + 45) / 4) / (45 * h * h / 6);
   const hDb = [145, 170, 195].find((h) => sig(h) <= 14) ?? 195;
   const lat = `45x${hDb}`;
-  const zDb = zF - hDb;                               // onderkant deurbalk
+  const zDb = zF - hDb;                               // underside of the door lintel
   if (zDb - zV < 1400) { b.message('error', `Doorway too low (${Math.round(zDb - zV)} mm): raise the front.`); b.abort(); return null; }
   if (D < 400) { b.message('error', 'Too shallow.'); b.abort(); return null; }
-  // x-posities van spanten, vloerbalken en achterstijlen: max. 600 h.o.h.
+  // x positions of rafters, floor joists and rear studs: max. 600 centres
   const nV = Math.max(1, Math.ceil((B - 45) / 600));
-  const xs = Array.from({ length: nV + 1 }, (_, i) => -X + (i * (B - 45)) / nV);   // linkerkant van elke regel
+  const xs = Array.from({ length: nV + 1 }, (_, i) => -X + (i * (B - 45)) / nV);   // left side of every stud
   return {
     p, b, B, D, X, yv, ya, ta, ca, sa, st, solePlate, ball, clad, floor, rasp, ov, zS, zV, tRoof, zF, zU, zT, yAch, zB,
     qRoof, muSnow, nDoor, m, xc, opening, oMax, hDb, lat, zDb, nV, xs,
   };
 }
 
-/** Fundering (voor- en achterbalk), vloerbalken en vloerplanken. */
+/** Foundation (front and rear beam), floor joists and floor boards. */
 function foundation(c) {
   const { b, D, X, yv, ya, solePlate, floor, zS, zV, xs } = c;
   for (const [name, y0] of [['Front foundation', yv], ['Rear foundation', ya - 45]]) {
@@ -128,17 +127,17 @@ function foundation(c) {
   b.message('info', 'Foundation: set the floor joists on concrete slabs or plinth blocks (frost-proof enough for a light shed), level, with gravel underneath. Keep 20 mm between the back wall and the house wall for ventilation.');
 }
 
-/** Regelwerk: voorstijlen met zijregel, tussenstijlen, achterstijlen, deurbalk en achterregel. */
+/** Framing: front studs with side rail, middle studs, rear studs, door lintel and rear rail. */
 function framing(c) {
   const { b, D, X, yv, ya, st, ball, zV, zF, zB, xc, hDb, lat, zDb, xs } = c;
-  // stijl op de vloer: 2 schuine constructieschroeven (20°) vanaf de buitenkant door vloer en fundering
-  // (de bekleding dekt de koppen af) – geen hoekijzers (hoekijzer-les 2)
+  // stud on the floor: 2 angled structural screws (20°) from the outside through floor and foundation (the cladding covers the heads) – no
+  // angle brackets (bracket lesson 2)
   const bevelled = (xm, yFace, towardInside) => { for (const dx of [-11, 11]) b.screw({ pos: [xm + dx, yFace, zV + 35], dir: [0, towardInside * 0.342, -0.94], through: 37, receive: 120, insertion: 63, type: 'structuralScrew5', label: 'stile–floor–foundation (angled)' }); };
   for (const s of [1, -1]) {
     const x0 = s > 0 ? X - 45 : -X;
     b.block({ name: 'Front stile', section: st, min: [x0, yv, zV], max: [x0 + 45, yv + 70, zDb] });
     bevelled(x0 + 22.5, yv, 1);
-    // zijregel halverwege (spijkerregel voor de bekleding)
+    // side rail halfway (nailing rail for the cladding)
     const zm = Math.round((zV + zDb) / 2);
     b.block({ name: 'Side rail', section: st, min: [x0, yv + 70, zm], max: [x0 + 45, ya - 70, zm + 70] });
     for (const [y, d] of [[yv, 1], [ya, -1]]) for (const dz of [-15, 15]) b.screw({ pos: [x0 + 22.5, y, zm + 35 + dz], dir: [0, d, 0], through: 70, receive: D - 140, insertion: 80, type: 'structuralScrew6', label: 'stile–side rail' });
@@ -152,55 +151,55 @@ function framing(c) {
     b.block({ name: 'Rear stile', section: st, min: [x0, ya - 70, zV], max: [x0 + 45, ya, zB - 95] });
     bevelled(x0 + 22.5, ya, -1);
   }
-  // deurbalk (voor, op zijn kant) en achterregel
+  // door lintel (front, on edge) and rear rail
   b.block({ name: 'Door beam', section: lat, min: [-X, yv, zDb], max: [X, yv + 45, zF], remark: 'bevel the top to the roof pitch' });
   for (const s of [1, -1]) b.screw({ pos: [s * (X - 22.5), yv + 22.5, zF], dir: [0, 0, -1], through: hDb, receive: 400, insertion: 80, type: 'structuralScrew6', label: 'door beam–stile' });
   b.block({ name: 'Back rail', section: ball, min: [-X, ya - 45, zB - 95], max: [X, ya, zB], remark: 'bevel the top to the roof pitch' });
   for (const x0 of xs) b.screw({ pos: [x0 + 22.5, ya - 22.5, zB], dir: [0, 0, -1], through: 95, receive: 400, insertion: 80, type: 'structuralScrew6', label: 'back rail–stile' });
 }
 
-/** Spanten met stormankers, dakbeschot (råspont), onderlaag + shingles, druiprand en boeiboord. */
+/** Rafters with storm anchors, roof boarding (råspont), underlay + shingles, drip edge and fascia. */
 function trussesAndRoof(c) {
   const { p, b, X, yv, ya, ta, ca, sa, ball, clad, rasp, ov, zF, zU, zT, yAch, zB, xs } = c;
-  const yf = yv - ov;                                 // voorkant spanten (loodrecht afgezaagd)
+  const yf = yv - ov;                                 // front of the rafters (plumb cut)
   for (const x0 of xs) {
     const poly = [[x0, yf, zU(yf)], [x0, yAch, zU(yAch)], [x0, yAch, zT(yAch)], [x0, yf, zT(yf)]];
     b.part({ name: 'Rafter', section: ball, poly, n: [1, 0, 0], as: norm([0, 1, ta]), length: (yAch - yf) / ca + 95 * ta, angleA: p.roofPitch, angleB: p.roofPitch, remark: 'ends square (vertical in place)' });
-    // hoekijzer aan de kant van het hok (het laatste spant aan zijn linkerkant: niet buiten de zijwand)
+    // bracket on the shed side (the last rafter on its left: not outside the side wall)
     const final = x0 === Math.max(...xs);
     for (const [y, z] of [[yv + 22.5, zF], [ya - 22.5, zB]]) b.angleBracket({ c: [final ? x0 : x0 + 45, y, z], nA: [0, 0, 1], nB: [final ? -1 : 1, 0, 0], explanation: 'hurricane tie (hurricane tie (takstolsankare)): rafters on door beam and back rail' });
   }
-  // ================= dakbeschot (råspont), shingles, boeiboord, windveren =================
-  const dS = [0, ca, sa], nD = [0, -sa, ca];            // langs het dak omhoog / normaal naar boven
+  // ================= roof boarding (råspont), shingles, fascia, bargeboards =================
+  const dS = [0, ca, sa], nD = [0, -sa, ca];            // up along the roof / normal upwards
   const P0 = [0, yf, zT(yf)];
   const Ls = (yAch - yf) / ca;
-  const xD = X + 22 + 30;                               // over bekleding/windveer + 30 mm
+  const xD = X + 22 + 30;                               // over cladding/bargeboard + 30 mm
   const nR = Math.ceil(Ls / 95 - 1e-6), bR = Ls / nR;
   const Q = bevelledSurface(P0, dS, nD);
   const rows = Array.from({ length: nR }, (_, i) => ({ a0: i * bR, a1: i * bR + bR, rip: bR < 94.99 ? bR : undefined }));
   roofBoarding(b, Q, { rows, x0: -xD, x1: xD, n: nD, part: { name: 'Roof boarding (tongue-and-groove boarding)', section: rasp },
     attach: (sm) => { for (const x0 of xs) b.screw({ pair: true, pos: Q(sm, x0 + 22.5, 20), dir: [0, sa, -ca], through: 20, receive: 95, insertion: 30, type: 'woodScrew', label: 'tongue-and-groove boarding–rafter' }); } });
-  // onderlaag + shingles (± 11 kg/m²) met 10 mm overstek voor/opzij
+  // underlay + shingles (± 11 kg/m²) with 10 mm overhang in front/at the sides
   const roofM2 = roofCovering(b, Q, { kind: 'shingles', s0: -10 / ca, s1: Ls, x0: -xD - 10, x1: xD + 10, h: 20, n: nD, m2: ((2 * xD + 20) * (Ls + 10)) / 1e6, articles: true });
-  // druiprand over de voorkant (lage kant, boven de boeiboord) en langs de zijkanten (over de windveer)
+  // drip edge over the front (low side, above the fascia) and along the sides (over the bargeboard)
   dripEdge(b, Q, { s0: 0, s1: Ls, x0: -xD - 10, x1: xD + 10, hTop: 25, flap: 50, edges: ['begin', 'left', 'right'], dir: dS });
-  // boeiboord voor op de spantkoppen
+  // fascia in front on the rafter ends
   b.block({ name: 'Fascia', section: clad, min: [-xD + 30, yf - 22, zT(yf) - 95], max: [xD - 30, yf, zT(yf)] });
   for (const x0 of xs) b.screw({ pair: true, pos: [x0 + 22.5, yf - 22, zT(yf) - 47.5], dir: [0, 1, 0], through: 22, receive: 300, insertion: 40, type: 'woodScrew', label: 'fascia–rafter' });
   Object.assign(c, { yf, xD, roofM2 });
 }
 
 /**
- * Vast raam in een zijwand: raamregel boven in het regelwerk, karm 45 × 70 (70 = regelwerk + bekleding) op de
- * zijregel, glas 4 mm tussen glaslatten 12 × 44, waterslag onder; bekleding boven het raam begint op de karm.
+ * Fixed window in a side wall: window rail high in the framing, frame 45 × 70 (70 = framing + cladding) on the side rail, glass 4 mm between
+ * glazing beads 12 × 44, sill flashing below; cladding above the window starts on the frame.
  */
 function sideWindow(c, s, { y0, y1, z0, z1 }) {
   const { b, D, X, yv, ya, st } = c;
   b.begin('Side window', 'frame 45 × 70 with glass between glazing beads; window rail in the framing above');
-  const x0 = s > 0 ? X - 45 : -X, xk0 = s > 0 ? X - 45 : -X - 25, xk1 = xk0 + 70;   // regelwerk | karm (tot buitenkant bekleding)
+  const x0 = s > 0 ? X - 45 : -X, xk0 = s > 0 ? X - 45 : -X - 25, xk1 = xk0 + 70;   // framing | frame (to the outside of the cladding)
   b.block({ name: 'Sash rail', section: st, min: [x0, yv + 70, z1 + 70], max: [x0 + 45, ya - 70, z1 + 140] });
   for (const [y, d] of [[yv, 1], [ya, -1]]) for (const dz of [-15, 15]) b.screw({ pos: [x0 + 22.5, y, z1 + 105 + dz], dir: [0, d, 0], through: 70, receive: D - 140, insertion: 80, type: 'structuralScrew6', label: 'stile–window rail' });
-  // karm: stijlen over de volle hoogte, dorpels ertussen; karm zit tussen zijregel en raamregel
+  // frame: stiles over the full height, head and sill between them; it sits between side rail and window rail
   const kz0 = z0, kz1 = z1 + 70;
   for (const [a, c2] of [[y0, y0 + 45], [y1 - 45, y1]]) b.block({ name: 'Window frame jamb', section: '45x70', groups: ['joinery'], min: [xk0, a, kz0], max: [xk1, c2, kz1] });
   for (const [name, za] of [['Window frame bottom', kz0], ['Window frame top', kz1 - 45]]) {
@@ -210,8 +209,8 @@ function sideWindow(c, s, { y0, y1, z0, z1 }) {
     b.hole({ pos: [(xk0 + xk1) / 2 - s * 12, (y0 + y1) / 2, name.endsWith('bottom') ? za + 45 : za], dir: [0, 0, name.endsWith('bottom') ? -1 : 1], d: 5, L: 45 + 50, label: 'frame screw (karmskruv) 5 × 100 (in side rail / window rail)' });
   }
   b.article('frameScrew', 2, 'window in the side wall');
-  // glas + glaslatten aan beide kanten (bouwsteen glazing uit raam.js: buiten een vaste sponning, binnen
-  // uitneembaar); glazing tekent in het xz-vlak met de buitenkant aan −y, verplaatst draait dat naar de zijwand
+  // glass + glazing beads on both sides (block glazing from window.js: a fixed rebate outside, removable inside); glazing draws in the xz
+  // plane with the outside at −y, translated turns that to the side wall
   const gy0 = y0 + 45, gy1 = y1 - 45, gz0 = kz0 + 45, gz1 = kz1 - 45;
   const Bz = translated(b, { rot: s > 0 ? 90 : 270 });
   glazing(Bz, { gx0: s > 0 ? gy0 : -gy1, gx1: s > 0 ? gy1 : -gy0, gz0, gz1, y0: s > 0 ? -xk1 : xk0, deep: 70, glass: 'single' });
@@ -222,14 +221,14 @@ function sideWindow(c, s, { y0, y1, z0, z1 }) {
   b.end();
 }
 
-/** Bekleding (rabatdelen verticaal): zijkanten (met raam en windveer), achterwand en voorkant boven de deuren. */
+/** Cladding (vertical shiplap boards): sides (with window and bargeboard), rear wall and front above the doors. */
 function cladding(c) {
   const { p, b, X, yv, ya, ta, ca, clad, zS, zV, zF, zU, zT, yAch, zB, zDb, xs, yf } = c;
-  // zijkanten: bovenkant volgt de dakhelling (tot onderkant windveer)
+  // sides: the top follows the roof slope (up to the underside of the bargeboard)
   for (const s of [1, -1]) {
     const xb = s > 0 ? X : -X - 22;
     const pl = slats(yv - 22, yAch);
-    // vast raam: opening over hele planken tussen voor- en achterstijl, op de zijregel
+    // fixed window: opening over whole boards between front and rear stud, on the side rail
     const wantWindow = p.window === 'both' || (p.window === 'right' && s > 0) || (p.window === 'left' && s < 0);
     const inside2 = pl.filter(([y0, y1]) => y0 >= yv + 70 + 5 && y1 <= ya - 70 - 5);
     let window = null;
@@ -242,7 +241,7 @@ function cladding(c) {
     for (const [y0, y1] of pl) {
       const w = y1 - y0;
       if (window && y0 >= window.y0 - 0.1 && y1 <= window.y1 + 0.1) {
-        // plank onderbroken door het raam: stuk onder en stuk boven
+        // board interrupted by the window: a piece below and a piece above
         b.block({ name: 'Side cladding below window', section: clad, rip: w < 94.99 ? w : undefined, ripCuts: 1, min: [xb, y0, 30], max: [xb + 22, y1, window.z0] });
         b.part({ name: 'Side cladding above window', section: clad, poly: [[xb, y0, window.z1 + 70], [xb, y1, window.z1 + 70], [xb, y1, zT(y1) - 95], [xb, y0, zT(y0) - 95]], n: [1, 0, 0], as: [0, 0, 1], length: zT(y1) - 95 - window.z1 - 70, angleB: p.roofPitch, rip: w < 94.99 ? w : undefined, ripCuts: 1, remark: `top ${p.roofPitch}° angled` });
         const ym = (y0 + y1) / 2;
@@ -256,12 +255,12 @@ function cladding(c) {
         for (const z of [45, 80, zm]) b.screw({ pair: true, pos: [s * (X + 22), ym, z], dir: [-s, 0, 0], through: 22, receive: 45, insertion: 25, type: 'woodScrew', label: 'cladding–framing' });
       } else if (ym > yv && ym < ya) for (const z of [45, 80, zm, zDb - 40]) b.screw({ pos: [s * (X + 22), ym, z], dir: [-s, 0, 0], through: 22, receive: 45, insertion: 25, type: 'woodScrew', label: 'cladding–stile' });
     }
-    // windveer over de bovenkant van de zijbekleding, onder het dakbeschot
-    const xw = s > 0 ? X : -X - 22;                     // in het vlak van de bekleding, direct op het spant
+    // bargeboard over the top of the side cladding, under the roof boarding
+    const xw = s > 0 ? X : -X - 22;                     // in the plane of the cladding, directly on the rafter
     bargeboard(b, { x: xw, y0: yf, y1: yAch, zTop: zT, h: 95, section: clad, length: (yAch - yf) / ca, angleA: p.roofPitch, angleB: p.roofPitch, remark: 'ends square' });
     for (const yy of [yv + 60, ya - 60]) b.screw({ pos: [s * (X + 22), yy, zT(yy) - 40], dir: [-s, 0, 0], through: 22, receive: 45, insertion: 30, type: 'woodScrew', label: 'bargeboard–rafter' });
   }
-  // achterwand
+  // rear wall
   if (p.backWall) {
     for (const [x0, x1] of slats(-X, X)) {
       b.block({ name: 'Back cladding', section: clad, rip: x1 - x0 < 94.99 ? x1 - x0 : undefined, ripCuts: 1, min: [x0, ya, 30], max: [x1, yAch, zU(ya) - 2] });
@@ -272,8 +271,8 @@ function cladding(c) {
       for (const z of [zS / 2, zB - 50]) if (stud !== undefined || z === zS / 2) b.screw({ pair: true, pos: [xm, yAch, z], dir: [0, -1, 0], through: 22, receive: 45, insertion: 25, type: 'woodScrew', label: 'back cladding–framing' });
     }
   }
-  // voorkant boven de deuren
-  const zDoorTop = zDb + 60;                           // deur overlapt de deurbalk 60 mm (aanslag)
+  // front above the doors
+  const zDoorTop = zDb + 60;                           // door overlaps the lintel by 60 mm (stop)
   for (const [x0, x1] of slats(-X, X)) {
     b.block({ name: 'Front cladding top', section: clad, rip: x1 - x0 < 94.99 ? x1 - x0 : undefined, ripCuts: 1, min: [x0, yv - 22, zDoorTop + 4], max: [x1, yv, zU(yv - 22) - 2] });
     b.screw({ pair: true, pos: [(x0 + x1) / 2, yv - 22, (zDoorTop + zF) / 2], dir: [0, 1, 0], through: 22, receive: 45, insertion: 25, type: 'woodScrew', label: 'front cladding–door beam' });
@@ -281,23 +280,22 @@ function cladding(c) {
   c.zDoorTop = zDoorTop;
 }
 
-/** Deuren: aanslagstijlen en deuraanslagen, daarna de kaderdeuren (Z-deuren) met greep, sluiting en grendels. */
+/** Doors: stop boards and door stops, then the framed doors (Z-doors) with handle, latch and bolts. */
 function doors(c) {
   const { p, b, X, yv, clad, zS, zV, zDb, nDoor, m, xc, opening, zDoorTop } = c;
   const zD0 = zS - 40, hole = 3;
-  const pages = [];                                  // [xa, xb, scharnier links?]
+  const pages = [];                                  // [xa, xb, hinge on the left?]
   for (let k = 0; k < m; k++) {
-    // naast elke deur een aanslagstijl voor het korte blad van de scharnieren: 98 aan de buitenkanten,
-    // 145 breed over een tussenstijl (scharnieren van twee deuren naast elkaar)
+    // next to every door a stop board for the short leaf of the hinges: 98 on the outer sides, 145 wide over a middle stud (hinges of two doors
+    // side by side)
     const sa = k === 0 ? -X + 98 + hole : xc[k - 1] + 72.5 + hole, sb = k === m - 1 ? X - 98 - hole : xc[k] - 72.5 - hole;
     const two = !(nDoor % 2 === 1 && k === m - 1);
     if (two) { const w = (sb - sa - hole) / 2; pages.push([sa, sa + w, true, true, k], [sb - w, sb, false, true, k]); }
     else pages.push([sa, sb, true, false, k]);
   }
   const kInside = p.doorCasing === 'inside';
-  // aanslagstijlen: staande planken op de voorstijlen/tussenstijlen, in het vlak van de scharnieren (kader buiten:
-  // 2 lagen, kader binnen: 1 laag); het korte blad van elk T-scharnier wordt hierop geschroefd. Erachter een
-  // deuraanslag (lat in de opening) waar de gesloten deur tegenaan valt.
+  // stop boards: upright boards on the front/middle studs, in the plane of the hinges (frame outside: 2 layers, frame inside: 1 layer); the
+  // short leaf of every T-hinge is screwed to them. Behind them a door stop (lath in the opening) that the closed door rests against.
   const zA0 = zD0, zA1 = zDoorTop, stops = [];
   for (const s2 of [-1, 1]) stops.push({ xa: s2 < 0 ? -X + 3 : X - 98, xb: s2 < 0 ? -X + 98 : X - 3, xv: s2 < 0 ? [-X - 22, -X + 98] : [X - 98, X + 22], xs: s2 * (X - 22.5), lat: s2 < 0 ? [[-X + 45, -X + 140]] : [[X - 140, X - 45]] });
   for (const x of xc) stops.push({ xa: x - 72.5, xb: x + 72.5, xv: [x - 72.5, x + 72.5], xs: x, lat: [[x - 117.5, x - 22.5], [x + 22.5, x + 117.5]] });
@@ -318,8 +316,8 @@ function doors(c) {
   const latEnd = stops.flatMap((a2) => a2.lat);
   for (const [xa, xb, hingeLeft, pair, k] of pages) {
     b.begin(`Door (hinge ${hingeLeft ? 'left' : 'right'}, ${Math.round(xb - xa)} wide)`, `framed door: boards with stiles, rails and braces on the ${kInside ? 'inside' : 'outside'}`);
-    // kader aan de buitenkant (zichtbaar, zoals bij Zweedse bergingen) of binnen de deuropening (vrij van stijlen,
-    // vloer en deurbalk); elk scharnier zit op een regel (één vlak, één draaias)
+    // frame on the outside (visible, as on Swedish sheds) or inside the doorway (clear of studs, floor and lintel); every hinge is on a rail (one
+    // plane, one axis)
     const ks = 95, [o0, o1] = opening(k);
     const freeL = Math.max(o0 + 5, ...latEnd.filter(([l0, l1]) => l0 < xa + 50 && l1 > xa).map(([, l1]) => l1 + 3));
     const freeR = Math.min(o1 - 5, ...latEnd.filter(([l0, l1]) => l1 > xb - 50 && l0 < xb).map(([l0]) => l0 - 3));
@@ -328,15 +326,14 @@ function doors(c) {
       casingU: kInside ? [Math.max(xa, freeL), Math.min(xb, freeR)] : [xa, xb], casingZ: kInside ? [zV + 5, zDb - 5] : [zD0, zDoorTop],
     });
     b.hardware({ id: 'pullHandle', pos: [hingeLeft ? xb - ks / 2 : xa + ks / 2, yF, zD0 + 1000], n: [0, -1, 0], as: [0, 0, 1], size: [150, 25, 4], label: 'door handle' });
-    // hangslotbeugel op de slotkant (bij een paar: op de rechterdeur, over de naad); de vaste deur van een paar
-    // krijgt binnen twee schuifgrendels (boven en onder)
+    // hasp on the lock side (of a pair: on the right door, over the seam); the fixed door of a pair gets two barrel bolts inside (top and bottom)
     if (!pair || !hingeLeft) b.hardware({ id: 'overfallshake', pos: [hingeLeft ? xb : xa, yF, zD0 + 1150], n: [0, -1, 0], as: [1, 0, 0], size: [180, 40, 4], label: 'hasp', explanation: 'with padlock, one per opening' });
     if (pair && hingeLeft) for (const z of [zD0 + 120, zDoorTop - 120]) b.hardware({ id: 'towerBolt', pos: [xb - 40, kInside && xb - 40 > xi1 ? yv + 22 : yv, z], n: [0, 1, 0], as: [0, 0, 1], size: [100, 30, 3], label: 'sliding bolt', explanation: 'fix the fixed door of each pair top and bottom' });
     b.end();
   }
 }
 
-/** Legplanken: draaglat op de achterstijlen, legbordregel tussen de stijlen per opening, planken in de diepte. */
+/** Shelves: support lath on the rear studs, shelf rail between the studs per opening, boards in the depth. */
 function shelves(c) {
   const { p, b, X, yv, ya, st, clad, zV, zDb, m, opening, oMax, xs } = c;
   const nL = p.shelves;
@@ -362,28 +359,28 @@ function shelves(c) {
   }
 }
 
-/** Sterkte, verankering aan de gevel, afwerking (alleen wat je ziet), maten, info en bouwstappen. */
+/** Strength, anchoring to the house wall, finish (only what you see), sizes, info and steps. */
 function strengthAndInfo(c) {
   const { qRoof, muSnow, p, b, B, D, X, zV, tRoof, zT, yAch, zB, nDoor, m, opening, oMax, hDb, lat, zDb, nV, yf, xD, roofM2 } = c;
-  // ================= sterkte, stabiliteit =================
-  // sneeuw (met ophoping tegen de gevel) op de helft van de dakdiepte → deurbalk
+  // ================= strength, stability =================
+  // snow (drifted against the house wall) on half the roof depth → door lintel
   const q = qRoof * ((yAch - yf) / 2) * 1.5;          // N/mm
   b.bending({ name: 'Door beam (snow)', L: oMax + 45, t: hDb, w: 45, n: 1, P: 0.625 * q * (oMax + 45), duration: 'medium', serviceClass: 2, consequence: 'high' });
   const field = (B - 45) / nV;
   b.bending({ name: 'Tongue-and-groove roof boarding (råspont) (snow + person during maintenance)', L: field, t: 20, w: 95, n: 1, P: 0.625 * qRoof * 95 * field, duration: 'medium', serviceClass: 2, consequence: 'high' });
-  // aan de gevel: hoekijzers aan de achterkant van beide zijwanden, hoog en laag (met pluggen in de gevel)
+  // to the house wall: angle brackets on the rear of both side walls, high and low (with plugs in the wall)
   for (const s of [1, -1]) for (const z of [zV + 250, zB - 250]) b.angleBracket({ c: [s * (X + 22), yAch, z], nA: [s, 0, 0], nB: [0, -1, 0], explanation: 'fix the shed to the facade, with wall plugs' });
   b.message('warning', 'Fix the shed to the house wall (angle brackets with wall plugs) – it is tall and shallow, wind can push it over.');
   b.infoLine('Snow on the roof', `${(muSnow * +p.snow).toFixed(1)} kN/m² (sk ${String(p.snow)} × ${muSnow.toFixed(1)}: snow drifted against the facade)`);
   b.message('warning', 'Snow sliding off the roof of the house is not included: do not place the shed below a roof without a snow guard.');
   reportPermit(b, { extension: true });
 
-  // ================= afwerking: alleen wat je ziet schilderen =================
+  // ================= finish: paint only what you see =================
   const outerSide = { 'Side cladding': 0.6, 'Back cladding': 0.6, 'Front cladding top': 0.6, Fascia: 0.6, Bargeboard: 0.6, 'Door board': 1, 'Door stile': 1, 'Door rail': 1, 'Door brace': 1 };
   for (const d of b.parts) { if (d.name in outerSide) d.applyFinishFactor = outerSide[d.name]; else d.finishing = false; }
   b.infoLine('Painting', 'cladding (outside + end grain), doors, fascia and bargeboards; framing and floor pressure-treated/untreated');
 
-  // ================= maten =================
+  // ================= sizes =================
   b.size('front', [-xD, 0, p.height], [xD, 0, p.height], 'h', 'upper', 0);
   b.size('front', [-X, 0, 0], [X, 0, 0], 'h', 'lower', 0);
   b.size('front', [-xD, 0, 0], [-xD, 0, p.height], 'v', 'left', 0);
@@ -411,12 +408,11 @@ function strengthAndInfo(c) {
   b.step('Paint everything with linseed-oil paint (e.g. Falu red or linseed oil paint), 2 coats; end grain extra.');
 }
 
-// Voorbeeld: breed berghok met 4 deuren (2 × dubbel, tussenstijl in het midden)
+// Example: wide shed with 4 doors (2 × double, a middle stud in the centre)
 export const shedWide = {
   ...shed, id: 'wideShed', name: 'Wide lean-to shed (4 doors)', sv: 'Väggförråd, 4 dörrar',
   description: 'Wide lean-to shed against the garage: two double Z-doors with an intermediate stile, shelves behind each opening, mono-pitch roof with shingles.',
   parameters: shed.parameters.map((q) => (q.id === 'width' ? { ...q, defaultValue: 3000 } : q.id === 'doors' ? { ...q, defaultValue: '4' } : q)),
 };
 
-/** De ontwerpen in dit bestand (voor het register in index.js). */
 export const designs = [shed, shedWide];

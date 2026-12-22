@@ -1,9 +1,9 @@
-// Rapport: schroeven waarvan de kop op de buitenomtrek van het meubel zit (zijkant, voor-, achter- of
-// bovenkant van de omhullende doos) – kandidaten voor hoekklossen / van binnenuit schroeven.
-//   node tools/zicht.mjs [id …]
+// Report: screws whose head is on the outside of the furniture (side, front, rear or top of the bounding box): candidates for
+// corner blocks or screwing from the inside.
+//   node tools/visible.mjs [id …]
 import { designs, search, runDesign } from './lib.mjs';
 const { everyShapes } = await import('../configurator/js/core/model.js');
-// bewust toegestaan (met reden): muurkant, bovenkant boven ooghoogte, werkplaatsgereedschap
+// deliberately allowed (with the reason): wall side, top above eye level, workshop tools
 const PERMITTED = [
   [/from behind|behind\)|hanging batten–back|wall piece/, 'wall side: invisible after hanging'],
   [/joist–beam|capping rail–post|ridge beam–leg/, 'top above eye level (pergola, trellis, canoe rack)'],

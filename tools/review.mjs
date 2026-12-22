@@ -1,11 +1,9 @@
-// Volledige review van één of meer ontwerpen in de vaste volgorde:
-//   1. controle: standaard + gerichte sweep (300 willekeurige instellingen)
-//   2. beelden + UI-test in de configurator (3D 4 hoeken, werktekeningen, alle velden)
-//
-//   node tools/review.mjs dressoir
-//   node tools/review.mjs dressoir --variant "kolommen=4" --variant "onderkant=plint"
-//
-// Daarna zelf kijken naar tools/out/<id>*/3d.png en tekening-*.png (vakmansblik, CLAUDE.md).
+// Full review of one or more designs in a fixed order:
+//   1. check: defaults + sweep (300 random settings)
+//   2. images + UI test in the configurator (3D from 4 corners, working drawings, all fields)
+//   node tools/review.mjs sideboard
+//   node tools/review.mjs sideboard --variant "columns=4" --variant "underside=plinth"
+// Then look at the images in tools/out/<id>*/ yourself, with a craftsman's eye (CLAUDE.md).
 import { spawnSync } from 'node:child_process';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';

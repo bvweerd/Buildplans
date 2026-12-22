@@ -1,8 +1,8 @@
-// Keuken: snijplank-/pannendekselrek en dienblad met handgrepen.
+// Kitchen: rack for cutting boards and pan lids, and a tray with handles.
 import { equalBoards, ripSize } from '../blocks/distribute.js';
 import { finishParameter, number } from '../blocks/parameters.js';
 
-// ===================================================================== snijplankrek
+// ===================================================================== cutting board rack
 export const cuttingBoardRack = { // #66
   id: 'cuttingBoardRack', name: 'Cutting board / pan lid rack', sv: 'Skärbräda- och lockställ', category: 'Kitchen & dining', outside: false,
   description: 'Rack for the worktop or in a cupboard: upright dividers on a base board.',
@@ -29,7 +29,7 @@ export const cuttingBoardRack = { // #66
   },
 };
 
-// ===================================================================== dienblad
+// ===================================================================== tray
 export const servingTray = { // #69
   id: 'servingTray', name: 'Serving tray with handles', sv: 'Serveringsbricka', category: 'Kitchen & dining', outside: false,
   description: 'Serving tray with a bottom of glued slats, low side rims and higher end pieces with a hand hole.',
@@ -38,7 +38,7 @@ export const servingTray = { // #69
   fixMat: () => 'galvanised',
   build(p, b) {
     const L = p.length, W = p.width, tk = 15;
-    // kopse kanten (hoog, greepgat) en zijranden (laag)
+    // ends (high, hand hole) and side edges (low)
     for (const s of [1, -1]) {
       const x0 = s > 0 ? L / 2 - tk : -L / 2;
       b.block({ name: 'End piece with handle', section: '15x95', min: [x0, -W / 2, 0], max: [x0 + tk, W / 2, 95], remark: 'hand hole 25 × 110 mm (2 holes Ø25 + jigsaw), round over the top', rip: undefined });
@@ -47,7 +47,7 @@ export const servingTray = { // #69
       b.block({ name: 'Side rim', section: '15x69', min: [-L / 2 + tk, y0, 0], max: [L / 2 - tk, y0 + tk, 50], rip: 50, remark: 'ripped to 50 mm' });
       for (const sy of [1, -1]) for (const dz of [-8, 8]) b.hole({ pos: [s * (L / 2 - 4), sy * (W / 2 - tk / 2), 25 + dz], dir: [-s, 0, 0], d: 6, L: tk - 4 + 18, label: 'blind dowel Ø6 + glue (end piece–side rim)' });
     }
-    // bodem: latten 15×69 in de lengte, ingelijmd tussen de randen
+    // bottom: slats 15×69 lengthwise, glued between the edges
     for (const [y0, y1] of equalBoards(-W / 2 + tk, W / 2 - tk, 69, 0)) {
       b.block({ name: 'Bottom slat', section: '15x69', glued: true, min: [-L / 2 + tk, y0, 0], max: [L / 2 - tk, y1, 15], rip: ripSize(y1 - y0, 69), ripCuts: 1 });
       for (const s of [1, -1]) b.hole({ pos: [s * (L / 2 - 4), (y0 + y1) / 2, 7.5], dir: [-s, 0, 0], d: 6, L: tk - 4 + 18, label: 'blind dowel Ø6 + glue (end piece–bottom)' });

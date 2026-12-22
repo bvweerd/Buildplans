@@ -1,4 +1,4 @@
-// Bijzettafel: preset van de tafelfamilie (tafel.js).
+// Side table: preset of the table family (table.js).
 import { makeTable } from './table.js';
 
 export default makeTable({ // #41

@@ -1,15 +1,14 @@
-// Hoek-loungebank buiten (loungehörna) in steigerhout-stijl.
-// - Twee zitdelen in L-vorm op zitframes: palen 70×70 (ook de pootjes) náást doorlopende langsregels met slotbouten,
-//   kop- en dwarsregels 45×70 ertussen; de frames onderling en aan de armkasten met bouten door de palen.
-// - Rugwand: rechte buitenwand (planken op hoeklatten 45×45) met daarvoor een schuin rugpaneel
-//   (planken op schuine rugstijlen); afdekplank erover.
-// - Armleuningkasten over de volle diepte (tot achter); zitting en rugwand zitten ertussen.
-// - Hoek: doorlopend zitvlak, lage kussenopslag of een opslagkubus tot bovenaan de rugleuning.
-// - Optioneel kussenopslag onder de zitdelen: vaste achterste plank + scharnierende deksels.
-// Alle zichtvlakken worden van binnenuit vastgeschroefd, door hoekbalkjes/palen/regels heen.
-// Assen: de hoek van de rugwanden ligt in de oorsprong; kant A loopt naar −x en zit naar voren (−y),
-// kant B loopt naar −y en zit naar links (−x). Per kant wordt gebouwd in (u, v): u langs de kant,
-// v = diepte vanaf de achterkant; voor B zijn u en v verwisseld.
+// Outdoor corner lounge bench (loungehörna).
+// - Two seats in an L on seat frames: posts 70×70 (also the feet) next to continuous long rails with carriage bolts, end and
+//   cross rails 45×70 between them; the frames bolted to each other and to the arm boxes through the posts.
+// - Back wall: straight outer wall (boards on corner laths 45×45) with a sloping back panel in front of it (boards on sloping
+//   stiles); capping board on top.
+// - Arm boxes over the full depth (to the rear); seat and back wall stand between them.
+// - Corner: continuous seat, low cushion storage or a storage cube up to the top of the back.
+// - Optional cushion storage under the seats: fixed rear board + hinged lids.
+// All visible faces are screwed from the inside, through corner cleats/posts/rails.
+// Axes: the corner of the back walls is at the origin; side A runs to −x and faces the front (−y), side B runs to −y and faces
+// left (−x). Each side is built in (u, v): u along the side, v = depth from the rear; u and v are swapped for B.
 import { parseSize } from '../core/catalogue.js';
 import { inside, norm } from '../core/geo.js';
 import { axes, cornerCleat, cornerBlock, componentAt, panel, fasten, distribution } from '../blocks/basis.js';
@@ -20,7 +19,7 @@ import { cushionParameter, cushionRow } from '../blocks/cushions.js';
 import { distributeBoards } from '../blocks/distribute.js';
 import { finishParameter, fixMatParameter, number, speciesParameter, WOOD_OUTSIDE } from '../blocks/parameters.js';
 
-/** Langere langsregels 45 × 70 krijgen een tussenpaal (mm). */
+/** Longer long rails 45 × 70 get a middle post (mm). */
 const MID_POST = 1170;
 
 const MAT = { treated: WOOD_OUTSIDE.treated, spruce: { ...WOOD_OUTSIDE.spruce, label: 'Untreated spruce (stain/oil)' } };
@@ -63,17 +62,17 @@ export const cornerLoungeBench = {
     const La = p.lengthA, Lb = p.lengthB, D = p.depth, Hz = p.seatHeight, Hr = p.backHeight;
     const arm = p.armrest, corner = p.corner ?? 'seating', cube = corner === 'cube', cornerStorage = corner === 'storage', seatStorage = !!p.storageSeat;
     const al = (p.backAngle ?? 12) * Math.PI / 180, tA = Math.tan(al), cA = Math.cos(al), sA = Math.sin(al);
-    const zr1 = Hz - tc;                                   // bovenkant zitframe
-    // afdekplanken: kies de smalste doorsnede die breed genoeg is
+    const zr1 = Hz - tc;                                   // top of the seat frame
+    // capping boards: the narrowest section that is wide enough
     const chooseKap = (w) => { const m = [board, '45x170', '45x195', '45x220'].find((x) => ok(x) && parseSize(x).w >= w - 2) ?? '45x195'; const d = parseSize(m); const rip = d.w - w > 2 ? w : undefined; return { size: m, t: d.t, b: rip ?? d.w, rip }; };
-    // rugwand: buitenplanken [0, tc], hoeklatten [tc, tc+45], schuine stijlen 70 + rugplanken tc
-    const vTop = tc + 45 + (70 + tc) / cA;                 // voorkant rugplank bovenaan
+    // back wall: outer boards [0, tc], corner laths [tc, tc+45], sloping stiles 70 + back boards tc
+    const vTop = tc + 45 + (70 + tc) / cA;                 // front of the back board at the top
     const kap = chooseKap(vTop + 20), ovC = (kap.b - vTop) / 2, hTop = Hr - kap.t;
-    const vF = (z) => vTop + (hTop - z) * tA;              // voorkant rugplanken op hoogte z
-    const vS = vF(zr1) - tc / cA;                          // begin zitting (onder de onderste rugplank)
-    const v0 = vF(zr1) - (tc + 70) / cA;                   // achterkant zitframe (onder de rugstijlen)
-    const v1 = D - tc;                                     // voorkant zitframe (achter de voorbekleding)
-    const wA = 2 * tc + 95;                                // armkast: 2 planken + 2 × 45 hoeklat + 5
+    const vF = (z) => vTop + (hTop - z) * tA;              // front of the back boards at height z
+    const vS = vF(zr1) - tc / cA;                          // start of the seat (under the lowest back board)
+    const v0 = vF(zr1) - (tc + 70) / cA;                   // rear of the seat frame (under the back stiles)
+    const v1 = D - tc;                                     // front of the seat frame (behind the front cladding)
+    const wA = 2 * tc + 95;                                // arm box: 2 boards + 2 × 45 corner lath + 5
     const kapA = chooseKap(wA + 10);
     let Ha = arm ? Math.max(p.armHeight, Hz + 120) : 0;
     if (arm && p.armHeight < Hz + 120) b.adjusted(`Armrest raised to ${Ha} mm (at least 12 cm above the seat).`);
@@ -83,24 +82,24 @@ export const cornerLoungeBench = {
     if (v1 - vS < 450) error.push(`Seat depth too small (${Math.round(v1 - vS)} mm): larger depth or a less sloping back.`);
     if (zr1 - 95 < 150) error.push('Seat height too low for the seat frame.');
     if (hTop - Hz < 250) error.push('Back wall too low: at least 25 cm above the seat.');
-    const endZ = (L) => (arm ? L - wA : L - tc);          // einde zitframe / zitting
+    const endZ = (L) => (arm ? L - wA : L - tc);          // end of seat frame / seat
     const uStart = cube ? D : D - tc;
     if (endZ(La) - uStart < 350 || endZ(Lb) - uStart < 350) error.push(`Too short for this depth${arm ? ' and armrests' : ''}: at least ${Math.ceil(uStart + 350 + (arm ? wA : tc))} mm per side.`);
     if (error.length) { for (const f of error) b.message('error', f); b.abort(); return; }
 
-    // ---- lokale assen per kant: u langs de kant, v = diepte vanaf de achterkant (B: u en v verwisseld) ----
+    // ---- local axes per side: u along the side, v = depth from the rear (B: u and v swapped) ----
     const AX = [false, true].map((sw) => axes(b, { u: sw ? [0, -1, 0] : [-1, 0, 0], v: sw ? [-1, 0, 0] : [0, -1, 0] }));
     const AA = (sw) => AX[sw ? 1 : 0];
-    const P = (sw, u, v, z) => AA(sw).p(u, v, z);           // punt
-    const R = (sw, u, v, z) => AA(sw).d(u, v, z);           // richting
+    const P = (sw, u, v, z) => AA(sw).p(u, v, z);           // point
+    const R = (sw, u, v, z) => AA(sw).d(u, v, z);           // direction
     const counter = { lids: 0 };
     const block = (sw, name, size, a, c, extra = {}) => AA(sw).block(name, size, a, c, extra);
     const screw = (sw, pos, dir, o) => AA(sw).screw(pos, dir, o);
     const ext = (sw, d, as) => AA(sw).extent(d, as);
     const support = (pt, except) => componentAt(b, pt, except);
-        // liggende planken in het vlak v = vFace (plank aan de dv-kant), van binnenuit geschroefd door wat erachter zit
+        // lying boards in the plane v = vFace (board on the dv side), screwed from the inside through what is behind
     const lying = (sw, name, u0, u1, vFace, dv, z0, z1, label) => panel(AA(sw), { name, size: board, s: [u0, u1], r: [z0, z1], surface: vFace, side: dv, label, extra: { ripCuts: 1 } });
-    // staande planken in het vlak u = uFace (plank aan de du-kant), even breed (elke plank op een balkje), van binnenuit
+    // upright boards in the plane u = uFace (board on the du side), equally wide (each on a cleat), from the inside
     const standing = (sw, name, v0s, v1s, uFace, du, z0, z1, label) => panel(AA(sw).sub({ u: [0, 1, 0], v: [1, 0, 0] }), { name, size: board, s: [z0, z1], r: [v0s, v1s], surface: uFace, side: du, direction: 'standing', distribution: 'equal', label, extra: { ripCuts: 1 } });
 
     const k = { AA, D, HL, Ha, Hr, Hz, La, Lb, P, P70, R, REG, REG70, arm, block, cA, endZ, ext, hTop, cornerStorage, kap, kapA, cube, lying, ok, ovC, board, sA, screw, standing, support, tA, tc, counter, v0, v1, vF, vS, vTop, wA, wP, seatStorage, zr1 };
@@ -116,68 +115,68 @@ export const cornerLoungeBench = {
 };
 
 /**
- * Maakt frame(): het zitframe van één kant. Palen 70 × 70 staan náást de regels en zitten er met slotbouten M10 aan
- * (rugleuning-les: geen lange schroef in de kopse kant). De achterste langsregel loopt over de volle lengte aan de
- * buitenkant (de schuine rugstijlen staan erop), de achterpalen erbinnen; de voorpalen staan in het vlak van de
- * voorbekleding, de voorste langsregel erachter. Kopregels binnen de eindpalen (kopBuiten: buiten, met de palen 45 naar
- * binnen – het begin van het hoekframe, waar de korte kant tegenaan komt). Kop- en dwarsregels sluiten met twee
- * schroeven 5 × 100 door de langsregel aan (T-verbinding, geen schroef door een paal).
+ * Makes frame(): the seat frame of one side. Posts 70 × 70 stand next to the rails and are bolted to them (M10; no long screw
+ * into end grain). The rear long rail runs over the full length on the outside (the sloping stiles stand on it), the rear
+ * posts inside it; the front posts stand in the plane of the front cladding, the front long rail behind them. End rails
+ * inside the end posts, or outside with the posts 45 further in: the start of the corner frame, where the short side meets
+ * it. End and cross rails join with two screws 5 × 100 through the long rail (T-joint, no screw through a post).
  */
 function makeSeatFrame(p, b, k) {
   const { AA, P, P70, R, REG, REG70, block, v0, v1, zr1 } = k;
-  const zL = zr1 - 42.5;                                  // hoogte van de bouten langsregel–paal
+  const zL = zr1 - 42.5;                                  // height of the bolts long rail–post
   const zs70 = [zr1 - 52, zr1 - 18];
-  const vA = [v0 + 45, v0 + 115], vV = [v1 - 70, v1];     // achterpaal binnen de achterste langsregel, voorpaal in het vlak van de voorkant
+  const vA = [v0 + 45, v0 + 115], vV = [v1 - 70, v1];     // rear post inside the rear long rail, front post in the plane of the front
   const T = { through: 45, receive: 300, insertion: 55, type: 'structuralScrew5' };
   const frame = (sw, name, u0, u1, { cross = /** @type {'auto' | number[]} */ ('auto'), vSupport = null, headOutside = false } = {}) => {
     const A = AA(sw);
-    // onder deksels ligt de voorkant 70 lager (de klamphoogte): de dekselklampen lopen over de voorste langsregel en de
-    // voorregel door tot vóór, zodat ook de voorste dekselplank op een klamp geschroefd is; die langsregel is 45 × 95,
-    // of 45 × 70 als hij anders op de bodemlatten komt (lage zitting)
+    // under lids the front is 70 lower (the ledge height): the lid ledges run over the front long rail and front rail to the front,
+    // so the front lid board is screwed to a ledge too; that long rail is 45 × 95, or 45 × 70 when it would otherwise land on
+    // the bottom slats (low seat)
     const dk = vSupport !== null, dz = dk ? 70 : 0, hL = dk && zr1 - dz - 95 >= 85 + (k.tl ?? 45) ? 95 : 70;
     b.begin(name, `posts 70×70 next to the rails with carriage bolts M10; long rails 45×70${hL === 95 ? '/95' : ''}, end and cross rails 45×70; seat boards screwed from below`);
     const pS = headOutside ? [u0 + 45, u0 + 115] : [u0, u0 + 70], kS = headOutside ? [u0, u0 + 45] : [u0 + 70, u0 + 115];
     const pE = [u1 - 70, u1], kE = [u1 - 115, u1 - 70];
-    // kopBuiten: een dwarsregel direct binnen de palen, zodat de zitplanken daar niet vrij uitsteken
+    // end rail outside: a cross rail right inside the posts, so the seat boards have support there
     const kc0 = headOutside ? pS[1] + 22.5 : (kS[0] + kS[1]) / 2, kc1 = (kE[0] + kE[1]) / 2;
     const betweenU = cross === 'auto' ? (() => { const n = Math.max(0, Math.ceil((kc1 - kc0) / 600) - 1); return Array.from({ length: n }, (_, i) => kc0 + ((i + 1) * (kc1 - kc0)) / (n + 1)); })() : cross;
     const ucs = cross === 'auto' && headOutside ? [kc0, ...betweenU] : betweenU;
-    // tussenpalen (> 1170: verder haalt een C14-regel 45 × 70 de 100 kg niet): onder deksels midden onder de naad, anders naast de dwarsregel
+    // middle posts (> 1170: beyond that a C14 rail 45 × 70 does not carry the 100 kg): under lids in the middle below the seam,
+    // otherwise next to the cross rail
     const between = u1 - u0 > MID_POST ? betweenU.map((uc) => (vSupport !== null ? [uc - 35, uc + 35] : [uc + 22.5, uc + 92.5])) : [];
     const posts = [pS, ...between, pE].sort((x, y) => x[0] - y[0]);
     for (const [a, c] of posts) for (const [va, vc] of [vA, vV]) block(sw, 'Leg', P70, [a, va, 0], [c, vc, zr1]);
-    // langsregels over de volle lengte, met een slotbout door elke paal (achter: kop aan de achterkant; voor: kop binnen,
-    // moer verzonken in de paal achter de voorbekleding)
+    // long rails over the full length, with a carriage bolt through every post (rear: head behind; front: head inside, nut
+    // countersunk in the post behind the front cladding)
     block(sw, 'Long rail', REG70, [u0, v0, zr1 - 70], [u1, v0 + 45, zr1]);
     block(sw, 'Long rail', hL === 95 ? REG : REG70, [u0, v1 - 115, zr1 - dz - hL], [u1, v1 - 70, zr1 - dz]);
     for (const [a, c] of posts) {
-      const u = a === u0 ? a + 45 : c === u1 ? c - 45 : (a + c) / 2;   // ≥ 4·d van de kopse kant van de regel
+      const u = a === u0 ? a + 45 : c === u1 ? c - 45 : (a + c) / 2;   // ≥ 4·d from the end of the rail
       b.bolt({ pos: P(sw, u, v0, zL), dir: R(sw, 0, 1, 0), clamp: 115, d: 10, label: 'long rail–post' });
       b.bolt({ pos: P(sw, u, v1 - 115, zL - dz), dir: R(sw, 0, 1, 0), clamp: 115, d: 10, label: 'long rail–post (nut countersunk)' });
     }
-    // voorregel 45 × 70 plat tussen de voorpalen, tegen de voorste langsregel: draagt de voorste zitplank en de bovenkant
-    // van de voorbekleding; van achteren door de langsregel geschroefd (overlap, geen kopse kant)
+    // front rail 45 × 70 flat between the front posts, against the front long rail: carries the front seat board and the top of the
+    // front cladding; screwed from behind through the long rail (overlap, no end grain)
     for (let i = 0; i + 1 < posts.length; i++) {
       const a = posts[i][1], c = posts[i + 1][0]; if (c - a < 30) continue;
       block(sw, 'Front rail', REG70, [a, v1 - 70, zr1 - dz - 45], [c, v1, zr1 - dz], { remark: 'flat, between the front posts' });
       const n = Math.max(2, Math.ceil((c - a) / 300) + 1);
       for (let j = 0; j < n; j++) b.screw({ pos: P(sw, a + 30 + (j * (c - a - 60)) / (n - 1), v1 - 115, zr1 - dz - 22.5), dir: R(sw, 0, 1, 0), through: 45, receive: 70, insertion: 45, type: 'structuralScrew5', label: 'long rail–front rail (from behind)' });
     }
-    // kopregels: achter met twee schroeven door de achterste langsregel (T-verbinding), voor ook (onder deksels ligt hij
-    // op de verlaagde voorkant en loopt hij door tot de voorbekleding); twee korte schroeven in elke paal ernaast
+    // end rails: at the rear with two screws through the rear long rail (T-joint), in front too (under lids it lies on the lowered
+    // front and runs to the front cladding); two short screws into every post next to it
     for (const [[a, c], [pa]] of [[kS, pS], [kE, pE]]) {
       rail(A, { name: 'End rail', size: REG70, from: [a, v0 + 45, zr1 - 70], to: [c, dk ? v1 : v1 - 115, zr1], along: 'v', ends: dk ? [[v0, 1]] : [[v1 - 70, -1], [v0, 1]], zs: zs70, ...T, label: 'long rail–end rail' });
       const [u, du] = pa > a ? [a, 1] : [c, -1];
       for (const v of dk ? [v0 + 60, v0 + 100, v1 - 55, v1 - 15] : [v0 + 60, v0 + 100]) b.screw({ pos: P(sw, u, v, zr1 - 18), dir: R(sw, du, 0, 0), through: 45, receive: 70, insertion: 35, type: 'structuralScrew5', label: 'end rail–post' });
     }
-    // steunregel onder de vaste achterste zitplank, tussen de kopregels
+    // support rail under the fixed rear seat board, between the end rails
     if (vSupport !== null) rail(A, { name: 'Support rail', size: REG, from: [kS[1], vSupport, zr1 - 95], to: [kE[0], vSupport + 45, zr1], ends: [[kS[0], 1], [kE[1], -1]], zs: zs70, ...T, label: 'end rail–support rail' });
     const dv0 = vSupport !== null ? vSupport + 45 : v0 + 45;
-    // onder deksels geen dwarsregels: elk deksel ligt met zijn klampen op de steunlat en de verlaagde voorkant
+    // no cross rails under lids: every lid lies with its ledges on the support lath and the lowered front
     if (!dk) for (const uc of ucs) rail(A, { name: 'Cross rail', size: REG70, from: [uc - 22.5, dv0, zr1 - 70], to: [uc + 22.5, v1 - 115, zr1], along: 'v', ends: [[v1 - 70, -1], [vSupport !== null ? vSupport : v0, 1]], zs: zs70, ...T, label: 'rail–cross rail' });
     if (vSupport !== null) {
-      // doorlopend hoekbalkje achter de (hoge) steunregel, bovenkant gelijk: de vaste achterste zitplank wordt daar
-      // van onderaf door geschroefd – geen lange schroef door de steunregel (na de dwarsregels monteren)
+      // continuous corner cleat behind the (high) support rail, flush at the top: the fixed rear seat board is screwed through it from
+      // below, so no long screw through the support rail (fit it after the cross rails)
       cornerCleat(A, { name: 'Support rail corner cleat', u0: kS[1], u1: kE[0], v: vSupport, side: -1, z: zr1, receive: 45, label: 'corner cleat–support rail (+ glue)' });
     }
     b.end();
@@ -186,12 +185,12 @@ function makeSeatFrame(p, b, k) {
   return { frame };
 }
 
-/** Maakt bodem() voor een opslagvak en vanOnder() voor schroeven van onderaf in een plank. */
+/** Makes the bottom of a storage bay, and a helper for screws from below into a board. */
 function makeBase(p, b, k) {
   const { AA, HL, block, ext, ok, screw, v0, v1 } = k;
   const lat = ['28x70', '22x95', '45x70'].find(ok) ?? '45x70', { t: tl, w: wl } = parseSize(lat);
-  // bodem: twee doorlopende bodemregels náást de palen (achter tegen de achterpalen, voor achter de voorpalen), elk met
-  // twee schroeven per paal; latten per vak tussen de palen
+  // bottom: two continuous bottom rails next to the posts (at the rear against the rear posts, in front behind the front posts),
+  // each with two screws per post; slats per bay between the posts
   const base = (sw, { u0, u1, posts }) => {
     for (const vv of [v0, v1 - 115]) {
       block(sw, 'Bottom rail', HL, [u0, vv, 40], [u1, vv + 45, 85]);
@@ -205,27 +204,27 @@ function makeBase(p, b, k) {
     }
   };
 
-  // schroef van onderaf door de ondergrond (regel/klamp) omhoog in een plank met bovenkant zTop
+  // screw from below through the support (rail/ledge) up into a board with its top at zTop
   const fromLower = (sw, u, v, zTop, thickness, d, label) => {
     const [zl] = ext(sw, d, 'z'), through = zTop - thickness - zl, ins = Math.max(9, thickness - 6);
-    if (through <= 0 || through > 75) return;                 // alleen door een regel/balkje van hooguit ± 70 (geen lange schroeven)
+    if (through <= 0 || through > 75) return;                 // only through a rail/cleat of at most ± 70 (no long screws)
     screw(sw, [u, v, zl], [0, 0, 1], { through, receive: thickness, insertion: ins, type: screwType(through + ins), label: `${label} (from below)` });
   };
   return { base, lat, tl, fromLower };
 }
 
-/** Maakt zitting(), deksels() en de steunlatten onder de dekselklampen. */
+/** Makes the seat, the lids and the support laths under the lid ledges. */
 function makeSeating(p, b, k) {
   const { AA, D, HL, Hz, P, R, block, board, screw, tc, counter, v1, vS, fromLower, wP, zr1 } = k;
-  const vPl = distributeBoards(vS, D, wP, 5, 60);           // zelfde verdeling over de diepte overal
-  const vStrip = vPl[0].a1;                               // vaste achterste plank (scharnierlijn)
+  const vPl = distributeBoards(vS, D, wP, 5, 60);           // the same distribution over the depth everywhere
+  const vStrip = vPl[0].a1;                               // fixed rear board (hinge line)
   const vSupport = vStrip - 45;
   const fixedOnesSeat = (sw, u0, u1, boards = vPl) => {
     const every = boards.map((q) => block(sw, 'Seat board', board, [u0, q.a0, zr1], [u1, q.a1, Hz], { visible: 'upper', rip: q.rip, ripCuts: 1, remark: 'round the edges' }));
     for (const q of boards) fasten(b, { r0: q.a0, r1: q.a1, s0: u0, s1: u1, rear: (x, v) => P(sw, x, v, zr1 - 6), rOf: AA(sw).vOf, place: (x, v, d) => fromLower(sw, x, v, Hz, tc, d, 'seat board–frame'), except: every });
     return every;
   };
-  // deksels tussen u0 en u1, achterrand vB (na de vaste plank); n = aantal (zelfde verdeling als de dwarsregels van het frame)
+  // lids between u0 and u1, rear edge vB (after the fixed board); n = number (same distribution as the cross rails of the frame)
   const lids = (sw, u0, u1, vB, kMin = -Infinity, kMax = Infinity, n = Math.max(1, Math.ceil((u1 - u0) / 1000))) => {
     const w = (u1 - u0 - (n - 1) * 5) / n, lidSpans = [];
     for (let i = 0; i < n; i++) {
@@ -234,7 +233,7 @@ function makeSeating(p, b, k) {
       const kl = [Math.max(a + 60, kMin), Math.min(c - 60, kMax) - 45]; if (c - a > 800) kl.splice(1, 0, (a + c) / 2 - 22.5);
       lid(AA(sw), { size: board, s: [a, c], boards: vPl.slice(1), surface: zr1, ledges: kl, kv: [vB + 5, v1 - 5] });
       gripHole(AA(sw), { pos: [(a + c) / 2, D - 40, Hz], L: tc, double: false });
-      // twee scharnieren bovenop over de naad met de vaste achterste plank
+      // two hinges on top over the seam with the fixed rear board
       const vdir = R(sw, 0, 1, 0);
       for (const u of [a + 100, c - 100]) hinge(b, { pos: P(sw, u, vB + 2.5, Hz), n: [0, 0, 1], as: vdir, hingeAxis: R(sw, 1, 0, 0), explanation: 'cushion storage lids on the fixed rear seat board' });
       b.end();
@@ -242,10 +241,10 @@ function makeSeating(p, b, k) {
     }
     return lidSpans;
   };
-  // steunlatten waarop de dekselklampen rusten: op de voorste langsregel en de steunregel
+  // support laths for the lid ledges: on the front long rail and the support rail
   const supportLaths = (sw, a0, a1, vB) => {
     if (a1 - a0 < 60) return;
-    for (const [vv, dv] of [[vB, -1]]) {                 // voor liggen de klampen op de verlaagde langsregel en voorregel
+    for (const [vv, dv] of [[vB, -1]]) {                 // in front the ledges lie on the lowered long rail and front rail
       block(sw, 'Support batten', HL, [a0, vv, zr1 - 115], [a1, vv + 45, zr1 - 70]);
       const n = Math.max(2, Math.ceil((a1 - a0) / 400) + 1);
       for (let i = 0; i < n; i++) screw(sw, [a0 + 20 + (i * (a1 - a0 - 40)) / (n - 1), dv > 0 ? vv : vv + 45, zr1 - 92.5], [0, dv, 0], { through: 45, receive: 45, insertion: 30, type: 'structuralScrew5', label: 'support batten–rail' });
@@ -254,7 +253,7 @@ function makeSeating(p, b, k) {
   return { lids, supportLaths, vPl, vSupport, vStrip, fixedOnesSeat };
 }
 
-/** Maakt rugwand(): rechte buitenwand, schuin rugpaneel, kopschot en afdekplank. */
+/** Makes the back wall: straight outer wall, sloping back panel, end panel and capping board. */
 function makeBackPanel(p, b, k) {
   const { AA, HL, Hr, Hz, P, block, cA, ext, hTop, kap, lying, ovC, board, sA, screw, support, tA, tc, v0, vF, vTop, wP, zr1 } = k;
   const backPanel = (sw, { uOutside0, uLat0, uStile0, uBack0, uEnd, uKap0, uKap1 }) => {
@@ -265,26 +264,26 @@ function makeBackPanel(p, b, k) {
     const lat = uLat0 < uStile0 - 45 ? [uLat0, ...us] : us;
     for (const u of lat) block(sw, 'Back wall corner batten', HL, [u, tc, 0], [u + 45, tc + 45, hTop], { role: 'backCarrier' });
     lying(sw, 'Rear back cladding', uOutside0, uEnd, tc, -1, 50, hTop, 'back board–corner batten');
-    // schuine stijlen
+    // sloping stiles
     const zb = zr1, vFb = vF(zb) - tc / cA;
     for (const u of us) {
       const poly = [[u, vFb - 70 / cA, zb], [u, vFb, zb], [u, vF(hTop) - tc / cA, hTop], [u, tc + 45, hTop]];
       b.part({ name: 'Back stile (angled)', role: 'backCarrier', section: '45x70', poly: poly.map((q) => P(sw, ...q)), n: P(sw, 1, 0, 0), as: norm(P(sw, 0, -sA, cA)), length: (hTop - zb) / cA + 70 * tA, angleA: p.backAngle ?? 12, angleB: p.backAngle ?? 12, remark: 'both ends cut horizontally' });
       const rs = support(P(sw, u + 22.5, v0 + 22.5, zb - 10), []), zl = rs ? ext(sw, rs, 'z')[0] : 0;
-      const ins = Math.min(45, 100 - (zb - zl));            // schroef hooguit 100 mm
+      const ins = Math.min(45, 100 - (zb - zl));            // screw at most 100 mm
       if (rs && ins >= 25) for (const dv of [-10, 10]) screw(sw, [u + 22.5, v0 + 22.5 + dv, zl], [0, 0, 1], { through: zb - zl, receive: 100, insertion: ins, type: screwType(zb - zl + ins), label: 'seat frame–back stile (from below)' });
       if (lat.includes(u)) {
-        // vulklos (wig) tussen hoeklat en schuine stijl; schuin door stijl en klos in de hoeklat
+        // wedge between corner lath and sloping stile; at an angle through stile and wedge into the corner lath
         const h = 150;
         b.part({ name: 'Packing block', role: 'backCarrier', section: '45x45', poly: [[u, tc + 45, hTop], [u, tc + 45, hTop - h], [u, tc + 45 + h * tA, hTop - h]].map((q) => P(sw, ...q)), n: P(sw, 1, 0, 0), as: [0, 0, 1], length: h, remark: `wedge ${p.backAngle ?? 12}°, glue` });
         screw(sw, [u + 22.5, tc + 45 + 30, hTop], norm([0, -0.45, -0.89]), { through: 67, receive: 45, insertion: 33, type: 'structuralScrew5', label: 'back stile–packing block–corner batten (angled, + glue, under the capping board)' });
         b.glue(1);
       }
     }
-    // rugplanken in het schuine vlak; onderkant net boven de zitting
+    // back boards in the sloping plane; underside just above the seat
     const s0 = tc * tA, s1 = (hTop - Hz) / cA;
     const F = (s) => [vF(Hz) - s * sA, Hz + s * cA];
-    const nB = [0, -cA, -sA];                             // van de voorkant de plank in (naar achter-onder)
+    const nB = [0, -cA, -sA];                             // from the front into the board (to the rear and down)
     for (const q of distributeBoards(s0, s1, wP, 3, 60)) {
       const [va, za] = F(q.a0), [vc, zc] = F(q.a1);
       const ua = typeof uBack0 === 'function' ? uBack0(za) : uBack0, uc = typeof uBack0 === 'function' ? uBack0(zc) : uBack0;
@@ -296,31 +295,31 @@ function makeBackPanel(p, b, k) {
         screw(sw, [u + 22.5, vm + nB[1] * (tc + 70), zm + nB[2] * (tc + 70)], [0, cA, sA], { through: 70, receive: tc, insertion: tc - 6, type: 'structuralScrew5', label: 'back board–stile (from behind, before assembly)' });
       }
     }
-    // kopschot: sluit de rugwand af boven de zitting (staande planken, voorkant volgt de schuinte)
+    // end panel: closes the back wall above the seat (upright boards, front follows the slope)
     const zK0 = Hz, topV = (v) => Math.max(zK0, Math.min(hTop, hTop + (vTop - v) / tA));
     const uK = uEnd - tc;
     for (const q of distribution(tc, vF(zK0), wP, 3, 'equal')) {
       const pts = [[q.a0, zK0], [q.a1, zK0]];
       if (q.a1 > vTop && q.a0 < vTop) pts.push([q.a1, topV(q.a1)], [vTop, hTop]); else pts.push([q.a1, topV(q.a1)]);
       pts.push([q.a0, topV(q.a0)]);
-      for (let i = pts.length - 1; i > 0; i--) if (Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]) < 0.5) pts.splice(i, 1);   // ontaarde hoekpunten weg
+      for (let i = pts.length - 1; i > 0; i--) if (Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]) < 0.5) pts.splice(i, 1);   // drop degenerate corners
       const kp = b.part({ name: 'Back wall end panel', section: board, poly: pts.map(([v, z]) => P(sw, uK, v, z)), n: P(sw, 1, 0, 0), as: [0, 0, 1], length: hTop - zK0, rip: q.a1 - q.a0 < wP - 0.01 ? q.a1 - q.a0 : undefined, ripCuts: 1, remark: 'top angled to follow the backrest' });
       const found = new Map();
       for (let vv = q.a0 + 10; vv <= q.a1 - 10; vv += 5) for (const zz of [zK0 + 40, zK0 + 120, Math.min(topV(vv), hTop) - 100, Math.min(topV(vv), hTop) - 35]) {
         if (zz < zK0 + 20) continue;
-        const d = support(P(sw, uK - 6, vv, zz), [kp]); if (d?.role !== 'backCarrier') continue;   // hoeklat, schuine rugstijl of vulklos
+        const d = support(P(sw, uK - 6, vv, zz), [kp]); if (d?.role !== 'backCarrier') continue;   // corner lath, sloping stile or wedge
         if (!inside(d, P(sw, uK - 20, vv, zz), -8)) continue;
         const l = found.get(d) ?? []; l.push([vv, zz]); found.set(d, l);
       }
       for (const [d, every] of found) {
-        // de twee punten die het verst uit elkaar liggen
+        // the two points furthest apart
         let best = [every[0]], dist = 0;
         for (const a of every) for (const c of every) { const h = Math.hypot(a[0] - c[0], a[1] - c[1]); if (h > dist) { dist = h; best = [a, c]; } }
         for (const [vv, zz] of (dist >= 20 ? best : [every[0]])) { const [a] = ext(sw, d, 'u'); screw(sw, [a, vv, zz], [1, 0, 0], { through: uK - a, receive: tc, insertion: tc - 6, type: 'structuralScrew5', label: 'end panel–corner batten/stile (from inside)' }); } }
     }
-    // afdekplank
+    // capping board
     block(sw, 'Capping board', kap.size, [uKap0, -ovC, hTop], [uKap1, vTop + ovC, Hr], { visible: 'upper', rip: kap.rip, ripCuts: kap.rip ? 1 : 0, remark: 'round the edges, end angled' });
-    // afdekplank van onderaf: een hoekklos naast elke hoeklat, in de hoeklat en omhoog in de afdekplank
+    // capping board from below: a corner block next to every corner lath, into the lath and up into the capping board
     for (const u of lat) {
       const toward = u + 90 <= uEnd - tc - 2 && !lat.some((x) => x > u && x < u + 95) ? 1 : -1;
       const ku = toward > 0 ? u + 45 : u - 45;
@@ -333,7 +332,7 @@ function makeBackPanel(p, b, k) {
   return { backPanel };
 }
 
-/** Maakt armkast(): de armleuningkast over de volle diepte. */
+/** Makes the arm box over the full depth. */
 function makeArmBox(p, b, k) {
   const { AA, D, HL, Ha, P, R, block, ext, kapA, board, screw, standing, support, tc, v0, wA, wP, zr1 } = k;
   const armBox = (sw, L) => {
@@ -352,22 +351,22 @@ function makeArmBox(p, b, k) {
     block(sw, 'Armrest', kapA.size, [u0, -10, hA], [L + 10, D + 15, Ha], { visible: 'upper', rip: kapA.rip, ripCuts: kapA.rip ? 1 : 0, chamfer: { direction: R(sw, 0, 1, 0), size: 15 }, remark: 'round over the top; front chamfered 15 mm' });
     for (const uu of [ui, uo]) for (const f of [0.15, 0.5, 0.85]) screw(sw, [uu + 22.5, tc + 45 + f * (D - 2 * tc - 90), hA - 45], [0, 0, 1], { through: 45, receive: kapA.t, insertion: Math.max(9, kapA.t - 6), type: 'structuralScrew5', label: 'arm rail–armrest (from below)' });
     b.end();
-    // zitframe aan de armkast: door de eindpaal en de binnenplank in hoekbalkje / armregel
-    // v midden op een binnenplank (niet in een spleet)
+    // seat frame to the arm box: through the end post and the inner board into the corner cleat/arm rail, v in the middle of an inner
+    // board (not in a gap)
     const atBoard = (v) => { const pl = insidePl.map((d) => ext(sw, d, 'v')).find(([a, c]) => v >= a + 8 && v <= c - 8); return pl ? v : (() => { const q = insidePl.map((d) => ext(sw, d, 'v')).sort((x, y) => Math.abs((x[0] + x[1]) / 2 - v) - Math.abs((y[0] + y[1]) / 2 - v))[0]; return Math.min(Math.max(v, q[0] + 10), q[1] - 10); })(); };
-    // slotbout M10 door de eindpaal van het zitframe, de binnenplank en het hoekbalkje (voor) of de armregel (achter);
-    // moer aan de binnenkant van de kast (vóór de afdekplank erop gaat)
+    // carriage bolt M10 through the end post of the seat frame, the inner board and the corner cleat (front) or arm rail (rear); nut
+    // on the inside of the box (before the capping board goes on)
     for (const [v, z] of [[atBoard(D - tc - 22.5), Math.min(200, zr1 - 85)], [atBoard(v0 + 80), 142.5]]) if (support(P(sw, ui + 22.5, v, z), []) && support(P(sw, u0 - 35, v, z), [])) b.bolt({ pos: P(sw, u0 - 70, v, z), dir: R(sw, 1, 0, 0), clamp: 70 + tc + 45, d: 10, label: 'seat frame–armrest box' });
   };
   return { armBox };
 }
 
-/** Opbouw van de hoek: hoekframe of opslagkubus. */
+/** Build-up of the corner: corner frame or storage cube. */
 function cornerBuildUp(p, b, k) {
   const { AA, D, HL, Hr, La, Lb, P, R, REG70, block, base, frame, screw, cornerStorage, cube, lat, lying, ovC, board, supportLaths, tc, tl, v0, v1, vSupport, vStrip, wP, seatStorage, zr1 } = k;
   const flanks = [{ sw: false, L: La }, { sw: true, L: Lb }];
   let C = null;
-  // ---- hoek ----
+  // ---- corner ----
   if (cube) {
     const hK = Hr - tc;
     b.begin('Storage cube', 'cube up to the top of the back with corner cleats 45×45; boards from inside, lid on top');
@@ -383,7 +382,7 @@ function cornerBuildUp(p, b, k) {
     b.end();
     b.begin('Cube lid', 'boards on two ledges; hinges at the back on the outer wall');
     const kl = [tc + 60, D - tc - 60 - 45];
-    const nL = Math.ceil((D + 2 * ovC + 5) / (wP + 5) - 1e-6), wL = (D + 2 * ovC - (nL - 1) * 5) / nL;   // gelijke planken: ook de buitenste liggen op de klampen
+    const nL = Math.ceil((D + 2 * ovC + 5) / (wP + 5) - 1e-6), wL = (D + 2 * ovC - (nL - 1) * 5) / nL;   // equal boards: the outer ones lie on the ledges too
     const lidPl = Array.from({ length: nL }, (_, i) => ({ a0: -ovC + i * (wL + 5), a1: -ovC + i * (wL + 5) + wL, rip: wL < wP - 0.01 ? wL : undefined }));
     lid(AA(false), { size: board, s: [-ovC, D + ovC], boards: lidPl, surface: hK, ledges: kl, kv: [tc + 50, D - tc - 50] });
     b.end();
@@ -391,17 +390,17 @@ function cornerBuildUp(p, b, k) {
     for (const u of [D / 4, (3 * D) / 4]) hinge(b, { pos: P(false, u, -ovC + 40, Hr), n: [0, 0, 1], as: R(false, 0, 1, 0), hingeAxis: R(false, 1, 0, 0), explanation: 'cube lid, at the back' });
     b.infoLine('Storage cube', `${Math.round(D - 2 * tc)} × ${Math.round(D - 2 * tc)} × ${Math.round(hK - 85 - tl)} mm inside`);
   } else {
-    // kopregel aan het begin buiten de palen: daar staan de schuine rugstijlen van de korte kant op, en de achterpalen
-    // van de korte kant vallen precies tegen de palen van het hoekframe
+    // end rail at the start outside the posts: the sloping stiles of the short side stand on it, and the rear posts of the short side
+    // come exactly against the posts of the corner frame
     C = frame(false, cornerStorage ? 'Corner frame (storage)' : 'Corner frame', v0, v1, { cross: cornerStorage ? [] : 'auto', vSupport: cornerStorage ? vSupport : null, headOutside: true });
     if (cornerStorage) {
-      // steunregel aan de B-kant (onder de vaste plank van B in de hoek)
-      // ligt vóór op de verlaagde langsregel en voorregel, van onderaf door de voorregel geschroefd
+      // support rail on the B side (under the fixed board of B in the corner); lies in front on the lowered long rail and front rail,
+      // screwed from below through the front rail
       rail(AA(false), { name: 'Support rail', size: REG70, from: [vSupport, vStrip, zr1 - 70], to: [vStrip, v1, zr1], along: 'v', ends: [[vSupport, 1]], through: 45, insertion: 55, type: 'structuralScrew5', zs: [zr1 - 52, zr1 - 18], label: 'rail–support rail' });
       for (const du of [-12, 12]) screw(false, [(vSupport + vStrip) / 2 + du, v1 - 35, zr1 - 115], [0, 0, 1], { through: 45, receive: 70, insertion: 45, type: 'structuralScrew5', label: 'front rail–support rail (from below)' });
       supportLaths(false, vStrip, C.kE[0], vStrip);
       base(false, C);
-      if (!seatStorage) {                                  // tussenwanden naar de zitframes
+      if (!seatStorage) {                                  // divider walls to the seat frames
         lying(false, 'Storage partition', v0, v1, v1, 1, 50, zr1, 'partition–corner frame');
         lying(true, 'Storage partition', v0, v1, v1, 1, 50, zr1, 'partition–corner frame');
       }
@@ -410,13 +409,13 @@ function cornerBuildUp(p, b, k) {
   return { flanks, cornerFrame: C };
 }
 
-/** Per kant: zitframe, rugwand, voorkant, zitting en armleuning. */
+/** Per side: seat frame, back wall, front, seat and armrest. */
 function flanksBuildUp(p, b, k) {
   const { AA, D, Hz, P, R, arm, armBox, base, lids, endZ, ext, frame, cornerStorage, cornerFrame, cube, lying, ovC, board, backPanel, sA, screw, support, supportLaths, tA, tc, v0, v1, vF, vPl, vS, vSupport, vStrip, vTop, fixedOnesSeat, wA, flanks, seatStorage, zr1 } = k;
   const fStart = cube || (cornerStorage && !seatStorage) ? D : D - tc;
-  // eerste paal [a, c] (u) × [va, vc] (v) aan wat er vóór zit (u < a): zoek de onderdelen op de lijn; eindigt die in een
-  // regel of paal, dan een slotbout M10 door alles (kop in de paal, moer verzonken); zit er alleen een wand voor, dan van
-  // de andere kant (binnen de opslag) twee schroeven door de wand in de paal
+  // first post [a, c] (u) × [va, vc] (v) to whatever is in front of it (u < a): find the parts on the line; if it ends in a rail or
+  // post, a carriage bolt M10 through everything (head in the post, nut countersunk); if there is only a wall, two screws from
+  // the other side (inside the storage) through the wall into the post
   const couple = (sw, [a, c], va, vc) => {
     for (let v = (va + vc) / 2, n = 0; n < 9; n++, v = (va + vc) / 2 + (n % 2 ? 1 : -1) * Math.ceil(n / 2) * 5) {
       const z0 = 150, stack = [];
@@ -427,7 +426,7 @@ function flanksBuildUp(p, b, k) {
         stack.push({ d, thickness: a - lo - t }); t = a - lo;
       }
       if (!stack.length) continue;
-      // boutgat in elk onderdeel ≥ 20 mm van een zijkant en ≥ 40 mm van een kopse kant (een lang deel langs v)
+      // bolt hole in every part ≥ 20 mm from a side and ≥ 40 mm from an end (a long part along v)
       let o0 = va + 20, o1 = vc - 20;
       for (const { d } of stack) { const [la, lc] = ext(sw, d, 'v'), m = lc - la > 100 ? 40 : 20; o0 = Math.max(o0, la + m); o1 = Math.min(o1, lc - m); }
       if (stack[stack.length - 1].thickness >= 40 && o1 >= o0 && t <= 140) {
@@ -450,28 +449,28 @@ function flanksBuildUp(p, b, k) {
       lidSpans = [a, u1];
     }
     const fr = frame(sw, `Seat frame ${sw ? 'B' : 'A'}`, fStart, u1, { cross: ucs, vSupport: seatStorage ? vSupport : null });
-    // zitframe aan de hoek (hoekframe, tussenwand of kubus): door de eerste palen
+    // seat frame to the corner (corner frame, divider or cube): through the first posts
     for (const [va, vc] of [[v0 + 45, v0 + 115], [v1 - 70, v1]]) couple(sw, fr.posts[0], va, vc);
-    // rugwand
+    // back wall
     const uEnd = arm ? L - wA : L;
     backPanel(sw, {
       uOutside0: cube ? D : sw ? tc : 0,
       uLat0: cube ? D : sw ? tc + 45 : tc,
       uStile0: cube ? D : vF(zr1) + 10,
-      uBack0: cube ? D : sw ? (z) => vF(z) + 3 + tc * sA * tA : tc + 45,   // speling zodat de schuine planken in de hoek niet overlappen
+      uBack0: cube ? D : sw ? (z) => vF(z) + 3 + tc * sA * tA : tc + 45,   // play so the sloping boards do not overlap in the corner
       uEnd,
       uKap0: cube ? D + ovC : sw ? vTop + ovC : -ovC,
       uKap1: arm ? uEnd + 10 : L + ovC,
     });
-    // voorkant
+    // front
     b.begin(`Front ${sw ? 'B' : 'A'}`, 'horizontal boards, screwed from inside through the posts');
     lying(sw, 'Front cladding', cube ? D : sw ? D : D - tc, u1 + (arm ? 0 : tc), v1, 1, 50, zr1, 'front board–post');
     b.end();
-    // zitting
+    // seat
     const uZ0 = cube ? D : sw ? (cornerStorage ? vStrip + 3 : D) : vS;
     if (!seatStorage && !cornerStorage) fixedOnesSeat(sw, uZ0, u1);
     else {
-      // vaste achterste plank over de hele lengte, rest vast of deksels
+      // fixed rear board over the full length, the rest fixed or lids
       fixedOnesSeat(sw, uZ0, u1, [vPl[0]]);
       const parts = [];
       if (!sw && cornerStorage) parts.push({ a: vStrip + 3, c: D - 2.5, lid: true, cornerBay: true });
@@ -494,13 +493,13 @@ function flanksBuildUp(p, b, k) {
   return { fStart };
 }
 
-/** Sterkte, maten, info en bouwstappen. */
+/** Strength, sizes, info and steps. */
 function strengthAndInfo(p, b, k) {
   const { D, Ha, Hr, Hz, La, Lb, P, arm, cA, endZ, fStart, hTop, cornerStorage, cube, sA, tc, counter, v0, v1, vF, vS, vStrip, wP, flanks, seatStorage } = k;
   const span = Math.min(600, Math.max(...flanks.map(({ L }) => (endZ(L) - fStart - 185) / Math.max(1, Math.ceil((endZ(L) - fStart - 185) / 600)))));
   b.bending({ name: 'Seat board (person 100 kg on 2 boards)', L: span, t: tc, w: wP, n: 2, P: 1000 });
-  b.bending({ name: 'Cross rail 45×70 (person 100 kg)', L: v1 - v0 - 160, t: 70, w: 45, n: 1, P: 1000 });   // tussen de langsregels
-  if (!seatStorage) {                                      // langsregels 45×70 tussen de poten (tussenpoten vanaf TUSSENPAAL)
+  b.bending({ name: 'Cross rail 45×70 (person 100 kg)', L: v1 - v0 - 160, t: 70, w: 45, n: 1, P: 1000 });   // between the long rails
+  if (!seatStorage) {                                      // long rails 45×70 between the legs (middle posts above the limit)
     const Ll = Math.max(...flanks.map(({ L }) => { const l = endZ(L) - fStart; return l > MID_POST ? 600 : l - 140; }));
     b.bending({ name: 'Long rail 45×70 (person 100 kg)', L: Ll, t: 70, w: 45, n: 1, P: 1000 });
   }
@@ -509,7 +508,7 @@ function strengthAndInfo(p, b, k) {
     b.bending({ name: 'Lid ledge (person 100 kg)', L: v1 - 115 - vStrip, t: 70, w: 45, n: 1, P: 1000 });
   }
 
-  // ---- maten, info, stappen ----
+  // ---- sizes, info, steps ----
   b.size('front', P(false, 0, 0, 0), P(false, La, 0, 0), 'h', 'lower', 0);
   b.size('front', P(false, 0, 0, 0), P(false, 0, 0, Hr), 'v', 'left', 0);
   b.size('front', P(false, La, 0, 0), P(false, La, 0, Hz), 'v', 'right', 0);

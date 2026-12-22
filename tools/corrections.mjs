@@ -1,6 +1,6 @@
-// Welke ontwerpen leunen nog op de nacorrectie (verdubbelSchroeven / verbergSchroeven)?
-// Doel na de migratie naar bouwstenen: overal 0 (de nacorrectie blijft alleen als vangnet).
-//   node tools/nacorrectie.mjs
+// Which designs still lean on the corrections after building (doubleUpScrews / hideScrews)? The goal is 0 everywhere: the
+// corrections are only a safety net.
+//   node tools/corrections.mjs
 import { designs, runDesign } from './lib.mjs';
 const rows = [];
 for (const o of designs) {

@@ -1,4 +1,4 @@
-// Loungebank buiten: laag, diep, schuine rug, brede armleuningen voor een glas.
+// Outdoor lounge bench: low, deep, sloping back, wide armrests for a glass.
 import { benchParameters, benchGroups, buildBench } from './bench.js';
 
 export default {

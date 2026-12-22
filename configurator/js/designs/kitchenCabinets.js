@@ -1,8 +1,6 @@
-// Keukenkasten in standaardmaten (EN 1116), luxe uitgevoerd – opgebouwd uit de bouwsteen keukenkast (corpus van MDF
-// of berkenmultiplex met pocket holes of deuvels + lijm; opdekfronten vlak of kader; Blum-potscharnieren met demping,
-// LEGRABOX-lades en AVENTOS-klep; stelpoten met plint of kastophangers):
-//   onderkast, bovenkast (deur of klep), hoge kast (voorraad, oven of inbouwkoelkast), hoekkast (blind) en een
-//   keukenblok: een rij onderkasten met een werkblad (massief eiken of verlijmd grenen) en zijpanelen of zijplinten.
+// Kitchen cabinets in standard sizes (EN 1116), built from the block kitchen cabinet: base cabinet, wall cabinet (door or flap), tall
+// cabinet (storage, oven or built-in fridge), corner cabinet (blind) and a kitchen block: a row of base cabinets with a worktop (solid oak
+// or glued pine) and side panels or side plinths.
 import { finishParameter } from '../blocks/parameters.js';
 import { translated } from '../blocks/moveTo.js';
 import { CORPUS, KITCHEN, FRIDGE_NICHE, kitchenCabinet, cabinetHangers, levelFeetAndPlinth, plinthPiece, frontPanel } from '../blocks/kitchenCabinet.js';
@@ -138,8 +136,8 @@ export const cornerCabinet = {
   fixMat: () => 'galvanised',
   build(p, b) {
     const B = +p.width, H = +p.height, D = KITCHEN.lowerDeep, hP = p.plinth, X = B / 2, N = KITCHEN.seam, s = p.corner === 'left' ? -1 : 1;
-    const blindB = D + KITCHEN.tF + p.fillerStrip;                // tot de deur: diepte van de kast in het andere been + paslat
-    const xd = s * (X - blindB);                            // grens blind / deur
+    const blindB = D + KITCHEN.tF + p.fillerStrip;                // up to the door: depth of the cabinet in the other leg + filler
+    const xd = s * (X - blindB);                            // limit blind / door
     const door = s < 0 ? { x0: xd + N / 2, x1: X - N / 2, side: 'right' } : { x0: -X + N / 2, x1: xd - N / 2, side: 'left' };
     const blind = s < 0 ? { x0: -X + N / 2, x1: xd - N / 2 } : { x0: xd + N / 2, x1: X - N / 2 };
     const r = kitchenCabinet(b, { kind: 'lower', B, H, D, z0: hP, ...cabinetOptions(p), fronts: [{ kind: 'door', h: 1 }], door, blind, shelves: 1 });
@@ -154,7 +152,7 @@ export const cornerCabinet = {
   },
 };
 
-// ================= keukenblok: een rij onderkasten met werkblad =================
+// ================= kitchen block: a row of base cabinets with worktop =================
 const WORKTOP = {
   oak27: { label: 'solid oak 27 mm, oiled (635 wide, up to 3620 long)', kind: 'worktop_oak', t: 27, deep: 620, maxL: 3620 },
   gluedPanel28: { label: 'glued pine 28 mm (glued laminated panel, 600 wide, up to 2400 long)', kind: 'gluedPanel_pine', t: 28, deep: 600, maxL: 2400 },
@@ -162,7 +160,7 @@ const WORKTOP = {
 const END = [{ value: 'masonry', label: 'against the wall' }, { value: 'sideCheek', label: 'side panel to the floor' }, { value: 'sidePlinth', label: 'cabinet side + side plinth' }];
 const FILL_WIDTHS = [600, 500, 450, 400, 300];
 
-/** Kleinste aantal standaardkasten (300–600) dat precies R vult, de breedste eerst; null als dat niet kan. */
+/** Smallest number of standard cabinets (300–600) that fills R exactly, the widest first; null when impossible. */
 function fill(R) {
   if (R === 0) return [];
   const search = (rest, k, max) => {
@@ -192,7 +190,7 @@ export const kitchenBlock = {
   fixMat: () => 'galvanised',
   build(p, b) {
     const H = +p.height, D = KITCHEN.lowerDeep, hP = p.plinth, tF = KITCHEN.tF, wb = WORKTOP[p.worktop];
-    // ---- indeling: spoelkast, vaatwasser, vulkast, kookplaatkast, overige vulkasten ----
+    // ---- layout: sink cabinet, dishwasher, filler cabinet, hob cabinet, other filler cabinets ----
     const vw = +p.dishwasher;
     const fixed = [...(p.sink ? [800] : []), ...(vw ? [vw] : []), ...(p.hob ? [600] : [])], sum = fixed.reduce((s, w) => s + w, 0);
     let L = p.length, rest = fill(L - sum);
@@ -207,13 +205,13 @@ export const kitchenBlock = {
     if (rest.length) cabinets.push({ B: rest[0], ind: rest[0] >= 400 ? 'drawerDoor' : 'door' });
     if (p.hob) cabinets.push({ B: 600, ind: 'drawers3' });
     for (const w of rest.slice(1)) cabinets.push({ B: w, ind: w >= 400 && cabinets.length % 2 === 0 ? 'drawerDoor' : 'door' });
-    // vaatwasser tussen twee kasten (na de spoelkast): werkblad en montagebeugels hebben aan beide kanten een kast nodig
+    // dishwasher between two cabinets (after the sink): worktop and brackets need a cabinet on both sides
     if (vw && cabinets.length >= 2) cabinets.splice(1, 0, { B: vw, ind: 'dishwasher' });
     else if (vw) {
       b.adjusted(`No dishwasher: it must stand between two cabinets; in its place a cabinet ${vw} wide.`);
       cabinets.push({ B: vw, ind: 'door' });
     }
-    // ---- kasten ----
+    // ---- cabinets ----
     let x = -L / 2;
     const seams = [], legsX = [], zTop = hP + H, yv = -D / 2, ya = D / 2;
     let drawers = 0;
@@ -221,8 +219,8 @@ export const kitchenBlock = {
     for (const [i, k] of cabinets.entries()) {
       const xc = x + k.B / 2, Bd = translated(b, { o: [xc, 0, 0] }), ind = LAYOUT[k.ind] ?? DISHWASHER;
       if (k.ind === 'dishwasher') {
-        // nis zonder kast: het front zit op de deur van de vaatwasser, die met beugels onder het werkblad vastzit
-        b.newOnesUnit();                                  // het front hangt aan het apparaat, niet aan de kasten
+        // niche without cabinet: the front sits on the door of the dishwasher, which is fixed under the worktop with brackets
+        b.newOnesUnit();                                  // the front hangs on the appliance, not on the cabinets
         b.begin(`Dishwasher front ${k.B - N} × ${H - N}`, 'front on the door of the fully integrated dishwasher, with the supplied screws');
         const fr = frontPanel(Bd, { x0: -k.B / 2 + N / 2, x1: k.B / 2 - N / 2, z0: hP, z1: zTop - N, y0: yv - tF, front: p.front, rail: 70, extra: { loose: 'on the dishwasher door (screws supplied)' } });
         Bd.hardware({ id: 'barHandle', pos: [0, yv - tF, fr.casing ? zTop - N - fr.rail / 2 : zTop - N - 50], n: [0, -1, 0], as: [1, 0, 0], size: [180, 12, 30], label: 'handle 160' });
@@ -237,10 +235,10 @@ export const kitchenBlock = {
       k.x0 = x; x += k.B;
       if (i < cabinets.length - 1 && cabinets[i + 1].ind !== 'dishwasher') seams.push(x);
     }
-    // kastverbinders: 2 per naad, door beide zijwanden
+    // cabinet connectors: 2 per seam, through both sides
     for (const xn of seams) for (const z of [hP + 120, zTop - 120]) b.hardware({ id: 'cabinetConnector', pos: [xn, yv + 40, z], n: [1, 0, 0], as: [0, 0, 1], size: [20, 20, 38], label: 'cabinet connector', explanation: 'through both side panels (pre-drill Ø5), cabinets tight against each other' });
     const midSeam = seams.length ? seams.reduce((a, c) => (Math.abs(c) < Math.abs(a) ? c : a), seams[0]) : 0;
-    // ---- plint (MDF 16, stukken ≤ 2400, naad bij een kastnaad) en eindafwerking ----
+    // ---- plinth (MDF 16, pieces ≤ 2400, joint at a cabinet seam) and end finish ----
     const yPlinth = yv - tF + 60, end = { [-1]: p.left, [1]: p.right };
     const plinths = L > 2400 ? [[-L / 2, midSeam], [midSeam, L / 2]] : [[-L / 2, L / 2]];
     for (const [a, c] of plinths) plinthPiece(b, { x0: a, x1: c, y0: yPlinth, hP, clips: legsX.filter((v) => v > a + 20 && v < c - 20) });
@@ -259,7 +257,7 @@ export const kitchenBlock = {
         if (s < 0) xW0 -= 20; else xW1 += 20;
       }
     }
-    // ---- werkblad (uit één stuk, of twee met werkbladverbinders boven een kastnaad) ----
+    // ---- worktop (one piece, or two with worktop connectors above a cabinet seam) ----
     const LW = xW1 - xW0, yW0 = ya - wb.deep, seamsW = LW > wb.maxL ? [midSeam] : [];
     const limits = [xW0, ...seamsW, xW1], pieces = limits.slice(0, -1).map((a, i) => [a, limits[i + 1]]);
     const cutout = [];
@@ -272,7 +270,7 @@ export const kitchenBlock = {
       b.glueLineStrokeLine([xn, yW0 + 20, zTop + wb.t / 2], [xn, ya - 20, zTop + wb.t / 2]); b.glue(1);
     }
     b.end();
-    // ---- maten en info ----
+    // ---- sizes and info ----
     b.size('front', [xW0, 0, zTop + wb.t], [xW1, 0, zTop + wb.t], 'h', 'upper', 0);
     b.size('front', [xW0, 0, 0], [xW0, 0, zTop + wb.t], 'v', 'left', 0);
     b.size('side', [0, yW0, zTop + wb.t], [0, ya, zTop + wb.t], 'h', 'upper', 0);

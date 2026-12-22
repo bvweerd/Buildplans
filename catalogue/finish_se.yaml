@@ -1,7 +1,5 @@
-# Afwerkingen. Gelezen door de configurator.
-# dekking = m2 per liter per laag (geschaafd hout). Verpakkingen met echte prijs.
-# BRON: Byggmax 2026-11-30 (farg/utomhusfarg/traolja-och-lasyr, fasadfarg/oljefarg,
-#       inomhusfarg/bets-och-olja).
+# Finishes, read by the configurator. Coverage = m2 per litre per coat (planed timber). Packs with their real price.
+# SOURCE: Byggmax 2026-11-30 (farg/utomhusfarg/traolja-och-lasyr, fasadfarg/oljefarg, inomhusfarg/bets-och-olja).
 
 finishes:
   none:
@@ -29,7 +27,7 @@ finishes:
     inside: true
     coverage_m2_per_l: 10
     layers: 2
-    packs: [{l: 1, price: 249}]   # kleinste maat "från 249" - grotere maten goedkoper per liter
+    packs: [{l: 1, price: 249}]   # smallest size "från 249"; larger sizes are cheaper per litre
     remark: "Classic Swedish; primer oil first (Midun primer oil (grundolja))."
   lasyr:
     name: Transparent stain (Midun wood stain)

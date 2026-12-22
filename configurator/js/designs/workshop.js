@@ -1,4 +1,4 @@
-// Werkplaats: zaagbok (schragen-paar).
+// Workshop: saw horse (a pair).
 import { parseSize } from '../core/catalogue.js';
 import { rad, norm } from '../core/geo.js';
 import { finishParameter, number } from '../blocks/parameters.js';
@@ -20,14 +20,14 @@ export const sawhorse = { // #29 / #83
     const beam = '45x95', leg = '45x70', rail = '45x95';
     const { w: wp } = parseSize(leg);
     const H = p.height, L = p.length, a = rad(p.spread), ta = Math.tan(a), ca = Math.cos(a);
-    const Hk = H - 95;                                      // bovenkant poten / kopregel
+    const Hk = H - 95;                                      // top of the legs / head rail
     const d = wp / (2 * ca), yT = d, yF = yT + Hk * ta;
     const yc = (z) => yF + (yT - yF) * (z / Hk);
     const xf = L / 2 - 120;
     for (const s of [1, -1]) {
       b.begin('A-frame', '2 legs with head rail and cross rail');
-      const x0 = s > 0 ? xf - 45 : -xf;                      // poten (buitenlaag)
-      const xr = s > 0 ? xf - 90 : -xf + 45;                 // regels binnen
+      const x0 = s > 0 ? xf - 45 : -xf;                      // legs (outer layer)
+      const xr = s > 0 ? xf - 90 : -xf + 45;                 // inner rails
       for (const sy of [1, -1]) {
         const poly = [[x0, sy * (yF + d), 0], [x0, sy * (yF - d), 0], [x0, sy * (yT - d), Hk], [x0, sy * (yT + d), Hk]];
         b.part({ name: 'Leg', section: leg, poly, n: [1, 0, 0], as: norm([0, sy * (yT - yF), Hk]), length: Hk / ca + wp * ta, angleA: p.spread, angleB: p.spread, remark: 'ends parallel' });
@@ -54,8 +54,7 @@ export const sawhorse = { // #29 / #83
   },
 };
 
-/** De ontwerpen in dit bestand (voor het register in index.js). */
-// ===================================================================== afkortzaagtafel
+// ===================================================================== mitre saw table
 export const mitreSawTable = { // #81
   id: 'mitreSawTable', name: 'Mitre saw table with extensions', sv: 'Kapsågsbänk', category: 'Workshop', outside: false,
   description: 'Workbench with a lowered middle section for the mitre saw, so the saw table is level with the wings left and right (long boards supported). Lower shelf for storage.',
@@ -64,13 +63,13 @@ export const mitreSawTable = { // #81
   fixMat: () => 'galvanised',
   build(p, b) {
     const L = p.length, D = p.depth, H = p.height, Wz = p.sawWidth, X = L / 2, xm = Wz / 2;
-    const tb = 45, zp = H - p.sawHeight;                  // bovenkant platform
+    const tb = 45, zp = H - p.sawHeight;                  // top of the platform
     if ((X - xm) < 400) { b.message('error', 'Wings too short: make the table longer or the saw bay narrower.'); b.abort(); return; }
     const leg = '45x70', reg = '45x95', pl = '45x145';
     const yv = -D / 2, ya = D / 2;
-    const legsX = [-X, -xm - 45, xm, X - 45];             // linkerkant van elke poot
+    const legsX = [-X, -xm - 45, xm, X - 45];             // left side of every leg
     for (const x0 of legsX) for (const y0 of [yv, ya - 70]) b.block({ name: 'Leg', section: leg, min: [x0, y0, 0], max: [x0 + 45, y0 + 70, H - tb] });
-    // dwarsregels (in de diepte) tussen voor- en achterpoot; bij het zaagvak een extra lagere regel binnen het vak
+    // cross rails (in the depth) between front and rear leg; at the saw bay an extra lower rail inside the bay
     for (const [i, x0] of legsX.entries()) {
       for (const [z, name] of /** @type {[number, string][]} */ ([[H - tb - 95, 'Wing cross rail'], [150, 'Lower cross rail']])) {
         b.block({ name, section: reg, min: [x0, yv + 70, z], max: [x0 + 45, ya - 70, z + 95] });
@@ -82,12 +81,12 @@ export const mitreSawTable = { // #81
         for (const y of [yv + 35, ya - 35]) b.screw({ pair: true, pos: [i === 1 ? xx + 45 : xx, y, z + 47.5], dir: [i === 1 ? -1 : 1, 0, 0], through: 45, receive: 45, insertion: 35, type: 'structuralScrew5', label: 'saw bay cross rail–leg' });
       }
     }
-    // langsregels voor/achter onder de vleugels (stijfheid)
+    // long rails front/rear under the wings (stiffness)
     for (const [a, c] of [[-X + 45, -xm - 45], [xm + 45, X - 45]]) for (const y0 of [yv, ya - 45]) {
       b.block({ name: 'Long rail', section: reg, min: [a, y0, H - tb - 95], max: [c, y0 + 45, H - tb] });
       for (const [x, d] of [[a - 45, 1], [c + 45, -1]]) for (const z of [H - tb - 70, H - tb - 25]) b.screw({ pos: [x, y0 + 22.5, z], dir: [d, 0, 0], through: 45, receive: c - a, insertion: 80, type: 'structuralScrew6', label: 'leg–long rail' });
     }
-    // bladen: vleugels en verlaagd platform, planken 45×145 in de lengte
+    // tops: wings and lowered platform, boards 45×145 lengthwise
     for (const [a, c, z, name] of /** @type {[number, number, number, string][]} */ ([[-X, -xm, H - tb, 'Wing board'], [xm, X, H - tb, 'Wing board'], [-xm, xm, zp - tb, 'Platform board']])) {
       for (const [y0, y1] of equalBoards(yv, ya, 145, 3)) {
         b.block({ name, visible: 'upper', section: pl, min: [a, y0, z], max: [c, y1, z + tb], rip: ripSize(y1 - y0, 145), ripCuts: 1 });
@@ -95,9 +94,9 @@ export const mitreSawTable = { // #81
         for (const x of xsch) for (const dx of [-11, 11]) b.screw({ fromRear: true, pos: [x + dx, Math.min(Math.max((y0 + y1) / 2, yv + 70 + 12), ya - 70 - 12), z + tb], dir: [0, 0, -1], through: tb, receive: 95, insertion: 50, type: 'structuralScrew5', label: 'board–cross rail' });
       }
     }
-    // onderplank over de hele lengte
+    // bottom shelf over the whole length
     for (const [y0, y1] of equalBoards(yv + 70, ya - 70, 145, 10)) {
-      // onderplanken liggen op de onderste dwarsregels (tot over de regels heen)
+      // the shelf boards lie on the bottom cross rails (out over the rails)
       for (const [a, c] of [[-X, -xm], [xm, X]]) {
         b.block({ name: 'Lower shelf', visible: 'upper', section: pl, min: [a, y0, 245], max: [c, y1, 290], rip: ripSize(y1 - y0, 145), ripCuts: 1 });
         for (const x of [a + 22.5, c - 22.5]) for (const dy of (y1 - y0 >= 70 ? [-0.25, 0.25] : [0])) b.screw({ fromRear: true, pos: [x, (y0 + y1) / 2 + dy * (y1 - y0), 290], dir: [0, 0, -1], through: 45, receive: 95, insertion: 50, type: 'structuralScrew5', label: 'lower shelf–cross rail' });
@@ -118,6 +117,5 @@ export const mitreSawTable = { // #81
   },
 };
 
-/** De ontwerpen in dit bestand (voor het register in index.js). */
 
 export const designs = [sawhorse, mitreSawTable];

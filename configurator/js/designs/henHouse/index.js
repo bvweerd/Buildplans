@@ -1,13 +1,11 @@
-// Kippenhok in de vorm van een hooiberg: vier palen 95 × 95 op betonpoeren met paalvoet, een verhoogd nachthok
-// tussen de palen en een piramidedak (vier graten, een kepers in het midden van elk dakvlak, råspont, shingles).
-// Onder het nachthok een ren van volièregaas met een gaasdeur en een ingegraven gaasrand tegen vos en marter.
-// Bronnen: mini-hooiberg van Landleven / Van Viegen (hoekstaanders, piramidedak), Kippenvilla (nest 30 × 30, 1 nest
-// per 3–4 hennen, zitstok 20–25 cm per hen, ventilatie hoog met gaas), Jordbruksverket (zitstokken 30 cm uit elkaar,
-// ≤ 6 hennen per m²; hobby: 3–4 per m²).
-// Assen: x = breedte, y = diepte (voorkant −, achterkant +), z omhoog; z = 0 is de bovenkant van de poeren.
-//
-// Opbouw: onderbouw.js (palen, vloer met luik, loopplank, ren) → wanden.js (wanden, deur, legnesten, zitstokken) →
-// dak.js (muurplaten, graten, kepers, beschot, shingles, ventilatiegaas). Gedeelde maten in `c` (maten hieronder).
+// Hen house in the shape of a hay barn: four posts 95 × 95 on concrete footings with post bases, a raised night house between the
+// posts and a pyramid roof (four hips, a rafter in the middle of each plane, råspont, shingles). Below it a run of aviary mesh
+// with a mesh door and a buried strip of mesh against fox and marten.
+// Sources: mini hay barn of Landleven / Van Viegen (corner posts, pyramid roof), Kippenvilla (nest 30 × 30, 1 nest per 3–4 hens,
+// perch 20–25 cm per hen, ventilation high up with mesh), Jordbruksverket (perches 30 cm apart, ≤ 6 hens per m²; hobby: 3–4).
+// Axes: x = width, y = depth (front −, rear +), z up; z = 0 is the top of the footings.
+// Order: substructure.js (posts, floor with hatch, ramp, run) → walls.js (walls, door, nests, perches) → roof.js (wall plates,
+// hips, rafters, boarding, shingles, ventilation mesh). Shared sizes in `c` (below).
 import { finishParameter, fixMatParameter, snowParameter } from '../../blocks/parameters.js';
 import { template } from '../../language.js';
 import { posts, floor, hatchAndRamp, run } from './substructure.js';
@@ -47,18 +45,18 @@ export const henHouse = {
   },
 };
 
-/** Maten en afgeleide waarden, gedeeld door alle bouwdelen. */
+/** Sizes and derived values, shared by all parts. */
 function sizes(p, b) {
   const Z = p.flank, h = Z / 2, P = 95, tw = 28;
   const zv = p.floorHeight, zb = zv - 28, He = zv + p.wallHeight;
   const a = (p.roofPitch * Math.PI) / 180;
-  // binnenkant nachthok: tussen de wandplanken (aan de binnenkant van de palen)
+  // inside of the night house: between the wall boards (on the inside of the posts)
   const xi = h - P - tw;
   return { p, b, Z, h, P, tw, zv, zb, He, a, ov: p.overhang, xi, vent: 100, outside: true };
 }
 /** @typedef {ReturnType<typeof sizes> & Record<string, any>} Hok */
 
-/** Info, capaciteit en stappen. @param {Hok} c */
+/** Info, capacity and steps. @param {Hok} c */
 function info(c) {
   const { p, b, Z, h, P, zv, zb, He, xi } = c;
   const opp = (2 * xi) ** 2 / 1e6, max = Math.floor(opp * 4), renOpp = ((Z - 2 * P) ** 2) / 1e6;
@@ -87,5 +85,4 @@ function info(c) {
   if (p.run) b.step('Run: bolt the ground rails to the posts, staple the aviary mesh to posts, ground rails and floor beams, hang the mesh door and lay a 40 cm strip of mesh flat on the ground all round (or bury it) against digging.');
 }
 
-/** De ontwerpen in deze map (voor het register in index.js). */
 export const designs = [henHouse];

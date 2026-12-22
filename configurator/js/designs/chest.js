@@ -1,5 +1,5 @@
-// Generieke kist met deksel: liggende planken rond hoekpalen, bodem op regels
-// (latten buiten / multiplex binnen), deksel van planken op dwarslatten, scharnieren.
+// Generic chest with lid: lying boards around corner posts, bottom on rails (slats outdoors / plywood indoors), lid of boards on
+// ledges, hinges.
 import { parseSize } from '../core/catalogue.js';
 import { axes, cornerLaths, layer, panel, distribution } from '../blocks/basis.js';
 import { lid, gripHole, hinge } from '../blocks/lid.js';
@@ -8,7 +8,7 @@ import { finishParameter, fixMatParameter, speciesParameter, WOOD_OUTSIDE } from
 const MATERIAL_OUTSIDE = { treated: WOOD_OUTSIDE.treated, spruce: { ...WOOD_OUTSIDE.spruce, label: 'Untreated spruce (paint)' } };
 const opt = (l) => l.map(([m, n]) => ({ value: m, label: `${m.replace('x', ' × ')} ${n}` }));
 
-/** preset: {id,naam,sv,categorie,beschrijving,buiten,std:{lengte,breedte,hoogte,plank},bereik,zitten,veiligheid} */
+/** preset: id, name, sv, category, description, outside, defaults (length, width, height, board), range, to sit on, safety */
 export function makeChest(preset) {
   const s = preset.std, r = preset.range, outside = !!preset.outside;
   const boards = outside ? [['28x120', 'deckingBoards'], ['28x145', 'deckingBoards'], ['22x95', 'deckingBoards'], ['22x120', 'basicPanel'], ['22x145', 'basicPanel']]
@@ -32,13 +32,15 @@ export function makeChest(preset) {
   };
 }
 
-/** Draaggreep op de kopse kant: handgat (2 gaten Ø30 met ertussen uitzagen, in één plank, ± 50 onder de
- *  bovenkant) of een beugelgreep (beslag, van binnenuit vastgeschroefd). */
+/**
+ * Handle on the end: hand hole (2 holes Ø30 with the wood between sawn out, in one board, ± 50 below the top) or a pull handle
+ * (screwed from the inside).
+ */
 function carryHandle(b, kind, { sx, L, hb, t, wall, outside }) {
   if (!kind || kind === 'none') return;
   const zr = (d) => { const z = [...d.lower, ...d.upper].map((q) => q[2]); return [Math.min(...z), Math.max(...z)]; };
   if (kind === 'handHole') {
-    // de hoogste plank die breed genoeg is (≥ 70: gat 30 + 20 hout boven en onder) en niet te laag zit
+    // the highest board that is wide enough (≥ 70: hole 30 + 20 wood above and below) and not too low
     const candidate = wall.map((d) => ({ d, z: zr(d) })).filter((x) => x.z[1] - x.z[0] >= 70 && x.z[1] > hb - 160).sort((a, c) => c.z[1] - a.z[1]);
     if (!candidate.length) { b.adjusted('Hand hole does not fit in the top wall boards (too narrow): bow handle used.'); kind = 'handle'; }
     else {
@@ -56,8 +58,8 @@ function buildChest(p, b, preset) {
     b.adjusted(`Base panel ${p.board.replace('x', ' × ')} does not exist in preserved timber: decking ${fresh.replace('x', ' × ')} used.`);
     p = { ...p, board: fresh };
   }
-  // Kist op bouwstenen: hoekpalen (hoekbalkjes) binnenin, wanden van liggende planken die van binnenuit
-  // door de hoekpalen en bodemregels zijn geschroefd; bodem en deksel van onderaf door hun regels.
+  // Chest from blocks: corner posts inside, walls of lying boards screwed from the inside through the corner posts and bottom
+  // rails; bottom and lid from below through their rails.
   const outside = !!preset.outside;
   const A = axes(b);
   const { t, w } = parseSize(p.board);
@@ -68,7 +70,7 @@ function buildChest(p, b, preset) {
   if (xi - pp < 80 || yi - pp < 80) { b.message('error', 'Chest too small.'); b.abort(); return; }
   const filter = /Corner post|Bottom rail/;
 
-  // ---- hoekpalen + bodemregels (eerst: de wanden worden erop geschroefd) ----
+  // ---- corner posts + bottom rails (first: the walls are screwed onto them) ----
   b.begin('Chest body', 'corner posts and bottom rails; walls screwed from inside');
   for (const sx of [1, -1]) for (const sy of [1, -1]) {
     const x0 = sx > 0 ? xi - pp : -xi, y0 = sy > 0 ? yi - pp : -yi;
@@ -79,14 +81,14 @@ function buildChest(p, b, preset) {
     const y0 = sy > 0 ? yi - rs : -yi;
     A.block('Bottom rail', '45x45', [-xb, y0, 0], [xb, y0 + rs, rs], { groups: groupPost });
   }
-  // ---- wanden: lange wanden over de volle lengte, korte wanden ertussen ----
+  // ---- walls: long walls over the full length, short walls between them ----
   for (const sy of [1, -1]) panel(A.sub({ o: [0, sy * yi, 0], u: [1, 0, 0], v: [0, sy, 0] }), { name: 'Long wall board', size: p.board, s: [-L / 2, L / 2], r: [0, hb], surface: 0, side: 1, gap: 0, label: 'wall board–corner post/rail', filter, outside });
   for (const sx of [1, -1]) {
     const wall = panel(A.sub({ o: [sx * xi, 0, 0], u: [0, 1, 0], v: [sx, 0, 0] }), { name: 'Short wall board', size: p.board, s: [-yi, yi], r: [0, hb], surface: 0, side: 1, gap: 0, label: 'wall board–corner post', filter, outside });
     carryHandle(b, p.handles, { sx, L, hb, t, wall, outside });
   }
   b.end();
-  // ---- bodem ----
+  // ---- bottom ----
   if (outside) {
     const lat = '28x120';
     layer(A.sub({ u: [0, 1, 0], v: [1, 0, 0] }), { name: 'Bottom slat', size: lat, s: [-yi, yi], r: [-xb, xb], surface: rs, gap: 10, label: 'bottom slat–rail', filter: /Bottom rail/, outside, extra: { groups: ['deckingBoards', 'pressureTreated', 'panel'] } });
@@ -95,14 +97,14 @@ function buildChest(p, b, preset) {
     for (const sy of [1, -1]) for (const x of [-xb + 40, 0, xb - 40]) b.screw({ pos: [x, sy * (yi - rs / 2), 0], dir: [0, 0, 1], through: rs, receive: 12, insertion: 8, type: 'woodScrew', label: 'bottom rail–bottom (from below)' });
   }
 
-  // ---- afwerking: plint rondom (verstek) en hoeklatten over de kopse hoeken ----
-  // Zonder afwerking zie je op de kopse kanten de kopse kanten van de lange wandplanken en staat de kist als een
-  // krat op de vloer. Een plint rondom en een hoeklat op elke hoek (gelijk met de plint) maken er een meubel van;
-  // beide van binnenuit door hoekpaal/bodemregel + wandplank geschroefd (+ lijm), geen schroefkoppen buiten.
+  // ---- finish: plinth all round (mitred) and corner laths over the end corners ----
+  // Without them the end grain of the long boards shows and the chest looks like a crate; a plinth all round and a lath on
+  // every corner (flush with the plinth) make it furniture; both screwed from the inside through corner post/bottom rail +
+  // wall board (+ glue), no screw heads outside.
   const [latM, plinthM] = outside ? ['28x45', '28x70'] : ['21x43', '21x69'];
   const { t: tl } = parseSize(latM), { w: hp } = parseSize(plinthM);
   const extraLat = outside ? {} : { groups: ['planed'] };
-  // schroeflengte: zo lang mogelijk, punt ≥ 5 mm onder het zichtvlak (lengtes per 10 mm)
+  // screw length: as long as possible, point ≥ 5 mm below the visible face (lengths per 10 mm)
   const insertion = (through) => Math.floor((through + tl - 5) / 10) * 10 - through;
   b.begin('Plinth and corner trims', 'mitred plinth all round and corner trims over the end grain, screwed from inside + glue');
   for (const sy of [1, -1]) {
@@ -123,15 +125,15 @@ function buildChest(p, b, preset) {
       b.screw({ pos: [sx * (xi - pp), yS, hp / 2], dir: [sx, 0, 0], through: pp + t, insertion: insertion(pp + t), type: 'structuralScrew5', label: 'corner post–plinth (from inside, + glue)' });
     }
   }
-  // hoeklat op de kopse kant, gelijk met de lange wand: dekt de kopse kant van de lange wandplanken
+  // corner lath on the end, flush with the long wall: covers the end grain of the long boards
   cornerLaths(b, { L, B, t, pp, z0: hp, z1: hb, size: latM, extra: extraLat });
   b.glue(4);
   b.end();
 
-  // ---- deksel: planken op dekselregels, van onderaf door de regels geschroefd ----
+  // ---- lid: boards on lid rails, screwed from below through the rails ----
   if (p.lid) {
-    // overstek tot voorbij plint en hoeklatten; voor en achter begrensd: de buitenste plank moet ≥ 32 mm op de
-    // dekselregel liggen (die valt binnen de wand)
+    // overhang past plinth and corner laths; limited in front and at the rear: the outer board needs ≥ 32 mm on the lid rail
+    // (which lies inside the wall)
     const ov = tl + 12, gap = outside ? 5 : 2;
     const lat = outside ? '45x45' : '21x69';
     const { t: tla, w: wla } = parseSize(lat);
@@ -146,15 +148,15 @@ function buildChest(p, b, preset) {
       size: p.board, s: [-L / 2 - ov, L / 2 + ov], boards, surface: hb, ledges: latX.map((x) => x - tla / 2), kv: [-latLen / 2, latLen / 2],
       ledgeName: 'Lid ledge', ledgeSize: lat, ledgeExtra: outside ? { groups: groupPost } : {}, label: 'lid board–rail (from below)', outside, extra: {},
     });
-    // greepgat in de voorste dekselplank (2 gaten Ø30, ertussen uitzagen): deksel optillen zonder beslag
+    // grip hole in the front lid board (2 holes Ø30, saw out between them): lift the lid without hardware
     gripHole(A, { pos: [0, (boards[0].a0 + boards[0].a1) / 2, hb + t], L: t });
     b.end();
     const wReal = boards[0].a1 - boards[0].a0;
-    // scharnieren buiten op de achterwand, bovenaan (het andere blad onder het deksel)
+    // hinges outside on the rear wall, at the top (the other leaf under the lid)
     const xsch = L > 1000 ? [-(L / 2 - 120), 0, L / 2 - 120] : [-(L / 2 - 120), L / 2 - 120];
     for (const x of xsch) hinge(b, { kind: outside ? 'teeHinge' : 'hinge75', pos: [x, B / 2, hb - (outside ? 60 : 40)], n: [0, 1, 0], as: [0, 0, 1], hingeAxis: [1, 0, 0], group: 'lid', explanation: 'lid on the back wall' });
-    // dekselhouder (gasveer/lockstöd) aan beide korte wanden, vóór de achterste hoekpaal: deksel blijft open staan
-    // en valt niet dicht (bij kinderkisten soft-close) – zoals bij gekochte kussenboxen
+    // lid stay (gas spring/lockstöd) on both short walls, in front of the rear corner post: the lid stays open and does not fall
+    // shut (soft close on children's chests), as on bought cushion boxes
     for (const sx of [1, -1]) b.hardware({ id: 'lidStay', count: sx > 0 ? 1 : 0, pos: [sx * xi, yi - pp - 70, hb - 110], n: [-sx, 0, 0], as: [0, 0, 1], size: [140, 25, 4], label: 'lid stay (gas strut)', explanation: preset.safety ? 'soft-close: lid does not fall on fingers' : 'holds the lid open' });
     b.bending({ name: preset.sitting ? 'Lid board (someone sitting on it)' : 'Lid board (leaning)', L: latX.length === 3 ? dx : 2 * dx, t, w: wReal, n: 2, P: preset.sitting ? 1000 : 500 });
     if (preset.safety) b.message('warning', preset.safety);
