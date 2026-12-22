@@ -241,7 +241,7 @@ async function start() {
   currencyAdjusting();
   try { t.cat = await loadCatalogue(); }
   catch (e) { document.body.innerHTML = `<div style="padding:24px;max-width:640px"><h2>${tl('Cannot start')}</h2><p>${esc(e.message)}</p></div>`; return; }
-  const headHeight = () => document.documentElement.style.setProperty('--head', `${$('.head').offsetHeight}px`);
+  const headHeight = () => document.documentElement.style.setProperty('--head', `${$('.head').getBoundingClientRect().height}px`);
   headHeight(); window.addEventListener('resize', headHeight);
   t.viewer = new Viewer($('#viewer'));
   const sel = $('#design');

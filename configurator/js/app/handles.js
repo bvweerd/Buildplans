@@ -3,7 +3,7 @@
 import { defaultParams } from '../calculate.js';
 import { esc, short, t } from './markup.js';
 
-const GAP = 26, SMALL = 60;   // px between label and model; a side shorter than SMALL px gets no handle
+const GAP = 26, SMALL = 28;   // px between label and model; a side shorter than SMALL px gets no handle
 
 export class Handles {
   /**
