@@ -1,7 +1,7 @@
 // Configurator: laden, koppelen en bij elke wijziging opnieuw rekenen en tonen.
 // De onderdelen: staat.js (toestand, opslag, adresbalk), formulier.js, tabs/*.js (res → html),
 // downloads.js, afgeleid.js (zuivere afleidingen: restwaarde, CSV).
-import yaml from 'js-yaml';
+import { load } from 'js-yaml';
 import { Catalogus } from '../kern/catalogus.js';
 import { ontwerpen, CATEGORIEEN } from '../ontwerpen/index.js';
 import { bereken, standaardParams } from '../bereken.js';
@@ -36,7 +36,7 @@ async function laadCatalogus() {
         if (!r.ok) throw new Error(`${f}: ${r.status}`);
         return r.text();
       }));
-      return new Catalogus(...teksten.map((x) => yaml.load(x)));
+      return new Catalogus(...teksten.map((x) => load(x)));
     } catch { /* probeer volgende map */ }
   }
   throw new Error(tl('Catalogus niet gevonden. Start een webserver in de hoofdmap van de repository (bijv. python3 -m http.server) en open /configurator/.'));
@@ -183,7 +183,7 @@ async function start() {
   const kies = (o, p = {}) => { t.ontwerp = o; t.params = { ...standaardParams(o), ...p }; sel.value = o.id; bouwFormulier(t, plan); update(); };
   const h = leesHash(ontwerpen); kies(h.o, h.p);
   sel.addEventListener('change', () => kies(ontwerpen.find((o) => o.id === sel.value)));
-  window.addEventListener('hashchange', () => { const x = leesHash(ontwerpen); if (x.o.id !== t.ontwerp.id) kies(x.o, x.p); });
+  window.addEventListener('hashchange', () => { const x = leesHash(ontwerpen); kies(x.o, x.p); });   // schrijfHash() geeft geen hashchange
   document.querySelectorAll('.tabs button').forEach((b) => b.addEventListener('click', () => kiesTab(b)));
   $('#reset').addEventListener('click', () => kies(t.ontwerp));
   koppelInstellingen();

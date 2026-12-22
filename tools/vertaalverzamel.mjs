@@ -6,8 +6,10 @@
 //   node tools/vertaalverzamel.mjs sv --schrijf                  ontbrekende sleutels → tools/out/vertaling-sv.json
 //   node tools/vertaalverzamel.mjs en --streng                   exitcode 1 als er een tekst ontbreekt (CI)
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
-import { pathToFileURL } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { Worker, isMainThread, parentPort, workerData } from 'node:worker_threads';
 import { ROOT, ontwerpen, cat, draai, rng, willekeurig } from './lib.mjs';
 
 const imp = (p) => import(pathToFileURL(path.join(ROOT, p)).href);
@@ -16,7 +18,7 @@ const { maakTekeningen } = await imp('configurator/js/uitvoer/tekening2d.js');
 const { maakHandleiding } = await imp('configurator/js/uitvoer/handleiding.js');
 const tabs = await Promise.all(['info', 'zaag', 'inkoop', 'montage', 'verkoop'].map((n) => imp(`configurator/js/app/tabs/${n}.js`)));
 
-const args = process.argv.slice(2);
+const args = isMainThread ? process.argv.slice(2) : workerData.args;
 const taal = args.find((a) => a === 'en' || a === 'sv') ?? 'en';
 const n = Number(args[args.indexOf('-n') + 1]) || (args.includes('-n') ? 0 : 3);
 const alleen = args.filter((a, i) => !a.startsWith('-') && a !== taal && args[i - 1] !== '-n');
@@ -29,8 +31,16 @@ const gaten = new Map();
 let gezien = new Set();
 const t0 = Date.now();
 
-for (const o of ontwerpen) {
-  if (alleen.length && !alleen.includes(o.id)) continue;
+// verdeeld over de processorkernen: elke worker een deel van de ontwerpen
+const ids = ontwerpen.map((o) => o.id).filter((id) => !alleen.length || alleen.includes(id));
+const kernen = Math.max(1, Math.min(os.cpus().length, 8, ids.length));
+const perWorker = isMainThread ? await Promise.all(Array.from({ length: kernen }, (_, i) => new Promise((ok, nok) => {
+  const w = new Worker(fileURLToPath(import.meta.url), { workerData: { args, ids: ids.filter((_, j) => j % kernen === i) } });
+  w.on('message', ok); w.on('error', nok);
+}))) : [];
+for (const [k, v] of perWorker.flat()) { const g = gaten.get(k); if (g) g.n += v.n; else gaten.set(k, v); }
+let fouten = 0;
+for (const o of isMainThread ? [] : ontwerpen.filter((x) => workerData.ids.includes(x.id))) {
   // formulier
   t(o.beschrijving);
   for (const q of o.parameters) {
@@ -46,15 +56,19 @@ for (const o of ontwerpen) {
     tabs[0].infoHtml(res); tabs[0].controleHtml(res); tabs[0].meldingenHtml(res); tabs[0].afgekeurd(res);
     tabs[1].zaagHtml(res, ctx); tabs[2].inkoopHtml(res, ctx); tabs[3].montageHtml(res, ctx);
     if (res.verkoop) tabs[4].verkoopHtml(res);
-    try { maakTekeningen(res, UITVOER); maakHandleiding(res, UITVOER); } catch (e) { console.error(`${o.id}: ${e.message}`); }
+    try { maakTekeningen(res, UITVOER); maakHandleiding(res, UITVOER); } catch (e) { fouten++; console.error(`${o.id}: ${e.message}`); }
   }
   for (const k of ontbrekend()) {
     if (gezien.has(k)) { gaten.get(k).n++; continue; }
     gaten.set(k, { n: 1, waar: new Set([o.id]) });
   }
   gezien = new Set(ontbrekend());
-  process.stdout.write('.');
 }
+if (!isMainThread) {
+  if (fouten) throw new Error(`${fouten} keer mislukt bij het tekenen (zie hierboven)`);
+  parentPort.postMessage([...gaten]);
+  parentPort.close();
+} else {
 // ontbrekend() is cumulatief: tel per ontwerp opnieuw zou dubbel tellen; we houden alleen de eerste plek bij
 const lijst = [...gaten].sort((a, b) => b[1].n - a[1].n || a[0].localeCompare(b[0]));
 const sleutels = Object.keys(boek).length;
@@ -66,3 +80,4 @@ if (args.includes('--schrijf')) {
   console.log(`→ ${path.relative(ROOT, uit)}`);
 } else for (const [k, v] of lijst.slice(0, 25)) console.log(`  ${JSON.stringify(k)}  (${[...v.waar][0]})`);
 if (args.includes('--streng') && lijst.length) process.exit(1);
+}
