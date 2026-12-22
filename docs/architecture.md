@@ -33,7 +33,7 @@ A module imports only from its own or a lower layer (`npm run layers`):
 | 5 | `analysis/` | `corrections` (changes the model, runs first), `verify`, `stability`, `lists`, `sales` |
 | 6 | `calculate.js` | the pipeline |
 | 7 | `output/` | `svg`, `view`, `drawing2d` (A3/A4), `manual`, `viewer3d` |
-| 8 | `app/` | start, state, settings form, migration, downloads, tabs |
+| 8 | `app/` | start, state, settings form and steps, picking, influence, handles, undo, migration, downloads, tabs |
 
 Outside: `catalogue/` (sizes, lengths, prices), `gallery/` (generated), `tests/`, `tools/`.
 
@@ -71,6 +71,17 @@ the choice kept in the browser, else the browser's language. Swedish shop names 
 `tests/fixtures/links-v1.json` (1070 links made with the Dutch version) proves geometry, fastening, checks and price are the
 same. A next renaming gets version 3, its own table and its own fixture. `?admin=on` shows the sales price; that hides it, it
 does not protect it. `/galerij/` redirects to `/gallery/`.
+
+## Editing by picking a part
+
+- `app/picking.js` keeps the picked part (name + number, `selection.js`), lights it up in `viewer3d.js` and on the sheets
+  (`makeDrawings(res, { pick: true })` adds `data-part`; prints and downloads leave it out) and fills the side panel.
+- `app/influence.js` changes each setting once in quiet moments, builds only the model (`buildModel`) and compares: a part
+  whose shape or number changes gets that setting; when it only moves, the setting comes under "Only moves this part". The same
+  measurement gives the dimensions that can be dragged (`handles.js`).
+- `app/steps.js` sorts the settings into size, layout, timber, load and "More options"; `settingsForm.js` makes one field per
+  setting and moves it between the whole design and the picked part.
+- `body[data-ready]` is set when everything is calculated, measured and drawn; tests wait for it.
 
 ## Adding a design
 
