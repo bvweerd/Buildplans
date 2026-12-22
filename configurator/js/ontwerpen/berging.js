@@ -93,7 +93,7 @@ function indeling(p, b) {
   // deurbalk: kleinste hoogte die de sneeuwlast op de halve dakdiepte draagt
   const qS = qDak * ((ya + (p.achterwand ? 22 : 0) - (yv - ov)) / 2) * 1.5;
   const sig = (h) => 1.5 * (0.625 * qS * (oMax + 45) * (oMax + 45) / 4) / (45 * h * h / 6);
-  const hDb = [145, 170, 195, 220].find((h) => sig(h) <= 11.5) ?? 220;
+  const hDb = [145, 170, 195].find((h) => sig(h) <= 14) ?? 195;
   const lat = `45x${hDb}`;
   const zDb = zF - hDb;                               // onderkant deurbalk
   if (zDb - zV < 1400) { b.melding('fout', `Deuropening te laag (${Math.round(zDb - zV)} mm): verhoog de voorkant.`); b.afbreken(); return null; }
