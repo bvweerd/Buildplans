@@ -66,6 +66,6 @@ export function sawHtml(res, { cat }) {
     <h2>${t('Cutting plan')}</h2>
     <p class="hint" style="color:var(--muted)">${t('Each bar is a board as you buy it (hatched = offcut). Angled pieces are nested so they share one cut. Start each board by squaring off {n} mm.', { n: cat.trimLoss })}</p>
     <div class="cutPlan">${cutPlan(res, cat)}</div>
-    ${remnants.length ? `<h2>${t('Offcuts after this project')}</h2><p>${t('Bewaar deze en vul ze in bij <em>Eigen reststukken gebruiken</em> voor je volgende project:')}</p><pre><code>${esc(remnants.join('\n'))}</code></pre>` : ''}
+    ${remnants.length ? `<h2>${t('Offcuts after this project')}</h2><p>${t('Keep these and enter them under <em>Use my own offcuts</em> for your next project:')}</p><pre><code>${esc(remnants.join('\n'))}</code></pre>` : ''}
     ${sheetsHtml(res, cat)}`;
 }

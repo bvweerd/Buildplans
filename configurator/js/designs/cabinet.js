@@ -423,7 +423,7 @@ function solidDoors(c) {
       const xh = left ? xa + 20 : xb - 20, xg = left ? xb - 40 : xa + 40;
       const dS = Math.max(45, Math.min(100, 0.15 * (zd1 - zd0)));   // lage deur: scharnieren dichter bij de rand, verder uit elkaar
       for (const z of [zd0 + dS, zd1 - dS]) b.hardware({ id: 'hinge75', leafId: asmD, pos: [xh, yv, z], n: [0, 1, 0], as: [0, 0, 1], size: [75, 35, 2], label: 'hinge 75', explanation: `door ${j + 1}${nr ? (nr === 1 ? 'a' : 'b') : ''}: hinge ${left ? 'left' : 'right'}` });
-      b.hardware({ id: 'pullHandle', pos: [xg, yd, Math.min(zd1 - 150, zbot + 900)], n: [0, -1, 0], as: [0, 0, 1], size: [120, 20, 4], label: 'door handle', explanation: 'knop/greep' });
+      b.hardware({ id: 'pullHandle', pos: [xg, yd, Math.min(zd1 - 150, zbot + 900)], n: [0, -1, 0], as: [0, 0, 1], size: [120, 20, 4], label: 'door handle', explanation: 'knob/handle' });
     }
   }
   b.message('info', 'Ledged doors: the ledges keep the boards straight and sit inside the bay. A magnetic catch at the top keeps the door closed.');

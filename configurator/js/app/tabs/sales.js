@@ -7,8 +7,8 @@ const hours = (min) => `${Math.floor(min / 60)}:${String(Math.round(min % 60)).p
 
 const KNOW = [
   'A handmade piece in 45 mm solid wood is sturdier than most flat-pack furniture, so you can price above the shop, especially at local markets or on Blocket/Facebook Marketplace.',
-  'Hobbymatig verkopen in Zweden: de winst (opbrengst min kosten) geef je op als <em>hobbyverksamhet</em> in je aangifte. Onder de omzetgrens (in 2025 120 000 kr per jaar) hoef je in de regel geen moms te rekenen. Controleer de actuele regels bij Skatteverket.',
-  'De tijdschatting is een vuistregel. Houd bij je eerste projecten je echte uren bij en zet het werktempo bij <em>Verkoopinstellingen</em> goed.',
+  'Selling as a hobby in Sweden: you declare the profit (income minus costs) as <em>hobbyverksamhet</em> in your tax return. Below the turnover threshold (120 000 kr per year in 2025) you normally do not charge VAT (moms). Check the current rules with Skatteverket.',
+  'The time estimate is a rule of thumb. Track your real hours on your first projects and set the work pace under <em>Sales settings</em>.',
 ];
 
 export function salesHtml(res) {

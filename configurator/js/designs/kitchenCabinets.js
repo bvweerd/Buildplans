@@ -30,7 +30,7 @@ const DISHWASHER = { label: 'dishwasher (niche)', fronts: [] };
 const cabinetOptions = (p) => ({ corpus: p.corpus, front: p.front, connection: p.connection });
 
 const common = (p, b, info) => {
-  b.infoLine('Carcass', `${CORPUS[p.corpus].label}; achterwand MDF 6 in een groef; ${p.connection === 'pocket' ? 'pocket holes + glue in the hidden side (underside of the bottom, top of rails/top panel)' : 'dowels Ø8 + glue'}`);
+  b.infoLine('Carcass', `${CORPUS[p.corpus].label}; back panel MDF 6 in a groove; ${p.connection === 'pocket' ? 'pocket holes + glue in the hidden side (underside of the bottom, top of rails/top panel)' : 'dowels Ø8 + glue'}`);
   b.infoLine('Hardware', 'Blum CLIP top BLUMOTION 110° (soft-close, 3D adjustable)' + (info.drawers ? ', LEGRABOX pure drawers (full extension, BLUMOTION, 40 kg)' : '') + (info.flap ? ', AVENTOS HK top flap (stays in any position)' : ''));
   b.message('info', 'Paint: MDF first with an MDF primer (edges twice, light sanding in between), then 2 coats of furniture lacquer or 2K lacquer (can also go to a spray shop). Drill the cup holes Ø35 with a hinge-cup bit in a drill press or with a drilling jig.');
 };

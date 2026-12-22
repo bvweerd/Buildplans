@@ -40,7 +40,7 @@ export async function startBrowser() {
     b = await chromium.launch({ executablePath: pad });
   }
   // de configurator neemt de taal van de browser over: de tools zien de Nederlandse UI, tenzij TAAL=en|sv
-  const fresh = b.newPage.bind(b), locale = { en: 'en-GB', sv: 'sv-SE' }[process.env.UI_LANG] ?? 'nl-NL';
+  const fresh = b.newPage.bind(b), locale = { nl: 'nl-NL', sv: 'sv-SE' }[process.env.UI_LANG ?? ''] ?? 'en-GB';
   b.newPage = (/** @type {any} */ options = {}) => fresh({ locale, ...options });
   return b;
 }

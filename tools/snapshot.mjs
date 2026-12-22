@@ -99,7 +99,7 @@ function summary(scenarios) {
 
 /** Diep bevriezen (de catalogus niet): na de analyse is het model alleen nog om te lezen. */
 function freezeAll(v, seen = new WeakSet()) {
-  if (v === null || typeof v !== 'object' || seen.has(v) || v.constructor?.name === 'Catalogus') return;
+  if (v === null || typeof v !== 'object' || seen.has(v) || v.constructor?.name === 'Catalogue') return;
   seen.add(v);
   for (const k of Object.keys(v)) freezeAll(v[k], seen);
   Object.freeze(v);
@@ -169,12 +169,12 @@ if (isMainThread) {
     if (!a) { diff++; console.log(`✗ ${id}: new design, not in the snapshot yet`); continue; }
     const groups = [...new Set([...Object.keys(a.groups), ...Object.keys(b.groups)])].filter((k) => a.groups[k] !== b.groups[k]);
     const ga = a.scenarios.split(' '), gb = b.scenarios.split(' ');
-    const scenarios = gb.map((h, i) => (h !== ga[i] ? (i === 0 ? 'defaultValue' : `case ${i}`) : null)).filter(Boolean);
+    const scenarios = gb.map((h, i) => (h !== ga[i] ? (i === 0 ? 'defaults' : `case ${i}`) : null)).filter(Boolean);
     if (groups.length || scenarios.length) { diff++; console.log(`✗ ${id}: ${groups.join(', ') || '?'} – at ${scenarios.join(', ')}`); }
   }
   if (!ids0.length) for (const id of Object.keys(old)) if (!fresh[id]) { diff++; console.log(`✗ ${id}: is in the snapshot but no longer exists`); }
   console.log(`
-${ids.length} design(s) × ${SCENARIOS} cases in ${time}: ${diff ? `${diff} met verschillen (details: node tools/snapshot.mjs --show <id> <geval>)` : 'equal to the snapshot'}.`);
+${ids.length} design(s) × ${SCENARIOS} cases in ${time}: ${diff ? `${diff} with differences (details: node tools/snapshot.mjs --show <design> <case>)` : 'equal to the snapshot'}.`);
   process.exit(diff ? 1 : 0);
 } else {
   const out = await rotateScenarios(workerData.ids);

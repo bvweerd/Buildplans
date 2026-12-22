@@ -1,10 +1,10 @@
-// Teksten uit het model verzamelen die in de UI, de werktekeningen of de handleiding komen en (nog) geen vertaling
-// hebben: elk ontwerp met de standaardinstelling en een paar willekeurige instellingen, door het formulier, de
-// tabbladen, maakTekeningen en maakHandleiding, met de taal op en of sv. Getallen staan als {0}, {1} in de sleutels.
+// Collects the texts from the model that reach the UI, the drawings or the manual and have no translation (yet): every
+// design with its defaults and a few random settings, through the form, the tabs, makeDrawings and makeManual, with the
+// language on nl or sv. Numbers are {0}, {1} in the keys.
 //
-//   node tools/vertaalverzamel.mjs [en|sv] [-n 3] [ontwerp …]    dekking per taal (+ de meest voorkomende gaten)
-//   node tools/vertaalverzamel.mjs sv --schrijf                  ontbrekende sleutels → tools/out/vertaling-sv.json
-//   node tools/vertaalverzamel.mjs en --streng                   exitcode 1 als er een tekst ontbreekt (CI)
+//   node tools/translationgaps.mjs [nl|sv] [-n 3] [design …]    coverage per language (+ the most common gaps)
+//   node tools/translationgaps.mjs sv --write                   missing keys → tools/out/translation-sv.json
+//   node tools/translationgaps.mjs nl --strict                  exit code 1 when a text is missing (CI)
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -19,7 +19,7 @@ const { makeManual } = await imp('configurator/js/output/manual.js');
 const tabs = await Promise.all(['info', 'saw', 'purchase', 'mounting', 'sales'].map((n) => imp(`configurator/js/app/tabs/${n}.js`)));
 
 const args = isMainThread ? process.argv.slice(2) : workerData.args;
-const language = args.find((a) => a === 'en' || a === 'sv') ?? 'en';
+const language = args.find((a) => a === 'nl' || a === 'sv') ?? 'nl';
 const n = Number(args[args.indexOf('-n') + 1]) || (args.includes('-n') ? 0 : 3);
 const only = args.filter((a, i) => !a.startsWith('-') && a !== language && args[i - 1] !== '-n');
 const book = JSON.parse(fs.readFileSync(path.join(ROOT, `configurator/i18n/${language}.json`), 'utf8'));
@@ -31,7 +31,7 @@ const holes = new Map();
 let seen = new Set();
 const t0 = Date.now();
 
-// verdeeld over de processorkernen: elke worker een deel van de ontwerpen
+// spread over the processor cores: every worker a part of the designs
 const ids = designs.map((o) => o.id).filter((id) => !only.length || only.includes(id));
 const cores = Math.max(1, Math.min(os.cpus().length, 8, ids.length));
 const perWorker = isMainThread ? await Promise.all(Array.from({ length: cores }, (_, i) => new Promise((ok, ridge) => {
@@ -41,7 +41,7 @@ const perWorker = isMainThread ? await Promise.all(Array.from({ length: cores },
 for (const [k, v] of perWorker.flat()) { const g = holes.get(k); if (g) g.n += v.n; else holes.set(k, v); }
 let errors = 0;
 for (const o of isMainThread ? [] : designs.filter((x) => workerData.ids.includes(x.id))) {
-  // formulier
+  // form
   t(o.description);
   for (const q of o.parameters) {
     t(q.label); t(q.group); t(q.hint);
@@ -69,7 +69,7 @@ if (!isMainThread) {
   parentPort.postMessage([...holes]);
   parentPort.close();
 } else {
-// ontbrekend() is cumulatief: tel per ontwerp opnieuw zou dubbel tellen; we houden alleen de eerste plek bij
+// missing() is cumulative: only the first place is kept
 const list = [...holes].sort((a, b) => b[1].n - a[1].n || a[0].localeCompare(b[0]));
 const keys = Object.keys(book).length;
 console.log(`

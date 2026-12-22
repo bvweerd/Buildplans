@@ -195,7 +195,7 @@ export const logStore = { // #27
 };
 // ===================================================================== kano-/kajakrek
 export const canoeRack = { // #40
-  id: 'canoeRack', name: 'Kano-/kajakrek', sv: 'Kajakställ', category: 'Garden & patio', outside: true,
+  id: 'canoeRack', name: 'Canoe/kayak rack', sv: 'Kajakställ', category: 'Garden & patio', outside: true,
   description: 'Free-standing rack of two A-frames with support arms on both sides (2 boats per level) and a ridge beam. Cover the arms with old carpet or foam.',
   parameters: [
     { id: 'distance', label: 'A-frame spacing', group: 'Dimensions', type: 'number', unit: 'mm', min: 1000, max: 2400, step: 50, defaultValue: 1600, hint: '± 1/3 of the boat length' },

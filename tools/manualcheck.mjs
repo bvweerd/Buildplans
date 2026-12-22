@@ -9,8 +9,8 @@ import { designs, search, runDesign, ROOT } from './lib.mjs';
 import { startBrowser } from './server.mjs';
 const { makeManual } = await import(pathToFileURL(path.join(ROOT, 'configurator/js/output/manual.js')).href);
 const { setLanguage } = await import(pathToFileURL(path.join(ROOT, 'configurator/js/language.js')).href);
-const language = ['en', 'sv'].includes(process.env.UI_LANG) ? process.env.UI_LANG : 'nl';
-if (language !== 'nl') setLanguage(language, JSON.parse(fs.readFileSync(path.join(ROOT, `configurator/i18n/${language}.json`), 'utf8')));
+const language = ['nl', 'sv'].includes(process.env.UI_LANG ?? '') ? process.env.UI_LANG : 'en';
+if (language !== 'en') setLanguage(language, JSON.parse(fs.readFileSync(path.join(ROOT, `configurator/i18n/${language}.json`), 'utf8')));
 const ids = process.argv.slice(2).length ? process.argv.slice(2) : designs.map((o) => o.id);
 const b = await startBrowser(), pg = await b.newPage({ viewport: { width: 794, height: 1123 } });
 let bad = 0;
@@ -40,5 +40,5 @@ for (const id of ids) {
 }
 await b.close();
 console.log(`
-${ids.length} instructions (and) (${language}): ${bad ? `${bad} with elements outside the page or frame` : 'everything fits'}.`);
+${ids.length} manuals (${language}): ${bad ? `${bad} with elements outside the page or frame` : 'everything fits'}.`);
 process.exit(bad ? 1 : 0);

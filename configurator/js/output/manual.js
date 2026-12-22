@@ -310,7 +310,7 @@ export function makeManual(res, options) {
     // gereedschap
     /** @type {[string, (x: number, y: number) => string][]} */
     const gs = [['saw', (x, y) => `<polygon points='${x},${y + 10} ${x + 22},${y + 3} ${x + 22},${y + 8} ${x},${y + 14}' fill='#ddd' stroke='#333' stroke-width='0.3'/><rect x='${x + 20}' y='${y}' width='7' height='11' rx='2' fill='#c0392b'/>`],
-      ['boor/schroefmachine', (x, y) => `<rect x='${x}' y='${y}' width='18' height='8' rx='2' fill='#2c6fbb'/><rect x='${x + 5}' y='${y + 8}' width='6' height='9' rx='1' fill='#2c6fbb'/><rect x='${x + 18}' y='${y + 3}' width='8' height='2' fill='#888'/>`],
+      ['drill/driver', (x, y) => `<rect x='${x}' y='${y}' width='18' height='8' rx='2' fill='#2c6fbb'/><rect x='${x + 5}' y='${y + 8}' width='6' height='9' rx='1' fill='#2c6fbb'/><rect x='${x + 18}' y='${y + 3}' width='8' height='2' fill='#888'/>`],
       ['trySquare', (x, y) => `<path d='M${x} ${y} h4 v14 h16 v4 h-20 z' fill='#bbb' stroke='#333' stroke-width='0.3'/>`],
       ['tapeMeasure', (x, y) => `<rect x='${x}' y='${y}' width='14' height='14' rx='3' fill='#f1c40f' stroke='#333' stroke-width='0.3'/><rect x='${x + 14}' y='${y + 10}' width='10' height='3' fill='#f7dc6f' stroke='#333' stroke-width='0.2'/>`],
       ['clamps', (x, y) => `<path d='M${x} ${y} h16 v4 h-12 v10 h12 v4 h-16 z' fill='#555'/><rect x='${x + 10}' y='${y + 4}' width='2' height='10' fill='#999'/>`],

@@ -1,23 +1,22 @@
-// Vertalingen nalopen: heeft elke vaste tekst van de UI een Engelse en Zweedse vertaling, kloppen de plaatshouders,
-// en welke sleutels worden niet meer gebruikt? Sleutel = de Nederlandse tekst (configurator/js/taal.js).
+// Checks the translations: does every fixed text of the UI have a Dutch and a Swedish translation, are the placeholders
+// right, and which keys are no longer used? Key = the English text (configurator/js/language.js).
 //
-//   node tools/vertaling.mjs          exitcode 1 bij een ontbrekende vertaling of verkeerde plaatshouders
+//   node tools/translation.mjs          exit code 1 on a missing translation or wrong placeholders
 //
-// Wat telt als vaste tekst: data-t* in configurator/index.html, t('…')/tl('…') en de tekstlijsten
-// ([['Kop', 1], …] en CONSTANTEN = ['…']) in configurator/js/app/, de teksten van de galerij (tools/galerij.mjs) en de
-// namen en categorieën van de ontwerpen, en t('…')/vt('…') in configurator/js/uitvoer/. Teksten uit het model
-// (onderdelen, meldingen, handleiding) staan in de sectie "model"; die controleert tools/vertaalverzamel.mjs door alle
-// ontwerpen te bouwen. Hier alleen hun plaatshouders.
+// Fixed texts: data-t* in configurator/index.html, t('…')/tl('…') and the text lists ([['Head', 1], …] and CONSTANTS =
+// ['…']) in configurator/js/app/, the texts of the gallery (tools/gallery.mjs), the names and categories of the designs,
+// and t('…')/vt('…') in configurator/js/output/. Texts from the model (parts, messages, manual) are in the section
+// "model"; tools/translationgaps.mjs checks those by building every design. Here only their placeholders.
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { ROOT, designs } from './lib.mjs';
 
 const { CATEGORIES } = await import(pathToFileURL(path.join(ROOT, 'configurator/js/designs/index.js')).href);
-const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8').replace(/\r\n/g, '\n');   // ook met CRLF (Windows)
+const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8').replace(/\r\n/g, '\n');   // also with CRLF (Windows)
 const escape = (s) => s.replace(/\\'/g, "'").replace(/&amp;/g, '&');
 
-/** @type {Map<string, string>} sleutel → waar gevonden */
+/** @type {Map<string, string>} key → where found */
 const keys = new Map();
 const addTo = (s, where) => { if (s && /\p{L}/u.test(s) && !keys.has(s)) keys.set(s, where); };
 
@@ -26,7 +25,7 @@ const html = read('configurator/index.html');
 for (const m of html.matchAll(/<(\w+)[^>]*\sdata-t(?:-html)?(?:\s[^>]*)?>([\s\S]*?)<\/\1>/g)) addTo(escape(m[2].trim()), 'index.html');
 for (const m of html.matchAll(/data-t-(title|content|placeholder|alt)\s[^>]*?\b\1="([^"]+)"/g)) addTo(escape(m[2]), 'index.html');
 
-// app-modules en galerij
+// app modules and gallery
 const files = [];
 (function loop(d) { for (const e of fs.readdirSync(path.join(ROOT, d), { withFileTypes: true })) { const p = `${d}/${e.name}`; if (e.isDirectory()) loop(p); else if (p.endsWith('.js')) files.push(p); } })('configurator/js/app');
 files.push('tools/gallery.mjs');
@@ -45,7 +44,7 @@ for (const f of files) {
 }
 addTo('Info', 'app/tabs/info.js');
 
-// ontwerpen
+// designs
 for (const c of [...CATEGORIES, 'Other']) addTo(c, 'designs/index.js');
 for (const o of designs) addTo(o.name, `design ${o.id}`);
 
@@ -54,7 +53,7 @@ const flat = (w) => Object.entries(w).reduce((u, [k, v]) => (k.startsWith('//') 
 const placeholders = (s) => [...s.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort().join(',');
 
 let error = 0;
-for (const language of ['en', 'sv']) {
+for (const language of ['nl', 'sv']) {
   const { model = {}, ...rest } = JSON.parse(read(`configurator/i18n/${language}.json`));
   const book = { ...flat(model), ...flat(rest) };
   const lacking = [...keys].filter(([k]) => !book[k]);

@@ -13,7 +13,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2), ids = [], variants = [''];
 for (let i = 0; i < args.length; i++) if (args[i] === '--variant') variants.push(args[++i]); else ids.push(args[i]);
-if (!ids.length) { console.error('gebruik: node tools/review.mjs <ontwerp-id> [--variant "a=1&b=2"]'); process.exit(2); }
+if (!ids.length) { console.error('usage: node tools/review.mjs <design> [--variant "a=1&b=2"]'); process.exit(2); }
 
 let ok = true;
 const run = (title, cmd, a) => {

@@ -128,20 +128,20 @@ function topMaking(p, b, preset, k) {
 function connections(p, b, preset, k) {
   const { top, outside, dowels, cleatText, lx, ly, px, py, tt, xo, yo } = k;
   const dowelCounter = { n: 0 };
-  const dowelConnection = (lang, e, surface, mid, z0, w, t) => {
+  const dowelConnection = (long, e, surface, mid, z0, w, t) => {
     const d = t <= 22 ? 8 : 10, Ld = t <= 22 ? 50 : 60, jump = d + 8;
-    const zs = [z0 + 15, z0 + w - 15 - jump].map((z) => z + (lang ? 0 : jump));
+    const zs = [z0 + 15, z0 + w - 15 - jump].map((z) => z + (long ? 0 : jump));
     for (const z of zs) {
-      const pos = lang ? [e * (surface - Ld / 2), mid, z] : [mid, e * (surface - Ld / 2), z], dir = lang ? [e, 0, 0] : [0, e, 0];
+      const pos = long ? [e * (surface - Ld / 2), mid, z] : [mid, e * (surface - Ld / 2), z], dir = long ? [e, 0, 0] : [0, e, 0];
       b.hole({ pos, dir, d, L: Ld, label: `dowel Ø${d} × ${Ld} + glue (apron–leg, ${Ld / 2} mm into each part)` });
       dowelCounter.n++;
     }
-    const v = lang ? (z) => [e * surface, mid, z] : (z) => [mid, e * surface, z];
+    const v = long ? (z) => [e * surface, mid, z] : (z) => [mid, e * surface, z];
     b.glueLineStrokeLine(v(z0 + 3), v(z0 + w - 3));
     b.glue(1);
   };
   const A = axes(b, {});
-  // wat = 1 of -1: de korte zarge van dat zijframe; 'lang': de twee lange zarges tussen de zijframes
+  // wat = 1 of -1: de korte zarge van dat zijframe; 'long': de twee lange zarges tussen de zijframes
   const apron = (z0, size, name, withTop, what) => {
     const { t, w } = parseSize(size);
     // terugsprong: max 5 mm, maar de regel moet binnen de poot blijven (anders botsen de hoeken)
@@ -156,17 +156,17 @@ function connections(p, b, preset, k) {
     };
     // onder het blad lopen de hoekbalkjes van poot tot poot door; de hoekklossen eindigen eronder
     const HB = outside ? CORNER_CLEAT.outside : CORNER_CLEAT.inside, zk = z0 + w - (withTop ? HB.h : 0);
-    for (const s of what === 'lang' ? [1, -1] : [what]) {
-      const lang = what === 'lang';
+    for (const s of what === 'long' ? [1, -1] : [what]) {
+      const long = what === 'long';
       const y0 = s > 0 ? yo - recess - t : -yo + recess;
-      if (lang) b.block({ name, section: size, min: [-lx / 2, y0, z0], max: [lx / 2, y0 + t, z0 + w], remark: cleatText(withTop) });
+      if (long) b.block({ name, section: size, min: [-lx / 2, y0, z0], max: [lx / 2, y0 + t, z0 + w], remark: cleatText(withTop) });
       const x0 = s > 0 ? xo - recess - t : -xo + recess;
-      if (!lang) b.block({ name: name + ' short', section: size, min: [x0, -ly / 2, z0], max: [x0 + t, ly / 2, z0 + w], remark: cleatText(withTop) });
+      if (!long) b.block({ name: name + ' short', section: size, min: [x0, -ly / 2, z0], max: [x0 + t, ly / 2, z0 + w], remark: cleatText(withTop) });
       const yIn = s > 0 ? y0 : y0 + t, xIn = s > 0 ? x0 : x0 + t;
       const kdY = Math.min(45, py - t - recess), kdX = Math.min(45, px - t - recess);
       for (const e of [1, -1]) {
-        if (dowels && withTop) { dowelConnection(lang, e, lang ? lx / 2 : ly / 2, lang ? y0 + t / 2 : x0 + t / 2, z0, w, t); continue; }
-        if (lang) {
+        if (dowels && withTop) { dowelConnection(long, e, long ? lx / 2 : ly / 2, long ? y0 + t / 2 : x0 + t / 2, z0, w, t); continue; }
+        if (long) {
           cleat([e * (lx / 2 - 45), yIn - s * kdY, z0], [e * lx / 2, yIn, zk],
             [{ dir: [0, s, 0], thickness: t, label: `cleat–${name.toLowerCase()}` }, { dir: [e, 0, 0], thickness: px, label: 'block–leg' }]);
         } else {
@@ -175,7 +175,7 @@ function connections(p, b, preset, k) {
         }
       }
       if (withTop) {
-        zRects.push(lang ? [[-lx / 2, y0], [lx / 2, y0 + t]] : [[x0, -ly / 2], [x0 + t, ly / 2]]);
+        zRects.push(long ? [[-lx / 2, y0], [lx / 2, y0 + t]] : [[x0, -ly / 2], [x0 + t, ly / 2]]);
         // doorlopend hoekbalkje aan de binnenkant van elke zarge, bovenkant gelijk, van poot tot poot over de
         // hoekklossen heen (bouwsteen hoekbalkje): het blad wordt er van onderaf door geschroefd, 2 schroeven per
         // plank – geen losse klosjes, en ook de planken boven de hoeken liggen op een balkje
@@ -193,7 +193,7 @@ function connections(p, b, preset, k) {
           return out;
         };
         // de hoekbalkjes komen pas na de lange zarges: ze lopen van poot tot poot over de hoekklossen
-        if (lang && lx >= 40) {
+        if (long && lx >= 40) {
           const hb = cornerCleat(A, { name: 'Apron corner cleat', u0: -lx / 2, u1: lx / 2, v: yIn, side: -s, z: z0 + w, outside, receive: t, label: 'corner cleat–apron (+ glue)' });
           const yk = yIn - s * HB.b / 2;
           bRects.push([[-lx / 2, Math.min(yIn, yIn - s * HB.b)], [lx / 2, Math.max(yIn, yIn - s * HB.b)]]);
@@ -201,7 +201,7 @@ function connections(p, b, preset, k) {
         }
         // het korte balkje stopt tegen de lange balkjes als die tot over de korte zarge reiken (dunne poot)
         const hy = px < recess + t + HB.b ? Math.min(ly / 2, yo - recess - t - HB.b) : ly / 2;
-        if (lang && 2 * hy >= 40) {
+        if (long && 2 * hy >= 40) {
           const hb = cornerCleat(axes(b, { u: [0, 1, 0], v: [1, 0, 0] }), { name: 'Short apron corner cleat', u0: -hy, u1: hy, v: xIn, side: -s, z: z0 + w, outside, receive: t, label: 'corner cleat–apron (+ glue)' });
           const xk = xIn - s * HB.b / 2;
           bRects.push([[Math.min(xIn, xIn - s * HB.b), -hy], [Math.max(xIn, xIn - s * HB.b), hy]]);
@@ -229,7 +229,7 @@ function frames(p, b, preset, k) {
     if (withLower) apron(zrLower, railLower, 'Bottom rail', false, sx);
     b.end();
   }
-  apron(hp - wz, p.apron, 'Apron', true, 'lang');
+  apron(hp - wz, p.apron, 'Apron', true, 'long');
   if (dowelCounter.n) b.article('woodDowel', dowelCounter.n, `dowels Ø${tz <= 22 ? 8 : 10} apron–leg (fluted, with wood glue)`);
   return { latLower, withLower, railLower, zrLower };
 }
@@ -262,10 +262,10 @@ function topFasten(p, b, preset, k) {
     }
     for (const [a0, a1] of rects) {
       // twee schroeven per plank: op één balkje uit elkaar langs het balkje, anders één per balkje/zarge
-      const lang = a1[0] - a0[0] >= a1[1] - a0[1] ? 0 : 1, piece = a1[lang] - a0[lang];
-      const positions = rects.length === 1 && piece >= 40 ? [a0[lang] + piece * 0.25, a0[lang] + piece * 0.75] : [(a0[lang] + a1[lang]) / 2];
+      const long = a1[0] - a0[0] >= a1[1] - a0[1] ? 0 : 1, piece = a1[long] - a0[long];
+      const positions = rects.length === 1 && piece >= 40 ? [a0[long] + piece * 0.25, a0[long] + piece * 0.75] : [(a0[long] + a1[long]) / 2];
       for (const q of positions) {
-        const c = [0, 1].map((i) => (i === lang ? q : (a0[i] + a1[i]) / 2));
+        const c = [0, 1].map((i) => (i === long ? q : (a0[i] + a1[i]) / 2));
         b.screw({ fromRear: true, pos: [c[0], c[1], H], dir: [0, 0, -1], through: tt, receive, type: outside ? 'deckScrew' : 'woodScrew', label: `${preset.sitting ? 'seat' : 'sheet'}–${toward}` });
         n++;
       }
@@ -284,7 +284,7 @@ function lowerBoard(p, b, preset, k) {
     const rail = railLower, lat = latLower, zr = zrLower;
     const { w: wr } = parseSize(rail);
     const { t: ts, w: ws } = parseSize(lat);
-    apron(zr, rail, 'Bottom rail', false, 'lang');
+    apron(zr, rail, 'Bottom rail', false, 'long');
     const zTop = zr + wr;
     const insideX = 2 * xo - 2 * px;
     const g = outside ? 8 : 5;                                  // spleet tussen de latten

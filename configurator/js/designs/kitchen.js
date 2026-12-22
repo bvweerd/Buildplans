@@ -4,7 +4,7 @@ import { finishParameter, number } from '../blocks/parameters.js';
 
 // ===================================================================== snijplankrek
 export const cuttingBoardRack = { // #66
-  id: 'cuttingBoardRack', name: 'Snijplank-/pannendekselrek', sv: 'Skärbräda- och lockställ', category: 'Kitchen & dining', outside: false,
+  id: 'cuttingBoardRack', name: 'Cutting board / pan lid rack', sv: 'Skärbräda- och lockställ', category: 'Kitchen & dining', outside: false,
   description: 'Rack for the worktop or in a cupboard: upright dividers on a base board.',
   parameters: [{ id: 'bays', label: 'Number of bays', group: 'Dimensions', type: 'number', min: 2, max: 8, step: 1, defaultValue: 4 }, number('bay', 'Compartment width', 25, 80, 40, { hint: 'chopping boards ± 30, lids ± 50' }), finishParameter('furnitureOil')],
   groups: () => ['planed'],

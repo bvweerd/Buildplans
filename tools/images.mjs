@@ -13,7 +13,7 @@ import { ROOT, startServer, startBrowser } from './server.mjs';
 const args = process.argv.slice(2);
 const withoutUi = args.includes('--without-ui');
 const [id, query = ''] = args.filter((a) => !a.startsWith('--'));
-if (!id) { console.error('gebruik: node tools/beeld.mjs <ontwerp-id> ["param=waarde&…"]'); process.exit(2); }
+if (!id) { console.error('usage: node tools/images.mjs <design> ["param=value&…"]'); process.exit(2); }
 
 {
   const { basis, close } = await startServer();
@@ -51,7 +51,7 @@ if (!id) { console.error('gebruik: node tools/beeld.mjs <ontwerp-id> ["param=waa
   // kan Chromium anders de tweede pagina soms niet vastleggen
   await p.close();
   const m = await b.newPage({ viewport: { width: 1200, height: 900 } });
-  await m.setContent(`<body style="margin:0;display:grid;grid-template-columns:1fr 1fr;background:#fff">${shots.map((s, i) => `<div style="position:relative"><img style="width:600px;height:450px;object-fit:cover" src="data:image/png;base64,${s.toString('base64')}"><span style="position:absolute;left:6px;top:4px;font:12px sans-serif;color:#c00">${['front', 'sideways', 'rear', 'onder/boven'][i]}</span></div>`).join('')}</body>`);
+  await m.setContent(`<body style="margin:0;display:grid;grid-template-columns:1fr 1fr;background:#fff">${shots.map((s, i) => `<div style="position:relative"><img style="width:600px;height:450px;object-fit:cover" src="data:image/png;base64,${s.toString('base64')}"><span style="position:absolute;left:6px;top:4px;font:12px sans-serif;color:#c00">${['front', 'sideways', 'rear', 'below/above'][i]}</span></div>`).join('')}</body>`);
   await m.screenshot({ path: path.join(map, '3d.png') });
   await m.close();
 
