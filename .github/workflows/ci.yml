@@ -62,6 +62,28 @@ jobs:
       # the real page loads and draws, without console errors or failed requests (also catches a wrong CSP or import map)
       - run: node tools/images.mjs nightstand
 
+  ui:
+    name: UI test
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: { node-version: 26, cache: npm }
+      - run: npm ci
+      - name: Chromium (cache)
+        id: pw-cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+      - if: steps.pw-cache.outputs.cache-hit != 'true'
+        run: npx playwright install --with-deps chromium
+      - if: steps.pw-cache.outputs.cache-hit == 'true'
+        run: npx playwright install-deps chromium
+      # the tasks a person does: desktop, tablet, phone, every language, keyboard, downloads, wrong input, axe
+      - run: npm run uitest
+
   model-texts:
     name: Texts from the model translated (${{ matrix.language }})
     runs-on: ubuntu-latest

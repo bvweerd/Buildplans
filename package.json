@@ -12,6 +12,7 @@
     "translation": "node tools/translation.mjs",
     "review": "node tools/review.mjs",
     "manualcheck": "node tools/manualcheck.mjs",
+    "uitest": "node tools/uitest.mjs",
     "gallery": "node tools/gallery.mjs",
     "vendor": "node tools/vendor.mjs"
   },
