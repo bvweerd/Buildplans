@@ -6,7 +6,7 @@
 /** λ in W/mK. */
 export const LAMBDA = { hout: 0.13, multiplex: 0.13, hardboard: 0.14, pir: 0.022, eps: 0.037, pu: 0.03 };
 const RS = 0.17;                // Rsi 0,13 + Rse 0,04
-export const BBR_U = 1.2;       // Zweedse eis voor ramen en deuren (verwarmde ruimtes)
+export const MAX_U = 1.1;       // Zweden: hoogste U van ramen en buitendeuren (BFS 2026:9 bijlage 2 tabel 6, sinds 1 oktober 2026)
 export const PSI = { glasrand: 0.06, kier: 0.05 };   // W/mK: aluminium afstandhouder; kier blad–kozijn met tochtstrip
 
 /** U van een opbouw: lagen [dikte mm, λ] of {R} (luchtspouw). */
@@ -34,5 +34,5 @@ export function meldU(b, { wat, U, delen, verwarmd = true }) {
   const label = `U-waarde ${wat} (schatting)`;
   if (b.info.some((i) => i.label === label)) return;                // ingebouwd: meerdere ramen, één regel
   b.infoRegel(label, `${nlU(U)} W/m²K – ${delen.map(([n, u]) => `${n} ${nlU(u)}`).join(' · ')}`);
-  if (verwarmd && U > BBR_U) b.melding('info', `Isolatie: ${wat} haalt U ≈ ${nlU(U)} W/m²K; de Zweedse eis (BBR) voor verwarmde ruimtes is ≤ ${nlU(BBR_U)}. Voor een onverwarmde schuur of berging maakt dat niet uit.`, 'isolatie');
+  if (verwarmd && U > MAX_U) b.melding('info', `Isolatie: ${wat} haalt U ≈ ${nlU(U)} W/m²K; de Zweedse eis (Boverket, BFS 2026:9) is ≤ ${nlU(MAX_U)} voor een verwarmd gebouw vanaf 50 m². Voor een onverwarmde schuur of berging maakt dat niet uit.`, 'isolatie');
 }

@@ -204,6 +204,7 @@ function sterkteEnInfo(p, b, ctx) {
   b.buiging({ naam: 'Lat (kind 80 kg, verdeeld over 2 latten)', L: 2 * ym, t: tl, w: wl, n: 2, P: 800, consequence: 'high' });
   b.buiging({ naam: 'Zijbalk (staand, volwassene op de rand)', L: 2 * xm, t: 145, w: 45, n: 1, P: 1000, consequence: 'high' });
   b.buiging({ naam: 'Sport (volwassene)', L: xb - xa, t: 45, w: 70, n: 1, P: 1000, consequence: 'high' });
+  b.melding('let op', 'Het bovenbed is niet voor kinderen onder 6 jaar, en er mag niet op gesprongen worden. Openingen in de valbeveiliging ≤ 75 mm: controleer dat na het bouwen.');
   b.melding('info', 'Zet het bed met 2 hoekijzers aan de muur vast. Valbeveiliging rondom bovenbed ≥ 160 mm boven de matras; gebruik een matras van max. ' + p.matras + ' mm.');
   b.muuranker({ kant: -1, toelichting: 'bed aan de muur verankeren (kant zonder ladder)' });
 

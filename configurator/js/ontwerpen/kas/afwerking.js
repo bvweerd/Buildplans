@@ -1,6 +1,6 @@
 // Kas: constructieve controle (sterkte, spatkracht, wind, opwaaien), windverband, maten, info en bouwstappen.
 import { norm, volume } from '../../kern/geo.js';
-import { CP } from '../../kern/loads.js';
+import { ballast, CP, footingSide } from '../../kern/loads.js';
 import { PLAAT, plaatMag } from './maten.js';
 
 const kN = (v) => v.toFixed(1).replace('.', ',');
@@ -123,6 +123,7 @@ export function windverband(c) {
   b.infoRegel('Spatkracht', `${kN(Hsp / 1000)} kN per spant; dwarsverbinding om de ${tieEvery} spanten met 2 × 2 bouten M10`);
   b.infoRegel('Stabiliteit lengte', `wind op de kopgevel ${kN(Fgevel)} kN → ${Math.min(vakkenNodig, nV)} vak(ken) met windschoren per langswand (± ${kN(2 * schoorKap * Math.min(vakkenNodig, nV))} kN per wand)`);
   b.infoRegel('Stabiliteit dwars', `wind op de langswand ${kN(2 * Fdwars)} kN → ${kN(Fdwars)} kN per kopgevel via windverbandstrips (± ${kN(gevelKap)} kN) en het dakverband`);
+  if (!band) b.infoRegel('Poeren', `elke poer minstens ${ballast(Up / nPoer)} kg tegen opwaaien en een voetplaat van ${footingSide(((sD + 0.15) * hoh * B) / 2e6)} × ${footingSide(((sD + 0.15) * hoh * B) / 2e6)} mm (draagkracht grond 100 kN/m²)`);
   b.infoRegel('Verankering', `${band ? `betonband ${300} × ${400} rondom (${nl2(bandM3)} m³)` : `${nPoer} betonpoeren ø200`}, ${nAnker} hoekankers 90 × 90 × 40; eigen gewicht ± ${kN(G)} kN, opwaartse wind ${kN(g * qp * CP.roof * Aplan)} kN (netto ${kN(Up)} kN, ± ${ankerKap} kN per anker)`);
   // sterkte als % van wat de norm vraagt (zwakste onderdeel; 100 % = precies genoeg)
   const zwak = (b.sterkte ?? []).map((r) => ({ r, pct: Math.min(r.fmd / r.sigma, r.max / r.doorbuiging) * 100 })).sort((a2, c2) => a2.pct - c2.pct)[0];

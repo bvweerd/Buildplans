@@ -82,7 +82,8 @@ function indeling(p, b) {
 
   // ---------------- openingen ----------------
   // overligger: 2 × 45 × 95 op zijn kant tot 1200 overspanning, daarboven 2 × 45 × 145
-  const hOv = (b0) => (b0 + 2 * ts <= 1200 ? 95 : 145);
+  const lijnlast = (snowShape(p.dakhelling) * +p.sneeuw + G_DAK / ca) * 1e-3 * (Y + ov);   // N/mm op een overligger
+  const hOv = (b0) => ((b0 + 2 * ts <= 1200 && past(95, 2 * ts, b0 + 2 * ts, lijnlast)) || p.wandhoogte - ts - 145 < 2000 ? 95 : 145);
   const dB = +p.deurB * 100, dH = p.wandhoogte - ts - hOv(dB) >= 2100 ? 2100 : 2000;
   const rB = +p.raamB * 100;
   let rH = +p.raamH * 100;
@@ -223,10 +224,11 @@ function wanden(c) {
 function spanten(c) {
   const { p, b, X, Y, ta, ca, sa, ov, tP, ts, yw, zTop, hS, zU, zR, zNok, KV } = c;
   const xSp = hoh(-X + tP, X - tP, ts);
-  // spatkracht (rekenwaarde): 2 of 3 slotbouten M10 per eind; de eerste ≥ 8·d van de kopse kant van de bindbalk
+  // spatkracht (rekenwaarde): 2 of 3 slotbouten M10 per eind; de eerste 8·d van de kopse kant van de bindbalk
   const trek = tieForce({ q: c.qSpar, span: (2 * yw) / 1000, rise: (yw * ta) / 1000 });
-  const nBout = trek > boltsM10(2) && zU(yw - 285) + 30 < zTop + 115 ? 3 : 2;
-  Object.assign(c, { trek, nBout });
+  const dy2 = Math.min(185, Math.max(130, 85 / ta)), houdt = (n) => boltsM10(n, dy2 - 80);   // steil dak: dichter op elkaar, ≥ 2·d uit de rand
+  const nBout = trek > houdt(2) && 290 * ta < 85 ? 3 : 2;
+  Object.assign(c, { trek, nBout, houdt: houdt(nBout) });
   const yE = Y + ov;                                           // einde spar (loodrechte snede)
   for (const [i, xs] of xSp.entries()) {
     const eind = i === 0 ? -1 : i === xSp.length - 1 ? 1 : 0;
@@ -238,7 +240,7 @@ function spanten(c) {
     }
     b.blok({ naam: 'Bindbalk', doorsnede: '45x145', ...KV, min: [xb, -yw, zTop], max: [xb + ts, yw, zTop + 145] });
     for (const s of [-1, 1]) {
-      for (const dy of [85, 185, 285].slice(0, nBout)) { const y = s * (yw - dy), zc = Math.min(zTop + 110, (zU(y) + zTop + 145) / 2 + 15); b.bout({ pos: [eind === 1 ? xs - ts : xs, y, Math.max(zc, zU(y) + 30)], dir: [1, 0, 0], klem: 90, d: 10, label: 'spar–bindbalk (slotbout)' }); }
+      for (const dy of [80, dy2, 2 * dy2 - 80].slice(0, nBout)) { const y = s * (yw - dy), zc = Math.min(zTop + 110, (zU(y) + zTop + 145) / 2 + 15); b.bout({ pos: [eind === 1 ? xs - ts : xs, y, Math.max(zc, zU(y) + 30)], dir: [1, 0, 0], klem: 90, d: 10, label: 'spar–bindbalk (slotbout)' }); }
       for (const dx of [12, 33]) b.schroef({ pos: [xb + dx, s * (yw - 47.5), zTop + 145], dir: [0, 0, -1], door: 145, ontvang: 45, inslag: 40, type: 'konstruktionsskruv8', label: 'bindbalk–bovenregel' });
     }
     for (const sxp of [-1, 1]) b.beslag({ id: 'spikplat', pos: [sxp < 0 ? xs : xs + ts, 0, (zU(0) + zR(0)) / 2], n: [sxp, 0, 0], as: [0, 1, 0], maat: [160, 100, 1.5], label: 'spikplåt (nok)', toelichting: 'sparren op de nok, aan beide kanten' });
@@ -417,7 +419,7 @@ function sterkteEnInfo(c) {
   b.buiging({ naam: 'Overligger deur en ramen (dak + sneeuw)', L: bO + 2 * ts, t: c.hOv(bO), w: 2 * ts, n: 1, P: 0.625 * qDak * 1e-3 * (Y + ov) * (bO + 2 * ts), grade: 'C24', duration: 'medium', serviceClass: 2, consequence: 'high' });
   const m2 = (L * D) / 1e6;
   meldVergunning(b, { m2, ridge: zNok });
-  if (trek > boltsM10(nBout)) b.melding('fout', sjabloon('Spatkracht: de sneeuw duwt de sparren met {trek} kN uit elkaar, {n} slotbouten M10 per eind van de bindbalk houden {houdt} kN. Kies een steiler dak of een minder diep huis.', { trek: nl(trek), n: nBout, houdt: nl(boltsM10(nBout)) }), 'sterkte.breuk');
+  if (trek > c.houdt) b.melding('fout', sjabloon('Spatkracht: de sneeuw duwt de sparren met {trek} kN uit elkaar, {n} slotbouten M10 per eind van de bindbalk houden {houdt} kN. Kies een steiler dak of een minder diep huis.', { trek: nl(trek), n: nBout, houdt: nl(c.houdt) }), 'sterkte.breuk');
   // fundering: dak, vloer (2 + 0,4 kN/m²) en wanden (0,35 kN/m²) op de poeren (alle lasten karakteristiek)
   const nPoer = 2 * c.nP, last = (qDak * (L * (D + 2 * ov))) / 1e6 + 2.4 * m2 + (0.35 * 2 * (L + D) * p.wandhoogte) / 1e6, N = last / nPoer, voet = footingSide(N);
   b.infoRegel('Poeren', `${nPoer} stuks, ± ${nl(N)} kN per poer: voetplaat minstens ${voet} × ${voet} mm (draagkracht grond ${GROUND} kN/m²)`);

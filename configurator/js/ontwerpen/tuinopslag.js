@@ -6,6 +6,7 @@ import { norm, rad } from '../kern/geo.js';
 import { assen, hoekklos, schuinVlak } from '../bouwstenen/basis.js';
 import { korbeel } from '../bouwstenen/schoor.js';
 import { HOUT_BUITEN, HOUT_BUITEN_PANEL, afwerkingParameter, bevMatParameter, getal, houtsoortParameter } from '../bouwstenen/parameters.js';
+import { ballast, CP, uplift } from '../kern/loads.js';
 
 // ===================================================================== fietsenrek
 export const fietsenrek = { // #37
@@ -174,6 +175,8 @@ export const houtopslag = { // #27
     b.buiging({ naam: `Dakbeschot (sneeuw, tussen sporen)`, L: sSp, t: td, w: wd, n: 1, P: 0.625 * q * wd * sSp, duration: 'medium', serviceClass: 2, consequence: 'high' });
     const veld = (L - pw) / nVeld;
     b.buiging({ naam: 'Bovenbalk voor (halve dak + sneeuw)', L: veld, t: 145, w: 45, n: 1, P: 0.625 * q * (D / 2 + 150) * veld, duration: 'medium', serviceClass: 2, consequence: 'high' });
+    const up = uplift({ qp: 0.75, cp: CP.canopy, area: dakM2 / (2 * xs.length), g: 0.2 });
+    b.infoRegel('Opwaaien', `wind onder het dak trekt ${up.toFixed(1).replace('.', ',')} kN aan elke paal: poer met grond erop minstens ${ballast(up)} kg, of een grondschroef die dat houdt`);
     b.melding('info', 'Zet de palen op betonpoeren of grondschroeven (niet direct in de grond) en schoor de voorkant tijdelijk tot het dak erop zit.');
 
     b.maat('voor', [-L / 2, 0, 0], [L / 2, 0, 0], 'h', 'onder', 0);
