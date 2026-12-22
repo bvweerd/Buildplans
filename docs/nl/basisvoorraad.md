@@ -33,8 +33,8 @@ gescheiden: twee bakken, of op elk doosje een sticker.
 
 ## 1 · Houtschroeven (*träskruv*): planken op regels en klampen
 
-![träskruv 4 × 35, voldraad](img/basisvoorraad/traskruv-4x35.svg)
-![träskruv 4 × 50, deeldraad](img/basisvoorraad/traskruv-4x50.svg)
+![träskruv 4 × 35, voldraad](img/traskruv-4x35.svg)
+![träskruv 4 × 50, deeldraad](img/traskruv-4x50.svg)
 
 Verzonken kop, torx **TX20**, Ø 4 mm. Tot ± 40 mm voldraad, langer met deeldraad.
 
@@ -50,8 +50,8 @@ Voorboren: in de buurt van een kopse kant (± 3 cm) en in hardhout met Ø 2,5 mm
 
 ## 2 · Constructieschroeven (*konstruktionsskruv*): regels, staanders, frames
 
-![konstruktionsskruv 5 × 80, deeldraad](img/basisvoorraad/konstruktionsskruv-5x80.svg)
-![konstruktionsskruv 6 × 140, deeldraad](img/basisvoorraad/konstruktionsskruv-6x140.svg)
+![konstruktionsskruv 5 × 80, deeldraad](img/konstruktionsskruv-5x80.svg)
+![konstruktionsskruv 6 × 140, deeldraad](img/konstruktionsskruv-6x140.svg)
 
 Verzonken kop met freesribben, deeldraad, freespunt. Ø 5 mm met **TX25**, Ø 6 mm met **TX30**. Dit zijn de echte
 werkpaarden: de **5 × 80** komt in 73 van de 115 ontwerpen voor.
@@ -71,7 +71,7 @@ de rest pas als een project erom vraagt.
 
 ## 3 · Terrasschroeven (*trallskruv*): alleen buiten
 
-![trallskruv RVS 4,2 × 55](img/basisvoorraad/trallskruv-4.2x55.svg)
+![trallskruv RVS 4,2 × 55](img/trallskruv-4.2x55.svg)
 
 Kleine verzonken kop (valt weg in het hout), deeldraad, freespunt, torx **TX20**, **RVS A2**.
 
@@ -83,9 +83,9 @@ Kleine verzonken kop (valt weg in het hout), deeldraad, freespunt, torx **TX20**
 
 ## 4 · Slotbouten, moeren en ringen (*slottbult*, *mutter*, *bricka*)
 
-![slottbult M10 × 110](img/basisvoorraad/slotbout-M10x110.svg)
-![slottbult M8 × 110](img/basisvoorraad/slotbout-M8x110.svg)
-![moer en ringen](img/basisvoorraad/moer-ring.svg)
+![slottbult M10 × 110](img/slotbout-M10x110.svg)
+![slottbult M8 × 110](img/slotbout-M8x110.svg)
+![moer en ringen](img/moer-ring.svg)
 
 **Slotbout DIN 603**: bolle kop, vierkante hals en alleen aan het eind draad (± 2·d + 6 mm). Sla hem met een hamer in
 het gat: de vierkante hals trekt zich vast, zodat de bout niet meedraait als je de moer aandraait. De bolle kop is aan
@@ -107,7 +107,7 @@ Gat: **Ø 11 mm voor M10**, **Ø 9 mm voor M8**. Haaks boren, het liefst met de 
 
 ## 5 · Deuvels en lijm
 
-![houtdeuvel Ø8 × 40](img/basisvoorraad/deuvel-8x40.svg)
+![houtdeuvel Ø8 × 40](img/deuvel-8x40.svg)
 
 | Wat | Gebruikt in | Waarvoor | Koop |
 |---|---|---|---|
@@ -119,8 +119,8 @@ deuvel. Koop voor beide de 40 mm; de tool rekent met 25 mm per kant voor de 50 m
 
 ## 6 · Hoekbeslag (*vinkelbeslag*): muurankers en verborgen verbindingen
 
-![vinkelbeslag 70 × 70 × 55](img/basisvoorraad/hoekbeslag-70x70x55.svg)
-![vinkelbeslag 40 × 40 × 20](img/basisvoorraad/hoekbeslag-40x40x20.svg)
+![vinkelbeslag 70 × 70 × 55](img/hoekbeslag-70x70x55.svg)
+![vinkelbeslag 40 × 40 × 20](img/hoekbeslag-40x40x20.svg)
 
 | Maat | Gebruikt in | Waarvoor | Koop |
 |---|---|---|---|
@@ -140,7 +140,7 @@ zoeken).
 
 ## Samengevat: de boodschappenlijst met prijzen
 
-Richtprijzen uit de catalogus van de configurator (`catalogus/bevestiging_se.yaml`, Byggmax/Bauhaus/Hornbach,
+Richtprijzen uit de catalogus van de configurator (`catalogue/fastening_se.yaml`, Byggmax/Bauhaus/Hornbach,
 november 2026), per stuk uitgerekend. In de winkel koop je per verpakking, en grote dozen zijn per stuk vaak
 goedkoper: reken op 10–20 % verschil. Bitjes en boren zitten er niet bij (± 200–300 kr extra).
 
