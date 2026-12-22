@@ -3,7 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import yaml from 'js-yaml';
+import { load } from 'js-yaml';
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const imp = (p) => import(pathToFileURL(path.join(ROOT, p)).href);
@@ -13,7 +13,7 @@ const { bereken, standaardParams } = await imp('configurator/js/bereken.js');
 export const { ontwerpen } = await imp('configurator/js/ontwerpen/index.js');
 export { standaardParams };
 
-const lees = (f) => yaml.load(fs.readFileSync(path.join(ROOT, 'catalogus', f), 'utf8'));
+const lees = (f) => load(fs.readFileSync(path.join(ROOT, 'catalogus', f), 'utf8'));
 export const cat = new Catalogus(lees('virke_se.yaml'), lees('bevestiging_se.yaml'), lees('afwerking_se.yaml'));
 
 export const zoek = (id) => {

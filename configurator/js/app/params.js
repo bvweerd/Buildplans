@@ -2,9 +2,9 @@
 // Zuiver (geen DOM): gedeeld door de configurator en de tools.
 
 /**
- * Leest de URL-parameters van een ontwerp. Onbekende parameters vallen weg; getallen en vinkjes krijgen
- * hun type (vink: "1" = aan).
- * @param {{ parameters: { id: string, type: string }[] }} ontwerp
+ * Leest de URL-parameters van een ontwerp. Onbekende parameters en ongeldige waarden vallen weg (dan geldt de
+ * standaard); getallen worden begrensd zoals in het formulier; vinkjes: "1" = aan.
+ * @param {{ parameters: { id: string, type: string, min?: number, max?: number, opties?: any[] }[] }} ontwerp
  * @param {string | URLSearchParams} [query]
  * @returns {Record<string, any>}
  */
@@ -14,7 +14,10 @@ export function leesParams(ontwerp, query = '') {
   for (const [k, v] of q) {
     const def = ontwerp.parameters.find((x) => x.id === k);
     if (!def) continue;
-    p[k] = def.type === 'getal' ? Number(v) : def.type === 'vink' ? v === '1' : v;
+    if (def.type === 'getal') {
+      if (v.trim() !== '' && Number.isFinite(Number(v))) p[k] = Math.min(def.max ?? Infinity, Math.max(def.min ?? -Infinity, Number(v)));
+    } else if (def.type === 'vink') p[k] = v === '1';
+    else if (!def.opties || def.opties.some((o) => o.waarde === v)) p[k] = v;
   }
   return p;
 }

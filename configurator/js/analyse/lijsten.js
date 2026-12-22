@@ -305,7 +305,7 @@ export function maakAfwerking(delen, cat, afwerkingId) {
   delen = delen.filter((d) => d.afwerken !== false);
   const m2 = delen.reduce((s, d) => s + oppervlak(d) * (d.afwerkFactor ?? 1), 0) / 1e6;
   const regels = [];
-  const a = cat.afw.afwerkingen[afwerkingId];
+  const a = Object.hasOwn(cat.afw.afwerkingen, afwerkingId) ? cat.afw.afwerkingen[afwerkingId] : null;
   if (a && afwerkingId !== 'geen') {
     const liter = (m2 * a.lagen) / a.dekking_m2_per_l * 1.1;
     const vp = a.verpakkingen ?? [];
