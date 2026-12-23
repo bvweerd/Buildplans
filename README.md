@@ -8,6 +8,9 @@ Web configurator with parametric construction drawings for wooden furniture and 
 prices of Swedish DIY stores. Every design gives a 3D model, working drawings, an assembly manual, a cutting plan, a
 shopping list and a cost estimate, and is checked automatically for construction and strength. In English, Dutch and Swedish.
 
+Save designs under a name with **Projects** (kept in your browser only; *Copy link* takes a design to another device). In
+**Shopping & costs**, *Checklist for the store* turns the shopping list into rows to tick on a phone, saved per project.
+
 **Online:** https://bvweerd.github.io/Buildplans/ · **Gallery:** [`gallery/`](https://bvweerd.github.io/Buildplans/gallery/)
 
 The strength checks are simplified and indicative: check sizes, strength and safety yourself before you build.

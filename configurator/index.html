@@ -35,6 +35,7 @@
       <span data-t>Design</span>
       <select id="design"></select>
     </label>
+    <button type="button" class="button silent" id="projects" aria-haspopup="dialog"><span data-t>Projects</span> <strong id="projectName"></strong></button>
   </header>
 
   <main class="layout">
@@ -90,6 +91,7 @@
       <span class="total" id="total"></span>
       </div>
       <button type="button" class="status" id="status"></button>
+      <div class="notice" id="notice" role="status"></div>
 
       <div class="tab" id="panel_3d" role="tabpanel" aria-labelledby="tab_3d" data-tab="3d">
         <div class="viewer" id="viewer" tabindex="0" role="group" data-t-aria aria-label="3D model. Page Down and Page Up pick a part, Enter goes to its settings, the arrows turn the model."></div>
@@ -130,8 +132,9 @@
       </div>
 
       <div class="tab" id="panel_purchase" role="tabpanel" aria-labelledby="tab_purchase" data-tab="purchase" hidden>
-        <div class="beam"><span class="hint" data-t-html>Prices are indicative – adjust them in <code>catalogue/*.yaml</code></span><span class="space"></span><button class="button silent" id="dlPurchase">CSV</button></div>
+        <div class="beam"><span class="hint" id="priceHint" data-t-html>Prices are indicative – adjust them in <code>catalogue/*.yaml</code></span><span class="space"></span><button type="button" class="button silent toggle" id="showChecklist" aria-pressed="false" data-t>Checklist for the store</button><button class="button silent" id="dlPurchase">CSV</button></div>
         <div id="purchase" class="content"></div>
+        <div id="checklist" class="content checklist" hidden></div>
       </div>
 
       <div class="tab" id="panel_sales" role="tabpanel" aria-labelledby="tab_sales" data-tab="sales" hidden>
@@ -144,6 +147,13 @@
     </section>
   </main>
 
+  <dialog id="projectDialog" aria-labelledby="projectTitle">
+    <div class="dialogHead"><h2 id="projectTitle" tabindex="-1" autofocus data-t>Projects</h2><button type="button" class="button silent" data-do="close" data-t>Close</button></div>
+    <div class="notice" id="noticeDialog" role="status"></div>
+    <div id="projectNow"></div>
+    <ul id="projectList"></ul>
+    <p class="hint" data-t>Projects are kept in this browser only. Clearing the browser data removes them; a copied link is a way to keep or share a design.</p>
+  </dialog>
   <div id="say" class="unseen" role="status"></div>
   <div id="printPages" class="printPages"></div>
   <script type="module" src="js/app/start.js"></script>

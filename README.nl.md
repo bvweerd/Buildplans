@@ -6,6 +6,10 @@ Webconfigurator voor parametrische bouwtekeningen van houten meubels en tuinbouw
 van Zweedse bouwmarkten. Per ontwerp: 3D-model, werktekeningen, montagehandleiding, zaagplan, inkooplijst en
 kostenraming, plus automatische controle van constructie en sterkte.
 
+Met **Projecten** bewaar je ontwerpen onder een naam (alleen in je eigen browser; met *Link kopiëren* neem je een ontwerp mee
+naar een ander apparaat). Onder **Inkoop & kosten** maakt *Afvinklijst voor de winkel* van de inkooplijst rijen om op je
+telefoon af te vinken, bewaard per project.
+
 **Online:** https://bvweerd.github.io/Buildplans/?lang=nl · **Galerij:** https://bvweerd.github.io/Buildplans/gallery/
 
 De sterktecontrole is vereenvoudigd en indicatief: controleer maten, sterkte en veiligheid zelf voordat je bouwt.
