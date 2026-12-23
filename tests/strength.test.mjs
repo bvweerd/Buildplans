@@ -103,3 +103,16 @@ test('uplift and permit are told', () => {
   assert.ok(design('carport', { length: 8000, depth: 4950 }).messages.some((m) => m.code === 'permit.plan'));
   assert.ok(design('carport', { length: 8000, depth: 4950, lShape: 'left', lWidth: 5000, lLength: 5000 }).messages.some((m) => m.code === 'permit.required'));
 });
+
+test('sagging: every hinged door is checked, also when its hinges are set outside the leaf', () => {
+  for (const [id, p] of /** @type {[string, any][]} */ ([['interiorDoor', {}], ['exteriorDoor', {}], ['gardenHouse', {}], ['bookcase', { doors: true }]])) {
+    const checks = design(id, p).hingeCheck;
+    assert.ok(checks?.length, `${id}: no hinge check`);
+    for (const c of checks) assert.ok(c.kg > 0 && c.a > 0 && c.wide > 0 && c.Rd > 0, `${id}: ${JSON.stringify(c)}`);
+  }
+  // interior door by hand: H = (1.35 · G · e + 1.5 · 400 N · width) / a
+  const [d] = design('interiorDoor').hingeCheck;
+  near(d.H, (1.35 * d.kg * 9.81 * d.e + 1.5 * 400 * d.wide) / d.a);
+  const low = design('nightstand', { width: 320, height: 580, depth: 250, upright: '45x70', shelf: '45x95', glued: true, doors: true, sidePanel: 'open', rows: 1, backWall: false, legHeight: 260 });
+  assert.ok(low.messages.some((m) => m.code === 'strength.hinge'), 'hinges 113 mm apart: warning');
+});

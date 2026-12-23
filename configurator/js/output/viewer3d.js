@@ -238,9 +238,9 @@ export class Viewer {
     this.grid.position.set(this.centreOf.x, this.centreOf.y, min[2] - 1);
     this.scene.add(this.grid);
 
+    if (this.picked) this.highlight(-1, []);   // the app picks again: numbers can have moved
     if (this.designId !== res.design.id) { this.designId = res.design.id; this.fitting(res); }
     this.setExplode(this.explode);
-    if (this.picked) this.highlight(-1, []);   // the app picks again: numbers can have moved
   }
 
   fitting(res) {

@@ -1,6 +1,6 @@
 // Loads on small buildings, after SS-EN 1991 with the Swedish choices of BFS 2024:6 (Boverket): snow, wind, uplift,
 // footings and the thrust of a gable roof. Characteristic values in kN, kN/m² and m unless a name says otherwise.
-// Sources, worked examples and boundary cases: tests/loads.test.mjs. Indicative: a structural engineer decides.
+// Sources, worked examples and boundary cases: tests/strength.test.mjs. Indicative: a structural engineer decides.
 import { rad } from './geo.js';
 
 /** Partial factors: variable load, permanent load unfavourable and favourable (BFS 2024:6 table 3:1, safety class 3). */

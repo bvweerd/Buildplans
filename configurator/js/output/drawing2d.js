@@ -611,7 +611,7 @@ function pageCutPlan(res, page, options) {
   out += txt(tx, ty, '* prices Byggmax/Bauhaus 2026-11 – check before buying', { size: 2, fill: '#555' });
   const tb = res.cutPlan.total; ty += 6;
   out += txt(tx, ty, 'MATERIAL BALANCE', { size: 3, weight: 'bold' }); ty += 2;
-  const pc = (x) => (tb.boughtM > 0 ? `${((x / tb.boughtM) * 100).toFixed(1).replace(".", ",")}%` : "—");
+  const pc = (x) => (tb.boughtM > 0 ? `${nl(((x / tb.boughtM) * 100).toFixed(1))}%` : "—");
   out += tableData(tx, ty, [{ t: '', w: 70 }, { t: 'm', w: 22, r: true }, { t: '', w: 20, r: true }], [
     ['Bought', nl(tb.boughtM.toFixed(2)), "100%"],
     ['Saw cut + cross-cut', nl(tb.sawM.toFixed(2)), pc(tb.sawM)],

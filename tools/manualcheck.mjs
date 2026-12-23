@@ -18,6 +18,7 @@ for (const id of ids) {
   const x = runDesign(search(id), {});
   if (x.exception) { console.log(`✗ ${id}: exception ${x.exception.message}`); bad++; continue; }
   const svgs = makeManual(x.r), errors = [];
+  let cells = 0;
   for (let i = 0; i < svgs.length; i++) {
     await pg.setContent(`<body style="margin:0">${svgs[i]}</body>`);
     const r = await pg.evaluate(() => {
@@ -26,15 +27,17 @@ for (const id of ids) {
       for (const e of els) {
         const bb = e.getBBox(), what = e.tagName === 'text' ? `text "${e.textContent.slice(0, 40)}"` : e.tagName;
         if (bb.x < vb.x - tol || bb.y < vb.y - tol || bb.x + bb.width > vb.width + tol || bb.y + bb.height > vb.height + tol) { out.push(`${what} outside the page`); continue; }
-        const g = e.closest('[data-cell]');
+        const g = e.closest('[data-cel]');
         if (!g || e.parentElement === g && e.tagName === 'rect' && e.getAttribute('stroke') === '#ddd') continue;
-        const [cx, cy, cw, ch] = g.dataset.cell.split(',').map(Number);
+        const [cx, cy, cw, ch] = g.dataset.cel.split(',').map(Number);
         if (bb.x < cx - tol || bb.y < cy - tol || bb.x + bb.width > cx + cw + tol || bb.y + bb.height > cy + ch + tol) out.push(`${what} outside the frame of step ${g.querySelector('text')?.textContent}`);
       }
-      return [...new Set(out)];
+      return { out: [...new Set(out)], cells: svg.querySelectorAll('[data-cel]').length };
     });
-    for (const t of r) errors.push(`page ${i + 1}: ${t}`);
+    cells += r.cells;
+    for (const t of r.out) errors.push(`page ${i + 1}: ${t}`);
   }
+  if (!cells) errors.push('no step with a frame (data-cel) found');
   if (errors.length) { bad++; console.log(`✗ ${id}\n  ${errors.slice(0, 8).join('\n  ')}${errors.length > 8 ? `
   … and ${errors.length - 8} more` : ''}`); }
 }

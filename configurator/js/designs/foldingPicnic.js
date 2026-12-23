@@ -136,7 +136,7 @@ export default {
     b.infoLine('Pivot point', `${Math.round(-P[0])} mm behind the front of the seat, ${Math.round(P[1])} mm high; rotation angle 105°`);
     b.step('Cut all parts (cut-list). Folding arms: 2 holes for the ledge and the pivot hole exactly as in the drawing (use the first as a template).');
     b.step('For each bench make two side frames (front leg, pivot post, rear leg, seat rail; carriage bolts) and join them with the long rails and corner blocks. Screw the seat boards on from below.');
-    b.step('Leaf: screw boards from below onto the ledges. Arm with 2 carriage bolts to the outer ledges.');
+    b.step('Table top: screw boards from below onto the ledges. Arm with 2 carriage bolts to the outer ledges.');
     b.step('Hang the top on the pivot post with the pivot bolt (lock nut, washers on both sides of the arm). Screw the stop blocks so that the arm is horizontal in the table position and leans back 15° in the bench position.');
   },
 };

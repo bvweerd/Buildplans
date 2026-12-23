@@ -28,7 +28,7 @@ export const cSideTable = { // #42
     const n = ys.length;
     b.glue(Math.ceil((3 * (n - 1) * t * L * 1e-6 * 200) / 5) + 4);
     b.extraTime.push({ label: '3 glue panels + sand flat', min: 3 * (15 + (n - 1) * 6) });
-    b.bending({ name: 'Leaf (cantilevered, laptop 5 kg)', L: L - t, t, w: W, n: 1, P: 50, kind: 'cantilever' });
+    b.bending({ name: 'Table top (cantilevered, laptop 5 kg)', L: L - t, t, w: W, n: 1, P: 50, kind: 'cantilever' });
     b.message('info', 'Join the corners with glue + dowels Ø8 (or a few countersunk screws with wooden plugs). The table is stable as long as the foot is under the sofa.');
     b.size('front', [-L / 2, 0, H], [L / 2, 0, H], 'h', 'upper', 0);
     b.size('front', [L / 2, 0, 0], [L / 2, 0, H], 'v', 'right', 0);

@@ -209,7 +209,7 @@ function strengthAndInfo(p, b, k) {
   const steps = [-xInner, ...midX.map((x) => x + tr / 2), xInner].sort((a, c) => a - c);
   let maxField = 0; for (let i = 1; i < steps.length; i++) maxField = Math.max(maxField, steps[i] - steps[i - 1]);
   const spanTop = top.type === 'boards' ? (top.direction === 'width' ? 2 * Y - tr : maxField) : Math.min(maxField, 2 * Y - tr);
-  b.bending({ name: 'Leaf (100 kg / hammer in the middle of a span)', L: spanTop, t: tt, w: top.wStrength ?? 300, n: top.type === 'boards' ? 2 : 1, P: 1000 });
+  b.bending({ name: 'Table top (100 kg / hammer in the middle of a span)', L: spanTop, t: tt, w: top.wStrength ?? 300, n: top.type === 'boards' ? 2 : 1, P: 1000 });
   b.bending({ name: 'Long top rail', L: 2 * (X - wl), t: wr, w: tr, n: 2, P: 2000 });
 
   // ---- sizes ----
