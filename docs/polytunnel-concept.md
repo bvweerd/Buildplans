@@ -29,8 +29,8 @@ half). **That is an assumption**: the standard does not mention the pointed arch
    too: a red message.
 
 Few controls; the design picks the rest, per arch spacing from wide to narrow: the chosen system, the other one (yellow
-message), then support rows. The tie holds the feet together: less thrust, fewer arches and footings (gothic 5 m, full snow: 9
-arches and 22 footings instead of 13 and 30), but headroom ± 1.95 m. Up to ± 2.2 kN a single tie with 3 screws per side; above
+message), then support rows. The tie holds the feet together: less thrust, fewer arches and footings (gothic 5 m,
+full snow: 13 arches over 8.5 m; without a tie it does not reach the strength), but headroom ± 1.95 m. Up to ± 2.2 kN a single tie with 3 screws per side; above
 that a double tie with 1 or 2 carriage bolts M10 per side through a 150 block (± 6 / 10 kN).
 
 Arch spacing follows the standard sheet of 2100 (+ 10 mm H-profile) over 2, 3 or 4 bays: 1055, 703 or 527 mm; the length goes in
@@ -39,9 +39,15 @@ whole sheets, with film too. When single laths fail, or pass only with a block i
 
 ## The arch: two ways to fail
 
-- **Bending of the arch** → distance between the laths (block height hk): σ = M / (d · A_lath) + N / (2 · A_lath).
+- **Bending of the arch** → distance between the laths (block height hk): one lath in tension, the other in compression,
+  σ = M / (d · A_lath) ± N / (2 · A_lath).
 - **Shear (Vierendeel)** → the laths bend between two blocks: σ = (V/2) · (free length / 2) / W_lath. Higher blocks do not help,
   only a shorter free length: a **block length per segment**, long at feet and posts, short elsewhere.
+
+Both together (EN 1995-1-1 6.2.3 and 6.2.4): σt / ft,d + σm / fm,d ≤ 1 and (σc / fc,d)² + σm / fm,d ≤ 1. The laths are ripped from
+45 × 95, so they count as **C14** (EN 338: fm 14, ft 7.2, fc 16 N/mm²) in service class 3. kmod 0.65 for snow (medium) and 0.9 for
+wind as the main action (instantaneous: Svenskt Trä, *Dimensionering av träkonstruktioner* part 2, 2019, table 2.1). The app shows
+the share used as an equivalent bending stress. The axial force relieves the tension lath under snow; that is left out.
 
 Order: lath thickness from the bending radius (± r/120) → hk as small as possible → block length per segment → only then arches
 closer. Blocks stay 45 × 45 (± 2 × the lath): higher makes a truss a home builder does not saw, a piece of lath makes it weak.

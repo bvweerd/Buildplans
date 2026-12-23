@@ -113,6 +113,7 @@ Check them before you deliver a design. `[auto]` = checked by `analysis/verify.j
   **Friggebod defaults: ≤ 15 m² and ridge ≤ 3.0 m.** Say when a footing has to reach below the frost line.
 - **Polytunnel** (reasons and formulas: [docs/polytunnel-concept.md](docs/polytunnel-concept.md)):
   - ladder arch lath – blocks – lath, ripped from 45 × 95, joints staggered and on a block; no multi-layer laminate.
+  - laths count as C14 (ripped, outdoors), tension + bending together (docs, "two ways to fail"); never a fixed 12 or 16 N/mm².
   - order: blocks higher for bending, longer (less free lath) for shear per segment, only then arches closer together.
   - blocks 45 × 45, straight, bow l²/8r ≤ 1 mm (± 150 at r 2.9 m), no solid block over a segment, no pieces of lath.
   - glued double laths when one layer fails or only just passes; "one layer" stays a choice.

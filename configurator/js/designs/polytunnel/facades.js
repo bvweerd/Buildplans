@@ -1,7 +1,7 @@
 import { MAXL, kskr } from '../../blocks/beam.js';
 import { greenhouseDoor } from '../../blocks/door.js';
 import { WIND_QP } from '../../blocks/parameters.js';
-import { elasticity } from '../../core/strength.js';
+import { bendingStrength, elasticity } from '../../core/strength.js';
 import { inside, norm, spaceIndex } from '../../core/geo.js';
 import { BX, LAT, PC_B, ZC, normFrom } from './structure.js';
 import { RG, nl } from './helpers.js';
@@ -34,7 +34,7 @@ export function facadeSizes(b, p, k) {
   // same rule as b.bending: equivalent point load 0.625·q·L in the middle, factor 1.5 and L/200. Studs: 45 × 70 flat in the wall or 45 × 95
   // on edge (95 deep, inwards)
   const studLoad = (a) => 0.625 * ((qp * NB.kfi * 0.85 * a) / 1000) * Hst;   // KFI on γ through the load
-  const studOk = (a, t, w) => (1.5 * studLoad(a) * Hst) / 4 / ((w * t * t) / 6) <= 12 && (studLoad(a) * Hst ** 3) / (48 * elasticity({ t, w, outdoor: true }) * ((w * t ** 3) / 12)) <= Hst / 200;
+  const studOk = (a, t, w) => (1.5 * studLoad(a) * Hst) / 4 / ((w * t * t) / 6) <= bendingStrength({ t, w, serviceClass: 2, outdoor: true }) && (studLoad(a) * Hst ** 3) / (48 * elasticity({ t, w, outdoor: true }) * ((w * t ** 3) / 12)) <= Hst / 200;
   const distance = (t, w) => { let a = 600; while (a > 300 && !studOk(a, t, w)) a -= 25; return a; };
   const sp70 = distance(45, 70), sp95 = distance(95, 45);
   // the lightest solution (timber per metre of wall), and 45 × 70 only when it is strong enough

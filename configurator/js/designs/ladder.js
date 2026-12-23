@@ -73,7 +73,7 @@ function buildLadder(p, b, preset) {
       for (const s of [1, -1]) b.hole({ pos: [s * (xi - 10), yc, z], dir: [s, 0, 0], d: 27, L: 10 + Math.min(15, ts - 10), label: 'hole Ø27 for the rung (+ glue)' });
       b.glue(2);
     }
-    b.bending({ name: 'Rung (wet towels, 5 kg)', L: 2 * xi, t: 27, w: 27, n: 1, P: 50 });
+    b.bending({ name: 'Rung (wet towels, 5 kg)', L: 2 * xi, t: 27, w: 27, round: true, n: 1, P: 50 });
   } else {
     const { t: tp, w: wp } = parseSize(p.board);
     const kl = '21x43', { t: tk, w: wk } = parseSize(kl);

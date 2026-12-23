@@ -129,7 +129,7 @@ does not protect it. `/galerij/` redirects to `/gallery/`.
 | Screws | start and end in timber, do not stick out; 2 per crossing for boards ≥ 70 mm; not through a high rail |
 | Coherence | parts touch or are joined, and every part is fixed to something |
 | Hardware | on timber; hinges on one axis; what opens has a handle |
-| Strength | bending stress and deflection with fm,k and E of the strength class (C14, C24; `core/strength.js`, `b.bending`); limits in the messages |
+| Strength | bending stress and deflection with fm,k and E of the strength class (C14, C24; `core/strength.js`, `b.bending`; a round rod with `round: true`); limits in the messages |
 | Tipping | load on the end or against the back, against the own weight |
 
 Prices, availability and planed sizes (21 or 22 mm) differ per shop: they are indicative and come from `catalogue/`. Notes:

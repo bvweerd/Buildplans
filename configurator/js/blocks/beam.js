@@ -1,6 +1,6 @@
 // Beams and structural screws: shared rules for the large designs (carport, greenhouse, garden house).
 
-import { bendingStrength, creep, elasticity, GAMMA_D, shopGrade } from '../core/strength.js';
+import { bendingStrength, creep, elasticity, GAMMA_D, ROUND, shopGrade } from '../core/strength.js';
 
 /** Longest length for sale (5400) minus sawing loss. */
 export const MAXL = 5390;
@@ -20,9 +20,9 @@ export const lasting = (t, w) => furniture(t, w, { duration: 'long' });
 export const kskr = (L) => (L <= 120 ? 'structuralScrew5' : L <= 200 ? 'structuralScrew6' : 'structuralScrew8');
 
 /** Does a beam (t high, w wide) carry line load q (N/mm) over L? Same rule as b.bending (point load equivalent); g = γ on the load. */
-export function fits(t, w, L, q, g = 1.5, { grade = 'C24', fmd = FMD, creepF = 1, deflLimit = 200 } = {}) {
-  const Pq = 0.625 * q * L, M = (Pq * L) / 4, sig = (g * M) / ((w * t * t) / 6);
-  const d = (Pq * L ** 3) / (48 * elasticity({ t, w, grade }) * ((w * t ** 3) / 12)) * creepF;
+export function fits(t, w, L, q, g = 1.5, { grade = 'C24', fmd = FMD, creepF = 1, deflLimit = 200, round = false } = {}) {
+  const Pq = 0.625 * q * L, M = (Pq * L) / 4, shape = round ? ROUND : 1, sig = (g * M) / ((shape * w * t * t) / 6);
+  const d = (Pq * L ** 3) / (48 * elasticity({ t, w, grade }) * ((shape * w * t ** 3) / 12)) * creepF;
   return sig <= fmd && d <= Math.max(2, L / deflLimit);
 }
 
