@@ -12,6 +12,7 @@ see [CLAUDE.md](../CLAUDE.md). Browser tools and texts run in English; `UI_LANG=
 | `npm run types` · `npm run layers` | JSDoc types · layers, import cycles, builder API, functions ≤ 150 lines |
 | `npm run translation` | every fixed UI text in Dutch and Swedish, same placeholders |
 | `node tools/translationgaps.mjs sv [-n 10] [design …] [--write] [--strict]` | texts from the models without a translation (± 3 min for all) |
+| `npm run uitest [-- words]` | UI tasks in a real browser: desktop, tablet, phone, all languages, axe; failures → `tools/out/uitest/` |
 | `npm run manualcheck [-- id …]` | every manual fits page and frames |
 | `node tools/review.mjs sideboard --variant "columns=4"` | sweep, images and UI test of one design → `tools/out/` |
 | `node tools/images.mjs sideboard ["columns=4"]` | only its images (3D from 4 sides, drawings) and UI test |

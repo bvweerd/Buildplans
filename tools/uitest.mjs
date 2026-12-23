@@ -1,0 +1,345 @@
+// UI test in a real browser: the tasks a person does, on a desktop and a phone, in every language.
+//
+//   npm run uitest                    all tests; exit code 1 when one fails
+//   npm run uitest -- drag phone      only tests with these words in their name
+//
+// Every test starts in a clean browser profile and fails on a console error, a failed request, a text without translation or
+// a page wider than the screen. Tests wait for something visible or for `data-ready` (calculated and measured), never for a
+// fixed time. A failure leaves a screenshot in tools/out/uitest/.
+import fs from 'node:fs';
+import path from 'node:path';
+import assert from 'node:assert/strict';
+import { createRequire } from 'node:module';
+import { ROOT, startServer, startBrowser } from './server.mjs';
+
+const AXE = fs.readFileSync(createRequire(import.meta.url).resolve('axe-core/axe.min.js'), 'utf8');
+const OUT = path.join(ROOT, 'tools/out/uitest');
+const SIZES = { desktop: { viewport: { width: 1440, height: 900 } }, tablet: { viewport: { width: 768, height: 1024 } }, phone: { viewport: { width: 375, height: 812 }, hasTouch: true, isMobile: true } };
+const LANGUAGES = ['en', 'nl', 'sv'];
+const books = Object.fromEntries(['nl', 'sv'].map((l) => {
+  const { ui, designs, model } = JSON.parse(fs.readFileSync(path.join(ROOT, `configurator/i18n/${l}.json`), 'utf8'));
+  return [l, { ...model, ...designs, ...ui }];
+}));
+
+/** @type {{ name: string, size: string, language: string, scheme: string, run: (u: any) => Promise<void> }[]} */
+const tests = [];
+const test = (name, run, { sizes = ['desktop', 'phone'], languages = ['en'], scheme = 'light' } = {}) => {
+  for (const size of sizes) for (const language of languages) tests.push({ name: `${name} · ${size} · ${language}${scheme === 'dark' ? ' · dark' : ''}`, size, language, scheme, run });
+};
+
+/** What a test can do with the page. */
+class User {
+  constructor(page, basis, language, size) {
+    Object.assign(this, { page, basis, language, size });
+    /** text in the language of the test */
+    this.t = (s) => (language === 'en' ? s : books[language][s] ?? assert.fail(`no ${language} text for "${s}"`));
+  }
+
+  async open(hash = '#coffeeTable', search = `?lang=${this.language}`) {
+    await this.page.goto(`${this.basis}${search}${hash}`);
+    await this.ready();
+  }
+
+  /** Calculated, shown and measured. */
+  async ready() { await this.page.waitForFunction(() => document.body.dataset.ready, null, { timeout: 60000 }); }
+
+  field(label) { return this.page.locator('#form').getByLabel(this.t(label), { exact: true }).and(this.page.locator('[id^="p_"]')); }
+  button(name) { return this.page.getByRole('button', { name: this.t(name) }); }
+  handle(name) { return this.page.locator('.handle').and(this.page.getByRole('slider', { name: this.t(name) })); }
+  async tab(name) { await this.page.getByRole('tab', { name: name === '3D' ? name : this.t(name) }).click(); }
+  title() { return this.page.locator('#partTitle'); }
+  async fill(label, value) { const f = this.field(label); await f.fill(String(value)); await f.press('Tab'); await this.ready(); }
+  link() { return this.page.evaluate(() => location.hash); }
+  async linkHas(part, yes = true) { await this.page.waitForFunction(([p, y]) => location.hash.includes(p) === y, [part, yes]); }
+
+  /** Clicks a part in the 3D model: tries points of the view until one with this name is hit. */
+  async pick3d(x = 0.5, y = 0.45) {
+    const b = await this.page.locator('#viewer').boundingBox();
+    await this.page.mouse.click(b.x + b.width * x, b.y + b.height * y);
+    await this.title().waitFor();
+  }
+
+  async noOverflow(where) {
+    const [w, max] = await this.page.evaluate(() => [document.documentElement.scrollWidth, window.innerWidth]);
+    assert.ok(w <= max, `${where}: page is ${w} px wide on a screen of ${max} px`);
+    const [inside, room] = await this.page.locator('body').evaluate(() => { const p = document.querySelector('#panel'); return p ? [p.scrollWidth, p.clientWidth] : [0, 0]; });
+    assert.ok(inside <= room, `${where}: content of the side panel is ${inside} px wide in ${room} px`);
+  }
+
+  async axe(where) {
+    if (!await this.page.evaluate(() => 'axe' in window)) await this.page.evaluate(AXE);
+    const bad = await this.page.evaluate(async () => {
+      const r = await /** @type {any} */ (window).axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'] });
+      return r.violations.filter((v) => ['serious', 'critical'].includes(v.impact)).map((v) => `${v.id}: ${v.nodes.slice(0, 3).map((n) => n.target.join(' ')).join(' | ')}`);
+    });
+    assert.deepEqual(bad, [], `axe, ${where}`);
+  }
+
+  async download(selector) {
+    const [d] = await Promise.all([this.page.waitForEvent('download'), this.page.locator(selector).click()]);
+    return { name: d.suggestedFilename(), data: fs.readFileSync(await d.path()) };
+  }
+}
+
+// ---------- every view, every language ----------
+const TABS = [['3D', '#viewer canvas'], ['Drawings', '#pages .page svg'], ['Instructions', '#manual .page svg'], ['Cut list', '#saw table'], ['Shopping & costs', '#purchase table'], ['Assembly & checks', '#mounting li']];
+async function tour(u) {
+  await u.open();
+  assert.equal(await u.page.locator('html').getAttribute('lang'), u.language);
+  for (const [name, content] of TABS) {
+    await u.tab(name);
+    await u.page.locator(content).first().waitFor();
+    await u.noOverflow(name);
+    if (name !== 'Instructions') await u.axe(name);
+  }
+  await u.tab('3D');
+  await u.pick3d();
+  await u.noOverflow('picked part'); await u.axe('picked part');
+}
+test('all views', tour, { languages: LANGUAGES, sizes: ['desktop', 'phone'] });
+test('all views', tour, { sizes: ['tablet'], languages: ['nl'] });
+test('all views', tour, { scheme: 'dark', languages: ['sv'] });
+
+test('gallery leads to a design', async (u) => {
+  await u.page.goto(`${u.basis}../gallery/?lang=${u.language}`);
+  await u.page.waitForFunction((l) => document.documentElement.lang === l, u.language);
+  await u.noOverflow('gallery'); await u.axe('gallery');
+  await u.page.getByRole('link', { name: u.t('Coffee table') }).first().click();
+  await u.ready();
+  assert.match(await u.link(), /^#coffeeTable/);
+}, { languages: LANGUAGES, sizes: ['phone'] });
+
+// ---------- changing a design ----------
+test('type a length: model, price and link follow', async (u) => {
+  await u.open();
+  const price = await u.page.locator('#total').innerText();
+  await u.fill('Length', 1500);
+  await u.linkHas('length=1500');
+  assert.notEqual(await u.page.locator('#total').innerText(), price);
+  assert.equal(await u.handle('Length').getAttribute('aria-valuenow'), '1500');
+  await u.page.locator('.field[data-param="length"] .standard').click();
+  await u.linkHas('length', false);
+}, { languages: ['en', 'nl'] });
+
+test('drag the length: grows live, one undo step', async (u) => {
+  await u.open();
+  const h = u.handle('Length'), b = await h.boundingBox(), x = b.x + b.width / 2, y = b.y + b.height / 2;
+  await u.page.mouse.move(x, y); await u.page.mouse.down();
+  await u.page.mouse.move(x + 10, y + 4, { steps: 3 }); await u.page.mouse.move(x + 24, y + 10, { steps: 4 });
+  const during = Number(await h.getAttribute('aria-valuenow'));
+  await u.page.waitForFunction(() => Number(document.querySelector('[data-handle=length]').getAttribute('aria-valuenow')) > 1100);
+  await u.page.mouse.up(); await u.ready();
+  const after = Number(await u.field('Length').inputValue());
+  assert.ok(after > 1100 && after >= during, `length ${after}`);
+  await u.button('Undo').click(); await u.ready();
+  assert.equal(await u.field('Length').inputValue(), '1100');
+  assert.ok(await u.button('Undo').isDisabled(), 'the whole drag is one step');
+  await u.button('Redo').click(); await u.ready();
+  assert.equal(await u.field('Length').inputValue(), String(after));
+});
+
+test('pick a leg in the list, make it thicker, back', async (u) => {
+  await u.open();
+  await u.page.locator('#partsBlock summary').click();
+  const row = u.page.locator('#partsList button', { hasText: u.t('Leg') }).first();
+  await row.click();
+  assert.equal(await u.title().innerText(), u.t('Leg'));
+  assert.ok(await u.title().evaluate((e) => e === document.activeElement), 'focus on the title');
+  const facts = await u.page.locator('#partFacts').innerText();
+  await u.page.locator('#p_leg').selectOption('95x95'); await u.ready();
+  assert.notEqual(await u.page.locator('#partFacts').innerText(), facts);
+  assert.equal(await u.page.locator('#p_leg').isVisible(), true);
+  assert.equal(await u.page.locator('#p_topGap').isVisible(), false, 'settings of other parts are out of sight');
+  await u.button('Whole design').click();
+  assert.ok(await row.evaluate((e) => e === document.activeElement), 'focus back on the row');
+  assert.equal(await u.field('Length').isVisible(), true);
+}, { languages: LANGUAGES });
+
+test('pick on the drawing: also picked in 3D and in the panel', async (u) => {
+  await u.open();
+  await u.tab('Drawings');
+  await u.page.locator('#pages [data-part]').last().waitFor();
+  await u.page.locator('#pages .page').first().locator('[data-part]').first().dispatchEvent('click');
+  const name = await u.title().innerText();
+  assert.ok(await u.page.locator('#pages .picked').count() > 0);
+  await u.tab('3D');
+  assert.equal(await u.title().innerText(), name);
+  await u.pick3d();
+  assert.ok((await u.title().innerText()).length > 2);
+});
+
+test('everything with the keyboard', async (u) => {
+  await u.open();
+  await u.page.locator('#viewer').focus();
+  await u.page.keyboard.press('PageDown');
+  const first = await u.title().innerText();
+  assert.match(await u.page.locator('#say').innerText(), new RegExp(first));
+  await u.page.keyboard.press('PageDown');
+  assert.notEqual(await u.title().innerText(), first);
+  await u.page.keyboard.press('PageUp');
+  assert.equal(await u.title().innerText(), first);
+  await u.page.keyboard.press('Enter');
+  assert.ok(await u.title().evaluate((e) => e === document.activeElement));
+  await u.page.keyboard.press('Escape');
+  assert.equal(await u.page.locator('#partView').isVisible(), false);
+  assert.ok(await u.page.locator('#viewer').evaluate((e) => e === document.activeElement));
+  const h = u.handle('Height'); await h.focus();
+  await u.page.keyboard.press('ArrowUp'); await u.page.keyboard.press('Shift+ArrowUp'); await u.ready();
+  assert.equal(await h.getAttribute('aria-valuenow'), '530');
+  assert.equal(await u.field('Height').inputValue(), '530');
+  await u.page.keyboard.press('Control+z'); await u.ready();
+  assert.equal(await u.field('Height').inputValue(), '430');
+  await u.page.getByRole('tab', { name: '3D' }).focus();
+  await u.page.keyboard.press('ArrowRight');
+  await u.page.locator('#pages .page svg').first().waitFor();
+}, { sizes: ['desktop'] });
+
+test('typing goes on while the design changes', async (u) => {
+  await u.open();
+  await u.field('Length').focus(); await u.field('Length').fill('1300'); await u.page.keyboard.press('Tab');
+  const at = await u.page.evaluate(() => document.activeElement.outerHTML);
+  await u.ready();
+  assert.equal(await u.page.evaluate(() => document.activeElement.outerHTML), at, 'the focus stays');
+}, { sizes: ['desktop'] });
+
+test('choose by picture', async (u) => {
+  await u.open('#carport');
+  const pictures = u.page.locator('.field[data-param="lShape"] .pictures button');
+  assert.equal(await pictures.count(), 3);
+  assert.equal(await u.page.locator('#p_lWidth').isVisible(), false, 'the wing has no size without a wing');
+  await pictures.nth(1).click(); await u.ready();
+  await u.linkHas('lShape=left');
+  assert.equal(await u.page.locator('#p_lShape').inputValue(), 'left');
+  assert.equal(await u.page.locator('#p_lWidth').isVisible(), true);
+});
+
+test('more options stay open and say what differs', async (u) => {
+  await u.open();
+  const more = u.page.locator('details.more').last();
+  assert.equal(await u.page.locator('#p_topRipping').isVisible(), false);
+  await more.locator('summary').click();
+  await u.page.locator('#p_topRipping').click(); await u.ready();
+  assert.match(await more.locator('summary').innerText(), /1 changed/);
+  assert.equal(await u.page.locator('#p_topRipping').isVisible(), true);
+});
+
+// ---------- keeping and sharing ----------
+test('reload keeps design, settings, offcuts and language', async (u) => {
+  await u.open('#nightstand');
+  await u.fill('Height', 600);
+  await u.page.locator('#stockBlock summary').click();
+  await u.page.locator('#stock').fill('45x95 1200, 800'); await u.ready();
+  await u.linkHas('height=600');
+  await u.page.goto(u.page.url().replace(/\?lang=\w+/, '')); await u.ready();
+  assert.equal(await u.page.locator('html').getAttribute('lang'), u.language);
+  assert.equal(await u.page.locator('#design').inputValue(), 'nightstand');
+  assert.equal(await u.field('Height').inputValue(), '600');
+  assert.equal(await u.page.locator('#stock').inputValue(), '45x95 1200, 800');
+}, { languages: ['sv'] });
+
+test('a link of the Dutch version opens the same design', async (u) => {
+  await u.open('#salontafel?lengte=1400&hoogte=450');
+  assert.equal(await u.field('Length').inputValue(), '1400');
+  assert.equal(await u.field('Height').inputValue(), '450');
+  await u.linkHas('#coffeeTable?v=2');
+});
+
+test('another design starts clean', async (u) => {
+  await u.open(); await u.pick3d();
+  await u.page.locator('#design').selectOption('gardenBench'); await u.ready();
+  assert.equal(await u.page.locator('#partView').isVisible(), false);
+  assert.ok(await u.button('Undo').isDisabled());
+  assert.match(await u.link(), /^#gardenBench/);
+});
+
+test('downloads are complete and without highlight', async (u) => {
+  await u.open();
+  const plain = await u.download('#dlGlb');
+  await u.pick3d();
+  const glb = await u.download('#dlGlb');
+  assert.equal(glb.data.subarray(0, 4).toString(), 'glTF');
+  assert.equal(glb.data.length, plain.data.length, 'the picked part does not show in the export');
+  assert.equal((await u.download('#dlPng')).data.subarray(1, 4).toString(), 'PNG');
+  assert.match((await u.download('#dlObj')).data.toString(), /^v /m);
+  await u.tab('Drawings');
+  const svg = (await u.download('#dlSvg')).data.toString();
+  assert.match(svg, /^<svg/); assert.doesNotMatch(svg, /data-part|picked/);
+  await u.tab('Cut list');
+  const csv = (await u.download('#dlSaw')).data.toString();
+  assert.match(csv, /Top board/); assert.ok(csv.split('\n').length > 8);
+  await u.tab('Shopping & costs');
+  assert.ok((await u.download('#dlPurchase')).data.length > 200);
+}, { sizes: ['desktop'] });
+
+// ---------- what goes wrong ----------
+test('wrong input: limited with an explanation, never lost', async (u) => {
+  await u.open();
+  const max = await u.field('Length').getAttribute('max');
+  await u.fill('Length', 99999);
+  assert.equal(await u.field('Length').inputValue(), max);
+  assert.match(await u.page.locator('.field[data-param="length"] .limit').innerText(), new RegExp(max));
+  await u.fill('Length', '');
+  assert.equal(await u.field('Length').inputValue(), max, 'an empty field keeps the old value');
+  await u.open('#coffeeTable?v=2&length=abc&leg=nonsense&nothing=1'); await u.page.reload(); await u.ready();
+  assert.equal(await u.field('Length').inputValue(), '1100');
+}, { languages: ['en', 'nl'] });
+
+test('impossible settings: red line above every tab, the last good model stays', async (u) => {
+  await u.open('#cornerLoungeBench');
+  assert.equal(await u.page.locator('#viewer .rejected:not(.adjusted)').count(), 0);
+  await u.page.locator('#p_backHeight').fill('600'); await u.page.locator('#p_backHeight').press('Tab');
+  await u.page.locator('#viewer .rejected:not(.adjusted)').waitFor();
+  await u.tab('Cut list');
+  const line = u.page.locator('#status');
+  assert.match(await line.getAttribute('class'), /error/); assert.match(await line.innerText(), /cannot be built/);
+  await line.click();
+  assert.ok(await u.page.locator('#messages .message.error').first().isVisible(), 'the line leads to the message');
+  await u.button('Undo').click(); await u.ready();
+  assert.equal(await u.page.locator('#viewer .rejected:not(.adjusted)').count(), 0);
+});
+
+test('a link that cannot be built says so, also after another design', async (u) => {
+  await u.open(); await u.pick3d();
+  await u.page.evaluate(() => { location.hash = '#cornerLoungeBench?v=2&backHeight=600'; });
+  const box = u.page.locator('#viewer .rejected:not(.adjusted)');
+  await box.waitFor(); await u.ready();
+  assert.doesNotMatch(await box.innerText(), /last valid design/, 'there is no last valid design of this kind');
+  assert.equal(await u.page.locator('#partView').isVisible(), false);
+  await u.button('Defaults').click(); await u.ready();
+  assert.equal(await box.count(), 0);
+});
+
+// ---------- running ----------
+const words = process.argv.slice(2);
+const chosen = tests.filter((x) => words.every((w) => x.name.includes(w)));
+fs.rmSync(OUT, { recursive: true, force: true }); fs.mkdirSync(OUT, { recursive: true });
+const server = await startServer(), browser = await startBrowser(), t0 = Date.now();
+let failed = 0;
+
+async function one(x) {
+  const context = await browser.newContext({ ...SIZES[x.size], colorScheme: /** @type {any} */ (x.scheme), locale: 'en-GB', acceptDownloads: true, reducedMotion: 'reduce' });
+  context.setDefaultTimeout(20000);
+  const page = await context.newPage(), errors = [], start = Date.now();
+  page.on('pageerror', (e) => errors.push(e.message));
+  page.on('console', (m) => { if (m.type() === 'error' && !m.text().startsWith('Failed to load resource')) errors.push(m.text()); });
+  page.on('response', (r) => { if (r.status() >= 400) errors.push(`${r.status()} ${r.url()}`); });
+  page.on('requestfailed', (r) => { if (r.failure()?.errorText !== 'net::ERR_ABORTED') errors.push(`${r.url()}: ${r.failure()?.errorText}`); });
+  let problem = null;
+  try {
+    await x.run(new User(page, server.basis, x.language, x.size));
+    const lacking = await page.evaluate(() => /** @type {any} */ (window).missing?.() ?? []);
+    assert.deepEqual(lacking, [], 'texts without translation');
+    assert.deepEqual(errors, [], 'console errors or failed requests');
+  } catch (e) {
+    problem = e; failed++;
+    await page.screenshot({ path: path.join(OUT, `${x.name.replace(/[^\w]+/g, '-')}.png`) }).catch(() => {});
+  }
+  console.log(`${problem ? '✗' : '✓'} ${x.name} (${((Date.now() - start) / 1000).toFixed(1)} s)${problem ? `\n    ${String(problem.stack ?? problem).split('\n').slice(0, 14).join('\n    ')}${errors.length ? `\n    console: ${errors.join(' | ')}` : ''}` : ''}`);
+  await context.close();
+}
+
+const queue = [...chosen], workers = Math.min(3, queue.length);
+await Promise.all(Array.from({ length: workers }, async () => { for (let x = queue.shift(); x; x = queue.shift()) await one(x); }));
+await browser.close(); server.close();
+console.log(`\n${chosen.length - failed} of ${chosen.length} tests passed in ${((Date.now() - t0) / 1000).toFixed(0)} s`);
+process.exit(failed || !chosen.length ? 1 : 0);

@@ -23,6 +23,7 @@ const addTo = (s, where) => { if (s && /\p{L}/u.test(s) && !keys.has(s)) keys.se
 // HTML
 const html = read('configurator/index.html');
 for (const m of html.matchAll(/<(\w+)[^>]*\sdata-t(?:-html)?(?:\s[^>]*)?>([\s\S]*?)<\/\1>/g)) addTo(escape(m[2].trim()), 'index.html');
+for (const m of html.matchAll(/data-t-aria\s[^>]*?\baria-label="([^"]+)"/g)) addTo(escape(m[1]), 'index.html');
 for (const m of html.matchAll(/data-t-(title|content|placeholder|alt)\s[^>]*?\b\1="([^"]+)"/g)) addTo(escape(m[2]), 'index.html');
 
 // app modules and gallery

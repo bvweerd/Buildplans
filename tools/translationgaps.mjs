@@ -18,6 +18,8 @@ const { makeDrawings } = await imp('configurator/js/output/drawing2d.js');
 const { makeManual } = await imp('configurator/js/output/manual.js');
 const tabs = await Promise.all(['info', 'saw', 'purchase', 'mounting', 'sales'].map((n) => imp(`configurator/js/app/tabs/${n}.js`)));
 
+const { partsHtml } = await imp('configurator/js/app/partPanel.js');
+
 const args = isMainThread ? process.argv.slice(2) : workerData.args;
 const language = args.find((a) => a === 'nl' || a === 'sv') ?? 'nl';
 const n = Number(args[args.indexOf('-n') + 1]) || (args.includes('-n') ? 0 : 3);
@@ -53,7 +55,8 @@ for (const o of isMainThread ? [] : designs.filter((x) => workerData.ids.include
     if (!x.r) continue;
     const res = { ...x.r, cat };
     const ctx = { cat, design: o };
-    tabs[0].infoHtml(res); tabs[0].verifyHtml(res); tabs[0].messagesHtml(res); tabs[0].rejected(res);
+    tabs[0].infoHtml(res); tabs[0].verifyHtml(res); tabs[0].messagesHtml(res); tabs[0].rejected(res); tabs[0].statusOf(res);
+    partsHtml(res, null);   // names of all parts, also hardware and covering: they can be picked
     tabs[1].sawHtml(res, ctx); tabs[2].purchaseHtml(res, ctx); tabs[3].mountingHtml(res, ctx);
     if (res.sales) tabs[4].salesHtml(res);
     try { makeDrawings(res, OUTPUT); makeManual(res, OUTPUT); } catch (e) { errors++; console.error(`${o.id}: ${e.message}`); }

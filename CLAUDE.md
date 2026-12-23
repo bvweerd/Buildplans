@@ -45,7 +45,7 @@ same result (`configurator/js/app/migrate.js`, `tests/links.test.mjs`). Never ed
    Check in the UI too: drawings legible, nothing outside the sheet, every choice changes the preview, longest texts in
    Dutch and Swedish fit. Every assembly you make separately has its own drawing (`b.begin`/`b.end`).
 4. **Before every commit** (also in CI; run them separately, not through a pipe): `npm test`, `npm run check`,
-   `npm run snapshot`, `npm run types`, `npm run layers`, `npm run translation`; after a
+   `npm run snapshot`, `npm run types`, `npm run layers`, `npm run translation`; after a UI change `npm run uitest`; after a
    change to the manual, steps or assemblies `npm run manualcheck`, also with `UI_LANG=nl` and `UI_LANG=sv`. At the defaults
    every red message and every yellow "adjusted" counts as a fault.
 5. **A deliberate design change**: first the code commit, then `npm run snapshot -- --update` in its own commit that names
@@ -152,6 +152,14 @@ Check them before you deliver a design. `[auto]` = checked by `analysis/verify.j
   flashing ≥ 14° and 40 mm past the architrave; droppbleck above. Sash for insulating glass laminated (2 × 45 × 70, 90 deep),
   glass on setting blocks. Windows and outside doors show their U-value (`insulation.js`); above 1.1 W/m²K an info message
   (BFS 2026:9, buildings heated from 50 m²).
+
+**User interface**
+- A person picks a part on the 3D model, a drawing or in the parts list and edits what belongs to it. Which settings belong to
+  a part is measured (`app/influence.js`), never listed by hand. New parameter: check its step in `app/steps.js`, give it
+  `isVisible` when it does nothing with the current choices.
+- Important choices first, the rest under "More options"; a choice between shapes gets pictures by itself.
+- Every action also works by keyboard and on a phone with the model in view; focus stays where the person was; a drag is one
+  undo step. A warning is never less visible than before.
 
 **Manual**
 - [auto] **Show how to make it**: every assembly in sub-steps per kind of part, hardware drawn and counted in its own step

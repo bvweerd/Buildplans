@@ -30,16 +30,18 @@ function modelBBox(parts, V, extra = []) {
 }
 
 // ---------- elevation ----------
-function elevation(res, V, s, ox, oy, { filling = true, fastening = true, parts = everyShapes(res.model), fix = res.model.fastening, chains = true } = {}) {
+function elevation(res, V, s, ox, oy, { filling = true, fastening = true, parts = everyShapes(res.model), fix = res.model.fastening, chains = true, pick = false } = {}) {
   const map = (p) => { const [a, b] = proj(p, V); return [ox + a * s, oy - b * s]; };
   let out = '';
+  const index = pick ? new Map(everyShapes(res.model).map((d, i) => [d, i])) : null;
   for (const d of drawOrder(parts, V)) for (const v of d.surfaces) {
     if (dot(v.n, V.d) > -1e-6) continue; // rear side
+    const own = index && !d.hole ? ` data-part='${index.get(d)}'` : '';
     const pts = v.pts.map(map).map(([x, y]) => `${f(x)},${f(y)}`).join(' ');
-    if (d.hardware) { out += `<polygon points='${pts}' fill='#4a4a4a' stroke='#111' stroke-width='0.2' stroke-linejoin='round'/>`; continue; }
+    if (d.hardware) { out += `<polygon${own} points='${pts}' fill='#4a4a4a' stroke='#111' stroke-width='0.2' stroke-linejoin='round'/>`; continue; }
     if (d.hole) { out += `<polygon points='${pts}' fill='#2a2622' stroke='#111' stroke-width='0.2' stroke-linejoin='round'/>`; continue; }
     const shade = filling ? Math.round(255 - 18 * (1 - Math.abs(dot(v.n, V.d)))) : 255;
-    out += `<polygon points='${pts}' fill='rgb(${shade},${shade},${Math.max(shade - 4, 0)})' stroke='#111' stroke-width='0.3' stroke-linejoin='round'/>`;
+    out += `<polygon${own} points='${pts}' fill='rgb(${shade},${shade},${Math.max(shade - 4, 0)})' stroke='#111' stroke-width='0.3' stroke-linejoin='round'/>`;
   }
   // glue lines: only where the contact face shows as a line (edge on)
   const whole = parts === everyShapes(res.model);
@@ -189,7 +191,7 @@ function pageOverview(res, page, total, options) {
 
   let out = casing();
   for (const v of ['front', 'side', 'upper']) {
-    out += elevation(res, VIEWS[v], s, ...pos[v]);
+    out += elevation(res, VIEWS[v], s, ...pos[v], { pick: options.pick });
     const bb = bbs[v];
     out += txt((bb.x0 + bb.x1) / 2, v === 'upper' ? bb.y1 + 20 : bb.y1 + 20, VIEWS[v].title, { anchor: 'middle', size: 2.6, weight: 'bold' });
   }
@@ -214,7 +216,7 @@ function pageOverview(res, page, total, options) {
   const bi = modelBBox(parts, VIEWS.iso, kp);
   const si = Math.min((isoX1 - isoX0 - 20) / bi.wa, (isoY1 - isoY0 - 14) / bi.hb);
   const oxI = (isoX0 + isoX1) / 2 - ((bi.a0 + bi.a1) / 2) * si, oyI = (isoY0 + isoY1) / 2 + ((bi.b0 + bi.b1) / 2) * si + 2;
-  out += elevation(res, VIEWS.iso, si, oxI, oyI, { fastening: false });
+  out += elevation(res, VIEWS.iso, si, oxI, oyI, { fastening: false, pick: options.pick });
   out += txt(isoX0 + 2, isoY0 + 4, 'ISOMETRIC (not to scale)', { size: 2.4, weight: 'bold' });
   const cI = [(isoX0 + isoX1) / 2, (isoY0 + isoY1) / 2];
   const placed = [];
@@ -244,7 +246,7 @@ function pageOverview(res, page, total, options) {
 function pageAssembly(res, asm, page, options) {
   // openings of holes (hand hole, nest entrance) in this assembly are drawn too
   const openings = everyShapes(res.model).filter((v) => v.holeIn && asm.parts.includes(v.holeIn) && !(asm.shapes ?? []).includes(v));
-  const parts = inOrder(res.model, [...asm.parts, ...(asm.shapes ?? []), ...openings]), opt = { parts, fix: asm.fix, chains: false };
+  const parts = inOrder(res.model, [...asm.parts, ...(asm.shapes ?? []), ...openings]), opt = { parts, fix: asm.fix, chains: false, pick: options.pick };
   const bv = modelBBox(parts, VIEWS.front), bz = modelBBox(parts, VIEWS.side), bt = modelBBox(parts, VIEWS.upper);
   const M = A3.dimSpace, { x0, x1, y0, ymid, y1, gapX } = A3.field, toW = x1 - x0 - gapX;
   const frontW = Math.max(toW * 0.5, Math.min(toW - 150, (toW * bv.wa) / (bv.wa + bz.wa))), sideW = toW - frontW;

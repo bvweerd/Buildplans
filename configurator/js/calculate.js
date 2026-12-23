@@ -12,14 +12,11 @@ export function defaultParams(design) {
 }
 
 /**
- * @param {import('./types').Design} design
- * @param {Record<string, any>} params   settings (missing ones get the default)
- * @param {import('./core/catalogue.js').Catalogue} cat
- * @param {object} [options]
- * @param {string} [options.stock]  text with own offcuts, e.g. "45x95 1200, 800"
- * @param {any} [options.sales]   {hourlyRate, markup, wear, efficiency} (see analysis/sales.js)
+ * Only the model as the design builds it: no corrections, lists or checks. Quick; for pictures and for measuring what a
+ * setting changes (app/influence.js).
+ * @param {import('./types').Design} design @param {Record<string, any>} params @param {import('./core/catalogue.js').Catalogue} cat
  */
-export function calculate(design, params, cat, options = {}) {
+export function buildModel(design, params, cat) {
   const p = { ...defaultParams(design), ...params };
   const b = new Builder(cat, {
     groups: design.groups(p),
@@ -32,6 +29,19 @@ export function calculate(design, params, cat, options = {}) {
     b.message('error', `The design could not be built: ${e.message}`, 'buildUp.exception');
     console.error(e);
   }
+  return b;
+}
+
+/**
+ * @param {import('./types').Design} design
+ * @param {Record<string, any>} params   settings (missing ones get the default)
+ * @param {import('./core/catalogue.js').Catalogue} cat
+ * @param {object} [options]
+ * @param {string} [options.stock]  text with own offcuts, e.g. "45x95 1200, 800"
+ * @param {any} [options.sales]   {hourlyRate, markup, wear, efficiency} (see analysis/sales.js)
+ */
+export function calculate(design, params, cat, options = {}) {
+  const p = { ...defaultParams(design), ...params }, b = buildModel(design, p, cat);
   b.closeAssemblies();
   b.doubled = doubleUpScrews(b);                // rule: at least 2 screws per crossing in wide boards (safety net)
   b.hidden = hideScrews(b);                   // rule: no screw heads in visible faces

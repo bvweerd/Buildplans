@@ -45,13 +45,13 @@ if (!id) { console.error('usage: node tools/images.mjs <design> ["param=value&â€
   await runDesign(260, 0); shots.push(await v.screenshot());
   await runDesign(260, 0); shots.push(await v.screenshot());
   await runDesign(-260, -220); shots.push(await v.screenshot());
-  // join the images in the browser (no extra dependencies); close the 3D page first, because with software WebGL (CI) Chromium
-  // sometimes cannot capture the second page otherwise
+  // join the images in a browser of its own (no extra dependencies): with software WebGL (CI) Chromium sometimes cannot
+  // capture a page next to or after the one with the 3D view
   await p.close();
-  const m = await b.newPage({ viewport: { width: 1200, height: 900 } });
+  const b2 = await startBrowser(), m = await b2.newPage({ viewport: { width: 1200, height: 900 } });
   await m.setContent(`<body style="margin:0;display:grid;grid-template-columns:1fr 1fr;background:#fff">${shots.map((s, i) => `<div style="position:relative"><img style="width:600px;height:450px;object-fit:cover" src="data:image/png;base64,${s.toString('base64')}"><span style="position:absolute;left:6px;top:4px;font:12px sans-serif;color:#c00">${['front', 'side', 'rear', 'below/above'][i]}</span></div>`).join('')}</body>`);
   await m.screenshot({ path: path.join(map, '3d.png') });
-  await m.close();
+  await b2.close();
 
   // ---- working drawings ----
   await open();

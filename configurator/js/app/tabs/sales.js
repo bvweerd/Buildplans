@@ -21,7 +21,7 @@ export function salesHtml(res) {
       ${v.market ? `<div class="card"><h3>${t('Shop comparison')}</h3><div class="big">${kr(v.market.price)}</div><p>${esc(t(v.market.wording))}<br><small>${esc(v.market.source)}</small></p></div>` : ''}
     </div>
     <h2>${t('Price breakdown')}</h2>
-    <div class="tableWrap"><table><tbody>
+    <div class="tableWrap" tabindex="0"><table><tbody>
       <tr><td>${t('Materials (timber, fasteners, finish)')}</td><td class="n">${kr(v.material)}</td></tr>
       <tr><td>${t('Material mark-up {n}%', { n: ins.markup })} <small>(${t('collection, transport, rejects')})</small></td><td class="n">${kr(v.markup)}</td></tr>
       <tr><td>${t('Tool wear {n} kr/h', { n: ins.wear })}</td><td class="n">${kr(v.wear)}</td></tr>
@@ -31,7 +31,7 @@ export function salesHtml(res) {
       ${rest > 1 ? `<tr><td><small>${t('Of which in usable offcuts (yours to keep)')}</small></td><td class="n"><small>${kr(rest)}</small></td></tr>` : ''}
     </tbody></table></div>
     <h2>${t('Time estimate')}</h2>
-    <div class="tableWrap"><table><thead><tr><th>${t('Work')}</th><th class="n">${t('Time')}</th></tr></thead><tbody>
+    <div class="tableWrap" tabindex="0"><table><thead><tr><th>${t('Work')}</th><th class="n">${t('Time')}</th></tr></thead><tbody>
       ${v.time.lines.map((r) => `<tr><td>${esc(t(r.label))}</td><td class="n">${hours(r.min)}</td></tr>`).join('')}
       <tr class="sum"><td>${ins.efficiency !== 100 ? t('Total at work pace {n}%', { n: ins.efficiency }) : t('Total')}</td><td class="n">${hours(v.hours * 60)}</td></tr>
     </tbody></table></div>

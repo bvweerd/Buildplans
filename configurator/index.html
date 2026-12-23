@@ -39,10 +39,29 @@
 
   <main class="layout">
     <aside class="panel" id="panel">
+      <div class="tools">
+        <button type="button" id="undo" class="button silent" disabled><span aria-hidden="true">↶</span> <span data-t>Undo</span></button>
+        <button type="button" id="redo" class="button silent" disabled><span aria-hidden="true">↷</span> <span data-t>Redo</span></button>
+        <button type="button" id="reset" class="button silent" data-t>Defaults</button>
+        <button type="button" id="share" class="button silent" data-t>Copy link</button>
+      </div>
+      <section id="partView" hidden aria-labelledby="partTitle">
+        <button type="button" id="back" class="button silent"><span aria-hidden="true">←</span> <span data-t>Whole design</span></button>
+        <h2 id="partTitle" tabindex="-1"></h2>
+        <ul id="partFacts"></ul>
+        <p id="partNote" class="hint"></p>
+      </section>
       <p class="description" id="description"></p>
       <form id="form" autocomplete="off"></form>
+      <section id="checks" tabindex="-1" data-t-aria aria-label="Check and messages">
+        <div id="verify"></div>
+        <div id="messages"></div>
+      </section>
+      <details class="extra" id="partsBlock">
+        <summary><span data-t>Parts</span> <small id="partsCount"></small></summary>
+        <div id="partsList"></div>
+      </details>
       <section class="card" id="info"></section>
-      <section id="verify"></section>
       <details class="extra" id="stockBlock">
         <summary data-t>Use my own offcuts</summary>
         <p class="hint" data-t>One line per section, lengths in mm. These are used first (free).</p>
@@ -55,27 +74,26 @@
         <div class="field"><label for="v_wear" data-t>Tool wear</label><span><input type="number" id="v_wear" min="0" step="5"><span class="unit" data-t>kr/h</span></span><span class="hint" data-t>saw blades, drill bits, sanding discs, power</span></div>
         <div class="field"><label for="v_efficiency" data-t>Work pace</label><span><input type="number" id="v_efficiency" min="25" max="200" step="5"><span class="unit">%</span></span><span class="hint" data-t>100 % = time estimate; beginner ± 60 %, experienced ± 130 %</span></div>
       </details>
-      <section id="messages"></section>
-      <div class="actions">
-        <button type="button" id="reset" class="button silent" data-t>Defaults</button>
-        <button type="button" id="share" class="button silent" data-t>Copy link</button>
-      </div>
     </aside>
 
     <section class="workArea">
-      <nav class="tabs" role="tablist">
-        <button role="tab" data-tab="3d" aria-selected="true">3D</button>
-        <button role="tab" data-tab="drawing" data-t>Drawings</button>
-        <button role="tab" data-tab="manual" data-t>Instructions</button>
-        <button role="tab" data-tab="saw" data-t>Cut list</button>
-        <button role="tab" data-tab="purchase" data-t>Shopping &amp; costs</button>
-        <button role="tab" data-tab="sales" data-t>Sales</button>
-        <button role="tab" data-tab="mounting" data-t>Assembly &amp; checks</button>
-        <span class="total" id="total"></span>
-      </nav>
+      <div class="tabRow">
+      <div class="tabs" role="tablist" data-t-aria aria-label="Views of the design">
+        <button role="tab" type="button" id="tab_3d" aria-controls="panel_3d" data-tab="3d" aria-selected="true">3D</button>
+        <button role="tab" type="button" id="tab_drawing" aria-controls="panel_drawing" data-tab="drawing" data-t>Drawings</button>
+        <button role="tab" type="button" id="tab_manual" aria-controls="panel_manual" data-tab="manual" data-t>Instructions</button>
+        <button role="tab" type="button" id="tab_saw" aria-controls="panel_saw" data-tab="saw" data-t>Cut list</button>
+        <button role="tab" type="button" id="tab_purchase" aria-controls="panel_purchase" data-tab="purchase" data-t>Shopping &amp; costs</button>
+        <button role="tab" type="button" id="tab_sales" aria-controls="panel_sales" data-tab="sales" data-t>Sales</button>
+        <button role="tab" type="button" id="tab_mounting" aria-controls="panel_mounting" data-tab="mounting" data-t>Assembly &amp; checks</button>
+      </div>
+      <span class="total" id="total"></span>
+      </div>
+      <button type="button" class="status" id="status"></button>
 
-      <div class="tab" data-tab="3d">
-        <div class="viewer" id="viewer"></div>
+      <div class="tab" id="panel_3d" role="tabpanel" aria-labelledby="tab_3d" data-tab="3d">
+        <div class="viewer" id="viewer" tabindex="0" role="group" data-t-aria aria-label="3D model. Page Down and Page Up pick a part, Enter goes to its settings, the arrows turn the model."></div>
+        <p class="hintBox" id="hint" data-t>Select a part to change it. Drag a size to make the design larger or smaller.</p>
         <div class="beam">
           <label class="slide"><span data-t>Exploded view</span> <input type="range" id="explode" min="0" max="1" step="0.01" value="0"></label>
           <label class="tick"><input type="checkbox" id="showFix" checked> <span data-t>Screws &amp; bolts</span></label>
@@ -87,17 +105,17 @@
         </div>
       </div>
 
-      <div class="tab" data-tab="drawing" hidden>
+      <div class="tab" id="panel_drawing" role="tabpanel" aria-labelledby="tab_drawing" data-tab="drawing" hidden>
         <div class="beam">
           <span class="hint" data-t>A3 landscape · dimensions in mm · first-angle projection</span>
           <span class="space"></span>
           <button class="button" id="print" data-t>Print / PDF</button>
           <button class="button silent" id="dlSvg" data-t>SVGs</button>
         </div>
-        <div id="pages" class="pages"></div>
+        <div id="pages" class="pages" tabindex="0" role="group" data-t-aria aria-label="Drawings. Page Down and Page Up pick a part, Enter goes to its settings."></div>
       </div>
 
-      <div class="tab" data-tab="manual" hidden>
+      <div class="tab" id="panel_manual" role="tabpanel" aria-labelledby="tab_manual" data-tab="manual" hidden>
         <div class="beam">
           <span class="hint" data-t>Assembly instructions · A4 portrait · steps in build order</span>
           <span class="space"></span>
@@ -106,26 +124,27 @@
         <div id="manual" class="pages manual"></div>
       </div>
 
-      <div class="tab" data-tab="saw" hidden>
+      <div class="tab" id="panel_saw" role="tabpanel" aria-labelledby="tab_saw" data-tab="saw" hidden>
         <div class="beam"><span class="space"></span><button class="button silent" id="dlSaw">CSV</button></div>
         <div id="saw" class="content"></div>
       </div>
 
-      <div class="tab" data-tab="purchase" hidden>
+      <div class="tab" id="panel_purchase" role="tabpanel" aria-labelledby="tab_purchase" data-tab="purchase" hidden>
         <div class="beam"><span class="hint" data-t-html>Prices are indicative – adjust them in <code>catalogue/*.yaml</code></span><span class="space"></span><button class="button silent" id="dlPurchase">CSV</button></div>
         <div id="purchase" class="content"></div>
       </div>
 
-      <div class="tab" data-tab="sales" hidden>
+      <div class="tab" id="panel_sales" role="tabpanel" aria-labelledby="tab_sales" data-tab="sales" hidden>
         <div id="sales" class="content"></div>
       </div>
 
-      <div class="tab" data-tab="mounting" hidden>
+      <div class="tab" id="panel_mounting" role="tabpanel" aria-labelledby="tab_mounting" data-tab="mounting" hidden>
         <div id="mounting" class="content"></div>
       </div>
     </section>
   </main>
 
+  <div id="say" class="unseen" role="status"></div>
   <div id="printPages" class="printPages"></div>
   <script type="module" src="js/app/start.js"></script>
 </body>
