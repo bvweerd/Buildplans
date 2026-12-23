@@ -1,30 +1,34 @@
 # Buildplans
 
-[![CI](https://github.com/bvweerd/Buildplans/actions/workflows/ci.yml/badge.svg)](https://github.com/bvweerd/Buildplans/actions/workflows/ci.yml) [![Ko-fi](https://img.shields.io/badge/Ko--fi-steunen-ff5e5b?logo=ko-fi&logoColor=white)](https://ko-fi.com/bvweerd)
+[![CI](https://github.com/bvweerd/Buildplans/actions/workflows/ci.yml/badge.svg)](https://github.com/bvweerd/Buildplans/actions/workflows/ci.yml) [![Ko-fi](https://img.shields.io/badge/Ko--fi-support-ff5e5b?logo=ko-fi&logoColor=white)](https://ko-fi.com/bvweerd)
 
-Webconfigurator voor parametrische bouwtekeningen van houten meubels en tuinbouw, met de standaardmaten en prijzen
-van Zweedse bouwmarkten. Per ontwerp: 3D-model, werktekeningen, montagehandleiding, zaagplan, inkooplijst en
-kostenraming, plus automatische controle van constructie en sterkte.
+[Nederlands](README.nl.md)
 
-**Online:** https://bvweerd.github.io/Buildplans/ · **Galerij:** [`galerij/`](galerij/)
+Web configurator with parametric construction drawings for wooden furniture and outbuildings, using the standard sizes and
+prices of Swedish DIY stores. Every design gives a 3D model, working drawings, an assembly manual, a cutting plan, a
+shopping list and a cost estimate, and is checked automatically for construction and strength. In English, Dutch and Swedish.
 
-## Lokaal
+**Online:** https://bvweerd.github.io/Buildplans/ · **Gallery:** [`gallery/`](https://bvweerd.github.io/Buildplans/gallery/)
+
+The strength checks are simplified and indicative: check sizes, strength and safety yourself before you build.
+
+## Locally
 
 ```bash
-python3 -m http.server 8000     # in de hoofdmap; open http://localhost:8000/configurator/
-npm install                     # alleen voor de controles en tools
-npm run check                   # alle ontwerpen doorrekenen (ook: snapshot, typen, lagen)
+python3 -m http.server 8000     # in the root folder; open http://localhost:8000/configurator/
+npm install                     # only for the checks and tools
+npm run check                   # calculate all designs
 ```
 
-## Documentatie
+## Documentation
 
-- [CLAUDE.md](CLAUDE.md): werkafspraken en ontwerpregels
-- [docs/plan.md](docs/plan.md): aanpak, techniek, mappenstructuur, nieuw ontwerp toevoegen
-- [docs/open_work.md](docs/open_work.md): lopend werk en ideeën
-- [docs/basisvoorraad.md](docs/basisvoorraad.md): basisvoorraad schroeven, bouten en beslag (met tekeningen)
-- [docs/architectuur.md](docs/architectuur.md): pijplijn, lagen, model en afspraken in de code
-- [tools/README.md](tools/README.md): controles en review-gereedschap
+- [docs/fastener-stock.md](docs/fastener-stock.md): a basic stock of screws, bolts and brackets (also [in Dutch](docs/nl/basisvoorraad.md))
+- [docs/joints-and-ergonomics.md](docs/joints-and-ergonomics.md): rules of thumb for joints, and comfortable sizes
+- [docs/glossary.md](docs/glossary.md): shop terms in Swedish, English and Dutch
+- [docs/architecture.md](docs/architecture.md): how the code works, how to add a design
+- [docs/open-work.md](docs/open-work.md): open work and ideas
+- [CLAUDE.md](CLAUDE.md): working agreements and design rules · [tools/README.md](tools/README.md): checks and tools
 
-## Licentie
+## Licence
 
-© 2026 bvweerd – alle rechten voorbehouden; eigen, niet-commercieel gebruik toegestaan. Zie [LICENSE](LICENSE).
+© 2026 bvweerd – all rights reserved; own, non-commercial use allowed. See [LICENSE](LICENSE).

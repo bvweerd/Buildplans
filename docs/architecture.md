@@ -1,0 +1,113 @@
+# Architecture
+
+Every design is one parametric source file; the 3D model, drawings, manual, cutting plan, shopping list, costs and checks
+all follow from it.
+
+## Principles
+
+1. **No build step, no framework.** Static ES modules on GitHub Pages; three.js and js-yaml from `configurator/vendor/`
+   (`npm run vendor`) through an import map. The content security policy holds a hash of that map.
+2. **Deterministic, no DOM.** The whole pipeline runs in Node, so the sweep and the snapshot recalculate every design at
+   hundreds of settings.
+3. **Change behaviour with proof.** A refactor leaves the snapshot equal; a deliberate change updates it in its own commit.
+4. **Meaning as data, not as text.** Parts carry `role` and `visible`, messages a `code`, hardware a kind. Code that filters
+   on the name of a part breaks when somebody renames it.
+5. **A construction used by two designs becomes a block.**
+
+## Pipeline and layers
+
+```
+catalogue/*.yaml ─► design.build(p, b) ─► corrections ─► lists ─► checks ─► output (3D, drawing, manual)
+```
+
+`calculate.js` runs it and returns `res` (`design, params, cat, model, partsList, cutPlan, fastening, finish, costs, limits,
+weight, verify, sales`). `res.model` is the builder itself; output only reads it (the snapshot freezes it to prove that).
+
+A module imports only from its own or a lower layer (`npm run layers`):
+
+| Layer | Folder in `configurator/js/` | Content |
+|---|---|---|
+| 0–2 | `core/`, `currency.js`, `language.js` | geometry, catalogue, loads and strength, the builder (`model.js`), hardware shapes |
+| 3 | `blocks/` | shared constructions |
+| 4 | `designs/` | one file per design or family, a folder for large ones; register in `index.js` |
+| 5 | `analysis/` | `corrections` (changes the model, runs first), `verify`, `stability`, `lists`, `sales` |
+| 6 | `calculate.js` | the pipeline |
+| 7 | `output/` | `svg`, `view`, `drawing2d` (A3/A4), `manual`, `viewer3d` |
+| 8 | `app/` | start, state, settings form, migration, downloads, tabs |
+
+Outside: `catalogue/` (sizes, lengths, prices), `gallery/` (generated), `tests/`, `tools/`.
+
+## The model
+
+Its shape is in `configurator/js/types.d.ts`.
+
+- **Parts** are convex polygons extruded over a thickness (`b.block`, `b.part`, `b.sheet`). `parts` holds only timber and
+  sheet: what is sawn, counted and checked. Hardware is in `hardwareShapes`; cushions, felt, glass and insulation in
+  `otherShapes`; `everyShapes(model)` gives everything in the order of making (depth sorting depends on it).
+- **`role`**: function of the part (its name by default); set it where other code has to recognise the part.
+- **`visible: 'upper' | 'front'`**: a face without screw heads.
+- **Assemblies**: `b.begin(name, note)` … `b.end()`; every part and fastener remembers the path of open assemblies. Each gets
+  a part drawing and its own step in the manual.
+- **Separate units** (two benches, a post on its own footing): `b.newUnit()`, for the coherence check.
+- **Messages**: `b.message('error' | 'warning' | 'info', text, code)` and `b.adjusted(text)`.
+- Fields of the builder are not written directly (`npm run layers` rejects `b.parts.push` and the like).
+
+A design over 150 lines per function is split: a folder or functions per part of the building, each `(b, p, k)` and returning
+what the next ones need (`polytunnel/index.js` shows the pattern). What is in `k` does not change afterwards.
+
+## Languages
+
+English source text is the key; `configurator/i18n/{nl,sv}.json` hold the translations. `t(text, vars)` translates when showing,
+so logic, checks and snapshot always see English. It looks up the whole text, then with numbers as `{0}`, `{1}`, then in parts
+(sentences, dashes, parentheses, short lists); what is missing stays English and is listed by `missing()`.
+`template('… {name} …', { name })` marks a text with a free part. HTML uses `data-t`, `data-t-title` and so on. Text that already
+went through `t()` is marked (`once`, `mark`) so it is not translated twice. One key has one translation. Language: `?lang=`,
+the choice kept in the browser, else the browser's language. Swedish shop names (`name_sv`, `sv`) stay in every language.
+
+## Links and saved settings
+
+`#<design>?v=2&<parameter>=<value>` holds only what differs from the defaults. A link without `v` is version 1 (Dutch names);
+`app/migrate.js` translates it with the closed table `names-v1.js`, and copies the old browser storage once. The fixture
+`tests/fixtures/links-v1.json` (1070 links made with the Dutch version) proves geometry, fastening, checks and price are the
+same. A next renaming gets version 3, its own table and its own fixture. `?admin=on` shows the sales price; that hides it, it
+does not protect it. `/galerij/` redirects to `/gallery/`.
+
+## Adding a design
+
+1. Copy a similar design (e.g. `designs/sideTable.js`) or add it to its family; use blocks.
+2. `parameters`: sliders and choices with min, max and step.
+3. `build(p, b)`:
+   - `b.block({ name, section: '45x95', min, max })`: straight part; `rip: 87` for a ripped board
+   - `b.part({ name, section, poly, n, as, length, angleA, angleB })`: sloping part
+   - `b.sheet({ name, kind: 'limfog_furu', thickness: 18, min, max })`
+   - `buildTop(b, p, { x0, x1, y0, y1, z })` with `...topParameters({ … })`
+   - `b.bolt({ pos, dir, clamp })`, `b.screw({ pos, dir, through, receive, type })`, `b.hardware(…)`, `b.angleBracket(…)`
+   - `b.size('front' | 'side' | 'top', p1, p2, 'h' | 'v', side, level)`: dimension line
+   - `b.bending(…)`, `b.tilt(…)`, `b.infoLine(label, value)`, `b.step(text)`
+4. Register it in `designs/index.js`, run the checks, update the snapshot in its own commit, `node tools/review.mjs <id>`.
+
+## Rules of the drawings and lists
+
+- Only sections from the catalogue; real planed sizes in mm (45 × 95, not 2 × 4). Crosscutting preferred; ripping is shown.
+- First-angle projection (ISO 128), A3 landscape for the whole, A4 for details; scales 1:10, 1:5, 1:2. Position numbers return
+  in the parts list. Visible lines solid, hidden dashed, centre lines dash-dot.
+- Cutting plan: first-fit-decreasing over the standard lengths, 3 mm saw cut, 10 mm trim, cheapest combination.
+- Screw length: point ≥ max(8·d, thickness) in the second part; bolt = clamp length + 12 mm. Lists round up to packs.
+- Outdoors: treated timber (NTR/AB above ground, NTR/A in contact) or untreated spruce with paint or oil clear of the ground;
+  screws and bolts stainless or hot-dip galvanised.
+
+## Checks on every configuration
+
+| Check | What |
+|---|---|
+| Collision | separating-axis test in 3D: parts do not enter each other |
+| Bolts | whole clamp length in timber, ≥ 2·d from the side, ≥ 4·d from the end |
+| Screws | start and end in timber, do not stick out; 2 per crossing for boards ≥ 70 mm; not through a high rail |
+| Coherence | parts touch or are joined, and every part is fixed to something |
+| Hardware | on timber; hinges on one axis; what opens has a handle |
+| Strength | bending stress and deflection (`core/strength.js`, `b.bending`); limits in the messages |
+| Tipping | load on the end or against the back, against the own weight |
+
+Prices, availability and planed sizes (21 or 22 mm) differ per shop: they are indicative and come from `catalogue/`. Notes:
+Byggmax timber comes in 2.7–5.4 m (steps of 30 cm, mixed); planed pine is 21 (and 15) mm and expensive; treated 45 × 145 is
+cheaper than untreated C24; Byggmax has no limfog (prices from Bauhaus).
