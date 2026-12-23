@@ -2,6 +2,7 @@
 import { norm, volume } from '../../core/geo.js';
 import { ballast, CP, footingSide } from '../../core/loads.js';
 import { SHEET, sheetAllowed } from './sizes.js';
+import { template } from '../../language.js';
 
 const kN = (v) => v.toFixed(1);
 
@@ -65,8 +66,9 @@ export function structure(c) {
   G += (m2 * 2.7 * 9.81) / 1000 + bandM3 * 24;
   const Aplan = ((L + 2 * SHEET) * (B + 2 * ovR)) / 1e6;
   const Up = Math.max(0, g * qp * CP.roof * Aplan - 0.9 * G);   // kN net upwards (cp,net 0.9)
+  const Up1 = (Up * (spacing / 1000) * ((B / 2 + ovR) / 1000)) / Aplan;   // kN per stud of the long walls: these carry the rafters, the gables hardly any
   const anchorKap = 2.0;                                  // kN per corner anchor (indicative, 1 concrete screw + 4 anchor screws)
-  if (Up / anchors.length > anchorKap) b.message('warning', `Uplift: ${kN(Up)} kN net upward on ${anchors.length} anchors (${kN(Up / anchors.length)} kN each): use reinforced angle anchors and ${band ? 'a heavier kerb' : 'larger footings (≥ 0.1 m³)'}.`);
+  if (Up1 > anchorKap) b.message('warning', template(band ? 'Uplift: {up} kN net upward, {one} kN on each anchor of the long walls: use reinforced angle anchors and a heavier kerb.' : 'Uplift: {up} kN net upward, {one} kN on each anchor of the long walls: use reinforced angle anchors and larger footings (≥ 0.1 m³).', { up: kN(Up), one: kN(Up1) }));
   if (!band) b.article('concreteFooting', footings.length, `${footings.length} footings ø200 under the long-wall studs and under the gable and door studs, to below frost depth`);
   else {
     b.article('concrete', Math.ceil(bandM3 * 1.05 * 4) / 4, `concrete strip footing ${bW} × ${BH} all round: ${bandM3.toFixed(2)} m³ + 5 %`);
@@ -77,7 +79,7 @@ export function structure(c) {
   b.article('concreteScrew', anchors.length, 'one per angle anchor in the foundation (pre-drill hole Ø8)');
   b.article('anchorBolt', Math.ceil((4 * anchors.length) / 100), `${4 * anchors.length} pieces: 4 per angle anchor 90 × 90 × 40`);
   const perWall = anchors.length / 2, nAnchor = anchors.length, nFooting = band ? 0 : footings.length;
-  Object.assign(c, { Hsp, FCross, G, Aplan, anchorKap, perWall, nAnchor, nFooting, band, bandM3, Up });
+  Object.assign(c, { Hsp, FCross, G, Aplan, anchorKap, perWall, nAnchor, nFooting, band, bandM3, Up, Up1 });
 }
 
 /**
@@ -85,7 +87,7 @@ export function structure(c) {
  * bays of the roof (under the sheet). Then the info about loads and stability.
  */
 export function bracing(c) {
-  const { p, b, N, g, L, B, H, SD, ca, mu, sD, qp, loadSheet, yr, spacing, xs, nV, tieEvery, FGable, braceKap, baysNeeded, facades, doorIn, dl, dr, P, nD, Hsp, FCross, G, Aplan, anchorKap, nAnchor, nFooting, band, bandM3, Up } = c;
+  const { p, b, N, g, L, B, H, SD, ca, mu, sD, qp, loadSheet, yr, spacing, xs, nV, tieEvery, FGable, braceKap, baysNeeded, facades, doorIn, dl, dr, P, nD, Hsp, FCross, G, Aplan, anchorKap, nAnchor, nFooting, band, bandM3, Up, Up1 } = c;
   const stripKap = 8.0;                                  // kN tension per strap (40 × 2 mm, ± 10 anchor nails per end; indicative)
   let stripM = 0, nStrip = 0, facadeKap = Infinity;
   const strip = (pa, pc, nrm, label) => {
@@ -123,7 +125,7 @@ export function bracing(c) {
   b.infoLine('Spreading force', `${kN(Hsp / 1000)} kN per rafter; cross tie every ${tieEvery} rafters with 2 × 2 bolts M10`);
   b.infoLine('Longitudinal stability', `wind on the end gable ${kN(FGable)} kN → ${Math.min(baysNeeded, nV)} bay(s) with wind braces per long wall (± ${kN(2 * braceKap * Math.min(baysNeeded, nV))} kN per wall)`);
   b.infoLine('Transverse stability', `wind on the long wall ${kN(2 * FCross)} kN → ${kN(FCross)} kN per end gable via wind bracing strips (± ${kN(facadeKap)} kN) and the roof bracing`);
-  if (!band) b.infoLine('Footings', `each footing at least ${ballast(Up / nFooting)} kg against uplift and a base plate of ${footingSide(((sD + 0.15) * spacing * B) / 2e6)} × ${footingSide(((sD + 0.15) * spacing * B) / 2e6)} mm (bearing capacity of the ground 100 kN/m²)`);
+  if (!band) b.infoLine('Footings', `each footing at least ${ballast(Up1)} kg against uplift and a base plate of ${footingSide(((sD + 0.15) * spacing * B) / 2e6)} × ${footingSide(((sD + 0.15) * spacing * B) / 2e6)} mm (bearing capacity of the ground 100 kN/m²)`);
   b.infoLine('Anchoring', `${band ? `concrete strip footing ${300} × ${400} all round (${nl2(bandM3)} m³)` : `${nFooting} concrete footings ø200`}, ${nAnchor} angle anchors 90 × 90 × 40; self-weight ± ${kN(G)} kN, upward wind ${kN(g * qp * CP.roof * Aplan)} kN (net ${kN(Up)} kN, ± ${anchorKap} kN per anchor)`);
   // strength as % of what the standard asks (weakest part; 100 % = exactly enough)
   const weakPart = (b.strength ?? []).map((r) => ({ r, pct: Math.min(r.fmd / r.sigma, r.max / r.deflection) * 100 })).sort((a2, c2) => a2.pct - c2.pct)[0];

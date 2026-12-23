@@ -174,7 +174,7 @@ export const logStore = { // #27
     b.bending({ name: `Roof boarding (snow, between rafters)`, L: sSp, t: td, w: wd, n: 1, P: 0.625 * q * wd * sSp, duration: 'medium', serviceClass: 2, consequence: 'high' });
     const field = (L - pw) / nField;
     b.bending({ name: 'Front top beam (half roof + snow)', L: field, t: 145, w: 45, n: 1, P: 0.625 * q * (D / 2 + 150) * field, duration: 'medium', serviceClass: 2, consequence: 'high' });
-    const up = uplift({ qp: 0.75, cp: CP.canopy, area: roofM2 / (2 * xs.length), g: 0.2 });
+    const up = uplift({ qp: 0.75, cp: CP.canopy, area: roofM2 / (2 * Math.max(2, nField)), g: 0.2 });   // a post between two fields carries a whole one
     b.infoLine('Uplift', `wind under the roof pulls ${up.toFixed(1)} kN on each post: footing with the soil on it at least ${ballast(up)} kg, or a ground screw that holds this`);
     b.message('info', 'Set the posts on concrete footings or ground screws (not directly in the ground) and brace the front temporarily until the roof is on.');
 

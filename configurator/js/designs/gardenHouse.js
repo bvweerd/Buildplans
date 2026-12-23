@@ -421,8 +421,9 @@ function strengthAndInfo(c) {
   const m2 = (L * D) / 1e6;
   reportPermit(b, { m2, ridge: zRidge });
   if (tension > c.holds) b.message('error', template('Thrust: the snow pushes the rafters apart with {tension} kN, {n} M10 carriage bolts per end of the tie hold {holds} kN. Choose a steeper roof or a less deep house.', { tension: nl(tension), n: nBolt, holds: nl(c.holds) }), 'strength.failure');
-  // foundation: roof, floor (2 + 0.4 kN/m²) and walls (0.35 kN/m²) on the footings (all loads characteristic)
-  const nFooting = 2 * c.nP, load = (qRoof * (L * (D + 2 * ov))) / 1e6 + 2.4 * m2 + (0.35 * 2 * (L + D) * p.wallHeight) / 1e6, N = load / nFooting, foot = footingSide(N);
+  // foundation: roof, floor (2 + 0.4 kN/m²) and walls (0.35 kN/m²) on the footings (all loads characteristic); a footing
+  // between two others carries a whole field of the edge beam, those at the ends half
+  const nFooting = 2 * c.nP, load = (qRoof * (L * (D + 2 * ov))) / 1e6 + 2.4 * m2 + (0.35 * 2 * (L + D) * p.wallHeight) / 1e6, N = load / (2 * Math.max(2, c.nP - 1)), foot = footingSide(N);
   b.infoLine('Footings', `${nFooting} pieces, ± ${nl(N)} kN per footing: base plate at least ${foot} × ${foot} mm (bearing capacity of the ground ${GROUND} kN/m²)`);
   bracing(c);
   b.infoLine('Outside dimension', `${L} × ${D} mm (${m2.toFixed(1)} m²), ridge at ${Math.round(zRidge)} mm`);

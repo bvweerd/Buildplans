@@ -104,7 +104,8 @@ export function trusses(c) {
       else { const y1 = yt(top); pts = [[0, H], [B, H], [B, zt(0)], [B - y1, top], [y1, top], [0, zt(0)]]; }
       b.part({ name: 'Cross tie', section: S, poly: pts.map(([y, z]) => [xd, y, z]), n: [1, 0, 0], as: [0, 1, 0], length: B, remark: 'on the top plates, next to the rafter; ends flush with the outside' });
       for (const right of [false, true]) {
-        for (const [y, z] of [[60, H + 60], [110, H + 110]]) b.bolt({ pos: [left ? xd : xd + 45, right ? B - y : y, z], dir: [left ? 1 : -1, 0, 0], clamp: 90, d: 10, label: 'cross tie–rafter' });
+        // M10: ≥ 80 mm (a3,t) from the end of the tie, ≥ 30 mm from the edges of tie and rafter up to a pitch of 45°
+        for (const [y, z] of [[80, H + 75], [120, H + 115]]) b.bolt({ pos: [left ? xd : xd + 45, right ? B - y : y, z], dir: [left ? 1 : -1, 0, 0], clamp: 90, d: 10, label: 'cross tie–rafter' });
         const yy = right ? B - 72.5 : 72.5, ztop = Math.min(top, zt(72.5));
         b.screw({ pos: [xd + 22.5, yy, ztop], dir: [0, 0, -1], through: ztop - H, receive: 45, insertion: 40, type: kskr(ztop - H + 40), label: 'cross tie–top rail' });
       }
