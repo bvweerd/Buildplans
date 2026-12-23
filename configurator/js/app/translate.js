@@ -43,7 +43,8 @@ export function coupleLanguageChoice(sel) {
   sel.addEventListener('change', () => {
     keepLanguage(sel.value);
     const u = new URL(location.href);
-    if (readSearch(u.search).language) { u.searchParams.delete('lang'); u.searchParams.delete('taal'); location.replace(u.toString()); } else location.reload();
+    if (readSearch(u.search).language) { u.searchParams.delete('lang'); u.searchParams.delete('taal'); history.replaceState(history.state, '', u); }
+    location.reload();   // keeps history.state: the project that is open
   });
 }
 

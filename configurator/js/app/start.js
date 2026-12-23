@@ -11,6 +11,10 @@ import { DEFAULT_VALUE_SALES } from '../analysis/sales.js';
 import { setCurrency, DEFAULT_VALUE_RATE } from '../currency.js';
 import { state, storage, readHash, writeHash } from './state.js';
 import { readSearch } from './migrate.js';
+import { writeParams } from './params.js';
+import { Notice } from './notice.js';
+import { Checklist } from './checklist.js';
+import { ProjectPanel } from './projectPanel.js';
 import { buildSettingsForm, syncFields } from './settingsForm.js';
 import { History } from './history.js';
 import { Picking, partCount } from './picking.js';
@@ -47,6 +51,9 @@ async function loadCatalogue() {
 // ---------- calculate + show ----------
 const past = new History();
 /** @type {Picking} */ let picking;
+/** @type {ProjectPanel} */ let projects;
+/** @type {Checklist} */ let checklist;
+const notice = new Notice(() => $('#projectDialog').open ? $('#noticeDialog') : $('#notice'), () => ($('#projectDialog').open ? $('#projectDialog h2') : $('.tabs [aria-selected=true]')));
 let timer = 0, linkTimer = 0;
 /** After a change: update the fields and calculate again. While dragging it keeps calculating, at the pace the design allows. */
 function plan() { delete document.body.dataset.ready; syncFields(t); if (!timer) timer = window.setTimeout(update, 30); }
@@ -56,6 +63,7 @@ function change(id, value, run = null) {
   t.params[id] = value;
   past.commit(t.params, run);
   if (!run) past.end();
+  notice.hide('left'); notice.hide('done');
   showUndo();
   plan();
 }
@@ -68,8 +76,8 @@ function restore(params) {
   t.params = params; showUndo(); plan();
 }
 
-/** The address bar follows with a delay: browsers allow only so many changes per second. */
-function flushLink() { clearTimeout(linkTimer); linkTimer = 0; if (t.design) writeHash(t); }
+/** The address bar and the open project follow with a delay: browsers allow only so many changes per second. */
+function flushLink() { clearTimeout(linkTimer); linkTimer = 0; if (t.design) { projects.keep(); writeHash(t, projects.id); } }
 
 function update() {
   clearTimeout(timer); timer = 0;
@@ -87,6 +95,7 @@ function update() {
   if (t.tab === 'manual') showManual();
   $('#saw').innerHTML = sawHtml(res, ctx);
   $('#purchase').innerHTML = purchaseHtml(res, ctx);
+  checklist.update();
   $('#mounting').innerHTML = mountingHtml(res, ctx);
   $('#sales').innerHTML = salesHtml(res);
   $('#total').innerHTML = `${kr(res.costs.total)} <small>${tl('indicative')}</small>`;
@@ -164,6 +173,7 @@ function designChoiceHtml() {
 }
 
 function chooseTab(button) {
+  notice.hide('done');
   t.tab = document.body.dataset.tab = button.dataset.tab;
   document.querySelectorAll('.tabs button').forEach((/** @type {HTMLElement} */ x) => { x.setAttribute('aria-selected', String(x === button)); x.tabIndex = x === button ? 0 : -1; });
   document.querySelectorAll('.tab').forEach((/** @type {HTMLElement} */ x) => (x.hidden = x.dataset.tab !== t.tab));
@@ -208,10 +218,14 @@ function coupleSettings() {
   }
 }
 
+async function copyLink() {
+  flushLink();
+  try { await navigator.clipboard.writeText(location.href); return true; } catch { return false; }
+}
+
 function coupleViewer() {
   $('#share').addEventListener('click', async () => {
-    flushLink();
-    try { await navigator.clipboard.writeText(location.href); $('#share').textContent = tl('Copied ✓'); } catch { $('#share').textContent = tl('Copy failed'); }
+    $('#share').textContent = await copyLink() ? tl('Copied ✓') : tl('Copy failed');
     setTimeout(() => ($('#share').textContent = tl('Copy link')), 1600);
   });
   $('#explode').addEventListener('input', (e) => t.viewer.setExplode(Number(e.target.value)));
@@ -232,6 +246,17 @@ function couplePrint() {
   $('#printManual').addEventListener('click', () => { prepared(); window.print(); });
 }
 
+/** Shows a design; `id` = the project it comes from. Settings that were not saved in a project stay one click away. */
+function choose(o, p = {}, id = null) {
+  const old = t.design && !projects.keep() && writeParams(t.params, defaultParams(t.design)) ? { o: t.design, p: t.params, id: projects.id } : null;
+  delete document.body.dataset.ready;
+  t.design = o; t.params = { ...defaultParams(o), ...p }; $('#design').value = o.id;
+  notice.hide('left');
+  projects.use(id);
+  past.clear(t.params); showUndo(); picking.reset(); buildSettingsForm(t, change); update();
+  if (old) notice.show('left', tl('The design before this one was not saved as a project.'), [{ label: tl('Back to it'), run: () => choose(old.o, old.p, old.id) }]);
+}
+
 async function start() {
   await loadLanguage('i18n/');
   translateDom();
@@ -247,18 +272,16 @@ async function start() {
   const sel = $('#design');
   sel.innerHTML = designChoiceHtml();
   picking = new Picking(t, change);
-  const choose = (o, p = {}) => {
-    delete document.body.dataset.ready;
-    t.design = o; t.params = { ...defaultParams(o), ...p }; sel.value = o.id;
-    past.clear(t.params); showUndo(); picking.reset(); buildSettingsForm(t, change); update();
-  };
+  checklist = new Checklist(t, notice);
+  const settings = (p) => { t.params = p; past.commit(p); past.end(); showUndo(); plan(); };
+  projects = new ProjectPanel(t, { designs, choose, change: settings, flush: flushLink, copyLink, checklist, notice });
   coupleTabs(); coupleUndo();
   window.addEventListener('pagehide', flushLink);
   $('#status').addEventListener('click', toChecks);
-  const h = readHash(designs); choose(h.o, h.p);
+  const h = readHash(designs); choose(h.o, h.p, history.state?.project);
   sel.addEventListener('change', () => choose(designs.find((o) => o.id === sel.value)));
-  window.addEventListener('hashchange', () => { const x = readHash(designs); choose(x.o, x.p); });   // writeHash() causes no hashchange
-  $('#reset').addEventListener('click', () => { t.params = defaultParams(t.design); past.commit(t.params); showUndo(); plan(); });
+  window.addEventListener('hashchange', () => { const x = readHash(designs); choose(x.o, x.p, history.state?.project); });   // writeHash() causes no hashchange
+  $('#reset').addEventListener('click', () => { settings(defaultParams(t.design)); });
   coupleSettings();
   coupleViewer();
   coupleDownloads(t, { makeDrawings: showDrawings });

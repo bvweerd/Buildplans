@@ -73,6 +73,18 @@ same. A deliberate change of a design changes its digests there: write the new o
 only, after checking that nothing else differs (23 December: tie bolts of the greenhouse, 13 links). A next renaming gets version 3, its own table and its own fixture. `?admin=on` shows the sales price; that hides it, it
 does not protect it. `/galerij/` redirects to `/gallery/`.
 
+## Projects and the checklist
+
+- A design is loose (only in the address bar) until it is saved with a name; from then on every change is saved in that project.
+  `app/projects.js` keeps each project under a key of its own (`buildplans.project.<id>`: name, dates and a share link with
+  **all** settings, so `migrate.js` reads old projects and a new default does not change them). `history.state` holds which
+  project a page shows: a reload keeps it, a link or another design leaves it. Own offcuts are not part of a project.
+- `save()` compares the stored link with the one this tab knows; when another tab wrote something else, it refuses and
+  `app/projectPanel.js` asks. What could not be saved stays in the address bar, with a message (`app/notice.js`).
+- `app/ticks.js`: a tick holds the quantity that was bought, under a key of article + size (`buildplans.ticks.<project or
+  design>`). It counts only while the list asks for exactly that; otherwise the row shows as changed, or under "no longer on
+  the list". `app/checklist.js` shows it.
+
 ## Editing by picking a part
 
 - `app/picking.js` keeps the picked part (name + number, `selection.js`), lights it up in `viewer3d.js` and on the sheets
