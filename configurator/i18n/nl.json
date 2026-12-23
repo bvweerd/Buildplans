@@ -6322,6 +6322,8 @@
     "Header over door and windows": "Overligger deur en ramen",
     "brace temporarily until the roof is closed.": "schoor tijdelijk tot het dak dicht is.",
     "Thrust: the snow pushes the rafters apart with {tension} kN, {n} M10 carriage bolts per end of the tie hold {holds} kN. Choose a steeper roof or a less deep house.": "Spatkracht: de sneeuw duwt de sparren met {tension} kN uit elkaar, {n} slotbouten M10 per eind van de bindbalk houden {holds} kN. Kies een steiler dak of een minder diep huis.",
+    "Uplift: {up} kN net upward, {one} kN on each anchor of the long walls: use reinforced angle anchors and a heavier kerb.": "Opwaaien: {up} kN netto omhoog, {one} kN op elk anker van de lange wanden: neem versterkte hoekankers en een zwaardere betonrand.",
+    "Uplift: {up} kN net upward, {one} kN on each anchor of the long walls: use reinforced angle anchors and larger footings (≥ 0.1 m³).": "Opwaaien: {up} kN netto omhoog, {one} kN op elk anker van de lange wanden: neem versterkte hoekankers en grotere poeren (≥ 0,1 m³).",
     "Nail the bracing straps crosswise and tight on the inside of the closed walls": "Spijker de windverbandstrips kruislings en strak op de binnenkant van de dichte wanden",
     "As standard {0} m² with a ridge below {1} m": "Standaard {0} m² met een nok onder {1} m",
     "pulled tight and nailed with anchor nails": "strak gespannen en genageld met kamnagels",

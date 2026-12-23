@@ -116,3 +116,23 @@ test('sagging: every hinged door is checked, also when its hinges are set outsid
   const low = design('nightstand', { width: 320, height: 580, depth: 250, upright: '45x70', shelf: '45x95', glued: true, doors: true, sidePanel: 'open', rows: 1, backWall: false, legHeight: 260 });
   assert.ok(low.messages.some((m) => m.code === 'strength.hinge'), 'hinges 113 mm apart: warning');
 });
+
+test('loads per support: the support between two others carries a whole field', () => {
+  const line = (m, name) => { const i = m.info.find((x) => x.label === name); assert.ok(i, name); return String(i.value); };
+  const number = (text, re) => Number(re.exec(text)?.[1]);
+  // garden house, 2 × 4 footings: 8 · 7.1 kN in total, 6 whole fields → 9.5 kN and a base plate of 350 mm
+  const house = line(design('gardenHouse'), 'Footings');
+  near(number(house, /± ([\d.]+) kN/), 9.5, 0.02); assert.match(house, /350 × 350/);
+  // log store 1.8 m and up has a post between two fields: half as much again as the average
+  const store = design('logStore', { length: 2400 });
+  near(number(line(store, 'Uplift'), /pulls ([\d.]+) kN/), 0.9, 0.06);
+  // greenhouse on the coast: the long walls carry the roof, not the gable studs
+  const coast = design('greenhouse', { wind: 'coast' });
+  assert.ok(coast.messages.some((x) => /^Uplift/.test(x.text)), 'more than 2 kN per anchor');
+  assert.ok(number(line(coast, 'Footings'), /at least (\d+) kg/) > 200);
+});
+
+test('greenhouse tie: bolts M10 at least 80 mm from the end (EN 1995-1-1 table 8.4)', () => {
+  const m = design('greenhouse'), bolts = m.fastening.filter((x) => String(x.label).startsWith('cross tie')), ys = bolts.filter((x) => x.d === 10).map((x) => x.pos[1]);
+  assert.ok(ys.length); assert.ok(Math.min(...ys) >= 80, `${Math.min(...ys)} mm`);
+});

@@ -6322,6 +6322,8 @@
     "Header over door and windows": "Avväxling över dörr och fönster",
     "brace temporarily until the roof is closed.": "staga tillfälligt tills taket är tätt.",
     "Thrust: the snow pushes the rafters apart with {tension} kN, {n} M10 carriage bolts per end of the tie hold {holds} kN. Choose a steeper roof or a less deep house.": "Spännkraft: snön trycker isär takstolens ben med {tension} kN, {n} vagnsbultar M10 per ände av hanbjälken håller {holds} kN. Välj ett brantare tak eller ett mindre djupt hus.",
+    "Uplift: {up} kN net upward, {one} kN on each anchor of the long walls: use reinforced angle anchors and a heavier kerb.": "Lyft: {up} kN netto uppåt, {one} kN på varje ankare i långväggarna: använd förstärkta vinkelankare och en tyngre betongkant.",
+    "Uplift: {up} kN net upward, {one} kN on each anchor of the long walls: use reinforced angle anchors and larger footings (≥ 0.1 m³).": "Lyft: {up} kN netto uppåt, {one} kN på varje ankare i långväggarna: använd förstärkta vinkelankare och större plintar (≥ 0,1 m³).",
     "Nail the bracing straps crosswise and tight on the inside of the closed walls": "Spika vindkryssbanden korsvis och spända på insidan av de täta väggarna",
     "As standard {0} m² with a ridge below {1} m": "Som standard {0} m² med taknock under {1} m",
     "pulled tight and nailed with anchor nails": "spända och spikade med ankarspik",

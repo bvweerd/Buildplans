@@ -69,7 +69,8 @@ the choice kept in the browser, else the browser's language. Swedish shop names 
 `#<design>?v=2&<parameter>=<value>` holds only what differs from the defaults. A link without `v` is version 1 (Dutch names);
 `app/migrate.js` translates it with the closed table `names-v1.js`, and copies the old browser storage once. The fixture
 `tests/fixtures/links-v1.json` (1070 links made with the Dutch version) proves geometry, fastening, checks and price are the
-same. A next renaming gets version 3, its own table and its own fixture. `?admin=on` shows the sales price; that hides it, it
+same. A deliberate change of a design changes its digests there: write the new ones for that design
+only, after checking that nothing else differs (23 December: tie bolts of the greenhouse, 13 links). A next renaming gets version 3, its own table and its own fixture. `?admin=on` shows the sales price; that hides it, it
 does not protect it. `/galerij/` redirects to `/gallery/`.
 
 ## Editing by picking a part
