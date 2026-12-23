@@ -5,7 +5,7 @@
 import { parseSize } from './catalogue.js';
 import { template } from '../language.js';
 import { hardwareShape } from './hardwareShape.js';
-import { bendingStrength, creep, elasticity, GAMMA_D } from './strength.js';
+import { bendingStrength, creep, elasticity, GAMMA_D, ROUND } from './strength.js';
 import { add, sub, mul, dot, cross, len, norm, mean, inside, bounds } from './geo.js';
 
 /** Hinges: within one group (door, lid, window) they have to share one axis. */
@@ -635,10 +635,10 @@ export class Builder {
     }
   }
 
-  bending({ name, L, t, w, n = 1, P = 1000, kind = 'middle', grade, E = elasticity({ t, w, grade, outdoor: this.outside }), fmd: own, g = 1.5, duration = 'short', serviceClass = this.outside ? 3 : 1, consequence = 'low', limit = creep(duration, 1) > 1 ? 150 : 200 }) {
+  bending({ name, L, t, w, round = false, n = 1, P = 1000, kind = 'middle', grade, E = elasticity({ t, w, grade, outdoor: this.outside }), fmd: own, g = 1.5, duration = 'short', serviceClass = this.outside ? 3 : 1, consequence = 'low', limit = creep(duration, 1) > 1 ? 150 : 200 }) {
     if (!(L > 0)) return;
     const fmd = own ?? Math.round(bendingStrength({ t, w, grade, duration, serviceClass, outdoor: this.outside }) * 10) / 10;
-    const I = (n * w * t ** 3) / 12, W = (n * w * t ** 2) / 6;
+    const shape = round ? ROUND : 1, I = (shape * n * w * t ** 3) / 12, W = (shape * n * w * t ** 2) / 6;
     const middle = kind === 'middle';
     const d = (middle ? (P * L ** 3) / (48 * E * I) : (P * L ** 3) / (3 * E * I)) * creep(duration, serviceClass);
     const M = middle ? (P * L) / 4 : P * L;

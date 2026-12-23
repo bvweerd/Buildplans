@@ -5,7 +5,7 @@
 // factors); Boverket PBL kunskapsbanken (permit-free outbuildings, Lag 2025:974).
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { bendingStrength, creep, elasticity, shopGrade } from '../configurator/js/core/strength.js';
+import { axialStrength, bendingStrength, creep, elasticity, shopGrade } from '../configurator/js/core/strength.js';
 import { ballast, boltsM10, driftShape, footingSide, rafterLoad, snowShape, tieForce, uplift } from '../configurator/js/core/loads.js';
 import { GREENHOUSE_NORM, SNOW_ZONES, WIND_QP } from '../configurator/js/blocks/parameters.js';
 import { designs, runDesign } from '../tools/lib.mjs';
@@ -21,6 +21,37 @@ test('fm,d: grade, load duration, service class and size factor', () => {
   near(bendingStrength({ t: 70, w: 45, serviceClass: 3, outdoor: true }), 14 * (150 / 70) ** 0.2 * 0.7 / 1.3);    // 8.8
   near(bendingStrength({ t: 22, w: 145, duration: 'long' }), 14 * 0.7);                                          // 9.8
   assert.ok(bendingStrength({ t: 45, w: 45, serviceClass: 3, duration: 'medium', outdoor: true }) < 12, 'C14 outdoors is below the old flat 12 N/mm²');
+});
+
+test('ft,d and fc,d of an arch lath (EN 338, C14): wind as the main action is instantaneous (Svenskt Trä part 2, table 2.1)', () => {
+  const lath = { w: 45, grade: 'C14', serviceClass: 3 };
+  near(axialStrength({ ...lath, duration: 'medium' }).tension, 7.2 * (150 / 45) ** 0.2 * 0.65 / 1.3);              // 4.6
+  near(axialStrength({ ...lath, duration: 'instantaneous' }).tension, 7.2 * (150 / 45) ** 0.2 * 0.9 / 1.3);       // 6.3
+  near(axialStrength({ ...lath, duration: 'medium' }).compression, 16 * 0.65 / 1.3);                               // 8.0
+  near(bendingStrength({ t: 18, w: 45, serviceClass: 3, duration: 'instantaneous', outdoor: true }), 14 * 1.3 * 0.9 / 1.3);   // 12.6
+});
+
+test('polytunnel: the arch laths count as C14, both tunnels hold at the defaults', () => {
+  for (const id of ['polytunnel', 'polytunnel-gothic']) {
+    const m = design(id), arch = m.strength.find((s) => s.kind === 'arch');
+    assert.ok(arch.fmd <= 14 * 1.3 * 0.9 / 1.3 && arch.sigma <= arch.fmd, `${id}: ${arch.sigma} / ${arch.fmd}`);
+    assert.deepEqual(errors(m), []);
+  }
+});
+
+test('round rod: I = π d⁴ / 64, W = π d³ / 32', () => {
+  const r = design('towelLadder').strength.find((s) => String(s.name).startsWith('Rung')), P = 50;
+  near(r.deflection, (P * r.L ** 3) / (48 * 7000 * (Math.PI * 27 ** 4) / 64));
+  const rod = design('clothesRack').strength.find((s) => String(s.name).startsWith('Rod'));                       // ø33, 910 long, lasting load
+  near(rod.deflection, (0.625 * 150 * 910 ** 3) / (48 * 7000 * (Math.PI * 33 ** 4) / 64) * creep('long', 1));
+});
+
+test('clothes rack: a wide one carries the rod in the middle, no width is too weak', () => {
+  for (let width = 600; width <= 1600; width += 50) {
+    const m = design('clothesRack', { width });
+    assert.deepEqual(m.messages.filter((x) => x.type !== 'info').map((x) => String(x.text)), [], `${width}`);
+    assert.equal(m.parts.some((d) => d.name === 'Rod hanger'), width > 1000, `${width}`);
+  }
 });
 
 test('grade to expect in the shop', () => {

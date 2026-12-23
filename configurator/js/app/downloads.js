@@ -28,7 +28,9 @@ export function coupleDownloads(state, { makeDrawings }) {
   $('#dlPurchase').addEventListener('click', () => download(csv(purchaseRows(state.res, state.cat)), name(`${t('shopping-list')}.csv`)));
   $('#dlSvg').addEventListener('click', () => {
     makeDrawings();
-    // one after the other, otherwise the browser blocks the multiple download
-    state.svgs.forEach((s, i) => setTimeout(() => download(new Blob([s], { type: 'image/svg+xml' }), name(`${t('sheet')}${i + 1}.svg`)), i * 300));
+    // one after the other, otherwise the browser blocks the multiple download; each one plans the next, so they do not pile up behind slow work
+    const files = state.svgs.map((s, i) => [new Blob([s], { type: 'image/svg+xml' }), name(`${t('sheet')}${i + 1}.svg`)]);
+    const next = () => { const f = files.shift(); if (!f) return; download(f[0], f[1]); setTimeout(next, 300); };
+    next();
   });
 }

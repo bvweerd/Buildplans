@@ -44,10 +44,20 @@ export default {
       }
       b.end();
     }
-    // rail: round timber between the posts, with a screw from outside; ø33 when ø27 sags too much under the clothes
-    const zr = H - 60, Lr = B - 2 * st, qr = 150 / Lr, dr = fits(27, 27, Lr, qr, 1.5, lasting(27, 27)) ? 27 : 33;
-    b.block({ name: `Rod (round rod ø${dr})`, section: `${dr}x${dr}`, groups: ['dowelRod'], min: [-(B / 2 - st), -dr / 2, zr - dr / 2], max: [B / 2 - st, dr / 2, zr + dr / 2] });
-    for (const s of [1, -1]) b.screw({ pair: true, pos: [s * B / 2, 0, zr], dir: [-s, 0, 0], through: st, receive: 60, insertion: 30, type: 'woodScrew', label: 'upright–rod (+ glue)' });
+    // rail: round timber between the posts, with a screw from outside; ø33 when ø27 sags too much under the clothes. When ø33 sags too (wide
+    // rack), a rail between the tops of the uprights with a hanging lath carries the rod in the middle; the rod lies flush with its back
+    const Lr = B - 2 * st, qr = 150 / Lr, holds = (d, L) => fits(d, d, L, qr, 1.5, { ...lasting(d, d), round: true });
+    const held = !holds(33, Lr), Ls = held ? Lr / 2 : Lr, dr = holds(27, Ls) ? 27 : 33;
+    const zr = H - (held ? 115 : 60), yr = held ? 22.5 - dr / 2 : 0;
+    b.block({ name: `Rod (round rod ø${dr})`, section: `${dr}x${dr}`, groups: ['dowelRod'], min: [-(B / 2 - st), yr - dr / 2, zr - dr / 2], max: [B / 2 - st, yr + dr / 2, zr + dr / 2] });
+    for (const s of [1, -1]) b.screw({ pair: true, pos: [s * B / 2, yr, zr], dir: [-s, 0, 0], through: st, receive: 60, insertion: 30, type: 'woodScrew', label: 'upright–rod (+ glue)' });
+    if (held) {
+      b.block({ name: 'Top rail', section: '45x45', min: [-(B / 2 - st), -22.5, H - 50], max: [B / 2 - st, 22.5, H - 5] });
+      for (const s of [1, -1]) b.screw({ pair: true, pos: [s * B / 2, 0, H - 27.5], dir: [-s, 0, 0], through: st, receive: 80, type: 'structuralScrew5', label: 'upright–top rail' });
+      b.block({ name: 'Rod hanger', section: '21x69', min: [-34.5, 22.5, zr - 20], max: [34.5, 43.5, H - 5] });
+      for (const x of [-18, 18]) b.screw({ pos: [x, 43.5, H - 27.5], dir: [0, -1, 0], through: 21, receive: 45, type: 'woodScrew', label: 'rod hanger–top rail' });
+      b.screw({ pos: [0, 43.5, zr], dir: [0, -1, 0], through: 21, receive: dr, type: 'woodScrew', label: 'rod hanger–rod' });
+    }
     b.glue(2);
     // long rail between the posts (stiffness) + shelf on the foot beams
     const zl = wv + 150;
@@ -64,7 +74,8 @@ export default {
       }
     }
     b.article('woodDowel', 2, 'dowels Ø10 foot beam–upright (with wood glue)');
-    b.bending({ name: 'Rod (clothes 15 kg)', L: Lr, t: dr, w: dr, n: 1, P: 0.625 * qr * Lr, duration: 'long' });
+    b.bending({ name: 'Rod (clothes 15 kg)', L: Ls, t: dr, w: dr, round: true, n: 1, P: 0.625 * qr * Ls, duration: 'long' });
+    if (held) b.bending({ name: 'Top rail (carries the rod in the middle)', L: Lr, t: 45, w: 45, n: 1, P: 0.625 * qr * Lr, duration: 'long' });
     b.bending({ name: 'Upright (push front/back 10 kg at the top)', L: H - R, t: sw, w: st, n: 1, P: 100, kind: 'cantilever' });
     b.size('front', [-B / 2, 0, H], [B / 2, 0, H], 'h', 'upper', 0);
     b.size('front', [-B / 2, 0, 0], [-B / 2, 0, H], 'v', 'left', 0);
@@ -74,6 +85,7 @@ export default {
     b.step('Cut foot beams, uprights, rod and (lower) rails to length.');
     b.step('Screw each upright from below through the foot beam (structural screw 6 mm, pre-drill), with a dowel Ø10 and glue in between, and screw the braces (45°) on the outside against upright and foot beam.');
     b.step('Fix the rod with screws: screw from outside through the upright into the end of the round rod (pre-drill, with glue).');
+    if (held) b.step('Screw the top rail between the uprights and the rod hanger against the middle of it, and screw the hanger from behind into the rod (pre-drill), so the rod does not sag.');
     if (p.lowerBoard) b.step('Screw the long rails between the uprights and lay the bottom shelf on them.');
   },
 };

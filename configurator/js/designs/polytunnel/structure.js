@@ -9,7 +9,7 @@
 // ≤ 60°), also for the gothic shape (the standard does not count sliding off); wind simplified (windward lowest quarter cpe +0.6, middle
 // −1.1, leeward −0.4, square to the arch).
 import { archAnalysis, archShape, cleatMax, cleatU, lathThickness } from '../../blocks/arch.js';
-import { elasticity } from '../../core/strength.js';
+import { axialStrength, bendingStrength, elasticity } from '../../core/strength.js';
 import { WIND_QP, greenhouseNorm } from '../../blocks/parameters.js';
 
 export const MAT = {
@@ -24,6 +24,14 @@ export const CLADDING = {
 export const ZC = 145;                                    // hinges of the arch: top of the sill
 export const BX = 45;                                     // width of the arch (along x)
 export const LAT = '45x95';
+/**
+ * Strength of a lath t thick (ripped from LAT, which is not sold as C24 outdoors, and ripping voids a grade: C14) and of the sill 45 × 145
+ * (C24), both damp (service class 3).
+ */
+const strengths = (t, duration) => {
+  const how = { duration, serviceClass: 3, outdoor: true };
+  return { fmd: bendingStrength({ t, w: BX, grade: 'C14', ...how }), ...axialStrength({ w: Math.max(t, BX), grade: 'C14', ...how }), sill: bendingStrength({ t: 145, w: 45, ...how }) };
+};
 export const cleat_L = [60, 100, 150];                    // standard lengths of a block along the arch (above that: the whole segment)
 export const PC_B = 2100;                                // multiwall sheet 10 mm, standard width 2100
 /** Basis of calculation: Eurocode or EN 13031-1 (block parameters.js). */
@@ -119,12 +127,13 @@ function loading(p, strokeLine, { spacing, t, hk, gOpp, rho }) {
   // wind square to the arch; pressure (cpe > 0) inwards, suction outwards
   const cpe = (psi) => (psi < Math.PI / 4 ? 0.6 : psi < (3 * Math.PI) / 4 ? -1.1 : -0.4);
   const W = (e) => { const q = opp(cpe(e.psi) * qp); return [q * Math.sin(e.psi), q * Math.cos(e.psi)]; };
+  const fSnow = strengths(t, 'medium'), fWind = strengths(t, 'instantaneous');   // wind as the main action: Svenskt Trä part 2, table 2.1
   return {
     sk, qp, mu3: gable ? 0.8 : mu3, gable, winter, s1, s3: gable ? 0.8 * sk : s3, own, S1, S2,
     scenarios: [
-      { name: 'uniform snow', fmd: 12, f: (e) => [gG * own + gQ * S1(e), 0] },
-      { name: 'asymmetric snow', fmd: 12, f: (e) => [gG * own + gQ * S2(e), 0] },
-      { name: 'crosswind', fmd: 16, f: (e) => { const [v, hz] = W(e); return [0.9 * own + gQ * v, gQ * hz]; } },
+      { name: 'uniform snow', ...fSnow, suction: false, f: (e) => [gG * own + gQ * S1(e), 0] },
+      { name: 'asymmetric snow', ...fSnow, suction: false, f: (e) => [gG * own + gQ * S2(e), 0] },
+      { name: 'crosswind', ...fWind, suction: true, f: (e) => { const [v, hz] = W(e); return [0.9 * own + gQ * v, gQ * hz]; } },
     ],
   };
 }
@@ -180,7 +189,10 @@ function cleatScheme(V, t, hk, freeMax, mandatory) {
  * (ok = everything passes, the deflection too).
  */
 export function checkArch(p, V, { t, hk, spacing, gOpp, rho, tension, support, mandatory, forceIt = false, layers = 1, utilised = 1 }) {
-  // used share: the arch may use at most this part of fmd (the block pattern uses it too)
+  // used share: the arch may use at most this part of its strength (the block pattern uses it too)
+  // A lath takes tension or compression (moment of the arch / d, and its axial force) and bends between the blocks. EN 1995-1-1 6.2.3 and
+  // 6.2.4: σt / ft,d + σm / fm,d ≤ 1 and (σc / fc,d)² + σm / fm,d ≤ 1. The axial force counts in the tension lath only under wind (suction);
+  // under snow it is compression there, which helps and is left out.
   const strokeLine = V.centreLine(180), bell = loading(p, strokeLine, { spacing, t, hk, gOpp, rho });
   const tensionY = tension && tension.z - ZC, supportX = support ? [support.y, -support.y] : [];
   const Off = BX * t, Wf = (BX * t * t) / 6, d = t + hk;
@@ -188,19 +200,22 @@ export function checkArch(p, V, { t, hk, spacing, gOpp, rho, tension, support, m
   const res = bell.scenarios.map((g) => {
     const r = archAnalysis(strokeLine, g.f, { tensionY, supportX });
     const N = Math.max(Math.abs(r.H), r.Rmax), fmd = g.fmd * kr;
-    const sM = r.M.map((m) => Math.abs(m) / (d * Off) + N / (2 * Off));
-    return { ...g, ...r, fmd, sM };
+    const axial = r.M.map((m) => {                       // share of the strength used by tension or compression
+      const s = Math.abs(m) / (d * Off), n = N / (2 * Off);
+      return Math.max((s + (g.suction ? n : 0)) / g.tension, ((s + n) / g.compression) ** 2);
+    });
+    return { ...g, ...r, fmd, axial };
   });
   // the tie as well: at most a double tie with 2 carriage bolts per side
-  const bendingOk = res.every((r) => Math.max(...r.sM) <= utilised * r.fmd) && (!tension || Math.max(...res.map((r) => r.T)) <= TENSION_BOLT[1]);
+  const bendingOk = res.every((r) => Math.max(...r.axial) <= utilised) && (!tension || Math.max(...res.map((r) => r.T)) <= TENSION_BOLT[1]);
   if (!bendingOk && !forceIt) return null;
   // allowed free lath per segment
   const freeMax = Array(V.nS).fill(Infinity);
-  for (const r of res) strokeLine.forEach((e, i) => { if (r.V[i] > 1) freeMax[e.s] = Math.min(freeMax[e.s], ((utilised * r.fmd - r.sM[i]) * 4 * Wf) / r.V[i]); });
+  for (const r of res) strokeLine.forEach((e, i) => { if (r.V[i] > 1) freeMax[e.s] = Math.min(freeMax[e.s], ((utilised - r.axial[i]) * r.fmd * 4 * Wf) / r.V[i]); });
   let cleatL = bendingOk ? cleatScheme(V, t, hk, freeMax, mandatory) : null;
   if (!cleatL && !forceIt) return null;
   cleatL ??= Array.from({ length: V.nS }, (_, s) => cleatMax(V, s, t, hk));   // fails: full blocks everywhere
-  // stress with the real free lengths (per segment the larger of the two gaps around it)
+  // share used with the real free lengths (per segment the larger of the two gaps around it); sigma = that share as a bending stress
   const n = V.nS, dm = V.h / 2, start = []; let acc = 0;
   for (let s = 0; s < n; s++) { start[s] = acc; acc += V.chord(s, dm); }
   const ks = cleatL.map((l, s) => (l > 0 ? s : null)).filter((s) => s !== null), pos = (s) => start[s] + V.chord(s, dm) / 2 + cleatU(V, s, t, hk, cleatL[s]);
@@ -211,7 +226,7 @@ export function checkArch(p, V, { t, hk, spacing, gOpp, rho, tension, support, m
   hole(ks[ks.length - 1], n - 1, acc - pos(ks[ks.length - 1]) - cleatL[ks[ks.length - 1]] / 2);
   let worst = null;
   for (const r of res) {
-    const sigma = Math.max(...strokeLine.map((e, i) => r.sM[i] + (r.V[i] * freeIn[e.s]) / (4 * Wf)));
+    const sigma = Math.max(...strokeLine.map((e, i) => r.axial[i] * r.fmd + (r.V[i] * freeIn[e.s]) / (4 * Wf)));
     if (!worst || sigma / r.fmd > worst.sigma / worst.fmd) worst = { ...r, sigma };
   }
   // deflection (characteristic, asymmetric snow), laths half composite; limit span/150
@@ -222,7 +237,7 @@ export function checkArch(p, V, { t, hk, spacing, gOpp, rho, tension, support, m
   // ridge (gothic): shear and axial force to the ridge plates
   const iRidge = V.gothic ? strokeLine.findIndex((e) => e.x >= 0) : -1;
   const ridgeF = iRidge > 0 ? Math.max(...res.map((r) => Math.hypot(r.H, r.V[iRidge]))) : 0;
-  const feet = res.map((r) => ({ V: r.Rmax, H: Math.abs(r.H), fmd: r.fmd / kr }));
+  const feet = res.map((r) => ({ V: r.Rmax, H: Math.abs(r.H), fmd: r.sill }));
   return {
     ...worst, cleatL, freeIn, kr, T: Math.max(...res.map((r) => r.T)), Pmax: Math.max(0, ...res.flatMap((r) => r.P)),
     VFoot: Math.max(...feet.map((v) => v.V)), HFoot: Math.max(...feet.map((v) => v.H)), feet, ridgeF,
@@ -332,6 +347,8 @@ export function chooseArch(p, cat) {
   const p2 = { ...p, ...(winter === 'stand' ? systems[2] : systems[1]), collarTieHeight: 1950 };
   const heavy = trial(p2, 45, load, true, 2) ?? trial({ ...p, collarTie: false, supportRow: false }, 45, load, true, 2);
   const zt = heavy.check, why = zt.sigma > zt.fmd ? `the ladder arch does not reach the ${zt.name} (${zt.sigma.toFixed(1)} / ${zt.fmd.toFixed(1)} N/mm²)` : `the cross tie gets too much tension (${(zt.T / 1000).toFixed(1)} kN)`;
-  messages.push(['error', `Strength: ${why}, not even with glued laths (two layers), blocks 45 × 45 without gaps everywhere, arches every ${Math.round(load.spacing)} mm${winter === 'stand' ? ' and support rows' : ' and a cross tie'}. ${fixed ? 'Choose a smaller arch spacing or "automatic". ' : ''}${winter === 'stand' ? 'Choose "sweep snow" or make the tunnel narrower.' : 'Make the tunnel narrower.'}`]);
+  const lighter = (p.norm ?? 'ec') === 'ec' ? 'Make the tunnel narrower or choose the design basis for greenhouses (EN 13031-1 B15).' : 'Make the tunnel narrower.';
+  const advice = winter === 'stand' && zt.name !== 'crosswind' ? 'Choose "sweep snow" or make the tunnel narrower.' : lighter;
+  messages.push(['error', `Strength: ${why}, not even with glued laths (two layers), blocks 45 × 45 without gaps everywhere, arches every ${Math.round(load.spacing)} mm${winter === 'stand' ? ' and support rows' : ' and a cross tie'}. ${fixed ? 'Choose a smaller arch spacing or "automatic". ' : ''}${advice}`]);
   return { choice: heavy, messages };
 }
