@@ -273,6 +273,156 @@ test('downloads are complete and without highlight', async (u) => {
   assert.match(list.name, /shopping-list/); assert.ok(list.data.length > 200);
 }, { sizes: ['desktop'] });
 
+// ---------- projects ----------
+const dialog = (u) => u.page.locator('#projectDialog');
+const rows = (u) => u.page.locator('#projectList li');
+const doIn = (u, what, i = 0) => rows(u).nth(i).locator(`[data-do="${what}"]`);
+async function saveAs(u, name) {
+  await u.page.locator('#projects').click();
+  await u.page.locator('#newName').fill(name); await u.page.locator('#newName').press('Enter');
+  await rows(u).filter({ hasText: name }).waitFor();
+}
+/** The length in the one project that is saved. */
+const savedLength = (u, n) => u.page.waitForFunction((x) => Object.keys(localStorage).some((k) => k.startsWith('buildplans.project.') && JSON.parse(localStorage[k]).link.includes(`length=${x}&`)), String(n));
+
+test('projects: save, change, reload, another one, open again', async (u) => {
+  await u.open();
+  await u.fill('Length', 1500);
+  await saveAs(u, 'Table <b>Anna</b>');
+  await u.axe('projects'); await u.noOverflow('projects');
+  await u.page.keyboard.press('Escape');
+  assert.match(await u.page.locator('#projects').innerText(), /Table <b>Anna<\/b>/);
+  await u.fill('Length', 1600); await savedLength(u, 1600);
+  await u.page.reload(); await u.ready();
+  assert.match(await u.page.locator('#projectName').innerText(), /Anna/, 'a reload keeps the project open');
+  await u.page.locator('#design').selectOption('stool'); await u.ready();
+  assert.equal(await u.page.locator('#projectName').innerText(), '', 'another design leaves the project');
+  assert.equal(await u.page.locator('#notice .message').count(), 0, 'nothing was lost, so nothing to say');
+  const height = Number(await u.field('Height').inputValue()) + 10;
+  await u.fill('Height', height);
+  await u.page.locator('#projects').click(); await doIn(u, 'open').click(); await u.ready();
+  assert.equal(await u.page.locator('#design').inputValue(), 'coffeeTable');
+  assert.equal(await u.field('Length').inputValue(), '1600');
+  await u.button('Back to it').click(); await u.ready();
+  assert.equal(await u.field('Height').inputValue(), String(height), 'the loose design is not lost');
+  await u.page.locator('#projects').click(); await doIn(u, 'open').click(); await u.ready();
+  await u.page.locator('#projects').click(); await u.button('Start a new design').click(); await u.ready();
+  assert.equal(await u.field('Length').inputValue(), '1100');
+  await savedLength(u, 1600);
+}, { languages: LANGUAGES });
+
+test('projects: rename, duplicate, delete and undo, with the keyboard', async (u) => {
+  await u.open();
+  await saveAs(u, 'One');
+  assert.ok(await doIn(u, 'open').evaluate((e) => e === document.activeElement), 'focus on the new project');
+  await doIn(u, 'rename').press('Enter');
+  await u.page.keyboard.type('First'); await u.page.keyboard.press('Enter');
+  assert.match(await rows(u).first().innerText(), /First/);
+  assert.ok(await doIn(u, 'rename').evaluate((e) => e === document.activeElement), 'focus back on the button');
+  await doIn(u, 'rename').press('Enter'); await u.page.keyboard.press('Escape');
+  assert.ok(await dialog(u).isVisible(), 'Escape stops only the renaming');
+  await doIn(u, 'copy').press('Enter');
+  await rows(u).nth(1).waitFor(); assert.match(await rows(u).nth(0).innerText(), /First \(2\)/);
+  await rows(u).filter({ hasNotText: '(2)' }).locator('[data-do=delete]').press('Enter');
+  assert.equal(await rows(u).count(), 1);
+  await u.axe('projects with a message');
+  await dialog(u).getByRole('button', { name: u.t('Undo') }).press('Enter');
+  assert.equal(await rows(u).count(), 2);
+  await u.page.keyboard.press('Escape');
+  assert.equal(await u.page.locator('#projectName').innerText(), 'First', 'open again after the undo');
+}, { languages: ['en', 'sv'] });
+
+test('projects: a share link does not touch the project that is open', async (u) => {
+  await u.open('#coffeeTable?v=2&length=1500'); await saveAs(u, 'Mine'); await u.page.keyboard.press('Escape');
+  await u.page.evaluate(() => { location.hash = '#coffeeTable?v=2&length=1300'; });
+  await u.linkHas('length=1300'); await u.ready();
+  assert.equal(await u.page.locator('#projectName').innerText(), '');
+  await u.fill('Length', 1250); await u.linkHas('length=1250'); await savedLength(u, 1500);
+  await u.page.goBack(); await u.linkHas('length=1500'); await u.ready();
+  assert.equal(await u.page.locator('#projectName').innerText(), 'Mine', 'back in the browser: the project again');
+  await u.page.locator('#language').selectOption('nl'); await u.page.waitForFunction(() => document.documentElement.lang === 'nl' && document.body.dataset.ready);
+  assert.equal(await u.page.locator('#projectName').innerText(), 'Mine', 'another language keeps it open');
+}, { sizes: ['desktop'] });
+
+test('projects: two tabs with the same project', async (u) => {
+  await u.open(); await saveAs(u, 'Shared'); await u.page.keyboard.press('Escape');
+  const other = new User(await u.page.context().newPage(), u.basis, u.language, u.size);
+  await other.open('#stool'); await other.page.locator('#projects').click(); await doIn(other, 'open').click(); await other.ready();
+  await other.fill('Length', 1500); await savedLength(other, 1500);
+  await u.page.locator('#notice .warning').waitFor();
+  await u.axe('two tabs'); await u.noOverflow('two tabs');
+  await u.fill('Length', 1300); await u.linkHas('length=1300');
+  await savedLength(u, 1500);
+  await u.button('Use the saved settings').click(); await u.ready();
+  assert.equal(await u.field('Length').inputValue(), '1500');
+  await u.button('Undo').click(); await u.ready(); await savedLength(u, 1300);
+  await other.page.locator('#notice .warning').waitFor();
+  await other.button('Save these as a copy').click();
+  assert.equal(await other.page.locator('#projectName').innerText(), 'Shared (2)');
+  await savedLength(other, 1500); await savedLength(other, 1300);
+}, { languages: ['nl'] });
+
+test('no room or no storage: says so, and the design stays', async (u) => {
+  await u.page.addInitScript(() => { if (sessionStorage.full) Storage.prototype.setItem = () => { throw new DOMException('full', 'QuotaExceededError'); }; });
+  await u.open(); await saveAs(u, 'Small'); await u.page.keyboard.press('Escape');
+  await u.page.evaluate(() => { sessionStorage.full = '1'; }); await u.page.reload(); await u.ready();
+  await u.fill('Length', 1500);
+  await u.page.locator('#notice .warning').waitFor(); await u.linkHas('length=1500');
+  await u.tab('Shopping & costs'); await u.page.locator('#showChecklist').click();
+  await u.page.locator('#checklist input').first().click();
+  assert.match(await u.page.locator('#notice .warning').innerText(), new RegExp(u.t('The ticks are not saved: this browser has no room left or does not allow storage. They are gone when you close this page.').slice(0, 30)));
+  assert.ok(await u.page.locator('#checklist input').first().isChecked());
+  const blocked = await u.page.context().newPage();
+  await blocked.addInitScript(() => Object.defineProperty(window, 'localStorage', { get() { throw new DOMException('blocked', 'SecurityError'); } }));
+  const b = new User(blocked, u.basis, u.language, u.size);
+  await b.open('#coffeeTable?v=2&length=1400');
+  await blocked.locator('#projects').click(); await blocked.locator('#newName').press('Enter');
+  await blocked.locator('#noticeDialog .warning').waitFor();
+  await blocked.keyboard.press('Escape');
+  assert.equal(await b.field('Length').inputValue(), '1400');
+}, { languages: ['sv'], sizes: ['phone'] });
+
+// ---------- checklist for the store ----------
+test('checklist: tick offline, progress, kept per project, clear and undo', async (u) => {
+  await u.open(); await saveAs(u, 'Shopping'); await u.page.keyboard.press('Escape');
+  await u.tab('Shopping & costs'); await u.page.locator('#showChecklist').click();
+  const boxes = u.page.locator('#checklist input'), n = await boxes.count(), progress = u.page.locator('#progress');
+  const says = async (k) => assert.equal(await progress.innerText(), u.t('{n} of {total}').replace('{n}', k).replace('{total}', n));
+  await says(0);
+  await u.page.context().setOffline(true);
+  await u.page.locator('#checklist label').first().click(); await boxes.nth(1).focus(); await u.page.keyboard.press('Space');
+  await says(2);
+  assert.ok(await boxes.nth(1).evaluate((e) => e === document.activeElement), 'the focus stays');
+  for (const b of await u.page.locator('#checklist label').all()) { const r = await b.boundingBox(); assert.ok(r.height >= 48 && r.width >= 300, 'large rows'); }
+  await u.page.locator('#checklist li').last().scrollIntoViewIfNeeded();
+  assert.ok(await progress.isVisible()); const p = await progress.boundingBox(); assert.ok(p.y > 0 && p.y < 500, 'progress stays in view');
+  await u.noOverflow('checklist'); await u.axe('checklist');
+  await u.page.context().setOffline(false);
+  await u.page.reload(); await u.ready(); await u.tab('Shopping & costs'); await says(2);
+  await u.page.locator('#clearTicks').click(); await says(0);
+  await u.page.locator('#notice').getByRole('button', { name: u.t('Undo') }).click(); await says(2);
+  await u.page.locator('#design').selectOption('stool'); await u.ready();
+  assert.equal(await u.page.locator('#checklist input:checked').count(), 0, 'another design has its own ticks');
+}, { languages: LANGUAGES });
+
+test('checklist: a change of the design never leaves a tick silently', async (u) => {
+  await u.open(); await u.tab('Shopping & costs'); await u.page.locator('#showChecklist').click();
+  const boxes = u.page.locator('#checklist input'), n = await boxes.count();
+  for (let i = 0; i < n; i++) await boxes.nth(i).click();
+  assert.equal(await u.page.locator('#checklist li.done').count(), n);
+  const buy = () => u.page.locator('#checklist li:has(input)').evaluateAll((l) => l.map((e) => [e.querySelector('strong').textContent, e.querySelector('.buy').textContent, e.querySelector('input').checked]));
+  const before = await buy();
+  await u.tab('3D'); await u.fill('Length', 2000); await u.tab('Shopping & costs');
+  const after = await buy();
+  for (const [title, amount, on] of after) assert.equal(on, before.some((x) => x[0] === title && x[1] === amount), title);
+  assert.ok(after.some((x) => !x[2]), 'something changed');
+  assert.ok(await u.page.locator('#checklist li.changed').count() > 0, 'and is shown as changed');
+  await u.noOverflow('changed ticks'); await u.axe('changed ticks');
+  await u.tab('3D'); await saveAs(u, 'Kept'); await u.page.keyboard.press('Escape'); await u.tab('Shopping & costs');
+  assert.deepEqual(await buy(), after, 'the ticks go with the design into the project');
+}, { languages: ['en', 'nl'], sizes: ['phone'] });
+test('checklist: dark', async (u) => { await u.open(); await u.tab('Shopping & costs'); await u.page.locator('#showChecklist').click(); await u.page.locator('#checklist label').first().click(); await u.axe('checklist'); await saveAs(u, 'Dark'); await u.axe('projects'); }, { scheme: 'dark' });
+
 // ---------- what goes wrong ----------
 test('wrong input: limited with an explanation, never lost', async (u) => {
   await u.open();

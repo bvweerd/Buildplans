@@ -1,0 +1,76 @@
+// The projects this browser keeps: a name, a date and a share link with every setting. Because it is a link, migrate.js also
+// reads the projects of an older version. Every project has a key of its own, so tabs with different projects never touch
+// each other's; for two tabs with the same one, save() refuses to write over settings this tab has not seen. No DOM.
+export const PLACE = 'buildplans.project.';
+export const MAX_NAME = 80;
+
+/** @typedef {{ name: string, made: number, saved: number, link: string }} Project */
+
+/** @param {string | null} text @returns {Project | null} */
+function parse(text) {
+  try {
+    const r = JSON.parse(text ?? 'null');
+    return typeof r?.link === 'string' && r.link ? { name: String(r.name ?? ''), made: Number(r.made) || 0, saved: Number(r.saved) || 0, link: r.link } : null;
+  } catch { return null; }
+}
+
+/** localStorage, or null when the browser blocks it. */
+export function browserStorage() { try { return window.localStorage; } catch { return null; } }
+
+export class Projects {
+  /** @param {Storage | null} store @param {() => number} [now] */
+  constructor(store, now = Date.now) { this.store = store; this.now = now; }
+
+  /** Every project, the one changed last first. @returns {(Project & { id: string })[]} */
+  list() {
+    const out = [];
+    try {
+      for (let i = 0; i < this.store.length; i++) {
+        const k = this.store.key(i) ?? '', r = k.startsWith(PLACE) ? parse(this.store.getItem(k)) : null;
+        if (r) out.push({ id: k.slice(PLACE.length), ...r });
+      }
+    } catch { /* blocked: no projects */ }
+    return out.sort((a, b) => b.saved - a.saved || a.id.localeCompare(b.id));
+  }
+
+  /** @param {string} id */
+  get(id) { try { return parse(this.store.getItem(PLACE + id)); } catch { return null; } }
+
+  /** Writes a project as it is (also to put a deleted one back). @param {string} id @param {Project} project @returns {boolean} false: no room, or blocked */
+  put(id, project) {
+    try { this.store.setItem(PLACE + id, JSON.stringify(project)); return true; } catch { return false; }
+  }
+
+  /** A new project beside the others. @param {string} name @param {string} link @returns {string | null} its id, null when it could not be saved */
+  add(name, link) {
+    const id = `${this.now().toString(36)}${Math.random().toString(36).slice(2, 8)}`, at = this.now();
+    return this.put(id, { name: this.freeName(name), made: at, saved: at, link }) ? id : null;
+  }
+
+  /**
+   * Saves other settings in a project.
+   * @param {string} id @param {string} link
+   * @param {string | undefined} base the link in the project as this tab knows it
+   * @returns {'saved' | 'full' | 'gone' | 'changed'} gone: deleted; changed: another tab saved something else meanwhile
+   */
+  save(id, link, base) {
+    const r = this.get(id);
+    if (!r) return 'gone';
+    if (r.link !== base) return 'changed';
+    return this.put(id, { ...r, saved: this.now(), link }) ? 'saved' : 'full';
+  }
+
+  /** @param {string} id @param {string} name @returns {boolean} */
+  rename(id, name) { const r = this.get(id); return !!r && this.put(id, { ...r, name: this.freeName(name, id) }); }
+
+  /** @param {string} id */
+  remove(id) { try { this.store.removeItem(PLACE + id); } catch { /* blocked */ } }
+
+  /** The name, with a number behind it when another project has it: "Bench (2)". @param {string} name @param {string} [id] this project's own name does not count */
+  freeName(name, id) {
+    const used = new Set(this.list().filter((r) => r.id !== id).map((r) => r.name)), first = name.trim().slice(0, MAX_NAME);
+    if (!used.has(first)) return first;
+    const base = first.replace(/ \(\d+\)$/, '');
+    for (let n = 2; ; n++) if (!used.has(`${base} (${n})`)) return `${base} (${n})`;
+  }
+}

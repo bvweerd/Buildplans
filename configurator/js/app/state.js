@@ -35,8 +35,9 @@ export function readHash(designs) {
   return { o, p: readParams(o, query) };
 }
 
-/** Puts the current design and its changed settings in the address bar (without history). */
-export function writeHash({ design, params }) {
+/** Puts the current design and its changed settings in the address bar (without history); the page remembers which project it shows.
+ * @param {any} state @param {string | null} project id of the open project */
+export function writeHash({ design, params }, project) {
   const h = writeLink(design.id, writeParams(params, defaultParams(design)));
-  if (location.hash !== h) history.replaceState(null, '', h);
+  if (location.hash !== h || (history.state?.project ?? null) !== project) history.replaceState(project ? { project } : null, '', h);
 }
