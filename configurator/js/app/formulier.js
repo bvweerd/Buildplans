@@ -60,7 +60,7 @@ function veld(p, toestand, opWijziging) {
     const opties = p.type === 'afwerking' ? cat.afwerkingen(ontwerp.buiten) : p.opties;
     d.innerHTML = `<label for="${id}">${esc(t(p.label))}</label><select id="${id}">${opties.map((o) => `<option value="${esc(o.waarde)}"${o.waarde === waarde ? ' selected' : ''}>${esc(t(o.label))}</option>`).join('')}</select>`;
     const sel = d.querySelector('select');
-    sel.addEventListener('change', () => { params[p.id] = sel.value; opWijziging(); });
+    sel.addEventListener('change', () => { params[p.id] = opties.find((o) => String(o.waarde) === sel.value)?.waarde ?? sel.value; opWijziging(); });
   } else if (p.type === 'vink') {
     d.innerHTML = `<label for="${id}">${esc(t(p.label))}</label><input type="checkbox" id="${id}"${waarde ? ' checked' : ''}>`;
     const vink = d.querySelector('input');

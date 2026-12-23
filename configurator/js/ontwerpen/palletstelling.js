@@ -9,7 +9,7 @@
 // Vakmaten volgen uit de gekozen box (bouwstenen/boxen.js).
 import { parseMaat } from '../kern/catalogus.js';
 import { assen, hoekbalkje, verdeling } from '../bouwstenen/basis.js';
-import { past, MAXL } from '../bouwstenen/balk.js';
+import { past, blijvend, MAXL } from '../bouwstenen/balk.js';
 import { afwerkingParameter } from '../bouwstenen/parameters.js';
 import { boxParameters, boxVak, boxInfo } from '../bouwstenen/boxen.js';
 
@@ -45,7 +45,7 @@ function bouwPalletstelling(p, b) {
   // ---- ligger: de lichtste die het vak overspant (halve last per ligger) ----
   const Lv = cw + sX;                            // hart–hart staanders
   const qL = q / 2;
-  const ligger = LIGGERS.find((m) => past(parseMaat(m).w, TL, Lv, qL)) ?? LIGGERS[LIGGERS.length - 1];
+  const ligger = LIGGERS.find((m) => past(parseMaat(m).w, TL, Lv, qL, 1.5, blijvend(parseMaat(m).w, TL))) ?? LIGGERS[LIGGERS.length - 1];
   const hL = parseMaat(ligger).w;
 
   // ---- maten: breedte, diepte, hoogte ----
@@ -159,9 +159,9 @@ function bouwPalletstelling(p, b) {
 
   // ---- sterkte ----
   const last = `${x.naam} gevuld (± ${x.kg} kg per box)`;
-  b.buiging({ naam: `Ligger ${ligger.replace('x', ' × ')} (${last})`, L: Lv, t: hL, w: TL, n: 1, P: 0.625 * qL * Lv });
+  b.buiging({ naam: `Ligger ${ligger.replace('x', ' × ')} (${last})`, L: Lv, t: hL, w: TL, n: 1, P: 0.625 * qL * Lv, duration: 'long' });
   const Ld = D - TL;                                // dekplank van ligger tot ligger (hart–hart)
-  b.buiging({ naam: `Dekplank (${last})`, L: Ld, t: tp, w: dekW, n: 1, P: 0.625 * q * (dekW + 4) });
+  b.buiging({ naam: `Dekplank (${last})`, L: Ld, t: tp, w: dekW, n: 1, P: 0.625 * q * (dekW + 4), duration: 'long' });
   if (H > 1000) { b.melding('let op', `Hoge stelling: aan de muur verankeren met ${ankers.length} hoekijzers (kantelgevaar).`); b.muuranker({ kant: 1, xs: ankers, toelichting: 'stelling aan de muur, onder de bovenste ligger' }); }
 
   // ---- maten, info, stappen ----

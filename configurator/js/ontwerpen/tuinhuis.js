@@ -13,16 +13,20 @@ import { bouwDeur } from '../bouwstenen/deur.js';
 import { bouwRaam, glasParameter } from '../bouwstenen/raam.js';
 import { druiprand, dakbeschot, dakbedekking, dakArtikelen, windveer } from '../bouwstenen/dak.js';
 import { rad, norm } from '../kern/geo.js';
-import { afwerkingParameter } from '../bouwstenen/parameters.js';
-import { kskr } from '../bouwstenen/balk.js';
+import { afwerkingParameter, sneeuwParameter, WIND_QP, windParameter } from '../bouwstenen/parameters.js';
+import { kskr, past } from '../bouwstenen/balk.js';
+import { meldVergunning } from '../bouwstenen/permit.js';
+import { boltsM10, CP, footingSide, GAMMA, GROUND, rafterLoad, snowShape, tieForce } from '../kern/loads.js';
+import { sjabloon } from '../taal.js';
 
 // posities (ondergrens) van regels/balken van breedte w tussen a0 en a1, h.o.h. hoogstens c, eerste en laatste aan de rand
 const hoh = (a0, a1, w, c = 600) => { const n = Math.max(1, Math.ceil((a1 - a0 - w) / c - 1e-9)), s = (a1 - a0 - w) / n; return Array.from({ length: n + 1 }, (_, i) => a0 + i * s); };
+const G_DAK = 0.35;                                             // eigen gewicht dak: shingles, råspont, sparren (kN/m²)
 const modul = (a, c) => Array.from({ length: c - a + 1 }, (_, i) => a + i).map((m) => ({ waarde: String(m), label: `M${m} (${m * 100} mm)` }));
 
 const tuinhuis = {
   id: 'tuinhuis', naam: 'Tuinhuis (friggebod)', sv: 'Friggebod / trädgårdsstuga', categorie: 'Tuin & terras', buiten: true,
-  beschrijving: 'Tuinhuis in houtskeletbouw op betonpoeren: zadeldak met shingles, liggende ytterpanel, buitendeur met kozijn en ramen in de voor- en zijgevels. Tot 15 m² en 3 m nokhoogte mag het in Zweden als friggebod zonder bouwvergunning (wel melden).',
+  beschrijving: 'Tuinhuis in houtskeletbouw op betonpoeren: zadeldak met shingles, liggende ytterpanel, buitendeur met kozijn en ramen in de voor- en zijgevels. Standaard 9 m² met een nok onder 3 m; in Zweden mag een bijgebouw tot 30 m² en 4,0 m nokhoogte zonder bouwvergunning.',
   parameters: [
     { id: 'lengte', label: 'Lengte (voorgevel)', groep: 'Afmetingen', type: 'getal', eenheid: 'mm', min: 2400, max: 5000, stap: 100, standaard: 3600 },
     { id: 'diepte', label: 'Diepte', groep: 'Afmetingen', type: 'getal', eenheid: 'mm', min: 1800, max: 3600, stap: 100, standaard: 2500 },
@@ -39,6 +43,8 @@ const tuinhuis = {
     { id: 'raamH', label: 'Raamhoogte (modul)', groep: 'Deur en ramen', type: 'keuze', standaard: '8', opties: modul(5, 10) },
     { id: 'raamType', label: 'Soort raam', groep: 'Deur en ramen', type: 'keuze', standaard: 'openslaand', opties: [{ waarde: 'openslaand', label: 'openslaand' }, { waarde: 'uitzet', label: 'uitzetraam' }, { waarde: 'vast', label: 'vast' }] },
     glasParameter('dubbel'),
+    sneeuwParameter(),
+    windParameter(),
     afwerkingParameter('traolja'),
   ],
   groepen: () => ['konstruktionsvirke', 'tryckimpregnerat', 'trall', 'panel', 'snickeri', 'planhyvlat', 'lakt'],
@@ -64,7 +70,9 @@ function indeling(p, b) {
   const ov = p.overstek, tP = 22, ts = 45, ws = 95;          // panel, stijl
   const spV = D - 2 * tP - 2 * ts, zB0 = 100, hV = spV <= 2500 ? 145 : spV <= 3000 ? 170 : 195, zV = zB0 + hV + 28;              // onderkant randbalk, vloerbalk, bovenkant vloer
   const zTop = zV + p.wandhoogte;                              // bovenkant bovenregel
-  const hS = D / 2 / ca > 1700 ? 195 : D / 2 / ca > 1350 ? 170 : 145;   // spar 45 × hS
+  // spar 45 × hS: naar de lengte, en hoger als de sneeuw (rekenwaarde qSpar in kN/m op het grondvlak) dat vraagt
+  const qSpar = rafterLoad({ sk: +p.sneeuw, pitch: p.dakhelling, g: G_DAK, spacing: 0.6 });
+  const hS = [145, 170, 195, 220].find((h) => h >= (Y / ca > 1700 ? 195 : Y / ca > 1350 ? 170 : 145) && past(h, ts, Y / ca, (qSpar * ca * ca) / GAMMA.q)) ?? 220;
   const yw = Y - tP;                                           // buitenkant regelwerk voor/achter
   const zU = (y) => zTop + (yw - Math.abs(y)) * ta;           // onderkant sparren (door de buitenste bovenhoek van de wand)
   const zR = (y) => zU(y) + hS / ca;                           // bovenkant sparren = onderkant råspont
@@ -74,7 +82,8 @@ function indeling(p, b) {
 
   // ---------------- openingen ----------------
   // overligger: 2 × 45 × 95 op zijn kant tot 1200 overspanning, daarboven 2 × 45 × 145
-  const hOv = (b0) => (b0 + 2 * ts <= 1200 ? 95 : 145);
+  const lijnlast = (snowShape(p.dakhelling) * +p.sneeuw + G_DAK / ca) * 1e-3 * (Y + ov);   // N/mm op een overligger
+  const hOv = (b0) => ((b0 + 2 * ts <= 1200 && past(95, 2 * ts, b0 + 2 * ts, lijnlast)) || p.wandhoogte - ts - 145 < 2000 ? 95 : 145);
   const dB = +p.deurB * 100, dH = p.wandhoogte - ts - hOv(dB) >= 2100 ? 2100 : 2000;
   const rB = +p.raamB * 100;
   let rH = +p.raamH * 100;
@@ -96,7 +105,7 @@ function indeling(p, b) {
   if (zijRamen.length && D - 2 * tP - 2 * ws < rB + 2 * ts + 200) b.aangepast('Zijgevel te smal voor een raam: zijramen weggelaten.');
   const zij = (s) => (zijRamen.includes(s) && D - 2 * tP - 2 * ws >= rB + 2 * ts + 200 ? [{ soort: 'raam', u0: -rB / 2, u1: rB / 2, z0: borst, z1: borst + rH }] : []);
   return {
-    p, b, L, D, X, Y, ta, ca, sa, ov, tP, ts, ws, spV, zB0, hV, zV, zTop, hS, yw, zU, zR, zNok, groep, TRYCK, KV, PANEL,
+    qSpar, p, b, L, D, X, Y, ta, ca, sa, ov, tP, ts, ws, spV, zB0, hV, zV, zTop, hS, yw, zU, zR, zNok, groep, TRYCK, KV, PANEL,
     hOv, dB, dH, borst, xd, voor, ramenVoor, zijRamen, zij,
   };
 }
@@ -116,7 +125,8 @@ function fundering(c) {
       b.hoekijzer({ c: [x, s < 0 ? y0 + ts : y0, zB0], nA: [0, 0, 1], nB: [0, -s, 0], toelichting: 'randbalk op de betonpoer (expanderbout)' });
     }
   }
-  b.artikel('betongplint', 2 * nP, 'poeren onder de randbalken, vorstvrij ingegraven');
+  c.nP = nP;
+  b.artikel('betongplint', 2 * nP, 'poeren onder de randbalken, vorstvrij ingegraven, op een voetplaat (maat bij de info)');
   for (const x of xVB) {
     b.blok({ naam: 'Vloerbalk', doorsnede: `45x${hV}`, ...TRYCK, min: [x, -yw + ts, zB0], max: [x + ts, yw - ts, zB0 + hV] });
     for (const s of [-1, 1]) for (const dz of [-35, 35]) b.schroef({ pos: [x + 22.5, s * yw, zB0 + hV / 2 + dz], dir: [0, -s, 0], door: ts, ontvang: 100, inslag: 80, type: 'konstruktionsskruv6', label: 'randbalk–vloerbalk' });
@@ -214,6 +224,11 @@ function wanden(c) {
 function spanten(c) {
   const { p, b, X, Y, ta, ca, sa, ov, tP, ts, yw, zTop, hS, zU, zR, zNok, KV } = c;
   const xSp = hoh(-X + tP, X - tP, ts);
+  // spatkracht (rekenwaarde): 2 of 3 slotbouten M10 per eind; de eerste 8·d van de kopse kant van de bindbalk
+  const trek = tieForce({ q: c.qSpar, span: (2 * yw) / 1000, rise: (yw * ta) / 1000 });
+  const dy2 = Math.min(185, Math.max(130, 85 / ta)), houdt = (n) => boltsM10(n, dy2 - 80);   // steil dak: dichter op elkaar, ≥ 2·d uit de rand
+  const nBout = trek > houdt(2) && 290 * ta < 85 ? 3 : 2;
+  Object.assign(c, { trek, nBout, houdt: houdt(nBout) });
   const yE = Y + ov;                                           // einde spar (loodrechte snede)
   for (const [i, xs] of xSp.entries()) {
     const eind = i === 0 ? -1 : i === xSp.length - 1 ? 1 : 0;
@@ -225,7 +240,7 @@ function spanten(c) {
     }
     b.blok({ naam: 'Bindbalk', doorsnede: '45x145', ...KV, min: [xb, -yw, zTop], max: [xb + ts, yw, zTop + 145] });
     for (const s of [-1, 1]) {
-      for (const dy of [60, 160]) { const y = s * (yw - dy), zc = Math.min(zTop + 110, (zU(y) + zTop + 145) / 2 + 15); b.bout({ pos: [eind === 1 ? xs - ts : xs, y, Math.max(zc, zU(y) + 30)], dir: [1, 0, 0], klem: 90, d: 10, label: 'spar–bindbalk (slotbout)' }); }
+      for (const dy of [80, dy2, 2 * dy2 - 80].slice(0, nBout)) { const y = s * (yw - dy), zc = Math.min(zTop + 110, (zU(y) + zTop + 145) / 2 + 15); b.bout({ pos: [eind === 1 ? xs - ts : xs, y, Math.max(zc, zU(y) + 30)], dir: [1, 0, 0], klem: 90, d: 10, label: 'spar–bindbalk (slotbout)' }); }
       for (const dx of [12, 33]) b.schroef({ pos: [xb + dx, s * (yw - 47.5), zTop + 145], dir: [0, 0, -1], door: 145, ontvang: 45, inslag: 40, type: 'konstruktionsskruv8', label: 'bindbalk–bovenregel' });
     }
     for (const sxp of [-1, 1]) b.beslag({ id: 'spikplat', pos: [sxp < 0 ? xs : xs + ts, 0, (zU(0) + zR(0)) / 2], n: [sxp, 0, 0], as: [0, 1, 0], maat: [160, 100, 1.5], label: 'spikplåt (nok)', toelichting: 'sparren op de nok, aan beide kanten' });
@@ -364,17 +379,51 @@ function kozijnen(c) {
   if (zij(1).length) bouwRaam(pRaam('zij'), verplaatst(b, { o: [X - 60, 0, zV], rot: 90 }), { los: false });
 }
 
-/** Sterkte, friggebod-regels, info, maten en bouwstappen. */
+/**
+ * Windverband: gekruiste stalen strips op de binnenkant van de wanden zonder opening (achter en de zijgevels). De
+ * gevelplanken met één schroef per stijl en de stijlen zelf houden de wind niet tegen.
+ */
+function windverband(c) {
+  const { p, b, L, D, X, tP, ws, yw, zV, zTop, zNok, zij } = c;
+  const nl = (v) => v.toFixed(1).replace('.', ','), qp = WIND_QP[p.wind] ?? 0.55, KAP = 8;   // KAP: kN trek per strip 40 × 2
+  const z0 = zV + 25, z1 = zTop - 25, h = (z1 - z0) / 1000;
+  const F = (breed) => (GAMMA.q * qp * CP.wall * (breed / 1000) * ((zTop - zV) / 2 + (zNok - zTop))) / 1000;   // kN aan de bovenkant van de wanden
+  let m = 0, n = 0;
+  const kruis = (naam, a, e, nrm, Fw) => {
+    const br = Math.hypot(e[0] - a[0], e[1] - a[1]) / 1000, Ls = Math.hypot(br, h) * 1000, kap = (KAP * br) / Math.hypot(br, h);
+    for (const [p0, p1] of [[a, e], [e, a]]) {
+      const d = norm([p1[0] - p0[0], p1[1] - p0[1], z1 - z0]);
+      b.beslag({ id: 'windverband', aantal: 0, pos: [(p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2, (z0 + z1) / 2], n: nrm, as: d, maat: [Ls, 40, 2], label: 'windverbandstrip', toelichting: 'kruislings over stijlen en regels, strak gespannen en genageld met kamnagels' });
+      m += Ls / 1000; n += 1;
+    }
+    if (Fw > kap) b.melding('let op', sjabloon('Windverband: {naam} moet {F} kN opnemen, de gekruiste strips houden {kap} kN. Zet er een plaat multiplex of OSB van 12 mm op, rondom om de 100 mm genageld.', { naam, F: nl(Fw), kap: nl(kap) }), 'wind.racking');
+  };
+  const yb = yw - ws, xb = X - tP - ws;
+  kruis('de achterwand', [-xb + 20, yb], [xb - 20, yb], [0, -1, 0], F(D));
+  const dicht = [-1, 1].filter((s) => !zij(s).length);
+  for (const s of dicht) kruis('elke zijgevel', [s * xb, -yb + 20], [s * xb, yb - 20], [-s, 0, 0], F(L) / 2);
+  if (dicht.length < 2) b.melding('let op', sjabloon('Windverband: een zijgevel met een raam heeft geen plek voor gekruiste strips en moet {F} kN wind opnemen. Zet naast het raam aan beide kanten een plaat multiplex of OSB van 12 mm over de volle wandhoogte, rondom om de 100 mm genageld.', { F: nl(F(L) / 2) }), 'wind.racking');
+  b.artikel('windverband', Math.ceil(m / 10), `${n} strips, ${nl(m)} m: kruislings op de binnenkant van de dichte wanden`);
+  b.artikel('kamnagel', 1, '± 10 kamnagels per stripeind');
+  b.infoRegel('Windverband', `gekruiste strips 40 × 2 op de achterwand en ${dicht.length === 2 ? 'beide zijgevels' : dicht.length ? 'één zijgevel' : 'geen zijgevel'}; wind ${nl(F(L) / 2)} kN per zijgevel, ${nl(F(D))} kN in de lengte`);
+}
+
+/** Sterkte, vergunning, info, maten en bouwstappen. */
 function sterkteEnInfo(c) {
-  const { p, b, L, D, X, Y, ca, ov, tP, ts, spV, hV, zTop, hS, zNok, dB, dH, ramenVoor, zijRamen } = c;
-  const qS = 2.5e-3 * 600;                                     // sneeuw 2,5 kN/m² per spar (N/mm)
-  b.buiging({ naam: 'Spar (sneeuw 2,5 kN/m²)', L: Y / ca, t: hS, w: ts, n: 1, P: 0.625 * qS * ca * (Y / ca) });
-  b.buiging({ naam: 'Vloerbalk (2 kN/m²)', L: spV, t: hV, w: ts, n: 1, P: 0.625 * 2e-3 * 600 * (D - 2 * tP - 2 * ts) });
-  b.buiging({ naam: 'Overligger deur (dak + sneeuw)', L: dB + 2 * ts, t: 145, w: 2 * ts, n: 1, P: 0.625 * 2.5e-3 * (Y + ov) * (dB + 2 * ts) });
+  const { p, b, L, D, X, Y, ca, ov, tP, ts, spV, hV, zTop, hS, zNok, dB, dH, ramenVoor, zijRamen, qSpar, trek, nBout } = c;
+  const nl = (v, n = 1) => v.toFixed(n).replace('.', ',');
+  const qDak = snowShape(p.dakhelling) * +p.sneeuw + G_DAK / ca;   // sneeuw + dak op het grondvlak (kN/m²)
+  b.buiging({ naam: 'Spar (dak + sneeuw)', L: Y / ca, t: hS, w: ts, n: 1, P: (0.625 * qSpar * ca * Y) / GAMMA.q, grade: 'C24', duration: 'medium', serviceClass: 2, consequence: 'high' });
+  b.buiging({ naam: 'Vloerbalk (2 kN/m² + vloer)', L: spV, t: hV, w: ts, n: 1, P: 0.625 * 2.4e-3 * 600 * spV, grade: 'C24', duration: 'medium', serviceClass: 2, consequence: 'high' });
+  const bO = Math.max(dB, ramenVoor.length ? +p.raamB * 100 : 0);
+  b.buiging({ naam: 'Overligger deur en ramen (dak + sneeuw)', L: bO + 2 * ts, t: c.hOv(bO), w: 2 * ts, n: 1, P: 0.625 * qDak * 1e-3 * (Y + ov) * (bO + 2 * ts), grade: 'C24', duration: 'medium', serviceClass: 2, consequence: 'high' });
   const m2 = (L * D) / 1e6;
-  if (m2 > 15) b.melding('let op', `Bebouwde oppervlakte ${m2.toFixed(1).replace('.', ',')} m²: groter dan 15 m² is geen friggebod meer – bouwvergunning (bygglov) nodig.`);
-  if (zNok > 3000) b.melding('let op', `Nokhoogte ${Math.round(zNok)} mm boven de grond: een friggebod mag maximaal 3,0 m hoog zijn.`);
-  b.melding('info', 'Friggebod: tot 15 m² en 3,0 m nokhoogte zonder bouwvergunning; minstens 4,5 m van de perceelgrens (dichterbij alleen met toestemming van de buren). Meld het bouwwerk bij de gemeente als dat in jouw gemeente vereist is.');
+  meldVergunning(b, { m2, ridge: zNok });
+  if (trek > c.houdt) b.melding('fout', sjabloon('Spatkracht: de sneeuw duwt de sparren met {trek} kN uit elkaar, {n} slotbouten M10 per eind van de bindbalk houden {houdt} kN. Kies een steiler dak of een minder diep huis.', { trek: nl(trek), n: nBout, houdt: nl(c.houdt) }), 'sterkte.breuk');
+  // fundering: dak, vloer (2 + 0,4 kN/m²) en wanden (0,35 kN/m²) op de poeren (alle lasten karakteristiek)
+  const nPoer = 2 * c.nP, last = (qDak * (L * (D + 2 * ov))) / 1e6 + 2.4 * m2 + (0.35 * 2 * (L + D) * p.wandhoogte) / 1e6, N = last / nPoer, voet = footingSide(N);
+  b.infoRegel('Poeren', `${nPoer} stuks, ± ${nl(N)} kN per poer: voetplaat minstens ${voet} × ${voet} mm (draagkracht grond ${GROUND} kN/m²)`);
+  windverband(c);
   b.infoRegel('Buitenmaat', `${L} × ${D} mm (${m2.toFixed(1).replace('.', ',')} m²), nok op ${Math.round(zNok)} mm`);
   b.infoRegel('Wanden', `regelwerk 45 × 95 h.o.h. 600, wandhoogte ${p.wandhoogte} mm, liggende ytterpanel 22 × 95`);
   b.infoRegel('Dak', `zadeldak ${p.dakhelling}°, sparren 45 × ${hS} om de ± 600 met bindbalk, overstek ${ov} mm, shingles`);
@@ -383,9 +432,9 @@ function sterkteEnInfo(c) {
   b.maat('voor', [-X, 0, 0], [-X, 0, zNok], 'v', 'links', 0);
   b.maat('zij', [0, -Y, 0], [0, Y, 0], 'h', 'onder', 0);
   b.maat('zij', [0, -Y, 0], [0, -Y, zTop], 'v', 'links', 0);
-  b.stap('Poeren: graaf de gaten vorstvrij uit, zet de plintkokers waterpas op hoogte (diagonalen gelijk) en stort ze vol. Leg de randbalken erop en zet ze vast met hoekijzers en expanderbouten.');
+  b.stap('Poeren: graaf de gaten vorstvrij uit, leg onder elke poer een voetplaat (maat bij de info), zet de plintkokers waterpas op hoogte (diagonalen gelijk) en stort ze vol. Leg de randbalken erop en zet ze vast met hoekijzers en expanderbouten.');
   b.stap('Balklaag: vloerbalken h.o.h. ≤ 600 tussen de randbalken (2 constructieschroeven per eind), controleer haaksheid; schroef de vloerplanken erop.');
-  b.stap('Wanden plat op de vloer maken: onderregel, stijlen, bovenregel; rond deur en ramen hoofd- en kreupelstijlen met een dubbele overligger. Wanden overeind zetten, te lood en aan elkaar schroeven; tijdelijk schoren.');
+  b.stap('Wanden plat op de vloer maken: onderregel, stijlen, bovenregel; rond deur en ramen hoofd- en kreupelstijlen met een dubbele overligger. Wanden overeind zetten, te lood en aan elkaar schroeven. Spijker de windverbandstrips kruislings en strak op de binnenkant van de dichte wanden; schoor tijdelijk tot het dak dicht is.');
   b.stap('Spanten op de grond maken (twee sparren + bindbalk, slotbouten, spikplåt op de nok), om de 600 op de bovenregels zetten en vastschroeven. Gevelregels onder de eindspanten.');
   b.stap('Råspont op de sparren, onderlaag erover (van onder naar boven, 10 cm overlap), druiprand langs de randen, shingles en nokstroken. Boeiboord en windveren.');
   b.stap('Gevel: liggende ytterpanel van onder naar boven (messing boven), één verzonken schroef per regel; hoekplanken op de hoeken.');

@@ -108,7 +108,7 @@ function bouwLadder(p, b, preset) {
       b.eind();
     }
     const Dmax = -5 - yV(zs[0]);
-    b.buiging({ naam: 'Legplank (10 kg potten/boeken)', L: 2 * xi - tk, t: tp, w: Math.min(wp, Dmax), n: 1, P: 100 });
+    b.buiging({ naam: 'Legplank (10 kg potten/boeken)', L: 2 * xi - tk, t: tp, w: Math.min(wp, Dmax), n: 1, P: 100, duration: 'long' });
     b.infoRegel('Diepte legplanken', `${Math.round(-5 - yV(zs[zs.length - 1]))}–${Math.round(Dmax)} mm (onder dieper)`);
   }
   b.melding('let op', 'Zet de ladder bovenaan vast aan de muur (hoekijzer of ophangoog), zeker met kinderen of katten in huis.');

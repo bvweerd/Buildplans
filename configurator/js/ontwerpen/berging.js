@@ -5,7 +5,9 @@
 import { druiprand, dakbeschot, dakbedekking, windveer } from '../bouwstenen/dak.js';
 import { rad, norm } from '../kern/geo.js';
 import { assen, schuinVlak } from '../bouwstenen/basis.js';
-import { afwerkingParameter, bevMatParameter } from '../bouwstenen/parameters.js';
+import { afwerkingParameter, bevMatParameter, sneeuwParameter } from '../bouwstenen/parameters.js';
+import { meldVergunning } from '../bouwstenen/permit.js';
+import { driftShape, snowShape } from '../kern/loads.js';
 import { kaderdeur } from '../bouwstenen/deur.js';
 import { glazing } from '../bouwstenen/raam.js';
 import { verplaatst } from '../bouwstenen/verplaats.js';
@@ -26,6 +28,7 @@ export const berghok = { // #26-variant: berging tegen de garage
     { id: 'raam', label: 'Raam in de zijkant', groep: 'Indeling', type: 'keuze', standaard: 'geen', opties: [{ waarde: 'geen', label: 'geen' }, { waarde: 'rechts', label: 'rechts' }, { waarde: 'links', label: 'links' }, { waarde: 'beide', label: 'beide zijkanten' }], hint: 'vast raam tussen de stijlen, vanaf ± 550 mm diepte' },
     { id: 'achterwand', label: 'Eigen achterwand', groep: 'Indeling', type: 'vink', standaard: true, hint: 'aanbevolen: gevel blijft droog en geventileerd' },
     bevMatParameter('varmforzinkad'),
+    sneeuwParameter(),
     afwerkingParameter('linoljefarg'),
   ],
   groepen: () => GROEPEN,
@@ -84,10 +87,13 @@ function indeling(p, b) {
   const xc = Array.from({ length: m - 1 }, (_, j) => -X + (B * perOpening.slice(0, j + 1).reduce((a2, c2) => a2 + c2, 0)) / nDeur);
   const opening = (k) => [k === 0 ? -X + 45 : xc[k - 1] + 22.5, k === m - 1 ? X - 45 : xc[k] - 22.5];
   const oMax = Math.max(...Array.from({ length: m }, (_, k) => opening(k)[1] - opening(k)[0]));
-  // deurbalk: kleinste hoogte die de sneeuwlast (2,5 kN/m² op de halve dakdiepte) draagt
-  const qS = 2.5e-3 * ((ya + (p.achterwand ? 22 : 0) - (yv - ov)) / 2) * 1.5;
+  // sneeuw op het dak: tegen een hoger gebouw waait sneeuw op (vormfactor tot 4, EN 1991-1-3 5.3.6; aanname: huis 10 m
+  // diep, 3 m hoger); plus eigen gewicht dak 0,3 kN/m² (γ 1,2/1,5)
+  const muSneeuw = Math.max(snowShape(p.dakhelling), driftShape({ b2: (yAch - yv + ov) / 1000, h: 3, sk: +p.sneeuw })), qDak = (muSneeuw * +p.sneeuw + 0.24) * 1e-3;
+  // deurbalk: kleinste hoogte die de sneeuwlast op de halve dakdiepte draagt
+  const qS = qDak * ((ya + (p.achterwand ? 22 : 0) - (yv - ov)) / 2) * 1.5;
   const sig = (h) => 1.5 * (0.625 * qS * (oMax + 45) * (oMax + 45) / 4) / (45 * h * h / 6);
-  const hDb = [145, 170, 195, 220].find((h) => sig(h) <= 11.5) ?? 220;
+  const hDb = [145, 170, 195].find((h) => sig(h) <= 14) ?? 195;
   const lat = `45x${hDb}`;
   const zDb = zF - hDb;                               // onderkant deurbalk
   if (zDb - zV < 1400) { b.melding('fout', `Deuropening te laag (${Math.round(zDb - zV)} mm): verhoog de voorkant.`); b.afbreken(); return null; }
@@ -97,7 +103,7 @@ function indeling(p, b) {
   const xs = Array.from({ length: nV + 1 }, (_, i) => -X + (i * (B - 45)) / nV);   // linkerkant van elke regel
   return {
     p, b, B, D, X, yv, ya, ta, ca, sa, st, syll, bal, bekl, vloer, rasp, ov, zS, zV, tDak, zF, zU, zT, yAch, zB,
-    nDeur, m, xc, opening, oMax, hDb, lat, zDb, nV, xs,
+    qDak, muSneeuw, nDeur, m, xc, opening, oMax, hDb, lat, zDb, nV, xs,
   };
 }
 
@@ -352,23 +358,25 @@ function legplanken(c) {
         }
       }
     }
-    b.buiging({ naam: 'Legbordregel (verf, gereedschap 30 kg/m)', L: oMax, t: 70, w: 45, n: 1, P: 0.625 * 0.15 * oMax * 1.5 });
+    b.buiging({ naam: 'Legbordregel (verf, gereedschap 30 kg/m)', L: oMax, t: 70, w: 45, n: 1, P: 0.625 * 0.15 * oMax * 1.5, duration: 'long', serviceClass: 2 });
   }
 }
 
 /** Sterkte, verankering aan de gevel, afwerking (alleen wat je ziet), maten, info en bouwstappen. */
 function sterkteEnInfo(c) {
-  const { p, b, B, D, X, zV, tDak, zT, yAch, zB, nDeur, m, opening, oMax, hDb, lat, zDb, nV, yf, xD, dakM2 } = c;
+  const { qDak, muSneeuw, p, b, B, D, X, zV, tDak, zT, yAch, zB, nDeur, m, opening, oMax, hDb, lat, zDb, nV, yf, xD, dakM2 } = c;
   // ================= sterkte, stabiliteit =================
-  // sneeuw (zone 2–2,5 kN/m²) op de helft van de dakdiepte → deurbalk
-  const q = 2.5e-3 * ((yAch - yf) / 2) * 1.5;          // N/mm
-  b.buiging({ naam: 'Deurbalk (sneeuw 2,5 kN/m²)', L: oMax + 45, t: hDb, w: 45, n: 1, P: 0.625 * q * (oMax + 45) });
+  // sneeuw (met ophoping tegen de gevel) op de helft van de dakdiepte → deurbalk
+  const q = qDak * ((yAch - yf) / 2) * 1.5;          // N/mm
+  b.buiging({ naam: 'Deurbalk (sneeuw)', L: oMax + 45, t: hDb, w: 45, n: 1, P: 0.625 * q * (oMax + 45), duration: 'medium', serviceClass: 2, consequence: 'high' });
   const veld = (B - 45) / nV;
-  b.buiging({ naam: 'Dakbeschot råspont (sneeuw + persoon bij onderhoud)', L: veld, t: 20, w: 95, n: 1, P: 0.625 * 2.5e-3 * 95 * veld * 1.5 });
+  b.buiging({ naam: 'Dakbeschot råspont (sneeuw + persoon bij onderhoud)', L: veld, t: 20, w: 95, n: 1, P: 0.625 * qDak * 95 * veld, duration: 'medium', serviceClass: 2, consequence: 'high' });
   // aan de gevel: hoekijzers aan de achterkant van beide zijwanden, hoog en laag (met pluggen in de gevel)
   for (const s of [1, -1]) for (const z of [zV + 250, zB - 250]) b.hoekijzer({ c: [s * (X + 22), yAch, z], nA: [s, 0, 0], nB: [0, -1, 0], toelichting: 'berghok aan de gevel zetten, met pluggen' });
   b.melding('let op', 'Zet het berghok vast aan de gevel (hoekijzers met pluggen) – het is hoog en ondiep, wind kan het omduwen.');
-  b.melding('info', 'Tegen een gebouw: kijk bij de gemeente of een bygglov of anmälan nodig is (afhankelijk van grootte en plaats).');
+  b.infoRegel('Sneeuw op het dak', `${(muSneeuw * +p.sneeuw).toFixed(1).replace('.', ',')} kN/m² (sk ${String(p.sneeuw).replace('.', ',')} × ${muSneeuw.toFixed(1).replace('.', ',')}: opgewaaide sneeuw tegen de gevel)`);
+  b.melding('let op', 'Sneeuw die van het dak van het huis schuift is niet meegerekend: zet het berghok niet onder een dakvlak zonder sneeuwvanger.');
+  meldVergunning(b, { aanbouw: true });
 
   // ================= afwerking: alleen wat je ziet schilderen =================
   const buitenkant = { Zijbekleding: 0.6, Achterbekleding: 0.6, 'Voorbekleding boven': 0.6, Boeiboord: 0.6, Windveer: 0.6, Deurplank: 1, Deurstijl: 1, Deurregel: 1, Deurschoor: 1 };

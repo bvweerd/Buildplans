@@ -47,13 +47,16 @@ if (!id) { console.error('gebruik: node tools/beeld.mjs <ontwerp-id> ["param=waa
   await draai(260, 0); shots.push(await v.screenshot());
   await draai(260, 0); shots.push(await v.screenshot());
   await draai(-260, -220); shots.push(await v.screenshot());
-  // montage in de browser (geen extra afhankelijkheden)
+  // montage in de browser (geen extra afhankelijkheden); eerst de 3D-pagina dicht, want met WebGL in software (CI)
+  // kan Chromium anders de tweede pagina soms niet vastleggen
+  await p.close();
   const m = await b.newPage({ viewport: { width: 1200, height: 900 } });
   await m.setContent(`<body style="margin:0;display:grid;grid-template-columns:1fr 1fr;background:#fff">${shots.map((s, i) => `<div style="position:relative"><img style="width:600px;height:450px;object-fit:cover" src="data:image/png;base64,${s.toString('base64')}"><span style="position:absolute;left:6px;top:4px;font:12px sans-serif;color:#c00">${['voor', 'opzij', 'achter', 'onder/boven'][i]}</span></div>`).join('')}</body>`);
   await m.screenshot({ path: path.join(map, '3d.png') });
   await m.close();
 
   // ---- werktekeningen ----
+  await open();
   await p.click('button[data-tab="tekening"]'); await p.waitForTimeout(1300);
   const bladen = await p.$$('#bladen .blad');
   for (let i = 0; i < bladen.length; i++) await bladen[i].screenshot({ path: path.join(map, `tekening-${i + 1}.png`) });

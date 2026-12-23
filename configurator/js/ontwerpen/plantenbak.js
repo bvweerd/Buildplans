@@ -175,12 +175,12 @@ function bodem(p, b, k) {
     // sterkte bodemlat onder natte aarde (gelijkmatige last → equivalente puntlast 0,625·q·L)
     const spanLat = 2 * yi - rs;
     const q = 1800 * 9.81 * (hb / 1000) * (wlat / 1e6); // N/mm
-    b.buiging({ naam: 'Bodemlat onder natte aarde', L: spanLat, t: tlat, w: wlat, n: 1, P: 0.625 * q * spanLat });
+    b.buiging({ naam: 'Bodemlat onder natte aarde', L: spanLat, t: tlat, w: wlat, n: 1, P: 0.625 * q * spanLat, duration: 'long' });
     // de bodemregel is elke 25 cm aan de zijplank geschroefd: de onderste zijplank
     // (op zijn kant) draagt de halve aardlast over het veld tussen twee palen
     const veldB = Math.max(...vrij.map(([a0, a1]) => a1 - a0)) + pp;
     const qLang = (1800 * 9.81 * (hb / 1000) * (yi / 1000)) / 1000; // N/mm langs de zijde
-    b.buiging({ naam: 'Onderste zijplank op zijn kant (gewicht aarde)', L: veldB, t: w, w: t, n: 1, P: 0.625 * qLang * veldB });
+    b.buiging({ naam: 'Onderste zijplank op zijn kant (gewicht aarde)', L: veldB, t: w, w: t, n: 1, P: 0.625 * qLang * veldB, duration: 'long' });
     b.infoRegel('Bodem', `${nLat} latten met ${spleet} mm spleet (afwatering); leg worteldoek erop`);
   }
 }
@@ -242,7 +242,7 @@ function sterkteEnInfo(p, b, k) {
   const { B, H, L, hb, nKort, nLang, pp, t, voering, w, xi, xsMid, yi, z0 } = k;
   const veld = Math.max(...[-xi + pp, ...xsMid.flatMap((x) => [x, x + pp]), xi - pp].sort((a, c) => a - c).map((x, i, a) => (i ? x - a[i - 1] : 0)));
   const pOnder = 0.5 * 1800 * 9.81 * (hb / 1000) / 1e6; // N/mm² (actieve gronddruk, natte aarde)
-  b.buiging({ naam: 'Onderste zijplank (gronddruk)', L: veld + pp, t, w, n: 1, P: 0.625 * pOnder * w * (veld + pp) });
+  b.buiging({ naam: 'Onderste zijplank (gronddruk)', L: veld + pp, t, w, n: 1, P: 0.625 * pOnder * w * (veld + pp), duration: 'long' });
 
   const liter = Math.round(((2 * xi) * (2 * yi) * hb) / 1e6);
   b.infoRegel('Buitenmaat (L × B × H)', p.afdekrand ? `${L + 40} × ${B + 40} × ${H + 28} mm (incl. afdekrand)` : `${L} × ${B} × ${H} mm`);

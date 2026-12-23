@@ -8,7 +8,7 @@
 //
 // Opbouw: onderbouw.js (palen, vloer met luik, loopplank, ren) → wanden.js (wanden, deur, legnesten, zitstokken) →
 // dak.js (muurplaten, graten, kepers, beschot, shingles, ventilatiegaas). Gedeelde maten in `c` (maten hieronder).
-import { afwerkingParameter, bevMatParameter } from '../../bouwstenen/parameters.js';
+import { afwerkingParameter, bevMatParameter, sneeuwParameter } from '../../bouwstenen/parameters.js';
 import { sjabloon } from '../../taal.js';
 import { palen, vloer, luikEnLoopplank, ren } from './onderbouw.js';
 import { wanden, achterdeur, legnesten, zitstokken } from './wanden.js';
@@ -27,6 +27,7 @@ export const kippenhok = {
     { id: 'legnesten', label: 'Legnesten', groep: 'Inrichting', type: 'getal', min: 1, max: 3, stap: 1, standaard: 2, hint: '1 nest per 3–4 hennen' },
     { id: 'ren', label: 'Ren van gaas onder het hok', groep: 'Inrichting', type: 'vink', standaard: true },
     bevMatParameter('varmforzinkad'),
+    sneeuwParameter('3.0'),
     afwerkingParameter('geen'),
   ],
   groepen: () => ['tryckimpregnerat', 'trall', 'panel'],

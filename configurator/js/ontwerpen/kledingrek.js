@@ -63,7 +63,7 @@ export default {
       }
     }
     b.artikel('houtdeuvel', 2, 'deuvels Ø10 voetbalk–staander (met houtlijm)');
-    b.buiging({ naam: 'Roede (kleding 15 kg)', L: B - 2 * st, t: 27, w: 27, n: 1, P: 150 * 0.625 });
+    b.buiging({ naam: 'Roede (kleding 15 kg)', L: B - 2 * st, t: 27, w: 27, n: 1, P: 150 * 0.625, duration: 'long' });
     b.buiging({ naam: 'Staander (voor/achter duwen 10 kg bovenaan)', L: H - R, t: sw, w: st, n: 1, P: 100, soort: 'uitkraging' });
     b.maat('voor', [-B / 2, 0, H], [B / 2, 0, H], 'h', 'boven', 0);
     b.maat('voor', [-B / 2, 0, 0], [-B / 2, 0, H], 'v', 'links', 0);

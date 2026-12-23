@@ -10,21 +10,14 @@
 // Opbouw per bouwdeel: indeling.js (berging, vleugel, balklaag, palen) → frame.js (fundering, ringbalken, balklaag,
 // korbelen) → dak.js (beschot, PIR/EPDM, boeideel, sierlijst, daktrim, vogelschroten) → wanden.js (regelwerk, rabat,
 // deuren) → afwerking.js (sterkte, afwerking, maten, info, stappen). Gedeelde tussenwaarden staan in één object `c`.
-import { afwerkingParameter, bevMatParameter } from '../../bouwstenen/parameters.js';
+import { afwerkingParameter, bevMatParameter, SNEEUWZONES, windParameter } from '../../bouwstenen/parameters.js';
 import { indeling } from './indeling.js';
 import { fundering, ringbalken, balklaag, korbelen } from './frame.js';
 import { dakvlakken, dakOmtrek, boeideelEnSierlijst, daktrim, vogelschroten } from './dak.js';
 import { wandIndeling, bouwWanden } from './wanden.js';
-import { sterkte, afwerking, matenEnInfo } from './afwerking.js';
+import { sterkte, paalkracht, afwerking, matenEnInfo } from './afwerking.js';
 
 const GROEPEN = ['douglas'];
-const SNEEUW = [
-  { waarde: '0.7', label: 'Nederland / België (0,7 kN/m²)' },
-  { waarde: '1.5', label: 'Zweden zuid/kust (1,5 kN/m²)' },
-  { waarde: '2.0', label: 'Zweden midden (2,0 kN/m²)' },
-  { waarde: '2.5', label: 'Zweden binnenland (2,5 kN/m²)' },
-  { waarde: '3.5', label: 'Noord-Zweden (3,5 kN/m²)' },
-];
 
 export const overkapping = {
   id: 'overkapping', naam: 'Overkapping douglas (carport / berging)', sv: 'Carport / skärmtak av douglas med förråd', categorie: 'Tuin & terras', buiten: true,
@@ -48,7 +41,8 @@ export const overkapping = {
     { id: 'balkAfstand', label: 'Balklaag h.o.h. (max.)', groep: 'Dak', type: 'getal', eenheid: 'mm', min: 300, max: 600, stap: 10, standaard: 500 },
     { id: 'afschot', label: 'Afschot dak', groep: 'Dak', type: 'getal', eenheid: 'mm/m', min: 0, max: 25, stap: 1, standaard: 16, hint: 'EPDM: minstens 16 mm/m (1,6 %); 0 = vlak zoals in de STEP' },
     { id: 'isolatie', label: 'PIR 30 op het dakbeschot', groep: 'Dak', type: 'vink', standaard: true, hint: 'tegen condens die op de auto drupt' },
-    { id: 'sneeuw', label: 'Sneeuwlast', groep: 'Dak', type: 'keuze', standaard: '0.7', opties: SNEEUW },
+    { id: 'sneeuw', label: 'Sneeuwlast', groep: 'Dak', type: 'keuze', standaard: '0.7', opties: SNEEUWZONES, hint: 'zoek je plaats op de sneeuwkaart van Boverket (BFS 2024:6) of vraag je kommun' },
+    windParameter(),
     bevMatParameter('rvs_a2', { rvs: 'RVS A2 (geen zwarte vlekken in douglas)' }),
     afwerkingParameter('geen'),
   ],
@@ -67,6 +61,7 @@ export const overkapping = {
     bouwWanden(c);
     korbelen(c);
     sterkte(c);
+    paalkracht(c);
     afwerking(c);
     matenEnInfo(c);
   },

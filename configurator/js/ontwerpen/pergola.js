@@ -70,8 +70,8 @@ export const pergola = { // #35
       for (const y0 of ys) for (const yb of [y0 - 22.5, y0 + pw + 22.5]) b.schroef({ pos: [x0 + 22.5, yb, zT + 145], dir: [0, 0, -1], door: 145, ontvang: 195, inslag: 50, type: 'konstruktionsskruv6', label: 'ligger–balk' });
     }
     const veld = (L - 600 - pw) / nVeld;
-    b.buiging({ naam: 'Bovenbalk dubbel (liggers + 1 persoon onderhoud)', L: veld, t: 195, w: 45, n: 2, P: 1000 });
-    b.buiging({ naam: 'Ligger (overspanning + uitkraging)', L: D - 600 - pw, t: 145, w: 45, n: 1, P: 1000 });
+    b.buiging({ naam: 'Bovenbalk dubbel (liggers + 1 persoon onderhoud)', L: veld, t: 195, w: 45, n: 2, P: 1000, consequence: 'high' });
+    b.buiging({ naam: 'Ligger (overspanning + uitkraging)', L: D - 600 - pw, t: 145, w: 45, n: 1, P: 1000, consequence: 'high' });
     b.melding('info', 'Palen op betonpoeren of grondschroeven met paalvoet (stolpsko). Een pergola vangt veel wind als er klimplanten of doek op komen – korbelen niet weglaten.');
     b.maat('voor', [-L / 2, 0, 0], [L / 2, 0, 0], 'h', 'onder', 0);
     b.maat('voor', [-L / 2, 0, 0], [-L / 2, 0, zT + 145], 'v', 'links', 0);
@@ -210,7 +210,7 @@ export const spalje = { // #36
       for (const z of [zOnder + 22.5, zBoven + 22.5]) { const n = Math.max(2, Math.round((xb - xa) / 400)); for (let i = 0; i <= n; i++) { const q = zoekPlek(xa + 80 + (i * (xb - xa - 160)) / n, z, 'x'); if (q) b.schroef({ pos: [q[0], yl, q[1]], dir: [0, 1, 0], door: 84, ontvang: 70, inslag: 25, type: 'trallskruv', label: 'afdeklijst–regel (RVS, verzonken)' }); } }
     }
     for (const s2 of [1, -1]) b.beslag({ id: 'fotplatta', pos: [s2 * (X - pw / 2), 0, 0], n: [0, 0, -1], as: [1, 0, 0], maat: [120, 120, 6], kleur: '#555', label: 'voetplaat', toelichting: 'palen verankeren (of paalpunt/stolpsko, of 60 cm in de grond met grind)' });
-    b.buiging({ naam: 'Paal (wind op het scherm)', L: H, t: pw, w: pw, n: 1, P: 0.5 * (2 * X) * H * 1e-6 * 300, soort: 'uitkraging' });
+    b.buiging({ naam: 'Paal (wind op het scherm)', L: H, t: pw, w: pw, n: 1, P: 0.5 * (2 * X) * H * 1e-6 * 300, soort: 'uitkraging', consequence: 'high' });
     b.maat('voor', [-X - 30, 0, H + 45], [X + 30, 0, H + 45], 'h', 'boven', 0);
     b.maat('voor', [-X, 0, 0], [-X, 0, H + 45], 'v', 'links', 0);
     b.maat('zij', [0, yAf0, H + 45], [0, pw / 2, H + 45], 'h', 'boven', 0);

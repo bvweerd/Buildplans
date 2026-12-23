@@ -103,9 +103,9 @@ export const bedframe = {
       }
     }
     // sterkte
-    b.buiging({ naam: 'Lat (2 personen, 200 kg verdeeld)', L: midden ? Yi : 2 * Yi, t: tl, w: wl, n: 1, P: (2000 / nLat) * 2 });
-    b.buiging({ naam: 'Zijbalk (staand, persoon op de rand)', L: 2 * (Xi - pt), t: wb, w: tb, n: 1, P: 1000 });
-    if (midden) b.buiging({ naam: 'Middenbalk', L: ML / 2, t: wb, w: tb, n: 1, P: 2000 * 0.625 });
+    b.buiging({ naam: 'Lat (2 personen, 200 kg verdeeld)', L: midden ? Yi : 2 * Yi, t: tl, w: wl, n: 1, P: (2000 / nLat) * 2, duration: 'medium' });
+    b.buiging({ naam: 'Zijbalk (staand, persoon op de rand)', L: 2 * (Xi - pt), t: wb, w: tb, n: 1, P: 1000, duration: 'medium' });
+    if (midden) b.buiging({ naam: 'Middenbalk', L: ML / 2, t: wb, w: tb, n: 1, P: 2000 * 0.625, duration: 'medium' });
 
     b.maat('voor', [-Xo, 0, zBalkTop], [Xo, 0, zBalkTop], 'h', 'boven', 0);
     b.maat('voor', [-Xo, 0, 0], [-Xo, 0, hHoofd], 'v', 'links', 0);

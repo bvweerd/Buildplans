@@ -141,8 +141,8 @@ export default {
     torsby(G, { p, mat, muis, w, strovak });
 
     // ---- sterkte: zijdelingse druk van de compost (± 3 kN/m² onderin) op een plank ----
-    b.buiging({ naam: 'Wandplank (compostdruk)', L: vb + pw, t: tp, w: wp, n: 1, P: 3e-3 * wp * (vb + pw) });
-    b.buiging({ naam: 'Voorplank (compostdruk, los)', L: vb + 20, t: tv, w: wp, n: 1, P: 3e-3 * wp * vb });
+    b.buiging({ naam: 'Wandplank (compostdruk)', L: vb + pw, t: tp, w: wp, n: 1, P: 0.625 * 3e-3 * wp * (vb + pw), duration: 'long', limit: 100 });
+    b.buiging({ naam: 'Voorplank (compostdruk, los)', L: vb + 20, t: tv, w: wp, n: 1, P: 0.625 * 3e-3 * wp * vb, duration: 'long', limit: 100 });
 
     b.melding('info', 'Zet de palen op een betontegel of in een grondhuls, of graaf ze 30 cm in. Kies een plek in de halfschaduw; de onderkant blijft open zodat wormen en bodemleven erbij kunnen. Onbehandeld hout is aan te raden als je de compost in de moestuin gebruikt.');
     b.infoRegel('Buitenmaat (B × D × H)', `${Math.round(B + 22)} × ${Math.round(D + ta + 2 * tp)} × ${H + (afdek ? tp : 0)} mm`);
@@ -371,7 +371,7 @@ function deksels(G, { alle, w, gedeeld, rho }) {
     : sjabloon('± {h} kg (optillen ± {fh} kg); afschot {a}°, dakleer', { h: Math.round(kg.heel), fh: Math.round(kg.heel / 2), a: Math.round((Math.atan(tg) * 180) / Math.PI) }));
   if (!gedeeld && kg.heel / 2 > 10) b.melding('let op', sjabloon('Het deksel weegt ± {h} kg: je tilt ± {f} kg aan de greep. Kies een gedeeld deksel: dan til je voor de dagelijkse emmer alleen de voorste helft.', { h: Math.round(kg.heel), f: Math.round(kg.heel / 2) }));
   // sneeuw op het deksel (Torsby ± 3 kN/m²): een dekselplank tussen de klampen
-  b.buiging({ naam: 'Dekselplank (sneeuw)', L: overspanning, t: 28, w: 120, n: 1, P: 3e-3 * 120 * overspanning });
+  b.buiging({ naam: 'Dekselplank (sneeuw)', L: overspanning, t: 28, w: 120, n: 1, P: 0.625 * 3e-3 * 120 * overspanning, duration: 'medium' });
 }
 
 /**

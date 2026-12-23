@@ -20,6 +20,9 @@ import { kussenParameter, kussenRij } from '../bouwstenen/kussens.js';
 import { verdeelPlanken } from '../bouwstenen/verdeel.js';
 import { afwerkingParameter, bevMatParameter, getal, houtsoortParameter, HOUT_BUITEN } from '../bouwstenen/parameters.js';
 
+/** Langere langsregels 45 × 70 krijgen een tussenpaal (mm). */
+const TUSSENPAAL = 1170;
+
 const MAT = { tryck: HOUT_BUITEN.tryck, gran: { ...HOUT_BUITEN.gran, label: 'Onbehandeld vuren (beitsen/oliën)' } };
 
 export const hoekloungebank = {
@@ -139,8 +142,8 @@ function maakZitframe(p, b, k) {
     const kc0 = kopBuiten ? pS[1] + 22.5 : (kS[0] + kS[1]) / 2, kc1 = (kE[0] + kE[1]) / 2;
     const tussenU = dwars === 'auto' ? (() => { const n = Math.max(0, Math.ceil((kc1 - kc0) / 600) - 1); return Array.from({ length: n }, (_, i) => kc0 + ((i + 1) * (kc1 - kc0)) / (n + 1)); })() : dwars;
     const ucs = dwars === 'auto' && kopBuiten ? [kc0, ...tussenU] : tussenU;
-    // tussenpalen (> 1300): onder deksels midden onder de naad, anders naast de dwarsregel
-    const tussen = u1 - u0 > 1300 ? tussenU.map((uc) => (vSteun !== null ? [uc - 35, uc + 35] : [uc + 22.5, uc + 92.5])) : [];
+    // tussenpalen (> 1170: verder haalt een C14-regel 45 × 70 de 100 kg niet): onder deksels midden onder de naad, anders naast de dwarsregel
+    const tussen = u1 - u0 > TUSSENPAAL ? tussenU.map((uc) => (vSteun !== null ? [uc - 35, uc + 35] : [uc + 22.5, uc + 92.5])) : [];
     const palen = [pS, ...tussen, pE].sort((x, y) => x[0] - y[0]);
     for (const [a, c] of palen) for (const [va, vc] of [vA, vV]) blok(sw, 'Poot', P70, [a, va, 0], [c, vc, zr1]);
     // langsregels over de volle lengte, met een slotbout door elke paal (achter: kop aan de achterkant; voor: kop binnen,
@@ -497,8 +500,8 @@ function sterkteEnInfo(p, b, k) {
   const span = Math.min(600, Math.max(...zijden.map(({ L }) => (eindZ(L) - fStart - 185) / Math.max(1, Math.ceil((eindZ(L) - fStart - 185) / 600)))));
   b.buiging({ naam: 'Zitplank (persoon 100 kg op 2 planken)', L: span, t: tc, w: wP, n: 2, P: 1000 });
   b.buiging({ naam: 'Dwarsregel 45×70 (persoon 100 kg)', L: v1 - v0 - 160, t: 70, w: 45, n: 1, P: 1000 });   // tussen de langsregels
-  if (!zitOpslag) {                                      // langsregels 45×70 tussen de poten (tussenpoten vanaf 1300 mm)
-    const Ll = Math.max(...zijden.map(({ L }) => { const l = eindZ(L) - fStart; return l > 1300 ? 600 : l - 140; }));
+  if (!zitOpslag) {                                      // langsregels 45×70 tussen de poten (tussenpoten vanaf TUSSENPAAL)
+    const Ll = Math.max(...zijden.map(({ L }) => { const l = eindZ(L) - fStart; return l > TUSSENPAAL ? 600 : l - 140; }));
     b.buiging({ naam: 'Langsregel 45×70 (persoon 100 kg)', L: Ll, t: 70, w: 45, n: 1, P: 1000 });
   }
   if (zitOpslag || hoekOpslag) {

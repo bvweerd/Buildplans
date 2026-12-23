@@ -97,11 +97,11 @@ export function dak(c) {
   b.artikel('droppkant', Math.ceil((8 * re) / 1900), 'druiplijst langs de dakrand, op de hoeken in verstek');
   b.artikel('fonsterbleck', 2, 'kraag met opstand om de nokpaal en de kap met schort erop: op maat knippen en zetten');
   b.artikel('kippengaas', Math.ceil((8 * h * (wK / C)) / 1e5) / 10, 'ventilatiestrook onder de dakrand');
-  // sterkte: råspont tussen de kepers, kepers en muurplaten (sneeuw Torsby ± 3 kN/m²)
-  const q = 3e-3;
-  b.buiging({ naam: 'Dakbeschot råspont (sneeuw)', L: hoh, t: RASP, w: 95, P: 0.625 * q * 95 * hoh });
-  b.buiging({ naam: 'Keper (sneeuw)', L: (h - rN) / C, t: 45, w: wK, P: 0.625 * q * hoh * (h - rN) });
-  b.buiging({ naam: 'Muurplaat (sneeuw)', L: 2 * h - 2 * 95, t: 95, w: 95, P: 0.625 * 0.5 * q * re * re });
+  // sterkte: råspont tussen de kepers, kepers en muurplaten (sneeuw: vorm 0,8 en ± 0,3 kN/m² dak < sk)
+  const q = +p.sneeuw * 1e-3;
+  b.buiging({ naam: 'Dakbeschot råspont (sneeuw)', L: hoh, t: RASP, w: 95, P: 0.625 * q * 95 * hoh, duration: 'medium', serviceClass: 2, consequence: 'high' });
+  b.buiging({ naam: 'Keper (sneeuw)', L: (h - rN) / C, t: 45, w: wK, P: 0.625 * q * hoh * (h - rN), duration: 'medium', serviceClass: 2, consequence: 'high' });
+  b.buiging({ naam: 'Muurplaat (sneeuw)', L: 2 * h - 2 * 95, t: 95, w: 95, P: 0.625 * 0.5 * q * re * re, duration: 'medium', serviceClass: 2, consequence: 'high' });
   c.zTop = zNt + 36;
   c.zEave = zt(re);
   c.dakM2 = m2;

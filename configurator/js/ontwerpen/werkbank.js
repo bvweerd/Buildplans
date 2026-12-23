@@ -201,7 +201,7 @@ function onderplank(p, b, k) {
         if (hi >= lo) for (const y of [-yK / 2, yK / 2]) hk.onder(y, { ontvang: tsP, label: 'onderplank–hoekbalkje (van onderaf)', dv: (lo + hi) / 2 - sx * (xInner - hk.b / 2) });
       }
     }
-    b.buiging({ naam: 'Onderplank (zware machine 50 kg)', L: 2 * Y - tr, t: tsP, w: wsP, n: 1, P: 500 });
+    b.buiging({ naam: 'Onderplank (zware machine 50 kg)', L: 2 * Y - tr, t: tsP, w: wsP, n: 1, P: 500, duration: 'long' });
   }
 }
 

@@ -6,6 +6,7 @@ import { norm, rad } from '../kern/geo.js';
 import { assen, hoekklos, schuinVlak } from '../bouwstenen/basis.js';
 import { korbeel } from '../bouwstenen/schoor.js';
 import { HOUT_BUITEN, HOUT_BUITEN_PANEL, afwerkingParameter, bevMatParameter, getal, houtsoortParameter } from '../bouwstenen/parameters.js';
+import { ballast, CP, uplift } from '../kern/loads.js';
 
 // ===================================================================== fietsenrek
 export const fietsenrek = { // #37
@@ -170,10 +171,12 @@ export const houtopslag = { // #27
     const q = p.sneeuw * 1000 / 1e6;                         // N/mm²
     const sSp = (L - 45) / (nSp - 1);
     const spanSp = D - 45;
-    b.buiging({ naam: `Spoor (sneeuw ${p.sneeuw} kN/m²)`, L: spanSp, t: 95, w: 45, n: 1, P: 0.625 * q * sSp * spanSp * 1.5 / 1.5 });
-    b.buiging({ naam: `Dakbeschot (sneeuw, tussen sporen)`, L: sSp, t: td, w: wd, n: 1, P: 0.625 * q * wd * sSp });
+    b.buiging({ naam: `Spoor (sneeuw ${p.sneeuw} kN/m²)`, L: spanSp, t: 95, w: 45, n: 1, P: 0.625 * q * sSp * spanSp * 1.5 / 1.5, duration: 'medium', serviceClass: 2, consequence: 'high' });
+    b.buiging({ naam: `Dakbeschot (sneeuw, tussen sporen)`, L: sSp, t: td, w: wd, n: 1, P: 0.625 * q * wd * sSp, duration: 'medium', serviceClass: 2, consequence: 'high' });
     const veld = (L - pw) / nVeld;
-    b.buiging({ naam: 'Bovenbalk voor (halve dak + sneeuw)', L: veld, t: 145, w: 45, n: 1, P: 0.625 * q * (D / 2 + 150) * veld });
+    b.buiging({ naam: 'Bovenbalk voor (halve dak + sneeuw)', L: veld, t: 145, w: 45, n: 1, P: 0.625 * q * (D / 2 + 150) * veld, duration: 'medium', serviceClass: 2, consequence: 'high' });
+    const up = uplift({ qp: 0.75, cp: CP.canopy, area: dakM2 / (2 * xs.length), g: 0.2 });
+    b.infoRegel('Opwaaien', `wind onder het dak trekt ${up.toFixed(1).replace('.', ',')} kN aan elke paal: poer met grond erop minstens ${ballast(up)} kg, of een grondschroef die dat houdt`);
     b.melding('info', 'Zet de palen op betonpoeren of grondschroeven (niet direct in de grond) en schoor de voorkant tijdelijk tot het dak erop zit.');
 
     b.maat('voor', [-L / 2, 0, 0], [L / 2, 0, 0], 'h', 'onder', 0);
@@ -241,7 +244,7 @@ export const kanorek = { // #40
       b.blok({ naam: 'Langsregel', doorsnede: '45x95', min: [-Lr / 2 + 45, y - 22.5, zl], max: [Lr / 2 - 45, y + 22.5, zl + 95] });
       for (const s of [1, -1]) for (const dz of [25, 70]) b.schroef({ pos: [s * Lr / 2, y, zl + dz], dir: [-s, 0, 0], door: 45, ontvang: 300, inslag: 80, type: 'konstruktionsskruv6', label: 'poot–langsregel' });
     }
-    b.buiging({ naam: 'Draagarm (boot 30 kg per kant)', L: p.uitsteek + d, t: 95, w: 45, n: 1, P: 1.5 * 150, soort: 'uitkraging' });
+    b.buiging({ naam: 'Draagarm (boot 30 kg per kant)', L: p.uitsteek + d, t: 95, w: 45, n: 1, P: 1.5 * 150, soort: 'uitkraging', duration: 'long', consequence: 'high' });
     const armLast = yc(zArm[0]) + d + p.uitsteek / 2 - (yF + d);   // boot buiten de voet?
     if (armLast > 0) b.kantel({ naam: 'boot aan één kant op het bovenste niveau', P: 300, armLast, armGewicht: yF + d, extraKg: 0, advies: 'Grotere spreiding, kortere armen of het rek verankeren.' });
     b.melding('info', 'Bekleed de armen met oude vloerbedekking, pijpisolatie of schuim zodat de boot niet beschadigt. Leg kajaks met de romp naar boven of op hun zij.');

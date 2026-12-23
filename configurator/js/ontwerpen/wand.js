@@ -47,7 +47,7 @@ export const wandplank = { // #47
       b.schroef({ vanAchter: true, pos: [xc, -armL / 2 - wc / 2, zs + tp], dir: [0, 0, -1], door: tp, ontvang: wc, type: 'traskruv', label: 'plank–arm' });
     }
     b.blok({ naam: 'Plank', zicht: 'boven', doorsnede: p.plank, min: [-L / 2, -D, zs], max: [L / 2, 0, zs + tp] });
-    b.buiging({ naam: 'Plank (boeken 25 kg/m)', L: (L - 200) / (n - 1), t: tp, w: D, n: 1, P: 0.625 * 0.25 * ((L - 200) / (n - 1)) * 1.5 });
+    b.buiging({ naam: 'Plank (boeken 25 kg/m)', L: (L - 200) / (n - 1), t: tp, w: D, n: 1, P: 0.625 * 0.25 * ((L - 200) / (n - 1)) * 1.5, duration: 'long' });
     b.melding('info', `Muurdeel van elke console met 2 pluggen + schroeven (5×60) aan de muur; gebruik een waterpas. Consoles om de ${Math.round((L - 200) / (n - 1))} mm.`);
     b.maat('voor', [-L / 2, 0, zs + tp], [L / 2, 0, zs + tp], 'h', 'boven', 0);
     b.maat('zij', [0, -D, zs + tp], [0, 0, zs + tp], 'h', 'boven', 0);
@@ -97,7 +97,7 @@ function maakWandrek(preset) {
       b.blok({ naam: 'Ophanglat', doorsnede: '21x43', min: [-B / 2 + t, -21, zl], max: [B / 2 - t, 0, zl + 43] });
       for (const sx of [1, -1]) for (const dz of [-10, 10]) b.gat({ pos: [sx * (B / 2 - 4), -10.5, zl + 21.5 + dz], dir: [-sx, 0, 0], d: 6, L: t - 4 + 25, label: 'blinde deuvel Ø6 + lijm (zijkant–ophanglat)' });
       b.lijmen(2);
-      b.buiging({ naam: 'Legplank (potjes/flessen 5 kg)', L: B - 2 * t, t, w: D, n: 1, P: 50 });
+      b.buiging({ naam: 'Legplank (potjes/flessen 5 kg)', L: B - 2 * t, t, w: D, n: 1, P: 50, duration: 'long' });
       if (preset.haken) {
         const nh = Math.max(3, Math.round(B / 120));
         for (let i = 0; i < nh; i++) {
@@ -178,7 +178,7 @@ export const kapstok = { // #55
       x = Math.max(-L / 2 + 12, Math.min(L / 2 - 12, x));
       b.beslag({ id: 'krok', pos: [x, -21, zh + 65], n: [0, -1, 0], as: [0, 0, 1], maat: [50, 14, 3], kleur: '#2a2a2a', label: 'kapstokhaak', toelichting: `om de ${Math.round(L / p.haken)} mm op de hangplank` });
     }
-    b.buiging({ naam: 'Hoedenplank (tassen, mutsen 10 kg)', L: (L - 160) / (nc - 1), t, w: 118, n: 2, P: 100 });
+    b.buiging({ naam: 'Hoedenplank (tassen, mutsen 10 kg)', L: (L - 160) / (nc - 1), t, w: 118, n: 2, P: 100, duration: 'long' });
     b.melding('info', 'Ophangen: hangplank met 3–4 pluggen en schroeven (6 × 60) in de muur, bovenkant hoedenplank op ± 1,75 m.');
     b.maat('voor', [-L / 2 - 20, 0, zt + t], [L / 2 + 20, 0, zt + t], 'h', 'boven', 0);
     b.maat('zij', [0, -D, zt + t], [0, 0, zt + t], 'h', 'boven', 0);

@@ -17,7 +17,8 @@ export function leesParams(ontwerp, query = '') {
     if (def.type === 'getal') {
       if (v.trim() !== '' && Number.isFinite(Number(v))) p[k] = Math.min(def.max ?? Infinity, Math.max(def.min ?? -Infinity, Number(v)));
     } else if (def.type === 'vink') p[k] = v === '1';
-    else if (!def.opties || def.opties.some((o) => o.waarde === v)) p[k] = v;
+    else if (!def.opties) p[k] = v;
+    else { const o = def.opties.find((x) => String(x.waarde) === v); if (o) p[k] = o.waarde; }   // een keuze kan een getal zijn (kastbreedte 500)
   }
   return p;
 }

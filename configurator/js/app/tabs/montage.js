@@ -16,9 +16,10 @@ const kop = (lijst) => lijst.map(([k, n]) => `<th${n ? ' class="n"' : ''}>${k ? 
 function sterkteHtml(st) {
   if (!st.length) return '';
   return `<h2>${t('Sterkte')}</h2>
-    <p class="hint" style="color:var(--zacht)">${t('Vereenvoudigde berekening: E = 9 000 N/mm², toelaatbare buigspanning 12 N/mm² (incl. veiligheid), belasting × 1,5. Doorbuiging comfortgrens L/200 (overspanning) en L/100 (uitkraging).')}</p>
+    <p class="hint" style="color:var(--zacht)">${t('Vereenvoudigde berekening op basis van Eurocode 5: E = 9 000 N/mm²; toelaatbare buigspanning per onderdeel (C24 voor gesorteerd constructiehout, anders C14; duur van de last; binnen, onder dak of in de regen); belasting × 1,5, bij meubels × 0,83 (lage gevolgklasse). Doorbuiging comfortgrens L/200 (overspanning), L/150 met kruip bij een blijvende last, L/100 (uitkraging).')}</p>
+    <p class="hint" style="color:var(--zacht)">${t('Niet nagerekend: elke verbinding, dwarskracht, knik en trillingen, de draagkracht van jouw grond, brand en afschuivende sneeuw. Laat een constructeur meekijken bij een gebouw waar mensen onder staan of slapen, op een plek met veel sneeuw of wind, of als je van het ontwerp afwijkt. De berekening vervangt geen goedkeuring door een vakman.')}</p>
     <div class="tabelwrap"><table><thead><tr>${kop([['Situatie'], ['Overspanning', 1], ['Last', 1], ['Doorbuiging', 1], ['Spanning', 1], ['']])}</tr></thead><tbody>
-    ${st.map((r) => `<tr><td>${esc(t(r.naam))}</td><td class="n">${Math.round(r.L)} mm${r.soort === 'uitkraging' ? ` (${t('uitkraging')})` : ''}</td><td class="n">${Math.round(r.P / 10)} kg</td><td class="n">${nl1(r.doorbuiging)} / ${nl1(r.max)} mm</td><td class="n">${nl1(r.sigma)} / ${r.fmd} N/mm²</td><td>${r.sigma > r.fmd ? `❌ ${t('te zwak')}` : r.doorbuiging > r.max ? `⚠️ ${t('verend')}` : '✅'}</td></tr>`).join('')}
+    ${st.map((r) => `<tr><td>${esc(t(r.naam))}</td><td class="n">${Math.round(r.L)} mm${r.soort === 'uitkraging' ? ` (${t('uitkraging')})` : ''}</td><td class="n">${Math.round(r.P / 10)} kg</td><td class="n">${nl1(r.doorbuiging)} / ${nl1(r.max)} mm</td><td class="n">${nl1(r.sigma)} / ${nl1(r.fmd)} N/mm²</td><td>${r.sigma > r.fmd ? `❌ ${t('te zwak')}` : r.doorbuiging > r.max ? `⚠️ ${t('verend')}` : '✅'}</td></tr>`).join('')}
     </tbody></table></div>`;
 }
 

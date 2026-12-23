@@ -1,0 +1,105 @@
+// Strength, loads and permit limits against hand calculations.
+// Sources (read 2026-12-22): Svenskt Trä, Design of timber structures vol. 2 (2022), tables 3.2, 9.1, 10.4 and section 3.3
+// (kmod, kdef, bolts, kh); BFS 2024:6 (rinfo.boverket.se) chapter 3 sections 2 and 6, chapter 4 sections 28-39 (partial
+// factors, snow, wind); Boverket, Handbok om snö- och vindlast ed. 2, figures 1:3d, A2:1a, A2:3a, A3b (drift, wind shape
+// factors); Boverket PBL kunskapsbanken (permit-free outbuildings, Lag 2025:974).
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { bendingStrength, creep, shopGrade } from '../configurator/js/kern/strength.js';
+import { ballast, boltsM10, driftShape, footingSide, rafterLoad, snowShape, tieForce, uplift } from '../configurator/js/kern/loads.js';
+import { KASNORM, SNEEUWZONES, WIND_QP } from '../configurator/js/bouwstenen/parameters.js';
+import { ontwerpen, draai } from '../tools/lib.mjs';
+
+const near = (a, b, tol = 0.01) => assert.ok(Math.abs(a - b) <= tol * Math.abs(b), `${a} ≠ ${b}`);
+const design = (id, p = {}) => { const o = ontwerpen.find((x) => x.id === id); assert.ok(o, id); return draai(o, p).model; };
+const errors = (m) => m.meldingen.filter((x) => x.type === 'fout');
+
+test('fm,d: grade, load duration, service class and size factor', () => {
+  near(bendingStrength({ t: 150, w: 45, grade: 'C24', duration: 'medium' }), 24 * 0.8 / 1.3);                     // 14.8
+  near(bendingStrength({ t: 200, w: 70, grade: 'C24', duration: 'medium', serviceClass: 3 }), 12);               // 24 × 0.65 / 1.3
+  near(bendingStrength({ t: 28, w: 120, serviceClass: 3, outdoor: true }), 14 * 1.3 * 0.7 / 1.3);                 // kh capped at 1.3: 9.8
+  near(bendingStrength({ t: 70, w: 45, serviceClass: 3, outdoor: true }), 14 * (150 / 70) ** 0.2 * 0.7 / 1.3);    // 8.8
+  near(bendingStrength({ t: 22, w: 145, duration: 'long' }), 14 * 0.7);                                          // 9.8
+  assert.ok(bendingStrength({ t: 45, w: 45, serviceClass: 3, duration: 'medium', outdoor: true }) < 12, 'C14 outdoors is below the old flat 12 N/mm²');
+});
+
+test('grade to expect in the shop', () => {
+  assert.equal(shopGrade(95, 45, false), 'C24');
+  assert.equal(shopGrade(95, 45, true), 'C14');
+  assert.equal(shopGrade(145, 45, true), 'C24');
+  assert.equal(shopGrade(22, 145, false), 'C14');
+  assert.equal(creep('long', 1), 1.6);
+  assert.equal(creep('short', 3), 1);
+});
+
+test('bending check: floor joist by hand', () => {
+  // 45 × 145 C24, span 2.366 m, 2.4 kN/m² at 600: q = 1.44 kN/m; M = q L²/8 = 1.008 kNm, the app puts 0.625 q L in the
+  // middle (deflection exact, moment × 1.25); σ = 1.5 · 1.25 · 1.008e6 / 157687 = 11.98 N/mm²
+  const r = design('tuinhuis').sterkte.find((s) => String(s.naam).startsWith('Vloerbalk'));
+  near(r.sigma, 11.98);
+  near(r.doorbuiging, (5 * 1.44 * 2366 ** 4) / (384 * 9000 * (45 * 145 ** 3) / 12));
+});
+
+test('snow shape and drift', () => {
+  assert.equal(snowShape(16), 0.8);
+  assert.equal(snowShape(30), 0.8);
+  near(snowShape(45), 0.4);
+  assert.equal(snowShape(60), 0);
+  near(driftShape({ b1: 10, b2: 1, h: 3, sk: 2.5 }), 11 / 6);     // 0.5 (b1 + b2) / h
+  near(driftShape({ b1: 10, b2: 1, h: 3, sk: 5.5 }), 6 / 5.5);    // limit 2 h / sk
+  assert.equal(driftShape({ b1: 30, b2: 5, h: 3, sk: 1 }), 4);
+  assert.equal(driftShape({ b1: 2, b2: 1, h: 5, sk: 2 }), 0.8);
+});
+
+test('wind uplift, ballast and footing', () => {
+  // canopy 5 m² per post, qp 0.55: (1.5 · 0.55 · 1.3 − 0.9 · 0.35) · 5 = 3.79 kN → 3.79 / 0.9 / 9.81 = 429 kg
+  const U = uplift({ qp: 0.55, cp: 1.3, area: 5, g: 0.35 });
+  near(U, 3.7875);
+  assert.equal(ballast(U), 430);
+  assert.equal(uplift({ qp: 0.4, cp: 0.6, area: 5, g: 1 }), 0);
+  assert.equal(footingSide(9), 300);
+  assert.equal(footingSide(9.1), 350);
+});
+
+test('peak velocity pressure by BFS 2024:6 4 kap. 38-39 stays under the choices', () => {
+  const qp = (vb, z0, zmin, z = 4) => { const h = Math.max(z, zmin), l = Math.log(h / z0), kr = 0.19 * (z0 / 0.05) ** 0.07; return ((1 + 6 / l) * (kr * l) ** 2 * 0.5 * 1.25 * vb ** 2) / 1000; };
+  assert.ok(qp(26, 0.3, 5) <= WIND_QP.tuin);
+  assert.ok(qp(26, 0.05, 2) <= WIND_QP.open);
+  assert.ok(qp(25, 0.003, 1, 3) <= WIND_QP.kust);
+  assert.ok(qp(27, 0.01, 1) <= WIND_QP.kust);
+  assert.ok(qp(24, 0.3, 5) <= WIND_QP.beschut * 1.04);
+});
+
+test('greenhouse factors for a shorter design life', () => {
+  const gumbel = (n, v = 0.5) => (1 - v * (Math.sqrt(6) / Math.PI) * (Math.log(-Math.log(1 - 1 / n)) + 0.57722)) / (1 + 2.5923 * v);
+  const cprob2 = (n) => (1 - 0.2 * Math.log(-Math.log(1 - 1 / n))) / (1 - 0.2 * Math.log(-Math.log(0.98)));
+  near(KASNORM.a15.s, gumbel(15)); near(KASNORM.b5.s, gumbel(5));
+  near(KASNORM.a15.w, cprob2(15)); near(KASNORM.b5.w, cprob2(5));
+});
+
+test('gable roof: thrust on the tie and its bolts', () => {
+  // sk 2.5, 16°, 0.6 m: (1.5 · 0.8 · 2.5 + 1.2 · 0.35 / cos 16°) · 0.6 = 2.06 kN/m; span 2.456, rise 0.352 → 4.42 kN
+  const q = rafterLoad({ sk: 2.5, pitch: 16, g: 0.35, spacing: 0.6 });
+  near(q, 2.062);
+  near(tieForce({ q, span: 2.456, rise: 0.352 }), 4.417);
+  // M10 4.6 in C24, 45 + 45 mm: fh 25.8 N/mm², My 47 770 Nmm; mode c: 0.414 · 25.8 · 45 · 10 = 4.81 kN → · 0.8 / 1.3
+  near(boltsM10(1), (0.414 * 0.082 * 0.9 * 350 * 45 * 10 * 0.8) / 1.3 / 1000);
+  near(boltsM10(2), 2.96 * 2 ** 0.9 * (100 / 130) ** 0.25);
+  assert.equal(errors(design('tuinhuis')).length, 0);
+  assert.ok(errors(design('tuinhuis', { diepte: 3600, dakhelling: 20, sneeuw: '5.5' })).some((m) => String(m.tekst).startsWith('Spatkracht')));
+});
+
+test('every snow zone can be chosen, more snow never gives a lighter check', () => {
+  assert.deepEqual(SNEEUWZONES.map((z) => +z.waarde), [0.7, 1.5, 2, 2.5, 3, 3.5, 4.5, 5.5]);
+  for (const id of ['tuinhuis', 'berghok', 'containerberging', 'kippenhok', 'overkapping', 'kas']) {
+    const use = (sneeuw) => { const m = design(id, { sneeuw }); return errors(m).length ? Infinity : Math.max(...m.sterkte.filter((s) => /sneeuw/.test(String(s.naam))).map((s) => s.P)); };
+    assert.ok(use('5.5') > use('1.5'), id);
+  }
+});
+
+test('uplift and permit are told', () => {
+  assert.ok(design('overkapping').meldingen.some((m) => m.code === 'wind.uplift'));
+  assert.ok(!design('tuinhuis').meldingen.some((m) => m.code === 'permit.plan'));
+  assert.ok(design('overkapping', { lengte: 8000, diepte: 4950 }).meldingen.some((m) => m.code === 'permit.plan'));
+  assert.ok(design('overkapping', { lengte: 8000, diepte: 4950, lvorm: 'links', lBreedte: 5000, lLengte: 5000 }).meldingen.some((m) => m.code === 'permit.required'));
+});
