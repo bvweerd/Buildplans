@@ -75,8 +75,9 @@ class User {
     assert.deepEqual(bad, [], `axe, ${where}`);
   }
 
-  async download(selector) {
-    const [d] = await Promise.all([this.page.waitForEvent('download'), this.page.locator(selector).click()]);
+  /** Clicks and waits for a file of this kind: the drawings come as several files, the last ones after the next click. */
+  async download(selector, kind) {
+    const [d] = await Promise.all([this.page.waitForEvent('download', (x) => x.suggestedFilename().endsWith(`.${kind}`)), this.page.locator(selector).click()]);
     return { name: d.suggestedFilename(), data: fs.readFileSync(await d.path()) };
   }
 }
@@ -254,21 +255,22 @@ test('another design starts clean', async (u) => {
 
 test('downloads are complete and without highlight', async (u) => {
   await u.open();
-  const plain = await u.download('#dlGlb');
+  const plain = await u.download('#dlGlb', 'glb');
   await u.pick3d();
-  const glb = await u.download('#dlGlb');
+  const glb = await u.download('#dlGlb', 'glb');
   assert.equal(glb.data.subarray(0, 4).toString(), 'glTF');
   assert.equal(glb.data.length, plain.data.length, 'the picked part does not show in the export');
-  assert.equal((await u.download('#dlPng')).data.subarray(1, 4).toString(), 'PNG');
-  assert.match((await u.download('#dlObj')).data.toString(), /^v /m);
+  assert.equal((await u.download('#dlPng', 'png')).data.subarray(1, 4).toString(), 'PNG');
+  assert.match((await u.download('#dlObj', 'obj')).data.toString(), /^v /m);
   await u.tab('Drawings');
-  const svg = (await u.download('#dlSvg')).data.toString();
+  const svg = (await u.download('#dlSvg', 'svg')).data.toString();
   assert.match(svg, /^<svg/); assert.doesNotMatch(svg, /data-part|picked/);
   await u.tab('Cut list');
-  const csv = (await u.download('#dlSaw')).data.toString();
+  const csv = (await u.download('#dlSaw', 'csv')).data.toString();
   assert.match(csv, /Top board/); assert.ok(csv.split('\n').length > 8);
   await u.tab('Shopping & costs');
-  assert.ok((await u.download('#dlPurchase')).data.length > 200);
+  const list = await u.download('#dlPurchase', 'csv');
+  assert.match(list.name, /shopping-list/); assert.ok(list.data.length > 200);
 }, { sizes: ['desktop'] });
 
 // ---------- what goes wrong ----------
