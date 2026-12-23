@@ -126,8 +126,9 @@ export default {
     b.end();
 
     // ---- flap: boards on ledges, hinges at the rear, lid stays, grip hole ----
-    const kx = X - pp - 45 - 40;                      // ledges clear of the corner blocks
-    const lathX = L > 1150 ? [-kx, 0, kx] : [-kx, kx];
+    // ledges clear of the corner blocks; with two ledges at most 700 apart, otherwise the boards feel springy
+    const three = L > 1150, kx = Math.min(X - pp - 45 - 40, three ? Infinity : 350);
+    const lathX = three ? [-kx, 0, kx] : [-kx, kx];
     const { t: tk, w: hk } = parseSize('21x69');
     if (hp - hk < zb + 20) { b.message('error', 'Bay too shallow for the ledges of the flap.'); b.abort(); return; }
     b.begin('Flap', 'boards on ledges (screwed from below); hinges at the back');

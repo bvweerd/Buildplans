@@ -2,6 +2,7 @@ import { kskr } from '../../blocks/beam.js';
 import { knee } from '../../blocks/brace.js';
 import { parseSize } from '../../core/catalogue.js';
 import { norm } from '../../core/geo.js';
+import { E_MEAN } from '../../core/strength.js';
 import { BX, MAT, tensionConnection } from './structure.js';
 import { parts, kN, nl } from './helpers.js';
 
@@ -61,7 +62,7 @@ export function supportRows(b, p, k) {
     const dlE = Math.round(ym - (p.doorWidth + 4) / 2) - 140, yc0 = ym - Math.abs(support.y);
     const inFacade = yc0 + 92.5 + 70 < dlE && yc0 - 92.5 - 70 > yL + h;
     const xA = inFacade ? 0 : BX + 100, xB = L - xA;
-    const x0 = inFacade ? PW / 2 : xA + 30 + PW / 2, x1 = L - x0, MAXV = 4000, E0 = 11000;
+    const x0 = inFacade ? PW / 2 : xA + 30 + PW / 2, x1 = L - x0, MAXV = 4000, E0 = E_MEAN.C24;   // 45 × 145 and up is sold as C24, treated too
     const joistOk = (Lv, hh) => {
       const I = (2 * 45 * hh ** 3) / 12, W = (2 * 45 * hh * hh) / 6;
       return (q * Lv * Lv) / 8 / W <= fmdL && (5 * (q / 1.4) * Lv ** 4) / (384 * E0 * I) <= Lv / 300;

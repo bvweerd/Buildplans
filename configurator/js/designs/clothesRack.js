@@ -1,6 +1,7 @@
 // Clothes rack (open wardrobe): two T-shaped side frames (post + foot beam), round rail at the top, shelf for shoes or baskets
 // on two long rails.
 import { parseSize } from '../core/catalogue.js';
+import { fits, lasting } from '../blocks/beam.js';
 import { knee } from '../blocks/brace.js';
 import { finishParameter } from '../blocks/parameters.js';
 
@@ -43,9 +44,9 @@ export default {
       }
       b.end();
     }
-    // rail: round timber between the posts, through a hole ø28 or with a screw from outside
-    const zr = H - 60;
-    b.block({ name: 'Rod (round rod ø27)', section: '27x27', groups: ['dowelRod'], min: [-(B / 2 - st), -13.5, zr - 13.5], max: [B / 2 - st, 13.5, zr + 13.5] });
+    // rail: round timber between the posts, with a screw from outside; ø33 when ø27 sags too much under the clothes
+    const zr = H - 60, Lr = B - 2 * st, qr = 150 / Lr, dr = fits(27, 27, Lr, qr, 1.5, lasting(27, 27)) ? 27 : 33;
+    b.block({ name: `Rod (round rod ø${dr})`, section: `${dr}x${dr}`, groups: ['dowelRod'], min: [-(B / 2 - st), -dr / 2, zr - dr / 2], max: [B / 2 - st, dr / 2, zr + dr / 2] });
     for (const s of [1, -1]) b.screw({ pair: true, pos: [s * B / 2, 0, zr], dir: [-s, 0, 0], through: st, receive: 60, insertion: 30, type: 'woodScrew', label: 'upright–rod (+ glue)' });
     b.glue(2);
     // long rail between the posts (stiffness) + shelf on the foot beams
@@ -63,7 +64,7 @@ export default {
       }
     }
     b.article('woodDowel', 2, 'dowels Ø10 foot beam–upright (with wood glue)');
-    b.bending({ name: 'Rod (clothes 15 kg)', L: B - 2 * st, t: 27, w: 27, n: 1, P: 150 * 0.625, duration: 'long' });
+    b.bending({ name: 'Rod (clothes 15 kg)', L: Lr, t: dr, w: dr, n: 1, P: 0.625 * qr * Lr, duration: 'long' });
     b.bending({ name: 'Upright (push front/back 10 kg at the top)', L: H - R, t: sw, w: st, n: 1, P: 100, kind: 'cantilever' });
     b.size('front', [-B / 2, 0, H], [B / 2, 0, H], 'h', 'upper', 0);
     b.size('front', [-B / 2, 0, 0], [-B / 2, 0, H], 'v', 'left', 0);

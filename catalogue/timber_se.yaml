@@ -137,15 +137,16 @@ groups:
       - {size: 28x70, certainty: medium, price_per_m: 12.95}
 
   dowelRod:
-    name: Pine round rod ø27 (drawn as 27×27)
-    name_sv: Rundstav furu ø27
-    source: Byggmax 2026-11-30
+    name: Pine round rod (drawn square)
+    name_sv: Rundstav furu
+    source: Byggmax 2026-11-30 (ø27); Hornbach 2026-12-23 (ø33)
     outside: false
     priceFactor: 1.0
     colour: "#ecd3a0"
     lengths: [2400]
     sectionList:
       - {size: 27x27, certainty: high, type: round ø27, price_per_m: 39.95}
+      - {size: 33x33, certainty: high, type: round ø33, price_per_m: 66.25, source: "Bauhaus 2026-12-23 (Moelven ø33 × 2400, 159 kr); Hornbach 2500 long, 145 kr"}
 
   joinery:
     name: Joinery-grade pine (snickerivirke), knot-free, for frames, doors and windows

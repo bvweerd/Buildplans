@@ -30,7 +30,7 @@ export const kidsTable = makeTable({ // #76
 export const barTable = makeTable({ // #17
   id: 'barTable', name: 'Outdoor bar table', sv: 'Barbord utomhus', category: 'Garden & patio', outside: true,
   description: 'Tall bar table for the patio, with a lower shelf as footrest or for bottles.',
-  std: { length: 1200, width: 600, height: 1050, overhang: 40, leg: '70x70', apron: '45x95', lowerBoard: true },
+  std: { length: 1200, width: 600, height: 1050, overhang: 40, topSection: '34x145', leg: '70x70', apron: '45x95', lowerBoard: true },
   range: { length: [600, 2000], width: [400, 800], height: [900, 1150] },
   lowerBoardLabel: 'Lower shelf (footrest)', lowerBoardHeight: 300, load: { P: 800, name: 'leaning with 80 kg' },
 });

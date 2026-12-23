@@ -1,22 +1,28 @@
 // Beams and structural screws: shared rules for the large designs (carport, greenhouse, garden house).
 
-import { bendingStrength, creep, GAMMA_D } from '../core/strength.js';
+import { bendingStrength, creep, elasticity, GAMMA_D, shopGrade } from '../core/strength.js';
 
 /** Longest length for sale (5400) minus sawing loss. */
 export const MAXL = 5390;
 // FMD: C24 under snow in service class 3 (24 × 0.65 / 1.3 = 12); a shelf passes its own value
-const E = 9000, FMD = 12;
+const FMD = 12;
 
-/** Options of fits() for a permanent load indoors (books, boxes): kmod and creep of long duration. */
-export const lasting = (t, w) => ({ fmd: bendingStrength({ t, w, duration: 'long' }) / GAMMA_D.low, creepF: creep('long', 1), deflLimit: 150 });
+/** Options of fits() for furniture (load factor × 0.83): grade from the shop, kmod and creep for the duration; outdoors in the rain. */
+export const furniture = (t, w, { duration = 'short', outdoor = false } = {}) => {
+  const serviceClass = outdoor ? 3 : 1, creepF = creep(duration, serviceClass);
+  return { grade: shopGrade(t, w, outdoor), fmd: bendingStrength({ t, w, duration, serviceClass, outdoor }) / GAMMA_D.low, creepF, deflLimit: creepF > 1 ? 150 : 200 };
+};
+
+/** Options of fits() for a permanent load indoors (books, boxes). */
+export const lasting = (t, w) => furniture(t, w, { duration: 'long' });
 
 /** Structural screw for a length: 5 mm up to 120, 6 mm up to 200, 8 mm above. */
 export const kskr = (L) => (L <= 120 ? 'structuralScrew5' : L <= 200 ? 'structuralScrew6' : 'structuralScrew8');
 
 /** Does a beam (t high, w wide) carry line load q (N/mm) over L? Same rule as b.bending (point load equivalent); g = γ on the load. */
-export function fits(t, w, L, q, g = 1.5, { fmd = FMD, creepF = 1, deflLimit = 200 } = {}) {
+export function fits(t, w, L, q, g = 1.5, { grade = 'C24', fmd = FMD, creepF = 1, deflLimit = 200 } = {}) {
   const Pq = 0.625 * q * L, M = (Pq * L) / 4, sig = (g * M) / ((w * t * t) / 6);
-  const d = (Pq * L ** 3) / (48 * E * ((w * t ** 3) / 12)) * creepF;
+  const d = (Pq * L ** 3) / (48 * elasticity({ t, w, grade }) * ((w * t ** 3) / 12)) * creepF;
   return sig <= fmd && d <= Math.max(2, L / deflLimit);
 }
 

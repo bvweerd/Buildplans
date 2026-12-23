@@ -5,7 +5,7 @@
 // factors); Boverket PBL kunskapsbanken (permit-free outbuildings, Lag 2025:974).
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { bendingStrength, creep, shopGrade } from '../configurator/js/core/strength.js';
+import { bendingStrength, creep, elasticity, shopGrade } from '../configurator/js/core/strength.js';
 import { ballast, boltsM10, driftShape, footingSide, rafterLoad, snowShape, tieForce, uplift } from '../configurator/js/core/loads.js';
 import { GREENHOUSE_NORM, SNOW_ZONES, WIND_QP } from '../configurator/js/blocks/parameters.js';
 import { designs, runDesign } from '../tools/lib.mjs';
@@ -32,12 +32,25 @@ test('grade to expect in the shop', () => {
   assert.equal(creep('short', 3), 1);
 });
 
+test('E by strength class (EN 338, E0,mean)', () => {
+  assert.equal(elasticity({ t: 145, w: 45 }), 11000);
+  assert.equal(elasticity({ t: 28, w: 145, outdoor: true }), 7000);
+  assert.equal(elasticity({ t: 95, w: 45, outdoor: true }), 7000);              // preserved 45 × 95 is not sold as C24
+  assert.equal(elasticity({ t: 95, w: 45, outdoor: true, grade: 'C24' }), 11000);
+});
+
+test('bending check: decking board by hand (C14)', () => {
+  // seat of the folding table: 34 × 145, two boards, 1000 N halfway 655 mm: P L³ / 48 E I
+  const r = design('foldingPicnicTable').strength.find((s) => String(s.name).startsWith('Seat board'));
+  near(r.deflection, (1000 * 655 ** 3) / (48 * 7000 * (2 * 145 * 34 ** 3) / 12));
+});
+
 test('bending check: floor joist by hand', () => {
   // 45 × 145 C24, span 2.366 m, 2.4 kN/m² at 600: q = 1.44 kN/m; M = q L²/8 = 1.008 kNm, the app puts 0.625 q L in the
   // middle (deflection exact, moment × 1.25); σ = 1.5 · 1.25 · 1.008e6 / 157687 = 11.98 N/mm²
   const r = design('gardenHouse').strength.find((s) => String(s.name).startsWith('Floor joist'));
   near(r.sigma, 11.98);
-  near(r.deflection, (5 * 1.44 * 2366 ** 4) / (384 * 9000 * (45 * 145 ** 3) / 12));
+  near(r.deflection, (5 * 1.44 * 2366 ** 4) / (384 * 11000 * (45 * 145 ** 3) / 12));
 });
 
 test('snow shape and drift', () => {
