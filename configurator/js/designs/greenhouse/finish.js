@@ -18,7 +18,7 @@ export function structure(c) {
   const boltKap = 2 * 3.0;                               // kN: 2 bolts M10 in single shear, 45 mm timber (indicative)
   if ((g * Hsp * tieEvery) / 1000 > boltKap) b.message('error', `Cross tie: thrust ${kN((g * Hsp * tieEvery) / 1000)} kN per end, 2 bolts M10 hold ± ${boltKap} kN. Put a cross tie on every truss.`);
   // 3. wall studs under wind, gable studs under wind
-  b.bending({ name: `Stud long wall ${S.replace('x', ' × ')} for wind (qp ${qp.toFixed(2).replace(".", ",")} kN/m²)`, L: H - 90, t: SD, w: 45, n: 1, P: 0.625 * ((g * qp * CP.wall * spacing) / 1000) * (H - 90), g, grade: 'C24', serviceClass: 2, consequence: 'high' });
+  b.bending({ name: `Stud long wall ${S.replace('x', ' × ')} for wind (qp ${qp.toFixed(2)} kN/m²)`, L: H - 90, t: SD, w: 45, n: 1, P: 0.625 * ((g * qp * CP.wall * spacing) / 1000) * (H - 90), g, grade: 'C24', serviceClass: 2, consequence: 'high' });
   b.bending({ name: `Facade stud ${S.replace('x', ' × ')} for wind`, L: H - 90, t: SD, w: 45, n: 1, P: 0.625 * ((g * qp * CP.wall * 500) / 1000) * (H - 90), g, grade: 'C24', serviceClass: 2, consequence: 'high' });
   // 4. stability across: wind on the long wall → roof plane → end gables (wind bracing)
   const Alang = (L * (H + (Ztop - H) / 2)) / 1e6;

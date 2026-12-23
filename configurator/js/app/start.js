@@ -223,9 +223,9 @@ function coupleViewer() {
 function couplePrint() {
   const prepared = () => {
     const hl = t.tab === 'manual';
-    if (hl) showManual(); else showDrawings();
+    if (!hl) showDrawings();
     $('#printPages').classList.toggle('a4', hl);
-    $('#printPages').innerHTML = (hl ? t.hlSvgs : t.svgs).join('');
+    $('#printPages').innerHTML = (hl ? makeManual(t.res, { idPrefix: 'print' }) : t.svgs).join('')   // own ids: the copy on the tab is hidden in print;
   };
   window.addEventListener('beforeprint', prepared);
   $('#print').addEventListener('click', () => { prepared(); window.print(); });

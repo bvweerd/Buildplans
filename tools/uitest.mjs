@@ -75,8 +75,9 @@ class User {
     assert.deepEqual(bad, [], `axe, ${where}`);
   }
 
-  async download(selector) {
-    const [d] = await Promise.all([this.page.waitForEvent('download'), this.page.locator(selector).click()]);
+  /** Clicks and waits for a file of this kind: the drawings come as several files, the last ones after the next click. */
+  async download(selector, kind) {
+    const [d] = await Promise.all([this.page.waitForEvent('download', (x) => x.suggestedFilename().endsWith(`.${kind}`)), this.page.locator(selector).click()]);
     return { name: d.suggestedFilename(), data: fs.readFileSync(await d.path()) };
   }
 }
@@ -254,21 +255,22 @@ test('another design starts clean', async (u) => {
 
 test('downloads are complete and without highlight', async (u) => {
   await u.open();
-  const plain = await u.download('#dlGlb');
+  const plain = await u.download('#dlGlb', 'glb');
   await u.pick3d();
-  const glb = await u.download('#dlGlb');
+  const glb = await u.download('#dlGlb', 'glb');
   assert.equal(glb.data.subarray(0, 4).toString(), 'glTF');
   assert.equal(glb.data.length, plain.data.length, 'the picked part does not show in the export');
-  assert.equal((await u.download('#dlPng')).data.subarray(1, 4).toString(), 'PNG');
-  assert.match((await u.download('#dlObj')).data.toString(), /^v /m);
+  assert.equal((await u.download('#dlPng', 'png')).data.subarray(1, 4).toString(), 'PNG');
+  assert.match((await u.download('#dlObj', 'obj')).data.toString(), /^v /m);
   await u.tab('Drawings');
-  const svg = (await u.download('#dlSvg')).data.toString();
+  const svg = (await u.download('#dlSvg', 'svg')).data.toString();
   assert.match(svg, /^<svg/); assert.doesNotMatch(svg, /data-part|picked/);
   await u.tab('Cut list');
-  const csv = (await u.download('#dlSaw')).data.toString();
+  const csv = (await u.download('#dlSaw', 'csv')).data.toString();
   assert.match(csv, /Top board/); assert.ok(csv.split('\n').length > 8);
   await u.tab('Shopping & costs');
-  assert.ok((await u.download('#dlPurchase')).data.length > 200);
+  const list = await u.download('#dlPurchase', 'csv');
+  assert.match(list.name, /shopping-list/); assert.ok(list.data.length > 200);
 }, { sizes: ['desktop'] });
 
 // ---------- what goes wrong ----------
@@ -308,6 +310,40 @@ test('a link that cannot be built says so, also after another design', async (u)
   await u.button('Defaults').click(); await u.ready();
   assert.equal(await box.count(), 0);
 });
+
+test('another design while the last part of a large one is picked', async (u) => {
+  await u.open('#carport');
+  await u.page.locator('#viewer').focus(); await u.page.keyboard.press('PageUp');   // backwards from nothing: the last kind of part
+  await u.title().waitFor();
+  await u.page.evaluate(() => { location.hash = '#stool'; });
+  await u.linkHas('#stool'); await u.ready();
+  assert.equal(await u.page.locator('#partView').isVisible(), false);
+  assert.match(await u.page.locator('#total').innerText(), /\d/);
+}, { sizes: ['desktop'] });
+
+test('printed manual: the detail drawings stay inside their circle', async (u) => {
+  await u.open('#coffeeTable'); await u.tab('Instructions');
+  await u.page.locator('#manual .page svg').first().waitFor();
+  await u.page.pdf({ format: 'A4' });                        // really prints, so the page prepares its print copy
+  await u.page.emulateMedia({ media: 'print' });
+  const r = await u.page.evaluate(() => {
+    const ids = [...document.querySelectorAll('[id]')].map((e) => e.id), out = [];
+    const groups = [...document.querySelectorAll('#printPages [clip-path]')];
+    for (const g of groups) {
+      const id = /#([^)'"]+)/.exec(g.getAttribute('clip-path'))[1], circle = g.parentElement.querySelector(`[id="${id}"] circle`);
+      const svg = /** @type {any} */ (g).ownerSVGElement, [cx, cy, R] = ['cx', 'cy', 'r'].map((k) => Number(circle.getAttribute(k)));
+      g.scrollIntoView({ block: 'center' });
+      for (let i = 0; i < 48; i++) for (const f of [1.05, 1.2, 1.5]) {
+        const at = new DOMPoint(cx + f * R * Math.cos(i * Math.PI / 24), cy + f * R * Math.sin(i * Math.PI / 24)).matrixTransform(svg.getScreenCTM());
+        if (document.elementsFromPoint(at.x, at.y).some((e) => g.contains(e))) { out.push(id); i = 48; break; }
+      }
+    }
+    return { double: ids.filter((x, i) => ids.indexOf(x) !== i), groups: groups.length, out };
+  });
+  assert.ok(r.groups > 0, 'the printed manual has detail circles');
+  assert.deepEqual(r.out, [], 'details drawn outside their circle');
+  assert.deepEqual(r.double, [], 'every id once in the document');
+}, { sizes: ['desktop'] });
 
 // ---------- running ----------
 const words = process.argv.slice(2);

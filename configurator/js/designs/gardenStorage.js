@@ -81,7 +81,7 @@ export const logStore = { // #27
     { id: 'depth', label: 'Depth', group: 'Dimensions', type: 'number', unit: 'mm', min: 500, max: 1200, step: 10, defaultValue: 800, hint: 'firewood 30–50 cm: depth 600–900' },
     { id: 'height', label: 'Front height', group: 'Dimensions', type: 'number', unit: 'mm', min: 1200, max: 2200, step: 10, defaultValue: 1800 },
     { id: 'slope', label: 'Roof pitch', group: 'Dimensions', type: 'number', unit: '°', min: 5, max: 20, step: 1, defaultValue: 10 },
-    { id: 'snow', label: 'Snow load', group: 'Dimensions', type: 'number', unit: 'kN/m²', min: 1, max: 5.5, step: 0.5, defaultValue: 2.5, hint: 'Southern Sweden 1.5–2.5 · Middle 2.5–3.5 · North 3.5–5.5 (Top beams)' },
+    { id: 'snow', label: 'Snow load', group: 'Dimensions', type: 'number', unit: 'kN/m²', min: 1, max: 5.5, step: 0.5, defaultValue: 2.5, hint: 'Southern Sweden 1.5–2.5 · Middle 2.5–3.5 · North 3.5–5.5 (Boverket)' },
     { id: 'sideWalls', label: 'Slatted side walls', group: 'Dimensions', type: 'tick', defaultValue: true },
     speciesParameter(WOOD_OUTSIDE), fixMatParameter('hotDipGalvanised'),
     finishParameter('none'),

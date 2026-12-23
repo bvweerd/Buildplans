@@ -218,7 +218,7 @@ function strengthAndInfo(p, b, k) {
   const uitk = L / 2 - xs;
   b.bending({ name: 'Seat boards (1 person in the middle)', L: Lv, t: tb, w: wb, n: 2, P: Pp });
   b.bending({ name: 'Seat boards (someone on the end)', L: uitk, t: tb, w: wb, n: 2, P: Pp, kind: 'cantilever' });
-  b.bending({ name: glued ? 'Leaf (leaning/sitting on the top)' : 'Top board (leaning/sitting on the top)', L: Lv, t: tb, w: top.wStrength, n: 1, P: Pp });
+  b.bending({ name: glued ? 'Table top (leaning/sitting on the top)' : 'Top board (leaning/sitting on the top)', L: Lv, t: tb, w: top.wStrength, n: 1, P: Pp });
   b.bending({ name: glued ? 'Top end (leaning)' : 'Top board end (leaning)', L: uitk, t: tb, w: top.wStrength, n: 1, P: 0.6 * Pp, kind: 'cantilever' });
   b.tilt({ name: 'sitting on the end of the bench', P: Pp, armLoad: L / 2 - xf, armWeight: xf });
   b.tilt({ name: 'sitting on the outer edge of the bench (across)', P: Pp, armLoad: Math.max(0, yo - (yF + d)), armWeight: yF + d });
