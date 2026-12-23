@@ -1,34 +1,34 @@
-// Downloads: 3D (PNG, GLB, OBJ), werktekeningen (SVG) en lijsten (CSV).
-import { bestandsnaam, csvTekst, zaagRijen, inkoopRijen } from './afgeleid.js';
-import { t } from './opmaak.js';
+// Downloads: 3D (PNG, GLB, OBJ), working drawings (SVG) and lists (CSV).
+import { fileName, csvText, sawRows, purchaseRows } from './derived.js';
+import { t } from './markup.js';
 
-/** Biedt een blob aan als download. */
-export function download(blob, naam) {
+/** Offers a blob as a download. */
+export function download(blob, name) {
   const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob); a.download = naam;
+  a.href = URL.createObjectURL(blob); a.download = name;
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 2000);
 }
 
-const csv = (rijen) => new Blob([csvTekst(rijen)], { type: 'text/csv' });
+const csv = (rows) => new Blob([csvText(rows)], { type: 'text/csv' });
 
 /**
- * Koppelt de downloadknoppen. maakTekeningen() zorgt dat toestand.svgs actueel is.
- * @param {any} toestand
- * @param {{ maakTekeningen: () => void }} acties
+ * Connects the download buttons. makeDrawings() makes sure state.svgs is up to date.
+ * @param {any} state
+ * @param {{ makeDrawings: () => void }} actions
  */
-export function koppelDownloads(toestand, { maakTekeningen }) {
+export function coupleDownloads(state, { makeDrawings }) {
   const $ = (s) => document.querySelector(s);
-  const naam = (ext) => bestandsnaam(toestand.ontwerp, toestand.res, ext);
-  const { viewer } = toestand;
-  $('#dlPng').addEventListener('click', async () => download(await (await fetch(viewer.png())).blob(), naam('png')));
-  $('#dlGlb').addEventListener('click', async () => download(await viewer.exportGLB(), naam('glb')));
-  $('#dlObj').addEventListener('click', () => download(viewer.exportOBJ(), naam('obj')));
-  $('#dlZaag').addEventListener('click', () => download(csv(zaagRijen(toestand.res, toestand.cat)), naam(`${t('zaaglijst')}.csv`)));
-  $('#dlInkoop').addEventListener('click', () => download(csv(inkoopRijen(toestand.res, toestand.cat)), naam(`${t('inkoop')}.csv`)));
+  const name = (ext) => fileName(state.design, state.res, ext);
+  const { viewer } = state;
+  $('#dlPng').addEventListener('click', async () => download(await (await fetch(viewer.png())).blob(), name('png')));
+  $('#dlGlb').addEventListener('click', async () => download(await viewer.exportGLB(), name('glb')));
+  $('#dlObj').addEventListener('click', () => download(viewer.exportOBJ(), name('obj')));
+  $('#dlSaw').addEventListener('click', () => download(csv(sawRows(state.res, state.cat)), name(`${t('cut-list')}.csv`)));
+  $('#dlPurchase').addEventListener('click', () => download(csv(purchaseRows(state.res, state.cat)), name(`${t('shopping-list')}.csv`)));
   $('#dlSvg').addEventListener('click', () => {
-    maakTekeningen();
-    // na elkaar, anders blokkeert de browser de meervoudige download
-    toestand.svgs.forEach((s, i) => setTimeout(() => download(new Blob([s], { type: 'image/svg+xml' }), naam(`${t('blad')}${i + 1}.svg`)), i * 300));
+    makeDrawings();
+    // one after the other, otherwise the browser blocks the multiple download
+    state.svgs.forEach((s, i) => setTimeout(() => download(new Blob([s], { type: 'image/svg+xml' }), name(`${t('sheet')}${i + 1}.svg`)), i * 300));
   });
 }

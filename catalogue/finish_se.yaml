@@ -1,0 +1,57 @@
+# Finishes, read by the configurator. Coverage = m2 per litre per coat (planed timber). Packs with their real price.
+# SOURCE: Byggmax 2026-11-30 (farg/utomhusfarg/traolja-och-lasyr, fasadfarg/oljefarg, inomhusfarg/bets-och-olja).
+
+finishes:
+  none:
+    name: No finish
+    outside: true
+    inside: true
+  woodOil:
+    name: Exterior wood oil (Midun wood oil premium)
+    outside: true
+    inside: false
+    coverage_m2_per_l: 10
+    layers: 2
+    packs: [{l: 3, price: 149}]
+    remark: "Let pressure-treated wood dry for ~1 season first."
+  woodOil_basic:
+    name: Exterior wood oil, cheap (Midun wood oil basic)
+    outside: true
+    inside: false
+    coverage_m2_per_l: 10
+    layers: 2
+    packs: [{l: 3, price: 89.95}]
+  linseedPaint:
+    name: Opaque oil paint (Midun oil paint)
+    outside: true
+    inside: true
+    coverage_m2_per_l: 10
+    layers: 2
+    packs: [{l: 1, price: 249}]   # smallest size "från 249"; larger sizes are cheaper per litre
+    remark: "Classic Swedish; primer oil first (Midun primer oil (grundolja))."
+  lasyr:
+    name: Transparent stain (Midun wood stain)
+    outside: true
+    inside: false
+    coverage_m2_per_l: 9
+    layers: 2
+    packs: [{l: 3, price: 229}]
+  furnitureOil:
+    name: Indoor hardwax oil (Herdins hardwax oil)
+    outside: false
+    inside: true
+    coverage_m2_per_l: 20
+    layers: 2
+    packs: [{l: 0.275, price: 289}, {l: 0.5, price: 429}, {l: 1, price: 639}]
+  lacquer:
+    name: Clear varnish, semi-matt (Herdins stain varnish)
+    outside: false
+    inside: true
+    coverage_m2_per_l: 12
+    layers: 3
+    packs: [{l: 0.5, price: 219}]
+
+sandpaper:
+  name: Sandpaper P80 + K120 (sanding discs)
+  m2_per_pack: 3
+  price_per_pack: 89

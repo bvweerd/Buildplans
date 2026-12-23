@@ -1,0 +1,306 @@
+# Swedish standard sizes of timber and sheets, read by the configurator.
+# All sizes in mm. "size" = thickness x width (real, planed size).
+# certainty: high = seen in an online range · medium = common · low = assumption
+# price_per_m: kr per running metre incl. VAT, as seen at the source and date.
+# SOURCES (checked 2026-11-30):
+#   Byggmax  byggmax.se/hus-och-bygg/virke/... (trareglar, impregnerade-reglar, impregnerade-stolpar,
+#            impregnerad-trall, planhyvlat-virke, raspont, ytterpanel/baspanel). Byggmax timber: "fallande
+#            längder 2,7-5,4 m med 30 cm intervaller"; kortregel = about 2.5 m.
+#   Hornbach hornbach.se (ytterpanel obehandlad 22x95; tryck 45x145 44,95 kr/m)
+#   Bauhaus  bauhaus.se (limfog / hyllplan furu)
+# Prices differ per shop and week: check before you buy.
+
+standardLengths_mm: [2700, 3000, 3300, 3600, 3900, 4200, 4500, 4800, 5100, 5400]
+shortRail_mm: 2500
+sawCut_mm: 3          # thickness of the saw blade (mitre saw/circular saw)
+trimLoss_mm: 10     # per board: squaring off a damaged or crooked end
+offcut_usable_mm: 300   # shorter pieces = waste
+density_kg_m3: 480       # spruce/pine, dry; a group or sheet with its own density_kg_m3 takes precedence (weight, tipping)
+priceIndication:
+  kr_per_mm2_per_m: 0.0072   # only for sizes without a price of their own
+
+groups:
+
+  structural:
+    name: Spruce structural timber, planed
+    name_sv: Regel / konstruktionsvirke, planhyvlad (gran/furu)
+    source: Byggmax 2026-11-30
+    outside: false
+    priceFactor: 1.0
+    colour: "#e6c88f"
+    sectionList:
+      - {size: 34x70,  certainty: high, grade: C14, price_per_m: 21.95}
+      - {size: 45x45,  certainty: high, grade: C14, price_per_m: 16.45, short: {price_per_m: 17.45}}
+      - {size: 45x70,  certainty: high, grade: C14, price_per_m: 25.25, short: {price_per_m: 26.35}}
+      - {size: 45x95,  certainty: high, grade: C24, price_per_m: 30.75, short: {price_per_m: 32.95}}
+      - {size: 45x120, certainty: high, grade: C24, price_per_m: 39.95, short: {price_per_m: 41.95}}
+      - {size: 45x145, certainty: high, grade: C24, price_per_m: 51.65}
+      - {size: 45x170, certainty: high, grade: C24, price_per_m: 60.45}
+      - {size: 45x195, certainty: high, grade: C24, price_per_m: 65.95}
+      - {size: 45x220, certainty: high, grade: C24, price_per_m: 76.95}
+      - {size: 70x70,  certainty: high, price_per_m: 53.95}
+      - {size: 95x95,  certainty: high, price_per_m: 94.95}
+
+  planed:
+    name: Planed pine (furniture grade)
+    name_sv: Planhyvlad furu, obehandlad
+    source: Byggmax 2026-11-30
+    remark: "Byggmax: fixed lengths that vary per delivery - choose in the shop."
+    outside: false
+    priceFactor: 1.0
+    colour: "#efd6a6"
+    sectionList:
+      - {size: 15x27,  certainty: high, price_per_m: 27.25}
+      - {size: 15x69,  certainty: high, price_per_m: 37.75}
+      - {size: 15x95,  certainty: high, price_per_m: 51.95}
+      - {size: 21x43,  certainty: high, price_per_m: 43.95}
+      - {size: 21x69,  certainty: high, price_per_m: 52.45}
+      - {size: 21x95,  certainty: high, price_per_m: 68.25}
+      - {size: 21x118, certainty: high, price_per_m: 78.65}
+      - {size: 21x33,  certainty: high, source: "Bauhaus 2026-12 (Moelven planhyvlad list 21x33, 1.0 / 3.3 m)"}   # corner cleat indoors
+
+  panel:
+    name: Panels / rough-planed spruce (cheap)
+    name_sv: Råspont / ytterpanel / baspanel (gran)
+    source: Byggmax 2026-11-30 (råspont, baspanel); Hornbach (ytterpanel 22x95)
+    remark: "Finely sawn or planed on 1 side - sanding needed for furniture."
+    outside: true
+    priceFactor: 1.0
+    colour: "#e3c590"
+    sectionList:
+      - {size: 17x95,  certainty: high, type: tongue-and-groove boarding, price_per_m: 10.95}
+      - {size: 20x95,  certainty: high, type: tongue-and-groove boarding, price_per_m: 13.15}
+      - {size: 20x120, certainty: high, type: tongue-and-groove boarding, price_per_m: 16.95}
+      - {size: 22x95,  certainty: high, type: ytterpanel (Hornbach), price_per_m: 16.95}
+      - {size: 22x120, certainty: high, type: baspanel, price_per_m: 25.25}
+      - {size: 22x145, certainty: high, type: baspanel, price_per_m: 33.95}
+
+  pressureTreated:
+    name: Pressure-treated wood, outdoor
+    name_sv: Tryckimpregnerat virke (furu), NTR AB / NTR A
+    source: Byggmax 2026-11-30
+    outside: true
+    density_kg_m3: 600   # treated, damp
+    priceFactor: 1.0
+    colour: "#b9a46a"
+    sectionList:
+      - {size: 28x45,   certainty: high, type: picket slat, price_per_m: 12.95}
+      - {size: 28x70,   certainty: high, type: picket slat, price_per_m: 16.95}
+      - {size: 45x45,   certainty: high, type: stolpe NTR AB, price_per_m: 14.95}
+      - {size: 45x70,   certainty: high, type: NTR AB, price_per_m: 21.95}
+      - {size: 45x95,   certainty: high, type: NTR AB, price_per_m: 28.95}
+      - {size: 45x120,  certainty: high, type: NTR AB, price_per_m: 36.95}
+      - {size: 45x145,  certainty: high, type: NTR A C24, price_per_m: 44.95}
+      - {size: 45x170,  certainty: high, type: NTR A C24, price_per_m: 52.95}
+      - {size: 45x195,  certainty: high, type: NTR A C24, price_per_m: 57.95}
+      - {size: 70x70,   certainty: high, type: stolpe NTR A, price_per_m: 41.95}
+      - {size: 95x95,   certainty: high, type: stolpe NTR A, price_per_m: 65.95}
+
+  deckingBoards:
+    name: Decking boards, pressure-treated
+    name_sv: Trall, tryckimpregnerad furu
+    source: Byggmax 2026-11-30
+    outside: true
+    density_kg_m3: 600   # treated, damp
+    priceFactor: 1.0
+    colour: "#ad9a62"
+    sectionList:
+      - {size: 22x95,  certainty: high, price_per_m: 15.95}
+      - {size: 28x120, certainty: high, price_per_m: 18.95}
+      - {size: 28x145, certainty: high, type: NTR-N, price_per_m: 29.95}
+      - {size: 34x145, certainty: high, price_per_m: 31.95}
+
+  deckingBoards_spruce:
+    name: Untreated decking boards (spruce/pine)
+    name_sv: Trall obehandlad gran/furu
+    source: indicative (Byggmax/Bauhaus 2026, obehandlad trall) – check in the shop
+    remark: "Untreated: paint or oil; lasts less long than preserved timber."
+    outside: true
+    priceFactor: 1.0
+    colour: "#e8cf9c"
+    lengths: [3000, 3600, 4200, 4800, 5400]
+    sectionList:
+      - {size: 28x120, certainty: medium, price_per_m: 19.95}
+      - {size: 28x145, certainty: medium, price_per_m: 23.95}
+      - {size: 34x145, certainty: medium, price_per_m: 29.95}
+
+  batten:
+    name: Slats / spruce batten (untreated)
+    name_sv: Läkt gran
+    source: indicative (Byggmax läkt 2026) – check in the shop
+    outside: true
+    priceFactor: 1.0
+    colour: "#e6cd98"
+    lengths: [3000, 3600, 4200, 4800, 5400]
+    sectionList:
+      - {size: 28x45, certainty: medium, price_per_m: 8.95}
+      - {size: 28x70, certainty: medium, price_per_m: 12.95}
+
+  dowelRod:
+    name: Pine round rod ø27 (drawn as 27×27)
+    name_sv: Rundstav furu ø27
+    source: Byggmax 2026-11-30
+    outside: false
+    priceFactor: 1.0
+    colour: "#ecd3a0"
+    lengths: [2400]
+    sectionList:
+      - {size: 27x27, certainty: high, type: round ø27, price_per_m: 39.95}
+
+  joinery:
+    name: Joinery-grade pine (snickerivirke), knot-free, for frames, doors and windows
+    name_sv: Snickerivirke furu (kvistren/kvistfri)
+    source: indicative (Byggmax/Beijer snickerivirke 2026) – check in the shop
+    remark: "Free of knots, dried to ± 12 %: stable for frames and doors."
+    outside: false
+    priceFactor: 1.0
+    colour: "#f1dcae"
+    lengths: [2400, 2700, 3000, 3600, 4200, 4800, 5400]
+    sectionList:
+      - {size: 45x70,  certainty: medium, price_per_m: 59}
+      - {size: 45x95,  certainty: medium, price_per_m: 79}
+      - {size: 45x120, certainty: medium, price_per_m: 99}
+      - {size: 45x145, certainty: medium, price_per_m: 119}
+      - {size: 45x170, certainty: medium, price_per_m: 139}
+      - {size: 56x70,  certainty: low, type: fönsterbågvirke (2-glas), price_per_m: 89}
+      - {size: 70x70,  certainty: low, type: fönsterbågvirke (3-glas), price_per_m: 109}
+      - {size: 12x56,  certainty: high, type: foderlist, price_per_m: 24}
+      - {size: 12x70,  certainty: high, type: foderlist bred, price_per_m: 29}
+      - {size: 22x145, certainty: medium, type: fönsterbänk (furu), price_per_m: 89}
+      - {size: 22x195, certainty: medium, type: fönsterbänk (furu), price_per_m: 119}
+      - {size: 22x245, certainty: medium, type: fönsterbänk (furu), price_per_m: 149}
+      - {size: 12x44,  certainty: high, type: foderlist smal, price_per_m: 19}
+      - {size: 12x21,  certainty: medium, type: glaslist, price_per_m: 12}
+
+  saunaRoom:
+    name: Aspen sauna slats – resin-free
+    name_sv: Bastulav asp SHP
+    source: Bygghemma/Bauhaus 2026-12-01 (± 130–146 kr/m)
+    remark: "Do not use spruce/pine for seats in the sauna (resin, gets hot)."
+    outside: false
+    priceFactor: 1.0
+    colour: "#eadfc4"
+    lengths: [1800, 2100, 2400, 2700, 3000]
+    sectionList:
+      - {size: 28x90, certainty: high, type: asp SHP, price_per_m: 135}
+
+  douglas:
+    name: Douglas fir (untreated, outdoor)
+    name_sv: Douglasgran, obehandlad (fasad, carport)
+    source: indicative (douglas suppliers / trävaruhandel 2026) – check at the timber merchant
+    remark: "Douglas is fairly durable outdoors by nature (class 3–4): let it turn grey untreated or oil it. Order heartwood, avoid sapwood."
+    outside: true
+    density_kg_m3: 530
+    priceFactor: 1.0
+    colour: "#d49a6a"
+    lengths: [3000, 3600, 4200, 4800, 5400]
+    sectionList:
+      - {size: 150x150, certainty: medium, type: post (square planed), price_per_m: 265}
+      - {size: 120x120, certainty: medium, type: upright, price_per_m: 175}
+      - {size: 70x200,  certainty: medium, type: ring beam / purlin, price_per_m: 215}
+      - {size: 50x150,  certainty: medium, type: joists / knee brace, price_per_m: 79}
+      - {size: 50x175,  certainty: medium, type: joists, price_per_m: 92}
+      - {size: 50x200,  certainty: medium, type: joists, price_per_m: 105}
+      - {size: 50x225,  certainty: medium, type: joists, price_per_m: 119}
+      - {size: 45x75,   certainty: medium, type: framing, price_per_m: 36}
+      - {size: 45x45,   certainty: medium, type: rail / window timber, price_per_m: 24}
+      - {size: 45x70,   certainty: medium, type: framing / door timber, price_per_m: 34}
+      - {size: 45x95,   certainty: medium, type: framing, price_per_m: 44}
+      - {size: 45x145,  certainty: medium, type: greenhouse truss / framing, price_per_m: 66}
+      - {size: 45x170,  certainty: medium, type: rafter, price_per_m: 78}
+      - {size: 45x195,  certainty: medium, type: rafter, price_per_m: 89}
+      - {size: 22x45,   certainty: medium, type: clamp lath / cover lath, price_per_m: 14}
+      - {size: 25x195,  certainty: medium, type: Swedish weatherboarding 25/11 × 195 (working width 175), price_per_m: 62}
+      - {size: 25x250,  certainty: medium, type: fascia / bird mesh board, price_per_m: 82}
+      - {size: 25x300,  certainty: medium, type: fascia, price_per_m: 99}
+      - {size: 25x82,   certainty: medium, type: trim, price_per_m: 29}
+      - {size: 18x150,  certainty: medium, type: roof boarding / V-joint board, price_per_m: 38}
+
+sheets:
+  gluedPanel_pine:
+    name: Edge-glued pine panel (limfog)
+    name_sv: Limfogskiva / hyllplan limfog furu
+    source: Bauhaus 2026 (Byggmax sells no limfog)
+    colour: "#efd29b"
+    thicknesses: [18, 28]                  # 18 confirmed; 28 certainty medium
+    widths: [200, 250, 300, 400, 600]
+    lengths: [800, 1200, 2000, 2400]
+    price_per_m2: {18: 580, 28: 900}
+    referencePrices_sek_2026:
+      18x300x800: 139
+      18x300x2000: 349
+      18x400x800: 199
+      18x400x1200: 279
+      18x400x2000: 449
+      18x400x2400: 549
+      18x600x1200: 429
+      18x600x2000: 649
+      18x600x2400: 799
+  worktop_oak:
+    name: Solid oak worktop (block-glued, oiled)
+    name_sv: Bänkskiva massiv ek
+    source: "Bauhaus 2026 (27 × 635 – 2020: 1295 kr, 3020: 1995 kr, 3620: 2495 kr), check in the shop"
+    colour: "#c9a06a"
+    thicknesses: [27]
+    widths: [635]
+    lengths: [2020, 3020, 3620]
+    price_per_m2: {27: 1100}
+    referencePrices_sek_2026:
+      27x635x2020: 1295
+      27x635x3020: 1995
+      27x635x3620: 2495
+  hardFibreboard:
+    name: Hardboard (masonite) – flush door skin
+    name_sv: Hårdfiberskiva / masonit
+    source: indicative (Byggmax hårdfiberskiva 3.2 mm 2026) – check in the shop
+    colour: "#c9a57a"
+    thicknesses: [3]
+    formats_per_thickness:
+      3: [[1220, 2440]]
+    price_per_m2: {3: 75}
+  plywood:
+    name: Plywood (structural plywood, spruce)
+    name_sv: Plywood
+    source: Byggmax 2026-11-30
+    colour: "#dcc08a"
+    thicknesses: [9, 12, 15]
+    formats_per_thickness:               # as Byggmax sells them
+      9: [[1220, 1220]]
+      12: [[1200, 2500], [600, 1200]]
+      15: [[900, 2500], [600, 1200]]
+    price_per_m2: {9: 235, 12: 133, 15: 204}
+    referencePrices_sek_2026:
+      12x1200x2500: 399
+      15x900x2500: 459
+      12x600x1200: 289
+      15x600x1200: 289
+      9x1220x1220: 349
+  mdf:
+    name: MDF (for painting; carcass, fronts, back panel)
+    name_sv: MDF-skiva
+    source: Hornbach/Bauhaus/Bygghemma 2026-12 (19 mm 1220 × 2440 ± 600 kr) – indicative, check in the shop
+    colour: "#cdb48f"
+    thicknesses: [6, 12, 16, 19]
+    formats_per_thickness:
+      6: [[1220, 2440]]
+      12: [[1220, 2440]]
+      16: [[1220, 2440]]
+      19: [[1220, 2440]]
+    price_per_m2: {6: 85, 12: 145, 16: 185, 19: 200}
+  birchPlywood:
+    name: Birch plywood (furniture grade B/BB)
+    name_sv: Björkplywood
+    source: indicative (building/sheet merchant 2026-12) – check in the shop
+    colour: "#e6cfa0"
+    thicknesses: [12, 15, 18]
+    formats_per_thickness:
+      12: [[1220, 2440], [1525, 1525]]
+      15: [[1220, 2440], [1525, 1525]]
+      18: [[1220, 2440], [1525, 1525]]
+    price_per_m2: {12: 330, 15: 400, 18: 470}
+
+roundTimber:
+  name_sv: Rundstav (furu/bok)
+  diameters: [6, 8, 10, 12, 16, 20, 25, 28, 32]
+  lengths: [900, 1000, 2400]
+  certainty: medium

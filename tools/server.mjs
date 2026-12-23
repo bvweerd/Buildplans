@@ -1,5 +1,5 @@
-// Gedeeld voor de browser-tools (beeld, galerij, closeup, handleiding, handleidingcheck):
-// een statische webserver op de hoofdmap, de browser starten en URL-parameters van een ontwerp lezen.
+// Shared by the browser tools: a static web server on the root folder, starting the browser and reading URL parameters of a
+// design.
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -8,14 +8,14 @@ import { createRequire } from 'node:module';
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const { chromium } = createRequire(import.meta.url)('playwright');
-export const { leesParams } = await import(pathToFileURL(path.join(ROOT, 'configurator/js/app/params.js')).href);
+export const { readParams } = await import(pathToFileURL(path.join(ROOT, 'configurator/js/app/params.js')).href);
 
 const TYPES = {
   '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css',
   '.yaml': 'text/plain', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg',
 };
 
-/** Start een webserver op de hoofdmap (vrije poort). Geeft { basis, sluit } met basis = URL van de configurator. */
+/** Starts a web server on the root folder (free port). Returns { basis, close } with basis = URL of the configurator. */
 export async function startServer() {
   const server = http.createServer((req, res) => {
     let f = path.join(ROOT, decodeURIComponent(req.url.split('?')[0]));
@@ -25,12 +25,12 @@ export async function startServer() {
     fs.createReadStream(f).pipe(res);
   });
   await new Promise((ok) => server.listen(0, ok));
-  return { basis: `http://localhost:${server.address().port}/configurator/`, sluit: () => server.close() };
+  return { basis: `http://localhost:${server.address().port}/configurator/`, close: () => server.close() };
 }
 
 /**
- * Start Chromium. Valt terug op een vooraf geïnstalleerde browser (PW_CHROMIUM of /opt/pw-browsers/chromium)
- * als de browser van de gepinde playwright-versie niet is geïnstalleerd.
+ * Starts Chromium. Falls back on a preinstalled browser (PW_CHROMIUM or /opt/pw-browsers/chromium) when the browser of the
+ * pinned Playwright version is not installed.
  */
 export async function startBrowser() {
   let b;
@@ -39,8 +39,8 @@ export async function startBrowser() {
     if (!pad) throw e;
     b = await chromium.launch({ executablePath: pad });
   }
-  // de configurator neemt de taal van de browser over: de tools zien de Nederlandse UI, tenzij TAAL=en|sv
-  const nieuw = b.newPage.bind(b), locale = { en: 'en-GB', sv: 'sv-SE' }[process.env.TAAL] ?? 'nl-NL';
-  b.newPage = (/** @type {any} */ opties = {}) => nieuw({ locale, ...opties });
+  // the configurator follows the language of the browser: the tools see the English UI, unless UI_LANG=nl|sv
+  const fresh = b.newPage.bind(b), locale = { nl: 'nl-NL', sv: 'sv-SE' }[process.env.UI_LANG ?? ''] ?? 'en-GB';
+  b.newPage = (/** @type {any} */ options = {}) => fresh({ locale, ...options });
   return b;
 }

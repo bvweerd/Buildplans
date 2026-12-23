@@ -1,0 +1,42 @@
+// State of the configurator, settings per user (localStorage) and the design + its settings in the address bar
+// (#id?v=2&a=1&b=2).
+import { DEFAULT_VALUE_SALES } from '../analysis/sales.js';
+import { defaultParams } from '../calculate.js';
+import { readParams, writeParams } from './params.js';
+import { migrateStorage, readLink, writeLink } from './migrate.js';
+
+try { migrateStorage(localStorage); } catch { /* private mode */ }
+
+/** Settings per user, remembered in this browser. */
+export const storage = {
+  read(k, std) { try { const v = localStorage.getItem('buildplans.' + k); return v == null ? std : JSON.parse(v); } catch { return std; } },
+  write(k, v) { try { localStorage.setItem('buildplans.' + k, JSON.stringify(v)); } catch { /* private mode */ } },
+};
+
+export const state = {
+  /** @type {any} */ cat: null,
+  /** @type {any} */ viewer: null,
+  /** @type {any} */ design: null,
+  /** @type {Record<string, any>} */ params: {},
+  /** result of calculate() @type {any} */ res: null,
+  tab: '3d',
+  /** working drawings and manual (SVG), made only when their tab opens @type {string[]} */ svgs: [],
+  /** @type {string[]} */ hlSvgs: [],
+  drawingOutdated: true,
+  manualOutdated: true,
+  sales: { ...DEFAULT_VALUE_SALES, ...storage.read('sales', {}) },
+  /** own offcuts, one per line @type {string} */ stock: storage.read('stock', ''),
+};
+
+/** Design and settings from the address bar; unknown design → the first one. */
+export function readHash(designs) {
+  const { id, query } = readLink(location.hash);
+  const o = designs.find((x) => x.id === id) ?? designs[0];
+  return { o, p: readParams(o, query) };
+}
+
+/** Puts the current design and its changed settings in the address bar (without history). */
+export function writeHash({ design, params }) {
+  const h = writeLink(design.id, writeParams(params, defaultParams(design)));
+  if (location.hash !== h) history.replaceState(null, '', h);
+}

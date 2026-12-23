@@ -1,0 +1,28 @@
+// Shopping tab: timber, sheets, fastenings, finish and total. Pure: res → html. The Swedish shop name (name_sv) is shown in
+// every language: that is how you find the article in the shop.
+import { esc, dec, m, short, kr, section, t } from '../markup.js';
+
+const tableData = (heads, rows) => `<div class="tableWrap"><table><thead><tr>${heads.map(([k, n]) => `<th${n ? ' class="n"' : ''}>${t(k)}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>`;
+const sum = (n, text, amount) => `<tr class="sum"><td colspan="${n}">${t(text)}</td><td class="n">${kr(amount)}</td></tr>`;
+
+function woodRows(res, cat) {
+  const wood = [];
+  for (const s of res.cutPlan.sections) for (const i of s.purchase)
+    wood.push(`<tr><td>${esc(section(s.section))} ${esc(short(t(cat.nameGroup(s.group))))}<br><small>${esc(cat.group(s.group)?.name_sv ?? '')} · ${esc(cat.source(s.group))}</small></td><td class="n">${i.count}×</td><td class="n">${m(i.length)}${i.short ? `<br><small>${t('short length')}</small>` : ''}</td><td class="n">${dec(i.pricePerM)} kr/m</td><td class="n">${kr(i.count * i.length / 1000 * i.pricePerM)}</td></tr>`);
+  for (const p of res.cutPlan.sheets.filter((x) => !x.error))
+    wood.push(`<tr><td>${esc(t(cat.sheet(p.kind)?.name ?? p.kind))}<br><small>${esc(cat.sheet(p.kind)?.name_sv ?? '')} · ${esc(cat.source(p.kind))}</small></td><td class="n">${p.count}×</td><td class="n">${p.thickness} × ${p.format?.b} × ${p.format?.l}</td><td class="n"></td><td class="n">${kr(p.price)}</td></tr>`);
+  return wood.join('');
+}
+
+export function purchaseHtml(res, { cat }) {
+  const fix = res.fastening.map((b) => `<tr><td>${esc(t(b.name))}${b.sv ? ` <small>(${esc(b.sv)})</small>` : ''}<br><small>${esc(t(b.explanation))}</small></td><td>${esc(short(t(b.mat)))}</td><td class="n">${b.count}</td><td class="n">${esc(t(b.buying))}</td><td class="n">${kr(b.price)}</td></tr>`).join('');
+  const fin = res.finish.lines.map((a) => `<tr><td>${esc(t(a.name))}<br><small>${esc(t(a.explanation))}</small></td><td class="n">${esc(t(a.count))}</td><td class="n">${esc(t(a.buying))}</td><td class="n">${kr(a.price)}</td></tr>`).join('');
+  const k = res.costs;
+  return `
+    <h2>${t('Timber')}</h2>${tableData([['Item'], ['Qty', 1], ['Length / size', 1], ['Price', 1], ['Total', 1]], woodRows(res, cat) + sum(4, 'Subtotal timber', k.wood))}
+    <h2>${t('Fasteners')}</h2>${tableData([['Item'], ['Material'], ['Needed', 1], ['Buy', 1], ['Total', 1]], fix + sum(4, 'Subtotal fasteners', k.fastening))}
+    <h2>${t('Finish')}</h2>${tableData([['Item'], ['Needed', 1], ['Buy', 1], ['Total', 1]], fin + sum(3, 'Subtotal finish', k.finish))}
+    <h2>${t('Total')}</h2><div class="tableWrap"><table><tbody>
+      <tr><td>${t('Timber and sheet material')}</td><td class="n">${kr(k.wood)}</td></tr><tr><td>${t('Fasteners')}</td><td class="n">${kr(k.fastening)}</td></tr>
+      <tr><td>${t('Finish + sandpaper')}</td><td class="n">${kr(k.finish)}</td></tr><tr class="sum"><td>${t('Total (indicative)')}</td><td class="n">${kr(k.total)}</td></tr><tr><td>${t('Estimated total weight (wood, without cushions)')}</td><td class="n">${t('approx. {n} kg', { n: Math.round(res.weight) })}</td></tr></tbody></table></div>`;
+}
