@@ -9,8 +9,10 @@
 // the cavity between the posts, an inner wall of boards, an insulated front and lid) and straw bay.
 import { distributeBoards } from '../blocks/distribute.js';
 import { axes, layer } from '../blocks/basis.js';
+import { fits, furniture } from '../blocks/beam.js';
 import { hinge } from '../blocks/lid.js';
 import { roofArticles } from '../blocks/roof.js';
+import { parseSize } from '../core/catalogue.js';
 import { template } from '../language.js';
 import { finishParameter, fixMatParameter, speciesParameter, screwType, WOOD_OUTSIDE } from '../blocks/parameters.js';
 
@@ -71,6 +73,9 @@ export default {
     const yv = -D / 2, ya = D / 2;                                                // front of the front post / rear of the rear post
     const z0 = 20;                                                                // boards just clear of the ground
     const rows = distributeBoards(z0, H, wp, g);
+    // rear wall: from post to post, thicker boards when 28 mm bends too much under the compost
+    const rear = fits(tp, wp, vb + pw, 3e-3 * wp, 1.5, { ...furniture(tp, wp, { duration: 'long', outdoor: true }), deflLimit: 100 }) ? board : '34x145';
+    const { t: tr, w: wr } = parseSize(rear), rearRows = distributeBoards(z0, H, wr, g);
 
     // ---- end and dividing walls: 2 posts + boards (end walls outside, dividers on one side) ----
     for (let k = 0; k <= n; k++) {
@@ -79,7 +84,7 @@ export default {
       for (const [y0, name] of /** @type {[number, string][]} */ ([[yv, 'Front post'], [ya - pw, 'Rear post']])) b.block({ name, section: post, min: [x0, y0, 0], max: [x0 + pw, y0 + pw, H], remark: 'on a paving slab or in a ground socket; top below the capping rail' });
       // boards on the outside of the end walls; divider: on the right of the post (the compost pushes them against the post)
       const xa = k === 0 ? x0 - tp : x0 + pw, side = k === 0 ? 1 : -1;
-      const y1 = gableEnd ? ya + tp : ya;                                           // the end walls cover the end grain of the rear wall
+      const y1 = gableEnd ? ya + tr : ya;                                           // the end walls cover the end grain of the rear wall
       const closed = strawBay && k === n - 1, wRows = closed ? distributeBoards(z0, H, wp, 0) : rows;
       for (const r of wRows) {
         b.block({ name: gableEnd ? 'End wall board' : closed ? 'Divider board (litter bay (strövak), closed)' : 'Divider board', section: board, rip: r.rip, ripCuts: 1, min: [xa, yv, r.a0], max: [xa + tp, y1, r.a1] });
@@ -91,12 +96,12 @@ export default {
     // ---- rear wall: boards behind the rear posts, between the end boards; too long (> 4.8 m): butt joint on a middle post ----
     const kButtJoint = B - 2 * tp > 4800 ? Math.ceil(n / 2) : -1, xButtJoint = kButtJoint > 0 ? xp[kButtJoint] + pw / 2 : null;
     const pieces = xButtJoint === null ? [[-X + tp, X - tp]] : [[-X + tp, xButtJoint], [xButtJoint, X - tp]];
-    for (const r of rows) {
+    for (const r of rearRows) {
       const zm = (r.a0 + r.a1) / 2;
-      for (const [xa, xb] of pieces) b.block({ name: 'Back panel board', section: board, rip: r.rip, ripCuts: 1, min: [xa, ya, r.a0], max: [xb, ya + tp, r.a1], remark: xButtJoint === null ? undefined : 'butt joint on the centre of a post' });
+      for (const [xa, xb] of pieces) b.block({ name: 'Back panel board', section: rear, rip: r.rip, ripCuts: 1, min: [xa, ya, r.a0], max: [xb, ya + tr, r.a1], remark: xButtJoint === null ? undefined : 'butt joint on the centre of a post' });
       for (const [k, x0] of xp.entries()) {
-        if (k === kButtJoint) { for (const dx of [-24, 24]) for (const dz of [-1, 1]) b.screw({ pos: [x0 + pw / 2 + dx, ya + tp, zm + dz * Math.min(28, (r.a1 - r.a0) / 2 - 15)], dir: [0, -1, 0], through: tp, receive: pw, insertion: 32, type: 'deckScrew', label: 'back wall board–post (butt joint)' }); continue; }
-        b.screw({ pair: true, pos: [x0 + pw / 2, ya + tp, zm], dir: [0, -1, 0], through: tp, receive: pw, insertion: 32, type: 'deckScrew', label: 'back wall board–post' });
+        if (k === kButtJoint) { for (const dx of [-24, 24]) for (const dz of [-1, 1]) b.screw({ pos: [x0 + pw / 2 + dx, ya + tr, zm + dz * Math.min(28, (r.a1 - r.a0) / 2 - 15)], dir: [0, -1, 0], through: tr, receive: pw, insertion: 32, type: 'deckScrew', label: 'back wall board–post (butt joint)' }); continue; }
+        b.screw({ pair: true, pos: [x0 + pw / 2, ya + tr, zm], dir: [0, -1, 0], through: tr, receive: pw, insertion: 32, type: 'deckScrew', label: 'back wall board–post' });
       }
     }
 
@@ -116,7 +121,7 @@ export default {
 
     // ---- capping rails: over the end/dividing walls and the rear wall ----
     if (coverPart) {
-      const off = '28x145', ya0 = ya - pw - 11;                                    // front of the rear capping rail
+      const off = '28x145', ya0 = ya - pw - 11 + tr - tp;                          // front of the rear capping rail
       const offPieces = xButtJoint === null ? [[-X - 11, X + 11]] : [[-X - 11, xButtJoint], [xButtJoint, X + 11]];
       for (const [xa, xb] of offPieces) b.block({ name: 'Rear capping rail', section: off, min: [xa, ya0, H], max: [xb, ya0 + 145, H + tp], chamfer: { direction: [0, 1, 1], size: 8 }, remark: 'overhangs 11 mm on the outside; bevel the top at the back' });
       for (const [k, x0] of xp.entries()) {
@@ -132,7 +137,7 @@ export default {
     }
 
     // ---- winter bay, lids, mesh bottom and the municipal rules ----
-    const G = { b, n, vb, D, H, xp, X, yv, ya, pw, tp, ta, wp, z0, rows, kButtJoint, xButtJoint };
+    const G = { b, n, vb, D, H, xp, X, yv, ya, pw, tp, tr, ta, wp, z0, rearRows, kButtJoint, xButtJoint };
     const w = winter ? winterBay(G) : null;
     if (withLid) lids(G, { every: mouse || p.lids, w, shared: p.lidKind !== 'whole', rho: p.material === 'treated' ? 600 : 500 });
     if (base === 'boards') baseBoards(G, w);
@@ -140,16 +145,16 @@ export default {
     torsby(G, { p, mat, mouse, w, strawBay });
 
     // ---- strength: sideways pressure of the compost (± 3 kN/m² at the bottom) on a board ----
-    b.bending({ name: 'Wall board (compost pressure)', L: vb + pw, t: tp, w: wp, n: 1, P: 0.625 * 3e-3 * wp * (vb + pw), duration: 'long', limit: 100 });
+    b.bending({ name: 'Wall board (compost pressure)', L: vb + pw, t: tr, w: wr, n: 1, P: 0.625 * 3e-3 * wr * (vb + pw), duration: 'long', limit: 100 });
     b.bending({ name: 'Front board (compost pressure, loose)', L: vb + 20, t: tv, w: wp, n: 1, P: 0.625 * 3e-3 * wp * vb, duration: 'long', limit: 100 });
 
     b.message('info', 'Set the posts on a concrete slab or in a ground socket, or dig them in 30 cm. Choose a spot in partial shade; the bottom stays open so worms and soil life can get in. Untreated timber is advisable if you use the compost in the vegetable garden.');
-    b.infoLine('Outside dimension (W × D × H)', `${Math.round(B + 22)} × ${Math.round(D + ta + 2 * tp)} × ${H + (coverPart ? tp : 0)} mm`);
+    b.infoLine('Outside dimension (W × D × H)', `${Math.round(B + 22)} × ${Math.round(D + ta + tp + tr)} × ${H + (coverPart ? tp : 0)} mm`);
     b.infoLine('Volume', `${n} bays of ± ${((vb * (D - pw) * H) / 1e9).toFixed(2)} m³`);
     b.size('front', [-X, 0, 0], [X, 0, 0], 'h', 'lower', 0);
     b.size('front', [xp[0] + pw, 0, H], [xp[1], 0, H], 'h', 'upper', 0);
     b.size('front', [-X, 0, 0], [-X, 0, H], 'v', 'left', 0);
-    b.size('side', [0, yv - ta - tp, 0], [0, ya + tp, 0], 'h', 'lower', 0);
+    b.size('side', [0, yv - ta - tp, 0], [0, ya + tr, 0], 'h', 'lower', 0);
 
     b.step('Cut posts, boards, battens and capping rails according to the cut list.');
     b.step(`Build the end walls and dividers flat on the ground: 2 posts, boards with ${g} mm gap (a batten as spacer), 2 screws per post.`);
@@ -170,7 +175,7 @@ export default {
 };
 
 /** Geometry of the bin, shared by the parts below. */
-/** @typedef {{ b: any, n: number, vb: number, D: number, H: number, xp: number[], X: number, yv: number, ya: number, pw: number, tp: number, ta: number, wp: number, z0: number, rows: {a0: number, a1: number}[], kButtJoint: number, xButtJoint: number | null }} Bin */
+/** @typedef {{ b: any, n: number, vb: number, D: number, H: number, xp: number[], X: number, yv: number, ya: number, pw: number, tp: number, tr: number, ta: number, wp: number, z0: number, rearRows: {a0: number, a1: number}[], kButtJoint: number, xButtJoint: number | null }} Bin */
 
 /**
  * Winter bay (bay 1): 50 mm polystyrene in the cavity between the posts (end wall and divider) and at the rear (between studs
@@ -180,7 +185,7 @@ export default {
  * @param {Bin} G
  */
 function winterBay(G) {
-  const { b, H, xp, yv, ya, pw, tp, wp, z0 } = G;
+  const { b, H, xp, yv, ya, pw, tp, tr, wp, z0 } = G;
   const board = '28x120', rows = distributeBoards(z0, H, wp, 0);
   const xa = xp[0] + pw, xb = xp[1];                                    // inside of the left and right posts
   const yI = yv - 17, yA = ya - pw - tp;                                // front of the inner wall, rear of the inner space
@@ -201,7 +206,7 @@ function winterBay(G) {
   for (const xs of stiles) {
     b.block({ name: 'Stud back wall winter bay', section: '45x95', min: [xs, ya - pw, z0], max: [xs + 45, ya, H], remark: 'back wall boards screwed on from outside' });
     // the rear boards from outside into the stud: that fixes the stud, and it carries the inner wall
-    for (const r of G.rows) b.screw({ pair: true, pos: [xs + 22.5, ya + tp, (r.a0 + r.a1) / 2], dir: [0, -1, 0], through: tp, receive: pw, insertion: 32, type: 'deckScrew', label: 'back wall board–stile' });
+    for (const r of G.rearRows) b.screw({ pair: true, pos: [xs + 22.5, ya + tr, (r.a0 + r.a1) / 2], dir: [0, -1, 0], through: tr, receive: pw, insertion: 32, type: 'deckScrew', label: 'back wall board–stile' });
   }
   for (const r of rows) {
     b.block({ name: 'Inner wall winter bay back', section: board, min: [xs0, yA, r.a0], max: [xs1, yA + tp, r.a1], rip: r.rip, ripCuts: 1, remark: 'between the side walls, tight together' });
@@ -276,8 +281,8 @@ function frontSide(G, { plates, winter, mouse, baseZ }) {
  * @param {{ every: boolean, w: {x0: number, x1: number, y0: number, y1: number} | null, shared: boolean, rho: number }} o
  */
 function lids(G, { every, w, shared, rho }) {
-  const { b, n, H, xp, X, yv, ya, pw, tp, ta, kButtJoint, xButtJoint } = G;
-  const ya0 = ya - pw - 11, yB = ya0 + 45, yS = yv - ta - 2 * tp - 3, zA = H + tp, h0 = 20, hR = 120;
+  const { b, n, H, xp, X, yv, ya, pw, tp, tr, ta, kButtJoint, xButtJoint } = G;
+  const ya0 = ya - pw - 11 + tr - tp, yB = ya0 + 45, yS = yv - ta - 2 * tp - 3, zA = H + tp, h0 = 20, hR = 120;
   const tg = (hR - h0) / (ya0 - yv), cf = Math.cos(Math.atan(tg)), sf = Math.sin(Math.atan(tg));
   const zu = (y) => zA + h0 + (y - yv) * tg, dz = tp / cf;                 // underside of the lid; thickness vertically
   const nL = [0, -sf, cf], vs = [0, tp * sf, tp * sf * tg];                // normal; shift: end faces square

@@ -5,7 +5,7 @@
 import { parseSize } from './catalogue.js';
 import { template } from '../language.js';
 import { hardwareShape } from './hardwareShape.js';
-import { bendingStrength, creep, GAMMA_D } from './strength.js';
+import { bendingStrength, creep, elasticity, GAMMA_D } from './strength.js';
 import { add, sub, mul, dot, cross, len, norm, mean, inside, bounds } from './geo.js';
 
 /** Hinges: within one group (door, lid, window) they have to share one axis. */
@@ -522,8 +522,8 @@ export class Builder {
    * Bending check of a board (simplified, in the manner of Eurocode 5).
    * kind 'middle'      : point load P halfway between two supports (span L)
    * kind 'cantilever'  : point load P at the free end (cantilever L)
-   * n boards share the load. E = 9000 N/mm² (assumption between C14 and C24), fm,d from strength.js: strength class
-   * (grade), load duration (short/medium/long/permanent) and service class (1–3, outdoors 3 by default).
+   * n boards share the load. E and fm,d from strength.js: strength class (grade,
+   * otherwise what the shop sells in that section), load duration (short/medium/long/permanent) and service class (1–3, outdoors 3 by default).
    * Load factor 1.5 × γd: consequence 'low' (furniture, 0.83) or 'high' (roof, raised bed, building: 1).
    * Deflection (with creep under a permanent load) at most L/200 (span; L/150 with creep) or L/100 (cantilever).
    */
@@ -635,7 +635,7 @@ export class Builder {
     }
   }
 
-  bending({ name, L, t, w, n = 1, P = 1000, kind = 'middle', E = 9000, fmd: own, g = 1.5, grade, duration = 'short', serviceClass = this.outside ? 3 : 1, consequence = 'low', limit = creep(duration, 1) > 1 ? 150 : 200 }) {
+  bending({ name, L, t, w, n = 1, P = 1000, kind = 'middle', grade, E = elasticity({ t, w, grade, outdoor: this.outside }), fmd: own, g = 1.5, duration = 'short', serviceClass = this.outside ? 3 : 1, consequence = 'low', limit = creep(duration, 1) > 1 ? 150 : 200 }) {
     if (!(L > 0)) return;
     const fmd = own ?? Math.round(bendingStrength({ t, w, grade, duration, serviceClass, outdoor: this.outside }) * 10) / 10;
     const I = (n * w * t ** 3) / 12, W = (n * w * t ** 2) / 6;

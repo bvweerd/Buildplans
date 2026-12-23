@@ -9,6 +9,7 @@
 // ≤ 60°), also for the gothic shape (the standard does not count sliding off); wind simplified (windward lowest quarter cpe +0.6, middle
 // −1.1, leeward −0.4, square to the arch).
 import { archAnalysis, archShape, cleatMax, cleatU, lathThickness } from '../../blocks/arch.js';
+import { elasticity } from '../../core/strength.js';
 import { WIND_QP, greenhouseNorm } from '../../blocks/parameters.js';
 
 export const MAT = {
@@ -214,7 +215,7 @@ export function checkArch(p, V, { t, hk, spacing, gOpp, rho, tension, support, m
     if (!worst || sigma / r.fmd > worst.sigma / worst.fmd) worst = { ...r, sigma };
   }
   // deflection (characteristic, asymmetric snow), laths half composite; limit span/150
-  const EI = 11000 * ((2 * (BX * t ** 3)) / 12 + 0.5 * 2 * Off * (d / 2) ** 2);
+  const EI = elasticity({ t: 45, w: 95, outdoor: true }) * ((2 * (BX * t ** 3)) / 12 + 0.5 * 2 * Off * (d / 2) ** 2);
   const dk = archAnalysis(strokeLine, (e) => [bell.own + bell.S2(e), 0], { EI, tensionY, supportX });
   const ref = archAnalysis(strokeLine, (e) => [bell.own + bell.S1(e), 0], { tensionY, supportX });
   const max = (2 * V.R) / 150;

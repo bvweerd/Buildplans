@@ -6,6 +6,7 @@
 //  - stop blocks on front and rear leg: the arm rests on them in both positions
 import { parseSize } from '../core/catalogue.js';
 import { axes, cornerBlock } from '../blocks/basis.js';
+import { fits, furniture } from '../blocks/beam.js';
 import { rad } from '../core/geo.js';
 import { WOOD_OUTSIDE, finishParameter, fixMatParameter, speciesParameter } from '../blocks/parameters.js';
 
@@ -37,6 +38,8 @@ export default {
     const rot = (q, corner) => { const cc = Math.cos(corner), ss = Math.sin(corner), d = [q[0] - P[0], q[1] - P[1]]; return [P[0] + cc * d[0] - ss * d[1], P[1] + ss * d[0] + cc * d[1]]; };
     const cornerNow = p.stand === 'bench' ? th : 0;
     const zr1 = Hs - tz, zr0 = zr1 - 95;
+    // seat boards that bend too much from side frame to side frame get a bearer in the middle
+    const Lz = 2 * X - 90, middleBearer = !fits(tz, 2 * wz, Lz, 1000 / (0.625 * Lz), 1.5, furniture(tz, wz, { outdoor: true }));
 
     for (const [side, nameB] of /** @type {[number, string][]} */ ([[1, 'A'], [-1, 'B']])) {
       if (side < 0 && p.stand === 'bench') b.newUnit();   // two separate benches
@@ -77,11 +80,21 @@ export default {
           cornerBlock(A, { from: [xi - sx * 45, y + e * 22.5, zr0], to: [xi, y + e * 67.5, zr1 - 30], targets: [{ dir: [sx, 0, 0], thickness: 45, label: 'block–seat rail' }, { dir: [0, -e, 0], thickness: 45, label: 'block–long rail' }] });
         }
       }
-      // seat boards, from below through the seat rails
+      if (middleBearer) {
+        const y0 = yA + 22.5, y1 = yV - 22.5;
+        block('Seat middle bearer', '45x70', [-22.5, y0, zr1 - 70], [22.5, y1, zr1], { remark: 'between the long rails, top flush' });
+        for (const [y, d] of [[y1 + 45, -1], [y0 - 45, 1]]) for (const dz of [-18, 18])
+          b.screw({ pos: W(0, y, zr1 - 35 + dz), dir: dirW([0, d, 0]), through: 45, receive: y1 - y0, insertion: 70, type: 'structuralScrew6', label: 'long rail–middle bearer' });
+      }
+      // seat boards, from below through the seat rails (and the middle bearer)
       for (let i = 0; i < 3; i++) {
         const y0 = -Ds + i * (wz + sp);
         block('Seat board', board, [-(X - 45), y0, zr1], [X - 45, y0 + wz, Hs], { visible: 'upper', remark: 'round the edges' });
         for (const sx of [1, -1]) for (const f of [0.28, 0.72]) b.screw({ pos: W(sx * (X - 67.5), y0 + f * wz, zr0), dir: [0, 0, 1], through: 95, receive: tz, insertion: 22, type: 'structuralScrew5', label: 'seat rail–seat board (from below)' });
+        if (middleBearer) {
+          const a = Math.max(y0, yA + 22.5) + 15, c = Math.min(y0 + wz, yV - 22.5) - 15;
+          for (const y of [a, c]) b.screw({ pos: W(0, y, zr1 - 70), dir: [0, 0, 1], through: 70, receive: tz, insertion: 22, type: 'structuralScrew5', label: 'middle bearer–seat board (from below)' });
+        }
       }
 
       // ---- top / back (moving part) ----
@@ -126,7 +139,7 @@ export default {
 
     // ---- strength & stability ----
     b.bending({ name: 'Top board (table, 50 kg in the middle)', L: X >= 600 ? X - 22.5 : 2 * X - 45, t: tz, w: wz, n: 1, P: 500 });
-    b.bending({ name: 'Seat board (person 100 kg)', L: 2 * X - 90, t: tz, w: wz, n: 2, P: 1000 });
+    b.bending({ name: 'Seat board (person 100 kg)', L: middleBearer ? Lz / 2 : Lz, t: tz, w: wz, n: 2, P: 1000 });
     b.bending({ name: 'Folding arm (leaning on the table edge)', L: 250, t: 95, w: 45, n: 1, P: 800, kind: 'cantilever' });
     b.message('info', 'Folding over: lift the top at the table edge until the arm rests on the stop behind the seat (bench position), or back forward onto the stop on the front leg (table position). Do not trap fingers between arm and leg.');
     b.size('side', [0, -Ds, 0], [0, 2 * middle + Ds, 0], 'h', 'lower', 0);
@@ -135,7 +148,7 @@ export default {
     b.infoLine('Position', p.stand === 'bench' ? '2 benches with backrest (15°)' : `picnic table: top ${Math.round(2 * Bp)} × ${2 * X} mm at ${zT} mm`);
     b.infoLine('Pivot point', `${Math.round(-P[0])} mm behind the front of the seat, ${Math.round(P[1])} mm high; rotation angle 105°`);
     b.step('Cut all parts (cut-list). Folding arms: 2 holes for the ledge and the pivot hole exactly as in the drawing (use the first as a template).');
-    b.step('For each bench make two side frames (front leg, pivot post, rear leg, seat rail; carriage bolts) and join them with the long rails and corner blocks. Screw the seat boards on from below.');
+    b.step(`For each bench make two side frames (front leg, pivot post, rear leg, seat rail; carriage bolts) and join them with the long rails and corner blocks.${middleBearer ? ' Screw a bearer between the long rails in the middle of each bench.' : ''} Screw the seat boards on from below.`);
     b.step('Table top: screw boards from below onto the ledges. Arm with 2 carriage bolts to the outer ledges.');
     b.step('Hang the top on the pivot post with the pivot bolt (lock nut, washers on both sides of the arm). Screw the stop blocks so that the arm is horizontal in the table position and leans back 15° in the bench position.');
   },

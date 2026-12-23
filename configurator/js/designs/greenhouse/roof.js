@@ -1,6 +1,7 @@
 // Greenhouse: choice of the roof vents, trusses with ridge, collar ties and ties, the vents themselves, the multiwall sheets,
 // eaves rails and clamping laths.
 import { norm } from '../../core/geo.js';
+import { E_MEAN } from '../../core/strength.js';
 import { SHEET, kskr } from './sizes.js';
 
 /**
@@ -17,7 +18,7 @@ export function chooseWindows(c) {
   // tie on every other truss, or on every truss when the top rail (flat) cannot carry the thrust of the truss between, or the bolts
   // get too much tension (same test as in finish.js)
   const Hsp = ((((sD + gD / ca) * spacing) / 1000) * B * B) / (8 * (Ztop - H));
-  const railOk = (n) => { const Lr = n * spacing, P2 = g * Hsp, W = (SD * 45 * 45) / 6, I = (SD * 45 ** 3) / 12; return (g * P2 * Lr) / 4 / W <= 12 && (P2 * Lr ** 3) / (48 * 9000 * I) <= Math.max(2, Lr / 200) && (g * Hsp * n) / 1000 <= 6; };
+  const railOk = (n) => { const Lr = n * spacing, P2 = g * Hsp, W = (SD * 45 * 45) / 6, I = (SD * 45 ** 3) / 12; return (g * P2 * Lr) / 4 / W <= 12 && (P2 * Lr ** 3) / (48 * E_MEAN.C24 * I) <= Math.max(2, Lr / 200) && (g * Hsp * n) / 1000 <= 6; };
   const tieEvery = railOk(2) ? 2 : 1;
   const Lv = p.windowLength, sT = 160, sB = sT + Lv;
   const windows = /** @type {Record<string, Set<number>>} */ ({ false: new Set(), true: new Set() });   // per roof plane: indices of bays with a vent

@@ -197,25 +197,37 @@ export const midsummerPole = { // #93
   fixMat: () => 'hotDipGalvanised',
   build(p, b) {
     const H = p.height, Lb = p.crossBeam, zd = H - 700;
-    b.block({ name: 'Post', section: '95x95', min: [-47.5, -47.5, -600], max: [47.5, 47.5, H], remark: 'cut the top at an angle (pyramid), bottom 600 in the ground' });
-    b.block({ name: 'Cross beam', section: '45x95', chamfer: { direction: [0, 0, -1], size: 30 },  min: [-Lb / 2, -47.5 - 45, zd], max: [Lb / 2, -47.5, zd + 95], remark: 'round the ends' });
-    b.bolt({ pos: [0, -92.5, zd + 30], dir: [0, 1, 0], clamp: 140, d: 10, label: 'cross beam–post' });
-    b.bolt({ pos: [0, -92.5, zd + 70], dir: [0, 1, 0], clamp: 140, d: 10, label: 'cross beam–post' });
+    // above 3.08 m a post 95 × 95 (not sold as graded timber) sways more than H/100: two boards 45 × 145 C24 glued flat together
+    const glued = H > 3080, hx = glued ? 72.5 : 47.5, hy = glued ? 45 : 47.5;
+    if (!glued) b.block({ name: 'Post', section: '95x95', min: [-hx, -hy, -600], max: [hx, hy, H], remark: 'cut the top at an angle (pyramid), bottom 600 in the ground' });
+    else {
+      b.begin('Post', 'two boards glued and screwed together');
+      for (const y of [-45, 0]) b.block({ name: 'Post board', section: '45x145', glued: true, min: [-hx, y, -600], max: [hx, y + 45, H], remark: 'C24; cut the top at an angle (pyramid), bottom 600 in the ground' });
+      const n = Math.ceil((H + 400) / 400);
+      for (let i = 0; i <= n; i++) for (const s of [1, -1]) b.screw({ pos: [s * 42, 45, -500 + (i * (H + 400)) / n], dir: [0, -1, 0], through: 45, receive: 45, insertion: 35, type: 'structuralScrew5', label: 'post board–post board (+ glue)' });
+      b.glueSeamLine([0, 0, -600], [0, 0, H]);
+      b.glue(4);
+      b.end();
+    }
+    b.block({ name: 'Cross beam', section: '45x95', chamfer: { direction: [0, 0, -1], size: 30 },  min: [-Lb / 2, -hy - 45, zd], max: [Lb / 2, -hy, zd + 95], remark: 'round the ends' });
+    b.bolt({ pos: [0, -hy - 45, zd + 30], dir: [0, 1, 0], clamp: 45 + 2 * hy, d: 10, label: 'cross beam–post' });
+    b.bolt({ pos: [0, -hy - 45, zd + 70], dir: [0, 1, 0], clamp: 45 + 2 * hy, d: 10, label: 'cross beam–post' });
     // two rings (green: wire + branches) at the ends
     const R = 330, r = 270, N = 16;
     for (const s of [1, -1]) {
       const xc = s * (Lb / 2 - 60), zc = zd - R;
       for (let i = 0; i < N; i++) {
         const t0 = Math.PI / 2 + (i * 2 * Math.PI) / N, t1 = t0 + (2 * Math.PI) / N;
-        const P = (rr, t) => [xc + rr * Math.cos(t), -47.5 - 45 - 30, zc + rr * Math.sin(t)];
+        const P = (rr, t) => [xc + rr * Math.cos(t), -hy - 45 - 30, zc + rr * Math.sin(t)];
         b.cladding({ name: 'Ring (green)', poly: [P(r, t0), P(R, t0), P(R, t1), P(r, t1)], n: [0, 1, 0], as: [1, 0, 0], t: 30, colour: '#4f7d3a' });
       }
     }
-        b.bending({ name: 'Post (wind on greenery, 15 kg sideways at the top)', L: H, t: 95, w: 95, n: 1, P: 150, kind: 'cantilever' });
+    b.bending({ name: 'Post (wind on greenery, 15 kg sideways at the top)', L: H, t: 2 * hy, w: 2 * hx, n: 1, P: 150, kind: 'cantilever' });
     b.message('info', 'Rings: bend reinforcing steel or wire Ø6 into a ring (Ø ± 600), wrap with birch branches and flowers. Bury the pole 60 cm (with gravel) or in a ground socket (post base).');
     b.size('front', [-Lb / 2, 0, zd + 95], [Lb / 2, 0, zd + 95], 'h', 'upper', 0);
     b.size('front', [-Lb / 2, 0, 0], [-Lb / 2, 0, H], 'v', 'left', 0);
-    b.infoLine('Post', `95 × 95 × ${H + 600} mm (of which 600 in the ground)`);
+    b.infoLine('Post', `${glued ? '2 × 45 × 145 glued' : '95 × 95'}, ${H + 600} mm (of which 600 in the ground)`);
+    if (glued) b.step('Glue the two boards of the pole flat together (waterproof glue) and screw them from the back, two screws every 40 cm.');
     b.step('Cut pole and cross beam; cut the top of the pole as a pyramid.');
     b.step('Bolt the cross beam at 70 cm below the top (2 carriage bolts M10).');
     b.step('Cover the pole, cross beam and rings with birch branches and flowers (on Midsummer Eve), hang the rings and raise the pole together.');
