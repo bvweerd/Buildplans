@@ -70,7 +70,7 @@ groups:
     sectionList:
       - {size: 17x95,  certainty: high, type: tongue-and-groove boarding, price_per_m: 10.95}
       - {size: 20x95,  certainty: high, type: tongue-and-groove boarding, price_per_m: 13.15}
-      - {size: 20x120, certainty: high, type: tongue-and-groove boarding, price_per_m: 16.95}
+      - {size: 20x120, certainty: high, type: tongue-and-groove boarding, price_per_m: 17.45}   # Byggmax 2026-12-24
       - {size: 22x95,  certainty: high, type: ytterpanel (Hornbach), price_per_m: 16.95}
       - {size: 22x120, certainty: high, type: baspanel, price_per_m: 25.25}
       - {size: 22x145, certainty: high, type: baspanel, price_per_m: 33.95}
