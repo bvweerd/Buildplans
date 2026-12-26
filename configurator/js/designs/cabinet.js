@@ -173,23 +173,32 @@ function buildCabinet(p, b, preset) {
 //  - shelves per bay on support laths; ledged doors per bay;
 //  - all boards screwed from the inside (through rails, posts, corner cleats): no screw heads outside.
 // The parts share their values through one object `c`.
-function buildSolid(p, b, preset) {
+// Other cabinets on the same carcass (chest of drawers, wardrobe, vanity) call buildSolid with hooks in the preset:
+//   levels(c, j)   undersides of the shelves in bay j (default: the rows evenly spaced)
+//   recess         how far shelves and support battens stay behind the front (room for ledges and braces of doors)
+//   contents(c)    what goes in the bays, before the back panel
+//   fronts(c)      drawers or doors of its own instead of the ledged doors
+//   finish(c)      strength, sizes, info and steps of its own
+//   origin         middle of the cabinet on the floor, when it stands inside another design (own fronts and finish needed)
+export function buildSolid(p, b, preset) {
   const c = solidLayout(p, b, preset);
   if (!c) return;
   solidCarcass(c);
   solidBase(c);
   solidDividers(c);
   solidShelves(c);
+  preset.contents?.(c);
   solidRearAndSidePanels(c);
   solidTabletop(c);
-  if (p.doors) solidDoors(c);
+  if (preset.fronts) preset.fronts(c);
+  else if (p.doors) solidDoors(c);
   if (p.underside === 'plinth') solidPlinth(c);
-  solidStrengthAndInfo(c);
+  (preset.finish ?? solidStrengthAndInfo)(c);
 }
 
 /** Sizes of the solid cabinet; null (with an error message) when the bays get too small. */
 function solidLayout(p, b, preset) {
-  const A = axes(b);
+  const A = axes(b, { o: preset.origin });
   const { t: ps, w: pd } = parseSize(p.upright);      // ps along X, pd along Y
   const { t: tp, w: wp } = parseSize(p.shelf);
   const B = p.width, D = p.depth, H = p.height, k = p.columns, R = p.rows, X = B / 2;
@@ -206,9 +215,12 @@ function solidLayout(p, b, preset) {
   const xL = (j) => -X + ps + j * (cw + tD);            // left side of bay j
   const zBoard = (i) => zbot + i * (tp + hr);           // underside of shelf i (0 = bottom)
   const yv = -D / 2, ya = D / 2, yA = p.backWall ? ya - 21 : ya;   // support laths stop before the rear rails
+  const c0 = { zTop, zbot, tp, hr, R };
+  const levels = (j) => preset.levels?.(c0, j) ?? Array.from({ length: R - 1 }, (_, i) => zBoard(i + 1));
+  const recess = preset.recess ?? 0;
   const filterCarcass = /upright|rail|partition|corner cleat|support batten|rear cleat/i;
   const gap = p.glued ? 0 : 3;
-  return { p, b, preset, A, ps, pd, tp, wp, B, D, H, k, R, X, tb, rd, tD, wall, ov, rH, zr0, zbot, zTop, cw, hr, xL, zBoard, yv, ya, yA, filterCarcass, gap };
+  return { p, b, preset, A, ps, pd, tp, wp, B, D, H, k, R, X, tb, rd, tD, wall, ov, rH, zr0, zbot, zTop, cw, hr, xL, zBoard, yv, ya, yA, levels, recess, filterCarcass, gap };
 }
 
 /** Body: corner posts, bottom rails with corner blocks, side rails, and cross rails under the bottom. */
@@ -317,7 +329,8 @@ function solidDividers(c) {
 
 /** Shelves per bay on support laths; support laths under the top, front rail (open cabinet) and rear rails. */
 function solidShelves(c) {
-  const { p, b, A, ps, pd, k, R, tD, cw, rH, zTop, xL, zBoard, yv, ya, yA, gap } = c;
+  const { p, b, A, ps, pd, k, tD, cw, rH, zTop, xL, levels, recess, yv, ya, yA, gap } = c;
+  const yS = yv + recess, yb = yS + 8;                     // front of the shelves and of their support laths
   for (let j = 0; j < k; j++) {
     const a = xL(j), c2 = a + cw;
     // support lath under the top against the outer posts (at a divider there is a corner cleat already); open cabinet: front rail
@@ -332,21 +345,20 @@ function solidShelves(c) {
     if (p.backWall) {                                 // rear rail at the top (under the top) per bay
       A.block('Back rail', '21x69', [a + (j === 0 ? 21 : 0), ya - 21, zTop - rH], [c2 - (j === k - 1 ? 21 : 0), ya, zTop], { remark: 'screwed from below into the top' });
     }
-    for (let i = 1; i < R; i++) {
-      const z = zBoard(i);
+    for (const z of levels(j)) {
       b.begin('Shelf', 'boards on two support battens');
       for (const [x0, neighbours] of [[a, j === 0 ? 'upright' : 'divider'], [c2 - 21, j === k - 1 ? 'upright' : 'divider']]) {
         // support lath 8 mm back and bevelled at the front bottom: nearly disappears under the shelf
-        A.block('Support batten', '21x43', [x0, yv + 8, z - 43], [x0 + 21, yA, z], { chamfer: { direction: [0, -1, -1], size: 12 }, remark: 'front chamfered at 45°' });
+        A.block('Support batten', '21x43', [x0, yb, z - 43], [x0 + 21, yA, z], { chamfer: { direction: [0, -1, -1], size: 12 }, remark: 'front chamfered at 45°' });
         const sx = x0 === a ? -1 : 1;
-        const ys = neighbours === 'upright' ? [yv + pd / 2, ya - pd / 2].filter((y) => y > yv + 5 + 8 && y < yA - 8) : [yv + 60, (yv + yA) / 2, yA - 40];
+        const ys = neighbours === 'upright' ? [recess ? (yb + yv + pd) / 2 : yv + pd / 2, ya - pd / 2].filter((y) => y > yv + 5 + 8 && y < yA - 8) : [yS + 60, (yv + yA) / 2, yA - 40];
         for (const y of ys) A.screw([sx > 0 ? x0 : x0 + 21, y, z - 21.5], [sx, 0, 0], { through: 21, receive: neighbours === 'upright' ? ps : tD, insertion: 25, type: 'woodScrew', label: `bearer lath–${neighbours} (+ glue)` });
         b.glue(1);
       }
       if (p.backWall) {                               // rear rail under the shelf, for the back
         A.block('Back rail', '21x43', [a + 21, ya - 21, z - 43], [c2 - 21, ya, z], { remark: 'screwed from below into the shelf' });
       }
-      layer(A, { name: 'Shelf', visible: 'upper', size: p.shelf, s: [a, c2], r: [yv, yA], surface: z, glued: p.glued, gap: gap, label: 'shelf–support batten', filter: /Support batten|Rear cleat|Back rail/ });
+      layer(A, { name: 'Shelf', visible: 'upper', size: p.shelf, s: [a, c2], r: [yS, yA], surface: z, glued: p.glued, gap: gap, label: 'shelf–support batten', filter: /Support batten|Rear cleat|Back rail/ });
       b.end();
     }
   }
@@ -391,7 +403,7 @@ function solidTabletop(c) {
 
 /** Doors: ledged door per bay, hinges on the inside, handle on the other side. */
 function solidDoors(c) {
-  const { b, A, X, k, R, tD, tp, cw, zbot, zTop, xL, zBoard, yv } = c;
+  const { b, A, X, k, tD, tp, cw, zbot, zTop, xL, levels, yv } = c;
   const zd0 = zbot, zd1 = zTop - 3, yd = yv - 21;
   for (let j = 0; j < k; j++) {
     const xA = (j === 0 ? -X : xL(j) - tD / 2) + 1.5, xB = (j === k - 1 ? X : xL(j) + cw + tD / 2) - 1.5;
@@ -405,7 +417,7 @@ function solidDoors(c) {
       const Ad = A.sub({ o: [0, yv, 0], u: [1, 0, 0], v: [0, -1, 0] });
       // ledges at a clear height: not at a shelf or support lath or at the corner cleats of a divider
       const occupied = [[zbot, zbot + tp + 5], [zTop - 50, zTop + tp]];
-      for (let i = 1; i < R; i++) occupied.push([zBoard(i) - 48, zBoard(i) + tp + 5]);
+      for (const z of levels(j)) occupied.push([z - 48, z + tp + 5]);
       const free = (z) => occupied.every(([lo, hi]) => z + 69 <= lo || z >= hi);
       let zk0 = null, zk1 = null;
       for (let z = zbot + tp + 20; z <= zTop - 69; z += 5) if (free(z)) { zk0 = z; break; }
