@@ -26,6 +26,7 @@ English · Swedish · Dutch, as used in the texts and translations.
 | dowel | träplugg | houtdeuvel |
 | drawing | ritning | bouwtekening |
 | drip edge | droppbleck | druiprand |
+| drawer runner / runner bearer | lådskena / skenregel | ladegeleider / geleiderregel |
 | fascia | vindskiva / fotbräda | boeiboord |
 | frame | karm | kozijn |
 | handle | handtag | greep |

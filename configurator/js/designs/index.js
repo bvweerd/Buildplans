@@ -27,6 +27,7 @@ import { designs as tables } from './tables.js';
 import { designs as chairs } from './chairs.js';
 import { designs as frames } from './windowFrame.js';
 import { designs as cabinets } from './cabinets.js';
+import { designs as indoor } from './indoorFurniture.js';
 import { designs as kitchenCabinets } from './kitchenCabinets.js';
 import { designs as chests } from './chests.js';
 import { designs as racks } from './racks.js';
@@ -71,6 +72,7 @@ export const designs = [
   ...tables, ...chairs,
   ...cabinets,
   ...kitchenCabinets,
+  ...indoor,
   ...chests,
   ...racks, clothesRack,
   ...beds, bunkBed, ...deckings, ...workshop, ...wall,
