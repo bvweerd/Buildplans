@@ -30,6 +30,19 @@ export function brace(A, { name = 'Brace', size, u0, v0, u1, v1, surface = 0, re
 }
 
 /**
+ * Brace over the whole back of a rack, between the lower and the upper rear rail, 22 × 95, screwed from behind into every post.
+ * A: axes (v = away from the rack); u0…u1: width, v0…v1: from the top of the lower to the underside of the upper rail (z);
+ * surface: back of the posts (v); posts: centre of the posts (u) from left to right, each `depth` deep
+ */
+export function rearBrace(A, { u0, u1, v0, v1, surface, posts, depth }) {
+  const size = '22x95', { t, centre } = brace(A, { name: 'Rear brace', size, u0, v0, u1, v1, surface });
+  for (const [i, u] of posts.entries()) {
+    const zs = i === 0 ? [v0 + 14, v0 + 40] : i === posts.length - 1 ? [v1 - 14, v1 - 40] : [centre(u) - 22, centre(u) + 22];
+    for (const z of zs) A.screw([u, surface + t, z], [0, -1, 0], { through: t, receive: depth, insertion: 28, type: 'woodScrew', label: 'rear brace–post (from behind)' });
+  }
+}
+
+/**
  * Knee brace at 45° in the inside corner between post and beam. Both legs are r long (from the corner); the ends are square
  * to post and beam, so the brace bears with a flat face of w·√2 on each.
  * corner: the inside corner (on the face of the post and of the beam, at the back of the brace)

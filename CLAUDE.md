@@ -81,6 +81,8 @@ Check them before you deliver a design. `[auto]` = checked by `analysis/verify.j
 - **Sloping pieces fit the corner**: a brace bears fully on both faces (two cuts per end, no loose nose); Z-doors have a
   frame and braces from corner to corner (`brace`); knee braces square to post and beam (`knee`). Brace wider than the beam:
   plumb cut over the full beam height + horizontal cut (`clip`).
+- **A door that opens outwards clears the eaves**: top of the leaf below the rafter ends and drip edge, also at the steepest
+  roof pitch.
 - A-frames, tall racks, loft and bunk beds: braces in both directions (a closed end panel counts as a disc).
 - **Knee room under tables**: no cross rail halfway; the top rests on rails at the legs and a long beam on edge in the
   middle, braces beside it. Span > 1.6 m: a third frame, not thicker boards.
