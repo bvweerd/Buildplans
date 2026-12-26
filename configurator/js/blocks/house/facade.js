@@ -50,7 +50,9 @@ function clothe(c, A, u0, u1, open, { facade = null, supports = [] } = {}) {
         return runs.filter((r) => r.u1 - r.u0 >= (r.u0 < s0 + 16 && j0 < 15 || r.u1 > s1 - 16 && j1 < 15 ? 10 : 20));
       };
       let zz = zc, runs = [];
-      for (const dz of [0, 10, -10, 18, -18]) { runs = search(zc + dz); zz = zc + dz; if (runs.length) break; }
+      // through a batten the point just reaches the frame: not at the height of the floorboards, it could end in a gap between them
+      const aside = gap && !c.slab && zc > zV - 32 && zc < zV + 4 ? [zV - 34 - zc, zV + 6 - zc] : [];
+      for (const dz of [...aside, 0, 10, -10, 18, -18]) { runs = search(zc + dz); zz = zc + dz; if (runs.length) break; }
       for (const r of runs) {
         const n = Math.max(1, Math.round((r.u1 - r.u0) / 400));
         for (let i = 0; i < n; i++) A.screw([r.u0 + ((i + 0.5) * (r.u1 - r.u0)) / n, -tF, zz], [0, 1, 0], { through: tP, receive: 40, insertion: 30, type: 'deckScrew', label: 'cladding board–rail (countersunk)' });
