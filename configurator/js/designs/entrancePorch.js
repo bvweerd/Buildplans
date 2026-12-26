@@ -89,7 +89,7 @@ function frames(k) {
 function floor(k) {
   const { b, X, D, H, xi } = k, tb = 28, zb = H - tb - BH, zj = H - tb - JH, xe = xi - 3;
   b.begin('Floor frame', 'bearers bolted to the posts, joists between them');
-  for (const [name, y0, face, d] of /** @type {[string, number, number, number][]} */ ([['Front bearer', -D - S, -D - S, 1], ['Rear bearer', YR, YR, -1]])) {
+  for (const [name, y0, face, d] of /** @type {[string, number, number, number][]} */ ([['Front floor beam', -D - S, -D - S, 1], ['Rear floor beam', YR, YR, -1]])) {
     b.block({ name, section: `45x${BH}`, ...TREATED, min: [-X, y0, zb], max: [X, y0 + S, zb + BH], remark: d > 0 ? 'against the front of the posts: the edge of the floor' : 'behind the posts, 20 mm clear of the facade' });
     for (const x of [-k.xb, k.xb]) for (const [dx, dz] of [[-5, 55], [5, BH - 50]]) b.bolt({ pos: [x + dx, d > 0 ? face : YR + S, zb + dz], dir: [0, d, 0], clamp: S + PW, d: 10, label: 'bearer–post' });
   }
@@ -246,7 +246,7 @@ function report(k) {
   b.bending({ name: 'Ridge beam (drifted snow)', L: D - 90, t: HR, w: S, P: 0.625 * q * X * 1.1 * (D - 90), ...C });
   b.bending({ name: 'Front beam (ridge beam in the middle)', L: 2 * xb, t: HB, w: 90, P: Pr, ...C });
   b.bending({ name: 'Side beam (drifted snow)', L: D - 90, t: HSB - S * k.ta, w: S, P: 0.625 * q * (xb / 2 + OV) * (D - 90), ...C });
-  b.bending({ name: 'Floor bearer (350 kg/m² on the floor)', L: 2 * xb, t: BH, w: S, P: 0.625 * Q_FLOOR * (D / 2) * 2 * xb, ...C, grade: undefined });
+  b.bending({ name: 'Floor beam (350 kg/m² on the floor)', L: 2 * xb, t: BH, w: S, P: 0.625 * Q_FLOOR * (D / 2) * 2 * xb, ...C, grade: undefined });
   b.bending({ name: 'Joist (350 kg/m² on the floor)', L: D - 65, t: JH, w: S, P: 0.625 * Q_FLOOR * 600 * (D - 65), ...C, grade: undefined });
   b.bending({ name: 'Floor board (foot of 100 kg, over several joists)', L: k.xj[1] - k.xj[0] - S, t: 28, w: 120, P: 800 });
   if (k.bench) b.bending({ name: 'Bench seat (person of 100 kg on two boards)', L: (D - 65 - 2 * PW) / 2, t: 28, w: 120, n: 2, P: 1000 });
@@ -262,7 +262,7 @@ function report(k) {
   if (k.free) b.infoLine('Free width on the floor', `${Math.round(k.free)} mm`);
   if (k.free && k.free < 1100) b.message('info', 'Narrow between the benches: check that the front door opens all the way, or choose low walls without benches.');
   b.message('info', 'Own footings below the frost line (Värmland ± 1 m), as deep as those of the house: otherwise frost lifts the porch and the flashing tears. House on a shallow slab: insulate the ground around the footings too.');
-  b.message('info', 'Fix ledger and rear bearer in the load-bearing studs or the sill of the house or in masonry, never only in the cladding, with 20 mm spacers behind them. The flashing goes behind the cladding above the roof. Snow that slides off the roof of the house is not included: fit snow guards (snörasskydd) above the entrance.');
+  b.message('info', 'Fix ledger and rear floor beam in the load-bearing studs or the sill of the house or in masonry, never only in the cladding, with 20 mm spacers behind them. The flashing goes behind the cladding above the roof. Snow that slides off the roof of the house is not included: fit snow guards (snörasskydd) above the entrance.');
   b.message('info', 'Escape and access: keep the floor at most 20–50 mm below the door sill, let water run away from the house and do not close the ventilation of the foundation. An electrician fits light and doorbell.');
   reportPermit(b, { m2: ((2 * k.xE) * (D + OVF)) / 1e6, ridge: zMax, extension: true });
   b.size('front', [-X, 0, 0], [X, 0, 0], 'h', 'lower', 0);
@@ -273,11 +273,11 @@ function report(k) {
   b.size('side', [0, 0, 0], [0, 0, z1], 'v', 'right', 0);
   b.step('Find the studs of the house and take the cladding off where the roof meets the facade. Mark out the four posts, dig to below the frost line, lay the base plates and cast the footings with the post bases.');
   b.step('Screw the double beams together. Assemble the front and rear frame flat on the ground (posts, beam, knee braces), check the diagonals and raise them on the post bases; brace them plumb.');
-  b.step('Bolt the bearers to the posts. Screw ledger and rear bearer to the house with spacers. Fit the joists between the bearers and lay the floor boards.');
+  b.step('Bolt the bearers to the posts. Screw ledger and rear floor beam to the house with spacers. Fit the joists between the bearers and lay the floor boards.');
   b.step('Lay the side beams (top ripped to the roof pitch) and the ridge beam. Saw one pair of rafters, try it, and use it as a template for the others.');
   b.step('Screw the gable boards on from the inside, before the roof boarding. Lay the råspont from the eaves up; at the ridge one side runs over the other.');
   b.step('Nail on underlay, drip edges and shingles. Fit the flashing along the facade: behind the cladding, over the shingles. Put the cladding back 50 mm above the roof.');
   if (p.sides !== 'open') b.step('Build the side frames flat, screw them between the posts, then the boards from the inside and the capping board from below.');
   if (k.bench) b.step('Fit the bench bearers through the middle rail before the boards, set the legs and screw the seat boards from below.');
-  b.step('Screw the stairs together on level slabs, hang them on the front bearer and lay the treads from the bottom upwards. Prime the end grain and paint everything.');
+  b.step('Screw the stairs together on level slabs, hang them on the front floor beam and lay the treads from the bottom upwards. Prime the end grain and paint everything.');
 }

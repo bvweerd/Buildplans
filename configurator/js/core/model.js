@@ -11,7 +11,7 @@ import { add, sub, mul, dot, cross, len, norm, mean, inside, bounds } from './ge
 /** Hinges: within one group (door, lid, window) they have to share one axis. */
 const HINGES = new Set(['hinge75', 'teeHinge', 'strapHinge', 'exteriorHinge', 'windowHinge', 'cupHinge']);
 /** Hardware that always needs a place on the drawing (through b.hardware). */
-const PLACE_BOUND = new Set(['bracket70', 'bracket40', 'lidStay', 'postShoe', 'postShoe96', 'joistShoe', 'windowOpener', 'hinge75', 'teeHinge', 'strapHinge', 'exteriorHinge', 'windowHinge', 'espagnolette', 'cabinHook', 'mortiseLock', 'rimLock', 'pullHandle', 'hasp', 'towerBolt', 'castor', 'hookSmall', 'liftingEye', 'swingBracket', 'foldingConsole', 'candleCup', 'footPad', 'footingAnchor40', 'footingAnchor65', 'flushBolt', 'cupHinge', 'legrabox_m', 'legrabox_k', 'legrabox_c', 'legrabox_f', 'drawerRunner', 'levelFoot', 'shelfPin', 'cabinetHanger', 'barHandle', 'barHandle320', 'aventos_hk', 'cabinetConnector', 'worktopConnector', 'slidingDoorHardware', 'plinthGrille']);
+const PLACE_BOUND = new Set(['barnRail', 'barnHanger', 'railStop', 'floorGuide', 'flushPull', 'magnetCatch', 'bracket70', 'bracket40', 'lidStay', 'postShoe', 'postShoe96', 'joistShoe', 'windowOpener', 'hinge75', 'teeHinge', 'strapHinge', 'exteriorHinge', 'windowHinge', 'espagnolette', 'cabinHook', 'mortiseLock', 'rimLock', 'pullHandle', 'hasp', 'towerBolt', 'castor', 'castor100', 'routerPlate', 'safetySwitch', 'starKnob', 'hookSmall', 'liftingEye', 'swingBracket', 'foldingConsole', 'candleCup', 'footPad', 'footingAnchor40', 'footingAnchor65', 'flushBolt', 'cupHinge', 'legrabox_m', 'legrabox_k', 'legrabox_c', 'legrabox_f', 'drawerRunner', 'levelFoot', 'shelfPin', 'cabinetHanger', 'barHandle', 'barHandle320', 'aventos_hk', 'cabinetConnector', 'worktopConnector', 'slidingDoorHardware', 'plinthGrille']);
 
 const EPS = 0.01;
 
@@ -130,7 +130,7 @@ export class Builder {
   /** @type {import('../types').Vec3[][] | undefined} */ chains;
   /** @type {[import('../types').Vec3, import('../types').Vec3][] | undefined} */ glueLineLines;
   /** @type {boolean | undefined} through abort(): building stopped, the checks then skip some rules */ aborted;
-  /** @type {{id: number, name: string, explanation: string, start: number}[] | undefined} open assemblies (stack) */ _asm;
+  /** @type {{id: number, name: string, explanation: string, start: number, perKind?: boolean}[] | undefined} open assemblies (stack) */ _asm;
   /** @type {number} last assembly id given out */ _asmCounter = 0;
   /** @type {import('../types').Part[] | undefined} */ _units;   // first part of every separate unit after the first
   /** @type {boolean | undefined} */ _unitOpen;
@@ -190,17 +190,18 @@ export class Builder {
   /**
    * Returns the id of the assembly. Every part and fastening made after it gets the path of open assembly ids
    * (outer → inner) in `assembly`; assemblies may be nested (e.g. a glued top inside a frame).
+   * `perKind`: the manual shows every kind of part in its own step, also with more than five kinds.
    * @returns {number}
    */
-  begin(name, explanation = '') {
+  begin(name, explanation = '', { perKind = false } = {}) {
     const id = ++this._asmCounter;
-    (this._asm ??= []).push({ id, name, explanation, start: this._order.length });
+    (this._asm ??= []).push({ id, name, explanation, perKind, start: this._order.length });
     return id;
   }
   end() {
     const s = this._asm?.pop();
     if (!s) return;
-    (this.buildGroups ??= []).push({ id: s.id, name: s.name, explanation: s.explanation, depth: this._asm.length });   // every copy (manual)
+    (this.buildGroups ??= []).push({ id: s.id, name: s.name, explanation: s.explanation, depth: this._asm.length, ...(s.perKind ? { perKind: true } : {}) });   // every copy (manual)
   }
 
   /** Path of open assemblies for a new part or fastening (undefined outside an assembly). */
@@ -236,17 +237,18 @@ export class Builder {
    * Hole without a fastener. `to`: second centre → a slot (hand hole: 2 holes Ø d, saw out between them). Holes from Ø20
    * (nest box entrance, hand hole, cable hole) are also drawn as an opening (3D and elevations): a dark shape on the face
    * of the part where the hole goes in and comes out.
+   * outsideSize: the hole is in an outer face; its 0.5 mm shape does not count in the main sizes of the assembly drawing.
    */
-  hole({ pos, dir, d, L, label, to }) {
+  hole({ pos, dir, d, L, label, to, outsideSize = false }) {
     /** @type {import('../types').Hole} */
     const g = { kind: 'hole', pos, dir: norm(dir), d, L, hole: d, label };
     if (to) g.to = to;
     this.holes.push(g);
-    if (d >= 20) this._holeOpening(g);
+    if (d >= 20) this._holeOpening(g, outsideSize);
   }
 
   /** Opening of a hole (display only): the outline square to the hole, projected on the face of the part. */
-  _holeOpening(g) {
+  _holeOpening(g, outsideSize) {
     const part = this.parts.find((dd) => inside(dd, add(g.pos, mul(g.dir, 1.5)), 0.3));
     if (!part) return;
     const sl = g.to ? len(sub(g.to, g.pos)) : 0;
@@ -267,7 +269,9 @@ export class Builder {
         const p = add(basis, add(mul(e1, a), mul(e2, b2)));
         return add(add(p, mul(g.dir, dot(sub(v.c, p), v.n) / c)), mul(v.n, 0.2));
       });
-      this.cladding({ name: 'Opening', poly: pts, n: v.n, as: e1, t: 0.5, colour: '#1d1a17', hole: true }).holeIn = part;
+      const opening = this.cladding({ name: 'Opening', poly: pts, n: v.n, as: e1, t: 0.5, colour: '#1d1a17', hole: true });
+      opening.holeIn = part;
+      if (outsideSize) opening.outsideSize = true;
     }
   }
 
@@ -393,6 +397,7 @@ export class Builder {
     d.colour = o.colour ?? '#333333';
     d.kg = o.kg ?? 0;                               // explicit weight (e.g. shingles); 0 = negligible
     if (o.seeThrough != null) d.seeThrough = o.seeThrough;   // see-through in 3D (glass, multiwall sheet)
+    if (o.mesh) d.mesh = true;                        // net or mesh: outline only on the drawings
     if (o.hole) d.hole = true;                        // opening of a hole (display only)
     if (o.hardware) d.hardware = o.hardware;              // hardware: {id, label, shape?} (goes into hardwareShapes)
     this._freshPart(d);

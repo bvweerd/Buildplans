@@ -100,7 +100,7 @@ export function makeSteps(res) {
     const g = steps[k];
     if (g.kind !== 'group' || g.separate) continue;
     const names = [...new Set(g.parts.map((d) => basis(d.name)))];
-    if (names.length < 2 || names.length > 5) continue;
+    if (names.length < 2 || (names.length > 5 && !g.group.perKind)) continue;
     const sub = names.map((nm, i) => ({ ...g, name: `${basis(g.name)}: ${nm.toLowerCase()}`, parts: g.parts.filter((d) => basis(d.name) === nm), insideGroup: g.parts.filter((d) => names.indexOf(basis(d.name)) < i), part: i + 1, nParts: names.length }));
     steps.splice(k, 1, ...sub);
     k += sub.length - 1;
@@ -171,6 +171,7 @@ function iso(parts, fresh, { x, y, w, h }, { balloons = true, colour = '#e6c48c'
     if (dot(v.n, VV.d) > -1e-6) continue;
     const light = 1 - 0.22 * (1 - Math.abs(dot(v.n, VV.d)));
     const pp = v.pts.map(map).map(([px, py]) => `${f(px)},${f(py)}`).join(' ');
+    if (d.mesh) { out += `<polygon points='${pp}' fill='none' stroke='#777' stroke-width='0.15' stroke-linejoin='round'/>`; continue; }
     if (dark?.has(d)) {
       const c = Math.round(70 * light);
       out += `<polygon points='${pp}' fill='rgb(${c},${c},${c})' stroke='#111' stroke-width='0.15' stroke-linejoin='round'/>`;

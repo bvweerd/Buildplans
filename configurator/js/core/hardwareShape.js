@@ -37,7 +37,7 @@ export function hardwareShape(b, e) {
     cylinder(b, 'hingePin', add(add(p, mul(n, t)), mul(a, -45)), a, 9, 90, DARK);
   }
   if (id === 'teeHinge') heads([[-l * 0.35, 0], [0, 0], [l * 0.35, 0]]);
-  if (['hasp', 'towerBolt', 'flushBolt', 'cabinHook', 'foldingConsole', 'footPad', 'castor', 'mortiseLock', 'rimLock'].includes(id)) heads([[-l * 0.4, 0], [l * 0.4, 0]]);
+  if (['hasp', 'towerBolt', 'flushBolt', 'cabinHook', 'foldingConsole', 'footPad', 'castor', 'castor100', 'mortiseLock', 'rimLock'].includes(id)) heads([[-l * 0.4, 0], [l * 0.4, 0]]);
   switch (id) {
     case 'hinge75': case 'exteriorHinge': case 'windowHinge': case 'teeHinge': {
       // hinge knuckle (pin) along the hinge axis, at the pin position (usually the edge of the door or lid)
@@ -97,10 +97,10 @@ export function hardwareShape(b, e) {
       cylinder(b, 'eye bolt neck', pos, n, 6, 8, DARK);
       break;
     }
-    case 'castor': {
-      // plate + fork + wheel (Ø50)
-      const r = 25, wheel = add(pos, mul(n, 75 - r));        // castor Ø50, total height ± 75
-      for (const s of [-1, 1]) smallBlock(b, 'wheelFork', add(add(pos, mul(n, 6)), mul(W, (s * 14))), as, W, 40, 1, 3, DARK) && prism(b, 'wheelFork', [add(pos, add(mul(W, s * 14), mul(as, -15))), add(pos, add(mul(W, s * 14), mul(as, 15))), add(add(pos, mul(n, 75 - r)), add(mul(W, s * 14), mul(as, 8))), add(add(pos, mul(n, 75 - r)), add(mul(W, s * 14), mul(as, -8)))], W, 3, DARK);
+    case 'castor': case 'castor100': {
+      // plate + fork + wheel: Ø50, total height ± 75, or Ø100, total height 128
+      const [r, high] = id === 'castor' ? [25, 75] : [50, 128], wheel = add(pos, mul(n, high - r));
+      for (const s of [-1, 1]) smallBlock(b, 'wheelFork', add(add(pos, mul(n, 6)), mul(W, (s * 14))), as, W, 40, 1, 3, DARK) && prism(b, 'wheelFork', [add(pos, add(mul(W, s * 14), mul(as, -15))), add(pos, add(mul(W, s * 14), mul(as, 15))), add(add(pos, mul(n, high - r)), add(mul(W, s * 14), mul(as, 8))), add(add(pos, mul(n, high - r)), add(mul(W, s * 14), mul(as, -8)))], W, 3, DARK);
       cylinder(b, 'wheel', add(wheel, mul(W, -10)), W, r, 20, '#1d1d1d');
       break;
     }
@@ -108,6 +108,12 @@ export function hardwareShape(b, e) {
       // coat hook: arm sloping up + knob
       cylinder(b, 'hook arm', add(top, mul(as, -10)), norm(add(n, mul(as, 0.6))), 4, 55, DARK);
       cylinder(b, 'hook knob', add(add(top, mul(n, 47)), mul(as, 18)), as, 7, 6, DARK);
+      break;
+    }
+    case 'barnHanger': {
+      // wheel Ø56 behind the top of the strap, running on the rail
+      cylinder(b, 'hanger wheel', add(add(pos, mul(as, l / 2 - 14)), mul(n, -28)), n, 28, 20, DARK);
+      cylinder(b, 'hanger bolt', add(top, mul(as, l / 2 - 14)), n, 7, 6, '#777');
       break;
     }
     case 'foldingConsole': {
@@ -123,6 +129,16 @@ export function hardwareShape(b, e) {
     }
     case 'footPad': {
       for (const s of [-1, 1]) smallBlock(b, 'post base cheek', add(pos, mul(W, (s * l) / 2 - s * 3)), mul(n, -1), W, w, 150, 4);
+      break;
+    }
+    case 'safetySwitch': {
+      // box with a red stop button and the green start button beside it
+      cylinder(b, 'stopButton', add(top, mul(as, -l * 0.18)), n, 17, 12, '#b3261e');
+      cylinder(b, 'startButton', add(top, mul(as, l * 0.28)), n, 8, 4, '#2e7d32');
+      break;
+    }
+    case 'starKnob': {
+      cylinder(b, 'knob', top, n, 20, 18, DARK);
       break;
     }
     default: break;

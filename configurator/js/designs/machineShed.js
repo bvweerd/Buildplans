@@ -159,7 +159,7 @@ function cladding(k) {
     const x = s * X, w = 145;
     b.block({ name: 'Front cover board', section: '22x145', groups: ['panel'], min: [Math.min(x, x - s * w), -Y - 22, z0], max: [Math.max(x, x - s * w), -Y, zR(-Y) - 2], remark: 'covers the ends of the side rails and boards' });
     const n = 5;
-    for (let i = 0; i < n; i++) for (const d of [30, 60]) b.screw({ pos: [x - s * (TC + RT + d), -Y - 22, 180 + (i * (p.clearHeight - 260)) / (n - 1) + (d > 30 ? 12 : 0)], dir: [0, 1, 0], through: 22, receive: PW, insertion: 50, type: 'deckScrew', label: 'cover board–front post' });
+    for (let i = 0; i < n; i++) for (const d of [30, 60]) b.screw({ pos: [x - s * (TC + RT + d), -Y - 22, 180 + (i * (p.clearHeight - 260)) / (n - 1) + (d > 30 ? 12 : 0)], dir: [0, 1, 0], through: 22, receive: PW, insertion: 50, type: 'deckScrew', label: 'front cover board–front post' });
   }
 }
 
