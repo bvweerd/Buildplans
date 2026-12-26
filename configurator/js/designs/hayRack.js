@@ -23,7 +23,7 @@ export default {
     number('length', 'Length', 1200, 2400, 1800, { step: 50 }),
     number('height', 'Height of the hay box', 950, 1250, 1050, { hint: 'top of the slats above the ground; higher for goats' }),
     number('gap', 'Largest gap between the slats', 40, 60, 50, { step: 5, hint: 'narrower wastes less hay; never wider than 60 mm for horned animals and lambs' }),
-    snowParameter(), finishParameter('untreated'),
+    snowParameter(), finishParameter('none'),
   ],
   groups: () => ['structural', 'panel', 'deckingBoards_spruce'],
   fixMat: () => 'hotDipGalvanised',
