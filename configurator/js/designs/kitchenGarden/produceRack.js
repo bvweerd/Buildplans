@@ -1,6 +1,6 @@
 // Storage rack for the cellar: harvest crates as slatted drawers on wooden runners, open all round for air.
 import { axes, layer } from '../../blocks/basis.js';
-import { brace } from '../../blocks/brace.js';
+import { rearBrace } from '../../blocks/brace.js';
 import { crate, crateInfo, crateParameters, crateSize, crateStrength } from '../../blocks/crate.js';
 import { finishParameter, number } from '../../blocks/parameters.js';
 
@@ -29,13 +29,14 @@ export default {
     b.begin('Top', 'boards on the top rails, screwed from below');
     layer(A, { name: 'Top board', size: '22x120', s: [-X - 15, X + 15], r: [yv - 15, ya + 22], surface: Hp, gap: 3, filter: /Top rail/, visible: 'upper', label: 'top board–top rail' });
     b.end();
+    // before the crates, so the manual fits the brackets with the top and not with a crate
+    if (Hp > 1000) { b.message('warning', 'Tall shelving: anchor to the wall with 2 angle brackets.'); b.wallAnchor({ side: 1, explanation: 'rack against the wall' }); }
     let n = 0;
     for (const x of xs.slice(0, -1)) for (const zi of z) ({ n } = crate(axes(b, { o: [x + P + clear / 2, -2, zi], u: [0, 1, 0], v: [-1, 0, 0] }), o));
     crateStrength(b, o, n);
     b.bending({ name: 'Runner (half a full crate)', L: D - 2 * P, t: RH, w: RT, n: 1, P: 0.625 * (content / 2) * 9.81, duration: 'long' });
     // the highest full crate pulled out for three quarters, all others empty
     b.tilt({ name: 'a full crate pulled out at the top', P: (content + 5) * 9.81, armLoad: o.L / 4, armWeight: D / 2, advice: 'Fix the rack to the wall.' });
-    if (Hp > 1000) { b.message('warning', 'Tall shelving: anchor to the wall with 2 angle brackets.'); b.wallAnchor({ side: 1, explanation: 'rack against the wall' }); }
     const all = p.bays * p.tiers;
     crateInfo(b, o);
     b.infoLine('Room for', `${all} crates, ± ${Math.round((all * content) / 10) * 10} kg of potatoes`);
@@ -82,9 +83,5 @@ function rear(b, { xs, X, Hp, ya, zLow }) {
     b.block({ name: 'Rear rail', section: '22x95', min: [-X, ya, z], max: [X, ya + t, z + w] });
     for (const x of xs) for (const dz of [22, 73]) fix(x + P / 2, z + dz, 'rear rail');
   }
-  const { centre } = brace(A, { name: 'Rear brace', size: '22x95', u0: -X, v0: z0 + w, u1: X, v1: z1, surface: ya });
-  for (const [i, x] of xs.entries()) {
-    const xm = x + P / 2, zs = i === 0 ? [z0 + w + 14, z0 + w + 40] : i === xs.length - 1 ? [z1 - 14, z1 - 40] : [centre(xm) - 22, centre(xm) + 22];
-    for (const z of zs) fix(xm, z, 'rear brace');
-  }
+  rearBrace(A, { u0: -X, u1: X, v0: z0 + w, v1: z1, surface: ya, posts: xs.map((x) => x + P / 2), depth: P });
 }

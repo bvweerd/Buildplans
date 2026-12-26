@@ -7,7 +7,7 @@ export const seedlingRack = makeRack({
   id: 'seedlingRack', name: 'Seedling rack for grow lights', sv: 'Odlingshylla för frösådd', category: 'Storage',
   description: 'Rack for sowing indoors: shelves for trays of 28 × 54 cm and two rails under every shelf to hang grow lights at any height.',
   std: { width: 1250, height: 1800, depth: 560, shelfBoards: 4, board: '22x95', upright: '45x45', lowest: 250, finish: 'lacquer' },
-  range: { width: [700, 1300], height: [900, 2000], depth: [400, 700], shelfBoards: 5, lowest: 100 }, maxField: 1300,
+  range: { width: [700, 1300], height: [900, 2000], depth: [400, 700], shelfBoards: 5, lowest: 100 }, maxField: 1300, rearBrace: true,
   boards: [['22x95', 'baspanel'], ['22x120', 'baspanel'], ['21x95', 'planed']],
   loadPerM: 0.3, loadName: 'wet trays, 30 kg per metre',
   finish(p, b, c) {
@@ -30,7 +30,7 @@ export const seedlingRack = makeRack({
     b.message('info', 'Always use trays with a closed drip tray under them. Water from below and wipe up spills; varnish all sides of the shelf boards before you assemble the rack.');
     b.infoLine('Trays of 28 × 54 cm', `${trays} per shelf, ${trays * zs.length} in all (± ${TRAY.kg} kg each when wet)`);
     if (low) b.infoLine('Free height under the lamp rail', `${Math.round(low)} mm`);
-    b.step('Screw the lamp rails between the cross rails before the shelf boards go on.');
+    b.step('Screw the lamp rails between the cross rails, under the shelves, from the outside.');
     if (lamps) b.step('Turn two eye screws into every lamp rail and hang the lights on cords: close above the seedlings, higher as they grow.');
   },
 });
@@ -39,7 +39,7 @@ export const herbDryingRack = makeRack({
   id: 'herbDryingRack', name: 'Drying rack for onions and herbs', sv: 'Torkställ för lök och örter', category: 'Storage',
   description: 'Slatted shelves for onions and garlic with air from below, and round rods at the top to hang bunches of herbs.',
   std: { width: 900, height: 1700, depth: 450, shelfBoards: 4, board: '21x43', upright: '45x45', lowest: 250 },
-  range: { width: [500, 1200], height: [1200, 2000], depth: [350, 600], shelfBoards: 5, lowest: 100 }, maxField: 1200, gap: 20,
+  range: { width: [500, 1200], height: [1200, 2000], depth: [350, 600], shelfBoards: 5, lowest: 100 }, maxField: 1200, rearBrace: true, gap: 20,
   boards: [['21x43', 'planed'], ['21x69', 'planed']],
   loadPerM: 0.2, loadName: 'onions, 20 kg per metre',
   parameters: [
@@ -74,6 +74,6 @@ export const herbDryingRack = makeRack({
     b.infoLine('Rods', `${p.rods} × ${Math.round(2 * xi)} mm, ± ${p.rods * Math.floor((2 * xi) / 120)} bunches`);
     b.message('info', 'Dry onions and garlic for 2–3 weeks in one layer in a dry, airy place out of the rain, until the necks are thin and rustle. After that they keep in a cool, dry room, not in the damp potato cellar.');
     b.message('info', 'Hang herbs in small bunches, upside down, out of the sun: thin bunches do not go mouldy inside. Leave the top shelf free of closed boxes, so the moist air can rise.');
-    b.step('Screw the rods between the two rod rails and fix the rails to the uprights, before the top shelf goes on.');
+    b.step('Screw the two rod rails to the uprights from the inside, then the rods between them, from the outside through the rails.');
   },
 });

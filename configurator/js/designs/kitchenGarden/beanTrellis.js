@@ -27,6 +27,7 @@ export default {
     for (const [i, x] of xs.entries()) aFrame(b, { x, inner: i === nF - 1 ? -1 : 1, B, H, sa, ca, S });
     let cords = 0;
     for (const s of [-1, 1]) cords += slope(b, { p, s, xs, zs, X, B, S, sa, ca, L });
+    for (const [i, x] of xs.entries()) pegs(b, { x, inner: i === nF - 1 ? -1 : 1, B, H, ca });
     b.article('juteTwine', Math.ceil(cords / 250), `± ${Math.ceil(cords)} m, new every spring`);
     // wind square to the frame: the windward pegs are pulled out of the ground
     const area = (L * H) / 1e6, F = LEAVES * WIND_QP[p.wind] * area, pull = (F * 0.55 * H) / p.base / nF, hold = (4 * W * 420 * 0.012) / 1000;
@@ -62,7 +63,7 @@ function frameSpacing(p, ca) {
   return [1250, 1100, 950, 800, 700].find(holds) ?? 600;
 }
 
-/** Two legs, plumb cut against each other, with a collar across them and a peg beside each foot. */
+/** Two legs, plumb cut against each other, with a collar across them. */
 function aFrame(b, { x, inner, B, H, sa, ca, S }) {
   const slopeAt = (z) => ((H - z) * B) / H;                // half the outside width at height z
   b.begin('A-frame', 'two legs with a collar, make flat on the floor');
@@ -79,7 +80,11 @@ function aFrame(b, { x, inner, B, H, sa, ca, S }) {
   b.part({ name: 'Collar', section: '28x120', rip: 95, groups: ['deckingBoards', 'deckingBoards_spruce'], poly: [[xc, -slopeAt(z0), z0], [xc, slopeAt(z0), z0], [xc, slopeAt(z1), z1], [xc, -slopeAt(z1), z1]], n: [1, 0, 0], as: [0, 1, 0], remark: 'ends cut flush with the legs' });
   for (const s of [-1, 1]) for (const z of [z0 + 22, z1 - 22]) b.screw({ pos: [inner > 0 ? xc + T : xc, s * (slopeAt(z) - W / 2 / ca), z], dir: [-inner, 0, 0], through: T, receive: W, insertion: 27, type: 'deckScrew', label: 'collar–leg' });
   b.end();
-  const ym = slopeAt(80) - W / 2 / ca, x0 = inner > 0 ? x + W : x - W;
+}
+
+/** A peg in the ground beside each foot of an A-frame, driven when the frame stands in its place. */
+function pegs(b, { x, inner, B, H, ca }) {
+  const ym = ((H - 80) * B) / H - W / 2 / ca, x0 = inner > 0 ? x + W : x - W;
   for (const s of [-1, 1]) {
     b.block({ name: 'Ground peg', section: '45x45', min: [x0, s * ym - W / 2, -450], max: [x0 + W, s * ym + W / 2, 150], remark: 'lower end sawn to a point; drive it 450 mm into the ground' });
     for (const z of [50, 115]) b.screw({ pos: [inner > 0 ? x0 + W : x0, s * ym, z], dir: [-inner, 0, 0], through: W, receive: W, insertion: 34, type: 'structuralScrew5', label: 'peg–leg' });

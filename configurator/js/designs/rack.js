@@ -4,8 +4,11 @@
 //   boards           choice of shelf boards [[section, note], …];  gap: space between them (default 8)
 //   parameters       settings of their own
 //   levels(p, zTop, b)  undersides of the shelves (default: evenly spaced, the highest at zTop)
+//   rearBrace        true: brace from corner to corner between the rear long rails (tall racks)
 //   finish(p, b, c)  parts, messages and steps of their own
 import { parseSize } from '../core/catalogue.js';
+import { axes } from '../blocks/basis.js';
+import { rearBrace } from '../blocks/brace.js';
 import { finishParameter, fixMatParameter, speciesParameter, WOOD_OUTSIDE } from '../blocks/parameters.js';
 
 const MAT_OUTSIDE = WOOD_OUTSIDE;
@@ -116,6 +119,7 @@ function buildRack(p, b, preset) {
     // from the inside through the rear post into the long rail: no screw heads on the back
     for (const x0 of frameX) b.screw({ pair: true, pos: [x0 + st / 2, D / 2 - sw, z + wr / 2], dir: [0, 1, 0], through: sw, receive: tr, insertion: Math.max(12, tr - 6), type: 'structuralScrew5', label: 'upright–long rail (from inside)' });
   }
+  if (preset.rearBrace && zl.length > 1) rearBrace(axes(b), { u0: -B / 2, u1: B / 2, v0: zl[0] + wr, v1: zl[1], surface: D / 2, posts: frameX.map((x) => x + st / 2), depth: sw });
   // strength
   const field = (B - st) / nFields;
   const q = preset.loadPerM ?? 0.5;
@@ -132,6 +136,7 @@ function buildRack(p, b, preset) {
   b.step('Cut uprights, cross rails, shelf boards and long rails to length (cut-list).');
   b.step('Make the side frames flat on the floor: 2 uprights + cross rails at the shelf heights (2 screws per crossing, glue).');
   b.step('Stand the frames up, screw the long rails on at the back and check for square.');
+  if (preset.rearBrace && zl.length > 1) b.step('Screw the brace on the back from corner to corner: it keeps the loaded rack from leaning sideways.');
   b.step('Screw the shelf boards onto the cross rails (boards at the front and back fit between the uprights).');
   preset.finish?.(p, b, { B, D, H, st, sw, zs, frameX, zTop, tr, wr });
   if (H > 1000) b.step('Anchor the shelving to the wall.');
