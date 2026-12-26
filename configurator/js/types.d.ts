@@ -188,6 +188,8 @@ export interface Tilt {
   P: number;
   armLoad: number;
   armWeight: number;
+  /** Weight of a loose unit that stands on its own (default: the whole design). */
+  kg?: number;
   extraKg?: number;
   advice?: string;
 }
