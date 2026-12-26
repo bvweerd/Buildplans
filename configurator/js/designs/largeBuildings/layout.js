@@ -63,7 +63,7 @@ export function layout(p0, b, o) {
   const zU = (y) => zTop + (yw - Math.abs(y)) * ta, zR = (y) => zU(y) + hS / ca;
   const group = (...g) => ({ groups: g });
   const c = {
-    p, b, L, D, X, Y, ta, ca, sa, ov: p.overhang, tP: TP, gap, tF, ts: TS, ws, nTop, notch: true, zB0, zSlab: SLAB, slab, zV, zTop, hS, yw, zU, zR, zRidge: zR(0) + 25,
+    p, b, L, D, X, Y, ta, ca, sa, ov: p.overhang, tP: TP, gap, tF, ts: TS, ws, nTop, notch: true, eaves: true, zB0, zSlab: SLAB, slab, zV, zTop, hS, yw, zU, zR, zRidge: zR(0) + 25,
     zC0: slab ? zV - 40 : zB0 + 20, ...F, qRafter, qRoof, snow, qFloor: o.qFloor ?? 2, lining: o.lining !== false, twinTies: true, hanger: D > 3800,
     TREATED: group('pressureTreated', 'structural'), KV: group('structural'), PANEL: group('panel'),
     hOv: () => 145, openings: { front: [], rear: [], left: [], right: [] }, jamb: ws + tF <= 125 ? 120 : ws + tF <= 150 ? 145 : 120, thick: ws + tF > 150,

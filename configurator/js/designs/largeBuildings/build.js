@@ -6,7 +6,7 @@ import { joistFloor, slab } from '../../blocks/house/foundation.js';
 import { doubleGate, sectionalDoor } from '../../blocks/house/gate.js';
 import { insulate } from '../../blocks/house/insulate.js';
 import { brace } from '../../blocks/house/racking.js';
-import { roof, trusses } from '../../blocks/house/trusses.js';
+import { eavesBlocks, roof, trusses } from '../../blocks/house/trusses.js';
 import { walls } from '../../blocks/house/walls.js';
 import { translated } from '../../blocks/moveTo.js';
 import { finishParameter, number, snowParameter, windParameter } from '../../blocks/parameters.js';
@@ -65,6 +65,7 @@ export function buildHouse(c, o) {
   if (c.slab) slab(c); else joistFloor(c);
   walls(c);
   trusses(c);
+  eavesBlocks(c);
   roof(c);
   facadeCladding(c);
   frames(c, o);
@@ -134,6 +135,7 @@ export function steps(b, c, { insulated }) {
   b.step('Make the walls flat on the floor: bottom rail, studs, top rail, header with king and jack studs at every opening. Raise them, plumb them and brace them temporarily. Then screw on the second top rail; its joint lies at least 1 m from the joint below.');
   b.step('Screw the bracing sheets to the inside of the walls with openings, with the screw spacing from the info; nail the straps crosswise and tight on the closed walls. Do this before the roof goes on.');
   b.step(`Make the trusses on the ground: two rafters, tie${c.hanger ? ' and hanger' : ''}, carriage bolts and nail plates. Set them straight above the studs and screw them to the top rail; gable rails under the end trusses.`);
+  b.step('Close the eaves: a block between every two trusses on the top rail, insect mesh over the gap above it. The roof needs that gap for ventilation, so keep the insulation clear of it.');
   b.step('Roof boarding with its joints on a rafter, underlay, drip edges, shingles and ridge strips. Fascia and bargeboards. Gutters and downpipes are not in the lists.');
   if (insulated) b.step('Tape the wind barrier over the studs, screw the battens through it and close the gap at the bottom with mesh. Leave the gap open at the top, so the wall and the roof space can dry.');
   b.step('Horizontal cladding from bottom to top (tongue up), joints on a stud, one countersunk screw per stud; corner boards on the corners.');

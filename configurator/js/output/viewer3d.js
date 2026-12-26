@@ -68,6 +68,7 @@ export class Viewer {
     zon.shadow.mapSize.set(2048, 2048);
     Object.assign(zon.shadow.camera, { left: -2500, right: 2500, top: 2500, bottom: -2500, near: 100, far: 15000 });
     this.scene.add(zon);
+    this.sun = zon;
     const fill = new THREE.DirectionalLight(0xffffff, 0.6);
     fill.position.set(3000, 2000, 1500);
     this.scene.add(fill);
@@ -226,6 +227,10 @@ export class Viewer {
       m.position.copy(a).add(c).multiplyScalar(0.5);
       this.fix.add(m);
     }
+    // the shadow reaches over the whole model: up to 2.5 m from the middle as it was, larger buildings a wider light
+    const k = Math.max(1, Math.hypot(Math.max(-min[0], max[0]), Math.max(-min[1], max[1]), max[2]) / 2500), sc = this.sun.shadow.camera;
+    this.sun.position.set(-2500, -3500, 5000).multiplyScalar(k);
+    Object.assign(sc, { left: -2500 * k, right: 2500 * k, top: 2500 * k, bottom: -2500 * k, far: 15000 * k }); sc.updateProjectionMatrix();
     // floor
     const R = Math.hypot(max[0] - min[0], max[1] - min[1]) * 0.9;
     this.floor.scale.setScalar(R);

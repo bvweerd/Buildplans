@@ -5,6 +5,9 @@ import { norm } from '../../core/geo.js';
 import { boltsM10, tieForce } from '../../core/loads.js';
 import { besideJoint, lengths, RIDGE, spacing } from './common.js';
 
+/** Fascia: thickness and height. */
+const FASCIA = [22, 145];
+
 /** Screw for the outside over a batten layer: deck screw up to 75 mm, structural screw above. */
 const screwOut = (L) => (L <= 75 ? 'deckScrew' : 'structuralScrew5');
 
@@ -22,6 +25,35 @@ function gapFiller(c, sx, s, zt) {
   b.part({ name: 'Bargeboard filler batten', section: '28x70', groups: ['batten'], poly: [F(y0, zt(y0) - 82 / ca), F(y1, zt(y1) - 82 / ca), F(y1, zt(y1) - 12 / ca), F(y0, zt(y0) - 12 / ca)], n: [1, 0, 0], as: norm([0, s * ca, -sa]), length: (yE - yw) / ca, remark: 'in the overhang, as thick as the battens behind the cladding' });
 }
 
+/**
+ * Underside of a rafter from the end inwards (y > 0). `c.eaves`: the tail is cut to the height of the fascia (22 × 145, its top
+ * under the boarding), level where the overhang is long enough, else tapered from the wall; so the fascia covers the whole end.
+ */
+function tail(c) {
+  const { Y, ta, zU, zR, yE } = c, full = [[yE, zU(yE)]];
+  c.zFascia = c.eaves ? zR(yE + FASCIA[0]) - FASCIA[1] : zU(yE);
+  if (c.zFascia < zU(yE) + 1) return full;
+  const y = Math.max(Math.min(Y + 30, yE - 60), yE - (c.zFascia - zU(yE)) / ta);
+  return [[yE, c.zFascia], [y, zU(y)]];
+}
+
+/**
+ * Closes the eaves above the front and rear wall (`c.eaves`): blocks between the trusses on the top rail; the gap that stays
+ * above them ventilates the roof and is covered with insect mesh.
+ */
+export function eavesBlocks(c) {
+  const { b, ts, yw, zTop, zR, KV, trussX } = c, room = zR(yw) - zTop, h = [195, 170, 145].find((v) => v <= room - 20) ?? 120;
+  let run = 0;
+  for (const s of [-1, 1]) for (let i = 0; i + 1 < trussX.length; i++) {
+    const x0 = trussX[i][1], x1 = trussX[i + 1][0], y = s * yw, yi = s * (yw - ts);
+    b.block({ name: 'Eaves blocking', section: `45x${h}`, ...KV, min: [x0, Math.min(y, yi), zTop], max: [x1, Math.max(y, yi), zTop + h], remark: 'on the top rail between the trusses; the gap above it ventilates the roof' });
+    for (const x of [x0 + 60, x1 - 60]) b.screw({ pos: [x, yi, zTop + 40], dir: [0, s * 0.42, -0.9075], through: 47, receive: 90, insertion: 32, type: 'structuralScrew5', label: 'eaves blocking–top rail (at an angle, from inside)' });
+    b.cladding({ name: 'Insect mesh', poly: [[x0, y, zTop + h - 15], [x1, y, zTop + h - 15], [x1, y, zR(yw + 2) - 1], [x0, y, zR(yw + 2) - 1]], n: [0, s, 0], as: [1, 0, 0], t: 1, colour: '#8b8f92', kg: 0 });
+    run += x1 - x0;
+  }
+  b.article('insectMesh', Math.ceil((run * (room - h + 40)) / 1e5) / 10, `over the gap of ${Math.round(room - h)} mm above the eaves blocking, stapled on`);
+}
+
 /** Trusses (two rafters + tie, nail plate on the ridge) and gable rails under the end trusses. */
 export function trusses(c) {
   const { p, b, X, Y, ta, ca, sa, ov, tF, ts, ws, yw, zTop, nTop = 1, hS, zU, zR, zRidge, KV } = c;
@@ -34,15 +66,18 @@ export function trusses(c) {
   const twin = !!c.twinTies && tension > holds(nBolt);
   Object.assign(c, { tension, nBolt, twin, holds: holds(nBolt) * (twin ? 2 : 1) });
   const yE = Y + ov;                                           // end of the rafter (plumb cut)
+  c.yE = yE; c.trussX = [];
+  const low = tail(c);
   for (const [i, xs] of xSp.entries()) {
     const end = i === 0 ? -1 : i === xSp.length - 1 ? 1 : 0;
     const xb = end === 1 ? xs - ts : xs + ts;                 // tie beside the rafter, inwards
     b.begin('Rafter', 'two rafters with a tie beam next to them (carriage bolts), nail plate at the ridge');
     for (const s of [-1, 1]) {
       const P = (y, z) => [xs, y, z];
-      b.part({ name: 'Roof rafter', section: `45x${hS}`, ...KV, poly: [P(s * yE, zU(yE)), P(0, zU(0)), P(0, zR(0)), P(s * yE, zR(yE))], n: [1, 0, 0], as: norm([0, -s * ca, sa]), length: yE / ca + hS * ta, angleA: p.roofPitch, angleB: 90 - p.roofPitch, remark: 'both ends perpendicular (vertical in place); rafter foot on the top plate' });
+      b.part({ name: 'Roof rafter', section: `45x${hS}`, ...KV, poly: [...low.map(([y, z]) => P(s * y, z)), P(0, zU(0)), P(0, zR(0)), P(s * yE, zR(yE))], n: [1, 0, 0], as: norm([0, -s * ca, sa]), length: yE / ca + hS * ta, angleA: p.roofPitch, angleB: 90 - p.roofPitch, remark: low.length > 1 ? 'both ends vertical in place; underside of the tail cut to the height of the fascia' : 'both ends perpendicular (vertical in place); rafter foot on the top plate' });
     }
     const ties = twin && !end ? [xb, xs - ts] : [xb];
+    c.trussX.push([Math.min(xs, ...ties), Math.max(xs, ...ties) + ts]);
     for (const x of ties) b.block({ name: 'Tie beam', section: '45x145', ...KV, min: [x, -yw, zTop], max: [x + ts, yw, zTop + 145] });
     if (c.hanger && !end) hanger(c, xs, xb);
     for (const s of [-1, 1]) {
@@ -70,22 +105,24 @@ export function trusses(c) {
       b.screw({ pos: [xs + 22.5, yc, zR(yc)], dir: [0, 0, -1], through: hS / ca, receive: 200, insertion: 60, type: 'structuralScrew8', label: 'rafter–gable rail (from above)' });
     }
   }
-  Object.assign(c, { xSp, yE, facadeMembers });
+  Object.assign(c, { xSp, facadeMembers });
 }
 
 /** Roof: råspont, underlay + shingles, drip edge, fascia; bargeboards with packing rail on the side gables. */
 export function roof(c) {
   const { p, b, X, Y, ca, sa, tP, gap = 0, tF, hS, zU, zR, xSp, yE, PANEL } = c;
-  const xD0 = -X - 30, xD1 = X + 30, Lsl = yE / ca, xM = xSp.map((x) => x + 22.5);           // råspont along x; slope length ridge → end
+  const xD0 = -X - 30, xD1 = X + 30, Lsl = (yE + (c.eaves ? FASCIA[0] + 10 : 0)) / ca, xM = xSp.map((x) => x + 22.5);           // råspont along x; slope length ridge → end
+  // `eaves`: the boarding and drip edge lap over the fascia, whole boards from the eaves up
+  const rows = distribution(0, Lsl, 95, 0, 'full').map((q) => (c.eaves ? { ...q, a0: Lsl - q.a1, a1: Lsl - q.a0 } : q));
   for (const s of [-1, 1]) {
     const d = [0, s * ca, -sa], nD = [0, s * sa, ca];
     const Q = bevelledSurface([0, 0, zR(0)], d, nD);
-    for (const [i, q] of distribution(0, Lsl, 95, 0, 'full').entries()) for (const run of lengths(xD0, xD1, xM, i)) roofBoarding(b, Q, { rows: [q], x0: run[0], x1: run[1], n: nD, part: { name: 'Roof boarding (råspont)', section: '20x95', ...PANEL, works: true, remark: 'tongue and groove' },
-      attach: (um) => { for (const x of xM) if (x > run[0] - 1 && x < run[1] + 1) b.screw({ pos: Q(um, besideJoint(x, run), 20), dir: nD.map((v) => -v), through: 20, receive: hS, insertion: 40, type: 'deckScrew', label: 'tongue-and-groove boarding–rafter' }); } });
+    for (const [i, q] of rows.entries()) for (const run of lengths(xD0, xD1, xM, i)) roofBoarding(b, Q, { rows: [q], x0: run[0], x1: run[1], n: nD, part: { name: 'Roof boarding (råspont)', section: '20x95', ...PANEL, works: true, remark: 'tongue and groove' },
+      attach: (um) => { for (const x of xM) if (x > run[0] - 1 && x < run[1] + 1) b.screw({ pos: Q(c.eaves ? Math.min(um, yE / ca - 25) : um, besideJoint(x, run), 20), dir: nD.map((v) => -v), through: 20, receive: hS, insertion: 40, type: 'deckScrew', label: 'tongue-and-groove boarding–rafter' }); } });
     roofCovering(b, Q, { kind: 'shingles', s0: -30, s1: Lsl + 10, x0: xD0 - 10, x1: xD1 + 10, h: 20, n: nD });
     dripEdge(b, Q, { s0: 0, s1: Lsl, x0: xD0 - 10, x1: xD1 + 10, hTop: 25, flap: 50, edges: ['end', 'left', 'right'], dir: d });
     // fascia on the rafter ends
-    const zb = zU(yE), yb = s * yE;
+    const zb = c.zFascia, yb = s * yE;
     for (const run of lengths(-X, X, xM)) {
       b.block({ name: 'Fascia', section: '22x145', ...PANEL, min: [run[0], s < 0 ? yb - 22 : yb, zb], max: [run[1], s < 0 ? yb : yb + 22, zb + 145], remark: 'on the plumb rafter ends, between the bargeboards' });
       for (const x of xM) if (x > run[0] - 1 && x < run[1] + 1) for (const dz of [-30, 30]) b.screw({ pos: [besideJoint(x, run), s * (yE + 22), zb + 72.5 + dz], dir: [0, -s, 0], through: 22, receive: hS, insertion: 50, type: 'deckScrew', label: 'fascia–rafter' });
