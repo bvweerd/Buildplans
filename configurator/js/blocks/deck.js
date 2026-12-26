@@ -4,6 +4,7 @@ import { axes } from './basis.js';
 import { fits, MAXL } from './beam.js';
 import { knee } from './brace.js';
 import { distributeBoards } from './distribute.js';
+import { moveClear } from './railing.js';
 import { parseSize } from '../core/catalogue.js';
 import { footingSide } from '../core/loads.js';
 
@@ -123,4 +124,10 @@ export { MAXL };
 export function deckPermit(b, H) {
   if (H > 1200) b.message('warning', 'Sweden, inside a detailed plan (detaljplan): a deck (altan) higher than 1.2 m needs a building permit (bygglov) when it lies more than 3.6 m from a building; near the house the limit is 1.8 m.', 'permit.plan');
   b.message('info', 'Permit in Sweden: a deck (altan) up to 1.8 m above the ground within 3.6 m of a building, or up to 1.2 m elsewhere, needs no building permit (bygglov); an open railing does not count. Closer than 4.5 m to the boundary only with the neighbours\' written consent; stricter rules apply in areas of special value. Ask your municipality.', 'permit.info');
+}
+
+/** Stairs hung on the front rim: the bearer screwed from behind, between the joists xj. x0 … x1: inside of the stringers. */
+export function hangStairs(b, { x0, x1, yRim, K, xj, zB }) {
+  const n = Math.max(2, Math.ceil((x1 - x0 - 120) / 300) + 1), [za, zc] = [Math.max(K.zj, zB) + 22, K.zj + K.jh - 22];
+  for (let i = 0; i < n; i++) for (const z of [za, zc]) b.screw({ pos: [moveClear(x0 + 60 + (i * (x1 - x0 - 120)) / (n - 1), xj, 34), yRim + 45, z], dir: [0, -1, 0], through: 45, receive: 45, insertion: 35, type: 'structuralScrew5', label: 'rim–stair bearer (from behind)' });
 }

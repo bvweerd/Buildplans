@@ -15,6 +15,7 @@ import { cornerLoungeBench } from './cornerBench.js';
 import tvUnit from './tvUnit.js';
 import coffeeTableFlap from './coffeeTableFlap.js';
 import slimChair from './slimChair.js';
+import { designs as homeFurniture } from './homeFurniture.js';
 import swingBench from './swingBench.js';
 import { designs as gardenAndPlay } from './gardenAndPlay.js';
 import sunLounger from './sunLounger.js';
@@ -57,6 +58,11 @@ import { designs as terraces } from './terrace.js';
 import { designs as fences } from './fence.js';
 import doorCanopy from './doorCanopy.js';
 import { designs as carport } from './carport/index.js';
+import machineShed from './machineShed.js';
+import outhouse from './outhouse.js';
+import entrancePorch from './entrancePorch.js';
+import gardenPavilion from './gardenPavilion.js';
+import saunaHouse from './saunaHouse.js';
 import { designs as greenhouse } from './greenhouse/index.js';
 import { designs as polytunnel } from './polytunnel/index.js';
 import { designs as kitchen } from './kitchen.js';
@@ -87,11 +93,13 @@ export const designs = [
   swingBench, planter,
   ...kidsAndAnimals,
   sideTable, tvUnit, coffeeTableFlap, slimChair,
+  ...homeFurniture,
   wineRack, wallWineRack, foldingSawhorse,
   ...innerStairs, partitionWall, slidingDoor, wainscoting, timberFloor, eavesCupboard,
   ...tables, ...chairs,
   ...farmAnimals,
   ...cabinets,
+  machineShed, outhouse, entrancePorch, gardenPavilion, saunaHouse,
   ...kitchenCabinets,
   ...indoor,
   ...chests,
