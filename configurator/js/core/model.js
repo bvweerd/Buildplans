@@ -201,7 +201,7 @@ export class Builder {
   end() {
     const s = this._asm?.pop();
     if (!s) return;
-    (this.buildGroups ??= []).push({ id: s.id, name: s.name, explanation: s.explanation, perKind: s.perKind, depth: this._asm.length });   // every copy (manual)
+    (this.buildGroups ??= []).push({ id: s.id, name: s.name, explanation: s.explanation, depth: this._asm.length, ...(s.perKind ? { perKind: true } : {}) });   // every copy (manual)
   }
 
   /** Path of open assemblies for a new part or fastening (undefined outside an assembly). */

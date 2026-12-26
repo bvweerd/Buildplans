@@ -51,10 +51,10 @@ function carcass(c) {
   b.glue(4);
   for (const s of [-1, 1]) for (const z of [Z0 + T / 2, zt + T / 2])
     dowelJoint(b, { at: [0.12, 0.31, 0.5, 0.69, 0.88].map((f) => [s * xi, -D * f, z]), dir: [s, 0, 0], L: 40, into: 13, seam: [[s * xi, -D, z], [s * xi, 0, z]], label: 'top/bottom–side' });
-  // cabinet cleat: 45 × 95 with the lower edge at 45°, high side in front, so it hooks over the wall cleat
-  b.part({ name: 'Cabinet cleat', section: '45x95', poly: [[-xi, 0, zc], [xi, 0, zc], [xi, 0, zc + 95], [-xi, 0, zc + 95]], n: [0, -1, 0], as: [1, 0, 0], translate: [[0, 0, K], [0, 0, K], [0, 0, 0], [0, 0, 0]], remark: 'lower edge sawn at 45°, wide face to the wall' });
   b.block({ name: 'Lower rail', section: '45x45', min: [-xi, -K, zi], max: [xi, 0, zi + K] });
   b.block({ name: 'Upper rail', section: '45x45', min: [-xi, -K, zt - K], max: [xi, 0, zt] });
+  // cabinet cleat: 45 × 95 with the lower edge at 45°, high side in front, so it hooks over the wall cleat
+  b.part({ name: 'Cabinet cleat', section: '45x95', poly: [[-xi, 0, zc], [xi, 0, zc], [xi, 0, zc + 95], [-xi, 0, zc + 95]], n: [0, -1, 0], as: [1, 0, 0], translate: [[0, 0, K], [0, 0, K], [0, 0, 0], [0, 0, 0]], remark: 'lower edge sawn at 45°, wide face to the wall' });
   const m = Math.ceil((2 * xi - 100) / 250) + 1;
   for (let i = 0; i < m; i++) {
     const x = -xi + 50 + (i * (2 * xi - 100)) / (m - 1);
