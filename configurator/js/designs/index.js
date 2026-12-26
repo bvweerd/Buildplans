@@ -46,6 +46,7 @@ import { designs as pergolas } from './pergola.js';
 import { designs as animals } from './animals.js';
 import { designs as kidsAndAnimals } from './kidsAndAnimals.js';
 import sandpit from './sandpit.js';
+import { designs as farmAnimals } from './farmAnimals.js';
 import compostBin from './compostBin.js';
 import { designs as kitchenGarden } from './kitchenGarden/index.js';
 import { designs as henHouse } from './henHouse/index.js';
@@ -87,6 +88,7 @@ export const designs = [
   wineRack, wallWineRack, foldingSawhorse,
   ...innerStairs, partitionWall, slidingDoor, wainscoting, timberFloor, eavesCupboard,
   ...tables, ...chairs,
+  ...farmAnimals,
   ...cabinets,
   ...kitchenCabinets,
   ...indoor,
