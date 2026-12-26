@@ -153,10 +153,7 @@ export const footbridge = {
     const rows = distributeBoards(-X - T, X + T, BOARD, 8, 60), end = X + T;
     for (const r of rows) {
       b.block({ name: 'Deck board', section: '28x120', min: [r.a0, -Y, z], max: [r.a1, Y, top], rip: r.rip, ripCuts: r.rip ? 1 : 0, visible: false, remark: 'heart side up' });
-      for (const y of ys) for (const d of [-1, 1]) {
-        const x = (r.a0 + r.a1) / 2 + d * Math.min(35, (r.a1 - r.a0) / 4);
-        b.screw({ pos: [Math.sign(x) * Math.min(Math.abs(x), end - 12), y + d * 6, top], dir: [0, 0, -1], through: 28, receive: H1, insertion: 42, type: 'structuralScrew5', label: 'deck board–lengthwise beam' });
-      }
+      for (const y of ys) for (const [x, d] of boardSpots(r, X)) b.screw({ pos: [x, y + d * 6, top], dir: [0, 0, -1], through: 28, receive: H1, insertion: 42, type: 'structuralScrew5', label: 'deck board–lengthwise beam' });
     }
     const posts = sides(b, { p, rows, Y, X, zj, z, top });
     if (p.mesh) gripMesh(b, { x0: -end, x1: end, y0: -Y + (p.railing === 'none' ? 70 : T), y1: Y - (p.railing === 'both' ? T : 70), z: top });
@@ -172,6 +169,18 @@ export const footbridge = {
     bridgeSummary(b, { p, X: end, Y, top, z, xs, posts });
   },
 };
+
+/**
+ * Screws [x, side] of a deck board on one beam. A board over an end board (beyond ±X) gets one screw in that and two in the
+ * beam, when enough of it (40 mm) lies on the beam.
+ */
+function boardSpots({ a0, a1 }, X) {
+  const e = Math.min(35, (a1 - a0) / 4), mid = (a0 + a1) / 2, end = X + T;
+  const two = [-1, 1].map((d) => [Math.sign(mid + d * e) * Math.min(Math.abs(mid + d * e), end - 12), d]);
+  const s = Math.sign(mid), inner = s > 0 ? a0 : a1, on = s * (s * X - inner);
+  if (s * (s > 0 ? a1 : a0) <= X || on < 40) return two;
+  return [[inner + s * 15, -1], [s * (X - 15), 1], [s * (X + T / 2 + 11), 1]];
+}
 
 /** The banks, the ditch and the gravel ramps: only to show how the bridge lies. */
 function banks(b, { p, Y, top, X }) {

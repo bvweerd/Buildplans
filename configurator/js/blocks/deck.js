@@ -88,6 +88,16 @@ function rimSpots({ a0, a1 }, e, y0, y1) {
   return [[-14, seam - s * 22], [14, seam - s * 22], ...(room >= 42 ? [[0, seam + s * 14], [0, in_ - s * 14]] : room >= 24 ? [[-12, seam + s * 12], [12, seam + s * 12]] : [])];
 }
 
+/** Screws [dx, y] of an edge board at a joist: one into the rim as above it lies, two into the joist behind the seam. */
+function edgeSpots({ a0, a1 }, e, y0, y1) {
+  const s = a0 < y0 + 45 ? 1 : a1 > y1 - 45 ? -1 : 0;
+  if (!s) return [[0, a0 + e], [0, a1 - e]];
+  const [rim, in_, seam] = s > 0 ? [a0 + e, a1, y0 + 45] : [a1 - e, a0, y1 - 45], room = s * (in_ - seam);
+  if (room < 24) return [[0, a0 + e], [0, a1 - e]];          // the board lies almost wholly on the rim
+  const joist = room >= 60 ? [[0, seam + s * 20], [0, in_ - s * 20]] : [[-10, seam + s * 12], [10, seam + s * 12]];
+  return [[0, rim], ...joist];
+}
+
 /**
  * The deck x0 … x1, y0 (front) … y1 (rear) with its top at H. K = deckLevels(…); xj = joistLine(x0, x1).
  * edgePairs: the first and last board lie on rim and joist, two screws in each. Returns { footings, load } (kN on the busiest footing).
@@ -112,7 +122,7 @@ export function deck(b, { x0, x1, y0, y1, H, board, gap = 5, K, xj, noggings = [
   for (const q of distributeBoards(y0, y1, w, gap, 60)) {
     b.block({ name: 'Deck board', section: board, min: [x0, q.a0, H - tb], max: [x1, q.a1, H], rip: q.rip, ripCuts: q.rip ? 1 : 0, remark: q.rip ? 'at the rear' : undefined });
     const e = Math.min(30, (q.a1 - q.a0) / 4);
-    const spots = edgePairs ? rimSpots(q, e, y0, y1) : [[0, q.a0 + e], [0, q.a1 - e]];
+    const spots = (edgePairs ? rimSpots : edgeSpots)(q, e, y0, y1);
     for (const x of xj) for (const [dx, y] of spots) b.screw({ pos: [x + dx, y, H], dir: [0, 0, -1], through: tb, receive: jh, insertion: 27, type: 'deckScrew', label: 'deck board–joist' });
   }
   b.end();

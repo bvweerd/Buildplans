@@ -47,11 +47,11 @@ export default {
     b.size('front', [-X, 0, 0], [-X, 0, Hp + 22], 'v', 'left', 0);
     b.size('front', [X, 0, z[0]], [X, 0, z[1]], 'v', 'right', 0);
     b.size('side', [0, yv, 0], [0, ya + 22, 0], 'h', 'lower', 0);
-    b.step('Make the crates first and measure them: the bays are 8 mm wider than a crate.');
     b.step('Mark the runner heights on all posts at once, clamped side by side. Screw the runners and top rails on two posts per frame, flat on the floor.');
-    b.step('Stand the frames up and screw the rear rails and the brace on the back. The rear rails are also the stop for the crates; check with a crate that every bay is square.');
+    b.step('Stand the frames up and screw the rear rails and the brace on the back. The rear rails are also the stop for the crates; check that every bay is square.');
     b.step('Screw the top boards on from below through the top rails.');
     if (Hp > 1000) b.step('Anchor the shelving to the wall.');
+    b.step('Make the crates to fit: the bays are 8 mm wider than a crate.');
     b.step('Rub the runners with a candle, so the crates slide easily.');
   },
 };

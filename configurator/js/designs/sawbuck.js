@@ -18,7 +18,8 @@ function cross(b, { x, zc, H }) {
     b.part({ name, section: '45x95', poly: poly.map(([y, z]) => [x0, y, z]), n: [1, 0, 0], as: [0, side * SIN, COS], angleA: LEAN, remark: 'foot sawn level with the ground, top square' });
   }
   b.bolt({ pos: [x - T, 0, zc], dir: [1, 0, 0], clamp: 2 * T, d: 10, label: 'crossing of the legs' });
-  for (const s of [-1, 1]) b.screw({ pos: [x + s * T, 0, zc + s * 45], dir: [-s, 0, 0], through: T, receive: T, insertion: 33, type: 'structuralScrew5', label: 'crossing of the legs (keeps the angle)' });
+  // both from the same side, through one leg into the other: two screws in the crossing
+  for (const s of [-1, 1]) b.screw({ pos: [x + T, 0, zc + s * 45], dir: [-1, 0, 0], through: T, receive: T, insertion: 33, type: 'structuralScrew5', label: 'crossing of the legs (keeps the angle)' });
 }
 
 export default {

@@ -23,3 +23,20 @@ test('texts about hardware, holes, screws and bolts of a part do not overlap', (
   }
   t.diagnostic(`screw or bolt text moved down: ${[...several].join(' ') || 'none'}`);
 });
+
+// The sheets with the part details: nothing left of the parts list reaches into it. Text widths are estimated a little
+// narrower than Helvetica draws them (0.45 × size per character).
+test('notes beside a part stay clear of the parts list, remarks have real numbers', () => {
+  for (const d of designs) {
+    if (only && !only.includes(d.id)) continue;
+    const { r } = runDesign(d, {});
+    for (const part of r.model.parts) assert.doesNotMatch(part.remark ?? '', /Infinity|NaN/, `${d.id}: remark of ${part.name}`);
+    makeDrawings({ ...r, cat }, OUTPUT).forEach((svg, page) => {
+      if (!svg.includes('>PARTS LIST<')) return;
+      for (const [, x, y, size, anchor, s] of svg.matchAll(/<text x='([\d.-]+)' y='([\d.-]+)' font-size='([\d.]+)' text-anchor='(\w+)'[^>]*>([^<]*)/g)) {
+        if (anchor !== 'start' || +x >= 268 || +y >= 236) continue;
+        assert.ok(+x + s.length * +size * 0.45 <= 270, `${d.id}, sheet ${page + 1}: "${s}" runs into the parts list`);
+      }
+    });
+  }
+});
