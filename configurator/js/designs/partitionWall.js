@@ -51,7 +51,9 @@ function wallLayout(p, b) {
   const kings = door ? [door.a - T, door.c] : [];
   const full = module.filter((u) => !door || u + T <= door.a - T - 1 || u >= door.c + T + 1), cripples = door ? module.filter((u) => u > door.a + 60 && u + T < door.c - 60) : [];
   const studs = [0, ...full, ...kings, L - T].sort((a, c) => a - c).filter((u, i, l) => i === 0 || u - l[i - 1] >= T - 0.01);
-  const A = axes(b, { o: [-L / 2, 0, 0] }), layers = p.cover === 'plywood' ? [['plywood', 12], ['plasterboard', 13]] : [['plasterboard', 13]];
+  const A = axes(b, { o: [-L / 2, 0, 0] });
+  /** @type {[string, number][]} from the studs outwards */
+  const layers = p.cover === 'plywood' ? [['plywood', 12], ['plasterboard', 13]] : [['plasterboard', 13]];
   return { p, b, A, L, H, D, cc, W, door, studs, cripples, layers, face: layers.reduce((s, l) => s + l[1], 0) };
 }
 

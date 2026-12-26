@@ -1,7 +1,7 @@
 // Built-in cupboard under a sloping roof: frames that follow the pitch, a floor and shelves of boards, inset doors between the
 // posts and a casing that closes the front against roof and walls. The bays are open to each other, so skis and Christmas
 // boxes can lie across. The cupboard carries only itself: nothing hangs on the roof or pierces its vapour barrier.
-import { deg, rad } from '../core/geo.js';
+import { rad } from '../core/geo.js';
 import { axes, distribution, layer } from '../blocks/basis.js';
 import { boardedLeaf, tongueBoards } from '../blocks/boarded.js';
 import { finishParameter, number } from '../blocks/parameters.js';
@@ -105,13 +105,12 @@ function endPanel({ b, A, W, D, zt, p }, s) {
   b.begin('End panel', 'upright boards inside the end frame, tops along the roof');
   const u0 = s < 0 ? P : W - P - 12, face = s < 0 ? P + 12 : W - P - 12, v1 = D - BACK, rows = distribution(F, v1, 85, 0, 'full');
   const h = P / Math.cos(rad(p.pitch));
-  for (const [i, q] of rows.entries()) {
+  for (const q of rows) {
     A.part('End board', '12x85', [[q.a0, ZF], [q.a1, ZF], [q.a1, zt(q.a1)], [q.a0, zt(q.a0)]].map(([v, z]) => [u0, v, z]), [1, 0, 0], [0, 0, 1], { groups: ['tongueGroove'], rip: q.rip, ripCuts: q.rip ? 1 : 0, angleB: p.pitch, works: true, remark: 'stands on the floorboards' });
     // nails near the top into the roof rail or the posts, and at the bottom into the floorboard behind the board: in the corner
     const v = Math.min(Math.max((q.a0 + q.a1) / 2, F + 12), v1 - 12);
     for (const dv of [-14, 14]) if (v + dv > q.a0 + 5 && v + dv < q.a1 - 5) b.hole({ pos: A.p(face, v + dv, zt(v + dv) - h * 0.5), dir: A.d(s, 0, 0), d: 1.6, L: 40, label: 'finishing nail (dyckert) into roof rail or post' });
     b.glueSeamLine(A.p(face - s * -6, q.a0 + 4, ZF), A.p(face - s * -6, q.a1 - 4, ZF));
-    void i;
   }
   b.glue(1);
   b.end();
@@ -119,7 +118,7 @@ function endPanel({ b, A, W, D, zt, p }, s) {
 
 /** Shelves per bay on cleats against the frames; as deep as the roof allows. */
 function shelves(c) {
-  const { p, b, A, W, D, H, tan, n, bw, x, hb, vR } = c, m = p.shelves;
+  const { p, b, A, H, tan, n, bw, x, hb, vR } = c, m = p.shelves;
   let made = 0, deep = 0;
   for (let i = 1; i <= m; i++) {
     const z = Math.round(ZF + (i * (hb - ZF)) / (m + 1)), vs = Math.min(vR + P, (H - CLEAR - z - TB) / tan);
@@ -140,7 +139,6 @@ function shelves(c) {
     }
     b.end();
   }
-  void W; void D;
   if (made) b.bending({ name: 'Shelf (20 kg in the middle)', L: bw, t: TB, w: 118, n: Math.max(1, Math.floor(deep / 120)), P: 200, duration: 'long' });
 }
 
@@ -161,13 +159,13 @@ function door({ b, A, n, bw, x, hb }, j) {
 function casing({ b, A, W, H, hb }) {
   b.begin('Casing', 'closes the front against the roof and the walls');
   const zc = hb + 8, h = H - 2 - zc;
-  A.block('Top casing', '21x118', [-40, -TB, zc], [W + 40, 0, zc + h], { rip: h, ripCuts: 1, visible: 'front', remark: 'plane the top edge to the roof pitch and scribe it to the lining' });
+  A.block('Top casing', '21x118', [-21, -TB, zc], [W + 21, 0, zc + h], { rip: h, ripCuts: 1, visible: 'front', remark: 'plane the top edge to the roof pitch and scribe it to the lining' });
   const row = (a, c, d) => { const n = Math.max(2, Math.ceil((c - a) / d) + 1); return Array.from({ length: n }, (_, i) => a + (i * (c - a)) / (n - 1)); };
   for (const u of row(20, W - 20, 500)) for (const z of [hb + 18, hb + 34]) b.hole({ pos: A.p(u + (z > hb + 20 ? 8 : 0), -TB, z), dir: A.d(0, 1, 0), d: 1.6, L: 50, label: 'finishing nail (dyckert) into head rail and posts, filled' });
   for (const [u, s] of [[0, -1], [W, 1]]) {
-    A.block('Side casing', '21x69', [u - s * 20, -TB, 0], [u + s * 40, 0, zc], { rip: 60, ripCuts: 1, visible: 'front', remark: 'scribe to the wall or skirting' });
+    A.block('Side casing', '21x43', [u + s * 21, -TB, 0], [u - s * 22, 0, zc], { visible: 'front', remark: 'scribe to the wall or skirting' });
     for (const z of row(60, zc - 40, 350)) b.hole({ pos: A.p(u - s * 10, -TB, z), dir: A.d(0, 1, 0), d: 1.6, L: 50, label: 'finishing nail (dyckert) into head rail and posts, filled' });
-    b.glueSeamLine(A.p(u - s * 18, -TB / 2, zc), A.p(u + s * 38, -TB / 2, zc)); b.glue(1);
+    b.glueSeamLine(A.p(u + s * 19, -TB / 2, zc), A.p(u - s * 20, -TB / 2, zc)); b.glue(1);
   }
   b.article('panelPin', 1, 'casing and end panels');
   b.end();
@@ -177,11 +175,12 @@ function info({ p, b, A, W, H, D, tan, bw, hb }) {
   const e = 260, R = (v, z) => [v, z + 3];
   b.cladding({ name: 'Roof lining (for orientation)', poly: [R(-e, H + e * tan), R(D, H - D * tan), R(D, H - D * tan + 25), R(-e, H + e * tan + 25)].map(([v, z]) => A.p(-120, v, z)), n: [1, 0, 0], as: A.d(0, -1, 0).map((q, i) => (i === 2 ? tan : q)), t: W + 240, colour: '#cfcfcf', kg: 0, seeThrough: 0.45 });
   b.size('front', A.p(0, 0, 0), A.p(W, 0, 0), 'h', 'lower', 0);
-  b.size('front', A.p(-40, 0, 0), A.p(-40, 0, H), 'v', 'left', 0);
+  b.size('front', A.p(-21, 0, 0), A.p(-21, 0, H), 'v', 'left', 0);
   b.size('side', A.p(0, 0, 0), A.p(0, D, 0), 'h', 'lower', 0);
   b.size('side', A.p(0, D, 0), A.p(0, D, H - D * tan), 'v', 'right', 0);
   b.text('side', A.p(0, D * 0.45, H - D * 0.3 * tan), `${p.pitch}°`);
   b.infoLine('Doors', `${p.bays && Math.round(bw - 4)} × ${Math.round(hb - 4 - RAIL)} mm, open to the room, where the roof is higher`);
+  b.infoLine('Width with the casing', `${W + 42} mm: leave 21 mm to each side wall`);
   b.infoLine('Height at the back', `${Math.round(H - D * tan)} mm`);
   b.message('info', 'The roof is not touched: 10 mm of air between the timber and the lining. Do not screw into the roof lining, because behind it are the vapour barrier and the insulation, and never fill the ventilated gap above the insulation.');
   b.message('info', 'An open eaves space behind the lining is cold: put the cupboard only where floor, back and roof are insulated and airtight. Keep a hatch free when you need to reach pipes or cables behind it.');
@@ -191,5 +190,4 @@ function info({ p, b, A, W, H, D, tan, bw, hb }) {
   b.step('Nail the end panels inside the outer frames, screw on the shelf cleats and lay the shelves.');
   b.step('Glue and screw the doors flat on a table. Hang them with 2 mm of play all round on hinges, fit the handles and set the catches.');
   b.step('Scribe the casing to the roof and the walls and nail it on. Fill, sand and paint.');
-  void deg;
 }

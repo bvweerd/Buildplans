@@ -40,7 +40,7 @@ export default {
   fixMat: () => 'galvanised',
   build(p, b) {
     const c = floorLayout(p, b);
-    b.begin('Joists', 'joists and rim joists on the supports, noggings between them');
+    b.begin('Joists', 'joists on the supports, with end blocks and noggings between them');
     joists(c);
     if (p.insulation) insulation(c);
     b.end();
@@ -70,21 +70,22 @@ function floorLayout(p, b) {
 }
 
 function joists({ b, A, Y, L, h, xs, span }) {
-  const size = `45x${h}`, zs = [25, h / 2, h - 25], zz = h > 180 ? [25, h * 0.36, h * 0.64, h - 25] : zs;
-  for (const [y, s] of [[0, 1], [Y - T, -1]]) {
-    A.block('Rim joist', size, [0, y, 0], [L, y + T, h], { remark: 'on the support, over the ends of the joists; crown up' });
-    for (const x of xs) for (const z of zz) b.screw({ pos: A.p(x + T / 2 + (z > h / 2 ? 9 : -9), s > 0 ? y : y + T, z), dir: A.d(0, s, 0), through: T, receive: 500, insertion: 75, type: 'structuralScrew6', label: 'rim joist–joist' });
+  const size = `45x${h}`, near = (i) => (i % 2 ? BEAR / 2 + 2 : 1);       // place of the end block in bay i, from the end of the joists
+  for (const [i, x] of xs.entries()) {
+    A.block('Joist', size, [x, 0, 0], [x + T, Y, h], { remark: 'crown up; 95 mm on each support' });
+    // slanting screw in the free half of the bearing: in the bay on the left, for the first joist on the right
+    const bay = i ? i - 1 : 0, s = i ? 1 : -1, y = near(bay) > T ? 23 : 72;
+    for (const v of [y, Y - y]) b.hole({ pos: A.p(i ? x : x + T, v, 45), dir: A.d(s * 0.5, 0, -0.866), d: 6, L: 52, label: 'structural screw 6 × 120 at a slant into the support' });
   }
-  for (const x of xs) {
-    A.block('Joist', size, [x, T, 0], [x + T, Y - T, h], { remark: 'crown up; at least 45 mm on the support' });
-    for (const [y, s] of [[BEAR - 15, -1], [Y - BEAR + 15, 1]]) b.hole({ pos: A.p(x, y, 45), dir: A.d(0.5, s * 0.1, -0.86), d: 6, L: 52, label: 'structural screw 6 × 120 at a slant into the support' });
-  }
-  // noggings: a row halfway (two rows over a longer span), staggered so every one is screwed straight through the joists
+  const nogging = (name, i, y, remark) => {
+    A.block(name, size, [xs[i] + T, y, 0], [xs[i + 1], y + T, h], { remark });
+    for (const [x, s] of [[xs[i], 1], [xs[i + 1] + T, -1]]) for (const z of [30, h - 30]) b.screw({ pos: A.p(x, y + T / 2, z), dir: A.d(s, 0, 0), through: T, receive: 200, insertion: 55, type: 'structuralScrew5', label: `joist–${name.toLowerCase()}` });
+  };
+  // rows halfway (two over a longer span) and on the supports, staggered so every piece is screwed straight through the joists
   const rows = span > 3300 ? [1 / 3, 2 / 3] : span > 2000 ? [0.5] : [];
-  for (const f of rows) for (let i = 0; i + 1 < xs.length; i++) {
-    const y = f * Y - T / 2 + (i % 2 ? 1 : -1) * 32;
-    A.block('Nogging', size, [xs[i] + T, y, 0], [xs[i + 1], y + T, h], { remark: 'staggered by 64 mm, so both ends take straight screws' });
-    for (const [x, s] of [[xs[i], 1], [xs[i + 1] + T, -1]]) for (const z of [30, h - 30]) b.screw({ pos: A.p(x, y + T / 2, z), dir: A.d(s, 0, 0), through: T, receive: 200, insertion: 55, type: 'structuralScrew5', label: 'joist–nogging' });
+  for (let i = 0; i + 1 < xs.length; i++) {
+    for (const f of rows) nogging('Nogging', i, f * Y - T / 2 + (i % 2 ? 1 : -1) * 32, 'staggered by 64 mm, so both ends take straight screws');
+    for (const y of [near(i), Y - near(i) - T]) nogging('End block', i, y, 'on the support, staggered: keeps the joist upright');
   }
 }
 
@@ -99,8 +100,8 @@ function insulation({ b, A, L, Y, h, xs }) {
   let m2 = 0;
   for (let i = 0; i + 1 < xs.length; i++) {
     const a = xs[i] + T, c = xs[i + 1];
-    b.cladding({ name: 'Stone wool', poly: [[a, T], [c, T], [c, Y - T], [a, Y - T]].map(([x, y]) => A.p(x, y, 0.5)), n: [0, 0, 1], as: [0, 1, 0], t, colour: '#d9cfa8', kg: ((c - a) * (Y - 2 * T) * t * 30) / 1e9 });
-    m2 += ((c - a) * (Y - 2 * T)) / 1e6;
+    b.cladding({ name: 'Stone wool', poly: [[a, BEAR], [c, BEAR], [c, Y - BEAR], [a, Y - BEAR]].map(([x, y]) => A.p(x, y, 0.5)), n: [0, 0, 1], as: [0, 1, 0], t, colour: '#d9cfa8', kg: ((c - a) * (Y - 2 * BEAR) * t * 30) / 1e9 });
+    m2 += ((c - a) * (Y - 2 * BEAR)) / 1e6;
   }
   b.article(`stoneWool${t}`, Math.ceil(m2 * 1.05 * 10) / 10, 'between the joists on the battens, cut 10 mm wider than the bay');
 }
@@ -146,7 +147,7 @@ function info({ p, b, A, L, Y, h, s, t, xs, calc, gap, span }) {
   else b.message('info', 'Between two heated rooms no vapour barrier is needed. Lay a strip of felt on the joists against creaking.');
   b.message('info', 'Not for a bathroom or laundry: solid boards move too much for tiles and waterproofing. Floor heating only with boards the maker approves for it.');
   b.step('Check that the supports are level and dry, lay a strip of roofing felt on them and mark the joists.');
-  b.step(`Set the joists with the crown up, screw the rim joists on and fix every joist at a slant to the support. ${span > 2000 ? 'Fit the noggings, staggered.' : 'No noggings are needed at this span.'}`);
+  b.step(`Set the joists with the crown up. Screw the bay at each wall together before you lift it in, because the wall is in the way afterwards; then fit the other end blocks${span > 2000 ? ' and noggings' : ''}, and fix every joist at a slant to the support.`);
   if (p.insulation) b.step('Screw the battens under the joists and lay the stone wool on them without gaps.');
   b.step(`Lay the first board with the groove to the wall and ${gap} mm of space, nail its edge where the skirting will cover it, and screw it at 45° through the tongue into every joist.`);
   b.step('Knock every next board tight with an offcut, screw it through its tongue, and measure to the opposite wall now and then. Rip the last board to width and draw it tight with a crowbar.');

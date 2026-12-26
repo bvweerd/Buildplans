@@ -25,15 +25,16 @@ export default {
     const s = p.direction === 'right' ? 1 : -1, W = p.openingWidth, H = p.openingHeight;
     // u: from the middle of the doorway to the parking side; v: into the wall (0 = wall)
     const A = axes(b, { u: [s, 0, 0] }), leaf = W + 2 * OVER, c = { p, b, A, W, H, leaf, zh: H + 10, z1: H + 45, front: -PT - GAP - 33 };
-    masonry(b, { D: 100, opening: [W, 0, H] });
+    const free = RAIL - W - LEG + 150;                         // wall beside the doorway on the parking side
+    masonry(b, { D: 100, opening: [W, 0, H], sides: s > 0 ? [350, free] : [free, 350] });
     portal(c); door(c); hardware(c); info(c);
   },
 };
 
 /** Legs beside the doorway and a header as long as the rail; everything into the studs. */
 function portal(c) {
-  const { b, A, W, zh, leaf } = c, A0 = A.sub({ o: [0, -50, 0] });          // the wall for orientation is 100 thick, front at −50
-  c.A = A0; c.u0 = -leaf / 2; c.u1 = c.u0 + Math.max(RAIL, 2 * leaf);
+  const { b, A, W, zh } = c, A0 = A.sub({ o: [0, -50, 0] });          // the wall for orientation is 100 thick, front at −50
+  c.A = A0; c.u0 = -W / 2 - LEG; c.u1 = c.u0 + RAIL;
   b.begin('Portal', 'legs and header on the wall; the header carries the door');
   for (const s of [-1, 1]) {
     const a = s < 0 ? -W / 2 - LEG : W / 2;
