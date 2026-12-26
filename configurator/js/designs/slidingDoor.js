@@ -27,7 +27,7 @@ export default {
     const A = axes(b, { u: [s, 0, 0] }), leaf = W + 2 * OVER, c = { p, b, A, W, H, leaf, zh: H + 10, z1: H + 45, front: -PT - GAP - 33 };
     const free = RAIL - W - LEG + 150;                         // wall beside the doorway on the parking side
     masonry(b, { D: 100, opening: [W, 0, H], sides: s > 0 ? [350, free] : [free, 350] });
-    portal(c); door(c); hardware(c); info(c);
+    portal(c); door(c); info(c);
   },
 };
 
@@ -35,7 +35,7 @@ export default {
 function portal(c) {
   const { b, A, W, zh } = c, A0 = A.sub({ o: [0, -50, 0] });          // the wall for orientation is 100 thick, front at −50
   c.A = A0; c.u0 = -W / 2 - LEG; c.u1 = c.u0 + RAIL;
-  b.begin('Portal', 'legs and header on the wall; the header carries the door');
+  b.begin('Portal', 'legs and header on the wall, rail on spacers on the header');
   for (const s of [-1, 1]) {
     const a = s < 0 ? -W / 2 - LEG : W / 2;
     A0.block('Portal leg', '45x95', [a, -PT, 0], [a + LEG, 0, zh], { visible: 'front', remark: 'flush with the side of the doorway, over the wall lining; round over the edges (r 3)' });
@@ -44,36 +44,32 @@ function portal(c) {
   A0.block('Rail header', '45x145', [c.u0, -PT, zh], [c.u1, 0, zh + HEAD], { visible: 'front', remark: 'on the legs; round over the edges (r 3)' });
   const n = Math.ceil((c.u1 - c.u0 - 120) / 450) + 1;
   for (let i = 0; i < n; i++) for (const z of [35, HEAD - 28]) b.hole({ pos: A0.p(c.u0 + 60 + (i * (c.u1 - c.u0 - 120)) / (n - 1), -PT, zh + z), dir: A0.d(0, 1, 0), d: 8, L: PT, label: 'structural screw 8 × 120 into a stud (find every stud; masonry: plug and frame screw 10 × 140), countersunk and plugged' });
+  rail(c);
   b.end();
 }
 
 /** The leaf, drawn closed in front of the doorway. */
 function door(c) {
   const { p, b, A, leaf, z1, front } = c;
-  b.begin('Sliding door', 'flat frame with pocket-hole screws, boards behind it');
+  b.begin('Sliding door', 'flat frame with pocket-hole screws, boards behind it, two hangers with wheels');
   b.newUnit();                                               // it hangs on the hangers, 10 mm from the portal
   const r = boardedLeaf(A, { u0: -leaf / 2, u1: leaf / 2, z0: 12, z1, v: front, size: '21x118', mid: 1000, braces: p.pattern === 'braces', hingeLeft: true });
   // handle on the closing side, 1000 mm high; a flush pull at the back passes the portal
   const uh = -leaf / 2 + 59;
   b.hardware({ id: 'pullHandle', pos: A.p(uh, front, 1080), n: A.d(0, -1, 0), as: [0, 0, 1], size: [200, 25, 4], label: 'door handle', explanation: 'front of the sliding door' });
   b.hardware({ id: 'flushPull', pos: A.p(uh + 50 + 22, r.back - 2, 1080), n: A.d(0, 1, 0), as: [0, 0, 1], size: [120, 40, 2], label: 'flush pull handle', explanation: 'back of the door, let in flush: it has to pass the portal at 10 mm' });
+  hangers(c);
   b.end();
   c.kg = r.kg;
 }
 
-/** Rail on the header, two hangers over the stiles, stops at both ends and the guide on the floor. */
-function hardware(c) {
-  const { p, b, A, leaf, z1, zh, front, u0, W } = c, zr = zh + 82, vr = front + 21;
-  b.begin('Rail and hangers', 'rail on spacers on the header; hangers through the stiles');
+/** Rail on the header, stops at both ends, the guide on the floor and the soft strips; part of the portal. */
+function rail(c) {
+  const { p, b, A, zh, front, u0, W } = c, zr = zh + 82, vr = front + 21;
   b.hardware({ id: 'barnRail', pos: A.p(u0 + RAIL / 2, vr, zr), n: A.d(0, -1, 0), as: A.d(1, 0, 0), size: [RAIL - 20, 40, 6], label: 'sliding rail', explanation: 'on spacers on the header against the wall, exactly level; 5 lag screws 8 × 60' });
   for (const x of [120, 535, 990, 1445, 1880]) {
     b.cladding({ name: 'Rail spacer', poly: [[-10, -10], [10, -10], [10, 10], [-10, 10]].map(([a, z]) => A.p(u0 + x + a, vr, zr + z)), n: A.d(0, 1, 0), as: A.d(1, 0, 0), t: -PT - vr, colour: '#2b2b2b', kg: 0 });
     b.hole({ pos: A.p(u0 + x, -PT, zr), dir: A.d(0, 1, 0), d: 6, L: PT - 3, label: 'lag screw 8 × 60 of the rail (pre-drill Ø6)' });
-  }
-  for (const s of [-1, 1]) {
-    const u = s * (leaf / 2 - 59);
-    b.hardware({ id: 'barnHanger', pos: A.p(u, front, (z1 - 190 + zr + 62) / 2), n: A.d(0, -1, 0), as: [0, 0, 1], size: [zr + 62 - z1 + 190, 40, 5], label: 'hanger with wheel', explanation: 'on the front of the stile, the wheel on the rail against the wall' });
-    for (const z of [z1 - 45, z1 - 150]) b.hole({ pos: A.p(u, front, z), dir: A.d(0, 1, 0), d: 11, L: 33, label: 'hole Ø11 for the bolt M10 of the hanger (cap nut countersunk at the back)' });
   }
   for (const u of [u0 + 25, u0 + RAIL - 25]) b.hardware({ id: 'railStop', pos: A.p(u, vr - 6, zr + 12), n: A.d(0, -1, 0), as: [0, 0, 1], size: [50, 30, 18], label: 'end stop', explanation: 'on the rail against the wall: the door stops 5 mm before the end' });
   b.hardware({ id: 'floorGuide', pos: A.p(W / 2 + LEG / 2, -PT, 14), n: A.d(0, -1, 0), as: A.d(1, 0, 0), size: [50, 28, 52], label: 'floor guide', explanation: 'on the floor beside the doorway against the wall: the leaf runs through it, open and closed' });
@@ -81,7 +77,16 @@ function hardware(c) {
     for (const u of [-W / 2 - LEG / 2, W / 2 + LEG / 2 - 25]) b.cladding({ name: 'Soft strip', poly: [[-6, 60], [6, 60], [6, c.H], [-6, c.H]].map(([a, z]) => A.p(u + a, -PT, z)), n: A.d(0, -1, 0), as: [0, 0, 1], t: GAP, colour: '#777777', kg: 0 });
     b.article('sealStrip', 1, 'brush or foam strip on the portal legs, 10 mm high');
   }
-  b.end();
+}
+
+/** Two hangers with wheels on the stiles, over the rail. */
+function hangers({ b, A, leaf, z1, zh, front }) {
+  const zr = zh + 82;
+  for (const s of [-1, 1]) {
+    const u = s * (leaf / 2 - 59);
+    b.hardware({ id: 'barnHanger', pos: A.p(u, front, (z1 - 190 + zr + 62) / 2), n: A.d(0, -1, 0), as: [0, 0, 1], size: [zr + 62 - z1 + 190, 40, 5], label: 'hanger with wheel', explanation: 'on the front of the stile, the wheel on the rail against the wall' });
+    for (const z of [z1 - 45, z1 - 150]) b.hole({ pos: A.p(u, front, z), dir: A.d(0, 1, 0), d: 11, L: 33, label: 'hole Ø11 for the bolt M10 of the hanger (cap nut countersunk at the back)' });
+  }
 }
 
 function info(c) {
