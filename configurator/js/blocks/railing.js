@@ -17,9 +17,9 @@ export function moveClear(x, taken, clear) {
   return x;
 }
 /** Left sides of the balusters between two post faces, equal gaps of at most 98 mm. */
-function balusters(a, c) {
-  const n = Math.max(0, Math.ceil((c - a - MAX_GAP) / (BW + MAX_GAP) - 1e-6)), gap = (c - a - n * BW) / (n + 1);
-  return Array.from({ length: n }, (_, i) => a + gap + i * (BW + gap));
+function balusters(a, c, bw = BW) {
+  const n = Math.max(0, Math.ceil((c - a - MAX_GAP) / (bw + MAX_GAP) - 1e-6)), gap = (c - a - n * bw) / (n + 1);
+  return Array.from({ length: n }, (_, i) => a + gap + i * (bw + gap));
 }
 
 /**
@@ -59,9 +59,11 @@ function straightRailing(A, { z, h, u: [ua, uc], posts, capping, bolts, foot }) 
 /**
  * Sloping railing beside a stair (axes and sizes S of stairs.js). v: outside of the stringer, side: ±1 (outwards).
  * top: { u } where the rails end; { post } the design has a post there (centre u of the screws), otherwise the last post stands
- * on the last tread. h: height above the nosings.
+ * on the last tread. h: height above the nosings. baluster: section; cleat: thickness of the tread cleat behind the first
+ * post (0: treads housed in the stringer); twoScrews: two per crossing of rail and baluster.
  */
-export function stairRailing(A, S, { v, side, h, top }) {
+export function stairRailing(A, S, { v, side, h, top, baluster = '28x45', cleat = RT, twoScrews = false }) {
+  const [BT, BW] = baluster.split('x').map(Number);
   const b = A.b, { g, k, nose, lower, n, r } = S, c1 = Math.hypot(1, k), high = RH * c1;
   const V = (x) => v + side * x;                                             // x outwards from the outside of the stringer
   const slab = (name, size, u0, u1, zLow, zTop, x0, x1, as, extra) => A.part(name, size, [[u0, zLow(u0)], [u1, zLow(u1)], [u1, zTop(u1)], [u0, zTop(u0)]].map(([u, z]) => [u, Math.min(V(x0), V(x1)), z]), [0, 1, 0], as, extra);
@@ -81,7 +83,7 @@ export function stairRailing(A, S, { v, side, h, top }) {
     const first = c === POST_AT, z0 = first ? 0 : lower(c) - 15, idx = Math.round((c - POST_AT) / g) + 1;
     slab('Stair railing post', '95x95', c - PW / 2, c + PW / 2, () => z0, (u) => nose(u) + h - 12, 0, PW, [0, 0, 1], { angleB: phi, remark: 'top sawn along the slope' });
     // below: through the cleat of the first tread, otherwise under the cleat
-    const zb = first ? Math.max(idx * r - 67.5, 45) : lower(c) + 40, inCleat = first ? RT : 0;
+    const zb = first ? Math.max(idx * r - 67.5, 45) : lower(c) + 40, inCleat = first ? cleat : 0;
     b.bolt({ pos: A.p(c, V(-RT - inCleat), zb), dir: A.d(0, side, 0), clamp: PW + RT + inCleat, d: inCleat ? 10 : 12, label: 'stringer–stair railing post' });
     b.bolt({ pos: A.p(c, V(-RT), nose(c) - 40), dir: A.d(0, side, 0), clamp: PW + RT, d: 12, label: 'stringer–stair railing post' });
   }
@@ -96,9 +98,9 @@ export function stairRailing(A, S, { v, side, h, top }) {
     }
   }
   const faces = [...posts.flatMap((c) => [c - PW / 2, c + PW / 2]), top.u];
-  for (let j = 1; j + 1 < faces.length; j += 2) for (const u of balusters(faces[j], faces[j + 1])) {
-    slab('Stair baluster', '28x45', u, u + BW, (x) => nose(x) + 25, (x) => nose(x) + h - 35, 0, BT, [0, 0, 1], { angleA: phi, angleB: phi, remark: 'ends sawn along the slope; 35 mm below the top of the handrail, so a hand fits round it' });
-    for (const [zf] of zs) b.screw({ pos: A.p(u + BW / 2, V(-RT), zf(u + BW / 2) + high / 2 - (zf === zs[1][0] ? 10 : 0)), dir: A.d(0, side, 0), through: RT, receive: BT, insertion: 15, type: 'structuralScrew5', label: 'stair rail–baluster (from inside)' });
+  for (let j = 1; j + 1 < faces.length; j += 2) for (const u of balusters(faces[j], faces[j + 1], BW)) {
+    slab('Stair baluster', baluster, u, u + BW, (x) => nose(x) + 25, (x) => nose(x) + h - 35, 0, BT, [0, 0, 1], { angleA: phi, angleB: phi, remark: 'ends sawn along the slope; 35 mm below the top of the handrail, so a hand fits round it' });
+    for (const [zf] of zs) for (const d of twoScrews ? [-1, 1] : [0]) b.screw({ pos: A.p(u + BW / 2 + d * 8, V(-RT), zf(u + BW / 2) + high / 2 - (zf === zs[1][0] ? 10 : 0) + d * 14), dir: A.d(0, side, 0), through: RT, receive: BT, insertion: 15, type: 'structuralScrew5', label: 'stair rail–baluster (from inside)' });
   }
 }
 

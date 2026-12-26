@@ -18,6 +18,7 @@ import slimChair from './slimChair.js';
 import swingBench from './swingBench.js';
 import sunLounger from './sunLounger.js';
 import bunkBed from './bunkBed.js';
+import { designs as innerStairs } from './innerStairs.js';
 import treeBench from './treeBench.js';
 import skiStand from './skiStand.js';
 import foldingPicnicTable from './foldingPicnic.js';
@@ -61,7 +62,7 @@ import { designs as sauna } from './sauna.js';
 import { designs as decorations } from './decorations.js';
 import { designs as variants } from './variants.js';
 
-export const CATEGORIES = ['Garden & patio', 'Living room', 'Kitchen & dining', 'Bedroom & kids\' room', 'Storage', 'Workshop', 'Bathroom & sauna', 'Doors & windows', 'Seasonal & decoration'];
+export const CATEGORIES = ['Garden & patio', 'Living room', 'Kitchen & dining', 'Bedroom & kids\' room', 'Storage', 'Workshop', 'Bathroom & sauna', 'Doors & windows', 'Stairs, walls & floors', 'Seasonal & decoration'];
 
 /** @type {import('../types').Design[]} */
 export const designs = [
@@ -70,6 +71,7 @@ export const designs = [
   swingBench, planter,
   sideTable, tvUnit, coffeeTableFlap, slimChair,
   wineRack, wallWineRack, foldingSawhorse,
+  ...innerStairs,
   ...tables, ...chairs,
   ...cabinets,
   ...kitchenCabinets,
