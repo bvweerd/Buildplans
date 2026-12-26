@@ -374,9 +374,9 @@ function detail(res, r, x, y, s, width) {
   const Lu = Math.max(...prof.map((p) => p[0])), Wv = Math.max(...prof.map((p) => p[1]));
   const height = Wv * s;
   // the column of the detail is `width` wide: a longer remark is wrapped, a longer text beside the part goes under it
-  const fits = (/** @type {string} */ t, room, k = 0.48) => once(t).length * 2.2 * k <= room;
+  const fits = (/** @type {string} */ t, room, k = 0.46) => once(t).length * 2.2 * k <= room;
   const wrapped = (t, size) => wrap(t, Math.floor((width - 8) / (size * 0.48)));
-  const remark = r.remark ? (fits(r.remark, width - 8, 0.5) ? [r.remark] : wrapped(r.remark, 2.3)) : [];
+  const remark = r.remark ? (fits(r.remark, width - 8, 0.48) ? [r.remark] : wrapped(r.remark, 2.3)) : [];
   const top = r.remark ? 20 + (remark.length - 1) * 3 : 16;
   const ox = x + 10, oy = y + top + height; // v up
   const map = ([u, v]) => [ox + u * s, oy - v * s];
@@ -490,7 +490,7 @@ function detail(res, r, x, y, s, width) {
     for (const [label, l] of per) {
       const nEx = new Set(l.map((e) => e.copyItem)).size, part = r.parts.length > 1 && nEx < r.parts.length ? ` (at ${nEx} of the ${r.parts.length})` : r.parts.length > 1 ? ' (each)' : '';
       const us = [...new Set(l.map((e) => rnd(e.u)))].sort((a, c) => a - c);
-      if (beside(yy, `${l.length / Math.max(1, nEx)}× ${label}${part}: centre at ${us.join(' / ')} mm`, { fill: '#333', weight: 'bold' }, 0.52)) yy -= 3;
+      if (beside(yy, `${l.length / Math.max(1, nEx)}× ${label}${part}: centre at ${us.join(' / ')} mm`, { fill: '#333', weight: 'bold' }, 0.5)) yy -= 3;
     }
   }
   let toH = top + height + 6 + level * 7 + (level ? 3 : 0);
@@ -533,7 +533,7 @@ function pagesComponents(res, start, options) {
   const s = 1 / chooseScale(Math.min(200 / maxL, 0.2));
   const twoCol = maxL * s <= 92;
   const colX = twoCol ? [16, 140] : [16];
-  const widths = twoCol ? [121, 127] : [251];             // up to the next column or the parts list
+  const widths = twoCol ? [124, 128] : [252];             // up to the next column or the parts list
   const pages = [];
   let out = '', ys = colX.map(() => 16);
   const flush = () => { pages.push(out); out = ''; ys = colX.map(() => 16); };
