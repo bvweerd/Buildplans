@@ -17,6 +17,7 @@ import coffeeTableFlap from './coffeeTableFlap.js';
 import slimChair from './slimChair.js';
 import { designs as homeFurniture } from './homeFurniture.js';
 import swingBench from './swingBench.js';
+import { designs as gardenAndPlay } from './gardenAndPlay.js';
 import sunLounger from './sunLounger.js';
 import bunkBed from './bunkBed.js';
 import { designs as innerStairs } from './innerStairs.js';
@@ -89,6 +90,7 @@ export const designs = [
   workbench,
   ...workshopTools,
   picnicTable, foldingPicnicTable, gardenBench, loungeBench, cornerLoungeBench, sunLounger, treeBench, skiStand, ...frames,
+  ...gardenAndPlay,
   swingBench, planter,
   ...kidsAndAnimals,
   sideTable, tvUnit, coffeeTableFlap, slimChair,
