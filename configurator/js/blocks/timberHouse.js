@@ -16,7 +16,7 @@ import { boltsM10, CP, footingSide, GAMMA, GROUND, rafterLoad, snowShape, tieFor
 import { template } from '../language.js';
 
 // positions (lower side) of rails/joists of width w between a0 and a1, at most c centres, the first and last at the edge
-const spacing = (a0, a1, w, c = 600) => { const n = Math.max(1, Math.ceil((a1 - a0 - w) / c - 1e-9)), s = (a1 - a0 - w) / n; return Array.from({ length: n + 1 }, (_, i) => a0 + i * s); };
+export const spacing = (a0, a1, w, c = 600) => { const n = Math.max(1, Math.ceil((a1 - a0 - w) / c - 1e-9)), s = (a1 - a0 - w) / n; return Array.from({ length: n + 1 }, (_, i) => a0 + i * s); };
 const G_ROOF = 0.35;                                             // own weight of the roof: shingles, råspont, rafters (kN/m²)
 
 /** Sizes, roof geometry and the openings (door, windows in front and at the sides), adjusted when something does not fit. */
@@ -70,7 +70,7 @@ export function houseLayout(p, b) {
 export function foundation(c) {
   const { b, L, X, tP, ts, yw, zB0, hV, zV, group, TREATED } = c;
   b.begin('Foundation and joists', 'edge beams on concrete footings, floor joists between them');
-  const xVB = spacing(-X + tP, X - tP, ts);   // positions of the floor joists
+  const xVB = [...spacing(-X + tP, X - tP, ts), ...(c.extraJoists ?? [])];   // positions of the floor joists
   const nP = Math.max(2, Math.ceil((L - 2 * tP) / 1500) + 1);
   for (const s of [-1, 1]) {
     const y0 = s < 0 ? -yw : yw - ts;
@@ -130,7 +130,7 @@ export function wall(c, name, A, u0, u1, open) {
   };
   const free = (su) => open.every((o) => su + ts <= o.u0 - 2 * ts - 5 || su >= o.u1 + 2 * ts + 5);
   const regPos = spacing(u0, u1, ts);
-  for (const su of regPos) if (free(su)) stud('Stud', su, zs1, zb0);
+  for (const su of [...regPos, ...(c.extraStuds?.[name] ?? [])]) if (free(su)) stud('Stud', su, zs1, zb0);
   for (const o of open) {
     const hO = hOv(o.u1 - o.u0), zLow0 = zV + o.z0, zLow1 = zV + o.z1, zh1 = zLow1 + hO;
     // full studs and cripple studs (up to the lintel)
