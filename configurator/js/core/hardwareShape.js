@@ -110,6 +110,12 @@ export function hardwareShape(b, e) {
       cylinder(b, 'hook knob', add(add(top, mul(n, 47)), mul(as, 18)), as, 7, 6, DARK);
       break;
     }
+    case 'barnHanger': {
+      // wheel Ø56 behind the top of the strap, running on the rail
+      cylinder(b, 'hanger wheel', add(add(pos, mul(as, l / 2 - 14)), mul(n, -28)), n, 28, 20, DARK);
+      cylinder(b, 'hanger bolt', add(top, mul(as, l / 2 - 14)), n, 7, 6, '#777');
+      break;
+    }
     case 'foldingConsole': {
       // L bracket: second leg under the top
       smallBlock(b, 'bracket arm', add(pos, mul(as, l / 2)), mul(n, 1), as, 250, w, 4);
