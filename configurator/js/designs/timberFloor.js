@@ -1,5 +1,5 @@
 // Timber floor: joists between two supports that are already there, solid tongue-and-groove floorboards screwed out of sight
-// through the tongue, rows of noggings, optional battens and stone wool below, skirting over the expansion gap.
+// through the tongue, rows of noggings, optional battens and mineral wool below, skirting over the expansion gap.
 // Load: 2.0 kN/m² (dwelling, EN 1991-1-1 category A) + own weight. Stiffness: L/300 under full load, and at most 1.5 mm under
 // one person of 100 kg (the usual Swedish limit); how far the boards spread that load follows the UK national annex to
 // EN 1995-1-1 (NA.2.7.2, k_dist). Prices and sizes of the boards: Hornbach and Bygghemma, read 2026-12-26.
@@ -8,6 +8,8 @@ import { axes } from '../blocks/basis.js';
 import { tongueBoards } from '../blocks/boarded.js';
 import { finishParameter, number } from '../blocks/parameters.js';
 
+/** Mineral wool for studs, kg/m³ (Isover 37: 13–15, Bauhaus 2026-12-26). */
+const WOOL = 15;
 const T = 45, BEAR = 95, Q = 2.0, G = 0.5, HEIGHTS = [145, 170, 195, 220], SPACINGS = [600, 400, 300];
 
 /** Does a joist 45 × h at distance s carry a clear span L? boardT: thickness of the floorboards across it. */
@@ -32,7 +34,7 @@ export default {
     { id: 'joistDistance', label: 'Joist spacing', group: 'Construction', type: 'choice', defaultValue: '600', options: SPACINGS.map((s) => ({ value: String(s), label: `${s} mm` })) },
     { id: 'board', label: 'Floorboards', group: 'Material', type: 'choice', defaultValue: '25x137', options: ['25x137', '25x159', '25x183'].map((m) => ({ value: m, label: `${m.replace('x', ' × ')} mm (visible width)` })) },
     { id: 'below', label: 'Below the floor', group: 'Construction', type: 'choice', defaultValue: 'heated', options: [{ value: 'heated', label: 'heated room' }, { value: 'cold', label: 'crawl space or cold room' }] },
-    { id: 'insulation', label: 'Stone wool between the joists', group: 'Construction', type: 'tick', defaultValue: false, hint: 'on battens under the joists; against sound, or against cold from below' },
+    { id: 'insulation', label: 'Mineral wool between the joists', group: 'Construction', type: 'tick', defaultValue: false, hint: 'on battens under the joists; against sound, or against cold from below' },
     { id: 'skirting', label: 'Skirting boards', group: 'Construction', type: 'tick', defaultValue: true },
     finishParameter('lacquer'),
   ],
@@ -89,18 +91,18 @@ function joists({ b, A, Y, L, h, xs, span }) {
   }
 }
 
-/** Battens under the joists, between the supports, with stone wool on them. */
+/** Battens under the joists, between the supports, with mineral wool on them. */
 function insulation({ b, A, L, Y, h, xs }) {
   const free = Y - 2 * BEAR, n = Math.max(1, Math.ceil((free - 110) / 400)), t = [95, 70, 45].find((x) => x <= h - 25);
   for (let i = 0; i <= n; i++) {
     const y = BEAR + 20 + (i * (free - 110)) / n;
-    A.block('Ceiling batten', '28x70', [0, y, -28], [L, y + 70, 0], { groups: ['batten'], remark: 'under the joists: carries the stone wool, and a ceiling if you want one' });
+    A.block('Ceiling batten', '28x70', [0, y, -28], [L, y + 70, 0], { groups: ['batten'], remark: 'under the joists: carries the mineral wool, and a ceiling if you want one' });
     for (const x of xs) for (const d of [-20, 20]) b.screw({ pos: A.p(x + T / 2, y + 35 + d, -28), dir: [0, 0, 1], through: 28, receive: h, insertion: 42, type: 'structuralScrew5', label: 'ceiling batten–joist (from below)' });
   }
   let m2 = 0;
   for (let i = 0; i + 1 < xs.length; i++) {
     const a = xs[i] + T, c = xs[i + 1];
-    b.cladding({ name: 'Stone wool', poly: [[a, BEAR], [c, BEAR], [c, Y - BEAR], [a, Y - BEAR]].map(([x, y]) => A.p(x, y, 0.5)), n: [0, 0, 1], as: [0, 1, 0], t, colour: '#d9cfa8', kg: ((c - a) * (Y - 2 * BEAR) * t * 30) / 1e9 });
+    b.cladding({ name: 'Mineral wool', poly: [[a, BEAR], [c, BEAR], [c, Y - BEAR], [a, Y - BEAR]].map(([x, y]) => A.p(x, y, 0.5)), n: [0, 0, 1], as: [0, 1, 0], t, colour: '#d9cfa8', kg: ((c - a) * (Y - 2 * BEAR) * t * WOOL) / 1e9 });
     m2 += ((c - a) * (Y - 2 * BEAR)) / 1e6;
   }
   b.article(`mineralWool${t}`, Math.ceil(m2 * 1.05 * 10) / 10, 'between the joists on the battens, cut 10 mm wider than the bay');
@@ -143,12 +145,12 @@ function info({ p, b, A, L, Y, h, s, t, xs, calc, gap, span }) {
   for (const x of HEIGHTS) b.infoLine(`Largest span 45 × ${x} mm`, `${SPACINGS.map((d) => `${largestSpan(x, d, t)} mm`).join(' / ')} (joists ${SPACINGS.join(' / ')} mm apart)`);
   b.infoLine('Expansion gap', `${gap} mm all round, under the skirting`);
   b.message('warning', 'This floor is a bearing part of the house and rests on supports that have to be there already (a wall plate, a beam, a foundation wall). Have a structural engineer check the joists and the supports before you build; the figures here are a first calculation for 200 kg/m².');
-  if (p.below === 'cold') b.message(p.insulation ? 'info' : 'warning', p.insulation ? 'Cold below: 95 mm of stone wool is little for a heated room. Fill the whole joist height, with an airtight layer under the floorboards on the warm side and a windproof board below; keep a crawl space ventilated and lay plastic on the ground. Ask for a moisture check.' : 'Cold below the floor: choose the stone wool, otherwise the floor is cold and damp can condense on it.');
+  if (p.below === 'cold') b.message(p.insulation ? 'info' : 'warning', p.insulation ? 'Cold below: 95 mm of mineral wool is little for a heated room. Fill the whole joist height, with an airtight layer under the floorboards on the warm side and a windproof board below; keep a crawl space ventilated and lay plastic on the ground. Ask for a moisture check.' : 'Cold below the floor: choose the mineral wool, otherwise the floor is cold and damp can condense on it.');
   else b.message('info', 'Between two heated rooms no vapour barrier is needed. Lay a strip of felt on the joists against creaking.');
   b.message('info', 'Not for a bathroom or laundry: solid boards move too much for tiles and waterproofing. Floor heating only with boards the maker approves for it.');
   b.step('Check that the supports are level and dry, lay a strip of roofing felt on them and mark the joists.');
   b.step(`Set the joists with the crown up. Screw the bay at each wall together before you lift it in, because the wall is in the way afterwards; then fit the other end blocks${span > 2000 ? ' and noggings' : ''}, and fix every joist at a slant to the support.`);
-  if (p.insulation) b.step('Screw the battens under the joists and lay the stone wool on them without gaps.');
+  if (p.insulation) b.step('Screw the battens under the joists and lay the mineral wool on them without gaps.');
   b.step(`Lay the first board with the groove to the wall and ${gap} mm of space, nail its edge where the skirting will cover it, and screw it at 45° through the tongue into every joist.`);
   b.step('Knock every next board tight with an offcut, screw it through its tongue, and measure to the opposite wall now and then. Rip the last board to width and draw it tight with a crowbar.');
   b.step(`Sand the floor and lacquer it three times.${p.skirting ? ' Nail the skirting to the wall, never to the floor: the floor has to slide under it.' : ''}`);

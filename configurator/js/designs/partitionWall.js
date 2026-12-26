@@ -1,15 +1,17 @@
 // Partition wall that carries nothing: sole and top plate, studs at 450 or 600, a door opening with a header, plasterboard on
-// both sides and stone wool between. Seams of the boards lie on a stud. Practice: Swedish stud walls (regelvägg cc 450/600,
+// both sides and mineral wool between. Seams of the boards lie on a stud. Practice: Swedish stud walls (regelvägg cc 450/600,
 // 13 mm plasterboard 900 or 1200 wide); wall thickness fits the frames of the interior door design (95, 120, 145).
 import { axes } from '../blocks/basis.js';
 import { number, sizeChoice } from '../blocks/parameters.js';
 
+/** Mineral wool for studs, kg/m³ (Isover 37: 13–15, Bauhaus 2026-12-26). */
+const WOOL = 15;
 const T = 45, FLOOR_GAP = 10;
 const DOORS = ['none', '7', '8', '9', '10'];
 
 export default {
   id: 'partitionWall', name: 'Partition wall with door opening', sv: 'Innervägg med dörröppning', category: 'Stairs, walls & floors', outside: false,
-  description: 'Stud wall to divide a room, with a door opening in module size, plasterboard on both sides and stone wool. It carries no load of the house.',
+  description: 'Stud wall to divide a room, with a door opening in module size, plasterboard on both sides and mineral wool. It carries no load of the house.',
   parameters: [
     number('width', 'Length of the wall', 1200, 5300, 3600),
     number('height', 'Room height', 2200, 2500, 2400, { hint: 'floor to ceiling' }),
@@ -18,7 +20,7 @@ export default {
     sizeChoice('stud', 'Studs', '45x70', ['45x70', '45x95'], 'Construction'),
     { id: 'studDistance', label: 'Stud spacing', group: 'Construction', type: 'choice', defaultValue: '600', options: [{ value: '450', label: '450 mm (boards 900 wide)' }, { value: '600', label: '600 mm (boards 1200 wide)' }] },
     { id: 'cover', label: 'Boards on each side', group: 'Construction', type: 'choice', defaultValue: 'plasterboard', options: [{ value: 'plasterboard', label: 'plasterboard 13 mm' }, { value: 'plywood', label: 'plywood 12 mm + plasterboard 13 mm (hang things anywhere)' }] },
-    { id: 'insulation', label: 'Stone wool between the studs', group: 'Construction', type: 'tick', defaultValue: true, hint: 'mainly against sound' },
+    { id: 'insulation', label: 'Mineral wool between the studs', group: 'Construction', type: 'tick', defaultValue: true, hint: 'mainly against sound' },
     { id: 'skirting', label: 'Skirting boards', group: 'Construction', type: 'tick', defaultValue: true },
   ],
   groups: () => ['structural', 'planed'],
@@ -94,12 +96,12 @@ function wallStuds({ p, b, A, L, H, D, door, studs, cripples }) {
   }
 }
 
-/** Stone wool in every bay, cut 10 mm oversize. */
+/** Mineral wool in every bay, cut 10 mm oversize. */
 function wallInsulation({ b, A, L, H, D, door, studs, cripples }) {
   let m2 = 0;
   const batt = (a, c, z0, z1) => {
     if (c - a < 15 || z1 - z0 < 15) return;
-    b.cladding({ name: 'Stone wool', poly: [[a, z0], [c, z0], [c, z1], [a, z1]].map(([u, z]) => A.p(u, -D / 2, z)), n: [0, 1, 0], as: [0, 0, 1], t: D, colour: '#d9cfa8', kg: ((c - a) * (z1 - z0) * D * 30) / 1e9 });
+    b.cladding({ name: 'Mineral wool', poly: [[a, z0], [c, z0], [c, z1], [a, z1]].map(([u, z]) => A.p(u, -D / 2, z)), n: [0, 1, 0], as: [0, 0, 1], t: D, colour: '#d9cfa8', kg: ((c - a) * (z1 - z0) * D * WOOL) / 1e9 });
     m2 += ((c - a) * (z1 - z0)) / 1e6;
   };
   for (let i = 0; i + 1 < studs.length; i++) if (!door || Math.abs(studs[i] + T - door.a) > 1) batt(studs[i] + T, studs[i + 1], T, H - T);
@@ -166,6 +168,6 @@ function wallInfo({ p, b, A, L, H, D, door, face, layers, cc }) {
   b.step('Mark the wall on the floor, plumb it up to the ceiling and look for pipes and cables. Screw the sole plate (not in the doorway) and the top plate down, on sealing strip.');
   b.step(`Fix the end studs to the walls. Cut every stud to its own length and screw it at a slant to both plates, ${cc} mm centre to centre from the left, so the board seams fall on a stud.`);
   if (door) b.step('Set the door studs plumb on both sides of the opening, fit the header at 2100 mm above the finished floor and the cripple studs above it.');
-  b.step(`Board one side: upright, 10 mm above the floor, a screw every 200 mm.${p.insulation ? ' Have the cables laid, press the stone wool in without gaps and board the other side.' : ' Have the cables laid and board the other side.'}`);
+  b.step(`Board one side: upright, 10 mm above the floor, a screw every 200 mm.${p.insulation ? ' Have the cables laid, press the mineral wool in without gaps and board the other side.' : ' Have the cables laid and board the other side.'}`);
   b.step(`Fill the seams with paper tape and filler, sand and paint.${door ? ' Fit the door with its frame and architraves (design "Interior door with frame").' : ''}${p.skirting ? ' Nail the skirting boards on last.' : ''}`);
 }

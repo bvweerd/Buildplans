@@ -203,6 +203,33 @@ test('typing goes on while the design changes', async (u) => {
   assert.equal(await u.page.evaluate(() => document.activeElement.outerHTML), at, 'the focus stays');
 }, { sizes: ['desktop'] });
 
+test('the shadow follows every change of the model', async (u) => {
+  await u.open();
+  // turning does not draw the shadow again; after a change the picture has to be the same as with a fresh shadow
+  await u.page.evaluate(async () => {
+    const { Viewer } = await import(new URL('js/output/viewer3d.js', location.href).href), render = Viewer.prototype.render;
+    Viewer.prototype.render = function () { /** @type {any} */ (window).viewer = this; render.call(this); };
+  });
+  const fresh = async (what) => {
+    await u.page.waitForFunction(() => 'viewer' in window);
+    const same = await u.page.evaluate(() => {
+      const v = /** @type {any} */ (window).viewer, png = () => { v.render(); return v.renderer.domElement.toDataURL(); }, shown = png();
+      v.renderer.shadowMap.needsUpdate = true;
+      return shown === png();
+    });
+    assert.ok(same, `old shadow after: ${what}`);
+  };
+  await u.fill('Length', 1500); await fresh('a size change');
+  const b = await u.page.locator('#viewer').boundingBox();
+  await u.page.mouse.move(b.x + b.width / 2, b.y + 40); await u.page.mouse.down(); await u.page.mouse.move(b.x + b.width / 2 + 90, b.y + 60, { steps: 4 }); await u.page.mouse.up();
+  await fresh('turning');
+  await u.page.locator('#explode').fill('0.5'); await fresh('exploded view');
+  await u.page.locator('#explode').fill('0'); await fresh('assembled again');
+  await u.pick3d(); await fresh('a picked part');
+  await u.button('Whole design').click();
+  await u.page.locator('#design').selectOption('nightstand'); await u.ready(); await fresh('another design');
+}, { sizes: ['desktop'] });
+
 test('choose by picture', async (u) => {
   await u.open('#carport');
   const pictures = u.page.locator('.field[data-param="lShape"] .pictures button');
