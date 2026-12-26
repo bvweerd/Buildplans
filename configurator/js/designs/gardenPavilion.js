@@ -61,7 +61,9 @@ function layout(p, b) {
   // hip: a triangle of roof on both sides, taken as an even load of 2/3 of the widest strip
   const Lh = (A / ch) / chh, tribH = (2 / 3) * (A / ch) * Math.sin(half), H = [95, 120, 145, 170].find((h) => fits(h, S, Lh, (qh * tribH) / 1000 / GAMMA.q)) ?? 170;
   const drop = ta * (S / 2) * Math.sin(half), zA = zb + A * ta + Math.max(H / ca, drop + H / chh);       // zA: underside of the boards in the middle
-  return { b, p, N, A, Ae, ta, ca, sa, ch, th, half, sides, corners, post, side, joist, zf, zp, zb, HB, H, hh, chh, sh: Math.sin(hh), drop, zA, lat, q, qh, trib, tribH, Lh, kf: N === 4 ? PW / 2 : 82.27 / 2 };
+  // fascia of 120, or 145 on higher rafters; what still sticks out below it is cut off the tails
+  const hF = H > 120 ? 145 : 120, zF = zA - (Ae + 22) * ta - 1;
+  return { hF, zF, b, p, N, A, Ae, ta, ca, sa, ch, th, half, sides, corners, post, side, joist, zf, zp, zb, HB, H, hh, chh, sh: Math.sin(hh), drop, zA, lat, q, qh, trib, tribH, Lh, kf: N === 4 ? PW / 2 : 82.27 / 2 };
 }
 
 /** Vertical plane through the axis and the corner after side i: the mitre of everything that runs round. */
@@ -199,7 +201,7 @@ function rafters(k) {
   const RE = (Ae - (S / 2) * Math.sin(k.half)) / ch, Rc = A / ch;
   for (const [i, { r, m }] of corners.entries()) {
     const h = [r[0] * sh, r[1] * sh, chh], o = sum(at(mul(m, -S / 2), zA - drop), mul(h, -H)), zu = (/** @type {number} */ x) => zh(x) - H / chh;
-    bar(b, { name: 'Hip rafter', section: `45x${H}`, ...KV, o, d: [r[0] * chh, r[1] * chh, -sh], h, n: m, ends: [{ p: mul(r, kf), n: r }, { p: mul(r, RE), n: r }], remark: 'upper end plumb against the king block, lower end plumb' });
+    bar(b, { name: 'Hip rafter', section: `45x${H}`, ...KV, o, d: [r[0] * chh, r[1] * chh, -sh], h, n: m, ends: [{ p: mul(r, kf), n: r }, { p: mul(r, RE), n: r }], tail: k.zF - k.hF, remark: 'upper end plumb against the king block, lower end plumb' });
     wedge(k, { r, m, off: 0, r0: (A - 90) / ch, r1: Rc, zu });
     for (const e of [-9, 9]) { const x = Rc - 52 / ch + 1.4 * e, z = zh(x); b.screw({ pos: at(sum(mul(r, x), mul(m, e)), z), dir: [0, 0, -1], through: z - zb, receive: k.HB, insertion: 65, type: kskr(z - zb + 65), label: 'hip rafter–ring beam (from above, through the wedge)' }); }
     for (const e of [-1, 1]) { const x = kf + 45, z = zh(x) - (H / chh) * (e > 0 ? 0.35 : 0.65) - (i % 2 ? 8 : 0); b.screw({ pos: at(sum(mul(r, x), mul(m, (e * S) / 2)), z), dir: norm(sum(mul(r, -1), mul(m, -0.4 * e))), through: 48.5, receive: PW, insertion: 34, type: 'structuralScrew5', label: 'hip rafter–king block (at an angle)' }); }
@@ -214,7 +216,7 @@ function jacks(k, s) {
   const { b, N, A, Ae, H, ta, ca, sa, zA, zb, corners, lat } = k, zj = (/** @type {number} */ x) => zA - x * ta, h = [s.n[0] * sa, s.n[1] * sa, ca];
   for (const x of lat) {
     const e = Math.sign(x), c = corners[(s.i + (e > 0 ? 0 : N - 1)) % N], inner = mul(c.m, -e), plane = { p: mul(inner, S / 2), n: c.m };
-    bar(b, { name: 'Jack rafter', section: `45x${H}`, ...KV, o: sum(at(mul(s.t, x - S / 2), zA), mul(h, -H)), d: [s.n[0] * ca, s.n[1] * ca, -sa], h, n: s.t, ends: [plane, { p: mul(s.n, Ae), n: s.n }], remark: 'upper end plumb against the side of the hip' });
+    bar(b, { name: 'Jack rafter', section: `45x${H}`, ...KV, o: sum(at(mul(s.t, x - S / 2), zA), mul(h, -H)), d: [s.n[0] * ca, s.n[1] * ca, -sa], h, n: s.t, ends: [plane, { p: mul(s.n, Ae), n: s.n }], tail: k.zF - k.hF, remark: 'upper end plumb against the side of the hip' });
     wedge(k, { r: s.n, m: s.t, off: x, r0: A - 90, r1: A, zu: (y) => zj(y) - H / ca });
     for (const g of [-9, 9]) { const y = A - 48 + 1.6 * g; b.screw({ pos: at(sum(mul(s.n, y), mul(s.t, x + g)), zj(y)), dir: [0, 0, -1], through: zj(y) - zb, receive: k.HB, insertion: 65, type: kskr(zj(y) - zb + 65), label: 'jack rafter–ring beam (from above, through the wedge)' }); }
     // from the free side through the cheek into the hip
@@ -222,8 +224,8 @@ function jacks(k, s) {
     for (const [j, D] of [58, 74].entries()) { const y = tip + D; b.screw({ pos: at(sum(face, mul(s.n, y)), zj(y) - (H / ca) * (j ? 0.68 : 0.32)), dir: mul(inner, -1), through: D * Math.sin(k.half), receive: S, insertion: 34, type: 'structuralScrew5', label: 'jack rafter–hip rafter' }); }
     k.start.push({ s: s.i, x, from: toPlane(at(mul(s.t, x + (e * S) / 2), 0), s.n, plane) });
   }
-  const zt = zj(Ae + 22) - 1;
-  bar(b, { name: 'Fascia', section: '22x120', ...PANEL, o: at(mul(s.n, Ae), zt - 120), d: s.t, h: UP, n: s.n, ends: [mitre(k, s.i - 1), mitre(k, s.i)], remark: 'on the rafter ends, mitred at the corners' });
+  const zt = k.zF, hF = k.hF;
+  bar(b, { name: 'Fascia', section: `22x${hF}`, ...PANEL, o: at(mul(s.n, Ae), zt - hF), d: s.t, h: UP, n: s.n, ends: [mitre(k, s.i - 1), mitre(k, s.i)], remark: 'on the rafter ends, mitred at the corners' });
   const low = Math.min(85, H / ca - 71 * ta - 9);                                  // the point stays above the sloping underside of the rafter
   for (const x of lat) for (const dz of [Math.min(35, low - 25), low]) b.screw({ pos: at(sum(mul(s.n, Ae + 22), mul(s.t, x)), zt - dz), dir: mul(s.n, -1), through: 22, receive: 400, insertion: 48, type: 'deckScrew', label: 'fascia–rafter' });
 }

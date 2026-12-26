@@ -1,5 +1,5 @@
 // Timber-framed house on footings with a gable roof (garden house, sauna building): the parts of designs/gardenHouse.js.
-//   const c = houseLayout(p, b); foundation(c); walls(c); trusses(c); houseRoof(c); facadeCladding(c); frames(c);
+//   const c = houseLayout(p, b); foundation(c); walls(c); trusses(c); eavesBlocks(c); houseRoof(c); facadeCladding(c); frames(c);
 //   houseStrength(c); bracing is part of it; the design adds info, sizes and steps.
 // p: length, depth, wallHeight, roofPitch, overhang, doorPlace, doorB, doorType, swing, windowsFront, windowsSide, windowB,
 // windowH, windowType, glass, snow, wind, finish (the parameters of the garden house).
@@ -18,7 +18,7 @@ import { G_ROOF } from './house/common.js';
 export { spacing } from './house/common.js';
 export { joistFloor as foundation } from './house/foundation.js';
 export { wall, walls } from './house/walls.js';
-export { roof as houseRoof, trusses } from './house/trusses.js';
+export { eavesBlocks, roof as houseRoof, trusses } from './house/trusses.js';
 export { facadeCladding } from './house/facade.js';
 
 /** Sizes, roof geometry and the openings (door, windows in front and at the sides), adjusted when something does not fit. */
@@ -64,7 +64,7 @@ export function houseLayout(p, b) {
   const sideHoles = (s) => (sideWindows.includes(s) && D - 2 * tP - 2 * ws >= rB + 2 * ts + 200 ? [{ kind: 'window', u0: -rB / 2, u1: rB / 2, z0: apronRail, z1: apronRail + rH }] : []);
   return {
     qRafter, p, b, L, D, X, Y, ta, ca, sa, ov, tP, ts, ws, spV, zB0, hV, zV, zTop, hS, yw, zU, zR, zRidge, group, TREATED, KV, PANEL,
-    tF: tP, zC0: zB0 + 20, openings: { front, rear: [], left: sideHoles(-1), right: sideHoles(1) },
+    eaves: true, tF: tP, zC0: zB0 + 20, openings: { front, rear: [], left: sideHoles(-1), right: sideHoles(1) },
     hOv, dB, dH, apronRail, xd, front, windowsFront, sideWindows, sideHoles,
   };
 }

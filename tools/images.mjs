@@ -25,6 +25,7 @@ if (!id) { console.error('usage: node tools/images.mjs <design> ["param=value&â€
   const open = async (admin = 'off') => {
     p?.close().catch(() => {});
     p = await b.newPage({ viewport: { width: 1200, height: 860 } });
+    p.setDefaultTimeout(120000);   // large buildings draw slowly in software (CI)
     p.on('pageerror', (e) => errors.push(e.message));
     // 'Failed to load resource' does not say which URL: that comes from the response
     p.on('console', (m) => { if (m.type() === 'error' && !m.text().startsWith('Failed to load resource')) errors.push(m.text()); });
