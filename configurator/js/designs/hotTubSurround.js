@@ -105,7 +105,7 @@ function shelf({ b, Xo, Yo, hf }) {
 function tub({ b, p }) {
   const X = p.tubLength / 2, Y = p.tubWidth / 2, H = p.tubHeight, box = (name, x, y, z0, t, colour, extra = {}) => b.cladding({ name, poly: [[-x, -y, z0], [x, -y, z0], [x, y, z0], [-x, y, z0]], n: [0, 0, 1], as: [1, 0, 0], t, colour, ...extra });
   box('Hot tub (bought)', X, Y, 0, H - 40, '#8b9196'); box('Hot tub (bought)', X, Y, H - 40, 40, '#e9ebec'); box('Water', X - 170, Y - 170, H, 2, '#5fb0c9');
-  b.cladding({ name: 'Concrete slab', poly: [[-X - 200, -Y - 200, -100], [X + 200, -Y - 200, -100], [X + 200, Y + 200, -100], [-X - 200, Y + 200, -100]], n: [0, 0, 1], as: [1, 0, 0], t: 99, colour: '#c4c1b9' });
+  b.cladding({ name: 'Concrete base', poly: [[-X - 200, -Y - 200, -100], [X + 200, -Y - 200, -100], [X + 200, Y + 200, -100], [-X - 200, Y + 200, -100]], n: [0, 0, 1], as: [1, 0, 0], t: 99, colour: '#c4c1b9' });
 }
 
 /** Loose steps against the front: frames of legs and bearers, closed risers and sides, treads of two boards screwed from below. */

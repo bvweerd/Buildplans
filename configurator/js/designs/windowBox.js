@@ -134,10 +134,10 @@ function runners(k, xs) {
   const { b, t, X, yb, yf, zb, ta, front, h } = k, size = front <= 45 ? '45x45' : front <= 70 ? '45x70' : '45x95';
   for (const x of xs) {
     const x0 = x - 22.5, zAt = (y) => (y - yf) * ta;
-    b.part({ name: 'Runner', section: size, poly: [[x0, yf + 10, zAt(yf + 10)], [x0, yb, zAt(yb)], [x0, yb, zb], [x0, yf + 10, zb]], n: [1, 0, 0], as: [0, 1, 0], rip: front < parseSize(size).w - 0.5 ? front : undefined, ripCuts: 1, remark: 'underside sawn to the slope of the sill, so the box stands level' });
+    b.part({ name: 'Wedge runner', section: size, poly: [[x0, yf + 10, zAt(yf + 10)], [x0, yb, zAt(yb)], [x0, yb, zb], [x0, yf + 10, zb]], n: [1, 0, 0], as: [0, 1, 0], rip: front < parseSize(size).w - 0.5 ? front : undefined, ripCuts: 1, remark: 'underside sawn to the slope of the sill, so the box stands level' });
     for (const y of [yf + t + 22, yb - t - 22]) for (const dx of [-11, 11]) {
       const through = zb - zAt(y);
-      b.screw({ pos: [x + dx, y, zAt(y)], dir: [0, 0, 1], through, receive: LT, insertion: 20, type: through + 20 <= 57 ? 'deckScrew' : 'structuralScrew5', label: 'runner–bottom lath (from below)' });
+      b.screw({ pos: [x + dx, y, zAt(y)], dir: [0, 0, 1], through, receive: LT, insertion: 20, type: through + 20 <= 57 ? 'deckScrew' : 'structuralScrew5', label: 'wedge runner–bottom lath (from below)' });
     }
   }
   for (const s of [-1, 1]) b.hardware({ id: 'cabinHook', pos: [s * X, (yb + yf) / 2, zb + h * 0.75], n: [s, 0, 0], as: [0, 1, 0], size: [70, 16, 3], label: 'storm hook', explanation: 'from the end of the box to an eye in the window reveal: the box cannot be pushed or blown off the sill' });

@@ -54,7 +54,7 @@ function linePull(p, ys) {
 function post(b, { s, xc, za, zb, AH, top, dg, W, r }) {
   const x = s * xc, bolt = (y, z, label) => b.bolt({ pos: [x - PW / 2 - AT, y, z], dir: [1, 0, 0], clamp: PW + 2 * AT, d: 10, label });
   b.begin('T-post', 'post, two arms, knee braces and spacers with carriage bolts M10; assemble on the ground');
-  groundPost(b, { x, y0: -PW / 2, top, dg, name: 'Line post', chamfer: [{ direction: [0, 1, 1], size: 30 }, { direction: [0, -1, 1], size: 30 }], remark: `${dg} mm in the ground; top bevelled, so water runs off` });
+  groundPost(b, { x, y0: -PW / 2, top, dg, name: 'Washing line post', chamfer: [{ direction: [0, 1, 1], size: 30 }, { direction: [0, -1, 1], size: 30 }], remark: `${dg} mm in the ground; top bevelled, so water runs off` });
   for (const x0 of [x - PW / 2 - AT, x + PW / 2]) b.block({ name: 'Arm', section: `45x${AH}`, min: [x0, -W, za], max: [x0 + AT, W, zb], chamfer: { direction: [0, 0, -1], size: 45 }, remark: 'lower corners bevelled 45°' });
   bolt(-22, za + 26, 'arm–post–arm'); bolt(22, zb - 26, 'arm–post–arm');
   for (const d of [-1, 1]) {
@@ -75,7 +75,7 @@ function strength(b, { p, ys, W, r, AH, pull: { T, M } }) {
   b.bending({ name: 'Tie beam (someone of 100 kg hanging on it)', L: p.length + AT, t: BH, w: 45, P: 1000 });
   // two rows of washing, 1.2 m high, catch the wind: half of it on each post
   const F = BREEZE * 2 * 1.2 * (p.length / 1000) * 1000 / 2;
-  b.bending({ name: 'Line post (wind in the washing)', L: p.lineHeight - 500, t: PW, w: PW, P: F, kind: 'cantilever' });
+  b.bending({ name: 'Washing line post (wind in the washing)', L: p.lineHeight - 500, t: PW, w: PW, P: F, kind: 'cantilever' });
   b.infoLine('Pull of a line', `approx. ${Math.round(T / 10)} kg when it sags ${Math.round(SAG * p.length)} mm under wet washing; ${Math.round((T * ys.length) / 10)} kg together, taken by the beam`);
 }
 
