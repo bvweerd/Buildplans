@@ -149,8 +149,8 @@ export const footbridge = {
       for (const y of ys) for (const [j, h] of [40, 97, 155].entries()) b.screw({ pos: [e * (X + T), y + (j % 2 ? 7 : -7), zj + h], dir: [-e, 0, 0], through: T, receive: 1000, insertion: 75, type: 'structuralScrew6', label: 'end board–lengthwise beam' });
     }
     for (const y of ys) b.block({ name: 'Lengthwise beam', section: '45x195', min: [-X, y - T / 2, zj], max: [X, y + T / 2, z], remark: 'crown upwards; strip of roofing felt or butyl tape on top' });
-    const rows = distributeBoards(-X - T, X + T, BOARD, 8, 60), posts = sides(b, { p, rows, Y, X, ys, zj, z, top });
-    const end = X + T;
+    noggings(b, { p, X, ys, zj });
+    const rows = distributeBoards(-X - T, X + T, BOARD, 8, 60), end = X + T;
     for (const r of rows) {
       b.block({ name: 'Deck board', section: '28x120', min: [r.a0, -Y, z], max: [r.a1, Y, top], rip: r.rip, ripCuts: r.rip ? 1 : 0, visible: false, remark: 'heart side up' });
       for (const y of ys) for (const d of [-1, 1]) {
@@ -158,6 +158,7 @@ export const footbridge = {
         b.screw({ pos: [Math.sign(x) * Math.min(Math.abs(x), end - 12), y + d * 6, top], dir: [0, 0, -1], through: 28, receive: H1, insertion: 42, type: 'structuralScrew5', label: 'deck board–lengthwise beam' });
       }
     }
+    const posts = sides(b, { p, rows, Y, X, zj, z, top });
     if (p.mesh) gripMesh(b, { x0: -end, x1: end, y0: -Y + (p.railing === 'none' ? 70 : T), y1: Y - (p.railing === 'both' ? T : 70), z: top });
     b.article('reinforcement10', Math.ceil((n === 2 ? 2 : 4) / 7), 'pins of 800 mm through the sleepers, so high water does not carry the bridge away');
     b.article('crushedRock', 0.3, '150 mm under both sleepers, on geotextile');
@@ -182,23 +183,34 @@ function banks(b, { p, Y, top, X }) {
   }
 }
 
+/** Centres of the railing posts along the bridge, at most 1 m apart. */
+function postPlaces(X) {
+  const a = X - 150, n = Math.max(1, Math.ceil((2 * a) / 1000));
+  return Array.from({ length: n + 1 }, (_, i) => -a + (i * 2 * a) / n);
+}
+
+/** A nogging beside every railing post keeps the outer beam upright. */
+function noggings(b, { p, X, ys, zj }) {
+  for (const s of p.railing === 'both' ? [-1, 1] : p.railing === 'one' ? [1] : []) {
+    const yo = s > 0 ? ys.at(-1) : ys[0], yi = s > 0 ? ys.at(-2) : ys[1];
+    if (ys.length === 2 && s < 0) continue;                  // the noggings of the other side reach over the whole width
+    for (const u of postPlaces(X)) {
+      const x = u + (u > 0 ? -1 : 1) * 72, x0 = x - T / 2;
+      b.block({ name: 'Nogging', section: '45x145', min: [x0, Math.min(yo, yi) + T / 2, zj + 25], max: [x0 + T, Math.max(yo, yi) - T / 2, zj + 170], remark: 'keeps the outer beam upright beside a railing post' });
+      for (const [y, d] of [[yo + (s * T) / 2, -s], [yi - (s * T) / 2, s]]) for (const h of [60, 135]) b.screw({ pos: [x, y, zj + h], dir: [0, d, 0], through: T, receive: 200, insertion: 75, type: 'structuralScrew6', label: 'lengthwise beam–nogging' });
+    }
+  }
+}
+
 /** Railing (with noggings beside its posts) or kerb along both sides. Returns the number of railing posts. */
-function sides(b, { p, rows, Y, X, ys, zj, z, top }) {
+function sides(b, { p, rows, Y, X, zj, z, top }) {
   let count = 0;
-  const a = X - 150, n = Math.max(1, Math.ceil((2 * a) / 1000)), us = Array.from({ length: n + 1 }, (_, i) => -a + (i * 2 * a) / n);
+  const us = postPlaces(X), a = us.at(-1);
   for (const s of [-1, 1]) {
     if (p.railing === 'both' || (p.railing === 'one' && s > 0)) {
       const A = axes(b, { o: [0, s * Y, 0], u: [1, 0, 0], v: [0, s, 0] });
       straightRailing(A, { z: top, h: 1100, u: [-a - 47.5, a + 47.5], posts: us, bolts: [zj + 50, z - 40], foot: zj, capping: { u: [-a - 90, a + 90], mitre: [false, false] } });
       count += us.length;
-      // a nogging beside every post keeps the outer beam upright
-      const yo = s > 0 ? ys.at(-1) : ys[0], yi = s > 0 ? ys.at(-2) : ys[1];
-      if (ys.length === 2 && s < 0 && p.railing === 'both') continue;                  // the noggings of the other side reach over the whole width
-      for (const u of us) {
-        const x = u + (u > 0 ? -1 : 1) * 72, x0 = x - T / 2;
-        b.block({ name: 'Nogging', section: '45x145', min: [x0, Math.min(yo, yi) + T / 2, zj + 25], max: [x0 + T, Math.max(yo, yi) - T / 2, zj + 170], remark: 'keeps the outer beam upright beside a railing post' });
-        for (const [y, d] of [[yo + (s * T) / 2, -s], [yi - (s * T) / 2, s]]) for (const h of [60, 135]) b.screw({ pos: [x, y, zj + h], dir: [0, d, 0], through: T, receive: 200, insertion: 75, type: 'structuralScrew6', label: 'lengthwise beam–nogging' });
-      }
     } else {
       const y = s > 0 ? Y - T : -Y;
       b.block({ name: 'Kerb', section: '45x45', min: [-X, y, top], max: [X, y + T, top + T], remark: 'keeps wheels and feet on the bridge; round the edges' });
@@ -228,8 +240,8 @@ function bridgeSummary(b, { p, X, Y, top, z, xs, posts }) {
   b.step('Drill the sleepers and drive the pins of reinforcing bar 700 mm into the ground, bent over at the top.');
   b.step('Screw the beams together with the end boards on flat ground, crown upwards, with the noggings between them. Two people can lift or slide the frame over the ditch.');
   b.step('Set the frame on the sleepers with a strip of roofing felt between them and fix every beam with an angle bracket.');
-  if (posts) b.step('Bolt the railing posts to the outer beams with two carriage bolts each.');
   b.step(`Screw the deck boards on from one end with 8 mm between them; their ends lie flush with the outer beam.`);
+  if (posts) b.step('Bolt the railing posts to the outer beams with two carriage bolts each.');
   b.step(posts ? 'Screw the rails to the posts and the balusters to the rails, then fix the cap from below. Lay the mesh and fill the path with gravel up to the end boards.' : 'Screw the kerbs on, lay the mesh and fill the path with gravel up to the end boards.');
   void z;
 }

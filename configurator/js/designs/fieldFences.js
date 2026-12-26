@@ -145,20 +145,19 @@ export const gameFence = {
     // the second stretch runs from the corner to the back; its blocks sit 30 mm higher, so the bolts pass each other
     const vs = side ? spacing(PW / 2, side - PW / 2, most) : [], back = (y, name) => post(X - PW / 2, y - PW / 2, name);
     if (p.gate) { post(-X + PW / 2, 0, 'Gate post'); b.newUnit(); }
-    // every strut ties an end post to its neighbour; the posts in between stand on their own
-    post(us[0], 0, p.gate ? 'Gate post' : 'End post'); post(us[1], 0, 'Line post');
-    strutBay(A, { a: us[0], c: us[1], H });
+    // all posts first (the order of the manual); every strut ties an end post to its neighbour, the posts in between stand on their own
+    post(us[0], 0, p.gate ? 'Gate post' : 'End post');
     if (us.length > 3) b.newUnit();
-    if (us.length > 3) post(us.at(-2), 0, 'Line post');
     post(us.at(-1), 0, side ? 'Corner post' : 'End post');
-    strutBay(A, { a: us.at(-1), c: us.at(-2), H });
-    if (side) {
-      back(vs[1], 'Line post'); strutBay(S, { a: vs[0], c: vs[1], H, dz: 30 });
-      if (vs.length > 3) { b.newUnit(); back(vs.at(-2), 'Line post'); }
-      back(vs.at(-1), 'End post'); strutBay(S, { a: vs.at(-1), c: vs.at(-2), H, dz: 30 });
-    }
+    if (vs.length > 3) b.newUnit();
+    if (side) back(vs.at(-1), 'End post');
+    for (const x of new Set([us[1], us.at(-2)])) post(x, 0, 'Line post');
+    for (const y of new Set(side ? [vs[1], vs.at(-2)] : [])) back(y, 'Line post');
     for (const x of us.slice(2, -2)) { b.newUnit(); post(x, 0, 'Line post'); }
     for (const y of vs.slice(2, -2)) { b.newUnit(); back(y, 'Line post'); }
+    strutBay(A, { a: us[0], c: us[1], H });
+    strutBay(A, { a: us.at(-1), c: us.at(-2), H });
+    if (side) { strutBay(S, { a: vs[0], c: vs[1], H, dz: 30 }); strutBay(S, { a: vs.at(-1), c: vs.at(-2), H, dz: 30 }); }
     for (const x of us.slice(1, -1)) strain(A, x);
     for (const y of vs.slice(1, -1)) strain(S, y);
     meshFace(A, { u0: us[0] - PW / 2, u1: X, list: mesh, extra });
@@ -172,9 +171,17 @@ export const gameFence = {
 // ===================================================================== farm gate
 const GP = 145, BT = 28, BW = 120, FT = 45, RAIL = 70, HANG = 145, LOCK = 95, MID = 95, CLEAR = 80, PLAY = 15, STRAP = 600;
 
-/** Leaf from the hinge edge (u = 0) to lw: frame behind (v 0 … 45), boards on the front (v −28 … 0). Returns its weight. */
+/** Layout of a leaf: bays of at most 1.9 × the height with a brace each, boards, and its weight in kg. */
+function leafLayout({ lw, H }) {
+  const h = H - CLEAR, inner = lw - HANG - LOCK, hi = h - 2 * RAIL;
+  const n = Math.max(1, Math.ceil((inner + MID) / (1.9 * hi + MID))), bay = (inner - (n - 1) * MID) / n, count = Math.max(4, Math.round((h + 120) / 245));
+  const mass = (2 * inner * RAIL * FT + (HANG + LOCK + (n - 1) * MID) * h * FT + Math.hypot(bay, hi) * n * 95 * FT + count * lw * BW * BT) * 0.6e-6;
+  return { hi, n, bay, count, mass };
+}
+
+/** Leaf from the hinge edge (u = 0) to lw: frame behind (v 0 … 45), boards on the front (v −28 … 0). */
 function farmLeaf(A, { lw, H }) {
-  const b = A.b, z0 = CLEAR, z1 = H, inner = lw - HANG - LOCK, hi = z1 - z0 - 2 * RAIL;
+  const b = A.b, z0 = CLEAR, z1 = H, { hi, n, bay, count } = leafLayout({ lw, H });
   A.block('Hinge stile', '45x145', [0, 0, z0], [HANG, FT, z1]);
   A.block('Lock stile', '45x95', [lw - LOCK, 0, z0], [lw, FT, z1]);
   for (const [z, name] of /** @type {[number, string][]} */ ([[z0, 'Bottom frame rail'], [z1 - RAIL, 'Top frame rail']])) {
@@ -184,8 +191,8 @@ function farmLeaf(A, { lw, H }) {
       b.screw({ pos: A.p(lw, FT / 2, z + RAIL / 2 + dz), dir: A.d(-1, 0, 0), through: LOCK, receive: 1000, insertion: 80, type: 'structuralScrew6', label: 'lock stile–gate rail' });
     }
   }
-  // bays of at most 1.9 × the height, each with a brace from the bottom at the hinge side to the top at the lock side
-  const n = Math.max(1, Math.ceil((inner + MID) / (1.9 * hi + MID))), bay = (inner - (n - 1) * MID) / n, up = [[0, HANG], [lw - LOCK, lw]], braces = [];
+  // every bay has a brace from the bottom at the hinge side to the top at the lock side
+  const up = [[0, HANG], [lw - LOCK, lw]], braces = [];
   for (let i = 0; i < n; i++) {
     const u0 = HANG + i * (bay + MID);
     if (i) {
@@ -193,11 +200,10 @@ function farmLeaf(A, { lw, H }) {
       up.push([u0 - MID, u0]);
       for (const [z, d] of [[z0, 1], [z1, -1]]) for (const du of [-25, 25]) b.screw({ pos: A.p(u0 - MID / 2 + du, FT / 2, z), dir: A.d(0, 0, d), through: RAIL, receive: 800, insertion: 70, type: 'structuralScrew6', label: 'gate rail–middle stile' });
     }
-    const k = brace(A, { name: 'Gate brace', size: '45x95', u0, v0: z0 + RAIL, u1: u0 + bay, v1: z1 - RAIL, surface: 0, remark: 'two saw cuts per end: flat on the rail and against the stile' });
+    brace(A, { name: 'Gate brace', size: '45x95', u0, v0: z0 + RAIL, u1: u0 + bay, v1: z1 - RAIL, surface: 0, remark: 'two saw cuts per end: flat on the rail and against the stile' });
     braces.push({ u0, u1: u0 + bay, slope: hi / bay });
-    void k;
   }
-  const count = Math.max(4, Math.round((z1 - z0 + 120) / 245)), pitch = (z1 - z0 - BW) / (count - 1);
+  const pitch = (z1 - z0 - BW) / (count - 1);
   const fix = (u, z) => b.screw({ pos: A.p(u, -BT, z), dir: A.d(0, 1, 0), through: BT, receive: FT, insertion: 40, type: 'structuralScrew5', label: 'gate board–frame' });
   for (let i = 0; i < count; i++) {
     const z = z0 + i * pitch, zm = z + BW / 2, edge = i === 0 || i === count - 1, zr = i === 0 ? z0 + RAIL / 2 : z1 - RAIL / 2;
@@ -208,7 +214,6 @@ function farmLeaf(A, { lw, H }) {
       else for (let u = g.u0 + 60 + (g.u0 === HANG ? STRAP - HANG : 0); u < g.u1 - 40; u += 400) fix(u, zr + 12);
     }
   }
-  return ((2 * inner * RAIL * FT + (HANG + LOCK + (n - 1) * MID) * (z1 - z0) * FT + Math.hypot(bay, hi) * n * 95 * FT + count * lw * BW * BT) * 0.6e-6);
 }
 
 /** Two strap hinges on the rails, bolted through board and frame. */
@@ -260,12 +265,20 @@ export const farmGate = {
     if (!two && p.width > 4200) { two = true; b.adjusted(`One leaf of ${p.width} mm hangs too heavily on its post (at most 4200 mm): made as a double gate.`); }
     const lw = two ? (p.width - 2 * PLAY - 20) / 2 : p.width - 2 * PLAY, y = -BT;
     const leaves = two ? [1, -1] : [p.hingeSide === 'left' ? 1 : -1];
-    let mass = 0;
+    // a load of 40 kg at the end of the leaf and its own weight turn on the post; the top hinge pulls, the bottom one pushes
+    const { mass } = leafLayout({ lw, H }), M = 400 * lw + mass * 9.81 * lw * 0.5, a = H - CLEAR - 90, T = (1.35 * mass * 9.81 * lw * 0.5 + 1.5 * 400 * lw) / a, Rd = boltsM10(3, 180) * 1000;
+    let dg = digIn(H) + 200;
+    const holds = (d) => (GROUND * 0.4 * (d / 1000) ** 2) / 6;                        // kNm of a round footing of 400 mm, earth at 100 kN/m²
+    while (holds(dg) < (1.5 * M) / 1e6) dg += 50;
+    for (const s of [-1, 1]) {
+      b.newUnit();
+      groundPost(b, { x: s * (X + GP / 2), y0: y, dg, top, size: '145x145', r: 200, name: two || s === -leaves[0] ? 'Hinge post' : 'Lock post', chamfer: { direction: [0, 1, 1], size: 50 }, remark: `${dg} mm in the ground; top bevelled, so water runs off` });
+    }
     for (const s of leaves) {
       const A = axes(b, { o: [-s * (X - PLAY), 0, 0], u: [s, 0, 0], v: [0, 1, 0] }), active = s === leaves[0];
       b.newUnit();
       b.begin(two ? `Gate leaf (door, ${active ? 'with the latch' : 'with the drop bolt'})` : 'Gate leaf (door)', 'frame with braces, boards on the front');
-      mass = farmLeaf(A, { lw, H });
+      farmLeaf(A, { lw, H });
       strapHinges(A, { H, y });
       if (active) b.hardware({ id: 'gateLatch', pos: A.p(lw - 25, y, H - 60), n: [0, -1, 0], as: [1, 0, 0], size: [120, 40, 5], label: 'gate latch (handle)', explanation: two ? 'keeper on the other leaf' : 'keeper on the post' });
       else {
@@ -274,15 +287,6 @@ export const farmGate = {
         for (let z = CLEAR + 310; z <= H - 40; z += (H - CLEAR - 350) / 2) for (const u of [lw - 15, lw - 5]) if ((u === lw - 15) === (z < H - 200)) b.screw({ pos: A.p(u, FT + BT, z), dir: A.d(0, -1, 0), through: BT, receive: FT, insertion: 32, type: 'structuralScrew5', label: 'stop lath–gate leaf' });
       }
       b.end();
-    }
-    // a load of 40 kg at the end of the leaf and its own weight turn on the post; the top hinge pulls, the bottom one pushes
-    const M = 400 * lw + mass * 9.81 * lw * 0.5, a = H - CLEAR - 90, T = (1.35 * mass * 9.81 * lw * 0.5 + 1.5 * 400 * lw) / a, Rd = boltsM10(3, 180) * 1000;
-    let dg = digIn(H) + 200;
-    const holds = (d) => (GROUND * 0.4 * (d / 1000) ** 2) / 6;                        // kNm of a round footing of 400 mm, earth at 100 kN/m²
-    while (holds(dg) < (1.5 * M) / 1e6) dg += 50;
-    for (const s of [-1, 1]) {
-      b.newUnit();
-      groundPost(b, { x: s * (X + GP / 2), y0: y, dg, top, size: '145x145', r: 200, name: two || s === -leaves[0] ? 'Hinge post' : 'Lock post', chamfer: { direction: [0, 1, 1], size: 50 }, remark: `${dg} mm in the ground; top bevelled, so water runs off` });
     }
     if (!two) lockPost(b, { s: leaves[0], X, H });
     b.article('concreteFooting', 2 * Math.ceil((Math.PI * 0.2 ** 2 * dg / 1000) / 0.024), `hinge and lock post: holes of 400 mm, ${dg} mm deep on 100 mm of gravel`);
