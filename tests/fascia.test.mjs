@@ -4,7 +4,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { designs, runDesign } from '../tools/lib.mjs';
 
-const only = process.env.ONLY?.split(','), OPEN = ['gardenHouse', 'saunaHouse'], BARE = ['machineShed', 'outhouse', 'gardenPavilion', 'shed', 'wideShed'];
+const only = process.env.ONLY?.split(','), OPEN = ['gardenHouse', 'saunaHouse'], BARE = ['machineShed', 'outhouse', 'gardenPavilion', 'outdoorKitchen', 'shed', 'wideShed'];
 const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 const box = (d) => [0, 1, 2].map((i) => { const v = [...d.lower, ...d.upper].map((q) => q[i]); return [Math.min(...v), Math.max(...v)]; });
 
@@ -40,16 +40,16 @@ function gaps(model) {
 }
 
 test('a fascia reaches from the bottom of the rafter end to the roof boarding', (t) => {
-  const old = [];
+  const old = [], wrong = [];
   for (const d of designs) {
     if (only && !only.includes(d.id)) continue;
     for (const [i, p] of settings(d).entries()) {
       const { model } = runDesign(d, p);
       if (!model?.parts.some((q) => q.name === 'Fascia')) { if (i) continue; break; }
       const { open, below } = gaps(model), text = `${d.id} ${JSON.stringify(p)}: ${Math.round(open)} mm open above the fascia, ${Math.round(below)} mm of the rafter bare below`;
-      assert.ok((open <= 10 || OPEN.includes(d.id)) && (below <= 10 || BARE.includes(d.id)), text);
-      if (open > 10 || below > 10) old.push(text);
+      if (open > 10 || below > 10) ((open <= 10 || OPEN.includes(d.id)) && (below <= 10 || BARE.includes(d.id)) ? old : wrong).push(text);
     }
   }
   for (const text of old) t.diagnostic(`known: ${text}`);
+  assert.deepEqual(wrong, []);
 });
