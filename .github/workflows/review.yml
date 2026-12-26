@@ -1,0 +1,141 @@
+name: Review designs
+
+# The review of CLAUDE.md for some designs, on runners instead of your own computer:
+#   gh workflow run review.yml --ref <branch> -f designs="fence terrace" -f variants="fence:height=1800&style=pickets; terrace:railing=false"
+#   gh run download <run id>
+# Every design gets a runner of its own. Nothing is committed: look at the images, then copy gallery and snapshot yourself.
+on:
+  workflow_dispatch:
+    inputs:
+      designs:
+        description: Design ids, separated by spaces
+        required: true
+      variants:
+        description: "Other settings to draw: id:a=1&b=2; id:c=3"
+        default: ''
+
+permissions:
+  contents: read
+
+concurrency:
+  group: review-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  DESIGNS: ${{ inputs.designs }}
+  VARIANTS: ${{ inputs.variants }}
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      ids: ${{ steps.ids.outputs.ids }}
+    steps:
+      - id: ids
+        run: |
+          node -e '
+            const ids = [...new Set(process.env.DESIGNS.split(/[\s,]+/).filter(Boolean))];
+            const variants = process.env.VARIANTS.split(";").map((v) => v.trim()).filter(Boolean);
+            if (!ids.length || ids.some((id) => !/^[\w-]+$/.test(id))) throw new Error("designs: ids separated by spaces");
+            for (const v of variants) {
+              if (!/^[\w-]+:[\w-]+=[\w.-]+(&[\w-]+=[\w.-]+)*$/.test(v)) throw new Error(`variant not understood: ${v}`);
+              if (!ids.includes(v.split(":")[0])) throw new Error(`variant of a design that is not in the list: ${v}`);
+            }
+            console.log(`ids=${JSON.stringify(ids)}`);
+          ' | tee -a "$GITHUB_OUTPUT"
+
+  design:
+    name: ${{ matrix.id }}
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        id: ${{ fromJSON(needs.prepare.outputs.ids) }}
+    env:
+      ID: ${{ matrix.id }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: { node-version: 26, cache: npm }
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Sweep of 300 settings
+        run: node tools/check.mjs "$ID" -n 300
+      - name: Images and UI test
+        if: ${{ !cancelled() }}
+        run: node tools/images.mjs "$ID"
+      - name: Images of the variants
+        if: ${{ !cancelled() }}
+        run: |
+          code=0
+          while IFS= read -r v; do
+            v=$(xargs <<< "$v")
+            [ "${v%%:*}" = "$ID" ] || continue
+            node tools/images.mjs "$ID" "${v#*:}" --without-ui || code=1
+          done <<< "${VARIANTS//;/$'\n'}"
+          exit $code
+      - name: Manual fits the page (en, nl, sv)
+        if: ${{ !cancelled() }}
+        run: |
+          code=0
+          for l in en nl sv; do UI_LANG=$l node tools/manualcheck.mjs "$ID" || code=1; done
+          exit $code
+      - name: Pages of the manual and close-ups
+        if: ${{ !cancelled() }}
+        run: |
+          node tools/manual.mjs "$ID"
+          node tools/closeup.mjs "$ID"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ !cancelled() }}
+        with: { name: "review-${{ matrix.id }}", path: tools/out/, retention-days: 7, if-no-files-found: warn }
+
+  lists:
+    name: Texts and lists
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: { node-version: 26, cache: npm }
+      - run: npm ci
+      # missing texts go to translation-nl.json and translation-sv.json in the artifact
+      - name: Texts without a translation
+        run: |
+          read -ra ids <<< "${DESIGNS//,/ }"
+          for l in nl sv; do node tools/translationgaps.mjs $l -n 10 --write "${ids[@]}"; done
+      - name: Long screws, visible screw heads, corrections
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p tools/out
+          read -ra ids <<< "${DESIGNS//,/ }"
+          for t in longscrews visible corrections; do echo "== $t"; node tools/$t.mjs "${ids[@]}"; done 2>&1 | tee tools/out/lists.txt
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ !cancelled() }}
+        with: { name: lists, path: tools/out/, retention-days: 7, if-no-files-found: warn }
+
+  record:
+    name: Gallery and snapshot
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: { node-version: 26, cache: npm }
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Renew gallery and snapshot of these designs
+        run: |
+          read -ra ids <<< "${DESIGNS//,/ }"
+          node tools/snapshot.mjs --update "${ids[@]}"
+          node tools/gallery.mjs "${ids[@]}"
+          mkdir -p out/tools out/gallery/img
+          cp tools/snapshot.json out/tools/
+          cp gallery/index.html out/gallery/
+          for id in "${ids[@]}"; do cp "gallery/img/$id.jpg" out/gallery/img/; done
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with: { name: record, path: out/, retention-days: 7 }
