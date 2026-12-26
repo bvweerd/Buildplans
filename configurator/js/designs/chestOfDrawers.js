@@ -110,7 +110,7 @@ function finishChest(p, c, d) {
   b.size('side', [0, yv - ov - 21, H], [0, yTa, H], 'h', 'upper', 0);
   b.infoLine('Outside dimension (W × D × H)', `${Math.round(Bo)} × ${Math.round(yTa - (yv - ov - 21))} × ${H} mm`);
   b.infoLine('Drawers', `${k * n}: inside ${Math.round(big.inside)} × ${Math.round(big.deep)} mm, runners ${d.NL} mm`);
-  b.infoLine('Fronts', `${d.heights.map((h) => Math.round(h)).reverse().join(' / ')} mm high (from the top)`);
+  b.infoLine('Fronts', `${d.heights.map((h) => Math.round(h)).reverse().join(' / ')} mm (from the top)`);
 
   b.step('Cut uprights, rails, bearers and boards to length (cut-list). Glue top, bottom, partition and drawer fronts from boards: rip the edges straight, clamp, let dry 24 hours and sand flat.');
   b.step('Carcass: set the bottom rails (front/back) with corner blocks between the corner uprights, and the cross rails under the bottom with corner blocks against the bottom rails.');
