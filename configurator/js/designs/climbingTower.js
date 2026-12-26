@@ -177,10 +177,10 @@ function roof(k) {
     b.begin('Truss', 'two rafters with a tie and a collar; assemble it flat');
     for (const s of [-1, 1]) {
       b.part({ name: 'Rafter', section: `45x${RR}`, poly: [P(s * yE, zU(yE)), P(0, zU(0)), P(0, zT(0)), P(s * yE, zT(yE))], n: [1, 0, 0], as: norm([0, -s * ca, sa]), length: yE / ca + RR * tan, angleA: PITCH, angleB: PITCH, remark: 'both ends plumb' });
-      for (const [y, z] of [[cy - 28, zO + 58], [cy - 28, zO + 92], [cy - 78, zO + 82], [cy - 78, zO + 112]]) b.screw({ pos: [from, s * y, z], dir: [-e, 0, 0], through: S, receive: S, insertion: 35, type: 'structuralScrew5', label: 'tie–rafter' });
+      for (const [y, z] of [[cy - 28, zO + 58], [cy - 28, zO + 92], [cy - 78, zO + 82], [cy - 78, zO + 112]]) b.screw({ pos: [from, s * y, z], dir: [-e, 0, 0], through: S, receive: S, insertion: 35, type: 'structuralScrew5', label: 'truss tie–rafter' });
       for (const [y, d] of [[40, 95], [90, 100], [140, 140]]) b.screw({ pos: [from, s * y, zT(0) - d], dir: [-e, 0, 0], through: S, receive: S, insertion: 35, type: 'structuralScrew5', label: 'collar–rafter' });
     }
-    for (const [name, z0, z1, y] of /** @type {[string, number, number, number][]} */ ([['Tie', zI, zI + 95, cy], ['Collar', zT(0) - 155, zT(0) - 60, 200]])) b.part({ name, section: '45x95', poly: below([[-y, z0], [y, z0], [y, z1], [-y, z1]]).map(([yy, z]) => [xt, yy, z]), n: [1, 0, 0], as: [0, 1, 0], length: 2 * y, remark: 'ends sawn along the roof' });
+    for (const [name, z0, z1, y] of /** @type {[string, number, number, number][]} */ ([['Truss tie', zI, zI + 95, cy], ['Collar', zT(0) - 155, zT(0) - 60, 200]])) b.part({ name, section: '45x95', poly: below([[-y, z0], [y, z0], [y, z1], [-y, z1]]).map(([yy, z]) => [xt, yy, z]), n: [1, 0, 0], as: [0, 1, 0], length: 2 * y, remark: 'ends sawn along the roof' });
     b.end();
     for (const s of [-1, 1]) for (const d of [-8, 8]) b.screw({ pos: [x + d, s * (cy - S / 2 + d), zT(cy - S / 2 + d)], dir: [0, 0, -1], through: hv, receive: 130, insertion: 60, type: 'structuralScrew8', label: 'rafter–wall plate (countersunk head)' });
   }
