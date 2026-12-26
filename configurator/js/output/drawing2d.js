@@ -269,8 +269,8 @@ function pageAssembly(res, asm, page, options) {
     out += elevation(res, VIEWS[v], s, ...pos[v], without ? { ...opt, parts: parts.filter((d) => !sheathe.includes(d)) } : opt);
     out += txt((bbs[v].x0 + bbs[v].x1) / 2, bbs[v].y1 + 20, without ? `${VIEWS[v].title} (WITHOUT SKIN)` : VIEWS[v].title, { anchor: 'middle', size: 2.6, weight: 'bold' });
   }
-  // main sizes of the assembly (bounds in 3D), without the 0.5 mm shapes that show a hole
-  const pts = parts.filter((d) => !d.hole).flatMap((d) => d.surfaces.flatMap((v) => v.pts));
+  // main sizes of the assembly (bounds in 3D)
+  const pts = parts.filter((d) => !d.outsideSize).flatMap((d) => d.surfaces.flatMap((v) => v.pts));
   const mn = [0, 1, 2].map((i) => Math.min(...pts.map((p) => p[i]))), mx = [0, 1, 2].map((i) => Math.max(...pts.map((p) => p[i])));
   const size = (view, p1, p2, r, flank) => {
     const V = VIEWS[view], [ox, oy] = pos[view];

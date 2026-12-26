@@ -37,7 +37,7 @@ export function crate(A, { L, W, rows, board }) {
   }
   // hand holes in the middle of the highest end boards
   const zh = H - Math.min(w / 2, 40);
-  for (const s of [-1, 1]) A.hole([s * X, -35, zh], [-s, 0, 0], { d: 30, L: TE, to: A.p(s * X, 35, zh), label: 'hand hole (2 × Ø30, saw out between)' });
+  for (const s of [-1, 1]) A.hole([s * X, -35, zh], [-s, 0, 0], { d: 30, L: TE, to: A.p(s * X, 35, zh), outsideSize: true, label: 'hand hole (2 × Ø30, saw out between)' });
   // bottom slats, screwed from below into the end boards
   const { u: vs } = evenLaths(-Y, Y, 69, 12), yb = Y - T - PV - 4;
   for (const v of vs) {
