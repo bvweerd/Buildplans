@@ -51,6 +51,10 @@ import { designs as kitchen } from './kitchen.js';
 import { designs as smallTables } from './smallTables.js';
 import palletBench from './palletBench.js';
 import binStore from './binStore.js';
+import coldFrame from './coldFrame.js';
+import heatPumpCover from './heatPumpCover.js';
+import mowerGarage from './mowerGarage.js';
+import mailboxStand from './mailboxStand.js';
 import palletRack from './palletRack.js';
 import { designs as sauna } from './sauna.js';
 import { designs as decorations } from './decorations.js';
@@ -73,6 +77,7 @@ export const designs = [
   ...beds, bunkBed, ...deckings, ...workshop, ...wall,
   ...terraces, ...fences, doorCanopy,
   gardenStorage[0], gardenStorage[1], pergolas[0], animals[0], sandpit, compostBin, ...henHouse, pergolas[1], animals[1], gardenStorage[2], ...storageShed, gardenHouse, ...carport, ...greenhouse, ...polytunnel, ...kitchen, ...smallTables, palletBench, palletRack, binStore, ...sauna, ...decorations, ...variants,
+  coldFrame, heatPumpCover, mowerGarage, mailboxStand,
 ];
 
 /** Checks on loading whether every design has the fields the rest of the app expects. */
