@@ -97,8 +97,16 @@ hardware:   # Byggmax 2026-11-30 (krok-och-ogla, katting, vinkeljarn); "från" p
   liftingEye:   {name: "Eye bolt M12 with nut, hot-dip galvanised (DIN 580)", name_sv: "Lyftögla LT varmförzinkad FAST", price_st: 45, remark: "Byggmax 'från 33 kr' - M12 indicative"}
   swingBracket: {name: "Swing bracket with bearing, galvanised, for rope or chain, each", name_sv: "Gungbeslag varmförzinkat med lager", price_st: 99, remark: "Bauhaus/Hornbach (Nordic Play) 99 kr, 2026-12-26"}
   swingRopes: {name: "Swing ropes 12 mm with thimble eyes, adjustable, pair (for one swing)", name_sv: "Gungrep 12 mm med kaus, par", price_st: 169, remark: "estimate: a plastic swing seat with ropes is 169 kr (JABO, Hornbach 2026-12-26); no price found for the ropes alone"}
+  slide120: {name: "Slide 2.2 m for a platform of 1200 mm, ± 490 mm wide", name_sv: "Rutschkana 2,2 m för plattform 120 cm", price_st: 1199, remark: "Jungle Gym 2,2 m (platform up to 125 cm) 1 199 kr, Bygghemma 2026-12-26"}
+  slide150: {name: "Slide 2.65 m for a platform of 1500 mm, ± 490 mm wide", name_sv: "Rutschkana 2,65 m för plattform 150 cm", price_st: 1569, remark: "Jungle Gym 2,65 m 1 569 kr, Bygghemma 2026-12-26"}
+  climbingHold: {name: "Climbing hold for children with M10 bolt and drive-in nut, each", name_sv: "Klättergrepp för barn med M10-bult och islagsmutter", price_st: 25, remark: "estimate, no shop price looked up"}
   carabiner: {name: "Screw-lock carabiner", name_sv: "Karbinhake Habo 245", price_st: 110}
   chainRoll8:   {name: "Chain 8 mm galvanised, 2 m, max 320 kg", name_sv: "Kätting 8 mm Habo J8LL varmgalv", price_st: 319}
+  showerSet:   {name: "Outdoor shower set with mixer, hand shower and head, stainless steel", name_sv: "Utedusch med blandare, rostfri", price_st: 1995, remark: "estimate, no shop price looked up; fits a mounting board of 145 mm"}
+  pavingSlab:  {name: "Concrete paving slab 400 × 400 × 50 mm", name_sv: "Betongplatta 400x400x50", price_st: 49, remark: "estimate, no shop price looked up"}
+  cementBoard: {name: "Fibre cement board 8 mm (non-combustible), per m²", name_sv: "Fibercementskiva 8 mm per m²", price_st: 249, remark: "estimate, no shop price looked up; class A2-s1,d0 or A1"}
+  washingLine: {name: "Washing line, plastic-coated with a steel or fibre core, 20 m", name_sv: "Tvättlina plastad 20 m", price_st: 79, remark: "estimate, no shop price looked up"}
+  lineTightener: {name: "Tightener for a washing line", name_sv: "Linsträckare för tvättlina", price_st: 35, remark: "estimate, no shop price looked up"}
   cord6:      {name: "Braided polyester cord 6 mm, 10 m", name_sv: "Flätad lina polyester 6 mm 10 m", price_st: 59, remark: "indicative"}
   bracket70:   {name: "Reinforced corner bracket 70×70×55", name_sv: "Vinkelbeslag med förstärkning", price_st: 8.95}
   bracket40:   {name: "Corner bracket 40×40×20 (small, for narrow parts)", name_sv: "Vinkelbeslag 40x40x20", price_st: 5.95, remark: "indicative"}
