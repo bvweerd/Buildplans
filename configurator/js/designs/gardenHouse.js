@@ -7,7 +7,7 @@
 //    ridge; råspont, underlay + shingles, drip edge, bargeboards and fascia
 //  - cladding: horizontal ytterpanel 22 × 95 (tongue and groove: one screw per stud), corner boards on the corners; the side
 //    gables run up to the roof (gable rails under the end trusses)
-import { facadeCladding, foundation, frames, houseLayout, houseRoof, houseStrength, trusses, walls } from '../blocks/timberHouse.js';
+import { eavesBlocks, facadeCladding, foundation, frames, houseLayout, houseRoof, houseStrength, trusses, walls } from '../blocks/timberHouse.js';
 import { glassParameter } from '../blocks/window.js';
 import { finishParameter, snowParameter, windParameter } from '../blocks/parameters.js';
 
@@ -43,6 +43,7 @@ const gardenHouse = {
     foundation(c);
     walls(c);
     trusses(c);
+    eavesBlocks(c);
     houseRoof(c);
     facadeCladding(c);
     frames(c);
@@ -66,6 +67,7 @@ function info(c) {
   b.step('Joists: floor joists c/c ≤ 600 between the edge beams (2 structural screws per end), check for square; screw the floorboards on.');
   b.step('Make the walls flat on the floor: bottom rail, studs, top rail; round door and windows king and jack studs with a double header. Raise the walls, plumb them and screw them together. Nail the bracing straps crosswise and tight on the inside of the closed walls; brace temporarily until the roof is closed.');
   b.step('Make the trusses on the ground (two rafters + tie beam, carriage bolts, nail plate at the ridge), set them every 600 on the top plates and screw them on. Gable rails under the end trusses.');
+  b.step('Close the eaves: a block between every two trusses on the top rail, insect mesh over the gap above it.');
   b.step('Roof boarding on the rafters, underlay over it (from bottom to top, 10 cm overlap), drip edge along the edges, shingles and ridge strips. Fascia and bargeboards.');
   b.step('Gable: horizontal cladding from bottom to top (tongue up), one countersunk screw per stud; corner boards on the corners.');
   b.step('Frames: set the door and windows in the openings with folding wedges, frame screws, sealing strip and architraves (see the separate door/window designs). Paint or oil everything.');

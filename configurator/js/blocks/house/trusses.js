@@ -1,6 +1,6 @@
 // Roof of the timber-framed buildings: trusses (two rafters + tie), gable rails, råspont with shingles, fascia and bargeboards.
 import { bevelledSurface, clip, distribution } from '../basis.js';
-import { bargeboard, dripEdge, roofArticles, roofBoarding, roofCovering } from '../roof.js';
+import { bargeboard, dripEdge, roofArticles, roofBoarding, roofCovering, tailCut } from '../roof.js';
 import { norm } from '../../core/geo.js';
 import { boltsM10, tieForce } from '../../core/loads.js';
 import { besideJoint, lengths, RIDGE, spacing } from './common.js';
@@ -30,11 +30,9 @@ function gapFiller(c, sx, s, zt) {
  * under the boarding), level where the overhang is long enough, else tapered from the wall; so the fascia covers the whole end.
  */
 function tail(c) {
-  const { Y, ta, zU, zR, yE } = c, full = [[yE, zU(yE)]];
+  const { Y, zU, zR, yE } = c;
   c.zFascia = c.eaves ? zR(yE + FASCIA[0]) - FASCIA[1] : zU(yE);
-  if (c.zFascia < zU(yE) + 1) return full;
-  const y = Math.max(Math.min(Y + 30, yE - 60), yE - (c.zFascia - zU(yE)) / ta);
-  return [[yE, c.zFascia], [y, zU(y)]];
+  return tailCut({ yE, yW: Y, zU, zF: c.zFascia, least: 1 });
 }
 
 /**

@@ -103,7 +103,7 @@ function insulation({ b, A, L, Y, h, xs }) {
     b.cladding({ name: 'Stone wool', poly: [[a, BEAR], [c, BEAR], [c, Y - BEAR], [a, Y - BEAR]].map(([x, y]) => A.p(x, y, 0.5)), n: [0, 0, 1], as: [0, 1, 0], t, colour: '#d9cfa8', kg: ((c - a) * (Y - 2 * BEAR) * t * 30) / 1e9 });
     m2 += ((c - a) * (Y - 2 * BEAR)) / 1e6;
   }
-  b.article(`stoneWool${t}`, Math.ceil(m2 * 1.05 * 10) / 10, 'between the joists on the battens, cut 10 mm wider than the bay');
+  b.article(`mineralWool${t}`, Math.ceil(m2 * 1.05 * 10) / 10, 'between the joists on the battens, cut 10 mm wider than the bay');
 }
 
 function floorboards({ p, b, A, L, Y, h, xs, gap }) {

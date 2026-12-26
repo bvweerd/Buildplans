@@ -6,7 +6,7 @@ import { uLayers, nlU } from '../blocks/insulation.js';
 import { translated } from '../blocks/moveTo.js';
 import { finishParameter, snowParameter, windParameter } from '../blocks/parameters.js';
 import { saunaBenches } from '../blocks/saunaBench.js';
-import { facadeCladding, foundation, frames, houseLayout, houseRoof, houseStrength, spacing, trusses, wall, walls } from '../blocks/timberHouse.js';
+import { eavesBlocks, facadeCladding, foundation, frames, houseLayout, houseRoof, houseStrength, spacing, trusses, wall, walls } from '../blocks/timberHouse.js';
 import { rad } from '../core/geo.js';
 
 const S = 45, BT = 28, PT = 12, PAN = '12x85', IN = BT + PT, DU = 600, DL = 450;     // batten, panel, lining, depth of the benches
@@ -39,7 +39,7 @@ export default {
   fixMat: () => 'hotDipGalvanised',
   build(p, b) {
     const c = house(p, b), k = room(c);
-    foundation(c); walls(c); partition(k); trusses(c); tieToPartition(k); houseRoof(c); facadeCladding(c); frames(c);
+    foundation(c); walls(c); partition(k); trusses(c); tieToPartition(k); eavesBlocks(c); houseRoof(c); facadeCladding(c); frames(c);
     ceiling(k); lining(k); saunaDoor(k); benches(k); heater(k); vents(k);
     houseStrength(c); goods(k); info(k);
   },
@@ -204,13 +204,12 @@ function vents(k) {
 /** Insulation, foil and wind barrier. */
 function goods(k) {
   const { b, c, xl, xq, yi, zV, zTop } = k, h = (zTop - zV) / 1000, L = (xq - xl) / 1000, D = (2 * yi) / 1000, walls4 = 2 * (L + D) * h - 1.4, top = L * D, r1 = (/** @type {number} */ v) => Math.ceil(v * 10) / 10;
-  b.article('glassWool70', r1(walls4), 'between the studs of the sauna room, tight, against the wind barrier');
-  b.article('glassWool145', r1(top), 'between the ties above the ceiling');
+  b.article('mineralWool70', r1(walls4), 'between the studs of the sauna room, tight, against the wind barrier');
+  b.article('mineralWool145', r1(top), 'between the ties above the ceiling');
   b.article('windBarrier', r1((2 * L + D) * h * 1.15), 'in the outside walls of the sauna room, 25 mm behind the cladding');
   b.article('stopLath', Math.ceil((2 * L + D) / 0.55 * 2 * h), 'on both sides of the studs, against the cladding: keeps 25 mm of air behind the wind barrier');
   b.article('saunaFoil', Math.ceil(((walls4 + top) * 1.15) / 30), 'walls and ceiling in one closed layer, shiny side to the room, seams overlap 100 mm');
   b.article('foilTape', Math.ceil((walls4 + top) / 25), 'all seams, screw holes, pipes and the frame of the door');
-  b.article('insectMesh', Math.ceil((2 * c.L) / 1000), 'under the eaves between the rafters: the roof space stays open to the air');
   k.U = uLayers([[70, 0.037], [12, 0.13], { R: 0.16 }]);
 }
 
@@ -243,7 +242,8 @@ function steps(b, wood) {
   b.step('Joists between the edge beams, check the diagonals, then the floor boards with 4 mm gaps.');
   b.step('Make the outside walls flat on the floor, with the extra studs in the corners of the sauna room. Raise, plumb and screw them together. Nail the bracing straps crosswise on the inside.');
   b.step('Raise the partition, then the trusses; the partition hangs on the tie beside its rafter.');
-  b.step('Roof boarding, underlay, drip edge and shingles, fascias and bargeboards. Insect mesh under the eaves.');
+  b.step('Close the eaves: a block between every two trusses on the top rail, insect mesh over the gap above it. The roof needs that gap for ventilation, so keep the insulation clear of it.');
+  b.step('Roof boarding, underlay, drip edge and shingles, fascias and bargeboards.');
   b.step('Nail the 25 × 25 battens and staple the wind barrier in the bays of the sauna room, then the horizontal cladding and corner boards outside. Set the outside door and the window.');
   b.step(wood ? 'Have the sweep and the installer look at the place of stove and flue before you insulate.' : 'Let the electrician lay the cable in its pipe before you insulate.');
   b.step('Press the mineral wool between studs and ties. Cover walls and ceiling with foil, shiny side to the room, 100 mm overlap; tape every seam, pipe and screw.');

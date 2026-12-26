@@ -1,7 +1,7 @@
 // Storage shed against a wall (väggförråd): shallow timber-framed cabinet with shiplap boards, Z-doors in front and a lean-to roof (high
 // against the wall, low in front) of råspont with underlay and shingles.
 // Axes: x = width, y = depth (front −, wall +), z = height.
-import { dripEdge, roofBoarding, roofCovering, bargeboard } from '../blocks/roof.js';
+import { dripEdge, roofBoarding, roofCovering, bargeboard, tailCut } from '../blocks/roof.js';
 import { rad, norm } from '../core/geo.js';
 import { axes, bevelledSurface } from '../blocks/basis.js';
 import { finishParameter, fixMatParameter, snowParameter } from '../blocks/parameters.js';
@@ -162,9 +162,10 @@ function framing(c) {
 function trussesAndRoof(c) {
   const { p, b, X, yv, ya, ta, ca, sa, ball, clad, rasp, ov, zF, zU, zT, yAch, zB, xs } = c;
   const yf = yv - ov;                                 // front of the rafters (plumb cut)
+  const low = tailCut({ yE: yf, yW: yv - 22, zU, zF: zT(yf) - 95 });   // steep roof: the fascia of 95 covers the whole end
   for (const x0 of xs) {
-    const poly = [[x0, yf, zU(yf)], [x0, yAch, zU(yAch)], [x0, yAch, zT(yAch)], [x0, yf, zT(yf)]];
-    b.part({ name: 'Rafter', section: ball, poly, n: [1, 0, 0], as: norm([0, 1, ta]), length: (yAch - yf) / ca + 95 * ta, angleA: p.roofPitch, angleB: p.roofPitch, remark: 'ends square (vertical in place)' });
+    const poly = [...low.map(([y, z]) => [x0, y, z]), [x0, yAch, zU(yAch)], [x0, yAch, zT(yAch)], [x0, yf, zT(yf)]];
+    b.part({ name: 'Rafter', section: ball, poly, n: [1, 0, 0], as: norm([0, 1, ta]), length: (yAch - yf) / ca + 95 * ta, angleA: p.roofPitch, angleB: p.roofPitch, remark: low.length > 1 ? 'both ends vertical in place; underside of the tail cut to the height of the fascia' : 'ends square (vertical in place)' });
     // bracket on the shed side (the last rafter on its left: not outside the side wall)
     const final = x0 === Math.max(...xs);
     for (const [y, z] of [[yv + 22.5, zF], [ya - 22.5, zB]]) b.angleBracket({ c: [final ? x0 : x0 + 45, y, z], nA: [0, 0, 1], nB: [final ? -1 : 1, 0, 0], explanation: 'hurricane tie (takstolsankare): rafters on door beam and back rail' });

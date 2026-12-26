@@ -100,3 +100,15 @@ export function bargeboard(b, { name = 'Bargeboard', x, y0, y1, zTop, h, n = [1,
   const as = norm([0, y1 - y0, zTop(y1) - zTop(y0)]);
   return b.part({ name, section, ...extra, poly: [P(y0, zTop(y0) - h), P(y1, zTop(y1) - h), P(y1, zTop(y1)), P(y0, zTop(y0))], n, as, length, angleA, angleB, remark });
 }
+
+/**
+ * Underside of a rafter tail as [y, z] points, from the end inwards, cut so the fascia (underside zF) covers the whole plumb end.
+ * yE: rafter end; yW: outside of the wall; zU(y): underside of the rafter. Cut level where the underside falls outwards far
+ * enough, else tapered from 30 mm outside the wall. A few mm (`least`) are not worth a saw cut: then only the end itself.
+ */
+export function tailCut({ yE, yW, zU, zF, least = 8 }) {
+  const d = zF - zU(yE), reach = Math.abs(yE - yW), fall = (zU(yW) - zU(yE)) / reach;
+  if (d < least) return [[yE, zU(yE)]];
+  const y = yE - Math.sign(yE - yW) * Math.min(Math.max(reach - 30, 60), fall > 0 ? d / fall : Infinity);
+  return [[yE, zF], [y, zU(y)]];
+}

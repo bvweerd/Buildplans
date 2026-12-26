@@ -105,7 +105,7 @@ function wallInsulation({ b, A, L, H, D, door, studs, cripples }) {
   for (let i = 0; i + 1 < studs.length; i++) if (!door || Math.abs(studs[i] + T - door.a) > 1) batt(studs[i] + T, studs[i + 1], T, H - T);
   if (door) { const us = [door.a - T, ...cripples, door.c]; for (let i = 0; i + 1 < us.length; i++) batt(us[i] + T, us[i + 1], door.h + T, H - T); }
   void L;
-  b.article(`stoneWool${D}`, Math.ceil(m2 * 1.05 * 10) / 10, 'between the studs, cut 10 mm wider than the bay');
+  b.article(`mineralWool${D}`, Math.ceil(m2 * 1.05 * 10) / 10, 'between the studs, cut 10 mm wider than the bay');
 }
 
 /** Boards on one side, upright; seams on a stud, cut around the door. */
