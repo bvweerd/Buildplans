@@ -48,6 +48,7 @@ import doorCanopy from './doorCanopy.js';
 import { designs as carport } from './carport/index.js';
 import { designs as greenhouse } from './greenhouse/index.js';
 import { designs as polytunnel } from './polytunnel/index.js';
+import { designs as largeBuildings } from './largeBuildings/index.js';
 import { designs as kitchen } from './kitchen.js';
 import { designs as smallTables } from './smallTables.js';
 import palletBench from './palletBench.js';
@@ -77,6 +78,7 @@ export const designs = [
   ...chests,
   ...racks, clothesRack,
   ...beds, bunkBed, ...deckings, ...workshop, ...wall,
+  ...largeBuildings,
   ...terraces, ...fences, doorCanopy,
   gardenStorage[0], gardenStorage[1], pergolas[0], animals[0], sandpit, compostBin, ...henHouse, pergolas[1], animals[1], gardenStorage[2], ...storageShed, gardenHouse, ...carport, ...greenhouse, ...polytunnel, ...kitchen, ...smallTables, palletBench, palletRack, binStore, ...sauna, ...decorations, ...variants,
   coldFrame, heatPumpCover, mowerGarage, mailboxStand,

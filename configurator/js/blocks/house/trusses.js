@@ -3,7 +3,7 @@ import { bevelledSurface, clip, distribution } from '../basis.js';
 import { bargeboard, dripEdge, roofArticles, roofBoarding, roofCovering } from '../roof.js';
 import { norm } from '../../core/geo.js';
 import { boltsM10, tieForce } from '../../core/loads.js';
-import { besideJoint, lengths, spacing } from './common.js';
+import { besideJoint, lengths, RIDGE, spacing } from './common.js';
 
 /** Screw for the outside over a batten layer: deck screw up to 75 mm, structural screw above. */
 const screwOut = (L) => (L <= 75 ? 'deckScrew' : 'structuralScrew5');
@@ -100,7 +100,9 @@ export function roof(c) {
     b.part({ name: 'Bargeboard filler rail', section: '22x95', ...PANEL, poly: [F(yf0, zt(yf0) - 95 / ca), F(yf1, zt(yf1) - 95 / ca), F(yf1, zt(yf1)), F(yf0, zt(yf0))], n: [1, 0, 0], as: norm([0, s * ca, -sa]), length: (yE - Y + tP) / ca, remark: 'in the roof overhang against the end rafter, as thick as the wall cladding' });
     if (gap) gapFiller(c, sx, s, zt);
     for (const f of [0.25, 0.75]) { const y = yf0 + f * (yf1 - yf0); b.screw({ pos: [sx * X, y, zt(y) - 47 / ca], dir: [-sx, 0, 0], through: 22 + gap, receive: 45, insertion: 30, type: screwOut(52 + gap), label: 'filler rail–end rafter' }); }
-    const yS = []; for (let y = 300; y < yE - 60; y += 500) yS.push(y);
+    let yS = []; for (let y = 300; y < yE - 60; y += 500) yS.push(y);
+    // over a ventilated gap only where a batten lies: beside the ridge, on the gable rails and in the overhang
+    if (gap) yS = [RIDGE, ...c.facadeMembers.left.map((r) => (r.u0 + r.u1) / 2).filter((y) => y > RIDGE + 60), (Y + yE) / 2];
     for (const y of yS) b.screw({ pos: [sx * (X + 22), s * y, zt(s * y) - 50 / ca], dir: [-sx, 0, 0], through: 22 + 22 + gap, receive: 45, insertion: 30, type: screwOut(74 + gap), label: 'bargeboard–end rafter (through gable/filler rail)' });
   }
 }

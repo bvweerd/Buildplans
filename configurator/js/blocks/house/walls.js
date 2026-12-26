@@ -6,9 +6,9 @@ import { besideJoint, lengths, spacing } from './common.js';
 /** Bottom rail in pieces between the doors: on a timber floor screwed into the boards, on a plinth with anchors and preserved. */
 function bottomRail(c, A, { u0, u1, open, regPos, ld }) {
   const { b, ts, ws, hV, zV, floorMid, KV, TREATED, slab } = c, mid = ws / 2;
-  const doors = open.filter((o) => (slab ? o.z0 < 0 : o.kind !== 'window')), side = slab ? 0 : 1;
+  const doors = open.filter((o) => (slab ? o.z0 < 0 : o.kind !== 'window'));   // o.hO: the rail runs on under the king and jack studs
   const solePlate = [[u0, u1]];
-  for (const d of doors) { const k = side * ((d.jacks ?? 1) + 1) * ts, i = solePlate.findIndex(([s0, s1]) => s0 < d.u0 && s1 > d.u1); if (i >= 0) { const [s0, s1] = solePlate[i]; solePlate.splice(i, 1, [s0, d.u0 - k], [d.u1 + k, s1]); } }
+  for (const d of doors) { const k = slab || d.hO ? 0 : ((d.jacks ?? 1) + 1) * ts, i = solePlate.findIndex(([s0, s1]) => s0 < d.u0 && s1 > d.u1); if (i >= 0) { const [s0, s1] = solePlate[i]; solePlate.splice(i, 1, [s0, d.u0 - k], [d.u1 + k, s1]); } }
   const atBoard = (u) => (A.d(1, 0, 0)[1] ? floorMid.reduce((m, c2) => (Math.abs(c2 - u) < Math.abs(m - u) ? c2 : m)) : u);
   for (const [s0, s1] of solePlate.flatMap(([a, e]) => lengths(a, e, regPos.map((u) => u + ts / 2)))) {
     A.block('Bottom rail', `45x${ws}`, [s0, 0, zV], [s1, ws, zV + ts], slab ? TREATED : KV);
@@ -26,7 +26,7 @@ function bottomRail(c, A, { u0, u1, open, regPos, ld }) {
 function opening(c, A, o, { regPos, ld, stud, zb0 }) {
   const { ts, ws, zV, hOv, KV, slab } = c, zs1 = zV + ts, mid = ws / 2;
   const jacks = o.jacks ?? 1, plies = o.plies ?? 2, hO = o.hO ?? hOv(o.u1 - o.u0), zLow0 = zV + o.z0, zLow1 = zV + o.z1, zh1 = zLow1 + hO;
-  const floor = o.kind !== 'window' && !slab, foot = floor ? { lowerThrough: 28, lowerName: 'floor' } : {}, k = jacks * ts;
+  const floor = o.kind !== 'window' && !slab && !o.hO, foot = floor ? { lowerThrough: 28, lowerName: 'floor' } : {}, k = jacks * ts;
   // full studs and cripple studs (up to the lintel)
   for (const sd of [-1, 1]) {
     const edge = sd < 0 ? o.u0 : o.u1, at = (i) => (sd < 0 ? edge - (i + 1) * ts : edge + i * ts), su = at(jacks);
@@ -45,9 +45,19 @@ function opening(c, A, o, { regPos, ld, stud, zb0 }) {
     // a wide header works as one beam: the planks screwed together
     if (i && o.hO) for (let n = Math.max(2, Math.ceil((o.u1 - o.u0) / 400)), j = 0; j < n; j++) for (const dz of [30, hO - 30]) A.screw([o.u0 + 40 + (j * (o.u1 - o.u0 - 80)) / (n - 1), v1, zLow1 + dz], [0, -1, 0], { through: ts, receive: ts, insertion: 35, type: 'structuralScrew5', label: 'header plank–header plank' });
   }
-  ld.push({ h: true, u0: o.u0 - k, u1: o.u1 + k, z0: zLow1, z1: zh1 });
+  ld.push({ h: true, u0: o.u0 - k, u1: o.u1 + k, z0: zLow1, z1: zh1, shallow: plies * ts < ws - 5 });   // shallow: does not reach the inside
   // noggings above the lintel up to the top rail
-  for (const su of regPos) if (su > o.u0 - k + 5 && su + ts < o.u1 + k - 5 && zb0 - zh1 > 60) stud('Upper cripple', su, zh1, zb0, { lowerThrough: hO, lowerName: 'header' });
+  for (const su of regPos) if (su > o.u0 - k + 5 && su + ts < o.u1 + k - 5 && zb0 - zh1 > 60 && !(c.lining && (su < o.u0 || su > o.u1 - ts))) {
+    stud('Upper cripple', su, zh1, zb0, o.hO ? { lower: false } : { lowerThrough: hO, lowerName: 'header' });
+    // a high header: at an angle from both sides of the cripple, not from below through the whole header
+    if (o.hO) for (const [s, dv] of [[1, 24], [-1, 66]]) A.screw([s > 0 ? su : su + ts, dv, zh1 + 40], [s * 0.6, 0, -0.8], { through: 50, receive: hO, insertion: 40, type: 'structuralScrew5', label: 'upper cripple–header (at an angle)' });
+  }
+  // bracing sheets end beside the opening: above the header their edge needs timber as well
+  if (c.lining && zb0 - zh1 > 3) {
+    const short = zb0 - zh1 <= 60, edge = Array.from({ length: jacks }, (_, j) => [o.u0 - (j + 1) * ts, o.u1 + j * ts]).flat();
+    // little room above the header: short blocks, screwed through the top rail into the header
+    for (const su of short ? [...edge, ...regPos.filter((u) => u >= o.u0 && u <= o.u1 - ts)] : edge) stud('Upper cripple', su, zh1, zb0, { lower: false, ...(short ? { into: hO, vs: [28, 66] } : {}) });
+  }
   if (o.kind !== 'window') return;
   // sill rail under the window and noggings below it
   A.block('Sill rail', `45x${ws}`, [o.u0, 0, zLow0 - ts], [o.u1, ws, zLow0], KV);
@@ -73,15 +83,17 @@ function wall(c, name, A, u0, u1, open) {
   const stud = (name2, su, za, zc, opts = {}) => {
     A.block(name2, size, [su, 0, za], [su + ts, ws, zc], KV);
     ld.push({ u0: su, u1: su + ts, z0: za, z1: zc });
-    const at = (dv, run) => [run ? besideJoint(su + 22.5, run) : su + 22.5, mid + dv];
+    const at = (dv, run) => [run ? besideJoint(su + 22.5, run) : su + 22.5, opts.vs ? opts.vs[dv < 0 ? 0 : 1] : mid + dv];
     if (opts.lower !== false) for (const dv of [-25, 25]) A.screw([...at(dv), za - (opts.lowerThrough ?? ts)], [0, 0, 1], { through: opts.lowerThrough ?? ts, receive: zc - za, insertion: 60, type: kskr((opts.lowerThrough ?? ts) + 60), label: `${name2.toLowerCase()}–${opts.lowerName ?? 'bottom rail'} (from below)` });
     if (opts.upper !== false) {
       const joint = !opts.upperName && lower.length > 1 && Math.abs(su + 22.5 - lower[0][1]) < 1;
-      for (const run of joint ? lower : [null]) for (const dv of [-25, 25]) A.screw([...at(dv, run), zc + (opts.upperThrough ?? ts)], [0, 0, -1], { through: opts.upperThrough ?? ts, receive: zc - za, insertion: 60, type: kskr((opts.upperThrough ?? ts) + 60), label: `${opts.upperName ?? 'top rail'}–${name2.toLowerCase()}` });
+      for (const run of joint ? lower : [null]) for (const dv of [-25, 25]) A.screw([...at(dv, run), zc + (opts.upperThrough ?? ts)], [0, 0, -1], { through: opts.upperThrough ?? ts, receive: zc - za + (opts.into ?? 0), insertion: 60, type: kskr((opts.upperThrough ?? ts) + 60), label: `${opts.upperName ?? 'top rail'}–${name2.toLowerCase()}` });
     }
   };
   const free = (su) => open.every((o) => { const k = ((o.jacks ?? 1) + 1) * ts + 5; return su + ts <= o.u0 - k || su >= o.u1 + k; });
   for (const su of regPos) if (free(su)) stud('Stud', su, zs1, zb0);
+  // the bracing sheet of this wall ends in the corner against the side wall: a stud behind its edge
+  if (c.lining && (name === 'front' || name === 'rear')) for (const su of [u0 + ws - 5, u1 - ws + 5 - ts]) if (free(su)) stud('Corner stud', su, zs1, zb0);
   for (const o of open) opening(c, A, o, { regPos, ld, stud, zb0 });
   // second top rail, its joint away from the one below
   if (nTop > 1) for (const [a, e] of lengths(u0, u1, onStud.filter((u) => lower.length < 2 || Math.abs(u - lower[0][1]) > 1000))) {

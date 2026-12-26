@@ -12,7 +12,7 @@ const TECHNICAL = new Set(['fixMat', 'topGap', 'topRipping', 'topDowels', 'topDi
   'tieRod', 'rebate', 'filling', 'dripFlashing', 'fillerStrip', 'liner', 'coverEdge', 'coverPart', 'edge', 'opener', 'showBottles', 'projection',
   'pane', 'mattress', 'legHeight']);
 
-const LOAD = new Set(['snow', 'wind', 'winter', 'norm', 'strength', 'foundation', 'archSpacing', 'laths', 'tieRod', 'personKg']);
+const LOAD = new Set(['snow', 'wind', 'winter', 'norm', 'strength', 'foundation', 'archSpacing', 'laths', 'tieRod', 'personKg', 'floorLoad', 'houseRoof', 'site']);
 const TIMBER_GROUPS = new Set(['Material', 'Finish', 'Base']);
 const TIMBER_IDS = /^top(Type|Section|Sheet|Gap|Ripping|Dowels|Direction)$/;
 /** Groups whose name says nothing more than the step: no heading of their own. */

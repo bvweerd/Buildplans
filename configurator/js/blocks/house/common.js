@@ -14,6 +14,9 @@ import { MAXL } from '../beam.js';
 /** Positions (lower side) of rails/joists of width w between a0 and a1, at most c centres, the first and last at the edge. */
 export const spacing = (a0, a1, w, c = 600) => { const n = Math.max(1, Math.ceil((a1 - a0 - w) / c - 1e-9)), s = (a1 - a0 - w) / n; return Array.from({ length: n + 1 }, (_, i) => a0 + i * s); };
 
+/** Distance from the ridge to the first screw of a bargeboard over battens. */
+export const RIDGE = 60;
+
 /** Own weight of the roof: shingles, råspont, rafters (kN/m²). */
 export const G_ROOF = 0.35;
 

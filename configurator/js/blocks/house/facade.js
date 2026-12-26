@@ -1,6 +1,6 @@
 // Outside of the timber-framed buildings: battens (ventilated gap), horizontal ytterpanel and corner boards.
 import { clip, distribution, partsAlong } from '../basis.js';
-import { lengths } from './common.js';
+import { lengths, RIDGE } from './common.js';
 
 /**
  * Cladding of one side: horizontal ytterpanel 22 × 95, interrupted at the openings; the gable runs up to the råspont. Every board
@@ -15,21 +15,25 @@ function clothe(c, A, u0, u1, open, { facade = null, supports = [] } = {}) {
     // width of the row (side gable: up to the rafters)
     let row = [[u0, za], [u1, za], [u1, zb], [u0, zb]];
     if (facade) { row = clip(row, [ta, 1], zTop + yw * ta + hS / ca); row = clip(row, [-ta, 1], zTop + yw * ta + hS / ca); }   // gable: up to the råspont
-    if (row.length < 3) continue;
+    if (row.length < 3 || gap && facade && (zRidge - 25 - (za + zb) / 2) / ta < RIDGE + 15) continue;   // too narrow for the battens beside the ridge: the bargeboards cover it
     const ru0 = Math.min(...row.map((r) => r[0])), ru1 = Math.max(...row.map((r) => r[0]));
     if (ru1 - ru0 < 60) continue;
     // interrupt at openings
-    let pieces = [[ru0, ru1]];
+    let pieces = [[ru0, ru1]]; const strips = [];
     for (const o of open) {
       const oz0 = zV + o.z0, oz1 = zV + o.z1;
       if (zb <= oz0 || za >= oz1) continue;
+      // a row that is only partly in the opening: the board is notched (drawn as a strip above or below it)
+      if (c.notch) for (const [z0, z1] of [[za, oz0], [oz1, zb]]) if (z1 - z0 >= 25) strips.push([o.u0, o.u1, z0, z1]);
       pieces = pieces.flatMap(([s0, s1]) => (s1 <= o.u0 || s0 >= o.u1 ? [[s0, s1]] : [[s0, o.u0], [o.u1, s1]].filter(([c0, c1]) => c1 - c0 > 40)));
     }
-    for (const [s0, s1] of pieces.flatMap(([a, e]) => lengths(a, e, supports, nr))) {
+    for (const [s0, s1, z0 = za, z1 = zb] of [...pieces.flatMap(([a, e]) => lengths(a, e, supports, nr)), ...strips]) {
       const j0 = supports.includes(s0) ? 8 : 15, j1 = supports.includes(s1) ? 8 : 15;   // at a joint the board only has half a stud
-      const poly = clip(clip(row, [-1, 0], -s0), [1, 0], s1);
-      if (poly.length < 3 || Math.max(...poly.map((q2) => q2[1])) - Math.min(...poly.map((q2) => q2[1])) < 40) continue;   // slivers in the ridge: the bargeboard covers those
-      A.part('Cladding board', '22x95', poly.map(([u, z]) => [u, -tF, z]), [0, 1, 0], [1, 0, 0], { ...PANEL, rip: q.rip, ripCuts: q.rip ? 1 : 0, works: true, length: s1 - s0, remark: 'horizontal cladding, tongue up' });
+      const strip = z1 - z0 < zb - za - 0.01;
+      let poly = clip(clip(row, [-1, 0], -s0), [1, 0], s1);
+      if (strip) poly = clip(clip(poly, [0, -1], -z0), [0, 1], z1);
+      if (poly.length < 3 || !strip && Math.max(...poly.map((q2) => q2[1])) - Math.min(...poly.map((q2) => q2[1])) < 40) continue;   // slivers in the ridge: the bargeboard covers those
+      A.part('Cladding board', '22x95', poly.map(([u, z]) => [u, -tF, z]), [0, 1, 0], [1, 0, 0], { ...PANEL, rip: strip ? z1 - z0 : q.rip, ripCuts: strip || q.rip ? 1 : 0, works: true, length: s1 - s0, remark: strip ? 'above or below an opening: in one piece with the board beside it where you can (notch)' : 'horizontal cladding, tongue up' });
       const zs = poly.map((q2) => q2[1]), zc = (Math.min(...zs) + Math.max(...zs)) / 2;   // centre of this piece (sloping gable!)
       // screws into what is behind the board: one per stud/rail, every ± 400 in a horizontal beam; search at the centre of the board, or
       // a little above/below when that falls exactly on a seam between two rails
@@ -70,16 +74,23 @@ function battens(c, A, name, open, rails = [], extra = []) {
     const n = Math.max(2, Math.ceil((top - z0 - 160) / 500) + 1), e = Math.min(80, (top - z0) / 4);
     for (let i = 0; i < n; i++) { const z = z0 + e + (i * (top - z0 - 2 * e)) / (n - 1); A.screw([u0 + ts / 2 + (i % 2 ? 7 : -7), -gap, z], [0, 1, 0], { through: gap, receive: 45, insertion: 42, type: 'structuralScrew5', label: 'batten–stud' }); }
   };
-  const top = gable ? zTop - 2 : zU(Y) - 2, full = new Set(ld.filter((m) => !m.h && m.z1 - m.z0 > (zTop - zV) * 0.8 && open.every((o) => Math.abs(m.u1 - o.u0) > ts + 1 && Math.abs(m.u0 - o.u1) > ts + 1)).map((m) => m.u0));
-  for (const u of [...full, ...extra]) lay(u, zC0, top);
+  const top = gable ? zTop - 2 : zU(Y) - 2, full = new Set(ld.filter((m) => !m.h && m.z1 - m.z0 > (zTop - zV) * 0.8 && open.every((o) => m.u1 < o.u0 - 10 || m.u0 > o.u1 + 10)).map((m) => m.u0));
+  for (const o of open) for (const u of [o.u0 - ts, o.u1, ...((o.jacks ?? 1) > 1 ? [o.u0 - 2 * ts, o.u1 + ts] : [])]) full.add(u);
+  for (const u of new Set([...full, ...extra].map((v) => Math.round(v * 10) / 10))) lay(u, zC0, top);
   for (const o of open) {
-    for (const u of [o.u0 - ts, o.u1]) lay(u, zC0, top);
     for (const m of ld) if (!m.h && m.u0 > o.u0 + 1 && m.u1 < o.u1 - 1) { if (m.z0 > zV + o.z1 - 1) lay(m.u0, zV + o.z1, top); else lay(m.u0, zC0, zV + o.z0); }
+    // under a door on a timber floor: on the edge beam
+    if (o.kind !== 'window') for (let n = Math.ceil((o.u1 - o.u0) / 600), i = 1; i < n; i++) lay(o.u0 + (i * (o.u1 - o.u0)) / n - ts / 2, zC0, zV + o.z0);
     // no cripple in reach: a batten on the middle of the header, so no board spans more than 600 mm
     const in_ = ld.filter((m) => !m.h && m.u0 > o.u0 + 1 && m.u1 < o.u1 - 1 && m.z0 > zV + o.z1 - 1);
-    if (!in_.length && o.u1 - o.u0 > 640) lay((o.u0 + o.u1 - ts) / 2, zV + o.z1, top);
+    const mid = (o.u0 + o.u1 - ts) / 2;
+    if (!in_.length) lay(mid, zV + o.z1, top);
+    if (o.kind === 'window' && !ld.some((m) => !m.h && m.u0 > o.u0 + 1 && m.u1 < o.u1 - 1 && m.z1 < zV + o.z0 + 1)) lay(mid, zC0, zV + o.z0);
+    o.above = [o.u0 - ts / 2, ...(in_.length ? in_.map((m) => m.u0 + ts / 2) : [(o.u0 + o.u1) / 2]), o.u1 + ts / 2];   // timber behind a casing
   }
   for (const r of rails) lay(r.u0, zTop, r.z1 + 400, true);
+  // short ones on the rafters beside the ridge, behind the bargeboards
+  if (gable) for (const s of [-1, 1]) lay(s * RIDGE - ts / 2, zU(RIDGE) + 20, zTop + 9999, true);
 }
 
 /** Cladding on all four sides and corner boards on the corners. */
@@ -91,7 +102,7 @@ export function facadeCladding(c) {
     battens(c, YFront, 'front', front); battens(c, YBack, 'rear', rear);
     battens(c, ALeft, 'left', left, facadeMembers.left, corners); battens(c, ARight, 'right', right, facadeMembers.right, corners);
   }
-  const studs = (name) => c.members.get(name).filter((m) => !m.h && m.z1 - m.z0 > (zTop - zV) * 0.8 && c.openings[name].every((o) => m.u1 < o.u0 - 100 || m.u0 > o.u1 + 100)).map((m) => m.u0 + ts / 2);
+  const studs = (name) => c.members.get(name).filter((m) => !m.h && m.z1 - m.z0 > (zTop - zV) * 0.8 && c.openings[name].every((o) => m.u1 < o.u0 - 10 || m.u0 > o.u1 + 10)).map((m) => m.u0 + ts / 2);
   clothe(c, YFront, -X + tP, X - tP, front, { supports: studs('front') });
   clothe(c, YBack, -X + tP, X - tP, rear, { supports: studs('rear') });
   clothe(c, ALeft, -Y + tP, Y - tP, left, { facade: facadeMembers.left });
@@ -104,7 +115,7 @@ export function facadeCladding(c) {
     b.block({ name: 'Side corner board', section: '22x120', ...PANEL, min: [sx < 0 ? xv - 22 : xv, sy < 0 ? yv2 - 22 : yv2 - 98, zC0], max: [sx < 0 ? xv : xv + 22, sy < 0 ? yv2 + 98 : yv2 + 22, zHk] });
     for (const z of [zV + ts + 150, (zV + zHk) / 2, zTop - ts - 150]) {   // into the corner stud (between bottom and top rail)
       b.screw({ pair: true, pos: [sx * (X - 47.5 - gap), sy * (Y + 22), z], dir: [0, -sy, 0], through: long, receive: ws, insertion: 35, type, label: 'corner board–corner stud' });
-      b.screw({ pair: true, pos: [sx * (X + 22), sy * (Y - 60 - gap), z], dir: [-sx, 0, 0], through: long, receive: ws, insertion: 35, type, label: 'corner board–corner stud' });
+      b.screw({ pair: true, pos: [sx * (X + 22), sy * (Y - 60 - gap), z], dir: [-sx, 0, 0], through: long, receive: gap ? ts : ws, insertion: 35, type, label: 'corner board–corner stud' });
     }
   }
 }

@@ -8,7 +8,7 @@ export function joistFloor(c) {
   b.begin('Foundation and joists', 'edge beams on concrete footings, floor joists between them');
   const x0 = -X + tF, x1 = X - tF;
   const xVB = spacing(x0, x1, ts, midBeam ? joistSpacing - ts : joistSpacing);   // positions of the floor joists
-  const nP = Math.max(2, Math.ceil((L - 2 * tF) / 1500) + 1), xF = Array.from({ length: nP }, (_, i) => x0 + 100 + (i * (L - 2 * tF - 200)) / (nP - 1));
+  const nP = Math.max(2, Math.ceil((L - 2 * tF) / (c.footStep ?? 1500)) + 1), xF = Array.from({ length: nP }, (_, i) => x0 + 100 + (i * (L - 2 * tF - 200)) / (nP - 1));
   for (const s of midBeam ? [-1, 0, 1] : [-1, 1]) {
     const y0 = s < 0 ? -yw : s > 0 ? yw - ts : -ts / 2, runs = lengths(x0, x1, xF);
     for (const [a, e] of runs) b.block({ name: s ? 'Edge beam' : 'Middle beam', section: `45x${hV}`, ...TREATED, min: [a, y0, zB0], max: [e, y0 + ts, zB0 + hV] });
@@ -30,21 +30,47 @@ export function joistFloor(c) {
     b.block({ name: 'Floor joist', section: `45x${hV}`, ...TREATED, min: [xj, ya, zB0], max: [xj + ts, ye, zB0 + hV] });
     for (const [y, dir] of s0 < 0 ? [[-yw, 1], [ts / 2, -1]] : s0 > 0 ? [[yw, -1], [-ts / 2, 1]] : [[-yw, 1], [yw, -1]]) for (const dz of [-35, 35]) b.screw({ pos: [xj + 22.5, y, zB0 + hV / 2 + dz], dir: [0, dir, 0], through: ts, receive: 100, insertion: 80, type: 'structuralScrew6', label: 'edge beam–floor joist' });
   }
+  if (midBeam) endJoists(c, xVB, joists);
   b.end();
   c.floorMid = floorBoards(c, joists);
   c.joistX = joists.map((j) => j.x);
+}
+
+/** Second end joist in the half where the joists are shifted inwards: flush with the gable, so wall and cladding find timber. */
+function endJoists(c, xVB, joists) {
+  const { b, ts, yw, zB0, hV, TREATED } = c, ya = ts / 2, ye = yw - ts;
+  for (const [x, s] of [[xVB[0], 1], [xVB[xVB.length - 1], -1]]) {
+    b.block({ name: 'Floor joist', section: `45x${hV}`, ...TREATED, min: [x, ya, zB0], max: [x + ts, ye, zB0 + hV], remark: 'double under the gable wall' });
+    joists.push({ x: x + 22.5, ya, ye });
+    for (const dz of [-35, 35]) b.screw({ pos: [x + 22.5, yw, zB0 + hV / 2 + dz], dir: [0, -1, 0], through: ts, receive: 100, insertion: 80, type: 'structuralScrew6', label: 'edge beam–floor joist' });
+    for (let n = Math.ceil((ye - ya) / 600) + 1, i = 0; i < n; i++) for (const dz of [-40, 40]) b.screw({ pos: [s > 0 ? x : x + ts, ya + 60 + (i * (ye - ya - 120)) / (n - 1), zB0 + hV / 2 + dz], dir: [s, 0, 0], through: ts, receive: ts, insertion: 35, type: 'structuralScrew5', label: 'end joist–end joist' });
+  }
+}
+
+/** Screws of a floor board across joist j: two in every joist or beam below, never one on either side of a joint. */
+function across(midBeam, { a0, a1 }, j) {
+  let lo = a0, hi = a1;
+  if (midBeam) { if (Math.abs(j.ya) < 30) lo = Math.max(a0, j.ya); if (Math.abs(j.ye) < 30) hi = Math.min(a1, j.ye); }
+  const w = hi - lo;
+  if (midBeam !== undefined) for (const [e, s] of [[j.ye, 1], [j.ya, -1]]) if (Math.abs(e) > 30 && e > lo && e < hi) {
+    // over the edge beam: two in the joist and one in the beam, or both in the beam when the board only just reaches the joist
+    const [in_, out] = s > 0 ? [lo, hi] : [hi, lo];
+    return s * (e - in_) >= 45 ? [in_ + s * 14, e - s * 12, out - s * 20] : [e + s * 9, out - s * 14];
+  }
+  if (midBeam === undefined) return w >= 70 ? [lo + 0.27 * w, lo + 0.73 * w] : [lo + w / 2];
+  return w < 30 ? [] : w >= 70 ? [lo + 0.27 * w, lo + 0.73 * w] : [lo + 12, hi - 12];
 }
 
 /** Floor boards along x over the joists; returns the middles of the rows (the screws of the bottom rails go there). */
 function floorBoards(c, joists) {
   const { b, X, tF, yw, hV, zV } = c, floorMid = [], xs = [...new Set(joists.map((j) => j.x))];
   for (const [row, q] of distribution(-yw, yw, 120, 4, 'full').entries()) {
-    const ym = (q.a0 + q.a1) / 2, bw = q.a1 - q.a0;
+    const ym = (q.a0 + q.a1) / 2;
     floorMid.push(ym);
     const under = joists.filter((j) => ym > j.ya - 23 && ym < j.ye + 23);
     for (const run of lengths(-X + tF, X - tF, xs.filter((x) => under.some((j) => j.x === x)), row)) {
       b.block({ name: 'Floorboard', section: '28x120', groups: ['deckingBoards', 'pressureTreated'], rip: q.rip, ripCuts: q.rip ? 1 : 0, min: [run[0], q.a0, zV - 28], max: [run[1], q.a1, zV] });
-      for (const j of under) if (j.x > run[0] - 1 && j.x < run[1] + 1) for (const f of bw >= 70 ? [0.27, 0.73] : [0.5]) b.screw({ pos: [besideJoint(j.x, run), q.a0 + f * bw, zV], dir: [0, 0, -1], through: 28, receive: hV, insertion: 40, type: 'deckScrew', label: 'floor board–beam' });
+      for (const j of under) if (j.x > run[0] - 1 && j.x < run[1] + 1) for (const y of across(c.midBeam, q, j)) b.screw({ pos: [besideJoint(j.x, run), y, zV], dir: [0, 0, -1], through: 28, receive: hV, insertion: 40, type: 'deckScrew', label: 'floor board–beam' });
     }
   }
   return floorMid;

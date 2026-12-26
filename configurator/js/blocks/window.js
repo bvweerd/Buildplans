@@ -82,7 +82,7 @@ export function jambFrame(b, { B, Hk, D, z0 = 0, sill = null, stopY, post = fals
   // architraves 12 × 70 on both sides (cover frame + joint), mitred, 5 mm back from the inside of the frame; in a wall thicker
   // than the frame only outside ('outside'): inside the reveal gets a lining
   if (architraves) {
-    for (const side of architraves === 'outside' ? [-1] : [-1, 1]) {
+    for (const side of /** @type {any} */ (architraves) === 'outside' ? [-1] : [-1, 1]) {
       const y0 = side < 0 ? -D / 2 - 12 : D / 2, xa = xi - 5, xb = xa + 70, zt = zTop + 5, zb = zt + 70;
       for (const s of [1, -1]) {
         const X = (x) => s * x;
