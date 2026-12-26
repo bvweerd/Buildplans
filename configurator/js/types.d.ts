@@ -58,10 +58,14 @@ export interface Part {
   colour?: string;
   /** opening of a hole (cladding, display only) */
   hole?: boolean;
+  /** opening in an outer face: left out of the main sizes of the assembly drawing */
+  outsideSize?: boolean;
   /** the part that opening is in (part drawings) */
   holeIn?: Part;
   kg?: number;
   seeThrough?: number;
+  /** net: the drawings show only its outline, so the frame behind it stays visible */
+  mesh?: boolean;
   /** Position number, set by makePartsList. */
   pos?: number;
   [extra: string]: unknown;
