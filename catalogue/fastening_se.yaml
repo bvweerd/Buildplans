@@ -116,6 +116,7 @@ hardware:   # Byggmax 2026-11-30 (krok-och-ogla, katting, vinkeljarn); "från" p
   hasp: {name: "Hasp with padlock eye, galvanised", name_sv: "Överfallshake förzinkad", price_st: 59, remark: "indicative"}
   towerBolt:   {name: "Sliding bolt 100 mm (fixed door top and bottom)", name_sv: "Skjutregel 100 mm", price_st: 45, remark: "indicative"}
   pullHandle:    {name: "Outside door handle, black", name_sv: "Dörrgrepp svart", price_st: 69, remark: "indicative"}
+  gateLatch:     {name: "Gate latch (thumb latch, for leaves of 19–90 mm), hot-dip galvanised", name_sv: "Grindklinka Habo universal 2400 varmgalvaniserad", price_st: 199, remark: "Hornbach 2026-12-26"}
 
   # small hardware (groups 1/2) – indicative prices Byggmax/Clas Ohlson 2026-12
   hookSmall:         {name: "Coat hook (double), black metal", name_sv: "Klädkrok dubbel svart", price_st: 39, remark: "indicative"}

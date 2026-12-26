@@ -135,7 +135,7 @@ function checks(k) {
   b.bending({ name: 'Step (adult, foot over two boards)', L: 2 * xs - T, t: 21, w: 95, n: 2, P: 1000 });
   b.bending({ name: 'Rear rail (child of 25 kg leaning on it, × 2)', L: W - T, t: 21, w: 118, P: 500 });
   b.infoLine('Outside dimension (W × D × H)', `${W} × ${B + 21} × ${H} mm`);
-  b.infoLine('Platform', `${zp} mm high, ${2 * xs} × ${Math.round(yb(zp) - 21)} mm; step at ${zs + WS + 21} mm`);
+  b.infoLine('Standing platform', `${zp} mm high, ${2 * xs} × ${Math.round(yb(zp) - 21)} mm; step at ${zs + WS + 21} mm`);
   b.infoLine('Openings between the slats', `${Math.round(Math.max(k.gapFront, k.gapSide))} mm at most (< 89: a small body cannot slip through)`);
   b.infoLine('Rail above the platform', `${H - zp} mm`);
   b.message('info', 'For children who stand steadily (± 1.5 to 5 years, up to 25 kg), one at a time and always with an adult within reach.');
