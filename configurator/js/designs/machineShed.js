@@ -83,7 +83,7 @@ function posts(k) {
 /** Double header over the opening and double beam on the rear posts; tops ripped to the roof pitch. */
 function beams(k) {
   const { b, p, X, Y, ta, xf, xr, yf, y0b, zR, zRear, H, HR } = k, xe = X - TC;
-  for (const [name, y0, z, h, xs, bearing] of /** @type {[string, number, number, number, number[], number]} */ ([['Header', -Y, p.clearHeight, H, xf, yf], ['Rear beam', y0b, zRear, HR, xr, k.yb]])) {
+  for (const [name, y0, z, h, xs, bearing] of /** @type {any[]} */ ([['Header', -Y, p.clearHeight, H, xf, yf], ['Rear beam', y0b, zRear, HR, xr, k.yb]])) {
     b.begin(name, 'two planks on edge, screwed together, on top of the posts');
     for (const i of [0, 1]) {
       const y = y0 + i * RT, up = [0, 0, -RT * ta], hp = zR(y) - z;
