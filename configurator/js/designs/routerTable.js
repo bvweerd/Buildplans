@@ -72,7 +72,7 @@ function fence({ b, p, H, xs }) {
   const L = p.length, h = H + T, zt = H + FACE, y1 = 138, half = 40, bx = 75, port = Number(p.port), z = (a, c) => [H + a, H + c];
   const sheet = (/** @type {string} */ name, /** @type {number[]} */ x, /** @type {number[]} */ y, /** @type {number[]} */ [z0, z2], extra = {}) => b.sheet({ name, ...PLY, min: [x[0], y[0], z0], max: [x[1], y[1], z2], ...extra });
   const glued = (p1, p2) => { b.glueSeamLine(p1, p2); b.glue(1); };
-  b.begin('Fence', 'base and upright with a dust box behind the bit; glued and screwed, exactly square');
+  b.begin('Fence', 'base and upright with a dust box behind the bit; glued and screwed, exactly square', { perKind: true });
   sheet('Fence base', [-L / 2, L / 2], [18, y1], z(0, T));
   for (const s of [-1, 1]) {
     const xr = s < 0 ? [-L / 2, -half] : [half, L / 2];

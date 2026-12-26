@@ -41,7 +41,7 @@ export default {
 /** Sides, top and bottom of two glued boards, dowelled; French cleat, rails and side posts behind the back. */
 function carcass(c) {
   const { b, X, D, H, xi, z1, zi, zt, zc, w } = c, size = `21x${w}`;
-  b.begin('Carcass', 'dowelled box with rails, cleat and posts at the rear, back boards, shelves and tool rails');
+  b.begin('Carcass', 'dowelled box with rails, cleat and posts at the rear, back boards, shelves and tool rails', { perKind: true });
   for (const i of [0, 1]) {
     const y0 = -D + i * w, extra = { glued: true };
     for (const x of [-X, xi]) b.block({ name: 'Side', section: size, min: [x, y0, Z0], max: [x + T, y0 + w, z1], ...extra });

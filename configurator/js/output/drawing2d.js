@@ -431,7 +431,7 @@ function detail(res, r, x, y, s, width) {
     const g = list[0];
     // translate the label (with its own parentheses, ':' and '+') separately: inside the sentence t() would split it wrongly
     const line = vt('{n}× hole Ø{d} ({label}) – centre {v} mm from the bottom edge', { n: list.length, d: g.b.d, label: vt(g.b.label), v: rnd(g.v) });
-    out += txt(ox + Lu * s + 12, oy - 7 + i * 3.2, done(line), { size: 2.2, fill: '#1d6b3a' });
+    out += txt(ox + Lu * s + 12, oy - 7 - (kinds.size - 1 - i) * 3.2, done(line), { size: 2.2, fill: '#1d6b3a' });
   });
   for (const g of bolts) {
     const [gx, gy] = map([g.u, g.v]);

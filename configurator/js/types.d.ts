@@ -179,6 +179,8 @@ export interface BuildGroup {
   explanation: string;
   /** Number of open assemblies around it (0 = top level). */
   depth: number;
+  /** The manual shows every kind of part in its own step, however many kinds there are (otherwise up to five). */
+  perKind?: boolean;
 }
 
 /** A tipping case; calculate.js checks G · armWeight ≥ 1.5 · P · armLoad. */
