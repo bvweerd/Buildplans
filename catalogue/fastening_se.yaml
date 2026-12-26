@@ -239,6 +239,10 @@ hardware:   # Byggmax 2026-11-30 (krok-och-ogla, katting, vinkeljarn); "från" p
   shelfPin:  {name: "Shelf support Ø5 mm nickel-plated (32 system)", name_sv: "Hyllbärare 5 mm förnicklad", price_st: 2, remark: "indicative"}
   cabinetHanger: {name: "Concealed cabinet hanger, adjustable (e.g. Camar 807), each", name_sv: "Skåpupphängning dold, justerbar", price_st: 79, remark: "indicative; with the hanging rail"}
   hangingRail:  {name: "Steel hanging rail for cabinet hangers, 2 m", name_sv: "Upphängningsskena stål 2 m", price_st: 149, remark: "indicative"}
+  mirror45x60: {name: "Mirror 45 × 60 cm, 4 mm with safety film, with clips", name_sv: "Spegel 450x600x4 mm med säkerhetsfolie och spegelklammer", price_st: 379, remark: "size: Ahlsell 2026-12-26; price is an estimate (Hornbach: Habo 45 × 90 cm 579 kr, 2026-12-26)"}
+  mirrorSheet: {name: "Mirror 4 mm with safety film, cut to size with polished edges, per m²", name_sv: "Spegel 4 mm med säkerhetsfolie, måttskuren, per m²", price_st: 1430, remark: "estimate from Habo 45 × 90 cm 579 kr (Hornbach 2026-12-26)"}
+  foamPad: {name: "Foam 10 cm (kallskum, 35 kg/m³) cut to size, per m²", name_sv: "Kallskum 10 cm, 35 kg/m³, måttskuret, per m²", price_st: 650, remark: "estimate 2026-12-26; without cover – ask a foam shop (skumgummi på mått)"}
+  sisalRope: {name: "Sisal rope Ø8 mm, per m", name_sv: "Sisalrep Ø8 mm, per m", price_st: 7, remark: "Hornbach 2026-12-26: Mamutec 10 m 69 kr; also Bauhaus (per m) and Biltema (15 m)"}
   barHandle:  {name: "Stainless steel bar handle, c/c 160 mm", name_sv: "Handtag rostfritt cc 160", price_st: 89, remark: "indicative"}
   barHandle320: {name: "Stainless steel bar handle, c/c 320 mm (wide drawer, tall door)", name_sv: "Handtag rostfritt cc 320", price_st: 129, remark: "indicative"}
   aventos_hk:  {name: "Blum AVENTOS HK top lift system (set left + right, BLUMOTION), with 2 CLIP top hinges", name_sv: "Blum AVENTOS HK top liftbeslag, sats", price_st: 1090, remark: "indicative; choose the force by front weight × height"}
