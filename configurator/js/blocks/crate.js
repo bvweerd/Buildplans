@@ -8,7 +8,7 @@ import { evenLaths } from './postBox.js';
 export const BULK = 0.65;
 /** What the battens under the bottom stick out, and the gap between the wall boards. */
 export const BATTEN = 15, WALL_GAP = 10;
-/** One person lifts at most this (kg): the Swedish Work Environment Authority rates 25 kg and more as too heavy. */
+/** One person lifts at most this (kg): above 25 kg the model of the Swedish Work Environment Authority calls lifting unsuitable in most cases. */
 export const LIFT_MAX = 25;
 const T = 15, TE = 21, PU = 33, PV = 21;                  // sides, ends, corner post along u and v
 

@@ -2,10 +2,11 @@
 import { WOOD_OUTSIDE, finishParameter, fixMatParameter, number, speciesParameter } from '../../blocks/parameters.js';
 import { evenLaths } from '../../blocks/postBox.js';
 
-// diameter, height and content of barrels from the shops (Hornbach, Bauhaus, Jula, 2026-12)
+// largest width, height and content (Hornbach 2026-12-26: Greenline 200 l 680 × 680 × 900, Garantia Ibiza 300 l 790 × 790 × 940; round
+// ones differ: Jula 200 l Ø 700 at the top, Garantia 210 l Ø 770)
 const BARRELS = {
-  l200: { d: 680, h: 900, litres: 200, label: '200–210 litres (Ø 680 × 900)' },
-  l300: { d: 790, h: 940, litres: 300, label: '300 litres (Ø 790 × 940)' },
+  l200: { d: 680, h: 900, litres: 200, label: '200 litres (680 wide, 900 high)' },
+  l300: { d: 790, h: 940, litres: 300, label: '300 litres (790 wide, 940 high)' },
   own: { label: 'custom size (see below)' },
 };
 const own = (p) => p.barrel === 'own';
@@ -17,7 +18,7 @@ export default {
   parameters: [
     { id: 'count', label: 'Barrels', group: 'Dimensions', type: 'number', min: 1, max: 3, step: 1, defaultValue: 1 },
     { id: 'barrel', label: 'Barrel', group: 'Dimensions', type: 'choice', defaultValue: 'l200', options: Object.entries(BARRELS).map(([value, x]) => ({ value, label: x.label })) },
-    number('ownD', 'Barrel diameter', 450, 900, 600, { isVisible: own }), number('ownH', 'Barrel height', 600, 1300, 900, { isVisible: own }),
+    number('ownD', 'Barrel width or diameter', 450, 900, 600, { hint: 'measure the barrel at its widest point', isVisible: own }), number('ownH', 'Barrel height', 600, 1300, 900, { isVisible: own }),
     number('height', 'Stand height', 350, 600, 400, { hint: 'a watering can of 10 litres needs ± 350 mm under the tap' }),
     speciesParameter(WOOD_OUTSIDE), fixMatParameter('hotDipGalvanised'), finishParameter('none'),
   ],
