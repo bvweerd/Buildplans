@@ -118,7 +118,7 @@ function workSurface(c) {
 
 /** Two arms with rounded tops, a turning jaw, the foot bar and the pivot bolt. */
 function swingFrame(c) {
-  const { b, zu, xp, top } = c, zp = zu + W / 2, r = W / 2, zj = top(xp + 35) + WORK + 35, zf = 152, z0 = 90;
+  const { b, zu, xp, top } = c, zp = zu + W / 2, r = W / 2, zj = top(xp + 35) + WORK + 35, zf = 110, z0 = 50;   // foot bar low: more leverage on the jaw
   Object.assign(c, { zj, zp, zf });
   b.begin('Swing frame', 'two arms with a jaw at the top and a foot bar at the bottom; turns on the pivot bolt');
   const arc = Array.from({ length: 9 }, (_, i) => [xp + r * Math.cos((i * Math.PI) / 8), zj + 50 + r * Math.sin((i * Math.PI) / 8)]);
