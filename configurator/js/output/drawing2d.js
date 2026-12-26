@@ -432,8 +432,9 @@ function detail(res, r, x, y, s, width) {
     const g = list[0];
     // translate the label (with its own parentheses, ':' and '+') separately: inside the sentence t() would split it wrongly
     const line = vt('{n}× hole Ø{d} ({label}) – centre {v} mm from the bottom edge', { n: list.length, d: g.b.d, label: vt(g.b.label), v: rnd(g.v) });
-    out += txt(ox + Lu * s + 12, oy - 7 - (kinds.size - 1 - i) * 3.2, done(line), { size: 2.2, fill: '#1d6b3a' });
+    out += txt(ox + Lu * s + 12, oy - 7 + i * 3.2, done(line), { size: 2.2, fill: '#1d6b3a' });
   });
+  const below = Math.max(0, kinds.size - 1) * 3.2;         // texts about screws and bolts come under those about holes
   for (const g of bolts) {
     const [gx, gy] = map([g.u, g.v]);
     const rr = Math.max(0.7, (g.b.hole * s) / 2);
@@ -455,11 +456,11 @@ function detail(res, r, x, y, s, width) {
   if (bolts.length) {
     const vs = [...new Set(bolts.map((g) => rnd(g.v)))];
     const g = bolts.find((q) => rnd(q.v) === vs[0]);
-    out += txt(ox + Lu * s + 12, oy - 1, `holes Ø${g.b.hole}: v=${vs.join('/')} mm`, { size: 2.2, fill: '#c0392b' });
+    out += txt(ox + Lu * s + 12, oy - 1 + below, `holes Ø${g.b.hole}: v=${vs.join('/')} mm`, { size: 2.2, fill: '#c0392b' });
   }
   if (screws.length) {
     const sp = screws[0].b;
-    out += txt(ox + Lu * s + 12, oy - (bolts.length ? 4 : 1), `${screws.length}× screw ${nl(sp.d)}×${sp.L}`, { size: 2.2, fill: '#1f5fa8' });
+    out += txt(ox + Lu * s + 12, oy - (bolts.length ? 4 : 1) + below, `${screws.length}× screw ${nl(sp.d)}×${sp.L}`, { size: 2.2, fill: '#1f5fa8' });
   }
   // hardware on this part: draw its position and measure from the end (u = 0) (of all equal copies: e.g. hinges on one door
   // stile, the lock on the other)
