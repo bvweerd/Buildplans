@@ -28,6 +28,7 @@ export default {
   build(p, b) {
     // two columns: the divider stands under the middle of the frame, the screws of the frame on both sides of it
     buildDrawerCabinet({ ...p, columns: 2 }, b, (c, d) => {
+      b.wallAnchor({ side: 1, explanation: 'anchor the dresser to the wall' });
       const f = p.frame ? changingFrame(p, c) : null;
       finish(p, c, d, f);
     });
@@ -60,7 +61,6 @@ function finish(p, c, d, f) {
   b.bending({ name: 'Drawer bottom (10 kg of clothes)', L: Math.min(big.inside, big.deep), t: 9, w: Math.max(big.inside, big.deep), P: 0.625 * 98, E: 6000, fmd: 12, duration: 'long' });
   b.bending({ name: 'Top (child, and someone leaning on it)', L: cw, t: T, w: 300, P: 600 });
   b.tilt({ name: 'child on the front edge and someone leaning on it (30 kg), one drawer open', P: (CHILD + 15) * 9.81 + 15 * 9.81, armLoad: d.NL / 2 + 21, armWeight: D / 2, advice: 'Deeper dresser.' });
-  b.wallAnchor({ side: 1, explanation: 'anchor the dresser to the wall' });
   b.message('warning', 'Never leave a child alone on the changing top, not even for a moment and not even with the raised edges: keep one hand on the child and everything you need within reach.');
   b.message('warning', 'Fix the dresser to the wall before you use it: with open drawers, or a child that climbs on a drawer, it tips over.');
   if (f) {

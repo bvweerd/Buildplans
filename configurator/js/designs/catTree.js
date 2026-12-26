@@ -89,7 +89,7 @@ function platforms(c) {
       for (const y of [y0 + 50, (y0 + Y) / 2, Y - 50]) A.screw([(a + e) / 2, y, H - T], [0, 0, 1], { through: T, receive: 43, insertion: 30, type: 'woodScrew', label: 'platform–raised edge (from below, + glue)' });
     }
     A.block('Raised edge', '21x43', [x0 + T, Y - T, H], [x1 - T, Y, H + 43], { visible: 'upper', remark: 'round over the edges well' });
-    for (const x of [x0 + 45, x0 + 130, x1 - 130, x1 - 45]) A.screw([x, Y - T / 2, H - T], [0, 0, 1], { through: T, receive: 43, insertion: 30, type: 'woodScrew', label: 'platform–raised edge (from below, + glue)' });
+    for (const q of distribution(x0, x1, 95, 3, 'equal')) for (const x of [Math.max(q.a0, x0 + T) + 14, Math.min(q.a1, x1 - T) - 14]) A.screw([x, Y - T / 2, H - T], [0, 0, 1], { through: T, receive: 43, insertion: 30, type: 'woodScrew', label: 'platform–raised edge (from below, + glue)' });
     b.glue(2);
   }
   b.end();

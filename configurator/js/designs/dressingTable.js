@@ -49,7 +49,7 @@ function frame(c) {
     for (const [y, e] of [[yF + LEG, -1], [yR - LEG, 1]]) dowelJoint(b, { at: zs.map((z) => [xm, y, z]), dir: [0, e, 0], seam: [[xm, y, za + 3], [xm, y, hp - 3]], label: 'side apron–leg' });
     b.end();
   }
-  A.block('Front rail', '21x43', [-xi, yF, hp - T], [xi, yF + 43, hp], { visible: 'front', remark: 'flat under the top, above the drawers' });
+  A.block('Front rail', '21x43', [-xi, yF, hp - T], [xi, yF + 43, hp], { remark: 'flat under the top, above the drawers' });
   A.block('Rear apron', '21x95', [-xi, yR - T, za], [xi, yR, hp], { remark: 'flush with the back of the legs' });
   for (const s of [-1, 1]) {
     dowelJoint(b, { at: [12, 31].map((dy) => [s * xi, yF + dy, hp - T / 2]), dir: [s, 0, 0], L: 50, into: 22, seam: [[s * xi, yF + 3, hp - T / 2], [s * xi, yF + 40, hp - T / 2]], label: 'front rail–leg' });
@@ -72,7 +72,9 @@ function tabletop(c) {
   for (const [x0, x1] of n === 2 ? [[-xi + 2, -LEG / 2], [LEG / 2, xi - 2]] : [[-xi + 2, xi - 2]]) cornerCleat(A, { name: 'Rear corner cleat', u0: x0, u1: x1, v: yb, side: -1, z: hp, outside: false, receive: T, label: 'corner cleat–rear apron (+ glue)' });
   if (n === 2) for (const s of [-1, 1]) cornerCleat(AY, { name: 'Beam corner cleat', u0: yF + 64, u1: yb - 21, v: (s * LEG) / 2, side: s, z: hp, outside: false, receive: LEG, label: 'corner cleat–middle beam (+ glue)' });
   b.begin('Top', 'boards glued into one panel; screwed on from below through the corner cleats');
-  const top = layer(A, { name: 'Top board', visible: 'upper', size: '21x118', s: [-p.width / 2, p.width / 2], r: [-p.depth / 2, yR], surface: hp, distribution: 'equal', glued: true, label: 'top–corner cleat', filter: /corner cleat|Front rail/, extra: { remark: 'round over the front and side edges' } });
+  const top = layer(A, { name: 'Top board', visible: 'upper', size: '21x118', s: [-p.width / 2, p.width / 2], r: [-p.depth / 2, yR], surface: hp, distribution: 'equal', glued: true, label: 'top–corner cleat', filter: /corner cleat/, extra: { remark: 'round over the front and side edges' } });
+  // front board: from below through the front rail, clear of the middle beam and its blocks
+  for (const x of n === 2 ? [-xi + 60, -xi / 2, -75, 75, xi / 2, xi - 60] : [-xi + 60, -xi / 2, 0, xi / 2, xi - 60]) for (const d of [-10, 10]) A.screw([x + d, yF + 21.5 + d, hp - T], [0, 0, 1], { through: T, receive: T, insertion: 14, type: 'woodScrew', label: 'top–front rail (from below)' });
   b.glue(2 * (top.boards.length - 1));
   b.end();
   b.bending({ name: 'Top (someone leaning on it with 75 kg)', L: n === 2 ? xi : 2 * xi, t: T, w: 300, P: 750 });
