@@ -385,7 +385,8 @@ export class Builder {
         const previous = pt(corners[(i + 3) % 4]), next = pt(corners[(i + 1) % 4]), p = pt(h), d = bevelled.get(i);
         poly.push(toward(p, previous, d), toward(p, next, d));
       });
-      o = { ...o, remark: [o.remark, `corners chamfered 45° (${Math.round(Math.max(...bevelled.values()))} mm)`].filter(Boolean).join(' · ') };
+      // a chamfer along the thickness cuts no corner of the outline: nothing to say about it
+      if (bevelled.size) o = { ...o, remark: [o.remark, `corners chamfered 45° (${Math.round(Math.max(...bevelled.values()))} mm)`].filter(Boolean).join(' · ') };
     }
     return this.part({ ...o, poly, n: e(iT), as: e(iL), length: m[iL] });
   }
