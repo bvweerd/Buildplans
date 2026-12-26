@@ -80,11 +80,19 @@ function joistFrame(b, { x0, x1, y0, y1, xj, K, noggings }) {
   b.end();
 }
 
+/** Screws [dx, y] of a deck board at a joist: over the rim (45) and the joist two in each, else two in the joist. */
+function rimSpots({ a0, a1 }, e, y0, y1) {
+  const s = a0 < y0 + 45 ? 1 : a1 > y1 - 45 ? -1 : 0;
+  if (!s) return [[0, a0 + e], [0, a1 - e]];
+  const [in_, seam] = s > 0 ? [a1, y0 + 45] : [a0, y1 - 45], room = s * (in_ - seam);
+  return [[-14, seam - s * 22], [14, seam - s * 22], ...(room >= 42 ? [[0, seam + s * 14], [0, in_ - s * 14]] : room >= 24 ? [[-12, seam + s * 12], [12, seam + s * 12]] : [])];
+}
+
 /**
  * The deck x0 … x1, y0 (front) … y1 (rear) with its top at H. K = deckLevels(…); xj = joistLine(x0, x1).
- * Returns { footings, load } (kN on the busiest footing).
+ * edgePairs: the first and last board lie on rim and joist, two screws in each. Returns { footings, load } (kN on the busiest footing).
  */
-export function deck(b, { x0, x1, y0, y1, H, board, gap = 5, K, xj, noggings = [] }) {
+export function deck(b, { x0, x1, y0, y1, H, board, gap = 5, K, xj, noggings = [], edgePairs = false }) {
   const { tb, jh, zj, low, zf } = K, { w } = parseSize(board), s = xj[1] - xj[0], L = x1 - x0;
   const over = Math.min(250, (y1 - y0) / 6), ya = y0 + 45 + over, yb = y1 - 45 - over;
   const span = longest(jh, 45, Q * s, 3600), rows = line(ya, yb, span), sr = rows[1] - rows[0];
@@ -104,7 +112,8 @@ export function deck(b, { x0, x1, y0, y1, H, board, gap = 5, K, xj, noggings = [
   for (const q of distributeBoards(y0, y1, w, gap, 60)) {
     b.block({ name: 'Deck board', section: board, min: [x0, q.a0, H - tb], max: [x1, q.a1, H], rip: q.rip, ripCuts: q.rip ? 1 : 0, remark: q.rip ? 'at the rear' : undefined });
     const e = Math.min(30, (q.a1 - q.a0) / 4);
-    for (const x of xj) for (const y of [q.a0 + e, q.a1 - e]) b.screw({ pos: [x, y, H], dir: [0, 0, -1], through: tb, receive: jh, insertion: 27, type: 'deckScrew', label: 'deck board–joist' });
+    const spots = edgePairs ? rimSpots(q, e, y0, y1) : [[0, q.a0 + e], [0, q.a1 - e]];
+    for (const x of xj) for (const [dx, y] of spots) b.screw({ pos: [x + dx, y, H], dir: [0, 0, -1], through: tb, receive: jh, insertion: 27, type: 'deckScrew', label: 'deck board–joist' });
   }
   b.end();
   const n = xs.length * rows.length, tribX = low ? s : xs.length > 2 ? 1.25 * (xs[1] - xs[0]) : L / 2, load = (Q * 1000 * tribX * (rows.length > 2 ? 1.25 * sr : sr / 2 + over + 45)) / 1e6;

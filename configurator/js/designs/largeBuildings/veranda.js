@@ -61,7 +61,7 @@ function floor(k) {
   const { b, p, X, D, onDeck, zF, zP, zb, xP } = k;
   if (onDeck) {
     const x0 = -X + PW, x1 = X - PW, K = deckLevels(b, { H: zF, board: '28x120', joist: '45x145' }), xj = joistLine(x0, x1);
-    deck(b, { x0, x1, y0: -D + PW, y1: -50, H: zF, board: '28x120', gap: 5, K, xj });
+    deck(b, { x0, x1, y0: -D + PW, y1: -50, H: zF, board: '28x120', gap: 5, K, xj, edgePairs: true });
     k.xj = xj; k.K = K;
     // sill rails between the posts: the glass stands on them
     for (let i = 0; i + 1 < xP.length; i++) sill(k, [xP[i] + PW / 2, xP[i + 1] - PW / 2], null);
