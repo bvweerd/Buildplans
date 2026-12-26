@@ -19,5 +19,5 @@ export function reportPermit(b, { m2 = 0, ridge = 0, extension = false } = {}) {
 
 /** Preliminary design of a large structure: shown at every setting. */
 export function reportPreliminary(b) {
-  b.message('warning', 'Preliminary design: foundation, load-bearing structure and permit need have to be checked by a structural engineer and by the municipality. This is not a drawing to submit or to build from unchecked.', 'preliminary');
+  b.message('warning', 'Preliminary design: foundation, load-bearing structure and the permit have to be checked by a structural engineer and by the municipality. This is not a drawing to submit or to build from unchecked.', 'preliminary');
 }
