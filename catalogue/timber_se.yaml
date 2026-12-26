@@ -200,6 +200,18 @@ groups:
     sectionList:
       - {size: 28x90, certainty: high, type: asp SHP, price_per_m: 135}
 
+  saunaPanel:
+    name: Sauna panel, spruce 12 mm (tongue and groove)
+    name_sv: Bastupanel gran 12×95
+    source: Tylö / Skånska Byggvaror 2026-12-26 (gran 12×95, 32 kr/m)
+    remark: "Sold as 12 × 95, covers 85 mm. Knots without resin; leave untreated or use sauna oil."
+    outside: false
+    priceFactor: 1.0
+    colour: "#ecd2a0"
+    lengths: [2100, 2400, 2700, 3000, 3600, 4200]
+    sectionList:
+      - {size: 12x85, certainty: medium, type: bastupanel, price_per_m: 32}
+
   douglas:
     name: Douglas fir (untreated, outdoor)
     name_sv: Douglasgran, obehandlad (fasad, carport)

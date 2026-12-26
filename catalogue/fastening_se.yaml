@@ -169,6 +169,7 @@ hardware:   # Byggmax 2026-11-30 (krok-och-ogla, katting, vinkeljarn); "från" p
   eps50:        {name: "EPS insulation (cellplast) S80 50 mm (1200 × 600), per m²", name_sv: "Cellplast EPS S80 50 mm per m²", price_st: 70, remark: "indicative; pack of 7.2 m² (Bauhaus, Hornbach, Byggmax)"}
   mouseMesh:     {name: "Mesh, hot-dip galvanised, mesh 5 × 5 mm (mouse- and rat-proof), per m²", name_sv: "Finmaskigt nät varmförzinkat 5×5 mm per m²", price_st: 89, remark: "indicative; roll 1 × 5 m; mesh ≤ 5 mm (skadedjurssäker kompost)"}
   chickenWire:   {name: "Aviary mesh, hot-dip galvanised, mesh 13 × 13 mm, wire 1 mm, per m²", name_sv: "Volièrenät varmförzinkat 13×13 mm per m²", price_st: 45, remark: "indicative; roll 1 × 10 m; welded mesh stops foxes and martens, hexagonal chicken wire does not"}
+  insectMesh:    {name: "Insect mesh (glass fibre or aluminium), per m²", name_sv: "Insektsnät per m²", price_st: 49, remark: "estimate 2026-12-26; check in the shop"}
   hiveMesh:      {name: "Hive mesh (varroa mesh), galvanised, mesh 3 × 3 mm, per m²", name_sv: "Varroanät / kupnät 3×3 mm per m²", price_st: 250, remark: "estimate 2026-12; beekeeping shops sell it per piece for the hive floor"}
   hiveFrame:     {name: "Hive frame, low normal (LN) 366 × 222, wired, with foundation", name_sv: "Lågnormalram trådad med vaxkaka", price_st: 35, remark: "estimate 2026-12; beekeeping shops, frame and wax foundation often sold separately"}
   hiveStrap:     {name: "Ratchet strap 25 mm × 5 m", name_sv: "Spännband 25 mm × 5 m", price_st: 49, remark: "estimate 2026-12"}
@@ -223,6 +224,19 @@ hardware:   # Byggmax 2026-11-30 (krok-och-ogla, katting, vinkeljarn); "från" p
   pcProfile:    {name: "Polycarbonate H- and U-profile for polycarbonate sheet (bendable), per m", name_sv: "H-/U-profil polykarbonat för kanalplast per m", price_st: 49, remark: "indicative; H-profile on every arch, U-profile + anti-dust tape at the edges"}
   windowOpener:   {name: "Automatic window opener (wax cylinder), up to 7 kg", name_sv: "Automatisk fönsteröppnare växthus", price_st: 449, remark: "indicative; opens from ± 17 °C"}
   pir30:        {name: "PIR insulation board 30 mm, per m²", name_sv: "PIR-isolering 30 mm per m²", price_st: 140, remark: "indicative"}
+  separatingInsert: {name: "Urine-separating toilet insert with seat and lid (Separett Privy 501)", name_sv: "Urinseparerande insats Separett Privy 501", price_st: 699, remark: "separett.com 699 kr, 2026-12-26; opening in the seat 243 × 322 mm, hose Ø 32"}
+  toiletSeatOuthouse: {name: "Toilet seat with lid for an outhouse (insulated foam)", name_sv: "Dassits med lock (frigolit)", price_st: 299, remark: "estimate 2026-12-26; check in the shop"}
+  latrineContainer: {name: "Latrine container with tight lid, ± 23 litres", name_sv: "Latrinbehållare med lock ca 23 l", price_st: 249, remark: "estimate 2026-12-26; measure the height before you build the seat box"}
+  ventPipe110:   {name: "Vent pipe Ø110 with bend, two brackets and rain cap with fly mesh, set", name_sv: "Ventilationsrör 110 mm med böj, klammer och huv med nät, sats", price_st: 599, remark: "estimate 2026-12-26; a drain pipe Ø110 will do, painted black"}
+  saunaFoil: {name: "Sauna foil (aluminium vapour barrier), roll 30 m²", name_sv: "Bastufolie aluminium 30 m²", price_st: 416, remark: "Byggmax sauna guide 2026-12-26"}
+  foilTape: {name: "Aluminium tape for sauna foil, heat resistant, roll 50 m", name_sv: "Aluminiumtejp för bastufolie 50 m", price_st: 149, remark: "estimate 2026-12-26; check in the shop"}
+  glassWool70: {name: "Glass wool / stone wool 70 mm, per m²", name_sv: "Mineralull 70 mm per m²", price_st: 65, remark: "55–74 kr/m² (testkollen.se 2026-12-26); studs 600 centres"}
+  glassWool145: {name: "Glass wool / stone wool 145 mm, per m²", name_sv: "Mineralull 145 mm per m²", price_st: 130, remark: "estimate 2026-12-26 from the price of 70 mm; check in the shop"}
+  windBarrier: {name: "Wind barrier (vindduk), per m²", name_sv: "Vindduk per m²", price_st: 20, remark: "estimate 2026-12-26; check in the shop"}
+  stopLath: {name: "Batten 25 × 25 mm behind the insulation, per m", name_sv: "Läkt 25×25 per m", price_st: 6, remark: "estimate 2026-12-26; check in the shop"}
+  saunaDoor: {name: "Sauna door 7 × 19, tempered glass in a frame, roller catch, no lock", name_sv: "Bastudörr 7×19 glas med karm", price_st: 1995, remark: "Bauhaus 2026-12-26 (1795–2095 kr)"}
+  saunaVent: {name: "Sauna ventilation valve Ø100 with slide, wood", name_sv: "Bastuventil Ø100 trä", price_st: 129, remark: "estimate 2026-12-26; check in the shop"}
+  wallGrille: {name: "Outside wall grille Ø100 with insect mesh", name_sv: "Ytterväggsgaller Ø100 med nät", price_st: 79, remark: "estimate 2026-12-26; check in the shop"}
   puGlue:       {name: "Expanding PU adhesive for insulation boards (cellplastlim), sleeve", name_sv: "Cellplastlim PU-skum, burk", price_st: 129, remark: "indicative"}
   honeycomb:   {name: "Honeycomb filling (cardboard) for a flat door, per m²", name_sv: "Wellpappkärna per m²", price_st: 40, remark: "indicative"}
   singleGlazing:    {name: "Glass 4 mm (interior door, safety glass), per m²", name_sv: "Härdat glas 4 mm per m²", price_st: 650, remark: "indicative, to size"}

@@ -1,6 +1,6 @@
 // Terrace (altan) on joists, and outdoor stairs with or without a platform: both from blocks/deck, stairs and railing.
 import { axes } from '../blocks/basis.js';
-import { axesOf, deck, deckLevels, deckPermit, joistLine } from '../blocks/deck.js';
+import { axesOf, deck, deckLevels, deckPermit, hangStairs, joistLine } from '../blocks/deck.js';
 import { deckRailing, moveClear, railingMessages, stairRailing } from '../blocks/railing.js';
 import { finishParameter, fixMatParameter, number, sizeChoice } from '../blocks/parameters.js';
 import { stairMessages, stairs, stairSizes, treadParameter } from '../blocks/stairs.js';
@@ -10,12 +10,6 @@ const boardChoice = sizeChoice('board', 'Deck boards', '28x120', ['28x120', '28x
 const joistChoice = (extra = {}) => ({ ...sizeChoice('joist', 'Joists and beams', '45x195', ['45x145', '45x195']), hint: 'a railing needs 45 × 195', ...extra });
 /** Handrail above the nosings: 950, and always under the capping board of a railing of height h where they meet. */
 const stairH = (h) => Math.min(950, h - 130);
-
-/** Stairs hung on the front rim: the bearer screwed from behind, between the joists xj. x0 … x1: inside of the stringers. */
-function hangStairs(b, { x0, x1, yRim, K, xj, zB }) {
-  const n = Math.max(2, Math.ceil((x1 - x0 - 120) / 300) + 1), [za, zc] = [Math.max(K.zj, zB) + 22, K.zj + K.jh - 22];
-  for (let i = 0; i < n; i++) for (const z of [za, zc]) b.screw({ pos: [moveClear(x0 + 60 + (i * (x1 - x0 - 120)) / (n - 1), xj, 34), yRim + 45, z], dir: [0, -1, 0], through: 45, receive: 45, insertion: 35, type: 'structuralScrew5', label: 'rim–stair bearer (from behind)' });
-}
 
 function footNotes(b, H) {
   b.message('info', 'Footings below the frost line (Värmland ± 1 m), on a base plate on firm ground. Free-standing: keep 20–50 mm between deck and house, so the wall stays dry and frost in one does not move the other.');
