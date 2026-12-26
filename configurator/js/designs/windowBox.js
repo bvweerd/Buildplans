@@ -11,7 +11,7 @@ const LT = 28, LB = 45, SLAT = 22, RIM = 70, OV = 20, AIR = 45, LATH = { section
 const SOIL = 1.6;
 
 export default {
-  id: 'windowBox', name: 'Window box (balcony box)', sv: 'Fönsterlåda / balkonglåda', category: 'Garden & patio', outside: true,
+  id: 'windowBox', name: 'Window box', sv: 'Fönsterlåda / balkonglåda', category: 'Garden & patio', outside: true,
   description: 'Planter under the window with a liner, a slatted bottom that drains and a mitred rim. On timber brackets with air behind the box, or on wedge-shaped runners on a deep sill.',
   parameters: [
     number('length', 'Length', 400, 2400, 1000, { hint: 'as wide as the window with its architraves looks best' }),

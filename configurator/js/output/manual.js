@@ -100,7 +100,7 @@ export function makeSteps(res) {
     const g = steps[k];
     if (g.kind !== 'group' || g.separate) continue;
     const names = [...new Set(g.parts.map((d) => basis(d.name)))];
-    if (names.length < 2 || names.length > 5) continue;
+    if (names.length < 2 || (names.length > 5 && !g.group.perKind)) continue;
     const sub = names.map((nm, i) => ({ ...g, name: `${basis(g.name)}: ${nm.toLowerCase()}`, parts: g.parts.filter((d) => basis(d.name) === nm), insideGroup: g.parts.filter((d) => names.indexOf(basis(d.name)) < i), part: i + 1, nParts: names.length }));
     steps.splice(k, 1, ...sub);
     k += sub.length - 1;

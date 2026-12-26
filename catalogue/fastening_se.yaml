@@ -145,6 +145,11 @@ hardware:   # Byggmax 2026-11-30 (krok-och-ogla, katting, vinkeljarn); "från" p
   toolHook: {name: "Tool hook / S-hook for slat wall", name_sv: "Verktygskrok", price_st: 15, remark: "indicative"}
   candleCup:     {name: "Candle holder (metal cup) for candlestick", name_sv: "Ljusmanschett / ljushållare metall", price_st: 25, remark: "indicative"}
   castor:         {name: "Swivel castor 50 mm with brake", name_sv: "Länkhjul 50 mm med broms", price_st: 69, remark: "indicative"}
+  castor100:      {name: "Swivel castor 100 mm with brake, polyurethane tread, 200 kg, 128 mm high, with plate", name_sv: "Länkhjul PU med broms 100x128x30 mm, max 200 kg", price_st: 289, remark: "Hornbach 2026-12-26 (Tarrox)"}
+  routerPlate:    {name: "Router table insert plate 306 × 229 × 10 mm, with reducing rings and levelling screws", name_sv: "Insatsplatta för fräsbord 306x229x10 mm", price_st: 1190, remark: "size: Trend and UJK 2026-12-26; price is an estimate – measure the plate before you cut the opening"}
+  safetySwitch:   {name: "No-volt release switch with emergency stop and socket, 230 V (router table)", name_sv: "Manöverdosa med nödstopp för fräsbord 230 V", price_st: 579, remark: "Bygghemma 2026-12-26 (Hawk); check that it has a no-volt release (nollspänningsutlösning)"}
+  starKnob:       {name: "Star knob M8", name_sv: "Stjärnratt M8", price_st: 29, remark: "estimate"}
+  bitGuard:       {name: "Clear polycarbonate strip 5 mm, 120 × 120 (guard over the router bit)", name_sv: "Polykarbonat 5 mm, 120x120 (skydd över fräset)", price_st: 49, remark: "estimate; offcut"}
   ikea_seatCushion: {name: "Outdoor seat cushion 62 × 62 cm (IKEA FRÖSÖN cover + DUVHOLMEN inner cushion)", name_sv: "FRÖSÖN/DUVHOLMEN sittdyna utomhus 62x62", price_st: 449, remark: "indicative, ikea.se"}
   ikea_backCushion: {name: "Outdoor back cushion 62 × 44 cm (IKEA FRÖSÖN cover + DUVHOLMEN inner cushion)", name_sv: "FRÖSÖN/DUVHOLMEN ryggdyna utomhus 62x44", price_st: 399, remark: "indicative, ikea.se"}
   exteriorHinge: {name: "Lift-off door hinge (lyftgångjärn) 100 mm, each", name_sv: "Lyftgångjärn 100 mm", price_st: 59, remark: "indicative"}
