@@ -171,6 +171,7 @@ function iso(parts, fresh, { x, y, w, h }, { balloons = true, colour = '#e6c48c'
     if (dot(v.n, VV.d) > -1e-6) continue;
     const light = 1 - 0.22 * (1 - Math.abs(dot(v.n, VV.d)));
     const pp = v.pts.map(map).map(([px, py]) => `${f(px)},${f(py)}`).join(' ');
+    if (d.mesh) { out += `<polygon points='${pp}' fill='none' stroke='#777' stroke-width='0.15' stroke-linejoin='round'/>`; continue; }
     if (dark?.has(d)) {
       const c = Math.round(70 * light);
       out += `<polygon points='${pp}' fill='rgb(${c},${c},${c})' stroke='#111' stroke-width='0.15' stroke-linejoin='round'/>`;
