@@ -61,6 +61,7 @@ function room(c) {
   const xq = p.room === 'small' ? fit[0] : fit[fit.length - 1], u0 = -yi + 190;
   // extra studs in the corners of the sauna room, behind the battens, and behind the partition
   c.extraStuds = { front: [xl, xq + 25], rear: [xl, xq + 25], left: [-yi + S, yi - 2 * S], partition: [-yi + S, yi - 2 * S] };
+  c.edgeScrews = true;
   c.extraJoists = [xq];                                          // under the partition, beside the joist at the rafter
   return { c, b: c.b, p, H, zoneW, xl, xq, yi, zV, zTop, zP: zTop - IN, xIn: [xl + IN, xq - IN], yIn: yi - IN, ys: spacing(-yi, yi, ts), xs, door: { kind: 'door', u0, u1: u0 + 710, z0: 0, z1: 1910 } };
 }
@@ -233,7 +234,7 @@ function info(k) {
   b.size('front', [-X, 0, 0], [-X, 0, zRidge], 'v', 'left', 0);
   b.size('side', [0, -Y, 0], [0, Y, 0], 'h', 'lower', 0);
   b.size('side', [0, -Y, 0], [0, -Y, zTop], 'v', 'left', 0);
-  b.size('top', [xIn[0], 0, 0], [xIn[1], 0, 0], 'h', 'lower', 0);
+  b.size('upper', [xIn[0], 0, 0], [xIn[1], 0, 0], 'h', 'lower', 1);
   steps(b, wood);
 }
 

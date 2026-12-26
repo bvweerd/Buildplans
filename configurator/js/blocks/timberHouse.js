@@ -94,7 +94,10 @@ export function foundation(c) {
     floorMid.push((q.a0 + q.a1) / 2);
     b.block({ name: 'Floorboard', section: '28x120', ...group(['deckingBoards', 'pressureTreated']), rip: q.rip, ripCuts: q.rip ? 1 : 0, min: [-X + tP, q.a0, zV - 28], max: [X - tP, q.a1, zV] });
     const bw = q.a1 - q.a0;
-    for (const x of xVB) for (const f of bw >= 70 ? [0.27, 0.73] : [0.5]) b.screw({ pos: [x + 22.5, q.a0 + f * bw, zV], dir: [0, 0, -1], through: 28, receive: hV, insertion: 40, type: 'deckScrew', label: 'floor board–beam' });
+    // edgeScrews: the first and last board lie on edge beam and joist, two screws in each
+    const low = q.a0 < -yw + 1, edge = c.edgeScrews && (low || q.a1 > yw - 1), g = (/** @type {number} */ d) => (low ? q.a0 + d : q.a1 - d);
+    const spots = edge ? [[-14, g(22)], [14, g(22)], ...(bw > 95 ? [[0, g(63)], [0, g(bw - 16)]] : [])] : (bw >= 70 ? [0.27, 0.73] : [0.5]).map((f) => [0, q.a0 + f * bw]);
+    for (const x of xVB) for (const [dx, y] of spots) b.screw({ pos: [x + 22.5 + dx, y, zV], dir: [0, 0, -1], through: 28, receive: hV, insertion: 40, type: 'deckScrew', label: 'floor board–beam' });
   }
   c.floorMid = floorMid;
 }

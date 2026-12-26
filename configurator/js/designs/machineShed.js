@@ -208,7 +208,8 @@ function report(k) {
   reportPermit(b, { m2: (4 * X * Y) / 1e6, ridge: R.zMax });
   b.message('info', 'Turn the open front away from the prevailing wind and from drifting snow. The snow slides off at the rear: keep 2 m free there, and do not build against a higher roof, where the snow drifts.');
   b.message('info', 'Floor: remove the topsoil, lay fibre cloth and 150–200 mm of compacted crushed stone 0–16, sloping 1:50 to the front. Petrol: keep the machines and the fuel can away from any flame, heater or charger; the open front ventilates.');
-  b.infoLine('Outside dimension', `${p.length} × ${p.depth} mm (${nl((p.length * p.depth) / 1e6)} m²), roof ${Math.round(R.width)} × ${Math.round(R.depth)} mm, highest point ${Math.round(R.zMax)} mm`);
+  b.infoLine('Outside dimension', `${p.length} × ${p.depth} mm (${nl((p.length * p.depth) / 1e6)} m²)`);
+  b.infoLine('Roof size', `${Math.round(R.width)} × ${Math.round(R.depth)} mm, highest point ${Math.round(R.zMax)} mm`);
   b.infoLine('Clear height at the rear', `${Math.round(zRear)} mm under the rear beam`);
   b.infoLine('Roof', `lean-to ${p.pitch}°, rafters 45 × ${hS} every ${Math.round(spacing)} mm, råspont and roofing felt`);
   if (zRear < 1500) b.message('warning', 'Low at the rear: less than 1.5 m under the rear beam. Choose a smaller pitch, a higher opening or a less deep shed.');

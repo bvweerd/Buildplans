@@ -117,7 +117,7 @@ function floorBoards(k) {
     const taken = [], out = (/** @type {number[]} */ v, /** @type {any} */ f) => v[0] * f.n[0] + v[1] * f.n[1];
     const ok = (/** @type {number[]} */ [x, y]) => [[8, 0], [-8, 0], [0, 8], [0, -8]].every(([dx, dy]) => inside(d, [x + dx, y + dy, zb + 5])) && taken.every((v) => Math.hypot(v[0] - x, v[1] - y) > 16);
     const cross = (/** @type {number[][]} */ spots, /** @type {number[]} */ u, /** @type {(v: number[]) => boolean} */ over) => {
-      const near = Array.from({ length: 21 }, (_, i) => (i % 2 ? 1 : -1) * Math.ceil(i / 2) * 6).flatMap((m) => [0, 7, -7, 14, -14].map((c) => [m, c]));
+      const near = Array.from({ length: 41 }, (_, i) => (i % 2 ? 1 : -1) * Math.ceil(i / 2) * 5).flatMap((m) => [0, 7, -7, 14, -14].map((c) => [m, c]));
       let n = 0;
       for (const [m, c] of near) for (const v0 of spots) { const v = [v0[0] + u[0] * m - u[1] * c, v0[1] + u[1] * m + u[0] * c]; if (n < 2 && over(v) && ok(v)) { n++; taken.push(v); b.screw({ pos: [v[0], v[1], zf], dir: [0, 0, -1], through: TF, receive: k.joist, insertion: 27, type: 'deckScrew', label: 'floor board–joist or rim' }); } }
     };
@@ -313,7 +313,9 @@ function strength(k) {
 
 function report(k) {
   const { b, p, N, A, Ae, side, zf, zp, zb, zMax, st, H, HB, joist, ch } = k, hex = N === 6, X = A / (hex ? ch : 1);
-  b.infoLine('Outside dimension', `${p.size} mm between the sides, ${Math.round((2 * A) / ch)} mm over the corners, sides of ${Math.round(side)} mm, ${k.plan.toFixed(1)} m²; roof ${Math.round(2 * Ae + 80)} mm wide, ridge ${Math.round(zMax)} mm plus the spire`);
+  b.infoLine('Outside dimension', `${p.size} mm between the sides (${k.plan.toFixed(1)} m²)`);
+  b.infoLine('Sides and corners', `sides of ${Math.round(side)} mm, ${Math.round((2 * A) / ch)} mm over the corners`);
+  b.infoLine('Roof size', `${Math.round(2 * Ae + 80)} mm wide, ridge ${Math.round(zMax)} mm plus the spire`);
   b.infoLine('Room', hex ? 'round table Ø1.1–1.3 m with 6 chairs' : 'table of 1.4–1.6 m with 6 chairs');
   b.infoLine('Sections', `ring beam 2 × 45 × ${HB}, rafters 45 × ${H}, joists 45 × ${joist} mm`);
   b.message('info', hex ? 'Mitres: the corners of rims and beams are sawn with the blade tilted 30°. Test the angle first: six short offcuts put together must close to a full ring. Half a degree off gives a gap of 5 mm at the last corner.' : 'Mitres: the corners of rims and beams are sawn with the blade tilted 45°. Test the angle first: four short offcuts put together must close to a full ring.');

@@ -60,13 +60,13 @@ function layout(p, b) {
   return { b, p, W, X, D, H, ta, ca, sa, mu, q, xb, xo, sp, RH, HR, HB, HSB, Pr, zp, z1, zs, zU, zT, yf: -D, ys: studs(-D, -GAP, 600), xi: X - PW };
 }
 
-/** Two equal frames: posts on their own footings, a double beam, a king post; knee braces in the front one. */
+/** Two equal frames: posts on their own footings, a double beam; knee braces in the front one. */
 function frames(k) {
   const { b, W, X, D, xb, zp, HB, HR, z1, zT } = k, zr = zT(S / 2) - HR;
   k.zr = zr;
   for (const [name, y0] of /** @type {[string, number][]} */ ([['Front frame', -D], ['Rear frame', YR - PW]])) {
     const front = y0 === -D, yb = front ? y0 : y0 + PW - 90;
-    b.begin(name, front ? 'two posts, double beam, king post and knee braces' : 'like the front frame, without knee braces; against the house');
+    b.begin(name, front ? 'two posts, double beam and knee braces' : 'like the front frame, without knee braces; against the house');
     for (const x of [-xb, xb]) {
       b.block({ name: 'Porch post', section: '95x95', ...TREATED, min: [x - PW / 2, y0, 0], max: [x + PW / 2, y0 + PW, zp], remark: 'plane or round the edges; foot free of the ground on a post base' });
       b.hardware({ id: 'postShoe96', pos: [x, y0 + PW / 2, 0], n: [0, 0, -1], as: [1, 0, 0], size: [95, 95, 6], colour: '#555', label: 'post base', explanation: 'cast in the concrete footing, 50 mm above ground' });
@@ -107,7 +107,9 @@ function floor(k) {
   for (const r of distributeBoards(-D - S, -GAP, 120, 5, 60)) {
     const w = r.a1 - r.a0, e = Math.min(30, w / 4);
     b.block({ name: 'Floor board', section: '28x120', groups: ['deckingBoards'], rip: r.rip, ripCuts: r.rip ? 1 : 0, min: [-xe, r.a0, H - tb], max: [xe, r.a1, H], remark: r.rip ? 'at the house' : undefined });
-    for (const x of xj) for (const y of [r.a0 + e, r.a1 - e]) b.screw({ pos: [x, y, H], dir: [0, 0, -1], through: tb, receive: JH, insertion: 27, type: 'deckScrew', label: 'floor board–joist' });
+    // the front board and the one at the house lie half on a bearer: two screws in the bearer and two in the joist
+    const at = r.a0 < -D - 1 ? [[-12, r.a0 + 22], [12, r.a0 + 22], [0, -D + 18], [0, r.a1 - 16]] : r.a1 > YR + 1 ? [[-12, r.a1 - 22], [12, r.a1 - 22], ...(YR - r.a0 > 50 ? [[0, YR - 18], [0, r.a0 + 16]] : [])] : [[0, r.a0 + e], [0, r.a1 - e]];
+    for (const x of xj) for (const [dx, y] of at) b.screw({ pos: [x + dx, y, H], dir: [0, 0, -1], through: tb, receive: JH, insertion: 27, type: 'deckScrew', label: 'floor board–joist' });
   }
   b.end();
   Object.assign(k, { zb, zj, xj, xe });
@@ -252,7 +254,9 @@ function report(k) {
   b.article('concreteFooting', 4, 'one under each post, below the frost line, on a base plate (size in the info)');
   b.infoLine('Snow on the roof', `${(mu * +p.snow).toFixed(1)} kN/m² (shape factor ${mu.toFixed(1)}: drift against the house)`);
   b.infoLine('Footing per post', `${N.toFixed(1)} kN: base plate at least ${side} × ${side} mm on firm ground (100 kN/m²)`);
-  b.infoLine('Outside dimension (W × D)', `floor ${W} × ${D + S} mm, roof ${Math.round(2 * k.xE)} × ${D + OVF} mm, steps ${stair.end} mm in front of it`);
+  b.infoLine('Outside dimension (W × D)', `${W} × ${D + S} mm`);
+  b.infoLine('Roof size', `${Math.round(2 * k.xE)} × ${D + OVF} mm`);
+  b.infoLine('Stairs in front of the floor', `${stair.end} mm deep, ${stair.W} mm wide`);
   b.infoLine('Highest point at the facade', `${Math.round(zMax + 100)} mm above ground, with the flashing: stay below windows and eaves`);
   b.infoLine('Doorway between the posts', `${Math.round(2 * k.xi)} mm wide, ${zp - H} mm high`);
   if (k.free) b.infoLine('Free width on the floor', `${Math.round(k.free)} mm`);
@@ -268,7 +272,7 @@ function report(k) {
   b.size('side', [0, -D, 0], [0, 0, 0], 'h', 'lower', 0);
   b.size('side', [0, 0, 0], [0, 0, z1], 'v', 'right', 0);
   b.step('Find the studs of the house and take the cladding off where the roof meets the facade. Mark out the four posts, dig to below the frost line, lay the base plates and cast the footings with the post bases.');
-  b.step('Screw the double beams together. Assemble the front and rear frame flat on the ground (posts, beam, king post, knee braces), check the diagonals and raise them on the post bases; brace them plumb.');
+  b.step('Screw the double beams together. Assemble the front and rear frame flat on the ground (posts, beam, knee braces), check the diagonals and raise them on the post bases; brace them plumb.');
   b.step('Bolt the bearers to the posts. Screw ledger and rear bearer to the house with spacers. Fit the joists between the bearers and lay the floor boards.');
   b.step('Lay the side beams (top ripped to the roof pitch) and the ridge beam. Saw one pair of rafters, try it, and use it as a template for the others.');
   b.step('Screw the gable boards on from the inside, before the roof boarding. Lay the råspont from the eaves up; at the ridge one side runs over the other.');
