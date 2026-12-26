@@ -40,6 +40,7 @@ function elevation(res, V, s, ox, oy, { filling = true, fastening = true, parts 
     const pts = v.pts.map(map).map(([x, y]) => `${f(x)},${f(y)}`).join(' ');
     if (d.hardware) { out += `<polygon${own} points='${pts}' fill='#4a4a4a' stroke='#111' stroke-width='0.2' stroke-linejoin='round'/>`; continue; }
     if (d.hole) { out += `<polygon points='${pts}' fill='#2a2622' stroke='#111' stroke-width='0.2' stroke-linejoin='round'/>`; continue; }
+    if (d.mesh) { out += `<polygon${own} points='${pts}' fill='none' stroke='#777' stroke-width='0.15' stroke-linejoin='round'/>`; continue; }   // a net hides nothing
     const shade = filling ? Math.round(255 - 18 * (1 - Math.abs(dot(v.n, V.d)))) : 255;
     out += `<polygon${own} points='${pts}' fill='rgb(${shade},${shade},${Math.max(shade - 4, 0)})' stroke='#111' stroke-width='0.3' stroke-linejoin='round'/>`;
   }
@@ -66,7 +67,7 @@ function elevation(res, V, s, ox, oy, { filling = true, fastening = true, parts 
   }
   if (fastening) {
     // hidden? look from the head towards the viewer for timber in between
-    const isVisible = (b) => !hidden(b, b.pos, V, parts, { start: 2, step: 4 });
+    const isVisible = (b) => !hidden(b, b.pos, V, parts, { start: 2, step: 4, filter: (d) => !d.mesh });
     for (const g of whole ? res.model.holes ?? [] : (res.model.holes ?? []).filter((g) => parts.some((d) => insideStrict(d, add(g.pos, mul(g.dir, 2)), 0.6)))) {
       if (Math.abs(dot(g.dir, V.d)) < 0.98) continue;
       const [x, y] = map(g.pos), r = Math.max(0.8, (g.d * s) / 2);
@@ -269,7 +270,7 @@ function pageAssembly(res, asm, page, options) {
     out += txt((bbs[v].x0 + bbs[v].x1) / 2, bbs[v].y1 + 20, without ? `${VIEWS[v].title} (WITHOUT SKIN)` : VIEWS[v].title, { anchor: 'middle', size: 2.6, weight: 'bold' });
   }
   // main sizes of the assembly (bounds in 3D)
-  const pts = parts.flatMap((d) => d.surfaces.flatMap((v) => v.pts));
+  const pts = parts.filter((d) => !d.outsideSize).flatMap((d) => d.surfaces.flatMap((v) => v.pts));
   const mn = [0, 1, 2].map((i) => Math.min(...pts.map((p) => p[i]))), mx = [0, 1, 2].map((i) => Math.max(...pts.map((p) => p[i])));
   const size = (view, p1, p2, r, flank) => {
     const V = VIEWS[view], [ox, oy] = pos[view];

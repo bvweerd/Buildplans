@@ -143,7 +143,7 @@ function finish(c) {
   b.size('side', [0, yF - off, 0], [0, yF - off, zt], 'v', 'left', 0);
   b.infoLine('Outside dimension (W × D × H)', `${r(2 * X)} × ${r(yR - yF)} × ${r(top)} mm`);
   b.infoLine('Seat', `${r(W - PAD)} mm deep in front of the back pad, ${p.seatHeight} mm high`);
-  b.infoLine('Bed', `${r(W - T + run)} × ${L} mm of slats at ${zt} mm, lying height ${p.seatHeight} mm; the part comes out ${r(run)} mm`);
+  b.infoLine('Pulled out', `${r(W - T + run)} × ${L} mm of slats at ${zt} mm, lying height ${p.seatHeight} mm; the part comes out ${r(run)} mm`);
   b.infoLine('Room in front', `${r(run + 600)} mm free in front of the bench to pull it out and get past`);
   b.infoLine('Foam pads', `2 × ${+p.bedWidth / 2} × ${L} × ${PAD} mm`);
   b.infoLine('Slats', `${fixed} fixed and ${loose.length} loose, 45 × 45 mm; ${r(free * 10) / 10} mm play on each side, ${r(gap)} mm between the slats of the bed`);

@@ -66,7 +66,7 @@ function runnerPlan({ yF, yR, yc, R }) {
 /** One runner: two layers of short boards on edge, against the inside of the legs. */
 function runner(c, s) {
   const { b, xi, yc, R, joints, bolts, step } = c, x0 = xi + 45 - 2 * T, r1 = R - RUNNER, pt = (a, r) => [yc + r * Math.sin(a), R - r * Math.cos(a)];
-  b.begin('Runner', 'two layers of short boards 21 × 118, joints staggered, glued and screwed; sawn to the arc afterwards');
+  b.begin('Rocking runner', 'two layers of short boards 21 × 118, joints staggered, glued and screwed; sawn to the arc afterwards');
   joints.forEach((js, k) => {
     const x = s > 0 ? x0 + k * T : -(x0 + k * T) - T;
     for (let i = 0; i + 1 < js.length; i++) {
@@ -141,7 +141,7 @@ function finish(c) {
   b.tilt({ name: 'rocked forward to the end of the runners, pressing 30 kg on the front of the armrests to stand up', P: 300, armLoad: Math.max(1, -turned(yF - 15, zArm, a0)[0]), armWeight: Math.max(1, turned(G.y, G.z, a0)[0]), extraKg: 45, advice: 'Smaller seat depth.' });
   b.bending({ name: 'Back rails (leaning with 40 kg)', L: 2 * xi, t: 45, w: 70, n: 2, P: 400 });
   // the runner between its rear end and the rear leg, with the whole weight on the end; one of the two layers has a joint there
-  b.bending({ name: 'Runner (rocked back, 120 kg on the ends of both runners; only one layer counted)', L: (a1 - c.at(c.bolts[1])) * R, t: RUNNER, w: T, P: 600, kind: 'cantilever' });
+  b.bending({ name: 'Rocking runner (rocked back, 120 kg on the ends of both runners; only one layer counted)', L: (a1 - c.at(c.bolts[1])) * R, t: RUNNER, w: T, P: 600, kind: 'cantilever' });
   if (empty > 14 || empty < -4) b.message('warning', `Without a person the chair leans ${z(Math.abs(empty))}° ${empty > 0 ? 'back' : 'forward'}. Change the radius or the seat depth.`);
   b.message('info', 'Keep feet, small children and pets away from the runners while you rock, and keep 40 cm free behind the chair. The runners leave marks on soft floors: glue a strip of felt or leather under them.');
   b.size('front', [-X, 0, 0], [X, 0, 0], 'h', 'lower', 0);

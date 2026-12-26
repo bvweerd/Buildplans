@@ -31,6 +31,11 @@ export function hardwareShape(b, e) {
   if (id === 'footingAnchor40' || id === 'footingAnchor65') heads([[-l * 0.25, -w * 0.25], [-l * 0.25, w * 0.25], [l * 0.25, -w * 0.25], [l * 0.25, w * 0.25]]);
   if (id === 'bracket70' || id === 'bracket40') heads([[-l * 0.1, 0], [l * 0.25, 0]]);                       // leg: corner at u = −l/2
   if (['hinge75', 'exteriorHinge', 'windowHinge'].includes(id)) heads([[-l * 0.3, 0], [0, 0], [l * 0.3, 0]]);
+  if (id === 'strapHinge') {
+    // eye round the hook of the bolt in the post
+    const p = e.pin ?? pos, a = e.hingeAxis ?? [0, 0, 1];
+    cylinder(b, 'hingePin', add(add(p, mul(n, t)), mul(a, -45)), a, 9, 90, DARK);
+  }
   if (id === 'teeHinge') heads([[-l * 0.35, 0], [0, 0], [l * 0.35, 0]]);
   if (['hasp', 'towerBolt', 'flushBolt', 'cabinHook', 'foldingConsole', 'footPad', 'castor', 'mortiseLock', 'rimLock'].includes(id)) heads([[-l * 0.4, 0], [l * 0.4, 0]]);
   switch (id) {
@@ -81,7 +86,7 @@ export function hardwareShape(b, e) {
       cylinder(b, 'padlockEye', add(top, mul(as, l * 0.35)), n, 9, 20, DARK);
       break;
     }
-    case 'liftingEye': {
+    case 'liftingEye': case 'swingBracket': {
       // eye bolt: ring of 8 segments in the plane (n, as)
       const R = 20, c = add(pos, mul(n, 8 + R));
       for (let i = 0; i < 8; i++) {
