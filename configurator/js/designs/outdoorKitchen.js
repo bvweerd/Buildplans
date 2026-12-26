@@ -125,10 +125,10 @@ function cabinet(k) {
   for (const [i, x] of legs.entries()) {
     const xr = rail[i];
     for (const y of [y0, ys - S]) b.block({ name: 'Cabinet leg', section: '45x95', min: [x, y, 0], max: [x + PW, y + S, zT], remark: 'on a paving slab, not in the soil' });
-    for (const [z, name] of /** @type {[number, string][]} */ ([[80, 'Shelf rail'], [zT - 70, 'Worktop rail']])) {
-      b.block({ name, section: '45x70', min: [xr, y0 + S, z], max: [xr + S, ys - S, z + 70] });
+    for (const [z, name] of /** @type {[number, string][]} */ ([[80, 'shelf rail'], [zT - 70, 'worktop rail']])) {
+      b.block({ name: 'Cabinet rail', section: '45x70', min: [xr, y0 + S, z], max: [xr + S, ys - S, z + 70] });
       // at a slant through the end of the rail into the leg: no heads on the front
-      for (const [y, d] of [[y0 + S + 30, -1], [ys - S - 30, 1]]) for (const [e, dz] of [[-1, 22], [1, 48]]) b.screw({ pos: [e < 0 ? xr : xr + S, y, z + dz], dir: [-e * 0.5, d * 0.866, 0], through: 35, receive: S, insertion: 30, type: 'structuralScrew5', label: `${name.toLowerCase()}–leg (at a slant, from inside)` });
+      for (const [y, d] of [[y0 + S + 30, -1], [ys - S - 30, 1]]) for (const [e, dz] of [[-1, 22], [1, 48]]) b.screw({ pos: [e < 0 ? xr : xr + S, y, z + dz], dir: [-e * 0.5, d * 0.866, 0], through: 35, receive: S, insertion: 30, type: 'structuralScrew5', label: `${name}–leg (at a slant, from inside)` });
     }
     // into the screen, clear of the seam between two panels (behind a rear post)
     const c0 = x + (i === 0 ? 70 : i === n ? 25 : PW / 2), seam = k.rear.find((v) => Math.abs(v - c0) < 32), cm = seam === undefined ? c0 : seam < x + PW / 2 ? seam + 28 : seam - 28;
@@ -142,8 +142,8 @@ function cabinet(k) {
     }
   };
   up('Shelf board', '22x95', a, c, y0 + S + 3, ys - S, 150, 22, 'shelf rail–shelf board (from below)', {}, 8);
-  up('Worktop board', '34x145', -X - 20, xd + 12, y0 - 35, ys, zT, WT, 'worktop rail–worktop board (from below)', { visible: 'upper', remark: 'planed smooth, edges rounded; 5 mm gaps for the rain' }, 5);
   for (const [x, s] of [[a, -1], [c, 1]]) panel(axes(b, { o: [x, 0, 0], u: [0, 1, 0], v: [s, 0, 0] }), { name: 'End board', size: '22x95', s: [60, zT], r: [y0, ys], surface: 0, side: 1, direction: 'upright', distribution: 'equal', gap: 5, filter: /rail$/, label: 'cabinet rail–end board', outside: true, visible: 'front' });
+  up('Worktop board', '34x145', -X - 20, xd + 12, y0 - 35, ys, zT, WT, 'worktop rail–worktop board (from below)', { visible: 'upper', remark: 'planed smooth, edges rounded; 5 mm gaps for the rain' }, 5);
   b.end();
   Object.assign(k, { y0, legs, n, zT });
 }

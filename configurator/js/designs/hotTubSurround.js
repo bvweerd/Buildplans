@@ -122,13 +122,9 @@ function steps(k) {
     // the rear end of the bearer hangs on the next leg, or on the rear leg
     for (const e of [22, 48]) b.screw({ pos: [x + S / 2 + (e > 30 ? 9 : -9), next + R, z - R + e], dir: [0, -1, 0], through: R, receive: 200, insertion: 50, type: 'structuralScrew5', label: 'leg–step bearer (from behind)' });
   }
-  for (const x of xs) b.block({ name: 'Rear step leg', section: '45x70', min: [x, y1 - R, 0], max: [x + S, y1, n * r - ST] });
+  for (const x of xs) b.block({ name: 'Step leg', section: '45x70', min: [x, y1 - R, 0], max: [x + S, y1, n * r - ST] });
   for (let j = 0; j < n; j++) {
-    const z = (j + 1) * r - ST, yt = y0 + j * GOING;
-    for (const e of [0, 150]) {
-      b.block({ name: 'Step tread', section: '28x145', visible: 'upper', min: [-W, yt + e, z], max: [W, yt + e + 145, z + ST], remark: 'round over the front edge (r 5); a strip of grit tape along it' });
-      for (const x of xs) for (const [dx, v] of [[-9, Math.max(yt + e + 28, front(j) + BT + 12)], [9, Math.min(yt + e + 117, (j + 1 < n ? front(j + 1) + BT : y1 - R) - 14)]]) b.screw({ pos: [x + S / 2 + dx, v, z - R], dir: [0, 0, 1], through: R, receive: ST, insertion: 20, type: 'structuralScrew5', label: 'step bearer–tread (from below)' });
-    }
+    const z = (j + 1) * r - ST;
     // riser of two boards: no opening a child can get its head into
     const zl = j ? j * r + 3 : 15, zh = z - 3, w = Math.min(95, (zh - zl - 6) / 2);
     for (const za of [zl, zh - w]) {
@@ -137,11 +133,19 @@ function steps(k) {
     }
   }
   // sides closed with upright boards up to the treads
-  const side = (s, j, r0, r1) => panel(axes(b, { o: [s * (W - BT), 0, 0], u: [0, 1, 0], v: [s, 0, 0] }), { name: 'Side board', size: '22x95', s: [5, (j + 1) * r - ST - 3], r: [r0, r1], surface: 0, side: 1, direction: 'upright', distribution: 'equal', gap: 4, filter: /^(Step|Rear step) (leg|bearer)$/, label: 'step frame–side board', outside: true, visible: 'front' });
+  const side = (s, j, r0, r1) => panel(axes(b, { o: [s * (W - BT), 0, 0], u: [0, 1, 0], v: [s, 0, 0] }), { name: 'Side board', size: '22x95', s: [5, (j + 1) * r - ST - 3], r: [r0, r1], surface: 0, side: 1, direction: 'upright', distribution: 'equal', gap: 4, filter: /^Step (leg|bearer)$/, label: 'step frame–side board', outside: true, visible: 'front' });
   for (const s of [-1, 1]) for (let j = 0; j < n; j++) {
     const a = front(j), c = j + 1 < n ? front(j + 1) - 3 : y1, post = p.handrail && s > 0;
     // a whole board behind each handrail post, so the bolts go through its middle
     if (post && j === 0) { side(s, j, a, a + 95); side(s, j, a + 99, c); } else if (post && j === n - 1) { side(s, j, a, y1 - 99); side(s, j, y1 - 95, y1); } else side(s, j, a, c);
+  }
+  // treads last: until then you reach the screws of risers and sides from above
+  for (let j = 0; j < n; j++) {
+    const z = (j + 1) * r - ST, yt = y0 + j * GOING;
+    for (const e of [0, 150]) {
+      b.block({ name: 'Step tread', section: '28x145', visible: 'upper', min: [-W, yt + e, z], max: [W, yt + e + 145, z + ST], remark: 'round over the front edge (r 5); a strip of grit tape along it' });
+      for (const x of xs) for (const [dx, v] of [[-9, Math.max(yt + e + 28, front(j) + BT + 12)], [9, Math.min(yt + e + 117, (j + 1 < n ? front(j + 1) + BT : y1 - R) - 14)]]) b.screw({ pos: [x + S / 2 + dx, v, z - R], dir: [0, 0, 1], through: R, receive: ST, insertion: 20, type: 'structuralScrew5', label: 'step bearer–tread (from below)' });
+    }
   }
   b.end();
   if (p.handrail) handrail(k, { W, n, r, y1, front });
