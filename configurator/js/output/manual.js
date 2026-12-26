@@ -5,8 +5,8 @@
 //    isometric view (earlier parts grey, new ones in wood colour with position number) and the fastenings of that step.
 import { dot, sub, add, mul, inside as insideGeo } from '../core/geo.js';
 import { VIEWS, drawOrder } from './elevation.js';
-import { isWood, woodParts, hardwareParts, everyShapes } from '../core/model.js';
-import { A4, f, text, asPages, outputOptions, idCounter } from './svg.js';
+import { isWood, woodParts, hardwareParts, everyShapes, piecesAt } from '../core/model.js';
+import { A4, f, text, wrapText, asPages, outputOptions, idCounter } from './svg.js';
 import { t as vt, once, mark } from '../language.js';
 
 const { W, H } = A4, MAX_STEPS = 14;
@@ -20,6 +20,13 @@ const inside = (d, p, tol = -0.3) => insideGeo(d, p, tol);   // here really in t
 
 // ---------- steps ----------
 const basis = (name) => name.replace(/\s*\(.*\)\s*$/, '').trim();   // "Door (450 × 700)" → "Door"
+
+/** Label → number of pieces of the hardware of a step, as on the shopping list (a bracket with two leaves is one). */
+export function hardwareTally(model, hardware = []) {
+  const tally = new Map();
+  for (const d of hardware) if (!d.hardware.shape && piecesAt(model, d)) tally.set(d.hardware.label, (tally.get(d.hardware.label) ?? 0) + piecesAt(model, d));
+  return tally;
+}
 
 export function makeSteps(res) {
   const m = res.model, parts = woodParts(m);
@@ -130,7 +137,7 @@ export function makeSteps(res) {
     const sch = kinds.some((x) => /hinge/i.test(x));
     for (let k2 = k; k2 >= 0 && steps[k2].group === g.group && steps[k2].kind === 'group'; k2--) steps[k2].deferred = true;
     const what = vt(basis(g.name).replace(/:.*$/, '')), list = kinds.map((x) => vt(x)).join(', ');
-    steps.splice(k + 1, 0, { kind: 'hardware', name: mark([(sch ? vt('Hang {what}: {list}', { what, list }) : vt('{what}: fit {list}', { what, list })).slice(0, 80)])[0], parts: every, hardware: bsl, count: g.count, names: new Set() });
+    steps.splice(k + 1, 0, { kind: 'hardware', name: mark([(sch ? vt('Hang {what}: {list}', { what, list }) : vt('{what}: fit {list}', { what, list })).slice(0, 160)])[0], parts: every, hardware: bsl, count: g.count, names: new Set() });
   }
   const stepFrom = new Map();
   steps.forEach((s, k) => { if (s.kind !== 'place' && s.kind !== 'hardware') s.parts.forEach((d) => stepFrom.set(d, k)); });
@@ -371,12 +378,12 @@ export function makeManual(res, options) {
       o += `<rect x='${x}' y='${y}' width='${cw}' height='${chh}' fill='none' stroke='#ddd' stroke-width='0.3'/>`;
       o += txt(x + 3, y + 11, nr, { size: 10, weight: 'bold' });
       if ((s.kind === 'group' || s.kind === 'hardware') && s.count > 1) o += txt(x + cw - 3, y + 10, `${s.count}×`, { size: 6, anchor: 'end', weight: 'bold' });
-      o += txt(x + 3, y + 16, mark([once(s.name).slice(0, 52)])[0], { size: 2.3, fill: '#888' });
+      // the caption of the step, on a second line when it is longer than the cell is wide
+      wrapText(once(s.name), 80).slice(0, 2).forEach((l, i) => (o += txt(x + 3, y + 16 + i * 3, l, { size: 2.3, fill: '#888' })));
       const rep = s.items.find((e) => e.kind === 'bolt') ?? s.items[0];
       // bottom block: fastenings (2 per row, 9 high) and hardware (5.5 per line); leave nothing out
       const everyFix = [...s.fix.values()].sort((a, c) => c.n - a.n), list = everyFix.slice(0, 8);
-      const tally = new Map();
-      for (const d of s.hardware ?? []) if (!d.hardware.shape) tally.set(d.hardware.label, (tally.get(d.hardware.label) ?? 0) + 1);
+      const tally = hardwareTally(res.model, s.hardware);
       const tallyL = [...tally].slice(0, 6);
       const lowerPart = Math.max(30, Math.ceil(list.length / 2) * 9 + tallyL.length * 5.5 + (everyFix.length > 8 || tally.size > 6 ? 5 : 0) + 12);
       const yo = y + chh - (lowerPart - 30);          // bottom of the drawing (with the standard block: y + chh)
