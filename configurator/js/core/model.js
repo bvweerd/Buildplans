@@ -236,17 +236,18 @@ export class Builder {
    * Hole without a fastener. `to`: second centre → a slot (hand hole: 2 holes Ø d, saw out between them). Holes from Ø20
    * (nest box entrance, hand hole, cable hole) are also drawn as an opening (3D and elevations): a dark shape on the face
    * of the part where the hole goes in and comes out.
+   * outsideSize: the hole is in an outer face; its 0.5 mm shape does not count in the main sizes of the assembly drawing.
    */
-  hole({ pos, dir, d, L, label, to }) {
+  hole({ pos, dir, d, L, label, to, outsideSize = false }) {
     /** @type {import('../types').Hole} */
     const g = { kind: 'hole', pos, dir: norm(dir), d, L, hole: d, label };
     if (to) g.to = to;
     this.holes.push(g);
-    if (d >= 20) this._holeOpening(g);
+    if (d >= 20) this._holeOpening(g, outsideSize);
   }
 
   /** Opening of a hole (display only): the outline square to the hole, projected on the face of the part. */
-  _holeOpening(g) {
+  _holeOpening(g, outsideSize) {
     const part = this.parts.find((dd) => inside(dd, add(g.pos, mul(g.dir, 1.5)), 0.3));
     if (!part) return;
     const sl = g.to ? len(sub(g.to, g.pos)) : 0;
@@ -267,7 +268,9 @@ export class Builder {
         const p = add(basis, add(mul(e1, a), mul(e2, b2)));
         return add(add(p, mul(g.dir, dot(sub(v.c, p), v.n) / c)), mul(v.n, 0.2));
       });
-      this.cladding({ name: 'Opening', poly: pts, n: v.n, as: e1, t: 0.5, colour: '#1d1a17', hole: true }).holeIn = part;
+      const opening = this.cladding({ name: 'Opening', poly: pts, n: v.n, as: e1, t: 0.5, colour: '#1d1a17', hole: true });
+      opening.holeIn = part;
+      if (outsideSize) opening.outsideSize = true;
     }
   }
 
@@ -393,6 +396,7 @@ export class Builder {
     d.colour = o.colour ?? '#333333';
     d.kg = o.kg ?? 0;                               // explicit weight (e.g. shingles); 0 = negligible
     if (o.seeThrough != null) d.seeThrough = o.seeThrough;   // see-through in 3D (glass, multiwall sheet)
+    if (o.mesh) d.mesh = true;                        // net or mesh: outline only on the drawings
     if (o.hole) d.hole = true;                        // opening of a hole (display only)
     if (o.hardware) d.hardware = o.hardware;              // hardware: {id, label, shape?} (goes into hardwareShapes)
     this._freshPart(d);

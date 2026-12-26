@@ -40,6 +40,7 @@ import { designs as animals } from './animals.js';
 import { designs as kidsAndAnimals } from './kidsAndAnimals.js';
 import sandpit from './sandpit.js';
 import compostBin from './compostBin.js';
+import { designs as kitchenGarden } from './kitchenGarden/index.js';
 import { designs as henHouse } from './henHouse/index.js';
 import { designs as storageShed } from './storageShed.js';
 import gardenHouse from './gardenHouse.js';
@@ -81,6 +82,7 @@ export const designs = [
   ...kitchenCabinets,
   ...indoor,
   ...chests,
+  ...kitchenGarden,
   ...racks, clothesRack,
   sawbuck, ...fieldFences, ...footways, leanToShelter,
   ...beds, bunkBed, ...deckings, ...workshop, ...wall,
