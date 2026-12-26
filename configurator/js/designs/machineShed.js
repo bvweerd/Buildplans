@@ -139,11 +139,16 @@ function roof(k) {
   }
   for (const s of [-1, 1]) for (const y of ys) for (const [dy, dz] of [[-25, 30], [25, 30], [-25, hS / 2 + 15], [25, hS / 2 + 15]]) b.screw({ pos: [s * (X - TC), y + dy, zR(y + dy) + dz], dir: [-s, 0, 0], through: RT, receive: PW, insertion: 65, type: kskr(RT + 65), label: 'end rafter–side post' });
   // the wall closes between the rafters, a slit under the boarding stays open
+  let run = 0, slit = 0;
   for (let i = 0; i + 1 < xs.length; i++) {
     const a = xs[i] + RT, c = xs[i + 1], y1 = Y - TC, z0 = zR(y1 - RT), h = [145, 120, 95].find((x) => x <= hS - 40) ?? 95;
     b.block({ name: 'Eaves board', section: `45x${h}`, groups: ['structural'], min: [a, y1 - RT, z0], max: [c, y1, z0 + h], remark: 'between the rafters over the rear wall; the slit above it is the ventilation' });
     for (const [x, d] of [[a - RT, 1], [c + RT, -1]]) for (const dz of [-1, 1]) b.screw({ pos: [x, y1 - RT / 2 + d * 8, z0 + h / 2 + dz * (h / 4) + d * 7], dir: [d, 0, 0], through: RT, receive: c - a, insertion: 60, type: 'structuralScrew5', label: 'rafter–eaves board' });
+    const zt = R.zB(y1) - 1;
+    b.cladding({ name: 'Insect mesh', poly: [[a, y1, z0 + h - 15], [c, y1, z0 + h - 15], [c, y1, zt], [a, y1, zt]], n: [0, 1, 0], as: [1, 0, 0], t: 1, colour: '#8b8f92', kg: 0 });
+    run += c - a; slit = zt - z0 - h;
   }
+  b.article('insectMesh', Math.ceil((run * (slit + 40)) / 1e5) / 10, `over the slit of ${Math.round(slit)} mm above the eaves boards, stapled on`);
   b.article('anchorBolt', Math.ceil((xs.length * 2 * 8 + (k.xf.length + k.xr.length) * 14) / 100), 'anchor screws for the angle brackets, 8 per bracket');
 }
 
@@ -223,7 +228,7 @@ function report(k) {
   b.step('Stand the posts up, brace them plumb in both directions and saw them to height with a level line.');
   b.step('Rip the tops of the beam planks to the roof pitch, screw the planks together and lift the header and the rear beam onto the posts. Fix them with the brackets.');
   b.step('Screw the wall rails to the outside of the posts, the treated one at the bottom. Fit the knee braces and pull the straps tight, then remove the temporary braces.');
-  b.step('Lay the rafters, screw them from above into the beams and fix the storm anchors. Fit the eaves boards between them.');
+  b.step('Lay the rafters, screw them from above into the beams and fix the storm anchors. Fit the eaves boards between them and staple insect mesh over the slit above.');
   b.step('Screw the råspont from the rear to the front, two screws per rafter. Fascias, bargeboards and drip edges, then roll the roofing felt from the low edge up.');
   b.step('Screw the upright boards on from the inside, starting at a front corner; cut the tops along the roof. Fit the cover boards at the front and paint.');
   b.step('Lay the crushed stone, compact it in layers and drive in.');

@@ -53,6 +53,8 @@ export class Viewer {
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     this.renderer.shadowMap.enabled = true;
     this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    this.renderer.shadowMap.autoUpdate = false;   // turning the view moves no shadow: `needsUpdate` wherever parts or light change
+    this.renderer.domElement.addEventListener('webglcontextrestored', () => { this.renderer.shadowMap.needsUpdate = true; this.render(); });
     el.appendChild(this.renderer.domElement);
     this.scene = new THREE.Scene();
     this.camera = new THREE.PerspectiveCamera(32, 1, 10, 50000);
@@ -171,12 +173,14 @@ export class Viewer {
       camera.position.copy(c).addScaledVector(new THREE.Vector3(0.85, -1.25, 0.75).normalize(), size / (2 * Math.tan((camera.fov * Math.PI) / 360)) * 1.02);
       camera.lookAt(c);
       this.scene.add(g);
+      this.renderer.shadowMap.needsUpdate = true;
       this.renderer.render(this.scene, camera);
       const ctx = canvas.getContext('2d'); ctx.clearRect(0, 0, w, h); ctx.drawImage(this.renderer.domElement, 0, 0);
       g.removeFromParent(); g.traverse((o) => { o.geometry?.dispose(); o.material?.dispose?.(); });
       return canvas.toDataURL('image/png');
     });
     hide.forEach((o) => { o.visible = true; });
+    this.renderer.shadowMap.needsUpdate = true;
     this.renderer.setPixelRatio(ratio); this.resize();
     return out;
   }
@@ -189,6 +193,7 @@ export class Viewer {
       g.traverse((o) => { o.geometry?.dispose(); o.material?.dispose?.(); });
       g.clear();
     }
+    this.renderer.shadowMap.needsUpdate = true;   // also without parts: no shadow of the previous design
     if (!res.model.parts.length) { this.render(); return; }
     const { min, max } = res.limits;
     this.centreOf = new THREE.Vector3((min[0] + max[0]) / 2, (min[1] + max[1]) / 2, (min[2] + max[2]) / 2);
@@ -266,6 +271,7 @@ export class Viewer {
     for (const g of this.model.children) g.position.copy(g.userData.direction).multiplyScalar(f * 0.9);
     if (this.marks) this.marks.position.copy(this.model.children[this.picked.one].position);
     this.fix.visible = this.showFix && f === 0;
+    this.renderer.shadowMap.needsUpdate = true;
     this.render();
   }
 
