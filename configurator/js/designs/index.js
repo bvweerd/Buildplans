@@ -18,6 +18,12 @@ import slimChair from './slimChair.js';
 import swingBench from './swingBench.js';
 import sunLounger from './sunLounger.js';
 import bunkBed from './bunkBed.js';
+import { designs as innerStairs } from './innerStairs.js';
+import partitionWall from './partitionWall.js';
+import slidingDoor from './slidingDoor.js';
+import wainscoting from './wainscoting.js';
+import timberFloor from './timberFloor.js';
+import eavesCupboard from './eavesCupboard.js';
 import treeBench from './treeBench.js';
 import skiStand from './skiStand.js';
 import foldingPicnicTable from './foldingPicnic.js';
@@ -39,6 +45,7 @@ import { designs as pergolas } from './pergola.js';
 import { designs as animals } from './animals.js';
 import { designs as kidsAndAnimals } from './kidsAndAnimals.js';
 import sandpit from './sandpit.js';
+import { designs as farmAnimals } from './farmAnimals.js';
 import compostBin from './compostBin.js';
 import { designs as kitchenGarden } from './kitchenGarden/index.js';
 import { designs as henHouse } from './henHouse/index.js';
@@ -68,7 +75,7 @@ import { designs as sauna } from './sauna.js';
 import { designs as decorations } from './decorations.js';
 import { designs as variants } from './variants.js';
 
-export const CATEGORIES = ['Garden & patio', 'Living room', 'Kitchen & dining', 'Bedroom & kids\' room', 'Storage', 'Workshop', 'Bathroom & sauna', 'Doors & windows', 'Seasonal & decoration'];
+export const CATEGORIES = ['Garden & patio', 'Living room', 'Kitchen & dining', 'Bedroom & kids\' room', 'Storage', 'Workshop', 'Bathroom & sauna', 'Doors & windows', 'Stairs, walls & floors', 'Seasonal & decoration'];
 
 /** @type {import('../types').Design[]} */
 export const designs = [
@@ -78,7 +85,9 @@ export const designs = [
   ...kidsAndAnimals,
   sideTable, tvUnit, coffeeTableFlap, slimChair,
   wineRack, wallWineRack, foldingSawhorse,
+  ...innerStairs, partitionWall, slidingDoor, wainscoting, timberFloor, eavesCupboard,
   ...tables, ...chairs,
+  ...farmAnimals,
   ...cabinets,
   ...kitchenCabinets,
   ...indoor,

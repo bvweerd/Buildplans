@@ -119,6 +119,19 @@ hardware:   # Byggmax 2026-11-30 (krok-och-ogla, katting, vinkeljarn); "från" p
   gateLatch:     {name: "Gate latch (thumb latch, for leaves of 19–90 mm), hot-dip galvanised", name_sv: "Grindklinka Habo universal 2400 varmgalvaniserad", price_st: 199, remark: "Hornbach 2026-12-26"}
   strapHinge:    {name: "Strap hinge 600 × 40 mm with hook bolt M16, hot-dip galvanised", name_sv: "Grindgångjärn 600 mm med gånghake M16, varmgalvaniserat", price_st: 290, remark: "Special Beslag 580 kr per pair with hooks, as listed 2026-12-26; other shops 285–620 kr per pair; check that the hook is M16"}
 
+  # interior joinery – sources with date; "indicative" = estimate
+  barnRail:     {name: "Sliding door set, front mounted: steel rail 2 m, 2 hangers with wheels, end stops, floor guide (max. 100 kg, door 20–40 mm)", name_sv: "Skjutdörrsbeslag Habo Retro front 200 cm", price_st: 1995, remark: "Hornbach/Bauhaus 2026-12-26 (Habo Retro, max. 100 kg)"}
+  barnHanger:   {name: "Hanger strap with wheel", name_sv: "Rullhängare", price_st: 0, remark: "in the sliding door set"}
+  railStop:     {name: "End stop on the rail", name_sv: "Ändstopp", price_st: 0, remark: "in the sliding door set"}
+  floorGuide:   {name: "Floor guide", name_sv: "Golvstyrning", price_st: 0, remark: "in the sliding door set"}
+  flushPull:    {name: "Flush pull handle, let in, black", name_sv: "Skålhandtag för skjutdörr", price_st: 129, remark: "indicative"}
+  magnetCatch:  {name: "Magnetic door catch, 6 kg", name_sv: "Magnetlås 6 kg", price_st: 25, remark: "indicative"}
+  stoneWool45:  {name: "Stone wool batts for studs, 45 mm, per m²", name_sv: "Stenull regelskiva 45 mm per m²", price_st: 45, remark: "Hornbach 2026-12-26 (Rockwool Flexibatts 37, 565 wide, 44.90 kr/m²)"}
+  stoneWool70:  {name: "Stone wool batts for studs, 70 mm, per m²", name_sv: "Stenull regelskiva 70 mm per m²", price_st: 70, remark: "indicative, from the price of 45 mm"}
+  stoneWool95:  {name: "Stone wool batts for studs, 95 mm, per m²", name_sv: "Stenull regelskiva 95 mm per m²", price_st: 95, remark: "indicative, from the price of 45 mm"}
+  drywallScrew: {name: "Plasterboard screws 3.5 × 35 for timber studs, 500 pcs", name_sv: "Gipsskruv trä 3,5x35 500 st", price_st: 99, remark: "indicative"}
+  jointSet:     {name: "Joint filler 10 l + paper tape 75 m (± 40 m² of wall)", name_sv: "Spackel 10 l + pappersremsa", price_st: 299, remark: "indicative"}
+  sillStrip:    {name: "Sealing strip under the sole plate 45–95 mm, roll 25 m", name_sv: "Syllremsa 25 m", price_st: 99, remark: "indicative"}
   # small hardware (groups 1/2) – indicative prices Byggmax/Clas Ohlson 2026-12
   hookSmall:         {name: "Coat hook (double), black metal", name_sv: "Klädkrok dubbel svart", price_st: 39, remark: "indicative"}
   toolHook: {name: "Tool hook / S-hook for slat wall", name_sv: "Verktygskrok", price_st: 15, remark: "indicative"}
@@ -158,6 +171,10 @@ hardware:   # Byggmax 2026-11-30 (krok-och-ogla, katting, vinkeljarn); "från" p
   vapourBarrier:  {name: "Vapour barrier (ångspärr) 0.2 mm, roll 2.7 × 25 m", name_sv: "Ångspärr 0,2 mm 2,7x25 m", price_st: 419, remark: "Hornbach 2026-12-26, 419 kr/roll; warm side, overlaps taped"}
   mouseMesh:     {name: "Mesh, hot-dip galvanised, mesh 5 × 5 mm (mouse- and rat-proof), per m²", name_sv: "Finmaskigt nät varmförzinkat 5×5 mm per m²", price_st: 89, remark: "indicative; roll 1 × 5 m; mesh ≤ 5 mm (skadedjurssäker kompost)"}
   chickenWire:   {name: "Aviary mesh, hot-dip galvanised, mesh 13 × 13 mm, wire 1 mm, per m²", name_sv: "Volièrenät varmförzinkat 13×13 mm per m²", price_st: 45, remark: "indicative; roll 1 × 10 m; welded mesh stops foxes and martens, hexagonal chicken wire does not"}
+  hiveMesh:      {name: "Hive mesh (varroa mesh), galvanised, mesh 3 × 3 mm, per m²", name_sv: "Varroanät / kupnät 3×3 mm per m²", price_st: 250, remark: "estimate 2026-12; beekeeping shops sell it per piece for the hive floor"}
+  hiveFrame:     {name: "Hive frame, low normal (LN) 366 × 222, wired, with foundation", name_sv: "Lågnormalram trådad med vaxkaka", price_st: 35, remark: "estimate 2026-12; beekeeping shops, frame and wax foundation often sold separately"}
+  hiveStrap:     {name: "Ratchet strap 25 mm × 5 m", name_sv: "Spännband 25 mm × 5 m", price_st: 49, remark: "estimate 2026-12"}
+  groundPeg:     {name: "Ground peg, steel, 500 mm, with screw holes, hot-dip galvanised", name_sv: "Markspik / markankare 500 mm varmförzinkad", price_st: 59, remark: "estimate 2026-12"}
   gardenNet:    {name: "Berry net against birds, mesh 8 mm, per m²", name_sv: "Bärnät maska 8 mm per m²", price_st: 3, remark: "Hornbach 2026-12-26 (Floraself 10 × 4 m 119 kr); knotless, sewn or tied together at the seams"}
   insectNet:    {name: "Insect net for cabbage (kålnät), fine mesh, per m²", name_sv: "Kålnät finmaskigt per m²", price_st: 15, remark: "Bygghemma 2026-12-26 (Nelson Garden 4 × 5 m, list price 299 kr)"}
   juteTwine:    {name: "Jute twine, roll 250 m", name_sv: "Jutesnöre 250 m", price_st: 99, remark: "Hornbach 2026-12-26 (Floraself natur); goes on the compost with the plants"}

@@ -114,10 +114,10 @@ export function dripFlashing(b, { B, D, z }) {
 }
 
 /** Wall around the opening (only visible, not in the lists). */
-export function masonry(b, { D, z0 = 0, opening }) {
-  const [ob, oz0, oz1] = opening, w = 350, hTo = Math.max(oz1 + 350, 2400);
+export function masonry(b, { D, z0 = 0, opening, sides: [wl, wr] = [350, 350] }) {
+  const [ob, oz0, oz1] = opening, hTo = Math.max(oz1 + 350, 2400);
   const block = (x0, x1, za, zc) => b.cladding({ name: 'Wall (for orientation)', poly: [[x0, -D / 2, za], [x1, -D / 2, za], [x1, -D / 2, zc], [x0, -D / 2, zc]], n: [0, 1, 0], as: [1, 0, 0], t: D, colour: MASONRY, kg: 0 });
-  block(-ob / 2 - w, -ob / 2, z0, hTo); block(ob / 2, ob / 2 + w, z0, hTo);
+  block(-ob / 2 - wl, -ob / 2, z0, hTo); block(ob / 2, ob / 2 + wr, z0, hTo);
   block(-ob / 2, ob / 2, oz1, hTo);
   if (oz0 > z0 + 1) block(-ob / 2, ob / 2, z0, oz0);
 }
