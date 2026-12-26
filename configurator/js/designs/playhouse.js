@@ -121,6 +121,10 @@ function roof(k) {
   b.block({ name: 'Ridge beam', section: '45x145', ...KV, min: [-X, -S / 2, zr0], max: [X, S / 2, zr0 + 145] });
   for (const s of [1, -1]) for (const dy of [-9, 9]) b.screw({ pos: [s * (X - 22.5), dy, zr0 + 145], dir: [0, 0, -1], through: 145, receive: 100, insertion: 70, type: 'structuralScrew8', label: 'ridge beam–king post' });
   const xs = studs(-X, X, 600);
+  // Insect mesh over the slit above the blocking. A child reaches it from both sides: the strip is folded lengthwise, with the fold up,
+  // so that the cut edges and the staples all lie behind a lath, set lower than the slit to leave the air a way under the roof boards.
+  const LH = 33, zs = Zt + 70, slit = zT(Y) - zs, drop = Math.ceil(21 * ta), zl = zs - drop;
+  let run = 0;
   xs.forEach((x, i) => {
     for (const s of [1, -1]) {
       const y0 = s * S / 2, P = (y, z) => [x, y, z];
@@ -138,8 +142,13 @@ function roof(k) {
       const a = x + S, c = xs[i + 1];
       b.block({ name: 'Eaves blocking', section: '45x70', ...KV, min: [a, s > 0 ? Y - S : -Y, Zt], max: [c, s > 0 ? Y : -Y + S, Zt + 70], remark: 'between the rafters on the top rail; the slit above it is the ventilation' });
       for (const f of [0.2, 0.8]) b.screw({ pos: [a + f * (c - a), s * (Y - 22.5), Zt + 70], dir: [0, 0, -1], through: 70, receive: S, insertion: 38, type: 'structuralScrew5', label: 'blocking–top rail' });
+      b.cladding({ name: 'Insect mesh', poly: [[a, s * Y, zl - 15], [c, s * Y, zl - 15], [c, s * Y, zs + slit - 1], [a, s * Y, zs + slit - 1]], n: [0, s, 0], as: [1, 0, 0], t: 1, colour: '#8b8f92', kg: 0 });
+      b.block({ name: 'Mesh lath', section: '21x33', groups: ['planed'], min: [a + 1, s > 0 ? Y : -Y - 21, zl - LH], max: [c - 1, s > 0 ? Y + 21 : -Y, zl], remark: 'over the staples and the cut edges of the mesh; round the edges' });
+      for (const x of [a + 40, (a + c) / 2, c - 40]) b.screw({ pos: [x, s * (Y + 21), zl - LH / 2], dir: [0, -s, 0], through: 21, receive: S, insertion: 25, type: 'woodScrew', label: 'mesh lath–blocking' });
+      run += c - a;
     }
   });
+  b.article('insectMesh', Math.ceil((run * 2 * (slit + drop + LH)) / 1e5) / 10, `aluminium, folded double over the slit of ${Math.round(slit)} mm above the blocking`);
   b.end();
   gableBoards(k);
   b.begin('Roof', 'tongue-and-groove boarding with underlay and shingles');
@@ -194,6 +203,7 @@ function report(k) {
   b.step('Set the king posts and lay the ridge beam on them. Saw one pair of rafters, try it, and use it as a template for the others. Screw the blocking between the rafters.');
   b.step('Screw the boards on from the inside, starting in a corner, tongue and groove tight but 1 mm free when the wood is dry. Cut the boards of the gables along the rafters. Then fix the casings.');
   b.step('Lay the roof boarding from the eaves up; at the ridge one side runs over the other. Nail on underlay, drip edges and shingles, with ridge strips on top.');
+  b.step('Close the slits under the roof from the outside with insect mesh. Fold in the ends of each strip, fold it lengthwise and push the fold up against the roof boards. Staple it to the blocking and screw the lath over the staples and the cut edges, so that a child cannot touch them.');
   if (p.windows === 'pane') b.step('Set the panes from the inside against the boards with 3 mm room all round and fix them with the beads.');
   b.step('Build the door flat, hang it with 4 mm at the hinges and 12 mm at the closing side, fit the handles and paint the outside.');
 }
