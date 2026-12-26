@@ -6,7 +6,7 @@
 //    and the slats always keep bearing on that beam.
 import { rad } from '../core/geo.js';
 import { axes, cornerBlock } from '../blocks/basis.js';
-import { BACK, CAP, armBox, backPlane, slopingBack } from '../blocks/armBox.js';
+import { BACK, CAP, armBox, backPlane, backRails, slopingBack } from '../blocks/armBox.js';
 import { finishParameter, number } from '../blocks/parameters.js';
 
 const T = 21, S = 45, PAD = 100, PLAY = 2;                   // S: section of slats, beams and legs; PAD: thickness of the foam
@@ -132,7 +132,7 @@ function finish(c) {
   b.bending({ name: 'Slat of the pulled-out part (person of 100 kg on 3 slats)', L: fb - (yF + T + S - run), t: S, w: S, n: 3, P: 1000, duration: 'medium' });
   b.bending({ name: 'Front beam (half of two people, both halves of the bed lie on it)', L: xi, t: 95, w: S, P: 1000 * 0.625 * 2, duration: 'medium' });
   b.bending({ name: 'Pull-out beam (someone sits on the edge of the bed)', L: xi - 80, t: 95, w: S, P: 1000 });
-  b.bending({ name: 'Back rails (3 × leaning with 30 kg)', L: 2 * xi, t: 45, w: 70, n: 2, P: 570 });
+  b.bending({ name: 'Back rails (3 × leaning with 30 kg)', L: 2 * xi, t: 45, w: 70, n: backRails(xi), P: 570 });
   b.tilt({ name: 'leaning back hard (25 kg against the top of the back, with a person of 80 kg)', P: 250, armLoad: V.top, armWeight: yR - (yF + W / 2), extraKg: 80, advice: 'Lower back or a wider bed.' });
   b.message('info', 'Set the brakes of the castors before you sit or lie down on the pulled-out part. Keep fingers away from between the slats while you push it in, and let children do it only with an adult.');
   b.size('front', [-X, 0, 0], [X, 0, 0], 'h', 'lower', 0);
@@ -141,7 +141,8 @@ function finish(c) {
   b.size('front', [-X, 0, 0], [-X, 0, zArm + T], 'v', 'left', 0);
   b.size('side', [0, yF - off, 0], [0, yR, 0], 'h', 'lower', 0);
   b.size('side', [0, yF - off, 0], [0, yF - off, zt], 'v', 'left', 0);
-  b.infoLine('Bench (W × D × H)', `${r(2 * X)} × ${r(yR - yF)} × ${r(top)} mm; seat ${r(W - PAD)} mm deep in front of the back pad, ${p.seatHeight} mm high`);
+  b.infoLine('Outside dimension (W × D × H)', `${r(2 * X)} × ${r(yR - yF)} × ${r(top)} mm`);
+  b.infoLine('Seat', `${r(W - PAD)} mm deep in front of the back pad, ${p.seatHeight} mm high`);
   b.infoLine('Bed', `${r(W - T + run)} × ${L} mm of slats at ${zt} mm, lying height ${p.seatHeight} mm; the part comes out ${r(run)} mm`);
   b.infoLine('Room in front', `${r(run + 600)} mm free in front of the bench to pull it out and get past`);
   b.infoLine('Foam pads', `2 × ${+p.bedWidth / 2} × ${L} × ${PAD} mm`);
@@ -149,7 +150,7 @@ function finish(c) {
   b.step('Pick straight, dry 45 × 45 for the slats and sort out what is bent or twisted: the slats slide with only a few millimetres between them. Cut everything to length (cut list) and round over the edges.');
   b.step('Arm boxes (left and right mirrored): lay the legs flat, glue and screw the seat side rail and the upper arm rail onto them from inside, then the slats, and last the arm board from below.');
   b.step('Front and rear beam: fit the middle leg under each with two corner blocks. Set the beams between the side rails with corner blocks behind them. Check that the diagonals are equal and that both beams are level: the slats run over them.');
-  b.step('Back: screw the boards onto the two rails from behind and fit the capping board. Glue and screw the back stiles inside against the side rails, in front of the rear beam, and screw the back on from behind.');
+  b.step('Back: screw the boards onto the rails from behind and fit the capping board. Glue and screw the back stiles inside against the side rails, in front of the rear beam, and screw the back on from behind.');
   b.step(`Fixed slats: start at one side and use two spacers: one of 45 mm for a loose slat and one of ${(free * 2).toFixed(1)} mm for the play. Drill first and screw them onto both beams.`);
   b.step('Pull-out part: glue and screw the front board to the beam, fit the three legs with corner blocks and the castors. Put it in front of the bench, lay the loose slats between the fixed ones and screw them to the beam.');
   b.step('Glue and screw the batten under the loose slats from below, with the part pushed in: just in front of the rear beam. It holds the slats together and stops the part when it is out. Wax everything that slides and try it before you oil the wood.');

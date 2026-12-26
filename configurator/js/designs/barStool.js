@@ -41,7 +41,7 @@ function footrest(p, b, { xo, yo, px, py, H }) {
   }
   b.end();
   b.bending({ name: 'Footrest (someone of 100 kg stands on it)', L: 2 * xi, t: FOOT, w: 45, P: 1000 });
-  b.tilt({ name: 'leaning over the edge (15 kg sideways at seat height, with a person of 80 kg)', P: 150, armLoad: H, armWeight: Math.min(xo, yo), extraKg: 80, advice: 'Larger seat or a lower stool.' });
+  b.tilt({ name: 'leaning over the edge (10 kg sideways at seat height, with a person of 80 kg)', P: 98, armLoad: H, armWeight: Math.min(xo, yo), extraKg: 80, advice: 'Larger seat or a lower stool.' });
   b.size('front', [xo, 0, zf + FOOT], [xo, 0, H], 'v', 'right', 0);
   b.infoLine('Counter', `suits a counter or bar of about ${Math.round((H + COUNTER) / 10)} cm high (${COUNTER} mm above the seat)`);
   b.infoLine('Footrest', `top at ${zf + FOOT} mm, ${H - zf - FOOT} mm below the seat`);

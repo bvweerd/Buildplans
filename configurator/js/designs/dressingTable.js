@@ -118,6 +118,8 @@ function mirrorPanel(c) {
   b.hardware({ id: 'mirror45x60', pos: [0, yR - T, zp + h / 2], n: [0, -1, 0], as: [0, 0, 1], size: [MIRROR.h, MIRROR.b, MIRROR.t], colour: '#c6d7dc', label: 'mirror 450 × 600', explanation: 'with safety film, in the clips that come with it' });
   b.end();
   for (const s of [-1, 1]) for (const [dx, dz] of [[-20, 25], [20, 70]]) A.screw([s * xu + dx, yR - T, hp - 95 + dz - 5], [0, 1, 0], { through: T, receive: T, insertion: 14, type: 'woodScrew', label: 'rear apron–mirror upright (from inside)' });
+  // to the wall: from under the top through rear apron and upright, out of sight
+  for (const s of [-1, 1]) A.hole([s * xu, yR - T, hp - 48], [0, 1, 0], { d: 6, L: 2 * T, label: 'wall: screw 6 × 80 + plug, from under the top' });
   b.size('front', [c.xo, 0, 0], [c.xo, 0, zp + h], 'v', 'right', 0);
   c.top = zp + h;
 }
@@ -128,7 +130,6 @@ function finish(c) {
   b.bending({ name: `Drawer bottom (${KG} kg)`, L: Math.min(list[0].inside, list[0].deep), t: 9, w: Math.max(list[0].inside, list[0].deep), P: 0.625 * KG * 9.81, E: 6000, fmd: 12, duration: 'long' });
   b.tilt({ name: n === 2 ? 'both drawers pulled out and full' : 'full drawer pulled out', P: n * (KG + 2) * 9.81, armLoad: Math.max(1, NL / 2), armWeight: D / 2, advice: 'Deeper table.' });
   if (p.mirror) {
-    b.wallAnchor({ side: 1, explanation: 'anchor the dressing table to the wall' });
     b.message('warning', 'Put the dressing table with its back against the wall and fix the uprights of the mirror to it: then the mirror cannot be pulled over. Use a mirror with safety film, which holds the pieces together when it breaks.');
   }
   b.size('front', [-c.xo, 0, 0], [-c.xo, 0, H], 'v', 'left', 0);
@@ -144,5 +145,5 @@ function finish(c) {
   b.step('Glue and screw the corner cleats against the aprons, flush with the top. Lay the top on them and screw it on from below; make the holes in the cleats oval across the grain, so the top can move.');
   b.step('Glue and screw the runner bearers level and square to the front. Use one spacer, so left and right are the same.');
   b.step(`Drawer boxes: mill the groove 9 × 7 for the bottom, 12 mm above the lower edge; glue and screw the box together. Screw on the runners (${NL} mm), hang the boxes, set the fronts flush between the legs with ${SEAM} mm spacers and screw them on from inside.`);
-  if (p.mirror) b.step('Glue the mirror panel, screw it to the uprights from behind and screw the uprights to the rear apron from inside. Oil the wood before you hang the mirror in its clips.');
+  if (p.mirror) b.step('Glue the mirror panel, screw it to the uprights from behind and screw the uprights to the rear apron from inside. Oil the wood before you hang the mirror in its clips. Put the table in its place and drive a screw 6 × 80 from under the top through apron and upright into the wall, on both sides.');
 }

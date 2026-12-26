@@ -2,10 +2,10 @@
 // boxes that run from front to rear; all screws come from inside.
 //  - arm box, from the inside out: seat side rail and upper arm rail (45), then the legs (45); slats between the legs; arm board on top;
 //  - back: a sloping stile on each side against the inside of the seat side rail (ends flush with its underside) and the upper arm rail,
-//    two rails across in front of the stiles, upright boards in front of the rails, a capping board on top.
+//    two or three rails across in front of the stiles, upright boards in front of the rails, a capping board on top.
 import { norm } from '../core/geo.js';
 import { parseSize } from '../core/catalogue.js';
-import { axes, distribution } from './basis.js';
+import { distribution } from './basis.js';
 
 /** Thickness of an arm box (rail + leg), and of the back measured square to it (board + rail + stile). */
 export const ARM = 90;
@@ -20,7 +20,7 @@ export const BACK = { board: 21, rail: 45, stile: 70 };
 export function armBox(A, { s, xi, yF, yR, railY, zS, seatRail = '45x95', zArm, feet = [0, 0], slats = true, name = 'Arm box' }) {
   const { b } = A, hR = parseSize(seatRail).w, xm = xi + 45, xo = xi + ARM, X = (x) => s * x;
   const span = (x0, x1) => (s > 0 ? [x0, x1] : [-x1, -x0]);
-  b.begin(name, `front leg, rear leg, seat side rail and upper arm rail${slats ? ', slats between the legs' : ''}, arm board on top; all screws from inside`);
+  b.begin(name, `legs, seat side rail, upper arm rail${slats ? ', slats' : ''} and arm board; all screws from inside`);
   const [l0, l1] = span(xm, xo), [r0, r1] = span(xi, xm);
   A.block('Front arm leg', '45x95', [l0, yF, feet[0]], [l1, yF + 95, zArm], { visible: 'front', remark: 'round over the edges' });
   A.block('Rear arm leg', '45x70', [l0, yR - 70, feet[1]], [l1, yR, zArm], { remark: 'round over the edges' });
@@ -55,12 +55,15 @@ export function backPlane({ yB, z0, beta, L }) {
   return { cb, sb, tb, d, nF, Q, yAt, L, top: z0 + L * cb };
 }
 
+/** Rails across the back: a third one halfway in a wide back. */
+export const backRails = (xi) => (xi > 800 ? 3 : 2);
+
 /** The back between the arm boxes. V: backPlane; xi: inside of the arm boxes; zS: underside of the stiles; zArm: as armBox; s0: start of the boards. */
 export function slopingBack(A, V, { xi, zS, zSeat, zArm, s0 = 12, board = '21x95' }) {
-  const { b } = A, { cb, sb, d, nF, Q, yAt, L } = V, hR = BACK.board + BACK.rail, hS = hR + BACK.stile, rear = nF.map((v) => -v);
+  const { b } = A, { cb, sb, d, nF, Q, yAt, L } = V, hR = BACK.board + BACK.rail, hS = hR + BACK.stile;
   const sTop = L - 25;                                      // stile ends below the capping board
-  const rails = [Math.max(s0 + 18, 40), L - 70];
-  b.begin('Back', 'two sloping stiles, two rails across, upright boards screwed on from behind, capping board');
+  const r0 = Math.max(s0 + 18, 40), rails = Array.from({ length: backRails(xi) }, (_, i, n = backRails(xi) - 1) => r0 + (i * (L - 70 - r0)) / n);
+  b.begin('Back', 'two sloping stiles, rails across, upright boards screwed on from behind, capping board');
   for (const s of [-1, 1]) {
     const x = s > 0 ? xi - 45 : -xi, P = (q) => [x, q[1], q[2]];
     b.part({ name: 'Back stile', section: '45x70', poly: [[x, yAt(zS, hR), zS], [x, yAt(zS, hS), zS], P(Q(sTop, x, hS)), P(Q(sTop, x, hR))], n: [1, 0, 0], as: norm(d), length: sTop + (V.Q(0, 0)[2] - zS) / cb, angleA: +((Math.atan2(sb, cb) * 180) / Math.PI).toFixed(1), angleB: 0, remark: 'bottom horizontal when installed, top square' });
@@ -84,8 +87,4 @@ export function slopingBack(A, V, { xi, zS, zSeat, zArm, s0 = 12, board = '21x95
   const n = Math.max(3, Math.ceil((2 * xi) / 350));
   for (let i = 0; i < n; i++) b.screw({ pos: Q(L - 70, -xi + 60 + (i * (2 * xi - 120)) / (n - 1), t + BACK.rail / 2 + (i % 2 ? 8 : -8)), dir: d, through: 70, receive: 21, insertion: 14, type: 'structuralScrew5', label: 'back rail–capping board (from below)' });
   b.end();
-  return { rails, rear };
 }
-
-/** Axes with u from front to rear (for corner cleats along a side rail). */
-export const lengthwise = (b) => axes(b, { u: [0, 1, 0], v: [1, 0, 0] });

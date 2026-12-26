@@ -3,7 +3,7 @@
 import { parseSize } from '../core/catalogue.js';
 import { rad } from '../core/geo.js';
 import { axes, cornerBlock, cornerCleat } from '../blocks/basis.js';
-import { BACK, CAP, armBox, backPlane, slopingBack } from '../blocks/armBox.js';
+import { BACK, CAP, armBox, backPlane, backRails, slopingBack } from '../blocks/armBox.js';
 import { cushionParameter, cushionRow, MARKS } from '../blocks/cushions.js';
 import { finishParameter, number } from '../blocks/parameters.js';
 
@@ -51,7 +51,7 @@ function seat({ b, A, xi, yF, zs, zS, rail, hR, yRear, n }) {
     A.block('Seat slat', '21x69', [x, y0, zs - T], [x + SLAT, y1, zs], { remark: 'edges rounded, so they do not wear the cushions' });
     for (const c of [front, rear]) for (const dx of [-14, 14]) c.lower(x + SLAT / 2 + dx, { receive: T, label: 'slat cleat–seat slat (from below)' });
   }
-  b.bending({ name: 'Seat slat (person of 100 kg, spread by the cushion over 3 slats)', L: y1 - y0, t: T, w: SLAT, n: 3, P: 1000 });
+  b.bending({ name: 'Seat slat (person of 100 kg, spread by the cushion over 4 slats)', L: y1 - y0, t: T, w: SLAT, n: 4, P: 1000 });
   b.bending({ name: `Seat rails (${n} × 100 kg)`, L: 2 * xi, t: hR, w: 45, n: 2, P: n === 1 ? 1000 : 625 * n });
   return { y0, y1, m, gap };
 }
@@ -59,7 +59,7 @@ function seat({ b, A, xi, yF, zs, zS, rail, hR, yRear, n }) {
 /** Strength of the back, tipping, sizes, info and steps. */
 function finish(p, b, { n, xi, zs, zArm, yF, yB, yR, V, ys }) {
   const X = xi + CAP, top = V.top + T * V.cb, z = (v) => Math.round(v), back = p.cushions === 'none' ? 0 : MARKS[p.cushions].back[2];
-  b.bending({ name: `Back rails (${n} × leaning with 30 kg)`, L: 2 * xi, t: 45, w: 70, n: 2, P: n === 1 ? 300 : 190 * n });
+  b.bending({ name: `Back rails (${n} × leaning with 30 kg)`, L: 2 * xi, t: 45, w: 70, n: backRails(xi), P: n === 1 ? 300 : 190 * n });
   b.tilt({ name: 'leaning back hard (25 kg against the top of the back, with a person of 80 kg)', P: 250, armLoad: V.top, armWeight: yR - (yF + p.seatDepth / 2), extraKg: 80, advice: 'Lower back or deeper seat.' });
   b.tilt({ name: 'someone of 100 kg sits on the front edge', P: 1000, armLoad: 1, armWeight: (yR - yF) / 2, advice: 'Deeper seat.' });
   b.size('front', [-X, 0, 0], [X, 0, 0], 'h', 'lower', 0);
@@ -76,7 +76,7 @@ function finish(p, b, { n, xi, zs, zArm, yF, yB, yR, V, ys }) {
   b.step('Cut everything to length (cut list). Cut the lower end of the back stiles at the back angle. Sand all parts and round over the edges you touch before you assemble them.');
   b.step('Arm boxes (left and right mirrored): lay the legs flat, glue and screw the seat side rail and the upper arm rail onto them from inside, then the slats, and last the arm board from below. No screw shows outside.');
   b.step('Glue and screw the slat cleats against the front and rear seat rail, 21 mm below the top. Join the rails to the side rails with corner blocks and check that the diagonals are equal.');
-  b.step('Back: put the two rails face down, screw the boards on from behind with 3 mm between them, then the capping board from below through the top rail.');
+  b.step('Back: put the rails face down, screw the boards on from behind with 3 mm between them, then the capping board from below through the top rail.');
   b.step('Glue and screw the back stiles against the inside of the seat side rails and upper arm rails, set the back in front of them and screw it on from behind through the stiles.');
   b.step('Screw the slats on from below through the cleats. Fit felt pads under the legs. Oil the wood and let it cure for a week before the cushions go on.');
 }

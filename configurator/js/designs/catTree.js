@@ -105,7 +105,7 @@ function ropes(c) {
     m += ((h / ROPE) * (4 * P + Math.PI * ROPE)) / 1000;
     for (const [n, as, w] of /** @type {[number[], number[], number][]} */ ([[[1, 0, 0], [0, 1, 0], q], [[-1, 0, 0], [0, 1, 0], q], [[0, 1, 0], [1, 0, 0], q + ROPE], [[0, -1, 0], [1, 0, 0], q + ROPE]])) {
       const pt = (u, z) => [x + n[0] * q + as[0] * u, y + n[1] * q + as[1] * u, z];
-      b.cladding({ name: 'Sisal rope', poly: [pt(-w, za), pt(w, za), pt(w, zb), pt(-w, zb)], n, as: [0, 0, 1], t: ROPE, colour: '#c2a164', kg: h * 0.0004 });
+      b.cladding({ name: 'Sisal rope', poly: [pt(-w, za), pt(w, za), pt(w, zb), pt(-w, zb)], n, as: [0, 0, 1], t: ROPE, colour: '#a98d5b', kg: h * 0.0004 });
     }
   }
   c.rope = Math.ceil((m * 1.05) / 5) * 5;
@@ -134,7 +134,7 @@ function finish(c) {
   b.infoLine('Rope', `${c.rope} m of sisal Ø${ROPE} mm`);
   b.step('Cut everything to length (cut list); saw the ends of the posts exactly square, they decide whether the post stands upright. Round over all edges of the platforms and sand well: no splinters.');
   b.step('Base: glue and screw the boards onto the two battens from below. Mark both posts on the base, drill the holes Ø6.5 through it, put glue on the end grain and drive four long screws into each post from below, drilled first in the post (Ø4).');
-  b.step('Clamp the bearers in pairs on both sides of the post, level, and drill the holes Ø10 through all three. Put the carriage bolts in with the head to the front. Then screw the platform boards on from below, and the raised edge.');
+  b.step('Clamp the bearers in pairs on both sides of the post, level, and drill the holes Ø11 through all three. Put the carriage bolts in with the head to the front. Then screw the platform boards on from below, and the raised edge.');
   b.step('Rope: screw the end down on the back of the post, spread wood glue over 20 cm at a time and wind the rope tightly, turn against turn. Knock the turns together with a hammer and a block. Screw the other end down on the back too, with a washer.');
   b.step('Put felt under the base, push the scratching post against the wall and screw the two angle brackets under the top platform to a stud or with plugs.');
 }

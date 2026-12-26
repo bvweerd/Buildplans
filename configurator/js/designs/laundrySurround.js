@@ -45,7 +45,7 @@ function sideFrames(c) {
   const { b, A, hp, y0, y1, frames, X } = c;
   frames.forEach((x, i) => {
     const side = i === 0 ? -1 : i === frames.length - 1 ? 1 : 0;
-    b.begin(side ? 'Outer frame' : 'Middle frame', `front and rear post, upper and lower rail with corner blocks${side ? '; upright boards on the outside, screwed on from inside' : ''}`);
+    b.begin(side ? 'Outer frame' : 'Middle frame', `posts, rails and corner blocks${side ? '; upright boards screwed on from inside' : ''}`);
     for (const y of [y0, y1 - P]) A.block('Post', '45x45', [x, y, 0], [x + P, y + P, hp], { remark: 'plastic glide under the end grain: the floor gets wet' });
     for (const [y, e] of [[y0 + P, -1], [y1 - 2 * P, 1]]) {
       // corner blocks inside the thickness of the frame: beside the thin rail of an outer frame, above or below the thick one of a middle frame
