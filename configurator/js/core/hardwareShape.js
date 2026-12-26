@@ -86,7 +86,7 @@ export function hardwareShape(b, e) {
       cylinder(b, 'padlockEye', add(top, mul(as, l * 0.35)), n, 9, 20, DARK);
       break;
     }
-    case 'liftingEye': {
+    case 'liftingEye': case 'swingBracket': {
       // eye bolt: ring of 8 segments in the plane (n, as)
       const R = 20, c = add(pos, mul(n, 8 + R));
       for (let i = 0; i < 8; i++) {
