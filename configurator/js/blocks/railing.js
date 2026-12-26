@@ -45,13 +45,13 @@ export function straightRailing(A, { z, h, u: [ua, uc], posts, capping, bolts, f
   for (let i = 0; i < faces.length; i += 2) for (const x of balusters(faces[i], faces[i + 1])) {
     A.block('Baluster', '28x45', [x, 0, z + 30], [x + BW, BT, zT]);
     upright.push(x + BW / 2);
-    for (const [z0] of rails) b.screw({ pos: A.p(x + BW / 2, -RT, z0 + RH / 2), dir: A.d(0, 1, 0), through: RT, receive: BT, insertion: 15, type: 'structuralScrew5', label: 'railing rail–baluster (from inside)' });
+    for (const [z0] of rails) for (const d of [-1, 1]) b.screw({ pos: A.p(x + BW / 2 + d * 7, -RT, z0 + RH / 2 + d * 14), dir: A.d(0, 1, 0), through: RT, receive: BT, insertion: 15, type: 'structuralScrew5', label: 'railing rail–baluster (from inside)' });
   }
   // capping board, mitred at a corner; screwed from below through the top rail
   const { u: [ca, cc], mitre: [ma, mc] } = capping;
   const pts = [[ca + (ma ? CAP_IN : 0), -CAP_IN], [cc - (mc ? CAP_IN : 0), -CAP_IN], [cc + (mc ? CAP_OUT : 0), CAP_OUT], [ca - (ma ? CAP_OUT : 0), CAP_OUT]];
   A.part('Railing cap', '45x145', pts.map(([u, v]) => [u, v, zT]), [0, 0, 1], [1, 0, 0], { visible: 'upper', angleA: ma ? 45 : 0, angleB: mc ? 45 : 0, remark: 'round over the edges; mitre at the corner' });
-  const taken = [...upright, ...posts.flatMap((c) => [c - 25, c + 25])];
+  const taken = [...upright.flatMap((c) => [c - 4, c + 4]), ...posts.flatMap((c) => [c - 25, c + 25])];
   const lo = Math.max(ua, ca) + 60, hi = Math.min(uc, cc) - 60;
   for (const u of hi - lo > 80 ? spread(lo, hi, 450) : [(lo + hi) / 2 - 20, (lo + hi) / 2 + 20]) b.screw({ pair: false, pos: A.p(moveClear(u, taken, 12), -RT / 2, zT - RH), dir: [0, 0, 1], through: RH, receive: 45, insertion: 30, type: 'structuralScrew5', label: 'top railing rail–cap (from below)' });
 }
@@ -60,8 +60,7 @@ export function straightRailing(A, { z, h, u: [ua, uc], posts, capping, bolts, f
  * Sloping railing beside a stair (axes and sizes S of stairs.js). v: outside of the stringer, side: ±1 (outwards).
  * top: { u } where the rails end; { post } the design has a post there (centre u of the screws), otherwise the last post stands
  * on the last tread. h: height above the nosings. baluster: section; cleat: thickness of the tread cleat behind the first
- * post (0: treads housed in the stringer); indoors: posts evenly spread, two screws
- * per crossing of rail and baluster.
+ * post (0: treads housed in the stringer); indoors: posts evenly spread.
  */
 export function stairRailing(A, S, { v, side, h, top, baluster = '28x45', cleat = RT, indoors = false }) {
   const [BT, BW] = baluster.split('x').map(Number);
@@ -102,7 +101,7 @@ export function stairRailing(A, S, { v, side, h, top, baluster = '28x45', cleat 
   const faces = [...posts.flatMap((c) => [c - PW / 2, c + PW / 2]), top.u];
   for (let j = 1; j + 1 < faces.length; j += 2) for (const u of balusters(faces[j], faces[j + 1], BW)) {
     slab('Stair baluster', baluster, u, u + BW, (x) => nose(x) + 25, (x) => nose(x) + h - 35, 0, BT, [0, 0, 1], { angleA: phi, angleB: phi, remark: 'ends sawn along the slope; 35 mm below the top of the handrail, so a hand fits round it' });
-    for (const [zf] of zs) for (const d of indoors ? [-1, 1] : [0]) b.screw({ pos: A.p(u + BW / 2 + d * 8, V(-RT), zf(u + BW / 2) + high / 2 - (zf === zs[1][0] ? 10 : 0) + d * 14), dir: A.d(0, side, 0), through: RT, receive: BT, insertion: 15, type: 'structuralScrew5', label: 'stair rail–baluster (from inside)' });
+    for (const [zf] of zs) for (const d of [-1, 1]) b.screw({ pos: A.p(u + BW / 2 + d * (indoors ? 8 : 7), V(-RT), zf(u + BW / 2) + high / 2 - (zf === zs[1][0] ? 10 : 0) + d * 14), dir: A.d(0, side, 0), through: RT, receive: BT, insertion: 15, type: 'structuralScrew5', label: 'stair rail–baluster (from inside)' });
   }
 }
 

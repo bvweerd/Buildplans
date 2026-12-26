@@ -34,11 +34,13 @@ function measure(p) {
 function wallFrame(c) {
   const { b, p, X, D, zU, zR, hB2, xr } = c, ya = p.floor ? PW + T : PW, yb = D - ya, ym = D / 2, zm = [Math.round(FLOOR + 380), Math.round(FLOOR + 280)];
   const end = (pos, dir, through, label) => b.screw({ pair: true, pos, dir, through, receive: 400, insertion: 65, type: 'structuralScrew6', label });
+  // the end of a bottom rail lies against a floor bearer, whose other face is against the posts: screwed at an angle from the rail
+  const toBearer = (A, u, d) => { for (const z of [LOW + 50, LOW + 77]) b.screw({ pos: A.p(u, T, z), dir: A.d(d, -0.25, 0), through: 47, receive: T, insertion: 33, type: 'structuralScrew5', label: 'floor bearer–wall rail (at an angle)' }); };
   for (const s of [-1, 1]) {
     const A = axes(b, { o: [s * X, 0, 0], u: [0, 1, 0], v: [-s, 0, 0] });
     b.begin('Side wall frame', 'rails, stud and braces between the posts, flush with their outside');
     A.block('Bottom wall rail', '45x95', [ya, 0, LOW], [yb, T, LOW + 95]);
-    if (p.floor) { end(A.p(PW, T / 2, LOW + 47), A.d(1, 0, 0), T, 'floor bearer–wall rail'); end(A.p(D - PW, T / 2, LOW + 47), A.d(-1, 0, 0), T, 'floor bearer–wall rail'); }
+    if (p.floor) { toBearer(A, ya + 45, -1); toBearer(A, yb - 45, 1); }
     else { end(A.p(0, T / 2, LOW + 47), A.d(1, 0, 0), PW, 'post–wall rail'); end(A.p(D, T / 2, LOW + 47), A.d(-1, 0, 0), PW, 'post–wall rail'); }
     const u0 = ym - T / 2, u1 = ym + T / 2;
     A.part('Wall stud', '45x95', [[u0, 0, LOW + 95], [u1, 0, LOW + 95], [u1, 0, zU(u1)], [u0, 0, zU(u0)]], [0, 1, 0], [0, 0, 1], { section: '45x45', angleB: p.pitch, remark: 'top sawn to the roof pitch, against the rafter' });
@@ -124,8 +126,8 @@ function cladding(c) {
     for (const [a, e] of boards) {
       A.part('Wall board', '22x145', [[a, -CLAD, LOW - 20], [e, -CLAD, LOW - 20], [e, -CLAD, top(e)], [a, -CLAD, top(a)]], [0, 1, 0], [0, 0, 1], { rip: e - a < W - 0.01 ? e - a : undefined, ripCuts: 1, length: top(a) - LOW + 20, angleB: slope, remark: 'heart side out' });
       for (const line of lines) for (const f of [0.2, 0.8]) {
-        const u = a + f * (e - a), z = line(u);
-        if (z != null) b.screw({ pos: A.p(u, -CLAD, z), dir: A.d(0, 1, 0), through: CLAD, receive: T, insertion: 33, type: 'deckScrew', label: 'wall board–frame' });
+        const u = a + f * (e - a), z = line(u, a + (1 - f) * (e - a));
+        for (const h of z == null ? [] : [z].flat()) b.screw({ pos: A.p(u, -CLAD, h), dir: A.d(0, 1, 0), through: CLAD, receive: T, insertion: 33, type: 'deckScrew', label: 'wall board–frame' });
       }
       for (const g of braces) { const u = (a + e) / 2; if (u > g.a + 70 && u < g.e - 70) for (const d of [-1, 1]) b.screw({ pos: A.p(u + d * 25, -CLAD, g.centre(u + d * 25)), dir: A.d(0, 1, 0), through: CLAD, receive: T, insertion: 33, type: 'deckScrew', label: 'wall board–brace' }); }
     }
@@ -140,11 +142,16 @@ function cladding(c) {
     b.end();
   };
   const zm = [FLOOR + 415, FLOOR + 315], ya = PW + 6, yb = D - PW - 6;
+  // at the ends of the side walls the bottom line lies on the floor bearer (higher, clear of its underside)
+  const onBearer = (u) => p.floor && ((u > PW && u < PW + T) || (u > D - PW - T && u < D - PW));
+  // middle rail (PW … stud … D − PW): when only one of the two screws of a board lands on it, two above each other
+  const onRail = (u) => u > PW && u < D - PW && Math.abs(u - ym) >= 24;
+  const middle = (u, other) => (u > D || Math.abs(u - ym) < 24 ? null : ((z) => (onRail(u) && (!onRail(other) || other < ym !== u < ym) ? [z - 17, z + 17] : z))(u < ym ? zm[0] : zm[1]));
   for (const s of [-1, 1]) wall(axes(b, { o: [s * X, 0, 0], u: [0, 1, 0], v: [-s, 0, 0] }), {
     name: 'Side wall cladding', laths: 'Cover laths of the side wall', u0: 0, u1: D + CLAD, slope: p.pitch, top: (u) => zU(u) + hv - 4, braces: c.braces[s],
     lines: [
-      (u) => (u > D ? null : LOW + 40), (u) => (u > D ? null : u < ya || u > yb || Math.abs(u - ym) < 24 ? LOW + 70 : null),
-      (u) => (u > D ? null : u < ym ? (Math.abs(u - ym) < 24 ? null : zm[0]) : (Math.abs(u - ym) < 24 ? null : zm[1])), (u) => (u > D ? null : zU(u) + 45), (u) => (u > D ? null : zU(u) + 85),
+      (u) => (u > D ? null : LOW + (onBearer(u) ? 55 : 40)), (u) => (u > D ? null : onBearer(u) ? LOW + 82 : u < ya || u > yb || Math.abs(u - ym) < 24 ? LOW + 70 : null),
+      middle, (u) => (u > D ? null : zU(u) + 45), (u) => (u > D ? null : zU(u) + 85),
     ],
   });
   wall(axes(b, { o: [0, D, 0], u: [1, 0, 0], v: [0, -1, 0] }), {

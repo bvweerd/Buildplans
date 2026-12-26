@@ -373,7 +373,7 @@ function solidRearAndSidePanels(c) {
     // the inside the screw would have to go 80–100 mm through the depth of a divider
     b.begin('Back panel', 'vertical boards 15 × 95, screwed from behind onto uprights, back rails and partitions');
     const Ab = A.sub({ o: [0, ya, 0], u: [1, 0, 0], v: [0, 1, 0] });
-    panel(Ab, { name: 'Back panel board', size: rd, s: [zr0, zTop], r: [-X, X], surface: 0, side: 1, direction: 'standing', distribution: 'equal', fastening: 'rear', label: 'back panel–carcass', filter: filterCarcass });
+    panel(Ab, { name: 'Back panel board', size: rd, s: [zr0, zTop], r: [-X, X], surface: 0, side: 1, direction: 'standing', distribution: 'equal', fastening: 'rear', label: 'back panel–carcass', filter: filterCarcass, pairFrom: 30 });
     if (preset.cableHole) for (let j = 0; j < k; j++) b.hole({ pos: [xL(j) + cw / 2, ya + tb, zbot + tp + hr / 2], dir: [0, -1, 0], d: 60, L: tb, label: 'cable hole' });
     b.end();
   }
