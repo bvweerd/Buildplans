@@ -27,7 +27,7 @@ export function crate(A, { L, W, rows, board }) {
     const z = T + i * (w + WALL_GAP), zc = z + w / 2;
     for (const s of [-1, 1]) {
       A.block('Side board', board, [-X, s * Y, z], [X, s * (Y - T), z + w], { visible: 'front', remark: 'round over the edges' });
-      A.block('End board', ends, [s * X, -Y + T, z], [s * (X - TE), Y - T, z + w], { visible: 'front', remark: i === rows - 1 ? 'with hand hole; round over its edges' : 'round over the edges' });
+      A.block(i === rows - 1 ? 'End board with hand hole' : 'End board', ends, [s * X, -Y + T, z], [s * (X - TE), Y - T, z + w], { visible: 'front', remark: 'round over the edges' });
       for (const r of [-1, 1]) {
         for (const f of [-0.32, 0.32]) A.screw([r * (X - TE - PU / 2), s * (Y - T - PV), zc + f * w], [0, s, 0], { through: PV, receive: T, insertion: 9, type: 'woodScrew', label: 'corner post–side board (from inside, + glue)' });
         for (const f of [-0.13, 0.13]) A.screw([s * (X - TE - PU), r * (Y - T - PV / 2), zc + f * w], [s, 0, 0], { through: PU, receive: TE, insertion: 12, type: 'woodScrew', label: 'corner post–end board (from inside, + glue)' });

@@ -104,13 +104,13 @@ export function framedPanelDoor(A, { u0: ua, u1: ub, z0, z1, v = 0, size, hingeL
  * towards nx = ±1), cladding on the inside of the frame so the timber stays flat outside for hinges, handle and latch.
  * Butt hinges on the edge of the door stile (counter leaf on the gable's door post), hinge axis outside.
  * dl: left side of the doorway (y); door width; z0/z1: bottom and top of the leaf
- * cladding: { name, t, colour, seeThrough, mesh } – multiwall sheet, film, net …
+ * cladding: { name, t, colour, seeThrough, mesh, side } – multiwall sheet, film, net …; side: words for where it goes
  * Returns { ua, ub, rails }.
  */
 export function greenhouseDoor(b, { xOutside, nx, dl, doorTop, z0, z1, cladding, clamp = null, name = 'Greenhouse door' }) {
   const A = axes(b, { o: [xOutside, 0, 0], u: [0, 1, 0], v: [-nx, 0, 0] });   // v = inwards
   const ua = dl + 1, ub = ua + doorTop;                                      // gap 1 mm at the hinge side, 3 mm at the lock side
-  b.begin(`${name} ${doorTop} × ${Math.round(z1 - z0)}`, `frame 45 × 70 with Z-braces, ${cladding.wording} on the outside of the frame`);
+  b.begin(`${name} ${doorTop} × ${Math.round(z1 - z0)}`, `frame 45 × 70 with Z-braces, ${cladding.wording} ${cladding.side ?? 'on the outside of the frame'}`);
   const { rails } = framedPanelDoor(A, { u0: ua, u1: ub, z0, z1, v: 0, size: '45x70', hingeLeft: true });
   // cladding on the inside of the door frame: outside the timber stays flat (hinges, handle, latch)
   const xIn = xOutside - nx * 45;

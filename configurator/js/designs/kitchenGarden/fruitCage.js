@@ -150,7 +150,7 @@ function walls({ b, xs, ys, X, Y, dl }) {
 
 function door({ b, X, zB, dl, net }) {
   const z0 = 70, z1 = zB - 5;
-  greenhouseDoor(b, { name: 'Net door', xOutside: -X, nx: -1, dl, doorTop: DOOR, z0, z1, cladding: { name: 'Net', t: 2, colour: net.colour, seeThrough: net.seeThrough, mesh: true, kgM2: 0.05, wording: 'net' } });
+  greenhouseDoor(b, { name: 'Net door', xOutside: -X, nx: -1, dl, doorTop: DOOR, z0, z1, cladding: { name: 'Net', t: 2, colour: net.colour, seeThrough: net.seeThrough, mesh: true, kgM2: 0.05, wording: 'net', side: 'stapled on the inside of the frame' } });
   // slabs under the door, so no hare gets in and no weeds hold the door
   b.cladding({ name: 'Paving slab', poly: [[-X - 200, dl, 5], [-X + 200, dl, 5], [-X + 200, dl + DOOR + 4, 5], [-X - 200, dl + DOOR + 4, 5]], n: [0, 0, 1], as: [0, 1, 0], t: 50, colour: '#a9aaa6', kg: 0 });
 }
