@@ -54,7 +54,7 @@ function walls(k) {
     b.begin(name, 'frame 45 × 45, boards screwed from the inside');
     smallFrame(A, { u0: -X, u1: X, z0: zF, z1, at: studs(-X, X, 600), openings: [o], headerH: 70, floor: 115, bevel });
     uprightBoards(A, { size: '20x120', u0: -X - TB, u1: X + TB, z0: zb, top: () => top, openings: [inBoards(o)], boardsMeet: true });
-    casingBoards(A, inBoards(o), true);
+    casingBoards(A, inBoards(o), true, o.z1 - o.z0 < 600 ? { heights: [0.32, 0.72] } : {});
     b.end();
   }
   // side walls: studs under a sloping top rail, between front and rear wall

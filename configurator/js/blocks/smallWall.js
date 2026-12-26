@@ -99,15 +99,15 @@ export function uprightBoards(A, { name = 'Wall board', size, u0, u1, z0, top, b
   return parts;
 }
 
-/** Casing boards around an opening, on the cladding: covers the board ends and carries the hinges beside the door. */
-export function casingBoards(A, o, isDoor, TB = 20) {
+/** Casing boards around an opening, on the cladding: covers the board ends and carries the hinges beside the door. heights: fixing points of the uprights. */
+export function casingBoards(A, o, isDoor, { TB = 20, heights = [0.12, 0.37, 0.63, 0.88] } = {}) {
   const w = 95, v0 = -2 * TB, z0 = isDoor ? o.z0 : o.z0 - w, C = { groups: ['panel'], remark: 'round the edges' };
   // screwed from the front through the wall board into stud, header or sill rail 
   const off = isDoor ? 42 : 38;
   const fix = (u, z, du, dz) => { for (const e of [-1, 1]) A.screw([u + e * du, v0, z + e * dz], [0, 1, 0], { through: 2 * TB, receive: S, insertion: 25, type: screwType(65, true), label: 'casing–frame (from outside)' }); };
   for (const [a, c, u] of [[o.u0 - w, o.u0, o.u0 - (isDoor ? 12 : off)], [o.u1, o.u1 + w, o.u1 + (isDoor ? 12 : off)]]) {
     A.block('Casing', '20x95', [a, v0, z0], [c, -TB, o.z1 + w], C);
-    for (const f of o.z1 + w - z0 < 700 ? [0.32, 0.72] : [0.12, 0.37, 0.63, 0.88]) fix(u, z0 + f * (o.z1 + w - z0), 0, 22);
+    for (const f of heights) fix(u, z0 + f * (o.z1 + w - z0), 0, 22);
   }
   for (const [za, zb, z] of isDoor ? [[o.z1, o.z1 + w, o.z1 + 20]] : [[o.z1, o.z1 + w, o.z1 + off], [o.z0 - w, o.z0, o.z0 - off]]) {
     A.block('Casing', '20x95', [o.u0, v0, za], [o.u1, -TB, zb], C);
