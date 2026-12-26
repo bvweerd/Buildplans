@@ -62,6 +62,8 @@ export interface Part {
   holeIn?: Part;
   kg?: number;
   seeThrough?: number;
+  /** net: the drawings show only its outline, so the frame behind it stays visible */
+  mesh?: boolean;
   /** Position number, set by makePartsList. */
   pos?: number;
   [extra: string]: unknown;

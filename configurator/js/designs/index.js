@@ -39,6 +39,7 @@ import { designs as pergolas } from './pergola.js';
 import { designs as animals } from './animals.js';
 import sandpit from './sandpit.js';
 import compostBin from './compostBin.js';
+import { designs as kitchenGarden } from './kitchenGarden/index.js';
 import { designs as henHouse } from './henHouse/index.js';
 import { designs as storageShed } from './storageShed.js';
 import gardenHouse from './gardenHouse.js';
@@ -72,6 +73,7 @@ export const designs = [
   ...kitchenCabinets,
   ...indoor,
   ...chests,
+  ...kitchenGarden,
   ...racks, clothesRack,
   ...beds, bunkBed, ...deckings, ...workshop, ...wall,
   gardenStorage[0], gardenStorage[1], pergolas[0], animals[0], sandpit, compostBin, ...henHouse, pergolas[1], animals[1], gardenStorage[2], ...storageShed, gardenHouse, ...carport, ...greenhouse, ...polytunnel, ...kitchen, ...smallTables, palletBench, palletRack, binStore, ...sauna, ...decorations, ...variants,

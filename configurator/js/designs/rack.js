@@ -1,5 +1,10 @@
 // Generic rack: side frames (2 posts + cross rails per shelf), shelves of boards, long rails at the rear against racking, a middle frame in
 // long racks.
+// Other racks on the same frame (seedling rack, drying rack for onions and herbs) add to the preset:
+//   boards           choice of shelf boards [[section, note], …];  gap: space between them (default 8)
+//   parameters       settings of their own
+//   levels(p, zTop, b)  undersides of the shelves (default: evenly spaced, the highest at zTop)
+//   finish(p, b, c)  parts, messages and steps of their own
 import { parseSize } from '../core/catalogue.js';
 import { finishParameter, fixMatParameter, speciesParameter, WOOD_OUTSIDE } from '../blocks/parameters.js';
 
@@ -8,7 +13,7 @@ const opt = (l) => l.map(([m, n]) => ({ value: m, label: `${m.replace('x', ' × 
 
 export function makeRack(preset) {
   const s = preset.std, r = preset.range, outside = !!preset.outside;
-  const boards = outside ? [['28x120', 'decking board'], ['28x145', 'decking board'], ['28x70', 'picket'], ['22x95', 'decking board'], ['45x95', '']] : [['22x145', 'baspanel'], ['22x120', 'baspanel'], ['20x120', 'tongue-and-groove boarding'], ['21x95', 'planed'], ['45x95', '']];
+  const boards = preset.boards ?? (outside ? [['28x120', 'decking board'], ['28x145', 'decking board'], ['28x70', 'picket'], ['22x95', 'decking board'], ['45x95', '']] : [['22x145', 'baspanel'], ['22x120', 'baspanel'], ['20x120', 'tongue-and-groove boarding'], ['21x95', 'planed'], ['45x95', '']]);
   return {
     id: preset.id, name: preset.name, sv: preset.sv, category: preset.category, outside, description: preset.description,
     parameters: [
@@ -16,7 +21,8 @@ export function makeRack(preset) {
       { id: 'height', label: 'Height', group: 'Dimensions', type: 'number', unit: 'mm', min: r.height[0], max: r.height[1], step: 10, defaultValue: s.height },
       { id: 'depth', label: 'Depth', group: 'Dimensions', type: 'number', unit: 'mm', min: r.depth[0], max: r.depth[1], step: 10, defaultValue: s.depth },
       { id: 'shelfBoards', label: 'Number of shelves', group: 'Dimensions', type: 'number', min: 1, max: r.shelfBoards ?? 8, step: 1, defaultValue: s.shelfBoards },
-      { id: 'lowest', label: 'Bottom shelf height', group: 'Dimensions', type: 'number', unit: 'mm', min: 40, max: 400, step: 10, defaultValue: s.lowest ?? 100 },
+      { id: 'lowest', label: 'Bottom shelf height', group: 'Dimensions', type: 'number', unit: 'mm', min: r.lowest ?? 40, max: 400, step: 10, defaultValue: s.lowest ?? 100 },
+      ...(preset.parameters ?? []),
       ...(outside ? [speciesParameter(MAT_OUTSIDE)] : []),
       { id: 'upright', label: 'Uprights', group: 'Material', type: 'choice', defaultValue: s.upright ?? '45x45', options: opt([['45x45', ''], ['45x70', ''], ['45x95', '']]) },
       { id: 'board', label: 'Shelf boards', group: 'Material', type: 'choice', defaultValue: s.board, options: opt(boards) },
@@ -36,14 +42,14 @@ function buildRack(p, b, preset) {
   const { t: tr, w: wr } = parseSize(rail);
   const { t: tp, w: wp } = parseSize(p.board);
   const B = p.width, D = p.depth, H = p.height, n = p.shelfBoards;
-  const gap = 8;
+  const gap = preset.gap ?? 8;
   const screw = outside ? (tp <= 28 ? 'deckScrew' : 'structuralScrew5') : 'structuralScrew5';
   if (D < 2 * sw + 40) { b.message('error', 'Depth too small for these uprights.'); b.abort(); return; }
   const zTop = H - tp;                                   // top shelf on the top
   const lowest = Math.min(p.lowest, n > 1 ? zTop - 150 * (n - 1) : zTop);
   if (lowest < p.lowest) b.adjusted(`Bottom shelf limited to ${Math.round(lowest)} mm: with ${n} shelves and 150 mm between them it does not fit any higher.`);
   if (lowest < 50) { b.message('error', 'Too many shelves for this height.'); b.abort(); return; }
-  const zs = n === 1 ? [lowest] : Array.from({ length: n }, (_, i) => lowest + (i * (zTop - lowest)) / (n - 1));
+  const zs = preset.levels ? preset.levels(p, zTop, b) : n === 1 ? [lowest] : Array.from({ length: n }, (_, i) => lowest + (i * (zTop - lowest)) / (n - 1));
   // frames: x positions (outside of the left post)
   const nFields = Math.max(1, Math.ceil((B - 2 * st) / (preset.maxField ?? 1000)));
   const frameX = Array.from({ length: nFields + 1 }, (_, i) => -B / 2 + (i * (B - st)) / nFields);
@@ -121,11 +127,12 @@ function buildRack(p, b, preset) {
   if (n > 1) b.size('front', [-B / 2, 0, zs[0] + tp], [-B / 2, 0, zs[1] + tp], 'v', 'left', 1);
   b.size('side', [0, -D / 2, H], [0, D / 2, H], 'h', 'upper', 0);
   b.infoLine('Outside dimension (W × D × H)', `${B} × ${D + tr} × ${H} mm`);
-  b.infoLine('Shelves', `${n} × ${Math.round(B)} × ${D} mm, ${nPl} boards per shelf`);
+  b.infoLine('Shelves', `${zs.length} × ${Math.round(B)} × ${D} mm, ${nPl} boards per shelf`);
 
   b.step('Cut uprights, cross rails, shelf boards and long rails to length (cut-list).');
   b.step('Make the side frames flat on the floor: 2 uprights + cross rails at the shelf heights (2 screws per crossing, glue).');
   b.step('Stand the frames up, screw the long rails on at the back and check for square.');
   b.step('Screw the shelf boards onto the cross rails (boards at the front and back fit between the uprights).');
+  preset.finish?.(p, b, { B, D, H, st, sw, zs, frameX, zTop, tr, wr });
   if (H > 1000) b.step('Anchor the shelving to the wall.');
 }

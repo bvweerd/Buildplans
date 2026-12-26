@@ -104,17 +104,17 @@ export function framedPanelDoor(A, { u0: ua, u1: ub, z0, z1, v = 0, size, hingeL
  * towards nx = ±1), cladding on the inside of the frame so the timber stays flat outside for hinges, handle and latch.
  * Butt hinges on the edge of the door stile (counter leaf on the gable's door post), hinge axis outside.
  * dl: left side of the doorway (y); door width; z0/z1: bottom and top of the leaf
- * cladding: { name, t, colour, seeThrough } – multiwall sheet, film …
+ * cladding: { name, t, colour, seeThrough, mesh } – multiwall sheet, film, net …
  * Returns { ua, ub, rails }.
  */
-export function greenhouseDoor(b, { xOutside, nx, dl, doorTop, z0, z1, cladding, clamp = null }) {
+export function greenhouseDoor(b, { xOutside, nx, dl, doorTop, z0, z1, cladding, clamp = null, name = 'Greenhouse door' }) {
   const A = axes(b, { o: [xOutside, 0, 0], u: [0, 1, 0], v: [-nx, 0, 0] });   // v = inwards
   const ua = dl + 1, ub = ua + doorTop;                                      // gap 1 mm at the hinge side, 3 mm at the lock side
-  b.begin(`Greenhouse door ${doorTop} × ${Math.round(z1 - z0)}`, `frame 45 × 70 with Z-braces, ${cladding.wording} on the outside of the frame`);
+  b.begin(`${name} ${doorTop} × ${Math.round(z1 - z0)}`, `frame 45 × 70 with Z-braces, ${cladding.wording} on the outside of the frame`);
   const { rails } = framedPanelDoor(A, { u0: ua, u1: ub, z0, z1, v: 0, size: '45x70', hingeLeft: true });
   // cladding on the inside of the door frame: outside the timber stays flat (hinges, handle, latch)
   const xIn = xOutside - nx * 45;
-  b.cladding({ name: cladding.name, poly: [[xIn, ua, z0], [xIn, ub, z0], [xIn, ub, z1], [xIn, ua, z1]], n: [-nx, 0, 0], as: [0, 1, 0], t: cladding.t, colour: cladding.colour, seeThrough: cladding.seeThrough, kg: ((ub - ua) * (z1 - z0) * (cladding.kgM2 ?? 2.7)) / 1e6 });
+  b.cladding({ name: cladding.name, poly: [[xIn, ua, z0], [xIn, ub, z0], [xIn, ub, z1], [xIn, ua, z1]], n: [-nx, 0, 0], as: [0, 1, 0], t: cladding.t, colour: cladding.colour, seeThrough: cladding.seeThrough, mesh: cladding.mesh, kg: ((ub - ua) * (z1 - z0) * (cladding.kgM2 ?? 2.7)) / 1e6 });
   // butt hinges on the edge of the door stile (counter leaf on the gable's door post), hinge axis on the outside
   for (const [r0, r1] of rails) b.hardware({ id: 'exteriorHinge', pos: A.p(ua, 22.5, (r0 + r1) / 2), n: A.d(-1, 0, 0), as: A.d(0, 0, 1), hingeAxis: [0, 0, 1], pin: A.p(ua, 0, (r0 + r1) / 2), size: [100, 40, 3], label: 'lift-off hinge (door hinge)', explanation: 'on the edge of the door stile, at the height of the door rails; striking leaf on the gable door post' });
   b.hardware({ id: 'pullHandle', pos: A.p(ub - 35, 0, 1000), n: A.d(0, -1, 0), as: A.d(0, 0, 1), size: [150, 25, 4], label: 'door handle' });

@@ -393,6 +393,7 @@ export class Builder {
     d.colour = o.colour ?? '#333333';
     d.kg = o.kg ?? 0;                               // explicit weight (e.g. shingles); 0 = negligible
     if (o.seeThrough != null) d.seeThrough = o.seeThrough;   // see-through in 3D (glass, multiwall sheet)
+    if (o.mesh) d.mesh = true;                        // net or mesh: outline only on the drawings
     if (o.hole) d.hole = true;                        // opening of a hole (display only)
     if (o.hardware) d.hardware = o.hardware;              // hardware: {id, label, shape?} (goes into hardwareShapes)
     this._freshPart(d);
