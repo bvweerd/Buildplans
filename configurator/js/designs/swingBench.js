@@ -3,7 +3,7 @@ import { axes, cornerBlock } from '../blocks/basis.js';
 import { cushionParameter, cushionRow } from '../blocks/cushions.js';
 import { parseSize } from '../core/catalogue.js';
 import { rad, norm } from '../core/geo.js';
-import { knee } from '../blocks/brace.js';
+import { aFrame, aFrameShape, topBeam } from '../blocks/aFrame.js';
 import { finishParameter, fixMatParameter, speciesParameter, WOOD_OUTSIDE } from '../blocks/parameters.js';
 
 const MATERIAL = { treated: WOOD_OUTSIDE.treated, spruce: { ...WOOD_OUTSIDE.spruce, label: 'Untreated spruce (paint) – frame not in the ground' } };
@@ -34,79 +34,25 @@ export default {
   groups: (p) => MATERIAL[p.material].groups,
 
   build(p, b) {
-    const post = '95x95', rail = '45x145', beam = '45x195', fr = '45x95', stile = '45x145', arm = '45x95';
+    const fr = '45x95', arm = '45x95';
     const { t: tz, w: wz } = parseSize(p.board);
     const Lb = p.benchLength, Hb = p.beamHeight, Hs = p.seatHeight, X = Lb / 2;
-    const a = rad(p.legAngle), ta = Math.tan(a), ca = Math.cos(a);
-    const pw = 95, d = pw / (2 * ca);                    // half the horizontal post width
+    const ta = Math.tan(rad(p.legAngle)), { d, yF } = aFrameShape({ Hb, legAngle: p.legAngle });
+    const pw = 95;                                       // post
     const free = 280;                                     // clearance between arm post and frame
     const Xp = X + 45 + free + 45 + pw;                   // outside of the posts
     const Xbalk = Xp + 150;                               // beam sticks out 150 mm
-    const yT = d, yF = yT + Hb * ta;                      // centre of the post at the top / bottom
-    const yc = (z) => yF + (yT - yF) * (z / Hb);
     const xKett = X - 22.5;                               // chains in the plane of the seat rails
 
     // ================= A-frames =================
-    if (p.withFrame) for (const s of [1, -1]) {
-      b.begin('A-frame', 'posts with cross rail, head rail and centre post; knee brace to the beam');
-      const x0 = s > 0 ? Xp - pw : -Xp;                    // post
-      const xr = s > 0 ? Xp - pw - 45 : -Xp + pw;          // rails on the inside of the posts
-      const xk = s > 0 ? Xp - pw - 90 : -Xp + pw + 45;     // middle stile inside the rails
-      for (const sy of [1, -1]) {
-        const poly = [[x0, sy * (yF + d), 0], [x0, sy * (yF - d), 0], [x0, sy * (yT - d), Hb], [x0, sy * (yT + d), Hb]];
-        b.part({ name: 'A-frame post', section: post, poly, n: [1, 0, 0], as: norm([0, sy * (yT - yF), Hb]), length: Hb / ca + pw * ta, angleA: p.legAngle, angleB: p.legAngle, remark: 'both ends parallel, horizontal when installed' });
-      }
-      // cross rail and head rail: ends sloping, flush with the outside of the posts
-      for (const [name, z0] of /** @type {[string, number][]} */ ([['A-frame cross rail', Math.round(0.4 * Hb)], ['A-frame head rail', Hb - 145]])) {
-        const z1 = z0 + 145, e0 = yc(z0) + d, e1 = yc(z1) + d;
-        b.part({ name, section: rail, poly: [[xr, -e0, z0], [xr, e0, z0], [xr, e1, z1], [xr, -e1, z1]], n: [1, 0, 0], as: [0, 1, 0], length: 2 * e0, angleA: p.legAngle, angleB: p.legAngle, remark: 'ends angled, parallel to the posts' });
-        for (const sy of [1, -1]) {
-          const bz = name.startsWith('A-frame head') ? [z0 + 72.5] : [z0 + 40, z0 + 105];
-          for (const z of bz) b.bolt({ pos: [s * Xp, sy * yc(z), z], dir: [-s, 0, 0], clamp: pw + 45, d: 10, label: name.startsWith('A-frame head') ? 'post–end rail' : 'post–cross rail' });
-        }
-        for (const z of [z0 + 40, z0 + 105]) b.bolt({ pos: [s > 0 ? xk : xk + 45, 0, z], dir: [s, 0, 0], clamp: 90, d: 10, label: 'centre post–rail' });
-      }
-      const zd = Math.round(0.4 * Hb);
-      b.block({ name: 'A-frame centre post', section: stile, min: [xk, -72.5, zd], max: [xk + 45, 72.5, Hb] });
-      // brace (45°) from the middle stile to the top beam: stiffness lengthwise
-      const side = -s, xFace = s > 0 ? xk : xk + 45;
-      const R = Math.min(400, Math.abs(xFace) - xKett - 40), h45 = 95 * Math.SQRT2;
-      const P = (dx, z) => [xFace + side * dx, -22.5, z];
-      // brace: screwed through the brace into middle stile and beam (one per half of the beam), no brackets
-      knee(b, { size: fr, corner: P(0, Hb), post: [0, 0, -1], beam: [side, 0, 0], r: R, n: [0, 1, 0], remark: 'one end vertical, one horizontal',
-        fastening: { a: 45, k: 45, spread: [-11, 11], post: { type: 'structuralScrew6', receive: 45, insertion: 35, label: 'knee brace–centre post (through the knee brace)' }, beam: { type: 'structuralScrew6', receive: 195, insertion: 70, label: 'knee brace–top beam (through the knee brace)' } } });
-      void h45;
-      b.end();
-    }
-    const k = { Hb, Hs, Lb, X, Xbalk, Xp, arm, beam, d, fr, pw, ta, tz, wz, xKett, yF };
-    topBeam(p, b, k);
+    if (p.withFrame) for (const s of [1, -1]) aFrame(b, { s, Xp, Hb, legAngle: p.legAngle, braceR: (x) => Math.min(400, x - xKett - 40) });
+    const k = { Hb, Hs, Lb, X, Xbalk, Xp, arm, d, fr, pw, tz, wz, xKett, yF };
+    if (p.withFrame) topBeam(b, { Hb, Xbalk, Xp, ta });
     Object.assign(k, hangingBench(p, b, k));
     suspension(p, b, k);
     strengthAndInfo(p, b, k);
   },
 };
-
-/** Top beam (double, lower corners cut off) on the A-frames. */
-function topBeam(p, b, k) {
-  const { Hb, Xbalk, Xp, beam, pw, ta } = k;
-  if (p.withFrame) for (const sy of [1, -1]) {
-    const y0 = sy > 0 ? 0 : -45, c = 100;
-    const poly = [[-Xbalk + c, y0, Hb], [Xbalk - c, y0, Hb], [Xbalk, y0, Hb + 95], [Xbalk, y0, Hb + 195], [-Xbalk, y0, Hb + 195], [-Xbalk, y0, Hb + 95]];
-    b.part({ name: 'Top beam', section: beam, poly, n: [0, 1, 0], as: [1, 0, 0], length: 2 * Xbalk, remark: 'cut the bottom corners of the ends at an angle (100 × 95)' });
-  }
-  // top beam on every A-frame: washer-head screws 8 × 280 from above, per half of the beam one into the head rail and one into the post end
-  if (p.withFrame) for (const s of [1, -1]) {
-    const xr = s > 0 ? Xp - pw - 45 : -Xp + pw, x0 = s > 0 ? Xp - pw : -Xp;
-    // the post runs outwards at the bottom: that screw so far out that it stays in the post
-    const yP = Math.min(37, Math.ceil(45 * ta) + 8);
-    for (const sy of [1, -1]) for (const [x, y, insertion] of [[xr + 22.5, 18, 70], [x0 + pw / 2, yP, 45]]) b.screw({ pos: [x, sy * y, Hb + 195], dir: [0, 0, -1], through: 195, receive: 145, insertion, type: 'structuralScrew8', label: 'top beam–A-frame (countersunk head from above)' });
-  }
-  const nb = p.withFrame ? Math.max(4, Math.round((2 * Xbalk) / 400)) : 0;
-  for (let i = 0; i < nb; i++) {
-    const x = -Xbalk + 150 + (i * (2 * Xbalk - 300)) / (nb - 1);
-    for (const z of [Hb + 60, Hb + 145]) b.screw({ pos: [x, -45, z], dir: [0, 1, 0], through: 45, receive: 45, insertion: 35, type: 'structuralScrew6', label: 'beam parts together' });
-  }
-}
 
 /** Hanging bench: arm posts, seat rails, back supports, long rails, seat and back boards. */
 function hangingBench(p, b, k) {
