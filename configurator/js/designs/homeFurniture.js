@@ -1,0 +1,9 @@
+// Furniture for kitchen, living room, bedroom, bathroom and laundry that people otherwise buy.
+import barStool from './barStool.js';
+import dressingTable from './dressingTable.js';
+import changingDresser from './changingDresser.js';
+import mirrorCabinet from './mirrorCabinet.js';
+import rockingChair from './rockingChair.js';
+import { sofa, armchair } from './sofa.js';
+
+export const designs = [barStool, dressingTable, changingDresser, mirrorCabinet, sofa, armchair, rockingChair];

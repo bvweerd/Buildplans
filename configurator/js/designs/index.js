@@ -15,6 +15,7 @@ import { cornerLoungeBench } from './cornerBench.js';
 import tvUnit from './tvUnit.js';
 import coffeeTableFlap from './coffeeTableFlap.js';
 import slimChair from './slimChair.js';
+import { designs as homeFurniture } from './homeFurniture.js';
 import swingBench from './swingBench.js';
 import sunLounger from './sunLounger.js';
 import bunkBed from './bunkBed.js';
@@ -69,6 +70,7 @@ export const designs = [
   picnicTable, foldingPicnicTable, gardenBench, loungeBench, cornerLoungeBench, sunLounger, treeBench, skiStand, ...frames,
   swingBench, planter,
   sideTable, tvUnit, coffeeTableFlap, slimChair,
+  ...homeFurniture,
   wineRack, wallWineRack, foldingSawhorse,
   ...tables, ...chairs,
   ...cabinets,
