@@ -17,7 +17,7 @@ export default {
     number('length', 'Length', 400, 2400, 1000, { hint: 'as wide as the window with its architraves looks best' }),
     number('depth', 'Depth of the box', 180, 320, 220),
     { id: 'mounting', label: 'Mounting', group: 'Layout', type: 'choice', defaultValue: 'wall', options: [{ value: 'wall', label: 'on brackets against the wall' }, { value: 'sill', label: 'on a deep window sill' }] },
-    { id: 'sillSlope', label: 'Slope of the sill', group: 'Layout', type: 'number', unit: '°', min: 0, max: 14, step: 1, defaultValue: 5, isVisible: (p) => p.mounting === 'sill' },
+    { id: 'sillSlope', label: 'Slope of the sill', group: 'Layout', type: 'number', unit: '°', min: 0, max: 10, step: 1, defaultValue: 5, isVisible: (p) => p.mounting === 'sill' },
     speciesParameter(WOOD_OUTSIDE_PANEL),
     sizeChoice('board', 'Boards (two rows)', '22x95', ['22x95', '28x120', '28x145']),
     fixMatParameter('stainless_a2'), finishParameter('linseedPaint'),
@@ -131,7 +131,7 @@ function brackets(k, xs) {
 
 /** Runners on the sill, underside sawn to its slope, and a hook at both ends against tipping. */
 function runners(k, xs) {
-  const { b, t, X, yb, yf, zb, ta, front, h } = k, size = front <= 45 ? '45x45' : front <= 70 ? '45x70' : '45x120';
+  const { b, t, X, yb, yf, zb, ta, front, h } = k, size = front <= 45 ? '45x45' : front <= 70 ? '45x70' : '45x95';
   for (const x of xs) {
     const x0 = x - 22.5, zAt = (y) => (y - yf) * ta;
     b.part({ name: 'Runner', section: size, poly: [[x0, yf + 10, zAt(yf + 10)], [x0, yb, zAt(yb)], [x0, yb, zb], [x0, yf + 10, zb]], n: [1, 0, 0], as: [0, 1, 0], rip: front < parseSize(size).w - 0.5 ? front : undefined, ripCuts: 1, remark: 'underside sawn to the slope of the sill, so the box stands level' });

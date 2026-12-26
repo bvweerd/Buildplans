@@ -25,6 +25,7 @@ export default {
     const Xb = g.foot + 260;
     for (const s of [-1, 1]) side(b, { s, g, W: p.footWidth / 2, foot: g.foot });
     base(b, { Xb, g });
+    hammock(b, p.span / 2 - 5, zh);
     b.article('carabiner', 2, 'between the eye bolts and the rings of the hammock');
 
     b.bending({ name: 'Post above the strut (pull of the hammock)', L: top, t: PW, w: PW, P: across, kind: 'cantilever' });
@@ -67,6 +68,13 @@ function side(b, { s, g, W, foot }) {
   b.hole({ pos: at(g.face, 0), dir: dir(g.m), d: 13, L: PW, label: 'hole Ø13 for the eye bolt' });
   b.end();
   b.block({ name: 'Cross foot', section: '95x95', min: [s * foot - PW / 2, -W, 0], max: [s * foot + PW / 2, W, PW], chamfer: { direction: [0, 0, 1], size: 45 }, remark: 'upper corners bevelled 45°' });
+}
+
+/** The hammock (display only): ropes to 0.6 of the half span, then the cloth. */
+function hammock(b, X, zh) {
+  const low = (zh - SEAT) / 2, z = (f) => (f > 0.6 ? zh - (1 - f) * 2 * low : zh - 0.8 * low - 1.2 * low * (1 - (f / 0.6) ** 2) * 0.5 - 0.35 * low * (1 - f / 0.6));
+  const f = [1, 0.8, 0.6, 0.4, 0.2, 0, -0.2, -0.4, -0.6, -0.8, -1];
+  for (const y of [-1, -0.5, 0, 0.5, 1]) b.chain(f.map((k) => [k * X, y * 330 * Math.sqrt(1 - Math.abs(k)), z(Math.abs(k)) + (y * y) * 110 * (1 - Math.abs(k))]));
 }
 
 /** Two planks on either side of posts and struts, on the cross feet. */
