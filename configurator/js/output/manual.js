@@ -81,12 +81,13 @@ export function makeSteps(res) {
     const rest = steps.slice(1).flatMap((x) => x.parts);
     if (rest.length && rest.every((d) => d.middle[2] < zMin)) { steps[0].separate = true; steps.push({ kind: 'place', name: `${steps[0].name} places`, parts: steps[0].parts, names: new Set() }); }
   }
-  // too many steps: merge the smallest pair of adjacent loose steps
+  // too many steps: merge the smallest pair of adjacent loose steps, at most `design.stepKinds` kinds of parts together
   while (steps.length > MAX_STEPS) {
     let best = -1, bestN = Infinity;
     for (let k = 0; k < steps.length - 1; k++) {
       const a = steps[k], c = steps[k + 1];
       if (a.kind !== 'loose' || c.kind !== 'loose') continue;
+      if (new Set([...a.names, ...c.names]).size > (res.design?.stepKinds ?? Infinity)) continue;   // large buildings: rather a longer manual than one step with everything in it
       if (a.parts.length + c.parts.length < bestN) { bestN = a.parts.length + c.parts.length; best = k; }
     }
     if (best < 0) break;

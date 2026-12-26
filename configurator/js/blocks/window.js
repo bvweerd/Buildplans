@@ -79,9 +79,10 @@ export function jambFrame(b, { B, Hk, D, z0 = 0, sill = null, stopY, post = fals
   b.article('sealant', 1, 'seal the joint vapour-tight on the inside (leave vapour-open on the outside)');
   b.article('wedges', Math.ceil(nK / 20), `${nK / 2} pairs of wedges`);
 
-  // architraves 12 × 70 on both sides (cover frame + joint), mitred, 5 mm back from the inside of the frame
+  // architraves 12 × 70 on both sides (cover frame + joint), mitred, 5 mm back from the inside of the frame; in a wall thicker
+  // than the frame only outside ('outside'): inside the reveal gets a lining
   if (architraves) {
-    for (const side of [-1, 1]) {
+    for (const side of /** @type {any} */ (architraves) === 'outside' ? [-1] : [-1, 1]) {
       const y0 = side < 0 ? -D / 2 - 12 : D / 2, xa = xi - 5, xb = xa + 70, zt = zTop + 5, zb = zt + 70;
       for (const s of [1, -1]) {
         const X = (x) => s * x;
@@ -229,7 +230,7 @@ export function buildWindow(p, b, { loose = true } = {}) {
     const doubleCasement = type === 'doubleCasement' && n === 2, post = n === 2 && !doubleCasement;
     const stopY = -D / 2 + deep;
     if (loose) masonry(b, { D, opening: [+p.modulB * 100, p.parapet, p.parapet + +p.modulH * 100] });
-    const { xi, zBin, zTop } = jambFrame(b, { B, Hk, D, z0, sill: { name: 'Frame sill', h: 45, fall: 20 }, stopY, post, basePlay: 10, lowerArchitraves: true });
+    const { xi, zBin, zTop } = jambFrame(b, { B, Hk, D, z0, sill: { name: 'Frame sill', h: 45, fall: 20 }, stopY, post, architraves: p.architraves, basePlay: 10, lowerArchitraves: true });
     // sill: ± 17° fall, 40 mm past the architrave (Hus AMA), upstands at the sides
     const ns = Math.hypot(82, 25);
     b.cladding({ name: 'Window sill (fönsterbleck)', poly: [[-B / 2 - 30, -D / 2 - 52, z0 - 12], [B / 2 + 30, -D / 2 - 52, z0 - 12], [B / 2 + 30, -D / 2 + 30, z0 + 13], [-B / 2 - 30, -D / 2 + 30, z0 + 13]], n: [0, -25 / ns, 82 / ns], as: [1, 0, 0], t: 1, colour: '#4d4d4d', kg: 1 });

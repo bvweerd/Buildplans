@@ -315,7 +315,7 @@ export function buildDoor(p, b, { outside, loose = true }) {
     // frame screws + wedge pairs: hinge side at the hinges, lock side at the top, at the strike plate and at the bottom
     const skK = p.swing === 'right' ? 1 : -1, zT0 = Hk - 45, zB0 = tr ? tr.h + 5 : 10;
     const screwZ = { [skK]: [zT0 - 3 - 200, (zB0 + zT0) / 2 + 100, zB0 + 200], [-skK]: [zT0 - 150, 960, 200] };
-    const { xi, zBin, zTop } = jambFrame(b, { B, Hk, D, sill: tr, stopY, screwZ });
+    const { xi, zBin, zTop } = jambFrame(b, { B, Hk, D, sill: tr, stopY, architraves: p.architraves, screwZ });
     const x0 = -xi + 3, x1 = xi - 3, z0 = (outside ? zBin + 5 : 10), z1 = zTop - 3;
     const sk0 = p.swing === 'right' ? 1 : -1;
     const { zMid, asm: topAsm } = type === 'surface' ? doorSurface(b, { x0, x1, z0, z1, y0: -D / 2, lockSide: -sk0, filling: p.filling })

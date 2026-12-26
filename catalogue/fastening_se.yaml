@@ -155,6 +155,8 @@ hardware:   # Byggmax 2026-11-30 (krok-och-ogla, katting, vinkeljarn); "från" p
   exteriorHinge: {name: "Lift-off door hinge (lyftgångjärn) 100 mm, each", name_sv: "Lyftgångjärn 100 mm", price_st: 59, remark: "indicative"}
   mortiseLock:     {name: "Interior door lock (låshus) + door handle", name_sv: "Låshus innerdörr + trycke", price_st: 349, remark: "indicative"}
   rimLock:     {name: "Exterior door lock: mortise case (låskista), cylinder and handle (burglary resistance class)", name_sv: "Låskista + cylinder + trycke ytterdörr", price_st: 1290, remark: "indicative"}
+  garageDoor25:  {name: "Sectional garage door 2500 × 2125, insulated 40 mm, with operator", name_sv: "Garageport takskjutport 2500x2125, isolerad, med motor", price_st: 11995, remark: "Bauhaus 2026-12-26: Hörmann 2500 × 2125 × 40, 11 995 kr"}
+  garageDoor30:  {name: "Sectional garage door 3000 × 2125, insulated 40 mm, with operator", name_sv: "Garageport takskjutport 3000x2125, isolerad, med motor", price_st: 18999, remark: "estimate from Bygghemma 2026-12-26 (3000 × 2000 manual, 18 999 kr)"}
   sealStrip: {name: "EPDM draught strip (tätningslist), roll 6 m", name_sv: "Tätningslist EPDM 6 m", price_st: 89, remark: "indicative"}
   sealingStrip:    {name: "Mineral wool sealing strip (drevremsa) for frames, roll 10 m", name_sv: "Drevremsa mineralull 10 m", price_st: 79, remark: "indicative; joint max. 20 mm"}
   sealant:     {name: "Vapour-tight sealant (inside of the joint), tube", name_sv: "Fogmassa diffusionstät, patron", price_st: 89, remark: "indicative"}
@@ -175,6 +177,10 @@ hardware:   # Byggmax 2026-11-30 (krok-och-ogla, katting, vinkeljarn); "från" p
   pir45:        {name: "PIR insulation board 45 mm, per m² (door panel)", name_sv: "PIR-isolering 45 mm per m²", price_st: 180, remark: "indicative"}
   eps30:        {name: "EPS insulation (cellplast) S80 30 mm (1200 × 600), per m²", name_sv: "Cellplast EPS S80 30 mm per m²", price_st: 45, remark: "indicative; pack of 14.4 m² (Bauhaus, Hornbach, Byggmax)"}
   eps50:        {name: "EPS insulation (cellplast) S80 50 mm (1200 × 600), per m²", name_sv: "Cellplast EPS S80 50 mm per m²", price_st: 70, remark: "indicative; pack of 7.2 m² (Bauhaus, Hornbach, Byggmax)"}
+  mineralWool95:  {name: "Mineral wool for studs c/c 600, 95 mm, per m²", name_sv: "Träregelskiva mineralull 95 mm per m²", price_st: 55, remark: "estimate from Hornbach 2026-12-26 (45 mm 29.90, 145 mm 79.90 kr/m²)"}
+  mineralWool145: {name: "Mineral wool for studs c/c 600, 145 mm, per m²", name_sv: "Träregelskiva mineralull 145 mm per m²", price_st: 80, remark: "Hornbach 2026-12-26: Isover 37, 79.90 kr/m²"}
+  mineralWool195: {name: "Mineral wool for studs c/c 600, 195 mm, per m²", name_sv: "Träregelskiva mineralull 195 mm per m²", price_st: 108, remark: "estimate from Hornbach 2026-12-26 (145 mm 79.90 kr/m²)"}
+  vapourBarrier:  {name: "Vapour barrier (ångspärr) 0.2 mm, roll 2.7 × 25 m", name_sv: "Ångspärr 0,2 mm 2,7x25 m", price_st: 419, remark: "Hornbach 2026-12-26, 419 kr/roll; warm side, overlaps taped"}
   mouseMesh:     {name: "Mesh, hot-dip galvanised, mesh 5 × 5 mm (mouse- and rat-proof), per m²", name_sv: "Finmaskigt nät varmförzinkat 5×5 mm per m²", price_st: 89, remark: "indicative; roll 1 × 5 m; mesh ≤ 5 mm (skadedjurssäker kompost)"}
   chickenWire:   {name: "Aviary mesh, hot-dip galvanised, mesh 13 × 13 mm, wire 1 mm, per m²", name_sv: "Volièrenät varmförzinkat 13×13 mm per m²", price_st: 45, remark: "indicative; roll 1 × 10 m; welded mesh stops foxes and martens, hexagonal chicken wire does not"}
   insectMesh:    {name: "Insect mesh (glass fibre or aluminium), per m²", name_sv: "Insektsnät per m²", price_st: 49, remark: "estimate 2026-12-26; check in the shop"}
@@ -195,8 +201,11 @@ hardware:   # Byggmax 2026-11-30 (krok-och-ogla, katting, vinkeljarn); "från" p
   footingAnchor40:  {name: "Angle anchor 90 × 90 × 40 on the footing (arch foot, sole plate), galvanised", name_sv: "Vinkelbeslag 90x90x40", price_st: 15, remark: "Biltema/Bauhaus indicative; 1 concrete screw 10 × 80 in the footing, 4 anchor screws 5 × 35 in the wood"}
   footingAnchor65:  {name: "Reinforced angle anchor 90 × 90 × 65 × 2.5 on the footing (end of the sill), galvanised", name_sv: "Vinkelbeslag förstärkt 90x90x65 (JOMA 401M / Vormann)", price_st: 18, remark: "Hornbach JOMA 401M, Bauhaus Vormann 20-pack 349 kr; hole Ø11 for a concrete screw M10, 6 anchor screws 5 × 35"}
   concreteScrew:  {name: "Concrete screw 10 × 80 hex head (pre-drill hole Ø8)", name_sv: "Betongskruv 10x80 sexkant", price_st: 9, remark: "indicative"}
+  concreteScrew120:  {name: "Concrete screw 10 × 120 hex head (pre-drill hole Ø8)", name_sv: "Betongskruv 10x120 sexkant", price_st: 15, remark: "estimate 2026-12-26; sill on a concrete plinth"}
+  sillGasket:  {name: "Sill gasket (syllisolering) 95–195 mm wide, roll 10 m", name_sv: "Syllisolering, rulle 10 m", price_st: 99, remark: "estimate 2026-12-26; between concrete and the bottom rail"}
   anchorBolt:   {name: "Anchor screws 5 × 35 for fittings, 100 pcs", name_sv: "Ankarskruv 5,0x35 mm 100 st", price_st: 129, remark: "Bauhaus (Simpson Strong-Tie) indicative"}
   concreteFooting:  {name: "Concrete footing: form tube ø200 × 600 + 2 bags of rapid-set concrete 25 kg", name_sv: "Plintrör 200 mm + snabbetong 2×25 kg", price_st: 239, remark: "indicative; to below the frost line (Netherlands 0.8 m, Sweden 1.1 to more than 2 m)"}
+  groundScrew76: {name: "Ground screw ø76 × 1500 with M16 top, hot-dip galvanised", name_sv: "Markskruv ø76 x 1500, topp M16", price_st: 1079, remark: "Hornbach 2026-12-26: Stavrex rundtop, 1 079 kr; tensile capacity depends on the soil: have it tested"}
   concrete:       {name: "Concrete C25/30 (ready-mix concrete, supplied), per m³", name_sv: "Fabriksbetong C25/30 per m³", price_st: 2200, remark: "indicative; below ± 0.5 m³ cheaper in bags (± 87 bags of 25 kg per m³)"}
   reinforcement10:   {name: "Reinforcing bar Ø10 mm, 6 m", name_sv: "Armeringsjärn K500 10 mm 6 m", price_st: 89, remark: "indicative; 2 at the bottom and 2 at the top of the kerb, overlap 500 mm, with tie wire and spacers"}
   formwork:    {name: "Formwork board 22 × 120 (rough), per m", name_sv: "Formvirke 22x120 per m", price_st: 14, remark: "indicative; for the part of the kerb above ground, reusable afterwards"}
@@ -210,6 +219,11 @@ hardware:   # Byggmax 2026-11-30 (krok-och-ogla, katting, vinkeljarn); "från" p
   downpipeOutlet: {name: "EPDM/rubber roof outlet ø70 (through the roof trim to the downpipe)", name_sv: "Takbrunn / utkastare ø70", price_st: 199, remark: "indicative"}
   pirTape:      {name: "Aluminium joint tape for PIR, roll 25 m", name_sv: "Aluminiumtejp för PIR, 25 m", price_st: 119, remark: "indicative"}
   multiwall16: {name: "Polycarbonate sheet 16 mm (clear, UV side outside), per m²", name_sv: "Kanalplast polykarbonat 16 mm per m²", price_st: 349, remark: "indicative; channels vertical / in the direction of the fall"}
+  solarPanel440: {name: "Solar panel 440 W, 1762 × 1134 × 30 mm", name_sv: "Solpanel 440 W 1762x1134x30", price_st: 1100, remark: "size from data sheets (Trina, TW Solar, Jinko) 2026-12-26; price is an estimate"}
+  solarRail:     {name: "Aluminium mounting rail 40 × 40 for solar panels, per m", name_sv: "Montageskena aluminium 40x40 för solpanel per m", price_st: 79, remark: "estimate 2026-12-26; with hammer-head bolts and splice pieces from the same system"}
+  solarFoot:     {name: "L-foot for a mounting rail, stainless, with 2 screws 8 × 40 and hammer-head bolt", name_sv: "L-fäste för montageskena med skruv", price_st: 35, remark: "estimate 2026-12-26"}
+  solarClampEnd: {name: "End clamp for solar panels, 30 mm, black", name_sv: "Ändklämma solpanel 30 mm", price_st: 25, remark: "estimate 2026-12-26"}
+  solarClampMid: {name: "Middle clamp for solar panels, 30 mm, black", name_sv: "Mittklämma solpanel 30 mm", price_st: 25, remark: "estimate 2026-12-26"}
   channelProfile: {name: "Aluminium joining and end profile for polycarbonate sheet 16 mm, per m", name_sv: "Profil för kanalplast 16 mm (H/U), per m", price_st: 89, remark: "indicative; incl. anti-dust tape at top and bottom"}
   ridgeProfile:   {name: "Aluminium ridge profile greenhouse, per m", name_sv: "Nockprofil aluminium växthus, per m", price_st: 119, remark: "indicative"}
   sheetScrew: {name: "Screws for polycarbonate sheet with EPDM washer (100 pcs)", name_sv: "Skruv för kanalplast med tätningsbricka 100 st", price_st: 199, remark: "indicative; pre-drill hole 2 mm larger"}
@@ -248,6 +262,8 @@ hardware:   # Byggmax 2026-11-30 (krok-och-ogla, katting, vinkeljarn); "från" p
   puGlue:       {name: "Expanding PU adhesive for insulation boards (cellplastlim), sleeve", name_sv: "Cellplastlim PU-skum, burk", price_st: 129, remark: "indicative"}
   honeycomb:   {name: "Honeycomb filling (cardboard) for a flat door, per m²", name_sv: "Wellpappkärna per m²", price_st: 40, remark: "indicative"}
   singleGlazing:    {name: "Glass 4 mm (interior door, safety glass), per m²", name_sv: "Härdat glas 4 mm per m²", price_st: 650, remark: "indicative, to size"}
+  ventGrille:    {name: "Ventilation grille 400 × 100 with insect mesh, aluminium", name_sv: "Ventilationsgaller 400x100 med insektsnät", price_st: 99, remark: "estimate 2026-12-26"}
+  slidingGlass:  {name: "Sliding glass section for a veranda (toughened glass, aluminium frame), per m of width", name_sv: "Skjutdörrsparti uterum, härdat glas, per m bredd", price_st: 3400, remark: "Hornbach 2026-12-26: 1495 × 1990, 4 995 kr; order to the clear opening"}
   clearSheet4: {name: "Clear polycarbonate sheet 4 mm (unbreakable window), per m²", name_sv: "Polykarbonat klar 4 mm per m²", price_st: 650, remark: "estimate: 2729 DKK per 3.05 × 2.05 m (pricerunner.dk 2026-12-26), converted at ± 1.5; no Swedish price found; cut to size"}
   foldingConsole:   {name: "Folding bracket, 300 mm, each", name_sv: "Hyllkonsol fällbar 300 mm", price_st: 149, remark: "indicative"}
   # kitchen cabinets (luxury): Blum hardware from a kitchen hardware shop – indicative 2026-12
