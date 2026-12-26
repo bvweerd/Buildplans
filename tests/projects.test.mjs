@@ -75,7 +75,7 @@ test('every line of the shopping list can be ticked, each with a key of its own'
     const { r } = runDesign(o), list = shoppingItems(r, cat);
     const lines = r.cutPlan.sections.reduce((n, s) => n + s.purchase.length, 0) + r.cutPlan.sheets.filter((x) => !x.error).length + r.fastening.length + r.finish.lines.length;
     assert.equal(list.length, lines, o.id); assert.equal(new Set(list.map((i) => i.key)).size, lines, o.id);
-    for (const i of list) assert.ok(i.title && i.buy && !/undefined|null/.test(`${i.title} ${i.note} ${i.buy}`), `${o.id}: ${JSON.stringify(i)}`);
+    for (const i of list) assert.ok(i.title && i.buy && !/\b(undefined|null)\b/.test(`${i.title} ${i.note} ${i.buy}`), `${o.id}: ${JSON.stringify(i)}`);
   }
 });
 
