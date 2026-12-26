@@ -53,9 +53,9 @@ function across(midBeam, { a0, a1 }, j) {
   if (midBeam) { if (Math.abs(j.ya) < 30) lo = Math.max(a0, j.ya); if (Math.abs(j.ye) < 30) hi = Math.min(a1, j.ye); }
   const w = hi - lo;
   if (midBeam !== undefined) for (const [e, s] of [[j.ye, 1], [j.ya, -1]]) if (Math.abs(e) > 30 && e > lo && e < hi) {
-    // over the edge beam: two in the joist and one in the beam, or both in the beam when the board only just reaches the joist
+    // over the edge beam: two in the joist and two in the beam, or both in the beam when the board only just reaches the joist
     const [in_, out] = s > 0 ? [lo, hi] : [hi, lo];
-    return s * (e - in_) >= 45 ? [in_ + s * 14, e - s * 12, out - s * 20] : [e + s * 9, out - s * 14];
+    return s * (e - in_) >= 45 ? [in_ + s * 14, e - s * 12, e + s * 11, out - s * 13] : [e + s * 9, out - s * 14];
   }
   if (midBeam === undefined) return w >= 70 ? [lo + 0.27 * w, lo + 0.73 * w] : [lo + w / 2];
   return w < 30 ? [] : w >= 70 ? [lo + 0.27 * w, lo + 0.73 * w] : [lo + 12, hi - 12];

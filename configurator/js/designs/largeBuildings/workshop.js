@@ -8,7 +8,7 @@ const q = common({ length: [4000, 8000, 6200], depth: [3600, 5400, 4800], wallHe
 const WALL = { none: { ws: 95, gap: 0 }, w95: { ws: 95, gap: 28 }, w145: { ws: 145, gap: 28 } };
 
 export default {
-  id: 'workshopBuilding', name: 'Workshop building (preliminary design)', sv: 'Verkstad (preliminär konstruktion)', category: 'Workshop', outside: true,
+  id: 'workshopBuilding', name: 'Workshop building (preliminary design)', sv: 'Verkstad (preliminär)', category: 'Workshop', outside: true,
   description: 'Preliminary design of a timber-framed workshop: wide door leaves in the gable, side door, large windows, a slab or a timber floor for a chosen load, with or without insulation. Not a drawing to submit or build from unchecked: a structural engineer checks foundation and structure, the municipality the permit.',
   parameters: [
     ...q.size,

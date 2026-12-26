@@ -64,7 +64,9 @@ export function trusses(c) {
       poly = clip(poly, [ta, 1], zTop + yw * ta); poly = clip(poly, [-ta, 1], zTop + yw * ta);   // z ≤ zU(y)
       b.part({ name: 'Gable rail', section: `45x${ws}`, ...KV, poly: poly.map(([y, z]) => [xs + (sx < 0 ? 0 : ts), y, z]).map((q) => [sx < 0 ? xs : xs, q[1], q[2]]), n: [1, 0, 0], as: [0, 0, 1], length: Math.max(...poly.map((q) => q[1])) - zTop, remark: 'top angled under the rafter' });
       facadeMembers[nm].push({ u0: y0, u1: y1, z0: zTop, z1: Math.max(...poly.map((q) => q[1])) });
-      for (const dy of [-12, 12]) b.screw({ pos: [xs + 22.5, yc + dy, zTop - ts], dir: [0, 0, 1], through: ts, receive: 300, insertion: 60, type: 'structuralScrew6', label: 'top rail–gable rail (from below)' });
+      // beside the joint between side wall and front or rear wall: both screws in one of the two rails
+      const joint = nTop > 1 && Math.abs(Math.abs(yc) - (yw - ws)) < 26, off = Math.sign(yc) * (Math.abs(yc) < yw - ws ? -8 : 8);
+      for (const dy of [-12, 12]) b.screw({ pos: [xs + 22.5 + (joint ? dy : 0), yc + (joint ? off : dy), zTop - ts], dir: [0, 0, 1], through: ts, receive: 300, insertion: 60, type: 'structuralScrew6', label: 'top rail–gable rail (from below)' });
       b.screw({ pos: [xs + 22.5, yc, zR(yc)], dir: [0, 0, -1], through: hS / ca, receive: 200, insertion: 60, type: 'structuralScrew8', label: 'rafter–gable rail (from above)' });
     }
   }

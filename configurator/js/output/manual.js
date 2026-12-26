@@ -10,6 +10,7 @@ import { A4, f, text, asPages, outputOptions, idCounter } from './svg.js';
 import { t as vt, once, mark } from '../language.js';
 
 const { W, H } = A4, MAX_STEPS = 14;
+const MAX_KINDS = 4;
 /** Text in the manual (3 mm by default, never rotated). */
 const txt = (x, y, s, { size = 3, anchor = 'start', weight = 'normal', fill = '#111' } = {}) => text(x, y, s, { size, anchor, weight, fill });
 const V = VIEWS.iso;
@@ -81,12 +82,13 @@ export function makeSteps(res) {
     const rest = steps.slice(1).flatMap((x) => x.parts);
     if (rest.length && rest.every((d) => d.middle[2] < zMin)) { steps[0].separate = true; steps.push({ kind: 'place', name: `${steps[0].name} places`, parts: steps[0].parts, names: new Set() }); }
   }
-  // too many steps: merge the smallest pair of adjacent loose steps
+  // too many steps: merge the smallest pair of adjacent loose steps, at most MAX_KINDS kinds of parts together
   while (steps.length > MAX_STEPS) {
     let best = -1, bestN = Infinity;
     for (let k = 0; k < steps.length - 1; k++) {
       const a = steps[k], c = steps[k + 1];
       if (a.kind !== 'loose' || c.kind !== 'loose') continue;
+      if (new Set([...a.names, ...c.names]).size > MAX_KINDS) continue;      // rather a longer manual than one step with everything in it
       if (a.parts.length + c.parts.length < bestN) { bestN = a.parts.length + c.parts.length; best = k; }
     }
     if (best < 0) break;

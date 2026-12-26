@@ -24,12 +24,12 @@ function floorSizes(D, q, qWall, least = 145) {
   return { midBeam, span, hV, joistSpacing, footStep, qEdge: edge };
 }
 
-/** Adds windows of width w, spread over the free parts of a wall; returns those that fit. */
-function spread(free, count, w) {
+/** Adds windows of width w with `studs` mm for the framing between them, spread over the free parts of a wall; returns those that fit. */
+function spread(free, count, w, studs) {
   const parts = free.map(([a, e]) => ({ a, e, n: 0 }));
   let placed = 0;
   for (let i = 0; i < count; i++) {
-    const best = parts.filter((q) => q.e - q.a >= (q.n + 1) * (w + 200) + 100).sort((x, y) => (y.e - y.a) / (y.n + 1) - (x.e - x.a) / (x.n + 1))[0];
+    const best = parts.filter((q) => q.e - q.a >= (q.n + 1) * (w + studs) + 100).sort((x, y) => (y.e - y.a) / (y.n + 1) - (x.e - x.a) / (x.n + 1))[0];
     if (!best) break;
     best.n++; placed++;
   }
@@ -101,20 +101,21 @@ function openings(c, o) {
     if (free) add(door.wall, 'door', mid, dB, low, tops(dH));
     else b.adjusted('No room for the side door beside the wide door: side door left out.');
   }
-  windows(c, o, { ends, add, top: tops(dH) });
+  windows(c, o, { ends, add, load, top: tops(dH) });
 }
 
 /** Windows: spread over what is left of each wall, their top level with the door. */
-function windows(c, o, { ends, add, top }) {
+function windows(c, o, { ends, add, load, top }) {
   const { p, b } = c, rB = +p.windowB * 100;
   let rH = +p.windowH * 100;
   if (top - rH < 600) { rH = Math.floor((top - 600) / 100) * 100; b.adjusted(`Window too high for this wall (sill min. 600 + header): window height M${rH / 100} used.`); }
   c.rH = rH; c.apronRail = top - rH; c.lost = 0;
   for (const [wall, count] of Object.entries(o.windows ?? {})) {
     if (!count) continue;
+    const studs = (load(wall) * rB) / 2 > 6000 ? 290 : 200;       // two jack studs under each header end, or one
     let free = [ends[wall]];
     for (const q of c.openings[wall]) free = free.flatMap(([a, e]) => [[a, Math.min(e, q.u0 - 150)], [Math.max(a, q.u1 + 150), e]]).filter(([a, e]) => e > a);
-    const { placed, mids } = spread(free, count, rB);
+    const { placed, mids } = spread(free, count, rB, studs);
     for (const m of mids) add(wall, 'window', m, rB, top - rH, top);
     c.lost += count - placed;
   }

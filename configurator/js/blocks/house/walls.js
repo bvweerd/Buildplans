@@ -46,8 +46,10 @@ function opening(c, A, o, { regPos, ld, stud, zb0 }) {
     if (i && o.hO) for (let n = Math.max(2, Math.ceil((o.u1 - o.u0) / 400)), j = 0; j < n; j++) for (const dz of [30, hO - 30]) A.screw([o.u0 + 40 + (j * (o.u1 - o.u0 - 80)) / (n - 1), v1, zLow1 + dz], [0, -1, 0], { through: ts, receive: ts, insertion: 35, type: 'structuralScrew5', label: 'header plank–header plank' });
   }
   ld.push({ h: true, u0: o.u0 - k, u1: o.u1 + k, z0: zLow1, z1: zh1, shallow: plies * ts < ws - 5 });   // shallow: does not reach the inside
+  // a narrow opening between two studs still gets one cripple above and below, for the cladding
+  const reg = o.hO && !regPos.some((u) => u > o.u0 + 5 && u + ts < o.u1 - 5) ? [...regPos, (o.u0 + o.u1 - ts) / 2] : regPos;
   // noggings above the lintel up to the top rail
-  for (const su of regPos) if (su > o.u0 - k + 5 && su + ts < o.u1 + k - 5 && zb0 - zh1 > 60 && !(c.lining && (su < o.u0 || su > o.u1 - ts))) {
+  for (const su of reg) if (su > o.u0 - k + 5 && su + ts < o.u1 + k - 5 && zb0 - zh1 > 60 && !(c.lining && (su < o.u0 || su > o.u1 - ts))) {
     stud('Upper cripple', su, zh1, zb0, o.hO ? { lower: false } : { lowerThrough: hO, lowerName: 'header' });
     // a high header: at an angle from both sides of the cripple, not from below through the whole header
     if (o.hO) for (const [s, dv] of [[1, 24], [-1, 66]]) A.screw([s > 0 ? su : su + ts, dv, zh1 + 40], [s * 0.6, 0, -0.8], { through: 50, receive: hO, insertion: 40, type: 'structuralScrew5', label: 'upper cripple–header (at an angle)' });
@@ -56,14 +58,14 @@ function opening(c, A, o, { regPos, ld, stud, zb0 }) {
   if (c.lining && zb0 - zh1 > 3) {
     const short = zb0 - zh1 <= 60, edge = Array.from({ length: jacks }, (_, j) => [o.u0 - (j + 1) * ts, o.u1 + j * ts]).flat();
     // little room above the header: short blocks, screwed through the top rail into the header
-    for (const su of short ? [...edge, ...regPos.filter((u) => u >= o.u0 && u <= o.u1 - ts)] : edge) stud('Upper cripple', su, zh1, zb0, { lower: false, ...(short ? { into: hO, vs: [28, 66] } : {}) });
+    for (const su of short ? [...edge, ...reg.filter((u) => u >= o.u0 && u <= o.u1 - ts)] : edge) stud('Upper cripple', su, zh1, zb0, { lower: false, ...(short ? { into: hO, vs: [28, 66] } : {}) });
   }
   if (o.kind !== 'window') return;
   // sill rail under the window and noggings below it
   A.block('Sill rail', `45x${ws}`, [o.u0, 0, zLow0 - ts], [o.u1, ws, zLow0], KV);
   ld.push({ h: true, u0: o.u0, u1: o.u1, z0: zLow0 - ts, z1: zLow0 });
   for (const [ue, d] of [[o.u0 - ts, 1], [o.u1 + ts, -1]]) for (const dv of [-25, 25]) A.screw([ue, mid + dv, zLow0 - 22.5], [d, 0, 0], { through: ts, receive: o.u1 - o.u0, insertion: 70, type: 'structuralScrew6', label: 'jack stud–sill rail' });
-  for (const su of regPos) if (su > o.u0 + 5 && su + ts < o.u1 - 5) stud('Lower cripple', su, zs1, zLow0 - ts, { upperName: 'sill rail' });
+  for (const su of reg) if (su > o.u0 + 5 && su + ts < o.u1 - 5) stud('Lower cripple', su, zs1, zLow0 - ts, { upperName: 'sill rail' });
 }
 
 /**

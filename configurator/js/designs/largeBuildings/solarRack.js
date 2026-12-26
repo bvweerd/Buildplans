@@ -18,7 +18,7 @@ const SITE = { south: { label: 'southern Sweden (Malmö, 55.6°)', lat: 55.6 }, 
 const nl = (/** @type {number} */ v, n = 1) => v.toFixed(n);
 
 export default {
-  id: 'solarRack', name: 'Ground-mounted solar panel rack (preliminary design)', sv: 'Markställning för solpaneler (preliminär konstruktion)', category: 'Garden & patio', outside: true,
+  id: 'solarRack', name: 'Solar panel rack (preliminary design)', sv: 'Solpanelställning (preliminär)', category: 'Garden & patio', outside: true,
   description: 'Preliminary design of a rack for solar panels on the ground: trestles of treated timber on ground screws, footings or ballast, calculated for wind that lifts the panels. Not a drawing to submit or build from unchecked: a structural engineer checks foundation and structure, the municipality the permit, an electrician does the installation.',
   parameters: [
     number('columns', 'Panels side by side', 2, 8, 6, { step: 1, unit: '' }),

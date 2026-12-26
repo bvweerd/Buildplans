@@ -15,7 +15,7 @@ const SHEET_LOAD = 2.5;
 const sizes = [145, 170, 195, 220];
 
 export default {
-  id: 'glazedVeranda', name: 'Glazed veranda (preliminary design)', sv: 'Uterum (preliminär konstruktion)', category: 'Garden & patio', outside: true,
+  id: 'glazedVeranda', name: 'Glazed veranda (preliminary design)', sv: 'Uterum (preliminär)', category: 'Garden & patio', outside: true,
   description: 'Preliminary design of a glazed veranda against the house: timber frame, roof of multiwall sheet and sliding glass bought as a system. Not a drawing to submit or build from unchecked: a structural engineer checks foundation, structure and the fixing to the house, the municipality the permit.',
   parameters: [
     { id: 'sheets', label: 'Width', group: 'Dimensions', type: 'choice', defaultValue: '4', options: [3, 4, 5].map((n) => ({ value: String(n), label: `${n} roof sheets (${Math.round(2 * END + (n - 2) * PITCH + T)} mm)` })), hint: 'whole roof sheets of 1050 mm' },
@@ -112,10 +112,16 @@ function frame(k) {
   b.block({ name: 'Ledger', section: `45x${HL}`, ...KV, min: [-X, -T, zL], max: [X, 0, zT], remark: 'in the load-bearing studs of the house or in masonry, never only in the cladding' });
   const nH = Math.ceil((2 * X - 200) / 600) + 1;
   for (let i = 0; i < nH; i++) for (const z of [45, HL - 45]) { let x = -X + 100 + (i * (2 * X - 200)) / (nH - 1); if (xs.some((r) => Math.abs(r - x) < 70)) x += x > 0 ? -90 : 90; b.hole({ pos: [x, -T, zL + z], dir: [0, 1, 0], d: 10, L: T, label: 'wall screw 10 × 140 with washer (in the studs of the house)' }); }
-  for (const x of xs) rafter(k, x);
+  const ends = xs.map((x) => rafter(k, x));
+  // boards on edge between the rafters close the gap above the front beam
+  for (let i = 0; i + 1 < ends.length; i++) {
+    const x0 = ends[i][1], x1 = ends[i + 1][0], ya = yo + T;
+    b.part({ name: 'Eaves blocking', section: `45x${k.hS}`, ...KV, poly: [[x0, yo, zU(yo)], [x1, yo, zU(yo)], [x1, yo, zU(yo) + k.hS], [x0, yo, zU(yo) + k.hS]], translate: [up, up, up, up], n: [0, 1, 0], as: [1, 0, 0], remark: `between the rafters, closes the gap under the roof; bevel the lower edge to the roof pitch (${p.pitch}°)` });
+    for (const x of [x0 + 40, (x0 + x1) / 2, x1 - 40]) b.screw({ pos: [x, ya, zU(ya) + 40], dir: [0, -0.42, -0.9075], through: 47, receive: HB, insertion: 32, type: 'structuralScrew5', label: 'eaves blocking–front beam (at an angle, from inside)' });
+  }
 }
 
-/** One rafter, single or double: the seam of the sheets lies on its middle, at the ends it stays flush with the posts. */
+/** One rafter, single or double: the seam of the sheets lies on its middle, at the ends it stays flush with the posts. Returns its sides. */
 function rafter(k, xm) {
   const { b, p, X, D, C, S, tan, yo, hS, hv, zU, zR, HB, zL, twin } = k, ye = -D - OV, nU = [0, -S, C], t = twin * T;
   const x0 = Math.max(-X, Math.min(X - t, xm - t / 2)), x1 = x0 + t, zT = zR(-T), zm = (Math.max(zL, zU(-T)) + zT) / 2, yc = yo + T;
@@ -123,10 +129,11 @@ function rafter(k, xm) {
   if (twin > 1) for (let y = ye + 120, i = 0; y < -T - 100; y += 450, i++) for (const f of [0.25, 0.75]) b.screw({ pos: [i % 2 ? x0 : x1, y, zU(y) + f * hv], dir: [i % 2 ? 1 : -1, 0, 0], through: T, receive: T, insertion: 35, type: 'structuralScrew5', label: 'rafter–rafter' });
   const faces = /** @type {[number, number][]} */ ([[x0, -1], [x1, 1]]).filter(([f]) => Math.abs(f) < X - 1);
   for (const [f, d] of faces) b.angleBracket({ c: [f, -T, zm], nA: [d, 0, 0], nB: [0, -1, 0], explanation: 'rafter to ledger, both sides; anchor screws 5 × 35' });
-  for (const [f, d, dz] of /** @type {[number, number, number][]} */ ([[x1, 1, 50], [x0, -1, 60]])) b.screw({ pos: [f, -T - 32, zm + dz], dir: [-d * 0.42, 0.9, 0], through: 36, receive: 60, insertion: 40, type: 'structuralScrew5', label: 'rafter–ledger (at an angle)' });
+  for (const [f, d, dz] of /** @type {[number, number, number][]} */ (twin > 1 ? [[x1, 1, 0.34], [x1, 1, -0.34], [x0, -1, 0.34], [x0, -1, -0.34]] : [[x1, 1, 0.3], [x0, -1, 0.36]])) b.screw({ pos: [f, -T - 32, zm + dz * hv], dir: [-d * 0.42, 0.9, 0], through: 36, receive: 60, insertion: 40, type: 'structuralScrew5', label: 'rafter–ledger (at an angle)' });
   const [f, d] = faces[0];
-  b.angleBracket({ c: [f, yc, zU(yc)], nA: [d, 0, 0], nB: nU, explanation: 'rafter to front beam, against lifting by the wind' });
-  for (const [g, h] of /** @type {[number, number][]} */ (twin > 1 ? [[x0, 1], [x1, -1]] : [[d > 0 ? x0 : x1, d]])) for (const y of twin > 1 ? [yc + h * 38] : [yc - 24, yc + 24]) b.screw({ pos: [g, y, zU(y) + 40], dir: [h * 0.42, 0, -0.9], through: 45, receive: HB, insertion: 45, type: 'structuralScrew5', label: 'rafter–front beam (at an angle)' });
+  b.angleBracket({ c: [f, yc + 23, zU(yc + 23)], nA: [d, 0, 0], nB: nU, explanation: 'rafter to front beam, against lifting by the wind' });
+  for (const [g, h] of /** @type {[number, number][]} */ (twin > 1 ? [[x0, 1], [x1, -1]] : [[d > 0 ? x0 : x1, d]])) for (const y of twin > 1 ? [yc - 34, yc - 6] : [yc - 34, yc - 8]) b.screw({ pos: [g, y, zU(y) + 40], dir: [h * 0.42, 0, -0.9], through: 45, receive: HB, insertion: 45, type: 'structuralScrew5', label: 'rafter–front beam (at an angle)' });
+  return [x0, x1];
 }
 
 /** Multiwall sheets, cover profiles on the seams, flashing at the wall and wind bracing under the rafters. */
@@ -200,7 +207,8 @@ function checks(k) {
   const N = (qb * field) / 1000, qp = WIND_QP[p.wind] ?? 0.55, U = uplift({ qp, cp: 1.3, area: ((field / 1000) * (D / 2 + OV)) / 1000, g: 0.25 });
   b.infoLine('Snow on the roof', `${k.snow.toFixed(1)} kN/m² (shape factor ${k.mu.toFixed(1)}: drift against the house${p.houseRoof === 'eaves' ? ' and snow sliding down' : ''})`);
   b.infoLine('Footings of the posts', `${xP.length} pieces, ± ${N.toFixed(1)} kN down (base plate at least ${footingSide(N)} × ${footingSide(N)} mm) and ${U.toFixed(1)} kN up in a storm`);
-  b.infoLine('Outside dimension (W × D)', `${Math.round(2 * X)} × ${D} mm (${((2 * X * D) / 1e6).toFixed(1)} m²), at the wall ${Math.round(k.zR(0) + 60)} mm above the ground`);
+  b.infoLine('Outside dimension (W × D)', `${Math.round(2 * X)} × ${D} mm (${((2 * X * D) / 1e6).toFixed(1)} m²)`);
+  b.infoLine('Height at the wall', `${Math.round(k.zR(0) + 60)} mm above the ground, with the flashing`);
   b.infoLine('Rafters', `${k.twin > 1 ? '2 × ' : ''}45 × ${hS} c/c ${Math.round(s)} mm, front beam 2 × 45 × ${HB}`);
 }
 
@@ -221,7 +229,7 @@ function texts(k) {
   b.step(onDeck ? 'Dig and cast the footings to frost-free depth, the post bases level. Build the timber floor between them, its top level with the sill rails.' : 'Let the engineer design the slab and have it cast, with a fall of 1:100 away from the house.');
   b.step('Open the cladding of the house, find the studs and fix the ledger and the wall studs in them. Tuck the flashing in behind the cladding.');
   b.step('Set the posts plumb in their bases and prop them; lift the front beam on and screw it to the posts. Check the diagonals.');
-  b.step('Lay the rafters from the ledger over the front beam: seams of the sheets exactly on the middle of a rafter. Brackets at both ends, then the crossed straps under the rafters, pulled tight.');
+  b.step('Lay the rafters from the ledger over the front beam: seams of the sheets exactly on the middle of a rafter. Brackets at both ends, the blocking between them on the front beam, then the crossed straps under the rafters, pulled tight.');
   b.step('Lay the sheets with the UV side up and the channels in the direction of the fall, tape on both ends, 3 mm of play per metre. Cover profiles on the seams, flashing at the wall.');
   b.step('Side head rails, triangles of multiwall sheet with their grilles, and the sill rails. Paint the timber before the glass goes in.');
   b.step('Measure the openings, order the sliding glass and let it be fitted to the supplier\'s instructions. Gutter and downpipe are not in the lists.');
