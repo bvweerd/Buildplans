@@ -2,17 +2,15 @@
 // outside and thick kick boards inside. Everything an animal can gnaw is untreated spruce.
 // Areas: SJVFS 2019:21 (sheep, as in the reprint SJVFS 2023:34) chapter 4 table 2 and SJVFS 2019:22 (goats, SJVFS 2023:35)
 // table 1; three walls with the open long side to the south: general advice to chapter 6 section 7 (jordbruksverket.se, read 2026-12-26).
-import { axes, bevelledSurface, distribution, fasten } from '../blocks/basis.js';
+import { axes, distribution, fasten } from '../blocks/basis.js';
 import { fits, maxField } from '../blocks/beam.js';
-import { knee } from '../blocks/brace.js';
 import { distributeBoards } from '../blocks/distribute.js';
 import { finishParameter, number, snowParameter, WIND_QP, windParameter } from '../blocks/parameters.js';
 import { reportPermit } from '../blocks/permit.js';
-import { dripEdge, roofBoarding, roofCovering } from '../blocks/roof.js';
+import { BEAM, BT, FRONT, PW, shelterFrame, shelterRafters, shelterRoof, SIDE, snowOn, spread, T } from '../blocks/shelterFrame.js';
 import { studs } from '../blocks/smallWall.js';
-import { clip, inside, norm, rad } from '../core/geo.js';
+import { clip, inside, rad } from '../core/geo.js';
 import { ballast, CP, footingSide, snowShape, uplift } from '../core/loads.js';
-import { bendingStrength, shopGrade } from '../core/strength.js';
 
 /** Smallest area per animal (m²): only to lie down, and with hay or silage fed inside. */
 export const ANIMALS = {
@@ -22,10 +20,8 @@ export const ANIMALS = {
   eweLambs: { label: 'ewes over 65 kg with young lambs', lie: 1.35, feed: 1.9 },
   goat: { label: 'adult goats (on deep litter)', lie: 1.2, feed: 1.2 },
 };
-const PW = 95, T = 45, BEAM = 90, CLAD = 22, KICK = 28, BT = 20, FRONT = 350, SIDE = 110, LOW = 60, HB2 = 145, STUD = 540;
+const CLAD = 22, KICK = 28, LOW = 60, HB2 = 145, STUD = 540;
 const FRAME = { groups: ['structural'] };
-const snowOn = (/** @type {number} */ h) => ({ grade: shopGrade(h, T, true), fmd: bendingStrength({ t: h, w: T, duration: 'medium', serviceClass: 3, outdoor: true }) });
-const spread = (a, c, max) => { const n = Math.max(1, Math.ceil((c - a) / max - 1e-6)); return Array.from({ length: n + 1 }, (_, i) => a + (i * (c - a)) / n); };
 
 /** All sizes; ok is false when the timber cannot carry the snow or the rear becomes too low. */
 function measure(p) {
@@ -36,34 +32,7 @@ function measure(p) {
   let fields = 0, hB = 0;
   while (!hB && fields < 3) { fields++; hB = [145, 170, 195].find((h) => fits(h, BEAM, (2 * X - PW) / fields, load, 1.5, snowOn(h))) ?? 0; }
   const zF = hF + hB, zU = (/** @type {number} */ y) => zF + (BEAM - y) * tan, zR = zU(D), rearMax = Math.min(1700, maxField(HB2, BEAM, q * (D / 2 + 100)));
-  return { X, D, tan, cos, sin: Math.sin(a), hF, hR, hv: hR / cos, hB, zF, zU, zR, q, s, load, fields, xf: spread(-X + PW / 2, X - PW / 2, (2 * X - PW) / fields + 1), xr: spread(-X + PW / 2, X - PW / 2, rearMax), strong: hR > 0 && hB > 0, rear: zR - HB2 };
-}
-
-/** Posts on post bases, double beams on top, knee braces in the front corners. */
-function frame(c) {
-  const { b, X, D, hF, hB, zF, zR, xf, xr } = c;
-  const row = (rear, h, top, posts) => {
-    const y0 = rear ? D - BEAM : 0, yp = rear ? D - PW : 0, H = top - h;
-    for (const y of [y0, y0 + T]) b.block({ name: rear ? 'Rear beam' : 'Front beam', section: `45x${h}`, ...FRAME, min: [-X, y, top - h], max: [X, y + T, top], remark: 'two planks screwed together, crown upwards' });
-    for (const x of spread(-X + 90, X - 90, 420)) for (const [i, z] of [35, h - 35].entries()) b.screw({ pos: [x + (i ? 25 : -25), y0, top - z], dir: [0, 1, 0], through: T, receive: T, insertion: 35, type: 'structuralScrew5', label: 'beam planks together' });
-    for (const x of posts) {
-      const middle = Math.abs(x) < X - PW;
-      b.block({ name: rear ? (middle ? 'Middle rear post' : 'Rear post') : middle ? 'Middle front post' : 'Front post', section: '95x95', ...FRAME, min: [x - PW / 2, yp, 0], max: [x + PW / 2, yp + PW, H], remark: 'untreated: animals gnaw on it; seal the lower end with end-grain oil' });
-      b.hardware({ id: 'postShoe96', pos: [x, yp + PW / 2, 0], n: [0, 0, -1], as: [1, 0, 0], size: [95, 95, 6], colour: '#555', label: 'post base', explanation: 'cast in the concrete footing, 50 mm above ground' });
-      if (middle) for (const s of [-1, 1]) b.screw({ pos: [x + (s * PW) / 2, yp + (rear ? 27 : 68), H - 45], dir: [-s * 0.42, 0, 1], through: 49, receive: h, insertion: 57, type: 'structuralScrew5', label: 'post–beam (at an angle)' });
-      for (const s of [-1, 1]) if (Math.abs(x + s * 60) < X) b.angleBracket({ c: [x + (s * PW) / 2, rear ? D - 25 : 22, H], nA: [s, 0, 0], nB: [0, 0, -1], explanation: 'post to beam; anchor screws 5 × 35' });
-    }
-  };
-  b.begin('Front frame', 'posts with a double beam on top and two knee braces');
-  row(false, hB, zF, xf);
-  for (const s of [-1, 1]) knee(b, {
-    name: 'Knee brace', size: '45x95', corner: [s * (X - PW), 47, hF], post: [0, 0, -1], beam: [-s, 0, 0], r: 480, n: [0, 1, 0], extra: FRAME,
-    fastening: { a: 55, k: 45, spread: [-10, 8], post: { receive: 90, insertion: 55, type: 'structuralScrew5', label: 'knee brace–post' }, beam: { receive: 140, insertion: 55, type: 'structuralScrew5', label: 'knee brace–beam' } },
-  });
-  b.end();
-  b.begin('Rear frame', 'low posts with a double beam on top');
-  row(true, HB2, zR, xr);
-  b.end();
+  return { X, D, tan, cos, sin: Math.sin(a), hF, hR, hv: hR / cos, hB, hB2: HB2, zF, zU, zR, q, s, load, fields, xf: spread(-X + PW / 2, X - PW / 2, (2 * X - PW) / fields + 1), xr: spread(-X + PW / 2, X - PW / 2, rearMax), strong: hR > 0 && hB > 0, rear: zR - HB2 };
 }
 
 /** Sills between the posts and studs on them, as deep as the posts. */
@@ -96,43 +65,6 @@ function wallFrame(c) {
     for (const u of at.slice(first ? 0 : 1, last ? undefined : -1)) put(R, u, () => zR - HB2, false);
   });
   b.end();
-}
-
-/** Rafters on sawn wedges, with closing boards between them above the rear beam. */
-function rafters(c) {
-  const { b, p, X, D, tan, cos, hR, hv, zU, zF, zR, s } = c, y0 = -FRONT, y1 = D + CLAD + 60, n = Math.round((2 * X - T) / s);
-  c.rx = Array.from({ length: n + 1 }, (_, i) => -X + T / 2 + i * s); c.y0 = y0; c.y1 = y1;
-  b.begin('Rafters', 'each on two sawn wedges, square on the beams');
-  for (const [i, x] of c.rx.entries()) {
-    const P = (y, z) => [x - T / 2, y, z];
-    b.part({ name: 'Rafter', section: `45x${hR}`, ...FRAME, poly: [P(y0, zU(y0)), P(y1, zU(y1)), P(y1, zU(y1) + hv), P(y0, zU(y0) + hv)], n: [1, 0, 0], as: norm([0, 1, -tan]), length: (y1 - y0) / cos + hR * tan, angleA: p.pitch, angleB: p.pitch, remark: 'both ends vertical' });
-    for (const [ya, z] of [[0, zF], [D - BEAM, zR]]) {
-      b.part({ name: 'Rafter wedge', section: '45x45', ...FRAME, poly: [P(ya, z), P(ya + BEAM, z), P(ya, z + BEAM * tan)], n: [1, 0, 0], as: [0, 1, 0], length: BEAM, w: BEAM * tan, rip: BEAM * tan, ripCuts: 1, angleB: 90 - p.pitch, remark: 'sawn to the roof pitch from one long piece' });
-      const side = i === 0 ? 1 : i === n ? -1 : i % 2 ? 1 : -1, ym = ya + 38;
-      b.angleBracket({ c: [x + (side * T) / 2, ya + 45, z], nA: [side, 0, 0], nB: [0, 0, 1], explanation: 'rafter to beam against uplift, over the wedge; anchor screws 5 × 35' });
-      for (const dy of [-22, 22]) { const h = zU(ym + dy) - z + 25; b.screw({ pos: [x - (side * T) / 2, ym + dy, z + h], dir: [side * 0.42, 0, -1], through: Math.hypot(0.42, 1) * h, receive: 100, insertion: 45, type: 'structuralScrew5', label: 'rafter through the wedge into the beam (at an angle)' }); }
-    }
-  }
-  c.rx.slice(1).forEach((x, i) => {
-    const a = c.rx[i] + T / 2, e = x - T / 2;
-    b.block({ name: 'Closing board', section: `45x${hR}`, ...FRAME, min: [a, D - T, zR], max: [e, D, zR + hR], remark: 'above the rear beam; the gap above it airs the roof' });
-    for (const v of [a + 60, e - 60]) b.screw({ pos: [v, D - T, zR + 45], dir: [0, 0.42, -1], through: 49, receive: 140, insertion: 50, type: 'structuralScrew5', label: 'closing board–rear beam (at an angle)' });
-  });
-  b.end();
-}
-
-function roof(c) {
-  const { b, X, D, cos, sin, hv, zU, rx, y0, y1 } = c, dir = [0, cos, -sin], nrm = [0, sin, cos];
-  const Q = bevelledSurface([0, y0, zU(y0) + hv], dir, nrm), L = (y1 - y0) / cos, x0 = -X - SIDE, x1 = X + SIDE;
-  b.begin('Roof boarding', 'råspont over the rafters, joints tight');
-  roofBoarding(b, Q, { rows: distributeBoards(0, L, 120, 0, 40), x0, x1, n: nrm, part: { name: 'Roof boarding', section: '20x120', groups: ['panel'] },
-    attach: (sm) => { for (const x of rx) b.screw({ pair: true, pos: Q(sm, x, BT), dir: nrm.map((v) => -v), through: BT, receive: 100, insertion: 40, type: 'structuralScrew5', label: 'roof boarding–rafter' }); } });
-  b.end();
-  dripEdge(b, Q, { s0: 0, s1: L, x0, x1, hTop: BT + 3, flap: 45, edges: ['begin', 'end', 'left', 'right'], dir });
-  c.m2 = roofCovering(b, Q, { kind: 'capSheet', s0: -10, s1: L + 10, x0: x0 - 10, x1: x1 + 10, h: BT, n: nrm, articles: true });
-  b.bending({ name: 'Rafter (snow)', L: D - BEAM, t: c.hR, w: T, P: 0.625 * c.q * c.s * (D - BEAM), duration: 'medium', consequence: 'high' });
-  b.bending({ name: 'Front beam (half the roof with snow)', L: (2 * X - PW) / c.fields, t: c.hB, w: T, n: 2, P: (0.625 * c.load * (2 * X - PW)) / c.fields, duration: 'medium', consequence: 'high' });
-  b.bending({ name: 'Rear beam (half the roof with snow)', L: c.xr[1] - c.xr[0], t: HB2, w: T, n: 2, P: 0.625 * c.q * (D / 2 + 100) * (c.xr[1] - c.xr[0]), duration: 'medium', consequence: 'high' });
 }
 
 /** Horizontal boards on the outside, thick kick boards on the inside of posts and studs. */
@@ -219,7 +151,8 @@ export default {
     if (p.pitch < asked) b.adjusted(`Roof pitch ${asked}° → ${p.pitch}°: steeper leaves too little height at the rear.`);
     if (!m.strong || m.rear < 1400) { b.message('error', 'This does not fit: choose a higher front or less depth.'); b.abort(); return; }
     const c = { ...m, b, p };
-    frame(c); wallFrame(c); rafters(c); roof(c); boards(c); report(c);
+    shelterFrame(c, { rearName: 'Rear frame', extra: FRAME, post: { remark: 'untreated: animals gnaw on it; seal the lower end with end-grain oil' } });
+    wallFrame(c); shelterRafters(c, CLAD + 60, FRAME); shelterRoof(c); boards(c); report(c);
   },
 };
 
