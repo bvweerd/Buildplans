@@ -39,6 +39,7 @@ import { designs as chests } from './chests.js';
 import { designs as racks } from './racks.js';
 import { designs as deckings } from './decking.js';
 import { designs as workshop } from './workshop.js';
+import { designs as workshopTools } from './workshopTools.js';
 import { designs as wall } from './wall.js';
 import { designs as gardenStorage } from './gardenStorage.js';
 import { designs as pergolas } from './pergola.js';
@@ -79,6 +80,7 @@ export const CATEGORIES = ['Garden & patio', 'Living room', 'Kitchen & dining', 
 /** @type {import('../types').Design[]} */
 export const designs = [
   workbench,
+  ...workshopTools,
   picnicTable, foldingPicnicTable, gardenBench, loungeBench, cornerLoungeBench, sunLounger, treeBench, skiStand, ...frames,
   swingBench, planter,
   ...kidsAndAnimals,

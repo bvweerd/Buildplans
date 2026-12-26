@@ -1,7 +1,8 @@
 // Workshop: saw horse (a pair).
 import { parseSize } from '../core/catalogue.js';
-import { rad, norm } from '../core/geo.js';
+import { rad } from '../core/geo.js';
 import { finishParameter, number } from '../blocks/parameters.js';
+import { splayFrame } from '../blocks/frame.js';
 import { equalBoards, ripSize } from '../blocks/distribute.js';
 
 export const sawhorse = { // #29 / #83
@@ -22,21 +23,10 @@ export const sawhorse = { // #29 / #83
     const H = p.height, L = p.length, a = rad(p.spread), ta = Math.tan(a), ca = Math.cos(a);
     const Hk = H - 95;                                      // top of the legs / head rail
     const d = wp / (2 * ca), yT = d, yF = yT + Hk * ta;
-    const yc = (z) => yF + (yT - yF) * (z / Hk);
     const xf = L / 2 - 120;
     for (const s of [1, -1]) {
       b.begin('A-frame', '2 legs with head rail and cross rail');
-      const x0 = s > 0 ? xf - 45 : -xf;                      // legs (outer layer)
-      const xr = s > 0 ? xf - 90 : -xf + 45;                 // inner rails
-      for (const sy of [1, -1]) {
-        const poly = [[x0, sy * (yF + d), 0], [x0, sy * (yF - d), 0], [x0, sy * (yT - d), Hk], [x0, sy * (yT + d), Hk]];
-        b.part({ name: 'Leg', section: leg, poly, n: [1, 0, 0], as: norm([0, sy * (yT - yF), Hk]), length: Hk / ca + wp * ta, angleA: p.spread, angleB: p.spread, remark: 'ends parallel' });
-      }
-      for (const [name, z0] of /** @type {[string, number][]} */ ([['End rail', Hk - 95], ['Cross rail', 0.3 * Hk]])) {
-        const ext = yc(z0) + d;
-        b.block({ name, section: rail, min: [xr, -ext, z0], max: [xr + 45, ext, z0 + 95] });
-        for (const sy of [1, -1]) for (const dz of [-22, 22]) b.screw({ pos: [s * xf, sy * yc(z0 + 47.5 + dz), z0 + 47.5 + dz], dir: [-s, 0, 0], through: 45, receive: 45, insertion: 40, type: 'structuralScrew5', label: 'leg–rail' });
-      }
+      splayFrame(b, { s, xf, H: Hk, splay: p.spread, leg, rails: [['End rail', Hk - 95, rail], ['Cross rail', 0.3 * Hk, rail]] });
       b.end();
     }
     b.block({ name: 'Beam', section: beam, chamfer: { direction: [0, 0, -1], size: 25 },  min: [-L / 2, -22.5, Hk], max: [L / 2, 22.5, H] });
