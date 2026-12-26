@@ -11,7 +11,7 @@ import { add, sub, mul, dot, cross, len, norm, mean, inside, bounds } from './ge
 /** Hinges: within one group (door, lid, window) they have to share one axis. */
 const HINGES = new Set(['hinge75', 'teeHinge', 'strapHinge', 'exteriorHinge', 'windowHinge', 'cupHinge']);
 /** Hardware that always needs a place on the drawing (through b.hardware). */
-const PLACE_BOUND = new Set(['barnRail', 'barnHanger', 'railStop', 'floorGuide', 'flushPull', 'magnetCatch', 'bracket70', 'bracket40', 'lidStay', 'postShoe', 'postShoe96', 'joistShoe', 'windowOpener', 'hinge75', 'teeHinge', 'strapHinge', 'exteriorHinge', 'windowHinge', 'espagnolette', 'cabinHook', 'mortiseLock', 'rimLock', 'pullHandle', 'hasp', 'towerBolt', 'castor', 'hookSmall', 'liftingEye', 'swingBracket', 'foldingConsole', 'candleCup', 'footPad', 'footingAnchor40', 'footingAnchor65', 'flushBolt', 'cupHinge', 'legrabox_m', 'legrabox_k', 'legrabox_c', 'legrabox_f', 'drawerRunner', 'levelFoot', 'shelfPin', 'cabinetHanger', 'barHandle', 'barHandle320', 'aventos_hk', 'cabinetConnector', 'worktopConnector', 'slidingDoorHardware', 'plinthGrille', 'mirror45x60', 'mirrorSheet']);
+const PLACE_BOUND = new Set(['barnRail', 'barnHanger', 'railStop', 'floorGuide', 'flushPull', 'magnetCatch', 'bracket70', 'bracket40', 'lidStay', 'postShoe', 'postShoe96', 'joistShoe', 'windowOpener', 'hinge75', 'teeHinge', 'strapHinge', 'exteriorHinge', 'windowHinge', 'espagnolette', 'cabinHook', 'mortiseLock', 'rimLock', 'pullHandle', 'hasp', 'towerBolt', 'castor', 'castor100', 'routerPlate', 'safetySwitch', 'starKnob', 'hookSmall', 'liftingEye', 'swingBracket', 'foldingConsole', 'candleCup', 'footPad', 'footingAnchor40', 'footingAnchor65', 'flushBolt', 'cupHinge', 'legrabox_m', 'legrabox_k', 'legrabox_c', 'legrabox_f', 'drawerRunner', 'levelFoot', 'shelfPin', 'cabinetHanger', 'barHandle', 'barHandle320', 'aventos_hk', 'cabinetConnector', 'worktopConnector', 'slidingDoorHardware', 'plinthGrille', 'mirror45x60', 'mirrorSheet']);
 
 const EPS = 0.01;
 
@@ -130,7 +130,7 @@ export class Builder {
   /** @type {import('../types').Vec3[][] | undefined} */ chains;
   /** @type {[import('../types').Vec3, import('../types').Vec3][] | undefined} */ glueLineLines;
   /** @type {boolean | undefined} through abort(): building stopped, the checks then skip some rules */ aborted;
-  /** @type {{id: number, name: string, explanation: string, start: number}[] | undefined} open assemblies (stack) */ _asm;
+  /** @type {{id: number, name: string, explanation: string, start: number, perKind?: boolean}[] | undefined} open assemblies (stack) */ _asm;
   /** @type {number} last assembly id given out */ _asmCounter = 0;
   /** @type {import('../types').Part[] | undefined} */ _units;   // first part of every separate unit after the first
   /** @type {boolean | undefined} */ _unitOpen;
@@ -190,17 +190,18 @@ export class Builder {
   /**
    * Returns the id of the assembly. Every part and fastening made after it gets the path of open assembly ids
    * (outer → inner) in `assembly`; assemblies may be nested (e.g. a glued top inside a frame).
+   * `perKind`: the manual shows every kind of part in its own step, also with more than five kinds.
    * @returns {number}
    */
-  begin(name, explanation = '') {
+  begin(name, explanation = '', { perKind = false } = {}) {
     const id = ++this._asmCounter;
-    (this._asm ??= []).push({ id, name, explanation, start: this._order.length });
+    (this._asm ??= []).push({ id, name, explanation, perKind, start: this._order.length });
     return id;
   }
   end() {
     const s = this._asm?.pop();
     if (!s) return;
-    (this.buildGroups ??= []).push({ id: s.id, name: s.name, explanation: s.explanation, depth: this._asm.length });   // every copy (manual)
+    (this.buildGroups ??= []).push({ id: s.id, name: s.name, explanation: s.explanation, depth: this._asm.length, ...(s.perKind ? { perKind: true } : {}) });   // every copy (manual)
   }
 
   /** Path of open assemblies for a new part or fastening (undefined outside an assembly). */
