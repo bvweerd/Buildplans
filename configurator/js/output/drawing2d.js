@@ -373,7 +373,11 @@ function detail(res, r, x, y, s, width) {
   const prof = d.bent ? [[0, 0], [d.length, 0], [d.length, d.w], [0, d.w]] : d.profile;
   const Lu = Math.max(...prof.map((p) => p[0])), Wv = Math.max(...prof.map((p) => p[1]));
   const height = Wv * s;
-  const top = r.remark ? 20 : 16;
+  // the column of the detail is `width` wide: a longer remark is wrapped, a longer text beside the part goes under it
+  const fits = (/** @type {string} */ t, room, k = 0.48) => once(t).length * 2.2 * k <= room;
+  const wrapped = (t, size) => wrap(t, Math.floor((width - 8) / (size * 0.48)));
+  const remark = r.remark ? (fits(r.remark, width - 8, 0.5) ? [r.remark] : wrapped(r.remark, 2.3)) : [];
+  const top = r.remark ? 20 + (remark.length - 1) * 3 : 16;
   const ox = x + 10, oy = y + top + height; // v up
   const map = ([u, v]) => [ox + u * s, oy - v * s];
   let out = '';
@@ -381,7 +385,7 @@ function detail(res, r, x, y, s, width) {
   out += `<circle cx='${f(x + 3.5)}' cy='${f(y + 3.2)}' r='3' fill='#fff' stroke='#111' stroke-width='0.3'/>` + txt(x + 3.5, y + 4.2, r.pos, { size: 2.8, anchor: 'middle', weight: 'bold' });
   const title = done(r.kind === 'sheet' ? `${vt(r.name)} – ${vt('sheet {t} mm', { t: r.t })}` : `${vt(r.name)} – ${r.section.replace('x', '×')}`);
   out += txt(x + 8, y + 4.2, done(`${title}   ${r.count}×`), { size: 3, weight: 'bold' });
-  if (r.remark) out += txt(x + 8, y + 8, r.remark, { size: 2.3, fill: '#444' });
+  remark.forEach((t, i) => (out += txt(x + 8, y + 8 + i * 3, t, { size: 2.3, fill: '#444' })));
   out += `<polygon points='${prof.map(map).map(([a, b]) => `${f(a)},${f(b)}`).join(' ')}' fill='#faf5ea' stroke='#111' stroke-width='0.35'/>`;
   // centre line
   out += line(ox - 2, oy - (Wv / 2) * s, ox + Lu * s + 2, oy - (Wv / 2) * s, 0.12, "stroke-dasharray='4 1 0.6 1'");
@@ -391,6 +395,12 @@ function detail(res, r, x, y, s, width) {
   // angles
   if (Math.abs(d.angleA) > 0.05) out += txt(ox - 1, oy + 3.5, `∠${nl(Math.abs(d.angleA))}°`, { size: 2.5, anchor: 'end', fill: '#a00' });
   if (Math.abs(d.angleB) > 0.05) out += txt(ox + Lu * s + 1, oy + 3.5, `∠${nl(Math.abs(d.angleB))}°`, { size: 2.5, fill: '#a00' });
+  const under = [];
+  const beside = (ty, t, o, k) => {
+    if (fits(t, x + width - (ox + Lu * s + 12), k)) out += txt(ox + Lu * s + 12, ty, t, { size: 2.2, ...o });
+    else under.push([t, o]);
+    return fits(t, x + width - (ox + Lu * s + 12), k);
+  };
   // holes
   const holes = d.bent ? [] : holesInPart(res, d);
   const bolts = holes.filter((g) => g.b.kind === 'bolt');
@@ -432,7 +442,7 @@ function detail(res, r, x, y, s, width) {
     const g = list[0];
     // translate the label (with its own parentheses, ':' and '+') separately: inside the sentence t() would split it wrongly
     const line = vt('{n}× hole Ø{d} ({label}) – centre {v} mm from the bottom edge', { n: list.length, d: g.b.d, label: vt(g.b.label), v: rnd(g.v) });
-    out += txt(ox + Lu * s + 12, oy - 7 + i * 3.2, done(line), { size: 2.2, fill: '#1d6b3a' });
+    beside(oy - 7 + i * 3.2, done(line), { fill: '#1d6b3a' });
   });
   const below = Math.max(0, kinds.size - 1) * 3.2;         // texts about screws and bolts come under those about holes
   for (const g of bolts) {
@@ -456,11 +466,11 @@ function detail(res, r, x, y, s, width) {
   if (bolts.length) {
     const vs = [...new Set(bolts.map((g) => rnd(g.v)))];
     const g = bolts.find((q) => rnd(q.v) === vs[0]);
-    out += txt(ox + Lu * s + 12, oy - 1 + below, `holes Ø${g.b.hole}: v=${vs.join('/')} mm`, { size: 2.2, fill: '#c0392b' });
+    beside(oy - 1 + below, `holes Ø${g.b.hole}: v=${vs.join('/')} mm`, { fill: '#c0392b' });
   }
   if (screws.length) {
     const sp = screws[0].b;
-    out += txt(ox + Lu * s + 12, oy - (bolts.length ? 4 : 1) + below, `${screws.length}× screw ${nl(sp.d)}×${sp.L}`, { size: 2.2, fill: '#1f5fa8' });
+    beside(oy - (bolts.length ? 4 : 1) + below, `${screws.length}× screw ${nl(sp.d)}×${sp.L}`, { fill: '#1f5fa8' });
   }
   // hardware on this part: draw its position and measure from the end (u = 0) (of all equal copies: e.g. hinges on one door
   // stile, the lock on the other)
@@ -480,11 +490,11 @@ function detail(res, r, x, y, s, width) {
     for (const [label, l] of per) {
       const nEx = new Set(l.map((e) => e.copyItem)).size, part = r.parts.length > 1 && nEx < r.parts.length ? ` (at ${nEx} of the ${r.parts.length})` : r.parts.length > 1 ? ' (each)' : '';
       const us = [...new Set(l.map((e) => rnd(e.u)))].sort((a, c) => a - c);
-      out += txt(ox + Lu * s + 12, yy, `${l.length / Math.max(1, nEx)}× ${label}${part}: centre at ${us.join(' / ')} mm`, { size: 2.2, fill: '#333', weight: 'bold' });
-      yy -= 3;
+      if (beside(yy, `${l.length / Math.max(1, nEx)}× ${label}${part}: centre at ${us.join(' / ')} mm`, { fill: '#333', weight: 'bold' }, 0.52)) yy -= 3;
     }
   }
-  const toH = top + height + 6 + level * 7 + (level ? 3 : 0);
+  let toH = top + height + 6 + level * 7 + (level ? 3 : 0);
+  for (const [t, o] of under) for (const part of wrapped(t, o.weight ? 2.4 : 2.2)) { out += txt(x + 8, y + toH + 1, part, { size: 2.2, ...o }); toH += 3; }
   return { svg: out, height: toH };
 }
 
@@ -523,14 +533,15 @@ function pagesComponents(res, start, options) {
   const s = 1 / chooseScale(Math.min(200 / maxL, 0.2));
   const twoCol = maxL * s <= 92;
   const colX = twoCol ? [16, 140] : [16];
+  const widths = twoCol ? [121, 127] : [251];             // up to the next column or the parts list
   const pages = [];
   let out = '', ys = colX.map(() => 16);
   const flush = () => { pages.push(out); out = ''; ys = colX.map(() => 16); };
   for (const r of rows) {
-    const h = detail(res, r, 0, 0, s).height;
     let k = ys.indexOf(Math.min(...ys));
-    if (ys[k] + h > 280 && out) { flush(); k = 0; }
-    out += detail(res, r, colX[k], ys[k], s).svg; ys[k] += h + 3;
+    let h = detail(res, r, 0, 0, s, widths[k]).height;
+    if (ys[k] + h > 280 && out) { flush(); k = 0; h = detail(res, r, 0, 0, s, widths[k]).height; }
+    out += detail(res, r, colX[k], ys[k], s, widths[k]).svg; ys[k] += h + 3;
   }
   flush();
   // parts list at the right of the first sheet
