@@ -68,7 +68,7 @@ export default {
     const nh = W >= 560 ? 3 : 2;
     for (let i = 0; i < nh; i++) b.hardware({ id: 'eyeScrew', pos: [-X + (W * (i + 0.5)) / nh, 0, zB - 70], n: [0, 0, -1], as: [1, 0, 0], size: [16, 16, 3], label: 'eye screw for a seed tube', explanation: 'under the hanging beam, for seed tubes and suet balls' });
     const H = Y + OY;                                              // small, so the lowest board still lies on the gable
-    const { Ls } = gableRoof(b, { spread: 'equal', pitch, H, zr, x0: -X - T - OX, x1: X + T + OX, section: '22x95', part: { name: 'Feeder roof board', ...PANEL }, cover: 'roofingFelt', flap: 17, articles: false, edgeLabel: 'Roofing felt (folded edge)',
+    gableRoof(b, { spread: 'equal', pitch, H, zr, x0: -X - T - OX, x1: X + T + OX, section: '22x95', part: { name: 'Feeder roof board', ...PANEL }, cover: 'roofingFelt', flap: 17, articles: false, edgeLabel: 'Roofing felt (folded edge)',
       attach: (Q, down, sm, q) => {
         const wide = q.a1 - q.a0 >= 60 ? [-20, 20] : [0];
         for (const s of [1, -1]) for (const e of wide) {
@@ -79,7 +79,7 @@ export default {
     b.article('roofingFeltStrip', 1, 'one strip over both halves, folded over the edges and nailed');
     b.article('roofingNail', 1, 'nail down the roofing felt');
     b.end();
-    stability(p, b, { X, Y, zt, zr, Ls });
+    stability(p, b, { X, Y, zt, zr });
 
     b.infoLine('Outside dimension (W × D × H)', `${W + 2 * T + 2 * OX} × ${Math.round(2 * H)} × ${Math.round(zr + 30)} mm`);
     b.infoLine('Free height under the hanging beam', `${Math.round(zB - 70 - zf)} mm`);
@@ -119,11 +119,10 @@ function foot(p, b, zt) {
 }
 
 /** Wind on roof and post against the weight: only for the cross foot (with four paving slabs of 10 kg on it). */
-function stability(p, b, { X, Y, zt, zr, Ls }) {
+function stability(p, b, { X, Y, zt, zr }) {
   b.bending({ name: 'Tray board (cat of 6 kg on the edge)', L: Math.max(60, Y - P / 2 - 22), t: T, w: 60, P: 60, kind: 'cantilever' });
   if (p.foot !== 'cross') return;
   const area = (2 * X * (zr - zt) * 0.5 + P * zt) / 1e6, F = Math.round(WIND_QP.garden * 1000 * 1.2 * area);
   b.tilt({ name: 'wind on the feeder (garden)', P: F, armLoad: (zt + zr) / 2 * 0.75, armWeight: 750 * Math.SQRT1_2, extraKg: 40, advice: 'Use a post base in concrete.' });
   b.message('warning', 'Cross foot: lay a paving slab of at least 10 kg on each arm corner, or fix the arms with ground pegs. In an open, windy place use the concrete footing.');
-  void Ls;
 }

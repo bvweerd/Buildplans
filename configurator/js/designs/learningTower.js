@@ -1,9 +1,8 @@
 // Learning tower (kitchen helper): a stand for a toddler at the worktop. Front stiles plumb against the cabinets, rear stiles
 // sloping outwards; platform on bearers with bolts; upright slats in front and at the sides, a rail behind the child.
 // No product standard existed when this was made; the openings and the 10° slope test follow EN 71-8 (4.3.1, 6.2.1).
-import { distribution, fasten } from '../blocks/basis.js';
-import { axes } from '../blocks/basis.js';
-import { finishParameter, number, screwType } from '../blocks/parameters.js';
+import { axes, distribution, fasten } from '../blocks/basis.js';
+import { finishParameter, number } from '../blocks/parameters.js';
 import { norm } from '../core/geo.js';
 
 const T = 45, WS = 70, TAN = 0.1;                           // stiles 45 × 70, slope of the rear stile
@@ -28,7 +27,7 @@ export default {
     const c = Math.hypot(1, TAN), wh = WS * c;                 // horizontal width of the sloping stile
     const yb = (z) => B - z * TAN, yi = (z) => yb(z) - wh;     // rear face and front face of the rear stile
     const xs = W / 2 - T;                                      // inside of the stiles
-    const k = { b, p, W, B, H, zp, c, yb, yi, xs };
+    const k = { b, W, B, H, zp, c, yb, yi, xs };
     sides(k); front(k); platform(k); rear(k);
     checks(k);
   },
@@ -36,7 +35,7 @@ export default {
 
 /** The two side frames: stiles, bearers of platform and step (carriage bolts), top rail and upright slats. */
 function sides(k) {
-  const { b, H, zp, c, yb, yi, xs, W } = k;
+  const { b, H, zp, c, yb, yi, xs } = k;
   const zb = zp - 21 - WS, zs = Math.round(zp / 2) - 21 - WS;   // underside of the bearers (platform, step)
   Object.assign(k, { zb, zs });
   for (const s of [1, -1]) {
@@ -69,7 +68,6 @@ function sides(k) {
       }
     }
     b.end();
-    void W; void yi; void zp;
   }
 }
 
@@ -105,7 +103,6 @@ function platform(k) {
   board('Platform board', 21, yb(zp), zb + WS, /Platform bearer/);
   const zt = zs + WS, y1 = yb(zt + 21);
   board('Step board', y1 - 194, y1, zt, /Step bearer/);
-  void screwType;
 }
 
 /** Rear: a rail behind the child and a riser under the platform, on the sloping stiles. */
@@ -128,7 +125,7 @@ function rear(k) {
 
 /** Stability, strength, sizes and the text about safety. */
 function checks(k) {
-  const { b, p, W, B, H, zp, yb, xs, zs } = k;
+  const { b, W, B, H, zp, yb, xs, zs } = k;
   // EN 71-8, 6.2.1: 25 kg at the worst place of the platform, on a slope of 10°, may not tip. Weight of the tower ± 17 kg.
   const kg = 17, child = 25, hG = (kg * H * 0.5 + child * (zp + 400)) / (kg + child);
   const edge = T + 100, arm = (kg * (W / 2) + child * edge) / (kg + child);
@@ -156,5 +153,4 @@ function checks(k) {
   b.step('Stand the side frames up and glue and screw the front rails, rear rail and riser to them from the inside. Check that the tower stands square and without wobbling.');
   b.step('Screw the front slats to the rails from behind. Lay the platform and step boards on the bearers and screw them from below.');
   b.step('Measure every opening between the slats: none wider than 89 mm. Sand, finish with a varnish that is safe for toys and stick felt or rubber pads under the legs.');
-  void p;
 }
