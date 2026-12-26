@@ -23,4 +23,11 @@ see [CLAUDE.md](../CLAUDE.md). Browser tools and texts run in English; `UI_LANG=
 | `node tools/greenhouseVariants.mjs 10550 5000` | price table of a polytunnel in all variants |
 | `node tools/digest.mjs` | digests of share links, for the fixtures of a next migration |
 
+The review also runs on GitHub, with a runner per design, so your own computer stays free:
+
+```bash
+gh workflow run review.yml --ref <branch> -f designs="fence terrace" -f variants="fence:height=1800; terrace:railing=false"
+gh run download <run id>       # images, manual pages, missing texts, and gallery + snapshot to copy into the branch
+```
+
 `tools/lib.mjs` (catalogue, designs, random settings) and `tools/server.mjs` (web server, browser) are shared helpers.
