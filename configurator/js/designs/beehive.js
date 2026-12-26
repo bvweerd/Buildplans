@@ -31,22 +31,22 @@ export default {
   },
 };
 
-/** Stand: two rails along the front and rear edge of the floor, four legs and two ties. */
+/** Stand: two rails under the front and rear of the floor, two ties between them and four legs on the outside, for a wide base. */
 function stand(k) {
   const { b, zs } = k, L = 260;
-  b.begin('Stand', 'two rails under the front and rear of the hive, legs and ties inside them');
+  b.begin('Stand', 'two rails under the front and rear of the hive, ties between them and legs on the outside');
   for (const s of [-1, 1]) {
     const A = axes(b, { o: [0, s * X, 0], u: [1, 0, 0], v: [0, -s, 0] });
     A.block('Stand rail', '45x95', [-L, 0, zs - 95], [L, S, zs], FRAME);
     for (const e of [-1, 1]) {
-      A.block('Stand leg', '45x95', [e * L, S, 0], [e * (L - 95), 2 * S, zs], { ...FRAME, remark: 'on a paving slab' });
-      for (const [du, z] of [[25, 25], [70, 70], [25, 70], [70, 25]]) A.screw([e * (L - du), 0, zs - z], [0, 1, 0], { through: S, receive: S, insertion: 35, type: 'structuralScrew5', label: 'stand rail–leg' });
+      A.block('Stand leg', '45x95', [e * L, -S, 0], [e * (L - 95), 0, zs], { ...FRAME, remark: 'on a paving slab' });
+      for (const [du, z] of [[25, 25], [70, 70], [25, 70], [70, 25]]) A.screw([e * (L - du), -S, zs - z], [0, 1, 0], { through: S, receive: S, insertion: 35, type: 'structuralScrew5', label: 'leg–stand rail' });
     }
   }
   for (const e of [-1, 1]) {
-    const a = e * (L - 95), c = a - e * S;
+    const a = e * (L - 110), c = a - e * S;
     b.block({ name: 'Stand tie', section: '45x95', ...FRAME, min: [Math.min(a, c), -X + S, zs - 95], max: [Math.max(a, c), X - S, zs] });
-    for (const s of [-1, 1]) for (const z of [30, 65]) b.screw({ pos: [c, s * (X - 1.5 * S), zs - z], dir: [e, 0, 0], through: S, receive: 95, insertion: 45, type: 'structuralScrew5', label: 'stand tie–leg' });
+    for (const s of [-1, 1]) for (const z of [22, 73]) b.screw({ pos: [(a + c) / 2, s * X, zs - z], dir: [0, -s, 0], through: S, receive: 300, insertion: 55, type: 'structuralScrew5', label: 'stand rail–tie' });
   }
   b.end();
 }
@@ -65,7 +65,7 @@ function floor(k) {
   }
   b.block({ name: 'Floor front piece', ...side, rip: FLOOR - SLIT, ripCuts: 1, min: [-i, -X, zs], max: [i, -i, ze], remark: `${SLIT} mm lower than the sides: entrance over the full width` });
   b.block({ name: 'Floor rear piece', ...side, rip: 38, ripCuts: 1, min: [-i, i, zf - 38], max: [i, X, zf], remark: 'the insert slides out under it' });
-  b.cladding({ name: 'Hive mesh 3 mm', poly: [[-i, -i, ze], [i, -i, ze], [i, i, ze], [-i, i, ze]], n: Z, as: [1, 0, 0], t: 1, colour: '#8f9499', seeThrough: true, kg: 0.2 });
+  b.cladding({ name: 'Hive mesh 3 mm', poly: [[-i, -i, ze], [i, -i, ze], [i, i, ze], [-i, i, ze]], n: Z, as: [1, 0, 0], t: 1, colour: '#8f9499', seeThrough: 0.5, kg: 0.2 });
   b.article('hiveMesh', 0.2, '390 × 400 mm, over the ledges, the edge of the front piece and against the rear piece');
   b.article('meshStaples', 1, 'hive mesh to ledges and front piece, every 40 mm');
   b.sheet({ name: 'Insert', kind: 'plywood', thickness: 9, min: [-i + 4, -i + 4, zs], max: [i - 4, X + 25, zs + 9], loose: 'slides in from the rear, on the stand rails', remark: 'to count mites or keep out the cold; out in summer' });
@@ -161,7 +161,8 @@ function roof(k) {
 function report(k) {
   const { b, p, zs, zf, zt, x1 } = k, i = IN / 2, frames10 = LN.count * p.boxes;
   b.article('hiveFrame', frames10, 'low normal (LN) 366 × 222 with spacers (Hoffman, 35 mm), wired, with foundation');
-  b.article('hiveStrap', 1, 'round stand and hive: holds it together in wind and when a badger or bear pushes');
+  b.article('hiveStrap', 1, 'round stand and hive: holds it together when it is pushed');
+  b.article('groundPeg', 2, 'one on each side, screwed to the stand rail: a storm tips an empty hive over');
   b.bending({ name: 'Stand rail (five full boxes)', L: 330, t: 95, w: S, P: 1000 });
   b.infoLine('Outside dimension (W × D × H)', `${Math.round(2 * x1)} × ${Math.round(k.yr - k.y0)} × ${Math.round(k.zTop)} mm`);
   b.infoLine('Frame', `low normal (LN) ${LN.L} × ${LN.H} mm, top bar ${LN.bar} mm, ${LN.count} per box, ${LN.pitch} mm centre to centre`);
@@ -185,5 +186,5 @@ function report(k) {
   b.step('Make the floor: sides on the front and rear piece, ledges flush with the front piece, mesh on top. Slide the insert in from the rear; it lies on the rails of the stand.');
   b.step('Screw the boards of the inner cover on the two ledges and lay the insulation between them.');
   b.step('Saw the slope on the bearers and rim sides, screw them together, close the front and rear and screw the roof boards on. Fold the roofing felt over the edges like a parcel.');
-  b.step('Set the stand level on paving slabs, the entrance to the south-east and out of the wind. Stack floor, boxes, cover and roof and pull the strap tight.');
+  b.step('Set the stand level on paving slabs, the entrance to the south-east and out of the wind. Stack floor, boxes, cover and roof and pull the strap tight. Drive the pegs in and screw them to the stand.');
 }

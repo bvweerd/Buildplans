@@ -48,7 +48,7 @@ function frame(c) {
     for (const x of spread(-X + 90, X - 90, 420)) for (const [i, z] of [35, h - 35].entries()) b.screw({ pos: [x + (i ? 25 : -25), y0, top - z], dir: [0, 1, 0], through: T, receive: T, insertion: 35, type: 'structuralScrew5', label: 'beam planks together' });
     for (const x of posts) {
       const middle = Math.abs(x) < X - PW;
-      b.block({ name: rear ? 'Rear post' : 'Front post', section: '95x95', ...FRAME, min: [x - PW / 2, yp, 0], max: [x + PW / 2, yp + PW, H], remark: 'untreated: animals gnaw on it; seal the lower end with end-grain oil' });
+      b.block({ name: rear ? (middle ? 'Middle rear post' : 'Rear post') : middle ? 'Middle front post' : 'Front post', section: '95x95', ...FRAME, min: [x - PW / 2, yp, 0], max: [x + PW / 2, yp + PW, H], remark: 'untreated: animals gnaw on it; seal the lower end with end-grain oil' });
       b.hardware({ id: 'postShoe96', pos: [x, yp + PW / 2, 0], n: [0, 0, -1], as: [1, 0, 0], size: [95, 95, 6], colour: '#555', label: 'post base', explanation: 'cast in the concrete footing, 50 mm above ground' });
       if (middle) for (const s of [-1, 1]) b.screw({ pos: [x + (s * PW) / 2, yp + (rear ? 27 : 68), H - 45], dir: [-s * 0.42, 0, 1], through: 49, receive: h, insertion: 57, type: 'structuralScrew5', label: 'post–beam (at an angle)' });
       for (const s of [-1, 1]) if (Math.abs(x + s * 60) < X) b.angleBracket({ c: [x + (s * PW) / 2, rear ? D - 25 : 22, H], nA: [s, 0, 0], nB: [0, 0, -1], explanation: 'post to beam; anchor screws 5 × 35' });
@@ -170,19 +170,21 @@ function boards(c) {
     b.begin(name, 'thick boards up to where the animals push and gnaw');
     for (const q of distributeBoards(LOW, p.kick, 120, 5, 60)) {
       A.block('Kick board', '28x120', [u0, PW, q.a0], [u1, PW + KICK, q.a1], { groups: ['deckingBoards_spruce'], rip: q.rip, ripCuts: q.rip ? 1 : 0, remark: 'untreated; round the edges, screw heads below the surface' });
-      for (const u of lines) for (const f of [0.22, 0.78]) A.screw([u + (f > 0.5 ? 7 : -7), PW + KICK, q.a0 + f * (q.a1 - q.a0)], [0, -1, 0], { through: KICK, receive: 95, insertion: 42, type: 'structuralScrew5', label: 'kick board–post or stud' });
+      // the lowest board lies half on the sill: two screws side by side in the sill and two in the stud above it
+      const low = q.a0 < LOW + 1, w = q.a1 - q.a0;
+      for (const [u, post] of lines) for (const [du, z] of low && !post ? [[-14, 24], [14, 24], [-9, 68], [9, w - 18]] : [[-7, 0.22 * w], [7, 0.78 * w]]) A.screw([u + du, PW + KICK, q.a0 + z], [0, -1, 0], { through: KICK, receive: 95, insertion: 42, type: 'structuralScrew5', label: 'kick board–post or stud' });
     }
     b.end();
   };
   for (const s of [-1, 1]) {
     const A = axes(b, { o: [s * X, 0, 0], u: [0, 1, 0], v: [-s, 0, 0] });
     outside(A, 'Side wall boards', 0, D + CLAD, (u) => zU(u) + hv - 4);
-    kick(A, 'Side kick boards', 0, D - PW, [PW / 2, ...c.side.map((u) => u + T / 2)]);
+    kick(A, 'Side kick boards', 0, D - PW, [[PW / 2, true], ...c.side.map((u) => [u + T / 2, false])]);
   }
   const R = axes(b, { o: [0, D, 0], u: [1, 0, 0], v: [0, -1, 0] }), lines = [];
   xr.slice(1).forEach((x1, i) => {
     const a = xr[i] + PW / 2, e = x1 - PW / 2, first = i === 0, last = i === xr.length - 2;
-    lines.push(...studs(a + (first ? KICK : 0), e - (last ? KICK : 0), STUD).slice(first ? 0 : 1, last ? undefined : -1).map((u) => u + T / 2), ...(last ? [] : [x1]));
+    lines.push(...studs(a + (first ? KICK : 0), e - (last ? KICK : 0), STUD).slice(first ? 0 : 1, last ? undefined : -1).map((u) => [u + T / 2, false]), ...(last ? [] : [[x1, true]]));
   });
   outside(R, 'Rear wall boards', -X, X, () => zU(D + CLAD) - 3);
   kick(R, 'Rear kick boards', -X + PW + KICK, X - PW - KICK, lines);

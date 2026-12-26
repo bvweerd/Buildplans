@@ -6,7 +6,7 @@ import { axes, bevelledSurface, distribution } from '../blocks/basis.js';
 import { hinge } from '../blocks/lid.js';
 import { finishParameter, number, screwType } from '../blocks/parameters.js';
 import { dripEdge, roofArticles, roofCovering } from '../blocks/roof.js';
-import { smallFrame, uprightBoards } from '../blocks/smallWall.js';
+import { uprightBoards } from '../blocks/smallWall.js';
 import { rad } from '../core/geo.js';
 
 /** Per adult weight: smallest area alone and per animal in a group (m²), shortest side and height (mm), nest box (mm). */
@@ -18,7 +18,7 @@ export const RABBITS = {
   giant: { label: 'over 6 kg (giant breeds)', alone: 1, each: 0.5, side: 800, height: 900, door: 280 },
 };
 const S = 45, TB = 20, FT = 21, GAP = 3, SLOPE = 8, KV = { groups: ['structural'] }, PANEL = { groups: ['panel'] }, PINE = { groups: ['planed'] };
-const MESH = { t: 1, colour: '#9aa0a4', seeThrough: true };
+const MESH = { t: 1, colour: '#9aa0a4', seeThrough: 0.4 };
 
 export default {
   id: 'rabbitHutch', name: 'Rabbit hutch with run', sv: 'Kaninbur med rastgård', category: 'Garden & patio', outside: true,
@@ -128,12 +128,18 @@ function ramp(k) {
 
 /** Wall between sleeping part and day part, with an opening at the front. */
 function innerWall(k) {
-  const { b, r, D, zF, zr, xd } = k, A = axes(b, { o: [xd, 0, 0], u: [0, 1, 0], v: [1, 0, 0] }), z1 = zr(D - S) - 55, u0 = 2 * S;
-  const o = { u0, u1: u0 + r.door, z0: zF, z1: zF + Math.min(r.door + 80, z1 - zF - 100), door: true };
+  const { b, r, D, zF, zr, xd } = k, A = axes(b, { o: [xd, 0, 0], u: [0, 1, 0], v: [1, 0, 0] }), z1 = zr(D - S) - 55, yi = D - S, yo = S + r.door;
+  const o = { u0: S, u1: yo, z0: zF, z1: zF + Math.min(r.door + 80, z1 - zF - 100) }, label = 'inner wall frame';
   b.begin('Inner wall', 'closes off the sleeping part; the opening is at the front');
-  smallFrame(A, { u0: S, u1: D - S, z0: zF, z1, at: [D - 2 * S], openings: [o], headerH: 45, floor: 90 });
-  for (const [y, d] of [[0, 1], [D, -1]]) for (const z of [zF + 120, z1 - 80]) end(b, [xd + S / 2, y, z], [0, d, 0], true, 'middle post–inner wall', 35);
-  uprightBoards(A, { name: 'Inner wall board', size: '20x120', u0: S + 2, u1: D - S - 2, z0: zF, top: () => z1, openings: [{ ...o, z0: zF }] });
+  const up = (u, z, dir) => { for (const e of [-10, 10]) A.screw([u + S / 2 + e, S / 2, z], [0, 0, dir], { through: S, receive: 200, insertion: 50, type: 'structuralScrew5', label }); };
+  A.block('Bottom rail', '45x45', [yo, 0, zF], [yi, S, zF + S], KV);
+  for (const u of [yo + 70, (yo + yi) / 2, yi - 70]) A.screw([u, S / 2, zF + S], [0, 0, -1], { through: S, receive: 90, insertion: 65, type: 'structuralScrew5', label: 'bottom rail–floor' });
+  A.block('Top rail', '45x45', [S, 0, z1 - S], [yi, S, z1], KV);
+  for (const u of [yo, yi - S]) { A.block('Stud', '45x45', [u, 0, zF + S], [u + S, S, z1 - S], KV); up(u, zF, 1); up(u, z1, -1); }
+  A.block('Header', '45x45', [S, 0, o.z1], [yo, S, o.z1 + S], KV);
+  end(b, [xd + S / 2, yo + S, o.z1 + S / 2], [0, -1, 0], true, label);
+  for (const [y, d, z] of [[0, 1, o.z1 + S / 2], [0, 1, z1 - S / 2], [D, -1, zF + 120], [D, -1, z1 - 90]]) end(b, [xd + S / 2, y, z], [0, d, 0], true, 'middle post–inner wall', 35);
+  uprightBoards(A, { name: 'Inner wall board', size: '20x120', u0: S + 2, u1: yi - 2, z0: zF, top: () => z1, openings: [{ ...o, u0: S + 2 }] });
   b.end();
   k.pass = o;
 }
@@ -187,7 +193,7 @@ function front(k) {
 }
 
 /** One door leaf between u0/u1 and z0/z1, flush with the frame: 45 × 45 with mesh under laths or with boards. */
-function leaf(k, { name, u0, u1, z0, z1, left, boards }) {
+function leaf(k, { name, u0, u1, z0, z1, left, boards, low = false }) {
   const { b, A } = k;
   b.begin(name, boards ? 'frame 45 × 45, boards screwed from the inside' : 'frame 45 × 45, mesh clamped under laths');
   for (const [a, e] of [[u0, u0 + S], [u1 - S, u1]]) A.block('Door stile', '45x45', [a, 0, z0], [e, S, z1], KV);
@@ -204,7 +210,7 @@ function leaf(k, { name, u0, u1, z0, z1, left, boards }) {
   }
   const yv = boards ? -TB : -FT, s = left ? 1 : -1, ue = left ? u0 : u1, ul = left ? u1 : u0;
   for (const z of [z0 + 21.5, z1 - 21.5]) b.hardware({ id: 'teeHinge', pos: [ue + s * 150, yv, z], n: [0, -1, 0], as: [1, 0, 0], hingeAxis: [0, 0, 1], pin: [ue, yv, z], size: [300, 40, 3], label: 'T-hinge', explanation: 'long leaf on the door rail, short leaf on the lath of the post' });
-  b.hardware({ id: 'hasp', pos: [ul - s * 13, -FT, z1 - 21], n: [0, -1, 0], as: [1, 0, 0], size: [110, 35, 4], label: 'hasp', explanation: 'close it with a snap hook: a fox or marten opens a loose hook' });
+  b.hardware({ id: 'hasp', pos: [ul - s * 13, -FT, low ? z0 + 21 : z1 - 21], n: [0, -1, 0], as: [1, 0, 0], size: [110, 35, 4], label: 'hasp', explanation: 'close it with a snap hook: a fox or marten opens a loose hook' });
   b.hardware({ id: 'pullHandle', pos: [ul - s * 22, yv, (z0 + z1) / 2], n: [0, -1, 0], as: [0, 0, 1], size: [150, 25, 4], label: 'door handle' });
   b.article('carabiner', 1, 'through the hasp');
   b.end();
@@ -213,7 +219,7 @@ function leaf(k, { name, u0, u1, z0, z1, left, boards }) {
 function doors(k) {
   const { X, zF, ztf, xd } = k, l = { u0: -X + S + 1, u1: xd - GAP }, r = { u0: xd + S + GAP, u1: X - S - 1 }, up = { z0: zF + GAP, z1: ztf - S - GAP };
   leaf(k, { name: 'Door of the sleeping part', ...l, ...up, left: true, boards: true });
-  leaf(k, { name: 'Mesh door of the day part', ...r, ...up, left: false, boards: false });
+  leaf(k, { name: 'Mesh door of the day part', ...r, ...up, left: false, boards: false, low: true });
   leaf(k, { name: 'Mesh door of the run', ...r, z0: S + GAP, z1: zF - 95 - GAP, left: false, boards: false });
   k.doorW = r.u1 - r.u0;
 }
