@@ -59,6 +59,20 @@ groups:
       - {size: 21x118, certainty: high, price_per_m: 78.65}
       - {size: 21x33,  certainty: high, source: "Bauhaus 2026-12 (Moelven planhyvlad list 21x33, 1.0 / 3.3 m)"}   # corner cleat indoors
 
+  tongueGroove:
+    name: Pine boards with tongue and groove, indoors (size = visible width)
+    name_sv: Pärlspont / golvtilja furu, spontad (täckande bredd)
+    source: Bauhaus and Hornbach 2026-12-26 (Moelven pärlspont 12 x 95; DalaFloda massivt trägolv)
+    remark: "The width is what one board covers. 12 x 85 is sold as 12 x 95 (the tongue disappears in the groove)."
+    outside: false
+    priceFactor: 1.0
+    colour: "#f0d8a8"
+    sectionList:
+      - {size: 12x85,  certainty: high, type: "pärlspont, sold as 12 x 95", lengths: [2700, 3600, 4200, 4500, 4800, 5100], price_per_m: 21.15}   # Bauhaus 2026-12-26: 3600 long, 249 kr/m²
+      - {size: 25x137, certainty: medium, type: massivt trägolv, price_per_m: 69.2}    # Bygghemma 2026-12-26: 505 kr/m² (hard pine)
+      - {size: 25x159, certainty: high, type: massivt trägolv, price_per_m: 52.3}      # Hornbach 2026-12-26: 329 kr/m² (soft pine, economy grade)
+      - {size: 25x183, certainty: high, type: massivt trägolv, price_per_m: 127.9}     # Hornbach 2026-12-26: 699 kr/m² (soft pine, oiled)
+
   panel:
     name: Panels / rough-planed spruce (cheap)
     name_sv: Råspont / ytterpanel / baspanel (gran)
@@ -289,6 +303,18 @@ sheets:
       16: [[1220, 2440]]
       19: [[1220, 2440]]
     price_per_m2: {6: 85, 12: 145, 16: 185, 19: 200}
+  plasterboard:
+    name: Plasterboard (standard, tapered edges)
+    name_sv: Gipsskiva normal 13 mm
+    source: Hornbach/Bauhaus 2026-12-26 (Norgips 13 x 900 x 2500, 118-119 kr); 1200 wide - same price per m², estimate
+    colour: "#dcdcd6"
+    density_kg_m3: 700
+    thicknesses: [13]
+    formats_per_thickness:
+      13: [[900, 2500], [1200, 2500]]
+    price_per_m2: {13: 52.4}
+    referencePrices_sek_2026:
+      13x900x2500: 118
   birchPlywood:
     name: Birch plywood (furniture grade B/BB)
     name_sv: Björkplywood
