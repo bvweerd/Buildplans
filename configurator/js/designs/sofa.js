@@ -32,7 +32,7 @@ function buildSofa(p, b, n) {
   const ys = seat({ b, A, xi, yF, zs, zS, rail, hR, yRear: V.yAt(zS, BACK.board + BACK.rail) - 2, n });
   slopingBack(A, V, { xi, zS, zSeat: zs, zArm });
   if (p.cushions !== 'none') cushionRow(b, { mark: p.cushions, length: 2 * xi, depth: p.seatDepth, seat: (u, v) => [-xi + u, yF + v, zs], back: (u, s) => V.Q(s, -xi + u, 0), nBack: V.nF, as: [1, 0, 0] });
-  finish(p, b, { n, xi, zs, zArm, yF, yB, yR, V, rail, hR, ys });
+  finish(p, b, { n, xi, zs, zArm, yF, yB, yR, V, ys });
 }
 
 /** Front and rear rail with corner blocks between the side rails, slats from front to rear on corner cleats. */

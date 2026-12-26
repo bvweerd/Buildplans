@@ -5,5 +5,8 @@ import changingDresser from './changingDresser.js';
 import mirrorCabinet from './mirrorCabinet.js';
 import rockingChair from './rockingChair.js';
 import { sofa, armchair } from './sofa.js';
+import kitchenSofaBed from './kitchenSofaBed.js';
+import laundrySurround from './laundrySurround.js';
+import catTree from './catTree.js';
 
-export const designs = [barStool, dressingTable, changingDresser, mirrorCabinet, sofa, armchair, rockingChair];
+export const designs = [barStool, dressingTable, changingDresser, mirrorCabinet, sofa, armchair, rockingChair, kitchenSofaBed, laundrySurround, catTree];

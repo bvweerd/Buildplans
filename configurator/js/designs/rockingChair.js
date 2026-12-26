@@ -9,7 +9,7 @@ import { axes, cornerBlock, cornerCleat, layer } from '../blocks/basis.js';
 import { ARM, BACK, CAP, armBox, backPlane, slopingBack } from '../blocks/armBox.js';
 import { finishParameter, number } from '../blocks/parameters.js';
 
-const T = 21, RUNNER = 110, REST = 6;                        // height of the runner (square to the arc); rest position in degrees
+const T = 21, RUNNER = 110, BOLT = 66, REST = 4;              // height of the runner, bolts above its lower edge; rest position in degrees
 const deg = (a) => (a * 180) / Math.PI;
 
 export default {
@@ -19,7 +19,7 @@ export default {
     number('width', 'Seat width', 500, 620, 540, { hint: 'between the armrests' }),
     number('seatHeight', 'Seat height', 380, 440, 400, { hint: 'the front edge comes about 3 cm higher when you lean back' }),
     number('seatDepth', 'Seat depth', 440, 540, 480),
-    { id: 'backAngle', label: 'Back angle', group: 'Dimensions', type: 'number', unit: '°', min: 96, max: 108, step: 1, defaultValue: 101, hint: `angle between seat and back; leaning back adds ${REST}°` },
+    { id: 'backAngle', label: 'Back angle', group: 'Dimensions', type: 'number', unit: '°', min: 96, max: 108, step: 1, defaultValue: 103, hint: `angle between seat and back; leaning back adds ${REST}°` },
     number('backHeight', 'Backrest height', 600, 800, 700, { hint: 'measured along the back; 700 supports the head of most people' }),
     number('radius', 'Radius of the runners', 950, 1250, 1050, { hint: 'smaller rocks slowly and far, larger rocks short and quickly' }),
     finishParameter('furnitureOil'),
@@ -47,25 +47,25 @@ export default {
 /** Angles of the runner, its joints and the places of the bolts. Angle 0 is straight below the centre, positive to the rear. */
 function runnerPlan({ yF, yR, yc, R }) {
   const at = (y) => Math.asin((y - yc) / R), zAt = (y) => R - Math.sqrt(R * R - (y - yc) ** 2);
-  const a0 = at(yF - 70), a1 = Math.max(at(yR + 210), rad(31));   // the rear end decides how far the chair can rock back
-  const n = Math.max(4, Math.ceil(((a1 - a0) * R) / 250)), step = (a1 - a0) / n;
-  const joints = [Array.from({ length: n + 1 }, (_, i) => a0 + i * step), [a0, ...Array.from({ length: n }, (_, i) => a0 + (i + 0.5) * step), a1]];
-  // bolt: in the overlap of leg and runner, ≥ 42 mm from every joint
-  const inner = joints.flatMap((l) => l.slice(1, -1));
-  const bolt = (y0, y1) => {
-    const list = []; for (let y = y0 + 22; y <= y1 - 22; y += 1) list.push(y);
-    const free = (y) => Math.min(...inner.map((q) => Math.abs(q - at(y)) * R));
-    const best = list.sort((p, q) => free(q) - free(p))[0];
-    return free(best) >= 42 ? best : null;
-  };
-  const legs = [[yF, yF + 95], [yR - 70, yR]], ys = legs.map(([y0, y1]) => bolt(y0, y1));
-  const feet = legs.map(([y0, y1]) => Math.ceil(Math.max(zAt(y0), zAt(y1)) + 8));
-  return { a0, a1, n, step, joints, bolts: ys.every((y) => y !== null) ? ys : null, feet, at, zAt, legs };
+  const legs = [[yF, yF + 95], [yR - 70, yR]], feet = legs.map(([y0, y1]) => Math.ceil(Math.max(zAt(y0), zAt(y1)) + 6));
+  const atBolt = (y) => Math.asin((y - yc) / (R - BOLT)), zBolt = (y) => R - (R - BOLT) * Math.cos(atBolt(y));   // on the line of the bolts
+  // front and rear end a little further out until every bolt stays ≥ 42 mm from the joints and from the end of the leg
+  let best = null;
+  for (let e0 = 0; e0 <= 60; e0 += 10) for (let e1 = 0; e1 <= 80; e1 += 10) {
+    const a0 = at(yF - 60 - e0), a1 = Math.max(at(yR + 200), rad(30)) + e1 / R;   // the rear end decides how far the chair can rock back
+    const n = Math.max(4, Math.ceil(((a1 - a0) * R) / 250)), step = (a1 - a0) / n;
+    const joints = [Array.from({ length: n + 1 }, (_, i) => a0 + i * step), [a0, ...Array.from({ length: n }, (_, i) => a0 + (i + 0.5) * step), a1]];
+    const inner = joints.flatMap((l) => l.slice(1, -1)), free = (y) => Math.min(...inner.map((q) => Math.abs(q - atBolt(y)) * (R - BOLT)));
+    const bolts = legs.map(([y0, y1], i) => Array.from({ length: y1 - y0 - 43 }, (_, k) => y0 + 22 + k).filter((y) => zBolt(y) - feet[i] >= 41).sort((p, q) => free(q) - free(p))[0]);
+    const room = Math.min(...bolts.map((y) => (y === undefined ? 0 : free(y))));
+    if (!best || room > best.room + 3) best = { room, a0, a1, n, step, joints, bolts };
+  }
+  return { ...best, bolts: best.room >= 42 ? best.bolts : null, feet, at, atBolt, zBolt, legs };
 }
 
 /** One runner: two layers of short boards on edge, against the inside of the legs. */
 function runner(c, s) {
-  const { b, xi, yc, R, joints, bolts, at, step } = c, x0 = xi + 45 - 2 * T, r1 = R - RUNNER, pt = (a, r) => [yc + r * Math.sin(a), R - r * Math.cos(a)];
+  const { b, xi, yc, R, joints, bolts, step } = c, x0 = xi + 45 - 2 * T, r1 = R - RUNNER, pt = (a, r) => [yc + r * Math.sin(a), R - r * Math.cos(a)];
   b.begin('Runner', 'two layers of short boards 21 × 118, joints staggered, glued and screwed; sawn to the arc afterwards');
   joints.forEach((js, k) => {
     const x = s > 0 ? x0 + k * T : -(x0 + k * T) - T;
@@ -81,18 +81,19 @@ function runner(c, s) {
   const all = [...new Set(joints.flat().map((q) => q.toFixed(6)))].map(Number).sort((p, q) => p - q);
   for (let i = 0; i + 1 < all.length; i++) for (const [f, r] of [[0.3, R - 28], [0.7, R - 72]]) {
     const a = all[i] + f * (all[i + 1] - all[i]), [y, z] = pt(a, r);
-    if (bolts.some((yb) => Math.hypot(y - yb, z - pt(at(yb), R - 66)[1]) < 22)) continue;
+    if (bolts.some((yb) => Math.hypot(y - yb, z - c.zBolt(yb)) < 22)) continue;
     b.screw({ pos: [s * x0, y, z], dir: [s, 0, 0], through: T, receive: T, insertion: 14, type: 'woodScrew', label: 'runner layers (from inside, + glue)' });
   }
   b.glue(6);
   b.end();
   // to the legs: a carriage bolt with its head outside, and two screws from inside
   bolts.forEach((yb, i) => {
-    const [y0, y1] = c.legs[i], [, zb] = pt(at(yb), R - 66);
+    const [y0, y1] = c.legs[i], zb = c.zBolt(yb);
     b.bolt({ pos: [s * (xi + ARM), yb, zb], dir: [-s, 0, 0], clamp: 45 + 2 * T, label: 'leg–runner' });
-    for (const [y, r] of [[y0 + 14, R - 80], [y1 - 14, R - 80]]) {
-      if (Math.abs(y - yb) < 16) continue;
-      b.screw({ pos: [s * x0, y, pt(at(y), r)[1]], dir: [s, 0, 0], through: 2 * T, receive: 45, insertion: 35, type: 'structuralScrew5', label: 'runner–leg (from inside, + glue)' });
+    for (const [y, r] of [[y0 + 14, R - 86], [y1 - 14, R - 86]]) {
+      const z = R - Math.sqrt(r * r - (y - yc) ** 2);
+      if (Math.hypot(y - yb, z - zb) < 18) continue;
+      b.screw({ pos: [s * x0, y, z], dir: [s, 0, 0], through: 2 * T, receive: 45, insertion: 35, type: 'structuralScrew5', label: 'runner–leg (from inside, + glue)' });
     }
     b.glue(1);
   });
@@ -100,7 +101,7 @@ function runner(c, s) {
 
 /** Seat: front and rear rail with corner blocks, boards across between the side rails on corner cleats. */
 function seat(c) {
-  const { b, A, xi, yF, zs, zS, V } = c, y0 = yF + 45, y1 = V.yAt(zS, BACK.board + BACK.rail) - 2, zb = zs - T, yE = V.yAt(zb, BACK.board + BACK.rail) - 4;
+  const { b, A, xi, yF, zs, zS, V } = c, y0 = yF + 45, y1 = V.yAt(zS, BACK.board + BACK.rail) - 2, zb = zs - T, yE = Math.min(V.yAt(zb, BACK.board + BACK.rail) - 4, y1);
   A.block('Front seat rail', '45x95', [-(xi + 45), yF, zS], [xi + 45, y0, zs], { visible: 'front', remark: 'round over the top edge well: the hollow of the knees rests on it' });
   A.block('Rear seat rail', '45x95', [-xi, y1 - 45, zS], [xi, y1, zb], { rip: 95 - T, ripCuts: 1, remark: 'under the seat boards' });
   for (const s of [-1, 1]) for (const [y, e] of [[y0, -1], [y1 - 90, 1]])
@@ -141,7 +142,7 @@ function finish(c) {
   b.bending({ name: 'Back rails (leaning with 40 kg)', L: 2 * xi, t: 45, w: 70, n: 2, P: 400 });
   // the runner between its rear end and the rear leg, with the whole weight on the end; one of the two layers has a joint there
   b.bending({ name: 'Runner (rocked back, 120 kg on the ends of both runners; only one layer counted)', L: (a1 - c.at(c.bolts[1])) * R, t: RUNNER, w: T, P: 600, kind: 'cantilever' });
-  if (empty > 12 || empty < -4) b.message('warning', `Without a person the chair leans ${z(Math.abs(empty))}° ${empty > 0 ? 'back' : 'forward'}. Change the radius or the seat depth.`);
+  if (empty > 14 || empty < -4) b.message('warning', `Without a person the chair leans ${z(Math.abs(empty))}° ${empty > 0 ? 'back' : 'forward'}. Change the radius or the seat depth.`);
   b.message('info', 'Keep feet, small children and pets away from the runners while you rock, and keep 40 cm free behind the chair. The runners leave marks on soft floors: glue a strip of felt or leather under them.');
   b.size('front', [-X, 0, 0], [X, 0, 0], 'h', 'lower', 0);
   b.size('front', [-xi, 0, zArm + T], [xi, 0, zArm + T], 'h', 'upper', 0);
