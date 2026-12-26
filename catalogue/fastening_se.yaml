@@ -121,6 +121,7 @@ hardware:   # Byggmax 2026-11-30 (krok-och-ogla, katting, vinkeljarn); "från" p
   railStop:     {name: "End stop on the rail", name_sv: "Ändstopp", price_st: 0, remark: "in the sliding door set"}
   floorGuide:   {name: "Floor guide", name_sv: "Golvstyrning", price_st: 0, remark: "in the sliding door set"}
   flushPull:    {name: "Flush pull handle, let in, black", name_sv: "Skålhandtag för skjutdörr", price_st: 129, remark: "indicative"}
+  magnetCatch:  {name: "Magnetic door catch, 6 kg", name_sv: "Magnetlås 6 kg", price_st: 25, remark: "indicative"}
   stoneWool45:  {name: "Stone wool batts for studs, 45 mm, per m²", name_sv: "Stenull regelskiva 45 mm per m²", price_st: 45, remark: "Hornbach 2026-12-26 (Rockwool Flexibatts 37, 565 wide, 44.90 kr/m²)"}
   stoneWool70:  {name: "Stone wool batts for studs, 70 mm, per m²", name_sv: "Stenull regelskiva 70 mm per m²", price_st: 70, remark: "indicative, from the price of 45 mm"}
   stoneWool95:  {name: "Stone wool batts for studs, 95 mm, per m²", name_sv: "Stenull regelskiva 95 mm per m²", price_st: 95, remark: "indicative, from the price of 45 mm"}

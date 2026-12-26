@@ -19,6 +19,11 @@ import swingBench from './swingBench.js';
 import sunLounger from './sunLounger.js';
 import bunkBed from './bunkBed.js';
 import { designs as innerStairs } from './innerStairs.js';
+import partitionWall from './partitionWall.js';
+import slidingDoor from './slidingDoor.js';
+import wainscoting from './wainscoting.js';
+import timberFloor from './timberFloor.js';
+import eavesCupboard from './eavesCupboard.js';
 import treeBench from './treeBench.js';
 import skiStand from './skiStand.js';
 import foldingPicnicTable from './foldingPicnic.js';
@@ -71,7 +76,7 @@ export const designs = [
   swingBench, planter,
   sideTable, tvUnit, coffeeTableFlap, slimChair,
   wineRack, wallWineRack, foldingSawhorse,
-  ...innerStairs,
+  ...innerStairs, partitionWall, slidingDoor, wainscoting, timberFloor, eavesCupboard,
   ...tables, ...chairs,
   ...cabinets,
   ...kitchenCabinets,

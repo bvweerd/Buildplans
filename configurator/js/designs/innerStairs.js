@@ -96,7 +96,7 @@ function staircaseStringers({ p, b, A, S, W, closed }, open) {
   const poly = [[ua, 0], [foot, 0], [end, lower(end)], [end, H], [(H - m - r) / k, H], [ua, r + m + ua * k]];
   for (const [v0, vi, s, isOpen] of [[0, T, 1, open.right], [W - T, W - T, -1, open.left]]) {
     A.part('Stringer', `45x${HIGH}`, poly.map(([u, z]) => [u, v0, z]), [0, 1, 0], [1, 0, k], { angleA: phi, angleB: phi, remark: `slope ${phi}°; foot sawn level and plumb, upper end plumb${p.connection === 'housed' ? '; rout the housings for the treads 15 mm deep, left and right mirrored' : ''}` });
-    b.angleBracket({ c: A.p(closed ? 110 : 60, vi, 0), nA: A.d(0, s, 0), nB: [0, 0, 1], explanation: 'stringers on the floor, inside under the first tread' });
+    b.angleBracket({ c: A.p(110, vi, 0), nA: A.d(0, s, 0), nB: [0, 0, 1], explanation: 'stringers on the floor, inside under the first tread' });
     b.angleBracket({ c: A.p(end, vi, H - r - 21), nA: A.d(0, s, 0), nB: A.d(-1, 0, 0), explanation: 'stringers on the trimmer of the upper floor, under the top bearer' });
     if (isOpen) continue;
     for (let i = 1; i < n; i += Math.max(1, Math.floor(600 / g))) b.hole({ pos: A.p((i - 1) * g + 150, vi, i * r - T - 60), dir: A.d(0, -s, 0), d: 10, L: T, label: WALL_SCREW });
@@ -150,7 +150,7 @@ function staircaseRails({ p, b, A, S, W }, open) {
   for (const [isOpen, v, side] of [[open.right, 0, -1], [open.left, W, 1]]) {
     if (isOpen) {
       b.begin('Railing', 'posts bolted to the stringer, balusters screwed from the inside');
-      stairRailing(A, S, { v, side, h, top: { u: S.end }, baluster: '21x43', cleat: p.connection === 'housed' ? 0 : T, twoScrews: true });
+      stairRailing(A, S, { v, side, h, top: { u: S.end }, baluster: '21x43', cleat: p.connection === 'housed' ? 0 : T, indoors: true });
       b.end();
       continue;
     }
