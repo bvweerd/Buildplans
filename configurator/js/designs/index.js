@@ -37,6 +37,7 @@ import { designs as wall } from './wall.js';
 import { designs as gardenStorage } from './gardenStorage.js';
 import { designs as pergolas } from './pergola.js';
 import { designs as animals } from './animals.js';
+import { designs as kidsAndAnimals } from './kidsAndAnimals.js';
 import sandpit from './sandpit.js';
 import compostBin from './compostBin.js';
 import { designs as kitchenGarden } from './kitchenGarden/index.js';
@@ -69,6 +70,7 @@ export const designs = [
   workbench,
   picnicTable, foldingPicnicTable, gardenBench, loungeBench, cornerLoungeBench, sunLounger, treeBench, skiStand, ...frames,
   swingBench, planter,
+  ...kidsAndAnimals,
   sideTable, tvUnit, coffeeTableFlap, slimChair,
   wineRack, wallWineRack, foldingSawhorse,
   ...tables, ...chairs,
