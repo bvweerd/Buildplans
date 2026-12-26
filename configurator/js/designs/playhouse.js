@@ -34,7 +34,8 @@ export default {
     const zF = raisedFloor(b, { X, Y, joist: p.depth > 1800 ? 120 : 95, skidAt: (i, n) => i % 2 === 0 || i === n - 1 });
     const Zt = zF + p.wallHeight;
     const zU = (y) => Zt + (Y - Math.abs(y)) * ta, zT = (y) => zU(y) + RH / ca;   // underside and top of the rafters
-    const dw = 600, dh = Math.min(1150, p.wallHeight - S - 70 - 45);
+    // the door opens outwards: its top (14 mm above the frame opening) stays 20 mm below the rafter ends at the eaves
+    const dw = 600, dh = Math.floor(Math.min(1150, p.wallHeight - S - 70 - 45, p.wallHeight - (TB + OV) * ta - 34));
     const k = { b, p, X, Y, ta, ca, sa, zF, Zt, zU, zT, dw, dh };
     walls(k); door(k); roof(k); report(k);
   },
