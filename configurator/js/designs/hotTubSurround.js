@@ -72,8 +72,9 @@ function wall(k, A, { u0, u1, b0, b1, hatch, name }) {
   for (const z of zl) A.block('Hatch ledge', '28x70', [La, -28, z], [-La, 0, z + R]);
   boards(-h - 18, h + 18, z0, z1, 'Hatch board', zl.map((z) => ({ v: -28, z: z + R / 2 })));
   b.end();
-  for (const s of [-1, 1]) for (const z of [zl[0] + 95, zl[1] - 25]) A.screw([s * (h + 10), BT, z], [0, -1, 0], { through: BT, receive: S, insertion: 35, type: 'structuralScrew5', label: 'hatch–stud (with washer: undo these to open)' });
-  for (const s of [-1, 1]) A.b.hole({ pos: A.p(s * 60, BT, hf - 3 * R - 60), dir: A.d(0, -1, 0), d: 30, L: BT, label: 'finger hole to lift the hatch' });
+  for (const s of [-1, 1]) for (const z of [zl[0] + 95, zl[1] - 25]) A.screw([s * (h + 10), BT, z], [0, -1, 0], { through: BT, receive: S, insertion: 35, type: 'structuralScrew5', label: 'hatch–stud (with washer)' });
+  const us = evenLaths(-h - 18, h + 18, 95, 8).u, mid = Math.floor(us.length / 2);                    // in the middle of two boards beside the centre
+  for (const u of [us[mid - 1] + 47.5, us[us.length - mid] + 47.5]) A.b.hole({ pos: A.p(u, BT, hf - 3 * R - 60), dir: A.d(0, -1, 0), d: 30, L: BT, label: 'finger hole to lift the hatch' });
 }
 
 function walls(k) {

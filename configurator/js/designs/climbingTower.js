@@ -18,9 +18,9 @@ const PW = 95, S = 45, RH = 145, DT = 28, JW = 70, RAIL = 70, BT = 22, DG = 800,
 /** Clear width of the openings: slide (± 490 wide), ladder, climbing wall. */
 const OPEN = { slide: 520, ladder: 520, wall: 700 };
 
-/** Upright boards over a … e, at most 80 mm between them: [[start, width], …]; one board alone in the middle. */
+/** Upright boards over a … e, at most 86 mm between them: [[start, width], …]; one board alone in the middle. */
 function uprights(a, e) {
-  const n = Math.max(1, Math.ceil((e - a + 80) / 175 - 1e-6)), w = Math.min(95, (e - a - 5 * (n - 1)) / n);
+  const n = Math.max(1, Math.ceil((e - a + 86) / 181 - 1e-6)), w = Math.min(95, (e - a - 5 * (n - 1)) / n);
   return n === 1 ? [[(a + e - w) / 2, w]] : Array.from({ length: n }, (_, i) => [a + (i * (e - a - w)) / (n - 1), w]);
 }
 
@@ -78,7 +78,7 @@ function platform(k) {
 function barrier(k, { A, c, long, open }) {
   const { b, zr, zB, Hp, xj, sides } = k, end = long ? c + PW : c - S, w = open ? OPEN[open] : 0, through = open === null || open === 'slide';
   const zTop = through ? zB : Hp + 950, zLow = open === 'ladder' ? Hp - 330 : zr - 30, taken = long ? xj : [];
-  b.begin('Barrier', 'rail inside, upright boards outside, screwed from inside');
+  b.begin({ slide: 'Barrier at the slide', ladder: 'Barrier at the ladder', wall: 'Barrier at the climbing wall' }[open ?? ''] ?? 'Closed barrier', 'rail inside, upright boards outside, screwed from inside');
   const runs = through ? [[-end, end]] : [[-end, -w / 2], [w / 2, end]];
   for (const [a, e] of runs) A.block('Barrier rail', '45x70', [a, -S, zB - RAIL], [e, 0, zB], { remark: 'round over the edges' });
   if (long) for (const s of [-1, 1]) for (const [e, z] of [[18, 20], [47, 50], [76, 20]]) A.screw([s * (c + e), -S, zB - RAIL + z], [0, 1, 0], { through: S, receive: PW, insertion: 45, type: 'structuralScrew5', label: 'barrier rail–post (from inside)' });
@@ -210,7 +210,8 @@ function report({ b, p, X, Hp, cx, cy, xj }) {
 
 function texts(k) {
   const { b, p, X, Y, Hp, zB, zr, out, foot, cy } = k, long = Math.round(cy + out + cy + foot);
-  b.infoLine('Outside dimension (L × D × H)', `${Math.round(2 * (k.xv ?? X))} × ${Math.round(2 * (k.yE ?? Y))} × ${Math.round(k.zTop ?? zB + 60)} mm; with slide and ladder ${long} mm deep`);
+  b.infoLine('Outside dimension (L × D × H)', `${Math.round(2 * (k.xv ?? X))} × ${Math.round(2 * (k.yE ?? Y))} × ${Math.round(k.zTop ?? zB + 60)} mm`);
+  b.infoLine('With slide and ladder', `${long} mm deep`);
   b.infoLine('Platform', `${2 * X - 2 * PW} × ${2 * cy} mm at ${Hp} mm, barrier ${p.barrier} mm (at least 600)`);
   b.infoLine('Openings in the barrier', `${Math.round(k.gap)} mm between the boards (less than 89); at the slide, ladder and climbing wall more than 230 mm`);
   b.infoLine('Ladder', `${k.nR} rungs, ${Math.round(k.rung)} mm apart (at most 310), ${Math.round(k.rung - S)} mm clear (more than 230)`);

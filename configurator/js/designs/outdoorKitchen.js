@@ -84,8 +84,12 @@ function frame(k) {
       b.block({ name: 'Splice board', section: '45x95', min: [x - PW / 2, ya, zb - 230], max: [x + PW / 2, ya + S, zb + hb - 25], chamfer: { direction: [0, 0, -1], size: 20 }, remark: 'joins beam and post' });
       for (const z of [-185, -110, -40, 35, hb / 2, hb - 60]) for (const d of [-25, 25]) b.screw({ pos: [x + d, face, zb + z + (d > 0 ? 9 : 0)], dir: [0, -side, 0], through: S, receive: 90, insertion: S, type: 'structuralScrew5', label: 'splice board–post and beam' });
     }
-    for (const [x, e] of [[-X + PW, 1], [X - PW, -1]]) knee(b, { size: '45x95', corner: [x, y0 + S / 2, zb], post: [0, 0, -1], beam: [e, 0, 0], r: side > 0 ? KNEE : Math.min(KNEE, zbR - high - 15), n: [0, 1, 0], remark: 'both ends 45°, against post and beam',
+    for (const [x, e] of [[-X + PW, 1], [X - PW, -1]]) {
+      // rear: above the screen and short of the next post; with a post close by the screen itself braces the row
+      const room = Math.abs(e > 0 ? xs[1] - xs[0] : xs.at(-1) - xs.at(-2)) - PW - 10, r = side > 0 ? KNEE : Math.min(KNEE, zbR - high - 15, room);
+      if (r >= 250) knee(b, { size: '45x95', corner: [x, y0 + S / 2, zb], post: [0, 0, -1], beam: [e, 0, 0], r, n: [0, 1, 0], remark: 'both ends 45°, against post and beam',
       fastening: { a: 60, k: 45, spread: [-10, 10], post: { receive: PW, insertion: 45, type: 'structuralScrew5', label: 'knee brace–post' }, beam: { receive: 90, insertion: 45, type: 'structuralScrew5', label: 'knee brace–beam' } } });
+    }
   }
   const A = axes(b, { o: [0, Y - PW, 0], u: [1, 0, 0], v: [0, -1, 0] });
   for (let i = 0; i + 1 < rear.length; i++) {
