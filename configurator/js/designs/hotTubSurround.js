@@ -170,7 +170,7 @@ function texts(k, n) {
   b.size('front', [-X, 0, 0], [X, 0, 0], 'h', 'lower', 1); b.size('front', [-p.stepWidth / 2, 0, 0], [p.stepWidth / 2, 0, 0], 'h', 'lower', 0);
   b.size('front', [-X, 0, 0], [-X, 0, H], 'v', 'left', 0);
   b.size('side', [0, -Y, 0], [0, Y, 0], 'h', 'lower', 0); b.size('side', [0, -Y - 6 - n * GOING, 0], [0, -Y - 6, 0], 'h', 'lower', 0);
-  b.size('top', [-p.tubLength / 2, 0, 0], [p.tubLength / 2, 0, 0], 'h', 'lower', 0);
+  b.size('upper', [-p.tubLength / 2, 0, 0], [p.tubLength / 2, 0, 0], 'h', 'lower', 0);
   b.step('Pour or lay the slab, let the tub be placed and connected, and fill it once to test it before you build round it.');
   b.step('Assemble the four wall frames flat: studs between the rails, 600 mm apart, and two studs beside the hatch. Stand them round the tub and screw the corners.');
   b.step('Screw the wall boards from inside before the walls go up, except the outer board at each corner. Then the last boards, and the rim from below.');
