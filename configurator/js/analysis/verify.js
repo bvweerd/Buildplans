@@ -253,7 +253,7 @@ function crossingsAndHardware(res, k) {
     const lo = [0, 1, 2].map((i) => Math.min(...P.map((p) => p[i]))), hi = [0, 1, 2].map((i) => Math.max(...P.map((p) => p[i])));
     const out = new Set();
     for (const e of res.model.hardwareItems ?? []) {
-      if (/wall|gable|house/i.test(`${e.explanation ?? ''} ${e.label}`) || ['footPad', 'footingAnchor40', 'footingAnchor65', 'foldingConsole', 'castor'].includes(e.id)) continue;
+      if (/wall|gable|house/i.test(`${e.explanation ?? ''} ${e.label}`) || ['footPad', 'footingAnchor40', 'footingAnchor65', 'foldingConsole', 'castor', 'castor100'].includes(e.id)) continue;
       const W = [e.n[1] * e.as[2] - e.n[2] * e.as[1], e.n[2] * e.as[0] - e.n[0] * e.as[2], e.n[0] * e.as[1] - e.n[1] * e.as[0]], [l, w] = e.size;
       const farOff = Math.max(...[[-0.5, -0.5], [0.5, -0.5], [0.5, 0.5], [-0.5, 0.5]].flatMap(([a, c]) => { const p = add(add(e.pos, mul(e.as, a * l)), mul(W, c * w)); return [0, 1, 2].map((i) => Math.max(lo[i] - p[i], p[i] - hi[i])); }));
       if (farOff > 3) out.add(e.label);
