@@ -3,30 +3,13 @@
 import { axes } from '../blocks/basis.js';
 import { fits } from '../blocks/beam.js';
 import { framedDoor } from '../blocks/door.js';
-import { finishParameter, fixMatParameter, number, sizeChoice, WIND_QP, windParameter } from '../blocks/parameters.js';
+import { digIn, groundPost, stopLath, windLoad } from '../blocks/groundPost.js';
+import { finishParameter, fixMatParameter, number, sizeChoice, windParameter } from '../blocks/parameters.js';
 import { parseSize } from '../core/catalogue.js';
 import { bendingStrength, GAMMA_D } from '../core/strength.js';
 
 const PW = 95, RT = 45, RW = 95, CLEAR = 50;
 const MATERIAL = ['pressureTreated', 'deckingBoards'];
-/** Wind on a fence: reference period 15 years (EN 1991-1-4 (4.2), as in blocks/parameters.js) – a fence can be replaced. */
-const PERIOD = 0.86;
-/** Force coefficient: closed screen 1.2 (EN 1991-1-4 7.4.1, away from the free end), open screen 1.6 × closedness. */
-const shape = (closed) => (closed >= 0.8 ? 1.2 : 1.6 * closed);
-/** Wind on the screen in N/mm². */
-const windLoad = (wind, closed) => WIND_QP[wind] * PERIOD * shape(closed) * 1e-3;
-
-/** Depth of a post in the ground: about 0.42 × the height above it, at least 700 mm. */
-const digIn = (H) => Math.max(700, Math.ceil((0.42 * H) / 50) * 50);
-
-/** Post in the ground with its footing; z = 0 is the ground. */
-function groundPost(b, { x, y0, top, dg, name, chamfer = undefined, remark }) {
-  const d = b.block({ name, section: '95x95', groups: ['pressureTreated'], min: [x - PW / 2, y0, -dg], max: [x + PW / 2, y0 + PW, top], chamfer, remark });
-  const poly = Array.from({ length: 16 }, (_, i) => [x + 125 * Math.cos((i * Math.PI) / 8), y0 + PW / 2 + 125 * Math.sin((i * Math.PI) / 8), -dg]);
-  b.cladding({ name: 'Concrete footing', poly, n: [0, 0, 1], as: [1, 0, 0], t: dg - 40, colour: '#b9b6ae', seeThrough: 0.5 });
-  return d;
-}
-
 /** Permit rule: PBL chapter 9 section 19, as amended by Lag (2025:974); Boverket, read 2026-12-26. */
 function fencePermit(b, H, open) {
   if (H > 1800) b.message('warning', 'Sweden, inside a detailed plan (detaljplan): a closed fence (plank) higher than 1.8 m needs a building permit (bygglov).', 'permit.required');
@@ -252,12 +235,6 @@ export const gardenGate = {
 function closedBoards(a, c, w) {
   const n = Math.ceil((c - a + 5) / (w + 5)), bw = (c - a - (n - 1) * 5) / n;
   return Array.from({ length: n }, (_, i) => [a + i * (bw + 5), a + i * (bw + 5) + bw]);
-}
-
-function stopLath(b, { x, s, y0, z0, z1 }) {
-  b.block({ name: 'Stop lath', section: '28x45', min: [Math.min(x, x + s * 45), y0, z0], max: [Math.max(x, x + s * 45), y0 + 28, z1], remark: 'the leaf closes against it' });
-  const n = Math.ceil((z1 - z0 - 200) / 400) + 1;
-  for (let i = 0; i < n; i++) b.screw({ pos: [x + s * 45, y0 + 14, z0 + 100 + (i * (z1 - z0 - 200)) / (n - 1)], dir: [-s, 0, 0], through: 45, receive: PW, insertion: 45, type: 'structuralScrew5', label: 'stop lath–gate post' });
 }
 
 export const designs = [fence, gardenGate];
