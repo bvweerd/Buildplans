@@ -70,7 +70,7 @@ function battens(c, A, name, open, rails = [], extra = []) {
     let poly = [[u0, z0], [u0 + ts, z0], [u0 + ts, z1], [u0, z1]];
     if (slope) for (const s of [-1, 1]) poly = clip(poly, [s * ta, 1], zTop + yw * ta + hS / ca - 2);
     const top = Math.max(...poly.map((q) => q[1]));
-    A.part('Batten', '28x45', poly.map(([u, z]) => [u, -gap, z]), [0, 1, 0], [0, 0, 1], { groups: ['batten'], length: top - z0, remark: 'upright on the stud, keeps the ventilated gap open' });
+    A.part('Cladding batten', '28x45', poly.map(([u, z]) => [u, -gap, z]), [0, 1, 0], [0, 0, 1], { groups: ['batten'], length: top - z0, remark: 'upright on the stud, keeps the ventilated gap open' });
     const n = Math.max(2, Math.ceil((top - z0 - 160) / 500) + 1), e = Math.min(80, (top - z0) / 4);
     for (let i = 0; i < n; i++) { const z = z0 + e + (i * (top - z0 - 2 * e)) / (n - 1); A.screw([u0 + ts / 2 + (i % 2 ? 7 : -7), -gap, z], [0, 1, 0], { through: gap, receive: 45, insertion: 42, type: 'structuralScrew5', label: 'batten–stud' }); }
   };
