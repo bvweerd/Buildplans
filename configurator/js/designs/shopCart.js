@@ -78,18 +78,17 @@ function handle({ b, X, Y, hp, st }) {
 
 /** Drawers over the full width, fronts in the plane of the rails; returns how many fit. */
 function drawers(c) {
-  const { p, b, X, Y, hp, zFoot, st } = c, A = axes(b), z1 = hp - 73, room = z1 - (zFoot + 92) - 150, hF = 150;
-  const n = Math.min(p.drawers, Math.floor(room / hF));
+  const { p, b, X, Y, hp, zFoot, st } = c, A = axes(b), z1 = hp - 73, room = z1 - (zFoot + 92) - 150;
+  const n = Math.min(p.drawers, Math.floor(room / 120)), hF = Math.min(150, Math.floor(room / n));   // fronts 120–150 high
   if (n < p.drawers) b.adjusted(`Drawers ${p.drawers} → ${n}: at least 150 mm stays free above the lower shelf.`);
   const u = st.xLeg - 21, y0 = -Y + 21, NL = runnerLength(st.yInner - y0 - 5);
-  for (let i = 0; i < n; i++) {
-    const front = { x0: -X + 3, x1: X - 3, z0: z1 - (i + 1) * hF + 3, z1: z1 - i * hF };
-    const d = drawer(A, { u0: -u, u1: u, y0, NL, front, low: front.z0 + 12, high: front.z1 - 12 });
-    for (const s of [-1, 1]) {
-      A.block('Runner bearer', '21x69', [Math.min(s * u, s * (u + 21)), y0, d.zRunner - 34.5], [Math.max(s * u, s * (u + 21)), st.yInner, d.zRunner + 34.5]);
-      for (const y of [-(st.yInner - 22.5), st.yInner - 22.5]) for (const dz of [-24, 24]) A.screw([s * u, y, d.zRunner + dz], [s, 0, 0], { through: 21, receive: 70, insertion: 34, type: 'woodScrew', label: 'runner bearer–leg' });
-    }
+  const fronts = Array.from({ length: n }, (_, i) => ({ x0: -X + 3, x1: X - 3, z0: z1 - (i + 1) * hF + 3, z1: z1 - i * hF }));
+  for (const f of fronts) for (const s of [-1, 1]) {        // all bearers first: the drawers hang on them
+    const zr = f.z0 + 47;                                    // middle of the runner, as drawer() places it
+    A.block('Runner bearer', '21x69', [Math.min(s * u, s * (u + 21)), y0, zr - 34.5], [Math.max(s * u, s * (u + 21)), st.yInner, zr + 34.5]);
+    for (const y of [-(st.yInner - 22.5), st.yInner - 22.5]) for (const dz of [-24, 24]) A.screw([s * u, y, zr + dz], [s, 0, 0], { through: 21, receive: 70, insertion: 34, type: 'woodScrew', label: 'runner bearer–leg' });
   }
+  for (const f of fronts) drawer(A, { u0: -u, u1: u, y0, NL, front: f, low: f.z0 + 12, high: f.z1 - 12 });
   c.NL = NL;
   return n;
 }

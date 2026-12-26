@@ -78,10 +78,16 @@ function legs(c) {
     const end = { receive: T, insertion: 38, type: 'structuralScrew5' };
     knee(b, { size: '45x70', corner: [x, -IN, zu], post: [0, 0, -1], beam: [-s, 0, 0], r: R, n: [0, 1, 0], fastening: { a: 62, k: 50, spread: [-10, 10], post: { ...end, label }, beam: { ...end, label: 'knee brace–beam' } } });
   };
-  brace(frame(1), 1, 'knee brace–cross rail');
-  if (p.legs === '4') { brace(frame(-1), -1, 'knee brace–cross rail'); return; }
+  const rear = frame(1);
+  if (p.legs === '4') {
+    const front = frame(-1);
+    brace(rear, 1, 'knee brace–cross rail');
+    brace(front, -1, 'knee brace–cross rail');
+    return;
+  }
   b.block({ name: 'Front leg', section: '45x95', min: [-X, -IN, 0], max: [-X + W, IN, zB], remark: 'in the slot of the beam, top flush' });
   for (const [dx, dz] of [[45, 65], [70, 42]]) b.bolt({ pos: [-X + dx, -OUT, zB - dz], dir: [0, 1, 0], clamp: 3 * T, d: 10, label: 'beam–front leg' });
+  brace(rear, 1, 'knee brace–cross rail');
   brace(-X + W, -1, 'knee brace–front leg');
 }
 

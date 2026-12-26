@@ -41,7 +41,7 @@ export default {
 /** Sides, top and bottom of two glued boards, dowelled; French cleat, rails and side posts behind the back. */
 function carcass(c) {
   const { b, X, D, H, xi, z1, zi, zt, zc, w } = c, size = `21x${w}`;
-  b.begin('Carcass', 'sides, top and bottom of two glued boards; dowelled, with the rails, the cabinet cleat and the side posts at the rear');
+  b.begin('Carcass', 'dowelled box with rails, cleat and posts at the rear, back boards, shelves and tool rails');
   for (const i of [0, 1]) {
     const y0 = -D + i * w, extra = { glued: true };
     for (const x of [-X, xi]) b.block({ name: 'Side', section: size, min: [x, y0, Z0], max: [x + T, y0 + w, z1], ...extra });
@@ -69,7 +69,6 @@ function carcass(c) {
   b.glue(4);
   b.glueSeamLine([-xi + 60, -K, zt - K], [xi - 60, -K, zt - K]);
   b.glue(1);
-  b.end();
 }
 
 /** Upright back boards, shelves for planes, and rails with hooks above them. */
@@ -86,12 +85,12 @@ function backAndShelves(c) {
   if (n < p.shelves) b.adjusted(`Shelves ${p.shelves} → ${n}: at least 300 mm of height stays free to hang tools.`);
   for (let i = 1; i <= n; i++) {
     const z = zi + i * SHELF + (i - 1) * T, qs = distribution(-D + 10, -BACK, deep > 118 ? 95 : 118, 0, 'equal'), ws = parseSize(deep > 118 ? '21x95' : '21x118').w;
-    for (const q of qs) b.block({ name: 'Shelf', section: `21x${ws}`, rip: q.rip, ripCuts: q.rip ? 1 : 0, min: [-xi, q.a0, z], max: [xi, q.a1, z + T], visible: 'upper', ...(qs.length > 1 ? { glued: true } : {}) });
-    if (qs.length > 1) b.glue(qs.length - 1);
     for (const s of [-1, 1]) {
       const k = cornerCleat(axes(b, { u: [0, 1, 0], v: [1, 0, 0] }), { name: 'Shelf cleat', u0: -D + 18, u1: -BACK, v: s * xi, side: -s, z, outside: false, receive: T, label: 'shelf cleat–side (+ glue)' });
       for (const y of [-D + 45, -BACK - 28]) k.lower(y, { receive: T, label: 'shelf–cleat (from below)' });
     }
+    for (const q of qs) b.block({ name: 'Shelf', section: `21x${ws}`, rip: q.rip, ripCuts: q.rip ? 1 : 0, min: [-xi, q.a0, z], max: [xi, q.a1, z + T], visible: 'upper', ...(qs.length > 1 ? { glued: true } : {}) });
+    if (qs.length > 1) b.glue(qs.length - 1);
     for (const q of boards) if (q.a0 > -xi + K && q.a1 < xi - K) for (const f of [0.3, 0.7]) b.screw({ pos: [q.a0 + f * (q.a1 - q.a0), -K, z + T / 2], dir: [0, -1, 0], through: T, receive: 90, insertion: 34, type: 'woodScrew', label: 'back board–shelf (from behind)' });
   }
   c.shelves = n;
@@ -103,6 +102,7 @@ function backAndShelves(c) {
     toolRail(b, { name: 'Tool rail', size: '21x43', x0: -xi, x1: xi, y: -BACK, z, boards, dir: 1 });
     toolsShown(b, { x0: -xi + 40, x1: xi - 40, y: -BACK - T, z: z - 8, room: (zt - c.free - 60) / rows - 60, dir: 1, kg: 0, start: i });
   }
+  b.end();
 }
 
 /** Rail with hooks across the boards; screwed from inside, where only you see the screws. dir: +1 = on the back, −1 = in a door. */
@@ -164,8 +164,8 @@ function finishCabinet(c, body, doors) {
   const { p, b, X, H, D, xi, z1, zi, zc, wall } = c, a = xi - K - 5, d = Number(p.door) + T, zl = zc - 50;
   b.part({ name: 'Wall cleat', section: '45x95', poly: [[-a, 0, zl], [a, 0, zl], [a, 0, zc], [-a, 0, zc]], n: [0, -1, 0], as: [1, 0, 0], translate: [[0, 0, 0], [0, 0, 0], [0, 0, K], [0, 0, K]], remark: 'upper edge sawn at 45°, narrow face to the wall; screwed to the studs first' });
   for (const x of wall.xs) {
-    for (const s of [-1, 1]) b.hole({ pos: [x + s * 10, -K, zl + 24 + s * 6], dir: [0, 1, 0], d: 7, L: K, label: 'wall: screw through the wall cleat' });
-    b.hole({ pos: [x, -BACK, zi + 14], dir: [0, 1, 0], d: 7, L: BACK, label: 'wall: screw through back and lower rail, so the cabinet cannot be lifted off' });
+    for (const s of [-1, 1]) b.hole({ pos: [x + s * 10, -K, zl + 24 + s * 6], dir: [0, 1, 0], d: 7, L: K, label: 'wall screw' });
+    b.hole({ pos: [x, -BACK, zi + 14], dir: [0, 1, 0], d: 7, L: BACK, label: 'wall screw (lock)' });
   }
   if (p.lock) b.hardware({ id: 'hasp', pos: [25, -D - GAP - d, Z0 + 0.42 * H + 150], n: [0, -1, 0], as: [1, 0, 0], size: [110, 35, 4], label: 'hasp', explanation: 'over both doors, with a padlock' });
   // worst case: both doors open straight out
@@ -188,5 +188,5 @@ function finishCabinet(c, body, doors) {
   b.step('Lay the carcass face down and screw the back boards on from behind, 2 mm apart. ' + (c.shelves ? 'Then the shelf cleats and the shelves.' : ''));
   b.step('Doors: dowel and glue the frames, glue and screw the corner cleats in top and bottom. Glue the panel along the hinge stile only; drill the other screw holes 1 mm wider, so the panel can shrink and swell.');
   b.step('Screw the tool rails across the back and the doors and set the hooks where your tools need them.');
-  b.step('Take the doors off for hanging. Screw the wall cleat level to the studs, lift the cabinet over it and fix the lower rail. Then hang the doors: two people, or a box under them.');
+  b.step('Take the doors off for hanging. Screw the wall cleat level to the studs, lift the cabinet over it and screw through the back and the lower rail into the studs, so that the cabinet cannot be lifted off. Then hang the doors: two people, or a box under them.');
 }

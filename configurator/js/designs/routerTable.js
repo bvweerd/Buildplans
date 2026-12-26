@@ -51,7 +51,6 @@ function grid({ b, Y, hp, st, xo, yo }) {
 /** The sheet: from below through corner cleats at the outside and through the grid around the opening. */
 function topSheet({ b, p, hp, st, xo, yo, xs, slot }) {
   const L = p.length, W = p.width, xi = st.xInner, yi = st.yInner;
-  b.sheet({ name: 'Table top', ...PLY, min: [-L / 2, -W / 2, hp], max: [L / 2, W / 2, hp + T], visible: 'upper', remark: 'opening for the plate: see the steps; round over the edges 3 mm' });
   const A = axes(b), B = axes(b, { u: [0, 1, 0], v: [1, 0, 0] });
   for (const s of [-1, 1]) {
     for (const [u0, u1] of [[-xi, -xo - 45], [-xo, xo], [xo + 45, xi]]) {
@@ -61,10 +60,11 @@ function topSheet({ b, p, hp, st, xo, yo, xs, slot }) {
     const k = cornerCleat(B, { name: 'Top corner cleat', u0: -yi + 21, u1: yi - 21, v: s * xi, side: -s, z: hp, outside: false, receive: 45, label: 'corner cleat–rail (+ glue)' });
     for (const y of [-yi * 0.6, 0, yi * 0.6]) k.lower(y, { receive: T, label: 'table top–corner cleat (from below)' });
     for (const y of [-yo - 60, 0, yo + 60]) b.screw({ pos: [s * (xo + 32), y, hp - 70], dir: [0, 0, 1], through: 70, receive: T, insertion: 10, type: 'structuralScrew5', label: 'table top–cross rail (from below)' });
-    b.hole({ pos: [s * xs, slot[0], hp + T], dir: [0, 0, -1], d: 9, L: T, to: [s * xs, slot[1], hp + T], label: 'slot 9 mm for the fence bolt' });
+    b.hole({ pos: [s * xs, slot[0], hp + T], dir: [0, 0, -1], d: 9, L: T, to: [s * xs, slot[1], hp + T], label: 'slot for the fence' });
   }
+  b.sheet({ name: 'Table top', ...PLY, min: [-L / 2, -W / 2, hp], max: [L / 2, W / 2, hp + T], visible: 'upper', remark: 'opening for the plate: see the steps; round over the edges 3 mm' });
   const r = yo;                                              // opening through the sheet, under the plate
-  b.hole({ pos: [-xo + r, 0, hp + T], dir: [0, 0, -1], d: 2 * r, L: T, to: [xo - r, 0, hp + T], label: 'opening for the router (saw it out square, see the steps)' });
+  b.hole({ pos: [-xo + r, 0, hp + T], dir: [0, 0, -1], d: 2 * r, L: T, to: [xo - r, 0, hp + T], label: 'router opening, saw it out square' });
 }
 
 /** Fence: base and upright with a dust box behind the bit, braces, and two sliding faces. */

@@ -34,17 +34,19 @@ export default {
       b.glue(1);
     }
     if (p.shelf) {
-      b.block({ name: 'Shelf', visible: 'upper', section: '21x95', min: [x0, -95, zt], max: [x0 + L, 0, zt + 21] });
-      slots.forEach((x, i) => { if (i % 3 === 1 || (n < 5 && i === n - 2)) b.screw({ pos: [x, -1.5 * T, zf + 95], dir: [0, 0, 1], through: T, receive: 21, insertion: 14, type: 'woodScrew', label: 'ledger–shelf (from below)' }); });
+      b.begin('Shelf', 'board with a rim, glued and screwed from below');
+      b.block({ name: 'Shelf board', visible: 'upper', section: '21x95', min: [x0, -95, zt], max: [x0 + L, 0, zt + 21] });
       b.block({ name: 'Shelf rim', section: '15x27', min: [x0, -95, zt + 21], max: [x0 + L, -80, zt + 48], remark: 'spring clamps grip on it' });
       const m = Math.ceil((L - 60) / 300) + 1;
       for (let i = 0; i < m; i++) b.screw({ pos: [x0 + 30 + (i * (L - 60)) / (m - 1), -87.5, zt], dir: [0, 0, 1], through: 21, receive: 27, insertion: 14, type: 'woodScrew', label: 'shelf–rim (from below, + glue)' });
       b.glue(1);
+      b.end();
+      slots.forEach((x, i) => { if (i % 3 === 1 || (n < 5 && i === n - 2)) b.screw({ pos: [x, -1.5 * T, zf + 95], dir: [0, 0, 1], through: T, receive: 21, insertion: 14, type: 'woodScrew', label: 'ledger–shelf (from below)' }); });
     }
     // wall screws: the top row through ledger and rail, above the arms; the bottom row under the arms
     for (const x of xs) {
-      b.hole({ pos: [x, -2 * T, zf + 124], dir: [0, 1, 0], d: 7, L: 2 * T, label: 'wall: screw through ledger and wall rail (top row)' });
-      b.hole({ pos: [x, -T, Z0 + 27], dir: [0, 1, 0], d: 7, L: T, label: 'wall: screw through the wall rail (bottom row)' });
+      b.hole({ pos: [x, -2 * T, zf + 124], dir: [0, 1, 0], d: 7, L: 2 * T, label: 'wall screw (top row)' });
+      b.hole({ pos: [x, -T, Z0 + 27], dir: [0, 1, 0], d: 7, L: T, label: 'wall screw (bottom row)' });
     }
     const own = ownWeight(b), load = n * p.clampKg + (p.shelf ? 5 : 0);
     wallCheck(b, { kg: own + load, e: (own * 80 + load * (2 * T + 0.6 * p.reach)) / (own + load), h: zf + 124 - Z0, top: xs.length, all: 2 * xs.length, wall: p.wall, short });
