@@ -47,6 +47,8 @@ import { designs as terraces } from './terrace.js';
 import { designs as fences } from './fence.js';
 import doorCanopy from './doorCanopy.js';
 import { designs as carport } from './carport/index.js';
+import machineShed from './machineShed.js';
+import outhouse from './outhouse.js';
 import { designs as greenhouse } from './greenhouse/index.js';
 import { designs as polytunnel } from './polytunnel/index.js';
 import { designs as kitchen } from './kitchen.js';
@@ -74,6 +76,7 @@ export const designs = [
   wineRack, wallWineRack, foldingSawhorse,
   ...tables, ...chairs,
   ...cabinets,
+  machineShed, outhouse,
   ...kitchenCabinets,
   ...indoor,
   ...chests,
