@@ -2,7 +2,7 @@
 // drip edges, fascias on the rafter ends and bargeboards over the cladding of the side walls.
 import { norm, rad } from '../core/geo.js';
 import { bevelledSurface, distribution } from './basis.js';
-import { bargeboard, dripEdge, roofArticles, roofBoarding, roofCovering } from './roof.js';
+import { bargeboard, dripEdge, roofArticles, roofBoarding, roofCovering, tailCut } from './roof.js';
 
 const PANEL = { groups: ['panel'] }, TR = 45, TB = 20;
 
@@ -14,8 +14,11 @@ const PANEL = { groups: ['panel'] }, TR = 45, TB = 20;
  */
 export function leanRoof(b, { xs, X, tc = 20, hS, y0, y1, Y, zR, pitch, cover, fascia = '22x145' }) {
   const a = rad(pitch), ca = Math.cos(a), sa = Math.sin(a), ta = Math.tan(a), hv = hS / ca, zB = (y) => zR(y) + hv;
+  // fascias on the plumb rafter ends; higher rafters are cut at the tail so the fascia covers the whole end
+  const [tf, hf] = fascia.split('x').map(Number), hF = Math.min(hf, hv - 5), zF = [zB(y0), zB(y1 + tf)];
+  const front = tailCut({ yE: y0, yW: -Y, zU: zR, zF: zF[0] - hF }), rear = tailCut({ yE: y1, yW: Y, zU: zR, zF: zF[1] - hF }), cut = front.length + rear.length > 2;
   b.begin('Rafters', 'sloping down to the rear, both ends plumb');
-  for (const x of xs) b.part({ name: 'Roof rafter', section: `45x${hS}`, groups: ['structural'], poly: [[x, y0, zR(y0)], [x, y1, zR(y1)], [x, y1, zB(y1)], [x, y0, zB(y0)]], n: [1, 0, 0], as: [0, ca, -sa], length: (y1 - y0) / ca + hS * ta, angleA: pitch, angleB: pitch, remark: 'both ends plumb' });
+  for (const x of xs) b.part({ name: 'Roof rafter', section: `45x${hS}`, groups: ['structural'], poly: [...front, ...rear.toReversed(), [y1, zB(y1)], [y0, zB(y0)]].map(([y, z]) => [x, y, z]), n: [1, 0, 0], as: [0, ca, -sa], length: (y1 - y0) / ca + hS * ta, angleA: pitch, angleB: pitch, remark: cut ? 'both ends plumb; underside of the tails cut to the height of the fascia' : 'both ends plumb' });
   b.end();
   const n = [0, sa, ca], d = [0, ca, -sa], down = n.map((v) => -v), Ls = (y1 - y0) / ca, Q = bevelledSurface([0, y0, zB(y0)], d, n), xe = X + 30;
   b.begin('Roof', 'råspont, covering, drip edges, fascias and bargeboards');
@@ -28,14 +31,13 @@ export function leanRoof(b, { xs, X, tc = 20, hS, y0, y1, Y, zR, pitch, cover, f
   roofCovering(b, Q, { kind: cover, s0: -8, s1: Ls + 8, x0: -xe - 8, x1: xe + 8, h: TB, n });
   roofArticles(b, cover, m2);
   dripEdge(b, Q, { s0: -8, s1: Ls + 8, x0: -xe - 8, x1: xe + 8, hTop: TB + 5, flap: 45, edges: ['begin', 'end', 'left', 'right'], dir: d });
-  // fascias on the plumb rafter ends, bargeboards over the side cladding with a filler in the overhangs
-  const [tf, hf] = fascia.split('x').map(Number);
+  // fascias, bargeboards over the side cladding with a filler in the overhangs
   for (const [y, s] of [[y0, -1], [y1, 1]]) {
-    const zt = s < 0 ? zB(y) : zB(y + tf), h = Math.min(hf, hv - 5);
+    const zt = zF[s < 0 ? 0 : 1], h = hF;
     b.block({ name: 'Fascia', section: fascia, ...PANEL, rip: h < hf - 0.01 ? h : undefined, ripCuts: h < hf - 0.01 ? 1 : 0, min: [-X, Math.min(y, y + s * tf), zt - h], max: [X, Math.max(y, y + s * tf), zt], remark: 'on the plumb rafter ends, between the bargeboards' });
     for (const x of xs) for (const dz of [-h / 4, h / 4]) b.screw({ pos: [x + TR / 2, y + s * tf, zt - h / 2 + dz], dir: [0, -s, 0], through: tf, receive: 300, insertion: 48, type: 'deckScrew', label: 'fascia–rafter' });
   }
-  const yA = y0 - tf, yC = y1 + tf, hb = Math.min(hf, hv - 5);
+  const yA = y0 - tf, yC = y1 + tf, hb = hF;
   for (const sx of [-1, 1]) {
     bargeboard(b, { x: sx < 0 ? -X - tf : X, y0: yA, y1: yC, zTop: zB, h: hb / ca, section: fascia, extra: { ...PANEL, rip: hb < hf - 0.01 ? hb : undefined, ripCuts: hb < hf - 0.01 ? 1 : 0 }, length: (yC - yA) / ca, angleA: pitch, angleB: pitch, remark: 'both ends plumb, flush with the fascias' });
     for (const [ya, yb] of [[y0, -Y], [Y, y1]]) {

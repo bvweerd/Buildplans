@@ -8,6 +8,7 @@ import { digIn, groundPost, windLoad } from '../blocks/groundPost.js';
 import { finishParameter, fixMatParameter, number, snowParameter, WIND_QP, windParameter } from '../blocks/parameters.js';
 import { reportPermit } from '../blocks/permit.js';
 import { smallRoof } from '../blocks/postBox.js';
+import { tailCut } from '../blocks/roof.js';
 import { screenPanel, slatRows } from '../blocks/screen.js';
 import { rad } from '../core/geo.js';
 import { ballast, CP, uplift } from '../core/loads.js';
@@ -101,12 +102,14 @@ function frame(k) {
 /** Rafters on the beams, råspont with EPDM in one piece, and a fascia at the front and rear. */
 function roof(k) {
   const { b, X, Y, tan, xr, hr, y0F, y0R, zR, REAR } = k, C = Math.cos(rad(PITCH)), Sn = Math.sin(rad(PITCH)), hv = hr / C, ya = -Y - FRONT, yb = Y + REAR;                                              // rear overhang: see layout
+  // underside of the tails cut to the height of the fascia (145), so it covers the whole rafter end
+  const zF = [zR(ya) + hv, zR(yb + FT) + hv], front = tailCut({ yE: ya, yW: -Y, zU: zR, zF: zF[0] - 145 }), rear = tailCut({ yE: yb, yW: Y, zU: zR, zF: zF[1] - 145 }), cut = front.length + rear.length > 2;
   for (const x of xr) {
     const x0 = x - S / 2;
-    b.part({ name: 'Rafter', section: `45x${hr}`, poly: [[x0, ya, zR(ya)], [x0, yb, zR(yb)], [x0, yb, zR(yb) + hv], [x0, ya, zR(ya) + hv]], n: [1, 0, 0], as: [0, 1, -tan], angleA: PITCH, angleB: PITCH, remark: 'both ends plumb' });
+    b.part({ name: 'Rafter', section: `45x${hr}`, poly: [...front, ...rear.toReversed(), [yb, zR(yb) + hv], [ya, zR(ya) + hv]].map(([y, z]) => [x0, y, z]), n: [1, 0, 0], as: [0, 1, -tan], angleA: PITCH, angleB: PITCH, remark: cut ? 'both ends plumb; underside of the tails cut to the height of the fascia' : 'both ends plumb' });
     for (const y0 of [y0F, y0R]) for (const [dx, y] of [[-8, y0 + S / 2], [8, y0 + 1.5 * S]]) b.screw({ pos: [x + dx, y, zR(y) + hv], dir: [0, 0, -1], through: hv, receive: 140, insertion: 60, type: 'structuralScrew8', label: 'rafter–beam (countersunk head)' });
   }
-  for (const [y, d, z] of [[ya - FT, 1, zR(ya) + hv], [yb, -1, zR(yb + FT) + hv]]) {
+  for (const [y, d, z] of [[ya - FT, 1, zF[0]], [yb, -1, zF[1]]]) {
     b.block({ name: 'Fascia', section: '28x145', min: [xr[0] - S / 2, y, z - 145], max: [xr.at(-1) + S / 2, y + FT, z] });
     for (const x of xr) for (const [dx, e] of [[-9, 35], [9, 100]]) b.screw({ pos: [x + dx, d > 0 ? y : y + FT, z - e], dir: [0, d, 0], through: FT, receive: 400, insertion: 47, type: 'deckScrew', label: 'fascia–rafter' });
   }

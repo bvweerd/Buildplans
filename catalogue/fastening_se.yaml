@@ -134,9 +134,6 @@ hardware:   # Byggmax 2026-11-30 (krok-och-ogla, katting, vinkeljarn); "från" p
   floorGuide:   {name: "Floor guide", name_sv: "Golvstyrning", price_st: 0, remark: "in the sliding door set"}
   flushPull:    {name: "Flush pull handle, let in, black", name_sv: "Skålhandtag för skjutdörr", price_st: 129, remark: "indicative"}
   magnetCatch:  {name: "Magnetic door catch, 6 kg", name_sv: "Magnetlås 6 kg", price_st: 25, remark: "indicative"}
-  stoneWool45:  {name: "Stone wool batts for studs, 45 mm, per m²", name_sv: "Stenull regelskiva 45 mm per m²", price_st: 45, remark: "Hornbach 2026-12-26 (Rockwool Flexibatts 37, 565 wide, 44.90 kr/m²)"}
-  stoneWool70:  {name: "Stone wool batts for studs, 70 mm, per m²", name_sv: "Stenull regelskiva 70 mm per m²", price_st: 70, remark: "indicative, from the price of 45 mm"}
-  stoneWool95:  {name: "Stone wool batts for studs, 95 mm, per m²", name_sv: "Stenull regelskiva 95 mm per m²", price_st: 95, remark: "indicative, from the price of 45 mm"}
   drywallScrew: {name: "Plasterboard screws 3.5 × 35 for timber studs, 500 pcs", name_sv: "Gipsskruv trä 3,5x35 500 st", price_st: 99, remark: "indicative"}
   jointSet:     {name: "Joint filler 10 l + paper tape 75 m (± 40 m² of wall)", name_sv: "Spackel 10 l + pappersremsa", price_st: 299, remark: "indicative"}
   sillStrip:    {name: "Sealing strip under the sole plate 45–95 mm, roll 25 m", name_sv: "Syllremsa 25 m", price_st: 99, remark: "indicative"}
@@ -177,9 +174,11 @@ hardware:   # Byggmax 2026-11-30 (krok-och-ogla, katting, vinkeljarn); "från" p
   pir45:        {name: "PIR insulation board 45 mm, per m² (door panel)", name_sv: "PIR-isolering 45 mm per m²", price_st: 180, remark: "indicative"}
   eps30:        {name: "EPS insulation (cellplast) S80 30 mm (1200 × 600), per m²", name_sv: "Cellplast EPS S80 30 mm per m²", price_st: 45, remark: "indicative; pack of 14.4 m² (Bauhaus, Hornbach, Byggmax)"}
   eps50:        {name: "EPS insulation (cellplast) S80 50 mm (1200 × 600), per m²", name_sv: "Cellplast EPS S80 50 mm per m²", price_st: 70, remark: "indicative; pack of 7.2 m² (Bauhaus, Hornbach, Byggmax)"}
+  mineralWool45:  {name: "Mineral wool for studs c/c 600, 45 mm, per m²", name_sv: "Träregelskiva mineralull 45 mm per m²", price_st: 30, remark: "Hornbach 2026-12-26: Isover 37, 29.90 kr/m²; stone wool (Rockwool Flexibatts 37) 44.90"}
+  mineralWool70:  {name: "Mineral wool for studs c/c 600, 70 mm, per m²", name_sv: "Träregelskiva mineralull 70 mm per m²", price_st: 45, remark: "Hornbach, price of July 2026: Isover 37, 44.90 kr/m²; stone wool costs more"}
   mineralWool95:  {name: "Mineral wool for studs c/c 600, 95 mm, per m²", name_sv: "Träregelskiva mineralull 95 mm per m²", price_st: 55, remark: "estimate from Hornbach 2026-12-26 (45 mm 29.90, 145 mm 79.90 kr/m²)"}
   mineralWool145: {name: "Mineral wool for studs c/c 600, 145 mm, per m²", name_sv: "Träregelskiva mineralull 145 mm per m²", price_st: 80, remark: "Hornbach 2026-12-26: Isover 37, 79.90 kr/m²"}
-  mineralWool195: {name: "Mineral wool for studs c/c 600, 195 mm, per m²", name_sv: "Träregelskiva mineralull 195 mm per m²", price_st: 108, remark: "estimate from Hornbach 2026-12-26 (145 mm 79.90 kr/m²)"}
+  mineralWool195: {name: "Mineral wool for studs c/c 600, 195 mm, per m²", name_sv: "Träregelskiva mineralull 195 mm per m²", price_st: 108, remark: "estimate from Hornbach 2026-12-26 (145 mm 79.90 kr/m²); other shops up to 196 kr/m²"}
   vapourBarrier:  {name: "Vapour barrier (ångspärr) 0.2 mm, roll 2.7 × 25 m", name_sv: "Ångspärr 0,2 mm 2,7x25 m", price_st: 419, remark: "Hornbach 2026-12-26, 419 kr/roll; warm side, overlaps taped"}
   mouseMesh:     {name: "Mesh, hot-dip galvanised, mesh 5 × 5 mm (mouse- and rat-proof), per m²", name_sv: "Finmaskigt nät varmförzinkat 5×5 mm per m²", price_st: 89, remark: "indicative; roll 1 × 5 m; mesh ≤ 5 mm (skadedjurssäker kompost)"}
   chickenWire:   {name: "Aviary mesh, hot-dip galvanised, mesh 13 × 13 mm, wire 1 mm, per m²", name_sv: "Volièrenät varmförzinkat 13×13 mm per m²", price_st: 45, remark: "indicative; roll 1 × 10 m; welded mesh stops foxes and martens, hexagonal chicken wire does not"}
@@ -252,8 +251,6 @@ hardware:   # Byggmax 2026-11-30 (krok-och-ogla, katting, vinkeljarn); "från" p
   ventPipe110:   {name: "Vent pipe Ø110 with bend, two brackets and rain cap with fly mesh, set", name_sv: "Ventilationsrör 110 mm med böj, klammer och huv med nät, sats", price_st: 599, remark: "estimate 2026-12-26; a drain pipe Ø110 will do, painted black"}
   saunaFoil: {name: "Sauna foil (aluminium vapour barrier), roll 30 m²", name_sv: "Bastufolie aluminium 30 m²", price_st: 416, remark: "Byggmax sauna guide 2026-12-26"}
   foilTape: {name: "Aluminium tape for sauna foil, heat resistant, roll 50 m", name_sv: "Aluminiumtejp för bastufolie 50 m", price_st: 149, remark: "estimate 2026-12-26; check in the shop"}
-  glassWool70: {name: "Glass wool / stone wool 70 mm, per m²", name_sv: "Mineralull 70 mm per m²", price_st: 65, remark: "55–74 kr/m² (testkollen.se 2026-12-26); studs 600 centres"}
-  glassWool145: {name: "Glass wool / stone wool 145 mm, per m²", name_sv: "Mineralull 145 mm per m²", price_st: 130, remark: "estimate 2026-12-26 from the price of 70 mm; check in the shop"}
   windBarrier: {name: "Wind barrier (vindduk), per m²", name_sv: "Vindduk per m²", price_st: 20, remark: "estimate 2026-12-26; check in the shop"}
   stopLath: {name: "Batten 25 × 25 mm behind the insulation, per m", name_sv: "Läkt 25×25 per m", price_st: 6, remark: "estimate 2026-12-26; check in the shop"}
   saunaDoor: {name: "Sauna door 7 × 19, tempered glass in a frame, roller catch, no lock", name_sv: "Bastudörr 7×19 glas med karm", price_st: 1995, remark: "Bauhaus 2026-12-26 (1795–2095 kr)"}
