@@ -110,7 +110,7 @@ function wallInsulation({ b, A, L, H, D, door, studs, cripples }) {
 
 /** Boards on one side, upright; seams on a stud, cut around the door. */
 function wallBoards({ b, A, L, H, D, W, door, studs, cripples, layers }, side) {
-  b.begin(side < 0 ? 'Boards front' : 'Boards rear', 'upright boards, seams on the studs, 10 mm above the floor');
+  b.begin(side < 0 ? 'Boards front' : 'Boards rear', 'sheets upright, seams on the studs, 10 mm above the floor');
   // boards as wide as they come, each seam on the furthest stud within reach
   const seams = (a, c, on) => {
     const out = [a];

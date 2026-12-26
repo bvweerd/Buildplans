@@ -27,7 +27,7 @@ function balusters(a, c, bw = BW) {
  * u: extent of the rails; posts: centres; capping: { u: [a, c] on the line v = 0, mitre: [at a, at c] }
  * bolts: heights of the two bolts through post and rim; foot: underside of the posts.
  */
-function straightRailing(A, { z, h, u: [ua, uc], posts, capping, bolts, foot }) {
+export function straightRailing(A, { z, h, u: [ua, uc], posts, capping, bolts, foot }) {
   const b = A.b, zT = z + h - 45, rails = [[z + 45, 'Bottom railing rail'], [zT - RH, 'Top railing rail']];
   for (const c of posts) {
     A.block('Railing post', '95x95', [c - PW / 2, 0, foot], [c + PW / 2, PW, zT], { remark: 'underside bevelled outwards (drip edge)' });

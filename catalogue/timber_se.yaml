@@ -109,6 +109,7 @@ groups:
       - {size: 45x195,  certainty: high, type: NTR A C24, price_per_m: 57.95}
       - {size: 70x70,   certainty: high, type: stolpe NTR A, price_per_m: 41.95}
       - {size: 95x95,   certainty: high, type: stolpe NTR A, price_per_m: 65.95}
+      - {size: 145x145, certainty: low, type: "stolpe NTR A (gate post, to order; estimated price)", price_per_m: 159}   # estimate: no shop price found 2026-12-26, 95x95 scaled by volume
 
   deckingBoards:
     name: Decking boards, pressure-treated
