@@ -5,7 +5,7 @@ import { layout } from './layout.js';
 const q = common({ length: [5000, 8000, 6000], depth: [3600, 5400, 4200], wallHeight: [2350, 2450], pitch: 22, windowB: '10', windowH: '6' });
 
 export default {
-  id: 'garage', name: 'Garage (preliminary design)', sv: 'Garage (preliminär)', category: 'Garden & patio', outside: true,
+  id: 'garage', name: 'Garage (preliminary design)', sv: 'Garage (preliminär)', category: 'Garden & patio', outside: true, stepKinds: 4,
   description: 'Preliminary design of a timber-framed garage for one car on a concrete slab: wide door in the gable, side door and windows. Not a drawing to submit or build from unchecked: a structural engineer checks foundation and structure, the municipality the permit.',
   parameters: [
     ...q.size,

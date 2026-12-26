@@ -245,6 +245,8 @@ export interface Design {
   description?: string;
   category?: string;
   outside?: boolean;
+  /** The manual merges steps with loose parts up to this many kinds of parts (large buildings). */
+  stepKinds?: number;
   marketPrice?: unknown;
   parameters: ParameterDef[];
   groups(p: Record<string, any>): string[];

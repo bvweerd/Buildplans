@@ -56,6 +56,11 @@ import { designs as terraces } from './terrace.js';
 import { designs as fences } from './fence.js';
 import doorCanopy from './doorCanopy.js';
 import { designs as carport } from './carport/index.js';
+import machineShed from './machineShed.js';
+import outhouse from './outhouse.js';
+import entrancePorch from './entrancePorch.js';
+import gardenPavilion from './gardenPavilion.js';
+import saunaHouse from './saunaHouse.js';
 import { designs as greenhouse } from './greenhouse/index.js';
 import { designs as polytunnel } from './polytunnel/index.js';
 import { designs as largeBuildings } from './largeBuildings/index.js';
@@ -91,6 +96,7 @@ export const designs = [
   ...tables, ...chairs,
   ...farmAnimals,
   ...cabinets,
+  machineShed, outhouse, entrancePorch, gardenPavilion, saunaHouse,
   ...kitchenCabinets,
   ...indoor,
   ...chests,

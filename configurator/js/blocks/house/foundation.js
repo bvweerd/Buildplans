@@ -7,7 +7,7 @@ export function joistFloor(c) {
   const { b, L, X, tF, ts, yw, zB0, hV, TREATED, midBeam = false, joistSpacing = 600 } = c;
   b.begin('Foundation and joists', 'edge beams on concrete footings, floor joists between them');
   const x0 = -X + tF, x1 = X - tF;
-  const xVB = spacing(x0, x1, ts, midBeam ? joistSpacing - ts : joistSpacing);   // positions of the floor joists
+  const xVB = [...spacing(x0, x1, ts, midBeam ? joistSpacing - ts : joistSpacing), ...(c.extraJoists ?? [])];   // positions of the floor joists
   const nP = Math.max(2, Math.ceil((L - 2 * tF) / (c.footStep ?? 1500)) + 1), xF = Array.from({ length: nP }, (_, i) => x0 + 100 + (i * (L - 2 * tF - 200)) / (nP - 1));
   for (const s of midBeam ? [-1, 0, 1] : [-1, 1]) {
     const y0 = s < 0 ? -yw : s > 0 ? yw - ts : -ts / 2, runs = lengths(x0, x1, xF);
@@ -61,6 +61,12 @@ function across(midBeam, { a0, a1 }, j) {
   return w < 30 ? [] : w >= 70 ? [lo + 0.27 * w, lo + 0.73 * w] : [lo + 12, hi - 12];
 }
 
+/** `edgeScrews`: the first and last board lie on edge beam and joist, two screws in each. Returns [[dx, y], …]. */
+function edgeSpots({ a0, a1 }, yw) {
+  const low = a0 < -yw + 1, w = a1 - a0, g = (/** @type {number} */ d) => (low ? a0 + d : a1 - d);
+  return [[-14, g(22)], [14, g(22)], ...(w > 95 ? [[0, g(63)], [0, g(w - 16)]] : [])];
+}
+
 /** Floor boards along x over the joists; returns the middles of the rows (the screws of the bottom rails go there). */
 function floorBoards(c, joists) {
   const { b, X, tF, yw, hV, zV } = c, floorMid = [], xs = [...new Set(joists.map((j) => j.x))];
@@ -68,9 +74,10 @@ function floorBoards(c, joists) {
     const ym = (q.a0 + q.a1) / 2;
     floorMid.push(ym);
     const under = joists.filter((j) => ym > j.ya - 23 && ym < j.ye + 23);
+    const edge = c.edgeScrews && (q.a0 < -yw + 1 || q.a1 > yw - 1);
     for (const run of lengths(-X + tF, X - tF, xs.filter((x) => under.some((j) => j.x === x)), row)) {
       b.block({ name: 'Floorboard', section: '28x120', groups: ['deckingBoards', 'pressureTreated'], rip: q.rip, ripCuts: q.rip ? 1 : 0, min: [run[0], q.a0, zV - 28], max: [run[1], q.a1, zV] });
-      for (const j of under) if (j.x > run[0] - 1 && j.x < run[1] + 1) for (const y of across(c.midBeam, q, j)) b.screw({ pos: [besideJoint(j.x, run), y, zV], dir: [0, 0, -1], through: 28, receive: hV, insertion: 40, type: 'deckScrew', label: 'floor board–beam' });
+      for (const j of under) if (j.x > run[0] - 1 && j.x < run[1] + 1) for (const [dx, y] of edge ? edgeSpots(q, yw) : across(c.midBeam, q, j).map((v) => [0, v])) b.screw({ pos: [besideJoint(j.x, run) + dx, y, zV], dir: [0, 0, -1], through: 28, receive: hV, insertion: 40, type: 'deckScrew', label: 'floor board–beam' });
     }
   }
   return floorMid;

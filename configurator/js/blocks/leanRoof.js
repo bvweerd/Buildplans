@@ -1,0 +1,54 @@
+// Lean-to roof (pulpettak) of a small building: high at the front (−y), low at the rear. Rafters, boarding (råspont), covering,
+// drip edges, fascias on the rafter ends and bargeboards over the cladding of the side walls.
+import { norm, rad } from '../core/geo.js';
+import { bevelledSurface, distribution } from './basis.js';
+import { bargeboard, dripEdge, roofArticles, roofBoarding, roofCovering } from './roof.js';
+
+const PANEL = { groups: ['panel'] }, TR = 45, TB = 20;
+
+/**
+ * xs: left sides of the rafters (the first and last flush with the outside of the side frames); X: outside of the side cladding,
+ * tc: its thickness; hS: height of the rafters; y0/y1: rafter ends front and rear; Y: outside of the walls front and rear;
+ * zR(y): underside of the rafters, falling at `pitch` degrees to the rear.
+ * Returns { zB(y): underside of the boarding, zMax, m2, Q, down }.
+ */
+export function leanRoof(b, { xs, X, tc = 20, hS, y0, y1, Y, zR, pitch, cover, fascia = '22x145' }) {
+  const a = rad(pitch), ca = Math.cos(a), sa = Math.sin(a), ta = Math.tan(a), hv = hS / ca, zB = (y) => zR(y) + hv;
+  b.begin('Rafters', 'sloping down to the rear, both ends plumb');
+  for (const x of xs) b.part({ name: 'Roof rafter', section: `45x${hS}`, groups: ['structural'], poly: [[x, y0, zR(y0)], [x, y1, zR(y1)], [x, y1, zB(y1)], [x, y0, zB(y0)]], n: [1, 0, 0], as: [0, ca, -sa], length: (y1 - y0) / ca + hS * ta, angleA: pitch, angleB: pitch, remark: 'both ends plumb' });
+  b.end();
+  const n = [0, sa, ca], d = [0, ca, -sa], down = n.map((v) => -v), Ls = (y1 - y0) / ca, Q = bevelledSurface([0, y0, zB(y0)], d, n), xe = X + 30;
+  b.begin('Roof', 'råspont, covering, drip edges, fascias and bargeboards');
+  const rows = distribution(0, Ls, 95, 0, 'full');
+  roofBoarding(b, Q, { rows, x0: -xe, x1: xe, n, part: { name: 'Roof boarding (råspont)', section: '20x95', ...PANEL, works: true, remark: 'tongue and groove' }, attach: (sm, q) => {
+    const w = q.a1 - q.a0, e = w >= 70 ? w * 0.24 : 0;
+    for (const x of xs) for (const s of e ? [sm - e, sm + e] : [sm]) b.screw({ pos: Q(s, x + TR / 2, TB), dir: down, through: TB, receive: hS, insertion: 35, type: 'deckScrew', label: 'roof board–rafter' });
+  } });
+  const m2 = (2 * xe * Ls) / 1e6;
+  roofCovering(b, Q, { kind: cover, s0: -8, s1: Ls + 8, x0: -xe - 8, x1: xe + 8, h: TB, n });
+  roofArticles(b, cover, m2);
+  dripEdge(b, Q, { s0: -8, s1: Ls + 8, x0: -xe - 8, x1: xe + 8, hTop: TB + 5, flap: 45, edges: ['begin', 'end', 'left', 'right'], dir: d });
+  // fascias on the plumb rafter ends, bargeboards over the side cladding with a filler in the overhangs
+  const [tf, hf] = fascia.split('x').map(Number);
+  for (const [y, s] of [[y0, -1], [y1, 1]]) {
+    const zt = s < 0 ? zB(y) : zB(y + tf), h = Math.min(hf, hv - 5);
+    b.block({ name: 'Fascia', section: fascia, ...PANEL, rip: h < hf - 0.01 ? h : undefined, ripCuts: h < hf - 0.01 ? 1 : 0, min: [-X, Math.min(y, y + s * tf), zt - h], max: [X, Math.max(y, y + s * tf), zt], remark: 'on the plumb rafter ends, between the bargeboards' });
+    for (const x of xs) for (const dz of [-h / 4, h / 4]) b.screw({ pos: [x + TR / 2, y + s * tf, zt - h / 2 + dz], dir: [0, -s, 0], through: tf, receive: 300, insertion: 48, type: 'deckScrew', label: 'fascia–rafter' });
+  }
+  const yA = y0 - tf, yC = y1 + tf, hb = Math.min(hf, hv - 5);
+  for (const sx of [-1, 1]) {
+    bargeboard(b, { x: sx < 0 ? -X - tf : X, y0: yA, y1: yC, zTop: zB, h: hb / ca, section: fascia, extra: { ...PANEL, rip: hb < hf - 0.01 ? hb : undefined, ripCuts: hb < hf - 0.01 ? 1 : 0 }, length: (yC - yA) / ca, angleA: pitch, angleB: pitch, remark: 'both ends plumb, flush with the fascias' });
+    for (const [ya, yb] of [[y0, -Y], [Y, y1]]) {
+      const F = (y, z) => [sx < 0 ? -X : X - tc, y, z], hw = Math.min(95, hv - 5);
+      b.part({ name: 'Bargeboard filler rail', section: '20x95', ...PANEL, rip: hw < 94.99 ? hw : undefined, ripCuts: hw < 94.99 ? 1 : 0, poly: [F(ya, zB(ya) - hw), F(yb, zB(yb) - hw), F(yb, zB(yb)), F(ya, zB(ya))], n: [1, 0, 0], as: norm([0, ca, -sa]), length: (yb - ya) / ca, remark: 'in the overhang against the end rafter, as thick as the wall cladding' });
+      for (const f of [0.25, 0.75]) for (const dz of [-22, 22]) { const y = ya + f * (yb - ya); b.screw({ pos: [sx * X, y, zB(y) - hw / 2 + dz], dir: [-sx, 0, 0], through: tc, receive: TR, insertion: 32, type: 'deckScrew', label: 'filler rail–end rafter' }); }
+    }
+    const nS = Math.ceil((yC - yA) / 500);
+    for (let i = 0; i < nS; i++) for (const dz of [-24, 24]) {
+      const y = y0 + 40 + (i * (y1 - y0 - 80)) / (nS - 1) + (dz > 0 ? 10 : -10);
+      b.screw({ pos: [sx * (X + tf), y, zB(y) - 48 + dz * 0.9], dir: [-sx, 0, 0], through: tf + tc, receive: TR, insertion: 30, type: 'deckScrew', label: 'bargeboard–end rafter (through cladding or filler)' });
+    }
+  }
+  b.end();
+  return { zB, zMax: Q(0, 0, TB + 6)[2], m2, Ls, depth: yC - yA, width: 2 * (xe + 8) };
+}

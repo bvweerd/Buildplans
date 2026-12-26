@@ -9,7 +9,7 @@ const count = (id, label, value) => choice(id, label, 'Door and windows', value,
 const clear = (m) => +m * 100 - 20 - 90 - 50;
 
 export default {
-  id: 'guestHouse', name: 'Guest house (preliminary design)', sv: 'Attefallshus (preliminär)', category: 'Garden & patio', outside: true,
+  id: 'guestHouse', name: 'Guest house (preliminary design)', sv: 'Attefallshus (preliminär)', category: 'Garden & patio', outside: true, stepKinds: 4,
   description: 'Preliminary design of an insulated timber-framed guest house on footings, 29 m² and under 4 m high as standard. Not a drawing to submit or build from unchecked: a structural engineer checks foundation and structure, the municipality the permit; wet room, water and electrics are work for certified firms.',
   parameters: [
     ...q.size,

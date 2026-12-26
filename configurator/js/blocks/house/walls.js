@@ -72,7 +72,7 @@ function opening(c, A, o, { regPos, ld, stud, zb0 }) {
  * One wall (assembly) in local axes: u along the wall, v inwards (v = 0: outside of the framing), z up. Bottom rail (interrupted
  * at the door), studs at 600 centres, top rail; framing around the openings.
  */
-function wall(c, name, A, u0, u1, open) {
+export function wall(c, name, A, u0, u1, open) {
   const { b, ts, ws, zV, zTop, nTop = 1, KV, members } = c, mid = ws / 2, size = `45x${ws}`;
   const ld = []; members.set(name, ld);
   b.begin(`Wall ${name}`, 'bottom plate, studs c/c 600, top rail; framing round the openings');
@@ -93,7 +93,7 @@ function wall(c, name, A, u0, u1, open) {
     }
   };
   const free = (su) => open.every((o) => { const k = ((o.jacks ?? 1) + 1) * ts + 5; return su + ts <= o.u0 - k || su >= o.u1 + k; });
-  for (const su of regPos) if (free(su)) stud('Stud', su, zs1, zb0);
+  for (const su of [...regPos, ...(c.extraStuds?.[name] ?? [])]) if (free(su)) stud('Stud', su, zs1, zb0);
   // the bracing sheet of this wall ends in the corner against the side wall: a stud behind its edge
   if (c.lining && (name === 'front' || name === 'rear')) for (const su of [u0 + ws - 5, u1 - ws + 5 - ts]) if (free(su)) stud('Corner stud', su, zs1, zb0);
   for (const o of open) opening(c, A, o, { regPos, ld, stud, zb0 });

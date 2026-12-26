@@ -8,6 +8,7 @@
 //   hS, zU(y), zR(y), zRidge  rafter height, underside and top of the rafters, highest point
 //   zC0                     lower edge of the cladding
 //   openings                { front, rear, left, right }: [{ kind: 'door' | 'window' | 'gate', u0, u1, z0, z1, hO?, plies?, jacks? }]
+//   extraStuds, extraJoists, edgeScrews   more studs per wall { name: [u] }, more joists [x], four screws in the edge floor boards
 //   hOv(width)              height of the header over an opening without its own hO
 import { MAXL } from '../beam.js';
 

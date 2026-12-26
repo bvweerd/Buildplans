@@ -8,7 +8,7 @@ import { finishParameter, number, screwType, snowParameter, WIND_QP } from '../b
 import { reportPermit } from '../blocks/permit.js';
 import { FLOOR_BOARD as TB, raisedFloor } from '../blocks/raisedFloor.js';
 import { roofArticles } from '../blocks/roof.js';
-import { smallFrame, studs, uprightBoards } from '../blocks/smallWall.js';
+import { casingBoards, smallFrame, studs, uprightBoards } from '../blocks/smallWall.js';
 import { rafterLoad } from '../core/loads.js';
 import { norm, rad } from '../core/geo.js';
 
@@ -58,7 +58,7 @@ function walls(k) {
     b.begin(name, 'frame 45 × 45, boards screwed from the inside');
     smallFrame(A, { u0: -X, u1: X, z0: zF, z1: Zt, at: studs(-X, X, 600), openings: open, headerH: 70, floor: 115 });
     uprightBoards(A, { size, u0: -X - TB, u1: X + TB, z0: zb, top: () => zU(Y + TB) - 2, openings: open.map(inBoards) });
-    for (const o of open) { casing(k, A, inBoards(o), !!o.door); if (!o.door && cls) pane(k, A, o); }
+    for (const o of open) { casingBoards(A, inBoards(o), !!o.door); if (!o.door && cls) pane(k, A, o); }
     b.end();
   };
   make('Front wall', axes(b, { o: [0, -Y, 0], u: [1, 0, 0], v: [0, 1, 0] }), k.openF);
@@ -85,22 +85,6 @@ function gableBoards(k) {
     b.begin('Gable cladding', 'boards cut along the roof slope, screwed from the inside');
     uprightBoards(axes(b, { o: [s * X, 0, 0], u: [0, 1, 0], v: [-s, 0, 0] }), { size: '20x120', u0: -Y, u1: Y, z0: 82, top: (y) => zT(y) - 2, breaks: [0], under: RH / k.ca });
     b.end();
-  }
-}
-
-/** Casing boards around an opening, on the cladding: covers the board ends and carries the hinges beside the door. */
-function casing(k, A, o, isDoor) {
-  const w = 95, v0 = -2 * TB, z0 = isDoor ? o.z0 : o.z0 - w, C = { ...PANEL, remark: 'round the edges' };
-  // screwed from the front through the wall board into stud, header or sill rail 
-  const off = isDoor ? 42 : 38;
-  const fix = (u, z, du, dz) => { for (const e of [-1, 1]) A.screw([u + e * du, v0, z + e * dz], [0, 1, 0], { through: 2 * TB, receive: S, insertion: 25, type: screwType(65, true), label: 'casing–frame (from outside)' }); };
-  for (const [a, c, u] of [[o.u0 - w, o.u0, o.u0 - (isDoor ? 12 : off)], [o.u1, o.u1 + w, o.u1 + (isDoor ? 12 : off)]]) {
-    A.block('Casing', '20x95', [a, v0, z0], [c, -TB, o.z1 + w], C);
-    for (const f of [0.12, 0.37, 0.63, 0.88]) fix(u, z0 + f * (o.z1 + w - z0), 0, 22);
-  }
-  for (const [za, zb, z] of isDoor ? [[o.z1, o.z1 + w, o.z1 + 20]] : [[o.z1, o.z1 + w, o.z1 + off], [o.z0 - w, o.z0, o.z0 - off]]) {
-    A.block('Casing', '20x95', [o.u0, v0, za], [o.u1, -TB, zb], C);
-    for (const f of [0.12, 0.5, 0.88]) fix(o.u0 + f * (o.u1 - o.u0), z, 0, 10);
   }
 }
 
