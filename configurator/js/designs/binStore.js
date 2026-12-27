@@ -53,8 +53,9 @@ export const binStore = { // #26
     const sideLaths = equalBoards(60, zW - g, 95, g), rearLaths = equalBoards(60, zT(ya), 95, g);
     for (const [z0, z1] of rearLaths) {
       b.block({ name: 'Rear batten', section: lath, min: [-X, ya, z0], max: [X, ya + 22, z1], rip: ripSize(z1 - z0, 95), ripCuts: 1 });
-      // top slat: into the side rail (the rear post stops below it)
-      for (const x0 of xf) b.screw({ fromRear: true, pos: [x0 + 22.5, ya + 22, (z0 + z1) / 2], dir: [0, -1, 0], through: 22, receive: 70, insertion: 30, type: 'deckScrew', label: z0 >= zB(ya) - 10 ? 'slat–side rail' : 'slat–post' });
+      // top slat: into the side rail (the rear post stops below it), there two screws one above the other
+      const zm = (z0 + z1) / 2, zs = zm > zB(ya - 70) && z1 - z0 >= 70 ? [zm + 19, zm - 19] : [zm];
+      for (const x0 of xf) for (const z of zs) b.screw({ fromRear: true, pos: [x0 + 22.5, ya + 22, z], dir: [0, -1, 0], through: 22, receive: 70, insertion: 30, type: 'deckScrew', label: z0 >= zB(ya) - 10 ? 'slat–side rail' : 'slat–post' });
     }
     for (const s of [1, -1]) {
       const xl = s > 0 ? X : -X - 22;
