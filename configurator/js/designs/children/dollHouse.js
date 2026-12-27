@@ -36,7 +36,7 @@ function box(k) {
   for (const s of [-1, 1]) {
     board(b, 'Side wall', [s * xi, 0, 0], [s * X, D, Hw - T], { visible: 'front', remark: 'round the front edge' });
     // hand hole to carry the house, under the attic floor
-    const z = Hw - T - 45;
+    const z = Hw - T - 65;
     b.hole({ pos: [s * X, D / 2 - 35, z], dir: [-s, 0, 0], d: 30, L: T, to: [s * X, D / 2 + 35, z], label: 'hand hole 30 × 100' });
   }
   for (let i = 0; i < p.floors; i++) {
@@ -50,6 +50,8 @@ function box(k) {
   board(b, 'Attic floor', [-X, 0, Hw - T], [X, D, Hw], { visible: 'upper', remark: 'round the front edge' });
   for (const s of [-1, 1]) glue(b, [s * (X - T / 2), 10, Hw - T], [s * (X - T / 2), D - 10, Hw - T]);
   b.article('panelPin', 1, 'pins 1.6 × 40 every 100 mm through the outer part into the edge, while the glue sets');
+  // under the attic floor, the upright leg against the back wall: the long screw goes through both into the wall of the room
+  for (const s of [-1, 1]) b.angleBracket({ c: [s * (xi - 60), D, Hw - T], nA: [0, 0, -1], nB: [0, -1, 0], id: 'bracket40', leg: 40, wide: 20, explanation: 'fix the house to the wall (under the attic floor), so a child cannot pull it over' });
   b.end();
 }
 
@@ -86,8 +88,6 @@ function roof(k) {
 
 function report(k) {
   const { b, p, W, D, X, xi, Hw, zr } = k, top = zr + T * Math.SQRT2;
-  // under the attic floor, the upright leg against the back wall: the long screw goes through both into the wall of the room
-  for (const s of [-1, 1]) b.angleBracket({ c: [s * (xi - 60), D, Hw - T], nA: [0, 0, -1], nB: [0, -1, 0], id: 'bracket40', leg: 40, wide: 20, explanation: 'fix the house to the wall (under the attic floor), so a child cannot pull it over' });
   b.bending({ name: 'Attic floor (a hand leaning on it, 10 kg)', L: xi, t: T, w: D, n: 1, P: 100 });
   b.infoLine('Outside dimension (W × D × H)', `${Math.round(W + 2 * 30 * Math.SQRT1_2)} × ${D + T} × ${Math.round(top)} mm`);
   b.infoLine('Rooms (W × H × D)', `${xi - T / 2} × ${p.roomHeight} × ${D} mm`);

@@ -74,7 +74,7 @@ function worktop(k) {
   b.block({ name: 'Front rail', section: '21x69', visible: 'front', min: [-xi, 0, railZ], max: [xi, 21, top], remark: 'for the knobs; lower edge rounded' });
   const back = cornerCleat(axes(b), { name: 'Rail cleat', u0: -xi, u1: xi, v: 21, side: 1, z: top, outside: false, receive: 21, label: 'rail cleat–front rail (+ glue)' });
   for (const u of [-xi + 60, -60, 60, xi - 60]) back.lower(u, { receive: T, label: 'worktop–rail cleat (from below)' });
-  for (const x of [-xi + 55, -xi + 125, -xi + 195]) b.hardware({ id: 'woodKnob', pos: [x, 0, railZ + RAIL / 2], n: [0, -1, 0], as: [1, 0, 0], size: [40, 40, 2], label: 'knob', explanation: 'hob knobs on the front rail, screwed tight from behind' });
+  for (const x of [-xi + 55, -xi + 125, -xi + 195]) b.hardware({ id: 'woodKnob', pos: [x, 0, railZ + RAIL / 2], n: [0, -1, 0], as: [1, 0, 0], size: [40, 40, 2], colour: '#c9a267', label: 'knob', explanation: 'hob knobs on the front rail, screwed tight from behind' });
   b.end();
 }
 
@@ -98,7 +98,7 @@ function doors(k) {
     panel(b, name, [x0, 0, z0], [x1, T, z1], { visible: 'front', remark: 'edge on the pin side rounded half round (radius 9); other edges rounded 3 mm' });
     b.hole({ pos: [xp, PIN, z0], dir: [0, 0, 1], d: 6, L: 15, label: 'pivot hole Ø6' });
     b.hole({ pos: [xp, PIN, z1], dir: [0, 0, -1], d: 6, L: 15, label: 'pivot hole Ø6' });
-    b.hardware({ id: 'woodKnob', pos: [xk, 0, zk], n: [0, -1, 0], as: [1, 0, 0], size: [40, 40, 2], label: 'knob', explanation: 'on the door, screwed tight from behind' });
+    b.hardware({ id: 'woodKnob', pos: [xk, 0, zk], n: [0, -1, 0], as: [1, 0, 0], size: [40, 40, 2], colour: '#c9a267', label: 'knob', explanation: 'on the door, screwed tight from behind' });
     if (s < 0) {
       // the window: a slot sawn out between two large holes, open (no pane that could come loose)
       const c = (x0 + x1) / 2, half = Math.max(0, (x1 - x0) / 2 - 90), zw = (z0 + z1) / 2 - 20;

@@ -81,7 +81,7 @@ function report(b, p, { H, len, layers, yMax }) {
   b.size('front', [0, 0, H], [p.beamLength, 0, H], 'h', 'upper', 0);
   b.size('front', [0, 0, 0], [0, 0, H], 'v', 'left', 0);
   b.size('side', [0, -FOOT / 2, 0], [0, FOOT / 2, 0], 'h', 'lower', 0);
-  b.size('top', [0, -yMax - BLOCK / 2, H], [0, yMax + BLOCK / 2, H], 'v', 'left', 0);
+  b.size('upper', [0, -yMax - BLOCK / 2, H], [0, yMax + BLOCK / 2, H], 'v', 'left', 0);
   b.step('Cut all pieces from the 95 × 95 posts and round every upper edge and end with a router; sand well. Treat cut ends of treated timber with end-grain protection.');
   b.step('Turn each module upside down: screw the feet to the beam or the block tops from below, with the heads sunk 20 mm so nothing scratches or stands proud.');
   b.step('Turn them over, check that they stand without wobbling and lay out the path. Let the children move the blocks, but check the gaps afterwards.');

@@ -28,7 +28,7 @@ export default {
     // tilt at which the underside of an end rests on the tyre
     const tilt = Math.asin((hp - TYRE) / Math.hypot(a, BH / 2)) - Math.atan(BH / 2 / a);
     const k = { b, p, L, a, hp, z0, z1, seats, tilt, four };
-    posts(k); beam(k); for (const s of [-1, 1]) for (const x of seats) seat(k, s, x); tyres(k); report(k);
+    posts(k); beam(k); for (const s of [-1, 1]) for (const x of seats) seat(k, s, x); pivotSet(k); tyres(k); report(k);
   },
 };
 
@@ -40,15 +40,13 @@ function posts(k) {
     const out = s * (y + P);
     b.hole({ pos: [0, out, hp], dir: [0, -s, 0], d: 40, L: 30, label: 'recess Ø40 for the cap nut' });
     b.hole({ pos: [0, out - s * 30, hp], dir: [0, -s, 0], d: 17, L: P - 30, label: 'pivot hole Ø17' });
-    b.hardware({ id: 'seesawAxle', count: s < 0 ? 1 : 0, pos: [0, out - s * 30, hp], n: [0, s, 0], as: [1, 0, 0], size: [32, 32, 14], label: 'pivot bolt', explanation: 'M16 through posts and beam with a bushing tube in the beam; cap nuts sunk in the posts' });
-    b.cladding({ name: 'Washers (thrust)', poly: Array.from({ length: 12 }, (_, i) => [22 * Math.cos((i * Math.PI) / 6), s * W2, hp + 22 * Math.sin((i * Math.PI) / 6)]), n: [0, s, 0], as: [1, 0, 0], t: CL, colour: '#8a8f94', kg: 0 });
   }
   for (const s of [-1, 1]) {
     const x0 = s > 0 ? P / 2 : -P / 2 - 45;
     b.block({ name: 'Post tie', section: '45x95', groups: ['pressureTreated'], min: [x0, -y - P, 40], max: [x0 + 45, y + P, 135], remark: 'keeps the posts at their distance while the concrete sets' });
     for (const sy of [-1, 1]) for (const dz of [25, 70]) b.screw({ pos: [s * (P / 2 + 45), sy * (y + P / 2), 40 + dz], dir: [-s, 0, 0], through: 45, receive: P, insertion: 55, type: 'structuralScrew5', label: 'post tie–pivot post' });
   }
-  b.article('concreteFooting', 4, 'concrete for two holes of ø280 × 700 mm, one per post: two sets each (the form tubes are not needed)');
+  b.article('concreteFooting', 4, 'concrete for the two post holes, ø280 × 700 mm each (they run into one oblong hole): two sets per post, no form tubes');
   b.end();
 }
 
@@ -91,14 +89,25 @@ function seat(k, s, xc) {
   b.end();
 }
 
+/** Last: the beam goes between the posts and onto the axle. */
+function pivotSet({ b, hp }) {
+  const y = W2 + CL;
+  b.begin('Pivot', 'the beam goes between the posts with a washer on each side, then the threaded rod');
+  for (const s of [-1, 1]) {
+    b.cladding({ name: 'Washers (thrust)', poly: Array.from({ length: 12 }, (_, i) => [22 * Math.cos((i * Math.PI) / 6), s * W2, hp + 22 * Math.sin((i * Math.PI) / 6)]), n: [0, s, 0], as: [1, 0, 0], t: CL, colour: '#8a8f94', kg: 0 });
+    b.hardware({ id: 'seesawAxle', count: s < 0 ? 1 : 0, pos: [0, s * (y + P - 30), hp], n: [0, s, 0], as: [1, 0, 0], size: [32, 32, 14], label: 'pivot bolt', explanation: 'M16 through posts and beam with a bushing tube in the beam; cap nuts sunk in the posts' });
+  }
+  b.end();
+}
+
 /** Half a tyre upright in the ground under each end, across the beam. */
 function tyres({ b, a }) {
   const R = 300, W = 150, th = 50;
   for (const s of [-1, 1]) {
     const x = s * (a - 120);
     const at = (r, t) => [x - W / 2, r * Math.cos(t), TYRE - R + r * Math.sin(t)];
-    for (let i = 0; i < 6; i++) {
-      const t0 = Math.PI / 3 + (i * Math.PI) / 18, t1 = t0 + Math.PI / 18;
+    for (let i = 0; i < 8; i++) {                               // the part of the ring above the ground
+      const t0 = Math.PI / 6 + (i * Math.PI) / 12, t1 = t0 + Math.PI / 12;
       b.cladding({ name: 'Half tyre (damper)', poly: [at(R - th, t0), at(R, t0), at(R, t1), at(R - th, t1)], n: [1, 0, 0], as: [0, 1, 0], t: W, colour: '#242424', kg: 0.5 });
     }
   }
