@@ -238,6 +238,14 @@ export const SEARCH_WORDS = {
   nativity: { en: 'nativity stable, Christmas crib', nl: 'kerststal, kerst', sv: 'julkrubba, krubba, jul' },
   midsummerPole: { en: 'midsummer pole, maypole', nl: 'midzomerstang, majstang, meiboom', sv: 'midsommarstång, majstång, midsommar' },
   crayfishParty: { en: 'extra long crayfish party table', nl: 'kräftskiva tafel, extra lang, kreeftenfeest, lange tafel', sv: 'långbord för kräftskiva, kräftor' },
+
+  // Water and larger things in the yard
+  jetty: { en: 'removable trestle jetty, bathing jetty, boat jetty, dock, pier, swimming, lake', nl: 'uitneembare bokkensteiger, zwemsteiger, aanlegsteiger, steiger, vlonder, meer', sv: 'löstagbar bockbrygga, badbrygga, brygga, båtbrygga, sjö, bada' },
+  boatTrestle: { en: 'boat trestles for winter storage, boat cradle, dinghy stand, rowing boat, boat rack', nl: 'bootbokken voor winterstalling, bootstandaard, roeiboot, bijboot, winterberging', sv: 'båtbockar för vinterförvaring, båtbock, båtvagga, eka, jolle, vinterupplag' },
+  bikeShed: { en: 'closed bike shed, bicycle shed, lockable bike storage, cycle store', nl: 'gesloten fietsenschuur, fietsenhok, afsluitbare fietsenstalling, fietsenberging', sv: 'cykelförråd, cykelbod, låsbart cykelskjul, cykelförvaring' },
+  leanToGreenhouse: { en: 'lean-to greenhouse against a wall, wall greenhouse, conservatory, polycarbonate, tomatoes', nl: 'aanbouwkas tegen de muur, muurkas, leunkas, serre, polycarbonaat, tomaten', sv: 'väggväxthus, växthus mot vägg, anlehnväxthus, kanalplast, tomater' },
+  huntingHide: { en: 'ground hide for hunting and wildlife watching, hunting blind, bird hide, photo hide', nl: 'schuilhut voor jacht en natuur, jachthut, vogelkijkhut, fotohut, observatiehut', sv: 'gömsle för jakt och naturfoto, jaktkoja, fågelgömsle, fotogömsle, smygjakt' },
+
 };
 
 /** The words for a category (the English name of CATEGORIES is the key): names in the three languages and synonyms. @type {Record<string, { en: string, nl: string, sv: string }>} */
