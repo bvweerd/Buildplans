@@ -251,7 +251,7 @@ function facadeDoorAndHatch(b, k, { g, xg, xm, xOutside }, { film, clampStrip })
       for (const [a, c] of [[ua, ua + 45], [ub - 45, ub]]) clampStrip('Hatch clamping batten', x1, -g.nx, a, c, za, zb);
       for (const [a, c] of [[za, za + 45], [zb - 45, zb]]) clampStrip('Hatch clamping batten', x1, -g.nx, ua + 45, ub - 45, a, c);
     }
-    for (const y of [ua + 110, ub - 110]) b.hardware({ id: 'windowHinge', pos: [xOutside, y, zb + 1], n: [g.nx, 0, 0], as: [0, 0, 1], hingeAxis: [0, 1, 0], pin: [xOutside, y, zb + 1], size: [90, 30, 2], label: 'hatch hinge', explanation: 'outdoor, leaf on the hatch rail and the head rail' });
+    for (const y of [ua + 110, ub - 110]) b.hardware({ id: 'windowHinge', count: 0.5, pos: [xOutside, y, zb + 1], n: [g.nx, 0, 0], as: [0, 0, 1], hingeAxis: [0, 1, 0], pin: [xOutside, y, zb + 1], size: [90, 30, 2], label: 'hatch hinge', explanation: '1 pair; outdoor, leaf on the hatch rail and the head rail' });
     b.hardware({ id: 'cabinHook', pos: [xIn, ym, za], n: [-g.nx, 0, 0], as: [0, 0, 1], size: [140, 20, 4], label: 'hatch stay (casement stay)', explanation: 'inside, hook on the hatch rail, eye on the head jamb' });
     b.end();
   }
