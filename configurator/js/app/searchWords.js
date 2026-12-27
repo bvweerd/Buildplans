@@ -93,6 +93,7 @@ export const SEARCH_WORDS = {
   footbridge: { en: 'small bridge over a ditch, footbridge', nl: 'bruggetje over een sloot, brug, tuinbrug', sv: 'liten gångbro över dike, bro, träbro' },
   decking: { en: 'deck tile, duckboard, decking', nl: 'vlonder, tegelvlonder, terrastegel', sv: 'trallruta, trall, trädäcksruta' },
   terrace: { en: 'terrace, deck on joists, decking, patio', nl: 'terras, vlonder op balken, vlonderterras', sv: 'altan, trädäck, trall på golvreglar, uteplats' },
+  accessRamp: { en: 'ramp to a door, wheelchair ramp, access ramp, pram, walker, wheelbarrow, threshold', nl: 'helling naar een deur, rolstoelhelling, oprijplaat, kinderwagen, rollator, hellingbaan, drempel', sv: 'ramp till en dörr, rullstolsramp, entré, tillgänglighetsramp, barnvagn, rollator, handikappramp' },
   outdoorStairs: { en: 'outdoor stairs with platform, porch steps', nl: 'buitentrap met bordes, trap, opstapje', sv: 'utomhustrappa med plattform, entrétrappa, farstutrappa' },
   fence: { en: 'fence, garden fence, privacy screen, wind screen', nl: 'schutting, privacyscherm, hek, tuinscherm', sv: 'plank, staket, insynsskydd, vindskydd' },
   gardenGate: { en: 'garden gate, single or double gate', nl: 'tuinpoort, poortje, tuindeur, enkel of dubbel', sv: 'trädgårdsgrind, grind, enkel eller dubbel' },
@@ -230,12 +231,17 @@ export const SEARCH_WORDS = {
   exteriorDoor: { en: 'exterior door with frame for a shed', nl: 'buitendeur met kozijn, schuurdeur, deur, schuur, berging', sv: 'ytterdörr med karm, förrådsdörr, bod' },
   window: { en: 'window with frame', nl: 'raam met kozijn, venster', sv: 'fönster med karm' },
   slidingDoor: { en: 'sliding door on a rail, barn door', nl: 'schuifdeur aan een rail, loftdeur', sv: 'skjutdörr på skena, loftdörr, ladudörr' },
+  garageDoors: { en: 'garage doors, pair side-hung, barn doors, carriage doors, double gate', nl: 'garagedeuren, paar, draaiend, schuurdeuren, openslaande deuren, staldeuren', sv: 'slagportar till garage, par, garageportar, ladudörrar, pardörrar' },
+  windowShutters: { en: 'window shutters, pair, louvred shutters, blinds outside', nl: 'raamluiken, paar, luiken, vensterluiken, louvreluiken', sv: 'fönsterluckor, par, jalusiluckor, fönsterlucka' },
 
   // Stairs, walls and floors
   staircase: { en: 'straight staircase indoors, stairs', nl: 'rechte trap, binnentrap', sv: 'rak trappa inomhus, innertrappa' },
   loftStairs: { en: 'steep loft stairs, attic ladder', nl: 'steile vlieringtrap, zoldertrap', sv: 'brant lofttrappa, loftstege, vindstrappa' },
   partitionWall: { en: 'partition wall with door opening, interior wall', nl: 'scheidingswand met deuropening, tussenwand, binnenmuur', sv: 'innervägg med dörröppning, mellanvägg' },
   wainscoting: { en: 'wainscoting, board panelling, wall panels', nl: 'lambrisering, houten wandpanelen, schrootjes', sv: 'bröstpanel med pärlspont, brädpanel' },
+  slatWall: { en: 'slat wall, acoustic panel, slatted wall panel, sound absorber, echo', nl: 'lattenwand, akoestisch paneel, lattenpaneel, geluid, galm, wandpaneel', sv: 'ribbvägg, akustikpanel, ribbpanel, ljudabsorbent, eko' },
+  ceilingBoards: { en: 'panelled ceiling, tongue and groove, ceiling boards, wood ceiling', nl: 'schrootjesplafond, mes en groef, plafond, houten plafond, plafondplanken', sv: 'paneltak, innertak av pärlspont, spontade brädor, trätak, takpanel' },
+  cellarHatch: { en: 'floor hatch over a cellar stair, trapdoor, basement hatch, crawl space', nl: 'vloerluik boven een keldertrap, kelderluik, valluik, kruipluik', sv: 'golvlucka över en källartrappa, källarlucka i trägolv, falllucka, krypgrund' },
   timberFloor: { en: 'timber floor on joists, floorboards', nl: 'houten vloer op balken, plankenvloer', sv: 'trägolv på bjälklag, golvbjälkar, brädgolv' },
 
   // Seasonal and decoration
