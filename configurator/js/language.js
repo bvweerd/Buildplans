@@ -28,6 +28,15 @@ export function setLanguage(code, dictionary = {}) {
   book = flat(dictionary);
   lacking.clear(); cache.clear(); done.clear();
 }
+/** More texts for the same language: of a design, or the whole dictionary. @param {Record<string, any>} dictionary */
+export function addTexts(dictionary) {
+  Object.assign(book, flat(dictionary));
+  lacking.clear(); cache.clear(); done.clear();
+}
+/** @type {() => void} */ let whenMissing = () => {};
+/** `run` is called at every text without a translation. @param {() => void} run */
+export const onMissing = (run) => { whenMissing = run; };
+const lacks = (/** @type {string} */ s) => { lacking.add(s); whenMissing(); };
 export const currentLanguage = () => language;
 /** Texts that had no translation when they were shown (for tools/translationgaps.mjs and the console). */
 export const missing = () => [...lacking];
@@ -120,7 +129,7 @@ function translateTemplate(s) {
   if (plain.complete) return plain.out;
   const vars = Object.fromEntries(Object.entries(tpl.vars).map(([k, v]) => [k, typeof v === 'string' && /\p{L}/u.test(v) ? translatePart(v) : localNumbers(String(v))]));
   if (book[tpl.source]) return fill(book[tpl.source], vars);
-  lacking.add(tpl.source);
+  lacks(tpl.source);
   return fill(silent(() => translatePart(tpl.source)).out, vars);
 }
 
@@ -210,7 +219,7 @@ function translatePart(s) {
   if (!/\s–\s/.test(s)) { const parts = split(s, /((?<=\p{L})–(?=\p{L}))/u); if (parts.length > 1) return joined(parts); }
   let n = 0;
   const k = s.replace(NUMBER, () => `{${n++}}`);
-  if (capture) capture.push(k); else lacking.add(k);
+  if (capture) capture.push(k); else lacks(k);
   return localNumbers(s);
 }
 

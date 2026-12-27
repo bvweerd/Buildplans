@@ -72,6 +72,10 @@ so logic, checks and snapshot always see English. It looks up the whole text, th
 went through `t()` is marked (`once`, `mark`) so it is not translated twice. One key has one translation. Language: `?lang=`,
 the choice kept in the browser, else the browser's language. Swedish shop names (`name_sv`, `sv`) stay in every language.
 
+Write translations in `{nl,sv}.json` only. `npm run register` divides them (`tools/texts.mjs`) into `i18n/<language>/common.json` for the
+page and one file per design file, so a visitor fetches only what is on the screen. A text that is missing in those parts makes the
+page load the whole dictionary once (`completeTexts` in `app/translate.js`); `translationgaps.mjs --divided` finds such texts.
+
 ## Links and saved settings
 
 `#<design>?v=2&<parameter>=<value>` holds only what differs from the defaults. A link without `v` is version 1 (Dutch names);

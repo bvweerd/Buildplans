@@ -120,6 +120,8 @@ jobs:
       # every design (default + 10 random settings) through form, tabs, drawings and manual: no text from the model
       # without a translation. With 3 settings about 200 texts of less common choices stayed out of sight.
       - run: node tools/translationgaps.mjs ${{ matrix.language }} -n 10 --strict --shard ${{ matrix.part }}/2
+      # the texts the page loads for a design are enough for it (otherwise it fetches the whole dictionary)
+      - run: node tools/translationgaps.mjs ${{ matrix.language }} --divided -n 0 --strict --shard ${{ matrix.part }}/2
 
   secrets:
     name: Secret scan

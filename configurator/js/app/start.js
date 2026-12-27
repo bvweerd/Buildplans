@@ -23,7 +23,7 @@ import { History } from './history.js';
 import { Picking, partCount } from './picking.js';
 import { coupleDownloads } from './downloads.js';
 import { esc, kr, t as tl } from './markup.js';
-import { loadLanguage, coupleLanguageChoice, translateDom } from './translate.js';
+import { loadLanguage, loadTextsOf, completeTexts, coupleLanguageChoice, translateDom } from './translate.js';
 import { missing } from '../language.js';
 import { infoHtml, verifyHtml, messagesHtml, statusOf, rejected } from './tabs/info.js';
 import { sawHtml } from './tabs/saw.js';
@@ -252,6 +252,13 @@ function show(o, p = {}, id = null) {
   if (old) notice.show('left', tl('The design before this one was not saved as a project.'), [{ label: tl('Back to it'), run: () => choose(old.o.id, old.p, old.id) }]);
 }
 
+/** The whole dictionary arrived because a text was missing: show everything again with it. */
+function textsComplete() {
+  translateDom(); picker.show(t.loading ? entryOf($('#design').dataset.id) : undefined);
+  if (!$('#form').contains(document.activeElement)) buildSettingsForm(t, change);
+  plan();
+}
+
 let asked = 0;
 /** Fetches the code of a design and shows it; until then the design before it stays. The last choice counts.
  * @param {string} design @param {Record<string, any> | URLSearchParams} [settings] @param {string | null} [id] project */
@@ -260,7 +267,7 @@ async function choose(design, settings = {}, id = null) {
   delete document.body.dataset.ready;
   t.loading = true; notice.hide('load'); picker.show(entryOf(design));
   try {
-    const o = await loadDesign(design);
+    const [o] = await Promise.all([loadDesign(design), loadTextsOf(entryOf(design).file)]);
     if (mine !== asked) return;
     t.loading = false;
     show(o, settings instanceof URLSearchParams ? readParams(o, settings) : settings, id);
@@ -276,7 +283,7 @@ function cannotStart(text) { document.body.innerHTML = `<div style="padding:24px
 
 async function start() {
   loadDesign(readHash().id).catch(() => {});   // on its way while the rest loads; a failure is reported below
-  await loadLanguage('i18n/');
+  await loadLanguage('i18n/', entryOf(readHash().id).file);
   translateDom();
   coupleLanguageChoice($('#language'));
   /** @type {any} */ (window).missing = missing; // in the console: missing() = texts without a translation
@@ -285,7 +292,7 @@ async function start() {
   try { t.cat = await loadCatalogue(); }
   catch (e) { cannotStart(e.message); return; }
   const h = readHash(); let first;
-  try { first = await loadDesign(h.id); }
+  try { [first] = await Promise.all([loadDesign(h.id), loadTextsOf(entryOf(h.id).file)]); }
   catch (e) { console.error(e); cannotStart(tl('The design could not be loaded. Check the connection and try again.')); return; }
   const headHeight = () => document.documentElement.style.setProperty('--head', `${$('.head').getBoundingClientRect().height}px`);
   headHeight(); window.addEventListener('resize', headHeight);
@@ -298,6 +305,7 @@ async function start() {
   coupleTabs(); coupleUndo();
   window.addEventListener('pagehide', flushLink);
   $('#status').addEventListener('click', toChecks);
+  completeTexts(textsComplete);
   show(first, readParams(first, h.query), history.state?.project);
   window.addEventListener('hashchange', () => { const x = readHash(); choose(x.id, x.query, history.state?.project); });   // writeHash() causes no hashchange
   $('#reset').addEventListener('click', () => { settings(defaultParams(t.design)); });

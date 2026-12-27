@@ -5,6 +5,7 @@
 //   node tools/translationgaps.mjs [nl|sv] [-n 3] [design …]    coverage per language (+ the most common gaps)
 //   node tools/translationgaps.mjs sv --write                   missing keys → tools/out/translation-sv.json
 //   node tools/translationgaps.mjs sv --shard 1/2                the first of two equal parts (CI)
+//   node tools/translationgaps.mjs nl --divided -n 0           with only the texts the page loads for that design (texts.mjs)
 //   node tools/translationgaps.mjs nl --strict                  exit code 1 when a text is missing (CI)
 import fs from 'node:fs';
 import path from 'node:path';
@@ -27,6 +28,9 @@ const n = Number(args[args.indexOf('-n') + 1]) || (args.includes('-n') ? 0 : 3);
 const only = args.filter((a, i) => !a.startsWith('-') && a !== language && args[i - 1] !== '-n');
 const book = JSON.parse(fs.readFileSync(path.join(ROOT, `configurator/i18n/${language}.json`), 'utf8'));
 setLanguage(language, book);
+const divided = args.includes('--divided'), part = (f) => JSON.parse(fs.readFileSync(path.join(ROOT, `configurator/i18n/${language}/${f}`), 'utf8'));
+const { textsFile } = await imp('configurator/js/app/translate.js');
+const { entryOf } = await imp('configurator/js/designs/load.js');
 
 const OUTPUT = { currency: { currency: 'SEK', rate: 11 }, date: '2026-01-01', idPrefix: 'v' };
 /** @type {Map<string, { n: number, where: Set<string> }>} */
@@ -35,6 +39,7 @@ const t0 = Date.now();
 
 /** The texts of one design at some of its settings (i % d === k); 0 = the defaults and the form. */
 function look({ id, k, d }) {
+  if (divided) setLanguage(language, { common: part('common.json'), own: part(textsFile(entryOf(id).file)) });
   const o = search(id), before = new Set(missing()), r = rng(20261210);
   if (k === 0) {
     t(o.description);

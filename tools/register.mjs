@@ -2,12 +2,14 @@
 //   configurator/js/designs/list.js   id, name, category and file per design, and the modules each file needs
 //   configurator/index.html           the modules of the page itself as modulepreload (the browser fetches them at once,
 //                                     instead of finding them import by import)
+//   configurator/i18n/<language>/      the dictionaries divided over the page and the designs (texts.mjs)
 //
-//   node tools/register.mjs            write both
+//   node tools/register.mjs            write them
 //   node tools/register.mjs --check    exit code 1 when one is out of date (also in npm test)
 import fs from 'node:fs';
 import path from 'node:path';
 import { designs } from './lib.mjs';
+import { dividedTexts, leftOver } from './texts.mjs';
 import { WEB, DESIGNS, web, html, closure, filesOfDesigns } from './imports.mjs';
 
 const page = closure(path.join(WEB, 'js/app/start.js')), files = await filesOfDesigns();
@@ -41,10 +43,12 @@ const fresh = html.slice(0, html.indexOf(START) + START.length)
 
 const check = process.argv.includes('--check');
 let old = 0;
-for (const [f, text] of [[path.join(DESIGNS, 'list.js'), list], [path.join(WEB, 'index.html'), fresh]]) {
+const texts = dividedTexts(page, sources);
+for (const [f, text] of [[path.join(DESIGNS, 'list.js'), list], [path.join(WEB, 'index.html'), fresh], ...texts]) {
   if (fs.existsSync(f) && fs.readFileSync(f, 'utf8').replace(/\r\n/g, '\n') === text) continue;
   old++;
-  if (check) console.log(`✗ configurator/${web(f)} is out of date: npm run register`); else fs.writeFileSync(f, text);
+  if (check) console.log(`✗ configurator/${web(f)} is out of date: npm run register`); else { fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, text); }
 }
+for (const f of leftOver(texts)) { old++; if (check) console.log(`✗ configurator/${web(f)} is no longer needed: npm run register`); else fs.unlinkSync(f); }
 console.log(`register: ${designs.length} designs, ${page.size} modules for the page${check ? '' : `, ${old} file(s) written`}`);
 process.exit(check && old ? 1 : 0);

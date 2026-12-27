@@ -696,6 +696,20 @@ test('a design is loaded when it is chosen: failing, trying again, and the last 
   assert.equal(await u.design(), 'workbench'); await u.linkHas('#workbench');
 }, { sizes: ['desktop'] });
 
+test('only the texts of the design are fetched; all of them when one is missing', async (u) => {
+  const asked = [];
+  u.page.on('request', (r) => { const m = r.url().match(/\/i18n\/(.+)$/); if (m) asked.push(m[1]); });
+  await u.open('#coffeeTable');
+  assert.deepEqual([...asked].sort(), ['nl/common.json', 'nl/tables.json']);
+  await u.choose('gardenBench'); await u.page.waitForFunction(() => document.body.dataset.ready === 'gardenBench');
+  assert.deepEqual(asked.slice(2), ['nl/gardenBench.json']);
+  assert.deepEqual(await u.page.evaluate(() => /** @type {any} */ (window).missing()), []);
+  await u.page.route((url) => url.pathname.endsWith('/i18n/nl/cabinets.json'), (r) => r.abort('aborted'));
+  const whole = u.page.waitForResponse((r) => r.url().endsWith('/i18n/nl.json'));
+  await u.choose('bookcase'); await whole;
+  await u.page.waitForFunction(() => document.body.dataset.ready === 'bookcase' && !/** @type {any} */ (window).missing().length);
+}, { sizes: ['desktop'], languages: ['nl'] });
+
 // ---------- running ----------
 const words = process.argv.slice(2), shard = takeShard(words);   // --shard 1/2: the first of two equal parts (CI)
 const chosen = tests.filter((x) => words.every((w) => x.name.includes(w))).filter((_, i) => !shard || i % shard.n === shard.k - 1);
