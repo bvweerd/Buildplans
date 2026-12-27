@@ -90,6 +90,7 @@ import { designs as decorations } from './decorations.js';
 import { designs as variants } from './variants.js';
 import { designs as yard } from './yard/index.js';
 import { designs as waterYard } from './waterYard/index.js';
+import { designs as houseParts } from './houseParts/index.js';
 import windowSeat from './windowSeat.js';
 import breakfastNook from './breakfastNook.js';
 import underBedDrawer from './underBedDrawer.js';
@@ -126,7 +127,7 @@ export const designs = [
   ...largeBuildings,
   ...terraces, ...fences, doorCanopy,
   gardenStorage[0], gardenStorage[1], pergolas[0], animals[0], sandpit, compostBin, ...henHouse, pergolas[1], animals[1], gardenStorage[2], ...storageShed, gardenHouse, ...carport, ...greenhouse, ...polytunnel, ...kitchen, ...smallTables, palletBench, palletRack, binStore, ...sauna, ...decorations, ...variants,
-  coldFrame, heatPumpCover, mowerGarage, mailboxStand, ...yard, ...waterYard,
+  coldFrame, heatPumpCover, mowerGarage, mailboxStand, ...yard, ...houseParts, ...waterYard,
   windowSeat, breakfastNook, underBedDrawer, daybed, consoleTable, tiltShoeCabinet, dropLeafTable,
   batBox, hedgehogHouse, duckHouse, chickenRun, outdoorCatHouse, dogBed,
 ];

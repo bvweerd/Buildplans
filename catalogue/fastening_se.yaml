@@ -143,6 +143,14 @@ hardware:   # Byggmax 2026-11-30 (krok-och-ogla, katting, vinkeljarn); "från" p
   drywallScrew: {name: "Plasterboard screws 3.5 × 35 for timber studs, 500 pcs", name_sv: "Gipsskruv trä 3,5x35 500 st", price_st: 99, remark: "indicative"}
   jointSet:     {name: "Joint filler 10 l + paper tape 75 m (± 40 m² of wall)", name_sv: "Spackel 10 l + pappersremsa", price_st: 299, remark: "indicative"}
   sillStrip:    {name: "Sealing strip under the sole plate 45–95 mm, roll 25 m", name_sv: "Syllremsa 25 m", price_st: 99, remark: "indicative"}
+  # parts of the house (ramp, garage doors, hatch, slat wall)
+  gripStrip:    {name: "Anti-slip strip 50 mm for decking: aluminium or glass fibre with grit, per m", name_sv: "Halkskyddslist 50 mm för trall per m", price_st: 120, remark: "estimate, no shop price looked up"}
+  dropBolt:     {name: "Drop bolt 495 mm for gates and garage doors, hot-dip galvanised", name_sv: "Skjutregel Habo 495 varmgalvad 495 mm", price_st: 188, remark: "Hornbach 2026-12-27"}
+  groundSleeve: {name: "Steel sleeve for a drop bolt, to cast in the ground, hot-dip galvanised", name_sv: "Markhylsa för bottenregel", price_st: 79, remark: "estimate, no shop price looked up"}
+  liftRing:     {name: "Flush lifting ring for a floor hatch, steel, ± 90 × 65 mm", name_sv: "Infälld luckring för golvlucka", price_st: 199, remark: "estimate, no shop price looked up"}
+  hatchStay:    {name: "Locking hatch stay (folding, locks when open), min. 50 kg, each", name_sv: "Låsbart luckstag, självlåsande", price_st: 249, remark: "estimate, no shop price looked up; no gas spring"}
+  acousticFelt: {name: "Acoustic felt of polyester (PET) 9 mm, black, fire class B-s1,d0, per m²", name_sv: "Akustikfilt PET 9 mm svart per m²", price_st: 200, remark: "estimate; complete slat panels cost 235–400 kr/m² (Bauhaus and Jula 2026-12-27)"}
+  acousticCloth: {name: "Acoustic cloth, black, open weave, fire class B-s1,d0, per m²", name_sv: "Akustiktyg svart per m²", price_st: 69, remark: "estimate, no shop price looked up"}
   # small hardware (groups 1/2) – indicative prices Byggmax/Clas Ohlson 2026-12
   hookSmall:         {name: "Coat hook (double), black metal", name_sv: "Klädkrok dubbel svart", price_st: 39, remark: "indicative"}
   toolHook: {name: "Tool hook / S-hook for slat wall", name_sv: "Verktygskrok", price_st: 15, remark: "indicative"}
@@ -186,6 +194,11 @@ hardware:   # Byggmax 2026-11-30 (krok-och-ogla, katting, vinkeljarn); "från" p
   tiltFitting:  {unit: pair, name: "Shoe cabinet tilt fitting (pivot with stop), pair", name_sv: "Skoskåpsbeslag / vippbeslag, par", price_st: 89, remark: "estimate 2026-12-27; furniture fitting shops"}
   ruleJointHinge: {name: "Rule joint hinge for a drop leaf (klaffgångjärn), one leaf longer", name_sv: "Klaffbordsgångjärn", price_st: 49, remark: "estimate 2026-12-27"}
   lidStay:     {unit: pair, name: "Lid stay / gas strut for chest lid, pair (holds the lid open, slows the closing)", name_sv: "Lockstöd / gasfjäder för lock, par", price_st: 249, remark: "indicative; soft-close for children's chests"}
+  houseScrew5:   {name: "Structural screw 5 mm, each", name_sv: "Konstruktionsskruv 5 mm, styck", price_st: 1.5, remark: "estimate 2026-12-27"}
+  houseScrew6:   {name: "Structural screw 6 mm, each (masonry: with plug)", name_sv: "Konstruktionsskruv 6 mm, styck (murverk: med plugg)", price_st: 3, remark: "estimate 2026-12-27"}
+  houseScrewBlack: {name: "Wood screw 4.5 mm, black, each", name_sv: "Träskruv 4,5 mm svart", price_st: 1, remark: "estimate 2026-12-27"}
+  houseBolt10:   {name: "Frame bolt M10 × 180 into the house, each (masonry: with plug)", name_sv: "Karmbult M10x180 (murverk: med plugg)", price_st: 25, remark: "estimate 2026-12-27"}
+  hingeBolt6:    {name: "Carriage bolt M6 with washer and nut, galvanised", name_sv: "Vagnsbult M6 med bricka och mutter", price_st: 5, remark: "estimate 2026-12-27"}
   frameScrew:    {name: "Frame screw (karmskruv) 5 × 100, with adjusting screw", name_sv: "Karmskruv 5x100", price_st: 6, remark: "indicative"}
   panelPin:      {name: "Finishing nails (dyckert) 1.6 × 40, box", name_sv: "Dyckert 1,6x40", price_st: 39, remark: "indicative"}
   windowHinge: {unit: pair, name: "Window hinge, pair", name_sv: "Fönstergångjärn par", price_st: 129, remark: "indicative"}
