@@ -8,7 +8,7 @@ import { norm } from '../core/geo.js';
 const S = 45, R = 70, BT = 22, SHELF = 120, ST = 28, ROOM = 40, OVER = 23, CLEAR = 20, GOING = 295;
 
 export default {
-  id: 'hotTubSurround', name: 'Hot tub surround with steps', sv: 'Inbyggnad för spabad med trappa', category: 'Garden & patio', outside: true,
+  id: 'hotTubSurround', name: 'Hot tub surround with steps', sv: 'Inbyggnad för spabad med trappa', category: 'Yard & outdoor living', outside: true,
   description: 'Wooden surround for your own square or rectangular hot tub: framed walls with upright boards and a mitred rim, a hatch at the side of the pump and loose steps with a handrail.',
   parameters: [
     number('tubLength', 'Length of the tub', 1400, 2500, 2000, { hint: 'measure the outside, at its widest' }), number('tubWidth', 'Width of the tub', 1400, 2500, 2000),

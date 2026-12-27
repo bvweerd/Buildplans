@@ -187,6 +187,7 @@ export class Builder {
     this.assemblies = []; // part drawings: {name, parts, fix, count}
     /** @type {import('../types').Hole[]} */
     this.holes = [];        // holes without a fastener (chain, eye bolt, cable): {pos, dir, d, L, label}
+    this.countTogether = false;   // drawings: a total instead of a fraction for hardware on identical pieces
   }
 
   /**

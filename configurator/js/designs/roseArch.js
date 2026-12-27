@@ -11,7 +11,7 @@ const S = 45, LT = 28, BH = 95, OVER = 170, PITCH = 35;
 const GROWTH = 150, CF = 1.2, PERIOD = 0.86;
 
 export default {
-  id: 'roseArch', name: 'Rose arch', sv: 'Rosenbåge', category: 'Garden & patio', outside: true,
+  id: 'roseArch', name: 'Rose arch', sv: 'Rosenbåge', category: 'Decks, fences & paths', outside: true,
   description: 'Walk-through arch for roses, clematis or honeysuckle: posts in concrete, ladder panels at both sides and laths over two beams, flat or with a small gable. Strong enough for a storm when it is completely overgrown.',
   parameters: [
     number('width', 'Clear width', 900, 1800, 1200),

@@ -10,7 +10,7 @@ const W = 45, T = 28;                                     // legs 45 × 45, lath
 const LEAVES = 0.8;                                       // wind on a wall of leaves: force = LEAVES × qp × area (dense but not closed)
 
 export default {
-  id: 'beanTrellis', name: 'Climbing frame for beans and peas', sv: 'Klätterställning för bönor och ärter', category: 'Garden & patio', outside: true,
+  id: 'beanTrellis', name: 'Climbing frame for beans and peas', sv: 'Klätterställning för bönor och ärter', category: 'Kitchen garden', outside: true,
   description: 'A-frame of battens with jute cords for climbing beans, peas or cucumbers. You pick from both sides and from inside; pegs in the ground hold it in the wind.',
   parameters: [
     number('length', 'Length', 1000, 4800, 2400, { step: 100 }), number('height', 'Height', 1500, 2200, 2000),

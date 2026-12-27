@@ -14,7 +14,7 @@ import { finishParameter, snowParameter, windParameter } from '../blocks/paramet
 const modul = (a, c) => Array.from({ length: c - a + 1 }, (_, i) => a + i).map((m) => ({ value: String(m), label: `M${m} (${m * 100} mm)` }));
 
 const gardenHouse = {
-  id: 'gardenHouse', name: 'Garden shed (friggebod)', sv: 'Friggebod / trädgårdsstuga', category: 'Garden & patio', outside: true,
+  id: 'gardenHouse', name: 'Garden shed (friggebod)', sv: 'Friggebod / trädgårdsstuga', category: 'Outbuildings', outside: true,
   description: 'Timber-framed garden house on concrete footings: gable roof with shingles, horizontal cladding, exterior door with frame and windows in the front and side walls. As standard 9 m² with a ridge below 3 m; in Sweden an outbuilding up to 30 m² and 4.0 m ridge height needs no building permit.',
   parameters: [
     { id: 'length', label: 'Length (front wall)', group: 'Dimensions', type: 'number', unit: 'mm', min: 2400, max: 5000, step: 100, defaultValue: 3600 },

@@ -6,7 +6,7 @@ import { smallRoof } from '../blocks/postBox.js';
 const P = 95, SHOE = 50, OPENING = 60;                   // post, post foot above the ground, opening of the mailbox below its top
 
 export default {
-  id: 'mailboxStand', name: 'Mailbox stand', sv: 'Brevlådeställ', category: 'Garden & patio', outside: true,
+  id: 'mailboxStand', name: 'Mailbox stand', sv: 'Brevlådeställ', category: 'Yard & outdoor living', outside: true,
   description: 'Stand for 1–6 mailboxes along the road, with the openings at the height PostNord asks for and a roof that keeps post and postman dry.',
   parameters: [
     { id: 'boxes', label: 'Mailboxes', group: 'Dimensions', type: 'number', min: 1, max: 6, step: 1, defaultValue: 2 },

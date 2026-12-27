@@ -13,7 +13,7 @@ import { WOOD_OUTSIDE, finishParameter, fixMatParameter, speciesParameter } from
 const STANDS = [20, 40, 60];
 
 export default {
-  id: 'sunLounger', name: 'Sun lounger with adjustable back', sv: 'Solsäng', category: 'Garden & patio', outside: true,
+  id: 'sunLounger', name: 'Sun lounger with adjustable back', sv: 'Solsäng', category: 'Garden furniture', outside: true,
   description: 'Garden lounger with a slatted base and a back you can set in three positions (20°, 40°, 60°) or flat. The support bracket drops behind notch blocks under the back.',
   parameters: [
     { id: 'length', label: 'Length', group: 'Dimensions', type: 'number', unit: 'mm', min: 1800, max: 2100, step: 10, defaultValue: 1950 },

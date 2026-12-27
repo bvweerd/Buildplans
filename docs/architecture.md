@@ -109,6 +109,21 @@ does not protect it. `/galerij/` redirects to `/gallery/`.
    - `b.size('front' | 'side' | 'top', p1, p2, 'h' | 'v', side, level)`: dimension line
    - `b.bending(…)`, `b.tilt(…)`, `b.infoLine(label, value)`, `b.step(text)`
 4. Register it in `designs/index.js`, run the checks, update the snapshot in its own commit, `node tools/review.mjs <id>`.
+5. Make it findable: `category` is one of `CATEGORIES` (`designs/index.js`), and `app/searchWords.js` gets one entry under
+   the design's id (see below). Then `npm run gallery -- <id>`.
+
+## Finding a design
+
+The gallery and the dialog behind the design button share one search (`app/search.js`, pure). `app/searchWords.js` holds per
+design id a comma list in `en`, `nl` and `sv`: the first term is what the thing is called and counts like its name, the
+others are synonyms and uses; together they hold the words of the translated name, because an English page does not load the
+Dutch and Swedish dictionaries. `CATEGORY_WORDS` does the same for the categories. Accents, capitals, parts of compounds and
+small typing errors are the search's work, not the word list's. `tests/search.test.mjs` requires the entries and keeps a table
+of real questions: add to it when a search gave the wrong thing.
+
+A category is only presentation (the dialog, the gallery and their filters): links and saved projects hold the design id.
+The gallery page (`tools/gallery.mjs`) holds every design, filters with `?q=&cat=&price=&place=` in the address, and is
+also where the dialog reads the prices and pictures.
 
 ## Rules of the drawings and lists
 

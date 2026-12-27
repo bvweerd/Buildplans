@@ -2,7 +2,7 @@
 import { makeChest } from './chest.js';
 
 export const cushionChest = makeChest({ // #25
-  id: 'cushionChest', name: 'Cushion box / garden chest', sv: 'Dynbox', category: 'Garden & patio', outside: true, sitting: true,
+  id: 'cushionChest', name: 'Cushion box / garden chest', sv: 'Dynbox', category: 'Garden furniture', outside: true, sitting: true,
   description: 'Storage chest for garden cushions; the lid is strong enough to sit on. Slatted bottom for ventilation.',
   std: { length: 1200, width: 600, height: 600, board: '28x120', handles: 'handle' },
   range: { length: [600, 2000], width: [400, 800], height: [300, 800] },
@@ -24,7 +24,7 @@ export const woodChest = makeChest({ // #27 small / #84
 });
 
 export const storageBench = makeChest({ // #16
-  id: 'storageBench', name: 'Storage bench', sv: 'Förvaringsbänk', category: 'Garden & patio', outside: true, sitting: true,
+  id: 'storageBench', name: 'Storage bench', sv: 'Förvaringsbänk', category: 'Garden furniture', outside: true, sitting: true,
   description: 'Bench at seat height with a hinged lid: cushions and garden things underneath. Set against a wall with cushions on top as a backrest.',
   std: { length: 1400, width: 450, height: 450, board: '28x120', handles: 'none' },
   range: { length: [800, 2000], width: [380, 550], height: [400, 480] },

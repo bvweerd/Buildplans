@@ -19,7 +19,7 @@ const WOOD = {
 };
 
 export default {
-  id: 'doorCanopy', name: 'Canopy above the front door', sv: 'Skärmtak över entré', category: 'Garden & patio', outside: true,
+  id: 'doorCanopy', name: 'Canopy above the front door', sv: 'Skärmtak över entré', category: 'Decks, fences & paths', outside: true,
   description: 'Lean-to canopy for the front door, on bolted wooden brackets or on two posts, with råspont and shingles. Calculated for snow that piles up against the house.',
   parameters: [
     number('width', 'Width', 1300, 3000, 1800, { step: 20 }),

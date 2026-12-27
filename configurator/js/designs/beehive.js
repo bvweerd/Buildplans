@@ -12,7 +12,7 @@ const WALL = { groups: ['deckingBoards_spruce'] }, PINE = { groups: ['planed'] }
 const Z = [0, 0, 1];
 
 export default {
-  id: 'beehive', name: 'Beehive', sv: 'Bikupa (lågnormal)', category: 'Garden & patio', outside: true,
+  id: 'beehive', name: 'Beehive', sv: 'Bikupa (lågnormal)', category: 'Animals', outside: true,
   description: 'Beehive for ten low normal frames (LN) per box. Every box is the same and stacks as brood box or honey super, with a mesh floor, inner cover, insulated sloping roof and stand.',
   parameters: [
     { id: 'boxes', label: 'Boxes', group: 'Dimensions', type: 'number', min: 1, max: 5, step: 1, defaultValue: 3, hint: 'a colony winters in one or two and needs three to five in summer' },
