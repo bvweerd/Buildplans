@@ -71,6 +71,7 @@ function report(b, p, { H, len, layers, yMax }) {
   b.tilt({ name: 'child stepping on the side of a beam and pushing off (100 N sideways)', P: 100, armLoad: H, armWeight: FOOT / 2, kg, advice: 'Make the feet longer.' });
   // nobody pushes off a block without standing on it: the lightest child (12 kg) holds it down
   if (p.blocks) b.tilt({ name: 'child of 12 kg on a stepping block pushing off (100 N sideways)', P: 100, armLoad: H, armWeight: BLOCK / 2, kg: Math.round(rho * BLOCK * (PIECES + 2 * layers)), extraKg: 12, advice: 'Make the block wider.' });
+  b.infoLine('Outside dimension (L × W × H)', `${Math.round(len)} × ${Math.round(Math.max(FOOT, 2 * yMax + BLOCK))} × ${H} mm`);
   b.infoLine('Fall height', `${H} mm`);
   b.infoLine('Modules', `${p.beams} beam(s) of ${p.beamLength} mm, ${p.blocks} stepping block(s) of ${BLOCK} × ${BLOCK} mm`);
   b.infoLine('Length of the path as drawn', `${Math.round(len)} mm`);
