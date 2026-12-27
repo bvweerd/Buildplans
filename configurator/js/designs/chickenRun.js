@@ -66,6 +66,8 @@ function longWall(k, side) {
   const down = zr(y0) - zr(y0 + DEEP);
   b.part({ name: 'Top rail', section: '45x70', ...WOOD, poly: [[0, y0, zb], [L, y0, zb], [L, y0 + DEEP, zb], [0, y0 + DEEP, zb]].map(([x, y]) => [x, y, zb]), n: [0, 0, 1], as: [1, 0, 0], length: L,
     translate: [0, 1, 2, 3].map((i) => [0, 0, i >= 2 ? -down : 0]), remark: 'top planed to the slope of the roof' });
+  // the wind lifts the roof: screws at an angle from the stud's face into the rail (screws into end grain do not hold a pull)
+  for (const x of xs) for (const dx of [11, S - 11]) b.screw({ pos: [x + dx, side < 0 ? y0 + DEEP : y0, zb - 35], dir: norm([0, side, 1]), through: 50, receive: 60, insertion: 40, type: 'structuralScrew5', label: 'stud–top rail (at an angle)' });
   for (const x of xs) for (const d of [-16, 16]) b.screw({ pos: [x + S / 2, yc + d, zr(yc + d) - 1], dir: [0, 0, -1], through: zr(yc + d) - 1 - zb, receive: 300, insertion: 55, type: 'structuralScrew5', label: 'top rail–stud (from above)' });
   const A = axes(b, { o: [0, side < 0 ? -h : h, 0], u: [1, 0, 0], v: [0, -side, 0] });
   xs.slice(1).forEach((x1, i) => {
@@ -233,10 +235,16 @@ function eavesMesh(k) {
   b.message('info', 'Under the roof: close the space between the rafters over the long walls, and between the purlins over the end walls, with strips of the same mesh stapled all round: a marten gets through a gap of a few centimetres.');
 }
 
-/** A ground anchor under every stud of a long wall, cast in its footing: the wind lifts a roof. */
+/**
+ * A flat post iron on every stud of a long wall, over the bottom rail, cast into the footing: the wind lifts a roof. Four anchor
+ * screws 5 × 35 into the stud (15 mm from its edges, at least 75 mm above its foot) carry some 4 kN in design, more than twice
+ * the largest uplift this design accepts (1.8 kN per footing); a bolt through the lowest hole holds the iron in the concrete.
+ */
 function anchors(k, side) {
   const { b, h, xs } = k;
-  xs.forEach((x, i) => b.hardware({ id: 'footPad', count: side < 0 && i === 0 ? Math.ceil((2 * xs.length) / 5) : 0, pos: [x + S / 2, side * (h - DEEP / 2), Z0], n: [0, 0, -1], as: [1, 0, 0], size: [45, 45, 6], colour: '#555', label: 'ground anchor', explanation: 'under the bottom rail below every stud, cast in its footing' }));
+  for (const x of xs) b.hardware({ id: 'postIron', pos: [x + S / 2, side * h, Z0 + 105], n: [0, side, 0], as: [0, 0, 1], size: [210, 40, 8], colour: '#555', label: 'ground anchor', explanation: 'on the outside of every stud under the mesh, with 4 anchor screws in the stud at least 75 mm above its foot and a bolt through the lowest hole, 290 mm down in the concrete' });
+  b.article('ironBolt', xs.length, 'one through the lowest hole of every ground anchor, in the concrete');
+  if (side < 0) b.article('anchorBolt', 1, 'the ground anchors on the studs');
 }
 
 function report(k) {
@@ -267,9 +275,9 @@ function report(k) {
   b.size('side', [0, -h, 0], [0, -h, zr(-h)], 'v', 'left', 0);
   b.size('side', [0, h, 0], [0, h, zr(h)], 'v', 'right', 0);
   b.text('side', [0, 0, zr(0) + 300], `${SLOPE}°`);
-  b.step('Mark out the run beside the hen house (equal diagonals), dig the footings below the frost line, pour them level and set the ground anchors.');
-  b.step('Make the two long walls flat on the ground: rails, studs, halfway rails and braces. Staple the mesh on, then stand them on the footings and hold them with temporary struts.');
-  b.step('Fit the two end walls between them, check for square and fix the frames to the ground anchors.');
+  b.step('Mark out the run beside the hen house (equal diagonals) and dig the holes for the footings below the frost line.');
+  b.step('Make the two long walls flat on the ground: rails, studs, halfway rails and braces. Screw a ground anchor with a bolt through its lowest hole to the outside of every stud, staple the mesh on and stand the walls over the holes on temporary struts.');
+  b.step('Fit the two end walls between them, check for square and level, then fill the holes with concrete round the ground anchors and let it harden for a week.');
   b.step('Lay the rafters over the studs, the purlins across them, then the roof sheet or mesh.');
   b.step('Staple the mesh on the end walls, lay the ground strip flat outside and pin it, hang the door and fit hasp, bolt and handle.');
   if (p.passage) b.step('Build the passage, push it between the posts of the hen house to its mesh and screw it to the end studs of the run.');

@@ -14774,6 +14774,13 @@
     "Side top": "Opzetstuk zijkant",
     "Eaves mesh": "Gaas onder de dakrand",
     "close the space between the rafters over the long walls, and between the purlins over the end walls, with strips of the same mesh stapled all round: a marten gets through a gap of a few centimetres.": "sluit de ruimte tussen de spanten boven de lange wanden en tussen de gordingen boven de kopwanden met stroken van hetzelfde gaas, rondom vastgeniet: een marter past door een opening van een paar centimeter.",
-    "Under the roof": "Onder het dak"
+    "Under the roof": "Onder het dak",
+    "Fit the two end walls between them, check for square and level, then fill the holes with concrete round the ground anchors and let it harden for a week.": "Zet de twee kopwanden ertussen, controleer haaksheid en waterpas, stort de gaten dan vol beton rond de grondankers en laat een week uitharden.",
+    "Mark out the run beside the hen house (equal diagonals) and dig the holes for the footings below the frost line.": "Zet de ren uit naast het kippenhok (gelijke diagonalen) en graaf de gaten voor de poeren tot onder de vorstgrens.",
+    "the ground anchors on stud and bottom rail": "de grondankers op stijl en onderregel",
+    "on the outside of every stud under the mesh, with {0} anchor screws in the stud at least {1} mm above its foot and a bolt through the lowest hole, {2} mm down in the concrete": "aan de buitenkant van elke stijl onder het gaas, met {0} ankerschroeven in de stijl minstens {1} mm boven de voet en een bout door het onderste gat, {2} mm diep in het beton",
+    "one through the lowest hole of every ground anchor": "een door het onderste gat van elk grondanker",
+    "Screw a ground anchor with a bolt through its lowest hole to the outside of every stud, staple the mesh on and stand the walls over the holes on temporary struts.": "Schroef op de buitenkant van elke stijl een grondanker met een bout door het onderste gat, niet het gaas erop en zet de wanden met tijdelijke schoren boven de gaten.",
+    "the ground anchors on the studs": "de grondankers op de stijlen"
   }
 }

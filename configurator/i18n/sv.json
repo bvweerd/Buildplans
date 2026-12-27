@@ -14718,6 +14718,13 @@
     "Side top": "Sidopåbyggnad",
     "Eaves mesh": "Nät vid takfoten",
     "close the space between the rafters over the long walls, and between the purlins over the end walls, with strips of the same mesh stapled all round: a marten gets through a gap of a few centimetres.": "stäng utrymmet mellan takstolarna över långväggarna och mellan bärläkten över gavlarna med remsor av samma nät, klamrade runt om: en mård tar sig genom en öppning på några centimeter.",
-    "Under the roof": "Under taket"
+    "Under the roof": "Under taket",
+    "Fit the two end walls between them, check for square and level, then fill the holes with concrete round the ground anchors and let it harden for a week.": "Sätt de två gavlarna emellan, kontrollera vinklar och våg, fyll sedan hålen med betong runt markankarna och låt härda en vecka.",
+    "Mark out the run beside the hen house (equal diagonals) and dig the holes for the footings below the frost line.": "Sätt ut gården bredvid hönshuset (lika diagonaler) och gräv hålen för plintarna till frostfritt djup.",
+    "the ground anchors on stud and bottom rail": "markankarna i regel och syll",
+    "on the outside of every stud under the mesh, with {0} anchor screws in the stud at least {1} mm above its foot and a bolt through the lowest hole, {2} mm down in the concrete": "på utsidan av varje regel under nätet, med {0} ankarskruvar i regeln minst {1} mm ovanför foten och en bult genom det nedersta hålet, {2} mm ned i betongen",
+    "one through the lowest hole of every ground anchor": "en genom det nedersta hålet i varje markankare",
+    "Screw a ground anchor with a bolt through its lowest hole to the outside of every stud, staple the mesh on and stand the walls over the holes on temporary struts.": "Skruva ett markankare med en bult genom det nedersta hålet på utsidan av varje regel, klamra fast nätet och res väggarna över hålen med tillfälliga stag.",
+    "the ground anchors on the studs": "markankarna i reglarna"
   }
 }
