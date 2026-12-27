@@ -98,8 +98,10 @@ export const isWood = (d) => d.kind !== 'cladding';
 export const woodParts = (model) => model.parts;
 /** Shapes of hardware: the plate from b.hardware and the extra shapes from hardwareShape.js (d.hardware.shape). */
 export const hardwareParts = (model) => model.hardwareShapes ?? [];
-/** Pieces to buy that one place of hardware stands for: 1, or 0 for the second leaf of a bracket. */
+/** What one place of hardware adds to the shopping list: 1, 0 for the second half of a piece or pair, 0.5 for one of a pair. */
 export const piecesAt = (model, d) => model._pieces?.get(d) ?? 1;
+/** Fixings to the ground (post base, ground anchor): in the manual they go with the part they hold, wherever the design makes them. */
+export const GROUND_FIXINGS = new Set(['footPad', 'postShoe', 'postShoe96', 'footingAnchor40', 'footingAnchor65', 'groundScrew76']);
 /** Other shapes: cushions, roofing felt, glass, insulation, a wall for orientation. */
 export const otherShapes = (model) => model.otherShapes ?? [];
 /** Everything that is drawn, in the order it was made. */
@@ -158,7 +160,7 @@ export class Builder {
     this.parts = [];
     /** @type {import('../types').Part[]} shapes of hardware (b.hardware, hardwareShape.js) */
     this.hardwareShapes = [];
-    /** Pieces a place of hardware stands for, when not one (read through piecesAt; the snapshot skips `_` fields). */
+    /** What a place of hardware adds to the shopping list (read through piecesAt; the snapshot skips `_` fields). */
     this._pieces = new WeakMap();
     /** @type {import('../types').Part[]} cushions, roofing felt, glass, insulation … (display and weight only) */
     this.otherShapes = [];
@@ -572,7 +574,7 @@ export class Builder {
     const corner = (a, c) => add(pos, add(mul(A, a * l / 2), mul(B, c * w / 2)));
     const name = label || this.cat.fix.hardware?.[id]?.name || id;
     const d = this.cladding({ name, poly: [corner(-1, -1), corner(1, -1), corner(1, 1), corner(-1, 1)], n: N, as: A, t, colour, kg: 0, hardware: { id, label: name } });
-    if (count > 1 && Number.isInteger(count)) this._pieces.set(d, count);   // one place for several pieces
+    this._pieces.set(d, count);
     // hinges: hinge axis + group (one door/lid) for the check "all hinges on one axis"
     const sch = HINGES.has(id);
     const grp = group ?? (this._asm?.length ? `asm${this._asm[this._asm.length - 1].start}` : explanation ?? label);
@@ -589,8 +591,7 @@ export class Builder {
   angleBracket({ c, nA, nB, explanation = '', id = 'bracket70', leg = 70, wide = 40 }) {
     const A = norm(nA), B = norm(nB), [bA, bB] = Array.isArray(leg) ? leg : [leg, leg];
     this.hardware({ id, pos: add(c, mul(B, bA / 2)), n: A, as: B, size: [bA, wide, 3], label: `angle bracket ${Math.max(bA, bB)}`, explanation });
-    const leaf = this.hardware({ id, count: 0, pos: add(c, mul(A, bB / 2)), n: B, as: A, size: [bB, wide, 3], label: `angle bracket ${Math.max(bA, bB)}`, explanation });
-    this._pieces.set(leaf, 0);                              // the second leaf of the same bracket
+    this.hardware({ id, count: 0, pos: add(c, mul(A, bB / 2)), n: B, as: A, size: [bB, wide, 3], label: `angle bracket ${Math.max(bA, bB)}`, explanation });
   }
 
   /**

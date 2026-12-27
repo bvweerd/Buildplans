@@ -5,7 +5,7 @@
 //    isometric view (earlier parts grey, new ones in wood colour with position number) and the fastenings of that step.
 import { dot, sub, add, mul, inside as insideGeo } from '../core/geo.js';
 import { VIEWS, drawOrder } from './elevation.js';
-import { isWood, woodParts, hardwareParts, everyShapes, piecesAt } from '../core/model.js';
+import { isWood, woodParts, hardwareParts, everyShapes, piecesAt, GROUND_FIXINGS } from '../core/model.js';
 import { A4, f, text, wrapText, asPages, outputOptions, idCounter } from './svg.js';
 import { t as vt, once, mark } from '../language.js';
 
@@ -21,11 +21,29 @@ const inside = (d, p, tol = -0.3) => insideGeo(d, p, tol);   // here really in t
 // ---------- steps ----------
 const basis = (name) => name.replace(/\s*\(.*\)\s*$/, '').trim();   // "Door (450 × 700)" → "Door"
 
-/** Label → number of pieces of the hardware of a step, as on the shopping list (a bracket with two leaves is one). */
+/**
+ * Label → { n, pair } for the hardware of a step, counted as on the shopping list: a bracket with two leaves is one, runners and
+ * hinges sold per pair count as pairs. What the list does not count per place (a strip from a roll, a mirror per m², a part of a
+ * lock, anchors from one set) counts per place.
+ */
 export function hardwareTally(model, hardware = []) {
-  const tally = new Map();
-  for (const d of hardware) if (!d.hardware.shape && piecesAt(model, d)) tally.set(d.hardware.label, (tally.get(d.hardware.label) ?? 0) + piecesAt(model, d));
+  const main = (list) => list.filter((d) => !d.hardware.shape), sum = (list) => list.reduce((t, d) => t + piecesAt(model, d), 0);
+  const tally = new Map(), every = main(hardwareParts(model)), whole = (n) => n > 0 && Math.abs(n - Math.round(n)) < 1e-9;
+  for (const label of new Set(main(hardware).map((d) => d.hardware.label))) {
+    const here = main(hardware).filter((d) => d.hardware.label === label), all = every.filter((d) => d.hardware.label === label);
+    const unit = model.cat?.fix.hardware?.[here[0].hardware.id]?.unit, bought = sum(all);
+    const counted = unit !== 'set' && whole(bought) && whole(sum(here));
+    tally.set(label, counted ? { n: Math.round(sum(here)), pair: unit === 'pair' && all.length === 2 * bought } : { n: here.length, pair: false });
+  }
   return tally;
+}
+
+/** "4× hinge", "1 pair: drawer runner"; per: number of copies of the assembly in this step. */
+function hardwareLine({ n, pair }, label, per) {
+  const each = per > 1 && n % per === 0, k = each ? n / per : n;
+  if (!pair) return per > 1 ? (each ? vt('{n}× {lab} each', { n: k, lab: label }) : vt('{n}× {lab} (total)', { n, lab: label })) : `${n}× ${label}`;
+  const text = k === 1 ? vt('1 pair: {lab}', { lab: label }) : vt('{n} pairs: {lab}', { n: k, lab: label });
+  return per > 1 ? (each ? vt('{what} (each)', { what: text }) : vt('{what} (total)', { what: text })) : text;
 }
 
 export function makeSteps(res) {
@@ -115,9 +133,12 @@ export function makeSteps(res) {
   }
   // draw hardware (hinges, handles, locks …): in an assembly as a separate step "hang/fit" right after it (the assembly goes
   // into the whole after that), loose hardware with the step of the part before it
-  const perGroup = new Map();
+  // a fixing to the ground goes with the part it holds, not with what happens to be made just before it
+  const perGroup = new Map(), itemOf = new Map((m.hardwareItems ?? []).map((e) => [e.part, e]));
+  let held = null;
   for (const d of hardwareParts(m)) {
-    const i = idx.get(d), g = groupFrom(d);
+    if (!d.hardware.shape) { const e = GROUND_FIXINGS.has(d.hardware.id) ? itemOf.get(d) : null, p = e && add(e.pos, mul(e.n, -4)); held = p ? parts.find((q) => inside(q, p, 0)) ?? null : null; }
+    const i = held ? idx.get(held) : idx.get(d), g = groupFrom(held ?? d);
     if (g) { (perGroup.get(g) ?? perGroup.set(g, []).get(g)).push(d); continue; }
     let j = i; while (j > 0 && !isWood(every[j])) j--;
     // right after an assembly (hinges of a lid after b.end): belongs to that assembly
@@ -427,10 +448,9 @@ export function makeManual(res, options) {
       });
       // hardware of this step (count per kind, per piece in an n× step)
       const per = s.kind === 'hardware' && s.count > 1 ? s.count : 1;
-      tallyL.forEach(([lab, n], i) => {
+      tallyL.forEach(([lab, e], i) => {
         const yy = by + Math.ceil(list.length / 2) * 9 + i * 5.5 + (list.length ? 0 : 2);
-        const l = vt(lab), tk = n % per === 0 ? vt('{n}× {lab} each', { n: n / per, lab: l }) : vt('{n}× {lab} (total)', { n, lab: l });
-        o += `<rect x='${f(x + 4)}' y='${f(yy - 2.6)}' width='7' height='3' rx='0.6' fill='#3a3a3a'/>` + txt(x + 13, yy, mark([per > 1 ? tk : `${n}× ${l}`])[0], { size: 2.8, weight: 'bold' });
+        o += `<rect x='${f(x + 4)}' y='${f(yy - 2.6)}' width='7' height='3' rx='0.6' fill='#3a3a3a'/>` + txt(x + 13, yy, mark([hardwareLine(e, vt(lab), per)])[0], { size: 2.8, weight: 'bold' });
       });
       const rest = everyFix.length - list.length + tally.size - tallyL.length;
       if (rest > 0) o += txt(x + 4, y + chh - 3, vt('+ {n} more type(s): see the fastener list', { n: rest }), { size: 2.2, fill: '#666' });
