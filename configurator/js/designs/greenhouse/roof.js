@@ -141,7 +141,7 @@ export function awningWindows(c) {
       b.glue(2);
     }
     b.cladding({ name: 'Multiwall sheet awning window', poly: [P(right, xa, sT, 45), P(right, xb, sT, 45), P(right, xb, sB + 10, 45), P(right, xa, sB + 10, 45)], n: nD(right), as: [1, 0, 0], t: SHEET, colour: '#d9ecf2', seeThrough: 0.35, kg: 0 });
-    for (const xh of [xa + 120, xb - 120]) b.hardware({ id: 'windowHinge', pos: P(right, xh, sT + 25, 45), n: nD(right), as: dS(right), hingeAxis: [1, 0, 0], pin: P(right, xh, sT - 1.5, 45), size: [90, 30, 2], label: 'window hinge', explanation: 'short leaf on the fixed head rail' });
+    for (const xh of [xa + 120, xb - 120]) b.hardware({ id: 'windowHinge', count: 0.5, pos: P(right, xh, sT + 25, 45), n: nD(right), as: dS(right), hingeAxis: [1, 0, 0], pin: P(right, xh, sT - 1.5, 45), size: [90, 30, 2], label: 'window hinge', explanation: '1 pair; short leaf on the fixed head rail' });
     {
       const xm = (xa + xb) / 2, gr = '#8d9196';
       if (p.opener === 'automatic') b.cladding({ name: 'Opener: cylinder', poly: [P(right, xm - 160, sB - 45, -70), P(right, xm + 160, sB - 45, -70), P(right, xm + 160, sB - 45, -40), P(right, xm - 160, sB - 45, -40)], n: dS(right).map((v) => -v), as: [1, 0, 0], t: 30, colour: gr, kg: 0 });
