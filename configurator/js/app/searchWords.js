@@ -76,6 +76,12 @@ export const SEARCH_WORDS = {
   hayRack: { en: 'hay rack, hay feeder, sheep, goats, horse', nl: 'hooiruif, hooi, ruif', sv: 'höhäck med tak, hö, foderhäck' },
   nestBox: { en: 'nest box, birdhouse, birds', nl: 'vogelhuisje, nestkast, vogelkastje, vogels', sv: 'fågelholk, holk, fåglar' },
   henHouse: { en: 'chicken coop shaped like a haystack, hen house, chickens, hens, poultry', nl: 'kippenhok, hooiberg, kippen, kip, hennen', sv: 'hönshus som höstack, hönsgård, höns, kycklingar' },
+  chickenRun: { en: 'walk-in chicken run, run with roof, aviary for hens', nl: 'inloopren met stahoogte, kippenren, ren met dak, volière', sv: 'hönsgård att gå in i, hönsgård med tak, hönsrastgård, voljär' },
+  duckHouse: { en: 'duck and goose house, ducks, geese, night house', nl: 'eenden en ganzenhok, eendenhok, eend, gans, nachthok', sv: 'anka och gåshus, ankhus, ankor, gäss, natthus' },
+  outdoorCatHouse: { en: 'outdoor cat house, cat shelter, winter house for a stray cat', nl: 'buitenkattenhuis, kattenhuis, kattenhok, zwerfkat', sv: 'kattkoja, utekattens hus, katthus, hemlös katt' },
+  dogBed: { en: 'dog bed with slatted base, dog basket, pet bed', nl: 'hondenbed met lattenbodem, hondenmand, hondenkussen', sv: 'hundsäng med ribbotten, hundbädd, hundkorg' },
+  hedgehogHouse: { en: 'hedgehog house, hedgehog, winter nest', nl: 'egelhuis, egel, egelhok, winterslaap', sv: 'igelkottsholk, igelkottshus, igelkott, vinterbo' },
+  batBox: { en: 'bat box, bats, bat house', nl: 'vleermuiskast, vleermuis, vleermuizen', sv: 'fladdermusholk, fladdermus, fladdermöss' },
   insectHotel: { en: 'insect hotel, bug house, wild bees', nl: 'insectenhotel, insecten, wilde bijen', sv: 'insektshotell, insektsholk, vildbin' },
 
   // Play
@@ -155,6 +161,8 @@ export const SEARCH_WORDS = {
   ladderShelf: { en: 'ladder shelf, leaning shelf', nl: 'ladderrek, ladderkast, decoratieladder', sv: 'stegehylla, steghylla' },
   wallShelf: { en: 'wall shelf with brackets, floating shelf', nl: 'wandplank met consoles, boekenplank, plankje', sv: 'vägghylla med konsoler, hyllplan' },
   cSideTable: { en: 'C-shaped side table, sofa table, laptop table', nl: 'bijzettafel C vorm, laptoptafel', sv: 'C format sidobord, soffbord, laptopbord' },
+  windowSeat: { en: 'window seat with storage, built-in bench under a window, radiator cover seat, reading nook', nl: 'vensterbank met opbergruimte, zitvensterbank, raambank, radiatorombouw, leeshoek', sv: 'fönsterbänk att sitta i, fönstersoffa med förvaring, platsbyggd bänk, elementskydd, läshörna' },
+  consoleTable: { en: 'narrow hall table, console table, entry table, sofa table, keys', nl: 'smalle haltafel, wandtafel, sidetable, consoletafel, sleutels', sv: 'smalt hallbord, avlastningsbord, konsolbord, hall, nycklar' },
 
   // Kitchen and dining
   slimChair: { en: 'chair with slender back, kitchen chair', nl: 'stoel met slanke rug, keukenstoel', sv: 'köksstol, stol med smal rygg' },
@@ -176,6 +184,8 @@ export const SEARCH_WORDS = {
   kitchenWallRack: { en: 'kitchen wall rack with hooks', nl: 'keukenwandrek met haken, keukenrek', sv: 'kökshylla med krokar, väggställ' },
   cuttingBoardRack: { en: 'cutting board and pan lid rack', nl: 'snijplankrek, pannendekselrek, deksels', sv: 'skärbrädsställ, lockställ, ställ för skärbrädor och lock' },
   servingTray: { en: 'serving tray with handles', nl: 'dienblad met handgrepen, serveerblad', sv: 'serveringsbricka, bricka' },
+  breakfastNook: { en: 'breakfast nook corner bench, kitchen corner bench, dining booth, banquette', nl: 'hoekbank voor de eethoek, keukenhoekbank, eetbank, zithoek', sv: 'hörnsoffa för köket, hörnsoffa för matplatsen, kökssoffa i hörn, matplats, hörnbänk' },
+  dropLeafTable: { en: 'drop-leaf table with gate legs, gateleg table, folding dining table, extendable, small kitchen', nl: 'klapbladtafel met uitdraaiende poten, hangoortafel, klaptafel, uitklapbare eettafel', sv: 'slagbord med utsvängbara ben, klaffbord, fällbart matbord, litet kök' },
 
   // Bedroom and children's room
   learningTower: { en: 'learning tower, kitchen helper', nl: 'leertoren, keukenhulpje', sv: 'utforskartorn, hjälptorn, kökshjälp' },
@@ -190,6 +200,8 @@ export const SEARCH_WORDS = {
   bedFrame: { en: 'bed frame with slatted base', nl: 'bedframe met lattenbodem, bed, ledikant', sv: 'sängram med ribbotten, säng' },
   headboard: { en: 'headboard', nl: 'hoofdeinde, hoofdbord, sänggavel', sv: 'sänggavel, huvudgavel' },
   bunkBed: { en: 'bunk bed, loft bed', nl: 'stapelbed, hoogslaper', sv: 'våningssäng, loftsäng' },
+  underBedDrawer: { en: 'under-bed drawer on castors, under bed storage box, rolling drawer', nl: 'onderbedlade op wielen, bedlade, opbergbak onder het bed, rollade', sv: 'sänglåda på hjul, förvaring under sängen, bäddlåda, rullåda' },
+  daybed: { en: 'daybed with back and arms, sofa bed, guest bed, couch', nl: 'bedbank met rug- en armleuningen, daybed, slaapbank, logeerbed', sv: 'dagbädd med rygg- och armstöd, dagbädd, bäddsoffa, gästsäng, soffa' },
 
   // Storage
   skiStand: { en: 'free-standing ski rack', nl: 'vrijstaand skirek', sv: 'fristående skidställ, skidor' },
@@ -207,6 +219,7 @@ export const SEARCH_WORDS = {
   dryingRack: { en: 'boot and glove drying rack', nl: 'laarzen en handschoendroogrek', sv: 'torkställ för stövlar och vantar' },
   palletRack: { en: 'pallet-style shelving for boxes, pallet racking', nl: 'palletstelling voor boxen, stelling', sv: 'pallställ i trä för förvaringslådor' },
   gardenToolCabinet: { en: 'garden tool cabinet, rakes, spades', nl: 'kast voor tuingereedschap, schoppen, harken', sv: 'redskapsskåp för trädgården, trädgårdsredskap' },
+  tiltShoeCabinet: { en: 'shoe cabinet with tilting fronts, slim closed shoe cupboard, flip front, shoes, hallway', nl: 'schoenenkast met kantelkleppen, ondiepe schoenenkast, klapkast, schoenen, gang', sv: 'skoskåp med tippfack, smalt skoskåp, skoförvaring, skor, hall' },
 
   // Bathroom and sauna
   mirrorCabinet: { en: 'bathroom mirror cabinet, medicine cabinet', nl: 'spiegelkast voor de badkamer, medicijnkastje', sv: 'spegelskåp till badrum, badrumsskåp' },

@@ -40,20 +40,25 @@ function sizes(p) {
 /** The boards are cut a little larger than the opening of the frame: the doors close against the studs. */
 const inBoards = (o) => ({ ...o, u0: o.u0 - 20, u1: o.u1 + 20, z1: o.z1 + 20 });
 
-/** Treated sill on the ground under side and rear walls (and the post between two pairs of doors): the doorway stays level. */
+/** Treated sill under side and rear walls (and the post between two pairs of doors), flush with the frame: the doorway stays level. */
 function sills(b, k) {
-  const { X, Y, openings } = k, sill = (name, min, max) => b.block({ name, section: '45x95', ...TREATED, min, max, remark: 'treated (NTR A), on slabs or footings clear of the soil' });
+  const { X, Y, openings } = k, sill = (name, section, min, max) => b.block({ name, section, ...TREATED, min, max, remark: 'treated (NTR A), on footings clear of the soil' });
   b.begin('Sill', 'treated timber on footings; no sill in the doorway');
-  for (const s of [-1, 1]) sill('Sill', [s > 0 ? X - 95 : -X, -Y, 0], [s > 0 ? X : -X + 95, Y, ZW]);
-  sill('Sill', [-X + 95, Y - 95, 0], [X - 95, Y, ZW]);
-  if (openings.length > 1) sill('Sill', [-95, -Y, 0], [95, -Y + 95, ZW]);
+  for (const s of [-1, 1]) sill('Sill', '45x45', [s > 0 ? X - S : -X, -Y, 0], [s > 0 ? X : -X + S, Y, ZW]);
+  sill('Sill', '45x45', [-X + S, Y - S, 0], [X - S, Y, ZW]);
+  if (openings.length > 1) sill('Sill', '45x95', [-95, -Y, 0], [95, -Y + 95, ZW]);
   b.end();
-  const spots = [];
-  for (const s of [-1, 1]) for (const y of [-Y + 60, 0, Y - 60]) spots.push([s * (X - 47.5), y]);
-  spots.push([0, Y - 47.5]);
-  for (const [x, y] of spots) b.hardware({ id: 'footPad', count: 0, pos: [x, y, 0], n: [0, 0, -1], as: [0, 1, 0], size: [120, 45, 6], colour: '#555', label: 'ground anchor', explanation: 'under the sill, cast into the footing', shape: false });
-  b.article('footPad', 2, 'ground anchors under the sills (sets of 5)', { withPlace: true });
-  b.article('concreteFooting', spots.length, 'under the sills: corners, middle of the sides and of the rear');
+}
+
+/** Flat irons cast into footings, screwed to sill, bottom rail and stud on the inside: front, middle and back of the sides and the middle of the rear. */
+function anchors(b, k) {
+  const { X, Y, xs } = k, side = studs(-Y + S, Y - S, 600), spots = [];
+  for (const s of [-1, 1]) for (const u of [side[0], side[Math.floor(side.length / 2)], side.at(-1)]) spots.push({ pos: [s * (X - S), u + S / 2, 105], n: [-s, 0, 0] });
+  const mid = xs.reduce((best, u) => (Math.abs(u + S / 2) < Math.abs(best + S / 2) ? u : best), xs[0]);
+  spots.push({ pos: [-(mid + S / 2), Y - S, 105], n: [0, -1, 0] });
+  for (const { pos, n } of spots) b.hardware({ id: 'postIron', pos, n, as: [0, 0, 1], size: [210, 40, 8], colour: '#555', label: 'ground anchor', explanation: 'on the inside of sill, bottom rail and stud with 4 anchor screws; 290 mm down in the concrete' });
+  b.article('anchorBolt', 1, 'the ground anchors on sill, rail and stud');
+  b.article('concreteFooting', spots.length, 'one at every ground anchor, with the iron cast in');
 }
 
 /** Front and rear frame with their boards; the top follows the roof slope. */
@@ -195,9 +200,9 @@ function report(b, p, k, r, leaf) {
   b.size('side', [0, Y + TB, 0], [0, Y + TB, zR(Y)], 'v', 'right', 0);
   b.size('side', [0, -Y - TB, 0], [0, -Y - TB, zF], 'v', 'left', 0);
   b.text('side', [0, 0, zR(0) + 220], `${PITCH}°`);
-  b.step('Set out the shed, cast the footings with the ground anchors and the footing of the floor anchor, and lay paving or gravel.');
-  b.step('Lay the sills level on the footings and fix them to the ground anchors; check the diagonals.');
-  b.step('Build the four frames flat. Stand them on the sills, screw the corners together and the bottom rails to the sills.');
+  b.step('Set out the shed, cast the footings with the ground anchors set where the studs will stand, and the footing of the floor anchor, and lay paving or gravel.');
+  b.step('Lay the sills level on the footings and check the diagonals.');
+  b.step('Build the four frames flat. Stand them on the sills, screw the corners together, the bottom rails to the sills and the ground anchors to sill, rail and stud.');
   b.step('Lay the rafters on front and rear wall, screw them down, fit the blocking and the mesh. Board the walls from the inside, sides last: they are also screwed into the end rafters.');
   b.step('Screw the roof boards, nail on the covering and drip edges and fit fascias and bargeboards.');
   b.step('Build the doors flat, hang them on the casing, fit bolts, hasp and handle and mount the floor anchor. Paint before the bikes move in.');
@@ -219,6 +224,7 @@ export default {
     sills(b, k);
     frontRear(b, k);
     for (const s of [-1, 1]) sideFrame(b, k, s);
+    anchors(b, k);
     const r = roof(b, p, k);
     const leaf = doors(b, k);
     floorAnchor(b, k);

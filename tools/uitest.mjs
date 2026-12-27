@@ -117,6 +117,12 @@ test('gallery leads to a design', async (u) => {
 }, { languages: LANGUAGES, sizes: ['phone'] });
 
 // ---------- finding a design ----------
+/** "kippen" finds the hen house and the run beside it, the hen house first; other designs may come to match too. */
+const henHouseBeforeRun = async (found) => {
+  const ids = await found.evaluateAll((l) => l.map((e) => e.dataset.id));
+  const house = ids.indexOf('henHouse'), run = ids.indexOf('chickenRun');
+  assert.ok(house >= 0 && run > house, `kippen: ${ids.join(', ')}`);
+};
 const options = (u) => u.page.locator('#designList [role=option]');
 const search = (u) => u.page.getByRole('combobox', { name: u.t('Search designs') });
 const focused = (locator) => locator.evaluate((e) => e === document.activeElement);
@@ -135,7 +141,7 @@ test('find a design: type, choose by keyboard, focus comes back', async (u) => {
   await u.page.keyboard.press('Enter');
   // Dutch and Swedish words on a page in any language
   await u.page.keyboard.type('kippen');
-  assert.equal(await options(u).first().getAttribute('data-id'), 'henHouse');
+  await henHouseBeforeRun(options(u));
   await search(u).fill('badrumspall');
   assert.equal(await options(u).first().getAttribute('data-id'), 'bathroomStool');
   await search(u).fill('bank');
@@ -198,7 +204,7 @@ test('gallery: search and filters, kept in the address', async (u) => {
   await openGallery(u);
   const all = await cards(u).count();
   await u.page.locator('#q').fill('kippen');
-  assert.equal(await cards(u).first().getAttribute('data-id'), 'henHouse');
+  await henHouseBeforeRun(cards(u));
   await u.page.locator('#q').fill('bank');
   await u.page.locator('#price').selectOption('0-1000');
   await u.page.locator('#place').selectOption('out');
