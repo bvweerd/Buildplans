@@ -110,21 +110,32 @@ function supports(c) {
   }
 }
 
+/** Ripped boards one place in from the ends: the outer boards also lie on the cross board and need their full width. */
+function wholeAtEnds(rows, u0) {
+  const n = rows.length;
+  if (n < 5) return;
+  for (const [i, j] of [[0, 1], [n - 1, n - 2]]) if (rows[i].rip) [rows[i], rows[j]] = [rows[j], rows[i]];
+  let u = u0;
+  for (const r of rows) { const w = r.a1 - r.a0; r.a0 = u; r.a1 = u + w; u += w + 5; }
+}
+
 function boards(c) {
   const { p, b, A, R, H, ca, sa, Y, W, ys, end, joints } = c, B = axes(b, { o: A.p(0, 0, 0), u: A.d(ca, 0, sa), w: [-sa, 0, ca] }), SL = R / ca;
   b.begin('Deck', 'boards across the ramp, 5 mm apart');
   let m = 0;
-  /** cross: middle of the cross boards under these boards; one screw between the stringers goes into each */
-  const lay = (F, u0, u1, name, cross) => {
+  /** cross: middle of the cross boards under these boards; one screw between the stringers goes into each. bearing: where the
+   *  stringers or joists run, so both screws of a crossing end in the same one */
+  const lay = (F, u0, u1, name, cross, bearing = [-Infinity, Infinity]) => {
     const rows = distributeBoards(u0, u1, BW, 5, 60);
+    if (bearing[0] > u0) wholeAtEnds(rows, u0);
     for (const x of cross) {
       const r = rows.find((q) => x < q.a1 + 2.5) ?? rows.at(-1), u = Math.min(Math.max(x, r.a0 + 15), r.a1 - 15);
       for (const y of [(ys[0] + ys[1]) / 2, (ys.at(-1) + ys.at(-2)) / 2]) b.screw({ pos: F.p(u, y, 0), dir: F.d(0, 0, -1), through: T, receive: TIP, insertion: 46, type: 'structuralScrew5', label: 'deck board–cross board' });
     }
     for (const [i, r] of rows.entries()) {
       F.part(name, '34x145', [[r.a0, -Y, -T], [r.a1, -Y, -T], [r.a1, Y, -T], [r.a0, Y, -T]], [0, 0, 1], [0, 1, 0], { length: W, rip: r.rip, ripCuts: r.rip ? 1 : 0, visible: false, remark: 'grooves across the ramp give grip; heart side up' });
-      const e = Math.min(35, (r.a1 - r.a0) / 4), mid = (r.a0 + r.a1) / 2;
-      for (const y of ys) for (const d of [-1, 1]) b.screw({ pos: F.p(mid + d * ((r.a1 - r.a0) / 2 - e), y - Math.sign(y || 1) * 8 + d * 3, 0), dir: F.d(0, 0, -1), through: T, receive: TIP, insertion: 46, type: 'structuralScrew5', label: 'deck board–stringer' });
+      const e = Math.min(35, (r.a1 - r.a0) / 4), mid = (r.a0 + r.a1) / 2, at = { '-1': Math.max(r.a0 + e, bearing[0] + 15), 1: Math.min(r.a1 - e, bearing[1] - 15) };
+      for (const y of ys) for (const d of [-1, 1]) b.screw({ pos: F.p(at[d], y - Math.sign(y || 1) * 8 + d * 3, 0), dir: F.d(0, 0, -1), through: T, receive: TIP, insertion: 46, type: 'structuralScrew5', label: 'deck board–stringer' });
       if (p.grip && i % 3 === 1 && r.a1 - r.a0 > 100) {
         b.cladding({ name: 'Anti-slip strip', poly: [[mid - 25, -Y + S + 20], [mid + 25, -Y + S + 20], [mid + 25, Y - S - 20], [mid - 25, Y - S - 20]].map(([u, y]) => F.p(u, y, 0)), n: F.d(0, 0, 1), as: [0, 1, 0], t: 2, colour: '#3c3f41', kg: 0.3 });
         m += (W - 2 * S - 40) / 1000;
@@ -133,7 +144,7 @@ function boards(c) {
     return rows;
   };
   const ramp = lay(B, 0, SL - 3, 'Ramp board', joints.filter((u) => u < R).map((u) => u / ca));
-  const top = lay(axes(b, { o: A.p(0, 0, H) }), R + 5, end, 'Landing board', [R + S / 2]);
+  const top = lay(axes(b, { o: A.p(0, 0, H) }), R + 5, end, 'Landing board', [R + S / 2, end - S / 2], [R + S, end - S]);
   if (p.grip) b.article('gripStrip', Math.ceil(m), 'on every third board, screwed down');
   b.end();
   return { B, SL, ramp, top };
