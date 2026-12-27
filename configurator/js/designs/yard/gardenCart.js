@@ -185,6 +185,9 @@ function texts(k) {
   b.size('front', [XA, 0, 0], [XA, 0, R], 'v', 'right', 0);
   b.size('side', [0, -wide / 2, 0], [0, wide / 2, 0], 'h', 'lower', 0);
   b.size('side', [0, -yi, top], [0, yi, top], 'h', 'upper', 0);
+  // from the rear of the box to the grip, over the wheels
+  const front = Math.round(X + 75 + (p.handle - Z0 - H / 2) / Math.tan((60 * Math.PI) / 180));
+  b.infoLine('Outside dimension', `${front + X} × ${wide} × ${p.handle + 40} mm`);
   b.infoLine('Box inside', `${p.length - 228} × ${p.width} × ${SIDE} mm`);
   b.infoLine('Total width over the wheels', `${wide} mm`);
   b.message('info', 'Lay the heaviest load in the middle and towards the front: the axle lies behind the middle, so the cart stays on its front legs. Never carry people in it.');

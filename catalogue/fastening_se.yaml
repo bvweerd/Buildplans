@@ -152,6 +152,7 @@ hardware:   # Byggmax 2026-11-30 (krok-och-ogla, katting, vinkeljarn); "från" p
   cartAxle20:   {name: "Axle: round steel Ø20 S235, galvanised, 1.2 m, with 2 split pins and 4 washers", name_sv: "Hjulaxel rundstål 20 mm", price_st: 199, remark: "estimate 2026-12-27; cut to length and drill the split-pin holes"}
   cartAxle25:   {name: "Axle: round steel Ø25 S235, galvanised, 1.2 m, with 2 split pins and 4 washers", name_sv: "Hjulaxel rundstål 25 mm", price_st: 279, remark: "estimate 2026-12-27; cut to length and drill the split-pin holes"}
   axleClamp:    {name: "Saddle clamp for the axle, galvanised, two screw holes, each", name_sv: "Rörklammer för axel, tvåskruvs", price_st: 19, remark: "estimate 2026-12-27"}
+  formTube:     {name: "Form tube for a footing, up to ø500 × 1200 mm, each", name_sv: "Plintrör upp till 500 × 1200 mm", price_st: 149, remark: "estimate 2026-12-27; take the diameter given in the drawing"}
   padlock:      {name: "Padlock 40 mm, weatherproof", name_sv: "Hänglås 40 mm väderbeständigt", price_st: 99, remark: "estimate 2026-12-27"}
   candleCup:     {name: "Candle holder (metal cup) for candlestick", name_sv: "Ljusmanschett / ljushållare metall", price_st: 25, remark: "indicative"}
   castor:         {name: "Swivel castor 50 mm with brake", name_sv: "Länkhjul 50 mm med broms", price_st: 69, remark: "indicative"}

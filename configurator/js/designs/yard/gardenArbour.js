@@ -206,6 +206,7 @@ function checks(k) {
   const F_SIZES = [[0.3, 0.9], [0.3, 1.2], [0.4, 1.2], [0.5, 1.2]];
   const [fd, fh] = F_SIZES.find(([d, h]) => hold(d, h) >= 1.5 * up) ?? F_SIZES.at(-1);
   const m3 = 4 * ((Math.PI * fd * fd) / 4) * fh;
+  b.article('formTube', 4, `footing Ø${fd * 1000} × ${fh * 1000} mm under each post`);
   b.article('concrete', Math.ceil(m3 * 11) / 10, `four footings Ø${fd * 1000} × ${fh * 1000} mm, cast in form tubes`);
   if (hold(fd, fh) < 1.5 * up) b.message('error', 'The wind pulls harder than the footings hold: choose a smaller arbour or a more sheltered place.');
   b.bending({ name: 'Post (storm on the overgrown arbour)', L: (zT(yb) - 130 - (SEAT - T - RH / 2)) / 2, t: P, w: P, n: 4, P: F, kind: 'cantilever', duration: 'instantaneous' });
