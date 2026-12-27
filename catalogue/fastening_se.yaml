@@ -138,6 +138,13 @@ hardware:   # Byggmax 2026-11-30 (krok-och-ogla, katting, vinkeljarn); "från" p
   jointSet:     {name: "Joint filler 10 l + paper tape 75 m (± 40 m² of wall)", name_sv: "Spackel 10 l + pappersremsa", price_st: 299, remark: "indicative"}
   sillStrip:    {name: "Sealing strip under the sole plate 45–95 mm, roll 25 m", name_sv: "Syllremsa 25 m", price_st: 99, remark: "indicative"}
   # small hardware (groups 1/2) – indicative prices Byggmax/Clas Ohlson 2026-12
+  gnPan:       {name: "Stainless steel pan GN 1/2, 100 mm deep", name_sv: "Kantin GN 1/2 djup 100 mm, rostfri", price_st: 99, remark: "estimate, no shop price looked up (restaurant supplier or kitchen shop)"}
+  woodKnob:    {name: "Wooden knob Ø40 with screw from behind", name_sv: "Träknopp Ø40 med skruv", price_st: 25, remark: "estimate, no shop price looked up"}
+  pivotPin:    {name: "Steel dowel Ø6 × 40, pivot of a small door", name_sv: "Cylindrisk pinne 6 × 40 mm, stål", price_st: 3, remark: "estimate, no shop price looked up"}
+  magnetCatchSmall: {name: "Magnetic door catch, 2 kg, in a closed housing", name_sv: "Magnetlås 2 kg", price_st: 19, remark: "estimate, no shop price looked up"}
+  playHandle:  {name: "Hand grip for play equipment, metal or plastic, with screws, each", name_sv: "Handtag för lekställning, styck", price_st: 65, remark: "estimate, no shop price looked up; grip Ø25–35 mm"}
+  seesawAxle:  {name: "Pivot set: M16 threaded rod 340 mm, 2 cap nuts, washers and a steel bushing tube Ø21.3 × 2.6 × 135", name_sv: "Gungbrädeaxel: gängstång M16, kupolmuttrar, brickor och rör", price_st: 150, remark: "estimate, no shop price looked up (hardware shop)"}
+  oldTyre:     {name: "Half a used car tyre, as damper in the ground", name_sv: "Halvt begagnat bildäck", price_st: 25, remark: "estimate; a tyre shop often gives them away"}
   hookSmall:         {name: "Coat hook (double), black metal", name_sv: "Klädkrok dubbel svart", price_st: 39, remark: "indicative"}
   toolHook: {name: "Tool hook / S-hook for slat wall", name_sv: "Verktygskrok", price_st: 15, remark: "indicative"}
   # kitchen garden and yard (harvest table, soil sieve, hand cart, tool cabinet) – dated prices, "estimate" = not looked up

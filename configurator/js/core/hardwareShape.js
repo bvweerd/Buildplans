@@ -50,6 +50,16 @@ export function hardwareShape(b, e) {
       }
       break;
     }
+    case 'woodKnob': {
+      cylinder(b, 'knob neck', top, n, 9, 10, '#c9a267');
+      cylinder(b, 'knob', add(top, mul(n, 10)), n, l / 2, 16, '#c9a267');
+      break;
+    }
+    case 'pivotPin': {
+      cylinder(b, 'pivot', pos, n, l / 2, 40, '#888');
+      break;
+    }
+    case 'playHandle':
     case 'pullHandle': {
       // pull handle: bar on two feet, 30 mm from the face
       for (const s of [-1, 1]) cylinder(b, 'handle foot', add(top, mul(as, (s * l) / 2.6)), n, 5, 28, DARK);
