@@ -175,6 +175,10 @@ hardware:   # Byggmax 2026-11-30 (krok-och-ogla, katting, vinkeljarn); "från" p
   bearerBlock:     {name: "Plastic setting blocks under the window frame, set", name_sv: "Bärklossar plast, sats", price_st: 39, remark: "indicative"}
   glassBlocks:  {name: "Glazing blocks for the glass in the window, set", name_sv: "Klotsar för glas, sats", price_st: 39, remark: "indicative"}
   dripFlashing:   {name: "Drip flashing (droppbleck) above the frame, per m", name_sv: "Droppbleck ovan fönster/dörr per m", price_st: 99, remark: "indicative, bent to size"}
+  benchCushion: {name: "Bench cushion made to measure (foam ± 4–5 cm with cover), per metre", name_sv: "Bänkdyna på mått, per meter", price_st: 450, remark: "estimate 2026-12-27; price of made-to-measure cushions varies a lot"}
+  castorLow:    {name: "Furniture castor 40 mm, swivel, low (± 55 mm with plate)", name_sv: "Möbelhjul 40 mm, svängbart", price_st: 39, remark: "estimate 2026-12-27"}
+  tiltFitting:  {unit: pair, name: "Shoe cabinet tilt fitting (pivot with stop), pair", name_sv: "Skoskåpsbeslag / vippbeslag, par", price_st: 89, remark: "estimate 2026-12-27; furniture fitting shops"}
+  ruleJointHinge: {name: "Rule joint hinge for a drop leaf (klaffgångjärn), one leaf longer", name_sv: "Klaffbordsgångjärn", price_st: 49, remark: "estimate 2026-12-27"}
   lidStay:     {unit: pair, name: "Lid stay / gas strut for chest lid, pair (holds the lid open, slows the closing)", name_sv: "Lockstöd / gasfjäder för lock, par", price_st: 249, remark: "indicative; soft-close for children's chests"}
   frameScrew:    {name: "Frame screw (karmskruv) 5 × 100, with adjusting screw", name_sv: "Karmskruv 5x100", price_st: 6, remark: "indicative"}
   panelPin:      {name: "Finishing nails (dyckert) 1.6 × 40, box", name_sv: "Dyckert 1,6x40", price_st: 39, remark: "indicative"}
