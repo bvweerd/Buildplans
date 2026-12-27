@@ -492,7 +492,8 @@ function detail(res, r, x, y, s, width) {
     for (const [label, l] of per) {
       const nEx = new Set(l.map((e) => e.copyItem)).size, part = r.parts.length > 1 && nEx < r.parts.length ? ` (at ${nEx} of the ${r.parts.length})` : r.parts.length > 1 ? ' (each)' : '';
       const us = [...new Set(l.map((e) => rnd(e.u)))].sort((a, c) => a - c);
-      if (beside(yy, `${l.length / Math.max(1, nEx)}× ${label}${part}: centre at ${us.join(' / ')} mm`, { fill: '#333', weight: 'bold' }, 0.5)) yy -= 3;
+      const each = l.length % Math.max(1, nEx) === 0;           // identical pieces may carry different numbers
+      if (beside(yy, `${each ? l.length / Math.max(1, nEx) : l.length}× ${label}${each ? part : ` (together, on ${nEx} of the ${r.parts.length})`}: centre at ${us.join(' / ')} mm`, { fill: '#333', weight: 'bold' }, 0.5)) yy -= 3;
     }
   }
   let toH = top + height + 6 + level * 7 + (level ? 3 : 0);

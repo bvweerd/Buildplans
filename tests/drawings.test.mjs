@@ -40,3 +40,15 @@ test('notes beside a part stay clear of the parts list, remarks have real number
     });
   }
 });
+
+// A count at the start of a note is a whole number: identical pieces that carry different numbers of a thing get the total.
+test('no drawing at the defaults prints a fractional count', () => {
+  const wrong = [];
+  for (const d of designs) {
+    if (only && !only.includes(d.id)) continue;
+    makeDrawings({ ...runDesign(d, {}).r, cat }, OUTPUT).forEach((svg, page) => {
+      for (const [, s] of svg.matchAll(/<text[^>]*>(\d+[.,]\d+× [^<]*)/g)) wrong.push(`${d.id}, sheet ${page + 1}: ${s}`);
+    });
+  }
+  assert.deepEqual(wrong, []);
+});

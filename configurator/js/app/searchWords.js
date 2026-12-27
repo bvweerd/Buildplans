@@ -263,6 +263,14 @@ export const SEARCH_WORDS = {
   nativity: { en: 'nativity stable, Christmas crib', nl: 'kerststal, kerst', sv: 'julkrubba, krubba, jul' },
   midsummerPole: { en: 'midsummer pole, maypole', nl: 'midzomerstang, majstang, meiboom', sv: 'midsommarstång, majstång, midsommar' },
   crayfishParty: { en: 'extra long crayfish party table', nl: 'kräftskiva tafel, extra lang, kreeftenfeest, lange tafel', sv: 'långbord för kräftskiva, kräftor' },
+  // Household
+  recyclingCabinet: { en: 'recycling cabinet with tilting fronts, waste sorting, recycling bins, household waste, trash, packaging, compost bin indoors', nl: 'afvalscheidingskast met kantelfronten, afval scheiden, prullenbak, vuilnisbak, recycling, verpakkingen, gft', sv: 'källsorteringsskåp med utfällbara luckor, källsortering, sopsortering, soptunna inomhus, förpackningar, matavfall' },
+  broomCabinet: { en: 'broom cabinet, cleaning cupboard, broom cupboard, mop, vacuum cleaner, ironing board', nl: 'bezemkast, schoonmaakkast, werkkast, dweil, stofzuiger, strijkplank', sv: 'städskåp, skurskåp, kvast, mopp, dammsugare, strykbräda' },
+  pantryCabinet: { en: 'pantry cabinet, larder, food cupboard, jars, preserves, spice rack', nl: 'voorraadkast, provisiekast, voorraad, potten, weckpotten, kruidenrek', sv: 'skafferiskåp, skafferi, matförvaring, burkar, konserver, kryddhylla' },
+  laundryHamper: { en: 'laundry sorter with bags and lid, laundry basket, laundry hamper, dirty washing', nl: 'wassorteerder met zakken en deksel, wasmand, wasbox, vuile was', sv: 'tvättsorterare med säckar och lock, tvättkorg, tvättsortering, smutstvätt' },
+  foldingClothesHorse: { en: 'folding drying rack indoors, clothes horse, clothes airer, drying laundry', nl: 'inklapbaar droogrek binnen, wasrek, droogmolen voor binnen, was drogen', sv: 'fällbar torkställning inomhus, torkvinda, tvättställning, torka tvätt' },
+  keyCabinet: { en: 'key cabinet behind a picture or mirror, key box, key holder, hallway', nl: 'sleutelkast achter een foto of spiegel, sleutelkastje, sleutelrek, hal', sv: 'nyckelskåp bakom tavla eller spegel, nyckelskåp, nyckelhängare, hall' },
+  monitorRiser: { en: 'monitor riser for the desk, monitor stand, screen shelf, computer screen, desk organiser', nl: 'monitorverhoger voor het bureau, beeldschermverhoger, monitorstandaard, scherm, bureau', sv: 'skärmhylla för skrivbordet, skärmhöjare, monitorställ, datorskärm, skrivbord' },
 };
 
 /** The words for a category (the English name of CATEGORIES is the key): names in the three languages and synonyms. @type {Record<string, { en: string, nl: string, sv: string }>} */
