@@ -111,16 +111,19 @@ export function nestBoxes(c) {
   }
   const yBottomZ = yPartition[n] - ts;
   b.block({ name: 'Nest box front board', section: '22x95', min: [xn0 - ts, yBottomZ, zv], max: [xn0, yTop, zv + 95], remark: 'holds the nesting material in; round over the top' });
-  for (const y1 of yPartition) b.screw({ pos: [xn0 - ts, y1 - ts / 2, zv + 47], dir: [1, 0, 0], through: ts, receive: NEST_DEEP, insertion: 35, type: 'deckScrew', label: 'front board–divider' });
+  for (const y1 of yPartition) for (const z of [26, 68]) b.screw({ pos: [xn0 - ts, y1 - ts / 2, zv + z], dir: [1, 0, 0], through: ts, receive: NEST_DEEP, insertion: 35, type: 'deckScrew', label: 'front board–divider' });
   // nest roof: boards along y on the sloping top of the partitions, 50 mm overhang in front
   const a = Math.atan(tan), ca = Math.cos(a), sa = Math.sin(a), nn = [-sa, 0, ca];
   const xs = xn0 - ts - 30, L = (xn1 - xs) / ca;
   const R = (s, y, hh = 0) => [xs + s * ca + hh * nn[0], y, roofZ(xs) + s * sa + hh * nn[2]];
   for (const r of distributeBoards(0, L, 120, 2, 40)) {
     b.part({ name: 'Nest box roof', section: '22x120', rip: r.rip, ripCuts: 1, poly: [R(r.a0, yBottomZ), R(r.a0, yTop), R(r.a1, yTop), R(r.a1, yBottomZ)], n: nn, as: [0, 1, 0], length: yTop - yBottomZ, remark: 'sloping 40°: no place to perch' });
-    // over the partitions: from xn0 to xn1 (along the slope); two screws per crossing if possible
-    const o0 = Math.max(r.a0, (xn0 - xs) / ca) + 6, o1 = Math.min(r.a1, (xn1 - xs) / ca) - 6;
-    const ss = o1 - o0 >= 30 ? [o0 + (o1 - o0) / 4, o1 - (o1 - o0) / 4] : o1 > o0 ? [(o0 + o1) / 2] : [];
+    // over the partitions: from xn0 to xn1 (along the slope). Both screws of a crossing in the same board of the partition (its boards
+    // lie on top of each other, `rows`), so the longest stretch above one board counts; the screw leans, its point stays short of the side wall
+    const o0 = Math.max(r.a0, (xn0 - xs) / ca) + 6, o1 = Math.min(r.a1 - 6, (xn1 - 4 - 30 * sa - xs) / ca);
+    const under = rows.map((q) => [Math.max(o0, (q.a0 + 33 * ca + 2 - roofZ(xs)) / sa), Math.min(o1, (q.a1 - 3 - roofZ(xs)) / sa)]);
+    const [u0, u1] = under.reduce((m, u) => (u[1] - u[0] > m[1] - m[0] ? u : m), [0, 0]), len = u1 - u0;
+    const ss = len >= 40 ? [u0 + len / 4, u1 - len / 4] : len >= 18 ? [u0, u1] : len > 0 ? [(u0 + u1) / 2] : [];
     for (const sm of ss) for (const y1 of yPartition) b.screw({ pos: R(sm, y1 - ts / 2, ts), dir: [sa, 0, -ca], through: ts, receive: 120, insertion: 30, type: 'deckScrew', label: 'roof–divider' });
   }
   b.end();

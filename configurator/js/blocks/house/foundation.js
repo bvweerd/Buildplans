@@ -57,7 +57,16 @@ function across(midBeam, { a0, a1 }, j) {
     const [in_, out] = s > 0 ? [lo, hi] : [hi, lo];
     return s * (e - in_) >= 45 ? [in_ + s * 14, e - s * 12, e + s * 11, out - s * 13] : [e + s * 9, out - s * 14];
   }
-  if (midBeam === undefined) return w >= 70 ? [lo + 0.27 * w, lo + 0.73 * w] : [lo + w / 2];
+  if (midBeam === undefined) {
+    if (w < 70) return [lo + w / 2];
+    const two = [lo + 0.27 * w, lo + 0.73 * w];
+    // a board over the edge beam of which only one of the two screws reaches the joist: two into the joist, near its end
+    for (const [e, s] of [[j.ye, 1], [j.ya, -1]]) {
+      const [in_, out] = s > 0 ? two : [two[1], two[0]], edge = s > 0 ? lo : hi;
+      if (s * (out - e) > 0 && s * (e - edge) >= 50) return [out, e - s * 12, e - s * 38];
+    }
+    return two;
+  }
   return w < 30 ? [] : w >= 70 ? [lo + 0.27 * w, lo + 0.73 * w] : [lo + 12, hi - 12];
 }
 

@@ -38,7 +38,7 @@ same result (`configurator/js/app/migrate.js`, `tests/links.test.mjs`). Never ed
 1. **Record feedback as a guard below first**, and check which other designs it applies to.
 2. **Build from blocks** (`configurator/js/blocks/`); a construction used by two designs becomes a block, not a copy. First
    write the block so the reference design stays equal (snapshot), then move the others onto it as a deliberate change. Fix
-   **from the inside**, 2 screws per crossing; `analysis/corrections.js` is only a safety net.
+   **from the inside**, 2 screws per crossing; `analysis/corrections.js` is only a safety net (at the defaults no design may use it: `tests/corrections.test.mjs`).
 3. **`node tools/review.mjs <id> [--variant "a=1&b=2"]`**: sweep of 300 settings, 3D from 4 sides, drawings, UI test →
    `tools/out/<id>/`. Look at the images yourself, as a buyer and as a carpenter: a fault you see is a fault even when the
    check is green. Compare with the same thing online (Byggmax, Bauhaus, IKEA, byggbeskrivning); deviate only on purpose.

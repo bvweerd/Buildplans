@@ -17,7 +17,9 @@ export function longWalls(c) {
       const seam = (lst) => lst.some(([a2, c2]) => Math.abs(a2 - (x + 22.5)) < 1 || Math.abs(c2 - (x + 22.5)) < 1);
       for (const [z, d, lst] of [[0, 1, foot], [H, -1, upper]]) {
         const xx = seam(lst) ? [x + 11, x + 34] : [x + 22.5];
-        for (const xp of xx) b.screw({ pair: xx.length === 1, pos: [xp, y0 + SD / 2, z], dir: [0, 0, d], through: 45, receive: 1000, insertion: 70, type: 'structuralScrew6', label: d > 0 ? 'sole plate–stud' : 'top rail–stud' });
+        // at a butt joint each rail end has its own two screws, across the depth of the stud
+        const yy = xx.length === 1 ? [y0 + SD / 2] : [y0 + 0.28 * SD, y0 + 0.72 * SD];
+        for (const xp of xx) for (const y of yy) b.screw({ pair: xx.length === 1, pos: [xp, y, z], dir: [0, 0, d], through: 45, receive: 1000, insertion: 70, type: 'structuralScrew6', label: d > 0 ? 'sole plate–stud' : 'top rail–stud' });
       }
     }
     // wind braces 45 × 95 in the end bays, bottom and top, on the inside
@@ -74,7 +76,7 @@ function facadeFraming(c, g, withDoor) {
     const z0 = mid ? Ztop - SD : zu(y), z1 = mid ? Ztop - SD : zu(y + 45);
     const translate = [[0, 0, 0], [0, 0, 0], [0, 0, z1 - z0], [0, 0, z1 - z0]];
     b.part({ name: mid ? 'Gable stud under the ridge' : 'Upper gable stud', section: S, poly: [[xg, y, H], [xg + SD, y, H], [xg + SD, y, z0], [xg, y, z0]], n: [0, 1, 0], as: [0, 0, 1], length: Math.max(z0, z1) - H, angleB: mid ? 0 : p.roofPitch, translate, remark: mid ? undefined : `top ${p.roofPitch}° angled under the rafter` });
-    b.screw({ pos: [xg + SD / 2, y + 22.5, H - 45], dir: [0, 0, 1], through: 45, receive: 200, insertion: 70, type: 'structuralScrew6', label: 'top rail–gable stud' });
+    for (const f of [0.28, 0.72]) b.screw({ pos: [xg + f * SD, y + 22.5, H - 45], dir: [0, 0, 1], through: 45, receive: 200, insertion: 70, type: 'structuralScrew6', label: 'top rail–gable stud' });
     if (mid) b.screw({ pos: [xg + SD / 2 + (g.nx < 0 ? 30 : -30), B / 2, Ztop], dir: [0, 0, -1], through: SD, receive: 300, insertion: 50, type: 'structuralScrew6', label: 'ridge–gable stud' });
   }
   b.end();
