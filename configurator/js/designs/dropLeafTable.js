@@ -30,8 +30,9 @@ function build(p, b) {
   if (G > xf - LEG) { b.message('error', 'The gate leg does not fit along the frame: make the table longer or the leaves narrower.'); b.abort(); return; }
   const k = { p, b, L, C, W, H, zu, F, xf, G, reach, up: [p.show !== 'down', p.show === 'up'] };
   frame(k);
+  for (const [i, s] of [1, -1].entries()) gate(k, s, k.up[i]);   // on their pivots before the top goes on
   centreTop(k);
-  for (const [i, s] of [1, -1].entries()) { gate(k, s, k.up[i]); leaf(k, s, k.up[i]); }
+  for (const [i, s] of [1, -1].entries()) leaf(k, s, k.up[i]);
   finish(k);
 }
 

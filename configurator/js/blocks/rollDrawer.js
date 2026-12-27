@@ -48,14 +48,12 @@ export function rollDrawer(b, A, o) {
   for (const u of [T + CW / 2, L - T - CW / 2]) for (const v of [T + P + 30, D - T - P - 30]) castor(b, A, [u, v, CASTOR]);
   // grip: a slot 30 × 100 near the top of the front
   A.hole([L / 2 - 35, 0, Ht - 38], [0, 1, 0], { d: 30, L: T, to: A.p(L / 2 + 35, 0, Ht - 38), outsideSize: true, label: 'hand hole 30 × 100 (2× Ø30, saw out between, round the edges)' });
-  b.end();
-  if (lid) {
-    b.begin('Drawer lid', 'loose plywood lid on the corner posts');
+  if (lid) {   // loose, part of the drawer it covers
     const q0 = A.p(T + 1, T + 1, zp), q1 = A.p(L - T - 1, D - T - 1, Ht);
     b.sheet({ name: 'Lid', kind: 'plywood', thickness: PLY, min: q0.map((q, i) => Math.min(q, q1[i])), max: q0.map((q, i) => Math.max(q, q1[i])), loose: 'on the four corner posts inside the rim' });
     A.hole([L / 2, T + 60, Ht], [0, 0, -1], { d: 30, L: PLY, label: 'hand hole Ø30 (finger hole in the lid)' });
-    b.end();
   }
+  b.end();
   return { inside: [L - 2 * T, D - 2 * T, zp - zb] };
 }
 

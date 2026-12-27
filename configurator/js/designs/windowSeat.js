@@ -111,7 +111,7 @@ function finish(p, b, H, sections) {
     const len = p.radiator ? L - (sections[1][1] - sections[1][0]) : L;
     b.article('benchCushion', +(len / 1000).toFixed(1), `${Math.round(len)} × ${Math.round(depth)} × ${CUSHION} mm, foam with a cover`);
   }
-  b.message('info', 'Seat under a window: a sill lower than 600 mm above the seat does not stop a child. Fit a window lock or opening restrictor, and glass that is safe to lean against (BBR 8:35).');
+  b.message('info', 'Seat under a window: a child can climb from the seat into the window. Fit a window restrictor that limits the opening to 10 cm, and glass that is safe to lean against (Boverket BFS 2024:9).');
   b.size('front', [-L / 2, 0, H], [L / 2, 0, H], 'h', 'upper', 0);
   b.size('front', [-L / 2, 0, 0], [-L / 2, 0, H], 'v', 'left', 0);
   if (sections.length > 1) for (const [x0, x1] of sections) b.size('front', [x0, 0, 0], [x1, 0, 0], 'h', 'lower', 0);

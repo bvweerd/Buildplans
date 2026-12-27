@@ -101,6 +101,7 @@ function backrest(k) {
   }
   A.block('Capping board', '21x95', [capFrom, D - 80, back - SEAT], [L, D, back], { rip: 80, ripCuts: 1, visible: 'upper', remark: 'round over all edges well' });
   for (const u of rear) if (u >= capFrom - 1) dowelJoint(b, { at: [A.p(u + P / 2, D - P / 2, back - SEAT)], dir: [0, 0, 1], d: 8, L: 40, into: 14, seam: [A.p(u + 4, D - P / 2, back - SEAT), A.p(u + P - 4, D - P / 2, back - SEAT)], label: 'capping board–post' });
+  k.anchor?.();   // wall brackets: with the backrest they hold
   b.end();
 }
 

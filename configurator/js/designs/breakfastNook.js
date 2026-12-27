@@ -31,7 +31,7 @@ function build(p, b) {
   const A = axes(b, { o: [x0, y0, 0], u: [s, 0, 0] });
   const fixed = D + 18, na = baysFor(La - fixed), ns = baysFor(Ls);
   if (La < fixed + 450) { b.message('error', `The long bench is too short for a lid beside the corner: make it at least ${fixed + 450} mm.`); b.abort(); return; }
-  benchBox(A, { L: La, D, H, ends: ['wall', 'panel'], bays: na, fixed, back, backFrom: 66, capFrom: 80, extraRear: [66] });
+  benchBox(A, { L: La, D, H, ends: ['wall', 'panel'], bays: na, fixed, back, backFrom: 66, capFrom: 80, extraRear: [66], anchor: () => b.wallAnchor({ side: 1, explanation: 'fix the long bench to the back wall' }) });
   // short bench: u away from the long bench, the wall at the outer side; its boards run on into the corner
   const S = axes(b, { o: [x0 + s * D, y0, 0], u: [0, -1, 0], v: [-s, 0, 0] });
   benchBox(S, { L: Ls, D, H, ends: ['wall', 'panel'], bays: ns, back, backFrom: -D, capFrom: -D });
@@ -43,7 +43,6 @@ function build(p, b) {
     const za = Math.min(...zs), zc = Math.max(...zs);
     for (const f of [0.25, 0.75]) b.screw({ pos: [x0, y1 - 22.5, za + f * (zc - za)], dir: [s, 0, 0], through: 45, receive: SEAT, insertion: 15, type: 'woodScrew', label: 'corner post–back board (from behind, before it goes against the wall)' });
   }
-  b.wallAnchor({ side: 1, explanation: 'fix the long bench to the back wall' });
   benchStrength(b, La - fixed, na);
   benchStrength(b, Ls, ns);
   if (p.cushion) cushions(b, { s, x0, y0, y1, La, Ls, D, H });

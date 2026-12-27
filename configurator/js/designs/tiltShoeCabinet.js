@@ -53,6 +53,7 @@ function carcass(k) {
   }
   panelBoards(k, 'Top board', [-X, -k.D / 2, zu], [X, yb, H], 'x', { visible: 'upper', remark: 'round over the edges' });
   for (const s of [-1, 1]) dowelJoint(b, { at: [yf + 30, yb - 30].map((y) => A.p(s * (xi + T / 2), y, zu)), dir: [0, 0, 1], d: 8, L: 30, into: 14, seam: [A.p(s * (xi + T / 2), yf + 4, zu), A.p(s * (xi + T / 2), yb - 4, zu)], label: 'side–top' });
+  b.wallAnchor({ side: 1, explanation: 'fix the cabinet to the wall (the brackets are not optional)' });
   b.end();
 }
 
@@ -101,8 +102,7 @@ function finish(k) {
   const { p, b, X, D, H, yb, xi, h, n } = k, inner = 2 * xi, pairs = Math.floor((inner - 30) / PAIR);
   b.bending({ name: 'Top (leaning with 30 kg)', L: inner, t: T, w: D, P: 300 });
   b.bending({ name: 'Tray bottom (shoes, 5 kg)', L: inner - 26, t: 15, w: D - 43, P: 50, duration: 'long' });
-  b.wallAnchor({ side: 1, explanation: 'fix the cabinet to the wall (the brackets are not optional)' });
-  b.message('warning', `Always screw the cabinet to the wall with the two brackets before you use it: it is only ${D} mm deep and tips when a front is open.`);
+  b.message('info', `Always screw the cabinet to the wall with the two brackets before you use it: it is only ${D} mm deep and tips when a front is open.`);
   b.message('info', `Check the opening angle of your tilt fitting: this tray is drawn for about ${ANGLE}°. Mount one front, try it, then drill for the rest.`);
   b.size('front', [-X, 0, H], [X, 0, H], 'h', 'upper', 0);
   b.size('front', [-X, 0, 0], [-X, 0, H], 'v', 'left', 1);

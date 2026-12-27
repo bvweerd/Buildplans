@@ -141,6 +141,7 @@ function top(k) {
     const cf = cornerCleat(A, { name: 'Front cleat', u0: -xi, u1: xi, v: yf + 5 + T, side: 1, z: zu, outside: false, receive: T });
     for (let i = 0; i < count; i++) cf.lower(-xi + 20 + (i * (2 * xi - 40)) / (count - 1), { receive: T, label: 'corner cleat–top (from below)' });
   }
+  b.wallAnchor({ side: 1, explanation: 'fix the table to the wall' });
 }
 
 /** Slats between two end rails low down; they stay between the front and back legs. */
@@ -166,8 +167,7 @@ function finish(k) {
   const { p, b, X, D, H, xo, yf, za, n, NL, box } = k;
   b.bending({ name: 'Table top (leaning with 30 kg)', L: 2 * (xo - LEG), t: T, w: D, P: 300 });
   if (n) b.tilt({ name: 'a drawer pulled out, a hand with 10 kg on it', P: 100 + DRAWER_KG * 9.81, armLoad: NL * 0.6, armWeight: D / 2 - OV, extraKg: 6, advice: 'Deeper table.' });
-  b.wallAnchor({ side: 1, explanation: 'fix the table to the wall' });
-  b.message('warning', 'Fix the table to the wall with the two angle brackets: it is narrow, and a child pulling on the top or a drawer would tip it over.');
+  b.message('info', 'Fix the table to the wall with the two angle brackets: it is narrow, and a child pulling on the top or a drawer would tip it over.');
   b.size('front', [-X, 0, H], [X, 0, H], 'h', 'upper', 0);
   b.size('front', [-X, 0, 0], [-X, 0, H], 'v', 'left', 0);
   b.size('front', [-X, 0, za], [-X, 0, H - T], 'v', 'left', 1);
