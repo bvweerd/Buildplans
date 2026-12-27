@@ -213,11 +213,24 @@ function netting(k) {
     piece(-h, -half, Z0); piece(half, h, Z0); piece(-half, half, top);
   }
   mesh(k, 'Door mesh', [[L + S, dr.u0, dr.z0], [L + S, dr.u1, dr.z0], [L + S, dr.u1, dr.z1], [L + S, dr.u0, dr.z1]], [1, 0, 0]);
+  eavesMesh(k);
   const R = 500;
   for (const [a, c] of [[[0, -h - R], [L + R, -h]], [[0, h], [L + R, h + R]], [[L, -h], [L + R, h]]]) mesh(k, 'Ground apron (mesh flat on the ground)', [[a[0], a[1], 1], [c[0], a[1], 1], [c[0], c[1], 1], [a[0], c[1], 1]], [0, 0, 1]);
   b.article('weldedMesh', Math.ceil(k.meshM2 * 10) / 10, 'frames, door, apron and passage, with overlaps');
   b.article('meshStaples', Math.ceil(k.meshM2 / 12), 'every 5 cm along the edges of each frame');
   b.article('meshPin', Math.ceil((2 * L + 2 * h) / 500), 'hold the apron on the ground until grass grows through it');
+}
+
+/** Close the gaps under the roof: between the rafters over the long walls, and between the purlins over the end walls. */
+function eavesMesh(k) {
+  const { b, L, h, zr, xs, hv, ca } = k;
+  const roof = (y) => zr(y) + hv + PH / ca;                     // underside of the roof sheet or mesh
+  for (const s of [-1, 1]) xs.slice(1).forEach((x1, i) => {
+    const a = xs[i] + S, y = s * h;
+    mesh(k, 'Eaves mesh', [[a, y, zr(y)], [x1, y, zr(y)], [x1, y, roof(y)], [a, y, roof(y)]], [0, s, 0]);
+  });
+  for (const [x, dir] of [[0, -1], [L, 1]]) mesh(k, 'Eaves mesh', [[x, -h, zr(-h) + hv], [x, h, zr(h) + hv], [x, h, roof(h)], [x, -h, roof(-h)]], [dir, 0, 0]);
+  b.message('info', 'Under the roof: close the space between the rafters over the long walls, and between the purlins over the end walls, with strips of the same mesh stapled all round: a marten gets through a gap of a few centimetres.');
 }
 
 /** A ground anchor under every stud of a long wall, cast in its footing: the wind lifts a roof. */
