@@ -28,6 +28,8 @@ for (const o of designs) {
   await page.goto(`${basis}#${o.id}`, { waitUntil: 'networkidle' });
   await page.reload({ waitUntil: 'networkidle' });
   await page.waitForTimeout(700);
+  // only the model: no sizes to drag, hint or buttons over it
+  await page.addStyleTag({ content: '#hint, #viewer > :not(canvas) { visibility: hidden !important; } #viewer > :not(canvas) * { visibility: hidden !important; }' });
   await (await page.$('#viewer')).screenshot({ path: path.join(IMG, `${o.id}.jpg`), type: 'jpeg', quality: 78 });
   process.stdout.write('.');
 }
