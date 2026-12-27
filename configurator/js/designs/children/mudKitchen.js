@@ -3,7 +3,7 @@
 import { axes, cornerCleat, layer } from '../../blocks/basis.js';
 import { WOOD_OUTSIDE, finishParameter, fixMatParameter, number, speciesParameter } from '../../blocks/parameters.js';
 
-const T = 28, LW = 70, LD = 45, OV = 45, GAP = 5;            // boards 28 mm; legs 45 × 70; overhang of the worktop at the ends
+const T = 28, LW = 70, LD = 45, OV = 65, GAP = 5;            // boards 28 mm; legs 45 × 70; overhang of the worktop at the ends: the hooks (54 mm) stay inside it
 const PAN = { w: 305, d: 255 };                               // opening for a GN 1/2 pan (325 × 265 over the rim)
 const Y = { front: 20, a: 120, b: 250, c: 375, end: 470 };    // worktop: front board, two middle boards (opening), rear board
 
