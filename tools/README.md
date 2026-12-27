@@ -17,7 +17,7 @@ see [CLAUDE.md](../CLAUDE.md). Browser tools and texts run in English; `UI_LANG=
 | `node tools/review.mjs sideboard --variant "columns=4"` | sweep, images and UI test of one design → `tools/out/` |
 | `node tools/images.mjs sideboard ["columns=4"]` | only its images (3D from 4 sides, drawings) and UI test |
 | `node tools/closeup.mjs id …` · `node tools/manual.mjs id ["a=1"]` | close-ups · manual pages as PNG |
-| `node tools/visible.mjs` · `node tools/longscrews.mjs` · `node tools/corrections.mjs` | screw heads outside · screws through a high rail · designs that lean on the corrections (all should be 0) |
+| `node tools/visible.mjs` · `node tools/longscrews.mjs` · `node tools/corrections.mjs` | screw heads outside · screws through a high rail · designs that lean on the corrections (all should be 0; at the defaults `tests/corrections.test.mjs` keeps it so) |
 | `npm run gallery [-- id …]` | gallery images and page (`--page`: page only) |
 | `npm run vendor [-- --check]` | copy the browser libraries from `node_modules` and set the import map hash |
 | `node tools/greenhouseVariants.mjs 10550 5000` | price table of a polytunnel in all variants |
