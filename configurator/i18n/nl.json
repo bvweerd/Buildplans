@@ -130,6 +130,8 @@
     "“{name}” deleted.": "“{name}” verwijderd.",
     "Copied as “{name}”.": "Gekopieerd als “{name}”.",
     "Saved as “{name}”. From now on every change is saved.": "Opgeslagen als “{name}”. Vanaf nu wordt elke wijziging opgeslagen.",
+    "The design could not be loaded. Check the connection and try again.": "Het ontwerp kon niet worden geladen. Controleer de verbinding en probeer het opnieuw.",
+    "Try again": "Opnieuw proberen",
     "The design of this project does not exist any more.": "Het ontwerp van dit project bestaat niet meer.",
     "This project was deleted in another tab. The design is still here: save it again to keep it.": "Dit project is in een ander tabblad verwijderd. Het ontwerp staat hier nog: sla het opnieuw op om het te houden.",
     "The settings here are not saved: “{name}” has other settings, for example from another tab.": "De instellingen hier zijn niet opgeslagen: “{name}” heeft andere instellingen, bijvoorbeeld uit een ander tabblad.",

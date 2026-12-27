@@ -667,6 +667,34 @@ test('printed manual: the detail drawings stay inside their circle', async (u) =
   assert.deepEqual(r.double, [], 'every id once in the document');
 }, { sizes: ['desktop'] });
 
+test('a design is loaded when it is chosen: failing, trying again, and the last choice counts', async (u) => {
+  const asked = [], file = (name) => (url) => url.pathname.endsWith(`/designs/${name}`);
+  u.page.on('request', (r) => { const m = r.url().match(/\/designs\/(.+)$/); if (m) asked.push(m[1]); });
+  await u.open('#coffeeTable?v=2&length=1300');
+  assert.ok(asked.length < 15 && !asked.includes('index.js'), `only the design on the screen: ${asked}`);
+  const bench = file('gardenBench.js');
+  await u.page.route(bench, (r) => r.abort('aborted'));
+  await u.choose('gardenBench');
+  await u.button('Try again').waitFor(); await u.ready();
+  assert.equal(await u.design(), 'coffeeTable', 'the design before it stays');
+  await u.linkHas('#coffeeTable?v=2&length=1300');
+  await u.page.unroute(bench);
+  await u.button('Try again').click(); await u.page.waitForFunction(() => document.body.dataset.ready === 'gardenBench');
+  await u.linkHas('#gardenBench');
+  // a slow design, and another choice before it is there
+  let arrived = () => {}, let_go = () => {};
+  const waiting = new Promise((ok) => { arrived = () => ok(null); }), free = new Promise((ok) => { let_go = () => ok(null); });
+  await u.page.route(file('compostBin.js'), async (r) => { arrived(); await free; await r.continue(); });
+  await u.page.evaluate(() => { location.hash = '#compostBin'; });
+  await waiting;
+  await u.page.evaluate(() => { location.hash = '#workbench'; });
+  await u.page.waitForFunction(() => document.body.dataset.ready === 'workbench');
+  const late = u.page.waitForResponse((r) => r.url().endsWith('/compostBin.js'));
+  let_go(); await (await late).finished();
+  await u.page.evaluate(async () => { await import(new URL('js/designs/compostBin.js', document.baseURI).href); });
+  assert.equal(await u.design(), 'workbench'); await u.linkHas('#workbench');
+}, { sizes: ['desktop'] });
+
 // ---------- running ----------
 const words = process.argv.slice(2);
 const chosen = tests.filter((x) => words.every((w) => x.name.includes(w)));

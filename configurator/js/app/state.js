@@ -2,7 +2,9 @@
 // (#id?v=2&a=1&b=2).
 import { DEFAULT_VALUE_SALES } from '../analysis/sales.js';
 import { defaultParams } from '../calculate.js';
-import { readParams, writeParams } from './params.js';
+import { LIST } from '../designs/list.js';
+import { entryOf } from '../designs/load.js';
+import { writeParams } from './params.js';
 import { migrateStorage, readLink, writeLink } from './migrate.js';
 
 try { migrateStorage(localStorage); } catch { /* private mode */ }
@@ -17,6 +19,7 @@ export const state = {
   /** @type {any} */ cat: null,
   /** @type {any} */ viewer: null,
   /** @type {any} */ design: null,
+  /** the code of another design is on its way */ loading: false,
   /** @type {Record<string, any>} */ params: {},
   /** result of calculate() @type {any} */ res: null,
   tab: '3d',
@@ -28,11 +31,10 @@ export const state = {
   /** own offcuts, one per line @type {string} */ stock: storage.read('stock', ''),
 };
 
-/** Design and settings from the address bar; unknown design → the first one. */
-export function readHash(designs) {
+/** Design and settings from the address bar; unknown design → the first one. @returns {{ id: string, query: URLSearchParams }} */
+export function readHash() {
   const { id, query } = readLink(location.hash);
-  const o = designs.find((x) => x.id === id) ?? designs[0];
-  return { o, p: readParams(o, query) };
+  return { id: (entryOf(id) ?? LIST[0]).id, query };
 }
 
 /** Puts the current design and its changed settings in the address bar (without history); the page remembers which project it shows.

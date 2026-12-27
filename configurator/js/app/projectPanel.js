@@ -5,6 +5,7 @@ import { Projects, MAX_NAME, PLACE, browserStorage } from './projects.js';
 import { readLink, writeLink } from './migrate.js';
 import { readParams, writeParams } from './params.js';
 import { defaultParams } from '../calculate.js';
+import { entryOf } from '../designs/load.js';
 import { esc, t } from './markup.js';
 import { locale } from '../language.js';
 
@@ -15,7 +16,7 @@ const fullLink = (design, params) => writeLink(design.id, writeParams(params, {}
 export class ProjectPanel {
   /**
    * @param {any} state
-   * @param {{ designs: any[], choose: (design: any, params?: Record<string, any>, id?: string | null) => void, change: (params: Record<string, any>) => void,
+   * @param {{ choose: (design: string, settings?: Record<string, any> | URLSearchParams, id?: string | null) => void, change: (params: Record<string, any>) => void,
    *   flush: () => void, copyLink: () => Promise<boolean>, checklist: import('./checklist.js').Checklist, notice: import('./notice.js').Notice }} app
    */
   constructor(state, app) {
@@ -37,12 +38,9 @@ export class ProjectPanel {
   link() { return fullLink(this.state.design, this.state.params); }
   slot() { return this.open ? `project.${this.open.id}` : `design.${this.state.design.id}`; }
 
-  /** Design and settings of a stored link; o is undefined when the design does not exist (any more). @param {string} link */
-  read(link) {
-    const { id, query } = readLink(link), o = this.app.designs.find((x) => x.id === id);
-    return { o, p: o && { ...defaultParams(o), ...readParams(o, query) } };
-  }
-  same(link) { const { o, p } = this.read(link); return !!o && fullLink(o, p) === this.link(); }
+  /** All settings of a stored link of the design on the screen. @param {URLSearchParams} query */
+  settings(query) { const o = this.state.design; return { ...defaultParams(o), ...readParams(o, query) }; }
+  same(link) { const { id, query } = readLink(link), o = this.state.design; return id === o.id && fullLink(o, this.settings(query)) === this.link(); }
 
   /** The design on the screen belongs to this project from now on (null: to none). @param {string | null} id */
   use(id) {
@@ -86,10 +84,12 @@ export class ProjectPanel {
 
   /** The settings another tab saved; undo brings back the ones that were here. */
   takeOver() {
-    const r = this.open && this.projects.get(this.open.id), { o, p } = r ? this.read(r.link) : { o: null, p: null };
-    if (!o) return;
-    if (o !== this.state.design) { this.app.choose(o, p, this.open.id); return; }
-    this.app.change(p);
+    const r = this.open && this.projects.get(this.open.id);
+    if (!r) return;
+    const { id, query } = readLink(r.link);
+    if (!entryOf(id)) return;
+    if (id !== this.state.design.id) { this.app.choose(id, query, this.open.id); return; }
+    this.app.change(this.settings(query));
     this.open.base = r.link; this.open.shown = this.link();
   }
 
@@ -114,15 +114,15 @@ export class ProjectPanel {
   act(what, id) {
     const { projects, app } = this, r = id ? projects.get(id) : null;
     if (what === 'close') this.dialog.close();
-    else if (what === 'new') { this.dialog.close(); app.choose(this.state.design); }
+    else if (what === 'new') { this.dialog.close(); app.choose(this.state.design.id); }
     else if (what === 'stop') { this.renaming = null; this.draw(); this.focus('rename', id); }
     else if (!r) this.draw();   // deleted in another tab
     else if (what === 'rename') { this.renaming = id; this.drawList(); const f = this.dialog.querySelector('#rename'); f.focus(); f.select(); }
     else if (what === 'open') {
-      const { o, p } = this.read(r.link);
-      if (!o) { app.notice.show('done', t('The design of this project does not exist any more.'), [], true); return; }
+      const { id: design, query } = readLink(r.link);
+      if (!entryOf(design)) { app.notice.show('done', t('The design of this project does not exist any more.'), [], true); return; }
       this.dialog.close();
-      if (id !== this.id) app.choose(o, p, id);
+      if (id !== this.id) app.choose(design, query, id);
     } else if (what === 'copy') {
       const copy = projects.add(r.name, r.link);
       if (copy) { this.drawList(); this.focus('open', copy); app.notice.show('done', t('Copied as “{name}”.', { name: projects.get(copy)?.name ?? '' })); } else this.full();
@@ -162,7 +162,7 @@ export class ProjectPanel {
     $('#projectList').innerHTML = list.length ? list.map((r) => {
       const button = (what, label) => `<button type="button" class="button silent" data-do="${what}" data-id="${esc(r.id)}" aria-label="${esc(`${label}: ${r.name}`)}">${label}</button>`;
       if (r.id === this.renaming) return `<li><form class="nameRow" data-id="${esc(r.id)}"><label for="rename">${t('New name')}</label><input id="rename" name="name" maxlength="${MAX_NAME}" value="${esc(r.name)}" autocomplete="off"><button class="button">${t('Save')}</button><button type="button" class="button silent" data-do="stop" data-id="${esc(r.id)}">${t('Cancel')}</button></form></li>`;
-      const { o } = this.read(r.link);
+      const o = entryOf(readLink(r.link).id);
       return `<li${r.id === this.id ? ' class="now"' : ''}><button type="button" class="projectOpen" data-do="open" data-id="${esc(r.id)}"${r.id === this.id ? ' aria-current="true"' : ''}><strong>${esc(r.name)}</strong>
         <small>${o ? `${esc(t(o.name))} · ` : ''}${esc(date.format(r.saved))}</small></button><span class="projectActions">${button('rename', t('Rename'))}${button('copy', t('Duplicate'))}${button('delete', t('Delete'))}</span></li>`;
     }).join('') : `<li class="hint">${t('No projects yet.')}</li>`;

@@ -1,7 +1,8 @@
 // Register of all designs.
 // New design: a file with one design exports it as default; a file with more designs (a family or bundle) exports `designs`, a list.
 // Register the file below. `category` is always on the design itself and decides the group in the gallery and in the
-// design dialog (sorted by name within a group there). Every design also gets its search words (app/searchWords.js). Helpers that a file also exports can never end up in the register by accident.
+// design dialog (sorted by name within a group there). Every design also gets its search words (app/searchWords.js).
+// After a change: npm run register (the page reads list.js and loads a design when it is asked for; only tools and tests load this file). Helpers that a file also exports can never end up in the register by accident.
 import picnicTable from './picnicTable.js';
 import sideTable from './sideTable.js';
 import workbench from './workbench.js';
@@ -108,7 +109,8 @@ import foldingClothesHorse from './foldingClothesHorse.js';
 import keyCabinet from './keyCabinet.js';
 import monitorRiser from './monitorRiser.js';
 
-export const CATEGORIES = ['Garden furniture', 'Kitchen garden', 'Animals', 'Play', 'Decks, fences & paths', 'Yard & outdoor living', 'Outbuildings', 'Living room', 'Kitchen & dining', 'Bedroom & kids\' room', 'Storage', 'Workshop', 'Bathroom & sauna', 'Doors & windows', 'Stairs, walls & floors', 'Seasonal & decoration'];
+import { CATEGORIES } from './categories.js';
+export { CATEGORIES };
 
 /** @type {import('../types').Design[]} */
 export const designs = [

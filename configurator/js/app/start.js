@@ -2,7 +2,9 @@
 // bar), settingsForm.js, tabs/*.js (res → html), downloads.js, derived.js (pure: value of offcuts, CSV).
 import { load } from 'js-yaml';
 import { Catalogue } from '../core/catalogue.js';
-import { designs, CATEGORIES } from '../designs/index.js';
+import { CATEGORIES } from '../designs/categories.js';
+import { LIST } from '../designs/list.js';
+import { entryOf, loadDesign } from '../designs/load.js';
 import { DesignPicker } from './designPicker.js';
 import { calculate, defaultParams } from '../calculate.js';
 import { makeDrawings } from '../output/drawing2d.js';
@@ -12,7 +14,7 @@ import { DEFAULT_VALUE_SALES } from '../analysis/sales.js';
 import { setCurrency, DEFAULT_VALUE_RATE } from '../currency.js';
 import { state, storage, readHash, writeHash } from './state.js';
 import { readSearch } from './migrate.js';
-import { writeParams } from './params.js';
+import { readParams, writeParams } from './params.js';
 import { Notice } from './notice.js';
 import { Checklist } from './checklist.js';
 import { ProjectPanel } from './projectPanel.js';
@@ -79,7 +81,7 @@ function restore(params) {
 }
 
 /** The address bar and the open project follow with a delay: browsers allow only so many changes per second. */
-function flushLink() { clearTimeout(linkTimer); linkTimer = 0; if (t.design) { projects.keep(); writeHash(t, projects.id); } }
+function flushLink() { clearTimeout(linkTimer); linkTimer = 0; if (t.design) { projects.keep(); if (!t.loading) writeHash(t, projects.id); } }
 
 function update() {
   clearTimeout(timer); timer = 0;
@@ -240,17 +242,40 @@ function couplePrint() {
 }
 
 /** Shows a design; `id` = the project it comes from. Settings that were not saved in a project stay one click away. */
-function choose(o, p = {}, id = null) {
+function show(o, p = {}, id = null) {
   const old = t.design && !projects.keep() && writeParams(t.params, defaultParams(t.design)) ? { o: t.design, p: t.params, id: projects.id } : null;
   delete document.body.dataset.ready;
   t.design = o; t.params = { ...defaultParams(o), ...p }; picker.show();
   notice.hide('left');
   projects.use(id);
   past.clear(t.params); showUndo(); picking.reset(); buildSettingsForm(t, change); update();
-  if (old) notice.show('left', tl('The design before this one was not saved as a project.'), [{ label: tl('Back to it'), run: () => choose(old.o, old.p, old.id) }]);
+  if (old) notice.show('left', tl('The design before this one was not saved as a project.'), [{ label: tl('Back to it'), run: () => choose(old.o.id, old.p, old.id) }]);
 }
 
+let asked = 0;
+/** Fetches the code of a design and shows it; until then the design before it stays. The last choice counts.
+ * @param {string} design @param {Record<string, any> | URLSearchParams} [settings] @param {string | null} [id] project */
+async function choose(design, settings = {}, id = null) {
+  const mine = ++asked;
+  delete document.body.dataset.ready;
+  t.loading = true; notice.hide('load'); picker.show(entryOf(design));
+  try {
+    const o = await loadDesign(design);
+    if (mine !== asked) return;
+    t.loading = false;
+    show(o, settings instanceof URLSearchParams ? readParams(o, settings) : settings, id);
+  } catch (e) {
+    if (mine !== asked) return;
+    console.warn(e);
+    t.loading = false; picker.show(); flushLink(); picking.changed();
+    notice.show('load', tl('The design could not be loaded. Check the connection and try again.'), [{ label: tl('Try again'), run: () => choose(design, settings, id) }], true);
+  }
+}
+
+function cannotStart(text) { document.body.innerHTML = `<div style="padding:24px;max-width:640px"><h2>${tl('Cannot start')}</h2><p>${esc(text)}</p></div>`; }
+
 async function start() {
+  loadDesign(readHash().id).catch(() => {});   // on its way while the rest loads; a failure is reported below
   await loadLanguage('i18n/');
   translateDom();
   coupleLanguageChoice($('#language'));
@@ -258,20 +283,23 @@ async function start() {
   adminMode();
   currencyAdjusting();
   try { t.cat = await loadCatalogue(); }
-  catch (e) { document.body.innerHTML = `<div style="padding:24px;max-width:640px"><h2>${tl('Cannot start')}</h2><p>${esc(e.message)}</p></div>`; return; }
+  catch (e) { cannotStart(e.message); return; }
+  const h = readHash(); let first;
+  try { first = await loadDesign(h.id); }
+  catch (e) { console.error(e); cannotStart(tl('The design could not be loaded. Check the connection and try again.')); return; }
   const headHeight = () => document.documentElement.style.setProperty('--head', `${$('.head').getBoundingClientRect().height}px`);
   headHeight(); window.addEventListener('resize', headHeight);
   t.viewer = new Viewer($('#viewer'));
-  picker = new DesignPicker({ designs, categories: CATEGORIES, current: () => t.design, choose });
+  picker = new DesignPicker({ designs: LIST, categories: CATEGORIES, current: () => t.design, choose });
   picking = new Picking(t, change);
   checklist = new Checklist(t, notice);
   const settings = (p) => { t.params = p; past.commit(p); past.end(); showUndo(); plan(); };
-  projects = new ProjectPanel(t, { designs, choose, change: settings, flush: flushLink, copyLink, checklist, notice });
+  projects = new ProjectPanel(t, { choose, change: settings, flush: flushLink, copyLink, checklist, notice });
   coupleTabs(); coupleUndo();
   window.addEventListener('pagehide', flushLink);
   $('#status').addEventListener('click', toChecks);
-  const h = readHash(designs); choose(h.o, h.p, history.state?.project);
-  window.addEventListener('hashchange', () => { const x = readHash(designs); choose(x.o, x.p, history.state?.project); });   // writeHash() causes no hashchange
+  show(first, readParams(first, h.query), history.state?.project);
+  window.addEventListener('hashchange', () => { const x = readHash(); choose(x.id, x.query, history.state?.project); });   // writeHash() causes no hashchange
   $('#reset').addEventListener('click', () => { settings(defaultParams(t.design)); });
   coupleSettings();
   coupleViewer();

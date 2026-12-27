@@ -130,6 +130,8 @@
     "“{name}” deleted.": "”{name}” har tagits bort.",
     "Copied as “{name}”.": "Kopierat som ”{name}”.",
     "Saved as “{name}”. From now on every change is saved.": "Sparat som ”{name}”. Från och med nu sparas varje ändring.",
+    "The design could not be loaded. Check the connection and try again.": "Modellen kunde inte laddas. Kontrollera anslutningen och försök igen.",
+    "Try again": "Försök igen",
     "The design of this project does not exist any more.": "Modellen i det här projektet finns inte längre.",
     "This project was deleted in another tab. The design is still here: save it again to keep it.": "Projektet togs bort i en annan flik. Modellen finns kvar här: spara den igen för att behålla den.",
     "The settings here are not saved: “{name}” has other settings, for example from another tab.": "Inställningarna här är inte sparade: ”{name}” har andra inställningar, till exempel från en annan flik.",

@@ -10,6 +10,7 @@ see [CLAUDE.md](../CLAUDE.md). Browser tools and texts run in English; `UI_LANG=
 | `npm run snapshot` | every design (defaults + 6 fixed settings) equal to `tools/snapshot.json`; `-- --update` records it again |
 | `node tools/snapshot.mjs --show sideboard 0` | normalised output of one case (0 = defaults), to compare with `main` |
 | `npm run types` · `npm run layers` | JSDoc types · layers, import cycles, builder API, functions ≤ 150 lines |
+| `npm run register [-- --check]` | after a new or renamed design, category or import: `designs/list.js` and the preloads in `index.html` |
 | `npm run translation` | every fixed UI text in Dutch and Swedish, same placeholders |
 | `node tools/translationgaps.mjs sv [-n 10] [design …] [--write] [--strict]` | texts from the models without a translation (± 3 min for all) |
 | `npm run uitest [-- words]` | UI tasks in a real browser: desktop, tablet, phone, all languages, axe; failures → `tools/out/uitest/` |

@@ -154,7 +154,7 @@ export class Picking {
   /** Pictures for the choices between shapes, one choice at a time. */
   pictures() {
     const { s } = this, p = pictureFields().find((x) => !this.pictured.has(x.id));
-    if (!p) { document.body.dataset.ready = s.design.id; return; }
+    if (!p) { if (!s.loading) document.body.dataset.ready = s.design.id; return; }
     this.pictured.add(p.id);
     const models = p.options.map((/** @type {any} */ o) => shapesFor(s.design, { ...s.params, [p.id]: o.value }, s.cat).filter((d) => !d.hole));
     const form = models.map((m) => m.map((d) => d.middle.map(Math.round).join()).join(';'));

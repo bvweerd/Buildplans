@@ -9,6 +9,7 @@
     "snapshot": "node tools/snapshot.mjs",
     "types": "tsc -p tsconfig.types.json",
     "layers": "node tools/layers.mjs",
+    "register": "node tools/register.mjs",
     "translation": "node tools/translation.mjs",
     "review": "node tools/review.mjs",
     "manualcheck": "node tools/manualcheck.mjs",

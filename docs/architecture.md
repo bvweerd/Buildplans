@@ -29,13 +29,21 @@ A module imports only from its own or a lower layer (`npm run layers`):
 |---|---|---|
 | 0–2 | `core/`, `currency.js`, `language.js` | geometry, catalogue, loads and strength, the builder (`model.js`), hardware shapes |
 | 3 | `blocks/` | shared constructions; `blocks/house/` holds the timber-framed building (floor, walls, trusses, facade, wide door, wind bracing, insulation) |
-| 4 | `designs/` | one file per design or family, a folder for large ones; register in `index.js` |
+| 4 | `designs/` | one file per design or family, a folder for large ones; register in `index.js`, and `list.js` made from it |
 | 5 | `analysis/` | `corrections` (changes the model, runs first), `verify`, `stability`, `lists`, `sales` |
 | 6 | `calculate.js` | the pipeline |
 | 7 | `output/` | `svg`, `view`, `drawing2d` (A3/A4), `manual`, `viewer3d` |
 | 8 | `app/` | start, state, settings form and steps, picking, influence, handles, undo, migration, downloads, tabs |
 
 Outside: `catalogue/` (sizes, lengths, prices), `gallery/` (generated), `tests/`, `tools/`.
+
+## Loading designs
+
+The page does not load `designs/index.js`: with every design in it that was three quarters of all code. It knows
+`designs/list.js` (id, name, category, file, and the modules that file needs) and `designs/load.js` imports a design when somebody
+chooses it. Tools and tests use `index.js`. `npm run register` makes `list.js` and the `modulepreload` links in `index.html`;
+`tests/register.test.mjs` fails when they are out of date. `choose()` in `start.js` is therefore asynchronous: the design before
+it stays until the new one is there, the last choice counts, and a failure gives a message with "Try again".
 
 ## The model
 
@@ -108,7 +116,7 @@ does not protect it. `/galerij/` redirects to `/gallery/`.
    - `b.bolt({ pos, dir, clamp })`, `b.screw({ pos, dir, through, receive, type })`, `b.hardware(…)`, `b.angleBracket(…)`
    - `b.size('front' | 'side' | 'top', p1, p2, 'h' | 'v', side, level)`: dimension line
    - `b.bending(…)`, `b.tilt(…)`, `b.infoLine(label, value)`, `b.step(text)`
-4. Register it in `designs/index.js`, run the checks, update the snapshot in its own commit, `node tools/review.mjs <id>`.
+4. Register it in `designs/index.js` and run `npm run register`, run the checks, update the snapshot in its own commit, `node tools/review.mjs <id>`.
 5. Make it findable: `category` is one of `CATEGORIES` (`designs/index.js`), and `app/searchWords.js` gets one entry under
    the design's id (see below). Then `npm run gallery -- <id>`.
 

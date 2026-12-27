@@ -17,7 +17,7 @@ async function galleryPrices() {
 }
 
 export class DesignPicker {
-  /** @param {{ designs: any[], categories: string[], current: () => any, choose: (o: any) => void }} app */
+  /** @param {{ designs: import('../designs/list.js').Entry[], categories: string[], current: () => any, choose: (id: string) => void }} app */
   constructor(app) {
     this.app = app;
     const $ = (s) => /** @type {any} */ (document.querySelector(s));
@@ -37,16 +37,17 @@ export class DesignPicker {
     this.list.addEventListener('click', (e) => { const x = e.target.closest('[role=option]'); if (x) this.take(x); });
   }
 
-  /** The design that is on the screen, on the button. */
-  show() {
-    const o = this.app.current();
+  /** The name on the button: the design on the screen, or the one that is being loaded. @param {{ id: string, name: string }} [coming] */
+  show(coming) {
+    const o = coming ?? this.app.current();
+    this.button.setAttribute('aria-busy', String(!!coming));
     this.button.dataset.id = o.id;
     this.button.querySelector('span').textContent = t(o.name);
   }
 
   build() {
     const { designs, categories } = this.app;
-    this.items = designs.map((o) => ({ o, id: o.id, name: o.name, sv: o.sv, local: t(o.name), category: o.category }))
+    this.items = designs.map((o) => ({ id: o.id, name: o.name, sv: o.sv, local: t(o.name), category: o.category }))
       .sort((a, b) => a.local.localeCompare(b.local, locale()));
     this.search = makeSearch(this.items);
     this.options = new Map(this.items.map((x) => {
@@ -135,6 +136,6 @@ export class DesignPicker {
   take(el) {
     const { id } = /** @type {HTMLElement} */ (el).dataset;
     this.dialog.close();
-    if (id !== this.app.current().id) this.app.choose(this.app.designs.find((o) => o.id === id));
+    if (id !== this.app.current().id) this.app.choose(id);
   }
 }
