@@ -100,7 +100,7 @@ export function makeSteps(res) {
     const zMin = Math.min(...steps[0].parts.flatMap((d) => [...d.lower, ...d.upper].map((p) => p[2])));
     const rest = steps.slice(1).flatMap((x) => x.parts);
     if (rest.length && rest.every((d) => d.middle[2] < zMin)) steps.push(steps.shift());
-  } else if (steps.length > 1 && steps[0].kind === 'group') {
+  } else if (steps.length > 1 && steps[0].kind === 'group' && !steps[0].group.turned) {
     // an assembly that is made first (e.g. a glued top: let the glue dry) but goes on top: keep it apart and place it at the end
     const zMin = Math.min(...steps[0].parts.flatMap((d) => [...d.lower, ...d.upper].map((p) => p[2])));
     const rest = steps.slice(1).flatMap((x) => x.parts);

@@ -33,6 +33,7 @@ function counts(d, r, steps) {
     const list = m.other.find((o) => o.id === id)?.count ?? 0, n = [...ls].reduce((t, l) => t + (manual.get(l) ?? 0), 0);
     count.seen++;
     if (EXCEPTIONS[id]) { if (n !== list) count.used.add(id); if (!n) count.wrong.push(`${d.id}: ${id} is not in the manual`); }
+    else if (m.cat.fix.hardware[id]?.unit === 'pair' && m.hardwareItems.filter((e) => e.id === id).length !== 2 * list) count.wrong.push(`${d.id}: ${id} is sold per pair: ${list} on the shopping list for ${m.hardwareItems.filter((e) => e.id === id).length} places`);
     else if (n !== list) count.wrong.push(`${d.id}: ${id}: ${n} in the manual, ${list} on the shopping list`);
   }
 }

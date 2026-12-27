@@ -134,7 +134,7 @@ export class Builder {
   /** @type {import('../types').Vec3[][] | undefined} */ chains;
   /** @type {[import('../types').Vec3, import('../types').Vec3][] | undefined} */ glueLineLines;
   /** @type {boolean | undefined} through abort(): building stopped, the checks then skip some rules */ aborted;
-  /** @type {{id: number, name: string, explanation: string, start: number, perKind?: boolean}[] | undefined} open assemblies (stack) */ _asm;
+  /** @type {{id: number, name: string, explanation: string, start: number, perKind?: boolean, turned?: boolean}[] | undefined} open assemblies (stack) */ _asm;
   /** @type {number} last assembly id given out */ _asmCounter = 0;
   /** @type {import('../types').Part[] | undefined} */ _units;   // first part of every separate unit after the first
   /** @type {boolean | undefined} */ _unitOpen;
@@ -196,18 +196,19 @@ export class Builder {
   /**
    * Returns the id of the assembly. Every part and fastening made after it gets the path of open assembly ids
    * (outer → inner) in `assembly`; assemblies may be nested (e.g. a glued top inside a frame).
-   * `perKind`: the manual shows every kind of part in its own step, also with more than five kinds.
+   * `perKind`: the manual shows every kind of part in its own step, also with more than five kinds. `turned`: made upside
+   * down, so what lies below it is fitted onto it afterwards (the manual does not keep it apart to place it last).
    * @returns {number}
    */
-  begin(name, explanation = '', { perKind = false } = {}) {
+  begin(name, explanation = '', { perKind = false, turned = false } = {}) {
     const id = ++this._asmCounter;
-    (this._asm ??= []).push({ id, name, explanation, perKind, start: this._order.length });
+    (this._asm ??= []).push({ id, name, explanation, perKind, turned, start: this._order.length });
     return id;
   }
   end() {
     const s = this._asm?.pop();
     if (!s) return;
-    (this.buildGroups ??= []).push({ id: s.id, name: s.name, explanation: s.explanation, depth: this._asm.length, ...(s.perKind ? { perKind: true } : {}) });   // every copy (manual)
+    (this.buildGroups ??= []).push({ id: s.id, name: s.name, explanation: s.explanation, depth: this._asm.length, ...(s.perKind ? { perKind: true } : {}), ...(s.turned ? { turned: true } : {}) });   // every copy (manual)
   }
 
   /** Path of open assemblies for a new part or fastening (undefined outside an assembly). */
