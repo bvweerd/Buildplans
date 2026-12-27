@@ -42,7 +42,7 @@ export default {
 
 /** Sides, bottom, shelf between the rows, top, partitions and wall rails. */
 function carcass(c) {
-  const { b, H, yF, yB, xi, tiers, cols } = c;
+  const { b, H, yF, yB, tiers, cols } = c;
   b.begin('Carcass', 'glued side panels, bottom, shelf and top with dowels, partitions, wall rails and a plinth');
   sidePanels(c);
   fixedBoard(c, { name: 'Bottom', z: PLINTH, extra: { visible: 'upper' } });
@@ -62,13 +62,12 @@ function carcass(c) {
   for (const [x0, x1] of spans) wallRail(c, { x0, x1, z: H - T - 69 });
   b.end();
   b.bending({ name: 'Top (someone sits or leans on it, 100 kg)', L: WC, t: T, w: yB - yF, P: 1000 });
-  void xi;
 }
 
 /** Tray with the front: it turns on two hinges at the lower front edge and is held open by a stay. */
 function tray(c, k, t, n) {
   const { b, A, yF, p } = c, x0 = c.x(k), z0 = c.z(t), zf = z0 + 2, mid = x0 + WC / 2;
-  const front = { x0: x0 + 2, x1: x0 + WC - 2, z1: z0 + HC - 2 };
+  const front = { x0: x0 + 2, x1: x0 + WC - 2, z1: z0 + HC - 5 };               // room above: the wood moves
   const xa = x0 + 3, xb = x0 + WC - 3, len = BIN.d + 30;                 // tray floor behind the front
   b.newUnit();
   const what = FRACTIONS[n] ?? 'spare';
@@ -92,7 +91,7 @@ function tray(c, k, t, n) {
   b.hardware({ id: 'barHandle', pos: [mid, yF, front.z1 - 45], n: [0, -1, 0], as: [1, 0, 0], size: [180, 12, 30], label: 'handle 160' });
   b.end();
   // hinges in the 2 mm gap under the front, the knuckle at the front edge
-  for (const x of [x0 + 70, x0 + WC - 70]) b.hardware({ id: 'hinge75', leafId: id, group: `compartment ${n + 1}`, pos: [x, yF + 18, zf - 2], n: [0, 0, 1], as: [1, 0, 0], hingeAxis: [1, 0, 0], pin: [x, yF, zf - 2], size: [60, 35, 2], label: 'hinge 75', explanation: 'under the front, one leaf let into the shelf, the other on the tray' });
+  for (const x of [x0 + 70, x0 + WC - 70]) b.hardware({ id: 'hinge75', leafId: id, group: `compartment ${n + 1}`, pos: [x, yF + 18, zf - 2], n: [0, 0, 1], as: [1, 0, 0], hingeAxis: [1, 0, 0], pin: [x, yF, zf - 2], size: [75, 35, 2], label: 'hinge 75', explanation: 'under the front, one leaf let into the shelf, the other on the tray' });
   // the bought bin (shown, not made)
   const bx = mid - BIN.w / 2, by = y0 + 30;
   b.cladding({ name: 'Sorting bin', poly: [[bx, by, zf + TB], [bx + BIN.w, by, zf + TB], [bx + BIN.w, by + BIN.d - 10, zf + TB], [bx, by + BIN.d - 10, zf + TB]], n: [0, 0, 1], as: [1, 0, 0], t: BIN.h, colour: ['#6f8f5a', '#d8b13a', '#4f7fae', '#6b6b6b'][n % 4], kg: 0 });
@@ -119,6 +118,6 @@ function finish(c, kg, total) {
   b.step('Glue the panels for sides, bottom, shelf, top, partitions and fronts; let them dry overnight, sand flat and cut to size.');
   b.step('Glue bottom, shelf, partitions, top, wall rails and plinth between the sides with dowels; clamp and check every compartment for square. Screw the back boards on from behind.');
   b.step('Trays: screw the cleat to the back of the front, then screw the floor to cleat, sides and back lip from below. All screws are inside or underneath.');
-  b.step('Let the hinges into the shelf under each front, screw them on and hang the tray; adjust until the gap is 2 mm all round. Screw on the stays so the front stops at 30°, and fit the handles.');
+  b.step('Let the hinges into the shelf under each front, screw them on and hang the tray; adjust until the gaps are even. Screw on the stays so the front stops at 30°, and fit the handles.');
   b.step('Varnish, screw the cabinet to the wall through a wall rail, and put in the bins.');
 }

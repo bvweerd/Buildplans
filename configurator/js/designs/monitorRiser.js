@@ -38,14 +38,13 @@ export default {
 function stand(c) {
   const { b, A, X, Y, H, sides } = c;
   b.begin('Stand', 'glued shelf on two sides with dowels; a back rail between them');
-  const upright = (name, x, drawerFloor) => {
-    const z0 = drawerFloor ? TF : 0;
-    for (const q of distribution(z0, H, 95, 0, 'equal')) A.block(name, '21x95', [x, -Y, q.a0], [x + T, Y, q.a1], { rip: q.rip, ripCuts: q.rip ? 1 : 0, visible: 'front', ...(distribution(z0, H, 95, 0, 'equal').length > 1 ? { glued: true } : {}) });
+  const upright = (name, x) => {
+    for (const q of distribution(0, H, 95, 0, 'equal')) A.block(name, '21x95', [x, -Y, q.a0], [x + T, Y, q.a1], { rip: q.rip, ripCuts: q.rip ? 1 : 0, visible: 'front', ...(distribution(0, H, 95, 0, 'equal').length > 1 ? { glued: true } : {}) });
     for (const y of [-Y + 30, 0, Y - 30]) dowelJoint(b, { at: [[x + T / 2, y, H]], dir: [0, 0, 1], L: 40, into: 13, seam: [[x + T / 2, y - 12, H], [x + T / 2, y + 12, H]], label: 'side–shelf' });
   };
   for (const s of [-1, 1]) {
-    upright('Side panel', s > 0 ? X - T : -X, false);
-    if (sides.includes(s)) upright('Divider', s > 0 ? X - 2 * T - c.p.drawerWidth : -X + T + c.p.drawerWidth, true);
+    upright('Side panel', s > 0 ? X - T : -X);
+    if (sides.includes(s)) upright('Divider', s > 0 ? X - 2 * T - c.p.drawerWidth : -X + T + c.p.drawerWidth);
   }
   const top = distribution(-Y, Y, 118, 0, 'equal');
   for (const q of top) A.block('Shelf', '21x118', [-X, q.a0, H], [X, q.a1, H + T], { rip: q.rip, ripCuts: q.rip ? 1 : 0, glued: true, visible: 'upper', remark: 'round over the edges' });
@@ -83,7 +82,7 @@ function drawer(c, s) {
   if (zf - z0 > 95) A.block('Drawer front', '21x95', [a, -Y, z0 + 95], [e, y0, zf], { rip: zf - z0 - 95, ripCuts: 1, visible: 'front', glued: true });
   for (const x of [a + 30, e - 30]) A.screw([x, y0 + 15, zb + h / 2], [0, -1, 0], { through: 15, receive: T, insertion: 14, type: 'woodScrew', label: 'inner front–drawer front (from inside, + glue)' });
   b.glue(1);
-  b.hardware({ id: 'woodKnob', pos: [(a + e) / 2, -Y, (z0 + zf) / 2], n: [0, -1, 0], as: [1, 0, 0], size: [30, 30, 25], colour: '#8a5a2b', label: 'knob' });
+  b.hardware({ id: 'woodKnob', pos: [(a + e) / 2, -Y, (z0 + zf) / 2], n: [0, -1, 0], as: [1, 0, 0], size: [14, 14, 3], colour: '#8a5a2b', label: 'knob' });
   b.end();
   c.drawerInside = `${Math.round(e - a - 30)} × ${Math.round(len - 30)} × ${Math.round(h)}`;
 }

@@ -105,6 +105,7 @@ function lidOf(c) {
   gripHole(A, { pos: [0, boards[0].a0 + 30, zTop + T], L: T, double: true });
   b.end();
   for (const x of [posts[0] + P + 60, posts[n] - 60]) hinge(b, { pos: [x, Y, zTop], n: [0, 1, 0], as: [1, 0, 0], hingeAxis: [1, 0, 0], group: 'lid', explanation: 'on the back: one leaf on the edge of the lid, one on the back rail' });
+  for (const s of [-1, 1]) b.hardware({ id: 'lidStay', count: s > 0 ? 1 : 0, pos: [s * (X - 2 * T), Y - P - 90, zTop - 35], n: [-s, 0, 0], as: [0, 1, 0], size: [140, 25, 4], label: 'lid stay (gas strut)', explanation: 'holds the lid open and lowers it slowly; choose a light one for a lid of this weight' });
   return id;
 }
 

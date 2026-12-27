@@ -12,7 +12,7 @@ export default {
   id: 'keyCabinet', name: 'Key cabinet behind a picture or mirror', sv: 'Nyckelskåp bakom tavla eller spegel', category: 'Storage', outside: false,
   description: 'Small wall cabinet of pine for the hall: hooks for keys inside, and a door that is a frame for a picture or a mirror.',
   parameters: [
-    number('width', 'Width', 280, 500, 350, { hint: '350 × 450 holds an A4 picture' }),
+    number('width', 'Width', 280, 500, 350, { hint: '350 × 450 takes an A4 print; the beads cover 21 mm of its edge' }),
     number('height', 'Height', 300, 600, 450),
     { id: 'front', label: 'In the door', group: 'Layout', type: 'choice', defaultValue: 'picture', options: [{ value: 'picture', label: 'Picture behind a clear sheet' }, { value: 'mirror', label: 'Mirror' }] },
     { id: 'rows', label: 'Rows of hooks', group: 'Layout', type: 'number', min: 1, max: 3, step: 1, defaultValue: 2 },
@@ -90,7 +90,7 @@ function door(c) {
     b.article('panelPin', 1, 'pins through the beads into the frame, at an angle');
   }
   const zk = Math.max(ST + 20, Math.min(H - ST - 20, H * 0.5));
-  b.hardware({ id: 'woodKnob', pos: [X - 24, y0, zk], n: [0, -1, 0], as: [0, 0, 1], size: [30, 30, 25], colour: '#8a5a2b', label: 'knob' });
+  b.hardware({ id: 'woodKnob', pos: [X - 24, y0, zk], n: [0, -1, 0], as: [0, 0, 1], size: [14, 14, 3], colour: '#8a5a2b', label: 'knob' });
   b.hardware({ id: 'magnetCatch', pos: [X - T - 25, yF + 24, H - T], n: [0, 0, -1], as: [0, 1, 0], size: [45, 15, 14], label: 'magnetic catch' });
   b.end();
   for (const z of [Math.min(90, H / 4), H - Math.min(90, H / 4)]) {

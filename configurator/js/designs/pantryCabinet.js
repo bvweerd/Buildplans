@@ -109,9 +109,10 @@ function doorRacks(c, x0, x1, from, to) {
     A.block('Rack bottom', '15x95', [x0, yF, z], [x1, yF + RACK, z + TB], { visible: 'upper' });
     A.block('Rack lip', '15x69', [x0, yF + RACK - TB, z + TB], [x1, yF + RACK, z + TB + 69]);
     for (const x of [x0 + 25, x1 - 25]) {
-      k.lower(x, { receive: TB, label: 'rack bottom–cleat (from below)' });
+      k.lower(x, { receive: TB, label: 'rack bottom–cleat (from below, + glue)' });
       b.screw({ pos: [x, yF + RACK - TB / 2, z], dir: [0, 0, 1], through: TB, receive: 69, insertion: 25, type: 'woodScrew', label: 'rack lip–bottom (from below)' });
     }
+    b.glueSeamLine([x0 + 10, yF + 10, z], [x1 - 10, yF + 10, z]); b.glue(1);
     b.end();
   }
 }
@@ -132,7 +133,7 @@ function doors(c) {
 }
 
 function finish(c, kg, door) {
-  const { p, b, W, H, D, yF, xi, two } = c, { zs, fixed } = c.levels;
+  const { p, b, W, H, D, yF, xi, two } = c, { zs } = c.levels;
   anchorToWall(c, { wall: p.wall, z: c.zRail + 34.5, xs: two ? c.bays.map(([a, e]) => (a + e) / 2) : [-(xi - 70), xi - 70], kg, arm: door });
   const z0 = PLINTH + T, all = [z0 - T, ...zs, H - T], clear = all.slice(1).map((z, i) => Math.round(z - all[i] - T));
   b.size('front', [-W / 2, 0, H], [W / 2, 0, H], 'h', 'upper', 0);
@@ -146,7 +147,6 @@ function finish(c, kg, door) {
   if (p.racks) b.infoLine('Door racks', `${c.racks * c.bays.length} racks, ${RACK - TB} mm deep inside: spices and small jars up to Ø75, at most 3 kg each`);
   if (c.shallow < 150) b.message('warning', `Only ${Math.round(c.shallow)} mm shelf depth behind the racks: choose a deeper cabinet or leave the racks out.`);
   b.message('info', 'Stand the cabinet on an inside wall away from the stove and the dishwasher: a pantry should stay cool and dry. Put the heaviest jars low.');
-  if (fixed < 0) return;
   b.step('Glue the side panels, bottom, fixed shelf, top, loose shelves and doors from boards; let them dry overnight, sand flat and cut to size.');
   b.step('Drill the rows of Ø5 holes for the shelf supports in the sides with a strip of hardboard as a template, then the dowel holes.');
   b.step('Glue bottom, fixed shelf, top, wall rail and plinth between the sides' + (two ? ' with the partitions between them' : '') + '; clamp and check the diagonals.');

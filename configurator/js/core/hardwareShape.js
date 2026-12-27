@@ -39,6 +39,10 @@ export function hardwareShape(b, e) {
   if (id === 'teeHinge') heads([[-l * 0.35, 0], [0, 0], [l * 0.35, 0]]);
   if (['hasp', 'towerBolt', 'flushBolt', 'cabinHook', 'foldingConsole', 'footPad', 'castor', 'castor100', 'mortiseLock', 'rimLock'].includes(id)) heads([[-l * 0.4, 0], [l * 0.4, 0]]);
   switch (id) {
+    case 'woodKnob':
+      cylinder(b, 'knob neck', top, n, 6, 14, '#8a5a2b');
+      cylinder(b, 'knob', add(top, mul(n, 14)), n, 15, 12, '#8a5a2b');
+      break;
     case 'hinge75': case 'exteriorHinge': case 'windowHinge': case 'teeHinge': {
       // hinge knuckle (pin) along the hinge axis, at the pin position (usually the edge of the door or lid)
       const a = e.hingeAxis ?? as, p = e.pin ?? pos, L = id === 'teeHinge' ? Math.min(80, w * 2) : Math.min(l, 100);
