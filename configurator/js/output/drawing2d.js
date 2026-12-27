@@ -353,7 +353,7 @@ function hardwareAtPart(res, d) {
     const [l, w] = e.size;
     const corners = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([a, c]) => { const q = sub(add(e.pos, add(mul(e.as, (a * l) / 2), mul(B, (c * w) / 2))), d.origin); return [dot(q, d.U), dot(q, d.V)]; });
     const q = sub(e.pos, d.origin);
-    out.push({ u: dot(q, d.U), v: dot(q, d.V), corners, label: e.label });
+    out.push({ u: dot(q, d.U), v: dot(q, d.V), corners, label: e.label, crop: e.crop });
   }
   return out;
 }
@@ -479,7 +479,9 @@ function detail(res, r, x, y, s, width) {
   for (const [k, e] of hardware.entries()) {
     const pts = e.corners.map(map);
     const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]);
-    const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+    let x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+    // a long hinge over several boards: only the piece on this part, clear of the title and the dimensions
+    if (e.crop) { x0 = Math.max(x0, bb.x0); x1 = Math.min(x1, bb.x1); y0 = Math.max(y0, bb.y0); y1 = Math.min(y1, bb.y1); }
     out += rect(x0, y0, Math.max(0.8, x1 - x0), Math.max(0.8, y1 - y0), "fill='#4a4a4a' stroke='#111' stroke-width='0.15'");
     if (!hardware.slice(0, k).some((q) => Math.abs(q.u - e.u) < 1)) out += dimLine(map([0, 0]), map([e.u, e.v]), 'h', 'lower', level++, bb, e.u);
   }

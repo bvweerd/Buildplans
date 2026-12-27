@@ -76,6 +76,12 @@ export const SEARCH_WORDS = {
   hayRack: { en: 'hay rack, hay feeder, sheep, goats, horse', nl: 'hooiruif, hooi, ruif', sv: 'höhäck med tak, hö, foderhäck' },
   nestBox: { en: 'nest box, birdhouse, birds', nl: 'vogelhuisje, nestkast, vogelkastje, vogels', sv: 'fågelholk, holk, fåglar' },
   henHouse: { en: 'chicken coop shaped like a haystack, hen house, chickens, hens, poultry', nl: 'kippenhok, hooiberg, kippen, kip, hennen', sv: 'hönshus som höstack, hönsgård, höns, kycklingar' },
+  chickenRun: { en: 'walk-in chicken run, run with roof, aviary for hens', nl: 'inloopren met stahoogte, kippenren, ren met dak, volière', sv: 'hönsgård att gå in i, hönsgård med tak, hönsrastgård, voljär' },
+  duckHouse: { en: 'duck and goose house, ducks, geese, night house', nl: 'eenden en ganzenhok, eendenhok, eend, gans, nachthok', sv: 'anka och gåshus, ankhus, ankor, gäss, natthus' },
+  outdoorCatHouse: { en: 'outdoor cat house, cat shelter, winter house for a stray cat', nl: 'buitenkattenhuis, kattenhuis, kattenhok, zwerfkat', sv: 'kattkoja, utekattens hus, katthus, hemlös katt' },
+  dogBed: { en: 'dog bed with slatted base, dog basket, pet bed', nl: 'hondenbed met lattenbodem, hondenmand, hondenkussen', sv: 'hundsäng med ribbotten, hundbädd, hundkorg' },
+  hedgehogHouse: { en: 'hedgehog house, hedgehog, winter nest', nl: 'egelhuis, egel, egelhok, winterslaap', sv: 'igelkottsholk, igelkottshus, igelkott, vinterbo' },
+  batBox: { en: 'bat box, bats, bat house', nl: 'vleermuiskast, vleermuis, vleermuizen', sv: 'fladdermusholk, fladdermus, fladdermöss' },
   insectHotel: { en: 'insect hotel, bug house, wild bees', nl: 'insectenhotel, insecten, wilde bijen', sv: 'insektshotell, insektsholk, vildbin' },
 
   // Play
@@ -93,6 +99,7 @@ export const SEARCH_WORDS = {
   footbridge: { en: 'small bridge over a ditch, footbridge', nl: 'bruggetje over een sloot, brug, tuinbrug', sv: 'liten gångbro över dike, bro, träbro' },
   decking: { en: 'deck tile, duckboard, decking', nl: 'vlonder, tegelvlonder, terrastegel', sv: 'trallruta, trall, trädäcksruta' },
   terrace: { en: 'terrace, deck on joists, decking, patio', nl: 'terras, vlonder op balken, vlonderterras', sv: 'altan, trädäck, trall på golvreglar, uteplats' },
+  accessRamp: { en: 'ramp to a door, wheelchair ramp, access ramp, pram, walker, wheelbarrow, threshold', nl: 'helling naar een deur, rolstoelhelling, oprijplaat, kinderwagen, rollator, hellingbaan, drempel', sv: 'ramp till en dörr, rullstolsramp, entré, tillgänglighetsramp, barnvagn, rollator, handikappramp' },
   outdoorStairs: { en: 'outdoor stairs with platform, porch steps', nl: 'buitentrap met bordes, trap, opstapje', sv: 'utomhustrappa med plattform, entrétrappa, farstutrappa' },
   fence: { en: 'fence, garden fence, privacy screen, wind screen', nl: 'schutting, privacyscherm, hek, tuinscherm', sv: 'plank, staket, insynsskydd, vindskydd' },
   gardenGate: { en: 'garden gate, single or double gate', nl: 'tuinpoort, poortje, tuindeur, enkel of dubbel', sv: 'trädgårdsgrind, grind, enkel eller dubbel' },
@@ -186,6 +193,12 @@ export const SEARCH_WORDS = {
   dressingTable: { en: 'dressing table with mirror, vanity', nl: 'kaptafel met spiegel, toilettafel, make up tafel', sv: 'sminkbord med spegel, toalettbord' },
   changingDresser: { en: 'dresser with changing top, baby changing table', nl: 'ladekast met verschoonopzet, commode, verschoontafel, baby', sv: 'byrå med skötbord, skötbyrå, bebis' },
   kidsTable: { en: 'children’s table, kids play table', nl: 'kindertafel, speeltafel', sv: 'barnbord, lekbord' },
+  mudKitchen: { en: 'mud kitchen, outdoor play kitchen for children, sand and water', nl: 'modderkeuken, buitenkeuken voor kinderen, speelkeuken, zand en water', sv: 'utekök för barn, lerkök, lekkök ute, sand och vatten' },
+  playKitchen: { en: 'play kitchen, toy kitchen, indoor, stove and oven', nl: 'speelkeuken, kinderkeuken, speelgoedkeuken, fornuis', sv: 'barnkök, lekkök, leksakskök, spis och ugn' },
+  dollHouse: { en: 'doll\'s house 1:12, dolls house, dollhouse, miniature', nl: 'poppenhuis, 1:12, poppen, miniatuur', sv: 'dockskåp, dockhus, 1:12, dockor' },
+  bookDisplay: { en: 'children\'s book rack, covers forward, book display, bookshelf for kids', nl: 'boekenrek voor kinderen, kaften naar voren, voorleesrek, boekendisplay', sv: 'bokställ för barn, omslagen fram, bokhylla, bokdisplay' },
+  balanceCourse: { en: 'balance course, balance beam, stepping stones, obstacle course', nl: 'evenwichtsparcours, evenwichtsbalk, stapblokken, balanceren', sv: 'balansbana, balansbom, klivklossar, hinderbana' },
+  seesaw: { en: 'seesaw, teeter totter, rocker for children', nl: 'wip, tuinwip, wipwap, speeltoestel', sv: 'gungbräda, vippgunga, lekredskap' },
   nightstand: { en: 'bedside table, night stand', nl: 'nachtkastje, nachttafel', sv: 'sängbord, nattduksbord' },
   chestOfDrawers: { en: 'chest of drawers, dresser', nl: 'ladekast, commode', sv: 'byrå, lådhurts' },
   wardrobe: { en: 'wardrobe with doors, closet, clothes cupboard', nl: 'garderobekast met deuren, kledingkast', sv: 'garderob med dörrar, klädskåp' },
@@ -230,12 +243,17 @@ export const SEARCH_WORDS = {
   exteriorDoor: { en: 'exterior door with frame for a shed', nl: 'buitendeur met kozijn, schuurdeur, deur, schuur, berging', sv: 'ytterdörr med karm, förrådsdörr, bod' },
   window: { en: 'window with frame', nl: 'raam met kozijn, venster', sv: 'fönster med karm' },
   slidingDoor: { en: 'sliding door on a rail, barn door', nl: 'schuifdeur aan een rail, loftdeur', sv: 'skjutdörr på skena, loftdörr, ladudörr' },
+  garageDoors: { en: 'garage doors, pair side-hung, barn doors, carriage doors, double gate', nl: 'garagedeuren, paar, draaiend, schuurdeuren, openslaande deuren, staldeuren', sv: 'slagportar till garage, par, garageportar, ladudörrar, pardörrar' },
+  windowShutters: { en: 'window shutters, pair, louvred shutters, blinds outside', nl: 'raamluiken, paar, luiken, vensterluiken, louvreluiken', sv: 'fönsterluckor, par, jalusiluckor, fönsterlucka' },
 
   // Stairs, walls and floors
   staircase: { en: 'straight staircase indoors, stairs', nl: 'rechte trap, binnentrap', sv: 'rak trappa inomhus, innertrappa' },
   loftStairs: { en: 'steep loft stairs, attic ladder', nl: 'steile vlieringtrap, zoldertrap', sv: 'brant lofttrappa, loftstege, vindstrappa' },
   partitionWall: { en: 'partition wall with door opening, interior wall', nl: 'scheidingswand met deuropening, tussenwand, binnenmuur', sv: 'innervägg med dörröppning, mellanvägg' },
   wainscoting: { en: 'wainscoting, board panelling, wall panels', nl: 'lambrisering, houten wandpanelen, schrootjes', sv: 'bröstpanel med pärlspont, brädpanel' },
+  slatWall: { en: 'slat wall, acoustic panel, slatted wall panel, sound absorber, echo', nl: 'lattenwand, akoestisch paneel, lattenpaneel, geluid, galm, wandpaneel', sv: 'ribbvägg, akustikpanel, ribbpanel, ljudabsorbent, eko' },
+  ceilingBoards: { en: 'panelled ceiling, tongue and groove, ceiling boards, wood ceiling', nl: 'schrootjesplafond, mes en groef, plafond, houten plafond, plafondplanken', sv: 'paneltak, innertak av pärlspont, spontade brädor, trätak, takpanel' },
+  cellarHatch: { en: 'floor hatch over a cellar stair, trapdoor, basement hatch, crawl space', nl: 'vloerluik boven een keldertrap, kelderluik, valluik, kruipluik', sv: 'golvlucka över en källartrappa, källarlucka i trägolv, falllucka, krypgrund' },
   timberFloor: { en: 'timber floor on joists, floorboards', nl: 'houten vloer op balken, plankenvloer', sv: 'trägolv på bjälklag, golvbjälkar, brädgolv' },
 
   // Seasonal and decoration

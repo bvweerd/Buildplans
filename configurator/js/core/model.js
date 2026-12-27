@@ -11,7 +11,7 @@ import { add, sub, mul, dot, cross, len, norm, mean, inside, bounds } from './ge
 /** Hinges: within one group (door, lid, window) they have to share one axis. */
 const HINGES = new Set(['hinge75', 'teeHinge', 'strapHinge', 'exteriorHinge', 'windowHinge', 'cupHinge']);
 /** Hardware that always needs a place on the drawing (through b.hardware). */
-const PLACE_BOUND = new Set(['barnRail', 'barnHanger', 'railStop', 'floorGuide', 'flushPull', 'magnetCatch', 'bracket70', 'bracket40', 'lidStay', 'postShoe', 'postShoe96', 'joistShoe', 'windowOpener', 'hinge75', 'teeHinge', 'strapHinge', 'exteriorHinge', 'windowHinge', 'espagnolette', 'cabinHook', 'mortiseLock', 'rimLock', 'pullHandle', 'hasp', 'towerBolt', 'castor', 'castor100', 'castorLow', 'tiltFitting', 'ruleJointHinge', 'routerPlate', 'safetySwitch', 'starKnob', 'hookSmall', 'liftingEye', 'swingBracket', 'foldingConsole', 'candleCup', 'footPad', 'footingAnchor40', 'footingAnchor65', 'flushBolt', 'cupHinge', 'legrabox_m', 'legrabox_k', 'legrabox_c', 'legrabox_f', 'drawerRunner', 'levelFoot', 'shelfPin', 'cabinetHanger', 'barHandle', 'barHandle320', 'aventos_hk', 'cabinetConnector', 'worktopConnector', 'slidingDoorHardware', 'plinthGrille', 'mirror45x60', 'mirrorSheet']);
+const PLACE_BOUND = new Set(['barnRail', 'barnHanger', 'railStop', 'floorGuide', 'flushPull', 'magnetCatch', 'bracket70', 'bracket40', 'lidStay', 'postShoe', 'postShoe96', 'joistShoe', 'windowOpener', 'hinge75', 'teeHinge', 'strapHinge', 'exteriorHinge', 'windowHinge', 'espagnolette', 'cabinHook', 'mortiseLock', 'rimLock', 'pullHandle', 'hasp', 'towerBolt', 'castor', 'castor100', 'castorLow', 'tiltFitting', 'ruleJointHinge', 'routerPlate', 'safetySwitch', 'starKnob', 'hookSmall', 'liftingEye', 'swingBracket', 'foldingConsole', 'candleCup', 'postIron', 'dropBolt', 'liftRing', 'hatchStay', 'footingAnchor40', 'footingAnchor65', 'flushBolt', 'cupHinge', 'legrabox_m', 'legrabox_k', 'legrabox_c', 'legrabox_f', 'drawerRunner', 'levelFoot', 'shelfPin', 'cabinetHanger', 'barHandle', 'barHandle320', 'aventos_hk', 'cabinetConnector', 'worktopConnector', 'slidingDoorHardware', 'plinthGrille', 'mirror45x60', 'mirrorSheet']);
 
 const EPS = 0.01;
 
@@ -101,7 +101,7 @@ export const hardwareParts = (model) => model.hardwareShapes ?? [];
 /** What one place of hardware adds to the shopping list: 1, 0 for the second half of a piece or pair, 0.5 for one of a pair. */
 export const piecesAt = (model, d) => model._pieces?.get(d) ?? 1;
 /** Fixings to the ground (post base, ground anchor): in the manual they go with the part they hold, wherever the design makes them. */
-export const GROUND_FIXINGS = new Set(['footPad', 'postShoe', 'postShoe96', 'footingAnchor40', 'footingAnchor65', 'groundScrew76']);
+export const GROUND_FIXINGS = new Set(['postIron', 'postShoe', 'postShoe96', 'footingAnchor40', 'footingAnchor65', 'groundScrew76']);
 /** Other shapes: cushions, roofing felt, glass, insulation, a wall for orientation. */
 export const otherShapes = (model) => model.otherShapes ?? [];
 /** Everything that is drawn, in the order it was made. */
@@ -569,7 +569,7 @@ export class Builder {
    * as: long direction of the hardware · size: [length, width, thickness] in mm
    * leafId: assembly of the door or window a hinge carries, when the hinge is set outside that assembly
    */
-  hardware({ id, pos, n, as, size = [60, 30, 3], label = '', colour = '#3b3b3b', count = 1, explanation, hingeAxis = null, group = null, pin = null, shape = true, leafId = undefined }) {
+  hardware({ id, pos, n, as, size = [60, 30, 3], label = '', colour = '#3b3b3b', count = 1, explanation, hingeAxis = null, group = null, pin = null, shape = true, leafId = undefined, crop = false }) {
     this.article(id, count, explanation ?? label, { withPlace: true });
     const N = norm(n), A = norm(as), B = cross(N, A), [l, w, t] = size;
     const corner = (a, c) => add(pos, add(mul(A, a * l / 2), mul(B, c * w / 2)));
@@ -579,7 +579,7 @@ export class Builder {
     // hinges: hinge axis + group (one door/lid) for the check "all hinges on one axis"
     const sch = HINGES.has(id);
     const grp = group ?? (this._asm?.length ? `asm${this._asm[this._asm.length - 1].start}` : explanation ?? label);
-    (this.hardwareItems ??= []).push({ id, pos, n: N, as: A, size, label: d.hardware.label, explanation, part: d, ...(sch ? { hingeAxis: norm(hingeAxis ?? as), group: grp, pin: pin ?? pos, ...(leafId != null ? { leafId } : {}) } : {}) });
+    (this.hardwareItems ??= []).push({ id, pos, n: N, as: A, size, label: d.hardware.label, explanation, part: d, ...(crop ? { crop } : {}), ...(sch ? { hingeAxis: norm(hingeAxis ?? as), group: grp, pin: pin ?? pos, ...(leafId != null ? { leafId } : {}) } : {}) });
     if (shape) hardwareShape(this, { id, pos, n: N, as: A, size, hingeAxis: sch ? norm(hingeAxis ?? as) : null, pin: pin ?? null });
     return d;
   }

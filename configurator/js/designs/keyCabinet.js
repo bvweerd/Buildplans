@@ -93,7 +93,7 @@ function door(c) {
     b.article('panelPin', 1, 'pins through the beads into the frame, at an angle');
   }
   const zk = Math.max(ST + 20, Math.min(H - ST - 20, H * 0.5));
-  b.hardware({ id: 'woodKnob', pos: [X - 24, y0, zk], n: [0, -1, 0], as: [0, 0, 1], size: [14, 14, 3], colour: '#8a5a2b', label: 'knob' });
+  b.hardware({ id: 'woodKnob', pos: [X - ST / 2, y0, zk], n: [0, -1, 0], as: [0, 0, 1], size: [40, 40, 2], colour: '#c9a267', label: 'knob' });
   b.hardware({ id: 'magnetCatch', pos: [X - T - 25, yF + 24, H - T], n: [0, 0, -1], as: [0, 1, 0], size: [45, 15, 14], label: 'magnetic catch' });
   b.end();
   for (const z of [Math.min(90, H / 4), H - Math.min(90, H / 4)]) {

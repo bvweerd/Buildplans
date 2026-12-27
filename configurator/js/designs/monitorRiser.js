@@ -82,7 +82,7 @@ function drawer(c, s) {
   if (zf - z0 > 95) A.block('Drawer front', '21x95', [a, -Y, z0 + 95], [e, y0, zf], { rip: zf - z0 - 95, ripCuts: 1, visible: 'front', glued: true });
   for (const x of [a + 30, e - 30]) A.screw([x, y0 + 15, zb + h / 2], [0, -1, 0], { through: 15, receive: T, insertion: 14, type: 'woodScrew', label: 'inner front–drawer front (from inside, + glue)' });
   b.glue(1);
-  b.hardware({ id: 'woodKnob', pos: [(a + e) / 2, -Y, (z0 + zf) / 2], n: [0, -1, 0], as: [1, 0, 0], size: [14, 14, 3], colour: '#8a5a2b', label: 'knob' });
+  b.hardware({ id: 'woodKnob', pos: [(a + e) / 2, -Y, (z0 + zf) / 2], n: [0, -1, 0], as: [1, 0, 0], size: [40, 40, 2], colour: '#c9a267', label: 'knob', explanation: 'with a 45 mm screw through both fronts' });
   b.end();
   c.drawerInside = `${Math.round(e - a - 30)} × ${Math.round(len - 30)} × ${Math.round(h)}`;
 }
