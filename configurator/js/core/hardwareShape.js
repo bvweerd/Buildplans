@@ -127,11 +127,6 @@ export function hardwareShape(b, e) {
       smallBlock(b, 'anchor leg on the footing', add(add(pos, mul(at, -(atAs ? l : w) / 2)), mul(n, 45)), n, at, 90, atAs ? w : l, t);
       break;
     }
-    case 'postIron': {
-      // flat iron of 500: `size` is the leg on the timber (up along `as`), the rest goes down into the concrete
-      smallBlock(b, 'anchor leg in the concrete', add(pos, mul(as, -250)), as, n, 500 - l, w, t);
-      break;
-    }
     case 'safetySwitch': {
       // box with a red stop button and the green start button beside it
       cylinder(b, 'stopButton', add(top, mul(as, -l * 0.18)), n, 17, 12, '#b3261e');
