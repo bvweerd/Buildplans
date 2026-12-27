@@ -13882,6 +13882,9 @@
     "anchor bottom rail on the slab on pos {0}": "förankra syllen i plattan på pos {0}",
     "anchor screws into the bottom rail": "ankarskruvar i syllen",
     "angle anchor on the inside of each side": "vinkelankare på insidan av varje sida",
-    "concrete screw in the slab": "betongskruv i plattan"
+    "concrete screw in the slab": "betongskruv i plattan",
+    "footing Ø{0} × {1} mm under each post": "plint Ø{0} × {1} mm under varje stolpe",
+    "Form tube for a footing": "Plintrör för en plint",
+    "up to ø{0} × {1} mm": "upp till ø{0} × {1} mm"
   }
 }
