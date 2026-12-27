@@ -23,7 +23,7 @@ export default {
     const zS = Math.round((H * 0.36) / 10) * 10, zt = H + 300;                // top of the shelf rails; top of the rear legs
     const bx = (p.sink === 'left' ? -1 : 1) * (p.width / 2 - OV - LW - 45 - 45 - PAN.w / 2);
     const k = { b, p, H, xo, zw, zS, zt, bx, xs: xo - LW };                   // xs: inner face of the legs
-    frame(k); shelf(k); worktop(k); back(k); extras(k); report(k);
+    frame(k); shelf(k); worktop(k); extras(k); back(k); report(k);
   },
 };
 
