@@ -140,6 +140,20 @@ hardware:   # Byggmax 2026-11-30 (krok-och-ogla, katting, vinkeljarn); "från" p
   # small hardware (groups 1/2) – indicative prices Byggmax/Clas Ohlson 2026-12
   hookSmall:         {name: "Coat hook (double), black metal", name_sv: "Klädkrok dubbel svart", price_st: 39, remark: "indicative"}
   toolHook: {name: "Tool hook / S-hook for slat wall", name_sv: "Verktygskrok", price_st: 15, remark: "indicative"}
+  # kitchen garden and yard (harvest table, soil sieve, hand cart, tool cabinet) – dated prices, "estimate" = not looked up
+  inletSink:    {name: "Inset sink, stainless, ± 440 × 440 mm, bowl 400 × 400 × 180, with waste and strainer", name_sv: "Diskho för inbyggnad 440×440 rostfri", price_st: 899, remark: "estimate 2026-12-27 (e.g. Stala Lagom 40, Hornbach); check the cut-out in its mounting sheet"}
+  mortarTub:    {name: "Plastic tub 600 × 400 mm with rim, ± 40 l (mortar tub)", name_sv: "Murarbalja 40 l", price_st: 129, remark: "estimate 2026-12-27; measure the rim before you saw the opening"}
+  gardenTap:    {name: "Outdoor tap for a garden hose, with wall plate and hose connector", name_sv: "Utekran med väggbricka och slangkoppling", price_st: 179, remark: "estimate 2026-12-27; drain it before the frost"}
+  weldMesh6:    {name: "Welded mesh, hot-dip galvanised, mesh 6 × 6 mm, wire 0.6 mm, per m²", name_sv: "Svetsat nät varmförzinkat 6×6 mm per m²", price_st: 84, remark: "Bauhaus 2026-12-27: 1 × 10 m 839 kr"}
+  weldMesh25:   {name: "Welded mesh, hot-dip galvanised, mesh 12.5 × 25 mm, wire 0.9 mm, per m²", name_sv: "Svetsat nät varmförzinkat 12,5×25 mm per m²", price_st: 51, remark: "Bauhaus 2026-12-27: 1 × 10 m 509 kr"}
+  lightChain:   {name: "Galvanised chain 3 mm with two S-hooks, per m", name_sv: "Kätting förzinkad 3 mm per m", price_st: 29, remark: "estimate 2026-12-27"}
+  cartWheel400: {name: "Pneumatic wheel 400 × 100 mm, hub for axle Ø20, max. 200 kg", name_sv: "Skottkärrehjul 400×100×20 mm", price_st: 429, remark: "Bauhaus 2026-12-27 (Stabilit 400 × 100 × 20, 200–250 kg)"}
+  cartWheel25:  {name: "Pneumatic wheel 400 × 100 mm, ball bearings for axle Ø25, min. 200 kg", name_sv: "Lufthjul 400 mm för axel 25 mm", price_st: 549, remark: "estimate 2026-12-27; less common than Ø20: buy wheels and axle together"}
+  cartAxle20:   {name: "Axle: round steel Ø20 S235, galvanised, 1.2 m, with 2 split pins and 4 washers", name_sv: "Hjulaxel rundstål 20 mm", price_st: 199, remark: "estimate 2026-12-27; cut to length and drill the split-pin holes"}
+  cartAxle25:   {name: "Axle: round steel Ø25 S235, galvanised, 1.2 m, with 2 split pins and 4 washers", name_sv: "Hjulaxel rundstål 25 mm", price_st: 279, remark: "estimate 2026-12-27; cut to length and drill the split-pin holes"}
+  axleClamp:    {name: "Saddle clamp for the axle, galvanised, two screw holes, each", name_sv: "Rörklammer för axel, tvåskruvs", price_st: 19, remark: "estimate 2026-12-27"}
+  formTube:     {name: "Form tube for a footing, up to ø500 × 1200 mm, each", name_sv: "Plintrör upp till 500 × 1200 mm", price_st: 149, remark: "estimate 2026-12-27; take the diameter given in the drawing"}
+  padlock:      {name: "Padlock 40 mm, weatherproof", name_sv: "Hänglås 40 mm väderbeständigt", price_st: 99, remark: "estimate 2026-12-27"}
   candleCup:     {name: "Candle holder (metal cup) for candlestick", name_sv: "Ljusmanschett / ljushållare metall", price_st: 25, remark: "indicative"}
   castor:         {name: "Swivel castor 50 mm with brake", name_sv: "Länkhjul 50 mm med broms", price_st: 69, remark: "indicative"}
   castor100:      {name: "Swivel castor 100 mm with brake, polyurethane tread, 200 kg, 128 mm high, with plate", name_sv: "Länkhjul PU med broms 100x128x30 mm, max 200 kg", price_st: 289, remark: "Hornbach 2026-12-26 (Tarrox)"}
