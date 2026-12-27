@@ -3,6 +3,7 @@
 import { load } from 'js-yaml';
 import { Catalogue } from '../core/catalogue.js';
 import { designs, CATEGORIES } from '../designs/index.js';
+import { DesignPicker } from './designPicker.js';
 import { calculate, defaultParams } from '../calculate.js';
 import { makeDrawings } from '../output/drawing2d.js';
 import { makeManual } from '../output/manual.js';
@@ -21,7 +22,7 @@ import { Picking, partCount } from './picking.js';
 import { coupleDownloads } from './downloads.js';
 import { esc, kr, t as tl } from './markup.js';
 import { loadLanguage, coupleLanguageChoice, translateDom } from './translate.js';
-import { locale, missing } from '../language.js';
+import { missing } from '../language.js';
 import { infoHtml, verifyHtml, messagesHtml, statusOf, rejected } from './tabs/info.js';
 import { sawHtml } from './tabs/saw.js';
 import { purchaseHtml } from './tabs/purchase.js';
@@ -53,6 +54,7 @@ const past = new History();
 /** @type {Picking} */ let picking;
 /** @type {ProjectPanel} */ let projects;
 /** @type {Checklist} */ let checklist;
+/** @type {DesignPicker} */ let picker;
 const notice = new Notice(() => $('#projectDialog').open ? $('#noticeDialog') : $('#notice'), () => ($('#projectDialog').open ? $('#projectDialog h2') : $('.tabs [aria-selected=true]')));
 let timer = 0, linkTimer = 0;
 /** After a change: update the fields and calculate again. While dragging it keeps calculating, at the pace the design allows. */
@@ -163,15 +165,6 @@ function currencyAdjusting() {
   kIn.addEventListener('change', () => { storage.write('rate', Number(kIn.value) || DEFAULT_VALUE_RATE); set(); plan(); });
 }
 
-/** Select list with designs, sorted by name per category. */
-function designChoiceHtml() {
-  const cats = [...CATEGORIES, ...new Set(designs.map((o) => o.category))].filter((c, i, a) => a.indexOf(c) === i);
-  return cats.map((c) => {
-    const list = designs.filter((o) => (o.category ?? 'Other') === c).map((o) => ({ id: o.id, name: tl(o.name) })).sort((a, b) => a.name.localeCompare(b.name, locale()));
-    return list.length ? `<optgroup label="${esc(tl(c))}">${list.map((o) => `<option value="${o.id}">${esc(o.name)}</option>`).join('')}</optgroup>` : '';
-  }).join('');
-}
-
 function chooseTab(button) {
   notice.hide('done');
   t.tab = document.body.dataset.tab = button.dataset.tab;
@@ -199,7 +192,7 @@ function coupleUndo() {
   $('#undo').addEventListener('click', () => restore(past.undo()));
   $('#redo').addEventListener('click', () => restore(past.redo()));
   document.addEventListener('keydown', (e) => {
-    if (!(e.ctrlKey || e.metaKey) || e.target instanceof HTMLTextAreaElement) return;
+    if (!(e.ctrlKey || e.metaKey) || e.target instanceof HTMLTextAreaElement || $('#designDialog').open) return;
     const k = e.key.toLowerCase(), back = k === 'z' && !e.shiftKey, on = k === 'y' || (k === 'z' && e.shiftKey);
     if (!back && !on) return;
     e.preventDefault();
@@ -250,7 +243,7 @@ function couplePrint() {
 function choose(o, p = {}, id = null) {
   const old = t.design && !projects.keep() && writeParams(t.params, defaultParams(t.design)) ? { o: t.design, p: t.params, id: projects.id } : null;
   delete document.body.dataset.ready;
-  t.design = o; t.params = { ...defaultParams(o), ...p }; $('#design').value = o.id;
+  t.design = o; t.params = { ...defaultParams(o), ...p }; picker.show();
   notice.hide('left');
   projects.use(id);
   past.clear(t.params); showUndo(); picking.reset(); buildSettingsForm(t, change); update();
@@ -269,8 +262,7 @@ async function start() {
   const headHeight = () => document.documentElement.style.setProperty('--head', `${$('.head').getBoundingClientRect().height}px`);
   headHeight(); window.addEventListener('resize', headHeight);
   t.viewer = new Viewer($('#viewer'));
-  const sel = $('#design');
-  sel.innerHTML = designChoiceHtml();
+  picker = new DesignPicker({ designs, categories: CATEGORIES, current: () => t.design, choose });
   picking = new Picking(t, change);
   checklist = new Checklist(t, notice);
   const settings = (p) => { t.params = p; past.commit(p); past.end(); showUndo(); plan(); };
@@ -279,7 +271,6 @@ async function start() {
   window.addEventListener('pagehide', flushLink);
   $('#status').addEventListener('click', toChecks);
   const h = readHash(designs); choose(h.o, h.p, history.state?.project);
-  sel.addEventListener('change', () => choose(designs.find((o) => o.id === sel.value)));
   window.addEventListener('hashchange', () => { const x = readHash(designs); choose(x.o, x.p, history.state?.project); });   // writeHash() causes no hashchange
   $('#reset').addEventListener('click', () => { settings(defaultParams(t.design)); });
   coupleSettings();

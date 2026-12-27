@@ -18,7 +18,7 @@ const BINS = {
   own: { label: 'custom size (see below)' },
 };
 export const binStore = { // #26
-  id: 'binStore', name: 'Bin store', sv: 'Soptunnegömma', category: 'Garden & patio', outside: true,
+  id: 'binStore', name: 'Bin store', sv: 'Soptunnegömma', category: 'Yard & outdoor living', outside: true,
   description: 'Enclosure for 1–3 wheelie bins: slatted walls with air gaps, a door per bin and a flap lid sloping forward.',
   parameters: [{ id: 'bins', label: 'Bins', group: 'Dimensions', type: 'number', min: 1, max: 3, step: 1, defaultValue: 2 }, { id: 'type', label: 'Bin size', group: 'Dimensions', type: 'choice', defaultValue: '240', options: Object.entries(BINS).map(([value, x]) => ({ value, label: x.label })), hint: 'measure your own bin: the sizes differ per municipality' },
     { id: 'ownB', label: 'Bin width', group: 'Dimensions', type: 'number', unit: 'mm', min: 400, max: 900, step: 5, defaultValue: 580, isVisible: (p) => p.type === 'own' },

@@ -9,7 +9,7 @@ import { finishParameter, fixMatParameter, number } from '../blocks/parameters.j
 const SEAT = 450, ROPE = 400, SEAT_T = 28;                  // seat length, distance of the ropes at the seat, thickness
 
 export default {
-  id: 'swingSet', name: 'Swing set', sv: 'Gungställning', category: 'Garden & patio', outside: true,
+  id: 'swingSet', name: 'Swing set', sv: 'Gungställning', category: 'Play', outside: true,
   description: 'Two A-frames of posts 95 × 95 with cross rail and knee braces, a double top beam and one or two swings. Anchored in concrete, with room around the seats after the European standard for play equipment at home.',
   parameters: [
     { id: 'swings', label: 'Number of swings', group: 'Dimensions', type: 'number', min: 1, max: 2, step: 1, defaultValue: 2 },

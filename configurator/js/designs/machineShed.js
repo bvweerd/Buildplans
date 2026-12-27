@@ -19,7 +19,7 @@ const line = (a, c, max) => { const n = Math.max(1, Math.ceil((c - a) / max - 1e
 const nl = (/** @type {number} */ v) => v.toFixed(1);
 
 export default {
-  id: 'machineShed', name: 'Machine shed (open front)', sv: 'Maskinskjul / redskapsskjul med öppen front', category: 'Garden & patio', outside: true,
+  id: 'machineShed', name: 'Machine shed (open front)', sv: 'Maskinskjul / redskapsskjul med öppen front', category: 'Outbuildings', outside: true,
   description: 'Shed with an open front for a ride-on mower, trailer and snow blower: drive straight in. Treated posts on footings, a double header calculated for the snow, a roof that falls to the rear and walls of upright boards on a gravel floor.',
   parameters: [
     number('length', 'Length (front)', 2400, 5300, 5000, { step: 50 }),

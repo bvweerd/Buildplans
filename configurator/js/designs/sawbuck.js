@@ -23,7 +23,7 @@ function cross(b, { x, zc, H }) {
 }
 
 export default {
-  id: 'sawbuck', name: 'Sawbuck for firewood', sv: 'Sågbock för ved', category: 'Garden & patio', outside: true,
+  id: 'sawbuck', name: 'Sawbuck for firewood', sv: 'Sågbock för ved', category: 'Workshop', outside: true,
   description: 'Firewood sawbuck of crossed legs that hold a log in a V. Bolted crossings, four rails and no metal where the chain can reach.',
   parameters: [
     number('length', 'Length', 700, 1600, 1000, { step: 20 }),

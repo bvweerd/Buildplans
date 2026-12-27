@@ -165,6 +165,8 @@ Check them before you deliver a design. `[auto]` = checked by `analysis/verify.j
   a part is measured (`app/influence.js`), never listed by hand. New parameter: check its step in `app/steps.js`, give it
   `isVisible` when it does nothing with the current choices.
 - Important choices first, the rest under "More options"; a choice between shapes gets pictures by itself.
+- [auto] **A design can be found**: an entry in `app/searchWords.js` (the words people use in English, Dutch and Swedish,
+  synonyms, what it is for) and the right one of `CATEGORIES`; a category is only presentation, never part of a link.
 - Every action also works by keyboard and on a phone with the model in view; focus stays where the person was; a drag is one
   undo step. A warning is never less visible than before.
 

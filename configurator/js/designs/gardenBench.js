@@ -3,7 +3,7 @@ import { benchParameters, benchGroups, buildBench } from './bench.js';
 
 export default {
   id: 'gardenBench',
-  category: 'Garden & patio',
+  category: 'Garden furniture',
   name: 'Garden bench with backrest',
   sv: 'Trädgårdsbänk med ryggstöd',
   outside: true,

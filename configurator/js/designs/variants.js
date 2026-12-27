@@ -12,7 +12,7 @@ function variant(basis, { id, name, sv = undefined, category = undefined, descri
 }
 
 export const kidsPicnicTable = variant(picnicTable, { // #2
-  id: 'kidsPicnicTable', name: 'Children\'s picnic table', sv: 'Picknickbord för barn', category: 'Garden & patio',
+  id: 'kidsPicnicTable', name: 'Children\'s picnic table', sv: 'Picknickbord för barn', category: 'Play',
   description: 'Smaller picnic table for children of 3–8 years.',
   marketPrice: { wording: 'Children\'s picnic table 91 cm (Nordic Play)', price: 771, source: 'Byggmax 2026-11-30' },
 }, {
@@ -27,12 +27,12 @@ export const crayfishTable = variant(picnicTable, { // #95
 }, { length: { defaultValue: 2700 }, topBoards: { defaultValue: 5 } });
 
 export const hangingSwing = variant(swingBench, { // #8
-  id: 'hangingSwing', name: 'Hanging porch swing (no frame)', sv: 'Hängsoffa / verandagunga', category: 'Garden & patio',
+  id: 'hangingSwing', name: 'Hanging porch swing (no frame)', sv: 'Hängsoffa / verandagunga', category: 'Garden furniture',
   description: 'Just the swing bench, to hang from an existing beam of a veranda or pergola (beam must carry ± 400 kg).',
 }, { withFrame: { defaultValue: false } });
 
 export const loungeTable = makeTable({ // #12
-  id: 'loungeTable', name: 'Outdoor lounge table', sv: 'Loungebord', category: 'Garden & patio', outside: true,
+  id: 'loungeTable', name: 'Outdoor lounge table', sv: 'Loungebord', category: 'Garden furniture', outside: true,
   description: 'Low table for the lounge sofa, with a lower shelf for cushions or magazines.',
   std: { length: 1100, width: 600, height: 380, overhang: 30, leg: '70x70', apron: '45x70', lowerBoard: true, topType: 'boards', topSection: '28x145', topDirection: 'length' },
   range: { length: [600, 1800], width: [400, 900], height: [300, 500] },
@@ -46,7 +46,7 @@ export const bathroomStool = makeTable({ // #87
 });
 
 export const firePitBench = makeTable({ // #20
-  id: 'firePitBench', name: 'Fire pit bench', sv: 'Bänk vid grillplatsen', category: 'Garden & patio', outside: true, sitting: true,
+  id: 'firePitBench', name: 'Fire pit bench', sv: 'Bänk vid grillplatsen', category: 'Garden furniture', outside: true, sitting: true,
   description: 'Low, sturdy bench to set in a circle round the fire pit (make 3–6 of them).',
   std: { length: 1200, width: 340, height: 420, overhang: 25, leg: '70x70', apron: '45x95', topType: 'boards', topSection: '45x145', topDirection: 'length', finish: 'none' },
   range: { length: [600, 2000], width: [250, 400], height: [350, 460] }, load: { P: 1000, name: 'person of 100 kg' },

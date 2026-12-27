@@ -26,7 +26,7 @@ const MAT = { treated: WOOD_OUTSIDE.treated, spruce: { ...WOOD_OUTSIDE.spruce, l
 
 export const cornerLoungeBench = {
   id: 'cornerLoungeBench',
-  category: 'Garden & patio',
+  category: 'Garden furniture',
   name: 'Outdoor corner lounge sofa',
   sv: 'Loungehörna / hörnsoffa utomhus',
   outside: true,

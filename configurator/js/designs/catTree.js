@@ -8,7 +8,7 @@ import { finishParameter, number } from '../blocks/parameters.js';
 const P = 95, B = 45, T = 21, ROPE = 8, CAT = 8;               // post, bearers and base boards, platforms, rope, heavy cat (kg)
 
 export default {
-  id: 'catTree', name: 'Cat scratching post', sv: 'Klösträd', category: 'Living room', outside: false,
+  id: 'catTree', name: 'Cat scratching post', sv: 'Klösträd', category: 'Animals', outside: false,
   description: 'Scratching post for one or two cats in solid pine: heavy base, two thick posts with sisal rope to stretch out on and three platforms, the highest with a raised edge. Fixed to the wall at the top.',
   parameters: [
     number('height', 'Height of the top platform', 1100, 1800, 1400),
