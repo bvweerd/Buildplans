@@ -76,6 +76,12 @@ export const SEARCH_WORDS = {
   hayRack: { en: 'hay rack, hay feeder, sheep, goats, horse', nl: 'hooiruif, hooi, ruif', sv: 'höhäck med tak, hö, foderhäck' },
   nestBox: { en: 'nest box, birdhouse, birds', nl: 'vogelhuisje, nestkast, vogelkastje, vogels', sv: 'fågelholk, holk, fåglar' },
   henHouse: { en: 'chicken coop shaped like a haystack, hen house, chickens, hens, poultry', nl: 'kippenhok, hooiberg, kippen, kip, hennen', sv: 'hönshus som höstack, hönsgård, höns, kycklingar' },
+  chickenRun: { en: 'walk-in chicken run, run with roof, aviary for hens', nl: 'inloopren met stahoogte, kippenren, ren met dak, volière', sv: 'hönsgård att gå in i, hönsgård med tak, hönsrastgård, voljär' },
+  duckHouse: { en: 'duck and goose house, ducks, geese, night house', nl: 'eenden en ganzenhok, eendenhok, eend, gans, nachthok', sv: 'anka och gåshus, ankhus, ankor, gäss, natthus' },
+  outdoorCatHouse: { en: 'outdoor cat house, cat shelter, winter house for a stray cat', nl: 'buitenkattenhuis, kattenhuis, kattenhok, zwerfkat', sv: 'kattkoja, utekattens hus, katthus, hemlös katt' },
+  dogBed: { en: 'dog bed with slatted base, dog basket, pet bed', nl: 'hondenbed met lattenbodem, hondenmand, hondenkussen', sv: 'hundsäng med ribbotten, hundbädd, hundkorg' },
+  hedgehogHouse: { en: 'hedgehog house, hedgehog, winter nest', nl: 'egelhuis, egel, egelhok, winterslaap', sv: 'igelkottsholk, igelkottshus, igelkott, vinterbo' },
+  batBox: { en: 'bat box, bats, bat house', nl: 'vleermuiskast, vleermuis, vleermuizen', sv: 'fladdermusholk, fladdermus, fladdermöss' },
   insectHotel: { en: 'insect hotel, bug house, wild bees', nl: 'insectenhotel, insecten, wilde bijen', sv: 'insektshotell, insektsholk, vildbin' },
 
   // Play

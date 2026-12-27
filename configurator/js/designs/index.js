@@ -74,6 +74,12 @@ import coldFrame from './coldFrame.js';
 import heatPumpCover from './heatPumpCover.js';
 import mowerGarage from './mowerGarage.js';
 import mailboxStand from './mailboxStand.js';
+import batBox from './batBox.js';
+import hedgehogHouse from './hedgehogHouse.js';
+import duckHouse from './duckHouse.js';
+import dogBed from './dogBed.js';
+import chickenRun from './chickenRun.js';
+import outdoorCatHouse from './outdoorCatHouse.js';
 import palletRack from './palletRack.js';
 import sawbuck from './sawbuck.js';
 import { designs as fieldFences } from './fieldFences.js';
@@ -121,6 +127,7 @@ export const designs = [
   gardenStorage[0], gardenStorage[1], pergolas[0], animals[0], sandpit, compostBin, ...henHouse, pergolas[1], animals[1], gardenStorage[2], ...storageShed, gardenHouse, ...carport, ...greenhouse, ...polytunnel, ...kitchen, ...smallTables, palletBench, palletRack, binStore, ...sauna, ...decorations, ...variants,
   coldFrame, heatPumpCover, mowerGarage, mailboxStand, ...yard,
   windowSeat, breakfastNook, underBedDrawer, daybed, consoleTable, tiltShoeCabinet, dropLeafTable,
+  batBox, hedgehogHouse, duckHouse, chickenRun, outdoorCatHouse, dogBed,
 ];
 
 /** Checks on loading whether every design has the fields the rest of the app expects. */
