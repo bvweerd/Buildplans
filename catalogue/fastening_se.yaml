@@ -299,6 +299,13 @@ hardware:   # Byggmax 2026-11-30 (krok-och-ogla, katting, vinkeljarn); "från" p
   worktopConnector: {name: "Worktop connector (tension bolt 150 mm) for a joint in the worktop", name_sv: "Bänkskivebeslag / skarvbeslag", price_st: 39, remark: "indicative; 3 per seam + glue or sealant"}
   slidingDoorHardware: {unit: pair, name: "Fridge front sliding-door guide (set, supplied with the fridge)", name_sv: "Glidskena för integrerad kyl", price_st: 0, remark: "comes with the built-in fridge"}
   plinthGrille: {name: "Ventilation grille in the plinth (aluminium, 500 × 80)", name_sv: "Ventilationsgaller för sockel", price_st: 99, remark: "indicative; under a fridge or oven"}
+  # household furniture (recycling cabinet, laundry sorter, key cabinet, monitor riser), 2026-12-27
+  sortingBin:  {name: "Sorting bin 20 l, 338 × 246 × 330 mm", name_sv: "Sorteringskärl 20 l 338×246×330 mm", price_st: 100, remark: "Jula Hard Head 20 l, 79.92 kr excl. VAT, 2026-12-27; check the size of the bin you buy"}
+  tiltStay:    {name: "Stay for a tilting front (strap or chain with two screws), each", name_sv: "Stoppband för tiltlucka, med skruv", price_st: 29, remark: "estimate 2026-12-27"}
+  laundryBag:  {name: "Laundry bag of cotton or polyester with loops, ± 60 l", name_sv: "Tvättsäck med öglor ca 60 l", price_st: 79, remark: "estimate 2026-12-27; measure the loops against the hooks"}
+  cupHook:     {name: "Cup hook, brass-plated, 25 mm", name_sv: "Skruvkrok mässing 25 mm", price_st: 3, remark: "estimate 2026-12-27; sold in packs of 10"}
+  woodKnob:    {name: "Wooden knob Ø30 with screw", name_sv: "Träknopp 30 mm med skruv", price_st: 15, remark: "estimate 2026-12-27"}
+  feltPads:    {name: "Self-adhesive felt pads, sheet", name_sv: "Möbeltassar filt, ark", price_st: 29, remark: "estimate 2026-12-27"}
 
 other:
   glueLine_outside: {name: "Exterior wood glue D3", content_ml: 750, price: 79.95, ml_per_connection: 5}

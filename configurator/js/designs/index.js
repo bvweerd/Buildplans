@@ -84,6 +84,14 @@ import { designs as decorations } from './decorations.js';
 import { designs as variants } from './variants.js';
 import { designs as yard } from './yard/index.js';
 
+import broomCabinet from './broomCabinet.js';
+import pantryCabinet from './pantryCabinet.js';
+import recyclingCabinet from './recyclingCabinet.js';
+import laundryHamper from './laundryHamper.js';
+import foldingClothesHorse from './foldingClothesHorse.js';
+import keyCabinet from './keyCabinet.js';
+import monitorRiser from './monitorRiser.js';
+
 export const CATEGORIES = ['Garden & patio', 'Living room', 'Kitchen & dining', 'Bedroom & kids\' room', 'Storage', 'Workshop', 'Bathroom & sauna', 'Doors & windows', 'Stairs, walls & floors', 'Seasonal & decoration'];
 
 /** @type {import('../types').Design[]} */
@@ -113,6 +121,7 @@ export const designs = [
   ...terraces, ...fences, doorCanopy,
   gardenStorage[0], gardenStorage[1], pergolas[0], animals[0], sandpit, compostBin, ...henHouse, pergolas[1], animals[1], gardenStorage[2], ...storageShed, gardenHouse, ...carport, ...greenhouse, ...polytunnel, ...kitchen, ...smallTables, palletBench, palletRack, binStore, ...sauna, ...decorations, ...variants,
   coldFrame, heatPumpCover, mowerGarage, mailboxStand, ...yard,
+  recyclingCabinet, broomCabinet, pantryCabinet, laundryHamper, foldingClothesHorse, keyCabinet, monitorRiser,
 ];
 
 /** Checks on loading whether every design has the fields the rest of the app expects. */
