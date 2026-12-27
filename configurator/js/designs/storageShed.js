@@ -97,7 +97,7 @@ function layout(p, b) {
   // left of a graded beam counts as ungraded timber)
   const qS = qRoof * ((ya + (p.backWall ? 22 : 0) - (yv - ov)) / 2) * 1.5;
   const sig = (h) => 1.5 * (0.625 * qS * (oMax + 45) * (oMax + 45) / 4) / (45 * h * h / 6);
-  const hDb = [145, 170, 195].find((h) => sig(h - slant) <= bendingStrength({ t: h - slant, w: 45, duration: 'medium', serviceClass: 2, outdoor: true })) ?? 195;
+  const hDb = [145, 170, 195, 220].find((h) => sig(h - slant) <= bendingStrength({ t: h - slant, w: 45, duration: 'medium', serviceClass: 2, outdoor: true })) ?? 220;
   const lath = `45x${hDb}`;
   const zDb = zA - hDb;                               // underside of the door lintel
   if (zDb - zV < 1400) { b.message('error', `Doorway too low (${Math.round(zDb - zV)} mm): raise the front.`); b.abort(); return null; }
@@ -135,6 +135,7 @@ function foundation(c) {
 /** Framing: front studs with side rail, middle studs, rear studs, door lintel and rear rail. */
 function framing(c) {
   const { p, b, B, D, X, yv, ya, st, ball, zV, zU, zB, xc, hDb, lath, zDb, slant, xs } = c, zv = zU(yv + 22.5), zr = zU(ya - 22.5);
+  const beamScrew = zv - zDb > 140 ? 'structuralScrew8' : 'structuralScrew6';        // 6 mm is sold up to 200 long
   // stud on the floor: 2 angled structural screws (20°) from the outside through floor and foundation (the cladding covers the heads) – no
   // angle brackets (bracket lesson 2)
   const bevelled = (xm, yFace, towardInside) => { for (const dx of [-11, 11]) b.screw({ pos: [xm + dx, yFace, zV + 35], dir: [0, towardInside * 0.342, -0.94], through: 37, receive: 120, insertion: 63, type: 'structuralScrew5', label: 'stud–floor–foundation (angled)' }); };
@@ -150,18 +151,18 @@ function framing(c) {
   for (const x of xc) {
     b.block({ name: 'Front intermediate stud', section: st, min: [x - 22.5, yv, zV], max: [x + 22.5, yv + 70, zDb] });
     bevelled(x, yv, 1);
-    b.screw({ pos: [x, yv + 22.5, zv], dir: [0, 0, -1], through: zv - zDb, receive: 400, insertion: 80, type: 'structuralScrew6', label: 'door beam–intermediate stud' });
+    b.screw({ pos: [x, yv + 22.5, zv], dir: [0, 0, -1], through: zv - zDb, receive: 400, insertion: 80, type: beamScrew, label: 'door beam–intermediate stud' });
   }
   for (const x0 of xs) {
     b.block({ name: 'Rear stud', section: st, min: [x0, ya - 70, zV], max: [x0 + 45, ya, zB - 95] });
     bevelled(x0 + 22.5, ya, -1);
   }
   // door lintel (front, on edge) and rear rail
-  const bevelledBeam = (name, section, y, z0, h) => b.part({
+  const bevelledBeam = (name, section, y, z0, h, extra = {}) => b.part({ ...extra,
     name, section, poly: [[X, y, z0], [-X, y, z0], [-X, y, z0 + h - slant], [X, y, z0 + h - slant]], n: [0, 1, 0], as: [-1, 0, 0], length: B,
     translate: [[0, 0, 0], [0, 0, 0], [0, 0, slant], [0, 0, slant]], remark: `top bevelled at ${p.roofPitch}° to the roof pitch: ${Math.round(slant)} mm lower at the front` });
-  bevelledBeam('Door beam', lath, yv, zDb, hDb);
-  for (const s of [1, -1]) b.screw({ pos: [s * (X - 22.5), yv + 22.5, zv], dir: [0, 0, -1], through: zv - zDb, receive: 400, insertion: 80, type: 'structuralScrew6', label: 'door beam–stud' });
+  bevelledBeam('Door beam', lath, yv, zDb, hDb, hDb > 195 ? { groups: ['structural'] } : {});      // 220 is not sold treated; it stays dry behind the cladding
+  for (const s of [1, -1]) b.screw({ pos: [s * (X - 22.5), yv + 22.5, zv], dir: [0, 0, -1], through: zv - zDb, receive: 400, insertion: 80, type: beamScrew, label: 'door beam–stud' });
   bevelledBeam('Back rail', ball, ya - 45, zB - 95, 95);
   for (const x0 of xs) b.screw({ pos: [x0 + 22.5, ya - 22.5, zr], dir: [0, 0, -1], through: zr - zB + 95, receive: 400, insertion: 80, type: 'structuralScrew6', label: 'back rail–stud' });
 }
