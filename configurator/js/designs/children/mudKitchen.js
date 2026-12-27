@@ -1,22 +1,23 @@
 // Outdoor play kitchen (mud kitchen): worktop of boards with a bought stainless pan as the sink, a shelf under it, a back panel with a
-// ledge and hooks on the ends. The pan lifts out, so no water stays behind; the worktop and the shelf have gaps that drain.
+// ledge and wooden pegs on the ends. The pan lifts out, so no water stays behind; the worktop and the shelf have gaps that drain.
 import { axes, cornerCleat, layer } from '../../blocks/basis.js';
 import { WOOD_OUTSIDE, finishParameter, fixMatParameter, number, speciesParameter } from '../../blocks/parameters.js';
 
-const T = 28, LW = 70, LD = 45, OV = 65, GAP = 5;            // boards 28 mm; legs 45 × 70; overhang of the worktop at the ends: the hooks (54 mm) stay inside it
+const T = 28, LW = 70, LD = 45, OV = 65, GAP = 5;            // boards 28 mm; legs 45 × 70; overhang of the worktop at the ends: the pegs (45 mm) stay inside it
+const PEG = 27, SUNK = 30, OUT = 45;                          // round rod ø27: depth in the leg, length outside
 const PAN = { w: 305, d: 255 };                               // opening for a GN 1/2 pan (325 × 265 over the rim)
 const Y = { front: 20, a: 120, b: 250, c: 375, end: 470 };    // worktop: front board, two middle boards (opening), rear board
 
 export default {
   id: 'mudKitchen', name: 'Mud kitchen', sv: 'Utekök för barn', category: 'Play', outside: true,
-  description: 'Outdoor play kitchen with a worktop at the height of the child, a removable stainless pan as the sink, a shelf under it, a back panel with a ledge and hooks at the ends.',
+  description: 'Outdoor play kitchen with a worktop at the height of the child, a removable stainless pan as the sink, a shelf under it, a back panel with a ledge and wooden pegs at the ends.',
   parameters: [
     number('width', 'Width', 800, 1200, 1000, { step: 50 }),
     number('height', 'Worktop height', 450, 700, 560, { hint: '2–3 years: 450–500; 3–5 years: 550–600; 5–8 years: 650–700' }),
     { id: 'sink', label: 'Sink', group: 'Layout', type: 'choice', defaultValue: 'left', options: [{ value: 'left', label: 'left' }, { value: 'right', label: 'right' }] },
     speciesParameter(WOOD_OUTSIDE), fixMatParameter('hotDipGalvanised'), finishParameter('woodOil'),
   ],
-  groups: (p) => WOOD_OUTSIDE[p.material].groups,
+  groups: (p) => [...WOOD_OUTSIDE[p.material].groups, 'dowelRod'],
   build(p, b) {
     const H = p.height, xo = p.width / 2 - OV, zw = H - T;                    // xo: outer face of the legs; zw: under the worktop
     const zS = Math.round((H * 0.36) / 10) * 10, zt = H + 300;                // top of the shelf rails; top of the rear legs
@@ -86,7 +87,7 @@ function back({ b, H, zt, xo, xs }) {
   b.end();
 }
 
-/** The pan and the hooks under the overhang of the worktop. */
+/** The pan and the pegs under the overhang of the worktop. */
 function extras({ b, H, xo, bx }) {
   const y = (Y.a + Y.c) / 2, w = 325 / 2, d = 265 / 2, depth = 100, t = 2;
   const plate = (poly, n, as) => b.cladding({ name: 'Stainless pan GN 1/2', poly, n, as, t, colour: '#b9c0c4', kg: 0.15 });
@@ -101,7 +102,16 @@ function extras({ b, H, xo, bx }) {
     plate([[bx + s * w, y - d, H], [bx + s * w, y + d, H], [bx + s * (w - 16), y + d, H], [bx + s * (w - 16), y - d, H]], [0, 0, 1], [0, 1, 0]);
   }
   b.article('gnPan', 1, 'the sink: it lies loose in the opening on its rim and lifts out to empty and wash');
-  for (const s of [1, -1]) for (const yh of [Y.front + LD / 2, Y.end + LD / 2]) b.hardware({ id: 'hookSmall', pos: [s * xo, yh, H - 90], n: [s, 0, 0], as: [0, 0, -1], size: [60, 22, 3], label: 'hook', explanation: 'on the end of the leg, under the overhang of the worktop, for spoons and pans' });
+  // thick pegs for spoons and pans, glued into a hole in the leg below the side rail and its screws
+  for (const s of [1, -1]) for (const yh of [Y.front + LD / 2, Y.end + LD / 2]) {
+    const z = H - 135, r = PEG / 2, x = [s * xo, s * (xo + OUT)];
+    b.hole({ pos: [s * xo, yh, z], dir: [-s, 0, 0], d: PEG, L: SUNK, label: `peg hole Ø${PEG}` });
+    const d = b.block({ name: `Peg (round rod ø${PEG})`, section: `${PEG}x${PEG}`, groups: ['dowelRod'], min: [Math.min(...x), yh - r, z - r], max: [Math.max(...x), yh + r, z + r], remark: `round the free end well; ${SUNK} mm longer than drawn: glued into the hole Ø${PEG} in the leg` });
+    d.length += SUNK;
+    d.glued = true;
+    b.glueSeamLine([s * xo, yh - r, z], [s * xo, yh + r, z]);
+    b.glue(1);
+  }
 }
 
 function report({ b, p, H, zt, xo, xs, bx }) {
@@ -113,7 +123,7 @@ function report({ b, p, H, zt, xo, xs, bx }) {
   b.infoLine('Sink', 'stainless pan GN 1/2, 100 mm deep, ± 6 litres, loose');
   b.message('info', 'For children from 2 years, with an adult nearby. A child can drown in a few centimetres of water: empty the pan after playing and never leave a child under 4 alone with it.');
   b.message('info', 'Screwed to a wall or a fence that stands by itself. Keep it off the edge of terraces and stairs.');
-  b.message('info', 'Round every edge, sink all screw heads and use a finish that is safe for toys (EN 71-3). Checked for openings and protruding parts against EN 71-8 (play at home); this drawing is not a certified product and is meant for private use.');
+  b.message('info', 'Round every edge, sink all screw heads and use a finish that is safe for toys (EN 71-3). Openings and protruding parts were chosen with EN 71-8 (2011 edition) in mind and a newer edition exists; this drawing is not a certified product and is meant for private use.');
   b.size('front', [-p.width / 2, 0, zt + T], [p.width / 2, 0, zt + T], 'h', 'upper', 0);
   b.size('front', [-xo, Y.front, 0], [xo, Y.front, 0], 'h', 'lower', 0);
   b.size('front', [bx - PAN.w / 2, 0, H], [bx + PAN.w / 2, 0, H], 'h', 'upper', 1);
@@ -125,5 +135,5 @@ function report({ b, p, H, zt, xo, xs, bx }) {
   b.step('Make the two sides: legs with the two side rails against their inner faces, screwed from inside. Check that they are square.');
   b.step('Join the sides with the front and rear rails, screwed through the side rails, then fit the two pan rails at the width of the opening.');
   b.step('Screw the shelf and worktop boards on from below, 5 mm apart so the water runs off. Test that the pan drops into its opening and lifts out.');
-  b.step('Screw the back boards on from behind, then the cleat and the ledge. Screw the hooks under the overhang and fix the kitchen to the wall or fence.');
+  b.step('Screw the back boards on from behind, then the cleat and the ledge. Glue the pegs into their holes and fix the kitchen to the wall or fence.');
 }

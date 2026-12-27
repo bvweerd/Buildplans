@@ -113,12 +113,12 @@ function report(k) {
   b.bending({ name: 'Beam (a child of 50 kg on every seat, bumping)', L: xs, t: BH, w: BT, n: 2, P: moment / xs, kind: 'cantilever', consequence: 'high' });
   b.infoLine('Outside dimension (L × W × H)', `${L} × ${2 * (W2 + CL + P)} × ${Math.round(z1 + 250)} mm`);
   b.infoLine('Seats', four ? 'four, at most 50 kg each' : 'two, at most 50 kg each');
-  b.infoLine('Seat height', `${top} mm level, ${low}–${high} mm when rocking (EN 71-8: at most 1200)`);
-  b.infoLine('Tilt', `${deg.toFixed(1).replace('.0', '')}° each way (EN 71-8: at most 30°)`);
+  b.infoLine('Seat height', `${top} mm level, ${low}–${high} mm when rocking (aim: at most 1200)`);
+  b.infoLine('Tilt', `${deg.toFixed(1).replace('.0', '')}° each way (aim: at most 30°)`);
   b.infoLine('In the ground', `posts ${DIG} mm in concrete`);
   b.message('info', 'For children from 3 years, up to 50 kg on a seat, with an adult nearby. Children sit facing each other and hold the grips; nobody stands on the beam or under it.');
-  b.message('info', 'Keep 2 m free all round (EN 71-8). Stand it on lawn, bark or sand, never on paving or concrete; keep the ground under the ends clear of stones.');
-  b.message('info', 'Cap nuts sunk and every edge rounded; check bolts, grips, the pivot and the posts at the ground every spring and grease the pivot. Sizes follow EN 71-8 (seesaws for use at home); this drawing is not a certified product and is meant for private use.');
+  b.message('info', 'Keep 2 m free all round. Stand it on lawn, bark or sand, never on paving or concrete; keep the ground under the ends clear of stones.');
+  b.message('info', 'Cap nuts sunk and every edge rounded; check bolts, grips, the pivot and the posts at the ground every spring and grease the pivot. Sizes were chosen with EN 71-8 (2011 edition) in mind and a newer edition exists; this drawing is not a certified product and is meant for private use.');
   b.size('front', [-a, 0, z1 + 250], [a, 0, z1 + 250], 'h', 'upper', 0);
   b.size('front', [0, 0, 0], [xs, 0, 0], 'h', 'lower', 0);
   b.size('front', [-a, 0, 0], [-a, 0, top], 'v', 'left', 0);

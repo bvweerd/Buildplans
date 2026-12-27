@@ -1,5 +1,5 @@
 // Low balance course of loose modules: beams and stepping blocks of treated 95 × 95, 190 or 285 mm high. Far below the 600 mm
-// from which EN 1176-1 asks for an impact-absorbing surface; EN 71-8 puts such toys in the group with a fall height of 600 mm or less.
+// from which, as a rule of thumb, an impact-absorbing surface is wanted.
 import { WOOD_OUTSIDE, finishParameter, fixMatParameter, speciesParameter } from '../../blocks/parameters.js';
 
 const S = 95, FOOT = 550, PIECES = 4, BLOCK = PIECES * S, STEP = 230;          // section; length of the cross pieces under a beam; top of a block; room between modules
@@ -75,9 +75,9 @@ function report(b, p, { H, len, layers, yMax }) {
   b.infoLine('Fall height', `${H} mm`);
   b.infoLine('Modules', `${p.beams} beam(s) of ${p.beamLength} mm, ${p.blocks} stepping block(s) of ${BLOCK} × ${BLOCK} mm`);
   b.infoLine('Length of the path as drawn', `${Math.round(len)} mm`);
-  b.message('info', `For children from ${H > 200 ? 3 : 2} years. The fall height is ${H} mm: no impact-absorbing surface is needed (EN 1176-1 asks for one above 600 mm). Lay the course on grass, bark or sand, not on paving or concrete.`);
+  b.message('info', `For children from ${H > 200 ? 3 : 2} years. The fall height is ${H} mm: no impact-absorbing surface is needed, by the rule of thumb that one is wanted above 600 mm. Lay the course on grass, bark or sand, not on paving or concrete.`);
   b.message('info', 'Keep about 1.5 m round the course free of walls, edges, pots and stones, and lay it out level. Keep modules either touching or at least 230 mm apart, so no foot gets wedged in a narrow slot.');
-  b.message('info', 'Wet wood is slippery: leave the tops rough-sawn or fit anti-slip strips flush. Edges and screw heads follow EN 71-8; this drawing is not a certified product and is meant for private use.');
+  b.message('info', 'Wet wood is slippery: leave the tops rough-sawn or fit anti-slip strips flush. Edges and screw heads were chosen with EN 71-8 (2011 edition) in mind and a newer edition exists; this drawing is not a certified product and is meant for private use.');
   b.size('front', [0, 0, 0], [len, 0, 0], 'h', 'lower', 0);
   b.size('front', [0, 0, H], [p.beamLength, 0, H], 'h', 'upper', 0);
   b.size('front', [0, 0, 0], [0, 0, H], 'v', 'left', 0);

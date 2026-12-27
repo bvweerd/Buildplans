@@ -1,6 +1,6 @@
 // Indoor play kitchen: a small cabinet of edge-glued pine with a hob, an oven door with a window, a cupboard, a splashback with a
 // shelf. No electrics. Finger safety: the doors stand 13 mm clear all round and turn on steel pins inside their own thickness, with
-// the edge at the pins rounded half round, so the gap stays 13 mm while they move (EN 71-1: a gap that takes a 5 mm rod has to take
+// the edge at the pins rounded half round, so the gap stays 13 mm while they move (rule of thumb: a gap that takes a 5 mm rod has to take
 // a 12 mm rod in every position). Tipping: screwed to the wall.
 import { axes, cornerCleat } from '../../blocks/basis.js';
 import { finishParameter, number } from '../../blocks/parameters.js';
@@ -141,8 +141,8 @@ function report(k) {
   b.infoLine('Worktop height', `${H} mm`);
   b.infoLine('Gap round the doors', `${GAP} mm (more than 12 mm: a finger is not caught)`);
   b.message('info', 'For children from 3 years (from 2 with an adult). Screw it to the wall: an unfixed kitchen tips when a child hangs on it.');
-  b.message('info', 'Keep the 13 mm round the doors and round the edge at the pins: between 5 and 12 mm fingers are caught. No strings, no loose small parts; check now and then that the knobs sit tight.');
-  b.message('info', 'Use a finish that is safe for toys (EN 71-3). Finger gaps and stability follow EN 71-8; this drawing is not a certified toy and is meant for private use.');
+  b.message('info', 'Keep the 13 mm round the doors and round the edge at the pins: as a rule of thumb, fingers are caught in gaps between 5 and 12 mm. No strings, no loose small parts; check now and then that the knobs sit tight.');
+  b.message('info', 'Use a finish that is safe for toys (EN 71-3). The finger gaps and the stability rest on rules of thumb; this drawing is not a certified toy and is meant for private use.');
   b.size('front', [-W / 2, 0, high], [W / 2, 0, high], 'h', 'upper', 0);
   b.size('front', [-W / 2, 0, 0], [-W / 2, 0, H], 'v', 'left', 0);
   if (p.splash) b.size('front', [-W / 2, 0, 0], [-W / 2, 0, high], 'v', 'left', 1);
