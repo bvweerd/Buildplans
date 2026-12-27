@@ -4,6 +4,7 @@
 //  - lathWall:  upright laths over a whole face, evenly spaced, screwed from inside through rail or post;
 //  - smallRoof: boarding across the slope, EPDM in one piece and a drip edge all round.
 import { parseSize } from '../core/catalogue.js';
+import { equalBoards } from './distribute.js';
 import { norm } from '../core/geo.js';
 import { componentAt, distribution } from './basis.js';
 import { dripEdge, roofBoarding } from './roof.js';
@@ -62,15 +63,18 @@ export function evenLaths(u0, u1, w, gap) {
  * a wide board, above each other in a narrow lath on a high rail (`railH`).
  * Returns the real gap between the laths.
  */
-export function lathWall(A, { name, size, u0, u1, z0, top, rows, gap, railH = 45 }) {
-  const { t, w } = parseSize(size), b = A.b, { gap: g, u } = evenLaths(u0, u1, w, gap);
-  for (const a of u) {
+export function lathWall(A, { name, size, u0, u1, z0, top, rows, gap, railH = 45, closed = false, within = [-Infinity, Infinity] }) {
+  const { t, w: full } = parseSize(size), b = A.b, even = evenLaths(u0, u1, full, gap);
+  // closed: a tight wall, all boards ripped equally; else whole laths with the rest spread over the gaps
+  const boards = closed ? equalBoards(u0, u1, full, gap) : even.u.map((a) => [a, a + full]), g = closed ? gap : even.gap;
+  for (const [a, end] of boards) {
+    const w = end - a < full - 0.01 ? end - a : full;
     const za = top(a), zc = top(a + w), sloping = Math.abs(za - zc) > 0.01;
-    const lath = A.part(name, size, [[a, 0, z0], [a + w, 0, z0], [a + w, 0, zc], [a, 0, za]], [0, 1, 0], [0, 0, 1], { visible: 'front', length: Math.max(za, zc) - z0, ...(sloping ? { remark: 'top cut to the roof pitch' } : {}) });
+    const lath = A.part(name, size, [[a, 0, z0], [a + w, 0, z0], [a + w, 0, zc], [a, 0, za]], [0, 1, 0], [0, 0, 1], { visible: 'front', length: Math.max(za, zc) - z0, ...(sloping ? { remark: 'top cut to the roof pitch' } : {}), ...(w < full ? { rip: w, ripCuts: 1 } : {}) });
     for (const zr of rows(a + w / 2)) for (const [du, dz] of w >= 70 ? [[-w / 2 + 16, 0], [w / 2 - 16, 0]] : railH >= 70 ? [[0, -railH / 2 + 18], [0, railH / 2 - 18]] : [[0, 0]]) {
       const z = zr + dz;
       // the outer laths lie partly beside the post: stay over the timber behind
-      const um = [du, du / 2, 0, 10, -10].map((d) => a + w / 2 + d).find((x) => componentAt(b, A.p(x, -8, z), [lath]));
+      const um = [du, du / 2, 0, 10, -10].map((d) => a + w / 2 + d).find((x) => x >= within[0] && x <= within[1] && componentAt(b, A.p(x, -8, z), [lath]));
       if (um !== undefined) b.screw({ fromRear: true, pos: A.p(um, t, z), dir: A.d(0, -1, 0), through: t, receive: P, insertion: 20, type: 'deckScrew', label: `${name.toLowerCase()}–rail` });
     }
   }
