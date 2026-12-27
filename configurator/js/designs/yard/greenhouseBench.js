@@ -7,7 +7,7 @@ import { WOOD_OUTSIDE, finishParameter, fixMatParameter, number, speciesParamete
 const RH = 95, RT = 45, SLAT = 70, T = 28, LIP = 20, LOWER = 370, Q = 150;       // Q: kg per m² of wet soil in trays and pots
 
 export default {
-  id: 'greenhouseBench', name: 'Greenhouse staging', sv: 'Planteringsbord för växthus', category: 'Garden & patio', outside: true,
+  id: 'greenhouseBench', name: 'Greenhouse staging', sv: 'Planteringsbord för växthus', category: 'Kitchen garden', outside: true,
   description: 'Potting and growing bench for a greenhouse or polytunnel: slatted top with a raised edge, one or two tiers, made for trays full of wet soil.',
   parameters: [
     number('length', 'Length', 1000, 2400, 2000, { step: 50, hint: 'greenhouse bay: 1070 mm; two bays: ± 2100' }), number('depth', 'Depth', 450, 700, 600), number('height', 'Working height (top of the rim)', 750, 950, 850),

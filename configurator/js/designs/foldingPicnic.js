@@ -12,7 +12,7 @@ import { WOOD_OUTSIDE, finishParameter, fixMatParameter, speciesParameter } from
 
 
 export default {
-  id: 'foldingPicnicTable', name: 'Convertible picnic table (2 benches ↔ table)', sv: 'Fällbart picknickbord / bänk', category: 'Garden & patio', outside: true,
+  id: 'foldingPicnicTable', name: 'Convertible picnic table (2 benches ↔ table)', sv: 'Fällbart picknickbord / bänk', category: 'Garden furniture', outside: true,
   description: 'Two garden benches with backrest; fold the backs over and you have a picnic table. The top pivots on a carriage bolt in a pivot post and rests on a stop block in both positions.',
   parameters: [
     { id: 'length', label: 'Length', group: 'Dimensions', type: 'number', unit: 'mm', min: 1000, max: 1800, step: 50, defaultValue: 1400 },

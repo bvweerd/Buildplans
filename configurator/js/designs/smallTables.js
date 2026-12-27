@@ -41,7 +41,7 @@ export const cSideTable = { // #42
 };
 // ===================================================================== folding wall table
 export const wallFoldingTable = { // #18
-  id: 'wallFoldingTable', name: 'Fold-down wall table (balcony)', sv: 'Fällbart väggbord', category: 'Garden & patio', outside: true,
+  id: 'wallFoldingTable', name: 'Fold-down wall table (balcony)', sv: 'Fällbart väggbord', category: 'Garden furniture', outside: true,
   description: 'Table top on a wall rail with hinges, on two folding brackets. Folded down, almost nothing of it remains – ideal for a small balcony.',
   parameters: [number('length', 'Length', 500, 1400, 800), number('depth', 'Depth', 250, 500, 400), number('height', 'Top height', 700, 1100, 750, { hint: 'table 750, bar 1050' }), speciesParameter(WOOD_OUTSIDE_DECKING_BOARDS), fixMatParameter('hotDipGalvanised'), finishParameter('woodOil')],
   groups: (p) => WOOD_OUTSIDE_DECKING_BOARDS[p.material].groups,

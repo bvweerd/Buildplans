@@ -13,7 +13,7 @@ const S = 45, PLY = 9, SLOPE = 8, DW = 150, DH = 170, SILL = 90, CEIL = 17, PANE
 const EPS_COLOUR = '#f4f4f0';
 
 export default {
-  id: 'outdoorCatHouse', name: 'Outdoor cat house', sv: 'Kattkoja', category: 'Garden & patio', outside: true,
+  id: 'outdoorCatHouse', name: 'Outdoor cat house', sv: 'Kattkoja', category: 'Animals', outside: true,
   description: 'Insulated sleeping house for an outdoor cat: a small entrance to one side with the sleeping corner beside it, a raised floor, walls and ceiling with insulation behind a smooth lining, and a roof that lifts off for cleaning.',
   parameters: [
     number('width', 'Inside width', 450, 700, 500),

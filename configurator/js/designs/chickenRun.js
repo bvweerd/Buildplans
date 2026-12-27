@@ -18,7 +18,7 @@ const RAFTERS = [145, 170, 195], SLOPE = 8, Z0 = 50, S = 45, DEEP = 70, PH = 70,
 const WOOD = { groups: ['pressureTreated'] };
 
 export default {
-  id: 'chickenRun', name: 'Walk-in chicken run', sv: 'Hönsgård med tak', category: 'Garden & patio', outside: true,
+  id: 'chickenRun', name: 'Walk-in chicken run', sv: 'Hönsgård med tak', category: 'Animals', outside: true,
   description: 'Chicken run you can walk into, beside a hen house: braced frames with welded mesh, a roof of profiled sheet or mesh, a strip of mesh on the ground against foxes, a door with a latch and a low passage to the haystack chicken coop.',
   parameters: [
     number('length', 'Length (away from the hen house)', 2000, 4800, 3600, { step: 100 }),

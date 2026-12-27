@@ -21,7 +21,7 @@ const BIRDS = {
 };
 
 export default {
-  id: 'duckHouse', name: 'Duck and goose house', sv: 'Ankhus', category: 'Garden & patio', outside: true,
+  id: 'duckHouse', name: 'Duck and goose house', sv: 'Ankhus', category: 'Animals', outside: true,
   description: 'Night house for ducks or a few geese on the ground: a low wide door that folds down as the ramp, ventilation high under the roof, a wide door in the rear to muck out and latches a fox cannot open.',
   parameters: [
     { id: 'birds', label: 'Birds', group: 'Dimensions', type: 'choice', defaultValue: 'ducks', options: [{ value: 'ducks', label: 'ducks' }, { value: 'geese', label: 'geese' }] },

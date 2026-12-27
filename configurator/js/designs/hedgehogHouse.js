@@ -10,7 +10,7 @@ import { axes, distribution } from '../blocks/basis.js';
 const T = 22, POST = 45, DOOR = 130, TUNNEL = 290, SKID = 45, FLOOR = 22, COURSE = 145, OVER = 30;
 
 export default {
-  id: 'hedgehogHouse', name: 'Hedgehog house', sv: 'Igelkottsholk', category: 'Garden & patio', outside: true,
+  id: 'hedgehogHouse', name: 'Hedgehog house', sv: 'Igelkottsholk', category: 'Animals', outside: true,
   description: 'House for hedgehogs with a nest chamber, an entrance tunnel or inner wall against cats and badgers, a dry floor above the ground, air holes and a lid that lifts off for cleaning.',
   parameters: [
     { id: 'protection', label: 'Protection of the entrance', group: 'Dimensions', type: 'choice', defaultValue: 'tunnel', options: [{ value: 'tunnel', label: 'tunnel in front of the entrance' }, { value: 'wall', label: 'inner wall, all in one box' }] },

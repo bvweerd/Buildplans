@@ -13,7 +13,7 @@ const CUSHIONS = {
 const own = (/** @type {any} */ p) => p.cushion === 'own';
 
 export default {
-  id: 'dogBed', name: 'Dog bed with slatted base', sv: 'Hundsäng', category: 'Living room',
+  id: 'dogBed', name: 'Dog bed with slatted base', sv: 'Hundsäng', category: 'Animals',
   description: 'Low wooden dog bed for a bought cushion: a slatted base that keeps it off the floor and lets air through, a higher back and sides to lean on, and a low front to step in.',
   parameters: [
     { id: 'cushion', label: 'Cushion', group: 'Dimensions', type: 'choice', defaultValue: 'medium', options: [

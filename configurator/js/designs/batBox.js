@@ -13,7 +13,7 @@ import { template } from '../language.js';
 const T = 20, W_BOARD = 120, SPACER = 45, PITCH = 10, LANDING = 150, RAISED = 30, CLUSTER = 60, ROOF = 22;
 
 export default {
-  id: 'batBox', name: 'Bat box', sv: 'Fladdermusholk', category: 'Garden & patio', outside: true,
+  id: 'batBox', name: 'Bat box', sv: 'Fladdermusholk', category: 'Animals', outside: true,
   description: 'Flat crevice box for bats in the summer, for a wall or a tree: untreated boards with grooves to climb, one or two narrow chambers open underneath, a landing board below them and a roof with roofing felt.',
   parameters: [
     number('width', 'Width', 250, 400, 300),
@@ -156,7 +156,7 @@ function report(k) {
   b.infoLine('Landing board', `${W} × ${LANDING} mm`);
   b.message('info', 'Use untreated boards only, with no paint, stain, oil, glue or sealant inside: bats lick their fur and breathe in a space of a few centimetres. Outside you may leave the wood bare; a dark, water-based stain makes the box warmer in the north.');
   b.message('info', 'Before assembling, saw shallow grooves (1–2 mm deep, every 10–15 mm) across the direction of climbing on every face inside and on the landing board, so the bats can hold on. No netting and no staples.');
-  b.message('info', 'Hang it 3–4 m high (at least 2 m), with the opening free to fly to: no branches, wires or lamps in front of it. Choose south-east to south-west, where the sun warms it part of the day but not all day. Two or three boxes near each other work best.');
+  b.message('info', 'Hang it 2–4 m high, with the opening free to fly to: no branches, wires or lamps in front of it. Choose south-east to south-west, where the sun warms it part of the day but not all day. Two or three boxes near each other work best.');
   b.message('info', 'This is a summer box: bats winter in cellars and other frost-free places. All bats are protected in Sweden: do not open, move or look into an occupied box. It may take a few summers before they find it.');
   b.size('front', [-x1, 0, zr(-40) + ROOF], [x1, 0, zr(-40) + ROOF], 'h', 'upper', 0);
   b.size('front', [-W / 2, 0, 0], [W / 2, 0, 0], 'h', 'lower', 0);
