@@ -99,6 +99,14 @@ import consoleTable from './consoleTable.js';
 import tiltShoeCabinet from './tiltShoeCabinet.js';
 import dropLeafTable from './dropLeafTable.js';
 
+import broomCabinet from './broomCabinet.js';
+import pantryCabinet from './pantryCabinet.js';
+import recyclingCabinet from './recyclingCabinet.js';
+import laundryHamper from './laundryHamper.js';
+import foldingClothesHorse from './foldingClothesHorse.js';
+import keyCabinet from './keyCabinet.js';
+import monitorRiser from './monitorRiser.js';
+
 export const CATEGORIES = ['Garden furniture', 'Kitchen garden', 'Animals', 'Play', 'Decks, fences & paths', 'Yard & outdoor living', 'Outbuildings', 'Living room', 'Kitchen & dining', 'Bedroom & kids\' room', 'Storage', 'Workshop', 'Bathroom & sauna', 'Doors & windows', 'Stairs, walls & floors', 'Seasonal & decoration'];
 
 /** @type {import('../types').Design[]} */
@@ -130,6 +138,7 @@ export const designs = [
   coldFrame, heatPumpCover, mowerGarage, mailboxStand, ...yard, ...children, ...houseParts,
   windowSeat, breakfastNook, underBedDrawer, daybed, consoleTable, tiltShoeCabinet, dropLeafTable,
   batBox, hedgehogHouse, duckHouse, chickenRun, outdoorCatHouse, dogBed,
+  recyclingCabinet, broomCabinet, pantryCabinet, laundryHamper, foldingClothesHorse, keyCabinet, monitorRiser,
 ];
 
 /** Checks on loading whether every design has the fields the rest of the app expects. */
