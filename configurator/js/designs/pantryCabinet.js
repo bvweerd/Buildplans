@@ -30,7 +30,6 @@ export default {
   groups: () => ['planed'],
   fixMat: () => 'galvanised',
   build(p, b) {
-    b.countTogether = true;                                  // the shelf supports differ between identical side boards
     const c = pineFrame(b, p.width, p.height, p.depth), two = p.width > 700;
     Object.assign(c, { p, two, bays: two ? [[-c.xi, -T / 2], [T / 2, c.xi]] : [[-c.xi, c.xi]] });
     c.levels = shelfLevels(p);
