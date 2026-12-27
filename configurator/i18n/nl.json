@@ -13998,7 +13998,6 @@
     "Bottom shelf": "Bodemplank",
     "check now and then that the knobs sit tight.": "controleer af en toe of de knoppen vastzitten.",
     "Check that they are square.": "Controleer of ze haaks zijn.",
-    "Checked for finger traps and stability against EN {0}-{1} and EN {2}-{3}": "Getoetst op vingerbeknelling en stabiliteit aan EN {0}-{1} en EN {2}-{3}",
     "Checked for openings and protruding parts against EN {0}-{1}": "Getoetst op openingen en uitstekende delen aan EN {0}-{1}",
     "child of {0} kg hanging on it": "kind van {0} kg dat eraan hangt",
     "child of {0} kg standing in it": "kind van {0} kg dat erin staat",
@@ -14149,7 +14148,6 @@
     "cap nuts sunk in the posts": "dopmoeren verzonken in de palen",
     "check bolts, grips, the pivot and the posts at the ground every spring and grease the pivot.": "controleer elk voorjaar bouten, grepen, draaipunt en de palen bij de grond en vet het draaipunt.",
     "check that the box is square.": "controleer of de kast haaks is.",
-    "Checked for edges": "Getoetst op kanten",
     "Children sit facing each other and hold the grips": "Kinderen zitten met het gezicht naar elkaar en houden de grepen vast",
     "Children's book rack": "Boekenrek voor kinderen",
     "choose those that suit the age.": "kies wat bij de leeftijd past.",
@@ -14273,7 +14271,6 @@
     "saw the windows and hand holes with a hole saw and jigsaw, then round and sand every edge.": "zaag de ramen en handgaten met gatenzaag en decoupeerzaag, rond en schuur daarna elke kant.",
     "Screw and glue the cleats to the inside of the sides, at the heights of the drawing.": "Lijm en schroef de latten aan de binnenkant van de zijwanden, op de hoogtes van de tekening.",
     "Screw and glue the lip and the back rest onto each ledge board from below, then screw the ledges from below through the cleats.": "Lijm en schroef de voorrand en de rugplank van onderen op elke richelplank en schroef dan de richels van onderen door de latten.",
-    "screw heads and stability against EN {0}-{1} and EN {2}-{3}": "schroefkoppen en stabiliteit aan EN {0}-{1} en EN {2}-{3}",
     "Screw the back panel on, check that the rack is square, finish it and screw it to the wall.": "Schroef het achterpaneel erop, controleer of het rek haaks is, werk het af en schroef het aan de muur.",
     "screw the feet to the beam or the block tops from below, with the heads sunk {0} mm so nothing scratches or stands proud.": "schroef de voeten van onderen aan de balk of de bovenstukken, met de koppen {0} mm verzonken zodat niets krast of uitsteekt.",
     "screw the rack to the wall (under the top ledge): children pull themselves up on it": "schroef het rek aan de muur (onder de bovenste richel): kinderen trekken zich eraan op",
@@ -14321,6 +14318,8 @@
     "with screws": "met schroeven",
     "Doll's house (1:12)": "Poppenhuis (1:12)",
     "Children's book rack (covers forward)": "Boekenrek voor kinderen (kaften naar voren)",
-    "concrete for the two post holes, ø{0} × {1} mm each (they run into one oblong hole): two sets per post, no form tubes": "beton voor de twee paalgaten van elk ø{0} × {1} mm (ze lopen in elkaar tot één langwerpig gat): twee sets per paal, geen bekistingskokers"
+    "concrete for the two post holes, ø{0} × {1} mm each (they run into one oblong hole): two sets per post, no form tubes": "beton voor de twee paalgaten van elk ø{0} × {1} mm (ze lopen in elkaar tot één langwerpig gat): twee sets per paal, geen bekistingskokers",
+    "Edges and screw heads follow EN {0}-{1}": "Kanten en schroefkoppen volgen EN {0}-{1}",
+    "Finger gaps and stability follow EN {0}-{1}": "De vingerspleten en de stabiliteit volgen EN {0}-{1}"
   }
 }

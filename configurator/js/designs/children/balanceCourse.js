@@ -77,7 +77,7 @@ function report(b, p, { H, len, layers, yMax }) {
   b.infoLine('Length of the path as drawn', `${Math.round(len)} mm`);
   b.message('info', `For children from ${H > 200 ? 3 : 2} years. The fall height is ${H} mm: no impact-absorbing surface is needed (EN 1176-1 asks for one above 600 mm). Lay the course on grass, bark or sand, not on paving or concrete.`);
   b.message('info', 'Keep about 1.5 m round the course free of walls, edges, pots and stones, and lay it out level. Keep modules either touching or at least 230 mm apart, so no foot gets wedged in a narrow slot.');
-  b.message('info', 'Wet wood is slippery: leave the tops rough-sawn or fit anti-slip strips flush. Checked for edges, screw heads and stability against EN 71-8 and EN 1176-1; this drawing is not a certified product and is meant for private use.');
+  b.message('info', 'Wet wood is slippery: leave the tops rough-sawn or fit anti-slip strips flush. Edges and screw heads follow EN 71-8; this drawing is not a certified product and is meant for private use.');
   b.size('front', [0, 0, 0], [len, 0, 0], 'h', 'lower', 0);
   b.size('front', [0, 0, H], [p.beamLength, 0, H], 'h', 'upper', 0);
   b.size('front', [0, 0, 0], [0, 0, H], 'v', 'left', 0);

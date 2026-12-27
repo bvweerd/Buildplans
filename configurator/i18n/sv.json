@@ -13942,7 +13942,6 @@
     "Bottom shelf": "Bottenhylla",
     "check now and then that the knobs sit tight.": "kontrollera ibland att knopparna sitter fast.",
     "Check that they are square.": "Kontrollera att de är vinkelräta.",
-    "Checked for finger traps and stability against EN {0}-{1} and EN {2}-{3}": "Kontrollerad för klämrisk och stabilitet mot EN {0}-{1} och EN {2}-{3}",
     "Checked for openings and protruding parts against EN {0}-{1}": "Kontrollerad för öppningar och utstickande delar mot EN {0}-{1}",
     "child of {0} kg hanging on it": "barn på {0} kg som hänger i den",
     "child of {0} kg standing in it": "barn på {0} kg som står i den",
@@ -14093,7 +14092,6 @@
     "cap nuts sunk in the posts": "kupolmuttrarna försänkta i stolparna",
     "check bolts, grips, the pivot and the posts at the ground every spring and grease the pivot.": "kontrollera varje vår bultar, handtag, axel och stolparna vid marken och smörj axeln.",
     "check that the box is square.": "kontrollera att lådan är vinkelrät.",
-    "Checked for edges": "Kontrollerad för kanter",
     "Children sit facing each other and hold the grips": "Barnen sitter vända mot varandra och håller i handtagen",
     "Children's book rack": "Bokställ för barn",
     "choose those that suit the age.": "välj sådant som passar åldern.",
@@ -14217,7 +14215,6 @@
     "saw the windows and hand holes with a hole saw and jigsaw, then round and sand every edge.": "såga fönster och handtagshål med hålsåg och sticksåg, runda och slipa sedan alla kanter.",
     "Screw and glue the cleats to the inside of the sides, at the heights of the drawing.": "Limma och skruva fast listerna på sidornas insida, på ritningens höjder.",
     "Screw and glue the lip and the back rest onto each ledge board from below, then screw the ledges from below through the cleats.": "Limma och skruva fast framkant och ryggstöd på varje hyllbräda underifrån, skruva sedan hyllorna underifrån genom listerna.",
-    "screw heads and stability against EN {0}-{1} and EN {2}-{3}": "skruvskallar och stabilitet mot EN {0}-{1} och EN {2}-{3}",
     "Screw the back panel on, check that the rack is square, finish it and screw it to the wall.": "Skruva på bakstycket, kontrollera att stället är vinkelrätt, ytbehandla det och skruva fast det i väggen.",
     "screw the feet to the beam or the block tops from below, with the heads sunk {0} mm so nothing scratches or stands proud.": "skruva fast fötterna underifrån i bommen eller ovandelarna, med skallarna försänkta {0} mm så att inget repar eller sticker ut.",
     "screw the rack to the wall (under the top ledge): children pull themselves up on it": "skruva fast stället i väggen (under den översta hyllan): barn drar sig upp i det",
@@ -14265,6 +14262,8 @@
     "with screws": "med skruvar",
     "Doll's house (1:12)": "Dockskåp (1:12)",
     "Children's book rack (covers forward)": "Bokställ för barn (omslagen fram)",
-    "concrete for the two post holes, ø{0} × {1} mm each (they run into one oblong hole): two sets per post, no form tubes": "betong till de två stolphålen, ø{0} × {1} mm var (de går ihop till ett avlångt hål): två satser per stolpe, inga formrör"
+    "concrete for the two post holes, ø{0} × {1} mm each (they run into one oblong hole): two sets per post, no form tubes": "betong till de två stolphålen, ø{0} × {1} mm var (de går ihop till ett avlångt hål): två satser per stolpe, inga formrör",
+    "Edges and screw heads follow EN {0}-{1}": "Kanter och skruvskallar följer EN {0}-{1}",
+    "Finger gaps and stability follow EN {0}-{1}": "Fingerspringor och stabilitet följer EN {0}-{1}"
   }
 }
