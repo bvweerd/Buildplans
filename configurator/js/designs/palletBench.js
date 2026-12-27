@@ -5,7 +5,7 @@ import { equalBoards, ripSize } from '../blocks/distribute.js';
 
 // ===================================================================== pallet bench
 export const palletBench = { // #14
-  id: 'palletBench', name: 'Pallet-style sofa', sv: 'Pallsoffa', category: 'Garden & patio', outside: true, sitting: true,
+  id: 'palletBench', name: 'Pallet-style sofa', sv: 'Pallsoffa', category: 'Garden furniture', outside: true, sitting: true,
   description: 'Lounge sofa in pallet style, but made of new planed wood: stacked "pallets" as the seat and an upright pallet as the back. With cushions on top.',
   parameters: [number('length', 'Length', 1000, 2000, 1200), number('depth', 'Seat depth', 600, 900, 800), cushionParameter(), { id: 'layers', label: 'Layers (seat height)', group: 'Dimensions', type: 'number', min: 1, max: 3, step: 1, defaultValue: 2, hint: '± 140 mm per layer, + cushion' }, { id: 'back', label: 'Backrest', group: 'Dimensions', type: 'tick', defaultValue: true }, speciesParameter(WOOD_OUTSIDE_DECKING_BOARDS), fixMatParameter('hotDipGalvanised'), finishParameter('woodOil')],
   groups: (p) => WOOD_OUTSIDE_DECKING_BOARDS[p.material].groups,

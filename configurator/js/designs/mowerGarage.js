@@ -14,7 +14,7 @@ const SIZES = {
 const own = (p) => p.mower === 'own';
 
 export default {
-  id: 'mowerGarage', name: 'Robot mower garage', sv: 'Garage till robotgräsklippare', category: 'Garden & patio', outside: true,
+  id: 'mowerGarage', name: 'Robot mower garage', sv: 'Garage till robotgräsklippare', category: 'Yard & outdoor living', outside: true,
   description: 'Small house over the charging station of a robot mower. The mower drives in at the front; the roof hinges up to reach the mower and the station.',
   parameters: [
     { id: 'mower', label: 'Mower', group: 'Dimensions', type: 'choice', defaultValue: 'medium', options: Object.entries(SIZES).map(([value, m]) => ({ value, label: m.label })), hint: 'measure the charging station with the mower in it' },

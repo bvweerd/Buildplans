@@ -23,7 +23,7 @@ const Q_FLOOR = 3.85e-3;
 const pair = [-10, 10];
 
 export default {
-  id: 'entrancePorch', name: 'Entrance porch (farstukvist)', sv: 'Farstukvist', category: 'Garden & patio', outside: true,
+  id: 'entrancePorch', name: 'Entrance porch (farstukvist)', sv: 'Farstukvist', category: 'Outbuildings', outside: true,
   description: 'Swedish porch for the front door: a gable roof on four posts, a raised floor with steps, and low boarded side walls, with a bench on both sides if you like. On its own footings and calculated for snow that drifts against the house.',
   parameters: [
     number('width', 'Width (outside of the posts)', 1700, 2600, 2200, { step: 20 }),

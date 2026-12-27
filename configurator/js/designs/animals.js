@@ -6,7 +6,7 @@ import { WOOD_OUTSIDE_PANEL, finishParameter, fixMatParameter, number, speciesPa
 
 // ===================================================================== nest box
 export const nestBox = { // #33
-  id: 'nestBox', name: 'Nest box / birdhouse', sv: 'Fågelholk', category: 'Garden & patio', outside: true,
+  id: 'nestBox', name: 'Nest box / birdhouse', sv: 'Fågelholk', category: 'Animals', outside: true,
   description: 'Nest box with angled roof for tits, made of untreated boards. Hole according to bird species.',
   parameters: [
     { id: 'kind', label: 'Bird', group: 'Dimensions', type: 'choice', defaultValue: 'greatTit', options: [{ value: 'blames', label: 'Blue tit (hole ø28)' }, { value: 'greatTit', label: 'Great tit (hole ø32)' }, { value: 'sparrow', label: 'House sparrow / starling (hole ø45)' }] },
@@ -74,7 +74,7 @@ export const nestBox = { // #33
 
 // ===================================================================== insect hotel
 export const insectHotel = { // #34
-  id: 'insectHotel', name: 'Insect hotel', sv: 'Insektshotell', category: 'Garden & patio', outside: true,
+  id: 'insectHotel', name: 'Insect hotel', sv: 'Insektshotell', category: 'Animals', outside: true,
   description: 'Box with compartments for bees and other insects, with an angled roof with a large overhang. Fill with hollow stems, drilled blocks and pine cones.',
   parameters: [
     { id: 'width', label: 'Width', group: 'Dimensions', type: 'number', unit: 'mm', min: 300, max: 800, step: 10, defaultValue: 450 },

@@ -12,7 +12,7 @@ const BASINS = {
 };
 
 export default {
-  id: 'harvestWashTable', name: 'Vegetable washing table', sv: 'Sköljbänk för skörden', category: 'Garden & patio', outside: true,
+  id: 'harvestWashTable', name: 'Vegetable washing table', sv: 'Sköljbänk för skörden', category: 'Kitchen garden', outside: true,
   description: 'Table for washing the harvest outdoors: a bought sink or tub at one end, slats to drain on, a shelf for crates and a hose tap on a post. Cold water from the garden hose only, nothing to plumb.',
   parameters: [
     number('length', 'Length', 1300, 2000, 1500, { step: 50 }), number('depth', 'Depth', 600, 700, 600), number('height', 'Working height', 850, 950, 900, { hint: 'about 100 mm below your elbow' }),

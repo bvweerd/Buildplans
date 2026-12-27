@@ -15,7 +15,7 @@ import { translated } from '../blocks/moveTo.js';
 const GROUPS = ['pressureTreated', 'panel', 'deckingBoards', 'joinery'];   // framing pressure-treated, cladding ytterpanel, floor decking
 
 export const shed = { // variant of #26: storage against the garage
-  id: 'shed', name: 'Lean-to storage shed', sv: 'Väggförråd / redskapsskåp', category: 'Storage', outside: true,
+  id: 'shed', name: 'Lean-to storage shed', sv: 'Väggförråd / redskapsskåp', category: 'Outbuildings', outside: true,
   description: 'Shallow storage against the side wall of a garage or house: stud framing with vertical weatherboards, one or two Z-doors, shelves inside and a mono-pitch roof with shingles sloping forward away from the wall.',
   parameters: [
     { id: 'width', label: 'Width', group: 'Dimensions', type: 'number', unit: 'mm', min: 800, max: 4000, step: 10, defaultValue: 1500 },

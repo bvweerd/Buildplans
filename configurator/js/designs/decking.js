@@ -59,7 +59,7 @@ export const showerMat = makeDecking({ // #89
 });
 
 export const decking = makeDecking({ // small decking panel
-  id: 'decking', name: 'Deck tile / duckboard', sv: 'Trallruta', category: 'Garden & patio', outside: true,
+  id: 'decking', name: 'Deck tile / duckboard', sv: 'Trallruta', category: 'Decks, fences & paths', outside: true,
   description: 'Loose deck tile of decking boards on bearers, for tiles, balcony or grass.', std: { length: 1000, width: 1000, slat: '28x120', gap: 6 },
   range: { length: [400, 2400], width: [400, 1800] },
 });

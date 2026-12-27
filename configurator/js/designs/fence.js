@@ -111,7 +111,7 @@ function levelSlats(b, { p, X, top, xp }) {
 const STYLES = [{ value: 'closed', label: 'closed: boards on both sides (privacy, wind passes)' }, { value: 'level', label: 'horizontal slats with a small gap' }, { value: 'picket', label: 'open picket fence' }];
 
 export const fence = {
-  id: 'fence', name: 'Fence / privacy screen', sv: 'Plank / staket', category: 'Garden & patio', outside: true,
+  id: 'fence', name: 'Fence / privacy screen', sv: 'Plank / staket', category: 'Decks, fences & paths', outside: true,
   description: 'Fence in three styles: closed screen with boards on both sides, horizontal slats or an open picket fence. Posts in concrete; the distance between them follows from height and wind.',
   parameters: [
     number('length', 'Length', 1000, 10000, 3900, { step: 50 }),
@@ -164,7 +164,7 @@ export const fence = {
 };
 
 export const gardenGate = {
-  id: 'gardenGate', name: 'Garden gate (single or double)', sv: 'Trädgårdsgrind', category: 'Garden & patio', outside: true,
+  id: 'gardenGate', name: 'Garden gate (single or double)', sv: 'Trädgårdsgrind', category: 'Decks, fences & paths', outside: true,
   description: 'Framed gate with braces between two posts in concrete, with one or two leaves, T-hinges and a gate latch. Closed or with gaps, to match the fence.',
   parameters: [
     number('width', 'Clear width between the posts', 800, 3400, 1000),

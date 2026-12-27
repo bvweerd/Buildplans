@@ -12,7 +12,7 @@ const MATERIAL = {
 
 export default {
   id: 'picnicTable',
-  category: 'Garden & patio',
+  category: 'Garden furniture',
   name: 'Picnic table',
   sv: 'Picknickbord',
   outside: true,

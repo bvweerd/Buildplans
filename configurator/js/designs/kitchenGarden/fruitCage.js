@@ -13,7 +13,7 @@ const NETS = {
 };
 
 export default {
-  id: 'fruitCage', name: 'Fruit and brassica cage', sv: 'Bärbur med nät', category: 'Garden & patio', outside: true,
+  id: 'fruitCage', name: 'Fruit and brassica cage', sv: 'Bärbur med nät', category: 'Kitchen garden', outside: true,
   description: 'Walk-in cage with net on all sides for berries, strawberries or cabbage. Timber frame on footings with a door; the roof net comes off for the winter.',
   parameters: [
     number('length', 'Length', 2000, 8000, 4000, { step: 50 }), number('width', 'Width (side with the door)', 2000, 6000, 3000, { step: 50 }),

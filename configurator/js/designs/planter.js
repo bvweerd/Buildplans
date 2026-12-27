@@ -9,7 +9,7 @@ const MATERIAL = { treated: WOOD_OUTSIDE.treated, spruce: { ...WOOD_OUTSIDE.spru
 
 export default {
   id: 'planter',
-  category: 'Garden & patio',
+  category: 'Kitchen garden',
   name: 'Planter / raised bed',
   sv: 'Odlingslåda / pallkrage-stil',
   outside: true,

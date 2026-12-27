@@ -21,7 +21,7 @@ const S = 45, TB = 20, FT = 21, GAP = 3, SLOPE = 8, KV = { groups: ['structural'
 const MESH = { t: 1, colour: '#9aa0a4', seeThrough: 0.4 };
 
 export default {
-  id: 'rabbitHutch', name: 'Rabbit hutch with run', sv: 'Kaninbur med rastgård', category: 'Garden & patio', outside: true,
+  id: 'rabbitHutch', name: 'Rabbit hutch with run', sv: 'Kaninbur med rastgård', category: 'Animals', outside: true,
   description: 'Raised rabbit hutch with a closed sleeping part, a light day part and a ramp to a run on the ground under it. Welded mesh keeps foxes and martens out, and the roof opens for cleaning.',
   parameters: [
     { id: 'rabbit', label: 'Rabbits (adult weight)', group: 'Dimensions', type: 'choice', defaultValue: 'small', options: Object.entries(RABBITS).map(([value, r]) => ({ value, label: r.label })) },

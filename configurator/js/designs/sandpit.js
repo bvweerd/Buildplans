@@ -6,7 +6,7 @@ import { lid, gripHole } from '../blocks/lid.js';
 
 // ===================================================================== sandpit
 export const sandpit = { // #32
-  id: 'sandpit', name: 'Sandpit with seat edge and lid', sv: 'Sandlåda med lock', category: 'Garden & patio', outside: true,
+  id: 'sandpit', name: 'Sandpit with seat edge and lid', sv: 'Sandlåda med lock', category: 'Play', outside: true,
   description: 'Sandpit of decking boards with corner posts, a wide seat rim with mitred corners and a lid in two halves (keeps cats and leaves out).',
   parameters: [
     { id: 'length', label: 'Length', group: 'Dimensions', type: 'number', unit: 'mm', min: 1000, max: 2400, step: 10, defaultValue: 1500 },
