@@ -1,6 +1,7 @@
 // Hatch in a timber floor over a cellar or crawl-space stair: a ring in an opening that is already framed, and a leaf of the same
 // floorboards on ledges that lies flush and can be walked on. Load: 2.0 kN/m² or 2.0 kN on one spot (EN 1991-1-1, category A).
 // Not for a well or a pit with water.
+import { orderHouseFixings } from './fixings.js';
 import { axes } from '../../blocks/basis.js';
 import { distributeBoards } from '../../blocks/distribute.js';
 import { hinge } from '../../blocks/lid.js';
@@ -21,7 +22,7 @@ export default {
   fixMat: () => 'galvanised',
   build(p, b) {
     const X = p.width / 2, Y = p.depth / 2, A = axes(b), cold = p.insulation === 'cold', zl = -T - LH, c = { p, b, A, X, Y, cold, zl };
-    ring(c); leaf(c); fittings(c); summary(c);
+    ring(c); leaf(c); fittings(c); orderHouseFixings(b); summary(c);
   },
 };
 

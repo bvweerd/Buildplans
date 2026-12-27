@@ -1,6 +1,7 @@
 // Pair of window shutters outside: boards on a frame with a brace, or louvres in a frame. They turn on T-hinges on a batten beside
 // the architrave. Drawn open, flat along the wall on a rest block with a storm hook; closed they lie over the architrave. The hinge
 // pin sits at the front of the open leaf, so the leaf turns through 180°.
+import { orderHouseFixings } from './fixings.js';
 import { axes, distribution } from '../../blocks/basis.js';
 import { framedDoor } from '../../blocks/door.js';
 import { finishParameter, fixMatParameter, number } from '../../blocks/parameters.js';
@@ -20,7 +21,11 @@ export default {
   build(p, b) {
     const X = p.width / 2, H = p.height, T = KIND[p.kind], yF = -(AIR + T), pin = X + HB + PLAY, w = pin - 2;             // w: leaf up to the middle of the window
     const c = { p, b, X, H, T, yF, pin, w, m: rails(H) };
-    fixed(c); leaf(c); house(c); info(c);
+    fixed(c); leaf(c); house(c); orderHouseFixings(b);
+    const hinges = b.hardwareItems.filter((e) => e.id === 'teeHinge').length;
+    b.article('hingeBolt6', 3 * hinges, 'three through the long blade of every hinge');
+    b.article('houseScrew5', 4 * hinges, 'four in the short blade of every hinge, 60 mm long');
+    info(c);
   },
 };
 

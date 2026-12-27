@@ -1,6 +1,7 @@
 // Acoustic slat wall: panels of 15 laths 15 × 27 with gaps of about 13 mm, screwed from behind to cross laths. Black felt or cloth
 // between the laths takes up sound; on battens with mineral wool behind, it does that for voices as well. The panels are hung with
 // screws in the gaps, where nobody sees them.
+import { orderHouseFixings } from './fixings.js';
 import { axes } from '../../blocks/basis.js';
 import { finishParameter, number } from '../../blocks/parameters.js';
 
@@ -26,7 +27,7 @@ export default {
     const nC = Math.ceil((H - 200) / 560) + 1, zs = Array.from({ length: nC }, (_, i) => 40 + (i * (H - 80 - CW)) / (nC - 1));
     const at = panels.map(([a, e]) => { const q = Math.max(1, Math.round((e - a) / 4)); return [a + q, e - q].map((i) => i * s); });   // screws: in a gap at a quarter of the panel
     const c = { p, b, A, W, H, wool, N, s, k, v, panels, zs, free: [['free', 'right'].includes(p.ends), ['free', 'left'].includes(p.ends)], at };
-    panelsOnWall(c); if (wool) battens(c); ends(c); info(c);
+    panelsOnWall(c); if (wool) battens(c); ends(c); orderHouseFixings(b); info(c);
   },
 };
 

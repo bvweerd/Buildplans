@@ -430,6 +430,13 @@
     "Haystack chicken coop": "Kippenhok hooiberg"
   },
   "model": {
+    "Wood screw {0} mm": "Houtschroef {0} mm",
+    "three through the long blade of every hinge": "drie door het lange blad van elk scharnier",
+    "four in the short blade of every hinge": "vier in het korte blad van elk scharnier",
+    "Carriage bolt M{0} with washer and nut": "Slotbout M{0} met ring en moer",
+    "Frame bolt M{0} × {1} into the house": "Kozijnbout M{0} × {1} in het huis",
+    "with plug": "met plug",
+    "Structural screw {0} mm": "Constructieschroef {0} mm",
     "bevel the top outwards so water runs off": "schuin de bovenkant naar buiten af, zodat water wegloopt",
     "Each leaf": "Elke vleugel",
     "on this leaf only": "alleen op deze vleugel",

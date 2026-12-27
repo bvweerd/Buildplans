@@ -569,7 +569,7 @@ export class Builder {
    * as: long direction of the hardware · size: [length, width, thickness] in mm
    * leafId: assembly of the door or window a hinge carries, when the hinge is set outside that assembly
    */
-  hardware({ id, pos, n, as, size = [60, 30, 3], label = '', colour = '#3b3b3b', count = 1, explanation, hingeAxis = null, group = null, pin = null, shape = true, leafId = undefined }) {
+  hardware({ id, pos, n, as, size = [60, 30, 3], label = '', colour = '#3b3b3b', count = 1, explanation, hingeAxis = null, group = null, pin = null, shape = true, leafId = undefined, crop = false }) {
     this.article(id, count, explanation ?? label, { withPlace: true });
     const N = norm(n), A = norm(as), B = cross(N, A), [l, w, t] = size;
     const corner = (a, c) => add(pos, add(mul(A, a * l / 2), mul(B, c * w / 2)));
@@ -579,7 +579,7 @@ export class Builder {
     // hinges: hinge axis + group (one door/lid) for the check "all hinges on one axis"
     const sch = HINGES.has(id);
     const grp = group ?? (this._asm?.length ? `asm${this._asm[this._asm.length - 1].start}` : explanation ?? label);
-    (this.hardwareItems ??= []).push({ id, pos, n: N, as: A, size, label: d.hardware.label, explanation, part: d, ...(sch ? { hingeAxis: norm(hingeAxis ?? as), group: grp, pin: pin ?? pos, ...(leafId != null ? { leafId } : {}) } : {}) });
+    (this.hardwareItems ??= []).push({ id, pos, n: N, as: A, size, label: d.hardware.label, explanation, part: d, ...(crop ? { crop } : {}), ...(sch ? { hingeAxis: norm(hingeAxis ?? as), group: grp, pin: pin ?? pos, ...(leafId != null ? { leafId } : {}) } : {}) });
     if (shape) hardwareShape(this, { id, pos, n: N, as: A, size, hingeAxis: sch ? norm(hingeAxis ?? as) : null, pin: pin ?? null });
     return d;
   }

@@ -1,6 +1,7 @@
 // Panelled ceiling (innertak): tongue-and-groove boards on battens under joists that are there already. The battens (glespanel
 // 28 × 70, 300 mm apart) go across the joists, the boards along them, screwed out of sight through the tongue. 10 mm stays free at
 // every wall for swelling; a cover strip nailed to the wall hides that gap.
+import { orderHouseFixings } from './fixings.js';
 import { axes } from '../../blocks/basis.js';
 import { tongueBoards } from '../../blocks/boarded.js';
 import { finishParameter, number } from '../../blocks/parameters.js';
@@ -25,7 +26,7 @@ export default {
     const nJ = Math.max(2, Math.floor((W - 90) / cc) + 1), us = Array.from({ length: nJ }, (_, i) => (W - (nJ - 1) * cc) / 2 + i * cc);
     const nB = Math.ceil((L - 2 * GAP - BW) / PITCH) + 1, ws = Array.from({ length: nB }, (_, i) => GAP + BW / 2 + (i * (L - 2 * GAP - BW)) / (nB - 1));
     const c = { p, b, A, W, L, cc, us, ws };
-    battens(c); boards(c); strips(c); info(c);
+    battens(c); boards(c); strips(c); orderHouseFixings(b); info(c);
   },
 };
 

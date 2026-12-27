@@ -188,6 +188,11 @@ hardware:   # Byggmax 2026-11-30 (krok-och-ogla, katting, vinkeljarn); "från" p
   tiltFitting:  {unit: pair, name: "Shoe cabinet tilt fitting (pivot with stop), pair", name_sv: "Skoskåpsbeslag / vippbeslag, par", price_st: 89, remark: "estimate 2026-12-27; furniture fitting shops"}
   ruleJointHinge: {name: "Rule joint hinge for a drop leaf (klaffgångjärn), one leaf longer", name_sv: "Klaffbordsgångjärn", price_st: 49, remark: "estimate 2026-12-27"}
   lidStay:     {unit: pair, name: "Lid stay / gas strut for chest lid, pair (holds the lid open, slows the closing)", name_sv: "Lockstöd / gasfjäder för lock, par", price_st: 249, remark: "indicative; soft-close for children's chests"}
+  houseScrew5:   {name: "Structural screw 5 mm, each", name_sv: "Konstruktionsskruv 5 mm, styck", price_st: 1.5, remark: "estimate 2026-12-27"}
+  houseScrew6:   {name: "Structural screw 6 mm, each (masonry: with plug)", name_sv: "Konstruktionsskruv 6 mm, styck (murverk: med plugg)", price_st: 3, remark: "estimate 2026-12-27"}
+  houseScrewBlack: {name: "Wood screw 4.5 mm, black, each", name_sv: "Träskruv 4,5 mm svart", price_st: 1, remark: "estimate 2026-12-27"}
+  houseBolt10:   {name: "Frame bolt M10 × 180 into the house, each (masonry: with plug)", name_sv: "Karmbult M10x180 (murverk: med plugg)", price_st: 25, remark: "estimate 2026-12-27"}
+  hingeBolt6:    {name: "Carriage bolt M6 with washer and nut, galvanised", name_sv: "Vagnsbult M6 med bricka och mutter", price_st: 5, remark: "estimate 2026-12-27"}
   frameScrew:    {name: "Frame screw (karmskruv) 5 × 100, with adjusting screw", name_sv: "Karmskruv 5x100", price_st: 6, remark: "indicative"}
   panelPin:      {name: "Finishing nails (dyckert) 1.6 × 40, box", name_sv: "Dyckert 1,6x40", price_st: 39, remark: "indicative"}
   windowHinge: {unit: pair, name: "Window hinge, pair", name_sv: "Fönstergångjärn par", price_st: 129, remark: "indicative"}

@@ -430,6 +430,13 @@
     "Haystack chicken coop": "Hönshus som höstack"
   },
   "model": {
+    "Wood screw {0} mm": "Träskruv {0} mm",
+    "three through the long blade of every hinge": "tre genom det långa bladet på varje gångjärn",
+    "four in the short blade of every hinge": "fyra i det korta bladet på varje gångjärn",
+    "Carriage bolt M{0} with washer and nut": "Vagnsbult M{0} med bricka och mutter",
+    "Frame bolt M{0} × {1} into the house": "Karmbult M{0} × {1} in i huset",
+    "with plug": "med plugg",
+    "Structural screw {0} mm": "Konstruktionsskruv {0} mm",
     "bevel the top outwards so water runs off": "fasa ovansidan utåt så att vattnet rinner av",
     "Each leaf": "Varje blad",
     "on this leaf only": "bara på det här bladet",

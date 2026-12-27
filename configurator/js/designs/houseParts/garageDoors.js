@@ -1,6 +1,7 @@
 // Pair of side-hung garage doors (slagportar) in an opening that is already there: a frame of 95 × 95, two leaves with a braced frame
 // 45 × 95 and upright boards, long strap hinges on hook bolts, and drop bolts that hold every leaf, open as well as closed. An open
 // leaf is a sail of about 2.5 m²: without a bolt in the ground the wind tears it off or throws it against a car or a child.
+import { orderHouseFixings } from './fixings.js';
 import { axes, panel } from '../../blocks/basis.js';
 import { framedPanelDoor } from '../../blocks/door.js';
 import { finishParameter, fixMatParameter, number, WIND_QP, windParameter } from '../../blocks/parameters.js';
@@ -20,7 +21,7 @@ export default {
   build(p, b) {
     const X = p.width / 2, H = p.height, vb = FT + (p.insulated ? LINING : 0), c = { p, b, A: axes(b), X, H, vb, z0: GROUND, z1: H - 5, lw: X - PLAY - SEAM / 2 };
     frame(c); for (const s of [-1, 1]) leaf(c, s); stops(c);
-    surroundings(c); strength(c); info(c);
+    surroundings(c); orderHouseFixings(b); strength(c); info(c);
   },
 };
 
@@ -66,7 +67,7 @@ function leaf({ p, b, X, H, vb, z0, z1, lw }, s) {
   if (p.insulated) lining(A, { lw, z0, z1, rails });
   for (const [i, [a, e]] of rails.entries()) {
     const z = (a + e) / 2 - (i === 1 ? 20 : 0);                       // clear of the joint in the lining
-    b.hardware({ id: 'strapHinge', pos: A.p(STRAP / 2 - 5, -BT, z), n: A.d(0, -1, 0), as: A.d(1, 0, 0), hingeAxis: [0, 0, 1], pin: A.p(-PLAY / 2, -BT, z), size: [STRAP, 40, 5], label: 'strap hinge', explanation: 'on all three rails, bolted through boards and frame; turn the top hook upside down, so nobody can lift the leaf off' });
+    b.hardware({ id: 'strapHinge', pos: A.p(STRAP / 2 - 5, -BT, z), n: A.d(0, -1, 0), as: A.d(1, 0, 0), hingeAxis: [0, 0, 1], pin: A.p(-PLAY / 2, -BT, z), size: [STRAP, 40, 5], crop: true, label: 'strap hinge', explanation: 'on all three rails, bolted through boards and frame; turn the top hook upside down, so nobody can lift the leaf off' });
     // through the middle of a board, so none of them splits
     const mid = boards.map((d) => (A.extent(d, 'u')[0] + A.extent(d, 'u')[1]) / 2), near = (u) => mid.reduce((m, x) => (Math.abs(x - u) < Math.abs(m - u) ? x : m));
     for (const u of [50, 290, 470].map(near)) b.bolt({ pos: A.p(u, -BT, z), dir: A.d(0, 1, 0), clamp: BT + vb, d: 10, label: 'strap hinge–leaf' });
