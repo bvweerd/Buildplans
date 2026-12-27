@@ -193,6 +193,12 @@ export const SEARCH_WORDS = {
   dressingTable: { en: 'dressing table with mirror, vanity', nl: 'kaptafel met spiegel, toilettafel, make up tafel', sv: 'sminkbord med spegel, toalettbord' },
   changingDresser: { en: 'dresser with changing top, baby changing table', nl: 'ladekast met verschoonopzet, commode, verschoontafel, baby', sv: 'byrå med skötbord, skötbyrå, bebis' },
   kidsTable: { en: 'children’s table, kids play table', nl: 'kindertafel, speeltafel', sv: 'barnbord, lekbord' },
+  mudKitchen: { en: 'mud kitchen, outdoor play kitchen for children, sand and water', nl: 'modderkeuken, buitenkeuken voor kinderen, speelkeuken, zand en water', sv: 'utekök för barn, lerkök, lekkök ute, sand och vatten' },
+  playKitchen: { en: 'play kitchen, toy kitchen, indoor, stove and oven', nl: 'speelkeuken, kinderkeuken, speelgoedkeuken, fornuis', sv: 'barnkök, lekkök, leksakskök, spis och ugn' },
+  dollHouse: { en: 'doll\'s house 1:12, dolls house, dollhouse, miniature', nl: 'poppenhuis, 1:12, poppen, miniatuur', sv: 'dockskåp, dockhus, 1:12, dockor' },
+  bookDisplay: { en: 'children\'s book rack, covers forward, book display, bookshelf for kids', nl: 'boekenrek voor kinderen, kaften naar voren, voorleesrek, boekendisplay', sv: 'bokställ för barn, omslagen fram, bokhylla, bokdisplay' },
+  balanceCourse: { en: 'balance course, balance beam, stepping stones, obstacle course', nl: 'evenwichtsparcours, evenwichtsbalk, stapblokken, balanceren', sv: 'balansbana, balansbom, klivklossar, hinderbana' },
+  seesaw: { en: 'seesaw, teeter totter, rocker for children', nl: 'wip, tuinwip, wipwap, speeltoestel', sv: 'gungbräda, vippgunga, lekredskap' },
   nightstand: { en: 'bedside table, night stand', nl: 'nachtkastje, nachttafel', sv: 'sängbord, nattduksbord' },
   chestOfDrawers: { en: 'chest of drawers, dresser', nl: 'ladekast, commode', sv: 'byrå, lådhurts' },
   wardrobe: { en: 'wardrobe with doors, closet, clothes cupboard', nl: 'garderobekast met deuren, kledingkast', sv: 'garderob med dörrar, klädskåp' },
@@ -257,6 +263,14 @@ export const SEARCH_WORDS = {
   nativity: { en: 'nativity stable, Christmas crib', nl: 'kerststal, kerst', sv: 'julkrubba, krubba, jul' },
   midsummerPole: { en: 'midsummer pole, maypole', nl: 'midzomerstang, majstang, meiboom', sv: 'midsommarstång, majstång, midsommar' },
   crayfishParty: { en: 'extra long crayfish party table', nl: 'kräftskiva tafel, extra lang, kreeftenfeest, lange tafel', sv: 'långbord för kräftskiva, kräftor' },
+  // Household
+  recyclingCabinet: { en: 'recycling cabinet with tilting fronts, waste sorting, recycling bins, household waste, trash, packaging, compost bin indoors', nl: 'afvalscheidingskast met kantelfronten, afval scheiden, prullenbak, vuilnisbak, recycling, verpakkingen, gft', sv: 'källsorteringsskåp med utfällbara luckor, källsortering, sopsortering, soptunna inomhus, förpackningar, matavfall' },
+  broomCabinet: { en: 'broom cabinet, cleaning cupboard, broom cupboard, mop, vacuum cleaner, ironing board', nl: 'bezemkast, schoonmaakkast, werkkast, dweil, stofzuiger, strijkplank', sv: 'städskåp, skurskåp, kvast, mopp, dammsugare, strykbräda' },
+  pantryCabinet: { en: 'pantry cabinet, larder, food cupboard, jars, preserves, spice rack', nl: 'voorraadkast, provisiekast, voorraad, potten, weckpotten, kruidenrek', sv: 'skafferiskåp, skafferi, matförvaring, burkar, konserver, kryddhylla' },
+  laundryHamper: { en: 'laundry sorter with bags and lid, laundry basket, laundry hamper, dirty washing', nl: 'wassorteerder met zakken en deksel, wasmand, wasbox, vuile was', sv: 'tvättsorterare med säckar och lock, tvättkorg, tvättsortering, smutstvätt' },
+  foldingClothesHorse: { en: 'folding drying rack indoors, clothes horse, clothes airer, drying laundry', nl: 'inklapbaar droogrek binnen, wasrek, droogmolen voor binnen, was drogen', sv: 'fällbar torkställning inomhus, torkvinda, tvättställning, torka tvätt' },
+  keyCabinet: { en: 'key cabinet behind a picture or mirror, key box, key holder, hallway', nl: 'sleutelkast achter een foto of spiegel, sleutelkastje, sleutelrek, hal', sv: 'nyckelskåp bakom tavla eller spegel, nyckelskåp, nyckelhängare, hall' },
+  monitorRiser: { en: 'monitor riser for the desk, monitor stand, screen shelf, computer screen, desk organiser', nl: 'monitorverhoger voor het bureau, beeldschermverhoger, monitorstandaard, scherm, bureau', sv: 'skärmhylla för skrivbordet, skärmhöjare, monitorställ, datorskärm, skrivbord' },
 
   // Water and larger things in the yard
   jetty: { en: 'removable trestle jetty, bathing jetty, boat jetty, dock, pier, swimming, lake', nl: 'uitneembare bokkensteiger, zwemsteiger, aanlegsteiger, steiger, vlonder, meer', sv: 'löstagbar bockbrygga, badbrygga, brygga, båtbrygga, sjö, bada' },

@@ -152,6 +152,13 @@ hardware:   # Byggmax 2026-11-30 (krok-och-ogla, katting, vinkeljarn); "från" p
   acousticFelt: {name: "Acoustic felt of polyester (PET) 9 mm, black, fire class B-s1,d0, per m²", name_sv: "Akustikfilt PET 9 mm svart per m²", price_st: 200, remark: "estimate; complete slat panels cost 235–400 kr/m² (Bauhaus and Jula 2026-12-27)"}
   acousticCloth: {name: "Acoustic cloth, black, open weave, fire class B-s1,d0, per m²", name_sv: "Akustiktyg svart per m²", price_st: 69, remark: "estimate, no shop price looked up"}
   # small hardware (groups 1/2) – indicative prices Byggmax/Clas Ohlson 2026-12
+  gnPan:       {name: "Stainless steel pan GN 1/2, 100 mm deep", name_sv: "Kantin GN 1/2 djup 100 mm, rostfri", price_st: 99, remark: "estimate, no shop price looked up (restaurant supplier or kitchen shop)"}
+  woodKnob:    {name: "Wooden knob Ø40 with screw from behind", name_sv: "Träknopp Ø40 med skruv", price_st: 25, remark: "estimate, no shop price looked up"}
+  pivotPin:    {name: "Steel dowel Ø6 × 40, pivot of a small door", name_sv: "Cylindrisk pinne 6 × 40 mm, stål", price_st: 3, remark: "estimate, no shop price looked up"}
+  magnetCatchSmall: {name: "Magnetic door catch, 2 kg, in a closed housing", name_sv: "Magnetlås 2 kg", price_st: 19, remark: "estimate, no shop price looked up"}
+  playHandle:  {name: "Hand grip for play equipment, metal or plastic, with screws, each", name_sv: "Handtag för lekställning, styck", price_st: 65, remark: "estimate, no shop price looked up; grip Ø25–35 mm"}
+  seesawAxle:  {name: "Pivot set: M16 threaded rod 340 mm, 2 cap nuts, washers and a steel bushing tube Ø21.3 × 2.6 × 135", name_sv: "Gungbrädeaxel: gängstång M16, kupolmuttrar, brickor och rör", price_st: 150, remark: "estimate, no shop price looked up (hardware shop)"}
+  oldTyre:     {name: "Half a used car tyre, as damper in the ground", name_sv: "Halvt begagnat bildäck", price_st: 25, remark: "estimate; a tyre shop often gives them away"}
   hookSmall:         {name: "Coat hook (double), black metal", name_sv: "Klädkrok dubbel svart", price_st: 39, remark: "indicative"}
   toolHook: {name: "Tool hook / S-hook for slat wall", name_sv: "Verktygskrok", price_st: 15, remark: "indicative"}
   # kitchen garden and yard (harvest table, soil sieve, hand cart, tool cabinet) – dated prices, "estimate" = not looked up
@@ -327,6 +334,13 @@ hardware:   # Byggmax 2026-11-30 (krok-och-ogla, katting, vinkeljarn); "från" p
   worktopConnector: {name: "Worktop connector (tension bolt 150 mm) for a joint in the worktop", name_sv: "Bänkskivebeslag / skarvbeslag", price_st: 39, remark: "indicative; 3 per seam + glue or sealant"}
   slidingDoorHardware: {unit: pair, name: "Fridge front sliding-door guide (set, supplied with the fridge)", name_sv: "Glidskena för integrerad kyl", price_st: 0, remark: "comes with the built-in fridge"}
   plinthGrille: {name: "Ventilation grille in the plinth (aluminium, 500 × 80)", name_sv: "Ventilationsgaller för sockel", price_st: 99, remark: "indicative; under a fridge or oven"}
+  # household furniture (recycling cabinet, laundry sorter, key cabinet, monitor riser), 2026-12-27
+  sortingBin:  {name: "Sorting bin 20 l, 338 × 246 × 330 mm", name_sv: "Sorteringskärl 20 l 338×246×330 mm", price_st: 100, remark: "Jula Hard Head 20 l, 79.92 kr excl. VAT, 2026-12-27; check the size of the bin you buy"}
+  tiltStay:    {name: "Stay for a tilting front (strap or chain with two screws), each", name_sv: "Stoppband för tiltlucka, med skruv", price_st: 29, remark: "estimate 2026-12-27"}
+  laundryBag:  {name: "Laundry bag of cotton or polyester with loops, ± 60 l", name_sv: "Tvättsäck med öglor ca 60 l", price_st: 79, remark: "estimate 2026-12-27; measure the loops against the hooks"}
+  cupHook:     {name: "Cup hook, brass-plated, 25 mm", name_sv: "Skruvkrok mässing 25 mm", price_st: 3, remark: "estimate 2026-12-27; sold in packs of 10"}
+  pivotWasher: {name: "Washer M8 between two turning legs, each", name_sv: "Bricka M8 mellan benen, styck", price_st: 1, remark: "estimate 2026-12-27; 2 mm, as under the nut"}
+  feltPads:    {name: "Self-adhesive felt pads, sheet", name_sv: "Möbeltassar filt, ark", price_st: 29, remark: "estimate 2026-12-27"}
 
 other:
   glueLine_outside: {name: "Exterior wood glue D3", content_ml: 750, price: 79.95, ml_per_connection: 5}
