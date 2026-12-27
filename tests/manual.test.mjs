@@ -13,7 +13,6 @@ const EXCEPTIONS = {
   mirrorSheet: 'the list counts m²',
   mortiseLock: 'one lock set: case, faceplate, two handles and strike plate each have their own place',
   rimLock: 'one lock set: case, faceplate, two handles and strike plate each have their own place',
-  footPad: 'sold per set: the swing set needs one set for its four posts',
 };
 /** Settings with hardware that the defaults do not have. */
 const MORE = { polytunnel: [{ width: 6000 }], 'polytunnel-gothic': [{ width: 6000 }] };

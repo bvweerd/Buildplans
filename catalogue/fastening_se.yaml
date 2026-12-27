@@ -112,7 +112,8 @@ hardware:   # Byggmax 2026-11-30 (krok-och-ogla, katting, vinkeljarn); "från" p
   bracket40:   {name: "Corner bracket 40×40×20 (small, for narrow parts)", name_sv: "Vinkelbeslag 40x40x20", price_st: 5.95, remark: "indicative"}
   hinge75: {name: "Hinge 75 mm galvanised (inside)", name_sv: "Gångjärn elzink 75 mm", price_st: 25, remark: "Byggmax 2-pack 49.95 kr incl. screws"}
   teeHinge:  {name: "external T-hinge (Dacromet)", name_sv: "T-gångjärn T-424 Habo", price_st: 121, remark: "Byggmax 121 kr (check the pack)"}
-  footPad:  {unit: set, name: "Ground anchor / anchoring set (5 pcs)", name_sv: "Förankringssats Hestraplattan", price_st: 26}
+  postIron:  {name: "Flat post iron 40 × 8 × 500 for casting in concrete, hot-dip galvanised, each", name_sv: "Plintjärn 40x8x500 varmförzinkat", price_st: 159, remark: "Beijer Bygg 2026-12-27: 159 kr each for 500 mm; other shops from 39 kr (Montano)"}
+  ironBolt:  {name: "Hexagon bolt M10 × 120 with nut and two large washers, hot-dip galvanised", name_sv: "Sexkantsskruv M10x120 med mutter och brickor, varmförzinkad", price_st: 25, remark: "estimate, no shop price looked up"}
 
   # roof and doors (shed) – Hornbach/Bauhaus 2026-12-01; "indicative" = estimate
   shingle:      {name: "Rectangular roof shingle, black, 2 m² per pack", name_sv: "Takshingel Precit rektangulär svart 2 m²/pkt", price_st: 238, remark: "Hornbach 119 kr/m²; min. roof pitch 14°"}
