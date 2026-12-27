@@ -69,6 +69,7 @@ function joints(c) {
   const { b, t, H, xB, xA, y } = c, zc = Math.round(ZCORD * H);
   for (const side of [-1, 1]) {
     b.bolt({ pos: [side * (xA + t), 0, H / 2], dir: [-side, 0, 0], clamp: 2 * t + WASHER, d: 8, label: 'pivot: outer leg–washer–inner leg (lock nut, not too tight)' });
+    b.article('pivotWasher', 1, 'between the two legs, on the carriage bolt');
     const ends = /** @type {[number, number][]} */ ([[xA, y(1, ZCORD)], [xB, y(-1, ZCORD)]]);
     for (const [x, ym] of ends) b.hole({ pos: [side * (x + t), ym, zc], dir: [-side, 0, 0], d: 7, L: t, label: 'hole Ø7 for the cord (knot on the outside of the leg)' });
     b.chain(ends.map(([x, ym]) => [side * (x + t / 2), ym, zc]));
