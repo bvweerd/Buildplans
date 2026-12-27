@@ -58,14 +58,14 @@ function frame(k) {
 /** Lower shelf of boards with drain gaps on the side rails. */
 function shelf({ b, zS, xs }) {
   b.begin('Shelf', 'boards with a gap, screwed from below through the side rails');
-  layer(axes(b), { name: 'Shelf board', size: `${T}x120`, s: [-xs, xs], r: [Y.front + LD, Y.end], surface: zS, gap: GAP, outside: true, visible: 'upper', extra: { remark: 'round the edges' } });
+  layer(axes(b), { name: 'Shelf board', size: `${T}x120`, s: [-xs, xs], r: [Y.front + LD, Y.end], surface: zS, gap: GAP, outside: true, visible: 'upper', label: undefined, extra: { remark: 'round the edges' } });
   b.end();
 }
 
 function worktop({ b, p, zw, bx }) {
   const A = axes(b), W = p.width / 2;
   b.begin('Worktop', 'boards with a gap; the two middle boards stop at the opening for the pan; screwed from below');
-  const board = (s, r) => layer(A, { name: 'Worktop board', size: `${T}x120`, s, r, surface: zw, outside: true, visible: 'upper', extra: { remark: 'round the edges, sand smooth' } });
+  const board = (s, r) => layer(A, { name: 'Worktop board', size: `${T}x120`, s, r, surface: zw, outside: true, visible: 'upper', label: undefined, extra: { remark: 'round the edges, sand smooth' } });
   board([-W, W], [0, Y.a]);
   for (const s of [[-W, bx - PAN.w / 2], [bx + PAN.w / 2, W]]) for (const r of [[Y.a + GAP, Y.a + GAP + 120], [Y.b, Y.b + 120]]) board(s, r);
   board([-W, W], [Y.c, Y.end]);

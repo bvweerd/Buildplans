@@ -5,7 +5,7 @@ import { cross, dot, norm } from '../core/geo.js';
  * poly: corners of one face in world coordinates; n: normal towards the other face; as: length direction of the piece.
  * The sheet plan takes the rectangle round the outline.
  */
-export function sheetPart(b, { name, kind, thickness, poly, n, as, remark, visible }) {
+export function sheetPart(b, { name, kind, thickness, poly, n, as, remark, visible = undefined }) {
   const U = norm(as), V = cross(norm(n), U);
   const span = (a) => Math.max(...poly.map((p) => dot(p, a))) - Math.min(...poly.map((p) => dot(p, a)));
   const l = span(U), w = span(V);
