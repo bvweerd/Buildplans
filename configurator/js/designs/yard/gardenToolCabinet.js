@@ -35,8 +35,8 @@ function carcass({ b, X, yv, ya, zT }) {
   postFrame(b, { X, yv, ya, zT, rail: '45x45', sides: [FLOOR, 950], front: { top: true, z: [FLOOR] }, rear: { top: true, z: [FLOOR, 950, 1560] } });
   b.end();
   b.begin('Walls', 'upright boards, screwed from inside through the rails');
-  for (const s of [-1, 1]) lathWall(axes(b, { o: [s * X, 0, 0], u: [0, 1, 0], v: [s, 0, 0] }), { name: 'Side board', size: '22x95', u0: yv, u1: ya + T, z0: 60, top: zT, rows: (y) => [FLOOR + 22, 972, zT(Math.min(Math.max(y, yv), ya)) - 23], gap: 2 });
-  lathWall(axes(b, { o: [0, ya, 0], u: [1, 0, 0], v: [0, 1, 0] }), { name: 'Rear board', size: '22x95', u0: -X, u1: X, z0: 60, top: () => zT(ya), rows: () => [FLOOR + 22, 972, 1582, zT(ya) - 23], gap: 2 });
+  for (const s of [-1, 1]) lathWall(axes(b, { o: [s * X, 0, 0], u: [0, 1, 0], v: [s, 0, 0] }), { name: 'Side board', size: '22x95', u0: yv, u1: ya + T, z0: 60, top: zT, rows: (y) => [FLOOR + 22, 972, zT(Math.min(Math.max(y, yv), ya)) - 23], gap: 1, closed: true });
+  lathWall(axes(b, { o: [0, ya, 0], u: [1, 0, 0], v: [0, 1, 0] }), { name: 'Rear board', size: '22x95', u0: -X, u1: X, z0: 60, top: () => zT(ya), rows: () => [FLOOR + 22, 972, 1582, zT(ya) - 23], gap: 1, closed: true, within: [-X, X] });
   b.end();
 }
 

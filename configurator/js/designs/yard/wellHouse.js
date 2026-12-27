@@ -39,9 +39,9 @@ function walls({ b, p, X, yv, ya, zT }) {
   b.end();
   b.begin('Walls', 'upright boards, screwed from inside through the rails');
   const rows = (y) => [22, ...mid.map((z) => z + 22), zT(y) - 23];
-  for (const s of [-1, 1]) lathWall(axes(b, { o: [s * X, 0, 0], u: [0, 1, 0], v: [s, 0, 0] }), { name: 'Side board', size: '22x95', u0: yv, u1: ya, z0: 15, top: zT, rows: (y) => rows(Math.min(Math.max(y, yv), ya)), gap: 2 });
-  lathWall(axes(b, { o: [0, yv, 0], u: [1, 0, 0], v: [0, -1, 0] }), { name: 'Front board', size: '22x95', u0: -X - T, u1: X + T, z0: 15, top: () => zT(yv), rows: () => rows(yv), gap: 2 });
-  lathWall(axes(b, { o: [0, ya, 0], u: [1, 0, 0], v: [0, 1, 0] }), { name: 'Rear board', size: '22x95', u0: -X - T, u1: X + T, z0: 15, top: () => zT(ya + T), rows: () => rows(ya), gap: 2 });
+  for (const s of [-1, 1]) lathWall(axes(b, { o: [s * X, 0, 0], u: [0, 1, 0], v: [s, 0, 0] }), { name: 'Side board', size: '22x95', u0: yv, u1: ya, z0: 15, top: zT, rows: (y) => rows(Math.min(Math.max(y, yv), ya)), gap: 1, closed: true });
+  lathWall(axes(b, { o: [0, yv, 0], u: [1, 0, 0], v: [0, -1, 0] }), { name: 'Front board', size: '22x95', u0: -X - T, u1: X + T, z0: 15, top: () => zT(yv), rows: () => rows(yv), gap: 1, closed: true, within: [-X, X] });
+  lathWall(axes(b, { o: [0, ya, 0], u: [1, 0, 0], v: [0, 1, 0] }), { name: 'Rear board', size: '22x95', u0: -X - T, u1: X + T, z0: 15, top: () => zT(ya + T), rows: () => rows(ya), gap: 1, closed: true, within: [-X, X] });
   b.end();
 }
 
@@ -57,7 +57,7 @@ function insulate({ b, X, yv, ya, zT }) {
     for (let i = 0; i < n; i++) {
       const u0 = a + i * w, u1 = u0 + w, part = at(u0, u1);
       b.part({ name, section: '17x95', groups: ['panel'], ...part, rip: w < 94.99 ? w : undefined, ripCuts: 1 });
-      for (const [pos, dir] of rows((u0 + u1) / 2)) b.screw({ pos, dir, through: 17, receive: P, insertion: 24, type: 'woodScrew', label: 'lining board–rail' });
+      for (const u of w >= 70 ? [u0 + 18, u1 - 18] : [(u0 + u1) / 2]) for (const [pos, dir] of rows(u)) b.screw({ pos, dir, through: 17, receive: P, insertion: 24, type: 'woodScrew', label: 'lining board–rail' });
     }
   };
   // front and rear between the posts, the sides between those linings
@@ -118,8 +118,9 @@ function lid(k) {
 }
 
 /** Brackets that hold the house to the slab, on the inside of the side bottom rails. */
-function feet({ b, X, yv, ya }) {
-  for (const s of [-1, 1]) for (const y of [yv + 120, ya - 120]) b.angleBracket({ c: [s * (X - P), y, 0], nA: [-s, 0, 0], nB: [0, 0, 1], id: 'footingAnchor40', leg: [40, 90], wide: 65, explanation: 'anchor to the slab round the well cover (concrete screw)' });
+function feet({ b, warm, X, yv, ya }) {
+  const x = X - P - (warm ? 17 : 0);                              // on the lining when there is one: the screws go on into the rail
+  for (const s of [-1, 1]) for (const y of [yv + 120, ya - 120]) b.hardware({ id: 'footingAnchor40', pos: [s * x, y, 20], n: [-s, 0, 0], as: [0, 1, 0], size: [90, 40, 2.5], label: 'anchor bottom rail on the slab', explanation: 'angle anchor on the inside of each side: anchor screws into the bottom rail, 1 concrete screw in the slab' });
   b.article('concreteScrew', 4, 'the brackets on the slab');
 }
 

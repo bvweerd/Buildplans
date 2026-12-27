@@ -106,7 +106,7 @@ function ends(k) {
   }
 }
 
-/** Two sloped uprights bolted to the inside of the beams, with the grip on their front face. */
+/** Two sloped uprights bolted to the inside of the beams, with the grip on their rear face. */
 function handle(k) {
   const { b, p, X, yb } = k, a = (60 * Math.PI) / 180, c = Math.cos(a), s = Math.sin(a);
   const x0 = X + 75, z0 = Z0 + H / 2, top = p.handle + 22;
@@ -121,11 +121,11 @@ function handle(k) {
   const zm = 560;
   b.block({ name: 'Handle brace', section: '45x70', min: [at(zm, 0) - 22, -yb + 45, zm - 35], max: [at(zm, 0) + 23, yb - 45, zm + 35] });
   for (const e of [-1, 1]) for (const dz of [-18, 18]) b.screw({ pos: [at(zm + dz, 0), e * yb, zm + dz], dir: [0, -e, 0], through: 45, receive: 2 * yb - 90, insertion: 55, type: 'structuralScrew5', label: 'upright–handle brace' });
-  // the grip lies against the front face of the uprights, flush with their tops
-  const zg = p.handle, n = [s, 0, -c], u = [c, 0, s];
-  const G = (t, o, y) => [at(zg, 35) + u[0] * t + n[0] * o, y, zg + u[2] * t + n[2] * o];
+  // the grip lies against the rear face of the uprights: pulling presses it on, the screws only hold it in place
+  const zg = p.handle, n = [-s, 0, c], u = [c, 0, s];
+  const G = (t, o, y) => [at(zg, -35) + u[0] * t + n[0] * o, y, zg + u[2] * t + n[2] * o];
   b.part({ name: 'Grip', section: '45x45', poly: [G(-22, 0, -yb - 40), G(23, 0, -yb - 40), G(23, 0, yb + 40), G(-22, 0, yb + 40)], n, as: [0, 1, 0], length: 2 * yb + 80, remark: 'round all four edges well (radius 10 mm)' });
-  for (const e of [-1, 1]) for (const t of [-14, 2]) b.screw({ pos: G(t, 45, e * (yb - 22.5)), dir: n.map((v) => -v), through: 45, receive: 70, insertion: 35, type: 'structuralScrew5', label: 'grip–upright' });
+  for (const e of [-1, 1]) for (const t of [0, 14]) b.screw({ pos: G(t, 45, e * (yb - 22.5)), dir: n.map((v) => -v), through: 45, receive: 70, insertion: 35, type: 'structuralScrew5', label: 'grip–upright' });
   b.end();
 }
 

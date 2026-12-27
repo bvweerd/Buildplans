@@ -128,7 +128,7 @@ function back(k) {
     b.part({ name: 'Back stile', section: '45x70', poly, n: [1, 0, 0], as: norm([0, tb, 1]), length: (zTop - zRB) / cb, angleA: BACK, angleB: BACK, remark: 'bottom level, top with a plumb face against the back rail' });
     const zm = zRB + 60;
     b.bolt({ pos: [s ? s * Xi : x1, yF(zm) + STILE / 2, zm], dir: [s ? -s : -1, 0, 0], clamp: 90, d: 10, label: 'seat rail–back stile' });
-    b.screw({ pos: [s ? s * (xr - 45) : x1, yF(zm + 30) + STILE / 2, zm + 40], dir: [s ? s : -1, 0, 0], through: 45, receive: 45, insertion: 35, type: 'structuralScrew5', label: 'back stile–seat rail (from inside)' });
+    for (const dy of [-18, 16]) b.screw({ pos: [s ? s * (xr - 45) : x1, yF(zm + 40) + STILE / 2 + dy, zm + 40], dir: [s ? s : -1, 0, 0], through: 45, receive: 45, insertion: 35, type: 'structuralScrew5', label: 'back stile–seat rail (from inside)' });
     for (const dz of [28, 66]) b.screw({ pos: [(x0 + x1) / 2, yF(zr + dz), zr + dz], dir: [0, 1, 0], through: yPf - yF(zr + dz), receive: 45, insertion: 36, type: 'structuralScrew5', label: 'back stile–back rail' });
   }
   const d = [0, sb, cb], nF = [0, -cb, sb], o = [0, yF(SEAT), SEAT];
