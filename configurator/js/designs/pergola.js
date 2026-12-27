@@ -209,7 +209,13 @@ export const trellis = { // #36
       b.glue(1);
       for (const z of [zLower + 22.5, zUpper + 22.5]) { const n = Math.max(2, Math.round((xb - xa) / 400)); for (let i = 0; i <= n; i++) { const q = searchSpot(xa + 80 + (i * (xb - xa - 160)) / n, z, 'x'); if (q) b.screw({ pos: [q[0], yl, q[1]], dir: [0, 1, 0], through: 84, receive: 70, insertion: 25, type: 'deckScrew', label: 'cover strip–rail (stainless, countersunk)' }); } }
     }
-    for (const s2 of [1, -1]) b.hardware({ id: 'footPad', pos: [s2 * (X - pw / 2), 0, 0], n: [0, 0, -1], as: [1, 0, 0], size: [120, 120, 6], colour: '#555', label: 'base plate', explanation: 'anchor the posts (or post spike/post base, or 60 cm in the ground with gravel)' });
+    // the iron stands on edge against the wind on the screen; two bolts far apart hold the post upright
+    for (const s2 of [1, -1]) {
+      b.hardware({ id: 'postIron', pos: [s2 * X, 0, 122], n: [s2, 0, 0], as: [0, 0, 1], size: [245, 40, 8], colour: '#555', label: 'ground anchor', explanation: 'on the outside of each post with two bolts, 255 mm in the concrete' });
+      for (const z of [70, 215]) b.hole({ pos: [s2 * X, 0, z], dir: [-s2, 0, 0], d: 10, L: pw, label: 'bolt M10 × 120 through ground anchor and post' });
+    }
+    b.article('ironBolt', 4, 'two per post through the ground anchor');
+    b.article('concreteFooting', 2, 'one under each post, with the ground anchor cast in');
     b.bending({ name: 'Post (wind on the screen)', L: H, t: pw, w: pw, n: 1, P: 0.5 * (2 * X) * H * 1e-6 * 300, kind: 'cantilever', consequence: 'high' });
     b.size('front', [-X - 30, 0, H + 45], [X + 30, 0, H + 45], 'h', 'upper', 0);
     b.size('front', [-X, 0, 0], [-X, 0, H + 45], 'v', 'left', 0);
@@ -219,7 +225,7 @@ export const trellis = { // #36
     b.step('Cut posts, rails and capping rail. Make the frame flat on the ground: rails between the posts (2 structural screws per end).');
     b.step('Lay the first layer of slats at 45° over the frame (start with a slat through a corner, use a spacer block), cut the ends flush with the edge and screw them onto the frame.');
     b.step('Lay the second layer square to the first and fix every crossing (small screw or stainless rivet + exterior glue).');
-    b.step('Cover strip: cut four battens with mitres and screw them all round over the slat ends (stainless, countersunk). Screw the capping rail onto the posts, stand the screen up and anchor the posts.');
+    b.step('Cover strip: cut four battens with mitres and screw them all round over the slat ends (stainless, countersunk). Screw the capping rail onto the posts, stand the screen up, bolt a ground anchor to the outside of each post and cast it in a concrete footing.');
   },
 };
 

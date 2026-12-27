@@ -193,7 +193,8 @@ function report(k) {
   const own = b.parts.reduce((t, d) => t + (d.length * d.t * d.w) / 1e9, 0) * 450 + R.m2 * 5, kg = Math.max(60, Math.ceil(((1.6 * F * R.zMax * 0.52) / X / 9.81 - own) / 4 / 10) * 10);
   b.infoLine('Footings', `4 pieces, at least ${kg} kg of concrete each (${Math.ceil(kg / 25)} bags of 25 kg), against wind on the side`);
   b.tilt({ name: 'wind on the side (garden)', P: F, armLoad: R.zMax * 0.52, armWeight: X, extraKg: Math.round(R.m2 * 5) + 2 * 2 * kg, advice: 'Heavier footings or a wider outhouse.' });
-  for (const s of [1, -1]) for (const e of [1, -1]) b.hardware({ id: 'footPad', pos: [s * (X - S / 2), e * (Y - 60), 0], n: [0, 0, -1], as: [0, 1, 0], size: [120, 45, 6], colour: '#555', label: 'ground anchor', explanation: 'under the ends of the outer skids, in concrete' });
+  for (const s of [1, -1]) for (const e of [1, -1]) b.hardware({ id: 'postIron', pos: [s * (X - S), e * (Y - 90), 80], n: [-s, 0, 0], as: [0, 0, 1], size: [160, 40, 8], colour: '#555', label: 'ground anchor', explanation: 'on the inside of the outer skids and the joist above, 4 anchor screws each; 340 mm in the concrete' });
+  b.article('anchorBolt', 1, 'the ground anchors on skid and joist');
   b.article('concreteFooting', 4, 'one under each corner, with the ground anchor cast in');
   b.infoLine('Outside dimension (W × D × H)', `${Math.round(pW)} × ${Math.round(D)} × ${Math.round(R.zMax)} mm, roof ${Math.round(R.width)} × ${Math.round(R.depth)} mm`);
   b.infoLine('Inside (W × D)', `${2 * (X - S)} × ${2 * (Y - S)} mm, ${Math.round(2 * (Y - S) - BENCH)} mm in front of the seat box`);

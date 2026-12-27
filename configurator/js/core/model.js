@@ -11,7 +11,7 @@ import { add, sub, mul, dot, cross, len, norm, mean, inside, bounds } from './ge
 /** Hinges: within one group (door, lid, window) they have to share one axis. */
 const HINGES = new Set(['hinge75', 'teeHinge', 'strapHinge', 'exteriorHinge', 'windowHinge', 'cupHinge']);
 /** Hardware that always needs a place on the drawing (through b.hardware). */
-const PLACE_BOUND = new Set(['barnRail', 'barnHanger', 'railStop', 'floorGuide', 'flushPull', 'magnetCatch', 'bracket70', 'bracket40', 'lidStay', 'postShoe', 'postShoe96', 'joistShoe', 'windowOpener', 'hinge75', 'teeHinge', 'strapHinge', 'exteriorHinge', 'windowHinge', 'espagnolette', 'cabinHook', 'mortiseLock', 'rimLock', 'pullHandle', 'hasp', 'towerBolt', 'castor', 'castor100', 'routerPlate', 'safetySwitch', 'starKnob', 'hookSmall', 'liftingEye', 'swingBracket', 'foldingConsole', 'candleCup', 'footPad', 'footingAnchor40', 'footingAnchor65', 'flushBolt', 'cupHinge', 'legrabox_m', 'legrabox_k', 'legrabox_c', 'legrabox_f', 'drawerRunner', 'levelFoot', 'shelfPin', 'cabinetHanger', 'barHandle', 'barHandle320', 'aventos_hk', 'cabinetConnector', 'worktopConnector', 'slidingDoorHardware', 'plinthGrille', 'mirror45x60', 'mirrorSheet']);
+const PLACE_BOUND = new Set(['barnRail', 'barnHanger', 'railStop', 'floorGuide', 'flushPull', 'magnetCatch', 'bracket70', 'bracket40', 'lidStay', 'postShoe', 'postShoe96', 'joistShoe', 'windowOpener', 'hinge75', 'teeHinge', 'strapHinge', 'exteriorHinge', 'windowHinge', 'espagnolette', 'cabinHook', 'mortiseLock', 'rimLock', 'pullHandle', 'hasp', 'towerBolt', 'castor', 'castor100', 'routerPlate', 'safetySwitch', 'starKnob', 'hookSmall', 'liftingEye', 'swingBracket', 'foldingConsole', 'candleCup', 'postIron', 'footingAnchor40', 'footingAnchor65', 'flushBolt', 'cupHinge', 'legrabox_m', 'legrabox_k', 'legrabox_c', 'legrabox_f', 'drawerRunner', 'levelFoot', 'shelfPin', 'cabinetHanger', 'barHandle', 'barHandle320', 'aventos_hk', 'cabinetConnector', 'worktopConnector', 'slidingDoorHardware', 'plinthGrille', 'mirror45x60', 'mirrorSheet']);
 
 const EPS = 0.01;
 
@@ -101,7 +101,7 @@ export const hardwareParts = (model) => model.hardwareShapes ?? [];
 /** What one place of hardware adds to the shopping list: 1, 0 for the second half of a piece or pair, 0.5 for one of a pair. */
 export const piecesAt = (model, d) => model._pieces?.get(d) ?? 1;
 /** Fixings to the ground (post base, ground anchor): in the manual they go with the part they hold, wherever the design makes them. */
-export const GROUND_FIXINGS = new Set(['footPad', 'postShoe', 'postShoe96', 'footingAnchor40', 'footingAnchor65', 'groundScrew76']);
+export const GROUND_FIXINGS = new Set(['postIron', 'postShoe', 'postShoe96', 'footingAnchor40', 'footingAnchor65', 'groundScrew76']);
 /** Other shapes: cushions, roofing felt, glass, insulation, a wall for orientation. */
 export const otherShapes = (model) => model.otherShapes ?? [];
 /** Everything that is drawn, in the order it was made. */

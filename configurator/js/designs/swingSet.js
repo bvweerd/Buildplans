@@ -50,8 +50,11 @@ export default {
     }
     // anchors: the posts stand in concrete
     for (const sx of [1, -1]) for (const sy of [1, -1]) {
-      b.hardware({ id: 'footPad', pos: [sx * (Xp - 47.5), sy * yF, 0], n: [0, 0, -1], as: [0, 1, 0], size: [120, 90, 6], colour: '#555', label: 'ground anchor', explanation: 'on every post, set in a concrete footing', count: sx > 0 && sy > 0 ? 1 : 0 });
+      const up = [0, -sy * Math.sin(rad(p.legAngle)), Math.cos(rad(p.legAngle))], at = (/** @type {number} */ h) => [sx * Xp, sy * yF + up[1] * h, up[2] * h];
+      b.hardware({ id: 'postIron', pos: at(85), n: [sx, 0, 0], as: up, size: [170, 40, 8], colour: '#555', label: 'ground anchor', explanation: 'on the outside of every post with two bolts, 330 mm below it; a bolt through the lowest hole holds it in the concrete' });
+      for (const h of [70, 140]) b.hole({ pos: at(h), dir: [-sx, 0, 0], d: 10, L: 95, label: 'bolt M10 × 120 through ground anchor and post' });
     }
+    b.article('ironBolt', 12, 'two per post through the ground anchor, and one through the lowest hole of every anchor, in the concrete');
     b.article('concreteFooting', 4, 'one footing per post, with the ground anchor cast in; top of the concrete 200 mm below the lawn');
 
     // strength: 200 kg on every swing at once is heavier than the test of the standard; the biggest moment as a point load in the middle
@@ -86,7 +89,7 @@ export default {
     b.step('Cut the posts: both ends parallel at the splay angle. Cut one, check it, and use it as a template. Also cut the ends of the cross rail and head rail at the same angle.');
     b.step('For each A-frame lay two posts on the ground, lay the cross rail and head rail on them (dimensions from the drawing) and drill Ø11 for the carriage bolts. Bolt the centre post on the inside against both rails.');
     b.step('Screw the two beam parts together (structural screws, staggered). Stand the A-frames up with two people, lay the beam on them and fix it on each A-frame with 4 countersunk screws 8 mm from above. Screw the knee braces to centre post and beam.');
-    b.step('Dig four holes, put the frame level, screw the ground anchors to the posts and fill the holes with concrete to 200 mm below the lawn. Let it harden for a week, then fill up with soil and bark or sand.');
+    b.step('Dig four holes, put the frame level, bolt the ground anchors to the outside of the posts and fill the holes with concrete to 200 mm below the lawn. Let it harden for a week, then fill up with soil and bark or sand.');
     b.step('Bolt the swing brackets under the beam at the drawn distances. Make the seats: drill four holes Ø14, round all edges and sand smooth. Hang the ropes and set both seats level, at least 350 mm above the ground.');
     b.step('Cap or recess all bolt ends within reach, and hang a test load of an adult on every swing before the children use it.');
   },

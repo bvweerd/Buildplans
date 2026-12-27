@@ -37,7 +37,7 @@ export function hardwareShape(b, e) {
     cylinder(b, 'hingePin', add(add(p, mul(n, t)), mul(a, -45)), a, 9, 90, DARK);
   }
   if (id === 'teeHinge') heads([[-l * 0.35, 0], [0, 0], [l * 0.35, 0]]);
-  if (['hasp', 'towerBolt', 'flushBolt', 'cabinHook', 'foldingConsole', 'footPad', 'castor', 'castor100', 'mortiseLock', 'rimLock'].includes(id)) heads([[-l * 0.4, 0], [l * 0.4, 0]]);
+  if (['hasp', 'towerBolt', 'flushBolt', 'cabinHook', 'foldingConsole', 'castor', 'castor100', 'mortiseLock', 'rimLock'].includes(id)) heads([[-l * 0.4, 0], [l * 0.4, 0]]);
   switch (id) {
     case 'hinge75': case 'exteriorHinge': case 'windowHinge': case 'teeHinge': {
       // hinge knuckle (pin) along the hinge axis, at the pin position (usually the edge of the door or lid)
@@ -127,8 +127,9 @@ export function hardwareShape(b, e) {
       smallBlock(b, 'anchor leg on the footing', add(add(pos, mul(at, -(atAs ? l : w) / 2)), mul(n, 45)), n, at, 90, atAs ? w : l, t);
       break;
     }
-    case 'footPad': {
-      for (const s of [-1, 1]) smallBlock(b, 'post base cheek', add(pos, mul(W, (s * l) / 2 - s * 3)), mul(n, -1), W, w, 150, 4);
+    case 'postIron': {
+      // flat iron of 500: `size` is the leg on the timber (up along `as`), the rest goes down into the concrete
+      smallBlock(b, 'anchor leg in the concrete', add(pos, mul(as, -250)), as, n, 500 - l, w, t);
       break;
     }
     case 'safetySwitch': {

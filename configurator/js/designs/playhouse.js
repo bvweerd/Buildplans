@@ -191,7 +191,8 @@ function report(k) {
   const hR = zT(0) + 25, area = (2 * (X + over) * (hR - 70)) / 1e6, F = Math.round(WIND_QP.garden * 1000 * 1.1 * area * 0.8);
   // the two footings on the lifting side (± 60 kg each) work at twice the lever arm
   b.tilt({ name: 'wind on the long side (garden)', P: F, armLoad: hR * 0.52, armWeight: Y, extraKg: Math.round(m2 * 11) + 2 * 2 * 60, advice: 'Heavier footings or a deeper house.' });
-  for (const s of [1, -1]) for (const e of [1, -1]) b.hardware({ id: 'footPad', pos: [s * (X - 22.5), e * (Y - 60), 0], n: [0, 0, -1], as: [0, 1, 0], size: [120, 45, 6], colour: '#555', label: 'ground anchor', explanation: 'under the ends of the outer skids, in concrete', });
+  for (const s of [1, -1]) for (const e of [1, -1]) b.hardware({ id: 'postIron', pos: [s * (X - 45), e * (Y - 90), 80], n: [-s, 0, 0], as: [0, 0, 1], size: [160, 40, 8], colour: '#555', label: 'ground anchor', explanation: 'on the inside of the outer skids and the joist above, 4 anchor screws each; 340 mm in the concrete' });
+  b.article('anchorBolt', 1, 'the ground anchors on skid and joist');
   b.article('concreteFooting', 4, 'one under each corner, with the ground anchor cast in');
   reportPermit(b, { m2: (4 * (X + TB) * (Y + TB)) / 1e6, ridge: hR });
   b.infoLine('Outside dimension (W × D × H)', `${Math.round(2 * (X + TB + over))} × ${Math.round(2 * yE)} × ${Math.round(hR)} mm`);
