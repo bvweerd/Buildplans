@@ -8,7 +8,7 @@ import { finishParameter, number } from '../blocks/parameters.js';
 import { volume } from '../core/geo.js';
 
 const P = 45, T = 21, RH = 69, GAP = 18, FLOOR = 60;        // post, boards, rail height, gap between slats, lowest rail
-const LIFT = 50;                                            // N at the front edge: the most a lid may need (EN 71-1)
+const LIFT = 50;                                            // N at the front edge: the most a lid may need (rule of thumb)
 
 export default {
   id: 'laundryHamper', name: 'Laundry sorter with bags and lid', sv: 'Tvättsorterare med påsar och lock', category: 'Bathroom & sauna', outside: false,

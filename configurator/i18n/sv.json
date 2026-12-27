@@ -14649,6 +14649,12 @@
     "takes an A{0} print": "rymmer en A{0}-bild",
     "the beads cover {0} mm of its edge": "listerna täcker {0} mm av kanten",
     "Washer M8 between two turning legs, each": "Bricka M8 mellan två vridbara ben, styck",
-    "between the two legs, on the carriage bolt": "mellan de två benen, på vagnsbulten"
+    "between the two legs, on the carriage bolt": "mellan de två benen, på vagnsbulten",
+    "angle bracket {0} (together, on {1} of the {2}): centre at {3} mm": "vinkelbeslag {0} (tillsammans, på {1} av {2}): centrum vid {3} mm",
+    "angle bracket {0} (together, on {1} of the {2}): centre at {3}": "vinkelbeslag {0} (tillsammans, på {1} av {2}): centrum vid {3}",
+    "anchor on footing (together, on {0} of the {1}): centre at {2}": "förankring på plinten (tillsammans, på {0} av {1}): centrum vid {2}",
+    "gable wind bracing strip (together, on {0} of the {1}): centre at {2}": "vindstagsband gavel (tillsammans, på {0} av {1}): centrum vid {2}",
+    "on {0} of the {1}": "på {0} av {1}",
+    "together": "tillsammans"
   }
 }

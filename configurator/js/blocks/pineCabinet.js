@@ -5,6 +5,7 @@
 import { axes, distribution, fasten, panel } from './basis.js';
 import { dowelJoint } from './dowel.js';
 import { countHinges } from './kitchenCabinet.js';
+import { screwType } from './parameters.js';
 import { WALLS } from './wallHanging.js';
 import { template } from '../language.js';
 
@@ -53,12 +54,26 @@ export function sidePanels(c, z0 = 0) {
   for (const s of [-1, 1]) glued(b, { name: 'Side panel', min: [s > 0 ? xi : -X, yF, z0], max: [s > 0 ? X : -xi, yB, H], along: 'z', extra: { visible: 'front' } });
 }
 
-/** Upright back boards over sides, top and bottom, screwed on from behind (no screw in sight). */
+/** Upright back boards over sides, top and bottom, screwed on from behind (no screw in sight). Returns the boards. */
 export function backBoards(c, z0 = PLINTH) {
   const { b, A, X, H, yB } = c;
   b.begin('Back panel', 'upright boards 15 × 95, screwed on from behind');
-  panel(A, { name: 'Back panel board', size: '15x95', s: [z0, H], r: [-X, X], surface: yB, side: 1, direction: 'standing', distribution: 'equal', gap: 2, fastening: 'rear', label: 'back panel–carcass', filter: /Side panel|Partition|[Rr]ail|^Top|^Bottom|[Ss]helf/ });
+  const boards = panel(A, { name: 'Back panel board', size: '15x95', s: [z0, H], r: [-X, X], surface: yB, side: 1, direction: 'standing', distribution: 'equal', gap: 2, fastening: 'rear', label: 'back panel–carcass', filter: /Side panel|Partition|[Rr]ail|^Top|^Bottom|[Ss]helf/ });
   b.end();
+  return boards;
+}
+
+/**
+ * Screws the back boards into rails that are put in after the back is on (from behind, like the rest of the back).
+ * boards: as made by panel(); deep: thickness of the rails.
+ */
+export function screwIntoRails(c, boards, deep = T) {
+  const { b, yB, H } = c, insertion = Math.max(9, Math.min(30, deep - 5));
+  for (const d of boards) {
+    const xs = [...d.lower, ...d.upper].map((v) => v[0]);
+    fasten(b, { r0: Math.min(...xs), r1: Math.max(...xs), s0: 0, s1: H, rear: (s, x) => [x, yB - 6, s], rOf: (v) => v[0], except: boards, filter: /Hook rail/,
+      place: (s, x) => b.screw({ pos: [x, yB + TB, s], dir: [0, -1, 0], through: TB, receive: deep, insertion, type: screwType(TB + insertion, false), label: 'back panel–carcass (from behind)' }) });
+  }
 }
 
 /** Loose shelf on four pins between x0 and x1. */

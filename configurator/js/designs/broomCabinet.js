@@ -1,6 +1,6 @@
 // Broom cabinet: tall and narrow, one bay to the floor plinth for broom, mop, vacuum cleaner and ironing board with hooks on
 // rails, and a column of shelves beside it for bottles and cloths; doors of glued pine boards, screwed to the wall.
-import { anchorToWall, backBoards, fixedBoard, glued, pineDoor, pineFrame, pinShelf, PLINTH, plinthBoard, sidePanels, T, TB, wallRail } from '../blocks/pineCabinet.js';
+import { anchorToWall, backBoards, fixedBoard, glued, pineDoor, pineFrame, pinShelf, PLINTH, plinthBoard, screwIntoRails, sidePanels, T, TB, wallRail } from '../blocks/pineCabinet.js';
 import { dowelJoint } from '../blocks/dowel.js';
 import { finishParameter, number } from '../blocks/parameters.js';
 import { ownWeight, wallParameter } from '../blocks/wallHanging.js';
@@ -35,12 +35,15 @@ export default {
       c.bay = s > 0 ? [-c.xi, xp - T / 2] : [xp + T / 2, c.xi];
     }
     carcass(c);
-    shelves(c);
+    // the order of building (and of the manual): the back goes on before what it holds or what would fall out
+    const back = backBoards(c);
     hookRails(c);
-    backBoards(c);
-    const kg = ownWeight(b);
+    screwIntoRails(c, back);
+    const closed = ownWeight(b);
     const door = doors(c);
-    finish(c, kg, door);
+    const hung = ownWeight(b);
+    shelves(c);
+    finish(c, closed + ownWeight(b) - hung, door);
   },
 };
 

@@ -34,11 +34,13 @@ export default {
     Object.assign(c, { p, two, bays: two ? [[-c.xi, -T / 2], [T / 2, c.xi]] : [[-c.xi, c.xi]] });
     c.levels = shelfLevels(p);
     carcass(c);
-    shelves(c);
+    // the order of building (and of the manual): the loose shelves go in last, when the back is on
     backBoards(c);
-    const kg = ownWeight(b);
+    const closed = ownWeight(b);
     const door = doors(c);
-    finish(c, kg, door);
+    const hung = ownWeight(b);
+    shelves(c);
+    finish(c, closed + ownWeight(b) - hung, door);
   },
 };
 

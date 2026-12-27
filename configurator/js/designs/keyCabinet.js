@@ -4,6 +4,7 @@
 import { axes, panel } from '../blocks/basis.js';
 import { dowelJoint } from '../blocks/dowel.js';
 import { finishParameter, number } from '../blocks/parameters.js';
+import { screwIntoRails } from '../blocks/pineCabinet.js';
 import { wallParameter, WALLS } from '../blocks/wallHanging.js';
 
 const T = 21, D = 69, TB = 15, ST = 69, PT = 9, LAP = 10;   // boards; depth of the box; back; door frame width; panel and its overlap
@@ -25,8 +26,9 @@ export default {
     const A = axes(b), X = p.width / 2, H = p.height, yB = -TB, yF = yB - D;
     const c = { p, b, A, X, H, xi: X - T, yB, yF };
     box(c);
+    const boards = back(c);
     hooks(c);
-    back(c);
+    screwIntoRails(c, boards, TB);
     door(c);
     finish(c);
   },
@@ -43,12 +45,13 @@ function box(c) {
   b.end();
 }
 
-/** Back boards over box and hook rails. */
+/** Back boards over the box; the hook rails follow and are screwed through them. */
 function back(c) {
   const { b, A, X, H, yB } = c;
   b.begin('Back panel', 'upright boards 15 × 95, screwed on from behind into the box and the hook rails');
-  panel(A, { name: 'Back panel board', size: '15x95', s: [0, H], r: [-X, X], surface: yB, side: 1, direction: 'standing', distribution: 'equal', gap: 2, fastening: 'rear', label: 'back panel–carcass', filter: /Side panel|^Top|^Bottom|Hook rail/ });
+  const boards = panel(A, { name: 'Back panel board', size: '15x95', s: [0, H], r: [-X, X], surface: yB, side: 1, direction: 'standing', distribution: 'equal', gap: 2, fastening: 'rear', label: 'back panel–carcass', filter: /Side panel|^Top|^Bottom/ });
   b.end();
+  return boards;
 }
 
 /** Rails with cup hooks; the back boards are screwed into them from behind. */
