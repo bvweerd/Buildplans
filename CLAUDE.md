@@ -44,8 +44,9 @@ same result (`configurator/js/app/migrate.js`, `tests/links.test.mjs`). Never ed
    check is green. Compare with the same thing online (Byggmax, Bauhaus, IKEA, byggbeskrivning); deviate only on purpose.
    Check in the UI too: drawings legible, nothing outside the sheet, every choice changes the preview, longest texts in
    Dutch and Swedish fit. Every assembly you make separately has its own drawing (`b.begin`/`b.end`).
-4. **Before every commit** (also in CI; run them separately, not through a pipe): `npm test`, `npm run check`,
-   `npm run snapshot`, `npm run types`, `npm run layers`, `npm run translation`; after a UI change `npm run uitest`; after a
+4. **Before every commit** `npm run quick`: types, layers, translation, unit tests, and check, snapshot, manual and model texts
+   for the designs the change touches (shared code: all of them). CI runs everything for every design; not through a pipe.
+   After a new or renamed design `npm run register`; after a UI change `npm run uitest`; after a
    change to the manual, steps or assemblies `npm run manualcheck`, also with `UI_LANG=nl` and `UI_LANG=sv`. At the defaults
    every red message and every yellow "adjusted" counts as a fault.
 5. **A deliberate design change**: first the code commit, then `npm run snapshot -- --update` in its own commit that names

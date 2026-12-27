@@ -5,6 +5,8 @@ see [CLAUDE.md](../CLAUDE.md). Browser tools and texts run in English; `UI_LANG=
 
 | Command | What |
 |---|---|
+| `npm run quick` | before a commit: every check below except the UI test, for the designs your work since `main` touches |
+| `node tools/changed.mjs` | which designs that are, and through which files |
 | `npm test` | unit tests: share links of every version, parameters, strength |
 | `npm run check` | every design at its defaults + 40 random settings (± 1 min); `node tools/check.mjs bookcase sideboard -n 300` for some |
 | `npm run snapshot` | every design (defaults + 6 fixed settings) equal to `tools/snapshot.json`; `-- --update` records it again |
@@ -31,4 +33,7 @@ gh workflow run review.yml --ref <branch> -f designs="fence terrace" -f variants
 gh run download <run id>       # images, manual pages, missing texts, and gallery + snapshot to copy into the branch
 ```
 
-`tools/lib.mjs` (catalogue, designs, random settings) and `tools/server.mjs` (web server, browser) are shared helpers.
+`check`, `snapshot`, `translationgaps` and `uitest` take `--shard 2/4`: the second of four equal parts, for a runner per part.
+
+Shared helpers: `tools/lib.mjs` (catalogue, designs, random settings), `tools/server.mjs` (web server, browser), `tools/pool.mjs`
+(work queue over the processor cores) and `tools/imports.mjs` (which modules a file needs).

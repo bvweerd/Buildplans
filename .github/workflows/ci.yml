@@ -15,7 +15,7 @@ concurrency:
 
 jobs:
   check:
-    name: Check all designs
+    name: Types, layers, translation
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -26,18 +26,33 @@ jobs:
       - run: npm audit --audit-level=high
       # the vendored browser libraries equal node_modules, and the hash of the import map is right
       - run: npm run vendor -- --check
-      # unit tests: reading share links, …
-      - run: npm test
-      # every design × random settings: no exceptions, no check errors, defaults without red messages
-      - run: npm run check
-      # every design equal to tools/snapshot.json (a deliberate change: npm run snapshot -- --update)
-      - run: npm run snapshot
       # type check (JSDoc)
       - run: npm run types
       # layers with one direction and no import cycles (docs/architecture.md)
       - run: npm run layers
       # every fixed UI text has a Dutch and a Swedish translation (configurator/i18n/)
       - run: npm run translation
+
+  designs:
+    name: ${{ matrix.name }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # unit tests: reading share links, …
+          - { name: Unit tests, run: npm test }
+          # every design × random settings: no exceptions, no check errors, defaults without red messages
+          - { name: Check all designs, run: npm run check }
+          # every design equal to tools/snapshot.json (a deliberate change: npm run snapshot -- --update)
+          - { name: Snapshot, run: npm run snapshot }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: { node-version: 26, cache: npm }
+      - run: npm ci
+      - run: ${{ matrix.run }}
 
   browser:
     name: Manual fits the page
@@ -63,9 +78,13 @@ jobs:
       - run: node tools/images.mjs nightstand
 
   ui:
-    name: UI test
+    name: UI test (${{ matrix.part }}/2)
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
@@ -82,16 +101,17 @@ jobs:
       - if: steps.pw-cache.outputs.cache-hit == 'true'
         run: npx playwright install-deps chromium
       # the tasks a person does: desktop, tablet, phone, every language, keyboard, downloads, wrong input, axe
-      - run: npm run uitest
+      - run: npm run uitest -- --shard ${{ matrix.part }}/2
 
   model-texts:
-    name: Texts from the model translated (${{ matrix.language }})
+    name: Texts from the model translated (${{ matrix.language }} ${{ matrix.part }}/2)
     runs-on: ubuntu-latest
     timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
         language: [nl, sv]
+        part: [1, 2]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
@@ -99,7 +119,7 @@ jobs:
       - run: npm ci
       # every design (default + 10 random settings) through form, tabs, drawings and manual: no text from the model
       # without a translation. With 3 settings about 200 texts of less common choices stayed out of sight.
-      - run: node tools/translationgaps.mjs ${{ matrix.language }} -n 10 --strict
+      - run: node tools/translationgaps.mjs ${{ matrix.language }} -n 10 --strict --shard ${{ matrix.part }}/2
 
   secrets:
     name: Secret scan

@@ -4,13 +4,14 @@
 //
 //   node tools/translationgaps.mjs [nl|sv] [-n 3] [design …]    coverage per language (+ the most common gaps)
 //   node tools/translationgaps.mjs sv --write                   missing keys → tools/out/translation-sv.json
+//   node tools/translationgaps.mjs sv --shard 1/2                the first of two equal parts (CI)
 //   node tools/translationgaps.mjs nl --strict                  exit code 1 when a text is missing (CI)
 import fs from 'node:fs';
-import os from 'node:os';
 import path from 'node:path';
-import { fileURLToPath, pathToFileURL } from 'node:url';
-import { Worker, isMainThread, parentPort, workerData } from 'node:worker_threads';
-import { ROOT, designs, cat, runDesign, rng, random } from './lib.mjs';
+import { pathToFileURL } from 'node:url';
+import { isMainThread, workerData } from 'node:worker_threads';
+import { runPool, serve, takeShard } from './pool.mjs';
+import { ROOT, designs, cat, search, runDesign, rng, random } from './lib.mjs';
 
 const imp = (p) => import(pathToFileURL(path.join(ROOT, p)).href);
 const { setLanguage, t, missing } = await imp('configurator/js/language.js');
@@ -20,7 +21,7 @@ const tabs = await Promise.all(['info', 'saw', 'purchase', 'mounting', 'sales'].
 
 const { partsHtml } = await imp('configurator/js/app/partPanel.js');
 
-const args = isMainThread ? process.argv.slice(2) : workerData.args;
+const args = isMainThread ? process.argv.slice(2) : workerData.args, shard = takeShard(args);
 const language = args.find((a) => a === 'nl' || a === 'sv') ?? 'nl';
 const n = Number(args[args.indexOf('-n') + 1]) || (args.includes('-n') ? 0 : 3);
 const only = args.filter((a, i) => !a.startsWith('-') && a !== language && args[i - 1] !== '-n');
@@ -30,27 +31,20 @@ setLanguage(language, book);
 const OUTPUT = { currency: { currency: 'SEK', rate: 11 }, date: '2026-01-01', idPrefix: 'v' };
 /** @type {Map<string, { n: number, where: Set<string> }>} */
 const holes = new Map();
-let seen = new Set();
 const t0 = Date.now();
 
-// spread over the processor cores: every worker a part of the designs
-const ids = designs.map((o) => o.id).filter((id) => !only.length || only.includes(id));
-const cores = Math.max(1, Math.min(os.cpus().length, 4, ids.length));
-const perWorker = isMainThread ? await Promise.all(Array.from({ length: cores }, (_, i) => new Promise((ok, fail) => {
-  const w = new Worker(fileURLToPath(import.meta.url), { workerData: { args, ids: ids.filter((_, j) => j % cores === i) } });
-  w.on('message', ok); w.on('error', fail);
-}))) : [];
-for (const [k, v] of perWorker.flat()) { const g = holes.get(k); if (g) g.n += v.n; else holes.set(k, v); }
-let errors = 0;
-for (const o of isMainThread ? [] : designs.filter((x) => workerData.ids.includes(x.id))) {
-  // form
-  t(o.description);
-  for (const q of o.parameters) {
-    t(q.label); t(q.group); t(q.hint);
-    for (const at of q.type === 'finish' ? cat.finishes(o.outside) : q.options ?? []) t(at.label);
+/** The texts of one design at some of its settings (i % d === k); 0 = the defaults and the form. */
+function look({ id, k, d }) {
+  const o = search(id), before = new Set(missing()), r = rng(20261210);
+  if (k === 0) {
+    t(o.description);
+    for (const q of o.parameters) {
+      t(q.label); t(q.group); t(q.hint);
+      for (const at of q.type === 'finish' ? cat.finishes(o.outside) : q.options ?? []) t(at.label);
+    }
   }
-  const r = rng(20261210);
-  for (const p of [{}, ...Array.from({ length: n }, () => random(o, r))]) {
+  for (const [i, p] of [{}, ...Array.from({ length: n }, () => random(o, r))].entries()) {
+    if (i % d !== k) continue;
     const x = runDesign(o, p);
     if (!x.r) continue;
     const res = { ...x.r, cat };
@@ -59,20 +53,19 @@ for (const o of isMainThread ? [] : designs.filter((x) => workerData.ids.include
     partsHtml(res, null);   // names of all parts, also hardware and covering: they can be picked
     tabs[1].sawHtml(res, ctx); tabs[2].purchaseHtml(res, ctx); tabs[3].mountingHtml(res, ctx);
     if (res.sales) tabs[4].salesHtml(res);
-    try { makeDrawings(res, OUTPUT); makeManual(res, OUTPUT); } catch (e) { errors++; console.error(`${o.id}: ${e.message}`); }
+    try { makeDrawings(res, OUTPUT); makeManual(res, OUTPUT); } catch (e) { throw new Error(`${id} ${JSON.stringify(p)}: failed while drawing: ${e.message}`); }
   }
-  for (const k of missing()) {
-    if (seen.has(k)) { holes.get(k).n++; continue; }
-    holes.set(k, { n: 1, where: new Set([o.id]) });
-  }
-  seen = new Set(missing());
+  return { id, texts: missing().filter((x) => !before.has(x)) };
 }
-if (!isMainThread) {
-  if (errors) throw new Error(`${errors} times failed while drawing (see above)`);
-  parentPort.postMessage([...holes]);
-  parentPort.close();
-} else {
-// missing() is cumulative: only the first place is kept
+
+if (!isMainThread) serve(look);
+else {
+const ids = only.length ? only : designs.map((o) => o.id), parts = Math.min(n + 1, 4);
+for (const id of ids) search(id);   // a typing error stops here
+for (const { id, texts } of await runPool(import.meta.url, ids.flatMap((id) => Array.from({ length: parts }, (_, k) => ({ id, k, d: parts }))), { args }, shard)) {
+  for (const k of texts) { const g = holes.get(k); if (g) { g.n++; g.where.add(id); } else holes.set(k, { n: 1, where: new Set([id]) }); }
+}
+// a worker reports a text once: the number says in how many workers it was seen
 const list = [...holes].sort((a, b) => b[1].n - a[1].n || a[0].localeCompare(b[0]));
 const keys = Object.keys(book).length;
 console.log(`

@@ -11,6 +11,7 @@ import path from 'node:path';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import { ROOT, startServer, startBrowser } from './server.mjs';
+import { takeShard } from './pool.mjs';
 
 const AXE = fs.readFileSync(createRequire(import.meta.url).resolve('axe-core/axe.min.js'), 'utf8');
 const OUT = path.join(ROOT, 'tools/out/uitest');
@@ -696,8 +697,8 @@ test('a design is loaded when it is chosen: failing, trying again, and the last 
 }, { sizes: ['desktop'] });
 
 // ---------- running ----------
-const words = process.argv.slice(2);
-const chosen = tests.filter((x) => words.every((w) => x.name.includes(w)));
+const words = process.argv.slice(2), shard = takeShard(words);   // --shard 1/2: the first of two equal parts (CI)
+const chosen = tests.filter((x) => words.every((w) => x.name.includes(w))).filter((_, i) => !shard || i % shard.n === shard.k - 1);
 fs.rmSync(OUT, { recursive: true, force: true }); fs.mkdirSync(OUT, { recursive: true });
 const server = await startServer(), browser = await startBrowser(), t0 = Date.now();
 let failed = 0;

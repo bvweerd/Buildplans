@@ -2,28 +2,25 @@
 //   node tools/check.mjs                         all designs, 40 runs each
 //   node tools/check.mjs bookcase sideboard -n 300   only these designs, 300 runs
 //   node tools/check.mjs --seed 7                another series of random settings
+//   node tools/check.mjs --shard 2/4             the second of four equal parts (CI)
 // Output: per design the messages at the defaults and every kind of check error or exception (with an example setting to
 // reproduce it). Exit code 1 when something is wrong.
 import os from 'node:os';
-import { Worker, isMainThread, parentPort, workerData } from 'node:worker_threads';
-import { fileURLToPath } from 'node:url';
+import { isMainThread, workerData } from 'node:worker_threads';
+import { runPool, serve, takeShard } from './pool.mjs';
 
 const args = process.argv.slice(2);
 const opt = (name, std) => { const i = args.indexOf(name); if (i < 0) return std; const v = args[i + 1]; args.splice(i, 2); return Number(v); };
 
 if (isMainThread) {
-  const n = opt('-n', 40), seed = opt('--seed', 1);
+  const n = opt('-n', 40), seed = opt('--seed', 1), shard = takeShard(args);
   const { designs } = await import('./lib.mjs');
   const ids = args.length ? args : designs.map((o) => o.id);
-  // work in pieces: (design, part k of d); with few designs each one is split up
-  const cores = Math.max(1, os.cpus().length), parts = Math.max(1, Math.min(n + 1, Math.ceil(cores / ids.length)));
+  // work in pieces: (design, part k of d), so a large building does not keep one core busy at the end
+  const parts = Math.max(1, Math.min(n, Math.max(4, Math.ceil(3 * os.availableParallelism() / ids.length))));
   const tasks = ids.flatMap((id) => Array.from({ length: parts }, (_, k) => ({ id, k, d: parts })));
-  const chunks = Array.from({ length: Math.min(cores, tasks.length) }, (_, i) => tasks.filter((_, j) => j % cores === i));
   const t0 = Date.now();
-  const looseOnes = (await Promise.all(chunks.map((b) => new Promise((ok, fail) => {
-    const w = new Worker(fileURLToPath(import.meta.url), { workerData: { tasks: b, n, seed } });
-    w.on('message', ok); w.on('error', fail);
-  })))).flat();
+  const looseOnes = await runPool(import.meta.url, tasks, { n, seed }, shard);
   // join the parts of the same design
   const per = new Map();
   for (const r of looseOnes.sort((a, c) => a.k - c.k)) {
@@ -42,12 +39,11 @@ if (isMainThread) {
   }
   const to = res.reduce((s, r) => s + r.runs, 0);
   console.log(`
-${ids.length} design(s), ${to} runs in ${((Date.now() - t0) / 1000).toFixed(1)} s: ${bad ? `${bad} with errors` : 'all clean'}.`);
+${res.length} design(s), ${to} runs in ${((Date.now() - t0) / 1000).toFixed(1)} s: ${bad ? `${bad} with errors` : 'all clean'}.`);
   process.exit(bad ? 1 : 0);
 } else {
   const { search, runDesign, rng, random, isVerifyError, key } = await import('./lib.mjs');
-  const out = [];
-  for (const { id, k, d } of workerData.tasks) {
+  serve(({ id, k, d }) => {
     const o = search(id), r = rng(workerData.seed * 7919 + id.length * 31 + id.charCodeAt(0));
     // part 0 runs the defaults; every part runs run i with i % d === k (same series of settings)
     const std = k === 0 ? runDesign(o, {}) : { messages: [] };
@@ -64,7 +60,6 @@ ${ids.length} design(s), ${to} runs in ${((Date.now() - t0) / 1000).toFixed(1)} 
       const list = x.exception ? [`EXCEPTION ${x.exception.message}`] : x.messages.filter(isVerifyError).map((m) => m.text);
       for (const t of list) { const k = key(t); (errors[k] ??= { count: 0, example: p }).count++; }
     }
-    out.push({ id, k, std: stdError, errors, runs });
-  }
-  parentPort.postMessage(out);
+    return { id, k, std: stdError, errors, runs };
+  });
 }

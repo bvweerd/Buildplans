@@ -4,16 +4,17 @@
 // per group and per case, and compared with tools/snapshot.json.
 //   node tools/snapshot.mjs                     compare (exit code 1 when something differs)
 //   node tools/snapshot.mjs bookcase sideboard  only these designs
+//   node tools/snapshot.mjs --shard 1/2         the first of two equal parts (CI)
 //   node tools/snapshot.mjs --update            record again (after a deliberate change)
 //   node tools/snapshot.mjs --show bookcase 2   normalised JSON of one case (0 = defaults) to stdout
 // A refactor leaves the snapshot unchanged. After a deliberate change: record it in its own commit and name the changed
 // designs in the message.
 import fs from 'node:fs';
-import os from 'node:os';
 import path from 'node:path';
 import crypto from 'node:crypto';
-import { Worker, isMainThread, parentPort, workerData } from 'node:worker_threads';
+import { isMainThread } from 'node:worker_threads';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { runPool, serve, takeShard } from './pool.mjs';
 
 const SCENARIOS = 7;        // defaults + 6 random settings per design
 const SEED = 20261202;
@@ -121,7 +122,7 @@ function sections(x, drawAll) {
 // ---------- main process ----------
 
 if (isMainThread) {
-  const args = process.argv.slice(2);
+  const args = process.argv.slice(2), shard = takeShard(args);
   const update = args.includes('--update');
   const iShow = args.indexOf('--show');
   const ids0 = args.filter((a, i) => !a.startsWith('--') && (iShow < 0 || i < iShow || i > iShow + 2));
@@ -136,15 +137,9 @@ if (isMainThread) {
     process.exit(0);
   }
 
-  const ids = ids0.length ? ids0 : designs.map((o) => o.id);
-  const t0 = Date.now();
-  const cores = Math.max(1, Math.min(os.cpus().length, ids.length));
-  const chunks = Array.from({ length: cores }, (_, i) => ids.filter((_, j) => j % cores === i));
-  const res = (await Promise.all(chunks.map((b) => new Promise((ok, fail) => {
-    const w = new Worker(fileURLToPath(import.meta.url), { workerData: { ids: b } });
-    w.on('message', ok); w.on('error', fail);
-  })))).flat();
-  const fresh = Object.fromEntries(res.map((r) => [r.id, r.hashes]));
+  const t0 = Date.now(), asked = ids0.length ? ids0 : designs.map((o) => o.id);
+  const res = await runPool(import.meta.url, asked.map((id) => ({ id })), {}, shard);
+  const fresh = Object.fromEntries(res.map((r) => [r.id, r.hashes])), ids = asked.filter((id) => fresh[id]);
   const old = fs.existsSync(FILE) ? JSON.parse(fs.readFileSync(FILE, 'utf8')).designs : {};
   const time = `${((Date.now() - t0) / 1000).toFixed(1)} s`;
 
@@ -165,13 +160,12 @@ if (isMainThread) {
     const scenarios = gb.map((h, i) => (h !== ga[i] ? (i === 0 ? 'defaults' : `case ${i}`) : null)).filter(Boolean);
     if (groups.length || scenarios.length) { diff++; console.log(`✗ ${id}: ${groups.join(', ') || '?'} – at ${scenarios.join(', ')}`); }
   }
-  if (!ids0.length) for (const id of Object.keys(old)) if (!fresh[id]) { diff++; console.log(`✗ ${id}: is in the snapshot but no longer exists`); }
+  if (!ids0.length) for (const id of Object.keys(old)) if (!designs.some((o) => o.id === id)) { diff++; console.log(`✗ ${id}: is in the snapshot but no longer exists`); }
   console.log(`
 ${ids.length} design(s) × ${SCENARIOS} cases in ${time}: ${diff ? `${diff} with differences (details: node tools/snapshot.mjs --show <design> <case>)` : 'equal to the snapshot'}.`);
   process.exit(diff ? 1 : 0);
 } else {
-  const out = await rotateScenarios(workerData.ids);
-  parentPort.postMessage(out.map((u) => ({ id: u.id, hashes: summary(u.scenarios) })));
+  serve(async ({ id }) => ({ id, hashes: summary((await rotateScenarios([id]))[0].scenarios) }));
 }
 
 /** Calculates the cases of the given designs (only one case when it is given). */
