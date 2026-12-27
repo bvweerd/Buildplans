@@ -43,7 +43,7 @@ export default {
     const stress = (rh) => (1.5 * q * 1e-3 * bay * span * span * 6 * 1.25) / (8 * S * rh * rh);   // as b.bending does, from the same point load
     const RH = RAFTERS.find((rh) => stress(rh) <= bendingStrength({ t: rh, w: S, duration: 'medium', serviceClass: 3, outdoor: true })) ?? RAFTERS.at(-1);
     const k = { b, p, L, h, ta, ca, sa, zr, xs, q, RH, purlinMax: heavy ? 450 : 600, zn: Z0 + 950, hv: RH / ca };
-    longWall(k, -1); longWall(k, 1); endWall(k, 0); endWall(k, 1); door(k); if (p.passage) passage(k); roof(k); netting(k); anchors(k); report(k);
+    longWall(k, -1); longWall(k, 1); endWall(k, 0); endWall(k, 1); door(k); if (p.passage) passage(k); roof(k); netting(k); report(k);
   },
 };
 
@@ -75,6 +75,7 @@ function longWall(k, side) {
     butt(b, [x1 + S, yc, z + S / 2], [-1, 0, 0], x1 - a, 'stud–wall rail');
     if (i === 0 || last) braces(k, A, i === 0 ? [a, x1] : [x1, a], z, zb);
   });
+  anchors(k, side);
   b.end();
 }
 
@@ -204,7 +205,6 @@ function mesh(k, name, poly, n) {
 /** Mesh on the outside of the frames and the door, and the apron flat on the ground. */
 function netting(k) {
   const { b, p, L, h, zr, door: dr } = k;
-  b.begin('Mesh', 'welded mesh on the outside of all frames, and a strip flat on the ground all round');
   for (const s of [-1, 1]) mesh(k, 'Wall mesh', [[0, s * h, Z0], [L, s * h, Z0], [L, s * h, zr(s * h)], [0, s * h, zr(s * h)]], [0, s, 0]);
   for (const [x, far] of [[0, 0], [L, 1]]) {
     const n = [far ? 1 : -1, 0, 0], half = far ? DOOR / 2 : p.passage ? PASS + S : 0, top = far ? dr.z1 - 30 : PASS_TOP + S;
@@ -218,17 +218,12 @@ function netting(k) {
   b.article('weldedMesh', Math.ceil(k.meshM2 * 10) / 10, 'frames, door, apron and passage, with overlaps');
   b.article('meshStaples', Math.ceil(k.meshM2 / 12), 'every 5 cm along the edges of each frame');
   b.article('meshPin', Math.ceil((2 * L + 2 * h) / 500), 'hold the apron on the ground until grass grows through it');
-  b.end();
 }
 
-/** A footing under every stud of the long walls with a ground anchor cast in: the wind lifts a roof. */
-function anchors(k) {
+/** A ground anchor under every stud of a long wall, cast in its footing: the wind lifts a roof. */
+function anchors(k, side) {
   const { b, h, xs } = k;
-  let first = true;
-  for (const s of [-1, 1]) for (const x of xs) {
-    b.hardware({ id: 'footPad', count: first ? Math.ceil((2 * xs.length) / 5) : 0, pos: [x + S / 2, s * (h - DEEP / 2), Z0], n: [0, 0, -1], as: [1, 0, 0], size: [45, 45, 6], colour: '#555', label: 'ground anchor', explanation: 'under the bottom rail below every stud, cast in its footing' });
-    first = false;
-  }
+  xs.forEach((x, i) => b.hardware({ id: 'footPad', count: side < 0 && i === 0 ? Math.ceil((2 * xs.length) / 5) : 0, pos: [x + S / 2, side * (h - DEEP / 2), Z0], n: [0, 0, -1], as: [1, 0, 0], size: [45, 45, 6], colour: '#555', label: 'ground anchor', explanation: 'under the bottom rail below every stud, cast in its footing' }));
 }
 
 function report(k) {

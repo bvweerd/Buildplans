@@ -85,6 +85,7 @@ function stack(k) {
     b.begin('Partition', 'thin wall between the two chambers, open at the bottom and top');
     rows = boards(k, part, 'Partition board', RAISED, H - CLUSTER, 'grooves on both faces');
     fix(k, rows, part.y0, T, g + T, 9, 'partition–rear spacer');
+    fillers(k, part);
     spacer(spacers[0], 'Front spacer');
     fix(k, rows, spacers[0].y0, g, T, -9, 'front spacer–partition');
     b.end();
@@ -98,6 +99,20 @@ function stack(k) {
   // grooves where they can be seen: on the landing board
   for (let z = -LANDING + 15; z < -5; z += 15) b.cladding({ name: 'Groove', poly: [[-W / 2, back.y0, z], [W / 2, back.y0, z], [W / 2, back.y0, z + 2], [-W / 2, back.y0, z + 2]], n: [0, -1, 0], as: [1, 0, 0], t: 0.3, colour: '#6b5233' });
   Object.assign(k, { back, front, rear, fr });
+}
+
+/** The partition stops short of the roof and the bottom: close the sides there, so the warm air stays in at the top. */
+function fillers(k, l) {
+  const { b, W, H, zr, g } = k, rise = zr(l.y1) - zr(l.y0), spacer = k.layers[0].y1;
+  for (const s of [-1, 1]) {
+    const x0 = s < 0 ? -W / 2 : W / 2 - SPACER, x = s * (W / 2 - SPACER / 2);
+    for (const [z0, z1, top] of /** @type {[number, number, boolean][]} */ ([[0, RAISED, false], [H - CLUSTER, zr(l.y0), true]])) {
+      b.part({ name: 'Side filler', section: '20x120', rip: SPACER, ripCuts: 1, poly: [[x0, l.y0, z0], [x0 + SPACER, l.y0, z0], [x0 + SPACER, l.y0, z1], [x0, l.y0, z1]], n: [0, 1, 0], as: [1, 0, 0], length: SPACER,
+        translate: top ? [[0, 0, 0], [0, 0, 0], [0, 0, rise], [0, 0, rise]] : undefined, remark: 'closes the side beside the partition' });
+      // from the front spacer, which comes on top
+      b.screw({ pos: [x, spacer, top ? (z0 + z1) / 2 : RAISED / 2], dir: [0, 1, 0], through: g, receive: T, insertion: 15, type: 'woodScrew', label: 'front spacer–side filler' });
+    }
+  }
 }
 
 /** Batten behind the back boards: ties them together and carries the box. */

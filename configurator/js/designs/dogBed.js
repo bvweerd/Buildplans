@@ -43,6 +43,9 @@ function frame(k) {
   }
   const chamfer = { direction: [0, -1, 1], size: 35 };
   for (const sx of [-1, 1]) b.block({ name: 'Side board', section: '21x118', visible: 'front', chamfer, min: [sx > 0 ? xi : -xi - T, -W / 2, ZB], max: [sx > 0 ? xi + T : -xi, W / 2, zSide], remark: 'front top corner bevelled' });
+  // a short piece on top of each side board at the back: the side rises to the back, the post stays covered
+  const wing = { direction: [0, -1, 1], size: 45 };
+  for (const sx of [-1, 1]) b.block({ name: 'Side top', section: '21x69', visible: 'front', chamfer: wing, min: [sx > 0 ? xi : -xi - T, yi - 190, zSide], max: [sx > 0 ? xi + T : -xi, W / 2, zBack], remark: 'front top corner bevelled' });
   b.block({ name: 'Back board', section: '21x118', visible: 'front', min: [-xi, yi, ZB], max: [xi, yi + T, zSide] });
   b.block({ name: 'Upper back board', section: '21x69', visible: 'front', min: [-xi, yi, zSide], max: [xi, yi + T, zBack], remark: 'round the top' });
   b.block({ name: 'Front rail', section: '21x69', visible: 'front', min: [-xi, -yi - T, ZB], max: [xi, -yi, zFront], remark: 'round the top: the dog steps over it' });
@@ -51,6 +54,7 @@ function frame(k) {
     for (const sy of [-1, 1]) {
       const zs = sy > 0 ? [ZB + 18, ZB + 58, zSide - 18] : [ZB + 18, ZB + 58, zSide - 40];
       for (const z of zs) fix([sx * (xi - P), sy * (yi - P / 2 - 8), z], [sx, 0, 0], 'corner post–side board (from inside)');
+      if (sy > 0) for (const z of [zSide + 16, zBack - 18]) fix([sx * (xi - P), yi - P / 2 + 8, z], [sx, 0, 0], 'corner post–side top (from inside)');
     }
     for (const z of [ZB + 30, ZB + 95]) fix([sx * (xi - P / 2 + 8), yi - P, z], [0, 1, 0], 'corner post–back board (from inside)');
     for (const z of [zSide + 18, zBack - 18]) fix([sx * (xi - P / 2 - 8), yi - P, z], [0, 1, 0], 'corner post–back board (from inside)');
@@ -106,7 +110,7 @@ function report(k) {
   b.size('side', [0, -W / 2, 0], [0, W / 2, 0], 'h', 'lower', 0);
   b.size('side', [0, W / 2, 0], [0, W / 2, ZS], 'v', 'right', 0);
   b.step('Cut all parts. Bevel the front top corner of the two side boards and round the edges.');
-  b.step('Screw the corner posts to the side boards from inside, then the front rail and the two back boards between the sides.');
+  b.step('Screw the corner posts to the side boards from inside, then the front rail and the two back boards between the sides, and the two side tops at the back.');
   b.step('Glue and screw the cleats inside the front and the back, set the slats on them at equal gaps and screw them from below.');
   b.step('Sand, oil and let dry; put the cushion in.');
 }
