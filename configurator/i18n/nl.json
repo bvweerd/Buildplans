@@ -393,9 +393,7 @@
     "Dog bed with slatted base": "Hondenbed met lattenbodem",
     "Duck and goose house": "Eenden- en ganzenhok",
     "Outdoor cat house": "Buitenkattenhuis",
-    "Walk-in chicken run": "Inloopren voor kippen",
-    "Side filler": "Zijvulstuk",
-    "Side top": "Opzetstuk zijkant"
+    "Walk-in chicken run": "Inloopren voor kippen"
   },
   "model": {
     "bend the inner lath against the blocks of the jig (butt joint centred on a block), screw the blocks on by the plan ({0} screws; the long ones at the feet), bend the outer lath over them and screw it from outside into every block.": "buig de binnenlat tegen de blokken van de mal (stuiknaad midden op een klosje), schroef de klosjes erop volgens het schema ({0} schroeven; de lange bij de voeten), buig de buitenlat erover en schroef hem van buiten in elk klosje.",
@@ -13845,6 +13843,8 @@
     "closes the side beside the partition": "sluit de zijkant naast de tussenwand",
     "Screw the corner posts to the side boards from inside, then the front rail and the two back boards between the sides, and the two side tops at the back.": "Schroef de hoekstijlen van binnen tegen de zijplanken, daarna de voorregel en de twee achterplanken ertussen, en de twee opzetstukken achteraan.",
     "side filler": "zijvulstuk",
-    "side top": "opzetstuk zijkant"
+    "side top": "opzetstuk zijkant",
+    "Side filler": "Zijvulstuk",
+    "Side top": "Opzetstuk zijkant"
   }
 }

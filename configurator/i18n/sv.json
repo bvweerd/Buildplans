@@ -393,9 +393,7 @@
     "Dog bed with slatted base": "Hundsäng med ribbotten",
     "Duck and goose house": "Anka- och gåshus",
     "Outdoor cat house": "Utekattens hus",
-    "Walk-in chicken run": "Hönsgård att gå in i",
-    "Side filler": "Sidoutfyllnad",
-    "Side top": "Sidopåbyggnad"
+    "Walk-in chicken run": "Hönsgård att gå in i"
   },
   "model": {
     "bend the inner lath against the blocks of the jig (butt joint centred on a block), screw the blocks on by the plan ({0} screws; the long ones at the feet), bend the outer lath over them and screw it from outside into every block.": "böj innerribban mot mallens klossar (stumskarv mitt på en kloss), skruva fast klossarna enligt schemat ({0} skruvar; de långa vid fötterna), böj ytterribban över och skruva den utifrån i varje kloss.",
@@ -13789,6 +13787,8 @@
     "closes the side beside the partition": "stänger sidan bredvid mellanväggen",
     "Screw the corner posts to the side boards from inside, then the front rail and the two back boards between the sides, and the two side tops at the back.": "Skruva hörnstolparna inifrån i sidobrädorna, sedan framlisten och de två bakbrädorna mellan sidorna, och de två sidopåbyggnaderna baktill.",
     "side filler": "sidoutfyllnad",
-    "side top": "sidopåbyggnad"
+    "side top": "sidopåbyggnad",
+    "Side filler": "Sidoutfyllnad",
+    "Side top": "Sidopåbyggnad"
   }
 }
