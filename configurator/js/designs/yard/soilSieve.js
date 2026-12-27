@@ -14,7 +14,7 @@ const MESH = {
 const barrow = (p) => p.kind !== 'legs';
 
 export default {
-  id: 'soilSieve', name: 'Soil sieve', sv: 'Jordsåll', category: 'Garden & patio', outside: true,
+  id: 'soilSieve', name: 'Soil sieve', sv: 'Jordsåll', category: 'Kitchen garden', outside: true,
   description: 'Sieve for soil and compost: a flat sieve with handles that you shake on the wheelbarrow, or a standing screen on its own legs that you throw the soil against.',
   parameters: [
     { id: 'kind', label: 'Kind', group: 'Layout', type: 'choice', defaultValue: 'barrow', options: [{ value: 'barrow', label: 'on the wheelbarrow' }, { value: 'legs', label: 'standing screen on legs' }] },

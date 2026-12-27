@@ -15,7 +15,7 @@ const SHEET_LOAD = 2.5;
 const sizes = [145, 170, 195, 220];
 
 export default {
-  id: 'glazedVeranda', name: 'Glazed veranda (preliminary design)', sv: 'Uterum (preliminär)', category: 'Garden & patio', outside: true,
+  id: 'glazedVeranda', name: 'Glazed veranda (preliminary design)', sv: 'Uterum (preliminär)', category: 'Outbuildings', outside: true,
   description: 'Preliminary design of a glazed veranda against the house: timber frame, roof of multiwall sheet and sliding glass bought as a system. Not a drawing to submit or build from unchecked: a structural engineer checks foundation, structure and the fixing to the house, the municipality the permit.',
   parameters: [
     { id: 'sheets', label: 'Width', group: 'Dimensions', type: 'choice', defaultValue: '4', options: [3, 4, 5].map((n) => ({ value: String(n), label: `${n} roof sheets (${Math.round(2 * END + (n - 2) * PITCH + T)} mm)` })), hint: 'whole roof sheets of 1050 mm' },

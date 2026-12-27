@@ -10,7 +10,7 @@ const MATERIAL = { treated: WOOD_OUTSIDE.treated, spruce: { ...WOOD_OUTSIDE.spru
 
 export default {
   id: 'swingBench',
-  category: 'Garden & patio',
+  category: 'Garden furniture',
   name: 'Swing bench with frame',
   sv: 'Hammock / gungställning med bänk',
   outside: true,

@@ -15,7 +15,7 @@ import { norm, rad } from '../core/geo.js';
 const S = 45, KV = { groups: ['structural'] }, PANEL = { groups: ['panel'] }, RH = 70, OV = 180, REB = 15, WIN = 400;
 
 export default {
-  id: 'playhouse', name: 'Playhouse', sv: 'Lekstuga', category: 'Garden & patio', outside: true,
+  id: 'playhouse', name: 'Playhouse', sv: 'Lekstuga', category: 'Play', outside: true,
   description: 'Playhouse on the ground with a wooden floor, a small door, windows and a gable roof. Framed walls with tongue-and-groove boards screwed from the inside.',
   parameters: [
     number('width', 'Width (outside of the walls)', 1550, 2400, 1900, { step: 50 }),

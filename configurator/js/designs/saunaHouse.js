@@ -21,7 +21,7 @@ const HEATERS = {
 };
 
 export default {
-  id: 'saunaHouse', name: 'Sauna building with changing room', sv: 'Bastustuga / bastu', category: 'Garden & patio', outside: true,
+  id: 'saunaHouse', name: 'Sauna building with changing room', sv: 'Bastustuga / bastu', category: 'Outbuildings', outside: true,
   description: 'Timber-framed sauna building on footings: an insulated sauna room with foil, air gap and sauna panel, benches on two levels and a glass door, and a changing room at the entrance. The place and the free zone of the heater are shown; heater, electricity and flue are for professionals.',
   parameters: [
     { id: 'length', label: 'Length (front wall)', group: 'Dimensions', type: 'number', unit: 'mm', min: 4000, max: 5000, step: 100, defaultValue: 4200 },

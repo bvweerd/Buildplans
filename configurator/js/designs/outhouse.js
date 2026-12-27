@@ -16,7 +16,7 @@ const TB = 20, S = 45, OV = 280, OVR = 120, JOIST = 95, BENCH = 560, BOX = 21, K
 const HOLE = { w: 250, d: 330 };
 
 export default {
-  id: 'outhouse', name: 'Outhouse (privy)', sv: 'Utedass', category: 'Garden & patio', outside: true,
+  id: 'outhouse', name: 'Outhouse (privy)', sv: 'Utedass', category: 'Outbuildings', outside: true,
   description: 'Outhouse with a wooden floor, a wide seat box and a boarded door. The container is emptied from outside through a hatch at the rear; a vent pipe above the roof takes the smell away. For a container or a urine-separating insert.',
   parameters: [
     number('width', 'Width (outside of the walls)', 1100, 1800, 1300, { step: 50 }),

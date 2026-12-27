@@ -3,7 +3,7 @@ import { benchParameters, benchGroups, buildBench } from './bench.js';
 
 export default {
   id: 'loungeBench',
-  category: 'Garden & patio',
+  category: 'Garden furniture',
   name: 'Outdoor lounge sofa',
   sv: 'Loungesoffa utomhus',
   outside: true,

@@ -10,7 +10,7 @@ import { bendingStrength, GAMMA_D } from '../core/strength.js';
 const PW = 95, S = 45, CAP = 145, OVER = 14, Z0 = 60, FLOOR = 28, JOIST = 95;
 
 export default {
-  id: 'outdoorShower', name: 'Outdoor shower', sv: 'Utedusch', category: 'Garden & patio', outside: true,
+  id: 'outdoorShower', name: 'Outdoor shower', sv: 'Utedusch', category: 'Yard & outdoor living', outside: true,
   description: 'Shower corner for the garden, pool or sauna: slatted privacy screens with a capping board, a duckboard that lifts out and a mounting board for a bought shower set. The water drains into a gravel bed.',
   parameters: [
     number('width', 'Clear width', 900, 1500, 1100), number('depth', 'Clear depth', 900, 1500, 1100),

@@ -13,7 +13,7 @@ const own = (p) => p.barrel === 'own';
 const PW = 95, BT = 45, BH = 145, DT = 45, IN = 20;       // leg, beam 45 × 145, deck 45 × 95, setback of the beams
 
 export default {
-  id: 'rainBarrelStand', name: 'Rain barrel stand', sv: 'Ställning för regntunna', category: 'Garden & patio', outside: true,
+  id: 'rainBarrelStand', name: 'Rain barrel stand', sv: 'Ställning för regntunna', category: 'Kitchen garden', outside: true,
   description: 'Heavy stand for one to three rain barrels under the downpipe, high enough for a watering can under the tap. Calculated for full barrels.',
   parameters: [
     { id: 'count', label: 'Barrels', group: 'Dimensions', type: 'number', min: 1, max: 3, step: 1, defaultValue: 1 },

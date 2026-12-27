@@ -31,10 +31,10 @@
     <label class="currencyChoice"><span data-t>Language</span><select id="language"></select></label>
     <label class="currencyChoice"><span data-t>Currency</span><select id="currency"><option value="SEK">kr (SEK)</option><option value="EUR">€ (EUR)</option></select></label>
     <label class="currencyChoice" data-t-title title="indicative exchange rate, adjust as needed"><span>1 € =</span><input type="number" id="rate" min="5" max="20" step="0.05" style="width:5.5em"><span>kr</span></label>
-    <label class="designChoice">
-      <span data-t>Design</span>
-      <select id="design"></select>
-    </label>
+    <div class="designChoice">
+      <span id="designLabel" data-t>Design</span>
+      <button type="button" class="button silent" id="design" aria-haspopup="dialog" aria-labelledby="designLabel design"><span></span> <b aria-hidden="true">▾</b></button>
+    </div>
     <button type="button" class="button silent" id="projects" aria-haspopup="dialog"><span data-t>Projects</span> <strong id="projectName"></strong></button>
   </header>
 
@@ -147,6 +147,20 @@
     </section>
   </main>
 
+  <dialog id="designDialog" aria-labelledby="designTitle">
+    <div class="dialogHead"><h2 id="designTitle" data-t>Choose a design</h2><button type="button" class="button silent" id="designClose" data-t>Close</button></div>
+    <div class="pickTools">
+      <input type="search" id="designSearch" role="combobox" aria-controls="designList" aria-expanded="true" aria-autocomplete="list" autocomplete="off" spellcheck="false" enterkeyhint="go" data-t-aria aria-label="Search designs" data-t-placeholder placeholder="Search: bench, shed, sauna…">
+      <select id="designCategory" data-t-aria aria-label="Category"></select>
+    </div>
+    <p id="designCount" role="status"></p>
+    <div id="designList" role="listbox" tabindex="0" data-t-aria aria-label="Designs"></div>
+    <div id="designEmpty" hidden>
+      <p></p>
+      <p class="hint" data-t>Try another or a shorter word, for example: bench, shed, sauna.</p>
+      <button type="button" class="button" id="designReset" data-t>Show all designs</button>
+    </div>
+  </dialog>
   <dialog id="projectDialog" aria-labelledby="projectTitle">
     <div class="dialogHead"><h2 id="projectTitle" tabindex="-1" autofocus data-t>Projects</h2><button type="button" class="button silent" data-do="close" data-t>Close</button></div>
     <div class="notice" id="noticeDialog" role="status"></div>

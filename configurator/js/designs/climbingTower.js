@@ -25,7 +25,7 @@ function uprights(a, e) {
 }
 
 export default {
-  id: 'climbingTower', name: 'Climbing tower with slide', sv: 'Klättertorn med rutschkana', category: 'Garden & patio', outside: true,
+  id: 'climbingTower', name: 'Climbing tower with slide', sv: 'Klättertorn med rutschkana', category: 'Play', outside: true,
   description: 'Play tower on four posts in concrete with a bought slide, a ladder and a climbing wall. Platform, barrier and openings follow the European standard for play equipment at home.',
   parameters: [
     { id: 'platform', label: 'Height of the platform', group: 'Dimensions', type: 'choice', defaultValue: '1200', options: [{ value: '1200', label: '1200 mm (slide of 2.2 m)' }, { value: '1500', label: '1500 mm (slide of 2.65 m)' }], hint: 'the slide decides it: check the height your slide asks for' },

@@ -12,7 +12,7 @@ const tb = Math.tan(rad(BACK)), cb = Math.cos(rad(BACK)), sb = Math.sin(rad(BACK
 const STILE = 70 / cb;                                    // horizontal width of a sloped back stile 45 × 70
 
 export default {
-  id: 'gardenArbour', name: 'Arbour with a seat', sv: 'Berså med bänk', category: 'Garden & patio', outside: true,
+  id: 'gardenArbour', name: 'Arbour with a seat', sv: 'Berså med bänk', category: 'Garden furniture', outside: true,
   description: 'Seat for two or three in an arbour: trellis on both sides and behind your head, a sloped back, and a slatted or boarded roof for climbing plants. Posts on bases in concrete.',
   parameters: [
     number('width', 'Width between the posts', 1200, 2000, 1500, { step: 50 }), number('depth', 'Depth (outside of the posts)', 700, 900, 750), number('height', 'Height under the front beam', 1950, 2200, 2050),

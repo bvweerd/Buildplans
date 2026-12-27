@@ -14,7 +14,7 @@ const LOADS = {
 };
 
 export default {
-  id: 'gardenCart', name: 'Garden hand cart', sv: 'Trädgårdskärra', category: 'Garden & patio', outside: true,
+  id: 'gardenCart', name: 'Garden hand cart', sv: 'Trädgårdskärra', category: 'Yard & outdoor living', outside: true,
   description: 'Two-wheeled hand cart with bought pneumatic wheels: a plank box with end boards that lift out, a handle at hand height and legs that keep it level and stop it tipping back.',
   parameters: [
     number('length', 'Box length (outside)', 800, 1200, 1000), number('width', 'Box width (inside)', 500, 700, 600),

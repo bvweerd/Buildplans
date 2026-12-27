@@ -11,7 +11,7 @@ import { lathWall, postFrame, smallRoof } from '../../blocks/postBox.js';
 const P = 45, T = 22, LH = 95, SKIRT = 28, PITCH = (8 * Math.PI) / 180;
 
 export default {
-  id: 'wellHouse', name: 'Pump house over a secured well', sv: 'Pumphus över säkrad brunn', category: 'Garden & patio', outside: true,
+  id: 'wellHouse', name: 'Pump house over a secured well', sv: 'Pumphus över säkrad brunn', category: 'Outbuildings', outside: true,
   description: 'House for a pump or pressure tank, or to stand over a well that already has its own approved, locked cover: boarded walls, a lid that hinges up and locks, insulated on request. It is not a well cover and does not replace one.',
   parameters: [
     number('width', 'Inside width', 700, 1400, 900), number('depth', 'Inside depth', 600, 1400, 800), number('height', 'Inside height (front)', 400, 1100, 700),
