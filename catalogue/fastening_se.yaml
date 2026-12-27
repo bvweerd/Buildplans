@@ -112,7 +112,7 @@ hardware:   # Byggmax 2026-11-30 (krok-och-ogla, katting, vinkeljarn); "från" p
   bracket40:   {name: "Corner bracket 40×40×20 (small, for narrow parts)", name_sv: "Vinkelbeslag 40x40x20", price_st: 5.95, remark: "indicative"}
   hinge75: {name: "Hinge 75 mm galvanised (inside)", name_sv: "Gångjärn elzink 75 mm", price_st: 25, remark: "Byggmax 2-pack 49.95 kr incl. screws"}
   teeHinge:  {name: "external T-hinge (Dacromet)", name_sv: "T-gångjärn T-424 Habo", price_st: 121, remark: "Byggmax 121 kr (check the pack)"}
-  footPad:  {name: "Ground anchor / anchoring set (5 pcs)", name_sv: "Förankringssats Hestraplattan", price_st: 26}
+  footPad:  {unit: set, name: "Ground anchor / anchoring set (5 pcs)", name_sv: "Förankringssats Hestraplattan", price_st: 26}
 
   # roof and doors (shed) – Hornbach/Bauhaus 2026-12-01; "indicative" = estimate
   shingle:      {name: "Rectangular roof shingle, black, 2 m² per pack", name_sv: "Takshingel Precit rektangulär svart 2 m²/pkt", price_st: 238, remark: "Hornbach 119 kr/m²; min. roof pitch 14°"}
@@ -182,10 +182,10 @@ hardware:   # Byggmax 2026-11-30 (krok-och-ogla, katting, vinkeljarn); "från" p
   bearerBlock:     {name: "Plastic setting blocks under the window frame, set", name_sv: "Bärklossar plast, sats", price_st: 39, remark: "indicative"}
   glassBlocks:  {name: "Glazing blocks for the glass in the window, set", name_sv: "Klotsar för glas, sats", price_st: 39, remark: "indicative"}
   dripFlashing:   {name: "Drip flashing (droppbleck) above the frame, per m", name_sv: "Droppbleck ovan fönster/dörr per m", price_st: 99, remark: "indicative, bent to size"}
-  lidStay:     {name: "Lid stay / gas strut for chest lid, pair (holds the lid open, slows the closing)", name_sv: "Lockstöd / gasfjäder för lock, par", price_st: 249, remark: "indicative; soft-close for children's chests"}
+  lidStay:     {unit: pair, name: "Lid stay / gas strut for chest lid, pair (holds the lid open, slows the closing)", name_sv: "Lockstöd / gasfjäder för lock, par", price_st: 249, remark: "indicative; soft-close for children's chests"}
   frameScrew:    {name: "Frame screw (karmskruv) 5 × 100, with adjusting screw", name_sv: "Karmskruv 5x100", price_st: 6, remark: "indicative"}
   panelPin:      {name: "Finishing nails (dyckert) 1.6 × 40, box", name_sv: "Dyckert 1,6x40", price_st: 39, remark: "indicative"}
-  windowHinge: {name: "Window hinge, pair", name_sv: "Fönstergångjärn par", price_st: 129, remark: "indicative"}
+  windowHinge: {unit: pair, name: "Window hinge, pair", name_sv: "Fönstergångjärn par", price_st: 129, remark: "indicative"}
   cabinHook:    {name: "Casement stay", name_sv: "Stormhake", price_st: 49, remark: "indicative"}
   espagnolette:   {name: "Window catch (espagnolette/window handle)", name_sv: "Fönsterhandtag / spanjolett", price_st: 149, remark: "indicative"}
   sillFlashing: {name: "Coated steel window sill flashing, per m", name_sv: "Fönsterbleck per m", price_st: 129, remark: "indicative, bent to size"}
@@ -286,11 +286,11 @@ hardware:   # Byggmax 2026-11-30 (krok-och-ogla, katting, vinkeljarn); "från" p
   foldingConsole:   {name: "Folding bracket, 300 mm, each", name_sv: "Hyllkonsol fällbar 300 mm", price_st: 149, remark: "indicative"}
   # kitchen cabinets (luxury): Blum hardware from a kitchen hardware shop – indicative 2026-12
   cupHinge: {name: "Blum CLIP top BLUMOTION 110° overlay, concealed hinge Ø35 with mounting plate (soft-close)", name_sv: "Blum CLIP top BLUMOTION 110° gångjärn med montageplatta", price_st: 129, remark: "indicative; per hinge"}
-  legrabox_m:  {name: "Blum LEGRABOX pure M (90.5 high): sides + full-extension runners BLUMOTION + front fixing, set per drawer", name_sv: "Blum LEGRABOX pure M låda, sats", price_st: 1490, remark: "indicative; NL 500"}
-  legrabox_k:  {name: "Blum LEGRABOX pure K (128.5 high), set per drawer", name_sv: "Blum LEGRABOX pure K låda, sats", price_st: 1590, remark: "indicative; NL 500"}
-  legrabox_c:  {name: "Blum LEGRABOX pure C (177 high), set per drawer", name_sv: "Blum LEGRABOX pure C låda, sats", price_st: 1790, remark: "indicative; NL 500"}
-  legrabox_f:  {name: "Blum LEGRABOX pure F (241 high), set per drawer", name_sv: "Blum LEGRABOX pure F låda, sats", price_st: 1990, remark: "indicative; NL 500"}
-  drawerRunner: {name: "Ball-bearing drawer runner, full extension, 45 kg, pair", name_sv: "Lådskena kullagrad helutdrag 45 kg, par", price_st: 304, remark: "Hornbach 2026-12-26 (Hettich 400 mm, 2 pcs 304 kr; 500 mm 319 kr); 12.7 mm wide per side, 45 high"}
+  legrabox_m:  {unit: pair, name: "Blum LEGRABOX pure M (90.5 high): sides + full-extension runners BLUMOTION + front fixing, set per drawer", name_sv: "Blum LEGRABOX pure M låda, sats", price_st: 1490, remark: "indicative; NL 500"}
+  legrabox_k:  {unit: pair, name: "Blum LEGRABOX pure K (128.5 high), set per drawer", name_sv: "Blum LEGRABOX pure K låda, sats", price_st: 1590, remark: "indicative; NL 500"}
+  legrabox_c:  {unit: pair, name: "Blum LEGRABOX pure C (177 high), set per drawer", name_sv: "Blum LEGRABOX pure C låda, sats", price_st: 1790, remark: "indicative; NL 500"}
+  legrabox_f:  {unit: pair, name: "Blum LEGRABOX pure F (241 high), set per drawer", name_sv: "Blum LEGRABOX pure F låda, sats", price_st: 1990, remark: "indicative; NL 500"}
+  drawerRunner: {unit: pair, name: "Ball-bearing drawer runner, full extension, 45 kg, pair", name_sv: "Lådskena kullagrad helutdrag 45 kg, par", price_st: 304, remark: "Hornbach 2026-12-26 (Hettich 400 mm, 2 pcs 304 kr; 500 mm 319 kr); 12.7 mm wide per side, 45 high"}
   levelFoot:    {name: "Plastic adjustable leg 100–170 mm (plinth leg) with plinth clip", name_sv: "Ställbart sockelben 100–170 mm med sockelclips", price_st: 25, remark: "indicative"}
   shelfPin:  {name: "Shelf support Ø5 mm nickel-plated (32 system)", name_sv: "Hyllbärare 5 mm förnicklad", price_st: 2, remark: "indicative"}
   cabinetHanger: {name: "Concealed cabinet hanger, adjustable (e.g. Camar 807), each", name_sv: "Skåpupphängning dold, justerbar", price_st: 79, remark: "indicative; with the hanging rail"}
@@ -301,10 +301,10 @@ hardware:   # Byggmax 2026-11-30 (krok-och-ogla, katting, vinkeljarn); "från" p
   sisalRope: {name: "Sisal rope Ø8 mm, per m", name_sv: "Sisalrep Ø8 mm, per m", price_st: 7, remark: "Hornbach 2026-12-26: Mamutec 10 m 69 kr; also Bauhaus (per m) and Biltema (15 m)"}
   barHandle:  {name: "Stainless steel bar handle, c/c 160 mm", name_sv: "Handtag rostfritt cc 160", price_st: 89, remark: "indicative"}
   barHandle320: {name: "Stainless steel bar handle, c/c 320 mm (wide drawer, tall door)", name_sv: "Handtag rostfritt cc 320", price_st: 129, remark: "indicative"}
-  aventos_hk:  {name: "Blum AVENTOS HK top lift system (set left + right, BLUMOTION), with 2 CLIP top hinges", name_sv: "Blum AVENTOS HK top liftbeslag, sats", price_st: 1090, remark: "indicative; choose the force by front weight × height"}
+  aventos_hk:  {unit: pair, name: "Blum AVENTOS HK top lift system (set left + right, BLUMOTION), with 2 CLIP top hinges", name_sv: "Blum AVENTOS HK top liftbeslag, sats", price_st: 1090, remark: "indicative; choose the force by front weight × height"}
   cabinetConnector: {name: "Cabinet connector (screw sleeve Ø5, 2 parts), cabinets together", name_sv: "Skåpförbindare", price_st: 9, remark: "indicative"}
   worktopConnector: {name: "Worktop connector (tension bolt 150 mm) for a joint in the worktop", name_sv: "Bänkskivebeslag / skarvbeslag", price_st: 39, remark: "indicative; 3 per seam + glue or sealant"}
-  slidingDoorHardware: {name: "Fridge front sliding-door guide (set, supplied with the fridge)", name_sv: "Glidskena för integrerad kyl", price_st: 0, remark: "comes with the built-in fridge"}
+  slidingDoorHardware: {unit: pair, name: "Fridge front sliding-door guide (set, supplied with the fridge)", name_sv: "Glidskena för integrerad kyl", price_st: 0, remark: "comes with the built-in fridge"}
   plinthGrille: {name: "Ventilation grille in the plinth (aluminium, 500 × 80)", name_sv: "Ventilationsgaller för sockel", price_st: 99, remark: "indicative; under a fridge or oven"}
 
 other:
