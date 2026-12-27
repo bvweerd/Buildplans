@@ -81,7 +81,7 @@ export const bedFrame = {
     for (let i = 0; i < nLath; i++) {
       const x0 = xa + i * (wl + sp);
       b.block({ name: 'Slat', section: lath, min: [x0, -Yi, zRailTop], max: [x0 + wl, Yi, zLath] });
-      for (const y of [-(Yi - 22.5), Yi - 22.5, ...(middle ? [0] : [])]) b.screw({ pos: [x0 + wl / 2, y, zLath], dir: [0, 0, -1], through: tl, receive: 45, type: 'woodScrew', label: 'slat–rail' });
+      for (const y of [-(Yi - 22.5), Yi - 22.5, ...(middle ? [0] : [])]) for (const dx of [-0.22, 0.22]) b.screw({ pos: [x0 + wl * (0.5 + dx), y, zLath], dir: [0, 0, -1], through: tl, receive: 45, type: 'woodScrew', label: 'slat–rail' });
     }
     // headboard: vertical boards between the headboard legs, on two cross rails
     if (p.headboard) {

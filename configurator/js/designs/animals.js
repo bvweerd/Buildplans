@@ -31,10 +31,11 @@ export const nestBox = { // #33
     for (const s of [1, -1]) {
       const x0 = s > 0 ? Bi / 2 : -Bi / 2 - t;
       const poly = [[x0, -D / 2, 0], [x0, D / 2, 0], [x0, D / 2, r(D / 2)], [x0, -D / 2, r(-D / 2)]];
-      b.part({ name: s > 0 ? 'Side' : 'Side (opens, cleaning)', section: board, poly, n: [1, 0, 0], as: [0, 0, 1], length: r(D / 2), angleA: p.roofPitch, angleB: 0, remark: s > 0 ? 'top angled under the roof pitch' : 'pivots on 2 nails at the top, at the bottom a locking screw front and back', rip: D, ripCuts: 1 });
-      for (const [y, d] of [[yF, 1], [yB, -1]]) for (const z of [40, r(-D / 2) - 40]) {
+      b.part({ name: s > 0 ? 'Side' : 'Side (opens, cleaning)', section: board, poly, n: [1, 0, 0], as: [0, 0, 1], length: r(D / 2), angleA: p.roofPitch, angleB: 0, remark: s > 0 ? 'top angled under the roof pitch' : 'pivots on 2 nails at the top, at the bottom two locking screws front and back', rip: D, ripCuts: 1 });
+      // two locking screws at the bottom of the hinged side (rule: two per crossing), one hinge nail at the top to pivot on
+      for (const [y, d] of [[yF, 1], [yB, -1]]) for (const z of s > 0 ? [40, r(-D / 2) - 40] : [40, 75, r(-D / 2) - 40]) {
         // hinged side: pivots at the top, at the bottom a locking screw you take out to open it
-        const label = s > 0 ? 'front/back–side' : z === 40 ? 'locking screw (turn it out to open the side)' : 'hinge nail (side opens)';
+        const label = s > 0 ? 'front/back–side' : z < 100 ? 'locking screw (turn it out to open the side)' : 'hinge nail (side opens)';
         b.screw({ pos: [s * (Bi / 2 + t / 2), y, z], dir: [0, d, 0], through: t, receive: D, insertion: 20, type: 'woodScrew', label });
       }
     }
@@ -66,7 +67,7 @@ export const nestBox = { // #33
     b.infoLine('Inside dimension', `${Bi} × ${D} mm (bottom), hole ø${hole} at ${zg} mm`);
     b.step('Cut front and back, sides (top angled), bottom and roof boards from untreated boards.');
     b.step(`Drill the entrance hole ø${hole} with a hole saw; roughen the inside below the hole so the young can climb out.`);
-    b.step('Screw the front and back onto the fixed side and the bottom (5 mm higher, drainage holes). Fix the other side with 2 nails at the top so it can pivot; at the bottom front and back a locking screw, which you unscrew to clean the box.');
+    b.step('Screw the front and back onto the fixed side and the bottom (5 mm higher, drainage holes). Fix the other side with 2 nails at the top so it can pivot; at the bottom front and back two locking screws, which you unscrew to clean the box.');
     b.step('Screw the roof boards on and lay a strip of roofing felt over them (cover the joint, fold over and staple). Screw the hanging batten onto the back.');
   },
 };

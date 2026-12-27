@@ -1,0 +1,17 @@
+// Every design places its own screws: at its default settings analysis/corrections.js (second screw per crossing, no heads in
+// visible faces) finds nothing left to do. Those corrections are only a safety net for other settings.
+//   node --test tests/corrections.test.mjs     (which screws: node tools/corrections.mjs --labels)
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { designs, runDesign } from '../tools/lib.mjs';
+
+test('no design leans on the corrections at its default settings', () => {
+  const leaning = [];
+  for (const d of designs) {
+    const { model, exception } = runDesign(d, {});
+    if (exception) continue;   // reported by tools/check.mjs
+    const n = (model.doubled ?? 0) + Object.values(model.hidden ?? {}).reduce((s, v) => s + v, 0);
+    if (n) leaning.push(`${d.id}: ${model.doubled ?? 0} screws added, ${JSON.stringify(model.hidden ?? {})}`);
+  }
+  assert.deepEqual(leaning, []);
+});

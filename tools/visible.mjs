@@ -3,13 +3,16 @@
 //   node tools/visible.mjs [id …]
 import { designs, search, runDesign } from './lib.mjs';
 const { everyShapes } = await import('../configurator/js/core/model.js');
-// deliberately allowed (with the reason): wall side, top above eye level, workshop tools
+// deliberately allowed (with the reason): wall side, top above eye level, workshop tools, the frame of a deck
 const PERMITTED = [
   [/from behind|behind\)|hanging batten–back|wall piece/, 'wall side: invisible after hanging'],
   [/joist–beam|capping rail–post|ridge beam–leg/, 'top above eye level (pergola, trellis, canoe rack)'],
   [/fascia–(rafter|truss)/, 'fascia: commonly nailed/screwed from the front'],
   [/against the wall/, 'frame: outside of the frame is against the wall after fitting'],
   [/beam–head rail|leg–cross rail|leg–long rail/, 'workshop tool (sawhorse, mitre saw table)'],
+  // blocks/deck.js: the frame of a deck is screwed through the rim into the end of every joist, as on any deck (the heads stay in
+  // sight). From inside it would take toe screws, which hold less and can split the joist end.
+  [/^rim–joist$/, 'deck: the rim is screwed through its face into the joist ends'],
 ];
 const ids = process.argv.slice(2).length ? process.argv.slice(2) : designs.map((o) => o.id);
 let to = 0;
