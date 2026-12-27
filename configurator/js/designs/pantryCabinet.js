@@ -34,13 +34,12 @@ export default {
     Object.assign(c, { p, two, bays: two ? [[-c.xi, -T / 2], [T / 2, c.xi]] : [[-c.xi, c.xi]] });
     c.levels = shelfLevels(p);
     carcass(c);
-    // the order of building (and of the manual): the loose shelves go in last, when the back is on
+    // the order of building (and of the manual): the loose shelves go in when the back is on
     backBoards(c);
-    const closed = ownWeight(b);
-    const door = doors(c);
-    const hung = ownWeight(b);
     shelves(c);
-    finish(c, closed + ownWeight(b) - hung, door);
+    const kg = ownWeight(b);
+    const door = doors(c);
+    finish(c, kg, door);
   },
 };
 
@@ -154,5 +153,5 @@ function finish(c, kg, door) {
   b.step('Glue bottom, fixed shelf, top, wall rail and plinth between the sides' + (two ? ' with the partitions between them' : '') + '; clamp and check the diagonals.');
   b.step('Screw the back boards on from behind (2 mm gap).');
   b.step('Screw the ledges inside the doors through slotted holes' + (p.racks ? ', then the rack cleats on the door boards; screw bottom and lip on the cleats from below' : '') + '. Drill the cup holes Ø35, 13 mm deep, fit the hinges and varnish all sides.');
-  b.step('Stand the cabinet in place, screw it to the wall through the wall rail, hang the doors and put the shelves on their supports.');
+  b.step('Stand the cabinet in place, screw it to the wall through the wall rail, put the shelves on their supports and hang the doors.');
 }

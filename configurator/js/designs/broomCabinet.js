@@ -39,11 +39,10 @@ export default {
     const back = backBoards(c);
     hookRails(c);
     screwIntoRails(c, back);
-    const closed = ownWeight(b);
-    const door = doors(c);
-    const hung = ownWeight(b);
     shelves(c);
-    finish(c, closed + ownWeight(b) - hung, door);
+    const kg = ownWeight(b);
+    const door = doors(c);
+    finish(c, kg, door);
   },
 };
 
@@ -117,5 +116,5 @@ function finish(c, kg, door) {
   b.step('Drill the dowel holes with a jig. Glue bottom, top, wall rail and plinth between the sides' + (c.col ? ' with the partition between bottom and top' : '') + '; clamp and check the diagonals.');
   b.step('Lay the cabinet on its front and screw the back boards on from behind (2 mm gap), then the hook rails through the back boards. Screw in the hooks.');
   b.step('Screw the ledges inside the doors through slotted holes, drill the cup holes Ø35, 13 mm deep, and fit the hinges. Varnish all sides.');
-  b.step('Stand the cabinet in place, screw it to the wall through the wall rail, then hang and adjust the doors and put in the shelves.');
+  b.step('Stand the cabinet in place, screw it to the wall through the wall rail, put in the shelves, then hang and adjust the doors.');
 }
