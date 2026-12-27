@@ -574,7 +574,10 @@ export class Builder {
     const N = norm(n), A = norm(as), B = cross(N, A), [l, w, t] = size;
     const corner = (a, c) => add(pos, add(mul(A, a * l / 2), mul(B, c * w / 2)));
     const name = label || this.cat.fix.hardware?.[id]?.name || id;
-    const d = this.cladding({ name, poly: [corner(-1, -1), corner(1, -1), corner(1, 1), corner(-1, 1)], n: N, as: A, t, colour, kg: 0, hardware: { id, label: name } });
+    // a turned knob stands on a round foot, everything else on a plate
+    const poly = id === 'woodKnob' ? Array.from({ length: 12 }, (_, i) => corner(0.5 * Math.cos((i * Math.PI) / 6), 0.5 * Math.sin((i * Math.PI) / 6)))
+      : [corner(-1, -1), corner(1, -1), corner(1, 1), corner(-1, 1)];
+    const d = this.cladding({ name, poly, n: N, as: A, t, colour, kg: 0, hardware: { id, label: name } });
     this._pieces.set(d, count);
     // hinges: hinge axis + group (one door/lid) for the check "all hinges on one axis"
     const sch = HINGES.has(id);
