@@ -34,7 +34,7 @@ export const SEARCH_WORDS = {
   hammockStand: { en: 'hammock stand, hammock', nl: 'hangmatstandaard, hangmat', sv: 'hängmattsställning, hängmatta' },
   swingBench: { en: 'swing bench with frame, porch swing, garden swing', nl: 'schommelbank, schommel met zitbank, hollywoodschommel', sv: 'hammock, gungsoffa, gungbänk med ställning' },
   barTable: { en: 'outdoor bar table, standing table, high table', nl: 'bartafel buiten, statafel', sv: 'barbord utomhus, ståbord' },
-  gardenTable: { en: 'garden table, patio table, outdoor dining table', nl: 'tuintafel, terrastafel, buitentafel', sv: 'trädgårdsbord, utebord, altanbord' },
+  gardenTable: { en: 'garden table, patio table, outdoor dining table', nl: 'tuintafel, terrastafel, buitentafel, tuinset', sv: 'trädgårdsbord, utebord, altanbord' },
   outdoorStool: { en: 'outdoor stool, footstool', nl: 'kruk, voetenbank buiten, tuinkruk', sv: 'pall utomhus, fotpall, trädgårdspall' },
   backlessGardenBench: { en: 'garden bench without backrest, simple bench', nl: 'tuinbank zonder leuning, bankje', sv: 'bänk utan ryggstöd, trädgårdsbänk, träbänk' },
   scaffoldBench: { en: 'jetty bench, scaffold board bench, dock bench', nl: 'steigerbankje, steigerplanken, brygga', sv: 'bryggbänk, bänk på bryggan' },
@@ -69,7 +69,7 @@ export const SEARCH_WORDS = {
   // Animals
   dogHouse: { en: 'dog house, kennel, dog', nl: 'hondenhok, hond, kennel', sv: 'hundkoja, hund, hundhus' },
   birdFeeder: { en: 'bird feeder with roof on a post, bird table, birds', nl: 'vogelvoederhuis met dak op een paal, voederplank, vogels', sv: 'fågelbord med tak på stolpe, fågelmatare, fåglar' },
-  catTree: { en: 'cat scratching post, cat tree, cat', nl: 'krabpaal, kat, poes', sv: 'klösträd, katt, klösstolpe' },
+  catTree: { en: 'cat scratching post, cat tree, cat', nl: 'krabpaal, kattenpaal, kattenboom, kat, poes', sv: 'klösträd, katt, klösstolpe' },
   beehive: { en: 'beehive, bees', nl: 'bijenkast, bijen, imker', sv: 'bikupa, bin, biodling, lågnormal' },
   rabbitHutch: { en: 'rabbit hutch with run, rabbits, guinea pig', nl: 'konijnenhok met ren, konijn, konijnen, cavia', sv: 'kaninbur med rastgård, kanin, kaninhus, marsvin' },
   fieldShelter: { en: 'field shelter for sheep or goats, animal shelter', nl: 'schuilstal voor schapen of geiten, weidehut, schaap, geit', sv: 'ligghall för får och getter, vindskydd för djur, get' },
@@ -110,7 +110,7 @@ export const SEARCH_WORDS = {
   solarRack: { en: 'solar panel rack, preliminary design, photovoltaic', nl: 'zonnepanelenrek, zonnepanelen, voorontwerp', sv: 'solpanelställning, solceller, preliminär' },
   bikeRack: { en: 'bike rack, bicycle stand', nl: 'fietsenrek, fiets, fietsenstandaard', sv: 'cykelställ, cykel' },
   canoeRack: { en: 'canoe and kayak rack, boat', nl: 'kano en kajakrek, boot', sv: 'kanot och kajakställ, båt' },
-  binStore: { en: 'bin store, wheelie bin screen, rubbish bins, trash', nl: 'containerberging, kliko ombouw, containerombouw, afvalbak', sv: 'soptunnegömma, sophus, skåp för soptunnor, sopkärl' },
+  binStore: { en: 'bin store, wheelie bin screen, rubbish bins, dustbin, garbage, trash', nl: 'containerberging, kliko ombouw, containerombouw, afvalbak, vuilnisbak, vuilnis', sv: 'soptunnegömma, sophus, skåp för soptunnor, sopkärl' },
   heatPumpCover: { en: 'heat pump cover, air source unit screen', nl: 'warmtepompombouw, warmtepomp, airco ombouw', sv: 'värmepumpsskydd, värmepump, luftvärmepump' },
   mowerGarage: { en: 'robot mower garage, lawn mower shelter', nl: 'garage voor robotmaaier, grasmaaier', sv: 'garage till robotgräsklippare, robotklippare' },
   mailboxStand: { en: 'mailbox stand, letterbox post, post box', nl: 'brievenbusstandaard, brievenbus, postbus', sv: 'brevlådeställ, brevlåda, postlåda' },
@@ -118,7 +118,7 @@ export const SEARCH_WORDS = {
 
   // Outbuildings
   machineShed: { en: 'open-front machine shed, tractor, implement shed', nl: 'machineberging, open voorkant, werktuigenloods, tractor', sv: 'maskinskjul, redskapsskjul med öppen front, traktor' },
-  outhouse: { en: 'outhouse, privy, dry toilet', nl: 'buitentoilet, privaat, plee, droogtoilet', sv: 'utedass, torrdass, dass, utetoalett' },
+  outhouse: { en: 'outhouse, privy, dry toilet, wc', nl: 'buitentoilet, privaat, plee, droogtoilet, wc', sv: 'utedass, torrdass, dass, utetoalett' },
   entrancePorch: { en: 'entrance porch, front porch', nl: 'entreeveranda, portaal, farstukvist, voorportaal', sv: 'farstukvist, förstukvist, entrétak, veranda' },
   gardenPavilion: { en: 'garden pavilion, gazebo, summer house', nl: 'tuinpaviljoen, prieel, theehuis', sv: 'lusthus, paviljong, trädgårdspaviljong' },
   saunaHouse: { en: 'sauna, sauna building with changing room, sauna house, sauna cabin', nl: 'sauna, saunagebouw met kleedruimte, saunahuis, buitensauna', sv: 'bastu, bastustuga med omklädningsrum, bastuhus' },
