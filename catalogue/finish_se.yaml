@@ -51,7 +51,9 @@ finishes:
     layers: 3
     packs: [{l: 0.5, price: 219}]
 
+# Sanding discs Ø125 for a random orbit sander (Bosch, Byggmax 2026-12-03). Planed spruce: ± 1 disc per grit per m²
+# (P80 to round the edges, P120 to smooth), so ± 2 discs per m².
 sandpaper:
-  name: Sandpaper P80 + K120 (sanding discs)
-  m2_per_pack: 3
-  price_per_pack: 89
+  name: Sanding discs Ø125 P80 + P120
+  discs_per_m2: 2
+  packs: [{discs: 25, price: 199}, {discs: 5, price: 59.95}]

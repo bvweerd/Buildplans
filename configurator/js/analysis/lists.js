@@ -295,13 +295,25 @@ export function makeFasteningList(fix, cat, { glueLine = 0, outside = true, othe
   if (glueLine > 0) {
     const l = outside ? cat.fix.other.glueLine_outside : cat.fix.other.glueLine_inside;
     const ml = glueLine * l.ml_per_connection;
-    const n = Math.max(1, Math.ceil(ml / l.content_ml));
-    lines.push({ name: l.name, sv: '', mat: '', count: `${Math.round(ml)} ml`, buying: `${n} × ${l.content_ml} ml`, priceSt: l.price, price: r1(n * l.price), explanation: `± ${Math.round(ml)} ml` });
+    // a small bottle when that is enough
+    const small = l.small && ml <= l.small.content_ml, pack = small ? l.small : l, n = Math.max(1, Math.ceil(ml / pack.content_ml));
+    lines.push({ name: l.name, sv: '', mat: '', count: `${Math.round(ml)} ml`, buying: `${n} × ${pack.content_ml} ml`, priceSt: pack.price, price: r1(n * pack.price), explanation: `± ${Math.round(ml)} ml` });
   }
   return lines;
 }
 
 // ---------- finish ----------
+/** Sanding discs: the cheapest combination of packs that covers the surface, at least one pack. */
+function sandingDiscs(sp, m2) {
+  const need = Math.max(1, Math.ceil(m2 * sp.discs_per_m2 - 1e-9)), [large, small] = [...sp.packs].sort((x, y) => y.discs - x.discs);
+  let best = null;
+  for (let nL = 0; nL <= Math.ceil(need / large.discs); nL++) {
+    const nS = Math.max(0, Math.ceil((need - nL * large.discs) / small.discs)), price = nL * large.price + nS * small.price;
+    if (!best || price < best.price) best = { price, buying: [[nL, large], [nS, small]].filter(([n]) => n).map(([n, p]) => `${n} × ${p.discs} discs`).join(' + ') };
+  }
+  return { name: sp.name, count: `${r1(m2)} m²`, buying: best.buying, price: Math.round(best.price * 100) / 100, explanation: 'round the edges, remove splinters' };
+}
+
 export function makeFinish(parts, cat, finishId) {
   // d.finishing === false: do not paint (framing); d.applyFinishFactor: share of the surface (e.g. only the outside)
   parts = parts.filter((d) => d.finishing !== false);
@@ -323,9 +335,7 @@ export function makeFinish(parts, cat, finishId) {
     for (let i = N; i > 0 && choice[i]; i = choice[i].j) tallyList.set(choice[i].v.l, (tallyList.get(choice[i].v.l) ?? 0) + 1);
     lines.push({ name: a.name, count: `${r1(liter)} l`, buying: [...tallyList].map(([l, n]) => `${n} × ${String(l)} l`).join(' + '), price: Math.round(best[N]), explanation: `${r1(m2)} m² × ${a.layers} coats, ${a.coverage_m2_per_l} m²/l${a.remark ? ' – ' + a.remark : ''}` });
   }
-  const sp = cat.fin.sandpaper;
-  const packets = Math.max(1, Math.ceil(m2 / sp.m2_per_pack));
-  lines.push({ name: sp.name, count: `${r1(m2)} m²`, buying: `${packets} pack`, price: packets * sp.price_per_pack, explanation: 'round the edges, remove splinters' });
+  lines.push(sandingDiscs(cat.fin.sandpaper, m2));
   return { m2, lines };
 }
 

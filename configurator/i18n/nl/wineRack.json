@@ -1,6 +1,5 @@
 {"Spacer block of {0} mm between the rails.":"Afstandsklosje van {0} mm tussen de regels.",
 "Do the same with the rear frame.":"Doe hetzelfde met het achterframe.",
-"Bottle angle":"Hoek van de fles",
 "Tall and shallow ({0} mm high, {1} mm deep): fix the rack to the wall with {2} angle brackets.":"Hoog en ondiep ({0} mm hoog, {1} mm diep): zet het rek met {2} hoekijzers vast aan de muur.",
 "Lay the two front uprights flat and screw the front rails onto them":"Leg de twee voorste staanders plat neer en schroef de voorregels erop",
 "With a top of boards.":"Met bovenblad van planken.",
@@ -16,7 +15,6 @@
 "the bottle lies between two bearers.":"de fles ligt tussen twee liggers.",
 "the neck sticks out slightly":"de hals steekt iets voor",
 "a {0} mm block as a spacer between the bearers":"een klosje van {0} mm als mal tussen de liggers",
-"bottle ± {0} mm":"fles ± {0} mm",
 "centre-to-centre {0} mm":"hart-op-hart {0} mm",
 "cork stays wet":"kurk blijft nat",
 "bearers centre-to-centre {0} mm":"liggers hart-op-hart {0} mm",
@@ -24,5 +22,4 @@
 "fix the rack to the wall":"rek aan de muur zetten",
 "front and rear rail":"voor- en achterbinder",
 "side battens and top boards to length":"zijlatten en bovenplanken op lengte",
-"Depth {0} mm too small for these uprights and rails.":"Diepte {0} mm te klein voor deze staanders en regels.",
-"Bottle":"Fles"}
+"Depth {0} mm too small for these uprights and rails.":"Diepte {0} mm te klein voor deze staanders en regels."}

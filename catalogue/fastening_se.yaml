@@ -344,7 +344,7 @@ hardware:   # Byggmax 2026-11-30 (krok-och-ogla, katting, vinkeljarn); "från" p
 
 other:
   glueLine_outside: {name: "Exterior wood glue D3", content_ml: 750, price: 79.95, ml_per_connection: 5}
-  glueLine_inside: {name: "Indoor wood glue", content_ml: 750, price: 59.95, ml_per_connection: 5}
+  glueLine_inside: {name: "Indoor wood glue", content_ml: 750, price: 59.95, ml_per_connection: 5, small: {content_ml: 100, price: 39.95}}   # Byggmax 2026-12-03: Midun 750 ml, Bostik hobby glue 100 ml (D3 only as 750 ml)
   woodDowel:  {name: "Wooden dowel (träplugg)", name_sv: "Träplugg", price_st: 0.8, packs: [25]}
 
 rules:
