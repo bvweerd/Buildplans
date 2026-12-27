@@ -14284,7 +14284,6 @@
     "the house has no small parts": "het huis heeft geen kleine onderdelen",
     "the left one runs over the right one at the ridge": "het linker loopt bij de nok over het rechter",
     "the next ledge hides the lower part of the covers above it": "de volgende richel bedekt het onderste deel van de kaften erboven",
-    "There is no standard for this kind of rack and the drawing is not a certified product": "Voor zo'n rek bestaat geen norm en de tekening is geen gecertificeerd product",
     "This drawing is not a certified toy and is meant for private use.": "Deze tekening is geen gecertificeerd speelgoed en is bedoeld voor privégebruik.",
     "thrust": "druk",
     "tied by a board on each side just above the ground": "aan elke kant gekoppeld met een plank net boven de grond",
@@ -14325,6 +14324,7 @@
     "Sizes were chosen with EN {0}-{1} ({2} edition) in mind and a newer edition exists": "De maten zijn gekozen met EN {0}-{1} (uitgave {2}) in gedachten en er bestaat een nieuwere uitgave",
     "The finger gaps and the stability rest on rules of thumb": "De vingerspleten en de stabiliteit berusten op vuistregels",
     "Sizes follow EN {0}-{1}": "De maten volgen EN {0}-{1}",
-    "Sizes follow EN {0}-{1} (climbing frames and slides at home) and the ideas of EN {2}": "De maten volgen EN {0}-{1} (klimrekken en glijbanen thuis) en de uitgangspunten van EN {2}"
+    "Sizes follow EN {0}-{1} (climbing frames and slides at home) and the ideas of EN {2}": "De maten volgen EN {0}-{1} (klimrekken en glijbanen thuis) en de uitgangspunten van EN {2}",
+    "The drawing was not checked against a standard and is not a certified product": "De tekening is niet aan een norm getoetst en is geen gecertificeerd product"
   }
 }

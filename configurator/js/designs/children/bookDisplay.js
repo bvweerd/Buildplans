@@ -82,7 +82,7 @@ function report(k) {
   b.infoLine('Ledges', `${n}, floor of the ledge at ${Array.from({ length: n }, (_, i) => z0 + i * rise + BOARD).join(', ')} mm`);
   b.infoLine('Room for books', `${2 * xi} mm wide, ${DEEP - 21} mm deep on the top ledge`);
   b.message('info', 'For children from 1 year. It is screwed to the wall, always: a child climbs on the ledges.');
-  b.message('info', 'Round every edge and corner; use a finish that is safe for toys (EN 71-3). There is no standard for this kind of rack and the drawing is not a certified product; it is meant for private use.');
+  b.message('info', 'Round every edge and corner; use a finish that is safe for toys (EN 71-3). The drawing was not checked against a standard and is not a certified product; it is meant for private use.');
   b.size('front', [-X, 0, H], [X, 0, H], 'h', 'upper', 0);
   b.size('front', [-X, 0, 0], [-X, 0, H], 'v', 'left', 0);
   b.size('front', [X, 0, z0 + BOARD], [X, 0, z0 + rise + BOARD], 'v', 'right', 0);

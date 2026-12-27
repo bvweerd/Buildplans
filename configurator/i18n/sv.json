@@ -14228,7 +14228,6 @@
     "the house has no small parts": "huset har inga smådelar",
     "the left one runs over the right one at the ridge": "den vänstra går över den högra vid nocken",
     "the next ledge hides the lower part of the covers above it": "nästa hylla skymmer nedre delen av omslagen ovanför",
-    "There is no standard for this kind of rack and the drawing is not a certified product": "Det finns ingen standard för den här typen av ställ och ritningen är ingen certifierad produkt",
     "This drawing is not a certified toy and is meant for private use.": "Den här ritningen är ingen certifierad leksak och är avsedd för privat bruk.",
     "thrust": "tryck",
     "tied by a board on each side just above the ground": "förbundna med en bräda på var sida strax ovan mark",
@@ -14269,6 +14268,7 @@
     "Sizes were chosen with EN {0}-{1} ({2} edition) in mind and a newer edition exists": "Måtten är valda med EN {0}-{1} (utgåvan {2}) i åtanke och det finns en nyare utgåva",
     "The finger gaps and the stability rest on rules of thumb": "Fingerspringor och stabilitet bygger på tumregler",
     "Sizes follow EN {0}-{1}": "Måtten följer EN {0}-{1}",
-    "Sizes follow EN {0}-{1} (climbing frames and slides at home) and the ideas of EN {2}": "Måtten följer EN {0}-{1} (klätterställningar och rutschkanor hemma) och tankarna i EN {2}"
+    "Sizes follow EN {0}-{1} (climbing frames and slides at home) and the ideas of EN {2}": "Måtten följer EN {0}-{1} (klätterställningar och rutschkanor hemma) och tankarna i EN {2}",
+    "The drawing was not checked against a standard and is not a certified product": "Ritningen har inte kontrollerats mot någon standard och är ingen certifierad produkt"
   }
 }
