@@ -133,6 +133,11 @@ A category is only presentation (the dialog, the gallery and their filters): lin
 The gallery page (`tools/gallery.mjs`) holds every design, filters with `?q=&cat=&price=&place=` in the address, and is
 also where the dialog reads the prices and pictures.
 
+## Drawing the 3D view
+
+`viewer.render()` only marks the picture as out of date; it is drawn once at the next frame, however many things change before it.
+`flush()` draws now, for what needs the picture itself (download, a click on a part, a resize, `data-ready`).
+
 ## Rules of the drawings and lists
 
 - Only sections from the catalogue; real planed sizes in mm (45 × 95, not 2 × 4). Crosscutting preferred; ripping is shown.

@@ -353,13 +353,13 @@ test('the shadow follows every change of the model', async (u) => {
   await u.open();
   // turning does not draw the shadow again; after a change the picture has to be the same as with a fresh shadow
   await u.page.evaluate(async () => {
-    const { Viewer } = await import(new URL('js/output/viewer3d.js', location.href).href), render = Viewer.prototype.render;
-    Viewer.prototype.render = function () { /** @type {any} */ (window).viewer = this; render.call(this); };
+    const { Viewer } = await import(new URL('js/output/viewer3d.js', location.href).href), draw = Viewer.prototype.draw;
+    Viewer.prototype.draw = function () { /** @type {any} */ (window).viewer = this; draw.call(this); };
   });
   const fresh = async (what) => {
     await u.page.waitForFunction(() => 'viewer' in window);
     const same = await u.page.evaluate(() => {
-      const v = /** @type {any} */ (window).viewer, png = () => { v.render(); return v.renderer.domElement.toDataURL(); }, shown = png();
+      const v = /** @type {any} */ (window).viewer, png = () => { v.draw(); return v.renderer.domElement.toDataURL(); }, shown = png();
       v.renderer.shadowMap.needsUpdate = true;
       return shown === png();
     });
@@ -725,7 +725,9 @@ async function one(x) {
   await context.close();
 }
 
-const queue = [...chosen], workers = Math.min(3, queue.length);
+// the long ones first, so the last worker is not left alone with one
+const LONG = /^(the shadow|choose by picture|projects: save|another design while)/;
+const queue = [...chosen.filter((x) => LONG.test(x.name)), ...chosen.filter((x) => !LONG.test(x.name))], workers = Math.min(3, queue.length);
 await Promise.all(Array.from({ length: workers }, async () => { for (let x = queue.shift(); x; x = queue.shift()) await one(x); }));
 await browser.close(); server.close();
 console.log(`\n${chosen.length - failed} of ${chosen.length} tests passed in ${((Date.now() - t0) / 1000).toFixed(0)} s`);

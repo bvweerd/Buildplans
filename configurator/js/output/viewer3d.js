@@ -91,25 +91,36 @@ export class Viewer {
     /** called after every drawn image (handles over the model) @type {(() => void) | null} */
     this.onRender = null;
 
-    new ResizeObserver(() => this.resize()).observe(el);
+    /** the picture is out of date */ this.stale = false;
+    this.width = 0; this.height = 0;
+    new ResizeObserver(() => { this.resize(); this.flush(); }).observe(el);   // comes after the frame: an empty canvas would show
     this.resize();
-    const loop = () => { if (this.controls.update()) this.render(); requestAnimationFrame(loop); };
+    const loop = () => { this.controls.update(); this.flush(); requestAnimationFrame(loop); };
     loop();
   }
 
   resize() {
     const w = this.el.clientWidth || 1, h = this.el.clientHeight || 1;
+    if (w === this.width && h === this.height) return;
+    this.width = w; this.height = h;
     this.renderer.setSize(w, h, false);
     this.camera.aspect = w / h;
     this.camera.updateProjectionMatrix();
     this.render();
   }
 
-  render() { this.renderer.render(this.scene, this.camera); this.onRender?.(); }
+  /** The picture has to be drawn again: once, at the next frame, however many things change before it. */
+  render() { this.stale = true; }
+
+  draw() { this.stale = false; this.renderer.render(this.scene, this.camera); this.onRender?.(); }
+
+  /** Draws now when something changed. */
+  flush() { if (this.stale) this.draw(); }
 
   // ---------- picking ----------
   /** Parts under a point of the window, nearest first: indexes in everyShapes(). @returns {number[]} */
   pick(clientX, clientY) {
+    this.flush();   // the places of the parts belong to the picture
     const r = this.renderer.domElement.getBoundingClientRect(), ray = new THREE.Raycaster();
     ray.setFromCamera(new THREE.Vector2(((clientX - r.left) / r.width) * 2 - 1, 1 - ((clientY - r.top) / r.height) * 2), this.camera);
     const hits = ray.intersectObjects(this.model.children.map((g) => g.children[0]), false).map((h) => h.object.parent);
@@ -142,6 +153,7 @@ export class Viewer {
 
   /** Point in the model → pixels in the view. @param {number[]} p */
   toScreen(p) {
+    this.camera.updateMatrixWorld();   // the camera can have moved since the last picture
     const v = new THREE.Vector3(...p).project(this.camera);
     return [((v.x + 1) / 2) * this.el.clientWidth, ((1 - v.y) / 2) * this.el.clientHeight];
   }
@@ -181,7 +193,7 @@ export class Viewer {
     });
     hide.forEach((o) => { o.visible = true; });
     this.renderer.shadowMap.needsUpdate = true;
-    this.renderer.setPixelRatio(ratio); this.resize();
+    this.renderer.setPixelRatio(ratio); this.width = 0; this.resize();
     return out;
   }
 
@@ -300,5 +312,5 @@ export class Viewer {
     return new Blob([new OBJExporter().parse(this._exportGroup())], { type: 'text/plain' });
   }
 
-  png() { return this.plain(() => this.renderer.domElement.toDataURL('image/png')); }
+  png() { return this.plain(() => { this.flush(); return this.renderer.domElement.toDataURL('image/png'); }); }
 }
