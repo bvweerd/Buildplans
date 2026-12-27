@@ -12,7 +12,6 @@ import { distributeBoards } from '../../blocks/distribute.js';
 import { fixMatParameter, number } from '../../blocks/parameters.js';
 import { reportPreliminary } from '../../blocks/permit.js';
 import { volume } from '../../core/geo.js';
-import { footingSide } from '../../core/loads.js';
 import { bendingStrength } from '../../core/strength.js';
 import { template } from '../../language.js';
 
@@ -113,10 +112,9 @@ function section(b, p, k, i) {
 
 /** Outer joists held on the sill and the trestles with angle brackets (screws out again in autumn). */
 function seats(b, k) {
-  const { n, ys, zs, xc, Ls } = k;
+  const { n, ys, zs, xc } = k;
   for (let i = 0; i < n; i++) {
     const x0 = i ? xc[i - 1] + 70 : 70, x1 = xc[i] - 70;
-    void Ls;
     for (const x of [x0, x1]) for (const [y, d] of /** @type {[number, number][]} */ ([[ys[0] + T / 2, 1], [ys.at(-1) - T / 2, -1]])) b.angleBracket({ c: [x, y, zs], nA: [0, 0, 1], nB: [0, d, 0], explanation: 'outer joist on the sill or beam plank, on the inside; loosen these screws to lift the section out' });
   }
 }
@@ -165,7 +163,7 @@ function report(b, p, k, trestles, { dry, wet }, zLow) {
   b.infoLine('Deck sections', `${n} × ${Math.round(Ls)} mm, joists 45 × ${jh}, about ${perSection} kg each: lift with two or more people`);
   b.infoLine('Trestles', `legs ${trestles.map((t) => Math.round(t.hl)).join(' / ')} mm, soles ${sole} mm; ${Math.round(press)} kN/m² on the bottom when the deck is full`);
   b.infoLine('Weight and buoyancy', `timber ${Math.round(dry)} kg, ${Math.round(wet)} kg of it lifted by the water; ${2 * STONE} kg of stones on every sole`);
-  if (press > footingSide(1) && press > 40) b.message('info', 'Soft bottom (mud): lay a second plank crosswise under each sole, or do not build here. Sand, gravel and stone are fine.');
+  if (press > 40) b.message('info', 'Soft bottom (mud): lay a second plank crosswise under each sole, or do not build here. Sand, gravel and stone are fine.');
   b.message('info', 'Not designed for ice, waves on open water, current or a moored boat: ice lifts and pushes with forces no small jetty takes. Take the deck sections and trestles out every autumn before the ice forms and store them on land; use it on a sheltered lake or bay with a firm bottom. A rowing boat may lie alongside while you watch it, with its lines to a fixing on land.');
   b.message('info', 'Posts driven or set into the bottom are deliberately not offered: their bearing and the ice load have to be calculated for the place, by somebody who knows the bottom.');
   b.message('info', 'Timber: class NTR A for everything in fresh water and in the Baltic; on the west coast order NTR M (shipworm). Brush preservative on every cut, hole and notch. Fasteners stainless A4 by salt water.');

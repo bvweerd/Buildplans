@@ -429,6 +429,7 @@
     "Lean-to greenhouse against a wall": "Väggväxthus"
   },
   "model": {
+    "Anchor strap": "Ankarband",
     "bend the inner lath against the blocks of the jig (butt joint centred on a block), screw the blocks on by the plan ({0} screws; the long ones at the feet), bend the outer lath over them and screw it from outside into every block.": "böj innerribban mot mallens klossar (stumskarv mitt på en kloss), skruva fast klossarna enligt schemat ({0} skruvar; de långa vid fötterna), böj ytterribban över och skruva den utifrån i varje kloss.",
     "bend the inner lath against the blocks of the jig (butt joint centred on a block), screw the blocks on by the plan ({0} screws; the long ones at the feet and against the ridge face), bend the outer lath over them and screw it from outside into every block.": "böj innerribban mot mallens klossar (stumskarv mitt på en kloss), skruva fast klossarna enligt schemat ({0} skruvar; de långa vid fötterna och mot nockytan), böj ytterribban över och skruva den utifrån i varje kloss.",
     "bend the inner lath against the blocks of the jig (butt joint centred on a block), screw the blocks on by the plan ({0} screws; the long ones at the feet and the support row), bend the outer lath over them and screw it from outside into every block.": "böj innerribban mot mallens klossar (stumskarv mitt på en kloss), skruva fast klossarna enligt schemat ({0} skruvar; de långa vid fötterna och stödraden), böj ytterribban över och skruva den utifrån i varje kloss.",
@@ -14110,7 +14111,6 @@
     "city and trekking bikes": "stads- och trekkingcyklar",
     "Clad the walls and roof with the sheets": "Klä väggarna och taket med skivorna",
     "clamp every seam with spacer and clamping batten over an EPDM strip.": "kläm varje skarv med distansläkt och klämläkt över en EPDM-list.",
-    "Concrete footing for the floor anchor": "Betongplint för golvankaret",
     "corners": "hörn",
     "corners and middle of the sides": "hörn och mitt på sidorna",
     "Cut the feet": "Kapa fötterna",

@@ -429,6 +429,7 @@
     "Lean-to greenhouse against a wall": "Aanbouwkas tegen de muur"
   },
   "model": {
+    "Anchor strap": "Ankerband",
     "bend the inner lath against the blocks of the jig (butt joint centred on a block), screw the blocks on by the plan ({0} screws; the long ones at the feet), bend the outer lath over them and screw it from outside into every block.": "buig de binnenlat tegen de blokken van de mal (stuiknaad midden op een klosje), schroef de klosjes erop volgens het schema ({0} schroeven; de lange bij de voeten), buig de buitenlat erover en schroef hem van buiten in elk klosje.",
     "bend the inner lath against the blocks of the jig (butt joint centred on a block), screw the blocks on by the plan ({0} screws; the long ones at the feet and against the ridge face), bend the outer lath over them and screw it from outside into every block.": "buig de binnenlat tegen de blokken van de mal (stuiknaad midden op een klosje), schroef de klosjes erop volgens het schema ({0} schroeven; de lange bij de voeten en tegen het nokvlak), buig de buitenlat erover en schroef hem van buiten in elk klosje.",
     "bend the inner lath against the blocks of the jig (butt joint centred on a block), screw the blocks on by the plan ({0} screws; the long ones at the feet and the support row), bend the outer lath over them and screw it from outside into every block.": "buig de binnenlat tegen de blokken van de mal (stuiknaad midden op een klosje), schroef de klosjes erop volgens het schema ({0} schroeven; de lange bij de voeten en de steunrij), buig de buitenlat erover en schroef hem van buiten in elk klosje.",
@@ -14166,7 +14167,6 @@
     "city and trekking bikes": "stads- en trekkingfietsen",
     "Clad the walls and roof with the sheets": "Bekleed wanden en dak met de platen",
     "clamp every seam with spacer and clamping batten over an EPDM strip.": "klem elke naad met een afstandslat en een klemlat over een EPDM-strip.",
-    "Concrete footing for the floor anchor": "Betonpoer voor het vloeranker",
     "corners": "hoeken",
     "corners and middle of the sides": "hoeken en het midden van de zijden",
     "Cut the feet": "Zaag de voeten",

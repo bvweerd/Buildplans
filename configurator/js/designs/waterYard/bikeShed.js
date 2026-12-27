@@ -137,7 +137,7 @@ function blocking(b, k, hv) {
     const yo = inward > 0 ? y : y + S, z = zR(yo);
     b.cladding({ name: 'Insect mesh', poly: [[a, yo, z + H - 10], [c, yo, z + H - 10], [c, yo, z + hv], [a, yo, z + hv]], n: [0, 1, 0], as: [1, 0, 0], t: 1, colour: '#8b8f92', kg: 0 });
   }
-  b.article('insectMesh', Math.ceil((4 * k.X * 2 * 0.08) / 100) / 10 + 0.1, 'stapled over the slits above the blocking');
+  b.article('insectMesh', Math.ceil((4 * k.X * 2 * 0.08) / 100 + 1) / 10, 'stapled over the slits above the blocking');
   b.article('meshStaples', 1, 'insect mesh to blocking');
   b.end();
 }
@@ -167,8 +167,8 @@ function doors(b, k) {
 
 /** Concrete footing with the floor anchor at the back, in the middle. */
 function floorAnchor(b, k) {
-  const y = k.Y - 350, poly = Array.from({ length: 16 }, (_, i) => [125 * Math.cos((i * Math.PI) / 8), y + 125 * Math.sin((i * Math.PI) / 8), -600]);
-  b.cladding({ name: 'Concrete footing for the floor anchor', poly, n: [0, 0, 1], as: [1, 0, 0], t: 600, colour: '#b9b6ae' });
+  const y = k.Y - 350, poly = Array.from({ length: 16 }, (_, i) => [125 * Math.cos((i * Math.PI) / 8), y + 125 * Math.sin((i * Math.PI) / 8), -100]);
+  b.cladding({ name: 'Concrete footing (top, rest in the ground)', poly, n: [0, 0, 1], as: [1, 0, 0], t: 100, colour: '#b9b6ae' });
   b.cladding({ name: 'Floor anchor', poly: [[-70, y - 15, 0], [70, y - 15, 0], [45, y - 15, 70], [-45, y - 15, 70]], n: [0, 1, 0], as: [1, 0, 0], t: 30, colour: '#5a5e63', kg: 1 });
   b.article('floorAnchor', 1, 'screwed with its security screws or cast into its own footing');
   b.article('concreteFooting', 1, 'for the floor anchor');

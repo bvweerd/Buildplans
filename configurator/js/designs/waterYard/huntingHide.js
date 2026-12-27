@@ -163,6 +163,11 @@ function anchors(b, p, k, r) {
   const n = qp > 0.8 ? 6 : 4;
   b.tilt({ name: template('wind from the side ({qp} kN/m²)', { qp: qp.toFixed(2) }), P: F, armLoad: r.top / 2, armWeight: Y, extraKg: (n / 2) * 2 * 100, advice: 'A smaller or lower hide, or two more anchors.' });
   for (const sx of [-1, 1]) for (const sy of n > 4 ? [-1, 0, 1] : [-1, 1]) b.cladding({ name: 'Screw anchor', poly: [[sx * (X + 110), sy * (Y - 20) - 10, 0], [sx * (X + 130), sy * (Y - 20) - 10, 0], [sx * (X + 130), sy * (Y - 20) + 10, 0], [sx * (X + 110), sy * (Y - 20) + 10, 0]], n: [0, 0, 1], as: [1, 0, 0], t: 90, colour: '#7d8288', kg: 0.8 });
+  // a strap from every anchor to the floor frame beside it
+  for (const sx of [-1, 1]) for (const sy of n > 4 ? [-1, 0, 1] : [-1, 1]) {
+    const y = sy * (Y - 20), xa = sx * X, xc = sx * (X + 112);
+    b.cladding({ name: 'Anchor strap', poly: [[xa, y - 12, 90], [xc, y - 12, 80], [xc, y + 12, 80], [xa, y + 12, 90]], n: [0, 0, 1], as: [1, 0, 0], t: 3, colour: '#8a6a3a', kg: 0 });
+  }
   b.article('screwAnchor', n, n > 4 ? 'corners and middle of the sides, tied to the floor frame' : 'one at each corner, tied to the floor frame');
   b.article('hiveStrap', n / 2, 'from the anchors round the ends of the skids');
   return { F, n };

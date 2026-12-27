@@ -12,7 +12,6 @@ import { reportPermit } from '../../blocks/permit.js';
 import { CP, driftShape, footingSide, snowShape, uplift } from '../../core/loads.js';
 import { bendingStrength } from '../../core/strength.js';
 import { rad } from '../../core/geo.js';
-import { template } from '../../language.js';
 import { awningWindows } from '../greenhouse/roof.js';
 import { CLAMP, greenhouseLength, PB, SEAM, SHEET, sheetAllowed, trussSpacing, endBay, kskr } from '../greenhouse/sizes.js';
 
@@ -170,7 +169,7 @@ function windows(c) {
 
 /** Multiwall sheet on roof, front and end walls, flashing at the house and the sheet articles. */
 function sheets(c, r) {
-  const { b, L, B, nV, cs, zt, ca, doorEnd, dl, dr, z1, ta } = c, { P, nD, set, sT, sB, sEave } = r;
+  const { b, L, nV, cs, zt, doorEnd, dl, dr, z1, B } = c, { P, nD, set, sT, sB, sEave } = r;
   let m2 = 0;
   const sheet = (name, poly, n, as, area) => { b.cladding({ name, poly, n, as, t: SHEET, ...GLASS }); m2 += area / 1e6; };
   for (let i = 0; i < nV; i++) {
@@ -189,13 +188,12 @@ function sheets(c, r) {
   b.article('multiwall16', Math.ceil(m2 * 1.1), `${m2.toFixed(1)} m² roof and walls + 10 % cutting waste (sheets 1050 wide)`);
   b.article('channelProfile', Math.ceil((2 * L + 4 * sEave + 4 * zt(0)) / 1000), 'U-profiles with anti-dust tape on the free edges of the sheets');
   b.article('sheetScrew', Math.ceil((m2 * 6) / 100), '± 6 screws per m², pre-drill hole 2 mm larger (set out)');
-  void ca; void ta; void B;
   return m2;
 }
 
 /** Spacer and clamping battens over the sheet seams on rafters and front studs. */
 function battens(c, r) {
-  const { b, ca, nV, cs, KL, KLT, zt, SD } = c, { P, dS, nD, sEave, set, sT, sB, Lv } = r;
+  const { b, ca, nV, cs, KL, KLT, zt, SD } = c, { P, dS, nD, sEave, set, sB } = r;
   let metres = 0;
   const run = (name, section, x0, x1, s0, s1, h, extra = {}) => b.part({ name, section, poly: [P(false, x0, s0, h), P(false, x1, s0, h), P(false, x1, s1, h), P(false, x0, s1, h)], n: nD(), as: dS(), length: s1 - s0, ...(x1 - x0 < 44.5 ? { rip: Math.round(x1 - x0), ripCuts: 1 } : {}), ...extra });
   for (let i = 1; i < nV; i++) {
@@ -218,7 +216,6 @@ function battens(c, r) {
     for (let z = 150; z < top - 100; z += 450) b.screw({ pos: [x, -KL.tt - KLT, z], dir: [0, 1, 0], through: KLT + KL.tt, receive: SW, insertion: 45, type: kskr(KLT + KL.tt + 45), label: 'clamping batten + spacer batten–stud' });
   }
   b.article('sealStrip', Math.ceil((metres * 2) / 6), `EPDM strip under the clamping battens (2 strips, ${metres.toFixed(1)} m slat)`);
-  void Lv;
 }
 
 /** Footings and angle anchors under the front studs, the door studs and the end walls. */
@@ -250,11 +247,10 @@ function footings(c, ends) {
 }
 
 function strength(c) {
-  const { b, p, H, S, SD, ca, sD, qp, span, spacing } = c, q = ((sD * ca + GD) * ca * spacing) / 1000;
+  const { b, H, S, SD, ca, sD, qp, span, spacing } = c, q = ((sD * ca + GD) * ca * spacing) / 1000;
   b.bending({ name: `Rafter ${S.replace('x', ' × ')} every ${Math.round(spacing)} mm (snow ${sD.toFixed(2)} kN/m² on the roof)`, L: span, t: SD, w: T, P: 0.625 * q * span, grade: 'C24', duration: 'medium', serviceClass: 2, consequence: 'high' });
   b.bending({ name: `Front stud for wind (qp ${qp.toFixed(2)} kN/m²)`, L: H - 90, t: SW, w: T, P: 0.625 * ((qp * CP.wall * spacing) / 1000) * (H - 90), grade: 'C24', serviceClass: 2, consequence: 'high' });
   b.bending({ name: 'End wall stud for wind', L: c.zu(c.dl) - 90, t: SW, w: T, P: 0.625 * ((qp * CP.wall * 600) / 1000) * (c.zu(c.dl) - 90), grade: 'C24', serviceClass: 2, consequence: 'high' });
-  void p;
 }
 
 function report(c, r, l, nFooting, m2) {
@@ -291,7 +287,6 @@ function report(c, r, l, nFooting, m2) {
   if (r.count) b.step(`Opening windows: put the trimmer rails between the rafters, the fixed head rail above them, and make the window frame 45 × 45 with multiwall sheet. Hang the window with two window hinges on the head rail and fit the ${p.opener === 'automatic' ? 'automatic opener.' : 'casement stay.'}`);
   b.step('Clad the walls and roof with the sheets, U-profile and tape on the edges; clamp every seam with spacer and clamping batten over an EPDM strip. Fit the flashing against the house.');
   b.step('Make the door: frame 45 × 70 with Z-braces, multiwall sheet on it; hang it with three hinges and fit the handle and hasp.');
-  void m2; void template;
 }
 
 export default {
