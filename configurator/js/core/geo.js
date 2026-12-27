@@ -48,42 +48,52 @@ export function inside(d, p, tol = 0.6) {
   const bb = boundsOf(d);
   const m = tol > 0 ? tol * 50 + 1 : tol;
   for (let i = 0; i < 3; i++) if (p[i] < bb[i][0] - m || p[i] > bb[i][1] + m) return false;
-  return d.surfaces.every((v) => dot(sub(p, v.c), v.n) <= tol);
+  // written out: this runs millions of times per check
+  const { surfaces } = d, [x, y, z] = p;
+  for (let i = 0; i < surfaces.length; i++) {
+    const { c, n } = surfaces[i];
+    if (!((x - c[0]) * n[0] + (y - c[1]) * n[1] + (z - c[2]) * n[2] <= tol)) return false;
+  }
+  return true;
 }
 
 /**
  * Spatial index of parts (grid of `cell` mm): `candidates(p, tol)` gives the parts that can contain p according to
- * `inside(d, p, tol)`, in the order of `parts`; `find`/`some` on it gives the same result as over all parts, only faster.
- * With a tol that needs a larger margin than MARGIN: all parts.
- * @param {Part[]} parts @param {number} [cell]
+ * `inside(d, p, tol)`, in the order of `parts` (read only); `at` and `somewhere` give the same result as over all parts, only faster.
+ * A tol that needs a larger margin than `margin` gets an index of its own, made at the first question.
+ * @param {Part[]} parts @param {number} [cell] @param {number} [margin] covers inside() up to tol 1 (margin tol·50 + 1)
  */
-export function spaceIndex(parts, cell = 300) {
-  const MARGIN = 60;                                   // covers inside() up to tol 1 (margin tol·50 + 1)
-  /** @type {Map<string, number[]>} */
+export function spaceIndex(parts, cell = 300, margin = 60) {
+  /** @type {Map<number, Part[]>} */
   const cells = new Map();
-  parts.forEach((d, i) => {
-    let bb = BB.get(d);
-    if (!bb) { bb = bounds(d); BB.set(d, bb); }
-    const lo = bb.map(([a]) => Math.floor((a - MARGIN) / cell)), hi = bb.map(([, c]) => Math.floor((c + MARGIN) / cell));
-    for (let x = lo[0]; x <= hi[0]; x++) for (let y = lo[1]; y <= hi[1]; y++) for (let z = lo[2]; z <= hi[2]; z++) {
-      const k = `${x},${y},${z}`;
-      const l = cells.get(k);
-      if (l) l.push(i); else cells.set(k, [i]);
+  const key = (/** @type {number} */ x, /** @type {number} */ y, /** @type {number} */ z) => ((x + 65536) * 131072 + (y + 65536)) * 131072 + z + 65536;   // exact below 2^53
+  const low = (/** @type {number} */ v) => Math.floor((v - margin) / cell), high = (/** @type {number} */ v) => Math.floor((v + margin) / cell);
+  for (const d of parts) {
+    const [X, Y, Z] = boundsOf(d), x1 = high(X[1]), y1 = high(Y[1]), z0 = low(Z[0]), z1 = high(Z[1]);
+    for (let x = low(X[0]); x <= x1; x++) for (let y = low(Y[0]); y <= y1; y++) for (let z = z0; z <= z1; z++) {
+      const k = key(x, y, z), l = cells.get(k);
+      if (l) l.push(d); else cells.set(k, [d]);
     }
-  });
+  }
   const empty = /** @type {Part[]} */ ([]);
+  /** @type {ReturnType<typeof spaceIndex> | null} */ let wide = null;
+  let wideMargin = 0, lastKey = NaN, last = empty;   // questions follow a line, so mostly the same cell as before
   /** @param {Vec3} p @param {number} [tol] @returns {Part[]} */
   const candidates = (p, tol = 0.6) => {
-    if (tol > 0 && tol * 50 + 1 > MARGIN) return parts;
-    const l = cells.get(`${Math.floor(p[0] / cell)},${Math.floor(p[1] / cell)},${Math.floor(p[2] / cell)}`);
-    return l ? l.map((i) => parts[i]) : empty;
+    if (tol > 0 && tol * 50 + 1 > margin) {
+      if (!wide || tol * 50 + 1 > wideMargin) { wideMargin = tol * 50 + 1; wide = spaceIndex(parts, cell, wideMargin); }
+      return wide.candidates(p, tol);
+    }
+    const k = key(Math.floor(p[0] / cell), Math.floor(p[1] / cell), Math.floor(p[2] / cell));
+    if (k !== lastKey) { lastKey = k; last = cells.get(k) ?? empty; }
+    return last;
   };
   return {
     candidates,
     /** First part (in order) that contains p, except `not`. @param {Vec3} p @param {number} [tol] @param {Part | null} [not] */
-    at: (p, tol = 0.6, not = null) => candidates(p, tol).find((d) => d !== not && inside(d, p, tol)),
+    at: (p, tol = 0.6, not = null) => { for (const d of candidates(p, tol)) if (d !== not && inside(d, p, tol)) return d; return undefined; },
     /** Is p in one of the parts? @param {Vec3} p @param {number} [tol] */
-    somewhere: (p, tol = 0.6) => candidates(p, tol).some((d) => inside(d, p, tol)),
+    somewhere: (p, tol = 0.6) => { for (const d of candidates(p, tol)) if (inside(d, p, tol)) return true; return false; },
   };
 }
 
@@ -94,8 +104,13 @@ export function insideStrict(d, p, tol) {
 
 /** Bounds of one part parallel to the axes: [[xmin, xmax], [ymin, ymax], [zmin, zmax]]. @param {Part} d */
 export function bounds(d) {
-  const pts = [...d.lower, ...d.upper];
-  return [0, 1, 2].map((i) => [Math.min(...pts.map((p) => p[i])), Math.max(...pts.map((p) => p[i]))]);
+  /** @type {[number, number][]} */
+  const bb = [[Infinity, -Infinity], [Infinity, -Infinity], [Infinity, -Infinity]];
+  for (const pts of [d.lower, d.upper]) for (const p of pts) for (let i = 0; i < 3; i++) {
+    if (p[i] < bb[i][0]) bb[i][0] = p[i];
+    if (p[i] > bb[i][1]) bb[i][1] = p[i];
+  }
+  return bb;
 }
 
 /** Bounds of a list of parts parallel to the axes. @param {Part[]} parts */
@@ -152,16 +167,37 @@ function edgeAxes(d) {
   return r;
 }
 
+/** @type {WeakMap<Part, { pts: Vec3[], normals: Vec3[], axes: Vec3[] }>} corners and axes per part (like BB: parts do not change shape) */
+const HULL = new WeakMap();
+/** @param {Part} d */
+function hullOf(d) {
+  let h = HULL.get(d);
+  if (!h) HULL.set(d, (h = { pts: [...d.lower, ...d.upper], normals: d.surfaces.map((v) => v.n), axes: edgeAxes(d) }));
+  return h;
+}
+
+/** Overlap of two sets of points along an axis. @param {Vec3[]} pa @param {Vec3[]} pb @param {number} x @param {number} y @param {number} z */
+function overlapAlong(pa, pb, x, y, z) {
+  let a0 = Infinity, a1 = -Infinity, b0 = Infinity, b1 = -Infinity;
+  for (let i = 0; i < pa.length; i++) { const p = pa[i], v = p[0] * x + p[1] * y + p[2] * z; if (v < a0) a0 = v; if (v > a1) a1 = v; }
+  for (let i = 0; i < pb.length; i++) { const p = pb[i], v = p[0] * x + p[1] * y + p[2] * z; if (v < b0) b0 = v; if (v > b1) b1 = v; }
+  return Math.min(a1, b1) - Math.max(a0, b0);
+}
+
 /** Deepest overlap of two convex parts along the separating axes (0 = touching or apart; ≤ tol counts as touching). */
 export function protrusion(a, b, tol = 0.6) {
-  const pa = [...a.lower, ...a.upper], pb = [...b.lower, ...b.upper];
-  const candidate = [...a.surfaces.map((v) => v.n), ...b.surfaces.map((v) => v.n)];
-  const ea = edgeAxes(a), eb = edgeAxes(b);
-  for (const x of ea) for (const y of eb) { const c = cross(x, y); if (len(c) > 1e-3) candidate.push(norm(c)); }
+  const A = hullOf(a), B = hullOf(b);
   let min = Infinity;
-  for (const ax of candidate) {
-    const A = pa.map((p) => dot(p, ax)), B = pb.map((p) => dot(p, ax));
-    const o = Math.min(Math.max(...A), Math.max(...B)) - Math.max(Math.min(...A), Math.min(...B));
+  // the faces first: they separate nearly every pair, and then the crossings of the edges are not needed
+  for (const normals of [A.normals, B.normals]) for (const n of normals) {
+    const o = overlapAlong(A.pts, B.pts, n[0], n[1], n[2]);
+    if (o < min) min = o;
+    if (min <= tol) return Math.max(0, min);
+  }
+  for (const x of A.axes) for (const y of B.axes) {
+    const c = cross(x, y), l = len(c);
+    if (!(l > 1e-3)) continue;
+    const f = 1 / l, o = overlapAlong(A.pts, B.pts, c[0] * f, c[1] * f, c[2] * f);
     if (o < min) min = o;
     if (min <= tol) return Math.max(0, min);
   }

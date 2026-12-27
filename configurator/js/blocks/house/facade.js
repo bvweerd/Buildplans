@@ -39,6 +39,7 @@ function clothe(c, A, u0, u1, open, { facade = null, supports = [] } = {}) {
       // a little above/below when that falls exactly on a seam between two rails
       const search = (zz) => {
         const at = partsAlong(b, A.p(s0, vs, zz), A.p(s1, vs, zz), [], /^(?!Roof boarding|Bargeboard)/);
+        if (!at) return [];
         let run = null; const runs = [];
         for (let u = s0 + j0; u <= s1 - j1; u += j0 + j1 < 30 ? 2.5 : 5) {
           const strip = clip(clip(poly, [1, 0], u + 12), [-1, 0], -(u - 12));

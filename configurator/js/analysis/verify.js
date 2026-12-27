@@ -15,10 +15,17 @@ import { dot, sub, add, mul, len, inside, bounds, protrusion, spaceIndex } from 
 import { partsFrom, woodParts, otherShapes } from '../core/model.js';
 import { template } from '../language.js';
 
-function bboxOverlap(a, b, margin = 1) {
-  const bb = bounds;
-  const A = a._bb ??= bb(a), B = b._bb ??= bb(b);
-  return A.every(([lo, hi], i) => lo <= B[i][1] + margin && B[i][0] <= hi + margin);
+/** Pairs [i, j] (i < j, in order) of parts whose bounds touch or overlap, with 1 mm margin. @param {any[]} parts */
+function* touchingPairs(parts, margin = 1) {
+  if (parts.length < 2) return;
+  const n = parts.length, B = new Float64Array(6 * n);
+  parts.forEach((d, i) => { (d._bb ??= bounds(d)).forEach(([lo, hi], a) => { B[6 * i + 2 * a] = lo; B[6 * i + 2 * a + 1] = hi; }); });
+  for (let i = 0; i < n; i++) {
+    const a = 6 * i, x0 = B[a] - margin, x1 = B[a + 1] + margin, y0 = B[a + 2] - margin, y1 = B[a + 3] + margin, z0 = B[a + 4] - margin, z1 = B[a + 5] + margin;
+    for (let j = i + 1, b = 6 * j; j < n; j++, b += 6) {
+      if (B[b] <= x1 && x0 <= B[b + 1] && B[b + 2] <= y1 && y0 <= B[b + 3] && B[b + 4] <= z1 && z0 <= B[b + 5]) yield [i, j];
+    }
+  }
 }
 
 export function verify(res) {
@@ -88,7 +95,7 @@ export function glueSeams(model) {
   };
   const vl = parts.filter((d) => d.glued);
   // in the original order; skip pairs whose bounds do not touch
-  const vb = vl.map(bb), farOff = (A, B) => [0, 1, 2].some((k) => A[k][0] > B[k][1] + 0.8 || B[k][0] > A[k][1] + 0.8);
+  const vb = vl.map(bb), farOff = (A, B) => { for (let k = 0; k < 3; k++) if (A[k][0] > B[k][1] + 0.8 || B[k][0] > A[k][1] + 0.8) return true; return false; };
   for (let i = 0; i < vl.length; i++) for (let j = i + 1; j < vl.length; j++) if (!farOff(vb[i], vb[j])) addTo(vl[i], vl[j]);
   for (const f of model.fastening) {
     if (!/glue/i.test(f.label ?? '')) continue;
@@ -103,10 +110,8 @@ export function glueSeams(model) {
 function coherence(res, k) {
   const { parts, message, name } = k;
   const neighbours = parts.map(() => new Set());
-  for (let i = 0; i < parts.length; i++) for (let j = i + 1; j < parts.length; j++) {
-    const a = parts[i], b = parts[j];
-    if (!bboxOverlap(a, b)) continue;
-    const d = protrusion(a, b);
+  for (const [i, j] of touchingPairs(parts)) {
+    const a = parts[i], b = parts[j], d = protrusion(a, b);
     if (d > 1) message('error', template('Check: {a} and {b} overlap by {d} mm.', { a: name(a), b: name(b), d: Math.round(d) }), 'verify.protrusion');
     neighbours[i].add(j); neighbours[j].add(i); // touch or overlap
   }

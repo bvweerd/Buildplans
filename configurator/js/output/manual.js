@@ -3,7 +3,7 @@
 //  - parts: every position of the parts list with a small picture, count and size; fastenings
 //  - steps: from the building order of the model (assemblies through b.begin/b.end, loose parts per kind); per step an
 //    isometric view (earlier parts grey, new ones in wood colour with position number) and the fastenings of that step.
-import { dot, sub, add, mul, inside as insideGeo } from '../core/geo.js';
+import { dot, sub, add, mul, inside as insideGeo, spaceIndex } from '../core/geo.js';
 import { VIEWS, drawOrder } from './elevation.js';
 import { isWood, woodParts, hardwareParts, everyShapes, piecesAt, GROUND_FIXINGS } from '../core/model.js';
 import { A4, f, text, wrapText, asPages, outputOptions, idCounter } from './svg.js';
@@ -167,13 +167,14 @@ export function makeSteps(res) {
   const key = (b) => b.kind === 'bolt' ? { k: `bolt M${b.d}×${b.L}`, kind: 'bolt', d: b.d, L: b.L }
     : b.kind === 'screw' ? { k: `screw ${String(b.d)}×${b.L}`, kind: 'screw', d: b.d, L: b.L }
       : /dowel/i.test(b.label ?? '') ? { k: `dowel Ø${b.d}`, kind: 'dowel', d: b.d, L: Math.min(120, b.L ?? 40) } : null;
+  const near = spaceIndex(parts);   // same answer as looking through all parts
   const items = [...m.fastening, ...(m.holes ?? []).map((g) => ({ ...g, kind: 'hole' }))];
   for (const b of items) {
     const sl = key(b);
     if (!sl || !b.pos || !b.dir) continue;
     const L = b.L ?? b.clamp ?? 0;
     let k = -1, separate = false;
-    for (let t = 1; t < L; t += 4) { const p = add(b.pos, mul(b.dir, t)); for (const d of parts) if (stepFrom.has(d) && inside(d, p)) { const sk = stepFrom.get(d); k = Math.max(k, sk); if (steps[sk].separate) separate = true; } }
+    for (let t = 1; t < L; t += 4) { const p = add(b.pos, mul(b.dir, t)); for (const d of near.candidates(p)) if (stepFrom.has(d) && inside(d, p)) { const sk = stepFrom.get(d); k = Math.max(k, sk); if (steps[sk].separate) separate = true; } }
     if (k < 0) continue;
     // if it connects the separately made assembly with the rest, it belongs to placing it
     if (separate && k !== steps.findIndex((x) => x.separate)) k = steps.findIndex((x) => x.kind === 'place');

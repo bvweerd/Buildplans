@@ -5,7 +5,8 @@
 // What is fixed per part and view is calculated once: projection and hull per part, order per pair, and per point and part
 // whether the part blocks the line of sight. Drawing and manual ask this for different sets of parts (whole model,
 // assembly, step) and share it. The caches are WeakMaps on the (immutable) parts and points: they vanish with the model
-// and do not change the output.
+// and do not change the output. Nearly all pairs are apart on paper: that is seen from their bounding rectangles and not
+// remembered (a polytunnel has millions of such pairs; keeping them took gigabytes).
 import { dot, sub, add, mul, norm, insideStrict } from '../core/geo.js';
 
 export const VIEWS = {
@@ -39,13 +40,20 @@ function enclosure(pts) { // convex hull 2D (monotone chain)
   return lo.slice(0, -1).concat(hi.slice(0, -1));
 }
 
+/** Smallest and largest value of a·n / l over the points of A. */
+function extent(A, nx, ny, l) {
+  let lo = Infinity, hi = -Infinity;
+  for (const q of A) { const v = (q[0] * nx + q[1] * ny) / l; if (v < lo) lo = v; if (v > hi) hi = v; }
+  return [lo, hi];
+}
+
 function overlap2D(A, B, eps = 0.5) { // separating axis test; returns the overlap depth (0 = apart)
   let min = Infinity;
   for (const P of [A, B]) for (let i = 0; i < P.length; i++) {
     const a = P[i], b = P[(i + 1) % P.length];
-    const n = [a[1] - b[1], b[0] - a[0]]; const l = Math.hypot(...n) || 1;
-    const pa = A.map((q) => (q[0] * n[0] + q[1] * n[1]) / l), pb = B.map((q) => (q[0] * n[0] + q[1] * n[1]) / l);
-    const o = Math.min(Math.max(...pa), Math.max(...pb)) - Math.max(Math.min(...pa), Math.min(...pb));
+    const nx = a[1] - b[1], ny = b[0] - a[0], l = Math.hypot(nx, ny) || 1;
+    const [a0, a1] = extent(A, nx, ny, l), [b0, b1] = extent(B, nx, ny, l);
+    const o = Math.min(a1, b1) - Math.max(a0, b0);
     if (o <= eps) return 0;
     min = Math.min(min, o);
   }
@@ -66,12 +74,28 @@ function info(d, V) {
   });
 }
 
+const rectCache = new WeakMap();
+/** Bounding rectangles on paper of all parts of a list, four numbers each: a0, a1, b0, b1. @param {any[]} parts */
+function rects(parts, V) {
+  let m = rectCache.get(parts);
+  if (!m) rectCache.set(parts, (m = new Map()));
+  let R = m.get(V);
+  if (R?.length !== 4 * parts.length) {
+    m.set(V, (R = new Float64Array(4 * parts.length)));
+    parts.forEach((d, i) => { const q = info(d, V); R[4 * i] = q.a0; R[4 * i + 1] = q.a1; R[4 * i + 2] = q.b0; R[4 * i + 3] = q.b1; });
+  }
+  return R;
+}
+
 /** 1: B lies in front of A (draw B later), -1: the reverse, 0: unknown. */
 function front(A, B, V) {
   for (const [P, Q, sg] of [[A, B, 1], [B, A, -1]]) {
     const qPts = info(Q, V).pts;
     for (const fv of P.surfaces) {
-      if (qPts.every((p) => dot(sub(p, fv.c), fv.n) >= -0.5)) {
+      const { c, n } = fv;
+      let beyond = true;
+      for (const p of qPts) if (!((p[0] - c[0]) * n[0] + (p[1] - c[1]) * n[1] + (p[2] - c[2]) * n[2] >= -0.5)) { beyond = false; break; }
+      if (beyond) {
         const viewerRefOutside = dot(fv.n, V.d) < 0;
         return (viewerRefOutside ? 1 : -1) * sg;
       }
@@ -81,19 +105,38 @@ function front(A, B, V) {
 }
 
 const pairCache = perElevation();
-/** Overlap on paper and order of the pair (A, B); null when the bounding rectangles are apart. */
+/** Overlap on paper and order of the pair (A, B), whose bounding rectangles overlap; null when they are apart after all. */
 function pair(A, B, V) {
   let m = pairCache.get(A, V);
-  if (!m) m = pairCache.set(A, V, new WeakMap());
-  if (m.has(B)) return m.get(B);
-  const a = info(A, V), b = info(B, V);
-  let out = null;
-  if (!(a.a1 <= b.a0 + 1e-6 || b.a1 <= a.a0 + 1e-6 || a.b1 <= b.b0 + 1e-6 || b.b1 <= a.b0 + 1e-6)) {
-    const w = overlap2D(a.hull, b.hull);
-    out = w ? { w, r: front(A, B, V) } : null;
+  if (!m) m = pairCache.set(A, V, new Map());
+  let out = m.get(B);
+  if (out === undefined) {
+    const w = overlap2D(info(A, V).hull, info(B, V).hull);
+    m.set(B, (out = w ? { w, r: front(A, B, V) } : null));
   }
-  m.set(B, out);
   return out;
+}
+
+/** Smallest number first (binary heap). */
+function heap() {
+  /** @type {number[]} */ const h = [];
+  return {
+    get size() { return h.length; },
+    /** @param {number} v */
+    push(v) {
+      let i = h.length;
+      for (h.push(v); i > 0; ) { const p = (i - 1) >> 1; if (h[p] <= v) break; h[i] = h[p]; i = p; }
+      h[i] = v;
+    },
+    pop() {
+      const top = h[0], v = /** @type {number} */ (h.pop()), n = h.length;
+      if (!n) return top;
+      let i = 0;
+      for (;;) { let c = 2 * i + 1; if (c >= n) break; if (c + 1 < n && h[c + 1] < h[c]) c++; if (h[c] >= v) break; h[i] = h[c]; i = c; }
+      h[i] = v;
+      return top;
+    },
+  };
 }
 
 /** How often the order had a cycle that was broken on overlap (information only). */
@@ -106,16 +149,22 @@ export function drawOrder(parts, V) {
   const na = Array.from({ length: n }, () => []);
   const inDegrees = new Array(n).fill(0);
   const weight = Array.from({ length: n }, () => []); // incoming demands with overlap depth
-  for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) {
+  const R = rects(parts, V);
+  for (let i = 0; i < n; i++) for (let j = i + 1, a = 4 * i, b = 4 * j; j < n; j++, b += 4) {
+    if (R[a + 1] <= R[b] + 1e-6 || R[b + 1] <= R[a] + 1e-6 || R[a + 3] <= R[b + 2] + 1e-6 || R[b + 3] <= R[a + 2] + 1e-6) continue;
     const p = pair(parts[i], parts[j], V);
     if (!p) continue;
     const { w, r } = p;
     if (r > 0) { na[i].push(j); inDegrees[j]++; weight[j].push([i, w]); } else if (r < 0) { na[j].push(i); inDegrees[i]++; weight[i].push([j, w]); }
   }
   const done = new Array(n).fill(false), follow = [];
+  // free to draw: the deepest first, then the first in the list
+  const rank = new Array(n), ready = heap();
+  inf.map((_, i) => i).sort((i, j) => inf[j].depth - inf[i].depth || i - j).forEach((i, k) => { rank[i] = k; });
+  const byRank = new Array(n); rank.forEach((k, i) => { byRank[k] = i; });
+  for (let i = 0; i < n; i++) if (inDegrees[i] === 0) ready.push(rank[i]);
   for (let k = 0; k < n; k++) {
-    let choose = -1;
-    for (let i = 0; i < n; i++) if (!done[i] && inDegrees[i] === 0 && (choose < 0 || inf[i].depth > inf[choose].depth)) choose = i;
+    let choose = ready.size ? byRank[ready.pop()] : -1;
     if (choose < 0) { // cycle: break the weakest demands (smallest visible overlap)
       statistics.cycles++;
       let best = Infinity;
@@ -125,7 +174,7 @@ export function drawOrder(parts, V) {
       }
     }
     done[choose] = true; follow.push(parts[choose]);
-    for (const j of na[choose]) inDegrees[j]--;
+    for (const j of na[choose]) if (--inDegrees[j] === 0 && !done[j]) ready.push(rank[j]);
   }
   return follow;
 }
@@ -144,7 +193,7 @@ function blocks(item, pos, V, start, step, d) {
   let per = blockCache.get(item, V);
   if (!per) per = blockCache.set(item, V, new Map());
   let m = per.get(key);
-  if (!m) per.set(key, (m = new WeakMap()));
+  if (!m) per.set(key, (m = new Map()));
   if (m.has(d)) return m.get(d);
   // interval of k in which the point can lie inside all faces: a + b·k < TOL (+ margin)
   let lo = -Infinity, hi = Infinity;
@@ -169,5 +218,11 @@ function blocks(item, pos, V, start, step, d) {
  * @param {{ start: number, step: number, filter?: (d: any) => boolean }} sampling
  */
 export function hidden(item, pos, V, parts, { start, step, filter }) {
-  return parts.some((d) => (!filter || filter(d)) && blocks(item, pos, V, start, step, d));
+  // the line of sight is one point on paper: only a part whose rectangle holds it can be in the way (1 mm margin for rounding)
+  const [x, y] = proj(pos, V), R = rects(parts, V);
+  for (let i = 0, k = 0; i < parts.length; i++, k += 4) {
+    if (x < R[k] - 1 || x > R[k + 1] + 1 || y < R[k + 2] - 1 || y > R[k + 3] + 1) continue;
+    if ((!filter || filter(parts[i])) && blocks(item, pos, V, start, step, parts[i])) return true;
+  }
+  return false;
 }

@@ -6,8 +6,9 @@ import assert from 'node:assert/strict';
 import { designs, runDesign } from '../tools/lib.mjs';
 
 test('no design leans on the corrections at its default settings', () => {
-  const leaning = [];
+  const leaning = [], only = process.env.ONLY?.split(',');
   for (const d of designs) {
+    if (only && !only.includes(d.id)) continue;
     const { model, exception } = runDesign(d, {});
     if (exception) continue;   // reported by tools/check.mjs
     const n = (model.doubled ?? 0) + Object.values(model.hidden ?? {}).reduce((s, v) => s + v, 0);

@@ -99,18 +99,23 @@ export function componentAt(b, pt, except = [], filter = null) {
 
 /**
  * Finds the part at a point of the line A–B quickly: only parts whose bounds touch the box around the line can contain one.
- * Same answer as componentAt() for every point of the line.
+ * Same answer as componentAt() for every point of the line; null when there is no part anywhere near it.
  */
 export function partsAlong(b, A, B, except = [], filter = null) {
-  const near = b.parts.filter((x) => !except.includes(x) && (!filter || filter.test(x.name))
-    && boundsOf(x).every(([lo, hi], i) => Math.min(A[i], B[i]) <= hi + 1 && Math.max(A[i], B[i]) >= lo - 1));
-  return (pt) => near.find((x) => inside(x, pt, -2));
+  const lo = A.map((v, i) => Math.min(v, B[i])), hi = A.map((v, i) => Math.max(v, B[i]));
+  const near = b.parts.filter((x) => {
+    const bb = boundsOf(x);   // first: this drops nearly all of them
+    for (let i = 0; i < 3; i++) if (!(lo[i] <= bb[i][1] + 1 && hi[i] >= bb[i][0] - 1)) return false;
+    return !except.includes(x) && (!filter || filter.test(x.name));
+  });
+  return near.length === 0 ? null : (pt) => near.find((x) => inside(x, pt, -2));
 }
 
 /** Continuous stretches along s where the same part lies behind the point f(s). */
 function pieces(b, f, s0, s1, except, filter) {
   const out = []; let cur = null;
   const at = partsAlong(b, f(s0 + 5), f(s1 - 5), except, filter);   // f is a straight line
+  if (!at) return out;
   for (let s = s0 + 5; s <= s1 - 5; s += 2) {
     const d = at(f(s));
     if (d && cur && cur.d === d) cur.c = s;
