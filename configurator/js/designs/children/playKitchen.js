@@ -9,7 +9,7 @@ const T = 18, GAP = 13, PIN = T / 2, TB = 9, BASE = 60, RAIL = 69;
 const SHEET = 'gluedPanel_pine';
 
 export default {
-  id: 'playKitchen', name: 'Play kitchen', sv: 'Barnkök', category: 'Bedroom & kids\' room',
+  id: 'playKitchen', name: 'Play kitchen', sv: 'Barnkök', category: 'Play',
   description: 'Indoor play kitchen of edge-glued pine with a painted hob, knobs, an oven door with a window, a cupboard and a splashback with a shelf. The doors cannot trap fingers. Screwed to the wall.',
   parameters: [
     number('width', 'Width', 600, 900, 700),

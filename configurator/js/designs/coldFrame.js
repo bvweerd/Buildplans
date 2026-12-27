@@ -40,7 +40,7 @@ function walls(b, { L, D, z0, rows, zT, tan, xBar }) {
 }
 
 export default {
-  id: 'coldFrame', name: 'Cold frame', sv: 'Drivbänk', category: 'Garden & patio', outside: true,
+  id: 'coldFrame', name: 'Cold frame', sv: 'Drivbänk', category: 'Kitchen garden', outside: true,
   description: 'Low greenhouse for seedlings and early salad: solid walls that slope to the sun and hinged lids of polycarbonate sheet on a light frame.',
   parameters: [
     number('length', 'Length', 800, 2400, 1200, { step: 50 }), number('depth', 'Depth', 500, 1000, 750, { step: 50, hint: 'reach from the front: ≤ 800' }),

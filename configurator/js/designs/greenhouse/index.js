@@ -19,7 +19,7 @@ const MAT = {
 };
 
 export const greenhouse = {
-  id: 'greenhouse', name: 'Greenhouse with roof vents', sv: 'Växthus med takluckor', category: 'Garden & patio', outside: true,
+  id: 'greenhouse', name: 'Greenhouse with roof vents', sv: 'Växthus med takluckor', category: 'Kitchen garden', outside: true,
   description: 'Gable-roof greenhouse with a timber frame 45 × 145 and polycarbonate sheet 16 mm: rafters with collar tie, ridge beam, cross ties and wind braces. Door in one or both end gables, opening windows in the roof with automatic opener or casement stay.',
   parameters: [
     { id: 'length', label: 'Length', group: 'Dimensions', type: 'number', unit: 'mm', min: greenhouseLength(2), max: greenhouseLength(9), step: PB + SEAM, defaultValue: greenhouseLength(9), hint: `in whole polycarbonate sheets of ${PB} wide (joint on a rafter): ${PB + SEAM} mm per sheet` },

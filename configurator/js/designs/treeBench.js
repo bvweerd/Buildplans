@@ -8,7 +8,7 @@ import { WOOD_OUTSIDE, finishParameter, fixMatParameter, speciesParameter, screw
 
 
 export default {
-  id: 'treeBench', name: 'Tree bench (hexagonal)', sv: 'Trädbänk / runt träd', category: 'Garden & patio', outside: true,
+  id: 'treeBench', name: 'Tree bench (hexagonal)', sv: 'Trädbänk / runt träd', category: 'Garden furniture', outside: true,
   description: 'Hexagonal bench around a tree: mitred seat boards on six corner frames, optionally with a backrest on the inside (back towards the trunk). Leave enough room for the trunk to grow.',
   parameters: [
     { id: 'inside', label: 'Clear space for the trunk', group: 'Dimensions', type: 'number', unit: 'mm', min: 400, max: 1200, step: 10, defaultValue: 700, hint: 'between the flats (with backrest: between the armrests); trunk + ± 15 cm growing space all round' },

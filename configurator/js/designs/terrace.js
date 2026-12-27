@@ -17,7 +17,7 @@ function footNotes(b, H) {
 }
 
 export const terrace = {
-  id: 'terrace', name: 'Terrace (deck on joists)', sv: 'Altan / trädäck', category: 'Garden & patio', outside: true,
+  id: 'terrace', name: 'Terrace (deck on joists)', sv: 'Altan / trädäck', category: 'Decks, fences & paths', outside: true,
   description: 'Free-standing wooden terrace: decking boards on joists, double beams and concrete footings. Optional steps and a child-safe railing with upright balusters and a wide capping board.',
   parameters: [
     number('length', 'Length (along the house)', 1500, 5150, 3600, { step: 50 }),
@@ -90,7 +90,7 @@ function terraceSteps(b, K, { stairs: withStairs, railing }) {
 }
 
 export const outdoorStairs = {
-  id: 'outdoorStairs', name: 'Outdoor stairs with platform', sv: 'Utomhustrappa / entrétrappa', category: 'Garden & patio', outside: true,
+  id: 'outdoorStairs', name: 'Outdoor stairs with platform', sv: 'Utomhustrappa / entrétrappa', category: 'Decks, fences & paths', outside: true,
   description: 'Stairs to the front door or a deck: sturdy treads of two planks on hidden cleats between two stringers, with or without a platform in front of the door and with a child-safe railing.',
   parameters: [
     number('height', 'Height (ground to door sill or deck)', 230, 1800, 600),

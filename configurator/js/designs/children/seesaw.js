@@ -9,7 +9,7 @@ const BH = 145, BT = 45, FILL = 45, W2 = FILL / 2 + BT;      // beam: two halves
 const CL = 4, P = 95, DIG = 700, TYRE = 150, SEAT = 28, LEN = 300, NEXT = 520;
 
 export default {
-  id: 'seesaw', name: 'Seesaw', sv: 'Gungbräda', category: 'Garden & patio', outside: true,
+  id: 'seesaw', name: 'Seesaw', sv: 'Gungbräda', category: 'Play', outside: true,
   description: 'Garden seesaw for two or four children: a double beam on a bolted pivot between two posts in concrete, seats with hand grips and half a tyre under each end as a damper. Gentle tilt and low seats.',
   parameters: [
     { id: 'seats', label: 'Seats', group: 'Layout', type: 'choice', defaultValue: '2', options: [{ value: '2', label: 'two children' }, { value: '4', label: 'four children' }] },

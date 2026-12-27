@@ -10,7 +10,7 @@ import { ballast, CP, uplift } from '../core/loads.js';
 
 // ===================================================================== bicycle rack
 export const bikeRack = { // #37
-  id: 'bikeRack', name: 'Bike rack', sv: 'Cykelställ', category: 'Garden & patio', outside: true,
+  id: 'bikeRack', name: 'Bike rack', sv: 'Cykelställ', category: 'Yard & outdoor living', outside: true,
   description: 'Free-standing rack: wheel slots on the floor and a back rail at ± 40 cm for the front wheel to rest against, on posts with braces.',
   parameters: [
     { id: 'bikes', label: 'Number of bikes', group: 'Dimensions', type: 'number', min: 1, max: 8, step: 1, defaultValue: 3 },
@@ -74,7 +74,7 @@ export const bikeRack = { // #37
 };
 // ===================================================================== firewood store
 export const logStore = { // #27
-  id: 'logStore', name: 'Firewood shed', sv: 'Vedförråd', category: 'Garden & patio', outside: true,
+  id: 'logStore', name: 'Firewood shed', sv: 'Vedförråd', category: 'Outbuildings', outside: true,
   description: 'Covered firewood store with a mono-pitch roof, open front, slats at the back and sides for ventilation, and a slatted floor. Snow load adjustable per region.',
   parameters: [
     { id: 'length', label: 'Length', group: 'Dimensions', type: 'number', unit: 'mm', min: 1000, max: 3600, step: 50, defaultValue: 2000 },
@@ -194,7 +194,7 @@ export const logStore = { // #27
 };
 // ===================================================================== canoe/kayak rack
 export const canoeRack = { // #40
-  id: 'canoeRack', name: 'Canoe/kayak rack', sv: 'Kajakställ', category: 'Garden & patio', outside: true,
+  id: 'canoeRack', name: 'Canoe/kayak rack', sv: 'Kajakställ', category: 'Yard & outdoor living', outside: true,
   description: 'Free-standing rack of two A-frames with support arms on both sides (2 boats per level) and a ridge beam. Cover the arms with old carpet or foam.',
   parameters: [
     { id: 'distance', label: 'A-frame spacing', group: 'Dimensions', type: 'number', unit: 'mm', min: 1000, max: 2400, step: 50, defaultValue: 1600, hint: '± 1/3 of the boat length' },

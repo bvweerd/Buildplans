@@ -25,7 +25,7 @@ function outdoorUnit(b, { w, d, h, y0, z0, yWall }) {
 }
 
 export default {
-  id: 'heatPumpCover', name: 'Heat pump cover', sv: 'Värmepumpsskydd', category: 'Garden & patio', outside: true,
+  id: 'heatPumpCover', name: 'Heat pump cover', sv: 'Värmepumpsskydd', category: 'Yard & outdoor living', outside: true,
   description: 'Cover for the outdoor unit of a heat pump: slatted sides, an open front for the fan and a roof that sheds rain and snow. Unhook it and lift it away for service.',
   parameters: [
     { id: 'unit', label: 'Outdoor unit', group: 'Dimensions', type: 'choice', defaultValue: 'middle', options: Object.entries(UNITS).map(([value, u]) => ({ value, label: u.label })), hint: 'width × depth × height, without pipes' },

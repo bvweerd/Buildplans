@@ -20,7 +20,7 @@ const S = 45, SLOPE = 8, KV = { groups: ['structural'] }, PANEL = { groups: ['pa
 const own = (/** @type {any} */ p) => p.dog === 'own';
 
 export default {
-  id: 'dogHouse', name: 'Dog house', sv: 'Hundkoja', category: 'Garden & patio', outside: true,
+  id: 'dogHouse', name: 'Dog house', sv: 'Hundkoja', category: 'Animals', outside: true,
   description: 'Dog house in the right size for your dog: tongue-and-groove walls on a frame, raised floor with insulation, an inner wall against draught and a roof that lifts off for cleaning.',
   parameters: [
     { id: 'dog', label: 'Dog', group: 'Dimensions', type: 'choice', defaultValue: 'medium', options: Object.entries(DOGS).map(([value, d]) => ({ value, label: d.label })) },

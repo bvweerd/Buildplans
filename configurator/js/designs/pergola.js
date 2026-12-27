@@ -5,7 +5,7 @@ import { WOOD_OUTSIDE, WOOD_OUTSIDE_PANEL, finishParameter, fixMatParameter, num
 
 // ===================================================================== pergola
 export const pergola = { // #35
-  id: 'pergola', name: 'Pergola', sv: 'Pergola', category: 'Garden & patio', outside: true,
+  id: 'pergola', name: 'Pergola', sv: 'Pergola', category: 'Decks, fences & paths', outside: true,
   description: 'Free-standing pergola: posts 95×95, double top beams 45×195 on either side of the posts (carriage bolts), joists 45×145 on top, knee braces of 45° against racking.',
   parameters: [
     { id: 'length', label: 'Length', group: 'Dimensions', type: 'number', unit: 'mm', min: 2000, max: 5000, step: 50, defaultValue: 3000 },
@@ -86,7 +86,7 @@ export const pergola = { // #35
 };
 // ===================================================================== spaljé (trellis)
 export const trellis = { // #36
-  id: 'trellis', name: 'Trellis / plant screen', sv: 'Spaljé', category: 'Garden & patio', outside: true,
+  id: 'trellis', name: 'Trellis / plant screen', sv: 'Spaljé', category: 'Decks, fences & paths', outside: true,
   description: 'Screen with diamond trellis between two posts, with capping rail. For climbing plants or as a privacy screen.',
   parameters: [
     { id: 'width', label: 'Width (posts outside)', group: 'Dimensions', type: 'number', unit: 'mm', min: 600, max: 1800, step: 10, defaultValue: 1200 },

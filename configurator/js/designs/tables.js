@@ -28,7 +28,7 @@ export const kidsTable = makeTable({ // #76
 });
 
 export const barTable = makeTable({ // #17
-  id: 'barTable', name: 'Outdoor bar table', sv: 'Barbord utomhus', category: 'Garden & patio', outside: true,
+  id: 'barTable', name: 'Outdoor bar table', sv: 'Barbord utomhus', category: 'Garden furniture', outside: true,
   description: 'Tall bar table for the patio, with a lower shelf as footrest or for bottles.',
   std: { length: 1200, width: 600, height: 1050, overhang: 40, topSection: '34x145', leg: '70x70', apron: '45x95', lowerBoard: true },
   range: { length: [600, 2000], width: [400, 800], height: [900, 1150] },
@@ -36,7 +36,7 @@ export const barTable = makeTable({ // #17
 });
 
 export const gardenTable = makeTable({ // #4
-  id: 'gardenTable', name: 'Garden table', sv: 'Trädgårdsbord', category: 'Garden & patio', outside: true,
+  id: 'gardenTable', name: 'Garden table', sv: 'Trädgårdsbord', category: 'Garden furniture', outside: true,
   description: 'Free-standing garden table for chairs or benches, with a top of decking boards with gaps.',
   std: { length: 1600, width: 800, height: 740, overhang: 40, leg: '70x70', apron: '45x95', topType: 'boards', topSection: '28x145', topDirection: 'width' },
   range: { length: [900, 2600], width: [600, 1000], height: [700, 780] },
@@ -51,7 +51,7 @@ export const stoolInside = makeTable({ // #53
 });
 
 export const stoolOutside = makeTable({ // #19
-  handHole: true, id: 'outdoorStool', name: 'Outdoor stool / footstool', sv: 'Pall utomhus', category: 'Garden & patio', outside: true, sitting: true,
+  handHole: true, id: 'outdoorStool', name: 'Outdoor stool / footstool', sv: 'Pall utomhus', category: 'Garden furniture', outside: true, sitting: true,
   description: 'Stool or footrest for the terrace, made of decking boards.',
   std: { length: 500, width: 400, height: 400, overhang: 20, leg: '70x70', apron: '45x70', topType: 'boards', topSection: '28x120', topDirection: 'length' },
   range: { length: [350, 800], width: [300, 600], height: [250, 480] }, load: seat,
@@ -65,7 +65,7 @@ export const footstool = makeTable({ // #54
 });
 
 export const benchWithoutBack = makeTable({ // #5
-  id: 'backlessGardenBench', name: 'Garden bench without backrest', sv: 'Bänk utan ryggstöd', category: 'Garden & patio', outside: true, sitting: true,
+  id: 'backlessGardenBench', name: 'Garden bench without backrest', sv: 'Bänk utan ryggstöd', category: 'Garden furniture', outside: true, sitting: true,
   description: 'Simple bench without backrest, e.g. at a garden table or along a wall.',
   std: { length: 1500, width: 445, height: 440, overhang: 30, leg: '70x70', apron: '45x95', topType: 'boards', topSection: '45x145', topDirection: 'length' },
   range: { length: [800, 2400], width: [280, 450], height: [400, 480] }, load: seat,
@@ -93,7 +93,7 @@ export const plantTable = makeTable({ // #52
 });
 
 export const pottingBench = makeTable({ // #24
-  id: 'pottingBench', name: 'Potting table', sv: 'Planteringsbord', category: 'Garden & patio', outside: true,
+  id: 'pottingBench', name: 'Potting table', sv: 'Planteringsbord', category: 'Kitchen garden', outside: true,
   description: 'Work table for potting plants, at working height, with a lower shelf for pots and bags of soil.',
   std: { length: 1200, width: 600, height: 900, overhang: 30, leg: '70x70', apron: '45x95', lowerBoard: true, topType: 'boards', topSection: '28x120', topDirection: 'width' },
   range: { length: [800, 2000], width: [450, 800], height: [800, 1000] }, load: { P: 800, name: 'bag of soil 40 kg ×2' },
@@ -108,7 +108,7 @@ export const skiWaxBench = makeTable({ // #94
 });
 
 export const grillTable = makeTable({ // #31
-  id: 'grillTable', name: 'Grill table / outdoor kitchen worktop', sv: 'Grillbord', category: 'Garden & patio', outside: true,
+  id: 'grillTable', name: 'Grill table / outdoor kitchen worktop', sv: 'Grillbord', category: 'Yard & outdoor living', outside: true,
   description: 'Work table next to the barbecue: worktop height, lower shelf for charcoal and dishes. Hooks on the short side for the grill tools.',
   std: { length: 1200, width: 600, height: 900, overhang: 30, leg: '70x70', apron: '45x95', topType: 'boards', topSection: '28x145', topDirection: 'length', lowerBoard: true },
   range: { length: [600, 2000], width: [400, 800], height: [800, 950] },
@@ -116,7 +116,7 @@ export const grillTable = makeTable({ // #31
 });
 
 export const scaffoldBench = makeTable({ // #39
-  id: 'scaffoldBench', name: 'Jetty bench', sv: 'Bryggbänk', category: 'Garden & patio', outside: true, sitting: true,
+  id: 'scaffoldBench', name: 'Jetty bench', sv: 'Bryggbänk', category: 'Garden furniture', outside: true, sitting: true,
   description: 'Heavy bench for the jetty or the beach: thick boards, posts of 95 × 95. On a jetty, fix with angle brackets against wind and ice.',
   std: { length: 1500, width: 445, height: 450, overhang: 30, leg: '95x95', apron: '45x120', topType: 'boards', topSection: '45x145', topDirection: 'length', finish: 'none' },
   range: { length: [800, 2400], width: [300, 600], height: [400, 480] }, load: { P: 1000, name: 'person of 100 kg' },

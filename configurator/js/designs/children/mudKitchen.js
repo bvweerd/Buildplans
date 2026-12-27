@@ -8,7 +8,7 @@ const PAN = { w: 305, d: 255 };                               // opening for a G
 const Y = { front: 20, a: 120, b: 250, c: 375, end: 470 };    // worktop: front board, two middle boards (opening), rear board
 
 export default {
-  id: 'mudKitchen', name: 'Mud kitchen', sv: 'Utekök för barn', category: 'Garden & patio', outside: true,
+  id: 'mudKitchen', name: 'Mud kitchen', sv: 'Utekök för barn', category: 'Play', outside: true,
   description: 'Outdoor play kitchen with a worktop at the height of the child, a removable stainless pan as the sink, a shelf under it, a back panel with a ledge and hooks at the ends.',
   parameters: [
     number('width', 'Width', 800, 1200, 1000, { step: 50 }),

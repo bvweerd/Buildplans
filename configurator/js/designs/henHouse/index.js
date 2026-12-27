@@ -13,7 +13,7 @@ import { walls, backDoor, nestBoxes, perches } from './walls.js';
 import { roof } from './roof.js';
 
 export const henHouse = {
-  id: 'henHouse', name: 'Haystack chicken coop', sv: 'Hönshus som höstack (hooiberg)', category: 'Garden & patio', outside: true,
+  id: 'henHouse', name: 'Haystack chicken coop', sv: 'Hönshus som höstack (hooiberg)', category: 'Animals', outside: true,
   description: 'Chicken coop in the shape of a Dutch haystack barn (hooiberg): four posts with a pyramid roof, a raised coop with nest boxes, perches and a door for cleaning, a hatch in the floor with a ramp, and a run of aviary mesh underneath.',
   parameters: [
     { id: 'flank', label: 'Width = depth (outside of posts)', group: 'Dimensions', type: 'number', unit: 'mm', min: 1400, max: 2000, step: 10, defaultValue: 1800 },

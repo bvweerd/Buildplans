@@ -2,8 +2,8 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title data-t>Gallery · Furniture configurator</title>
 <style>
-  :root { --bg:#f6f4ef; --card:#fff; --text:#222; --muted:#6b665c; --accent:#8a5a2b; }
-  @media (prefers-color-scheme: dark) { :root { --bg:#1d1b18; --card:#2a2723; --text:#eee; --muted:#aaa39a; --accent:#d9a066; } }
+  :root { --bg:#f6f4ef; --card:#fff; --text:#222; --muted:#6b665c; --accent:#8a5a2b; --line:#d8d1c5; color-scheme:light; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#1d1b18; --card:#2a2723; --text:#eee; --muted:#aaa39a; --accent:#d9a066; --line:#48423a; color-scheme:dark; } }
   body { margin:0; background:var(--bg); color:var(--text); font:15px/1.4 system-ui, sans-serif; }
   header { padding:20px 16px 4px; max-width:1200px; margin:auto; }
   header a { color:var(--accent); }
@@ -15,844 +15,931 @@
   .card img { width:100%; height:auto; aspect-ratio:550/380; object-fit:cover; background:#e9e6df; }
   .name { font-weight:600; padding:8px 10px 0; } .sv { color:var(--muted); font-size:13px; padding:0 10px; }
   .fact { color:var(--muted); font-size:12px; padding:4px 10px 10px; }
-</style></head><body>
+  .card[hidden], section[hidden], .grid[hidden], #empty[hidden] { display:none; }
+  .card:focus-visible, .filters :focus-visible, #empty button:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+  .filters { display:flex; flex-wrap:wrap; gap:8px 12px; align-items:flex-end; max-width:1200px; margin:auto; padding:8px 16px 0; }
+  .filters label { display:flex; flex-direction:column; gap:2px; flex:1 1 140px; min-width:0; font-size:13px; color:var(--muted); }
+  .filters label.find { flex:3 1 240px; }
+  .filters label.where { flex-basis:160px; }
+  .filters input, .filters select, .filters button, #empty button { box-sizing:border-box; width:100%; min-height:38px; font:16px system-ui, sans-serif; color:var(--text); background:var(--card); border:1px solid var(--line); border-radius:8px; padding:6px 10px; }
+  .filters button, #empty button { width:auto; cursor:pointer; }
+  .filters button:disabled { opacity:.45; cursor:default; }
+  .filters p { flex:1 0 100%; margin:0; color:var(--muted); font-size:13px; min-height:1.4em; }
+  #results { margin-top:14px; }
+  #empty { margin-top:20px; overflow-wrap:anywhere; }
+  @media (max-width:560px) { .filters label, .filters label.where { flex-basis:40%; } .filters label.find, .filters label.kind { flex-basis:100%; } .filters button { margin-left:auto; } }
+</style>
+<noscript><style>.filters { display:none; }</style></noscript>
+</head><body>
 <header><h1 data-t>Gallery</h1><p id="intro" data-n="206">206 designs in spruce, in Swedish standard sizes. Click a design to adjust it in the <a href="../configurator/">configurator</a>. Prices are indicative (materials, default settings).</p></header>
-<main><h2 data-t>Workshop</h2><div class="grid"><a class="card" href="../configurator/#workbench">
-  <img src="img/workbench.jpg" alt="Workbench" data-t-alt loading="lazy" width="550" height="380">
-  <span class="name" data-t>Workbench</span><span class="sv">Arbetsbänk</span>
-  <span class="fact" data-kr="1540" data-kg="56">± 1,540 kr materials · approx. 56 kg</span></a>
-<a class="card" href="../configurator/#toolCabinet">
-  <img src="img/toolCabinet.jpg" alt="Tool cabinet for the wall" data-t-alt loading="lazy" width="550" height="380">
-  <span class="name" data-t>Tool cabinet for the wall</span><span class="sv">Verktygsskåp för vägg</span>
-  <span class="fact" data-kr="4378" data-kg="50">± 4,378 kr materials · approx. 50 kg</span></a>
-<a class="card" href="../configurator/#routerTable">
-  <img src="img/routerTable.jpg" alt="Router table" data-t-alt loading="lazy" width="550" height="380">
-  <span class="name" data-t>Router table</span><span class="sv">Fräsbord</span>
-  <span class="fact" data-kr="4727" data-kg="27">± 4,727 kr materials · approx. 27 kg</span></a>
-<a class="card" href="../configurator/#shopCart">
-  <img src="img/shopCart.jpg" alt="Rolling shop cart" data-t-alt loading="lazy" width="550" height="380">
-  <span class="name" data-t>Rolling shop cart</span><span class="sv">Verkstadsvagn på hjul</span>
-  <span class="fact" data-kr="5221" data-kg="44">± 5,221 kr materials · approx. 44 kg</span></a>
-<a class="card" href="../configurator/#clampRack">
-  <img src="img/clampRack.jpg" alt="Clamp rack for the wall" data-t-alt loading="lazy" width="550" height="380">
-  <span class="name" data-t>Clamp rack for the wall</span><span class="sv">Tvinghylla för vägg</span>
-  <span class="fact" data-kr="1190" data-kg="9">± 1,190 kr materials · approx. 9 kg</span></a>
-<a class="card" href="../configurator/#shavingHorse">
-  <img src="img/shavingHorse.jpg" alt="Shaving horse" data-t-alt loading="lazy" width="550" height="380">
-  <span class="name" data-t>Shaving horse</span><span class="sv">Täljhäst</span>
-  <span class="fact" data-kr="1878" data-kg="26">± 1,878 kr materials · approx. 26 kg</span></a>
-<a class="card" href="../configurator/#foldingSawhorse">
-  <img src="img/foldingSawhorse.jpg" alt="Folding sawhorses (set)" data-t-alt loading="lazy" width="550" height="380">
-  <span class="name" data-t>Folding sawhorses (set)</span><span class="sv">Fällbara sågbockar</span>
-  <span class="fact" data-kr="793" data-kg="24">± 793 kr materials · approx. 24 kg</span></a>
-<a class="card" href="../configurator/#skiWaxBench">
-  <img src="img/skiWaxBench.jpg" alt="Ski waxing bench" data-t-alt loading="lazy" width="550" height="380">
-  <span class="name" data-t>Ski waxing bench</span><span class="sv">Vallabänk</span>
-  <span class="fact" data-kr="1020" data-kg="27">± 1,020 kr materials · approx. 27 kg</span></a>
-<a class="card" href="../configurator/#storageRack">
-  <img src="img/storageRack.jpg" alt="Storage shelving (shed/cellar)" data-t-alt loading="lazy" width="550" height="380">
-  <span class="name" data-t>Storage shelving (shed/cellar)</span><span class="sv">Förrådshylla</span>
-  <span class="fact" data-kr="1773" data-kg="55">± 1,773 kr materials · approx. 55 kg</span></a>
-<a class="card" href="../configurator/#offcutRack">
-  <img src="img/offcutRack.jpg" alt="Timber offcut rack" data-t-alt loading="lazy" width="550" height="380">
-  <span class="name" data-t>Timber offcut rack</span><span class="sv">Virkesställ</span>
-  <span class="fact" data-kr="2894" data-kg="120">± 2,894 kr materials · approx. 120 kg</span></a>
-<a class="card" href="../configurator/#sawhorse">
-  <img src="img/sawhorse.jpg" alt="Sawhorse / trestle" data-t-alt loading="lazy" width="550" height="380">
-  <span class="name" data-t>Sawhorse / trestle</span><span class="sv">Sågbock</span>
-  <span class="fact" data-kr="312" data-kg="8">± 312 kr materials · approx. 8 kg</span></a>
-<a class="card" href="../configurator/#mitreSawTable">
-  <img src="img/mitreSawTable.jpg" alt="Mitre saw table with extensions" data-t-alt loading="lazy" width="550" height="380">
-  <span class="name" data-t>Mitre saw table with extensions</span><span class="sv">Kapsågsbänk</span>
-  <span class="fact" data-kr="2130" data-kg="74">± 2,130 kr materials · approx. 74 kg</span></a>
-<a class="card" href="../configurator/#toolWall">
-  <img src="img/toolWall.jpg" alt="Tool wall (slatted)" data-t-alt loading="lazy" width="550" height="380">
-  <span class="name" data-t>Tool wall (slatted)</span><span class="sv">Verktygstavla av ribbor</span>
-  <span class="fact" data-kr="1049" data-kg="11">± 1,049 kr materials · approx. 11 kg</span></a>
-<a class="card" href="../configurator/#workshopBuilding">
-  <img src="img/workshopBuilding.jpg" alt="Workshop building (preliminary design)" data-t-alt loading="lazy" width="550" height="380">
-  <span class="name" data-t>Workshop building (preliminary design)</span><span class="sv">Verkstad (preliminär)</span>
-  <span class="fact" data-kr="93577" data-kg="3283" data-outside>± 93,577 kr materials · approx. 3283 kg · outdoor</span></a></div>
-<h2 data-t>Garden &amp; patio</h2><div class="grid"><a class="card" href="../configurator/#picnicTable">
+<form class="filters" role="search" autocomplete="off">
+  <label class="find"><span data-t>Search</span><input type="search" id="q" spellcheck="false" enterkeyhint="search" data-t-placeholder placeholder="Search: bench, shed, sauna…"></label>
+  <label class="kind"><span data-t>Category</span><select id="cat"><option value="" data-t>All categories</option><option value="garden-furniture" data-t>Garden furniture</option><option value="kitchen-garden" data-t>Kitchen garden</option><option value="animals" data-t>Animals</option><option value="play" data-t>Play</option><option value="decks-fences-paths" data-t>Decks, fences &amp; paths</option><option value="yard-outdoor-living" data-t>Yard &amp; outdoor living</option><option value="outbuildings" data-t>Outbuildings</option><option value="living-room" data-t>Living room</option><option value="kitchen-dining" data-t>Kitchen &amp; dining</option><option value="bedroom-kids-room" data-t>Bedroom &amp; kids' room</option><option value="storage" data-t>Storage</option><option value="workshop" data-t>Workshop</option><option value="bathroom-sauna" data-t>Bathroom &amp; sauna</option><option value="doors-windows" data-t>Doors &amp; windows</option><option value="stairs-walls-floors" data-t>Stairs, walls &amp; floors</option><option value="seasonal-decoration" data-t>Seasonal &amp; decoration</option></select></label>
+  <label><span data-t>Price</span><select id="price"><option value="" data-t>Any price</option></select></label>
+  <label class="where"><span data-t>Where</span><select id="place"><option value="" data-t>Anywhere</option><option value="in" data-t>Indoors</option><option value="out" data-t>Outdoors</option></select></label>
+  <button type="button" id="clear" data-t>Clear</button>
+  <p id="count" role="status"></p>
+</form>
+<main>
+<div id="empty" hidden><p></p><p data-t>Try another or a shorter word, for example: bench, shed, sauna.</p><button type="button" id="unfilter"></button></div>
+<div class="grid" id="results" hidden></div>
+<section data-category="Garden furniture"><h2 data-t>Garden furniture</h2><div class="grid"><a class="card" href="../configurator/#picnicTable" data-id="picnicTable">
   <img src="img/picnicTable.jpg" alt="Picnic table" data-t-alt loading="lazy" width="550" height="380">
   <span class="name" data-t>Picnic table</span><span class="sv">Picknickbord</span>
   <span class="fact" data-kr="2340" data-kg="89" data-outside>± 2,340 kr materials · approx. 89 kg · outdoor</span></a>
-<a class="card" href="../configurator/#foldingPicnicTable">
+<a class="card" href="../configurator/#foldingPicnicTable" data-id="foldingPicnicTable">
   <img src="img/foldingPicnicTable.jpg" alt="Convertible picnic table (2 benches ↔ table)" data-t-alt loading="lazy" width="550" height="380">
   <span class="name" data-t>Convertible picnic table (2 benches ↔ table)</span><span class="sv">Fällbart picknickbord / bänk</span>
   <span class="fact" data-kr="2695" data-kg="93" data-outside>± 2,695 kr materials · approx. 93 kg · outdoor</span></a>
-<a class="card" href="../configurator/#gardenBench">
+<a class="card" href="../configurator/#gardenBench" data-id="gardenBench">
   <img src="img/gardenBench.jpg" alt="Garden bench with backrest" data-t-alt loading="lazy" width="550" height="380">
   <span class="name" data-t>Garden bench with backrest</span><span class="sv">Trädgårdsbänk med ryggstöd</span>
   <span class="fact" data-kr="1796" data-kg="49" data-outside>± 1,796 kr materials · approx. 49 kg · outdoor</span></a>
-<a class="card" href="../configurator/#loungeBench">
+<a class="card" href="../configurator/#loungeBench" data-id="loungeBench">
   <img src="img/loungeBench.jpg" alt="Outdoor lounge sofa" data-t-alt loading="lazy" width="550" height="380">
   <span class="name" data-t>Outdoor lounge sofa</span><span class="sv">Loungesoffa utomhus</span>
   <span class="fact" data-kr="1887" data-kg="65" data-outside>± 1,887 kr materials · approx. 65 kg · outdoor</span></a>
-<a class="card" href="../configurator/#cornerLoungeBench">
+<a class="card" href="../configurator/#cornerLoungeBench" data-id="cornerLoungeBench">
   <img src="img/cornerLoungeBench.jpg" alt="Outdoor corner lounge sofa" data-t-alt loading="lazy" width="550" height="380">
   <span class="name" data-t>Outdoor corner lounge sofa</span><span class="sv">Loungehörna / hörnsoffa utomhus</span>
   <span class="fact" data-kr="7589" data-kg="262" data-outside>± 7,589 kr materials · approx. 262 kg · outdoor</span></a>
-<a class="card" href="../configurator/#sunLounger">
+<a class="card" href="../configurator/#sunLounger" data-id="sunLounger">
   <img src="img/sunLounger.jpg" alt="Sun lounger with adjustable back" data-t-alt loading="lazy" width="550" height="380">
   <span class="name" data-t>Sun lounger with adjustable back</span><span class="sv">Solsäng</span>
   <span class="fact" data-kr="1629" data-kg="47" data-outside>± 1,629 kr materials · approx. 47 kg · outdoor</span></a>
-<a class="card" href="../configurator/#treeBench">
+<a class="card" href="../configurator/#treeBench" data-id="treeBench">
   <img src="img/treeBench.jpg" alt="Tree bench (hexagonal)" data-t-alt loading="lazy" width="550" height="380">
   <span class="name" data-t>Tree bench (hexagonal)</span><span class="sv">Trädbänk / runt träd</span>
   <span class="fact" data-kr="2134" data-kg="69" data-outside>± 2,134 kr materials · approx. 69 kg · outdoor</span></a>
-<a class="card" href="../configurator/#climbingTower">
-  <img src="img/climbingTower.jpg" alt="Climbing tower with slide" data-t-alt loading="lazy" width="550" height="380">
-  <span class="name" data-t>Climbing tower with slide</span><span class="sv">Klättertorn med rutschkana</span>
-  <span class="fact" data-kr="11584" data-kg="327" data-outside>± 11,584 kr materials · approx. 327 kg · outdoor</span></a>
-<a class="card" href="../configurator/#clothesLine">
-  <img src="img/clothesLine.jpg" alt="Clothes drying frame" data-t-alt loading="lazy" width="550" height="380">
-  <span class="name" data-t>Clothes drying frame</span><span class="sv">Torkställning / torkvinda</span>
-  <span class="fact" data-kr="2347" data-kg="77" data-outside>± 2,347 kr materials · approx. 77 kg · outdoor</span></a>
-<a class="card" href="../configurator/#hammockStand">
+<a class="card" href="../configurator/#hammockStand" data-id="hammockStand">
   <img src="img/hammockStand.jpg" alt="Hammock stand" data-t-alt loading="lazy" width="550" height="380">
   <span class="name" data-t>Hammock stand</span><span class="sv">Hängmattsställning</span>
   <span class="fact" data-kr="1853" data-kg="71" data-outside>± 1,853 kr materials · approx. 71 kg · outdoor</span></a>
-<a class="card" href="../configurator/#hotTubSurround">
-  <img src="img/hotTubSurround.jpg" alt="Hot tub surround with steps" data-t-alt loading="lazy" width="550" height="380">
-  <span class="name" data-t>Hot tub surround with steps</span><span class="sv">Inbyggnad för spabad med trappa</span>
-  <span class="fact" data-kr="5724" data-kg="216" data-outside>± 5,724 kr materials · approx. 216 kg · outdoor</span></a>
-<a class="card" href="../configurator/#outdoorKitchen">
-  <img src="img/outdoorKitchen.jpg" alt="Outdoor kitchen with roof" data-t-alt loading="lazy" width="550" height="380">
-  <span class="name" data-t>Outdoor kitchen with roof</span><span class="sv">Utekök med tak</span>
-  <span class="fact" data-kr="17204" data-kg="520" data-outside>± 17,204 kr materials · approx. 520 kg · outdoor</span></a>
-<a class="card" href="../configurator/#outdoorShower">
-  <img src="img/outdoorShower.jpg" alt="Outdoor shower" data-t-alt loading="lazy" width="550" height="380">
-  <span class="name" data-t>Outdoor shower</span><span class="sv">Utedusch</span>
-  <span class="fact" data-kr="8441" data-kg="219" data-outside>± 8,441 kr materials · approx. 219 kg · outdoor</span></a>
-<a class="card" href="../configurator/#roseArch">
-  <img src="img/roseArch.jpg" alt="Rose arch" data-t-alt loading="lazy" width="550" height="380">
-  <span class="name" data-t>Rose arch</span><span class="sv">Rosenbåge</span>
-  <span class="fact" data-kr="3042" data-kg="104" data-outside>± 3,042 kr materials · approx. 104 kg · outdoor</span></a>
-<a class="card" href="../configurator/#windowBox">
-  <img src="img/windowBox.jpg" alt="Window box" data-t-alt loading="lazy" width="550" height="380">
-  <span class="name" data-t>Window box</span><span class="sv">Fönsterlåda / balkonglåda</span>
-  <span class="fact" data-kr="1326" data-kg="17" data-outside>± 1,326 kr materials · approx. 17 kg · outdoor</span></a>
-<a class="card" href="../configurator/#swingBench">
+<a class="card" href="../configurator/#swingBench" data-id="swingBench">
   <img src="img/swingBench.jpg" alt="Swing bench with frame" data-t-alt loading="lazy" width="550" height="380">
   <span class="name" data-t>Swing bench with frame</span><span class="sv">Hammock / gungställning med bänk</span>
   <span class="fact" data-kr="4852" data-kg="138" data-outside>± 4,852 kr materials · approx. 138 kg · outdoor</span></a>
-<a class="card" href="../configurator/#planter">
-  <img src="img/planter.jpg" alt="Planter / raised bed" data-t-alt loading="lazy" width="550" height="380">
-  <span class="name" data-t>Planter / raised bed</span><span class="sv">Odlingslåda / pallkrage-stil</span>
-  <span class="fact" data-kr="1531" data-kg="41" data-outside>± 1,531 kr materials · approx. 41 kg · outdoor</span></a>
-<a class="card" href="../configurator/#playhouse">
-  <img src="img/playhouse.jpg" alt="Playhouse" data-t-alt loading="lazy" width="550" height="380">
-  <span class="name" data-t>Playhouse</span><span class="sv">Lekstuga</span>
-  <span class="fact" data-kr="15084" data-kg="351" data-outside>± 15,084 kr materials · approx. 351 kg · outdoor</span></a>
-<a class="card" href="../configurator/#swingSet">
-  <img src="img/swingSet.jpg" alt="Swing set" data-t-alt loading="lazy" width="550" height="380">
-  <span class="name" data-t>Swing set</span><span class="sv">Gungställning</span>
-  <span class="fact" data-kr="4233" data-kg="110" data-outside>± 4,233 kr materials · approx. 110 kg · outdoor</span></a>
-<a class="card" href="../configurator/#dogHouse">
-  <img src="img/dogHouse.jpg" alt="Dog house" data-t-alt loading="lazy" width="550" height="380">
-  <span class="name" data-t>Dog house</span><span class="sv">Hundkoja</span>
-  <span class="fact" data-kr="4934" data-kg="91" data-outside>± 4,934 kr materials · approx. 91 kg · outdoor</span></a>
-<a class="card" href="../configurator/#birdFeeder">
-  <img src="img/birdFeeder.jpg" alt="Bird feeder with roof (on a post)" data-t-alt loading="lazy" width="550" height="380">
-  <span class="name" data-t>Bird feeder with roof (on a post)</span><span class="sv">Fågelbord med tak</span>
-  <span class="fact" data-kr="1405" data-kg="24" data-outside>± 1,405 kr materials · approx. 24 kg · outdoor</span></a>
-<a class="card" href="../configurator/#barTable">
+<a class="card" href="../configurator/#barTable" data-id="barTable">
   <img src="img/barTable.jpg" alt="Outdoor bar table" data-t-alt loading="lazy" width="550" height="380">
   <span class="name" data-t>Outdoor bar table</span><span class="sv">Barbord utomhus</span>
   <span class="fact" data-kr="1336" data-kg="47" data-outside>± 1,336 kr materials · approx. 47 kg · outdoor</span></a>
-<a class="card" href="../configurator/#gardenTable">
+<a class="card" href="../configurator/#gardenTable" data-id="gardenTable">
   <img src="img/gardenTable.jpg" alt="Garden table" data-t-alt loading="lazy" width="550" height="380">
   <span class="name" data-t>Garden table</span><span class="sv">Trädgårdsbord</span>
   <span class="fact" data-kr="1260" data-kg="42" data-outside>± 1,260 kr materials · approx. 42 kg · outdoor</span></a>
-<a class="card" href="../configurator/#outdoorStool">
+<a class="card" href="../configurator/#outdoorStool" data-id="outdoorStool">
   <img src="img/outdoorStool.jpg" alt="Outdoor stool / footstool" data-t-alt loading="lazy" width="550" height="380">
   <span class="name" data-t>Outdoor stool / footstool</span><span class="sv">Pall utomhus</span>
   <span class="fact" data-kr="851" data-kg="11" data-outside>± 851 kr materials · approx. 11 kg · outdoor</span></a>
-<a class="card" href="../configurator/#backlessGardenBench">
+<a class="card" href="../configurator/#backlessGardenBench" data-id="backlessGardenBench">
   <img src="img/backlessGardenBench.jpg" alt="Garden bench without backrest" data-t-alt loading="lazy" width="550" height="380">
   <span class="name" data-t>Garden bench without backrest</span><span class="sv">Bänk utan ryggstöd</span>
   <span class="fact" data-kr="1170" data-kg="33" data-outside>± 1,170 kr materials · approx. 33 kg · outdoor</span></a>
-<a class="card" href="../configurator/#pottingBench">
-  <img src="img/pottingBench.jpg" alt="Potting table" data-t-alt loading="lazy" width="550" height="380">
-  <span class="name" data-t>Potting table</span><span class="sv">Planteringsbord</span>
-  <span class="fact" data-kr="1351" data-kg="43" data-outside>± 1,351 kr materials · approx. 43 kg · outdoor</span></a>
-<a class="card" href="../configurator/#grillTable">
-  <img src="img/grillTable.jpg" alt="Grill table / outdoor kitchen worktop" data-t-alt loading="lazy" width="550" height="380">
-  <span class="name" data-t>Grill table / outdoor kitchen worktop</span><span class="sv">Grillbord</span>
-  <span class="fact" data-kr="1390" data-kg="43" data-outside>± 1,390 kr materials · approx. 43 kg · outdoor</span></a>
-<a class="card" href="../configurator/#scaffoldBench">
+<a class="card" href="../configurator/#scaffoldBench" data-id="scaffoldBench">
   <img src="img/scaffoldBench.jpg" alt="Jetty bench" data-t-alt loading="lazy" width="550" height="380">
   <span class="name" data-t>Jetty bench</span><span class="sv">Bryggbänk</span>
   <span class="fact" data-kr="1092" data-kg="39" data-outside>± 1,092 kr materials · approx. 39 kg · outdoor</span></a>
-<a class="card" href="../configurator/#loungeChair">
+<a class="card" href="../configurator/#loungeChair" data-id="loungeChair">
   <img src="img/loungeChair.jpg" alt="Lounge chair (Adirondack style)" data-t-alt loading="lazy" width="550" height="380">
   <span class="name" data-t>Lounge chair (Adirondack style)</span><span class="sv">Loungestol / Adirondackstol</span>
   <span class="fact" data-kr="1361" data-kg="32" data-outside>± 1,361 kr materials · approx. 32 kg · outdoor</span></a>
-<a class="card" href="../configurator/#beehive">
-  <img src="img/beehive.jpg" alt="Beehive" data-t-alt loading="lazy" width="550" height="380">
-  <span class="name" data-t>Beehive</span><span class="sv">Bikupa (lågnormal)</span>
-  <span class="fact" data-kr="4303" data-kg="41" data-outside>± 4,303 kr materials · approx. 41 kg · outdoor</span></a>
-<a class="card" href="../configurator/#rabbitHutch">
-  <img src="img/rabbitHutch.jpg" alt="Rabbit hutch with run" data-t-alt loading="lazy" width="550" height="380">
-  <span class="name" data-t>Rabbit hutch with run</span><span class="sv">Kaninbur med rastgård</span>
-  <span class="fact" data-kr="10474" data-kg="172" data-outside>± 10,474 kr materials · approx. 172 kg · outdoor</span></a>
-<a class="card" href="../configurator/#fieldShelter">
-  <img src="img/fieldShelter.jpg" alt="Field shelter for sheep or goats" data-t-alt loading="lazy" width="550" height="380">
-  <span class="name" data-t>Field shelter for sheep or goats</span><span class="sv">Ligghall för får och getter</span>
-  <span class="fact" data-kr="31063" data-kg="810" data-outside>± 31,063 kr materials · approx. 810 kg · outdoor</span></a>
-<a class="card" href="../configurator/#hayRack">
-  <img src="img/hayRack.jpg" alt="Hay rack" data-t-alt loading="lazy" width="550" height="380">
-  <span class="name" data-t>Hay rack</span><span class="sv">Höhäck med tak</span>
-  <span class="fact" data-kr="5145" data-kg="151" data-outside>± 5,145 kr materials · approx. 151 kg · outdoor</span></a>
-<a class="card" href="../configurator/#machineShed">
-  <img src="img/machineShed.jpg" alt="Machine shed (open front)" data-t-alt loading="lazy" width="550" height="380">
-  <span class="name" data-t>Machine shed (open front)</span><span class="sv">Maskinskjul / redskapsskjul med öppen front</span>
-  <span class="fact" data-kr="33748" data-kg="873" data-outside>± 33,748 kr materials · approx. 873 kg · outdoor</span></a>
-<a class="card" href="../configurator/#outhouse">
-  <img src="img/outhouse.jpg" alt="Outhouse (privy)" data-t-alt loading="lazy" width="550" height="380">
-  <span class="name" data-t>Outhouse (privy)</span><span class="sv">Utedass</span>
-  <span class="fact" data-kr="16686" data-kg="298" data-outside>± 16,686 kr materials · approx. 298 kg · outdoor</span></a>
-<a class="card" href="../configurator/#entrancePorch">
-  <img src="img/entrancePorch.jpg" alt="Entrance porch (farstukvist)" data-t-alt loading="lazy" width="550" height="380">
-  <span class="name" data-t>Entrance porch (farstukvist)</span><span class="sv">Farstukvist</span>
-  <span class="fact" data-kr="17494" data-kg="529" data-outside>± 17,494 kr materials · approx. 529 kg · outdoor</span></a>
-<a class="card" href="../configurator/#gardenPavilion">
-  <img src="img/gardenPavilion.jpg" alt="Garden pavilion (gazebo)" data-t-alt loading="lazy" width="550" height="380">
-  <span class="name" data-t>Garden pavilion (gazebo)</span><span class="sv">Lusthus / paviljong</span>
-  <span class="fact" data-kr="26131" data-kg="790" data-outside>± 26,131 kr materials · approx. 790 kg · outdoor</span></a>
-<a class="card" href="../configurator/#saunaHouse">
-  <img src="img/saunaHouse.jpg" alt="Sauna building with changing room" data-t-alt loading="lazy" width="550" height="380">
-  <span class="name" data-t>Sauna building with changing room</span><span class="sv">Bastustuga / bastu</span>
-  <span class="fact" data-kr="69327" data-kg="1727" data-outside>± 69,327 kr materials · approx. 1727 kg · outdoor</span></a>
-<a class="card" href="../configurator/#cushionChest">
+<a class="card" href="../configurator/#cushionChest" data-id="cushionChest">
   <img src="img/cushionChest.jpg" alt="Cushion box / garden chest" data-t-alt loading="lazy" width="550" height="380">
   <span class="name" data-t>Cushion box / garden chest</span><span class="sv">Dynbox</span>
   <span class="fact" data-kr="2415" data-kg="71" data-outside>± 2,415 kr materials · approx. 71 kg · outdoor</span></a>
-<a class="card" href="../configurator/#storageBench">
+<a class="card" href="../configurator/#storageBench" data-id="storageBench">
   <img src="img/storageBench.jpg" alt="Storage bench" data-t-alt loading="lazy" width="550" height="380">
   <span class="name" data-t>Storage bench</span><span class="sv">Förvaringsbänk</span>
   <span class="fact" data-kr="2188" data-kg="59" data-outside>± 2,188 kr materials · approx. 59 kg · outdoor</span></a>
-<a class="card" href="../configurator/#fruitCage">
-  <img src="img/fruitCage.jpg" alt="Fruit and brassica cage" data-t-alt loading="lazy" width="550" height="380">
-  <span class="name" data-t>Fruit and brassica cage</span><span class="sv">Bärbur med nät</span>
-  <span class="fact" data-kr="6068" data-kg="176" data-outside>± 6,068 kr materials · approx. 176 kg · outdoor</span></a>
-<a class="card" href="../configurator/#beanTrellis">
-  <img src="img/beanTrellis.jpg" alt="Climbing frame for beans and peas" data-t-alt loading="lazy" width="550" height="380">
-  <span class="name" data-t>Climbing frame for beans and peas</span><span class="sv">Klätterställning för bönor och ärter</span>
-  <span class="fact" data-kr="1109" data-kg="38" data-outside>± 1,109 kr materials · approx. 38 kg · outdoor</span></a>
-<a class="card" href="../configurator/#rainBarrelStand">
-  <img src="img/rainBarrelStand.jpg" alt="Rain barrel stand" data-t-alt loading="lazy" width="550" height="380">
-  <span class="name" data-t>Rain barrel stand</span><span class="sv">Ställning för regntunna</span>
-  <span class="fact" data-kr="904" data-kg="29" data-outside>± 904 kr materials · approx. 29 kg · outdoor</span></a>
-<a class="card" href="../configurator/#harvestCrate">
-  <img src="img/harvestCrate.jpg" alt="Harvest crate (stackable)" data-t-alt loading="lazy" width="550" height="380">
-  <span class="name" data-t>Harvest crate (stackable)</span><span class="sv">Skördelåda, stapelbar</span>
-  <span class="fact" data-kr="1056" data-kg="8">± 1,056 kr materials · approx. 8 kg</span></a>
-<a class="card" href="../configurator/#bootRack">
-  <img src="img/bootRack.jpg" alt="Outdoor boot/shoe rack" data-t-alt loading="lazy" width="550" height="380">
-  <span class="name" data-t>Outdoor boot/shoe rack</span><span class="sv">Skohylla utomhus</span>
-  <span class="fact" data-kr="509" data-kg="11" data-outside>± 509 kr materials · approx. 11 kg · outdoor</span></a>
-<a class="card" href="../configurator/#plantSteps">
-  <img src="img/plantSteps.jpg" alt="Plant stand / étagère" data-t-alt loading="lazy" width="550" height="380">
-  <span class="name" data-t>Plant stand / étagère</span><span class="sv">Blomtrappa</span>
-  <span class="fact" data-kr="1100" data-kg="24" data-outside>± 1,100 kr materials · approx. 24 kg · outdoor</span></a>
-<a class="card" href="../configurator/#sawbuck">
-  <img src="img/sawbuck.jpg" alt="Sawbuck for firewood" data-t-alt loading="lazy" width="550" height="380">
-  <span class="name" data-t>Sawbuck for firewood</span><span class="sv">Sågbock för ved</span>
-  <span class="fact" data-kr="647" data-kg="22" data-outside>± 647 kr materials · approx. 22 kg · outdoor</span></a>
-<a class="card" href="../configurator/#gameFence">
-  <img src="img/gameFence.jpg" alt="Game fence against roe deer and moose" data-t-alt loading="lazy" width="550" height="380">
-  <span class="name" data-t>Game fence against roe deer and moose</span><span class="sv">Viltstängsel mot rådjur och älg</span>
-  <span class="fact" data-kr="7752" data-kg="197" data-outside>± 7,752 kr materials · approx. 197 kg · outdoor</span></a>
-<a class="card" href="../configurator/#farmGate">
-  <img src="img/farmGate.jpg" alt="Wide farm gate" data-t-alt loading="lazy" width="550" height="380">
-  <span class="name" data-t>Wide farm gate</span><span class="sv">Grind till infart eller hage</span>
-  <span class="fact" data-kr="5497" data-kg="123" data-outside>± 5,497 kr materials · approx. 123 kg · outdoor</span></a>
-<a class="card" href="../configurator/#boardwalk">
-  <img src="img/boardwalk.jpg" alt="Boardwalk over wet ground" data-t-alt loading="lazy" width="550" height="380">
-  <span class="name" data-t>Boardwalk over wet ground</span><span class="sv">Spång över våt mark</span>
-  <span class="fact" data-kr="1661" data-kg="84" data-outside>± 1,661 kr materials · approx. 84 kg · outdoor</span></a>
-<a class="card" href="../configurator/#footbridge">
-  <img src="img/footbridge.jpg" alt="Small bridge over a ditch" data-t-alt loading="lazy" width="550" height="380">
-  <span class="name" data-t>Small bridge over a ditch</span><span class="sv">Gångbro över dike</span>
-  <span class="fact" data-kr="6298" data-kg="297" data-outside>± 6,298 kr materials · approx. 297 kg · outdoor</span></a>
-<a class="card" href="../configurator/#leanToShelter">
-  <img src="img/leanToShelter.jpg" alt="Open lean-to shelter" data-t-alt loading="lazy" width="550" height="380">
-  <span class="name" data-t>Open lean-to shelter</span><span class="sv">Vindskydd</span>
-  <span class="fact" data-kr="25734" data-kg="608" data-outside>± 25,734 kr materials · approx. 608 kg · outdoor</span></a>
-<a class="card" href="../configurator/#decking">
-  <img src="img/decking.jpg" alt="Deck tile / duckboard" data-t-alt loading="lazy" width="550" height="380">
-  <span class="name" data-t>Deck tile / duckboard</span><span class="sv">Trallruta</span>
-  <span class="fact" data-kr="627" data-kg="22" data-outside>± 627 kr materials · approx. 22 kg · outdoor</span></a>
-<a class="card" href="../configurator/#garage">
-  <img src="img/garage.jpg" alt="Garage (preliminary design)" data-t-alt loading="lazy" width="550" height="380">
-  <span class="name" data-t>Garage (preliminary design)</span><span class="sv">Garage (preliminär)</span>
-  <span class="fact" data-kr="76977" data-kg="2509" data-outside>± 76,977 kr materials · approx. 2509 kg · outdoor</span></a>
-<a class="card" href="../configurator/#guestHouse">
-  <img src="img/guestHouse.jpg" alt="Guest house (preliminary design)" data-t-alt loading="lazy" width="550" height="380">
-  <span class="name" data-t>Guest house (preliminary design)</span><span class="sv">Attefallshus (preliminär)</span>
-  <span class="fact" data-kr="122987" data-kg="4563" data-outside>± 122,987 kr materials · approx. 4563 kg · outdoor</span></a>
-<a class="card" href="../configurator/#glazedVeranda">
-  <img src="img/glazedVeranda.jpg" alt="Glazed veranda (preliminary design)" data-t-alt loading="lazy" width="550" height="380">
-  <span class="name" data-t>Glazed veranda (preliminary design)</span><span class="sv">Uterum (preliminär)</span>
-  <span class="fact" data-kr="69619" data-kg="813" data-outside>± 69,619 kr materials · approx. 813 kg · outdoor</span></a>
-<a class="card" href="../configurator/#solarRack">
-  <img src="img/solarRack.jpg" alt="Solar panel rack (preliminary design)" data-t-alt loading="lazy" width="550" height="380">
-  <span class="name" data-t>Solar panel rack (preliminary design)</span><span class="sv">Solpanelställning (preliminär)</span>
-  <span class="fact" data-kr="26164" data-kg="312" data-outside>± 26,164 kr materials · approx. 312 kg · outdoor</span></a>
-<a class="card" href="../configurator/#terrace">
-  <img src="img/terrace.jpg" alt="Terrace (deck on joists)" data-t-alt loading="lazy" width="550" height="380">
-  <span class="name" data-t>Terrace (deck on joists)</span><span class="sv">Altan / trädäck</span>
-  <span class="fact" data-kr="12995" data-kg="621" data-outside>± 12,995 kr materials · approx. 621 kg · outdoor</span></a>
-<a class="card" href="../configurator/#outdoorStairs">
-  <img src="img/outdoorStairs.jpg" alt="Outdoor stairs with platform" data-t-alt loading="lazy" width="550" height="380">
-  <span class="name" data-t>Outdoor stairs with platform</span><span class="sv">Utomhustrappa / entrétrappa</span>
-  <span class="fact" data-kr="5731" data-kg="236" data-outside>± 5,731 kr materials · approx. 236 kg · outdoor</span></a>
-<a class="card" href="../configurator/#fence">
-  <img src="img/fence.jpg" alt="Fence / privacy screen" data-t-alt loading="lazy" width="550" height="380">
-  <span class="name" data-t>Fence / privacy screen</span><span class="sv">Plank / staket</span>
-  <span class="fact" data-kr="4715" data-kg="198" data-outside>± 4,715 kr materials · approx. 198 kg · outdoor</span></a>
-<a class="card" href="../configurator/#gardenGate">
-  <img src="img/gardenGate.jpg" alt="Garden gate (single or double)" data-t-alt loading="lazy" width="550" height="380">
-  <span class="name" data-t>Garden gate (single or double)</span><span class="sv">Trädgårdsgrind</span>
-  <span class="fact" data-kr="1690" data-kg="38" data-outside>± 1,690 kr materials · approx. 38 kg · outdoor</span></a>
-<a class="card" href="../configurator/#doorCanopy">
-  <img src="img/doorCanopy.jpg" alt="Canopy above the front door" data-t-alt loading="lazy" width="550" height="380">
-  <span class="name" data-t>Canopy above the front door</span><span class="sv">Skärmtak över entré</span>
-  <span class="fact" data-kr="4436" data-kg="86" data-outside>± 4,436 kr materials · approx. 86 kg · outdoor</span></a>
-<a class="card" href="../configurator/#bikeRack">
-  <img src="img/bikeRack.jpg" alt="Bike rack" data-t-alt loading="lazy" width="550" height="380">
-  <span class="name" data-t>Bike rack</span><span class="sv">Cykelställ</span>
-  <span class="fact" data-kr="845" data-kg="28" data-outside>± 845 kr materials · approx. 28 kg · outdoor</span></a>
-<a class="card" href="../configurator/#logStore">
-  <img src="img/logStore.jpg" alt="Firewood shed" data-t-alt loading="lazy" width="550" height="380">
-  <span class="name" data-t>Firewood shed</span><span class="sv">Vedförråd</span>
-  <span class="fact" data-kr="4852" data-kg="181" data-outside>± 4,852 kr materials · approx. 181 kg · outdoor</span></a>
-<a class="card" href="../configurator/#pergola">
-  <img src="img/pergola.jpg" alt="Pergola" data-t-alt loading="lazy" width="550" height="380">
-  <span class="name" data-t>Pergola</span><span class="sv">Pergola</span>
-  <span class="fact" data-kr="3933" data-kg="221" data-outside>± 3,933 kr materials · approx. 221 kg · outdoor</span></a>
-<a class="card" href="../configurator/#nestBox">
-  <img src="img/nestBox.jpg" alt="Nest box / birdhouse" data-t-alt loading="lazy" width="550" height="380">
-  <span class="name" data-t>Nest box / birdhouse</span><span class="sv">Fågelholk</span>
-  <span class="fact" data-kr="347" data-kg="5" data-outside>± 347 kr materials · approx. 5 kg · outdoor</span></a>
-<a class="card" href="../configurator/#sandpit">
-  <img src="img/sandpit.jpg" alt="Sandpit with seat edge and lid" data-t-alt loading="lazy" width="550" height="380">
-  <span class="name" data-t>Sandpit with seat edge and lid</span><span class="sv">Sandlåda med lock</span>
-  <span class="fact" data-kr="1930" data-kg="97" data-outside>± 1,930 kr materials · approx. 97 kg · outdoor</span></a>
-<a class="card" href="../configurator/#compostBin">
-  <img src="img/compostBin.jpg" alt="Compost bin with 3 bays" data-t-alt loading="lazy" width="550" height="380">
-  <span class="name" data-t>Compost bin with 3 bays</span><span class="sv">Trädgårdskompost, tre fack</span>
-  <span class="fact" data-kr="3933" data-kg="182" data-outside>± 3,933 kr materials · approx. 182 kg · outdoor</span></a>
-<a class="card" href="../configurator/#henHouse">
-  <img src="img/henHouse.jpg" alt="Haystack chicken coop" data-t-alt loading="lazy" width="550" height="380">
-  <span class="name" data-t>Haystack chicken coop</span><span class="sv">Hönshus som höstack (hooiberg)</span>
-  <span class="fact" data-kr="14953" data-kg="537" data-outside>± 14,953 kr materials · approx. 537 kg · outdoor</span></a>
-<a class="card" href="../configurator/#trellis">
-  <img src="img/trellis.jpg" alt="Trellis / plant screen" data-t-alt loading="lazy" width="550" height="380">
-  <span class="name" data-t>Trellis / plant screen</span><span class="sv">Spaljé</span>
-  <span class="fact" data-kr="1464" data-kg="50" data-outside>± 1,464 kr materials · approx. 50 kg · outdoor</span></a>
-<a class="card" href="../configurator/#insectHotel">
-  <img src="img/insectHotel.jpg" alt="Insect hotel" data-t-alt loading="lazy" width="550" height="380">
-  <span class="name" data-t>Insect hotel</span><span class="sv">Insektshotell</span>
-  <span class="fact" data-kr="398" data-kg="11" data-outside>± 398 kr materials · approx. 11 kg · outdoor</span></a>
-<a class="card" href="../configurator/#canoeRack">
-  <img src="img/canoeRack.jpg" alt="Canoe/kayak rack" data-t-alt loading="lazy" width="550" height="380">
-  <span class="name" data-t>Canoe/kayak rack</span><span class="sv">Kajakställ</span>
-  <span class="fact" data-kr="1262" data-kg="50" data-outside>± 1,262 kr materials · approx. 50 kg · outdoor</span></a>
-<a class="card" href="../configurator/#gardenHouse">
-  <img src="img/gardenHouse.jpg" alt="Garden shed (friggebod)" data-t-alt loading="lazy" width="550" height="380">
-  <span class="name" data-t>Garden shed (friggebod)</span><span class="sv">Friggebod / trädgårdsstuga</span>
-  <span class="fact" data-kr="40933" data-kg="1232" data-outside>± 40,933 kr materials · approx. 1232 kg · outdoor</span></a>
-<a class="card" href="../configurator/#carport">
-  <img src="img/carport.jpg" alt="Douglas fir shelter (carport / storage)" data-t-alt loading="lazy" width="550" height="380">
-  <span class="name" data-t>Douglas fir shelter (carport / storage)</span><span class="sv">Carport / skärmtak av douglas med förråd</span>
-  <span class="fact" data-kr="63291" data-kg="1469" data-outside>± 63,291 kr materials · approx. 1469 kg · outdoor</span></a>
-<a class="card" href="../configurator/#greenhouse">
-  <img src="img/greenhouse.jpg" alt="Greenhouse with roof vents" data-t-alt loading="lazy" width="550" height="380">
-  <span class="name" data-t>Greenhouse with roof vents</span><span class="sv">Växthus med takluckor</span>
-  <span class="fact" data-kr="104333" data-kg="1081" data-outside>± 104,333 kr materials · approx. 1081 kg · outdoor</span></a>
-<a class="card" href="../configurator/#polytunnel">
-  <img src="img/polytunnel.jpg" alt="Polytunnel with bent timber hoops" data-t-alt loading="lazy" width="550" height="380">
-  <span class="name" data-t>Polytunnel with bent timber hoops</span><span class="sv">Tunnelväxthus med böjda träbågar</span>
-  <span class="fact" data-kr="34113" data-kg="479" data-outside>± 34,113 kr materials · approx. 479 kg · outdoor</span></a>
-<a class="card" href="../configurator/#polytunnel-gothic">
-  <img src="img/polytunnel-gothic.jpg" alt="Gothic polytunnel with pointed timber arches" data-t-alt loading="lazy" width="550" height="380">
-  <span class="name" data-t>Gothic polytunnel with pointed timber arches</span><span class="sv">Gotiskt tunnelväxthus med spetsiga träbågar</span>
-  <span class="fact" data-kr="50019" data-kg="802" data-outside>± 50,019 kr materials · approx. 802 kg · outdoor</span></a>
-<a class="card" href="../configurator/#wallFoldingTable">
+<a class="card" href="../configurator/#wallFoldingTable" data-id="wallFoldingTable">
   <img src="img/wallFoldingTable.jpg" alt="Fold-down wall table (balcony)" data-t-alt loading="lazy" width="550" height="380">
   <span class="name" data-t>Fold-down wall table (balcony)</span><span class="sv">Fällbart väggbord</span>
   <span class="fact" data-kr="789" data-kg="7" data-outside>± 789 kr materials · approx. 7 kg · outdoor</span></a>
-<a class="card" href="../configurator/#palletBench">
+<a class="card" href="../configurator/#palletBench" data-id="palletBench">
   <img src="img/palletBench.jpg" alt="Pallet-style sofa" data-t-alt loading="lazy" width="550" height="380">
   <span class="name" data-t>Pallet-style sofa</span><span class="sv">Pallsoffa</span>
   <span class="fact" data-kr="1661" data-kg="62" data-outside>± 1,661 kr materials · approx. 62 kg · outdoor</span></a>
-<a class="card" href="../configurator/#binStore">
-  <img src="img/binStore.jpg" alt="Bin store" data-t-alt loading="lazy" width="550" height="380">
-  <span class="name" data-t>Bin store</span><span class="sv">Soptunnegömma</span>
-  <span class="fact" data-kr="5837" data-kg="134" data-outside>± 5,837 kr materials · approx. 134 kg · outdoor</span></a>
-<a class="card" href="../configurator/#kidsPicnicTable">
-  <img src="img/kidsPicnicTable.jpg" alt="Children's picnic table" data-t-alt loading="lazy" width="550" height="380">
-  <span class="name" data-t>Children's picnic table</span><span class="sv">Picknickbord för barn</span>
-  <span class="fact" data-kr="1438" data-kg="38" data-outside>± 1,438 kr materials · approx. 38 kg · outdoor</span></a>
-<a class="card" href="../configurator/#hangingSwing">
+<a class="card" href="../configurator/#hangingSwing" data-id="hangingSwing">
   <img src="img/hangingSwing.jpg" alt="Hanging porch swing (no frame)" data-t-alt loading="lazy" width="550" height="380">
   <span class="name" data-t>Hanging porch swing (no frame)</span><span class="sv">Hängsoffa / verandagunga</span>
   <span class="fact" data-kr="2755" data-kg="39" data-outside>± 2,755 kr materials · approx. 39 kg · outdoor</span></a>
-<a class="card" href="../configurator/#loungeTable">
+<a class="card" href="../configurator/#loungeTable" data-id="loungeTable">
   <img src="img/loungeTable.jpg" alt="Outdoor lounge table" data-t-alt loading="lazy" width="550" height="380">
   <span class="name" data-t>Outdoor lounge table</span><span class="sv">Loungebord</span>
   <span class="fact" data-kr="1298" data-kg="33" data-outside>± 1,298 kr materials · approx. 33 kg · outdoor</span></a>
-<a class="card" href="../configurator/#firePitBench">
+<a class="card" href="../configurator/#firePitBench" data-id="firePitBench">
   <img src="img/firePitBench.jpg" alt="Fire pit bench" data-t-alt loading="lazy" width="550" height="380">
   <span class="name" data-t>Fire pit bench</span><span class="sv">Bänk vid grillplatsen</span>
   <span class="fact" data-kr="945" data-kg="23" data-outside>± 945 kr materials · approx. 23 kg · outdoor</span></a>
-<a class="card" href="../configurator/#coldFrame">
+<a class="card" href="../configurator/#gardenArbour" data-id="gardenArbour">
+  <img src="img/gardenArbour.jpg" alt="Arbour with a seat" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Arbour with a seat</span><span class="sv">Berså med bänk</span>
+  <span class="fact" data-kr="4982" data-kg="150" data-outside>± 4,982 kr materials · approx. 150 kg · outdoor</span></a></div></section>
+<section data-category="Kitchen garden"><h2 data-t>Kitchen garden</h2><div class="grid"><a class="card" href="../configurator/#windowBox" data-id="windowBox">
+  <img src="img/windowBox.jpg" alt="Window box" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Window box</span><span class="sv">Fönsterlåda / balkonglåda</span>
+  <span class="fact" data-kr="1326" data-kg="17" data-outside>± 1,326 kr materials · approx. 17 kg · outdoor</span></a>
+<a class="card" href="../configurator/#planter" data-id="planter">
+  <img src="img/planter.jpg" alt="Planter / raised bed" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Planter / raised bed</span><span class="sv">Odlingslåda / pallkrage-stil</span>
+  <span class="fact" data-kr="1531" data-kg="41" data-outside>± 1,531 kr materials · approx. 41 kg · outdoor</span></a>
+<a class="card" href="../configurator/#pottingBench" data-id="pottingBench">
+  <img src="img/pottingBench.jpg" alt="Potting table" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Potting table</span><span class="sv">Planteringsbord</span>
+  <span class="fact" data-kr="1351" data-kg="43" data-outside>± 1,351 kr materials · approx. 43 kg · outdoor</span></a>
+<a class="card" href="../configurator/#fruitCage" data-id="fruitCage">
+  <img src="img/fruitCage.jpg" alt="Fruit and brassica cage" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Fruit and brassica cage</span><span class="sv">Bärbur med nät</span>
+  <span class="fact" data-kr="6068" data-kg="176" data-outside>± 6,068 kr materials · approx. 176 kg · outdoor</span></a>
+<a class="card" href="../configurator/#beanTrellis" data-id="beanTrellis">
+  <img src="img/beanTrellis.jpg" alt="Climbing frame for beans and peas" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Climbing frame for beans and peas</span><span class="sv">Klätterställning för bönor och ärter</span>
+  <span class="fact" data-kr="1109" data-kg="38" data-outside>± 1,109 kr materials · approx. 38 kg · outdoor</span></a>
+<a class="card" href="../configurator/#rainBarrelStand" data-id="rainBarrelStand">
+  <img src="img/rainBarrelStand.jpg" alt="Rain barrel stand" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Rain barrel stand</span><span class="sv">Ställning för regntunna</span>
+  <span class="fact" data-kr="904" data-kg="29" data-outside>± 904 kr materials · approx. 29 kg · outdoor</span></a>
+<a class="card" href="../configurator/#harvestCrate" data-id="harvestCrate">
+  <img src="img/harvestCrate.jpg" alt="Harvest crate (stackable)" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Harvest crate (stackable)</span><span class="sv">Skördelåda, stapelbar</span>
+  <span class="fact" data-kr="1056" data-kg="8">± 1,056 kr materials · approx. 8 kg</span></a>
+<a class="card" href="../configurator/#plantSteps" data-id="plantSteps">
+  <img src="img/plantSteps.jpg" alt="Plant stand / étagère" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Plant stand / étagère</span><span class="sv">Blomtrappa</span>
+  <span class="fact" data-kr="1100" data-kg="24" data-outside>± 1,100 kr materials · approx. 24 kg · outdoor</span></a>
+<a class="card" href="../configurator/#compostBin" data-id="compostBin">
+  <img src="img/compostBin.jpg" alt="Compost bin with 3 bays" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Compost bin with 3 bays</span><span class="sv">Trädgårdskompost, tre fack</span>
+  <span class="fact" data-kr="3933" data-kg="182" data-outside>± 3,933 kr materials · approx. 182 kg · outdoor</span></a>
+<a class="card" href="../configurator/#greenhouse" data-id="greenhouse">
+  <img src="img/greenhouse.jpg" alt="Greenhouse with roof vents" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Greenhouse with roof vents</span><span class="sv">Växthus med takluckor</span>
+  <span class="fact" data-kr="104333" data-kg="1081" data-outside>± 104,333 kr materials · approx. 1081 kg · outdoor</span></a>
+<a class="card" href="../configurator/#polytunnel" data-id="polytunnel">
+  <img src="img/polytunnel.jpg" alt="Polytunnel with bent timber hoops" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Polytunnel with bent timber hoops</span><span class="sv">Tunnelväxthus med böjda träbågar</span>
+  <span class="fact" data-kr="34113" data-kg="479" data-outside>± 34,113 kr materials · approx. 479 kg · outdoor</span></a>
+<a class="card" href="../configurator/#polytunnel-gothic" data-id="polytunnel-gothic">
+  <img src="img/polytunnel-gothic.jpg" alt="Gothic polytunnel with pointed timber arches" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Gothic polytunnel with pointed timber arches</span><span class="sv">Gotiskt tunnelväxthus med spetsiga träbågar</span>
+  <span class="fact" data-kr="50019" data-kg="802" data-outside>± 50,019 kr materials · approx. 802 kg · outdoor</span></a>
+<a class="card" href="../configurator/#coldFrame" data-id="coldFrame">
   <img src="img/coldFrame.jpg" alt="Cold frame" data-t-alt loading="lazy" width="550" height="380">
   <span class="name" data-t>Cold frame</span><span class="sv">Drivbänk</span>
   <span class="fact" data-kr="1574" data-kg="34" data-outside>± 1,574 kr materials · approx. 34 kg · outdoor</span></a>
-<a class="card" href="../configurator/#heatPumpCover">
-  <img src="img/heatPumpCover.jpg" alt="Heat pump cover" data-t-alt loading="lazy" width="550" height="380">
-  <span class="name" data-t>Heat pump cover</span><span class="sv">Värmepumpsskydd</span>
-  <span class="fact" data-kr="2282" data-kg="53" data-outside>± 2,282 kr materials · approx. 53 kg · outdoor</span></a>
-<a class="card" href="../configurator/#mowerGarage">
-  <img src="img/mowerGarage.jpg" alt="Robot mower garage" data-t-alt loading="lazy" width="550" height="380">
-  <span class="name" data-t>Robot mower garage</span><span class="sv">Garage till robotgräsklippare</span>
-  <span class="fact" data-kr="2048" data-kg="39" data-outside>± 2,048 kr materials · approx. 39 kg · outdoor</span></a>
-<a class="card" href="../configurator/#mailboxStand">
-  <img src="img/mailboxStand.jpg" alt="Mailbox stand" data-t-alt loading="lazy" width="550" height="380">
-  <span class="name" data-t>Mailbox stand</span><span class="sv">Brevlådeställ</span>
-  <span class="fact" data-kr="1940" data-kg="31" data-outside>± 1,940 kr materials · approx. 31 kg · outdoor</span></a>
-<a class="card" href="../configurator/#harvestWashTable">
+<a class="card" href="../configurator/#harvestWashTable" data-id="harvestWashTable">
   <img src="img/harvestWashTable.jpg" alt="Vegetable washing table" data-t-alt loading="lazy" width="550" height="380">
   <span class="name" data-t>Vegetable washing table</span><span class="sv">Sköljbänk för skörden</span>
   <span class="fact" data-kr="3107" data-kg="64" data-outside>± 3,107 kr materials · approx. 64 kg · outdoor</span></a>
-<a class="card" href="../configurator/#soilSieve">
+<a class="card" href="../configurator/#soilSieve" data-id="soilSieve">
   <img src="img/soilSieve.jpg" alt="Soil sieve" data-t-alt loading="lazy" width="550" height="380">
   <span class="name" data-t>Soil sieve</span><span class="sv">Jordsåll</span>
   <span class="fact" data-kr="490" data-kg="13" data-outside>± 490 kr materials · approx. 13 kg · outdoor</span></a>
-<a class="card" href="../configurator/#gardenCart">
-  <img src="img/gardenCart.jpg" alt="Garden hand cart" data-t-alt loading="lazy" width="550" height="380">
-  <span class="name" data-t>Garden hand cart</span><span class="sv">Trädgårdskärra</span>
-  <span class="fact" data-kr="2479" data-kg="46" data-outside>± 2,479 kr materials · approx. 46 kg · outdoor</span></a>
-<a class="card" href="../configurator/#wellHouse">
-  <img src="img/wellHouse.jpg" alt="Pump house over a secured well" data-t-alt loading="lazy" width="550" height="380">
-  <span class="name" data-t>Pump house over a secured well</span><span class="sv">Pumphus över säkrad brunn</span>
-  <span class="fact" data-kr="5720" data-kg="112" data-outside>± 5,720 kr materials · approx. 112 kg · outdoor</span></a>
-<a class="card" href="../configurator/#gardenArbour">
-  <img src="img/gardenArbour.jpg" alt="Arbour with a seat" data-t-alt loading="lazy" width="550" height="380">
-  <span class="name" data-t>Arbour with a seat</span><span class="sv">Berså med bänk</span>
-  <span class="fact" data-kr="4982" data-kg="150" data-outside>± 4,982 kr materials · approx. 150 kg · outdoor</span></a>
-<a class="card" href="../configurator/#greenhouseBench">
+<a class="card" href="../configurator/#greenhouseBench" data-id="greenhouseBench">
   <img src="img/greenhouseBench.jpg" alt="Greenhouse staging" data-t-alt loading="lazy" width="550" height="380">
   <span class="name" data-t>Greenhouse staging</span><span class="sv">Planteringsbord för växthus</span>
-  <span class="fact" data-kr="2291" data-kg="68" data-outside>± 2,291 kr materials · approx. 68 kg · outdoor</span></a>
-<a class="card" href="../configurator/#mudKitchen">
-  <img src="img/mudKitchen.jpg" alt="Mud kitchen" data-t-alt loading="lazy" width="550" height="380">
-  <span class="name" data-t>Mud kitchen</span><span class="sv">Utekök för barn</span>
-  <span class="fact" data-kr="1352" data-kg="34" data-outside>± 1,352 kr materials · approx. 34 kg · outdoor</span></a>
-<a class="card" href="../configurator/#balanceCourse">
-  <img src="img/balanceCourse.jpg" alt="Balance course" data-t-alt loading="lazy" width="550" height="380">
-  <span class="name" data-t>Balance course</span><span class="sv">Balansbana</span>
-  <span class="fact" data-kr="1657" data-kg="78" data-outside>± 1,657 kr materials · approx. 78 kg · outdoor</span></a>
-<a class="card" href="../configurator/#seesaw">
-  <img src="img/seesaw.jpg" alt="Seesaw" data-t-alt loading="lazy" width="550" height="380">
-  <span class="name" data-t>Seesaw</span><span class="sv">Gungbräda</span>
-  <span class="fact" data-kr="2711" data-kg="55" data-outside>± 2,711 kr materials · approx. 55 kg · outdoor</span></a></div>
-<h2 data-t>Storage</h2><div class="grid"><a class="card" href="../configurator/#skiStand">
-  <img src="img/skiStand.jpg" alt="Ski rack (free-standing)" data-t-alt loading="lazy" width="550" height="380">
-  <span class="name" data-t>Ski rack (free-standing)</span><span class="sv">Fristående skidställ</span>
-  <span class="fact" data-kr="1100" data-kg="32" data-outside>± 1,100 kr materials · approx. 32 kg · outdoor</span></a>
-<a class="card" href="../configurator/#eavesCupboard">
-  <img src="img/eavesCupboard.jpg" alt="Cupboard under a sloping roof" data-t-alt loading="lazy" width="550" height="380">
-  <span class="name" data-t>Cupboard under a sloping roof</span><span class="sv">Snedtaksgarderob (inbyggd)</span>
-  <span class="fact" data-kr="8341" data-kg="76">± 8,341 kr materials · approx. 76 kg</span></a>
-<a class="card" href="../configurator/#hallBench">
-  <img src="img/hallBench.jpg" alt="Hall bench with shoe rack" data-t-alt loading="lazy" width="550" height="380">
-  <span class="name" data-t>Hall bench with shoe rack</span><span class="sv">Hallbänk med skohylla</span>
-  <span class="fact" data-kr="1358" data-kg="10">± 1,358 kr materials · approx. 10 kg</span></a>
-<a class="card" href="../configurator/#cubeShelf">
-  <img src="img/cubeShelf.jpg" alt="Cube shelving" data-t-alt loading="lazy" width="550" height="380">
-  <span class="name" data-t>Cube shelving</span><span class="sv">Kubhylla</span>
-  <span class="fact" data-kr="5154" data-kg="56">± 5,154 kr materials · approx. 56 kg</span></a>
-<a class="card" href="../configurator/#shoeCabinet">
-  <img src="img/shoeCabinet.jpg" alt="Shoe rack (open)" data-t-alt loading="lazy" width="550" height="380">
-  <span class="name" data-t>Shoe rack (open)</span><span class="sv">Skohylla</span>
-  <span class="fact" data-kr="3124" data-kg="30">± 3,124 kr materials · approx. 30 kg</span></a>
-<a class="card" href="../configurator/#boxRack">
-  <img src="img/boxRack.jpg" alt="Shelving for storage boxes (IKEA SAMLA)" data-t-alt loading="lazy" width="550" height="380">
-  <span class="name" data-t>Shelving for storage boxes (IKEA SAMLA)</span><span class="sv">Hylla för förvaringslådor</span>
-  <span class="fact" data-kr="7957" data-kg="76">± 7,957 kr materials · approx. 76 kg</span></a>
-<a class="card" href="../configurator/#storageChest">
-  <img src="img/storageChest.jpg" alt="Storage chest (shed/patio)" data-t-alt loading="lazy" width="550" height="380">
-  <span class="name" data-t>Storage chest (shed/patio)</span><span class="sv">Förvaringslåda</span>
-  <span class="fact" data-kr="2008" data-kg="40" data-outside>± 2,008 kr materials · approx. 40 kg · outdoor</span></a>
-<a class="card" href="../configurator/#produceRack">
-  <img src="img/produceRack.jpg" alt="Fruit and potato rack with slatted drawers" data-t-alt loading="lazy" width="550" height="380">
-  <span class="name" data-t>Fruit and potato rack with slatted drawers</span><span class="sv">Potatis- och frukthylla med lådor</span>
-  <span class="fact" data-kr="3832" data-kg="56">± 3,832 kr materials · approx. 56 kg</span></a>
-<a class="card" href="../configurator/#seedlingRack">
-  <img src="img/seedlingRack.jpg" alt="Seedling rack for grow lights" data-t-alt loading="lazy" width="550" height="380">
-  <span class="name" data-t>Seedling rack for grow lights</span><span class="sv">Odlingshylla för frösådd</span>
-  <span class="fact" data-kr="2877" data-kg="47">± 2,877 kr materials · approx. 47 kg</span></a>
-<a class="card" href="../configurator/#herbDryingRack">
-  <img src="img/herbDryingRack.jpg" alt="Drying rack for onions and herbs" data-t-alt loading="lazy" width="550" height="380">
-  <span class="name" data-t>Drying rack for onions and herbs</span><span class="sv">Torkställ för lök och örter</span>
-  <span class="fact" data-kr="1963" data-kg="25">± 1,963 kr materials · approx. 25 kg</span></a>
-<a class="card" href="../configurator/#coatRack">
-  <img src="img/coatRack.jpg" alt="Coat rack with hat shelf" data-t-alt loading="lazy" width="550" height="380">
-  <span class="name" data-t>Coat rack with hat shelf</span><span class="sv">Hatthylla med krokar</span>
-  <span class="fact" data-kr="1079" data-kg="4">± 1,079 kr materials · approx. 4 kg</span></a>
-<a class="card" href="../configurator/#skiRack">
-  <img src="img/skiRack.jpg" alt="Ski and pole rack (wall)" data-t-alt loading="lazy" width="550" height="380">
-  <span class="name" data-t>Ski and pole rack (wall)</span><span class="sv">Skidställ för vägg</span>
-  <span class="fact" data-kr="527" data-kg="10" data-outside>± 527 kr materials · approx. 10 kg · outdoor</span></a>
-<a class="card" href="../configurator/#dryingRack">
-  <img src="img/dryingRack.jpg" alt="Boot and glove drying rack" data-t-alt loading="lazy" width="550" height="380">
-  <span class="name" data-t>Boot and glove drying rack</span><span class="sv">Torkställ för stövlar och vantar</span>
-  <span class="fact" data-kr="1006" data-kg="6">± 1,006 kr materials · approx. 6 kg</span></a>
-<a class="card" href="../configurator/#shed">
-  <img src="img/shed.jpg" alt="Lean-to storage shed" data-t-alt loading="lazy" width="550" height="380">
-  <span class="name" data-t>Lean-to storage shed</span><span class="sv">Väggförråd / redskapsskåp</span>
-  <span class="fact" data-kr="8118" data-kg="228" data-outside>± 8,118 kr materials · approx. 228 kg · outdoor</span></a>
-<a class="card" href="../configurator/#wideShed">
-  <img src="img/wideShed.jpg" alt="Wide lean-to shed (4 doors)" data-t-alt loading="lazy" width="550" height="380">
-  <span class="name" data-t>Wide lean-to shed (4 doors)</span><span class="sv">Väggförråd, 4 dörrar</span>
-  <span class="fact" data-kr="13660" data-kg="413" data-outside>± 13,660 kr materials · approx. 413 kg · outdoor</span></a>
-<a class="card" href="../configurator/#palletRack">
-  <img src="img/palletRack.jpg" alt="Pallet-style shelving for boxes" data-t-alt loading="lazy" width="550" height="380">
-  <span class="name" data-t>Pallet-style shelving for boxes</span><span class="sv">Pallställ i trä för förvaringslådor</span>
-  <span class="fact" data-kr="4634" data-kg="91">± 4,634 kr materials · approx. 91 kg</span></a>
-<a class="card" href="../configurator/#gardenToolCabinet">
-  <img src="img/gardenToolCabinet.jpg" alt="Garden tool cabinet" data-t-alt loading="lazy" width="550" height="380">
-  <span class="name" data-t>Garden tool cabinet</span><span class="sv">Redskapsskåp för trädgården</span>
-  <span class="fact" data-kr="4827" data-kg="115" data-outside>± 4,827 kr materials · approx. 115 kg · outdoor</span></a></div>
-<h2 data-t>Doors &amp; windows</h2><div class="grid"><a class="card" href="../configurator/#interiorDoor">
-  <img src="img/interiorDoor.jpg" alt="Interior door with frame" data-t-alt loading="lazy" width="550" height="380">
-  <span class="name" data-t>Interior door with frame</span><span class="sv">Innerdörr med karm</span>
-  <span class="fact" data-kr="5129" data-kg="37">± 5,129 kr materials · approx. 37 kg</span></a>
-<a class="card" href="../configurator/#exteriorDoor">
-  <img src="img/exteriorDoor.jpg" alt="Exterior door with frame (shed/storage)" data-t-alt loading="lazy" width="550" height="380">
-  <span class="name" data-t>Exterior door with frame (shed/storage)</span><span class="sv">Ytterdörr med karm</span>
-  <span class="fact" data-kr="7249" data-kg="65" data-outside>± 7,249 kr materials · approx. 65 kg · outdoor</span></a>
-<a class="card" href="../configurator/#window">
-  <img src="img/window.jpg" alt="Window with frame" data-t-alt loading="lazy" width="550" height="380">
-  <span class="name" data-t>Window with frame</span><span class="sv">Fönster med karm</span>
-  <span class="fact" data-kr="3826" data-kg="35" data-outside>± 3,826 kr materials · approx. 35 kg · outdoor</span></a>
-<a class="card" href="../configurator/#slidingDoor">
-  <img src="img/slidingDoor.jpg" alt="Sliding door on a rail" data-t-alt loading="lazy" width="550" height="380">
-  <span class="name" data-t>Sliding door on a rail</span><span class="sv">Skjutdörr på skena (loftdörr)</span>
-  <span class="fact" data-kr="5248" data-kg="36">± 5,248 kr materials · approx. 36 kg</span></a></div>
-<h2 data-t>Bedroom &amp; kids' room</h2><div class="grid"><a class="card" href="../configurator/#learningTower">
-  <img src="img/learningTower.jpg" alt="Learning tower (kitchen helper)" data-t-alt loading="lazy" width="550" height="380">
-  <span class="name" data-t>Learning tower (kitchen helper)</span><span class="sv">Utforskartorn / hjälptorn</span>
-  <span class="fact" data-kr="2344" data-kg="20">± 2,344 kr materials · approx. 20 kg</span></a>
-<a class="card" href="../configurator/#dressingTable">
-  <img src="img/dressingTable.jpg" alt="Dressing table with mirror" data-t-alt loading="lazy" width="550" height="380">
-  <span class="name" data-t>Dressing table with mirror</span><span class="sv">Sminkbord med spegel</span>
-  <span class="fact" data-kr="3892" data-kg="20">± 3,892 kr materials · approx. 20 kg</span></a>
-<a class="card" href="../configurator/#changingDresser">
-  <img src="img/changingDresser.jpg" alt="Dresser with changing top" data-t-alt loading="lazy" width="550" height="380">
-  <span class="name" data-t>Dresser with changing top</span><span class="sv">Byrå med skötbord</span>
-  <span class="fact" data-kr="11035" data-kg="71">± 11,035 kr materials · approx. 71 kg</span></a>
-<a class="card" href="../configurator/#kidsTable">
-  <img src="img/kidsTable.jpg" alt="Children's table" data-t-alt loading="lazy" width="550" height="380">
-  <span class="name" data-t>Children's table</span><span class="sv">Barnbord</span>
-  <span class="fact" data-kr="1048" data-kg="9">± 1,048 kr materials · approx. 9 kg</span></a>
-<a class="card" href="../configurator/#nightstand">
-  <img src="img/nightstand.jpg" alt="Bedside table" data-t-alt loading="lazy" width="550" height="380">
-  <span class="name" data-t>Bedside table</span><span class="sv">Sängbord</span>
-  <span class="fact" data-kr="1782" data-kg="13">± 1,782 kr materials · approx. 13 kg</span></a>
-<a class="card" href="../configurator/#chestOfDrawers">
-  <img src="img/chestOfDrawers.jpg" alt="Chest of drawers" data-t-alt loading="lazy" width="550" height="380">
-  <span class="name" data-t>Chest of drawers</span><span class="sv">Byrå</span>
-  <span class="fact" data-kr="9801" data-kg="61">± 9,801 kr materials · approx. 61 kg</span></a>
-<a class="card" href="../configurator/#wardrobe">
-  <img src="img/wardrobe.jpg" alt="Wardrobe with doors" data-t-alt loading="lazy" width="550" height="380">
-  <span class="name" data-t>Wardrobe with doors</span><span class="sv">Garderob med dörrar</span>
-  <span class="fact" data-kr="14182" data-kg="146">± 14,182 kr materials · approx. 146 kg</span></a>
-<a class="card" href="../configurator/#toyChest">
-  <img src="img/toyChest.jpg" alt="Toy chest" data-t-alt loading="lazy" width="550" height="380">
-  <span class="name" data-t>Toy chest</span><span class="sv">Leksakslåda</span>
-  <span class="fact" data-kr="3106" data-kg="23">± 3,106 kr materials · approx. 23 kg</span></a>
-<a class="card" href="../configurator/#clothesRack">
-  <img src="img/clothesRack.jpg" alt="Clothes rack (open wardrobe)" data-t-alt loading="lazy" width="550" height="380">
-  <span class="name" data-t>Clothes rack (open wardrobe)</span><span class="sv">Klädställning</span>
-  <span class="fact" data-kr="1125" data-kg="11">± 1,125 kr materials · approx. 11 kg</span></a>
-<a class="card" href="../configurator/#bedFrame">
-  <img src="img/bedFrame.jpg" alt="Bed frame with slatted base" data-t-alt loading="lazy" width="550" height="380">
-  <span class="name" data-t>Bed frame with slatted base</span><span class="sv">Sängram med ribbotten</span>
-  <span class="fact" data-kr="3701" data-kg="78">± 3,701 kr materials · approx. 78 kg</span></a>
-<a class="card" href="../configurator/#headboard">
-  <img src="img/headboard.jpg" alt="Headboard" data-t-alt loading="lazy" width="550" height="380">
-  <span class="name" data-t>Headboard</span><span class="sv">Sänggavel</span>
-  <span class="fact" data-kr="2278" data-kg="24">± 2,278 kr materials · approx. 24 kg</span></a>
-<a class="card" href="../configurator/#bunkBed">
-  <img src="img/bunkBed.jpg" alt="Bunk bed / loft bed" data-t-alt loading="lazy" width="550" height="380">
-  <span class="name" data-t>Bunk bed / loft bed</span><span class="sv">Våningssäng / loftsäng</span>
-  <span class="fact" data-kr="7416" data-kg="137">± 7,416 kr materials · approx. 137 kg</span></a>
-<a class="card" href="../configurator/#playKitchen">
-  <img src="img/playKitchen.jpg" alt="Play kitchen" data-t-alt loading="lazy" width="550" height="380">
-  <span class="name" data-t>Play kitchen</span><span class="sv">Barnkök</span>
-  <span class="fact" data-kr="2983" data-kg="17">± 2,983 kr materials · approx. 17 kg</span></a>
-<a class="card" href="../configurator/#dollHouse">
-  <img src="img/dollHouse.jpg" alt="Doll's house (1:12)" data-t-alt loading="lazy" width="550" height="380">
-  <span class="name" data-t>Doll's house (1:12)</span><span class="sv">Dockskåp</span>
-  <span class="fact" data-kr="2281" data-kg="9">± 2,281 kr materials · approx. 9 kg</span></a>
-<a class="card" href="../configurator/#bookDisplay">
-  <img src="img/bookDisplay.jpg" alt="Children's book rack (covers forward)" data-t-alt loading="lazy" width="550" height="380">
-  <span class="name" data-t>Children's book rack (covers forward)</span><span class="sv">Bokställ för barn</span>
-  <span class="fact" data-kr="2037" data-kg="12">± 2,037 kr materials · approx. 12 kg</span></a></div>
-<h2 data-t>Living room</h2><div class="grid"><a class="card" href="../configurator/#sideTable">
-  <img src="img/sideTable.jpg" alt="Side table" data-t-alt loading="lazy" width="550" height="380">
-  <span class="name" data-t>Side table</span><span class="sv">Sidobord</span>
-  <span class="fact" data-kr="1263" data-kg="8">± 1,263 kr materials · approx. 8 kg</span></a>
-<a class="card" href="../configurator/#tvUnit">
-  <img src="img/tvUnit.jpg" alt="TV bench" data-t-alt loading="lazy" width="550" height="380">
-  <span class="name" data-t>TV bench</span><span class="sv">TV-bänk</span>
-  <span class="fact" data-kr="4637" data-kg="42">± 4,637 kr materials · approx. 42 kg</span></a>
-<a class="card" href="../configurator/#coffeeTableFlap">
-  <img src="img/coffeeTableFlap.jpg" alt="Coffee table with storage (lift-up lid)" data-t-alt loading="lazy" width="550" height="380">
-  <span class="name" data-t>Coffee table with storage (lift-up lid)</span><span class="sv">Soffbord med förvaring</span>
-  <span class="fact" data-kr="2950" data-kg="23">± 2,950 kr materials · approx. 23 kg</span></a>
-<a class="card" href="../configurator/#sofa">
-  <img src="img/sofa.jpg" alt="Sofa" data-t-alt loading="lazy" width="550" height="380">
-  <span class="name" data-t>Sofa</span><span class="sv">Soffa</span>
-  <span class="fact" data-kr="6535" data-kg="61">± 6,535 kr materials · approx. 61 kg</span></a>
-<a class="card" href="../configurator/#armchair">
-  <img src="img/armchair.jpg" alt="Armchair" data-t-alt loading="lazy" width="550" height="380">
-  <span class="name" data-t>Armchair</span><span class="sv">Fåtölj</span>
-  <span class="fact" data-kr="3217" data-kg="31">± 3,217 kr materials · approx. 31 kg</span></a>
-<a class="card" href="../configurator/#rockingChair">
-  <img src="img/rockingChair.jpg" alt="Rocking chair" data-t-alt loading="lazy" width="550" height="380">
-  <span class="name" data-t>Rocking chair</span><span class="sv">Gungstol</span>
-  <span class="fact" data-kr="2370" data-kg="28">± 2,370 kr materials · approx. 28 kg</span></a>
-<a class="card" href="../configurator/#catTree">
+  <span class="fact" data-kr="2291" data-kg="68" data-outside>± 2,291 kr materials · approx. 68 kg · outdoor</span></a></div></section>
+<section data-category="Animals"><h2 data-t>Animals</h2><div class="grid"><a class="card" href="../configurator/#dogHouse" data-id="dogHouse">
+  <img src="img/dogHouse.jpg" alt="Dog house" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Dog house</span><span class="sv">Hundkoja</span>
+  <span class="fact" data-kr="4934" data-kg="91" data-outside>± 4,934 kr materials · approx. 91 kg · outdoor</span></a>
+<a class="card" href="../configurator/#birdFeeder" data-id="birdFeeder">
+  <img src="img/birdFeeder.jpg" alt="Bird feeder with roof (on a post)" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Bird feeder with roof (on a post)</span><span class="sv">Fågelbord med tak</span>
+  <span class="fact" data-kr="1405" data-kg="24" data-outside>± 1,405 kr materials · approx. 24 kg · outdoor</span></a>
+<a class="card" href="../configurator/#catTree" data-id="catTree">
   <img src="img/catTree.jpg" alt="Cat scratching post" data-t-alt loading="lazy" width="550" height="380">
   <span class="name" data-t>Cat scratching post</span><span class="sv">Klösträd</span>
   <span class="fact" data-kr="2444" data-kg="26">± 2,444 kr materials · approx. 26 kg</span></a>
-<a class="card" href="../configurator/#coffeeTable">
+<a class="card" href="../configurator/#beehive" data-id="beehive">
+  <img src="img/beehive.jpg" alt="Beehive" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Beehive</span><span class="sv">Bikupa (lågnormal)</span>
+  <span class="fact" data-kr="4303" data-kg="41" data-outside>± 4,303 kr materials · approx. 41 kg · outdoor</span></a>
+<a class="card" href="../configurator/#rabbitHutch" data-id="rabbitHutch">
+  <img src="img/rabbitHutch.jpg" alt="Rabbit hutch with run" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Rabbit hutch with run</span><span class="sv">Kaninbur med rastgård</span>
+  <span class="fact" data-kr="10474" data-kg="172" data-outside>± 10,474 kr materials · approx. 172 kg · outdoor</span></a>
+<a class="card" href="../configurator/#fieldShelter" data-id="fieldShelter">
+  <img src="img/fieldShelter.jpg" alt="Field shelter for sheep or goats" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Field shelter for sheep or goats</span><span class="sv">Ligghall för får och getter</span>
+  <span class="fact" data-kr="31063" data-kg="810" data-outside>± 31,063 kr materials · approx. 810 kg · outdoor</span></a>
+<a class="card" href="../configurator/#hayRack" data-id="hayRack">
+  <img src="img/hayRack.jpg" alt="Hay rack" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Hay rack</span><span class="sv">Höhäck med tak</span>
+  <span class="fact" data-kr="5145" data-kg="151" data-outside>± 5,145 kr materials · approx. 151 kg · outdoor</span></a>
+<a class="card" href="../configurator/#nestBox" data-id="nestBox">
+  <img src="img/nestBox.jpg" alt="Nest box / birdhouse" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Nest box / birdhouse</span><span class="sv">Fågelholk</span>
+  <span class="fact" data-kr="347" data-kg="5" data-outside>± 347 kr materials · approx. 5 kg · outdoor</span></a>
+<a class="card" href="../configurator/#henHouse" data-id="henHouse">
+  <img src="img/henHouse.jpg" alt="Haystack chicken coop" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Haystack chicken coop</span><span class="sv">Hönshus som höstack (hooiberg)</span>
+  <span class="fact" data-kr="14953" data-kg="537" data-outside>± 14,953 kr materials · approx. 537 kg · outdoor</span></a>
+<a class="card" href="../configurator/#insectHotel" data-id="insectHotel">
+  <img src="img/insectHotel.jpg" alt="Insect hotel" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Insect hotel</span><span class="sv">Insektshotell</span>
+  <span class="fact" data-kr="398" data-kg="11" data-outside>± 398 kr materials · approx. 11 kg · outdoor</span></a></div></section>
+<section data-category="Play"><h2 data-t>Play</h2><div class="grid"><a class="card" href="../configurator/#climbingTower" data-id="climbingTower">
+  <img src="img/climbingTower.jpg" alt="Climbing tower with slide" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Climbing tower with slide</span><span class="sv">Klättertorn med rutschkana</span>
+  <span class="fact" data-kr="11584" data-kg="327" data-outside>± 11,584 kr materials · approx. 327 kg · outdoor</span></a>
+<a class="card" href="../configurator/#playhouse" data-id="playhouse">
+  <img src="img/playhouse.jpg" alt="Playhouse" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Playhouse</span><span class="sv">Lekstuga</span>
+  <span class="fact" data-kr="15084" data-kg="351" data-outside>± 15,084 kr materials · approx. 351 kg · outdoor</span></a>
+<a class="card" href="../configurator/#swingSet" data-id="swingSet">
+  <img src="img/swingSet.jpg" alt="Swing set" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Swing set</span><span class="sv">Gungställning</span>
+  <span class="fact" data-kr="4233" data-kg="110" data-outside>± 4,233 kr materials · approx. 110 kg · outdoor</span></a>
+<a class="card" href="../configurator/#sandpit" data-id="sandpit">
+  <img src="img/sandpit.jpg" alt="Sandpit with seat edge and lid" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Sandpit with seat edge and lid</span><span class="sv">Sandlåda med lock</span>
+  <span class="fact" data-kr="1930" data-kg="97" data-outside>± 1,930 kr materials · approx. 97 kg · outdoor</span></a>
+<a class="card" href="../configurator/#kidsPicnicTable" data-id="kidsPicnicTable">
+  <img src="img/kidsPicnicTable.jpg" alt="Children's picnic table" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Children's picnic table</span><span class="sv">Picknickbord för barn</span>
+  <span class="fact" data-kr="1438" data-kg="38" data-outside>± 1,438 kr materials · approx. 38 kg · outdoor</span></a>
+<a class="card" href="../configurator/#mudKitchen" data-id="mudKitchen">
+  <img src="img/mudKitchen.jpg" alt="Mud kitchen" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Mud kitchen</span><span class="sv">Utekök för barn</span>
+  <span class="fact" data-kr="1352" data-kg="34" data-outside>± 1,352 kr materials · approx. 34 kg · outdoor</span></a>
+<a class="card" href="../configurator/#playKitchen" data-id="playKitchen">
+  <img src="img/playKitchen.jpg" alt="Play kitchen" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Play kitchen</span><span class="sv">Barnkök</span>
+  <span class="fact" data-kr="2983" data-kg="17">± 2,983 kr materials · approx. 17 kg</span></a>
+<a class="card" href="../configurator/#dollHouse" data-id="dollHouse">
+  <img src="img/dollHouse.jpg" alt="Doll's house (1:12)" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Doll's house (1:12)</span><span class="sv">Dockskåp</span>
+  <span class="fact" data-kr="2281" data-kg="9">± 2,281 kr materials · approx. 9 kg</span></a>
+<a class="card" href="../configurator/#balanceCourse" data-id="balanceCourse">
+  <img src="img/balanceCourse.jpg" alt="Balance course" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Balance course</span><span class="sv">Balansbana</span>
+  <span class="fact" data-kr="1657" data-kg="78" data-outside>± 1,657 kr materials · approx. 78 kg · outdoor</span></a>
+<a class="card" href="../configurator/#seesaw" data-id="seesaw">
+  <img src="img/seesaw.jpg" alt="Seesaw" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Seesaw</span><span class="sv">Gungbräda</span>
+  <span class="fact" data-kr="2711" data-kg="55" data-outside>± 2,711 kr materials · approx. 55 kg · outdoor</span></a></div></section>
+<section data-category="Decks, fences &amp; paths"><h2 data-t>Decks, fences &amp; paths</h2><div class="grid"><a class="card" href="../configurator/#roseArch" data-id="roseArch">
+  <img src="img/roseArch.jpg" alt="Rose arch" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Rose arch</span><span class="sv">Rosenbåge</span>
+  <span class="fact" data-kr="3042" data-kg="104" data-outside>± 3,042 kr materials · approx. 104 kg · outdoor</span></a>
+<a class="card" href="../configurator/#gameFence" data-id="gameFence">
+  <img src="img/gameFence.jpg" alt="Game fence against roe deer and moose" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Game fence against roe deer and moose</span><span class="sv">Viltstängsel mot rådjur och älg</span>
+  <span class="fact" data-kr="7752" data-kg="197" data-outside>± 7,752 kr materials · approx. 197 kg · outdoor</span></a>
+<a class="card" href="../configurator/#farmGate" data-id="farmGate">
+  <img src="img/farmGate.jpg" alt="Wide farm gate" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Wide farm gate</span><span class="sv">Grind till infart eller hage</span>
+  <span class="fact" data-kr="5497" data-kg="123" data-outside>± 5,497 kr materials · approx. 123 kg · outdoor</span></a>
+<a class="card" href="../configurator/#boardwalk" data-id="boardwalk">
+  <img src="img/boardwalk.jpg" alt="Boardwalk over wet ground" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Boardwalk over wet ground</span><span class="sv">Spång över våt mark</span>
+  <span class="fact" data-kr="1661" data-kg="84" data-outside>± 1,661 kr materials · approx. 84 kg · outdoor</span></a>
+<a class="card" href="../configurator/#footbridge" data-id="footbridge">
+  <img src="img/footbridge.jpg" alt="Small bridge over a ditch" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Small bridge over a ditch</span><span class="sv">Gångbro över dike</span>
+  <span class="fact" data-kr="6298" data-kg="297" data-outside>± 6,298 kr materials · approx. 297 kg · outdoor</span></a>
+<a class="card" href="../configurator/#decking" data-id="decking">
+  <img src="img/decking.jpg" alt="Deck tile / duckboard" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Deck tile / duckboard</span><span class="sv">Trallruta</span>
+  <span class="fact" data-kr="627" data-kg="22" data-outside>± 627 kr materials · approx. 22 kg · outdoor</span></a>
+<a class="card" href="../configurator/#terrace" data-id="terrace">
+  <img src="img/terrace.jpg" alt="Terrace (deck on joists)" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Terrace (deck on joists)</span><span class="sv">Altan / trädäck</span>
+  <span class="fact" data-kr="12995" data-kg="621" data-outside>± 12,995 kr materials · approx. 621 kg · outdoor</span></a>
+<a class="card" href="../configurator/#outdoorStairs" data-id="outdoorStairs">
+  <img src="img/outdoorStairs.jpg" alt="Outdoor stairs with platform" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Outdoor stairs with platform</span><span class="sv">Utomhustrappa / entrétrappa</span>
+  <span class="fact" data-kr="5731" data-kg="236" data-outside>± 5,731 kr materials · approx. 236 kg · outdoor</span></a>
+<a class="card" href="../configurator/#fence" data-id="fence">
+  <img src="img/fence.jpg" alt="Fence / privacy screen" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Fence / privacy screen</span><span class="sv">Plank / staket</span>
+  <span class="fact" data-kr="4715" data-kg="198" data-outside>± 4,715 kr materials · approx. 198 kg · outdoor</span></a>
+<a class="card" href="../configurator/#gardenGate" data-id="gardenGate">
+  <img src="img/gardenGate.jpg" alt="Garden gate (single or double)" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Garden gate (single or double)</span><span class="sv">Trädgårdsgrind</span>
+  <span class="fact" data-kr="1690" data-kg="38" data-outside>± 1,690 kr materials · approx. 38 kg · outdoor</span></a>
+<a class="card" href="../configurator/#doorCanopy" data-id="doorCanopy">
+  <img src="img/doorCanopy.jpg" alt="Canopy above the front door" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Canopy above the front door</span><span class="sv">Skärmtak över entré</span>
+  <span class="fact" data-kr="4436" data-kg="86" data-outside>± 4,436 kr materials · approx. 86 kg · outdoor</span></a>
+<a class="card" href="../configurator/#pergola" data-id="pergola">
+  <img src="img/pergola.jpg" alt="Pergola" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Pergola</span><span class="sv">Pergola</span>
+  <span class="fact" data-kr="3933" data-kg="221" data-outside>± 3,933 kr materials · approx. 221 kg · outdoor</span></a>
+<a class="card" href="../configurator/#trellis" data-id="trellis">
+  <img src="img/trellis.jpg" alt="Trellis / plant screen" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Trellis / plant screen</span><span class="sv">Spaljé</span>
+  <span class="fact" data-kr="1464" data-kg="50" data-outside>± 1,464 kr materials · approx. 50 kg · outdoor</span></a></div></section>
+<section data-category="Yard &amp; outdoor living"><h2 data-t>Yard &amp; outdoor living</h2><div class="grid"><a class="card" href="../configurator/#clothesLine" data-id="clothesLine">
+  <img src="img/clothesLine.jpg" alt="Clothes drying frame" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Clothes drying frame</span><span class="sv">Torkställning / torkvinda</span>
+  <span class="fact" data-kr="2347" data-kg="77" data-outside>± 2,347 kr materials · approx. 77 kg · outdoor</span></a>
+<a class="card" href="../configurator/#hotTubSurround" data-id="hotTubSurround">
+  <img src="img/hotTubSurround.jpg" alt="Hot tub surround with steps" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Hot tub surround with steps</span><span class="sv">Inbyggnad för spabad med trappa</span>
+  <span class="fact" data-kr="5724" data-kg="216" data-outside>± 5,724 kr materials · approx. 216 kg · outdoor</span></a>
+<a class="card" href="../configurator/#outdoorKitchen" data-id="outdoorKitchen">
+  <img src="img/outdoorKitchen.jpg" alt="Outdoor kitchen with roof" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Outdoor kitchen with roof</span><span class="sv">Utekök med tak</span>
+  <span class="fact" data-kr="17204" data-kg="520" data-outside>± 17,204 kr materials · approx. 520 kg · outdoor</span></a>
+<a class="card" href="../configurator/#outdoorShower" data-id="outdoorShower">
+  <img src="img/outdoorShower.jpg" alt="Outdoor shower" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Outdoor shower</span><span class="sv">Utedusch</span>
+  <span class="fact" data-kr="8441" data-kg="219" data-outside>± 8,441 kr materials · approx. 219 kg · outdoor</span></a>
+<a class="card" href="../configurator/#grillTable" data-id="grillTable">
+  <img src="img/grillTable.jpg" alt="Grill table / outdoor kitchen worktop" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Grill table / outdoor kitchen worktop</span><span class="sv">Grillbord</span>
+  <span class="fact" data-kr="1390" data-kg="43" data-outside>± 1,390 kr materials · approx. 43 kg · outdoor</span></a>
+<a class="card" href="../configurator/#bootRack" data-id="bootRack">
+  <img src="img/bootRack.jpg" alt="Outdoor boot/shoe rack" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Outdoor boot/shoe rack</span><span class="sv">Skohylla utomhus</span>
+  <span class="fact" data-kr="509" data-kg="11" data-outside>± 509 kr materials · approx. 11 kg · outdoor</span></a>
+<a class="card" href="../configurator/#solarRack" data-id="solarRack">
+  <img src="img/solarRack.jpg" alt="Solar panel rack (preliminary design)" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Solar panel rack (preliminary design)</span><span class="sv">Solpanelställning (preliminär)</span>
+  <span class="fact" data-kr="26164" data-kg="312" data-outside>± 26,164 kr materials · approx. 312 kg · outdoor</span></a>
+<a class="card" href="../configurator/#bikeRack" data-id="bikeRack">
+  <img src="img/bikeRack.jpg" alt="Bike rack" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Bike rack</span><span class="sv">Cykelställ</span>
+  <span class="fact" data-kr="845" data-kg="28" data-outside>± 845 kr materials · approx. 28 kg · outdoor</span></a>
+<a class="card" href="../configurator/#canoeRack" data-id="canoeRack">
+  <img src="img/canoeRack.jpg" alt="Canoe/kayak rack" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Canoe/kayak rack</span><span class="sv">Kajakställ</span>
+  <span class="fact" data-kr="1262" data-kg="50" data-outside>± 1,262 kr materials · approx. 50 kg · outdoor</span></a>
+<a class="card" href="../configurator/#binStore" data-id="binStore">
+  <img src="img/binStore.jpg" alt="Bin store" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Bin store</span><span class="sv">Soptunnegömma</span>
+  <span class="fact" data-kr="5837" data-kg="134" data-outside>± 5,837 kr materials · approx. 134 kg · outdoor</span></a>
+<a class="card" href="../configurator/#heatPumpCover" data-id="heatPumpCover">
+  <img src="img/heatPumpCover.jpg" alt="Heat pump cover" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Heat pump cover</span><span class="sv">Värmepumpsskydd</span>
+  <span class="fact" data-kr="2282" data-kg="53" data-outside>± 2,282 kr materials · approx. 53 kg · outdoor</span></a>
+<a class="card" href="../configurator/#mowerGarage" data-id="mowerGarage">
+  <img src="img/mowerGarage.jpg" alt="Robot mower garage" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Robot mower garage</span><span class="sv">Garage till robotgräsklippare</span>
+  <span class="fact" data-kr="2048" data-kg="39" data-outside>± 2,048 kr materials · approx. 39 kg · outdoor</span></a>
+<a class="card" href="../configurator/#mailboxStand" data-id="mailboxStand">
+  <img src="img/mailboxStand.jpg" alt="Mailbox stand" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Mailbox stand</span><span class="sv">Brevlådeställ</span>
+  <span class="fact" data-kr="1940" data-kg="31" data-outside>± 1,940 kr materials · approx. 31 kg · outdoor</span></a>
+<a class="card" href="../configurator/#gardenCart" data-id="gardenCart">
+  <img src="img/gardenCart.jpg" alt="Garden hand cart" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Garden hand cart</span><span class="sv">Trädgårdskärra</span>
+  <span class="fact" data-kr="2479" data-kg="46" data-outside>± 2,479 kr materials · approx. 46 kg · outdoor</span></a></div></section>
+<section data-category="Outbuildings"><h2 data-t>Outbuildings</h2><div class="grid"><a class="card" href="../configurator/#machineShed" data-id="machineShed">
+  <img src="img/machineShed.jpg" alt="Machine shed (open front)" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Machine shed (open front)</span><span class="sv">Maskinskjul / redskapsskjul med öppen front</span>
+  <span class="fact" data-kr="33748" data-kg="873" data-outside>± 33,748 kr materials · approx. 873 kg · outdoor</span></a>
+<a class="card" href="../configurator/#outhouse" data-id="outhouse">
+  <img src="img/outhouse.jpg" alt="Outhouse (privy)" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Outhouse (privy)</span><span class="sv">Utedass</span>
+  <span class="fact" data-kr="16686" data-kg="298" data-outside>± 16,686 kr materials · approx. 298 kg · outdoor</span></a>
+<a class="card" href="../configurator/#entrancePorch" data-id="entrancePorch">
+  <img src="img/entrancePorch.jpg" alt="Entrance porch (farstukvist)" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Entrance porch (farstukvist)</span><span class="sv">Farstukvist</span>
+  <span class="fact" data-kr="17494" data-kg="529" data-outside>± 17,494 kr materials · approx. 529 kg · outdoor</span></a>
+<a class="card" href="../configurator/#gardenPavilion" data-id="gardenPavilion">
+  <img src="img/gardenPavilion.jpg" alt="Garden pavilion (gazebo)" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Garden pavilion (gazebo)</span><span class="sv">Lusthus / paviljong</span>
+  <span class="fact" data-kr="26131" data-kg="790" data-outside>± 26,131 kr materials · approx. 790 kg · outdoor</span></a>
+<a class="card" href="../configurator/#saunaHouse" data-id="saunaHouse">
+  <img src="img/saunaHouse.jpg" alt="Sauna building with changing room" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Sauna building with changing room</span><span class="sv">Bastustuga / bastu</span>
+  <span class="fact" data-kr="69327" data-kg="1727" data-outside>± 69,327 kr materials · approx. 1727 kg · outdoor</span></a>
+<a class="card" href="../configurator/#leanToShelter" data-id="leanToShelter">
+  <img src="img/leanToShelter.jpg" alt="Open lean-to shelter" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Open lean-to shelter</span><span class="sv">Vindskydd</span>
+  <span class="fact" data-kr="25734" data-kg="608" data-outside>± 25,734 kr materials · approx. 608 kg · outdoor</span></a>
+<a class="card" href="../configurator/#garage" data-id="garage">
+  <img src="img/garage.jpg" alt="Garage (preliminary design)" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Garage (preliminary design)</span><span class="sv">Garage (preliminär)</span>
+  <span class="fact" data-kr="76977" data-kg="2509" data-outside>± 76,977 kr materials · approx. 2509 kg · outdoor</span></a>
+<a class="card" href="../configurator/#workshopBuilding" data-id="workshopBuilding">
+  <img src="img/workshopBuilding.jpg" alt="Workshop building (preliminary design)" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Workshop building (preliminary design)</span><span class="sv">Verkstad (preliminär)</span>
+  <span class="fact" data-kr="93577" data-kg="3283" data-outside>± 93,577 kr materials · approx. 3283 kg · outdoor</span></a>
+<a class="card" href="../configurator/#guestHouse" data-id="guestHouse">
+  <img src="img/guestHouse.jpg" alt="Guest house (preliminary design)" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Guest house (preliminary design)</span><span class="sv">Attefallshus (preliminär)</span>
+  <span class="fact" data-kr="122987" data-kg="4563" data-outside>± 122,987 kr materials · approx. 4563 kg · outdoor</span></a>
+<a class="card" href="../configurator/#glazedVeranda" data-id="glazedVeranda">
+  <img src="img/glazedVeranda.jpg" alt="Glazed veranda (preliminary design)" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Glazed veranda (preliminary design)</span><span class="sv">Uterum (preliminär)</span>
+  <span class="fact" data-kr="69619" data-kg="813" data-outside>± 69,619 kr materials · approx. 813 kg · outdoor</span></a>
+<a class="card" href="../configurator/#logStore" data-id="logStore">
+  <img src="img/logStore.jpg" alt="Firewood shed" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Firewood shed</span><span class="sv">Vedförråd</span>
+  <span class="fact" data-kr="4852" data-kg="181" data-outside>± 4,852 kr materials · approx. 181 kg · outdoor</span></a>
+<a class="card" href="../configurator/#shed" data-id="shed">
+  <img src="img/shed.jpg" alt="Lean-to storage shed" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Lean-to storage shed</span><span class="sv">Väggförråd / redskapsskåp</span>
+  <span class="fact" data-kr="8118" data-kg="228" data-outside>± 8,118 kr materials · approx. 228 kg · outdoor</span></a>
+<a class="card" href="../configurator/#wideShed" data-id="wideShed">
+  <img src="img/wideShed.jpg" alt="Wide lean-to shed (4 doors)" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Wide lean-to shed (4 doors)</span><span class="sv">Väggförråd, 4 dörrar</span>
+  <span class="fact" data-kr="13660" data-kg="413" data-outside>± 13,660 kr materials · approx. 413 kg · outdoor</span></a>
+<a class="card" href="../configurator/#gardenHouse" data-id="gardenHouse">
+  <img src="img/gardenHouse.jpg" alt="Garden shed (friggebod)" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Garden shed (friggebod)</span><span class="sv">Friggebod / trädgårdsstuga</span>
+  <span class="fact" data-kr="40933" data-kg="1232" data-outside>± 40,933 kr materials · approx. 1232 kg · outdoor</span></a>
+<a class="card" href="../configurator/#carport" data-id="carport">
+  <img src="img/carport.jpg" alt="Douglas fir shelter (carport / storage)" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Douglas fir shelter (carport / storage)</span><span class="sv">Carport / skärmtak av douglas med förråd</span>
+  <span class="fact" data-kr="63291" data-kg="1469" data-outside>± 63,291 kr materials · approx. 1469 kg · outdoor</span></a>
+<a class="card" href="../configurator/#wellHouse" data-id="wellHouse">
+  <img src="img/wellHouse.jpg" alt="Pump house over a secured well" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Pump house over a secured well</span><span class="sv">Pumphus över säkrad brunn</span>
+  <span class="fact" data-kr="5720" data-kg="112" data-outside>± 5,720 kr materials · approx. 112 kg · outdoor</span></a></div></section>
+<section data-category="Living room"><h2 data-t>Living room</h2><div class="grid"><a class="card" href="../configurator/#sideTable" data-id="sideTable">
+  <img src="img/sideTable.jpg" alt="Side table" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Side table</span><span class="sv">Sidobord</span>
+  <span class="fact" data-kr="1263" data-kg="8">± 1,263 kr materials · approx. 8 kg</span></a>
+<a class="card" href="../configurator/#tvUnit" data-id="tvUnit">
+  <img src="img/tvUnit.jpg" alt="TV bench" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>TV bench</span><span class="sv">TV-bänk</span>
+  <span class="fact" data-kr="4637" data-kg="42">± 4,637 kr materials · approx. 42 kg</span></a>
+<a class="card" href="../configurator/#coffeeTableFlap" data-id="coffeeTableFlap">
+  <img src="img/coffeeTableFlap.jpg" alt="Coffee table with storage (lift-up lid)" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Coffee table with storage (lift-up lid)</span><span class="sv">Soffbord med förvaring</span>
+  <span class="fact" data-kr="2950" data-kg="23">± 2,950 kr materials · approx. 23 kg</span></a>
+<a class="card" href="../configurator/#sofa" data-id="sofa">
+  <img src="img/sofa.jpg" alt="Sofa" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Sofa</span><span class="sv">Soffa</span>
+  <span class="fact" data-kr="6535" data-kg="61">± 6,535 kr materials · approx. 61 kg</span></a>
+<a class="card" href="../configurator/#armchair" data-id="armchair">
+  <img src="img/armchair.jpg" alt="Armchair" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Armchair</span><span class="sv">Fåtölj</span>
+  <span class="fact" data-kr="3217" data-kg="31">± 3,217 kr materials · approx. 31 kg</span></a>
+<a class="card" href="../configurator/#rockingChair" data-id="rockingChair">
+  <img src="img/rockingChair.jpg" alt="Rocking chair" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Rocking chair</span><span class="sv">Gungstol</span>
+  <span class="fact" data-kr="2370" data-kg="28">± 2,370 kr materials · approx. 28 kg</span></a>
+<a class="card" href="../configurator/#coffeeTable" data-id="coffeeTable">
   <img src="img/coffeeTable.jpg" alt="Coffee table" data-t-alt loading="lazy" width="550" height="380">
   <span class="name" data-t>Coffee table</span><span class="sv">Soffbord</span>
   <span class="fact" data-kr="2428" data-kg="20">± 2,428 kr materials · approx. 20 kg</span></a>
-<a class="card" href="../configurator/#stool">
+<a class="card" href="../configurator/#stool" data-id="stool">
   <img src="img/stool.jpg" alt="Stool / step" data-t-alt loading="lazy" width="550" height="380">
   <span class="name" data-t>Stool / step</span><span class="sv">Pall</span>
   <span class="fact" data-kr="902" data-kg="4">± 902 kr materials · approx. 4 kg</span></a>
-<a class="card" href="../configurator/#footstool">
+<a class="card" href="../configurator/#footstool" data-id="footstool">
   <img src="img/footstool.jpg" alt="Footstool" data-t-alt loading="lazy" width="550" height="380">
   <span class="name" data-t>Footstool</span><span class="sv">Fotpall</span>
   <span class="fact" data-kr="930" data-kg="5">± 930 kr materials · approx. 5 kg</span></a>
-<a class="card" href="../configurator/#plantTable">
+<a class="card" href="../configurator/#plantTable" data-id="plantTable">
   <img src="img/plantTable.jpg" alt="Indoor plant table" data-t-alt loading="lazy" width="550" height="380">
   <span class="name" data-t>Indoor plant table</span><span class="sv">Blombord</span>
   <span class="fact" data-kr="1451" data-kg="9">± 1,451 kr materials · approx. 9 kg</span></a>
-<a class="card" href="../configurator/#bookcase">
+<a class="card" href="../configurator/#bookcase" data-id="bookcase">
   <img src="img/bookcase.jpg" alt="Bookcase" data-t-alt loading="lazy" width="550" height="380">
   <span class="name" data-t>Bookcase</span><span class="sv">Bokhylla</span>
   <span class="fact" data-kr="5463" data-kg="46">± 5,463 kr materials · approx. 46 kg</span></a>
-<a class="card" href="../configurator/#recordCabinet">
+<a class="card" href="../configurator/#recordCabinet" data-id="recordCabinet">
   <img src="img/recordCabinet.jpg" alt="Record cabinet (LPs)" data-t-alt loading="lazy" width="550" height="380">
   <span class="name" data-t>Record cabinet (LPs)</span><span class="sv">Skivhylla</span>
   <span class="fact" data-kr="3206" data-kg="31">± 3,206 kr materials · approx. 31 kg</span></a>
-<a class="card" href="../configurator/#sideboard">
+<a class="card" href="../configurator/#sideboard" data-id="sideboard">
   <img src="img/sideboard.jpg" alt="Sideboard / low cabinet with doors" data-t-alt loading="lazy" width="550" height="380">
   <span class="name" data-t>Sideboard / low cabinet with doors</span><span class="sv">Skänk</span>
   <span class="fact" data-kr="6510" data-kg="60">± 6,510 kr materials · approx. 60 kg</span></a>
-<a class="card" href="../configurator/#desk">
+<a class="card" href="../configurator/#desk" data-id="desk">
   <img src="img/desk.jpg" alt="Desk with drawer unit" data-t-alt loading="lazy" width="550" height="380">
   <span class="name" data-t>Desk with drawer unit</span><span class="sv">Skrivbord med hurts</span>
   <span class="fact" data-kr="6092" data-kg="44">± 6,092 kr materials · approx. 44 kg</span></a>
-<a class="card" href="../configurator/#roomDivider">
+<a class="card" href="../configurator/#roomDivider" data-id="roomDivider">
   <img src="img/roomDivider.jpg" alt="Room divider (folding screen)" data-t-alt loading="lazy" width="550" height="380">
   <span class="name" data-t>Room divider (folding screen)</span><span class="sv">Rumsavdelare / vikskärm</span>
   <span class="fact" data-kr="2838" data-kg="22">± 2,838 kr materials · approx. 22 kg</span></a>
-<a class="card" href="../configurator/#radiatorCover">
+<a class="card" href="../configurator/#radiatorCover" data-id="radiatorCover">
   <img src="img/radiatorCover.jpg" alt="Radiator cover" data-t-alt loading="lazy" width="550" height="380">
   <span class="name" data-t>Radiator cover</span><span class="sv">Elementskydd</span>
   <span class="fact" data-kr="1641" data-kg="14">± 1,641 kr materials · approx. 14 kg</span></a>
-<a class="card" href="../configurator/#firewoodRack">
+<a class="card" href="../configurator/#firewoodRack" data-id="firewoodRack">
   <img src="img/firewoodRack.jpg" alt="Indoor firewood rack" data-t-alt loading="lazy" width="550" height="380">
   <span class="name" data-t>Indoor firewood rack</span><span class="sv">Vedställ</span>
   <span class="fact" data-kr="907" data-kg="11">± 907 kr materials · approx. 11 kg</span></a>
-<a class="card" href="../configurator/#ladderShelf">
+<a class="card" href="../configurator/#ladderShelf" data-id="ladderShelf">
   <img src="img/ladderShelf.jpg" alt="Ladder shelf" data-t-alt loading="lazy" width="550" height="380">
   <span class="name" data-t>Ladder shelf</span><span class="sv">Stegehylla</span>
   <span class="fact" data-kr="1703" data-kg="15">± 1,703 kr materials · approx. 15 kg</span></a>
-<a class="card" href="../configurator/#wallShelf">
+<a class="card" href="../configurator/#wallShelf" data-id="wallShelf">
   <img src="img/wallShelf.jpg" alt="Wall shelf with brackets" data-t-alt loading="lazy" width="550" height="380">
   <span class="name" data-t>Wall shelf with brackets</span><span class="sv">Vägghylla med konsoler</span>
   <span class="fact" data-kr="864" data-kg="1">± 864 kr materials · approx. 1 kg</span></a>
-<a class="card" href="../configurator/#cSideTable">
+<a class="card" href="../configurator/#cSideTable" data-id="cSideTable">
   <img src="img/cSideTable.jpg" alt="C-shaped side table" data-t-alt loading="lazy" width="550" height="380">
   <span class="name" data-t>C-shaped side table</span><span class="sv">Soffbord C-format</span>
-  <span class="fact" data-kr="1001" data-kg="5">± 1,001 kr materials · approx. 5 kg</span></a></div>
-<h2 data-t>Kitchen &amp; dining</h2><div class="grid"><a class="card" href="../configurator/#slimChair">
+  <span class="fact" data-kr="1001" data-kg="5">± 1,001 kr materials · approx. 5 kg</span></a></div></section>
+<section data-category="Kitchen &amp; dining"><h2 data-t>Kitchen &amp; dining</h2><div class="grid"><a class="card" href="../configurator/#slimChair" data-id="slimChair">
   <img src="img/slimChair.jpg" alt="Chair with slender back" data-t-alt loading="lazy" width="550" height="380">
   <span class="name" data-t>Chair with slender back</span><span class="sv">Köksstol</span>
   <span class="fact" data-kr="1019" data-kg="7">± 1,019 kr materials · approx. 7 kg</span></a>
-<a class="card" href="../configurator/#barStool">
+<a class="card" href="../configurator/#barStool" data-id="barStool">
   <img src="img/barStool.jpg" alt="Bar stool" data-t-alt loading="lazy" width="550" height="380">
   <span class="name" data-t>Bar stool</span><span class="sv">Barstol</span>
   <span class="fact" data-kr="1077" data-kg="7">± 1,077 kr materials · approx. 7 kg</span></a>
-<a class="card" href="../configurator/#kitchenSofaBed">
+<a class="card" href="../configurator/#kitchenSofaBed" data-id="kitchenSofaBed">
   <img src="img/kitchenSofaBed.jpg" alt="Pull-out kitchen bench (kökssoffa)" data-t-alt loading="lazy" width="550" height="380">
   <span class="name" data-t>Pull-out kitchen bench (kökssoffa)</span><span class="sv">Kökssoffa, utdragbar</span>
   <span class="fact" data-kr="7121" data-kg="96">± 7,121 kr materials · approx. 96 kg</span></a>
-<a class="card" href="../configurator/#wineRack">
+<a class="card" href="../configurator/#wineRack" data-id="wineRack">
   <img src="img/wineRack.jpg" alt="Wine rack" data-t-alt loading="lazy" width="550" height="380">
   <span class="name" data-t>Wine rack</span><span class="sv">Vinställ</span>
   <span class="fact" data-kr="1559" data-kg="11">± 1,559 kr materials · approx. 11 kg</span></a>
-<a class="card" href="../configurator/#wallWineRack">
+<a class="card" href="../configurator/#wallWineRack" data-id="wallWineRack">
   <img src="img/wallWineRack.jpg" alt="Wall wine rack (bottles angled)" data-t-alt loading="lazy" width="550" height="380">
   <span class="name" data-t>Wall wine rack (bottles angled)</span><span class="sv">Vinhållare för vägg</span>
   <span class="fact" data-kr="463" data-kg="2">± 463 kr materials · approx. 2 kg</span></a>
-<a class="card" href="../configurator/#diningTable">
+<a class="card" href="../configurator/#diningTable" data-id="diningTable">
   <img src="img/diningTable.jpg" alt="Dining table" data-t-alt loading="lazy" width="550" height="380">
   <span class="name" data-t>Dining table</span><span class="sv">Matbord</span>
   <span class="fact" data-kr="2259" data-kg="58">± 2,259 kr materials · approx. 58 kg</span></a>
-<a class="card" href="../configurator/#diningBench">
+<a class="card" href="../configurator/#diningBench" data-id="diningBench">
   <img src="img/diningBench.jpg" alt="Dining bench" data-t-alt loading="lazy" width="550" height="380">
   <span class="name" data-t>Dining bench</span><span class="sv">Matbänk</span>
   <span class="fact" data-kr="1658" data-kg="13">± 1,658 kr materials · approx. 13 kg</span></a>
-<a class="card" href="../configurator/#kitchenTrolley">
+<a class="card" href="../configurator/#kitchenTrolley" data-id="kitchenTrolley">
   <img src="img/kitchenTrolley.jpg" alt="Kitchen trolley / island on wheels" data-t-alt loading="lazy" width="550" height="380">
   <span class="name" data-t>Kitchen trolley / island on wheels</span><span class="sv">Köksvagn</span>
   <span class="fact" data-kr="1787" data-kg="19">± 1,787 kr materials · approx. 19 kg</span></a>
-<a class="card" href="../configurator/#chair">
+<a class="card" href="../configurator/#chair" data-id="chair">
   <img src="img/chair.jpg" alt="Chair" data-t-alt loading="lazy" width="550" height="380">
   <span class="name" data-t>Chair</span><span class="sv">Stol</span>
   <span class="fact" data-kr="1050" data-kg="8">± 1,050 kr materials · approx. 8 kg</span></a>
-<a class="card" href="../configurator/#kitchen-baseCabinet">
+<a class="card" href="../configurator/#kitchen-baseCabinet" data-id="kitchen-baseCabinet">
   <img src="img/kitchen-baseCabinet.jpg" alt="Kitchen: base cabinet" data-t-alt loading="lazy" width="550" height="380">
   <span class="name" data-t>Kitchen: base cabinet</span><span class="sv">Köksskåp: bänkskåp</span>
   <span class="fact" data-kr="8118" data-kg="23">± 8,118 kr materials · approx. 23 kg</span></a>
-<a class="card" href="../configurator/#kitchen-wallCabinet">
+<a class="card" href="../configurator/#kitchen-wallCabinet" data-id="kitchen-wallCabinet">
   <img src="img/kitchen-wallCabinet.jpg" alt="Kitchen: wall cabinet" data-t-alt loading="lazy" width="550" height="380">
   <span class="name" data-t>Kitchen: wall cabinet</span><span class="sv">Köksskåp: överskåp</span>
   <span class="fact" data-kr="2446" data-kg="13">± 2,446 kr materials · approx. 13 kg</span></a>
-<a class="card" href="../configurator/#kitchen-tallCabinet">
+<a class="card" href="../configurator/#kitchen-tallCabinet" data-id="kitchen-tallCabinet">
   <img src="img/kitchen-tallCabinet.jpg" alt="Kitchen: tall cabinet" data-t-alt loading="lazy" width="550" height="380">
   <span class="name" data-t>Kitchen: tall cabinet</span><span class="sv">Köksskåp: högskåp</span>
   <span class="fact" data-kr="5991" data-kg="48">± 5,991 kr materials · approx. 48 kg</span></a>
-<a class="card" href="../configurator/#kitchen-cornerCabinet">
+<a class="card" href="../configurator/#kitchen-cornerCabinet" data-id="kitchen-cornerCabinet">
   <img src="img/kitchen-cornerCabinet.jpg" alt="Kitchen: blind corner cabinet" data-t-alt loading="lazy" width="550" height="380">
   <span class="name" data-t>Kitchen: blind corner cabinet</span><span class="sv">Köksskåp: hörnskåp</span>
   <span class="fact" data-kr="4552" data-kg="30">± 4,552 kr materials · approx. 30 kg</span></a>
-<a class="card" href="../configurator/#kitchen-block">
+<a class="card" href="../configurator/#kitchen-block" data-id="kitchen-block">
   <img src="img/kitchen-block.jpg" alt="Kitchen: run of cabinets with worktop" data-t-alt loading="lazy" width="550" height="380">
   <span class="name" data-t>Kitchen: run of cabinets with worktop</span><span class="sv">Köksskåp: köksrad med bänkskiva</span>
   <span class="fact" data-kr="17877" data-kg="85">± 17,877 kr materials · approx. 85 kg</span></a>
-<a class="card" href="../configurator/#storageBox">
+<a class="card" href="../configurator/#storageBox" data-id="storageBox">
   <img src="img/storageBox.jpg" alt="Small storage box / bread bin" data-t-alt loading="lazy" width="550" height="380">
   <span class="name" data-t>Small storage box / bread bin</span><span class="sv">Förvaringslåda / brödlåda</span>
   <span class="fact" data-kr="1950" data-kg="9">± 1,950 kr materials · approx. 9 kg</span></a>
-<a class="card" href="../configurator/#spiceRack">
+<a class="card" href="../configurator/#spiceRack" data-id="spiceRack">
   <img src="img/spiceRack.jpg" alt="Spice rack" data-t-alt loading="lazy" width="550" height="380">
   <span class="name" data-t>Spice rack</span><span class="sv">Kryddhylla</span>
   <span class="fact" data-kr="773" data-kg="2">± 773 kr materials · approx. 2 kg</span></a>
-<a class="card" href="../configurator/#kitchenWallRack">
+<a class="card" href="../configurator/#kitchenWallRack" data-id="kitchenWallRack">
   <img src="img/kitchenWallRack.jpg" alt="Kitchen wall rack with hooks" data-t-alt loading="lazy" width="550" height="380">
   <span class="name" data-t>Kitchen wall rack with hooks</span><span class="sv">Kökshylla med krokar</span>
   <span class="fact" data-kr="874" data-kg="3">± 874 kr materials · approx. 3 kg</span></a>
-<a class="card" href="../configurator/#cuttingBoardRack">
+<a class="card" href="../configurator/#cuttingBoardRack" data-id="cuttingBoardRack">
   <img src="img/cuttingBoardRack.jpg" alt="Cutting board / pan lid rack" data-t-alt loading="lazy" width="550" height="380">
   <span class="name" data-t>Cutting board / pan lid rack</span><span class="sv">Skärbräda- och lockställ</span>
   <span class="fact" data-kr="820" data-kg="1">± 820 kr materials · approx. 1 kg</span></a>
-<a class="card" href="../configurator/#servingTray">
+<a class="card" href="../configurator/#servingTray" data-id="servingTray">
   <img src="img/servingTray.jpg" alt="Serving tray with handles" data-t-alt loading="lazy" width="550" height="380">
   <span class="name" data-t>Serving tray with handles</span><span class="sv">Serveringsbricka</span>
-  <span class="fact" data-kr="714" data-kg="2">± 714 kr materials · approx. 2 kg</span></a></div>
-<h2 data-t>Bathroom &amp; sauna</h2><div class="grid"><a class="card" href="../configurator/#mirrorCabinet">
+  <span class="fact" data-kr="714" data-kg="2">± 714 kr materials · approx. 2 kg</span></a></div></section>
+<section data-category="Bedroom &amp; kids' room"><h2 data-t>Bedroom &amp; kids' room</h2><div class="grid"><a class="card" href="../configurator/#learningTower" data-id="learningTower">
+  <img src="img/learningTower.jpg" alt="Learning tower (kitchen helper)" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Learning tower (kitchen helper)</span><span class="sv">Utforskartorn / hjälptorn</span>
+  <span class="fact" data-kr="2344" data-kg="20">± 2,344 kr materials · approx. 20 kg</span></a>
+<a class="card" href="../configurator/#dressingTable" data-id="dressingTable">
+  <img src="img/dressingTable.jpg" alt="Dressing table with mirror" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Dressing table with mirror</span><span class="sv">Sminkbord med spegel</span>
+  <span class="fact" data-kr="3892" data-kg="20">± 3,892 kr materials · approx. 20 kg</span></a>
+<a class="card" href="../configurator/#changingDresser" data-id="changingDresser">
+  <img src="img/changingDresser.jpg" alt="Dresser with changing top" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Dresser with changing top</span><span class="sv">Byrå med skötbord</span>
+  <span class="fact" data-kr="11035" data-kg="71">± 11,035 kr materials · approx. 71 kg</span></a>
+<a class="card" href="../configurator/#kidsTable" data-id="kidsTable">
+  <img src="img/kidsTable.jpg" alt="Children's table" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Children's table</span><span class="sv">Barnbord</span>
+  <span class="fact" data-kr="1048" data-kg="9">± 1,048 kr materials · approx. 9 kg</span></a>
+<a class="card" href="../configurator/#nightstand" data-id="nightstand">
+  <img src="img/nightstand.jpg" alt="Bedside table" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Bedside table</span><span class="sv">Sängbord</span>
+  <span class="fact" data-kr="1782" data-kg="13">± 1,782 kr materials · approx. 13 kg</span></a>
+<a class="card" href="../configurator/#chestOfDrawers" data-id="chestOfDrawers">
+  <img src="img/chestOfDrawers.jpg" alt="Chest of drawers" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Chest of drawers</span><span class="sv">Byrå</span>
+  <span class="fact" data-kr="9801" data-kg="61">± 9,801 kr materials · approx. 61 kg</span></a>
+<a class="card" href="../configurator/#wardrobe" data-id="wardrobe">
+  <img src="img/wardrobe.jpg" alt="Wardrobe with doors" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Wardrobe with doors</span><span class="sv">Garderob med dörrar</span>
+  <span class="fact" data-kr="14182" data-kg="146">± 14,182 kr materials · approx. 146 kg</span></a>
+<a class="card" href="../configurator/#toyChest" data-id="toyChest">
+  <img src="img/toyChest.jpg" alt="Toy chest" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Toy chest</span><span class="sv">Leksakslåda</span>
+  <span class="fact" data-kr="3106" data-kg="23">± 3,106 kr materials · approx. 23 kg</span></a>
+<a class="card" href="../configurator/#clothesRack" data-id="clothesRack">
+  <img src="img/clothesRack.jpg" alt="Clothes rack (open wardrobe)" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Clothes rack (open wardrobe)</span><span class="sv">Klädställning</span>
+  <span class="fact" data-kr="1125" data-kg="11">± 1,125 kr materials · approx. 11 kg</span></a>
+<a class="card" href="../configurator/#bedFrame" data-id="bedFrame">
+  <img src="img/bedFrame.jpg" alt="Bed frame with slatted base" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Bed frame with slatted base</span><span class="sv">Sängram med ribbotten</span>
+  <span class="fact" data-kr="3701" data-kg="78">± 3,701 kr materials · approx. 78 kg</span></a>
+<a class="card" href="../configurator/#headboard" data-id="headboard">
+  <img src="img/headboard.jpg" alt="Headboard" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Headboard</span><span class="sv">Sänggavel</span>
+  <span class="fact" data-kr="2278" data-kg="24">± 2,278 kr materials · approx. 24 kg</span></a>
+<a class="card" href="../configurator/#bunkBed" data-id="bunkBed">
+  <img src="img/bunkBed.jpg" alt="Bunk bed / loft bed" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Bunk bed / loft bed</span><span class="sv">Våningssäng / loftsäng</span>
+  <span class="fact" data-kr="7416" data-kg="137">± 7,416 kr materials · approx. 137 kg</span></a>
+<a class="card" href="../configurator/#bookDisplay" data-id="bookDisplay">
+  <img src="img/bookDisplay.jpg" alt="Children's book rack (covers forward)" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Children's book rack (covers forward)</span><span class="sv">Bokställ för barn</span>
+  <span class="fact" data-kr="2037" data-kg="12">± 2,037 kr materials · approx. 12 kg</span></a></div></section>
+<section data-category="Storage"><h2 data-t>Storage</h2><div class="grid"><a class="card" href="../configurator/#skiStand" data-id="skiStand">
+  <img src="img/skiStand.jpg" alt="Ski rack (free-standing)" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Ski rack (free-standing)</span><span class="sv">Fristående skidställ</span>
+  <span class="fact" data-kr="1100" data-kg="32" data-outside>± 1,100 kr materials · approx. 32 kg · outdoor</span></a>
+<a class="card" href="../configurator/#eavesCupboard" data-id="eavesCupboard">
+  <img src="img/eavesCupboard.jpg" alt="Cupboard under a sloping roof" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Cupboard under a sloping roof</span><span class="sv">Snedtaksgarderob (inbyggd)</span>
+  <span class="fact" data-kr="8341" data-kg="76">± 8,341 kr materials · approx. 76 kg</span></a>
+<a class="card" href="../configurator/#hallBench" data-id="hallBench">
+  <img src="img/hallBench.jpg" alt="Hall bench with shoe rack" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Hall bench with shoe rack</span><span class="sv">Hallbänk med skohylla</span>
+  <span class="fact" data-kr="1358" data-kg="10">± 1,358 kr materials · approx. 10 kg</span></a>
+<a class="card" href="../configurator/#cubeShelf" data-id="cubeShelf">
+  <img src="img/cubeShelf.jpg" alt="Cube shelving" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Cube shelving</span><span class="sv">Kubhylla</span>
+  <span class="fact" data-kr="5154" data-kg="56">± 5,154 kr materials · approx. 56 kg</span></a>
+<a class="card" href="../configurator/#shoeCabinet" data-id="shoeCabinet">
+  <img src="img/shoeCabinet.jpg" alt="Shoe rack (open)" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Shoe rack (open)</span><span class="sv">Skohylla</span>
+  <span class="fact" data-kr="3124" data-kg="30">± 3,124 kr materials · approx. 30 kg</span></a>
+<a class="card" href="../configurator/#boxRack" data-id="boxRack">
+  <img src="img/boxRack.jpg" alt="Shelving for storage boxes (IKEA SAMLA)" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Shelving for storage boxes (IKEA SAMLA)</span><span class="sv">Hylla för förvaringslådor</span>
+  <span class="fact" data-kr="7957" data-kg="76">± 7,957 kr materials · approx. 76 kg</span></a>
+<a class="card" href="../configurator/#storageChest" data-id="storageChest">
+  <img src="img/storageChest.jpg" alt="Storage chest (shed/patio)" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Storage chest (shed/patio)</span><span class="sv">Förvaringslåda</span>
+  <span class="fact" data-kr="2008" data-kg="40" data-outside>± 2,008 kr materials · approx. 40 kg · outdoor</span></a>
+<a class="card" href="../configurator/#produceRack" data-id="produceRack">
+  <img src="img/produceRack.jpg" alt="Fruit and potato rack with slatted drawers" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Fruit and potato rack with slatted drawers</span><span class="sv">Potatis- och frukthylla med lådor</span>
+  <span class="fact" data-kr="3832" data-kg="56">± 3,832 kr materials · approx. 56 kg</span></a>
+<a class="card" href="../configurator/#seedlingRack" data-id="seedlingRack">
+  <img src="img/seedlingRack.jpg" alt="Seedling rack for grow lights" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Seedling rack for grow lights</span><span class="sv">Odlingshylla för frösådd</span>
+  <span class="fact" data-kr="2877" data-kg="47">± 2,877 kr materials · approx. 47 kg</span></a>
+<a class="card" href="../configurator/#herbDryingRack" data-id="herbDryingRack">
+  <img src="img/herbDryingRack.jpg" alt="Drying rack for onions and herbs" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Drying rack for onions and herbs</span><span class="sv">Torkställ för lök och örter</span>
+  <span class="fact" data-kr="1963" data-kg="25">± 1,963 kr materials · approx. 25 kg</span></a>
+<a class="card" href="../configurator/#coatRack" data-id="coatRack">
+  <img src="img/coatRack.jpg" alt="Coat rack with hat shelf" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Coat rack with hat shelf</span><span class="sv">Hatthylla med krokar</span>
+  <span class="fact" data-kr="1079" data-kg="4">± 1,079 kr materials · approx. 4 kg</span></a>
+<a class="card" href="../configurator/#skiRack" data-id="skiRack">
+  <img src="img/skiRack.jpg" alt="Ski and pole rack (wall)" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Ski and pole rack (wall)</span><span class="sv">Skidställ för vägg</span>
+  <span class="fact" data-kr="527" data-kg="10" data-outside>± 527 kr materials · approx. 10 kg · outdoor</span></a>
+<a class="card" href="../configurator/#dryingRack" data-id="dryingRack">
+  <img src="img/dryingRack.jpg" alt="Boot and glove drying rack" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Boot and glove drying rack</span><span class="sv">Torkställ för stövlar och vantar</span>
+  <span class="fact" data-kr="1006" data-kg="6">± 1,006 kr materials · approx. 6 kg</span></a>
+<a class="card" href="../configurator/#palletRack" data-id="palletRack">
+  <img src="img/palletRack.jpg" alt="Pallet-style shelving for boxes" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Pallet-style shelving for boxes</span><span class="sv">Pallställ i trä för förvaringslådor</span>
+  <span class="fact" data-kr="4634" data-kg="91">± 4,634 kr materials · approx. 91 kg</span></a>
+<a class="card" href="../configurator/#gardenToolCabinet" data-id="gardenToolCabinet">
+  <img src="img/gardenToolCabinet.jpg" alt="Garden tool cabinet" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Garden tool cabinet</span><span class="sv">Redskapsskåp för trädgården</span>
+  <span class="fact" data-kr="4827" data-kg="115" data-outside>± 4,827 kr materials · approx. 115 kg · outdoor</span></a></div></section>
+<section data-category="Workshop"><h2 data-t>Workshop</h2><div class="grid"><a class="card" href="../configurator/#workbench" data-id="workbench">
+  <img src="img/workbench.jpg" alt="Workbench" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Workbench</span><span class="sv">Arbetsbänk</span>
+  <span class="fact" data-kr="1540" data-kg="56">± 1,540 kr materials · approx. 56 kg</span></a>
+<a class="card" href="../configurator/#toolCabinet" data-id="toolCabinet">
+  <img src="img/toolCabinet.jpg" alt="Tool cabinet for the wall" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Tool cabinet for the wall</span><span class="sv">Verktygsskåp för vägg</span>
+  <span class="fact" data-kr="4378" data-kg="50">± 4,378 kr materials · approx. 50 kg</span></a>
+<a class="card" href="../configurator/#routerTable" data-id="routerTable">
+  <img src="img/routerTable.jpg" alt="Router table" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Router table</span><span class="sv">Fräsbord</span>
+  <span class="fact" data-kr="4727" data-kg="27">± 4,727 kr materials · approx. 27 kg</span></a>
+<a class="card" href="../configurator/#shopCart" data-id="shopCart">
+  <img src="img/shopCart.jpg" alt="Rolling shop cart" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Rolling shop cart</span><span class="sv">Verkstadsvagn på hjul</span>
+  <span class="fact" data-kr="5221" data-kg="44">± 5,221 kr materials · approx. 44 kg</span></a>
+<a class="card" href="../configurator/#clampRack" data-id="clampRack">
+  <img src="img/clampRack.jpg" alt="Clamp rack for the wall" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Clamp rack for the wall</span><span class="sv">Tvinghylla för vägg</span>
+  <span class="fact" data-kr="1190" data-kg="9">± 1,190 kr materials · approx. 9 kg</span></a>
+<a class="card" href="../configurator/#shavingHorse" data-id="shavingHorse">
+  <img src="img/shavingHorse.jpg" alt="Shaving horse" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Shaving horse</span><span class="sv">Täljhäst</span>
+  <span class="fact" data-kr="1878" data-kg="26">± 1,878 kr materials · approx. 26 kg</span></a>
+<a class="card" href="../configurator/#foldingSawhorse" data-id="foldingSawhorse">
+  <img src="img/foldingSawhorse.jpg" alt="Folding sawhorses (set)" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Folding sawhorses (set)</span><span class="sv">Fällbara sågbockar</span>
+  <span class="fact" data-kr="793" data-kg="24">± 793 kr materials · approx. 24 kg</span></a>
+<a class="card" href="../configurator/#skiWaxBench" data-id="skiWaxBench">
+  <img src="img/skiWaxBench.jpg" alt="Ski waxing bench" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Ski waxing bench</span><span class="sv">Vallabänk</span>
+  <span class="fact" data-kr="1020" data-kg="27">± 1,020 kr materials · approx. 27 kg</span></a>
+<a class="card" href="../configurator/#storageRack" data-id="storageRack">
+  <img src="img/storageRack.jpg" alt="Storage shelving (shed/cellar)" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Storage shelving (shed/cellar)</span><span class="sv">Förrådshylla</span>
+  <span class="fact" data-kr="1773" data-kg="55">± 1,773 kr materials · approx. 55 kg</span></a>
+<a class="card" href="../configurator/#offcutRack" data-id="offcutRack">
+  <img src="img/offcutRack.jpg" alt="Timber offcut rack" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Timber offcut rack</span><span class="sv">Virkesställ</span>
+  <span class="fact" data-kr="2894" data-kg="120">± 2,894 kr materials · approx. 120 kg</span></a>
+<a class="card" href="../configurator/#sawbuck" data-id="sawbuck">
+  <img src="img/sawbuck.jpg" alt="Sawbuck for firewood" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Sawbuck for firewood</span><span class="sv">Sågbock för ved</span>
+  <span class="fact" data-kr="647" data-kg="22" data-outside>± 647 kr materials · approx. 22 kg · outdoor</span></a>
+<a class="card" href="../configurator/#sawhorse" data-id="sawhorse">
+  <img src="img/sawhorse.jpg" alt="Sawhorse / trestle" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Sawhorse / trestle</span><span class="sv">Sågbock</span>
+  <span class="fact" data-kr="312" data-kg="8">± 312 kr materials · approx. 8 kg</span></a>
+<a class="card" href="../configurator/#mitreSawTable" data-id="mitreSawTable">
+  <img src="img/mitreSawTable.jpg" alt="Mitre saw table with extensions" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Mitre saw table with extensions</span><span class="sv">Kapsågsbänk</span>
+  <span class="fact" data-kr="2130" data-kg="74">± 2,130 kr materials · approx. 74 kg</span></a>
+<a class="card" href="../configurator/#toolWall" data-id="toolWall">
+  <img src="img/toolWall.jpg" alt="Tool wall (slatted)" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Tool wall (slatted)</span><span class="sv">Verktygstavla av ribbor</span>
+  <span class="fact" data-kr="1049" data-kg="11">± 1,049 kr materials · approx. 11 kg</span></a></div></section>
+<section data-category="Bathroom &amp; sauna"><h2 data-t>Bathroom &amp; sauna</h2><div class="grid"><a class="card" href="../configurator/#mirrorCabinet" data-id="mirrorCabinet">
   <img src="img/mirrorCabinet.jpg" alt="Bathroom mirror cabinet" data-t-alt loading="lazy" width="550" height="380">
   <span class="name" data-t>Bathroom mirror cabinet</span><span class="sv">Spegelskåp till badrum</span>
   <span class="fact" data-kr="3033" data-kg="12">± 3,033 kr materials · approx. 12 kg</span></a>
-<a class="card" href="../configurator/#laundrySurround">
+<a class="card" href="../configurator/#laundrySurround" data-id="laundrySurround">
   <img src="img/laundrySurround.jpg" alt="Surround for washing machine and dryer" data-t-alt loading="lazy" width="550" height="380">
   <span class="name" data-t>Surround for washing machine and dryer</span><span class="sv">Tvättbänk över tvättmaskin och torktumlare</span>
   <span class="fact" data-kr="5294" data-kg="42">± 5,294 kr materials · approx. 42 kg</span></a>
-<a class="card" href="../configurator/#bathroomVanity">
+<a class="card" href="../configurator/#bathroomVanity" data-id="bathroomVanity">
   <img src="img/bathroomVanity.jpg" alt="Bathroom vanity for a countertop basin" data-t-alt loading="lazy" width="550" height="380">
   <span class="name" data-t>Bathroom vanity for a countertop basin</span><span class="sv">Kommod för tvättställ</span>
   <span class="fact" data-kr="4381" data-kg="39">± 4,381 kr materials · approx. 39 kg</span></a>
-<a class="card" href="../configurator/#towelLadder">
+<a class="card" href="../configurator/#towelLadder" data-id="towelLadder">
   <img src="img/towelLadder.jpg" alt="Towel ladder" data-t-alt loading="lazy" width="550" height="380">
   <span class="name" data-t>Towel ladder</span><span class="sv">Handdukssteg</span>
   <span class="fact" data-kr="857" data-kg="3">± 857 kr materials · approx. 3 kg</span></a>
-<a class="card" href="../configurator/#showerMat">
+<a class="card" href="../configurator/#showerMat" data-id="showerMat">
   <img src="img/showerMat.jpg" alt="Slatted shower / bath mat" data-t-alt loading="lazy" width="550" height="380">
   <span class="name" data-t>Slatted shower / bath mat</span><span class="sv">Duschmatta / trall</span>
   <span class="fact" data-kr="688" data-kg="3">± 688 kr materials · approx. 3 kg</span></a>
-<a class="card" href="../configurator/#saunaBench">
+<a class="card" href="../configurator/#saunaBench" data-id="saunaBench">
   <img src="img/saunaBench.jpg" alt="Sauna bench (upper bench + step)" data-t-alt loading="lazy" width="550" height="380">
   <span class="name" data-t>Sauna bench (upper bench + step)</span><span class="sv">Bastulave</span>
   <span class="fact" data-kr="5746" data-kg="57">± 5,746 kr materials · approx. 57 kg</span></a>
-<a class="card" href="../configurator/#bathroomStool">
+<a class="card" href="../configurator/#bathroomStool" data-id="bathroomStool">
   <img src="img/bathroomStool.jpg" alt="Bathroom stool / shower bench" data-t-alt loading="lazy" width="550" height="380">
   <span class="name" data-t>Bathroom stool / shower bench</span><span class="sv">Badrumspall</span>
   <span class="fact" data-kr="832" data-kg="4">± 832 kr materials · approx. 4 kg</span></a>
-<a class="card" href="../configurator/#saunaTable">
+<a class="card" href="../configurator/#saunaTable" data-id="saunaTable">
   <img src="img/saunaTable.jpg" alt="Sauna porch table" data-t-alt loading="lazy" width="550" height="380">
   <span class="name" data-t>Sauna porch table</span><span class="sv">Bord för bastuverandan</span>
-  <span class="fact" data-kr="893" data-kg="21" data-outside>± 893 kr materials · approx. 21 kg · outdoor</span></a></div>
-<h2 data-t>Stairs, walls &amp; floors</h2><div class="grid"><a class="card" href="../configurator/#staircase">
+  <span class="fact" data-kr="893" data-kg="21" data-outside>± 893 kr materials · approx. 21 kg · outdoor</span></a></div></section>
+<section data-category="Doors &amp; windows"><h2 data-t>Doors &amp; windows</h2><div class="grid"><a class="card" href="../configurator/#interiorDoor" data-id="interiorDoor">
+  <img src="img/interiorDoor.jpg" alt="Interior door with frame" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Interior door with frame</span><span class="sv">Innerdörr med karm</span>
+  <span class="fact" data-kr="5129" data-kg="37">± 5,129 kr materials · approx. 37 kg</span></a>
+<a class="card" href="../configurator/#exteriorDoor" data-id="exteriorDoor">
+  <img src="img/exteriorDoor.jpg" alt="Exterior door with frame (shed/storage)" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Exterior door with frame (shed/storage)</span><span class="sv">Ytterdörr med karm</span>
+  <span class="fact" data-kr="7249" data-kg="65" data-outside>± 7,249 kr materials · approx. 65 kg · outdoor</span></a>
+<a class="card" href="../configurator/#window" data-id="window">
+  <img src="img/window.jpg" alt="Window with frame" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Window with frame</span><span class="sv">Fönster med karm</span>
+  <span class="fact" data-kr="3826" data-kg="35" data-outside>± 3,826 kr materials · approx. 35 kg · outdoor</span></a>
+<a class="card" href="../configurator/#slidingDoor" data-id="slidingDoor">
+  <img src="img/slidingDoor.jpg" alt="Sliding door on a rail" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Sliding door on a rail</span><span class="sv">Skjutdörr på skena (loftdörr)</span>
+  <span class="fact" data-kr="5248" data-kg="36">± 5,248 kr materials · approx. 36 kg</span></a></div></section>
+<section data-category="Stairs, walls &amp; floors"><h2 data-t>Stairs, walls &amp; floors</h2><div class="grid"><a class="card" href="../configurator/#staircase" data-id="staircase">
   <img src="img/staircase.jpg" alt="Staircase (straight)" data-t-alt loading="lazy" width="550" height="380">
   <span class="name" data-t>Staircase (straight)</span><span class="sv">Rak trappa inomhus</span>
   <span class="fact" data-kr="9567" data-kg="188">± 9,567 kr materials · approx. 188 kg</span></a>
-<a class="card" href="../configurator/#loftStairs">
+<a class="card" href="../configurator/#loftStairs" data-id="loftStairs">
   <img src="img/loftStairs.jpg" alt="Steep loft stairs" data-t-alt loading="lazy" width="550" height="380">
   <span class="name" data-t>Steep loft stairs</span><span class="sv">Loftstege / brant lofttrappa</span>
   <span class="fact" data-kr="2763" data-kg="52">± 2,763 kr materials · approx. 52 kg</span></a>
-<a class="card" href="../configurator/#partitionWall">
+<a class="card" href="../configurator/#partitionWall" data-id="partitionWall">
   <img src="img/partitionWall.jpg" alt="Partition wall with door opening" data-t-alt loading="lazy" width="550" height="380">
   <span class="name" data-t>Partition wall with door opening</span><span class="sv">Innervägg med dörröppning</span>
   <span class="fact" data-kr="3660" data-kg="167">± 3,660 kr materials · approx. 167 kg</span></a>
-<a class="card" href="../configurator/#wainscoting">
+<a class="card" href="../configurator/#wainscoting" data-id="wainscoting">
   <img src="img/wainscoting.jpg" alt="Wainscoting (board panelling)" data-t-alt loading="lazy" width="550" height="380">
   <span class="name" data-t>Wainscoting (board panelling)</span><span class="sv">Bröstpanel med pärlspont</span>
   <span class="fact" data-kr="3363" data-kg="25">± 3,363 kr materials · approx. 25 kg</span></a>
-<a class="card" href="../configurator/#timberFloor">
+<a class="card" href="../configurator/#timberFloor" data-id="timberFloor">
   <img src="img/timberFloor.jpg" alt="Timber floor on joists" data-t-alt loading="lazy" width="550" height="380">
   <span class="name" data-t>Timber floor on joists</span><span class="sv">Trägolv på bjälklag</span>
-  <span class="fact" data-kr="15728" data-kg="263">± 15,728 kr materials · approx. 263 kg</span></a></div>
-<h2 data-t>Seasonal &amp; decoration</h2><div class="grid"><a class="card" href="../configurator/#pictureFrame">
+  <span class="fact" data-kr="15728" data-kg="263">± 15,728 kr materials · approx. 263 kg</span></a></div></section>
+<section data-category="Seasonal &amp; decoration"><h2 data-t>Seasonal &amp; decoration</h2><div class="grid"><a class="card" href="../configurator/#pictureFrame" data-id="pictureFrame">
   <img src="img/pictureFrame.jpg" alt="Picture / mirror frame" data-t-alt loading="lazy" width="550" height="380">
   <span class="name" data-t>Picture / mirror frame</span><span class="sv">Tavelram</span>
   <span class="fact" data-kr="557" data-kg="1">± 557 kr materials · approx. 1 kg</span></a>
-<a class="card" href="../configurator/#christmasTree">
+<a class="card" href="../configurator/#christmasTree" data-id="christmasTree">
   <img src="img/christmasTree.jpg" alt="Wooden Christmas tree" data-t-alt loading="lazy" width="550" height="380">
   <span class="name" data-t>Wooden Christmas tree</span><span class="sv">Julgran i trä</span>
   <span class="fact" data-kr="462" data-kg="4">± 462 kr materials · approx. 4 kg</span></a>
-<a class="card" href="../configurator/#adventCandlestick">
+<a class="card" href="../configurator/#adventCandlestick" data-id="adventCandlestick">
   <img src="img/adventCandlestick.jpg" alt="Advent candle holder" data-t-alt loading="lazy" width="550" height="380">
   <span class="name" data-t>Advent candle holder</span><span class="sv">Adventsljusstake</span>
   <span class="fact" data-kr="560" data-kg="1">± 560 kr materials · approx. 1 kg</span></a>
-<a class="card" href="../configurator/#nativity">
+<a class="card" href="../configurator/#nativity" data-id="nativity">
   <img src="img/nativity.jpg" alt="Nativity stable" data-t-alt loading="lazy" width="550" height="380">
   <span class="name" data-t>Nativity stable</span><span class="sv">Julkrubba</span>
   <span class="fact" data-kr="675" data-kg="4">± 675 kr materials · approx. 4 kg</span></a>
-<a class="card" href="../configurator/#midsummerPole">
+<a class="card" href="../configurator/#midsummerPole" data-id="midsummerPole">
   <img src="img/midsummerPole.jpg" alt="Midsummer pole (maypole)" data-t-alt loading="lazy" width="550" height="380">
   <span class="name" data-t>Midsummer pole (maypole)</span><span class="sv">Midsommarstång</span>
   <span class="fact" data-kr="756" data-kg="33" data-outside>± 756 kr materials · approx. 33 kg · outdoor</span></a>
-<a class="card" href="../configurator/#crayfishParty">
+<a class="card" href="../configurator/#crayfishParty" data-id="crayfishParty">
   <img src="img/crayfishParty.jpg" alt="Crayfish party table (extra long)" data-t-alt loading="lazy" width="550" height="380">
   <span class="name" data-t>Crayfish party table (extra long)</span><span class="sv">Långbord för kräftskiva</span>
-  <span class="fact" data-kr="3344" data-kg="134" data-outside>± 3,344 kr materials · approx. 134 kg · outdoor</span></a></div></main>
+  <span class="fact" data-kr="3344" data-kg="134" data-outside>± 3,344 kr materials · approx. 134 kg · outdoor</span></a></div></section></main>
 <script type="module">
   import { loadLanguage, translateDom } from '../configurator/js/app/translate.js';
+  import { makeSearch, slug } from '../configurator/js/app/search.js';
   import { t, currentLanguage, locale } from '../configurator/js/language.js';
+
+  const $ = (s) => document.querySelector(s);
+  const q = $('#q'), cat = $('#cat'), price = $('#price'), place = $('#place'), main = $('main'), results = $('#results'), empty = $('#empty');
+  const FIELDS = { q, cat, price, place };
+  const PRICES = [[0, 1000], [1000, 3000], [3000, 8000], [8000, 0]];   // kr, materials at the default settings
+  // read before translating: the English name is what the search words belong to
+  const items = [...document.querySelectorAll('.card')].map((el) => {
+    const fact = el.querySelector('.fact');
+    return { el, grid: el.parentElement, id: el.dataset.id, name: el.querySelector('.name').textContent, sv: el.querySelector('.sv').textContent,
+      category: el.closest('section').dataset.category, kr: Number(fact.dataset.kr), outside: fact.hasAttribute('data-outside'), local: '' };
+  });
+  // a filtered address: not first everything and then less
+  const address = new URLSearchParams(location.search);
+  if (Object.keys(FIELDS).some((k) => address.get(k))) main.style.visibility = 'hidden';
+
   await loadLanguage('../configurator/i18n/');
   translateDom();
-  const intro = document.querySelector('#intro');
-  intro.innerHTML = t('{n} designs in spruce, in Swedish standard sizes. Click a design to adjust it in the <a href="../configurator/">configurator</a>. Prices are indicative (materials, default settings).', { n: intro.dataset.n });
+  const number = (n) => n.toLocaleString(locale());
+  for (const [from, to] of PRICES) price.add(new Option(!from ? t('Up to {n} kr', { n: number(to) }) : to ? t('{a} – {b} kr', { a: number(from), b: number(to) }) : t('Over {n} kr', { n: number(from) }), from + '-' + (to || '')));
+  $('#intro').innerHTML = t('{n} designs in spruce, in Swedish standard sizes. Click a design to adjust it in the <a href="../configurator/">configurator</a>. Prices are indicative (materials, default settings).', { n: items.length });
   for (const el of document.querySelectorAll('.fact')) {
     const { kr, kg } = el.dataset;
     el.textContent = [kr && t('± {kr} materials', { kr: Number(kr).toLocaleString(locale()) + ' kr' }), kg && t('approx. {n} kg', { n: kg }), el.hasAttribute('data-outside') && t('outdoor')].filter(Boolean).join(' · ');
   }
   // the Swedish name is already the title
   if (currentLanguage() === 'sv') for (const el of document.querySelectorAll('.sv')) el.hidden = true;
+  for (const x of items) x.local = x.el.querySelector('.name').textContent;
+  const search = makeSearch(items);
+
+  const passes = (x) => {
+    const [from, to] = price.value.split('-').map(Number);
+    return (!cat.value || slug(x.category) === cat.value) && (!price.value || (x.kr > from && (!to || x.kr <= to)))
+      && (!place.value || x.outside === (place.value === 'out'));
+  };
+
+  function show() {
+    const question = q.value.trim(), filtered = !!(cat.value || price.value || place.value);
+    const matches = question ? search(question) : items, shown = matches.filter(passes);
+    // ranked in one list while searching, else every card back under its category
+    for (const x of question ? shown : items) (question ? results : x.grid).append(x.el);
+    for (const x of items) x.el.hidden = !shown.includes(x);
+    results.hidden = !question || !shown.length;
+    for (const s of document.querySelectorAll('section')) s.hidden = !!question || !s.querySelector('.card:not([hidden])');
+    const n = shown.length;
+    $('#count').textContent = question || filtered ? t('{n} of {total} designs', { n, total: items.length }) : t('{n} designs', { n });
+    $('#clear').disabled = !question && !filtered;
+    empty.hidden = !!n;
+    if (!n) {
+      const without = filtered ? matches.length : 0;
+      empty.querySelector('p').textContent = without ? t('Nothing with these filters; without them: {n}.', { n: without })
+        : question ? t('No design found for “{q}”.', { q: question }) : t('No design has all of this.');
+      $('#unfilter').textContent = without ? t('Clear the filters') : t('Show all designs');
+      $('#unfilter').dataset.keep = without ? 'q' : '';
+    }
+    main.style.visibility = '';
+    const url = new URL(location.href);
+    for (const [key, field] of Object.entries(FIELDS)) if (field.value.trim()) url.searchParams.set(key, field.value.trim()); else url.searchParams.delete(key);
+    if (url.href !== location.href) history.replaceState(history.state, '', url);
+  }
+
+  const clear = (keep = '') => { for (const [key, field] of Object.entries(FIELDS)) if (key !== keep) field.value = ''; show(); q.focus(); };
+  for (const [key, field] of Object.entries(FIELDS)) {
+    field.value = address.get(key) ?? '';
+    if (field.selectedIndex === -1) field.value = '';   // an unknown value in the address
+    field.addEventListener(field === q ? 'input' : 'change', show);
+  }
+  $('.filters').addEventListener('submit', (e) => e.preventDefault());
+  $('#clear').addEventListener('click', () => clear());
+  $('#unfilter').addEventListener('click', () => clear($('#unfilter').dataset.keep));
+  show();
 </script>
 </body></html>

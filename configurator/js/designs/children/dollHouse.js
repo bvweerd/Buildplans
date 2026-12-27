@@ -6,7 +6,7 @@ import { sheetPart } from '../../blocks/sheetPart.js';
 const T = 12, SHEET = 'birchPlywood';
 
 export default {
-  id: 'dollHouse', name: 'Doll\'s house (1:12)', sv: 'Dockskåp', category: 'Bedroom & kids\' room',
+  id: 'dollHouse', name: 'Doll\'s house (1:12)', sv: 'Dockskåp', category: 'Play',
   description: 'Open-fronted doll\'s house for 1:12 furniture: two rooms on every floor, an attic under a pointed roof, windows in the back and hand holes in the sides. Birch plywood, glued and pinned.',
   parameters: [
     number('width', 'Width', 520, 800, 600),

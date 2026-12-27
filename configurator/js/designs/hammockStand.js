@@ -8,7 +8,7 @@ const PW = 95, BT = 45, BH = 145, Z0 = PW, LEAN = 12, SEAT = 450;
 const PEOPLE = { one: 1200, two: 2000 };
 
 export default {
-  id: 'hammockStand', name: 'Hammock stand', sv: 'Hängmattsställning', category: 'Garden & patio', outside: true,
+  id: 'hammockStand', name: 'Hammock stand', sv: 'Hängmattsställning', category: 'Garden furniture', outside: true,
   description: 'Free-standing stand for a hammock of one or two people: double base beam, leaning posts with struts and two wide cross feet, all with carriage bolts. No trees or anchors needed.',
   parameters: [
     number('span', 'Distance between the hooks', 2600, 3800, 3200, { step: 50, hint: 'length of the hammock with its ropes, minus about 10 %' }),

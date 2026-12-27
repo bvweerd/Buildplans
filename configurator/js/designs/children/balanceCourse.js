@@ -6,7 +6,7 @@ const S = 95, FOOT = 550, PIECES = 4, BLOCK = PIECES * S, STEP = 230;          /
 const SEC = '95x95';
 
 export default {
-  id: 'balanceCourse', name: 'Balance course', sv: 'Balansbana', category: 'Garden & patio', outside: true,
+  id: 'balanceCourse', name: 'Balance course', sv: 'Balansbana', category: 'Play', outside: true,
   description: 'Low balance beams and stepping blocks as loose modules that children lay out themselves. No fixing, no impact surface: the fall is 19 or 29 cm.',
   parameters: [
     { id: 'beams', label: 'Balance beams', group: 'Layout', type: 'number', min: 1, max: 4, step: 1, defaultValue: 2 },

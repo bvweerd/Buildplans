@@ -20,7 +20,7 @@ const sum = (/** @type {number[][]} */ ...v) => v.reduce((a, c) => add(a, c));
 const at = (/** @type {number[]} */ v, /** @type {number} */ z) => [v[0], v[1], z];
 
 export default {
-  id: 'gardenPavilion', name: 'Garden pavilion (gazebo)', sv: 'Lusthus / paviljong', category: 'Garden & patio', outside: true,
+  id: 'gardenPavilion', name: 'Garden pavilion (gazebo)', sv: 'Lusthus / paviljong', category: 'Outbuildings', outside: true,
   description: 'Hexagonal or square pavilion with a wooden floor, low walls and a pointed roof with shingles. The rafters meet at a king block that sticks out of the roof as a spire. Every angled joint is one cut on a mitre saw.',
   parameters: [
     { id: 'shape', label: 'Shape', group: 'Dimensions', type: 'choice', defaultValue: 'hexagon', options: [{ value: 'hexagon', label: 'hexagonal' }, { value: 'square', label: 'square' }] },

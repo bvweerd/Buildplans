@@ -9,7 +9,7 @@ import { deg } from '../core/geo.js';
 const P = 95, T = 22, OX = 60, OY = 38;                     // post, boards, roof overhang
 
 export default {
-  id: 'birdFeeder', name: 'Bird feeder with roof (on a post)', sv: 'Fågelbord med tak', category: 'Garden & patio', outside: true,
+  id: 'birdFeeder', name: 'Bird feeder with roof (on a post)', sv: 'Fågelbord med tak', category: 'Animals', outside: true,
   description: 'Feeding place for small birds: a gable roof with a beam to hang seed tubes and suet balls from, above a tray that catches what falls. On a post in a concrete footing or on a wooden cross foot.',
   parameters: [
     number('width', 'Tray width', 400, 700, 520),
