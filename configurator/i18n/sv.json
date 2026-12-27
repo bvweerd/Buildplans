@@ -14236,6 +14236,10 @@
     "adjust until the gaps are even.": "justera tills spalterna är jämna.",
     "holds the lid open and lowers it slowly": "håller locket öppet och sänker det mjukt",
     "choose a light one for a lid of this weight": "välj ett lätt för ett lock med denna vikt",
-    "Folding drying rack (indoors)": "Fällbar torkställning (inomhus)"
+    "Folding drying rack (indoors)": "Fällbar torkställning (inomhus)",
+    "knob neck": "knoppens hals",
+    "shelf support Ø{0} (together, on {1} of the {2}): centre at {3}": "hyllbärare Ø{0} (tillsammans, på {1} av {2}): centrum vid {3}",
+    "takes an A{0} print": "rymmer en A{0}-bild",
+    "the beads cover {0} mm of its edge": "listerna täcker {0} mm av kanten"
   }
 }
