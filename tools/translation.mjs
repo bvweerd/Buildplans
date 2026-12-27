@@ -53,7 +53,7 @@ for (const c of [...CATEGORIES, 'Other']) addTo(c, 'designs/index.js');
 for (const o of designs) addTo(o.name, `design ${o.id}`);
 
 /** @param {Record<string, any>} w @returns {Record<string, string>} */
-const flat = (w) => Object.entries(w).reduce((u, [k, v]) => (k.startsWith('//') ? u : typeof v === 'object' ? { ...u, ...flat(v) } : { ...u, [k]: v }), {});
+const flat = (w) => Object.fromEntries(Object.entries(w).flatMap(([k, v]) => (k.startsWith('//') ? [] : typeof v === 'object' ? Object.entries(flat(v)) : [[k, v]])));
 const placeholders = (s) => [...s.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort().join(',');
 
 let error = 0;
