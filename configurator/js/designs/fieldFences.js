@@ -115,7 +115,7 @@ function fenceSummary(p, b, { H, dg, run, posts, leaf, q, most, extra, count, us
 }
 
 export const gameFence = {
-  id: 'gameFence', name: 'Game fence against roe deer and moose', sv: 'Viltstängsel mot rådjur och älg', category: 'Garden & patio', outside: true,
+  id: 'gameFence', name: 'Game fence against roe deer and moose', sv: 'Viltstängsel mot rådjur och älg', category: 'Decks, fences & paths', outside: true,
   description: 'Tall mesh fence round a kitchen garden or orchard, with posts in the ground, struts at every end, corner and gate post, and a mesh gate. Straight or round a corner.',
   parameters: [
     number('length', 'Length of the front (with the gate)', 6000, 30000, 9000, { step: 100 }),
@@ -249,7 +249,7 @@ function gateSummary(b, { p, X, H, dg, two }) {
 }
 
 export const farmGate = {
-  id: 'farmGate', name: 'Wide farm gate', sv: 'Grind till infart eller hage', category: 'Garden & patio', outside: true,
+  id: 'farmGate', name: 'Wide farm gate', sv: 'Grind till infart eller hage', category: 'Decks, fences & paths', outside: true,
   description: 'Wide gate for a drive or paddock: boards on a frame with braces in compression, on long strap hinges and posts 145 × 145 in concrete. One leaf up to 4.2 m or two leaves.',
   parameters: [
     number('width', 'Clear width between the posts', 2400, 6000, 3600, { step: 50, hint: 'car 3.0 m, tractor or fire engine 3.5–4 m' }),

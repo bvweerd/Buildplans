@@ -45,6 +45,9 @@ for (const f of files) {
 }
 addTo('Info', 'app/tabs/info.js');
 
+// attributes in the gallery page
+for (const m of read('tools/gallery.mjs').matchAll(/data-t-placeholder\s[^>]*?\bplaceholder="([^"$]+)"/g)) addTo(escape(m[1]), 'tools/gallery.mjs');
+
 // designs
 for (const c of [...CATEGORIES, 'Other']) addTo(c, 'designs/index.js');
 for (const o of designs) addTo(o.name, `design ${o.id}`);

@@ -161,7 +161,7 @@ function cladding(c) {
 }
 
 const SHELTER = {
-  id: 'leanToShelter', name: 'Open lean-to shelter', sv: 'Vindskydd', category: 'Garden & patio', outside: true,
+  id: 'leanToShelter', name: 'Open lean-to shelter', sv: 'Vindskydd', category: 'Outbuildings', outside: true,
   description: 'Open shelter for the forest edge or garden: high front, low back, closed sides and a raised floor to sit and sleep on. Calculated for snow and for wind under the roof.',
   parameters: [
     number('length', 'Length', 2000, 4200, 3000, { step: 50, hint: 'inside about 100 mm less; lying side by side: 700 mm per person' }),

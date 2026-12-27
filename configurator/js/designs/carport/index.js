@@ -17,7 +17,7 @@ import { strength, postForce, finish, sizesAndInfo } from './finish.js';
 const GROUPS = ['douglas'];
 
 export const carport = {
-  id: 'carport', name: 'Douglas fir shelter (carport / storage)', sv: 'Carport / skärmtak av douglas med förråd', category: 'Garden & patio', outside: true,
+  id: 'carport', name: 'Douglas fir shelter (carport / storage)', sv: 'Carport / skärmtak av douglas med förråd', category: 'Outbuildings', outside: true,
   description: 'Douglas fir canopy on posts 150 × 150 with ring beam, joists, knee braces and a flat EPDM roof with fall, fascia and trim. With or without storage (Swedish weatherboarding, boarded door), each wall open or closed, single or double clad, and optionally L-shaped.',
   parameters: [
     { id: 'length', label: 'Length (outside of the posts)', group: 'Dimensions', type: 'number', unit: 'mm', min: 2500, max: 8000, step: 50, defaultValue: 5000 },

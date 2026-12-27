@@ -10,7 +10,7 @@ export const storageRack = makeRack({ // #80
 });
 
 export const shoeRackOutside = makeRack({ // #30
-  id: 'bootRack', name: 'Outdoor boot/shoe rack', sv: 'Skohylla utomhus', category: 'Garden & patio', outside: true,
+  id: 'bootRack', name: 'Outdoor boot/shoe rack', sv: 'Skohylla utomhus', category: 'Yard & outdoor living', outside: true,
   description: 'Low rack by the front door for boots and shoes; slatted shelves so water drains away.',
   std: { width: 800, height: 500, depth: 300, shelfBoards: 2, board: '28x70', upright: '45x45', lowest: 60 },
   range: { width: [400, 1600], height: [300, 900], depth: [250, 400], shelfBoards: 4 }, loadPerM: 0.1, loadName: 'boots',
@@ -45,7 +45,7 @@ export const towelLadder = makeLadder({ // #88
 });
 
 export const plantSteps = makeLadder({ // #23
-  id: 'plantSteps', name: 'Plant stand / étagère', sv: 'Blomtrappa', category: 'Garden & patio', kind: 'shelf', outside: true,
+  id: 'plantSteps', name: 'Plant stand / étagère', sv: 'Blomtrappa', category: 'Kitchen garden', kind: 'shelf', outside: true,
   description: 'Stepped rack against a wall or fence for pot plants; bottom shelf the deepest.',
   std: { height: 1200, width: 800, corner: 22, treads: 4, stile: '45x95', board: '28x120' },
   range: { height: [800, 1800], width: [500, 1400], treads: 6 },

@@ -16,7 +16,7 @@ const KV = { groups: ['structural'] }, PANEL = { groups: ['panel'] };
 export const PLACE = { sheep: { label: 'adult sheep or growing lambs', m: 0.35 }, ewe: { label: 'ewes in the last two months before lambing', m: 0.45 }, goat: { label: 'goats', m: 0.35 } };
 
 export default {
-  id: 'hayRack', name: 'Hay rack', sv: 'Höhäck med tak', category: 'Garden & patio', outside: true,
+  id: 'hayRack', name: 'Hay rack', sv: 'Höhäck med tak', category: 'Animals', outside: true,
   description: 'Roofed hay rack for sheep or goats that eat from both long sides. Narrow gaps between smooth upright slats keep heads and horns out, and a trough catches what falls.',
   parameters: [
     { id: 'animal', label: 'Animals', group: 'Dimensions', type: 'choice', defaultValue: 'sheep', options: Object.entries(PLACE).map(([value, a]) => ({ value, label: a.label })) },

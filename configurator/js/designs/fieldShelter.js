@@ -125,7 +125,7 @@ function boards(c) {
 const clipInside = (poly, u, z) => poly.every(([a, c], i) => { const [e, f] = poly[(i + 1) % poly.length], L = Math.hypot(e - a, f - c); return L < 0.1 || ((e - a) * (z - c) - (f - c) * (u - a)) / L > 8; });
 
 export default {
-  id: 'fieldShelter', name: 'Field shelter for sheep or goats', sv: 'Ligghall för får och getter', category: 'Garden & patio', outside: true,
+  id: 'fieldShelter', name: 'Field shelter for sheep or goats', sv: 'Ligghall för får och getter', category: 'Animals', outside: true,
   description: 'Open shelter for animals that stay outside: three closed walls, the open long side to the south, kick boards of thick untreated spruce and a roof calculated for snow and wind.',
   parameters: [
     { id: 'animal', label: 'Animals', group: 'Dimensions', type: 'choice', defaultValue: 'ewe', options: Object.entries(ANIMALS).map(([value, a]) => ({ value, label: a.label })) },

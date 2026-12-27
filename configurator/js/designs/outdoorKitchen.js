@@ -20,7 +20,7 @@ const snowOn = (t) => ({ grade: shopGrade(t, S, true), fmd: bendingStrength({ t,
 const PW = 95, S = 45, ST = 22, PITCH = 7, FRONT = 350, SIDE = 200, KNEE = 400, DEEP = 620, WT = 34, SCREEN = 1500, FT = 28;
 
 export default {
-  id: 'outdoorKitchen', name: 'Outdoor kitchen with roof', sv: 'Utekök med tak', category: 'Garden & patio', outside: true,
+  id: 'outdoorKitchen', name: 'Outdoor kitchen with roof', sv: 'Utekök med tak', category: 'Yard & outdoor living', outside: true,
   description: 'Roofed kitchen for the garden: a cabinet with doors, shelf and worktop, and beside it a bay for your own grill, lined with non-combustible board. Posts in concrete; beams and rafters follow from your snow and wind.',
   parameters: [
     number('length', 'Length', 2200, 3800, 3000, { step: 50 }), number('depth', 'Depth between the outsides of the posts', 1600, 2400, 2000, { step: 50 }),

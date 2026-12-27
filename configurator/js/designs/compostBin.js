@@ -27,7 +27,7 @@ export default {
   id: 'compostBin',
   name: 'Compost bin with 3 bays',
   sv: 'Trädgårdskompost, tre fack',
-  category: 'Garden & patio',
+  category: 'Kitchen garden',
   outside: true,
   description: 'Compost bin on open ground with (by default) three bays: fill, turn, let mature. Walls of boards with air gaps, loose front boards in a rebate, capping rails on top.',
   parameters: [

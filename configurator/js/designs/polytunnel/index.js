@@ -17,7 +17,7 @@ import { sideWall, roofCladding, rollMotor, bracing } from './cladding.js';
 import { strength, info } from './info.js';
 
 export const polytunnel = {
-  id: 'polytunnel', name: 'Polytunnel with bent timber hoops', sv: 'Tunnelväxthus med böjda träbågar', category: 'Garden & patio', outside: true,
+  id: 'polytunnel', name: 'Polytunnel with bent timber hoops', sv: 'Tunnelväxthus med böjda träbågar', category: 'Kitchen garden', outside: true,
   description: 'Semicircular tunnel greenhouse: ladder arches of two laths with blocks between them, which you bend yourself over a jig, on a sill on both long sides, with purlins and wind bracing. End gables with a door at both ends; greenhouse film in clamping profiles or bendable polycarbonate.',
   parameters: [
     // the length goes in whole multiwall sheets of 2100 (+ 10 H-profile): then every arch spacing fits (2, 3 or 4 bays per sheet)

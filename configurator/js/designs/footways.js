@@ -41,7 +41,7 @@ function pieces(n, most, first) {
 const along = (k, i, j, n) => (k === i && i > 0 ? 26 : k === j && j < n ? -26 : 0);
 
 export const boardwalk = {
-  id: 'boardwalk', name: 'Boardwalk over wet ground', sv: 'Spång över våt mark', category: 'Garden & patio', outside: true,
+  id: 'boardwalk', name: 'Boardwalk over wet ground', sv: 'Spång över våt mark', category: 'Decks, fences & paths', outside: true,
   description: 'Boardwalk on sleepers for damp or boggy ground: planks lengthwise as on a forest path, or boards across on beams for a wheelbarrow. With mesh against slipping.',
   parameters: [
     number('length', 'Length', 1500, 15000, 4000, { step: 50 }),
@@ -124,7 +124,7 @@ function beamCount(W, L) {
 }
 
 export const footbridge = {
-  id: 'footbridge', name: 'Small bridge over a ditch', sv: 'Gångbro över dike', category: 'Garden & patio', outside: true,
+  id: 'footbridge', name: 'Small bridge over a ditch', sv: 'Gångbro över dike', category: 'Decks, fences & paths', outside: true,
   description: 'Footbridge for a ditch or small stream: beams 45 × 195 on sleepers well back from the edge, boards across and a railing with upright balusters on one or both sides.',
   parameters: [
     number('span', 'Width of the ditch (at the top)', 800, 3200, 2000, { step: 50 }),

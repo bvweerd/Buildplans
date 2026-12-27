@@ -12,7 +12,7 @@ const WASH = 20, SAG = 0.04;
 const BREEZE = 0.6e-3 * 144 * 1.2;
 
 export default {
-  id: 'clothesLine', name: 'Clothes drying frame', sv: 'Torkställning / torkvinda', category: 'Garden & patio', outside: true,
+  id: 'clothesLine', name: 'Clothes drying frame', sv: 'Torkställning / torkvinda', category: 'Yard & outdoor living', outside: true,
   description: 'Two T-posts in concrete with double arms, knee braces and a beam between the tops that takes the pull of the lines. Four to eight lines at a comfortable height, wide enough apart for sheets.',
   parameters: [
     number('length', 'Length of the lines', 2000, 5000, 4000, { step: 50, hint: 'a double sheet needs about 2.5 m' }),

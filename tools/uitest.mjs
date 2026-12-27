@@ -46,6 +46,12 @@ class User {
   field(label) { return this.page.locator('#form').getByLabel(this.t(label), { exact: true }).and(this.page.locator('[id^="p_"]')); }
   button(name) { return this.page.getByRole('button', { name: this.t(name) }); }
   handle(name) { return this.page.locator('.handle').and(this.page.getByRole('slider', { name: this.t(name) })); }
+  /** Chooses a design in the dialog of the head, by searching for its English name. */
+  async choose(id) {
+    await this.page.locator('#design').click();
+    await this.page.locator(`#pick_${id}`).click();
+  }
+  design() { return this.page.locator('#design').getAttribute('data-id'); }
   async tab(name) { await this.page.getByRole('tab', { name: name === '3D' ? name : this.t(name) }).click(); }
   title() { return this.page.locator('#partTitle'); }
   async fill(label, value) { const f = this.field(label); await f.fill(String(value)); await f.press('Tab'); await this.ready(); }
@@ -109,6 +115,139 @@ test('gallery leads to a design', async (u) => {
   await u.ready();
   assert.match(await u.link(), /^#coffeeTable/);
 }, { languages: LANGUAGES, sizes: ['phone'] });
+
+// ---------- finding a design ----------
+const options = (u) => u.page.locator('#designList [role=option]');
+const search = (u) => u.page.getByRole('combobox', { name: u.t('Search designs') });
+const focused = (locator) => locator.evaluate((e) => e === document.activeElement);
+
+test('find a design: type, choose by keyboard, focus comes back', async (u) => {
+  await u.open();
+  await u.fill('Length', 1500);
+  await u.page.locator('#design').focus(); await u.page.keyboard.press('Enter');
+  assert.ok(await focused(search(u)), 'focus in the search box');
+  assert.equal(await options(u).count(), await u.page.locator('#designList img').count());
+  assert.equal(await u.page.locator('#designList [aria-selected=true]').getAttribute('data-id'), 'coffeeTable', 'starts at the design on the screen');
+  await u.axe('choosing'); await u.noOverflow('choosing');
+  await u.page.keyboard.press('Escape');
+  assert.ok(await focused(u.page.locator('#design')), 'Escape: focus back on the button');
+  assert.equal(await u.design(), 'coffeeTable');
+  await u.page.keyboard.press('Enter');
+  // Dutch and Swedish words on a page in any language
+  await u.page.keyboard.type('kippen');
+  assert.equal(await options(u).first().getAttribute('data-id'), 'henHouse');
+  await search(u).fill('badrumspall');
+  assert.equal(await options(u).first().getAttribute('data-id'), 'bathroomStool');
+  await search(u).fill('bank');
+  const ids = await options(u).evaluateAll((l) => l.map((e) => e.dataset.id));
+  await u.page.keyboard.press('ArrowDown'); await u.page.keyboard.press('ArrowDown'); await u.page.keyboard.press('ArrowUp');
+  assert.equal(await search(u).getAttribute('aria-activedescendant'), `pick_${ids[1]}`);
+  await u.page.waitForFunction((id) => /kr/.test(document.querySelector(`#pick_${id} .price`).textContent), ids[1]);
+  await u.page.waitForFunction((id) => document.querySelector(`#pick_${id} img`).naturalWidth > 0, ids[1]);
+  await u.axe('search results'); await u.noOverflow('search results');
+  await u.page.keyboard.press('Enter'); await u.ready();
+  assert.equal(await u.design(), ids[1]);
+  await u.linkHas(`#${ids[1]}`);
+  assert.ok(await focused(u.page.locator('#design')), 'focus back on the button');
+  assert.ok(await u.button('Undo').isDisabled(), 'another design starts clean');
+  assert.equal(await u.page.locator('#notice .message').count(), 1, 'the changed design before is one click away');
+}, { languages: LANGUAGES });
+
+test('find a design: nothing found, category, Ctrl+Z stays in the box', async (u) => {
+  await u.open();
+  await u.fill('Length', 1500);
+  await u.page.locator('#design').click();
+  await search(u).fill('qqqq');
+  assert.equal(await options(u).count(), 0);
+  assert.equal(await search(u).getAttribute('aria-expanded'), 'false');
+  assert.ok((await u.page.locator('#designEmpty').innerText()).includes('qqqq'));
+  await u.axe('nothing found'); await u.noOverflow('nothing found');
+  await u.page.keyboard.press('Control+z');   // undoes the typing, not the design (checked at the end)
+  await search(u).fill('qqqq');
+  await u.page.getByRole('button', { name: u.t('Show all designs') }).click();
+  assert.ok(await options(u).count() > 100);
+  await u.page.locator('#designCategory').selectOption('Animals');
+  assert.equal(await u.page.locator('#designList [role=group]').count(), 1);
+  assert.ok(await options(u).count() < 40);
+  await search(u).fill('schutting');
+  assert.equal(await options(u).count(), 0, 'the category and the words together');
+  await u.page.keyboard.press('Escape');
+  assert.ok(await u.page.locator('#designDialog').isVisible(), 'the first Escape only empties the box');
+  assert.equal(await search(u).inputValue(), '');
+  await u.page.keyboard.press('Escape');
+  assert.equal(await u.page.locator('#designDialog').isVisible(), false);
+  assert.equal(await u.field('Length').inputValue(), '1500', 'nothing changed');
+}, { languages: ['en', 'sv'] });
+
+test('find a design: names follow the language', async (u) => {
+  await u.open();
+  await u.page.locator('#language').selectOption('nl'); await u.page.waitForFunction(() => document.documentElement.lang === 'nl' && document.body.dataset.ready);
+  assert.equal((await u.page.locator('#design span').innerText()).trim(), 'Salontafel');
+  await u.page.locator('#design').click();
+  await u.page.getByRole('combobox', { name: 'Ontwerpen zoeken' }).fill('bastu');
+  assert.match(await options(u).first().innerText(), /Sauna/);
+}, { sizes: ['desktop'] });
+
+const cards = (u) => u.page.locator('.card:visible');
+const openGallery = async (u, query = '') => {
+  await u.page.goto(`${u.basis}../gallery/?lang=${u.language}${query}`);
+  await u.page.locator('#count', { hasText: /\d/ }).waitFor();
+};
+
+test('gallery: search and filters, kept in the address', async (u) => {
+  await openGallery(u);
+  const all = await cards(u).count();
+  await u.page.locator('#q').fill('kippen');
+  assert.equal(await cards(u).first().getAttribute('data-id'), 'henHouse');
+  await u.page.locator('#q').fill('bank');
+  await u.page.locator('#price').selectOption('0-1000');
+  await u.page.locator('#place').selectOption('out');
+  const n = await cards(u).count();
+  assert.ok(n > 0 && n < all);
+  assert.equal(await u.page.locator('#count').innerText(), u.t('{n} of {total} designs').replace('{n}', n).replace('{total}', all));
+  assert.match(u.page.url(), /q=bank&price=0-1000&place=out/);
+  for (const fact of await u.page.locator('.card:visible .fact').all()) assert.equal(await fact.getAttribute('data-outside'), '');
+  await u.noOverflow('filtered gallery'); await u.axe('filtered gallery');
+  await u.page.reload(); await u.page.locator('#count', { hasText: /\d/ }).waitFor();
+  assert.equal(await u.page.locator('#q').inputValue(), 'bank');
+  assert.equal(await cards(u).count(), n, 'a shared address shows the same');
+  await u.page.locator('#clear').focus(); await u.page.keyboard.press('Enter');
+  assert.equal(await cards(u).count(), all);
+  assert.ok(await focused(u.page.locator('#q')));
+  assert.doesNotMatch(u.page.url(), /q=|price=|place=/);
+  await u.page.locator('#cat').selectOption('animals');
+  assert.equal(await u.page.locator('h2:visible').count(), 1);
+  await u.page.locator('#q').fill('schutting');
+  assert.equal(await cards(u).count(), 0);
+  await u.axe('nothing in the gallery'); await u.noOverflow('nothing in the gallery');
+  await u.page.getByRole('button', { name: u.t('Clear the filters') }).click();
+  assert.equal(await cards(u).first().getAttribute('data-id'), 'fence');
+  await u.page.locator('#q').fill('qqqq');
+  await u.page.getByRole('button', { name: u.t('Show all designs') }).click();
+  assert.equal(await cards(u).count(), all);
+}, { languages: LANGUAGES });
+
+test('gallery without JavaScript shows every design', async (u) => {
+  const context = await u.page.context().browser().newContext({ javaScriptEnabled: false });
+  const page = await context.newPage();
+  await page.goto(`${u.basis}../gallery/?q=bank`);
+  assert.equal(await page.locator('.card:visible').count(), Number(await page.locator('#intro').getAttribute('data-n')));
+  assert.equal(await page.locator('.filters').isVisible(), false);
+  await context.close();
+}, { sizes: ['desktop'] });
+
+test('find a design and filter on a narrow phone', async (u) => {
+  await u.page.setViewportSize({ width: 360, height: 640 });
+  await u.open();
+  await u.noOverflow('head');
+  await u.page.locator('#design').click();
+  await search(u).fill('tunnel');
+  await u.noOverflow('choosing'); await u.axe('choosing');
+  const box = await u.page.locator('#designDialog').boundingBox();
+  assert.ok(box.x >= 0 && box.x + box.width <= 360 && box.height <= 640);
+  await openGallery(u, '&cat=decks-fences-paths');
+  await u.noOverflow('gallery'); await u.axe('gallery');
+}, { sizes: ['phone'], languages: LANGUAGES, scheme: 'dark' });
 
 // ---------- changing a design ----------
 test('type a length: model, price and link follow', async (u) => {
@@ -227,7 +366,7 @@ test('the shadow follows every change of the model', async (u) => {
   await u.page.locator('#explode').fill('0'); await fresh('assembled again');
   await u.pick3d(); await fresh('a picked part');
   await u.button('Whole design').click();
-  await u.page.locator('#design').selectOption('nightstand'); await u.ready(); await fresh('another design');
+  await u.choose('nightstand'); await u.ready(); await fresh('another design');
 }, { sizes: ['desktop'] });
 
 test('choose by picture', async (u) => {
@@ -260,7 +399,7 @@ test('reload keeps design, settings, offcuts and language', async (u) => {
   await u.linkHas('height=600');
   await u.page.goto(u.page.url().replace(/\?lang=\w+/, '')); await u.ready();
   assert.equal(await u.page.locator('html').getAttribute('lang'), u.language);
-  assert.equal(await u.page.locator('#design').inputValue(), 'nightstand');
+  assert.equal(await u.design(), 'nightstand');
   assert.equal(await u.field('Height').inputValue(), '600');
   assert.equal(await u.page.locator('#stock').inputValue(), '45x95 1200, 800');
 }, { languages: ['sv'] });
@@ -274,7 +413,7 @@ test('a link of the Dutch version opens the same design', async (u) => {
 
 test('another design starts clean', async (u) => {
   await u.open(); await u.pick3d();
-  await u.page.locator('#design').selectOption('gardenBench'); await u.ready();
+  await u.choose('gardenBench'); await u.ready();
   assert.equal(await u.page.locator('#partView').isVisible(), false);
   assert.ok(await u.button('Undo').isDisabled());
   assert.match(await u.link(), /^#gardenBench/);
@@ -322,13 +461,13 @@ test('projects: save, change, reload, another one, open again', async (u) => {
   await u.fill('Length', 1600); await savedLength(u, 1600);
   await u.page.reload(); await u.ready();
   assert.match(await u.page.locator('#projectName').innerText(), /Anna/, 'a reload keeps the project open');
-  await u.page.locator('#design').selectOption('stool'); await u.ready();
+  await u.choose('stool'); await u.ready();
   assert.equal(await u.page.locator('#projectName').innerText(), '', 'another design leaves the project');
   assert.equal(await u.page.locator('#notice .message').count(), 0, 'nothing was lost, so nothing to say');
   const height = Number(await u.field('Height').inputValue()) + 10;
   await u.fill('Height', height);
   await u.page.locator('#projects').click(); await doIn(u, 'open').click(); await u.ready();
-  assert.equal(await u.page.locator('#design').inputValue(), 'coffeeTable');
+  assert.equal(await u.design(), 'coffeeTable');
   assert.equal(await u.field('Length').inputValue(), '1600');
   await u.button('Back to it').click(); await u.ready();
   assert.equal(await u.field('Height').inputValue(), String(height), 'the loose design is not lost');
@@ -428,7 +567,7 @@ test('checklist: tick offline, progress, kept per project, clear and undo', asyn
   await u.page.reload(); await u.ready(); await u.tab('Shopping & costs'); await says(2);
   await u.page.locator('#clearTicks').click(); await says(0);
   await u.page.locator('#notice').getByRole('button', { name: u.t('Undo') }).click(); await says(2);
-  await u.page.locator('#design').selectOption('stool'); await u.ready();
+  await u.choose('stool'); await u.ready();
   assert.equal(await u.page.locator('#checklist input:checked').count(), 0, 'another design has its own ticks');
 }, { languages: LANGUAGES });
 
