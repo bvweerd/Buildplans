@@ -271,6 +271,14 @@ export const SEARCH_WORDS = {
   foldingClothesHorse: { en: 'folding drying rack indoors, clothes horse, clothes airer, drying laundry', nl: 'inklapbaar droogrek binnen, wasrek, droogmolen voor binnen, was drogen', sv: 'fällbar torkställning inomhus, torkvinda, tvättställning, torka tvätt' },
   keyCabinet: { en: 'key cabinet behind a picture or mirror, key box, key holder, hallway', nl: 'sleutelkast achter een foto of spiegel, sleutelkastje, sleutelrek, hal', sv: 'nyckelskåp bakom tavla eller spegel, nyckelskåp, nyckelhängare, hall' },
   monitorRiser: { en: 'monitor riser for the desk, monitor stand, screen shelf, computer screen, desk organiser', nl: 'monitorverhoger voor het bureau, beeldschermverhoger, monitorstandaard, scherm, bureau', sv: 'skärmhylla för skrivbordet, skärmhöjare, monitorställ, datorskärm, skrivbord' },
+
+  // Water and larger things in the yard
+  jetty: { en: 'removable trestle jetty, bathing jetty, boat jetty, dock, pier, swimming, lake', nl: 'uitneembare bokkensteiger, zwemsteiger, aanlegsteiger, steiger, vlonder, meer', sv: 'löstagbar bockbrygga, badbrygga, brygga, båtbrygga, sjö, bada' },
+  boatTrestle: { en: 'boat trestles for winter storage, boat cradle, dinghy stand, rowing boat, boat rack', nl: 'bootbokken voor winterstalling, bootstandaard, roeiboot, bijboot, winterberging', sv: 'båtbockar för vinterförvaring, båtbock, båtvagga, eka, jolle, vinterupplag' },
+  bikeShed: { en: 'closed bike shed, bicycle shed, lockable bike storage, cycle store', nl: 'gesloten fietsenschuur, fietsenhok, afsluitbare fietsenstalling, fietsenberging', sv: 'cykelförråd, cykelbod, låsbart cykelskjul, cykelförvaring' },
+  leanToGreenhouse: { en: 'lean-to greenhouse against a wall, wall greenhouse, conservatory, polycarbonate, tomatoes', nl: 'aanbouwkas tegen de muur, muurkas, leunkas, serre, polycarbonaat, tomaten', sv: 'väggväxthus, växthus mot vägg, anlehnväxthus, kanalplast, tomater' },
+  huntingHide: { en: 'ground hide for hunting and wildlife watching, hunting blind, bird hide, photo hide', nl: 'schuilhut voor jacht en natuur, jachthut, vogelkijkhut, fotohut, observatiehut', sv: 'gömsle för jakt och naturfoto, jaktkoja, fågelgömsle, fotogömsle, smygjakt' },
+
 };
 
 /** The words for a category (the English name of CATEGORIES is the key): names in the three languages and synonyms. @type {Record<string, { en: string, nl: string, sv: string }>} */
