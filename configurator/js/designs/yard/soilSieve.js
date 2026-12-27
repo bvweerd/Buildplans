@@ -38,7 +38,7 @@ function meshSheet(b, m, poly, n, as, m2, kg) {
 function flat(b, p, m) {
   const L = p.length, W = p.barrow + 100, X = L / 2, Y = W / 2, z = LT + LW;   // underside of the frame: above guide strips and laths
   const zf = z;
-  b.begin('Sieve frame', 'two long sides with handles, two end boards between them');
+  b.begin('Sieve frame', 'two long sides with handles, two end boards between them', { turned: true });
   for (const d of [-1, 1]) b.block({ name: 'Frame side', section: '45x95', min: [-X - HANDLE, d < 0 ? -Y : Y - T, zf], max: [X + HANDLE, d < 0 ? -Y + T : Y, zf + H], chamfer: { direction: [0, 0, 1], size: 20 }, remark: 'the ends are the handles: round them well' });
   for (const e of [-1, 1]) {
     b.block({ name: 'Frame end', section: '45x95', min: [e < 0 ? -X : X - T, -Y + T, zf], max: [e < 0 ? -X + T : X, Y - T, zf + H] });

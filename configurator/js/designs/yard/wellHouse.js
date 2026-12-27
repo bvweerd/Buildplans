@@ -113,7 +113,7 @@ function lid(k) {
   b.article('padlock', 1, 'for the hasp');
   b.hardware({ id: 'pullHandle', pos: Q(0, xo / 2, -LH / 2), n: dir.map((v) => -v), as: [1, 0, 0], size: [150, 25, 4], label: 'lid handle' });
   for (const s of [-1, 1]) hinge(b, { kind: 'teeHinge', pos: [s * (X - 120), y1, zT(ya) - 22], n: [0, 1, 0], as: [1, 0, 0], hingeAxis: [1, 0, 0], explanation: 'one leaf on the rear wall, the other on the rear lid ledge' });
-  b.hardware({ id: 'lidStay', count: 2, pos: [X - P, 0, zT(0) - 70], n: [-1, 0, 0], as: [0, 1, 0], size: [140, 25, 4], label: 'lid stay (gas strut)', explanation: 'one on each side: holds the lid open' });
+  for (const s of [-1, 1]) b.hardware({ id: 'lidStay', count: s > 0 ? 1 : 0, pos: [s * (X - P), 0, zT(0) - 70], n: [-s, 0, 0], as: [0, 1, 0], size: [140, 25, 4], label: 'lid stay (gas strut)', explanation: 'one on each side: holds the lid open' });
   k.Q = Q; k.sk = sk; k.Ls = Ls; k.xR = xR; k.y0 = y0; k.y1 = y1; k.xo = xo;
 }
 

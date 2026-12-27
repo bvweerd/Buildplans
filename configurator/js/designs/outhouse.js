@@ -96,6 +96,9 @@ function roof(k) {
     const ya = y - S / 2, zt = z + 70 - S * k.ta, up = [0, 0, -S * k.ta], o = [0, 0, 0];   // underside planed like the top of the rail
     b.part({ name: 'Eaves blocking', section: '45x70', ...KV, poly: [[a, ya, zR(ya)], [c, ya, zR(ya)], [c, ya, zt], [a, ya, zt]], translate: [up, up, o, o], n: [0, 1, 0], as: [1, 0, 0], w: 70, remark: 'between the rafters on the top rail; staple insect mesh over the slit above it' });
     for (const f of [0.2, 0.8]) b.screw({ pos: [a + f * (c - a), y, zt], dir: [0, 0, -1], through: zt - zR(y), receive: S, insertion: 32, type: 'structuralScrew5', label: 'blocking–top rail' });
+    // the slit above the block, on its outer face
+    const yo = s * Y, zo = zt - (s > 0 ? S * k.ta : 0), zr = zR(yo) + hv - 1;
+    b.cladding({ name: 'Insect mesh', poly: [[a, yo, zo - 15], [c, yo, zo - 15], [c, yo, zr], [a, yo, zr]], n: [0, s, 0], as: [1, 0, 0], t: 1, colour: '#8b8f92', kg: 0 });
   }
   b.article('insectMesh', Math.ceil(4 * X * 0.15 / 1e2) / 10, 'over the slits under the roof at the front and rear');
 }

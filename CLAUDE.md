@@ -85,6 +85,8 @@ Check them before you deliver a design. `[auto]` = checked by `analysis/verify.j
   roof pitch.
 - [auto] **A fascia covers the whole plumb rafter end, up to the roof boarding, at every rafter height** (`tailCut`
   in `roof.js`); the roof is ventilated through a gap with insect mesh, never an open slot.
+- [auto] **Over a wall the space between the rafters is closed**: blocking, and mesh over the slit above it, drawn too
+  (`tests/eaves.test.mjs` measures it in every design with a wall under the rafters).
 - A-frames, tall racks, loft and bunk beds: braces in both directions (a closed end panel counts as a disc).
 - **Knee room under tables**: no cross rail halfway; the top rests on rails at the legs and a long beam on edge in the
   middle, braces beside it. Span > 1.6 m: a third frame, not thicker boards.
@@ -171,4 +173,6 @@ Check them before you deliver a design. `[auto]` = checked by `analysis/verify.j
 **Manual**
 - [auto] **Show how to make it**: every assembly in sub-steps per kind of part, hardware drawn and counted in its own step
   (`output/manual.js` derives it from `b.begin`/`b.end` and `b.hardware`).
+- [auto] **Hardware counts as on the shopping list**: `unit: pair` in the catalogue and `count` 1 + 0 or 0.5 + 0.5 per place gives
+  "1 pair"; ground anchors and post bases go with the part they hold (`tests/manual.test.mjs`).
 - [auto] **Fits the page**: nothing outside sheet or frame, nothing silently left out.

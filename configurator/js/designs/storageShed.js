@@ -170,6 +170,7 @@ function trussesAndRoof(c) {
     const final = x0 === Math.max(...xs);
     for (const [y, z] of [[yv + 22.5, zF], [ya - 22.5, zB]]) b.angleBracket({ c: [final ? x0 : x0 + 45, y, z], nA: [0, 0, 1], nB: [final ? -1 : 1, 0, 0], explanation: 'hurricane tie (takstolsankare): rafters on door beam and back rail' });
   }
+  eavesBlocks(c);
   // ================= roof boarding (råspont), shingles, fascia, bargeboards =================
   const dS = [0, ca, sa], nD = [0, -sa, ca];            // up along the roof / normal upwards
   const P0 = [0, yf, zT(yf)];
@@ -188,6 +189,29 @@ function trussesAndRoof(c) {
   b.block({ name: 'Fascia', section: clad, min: [-xD + 30, yf - 22, zT(yf) - 95], max: [xD - 30, yf, zT(yf)] });
   for (const x0 of xs) b.screw({ pair: true, pos: [x0 + 22.5, yf - 22, zT(yf) - 47.5], dir: [0, 1, 0], through: 22, receive: 300, insertion: 40, type: 'woodScrew', label: 'fascia–rafter' });
   Object.assign(c, { yf, xD, roofM2 });
+}
+
+/**
+ * Closes the openings between the rafters above the door beam and the back rail: a block 45 × 70 on edge, and insect mesh over the
+ * slit that stays open above it (the ventilation of the roof). Without a back wall the rear stays open to the house wall.
+ */
+function eavesBlocks(c) {
+  const { p, b, yv, ya, st, zF, zB, zT, xs, xc } = c, H = 70, final = xs.length - 1;
+  let area = 0;
+  for (const [y0, z, out, on] of /** @type {[number, number, number, string][]} */ ([[yv, zF, -1, 'door beam'], ...(p.backWall ? [[ya - 45, zB, 1, 'back rail']] : [])])) {
+    const y = out < 0 ? y0 : y0 + 45, zt = zT(y) - 1;                    // outer face, underside of the boarding there
+    for (let i = 0; i < final; i++) {
+      const a = xs[i] + 45, e = xs[i + 1];                               // a hurricane tie stands at a, in the last bay also at e
+      b.block({ name: 'Eaves blocking', section: st, min: [a, y0, z], max: [e, y0 + 45, z + H], remark: `between the rafters on the ${on}; recess the underside and the end 4 mm over the hurricane tie` });
+      for (const f of [0.25, 0.75]) {
+        let x = a + f * (e - a); if (xc.some((q) => Math.abs(q - x) < 14)) x += 28;   // clear of the screw into an intermediate stud
+        b.screw({ pos: [x, y0 + 22.5, z + H], dir: [0, 0, -1], through: H, receive: 95, insertion: 45, type: 'structuralScrew5', label: `blocking–${on}` });
+      }
+      b.cladding({ name: 'Insect mesh', poly: [[a, y, z + H - 15], [e, y, z + H - 15], [e, y, zt], [a, y, zt]], n: [0, out, 0], as: [1, 0, 0], t: 1, colour: '#8b8f92', kg: 0 });
+      area += (e - a) * (zt - z - H + 40);
+    }
+  }
+  b.article('insectMesh', Math.ceil(area / 1e5) / 10, 'over the slits above the eaves blocking, stapled on');
 }
 
 /**
@@ -400,7 +424,7 @@ function strengthAndInfo(c) {
 
   b.step('Lay concrete slabs or plinth blocks level on gravel, 20 mm from the wall. Make the foundation: front and rear beam with floor joists between (max. 600 c/c), check the diagonals. Screw the floor boards on.');
   b.step(`Stand the studs on the floor: 2 angled structural screws per stud from outside through floor and foundation. Bevel the top of the door beam and back rail at ${p.roofPitch}° (circular saw tilted), place them on the studs and screw down from above. Fit the side rails between the front and rear studs.`);
-  b.step(`Cut the rafters with both ends square (${p.roofPitch}°), lay them on the door beam and back rail and fix them with hurricane ties (takstolsankare, on the inside). Fix the frame to the wall with angle brackets.`);
+  b.step(`Cut the rafters with both ends square (${p.roofPitch}°), lay them on the door beam and back rail and fix them with hurricane ties (takstolsankare, on the inside). Screw a block between every two rafters on the door beam${p.backWall ? ' and the back rail' : ''} and staple insect mesh over the slit above it. Then fix the frame to the wall with angle brackets.`);
   b.step('Screw the roof boarding (råspont) onto the rafters, with the tongue facing up (ridge). Fit the fascia and bargeboards.');
   b.step('Roof: drip edge along the front and sides, underlay (YAP 2200) parallel to the front edge with 10 cm overlap, nailed down. Shingles: start with a starter row along the front edge, then row by row upwards, 4 nails per strip. Finish the top against the wall with a strip of underlay running 10 cm up the wall, covered with a wall trim.');
   b.step('Clad the sides and back wall with vertical weatherboards (3 mm gap, bottom 30 mm above the ground, cut at an angle against the bargeboard).');
