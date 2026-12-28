@@ -1,6 +1,6 @@
 # Buildplans
 
-[English](README.md)
+[English](README.md) · [Steun via Ko-fi](https://ko-fi.com/bvweerd)
 
 Webconfigurator voor parametrische bouwtekeningen van houten meubels en tuinbouw, met de standaardmaten en prijzen
 van Zweedse bouwmarkten. Per ontwerp: 3D-model, werktekeningen, montagehandleiding, zaagplan, inkooplijst en
@@ -10,7 +10,7 @@ Met **Projecten** bewaar je ontwerpen onder een naam (alleen in je eigen browser
 naar een ander apparaat). Onder **Inkoop & kosten** maakt *Afvinklijst voor de winkel* van de inkooplijst rijen om op je
 telefoon af te vinken, bewaard per project.
 
-**Online:** https://bvweerd.github.io/Buildplans/?lang=nl · **Galerij:** https://bvweerd.github.io/Buildplans/gallery/
+**Online:** https://bvweerd.github.io/Buildplans/nl/ · **Configurator:** https://bvweerd.github.io/Buildplans/configurator/?lang=nl · **Galerij:** https://bvweerd.github.io/Buildplans/gallery/
 
 De sterktecontrole is vereenvoudigd en indicatief: controleer maten, sterkte en veiligheid zelf voordat je bouwt.
 

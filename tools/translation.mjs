@@ -29,7 +29,7 @@ for (const m of html.matchAll(/data-t-(title|content|placeholder|alt)\s[^>]*?\b\
 // app modules and gallery
 const files = [];
 (function loop(d) { for (const e of fs.readdirSync(path.join(ROOT, d), { withFileTypes: true })) { const p = `${d}/${e.name}`; if (e.isDirectory()) loop(p); else if (p.endsWith('.js')) files.push(p); } })('configurator/js/app');
-files.push('tools/gallery.mjs');
+files.push('tools/gallery.mjs', 'tools/pages.mjs');
 for (const e of fs.readdirSync(path.join(ROOT, 'configurator/js/output'))) if (e.endsWith('.js')) {
   for (const m of read(`configurator/js/output/${e}`).matchAll(/\bv?t\('((?:[^'\\]|\\.)+)'/g)) addTo(escape(m[1]), `output/${e}`);
 }

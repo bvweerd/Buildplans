@@ -18,8 +18,8 @@ const OUT = path.join(ROOT, 'tools/out/uitest');
 const SIZES = { desktop: { viewport: { width: 1440, height: 900 } }, tablet: { viewport: { width: 768, height: 1024 } }, phone: { viewport: { width: 375, height: 812 }, hasTouch: true, isMobile: true } };
 const LANGUAGES = ['en', 'nl', 'sv'];
 const books = Object.fromEntries(['nl', 'sv'].map((l) => {
-  const { ui, designs, model } = JSON.parse(fs.readFileSync(path.join(ROOT, `configurator/i18n/${l}.json`), 'utf8'));
-  return [l, { ...model, ...designs, ...ui }];
+  const { ui, designs, model, pages } = JSON.parse(fs.readFileSync(path.join(ROOT, `configurator/i18n/${l}.json`), 'utf8'));
+  return [l, { ...model, ...designs, ...pages, ...ui }];
 }));
 
 /** @type {{ name: string, size: string, language: string, scheme: string, run: (u: any) => Promise<void> }[]} */
@@ -116,6 +116,25 @@ test('gallery leads to a design', async (u) => {
   await u.ready();
   assert.match(await u.link(), /^#coffeeTable/);
 }, { languages: LANGUAGES, sizes: ['phone'] });
+
+test('page for search engines leads to the design', async (u) => {
+  for (const p of [{ en: '', nl: 'nl/', sv: 'sv/' }[u.language], { en: 'en/picnic-table/', nl: 'nl/picknicktafel/', sv: 'sv/picknickbord/' }[u.language]]) {
+    await u.page.goto(`${u.basis}../${p}`);
+    await u.noOverflow(p); await u.axe(p);
+  }
+  await u.page.getByRole('link', { name: u.t('Change the sizes in 3D') }).click();
+  await u.ready();
+  assert.match(await u.link(), /^#picnicTable/);
+  assert.equal(await u.page.locator('html').getAttribute('lang'), u.language);
+}, { languages: LANGUAGES });
+test('page for search engines in the dark', async (u) => {
+  await u.page.goto(`${u.basis}../nl/picknicktafel/`); await u.axe('dark page');
+}, { scheme: 'dark', sizes: ['phone'] });
+test('old links to the root still open their design', async (u) => {
+  await u.page.goto(`${u.basis}../#picnicTable?v=2&length=2000`);
+  await u.ready();
+  assert.match(await u.link(), /^#picnicTable.*length=2000/);
+}, { sizes: ['desktop'] });
 
 // ---------- finding a design ----------
 /** "kippen" finds the hen house and the run beside it, the hen house first; other designs may come to match too. */

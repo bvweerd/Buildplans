@@ -51,7 +51,9 @@ const card = ({ o, costs, kg }) => `<a class="card" href="../configurator/#${o.i
   <span class="fact" data-kr="${costs ? Math.round(costs) : ''}" data-kg="${kg ? Math.round(kg) : ''}"${o.outside ? ' data-outside' : ''}>${costs ? `± ${Math.round(costs).toLocaleString('en-GB')} kr materials` : ''}${kg ? ` · approx. ${Math.round(kg)} kg` : ''}${o.outside ? ' · outdoor' : ''}</span></a>`;
 const html = `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title data-t>Gallery · Furniture configurator</title>
+<title data-t>Gallery: building plans for furniture and outbuildings</title>
+<meta name="description" data-t-content content="Configure simple wooden furniture in Swedish standard timber sizes and get a 3D model, working drawings, a cut list, fasteners and costs.">
+<link rel="canonical" href="https://bvweerd.github.io/Buildplans/gallery/">
 <style>
   :root { --bg:#f6f4ef; --card:#fff; --text:#222; --muted:#6b665c; --accent:#8a5a2b; --line:#d8d1c5; color-scheme:light; }
   @media (prefers-color-scheme: dark) { :root { --bg:#1d1b18; --card:#2a2723; --text:#eee; --muted:#aaa39a; --accent:#d9a066; --line:#48423a; color-scheme:dark; } }
@@ -82,7 +84,8 @@ const html = `<!doctype html>
 </style>
 <noscript><style>.filters { display:none; }</style></noscript>
 </head><body>
-<header><h1 data-t>Gallery</h1><p id="intro" data-n="${designs.length}">${designs.length} designs in spruce, in Swedish standard sizes. Click a design to adjust it in the <a href="../configurator/">configurator</a>. Prices are indicative (materials, default settings).</p></header>
+<header><h1 data-t>Gallery</h1><p id="intro" data-n="${designs.length}">${designs.length} designs in spruce, in Swedish standard sizes. Click a design to adjust it in the <a href="../configurator/">configurator</a>. Prices are indicative (materials, default settings).</p>
+<p><a id="plans" href="../" data-t>Building plans with cut list and prices</a> · <a href="https://ko-fi.com/bvweerd" target="_blank" rel="noopener" data-t>Support on Ko-fi</a></p></header>
 <form class="filters" role="search" autocomplete="off">
   <label class="find"><span data-t>Search</span><input type="search" id="q" spellcheck="false" enterkeyhint="search" data-t-placeholder placeholder="Search: bench, shed, sauna…"></label>
   <label class="kind"><span data-t>Category</span><select id="cat"><option value="" data-t>All categories</option>${sections.map((c) => `<option value="${slug(c)}" data-t>${esc(c)}</option>`).join('')}</select></label>
@@ -116,6 +119,7 @@ ${sections.map((c) => `<section data-category="${esc(c)}"><h2 data-t>${esc(c)}</
 
   await loadLanguage('../configurator/i18n/');
   translateDom();
+  if (currentLanguage() !== 'en') \$('#plans').href = "../" + currentLanguage() + "/";
   const number = (n) => n.toLocaleString(locale());
   for (const [from, to] of PRICES) price.add(new Option(!from ? t('Up to {n} kr', { n: number(to) }) : to ? t('{a} – {b} kr', { a: number(from), b: number(to) }) : t('Over {n} kr', { n: number(from) }), from + '-' + (to || '')));
   \$('#intro').innerHTML = t('{n} designs in spruce, in Swedish standard sizes. Click a design to adjust it in the <a href="../configurator/">configurator</a>. Prices are indicative (materials, default settings).', { n: items.length });

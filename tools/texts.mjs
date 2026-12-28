@@ -61,7 +61,8 @@ export function dividedTexts(page, sources) {
 
   const out = new Map(), users = new Map();
   for (const l of LANGUAGES) {
-    const { model, ...rest } = JSON.parse(fs.readFileSync(path.join(WEB, 'i18n', `${l}.json`), 'utf8'));
+    const { model, pages: _, ...rest } =   // pages: only for tools/pages.mjs
+      JSON.parse(fs.readFileSync(path.join(WEB, 'i18n', `${l}.json`), 'utf8'));
     const common = Object.assign({}, ...Object.values(rest)), own = new Map(sources.map((f) => [f, {}]));
     for (const [key, value] of Object.entries(model)) {
       if (key.startsWith('//') || !value) continue;

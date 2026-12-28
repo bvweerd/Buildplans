@@ -16,6 +16,7 @@
     "manualcheck": "node tools/manualcheck.mjs",
     "uitest": "node tools/uitest.mjs",
     "gallery": "node tools/gallery.mjs",
+    "pages": "node tools/pages.mjs",
     "vendor": "node tools/vendor.mjs"
   },
   "devDependencies": {

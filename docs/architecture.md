@@ -35,7 +35,7 @@ A module imports only from its own or a lower layer (`npm run layers`):
 | 7 | `output/` | `svg`, `view`, `drawing2d` (A3/A4), `manual`, `viewer3d` |
 | 8 | `app/` | start, state, settings form and steps, picking, influence, handles, undo, migration, downloads, tabs |
 
-Outside: `catalogue/` (sizes, lengths, prices), `gallery/` (generated), `tests/`, `tools/`.
+Outside: `catalogue/` (sizes, lengths, prices), `gallery/`, `en/`, `nl/` and `sv/` (generated), `site/` (their style), `tests/`, `tools/`.
 
 ## Loading designs
 
@@ -136,6 +136,15 @@ of real questions: add to it when a search gave the wrong thing.
 A category is only presentation (the dialog, the gallery and their filters): links and saved projects hold the design id.
 The gallery page (`tools/gallery.mjs`) holds every design, filters with `?q=&cat=&price=&place=` in the address, and is
 also where the dialog reads the prices and pictures.
+
+## Pages for search engines
+
+Search engines ignore what is after a `#`, so to them the configurator is one page. `npm run pages` (`tools/pages.mjs`) writes plain
+HTML in every language: a home (`index.html` is the English one), a page per category, and a page for each design in
+`tools/pageNames.mjs` with its drawing, cut list, shopping list and steps at the defaults. They are generated and never edited by hand;
+`tests/pages.test.mjs` fails when they are out of date. The address follows from the name in `pageNames.mjs` or the translated
+category: a page that is live keeps its address. `index.html` still sends links with a design (`#…`) or `?lang=` to the configurator.
+`google*.html` proves to Google Search Console who owns the site: it has to stay.
 
 ## Drawing the 3D view
 

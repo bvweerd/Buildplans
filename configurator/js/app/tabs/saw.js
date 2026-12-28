@@ -17,7 +17,7 @@ function pieceHtml(st, p) {
   return `<div class="piece" style="left:${(st.offset / p.length) * 100}%;width:${(st.length / p.length) * 100}%;${clip}" title="pos ${st.pos} – ${Math.round(st.length)} mm${st.corner ? `, ${t('mitre')} ${dec(st.corner)}°` : ''}">${st.pos} · ${Math.round(st.length)}</div>`;
 }
 
-function partsList(res, cat) {
+export function partsList(res, cat) {
   const rows = res.partsList.map((r) => `<tr><td class="n">${r.pos}</td><td class="n">${r.count}×</td><td>${esc(t(r.name))}${r.remark ? `<br><small>${esc(t(r.remark))}</small>` : ''}</td>
     <td>${r.kind === 'sheet' ? t('sheet {t} mm', { t: r.t }) : esc(section(r.section)) + (r.rip ? ` → <strong>${Math.round(r.rip)}</strong>` : '')}</td><td class="n">${r.kind === 'sheet' ? `${Math.round(r.sheet.b)} × ${Math.round(r.sheet.l)}` : Math.round(r.length)}</td><td>${corner(r)}</td><td>${esc(short(t(cat.nameGroup(r.group))))}</td></tr>`).join('');
   return `<h2>${t('Parts list')}</h2>

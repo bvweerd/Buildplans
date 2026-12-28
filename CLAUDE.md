@@ -46,7 +46,7 @@ same result (`configurator/js/app/migrate.js`, `tests/links.test.mjs`). Never ed
    Dutch and Swedish fit. Every assembly you make separately has its own drawing (`b.begin`/`b.end`).
 4. **Before every commit** `npm run quick`: types, layers, translation, unit tests, and check, snapshot, manual and model texts
    for the designs the change touches (shared code: all of them). CI runs everything for every design; not through a pipe.
-   After a new or renamed design `npm run register`; after a UI change `npm run uitest`; after a
+   After a new or renamed design `npm run register`; when `tests/pages.test.mjs` says so `npm run pages`; after a UI change `npm run uitest`; after a
    change to the manual, steps or assemblies `npm run manualcheck`, also with `UI_LANG=nl` and `UI_LANG=sv`. At the defaults
    every red message and every yellow "adjusted" counts as a fault.
 5. **A deliberate design change**: first the code commit, then `npm run snapshot -- --update` in its own commit that names

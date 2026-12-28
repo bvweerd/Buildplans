@@ -3,7 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title data-t>Furniture configurator</title>
+  <title data-t>Furniture configurator: 3D model, drawings and cut list in your own size</title>
+  <link rel="canonical" href="https://bvweerd.github.io/Buildplans/configurator/">
   <meta name="description" data-t-content content="Configure simple wooden furniture in Swedish standard timber sizes and get a 3D model, working drawings, a cut list, fasteners and costs.">
   <!-- everything comes from this site; the hash is that of the import map below (tools/vendor.mjs --check compares it) -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-RzUQrMfAx8U2bcmj7O0Spfcydt0jvYhJWdCnQLSZBwM='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' data: blob:; base-uri 'none'; form-action 'none'">
@@ -89,6 +90,7 @@
       </div>
     </div>
     <a class="galleryLink" href="../gallery/" data-t>Gallery</a>
+    <a class="galleryLink support" href="https://ko-fi.com/bvweerd" target="_blank" rel="noopener" data-t>Support on Ko-fi</a>
     <label class="currencyChoice"><span data-t>Language</span><select id="language"></select></label>
     <label class="currencyChoice"><span data-t>Currency</span><select id="currency"><option value="SEK">kr (SEK)</option><option value="EUR">€ (EUR)</option></select></label>
     <label class="currencyChoice" data-t-title title="indicative exchange rate, adjust as needed"><span>1 € =</span><input type="number" id="rate" min="5" max="20" step="0.05" style="width:5.5em"><span>kr</span></label>
@@ -136,6 +138,7 @@
         <div class="field"><label for="v_wear" data-t>Tool wear</label><span><input type="number" id="v_wear" min="0" step="5"><span class="unit" data-t>kr/h</span></span><span class="hint" data-t>saw blades, drill bits, sanding discs, power</span></div>
         <div class="field"><label for="v_efficiency" data-t>Work pace</label><span><input type="number" id="v_efficiency" min="25" max="200" step="5"><span class="unit">%</span></span><span class="hint" data-t>100 % = time estimate; beginner ± 60 %, experienced ± 130 %</span></div>
       </details>
+      <p class="hint supportLine"><span data-t>The plans are free for your own use, without ads or an account.</span> <a href="https://ko-fi.com/bvweerd" target="_blank" rel="noopener" data-t>Support on Ko-fi</a></p>
     </aside>
 
     <section class="workArea">
