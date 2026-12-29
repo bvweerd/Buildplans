@@ -1,6 +1,7 @@
 // Outdoor table for washing vegetables: a bought inset sink or tub in a framed opening at one end, slats to drain on at
 // the other, a slatted shelf and, if wanted, a post with a hose tap. Cold water from the garden hose only.
 import { axes, cornerCleat, distribution } from '../../blocks/basis.js';
+import { legFrame } from '../../blocks/legFrame.js';
 import { template } from '../../language.js';
 import { WOOD_OUTSIDE, finishParameter, fixMatParameter, number, speciesParameter } from '../../blocks/parameters.js';
 
@@ -29,7 +30,7 @@ export default {
     if (depth < p.depth) b.adjusted(template('Depth set to {d} mm: beside the opening for this basin one board of 145 mm has to be enough.', { d: depth }));
     const k = { p, b, A, B, X, Y, H, s, END, zone, c0: -X + END, c1: -X + END + B.ox, yi: Y - RT, legU: X - RT - LEG, post: p.tapPost };
     b.begin('Base', 'four legs, rails bolted outside the legs, end rails and the shelf rails');
-    base(k);
+    legFrame(A, { X, Y, top: H - T, rails: [{ name: 'Top', z: H - T - RH, h: RH }, { name: 'Shelf', z: SHELF, h: SH }], remark: 'treat the foot with end-grain preservative; stand it on a slab' });
     b.end();
     top(k);
     shelf(k);
@@ -39,30 +40,6 @@ export default {
     texts(k);
   },
 };
-
-/** Two rails along the front and rear and two across the ends, at height z (underside); the legs stand inside them. */
-function railRing({ b, A, X, Y, yi, legU }, z, h, name) {
-  const section = h > 70 ? '45x95' : '45x70';
-  for (const d of [-1, 1]) {
-    const v0 = d < 0 ? -Y : yi;
-    A.block(`${name} rail`, section, [-X, v0, z], [X, v0 + RT, z + h]);
-    for (const e of [-1, 1]) {
-      const u = e * (legU + LEG / 2), zs = h > 70 ? [z + 23, z + 53] : [z + 22, z + 48];
-      for (const [i, zb] of zs.entries()) b.bolt({ pos: A.p(u + (h > 70 ? 0 : i ? 14 : -14), d * Y, zb), dir: A.d(0, -d, 0), clamp: RT + LEG, d: 8, label: 'rail–leg' });
-    }
-  }
-  for (const e of [-1, 1]) {
-    A.block(`${name} end rail`, section, [e < 0 ? -X : X - RT, -yi, z], [e < 0 ? -X + RT : X, yi, z + h]);
-    for (const d of [-1, 1]) for (const zb of [z + h * 0.3, z + h * 0.7]) A.screw([e * X, d * (yi - LEG / 2), zb], [-e, 0, 0], { through: RT, receive: LEG, insertion: 50, type: 'structuralScrew5', label: 'end rail–leg' });
-  }
-}
-
-function base(k) {
-  const { A, yi, legU, H } = k;
-  for (const e of [-1, 1]) for (const d of [-1, 1]) A.block('Leg', '70x70', [e < 0 ? -legU - LEG : legU, d < 0 ? -yi : yi - LEG, 0], [e < 0 ? -legU : legU + LEG, d < 0 ? -yi + LEG : yi, H - T], { remark: 'treat the foot with end-grain preservative; stand it on a slab' });
-  railRing(k, H - T - RH, RH, 'Top');
-  railRing(k, SHELF, SH, 'Shelf');
-}
 
 /** Lying cleats 28 × 45 inside the long rails, in the free stretches between legs and bearer; returns them per side. */
 function longCleats({ A, yi }, z, stretches) {
