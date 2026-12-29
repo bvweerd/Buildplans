@@ -68,4 +68,5 @@
 "Rows limited to {0}: with {1} rows SAMLA {2} l the cabinet becomes taller than {3} m.":"Rader begränsade till {0}: med {1} rader SAMLA {2} l blir hyllan högre än {3} m.",
 "per level a joist {0} × {1} at front and rear, with {2} carriage bolts M{3} to every upright":"per nivå en balk {0} × {1} fram och bak, med {2} slottbultar M{3} i varje stolpe",
 "{0} × SAMLA {1} l (flat) ({2} × {3} × {4} cm), {5} per bay, {6} mm in between, {7} mm above the lid":"{0} × SAMLA {1} l (platt) ({2} × {3} × {4} cm), {5} per fack, {6} mm emellan, {7} mm ovanför locket",
-"with {0} rows SAMLA {1} l the rack becomes taller than {2} m.":"med {0} rader SAMLA {1} l blir hyllan högre än {2} m."}
+"with {0} rows SAMLA {1} l the rack becomes taller than {2} m.":"med {0} rader SAMLA {1} l blir hyllan högre än {2} m.",
+"boards from front to rear":"brädor framifrån och bakåt"}

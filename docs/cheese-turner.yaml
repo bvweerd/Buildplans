@@ -1,0 +1,257 @@
+# Program of the automatic cheese turning cabinet (design cheeseTurner) for an ESP32 with ESPHome.
+# Wiring, first test and use: cheese-turner.md. Check it with: esphome config cheese-turner.yaml
+# Put wifi_ssid, wifi_password, api_key and ota_password in secrets.yaml. It also runs without Wi-Fi once the clock is set.
+
+substitutions:
+  name: cheese-turner
+  timezone: Europe/Amsterdam
+  # half a turn takes about 20 s; longer than this means that something is stuck
+  max_turn_time: 40s
+
+esphome:
+  name: ${name}
+  friendly_name: Cheese turner
+  on_boot:
+    priority: -100
+    then:
+      - script.execute: motor_stop
+
+esp32:
+  board: esp32dev
+  framework:
+    type: esp-idf
+
+logger:
+api:
+  encryption:
+    key: !secret api_key
+ota:
+  - platform: esphome
+    password: !secret ota_password
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+  # keep working when the network is away
+  reboot_timeout: 0s
+  ap:
+    ssid: ${name}
+    password: !secret ota_password
+web_server:
+  port: 80
+i2c:
+  sda: GPIO21
+  scl: GPIO22
+
+time:
+  - platform: sntp
+    id: clock_time
+    timezone: ${timezone}
+    on_time:
+      # every morning at eight: is it time to turn?
+      - seconds: 0
+        minutes: 0
+        hours: 8
+        then:
+          - if:
+              condition:
+                and:
+                  - switch.is_on: automatic
+                  - lambda: |-
+                      // both are whole days since 1970, local time
+                      auto now = id(clock_time).now();
+                      if (!now.is_valid()) return false;
+                      int today = (now.timestamp + now.timezone_offset()) / 86400;
+                      return today - id(last_turn_day) >= (int) id(turn_every).state;
+              then:
+                - script.execute: turn
+
+globals:
+  - id: last_turn_day              # day of the last turn that reached its end switch
+    type: int
+    restore_value: true
+    initial_value: "0"
+
+datetime:
+  - platform: template
+    id: youngest
+    name: Youngest cheese made on
+    type: date
+    optimistic: true
+    restore_value: true
+    initial_value: "2026-01-01"
+
+sensor:
+  - platform: sht3xd
+    address: 0x44
+    update_interval: 30s
+    temperature:
+      name: Temperature
+      id: temperature
+    humidity:
+      name: Humidity
+      id: humidity
+      on_value:
+        # mist between 82 and 88 %; a missing reading stops it
+        - lambda: |-
+            if (std::isnan(x) || x > 88 || id(door_open).state) id(fogger).turn_off();
+            else if (x < 82) id(fogger).turn_on();
+  - platform: template
+    id: turn_every
+    name: Days between two turns
+    accuracy_decimals: 0
+    update_interval: 60s
+    # by the age of the youngest cheese: first 2 weeks every day, up to 6 weeks every 2 days, then once a week
+    lambda: |-
+      auto now = id(clock_time).now();
+      if (!now.is_valid()) return 1;
+      auto made = id(youngest).state_as_esptime();
+      made.recalc_timestamp_local();
+      int age = (now.timestamp - made.timestamp) / 86400;
+      return age < 14 ? 1 : age < 42 ? 2 : 7;
+
+# Every input is a closed contact to ground: a broken wire reads as "end reached" or "door open", so the motor stops.
+binary_sensor:
+  - platform: gpio
+    id: end_loading
+    name: In loading position
+    pin: { number: GPIO25, mode: { input: true, pullup: true } }
+    filters: [delayed_on: 20ms]
+  - platform: gpio
+    id: end_turned
+    name: Turned over
+    pin: { number: GPIO26, mode: { input: true, pullup: true } }
+    filters: [delayed_on: 20ms]
+  - platform: gpio
+    id: door_open
+    name: Door open
+    device_class: door
+    pin: { number: GPIO27, mode: { input: true, pullup: true } }
+    on_press:
+      - script.execute: motor_stop
+      - switch.turn_off: fogger
+  - platform: template
+    id: fault
+    name: Turning failed
+    device_class: problem
+
+# BTS7960 motor driver: one input per direction, R_EN and L_EN tied to 5 V
+output:
+  - platform: ledc
+    id: motor_over
+    pin: GPIO32
+    frequency: 1000Hz
+  - platform: ledc
+    id: motor_back
+    pin: GPIO33
+    frequency: 1000Hz
+
+switch:
+  - platform: template
+    id: automatic
+    name: Turn automatically
+    optimistic: true
+    restore_mode: RESTORE_DEFAULT_OFF
+  - platform: gpio
+    id: fogger
+    name: Mist
+    pin: GPIO18
+    restore_mode: ALWAYS_OFF
+
+button:
+  - platform: template
+    name: Turn now
+    on_press:
+      - script.execute: turn
+  - platform: template
+    name: Go to the loading position
+    on_press:
+      - if:
+          condition:
+            binary_sensor.is_off: end_loading
+          then:
+            - script.execute: turn_back
+  - platform: template
+    name: Clear the fault
+    on_press:
+      - lambda: id(fault).publish_state(false);
+
+script:
+  - id: motor_stop
+    then:
+      - output.turn_off: motor_over
+      - output.turn_off: motor_back
+
+  # the other way each time; from halfway (after a power cut) always back to the loading position
+  - id: turn
+    mode: single
+    then:
+      - if:
+          condition:
+            binary_sensor.is_on: end_loading
+          then:
+            - script.execute: turn_over
+          else:
+            - script.execute: turn_back
+
+  - id: turn_over
+    mode: single
+    then:
+      - if:
+          condition:
+            and:
+              - binary_sensor.is_off: door_open
+              - lambda: return !id(fault).state;
+              # both end switches at once means a broken wire
+              - lambda: return !(id(end_loading).state && id(end_turned).state);
+              - not:
+                  - script.is_running: turn_back
+          then:
+            - output.set_level: { id: motor_over, level: 90% }
+            - wait_until:
+                condition:
+                  or:
+                    - binary_sensor.is_on: end_turned
+                    - binary_sensor.is_on: door_open
+                timeout: ${max_turn_time}
+            - script.execute: motor_stop
+            - script.execute:
+                id: check_end
+                reached: !lambda return id(end_turned).state;
+
+  - id: turn_back
+    mode: single
+    then:
+      - if:
+          condition:
+            and:
+              - binary_sensor.is_off: door_open
+              - lambda: return !id(fault).state;
+              - lambda: return !(id(end_loading).state && id(end_turned).state);
+              - not:
+                  - script.is_running: turn_over
+          then:
+            - output.set_level: { id: motor_back, level: 90% }
+            - wait_until:
+                condition:
+                  or:
+                    - binary_sensor.is_on: end_loading
+                    - binary_sensor.is_on: door_open
+                timeout: ${max_turn_time}
+            - script.execute: motor_stop
+            - script.execute:
+                id: check_end
+                reached: !lambda return id(end_loading).state;
+
+  # a turn counts when it reached its switch; an opened door is no fault, anything else is
+  - id: check_end
+    parameters:
+      reached: bool
+    then:
+      - lambda: |-
+          if (reached) {
+            auto now = id(clock_time).now();
+            if (now.is_valid()) id(last_turn_day) = (now.timestamp + now.timezone_offset()) / 86400;
+          } else if (!id(door_open).state) {
+            id(fault).publish_state(true);
+            ESP_LOGE("turner", "End switch not reached: check the chain, the switches and the fuse");
+          }

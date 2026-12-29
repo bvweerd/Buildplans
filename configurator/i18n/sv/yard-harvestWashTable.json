@@ -30,9 +30,6 @@
 "Counter board beside the opening":"Bänkskivebräda bredvid urtaget",
 "do the same at the rear.":"gör likadant baktill.",
 "Do the same with the draining slats, with a spacer of {0} mm.":"Gör likadant med avrinningsribborna, med en distans på {0} mm.",
-"Draining area":"Avrinningsyta",
-"Draining slat":"Avrinningsribba",
-"Draining slats":"Avrinningsribbor",
 "end rails and the shelf rails":"gavelreglar och hyllreglar",
 "Fit the basin bearer between the long rails, then glue and screw the corner cleats flush with the top of rails and bearer.":"Montera bärregeln mellan långsidesreglarna, limma och skruva sedan bärläkterna jäms med överkanten på reglar och bärregel.",
 "Fit the waste and a drain hose.":"Montera ventilen och en avloppsslang.",
@@ -56,9 +53,9 @@
 "Stand the two sides up and screw on the end rails and the shelf end rails":"Res de två sidorna och skruva fast gavelreglarna och hyllans gavelreglar",
 "Stand two legs with the long rails on a flat floor, clamp, check for square and drill for the carriage bolts":"Lägg två ben med långsidesreglarna på ett plant golv, tvinga ihop, kontrollera vinkeln och borra för vagnsbultarna",
 "Table for washing the harvest outdoors":"Bänk för att skölja skörden utomhus",
-"Tap spout":"Kranens pip",
 "the garden hose is clipped on behind the post":"trädgårdsslangen fästs bakom stolpen",
 "the opening must be {0}–{1} mm smaller than its rim on every side.":"urtaget ska vara {0}–{1} mm mindre än kanten på varje sida.",
 "two full crates":"två fulla backar",
 "on a flat floor":"på ett plant golv",
-"Depth set to {d} mm: beside the opening for this basin one board of 145 mm has to be enough.":"Djupet ändrat till {d} mm: bredvid urtaget för den här hon ska en bräda på 145 mm räcka."}
+"Depth set to {d} mm: beside the opening for this basin one board of 145 mm has to be enough.":"Djupet ändrat till {d} mm: bredvid urtaget för den här hon ska en bräda på 145 mm räcka.",
+"cut {0} mm smaller":"kapade {0} mm mindre"}

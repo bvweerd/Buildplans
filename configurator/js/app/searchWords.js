@@ -279,6 +279,11 @@ export const SEARCH_WORDS = {
   leanToGreenhouse: { en: 'lean-to greenhouse against a wall, wall greenhouse, conservatory, polycarbonate, tomatoes', nl: 'aanbouwkas tegen de muur, muurkas, leunkas, serre, polycarbonaat, tomaten', sv: 'väggväxthus, växthus mot vägg, anlehnväxthus, kanalplast, tomater' },
   huntingHide: { en: 'ground hide for hunting and wildlife watching, hunting blind, bird hide, photo hide', nl: 'schuilhut voor jacht en natuur, jachthut, vogelkijkhut, fotohut, observatiehut', sv: 'gömsle för jakt och naturfoto, jaktkoja, fågelgömsle, fotogömsle, smygjakt' },
 
+  // cheese dairy
+  cheesePress: { en: 'cheese press with lever, dairy, curd, cheese making, mould', nl: 'kaaspers met hefboom, kaas maken, kaasmakerij, wrongel, kaasvorm, zuivel', sv: 'ostpress med hävarm, ystning, göra ost, mejeri, ostform' },
+  cheeseDrainTable: { en: 'cheese draining table with whey pans, curd, dairy, cheese making', nl: 'uitlektafel voor kaas met weibakken, kaas maken, kaasmakerij, wrongel, wei, zuivel', sv: 'avrinningsbord för ost med vasslekantiner, ystning, vassle, mejeri' },
+  cheeseRack: { en: 'cheese ripening rack with loose planks, cheese shelves, ageing, cheese cave', nl: 'kaasrek met losse planken, rijpen, kaasplanken, kaasopslag, kaasmakerij, kelder', sv: 'osthylla med lösa plankor, lagra ost, ostlager, mognad, källare' },
+  cheeseTurner: { en: 'automatic cheese turning cabinet, cheese turner, ripening, ageing, robot, cheese cave', nl: 'automatische kaaskeerkast, kaas keren, kaas draaien, kaaskeerder, rijpingskast, kaasopslag, kaasmakerij', sv: 'automatiskt ostvändarskåp, vända ost, ostlager, mognadsskåp, lagra ost' },
 };
 
 /** The words for a category (the English name of CATEGORIES is the key): names in the three languages and synonyms. @type {Record<string, { en: string, nl: string, sv: string }>} */

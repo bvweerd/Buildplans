@@ -206,4 +206,5 @@
 "Lay the joists {0} × {1} on the ring beams (± {2} centres, edge joists on the roof edge) and fix every joist with a screw and a storm anchor.":"Lägg bjälkarna {0} × {1} på ringbalkarna (± {2} c/c, kantbalkar vid takkanten) och fäst varje bjälke med en skruv och ett takstolsankare.",
 "the carport is too short for a storage of at least {0} mm plus an open part.":"carporten är för kort för ett förråd på minst {0} mm plus en öppen del.",
 "with {0} × {1} the joists do not reach the span at this snow load.":"med {0} × {1} klarar bjälkarna inte spännvidden vid denna snölast.",
-"inside ± {0} mm high":"invändigt ± {0} mm högt"}
+"inside ± {0} mm high":"invändigt ± {0} mm högt",
+"Stub shaft":"Axeltapp"}

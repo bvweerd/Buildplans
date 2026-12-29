@@ -30,9 +30,6 @@
 "Counter board beside the opening":"Werkbladplank naast de opening",
 "do the same at the rear.":"doe hetzelfde achter.",
 "Do the same with the draining slats, with a spacer of {0} mm.":"Doe hetzelfde met de uitleklatten, met een afstandhouder van {0} mm.",
-"Draining area":"Uitlekvlak",
-"Draining slat":"Uitleklat",
-"Draining slats":"Uitleklatten",
 "end rails and the shelf rails":"eindregels en de plankregels",
 "Fit the basin bearer between the long rails, then glue and screw the corner cleats flush with the top of rails and bearer.":"Zet de draagregel tussen de langsregels en lijm en schroef daarna de klossen gelijk met de bovenkant van regels en draagregel.",
 "Fit the waste and a drain hose.":"Monteer de plug en een afvoerslang.",
@@ -56,9 +53,9 @@
 "Stand the two sides up and screw on the end rails and the shelf end rails":"Zet de twee zijkanten rechtop en schroef de eindregels en de eindregels van de plank vast",
 "Stand two legs with the long rails on a flat floor, clamp, check for square and drill for the carriage bolts":"Zet twee poten met de langsregels op een vlakke vloer, klem, controleer op haaks en boor voor de slotbouten",
 "Table for washing the harvest outdoors":"Tafel om de oogst buiten te wassen",
-"Tap spout":"Uitloop van de kraan",
 "the garden hose is clipped on behind the post":"de tuinslang wordt achter de paal geklemd",
 "the opening must be {0}–{1} mm smaller than its rim on every side.":"de opening moet aan elke kant {0}–{1} mm kleiner zijn dan de rand.",
 "two full crates":"twee volle kratten",
 "on a flat floor":"op een vlakke vloer",
-"Depth set to {d} mm: beside the opening for this basin one board of 145 mm has to be enough.":"Diepte op {d} mm gezet: naast de opening voor deze bak moet één plank van 145 mm genoeg zijn."}
+"Depth set to {d} mm: beside the opening for this basin one board of 145 mm has to be enough.":"Diepte op {d} mm gezet: naast de opening voor deze bak moet één plank van 145 mm genoeg zijn.",
+"cut {0} mm smaller":"{0} mm kleiner gezaagd"}

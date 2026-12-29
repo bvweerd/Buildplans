@@ -93,4 +93,5 @@
 "every {0} mm (end bays {1}; half a polycarbonate sheet of {2} per bay), {3} × {4}, collar ties and {5} cross ties":"om de {0} mm (eindvakken {1}; een halve kanaalplaat van {2} per vak), {3} × {4}, hanenbalken en {5} dwarsverbindingen",
 "every {0} mm (end bays {1}; half a polycarbonate sheet of {2} per bay), {3} × {4}, cross ties and {5} cross ties":"om de {0} mm (eindvakken {1}; een halve kanaalplaat van {2} per vak), {3} × {4}, hanenbalken en {5} dwarsverbindingen",
 "{0} × every {1} mm (end bays {2}; a half multiwall sheet of {3} per bay), {4} × {5}, collar beams and {6} cross ties":"{0} × om de {1} mm (eindvakken {2}; een halve kanaalplaat van {3} per vak), {4} × {5}, hanenbalken en {6} dwarsverbindingen",
-"{0} × every {1} mm (end bays {2}; a whole multiwall sheet of {3} per bay), {4} × {5}, collar beams and {6} cross ties":"{0} × om de {1} mm (eindvakken {2}; een hele kanaalplaat van {3} per vak), {4} × {5}, hanenbalken en {6} dwarsverbindingen"}
+"{0} × every {1} mm (end bays {2}; a whole multiwall sheet of {3} per bay), {4} × {5}, collar beams and {6} cross ties":"{0} × om de {1} mm (eindvakken {2}; een hele kanaalplaat van {3} per vak), {4} × {5}, hanenbalken en {6} dwarsverbindingen",
+"cut {0} mm smaller":"{0} mm kleiner gezaagd"}
