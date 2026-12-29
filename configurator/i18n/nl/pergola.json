@@ -38,8 +38,6 @@
 "assemble on the ground":"op de grond in elkaar zetten",
 "with the ground anchor cast in":"met het grondanker mee ingestort",
 "posts {0}×{1}, double top beams {2}×{3} on either side of the posts (carriage bolts), joists {4}×{5} on top, knee braces of {6}° against racking.":"palen {0}×{1}, dubbele bovenbalken {2}×{3} aan weerszijden van de palen (slotbouten), liggers {4}×{5} erop, korbelen (schoren) van {6}° tegen scheefstand.",
-"assemble it flat":"zet het plat liggend in elkaar",
-"Assemble the steps":"Zet de trap in elkaar",
 "person during maintenance":"persoon bij onderhoud",
 "person doing maintenance":"persoon onderhoud",
 "rails between the posts":"regels tussen de palen",
@@ -55,4 +53,5 @@
 "Posts on concrete footings or ground screws with post base (stolpsko). A pergola catches a lot of wind once climbing plants or fabric are on it – do not omit the knee braces.":"Palen op betonpoeren of grondschroeven met paalvoet (stolpsko). Een pergola vangt veel wind als er klimplanten of doek op komen – korbelen niet weglaten.",
 "then raise":"daarna overeind zetten",
 "At the intermediate arches, screw the cross tie ({0} × {1}) against the side while it is still on the jig, {2} screws per side into the block, at {3} mm height: then the arch also keeps its shape while you raise it.":"Schroef bij de tussenbogen de dwarslat ({0} × {1}) tegen de zijkant terwijl de boog nog op de mal ligt, {2} schroeven per kant in het klosje, op {3} mm hoogte: dan houdt de boog ook zijn vorm bij het oprichten.",
-"At the intermediate arches, put the double cross tie ({0} × {1}) against the arch on both sides while it is still on the jig, {2} carriage bolt M{3} per side through the block, at {4} mm height: then the arch also keeps its shape while you raise it.":"Zet bij de tussenbogen de dubbele dwarslat ({0} × {1}) nog op de mal aan beide kanten tegen de boog, {2} slotbout M{3} per kant door het klosje, op {4} mm hoogte: dan houdt de boog ook bij het oprichten zijn vorm."}
+"At the intermediate arches, put the double cross tie ({0} × {1}) against the arch on both sides while it is still on the jig, {2} carriage bolt M{3} per side through the block, at {4} mm height: then the arch also keeps its shape while you raise it.":"Zet bij de tussenbogen de dubbele dwarslat ({0} × {1}) nog op de mal aan beide kanten tegen de boog, {2} slotbout M{3} per kant door het klosje, op {4} mm hoogte: dan houdt de boog ook bij het oprichten zijn vorm.",
+"flush with the posts":"gelijk met de staanders"}

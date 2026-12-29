@@ -1,7 +1,6 @@
 {"Structural timber has rounded edges":"Constructiehout heeft afgeronde randen",
 "plasterboard alone holds nothing.":"gipsplaat alleen houdt niets.",
 "Loose boards with a gap are more durable.":"Losse planken met een spleet zijn duurzamer.",
-"Make two side frames":"Maak twee zijframes",
 "A solid glued top moves ± {0} mm in width per season: fix it with some play":"Massief verlijmd blad werkt ± {0} mm in de breedte per seizoen: bevestig met wat ruimte",
 "Heavy machines":"Zware machines",
 "heavier machines":"zwaardere machines",
@@ -92,4 +91,7 @@
 "oval holes":"ovale gaten",
 "boards with a gap":"planken met een voeg",
 "Plasterboard alone holds nothing.":"Alleen gipsplaat houdt niets.",
-"about {0} kg each":"ongeveer {0} kg per stuk"}
+"about {0} kg each":"ongeveer {0} kg per stuk",
+"% of what they hold":"% van wat ze houden",
+"screwed on from inside":"van binnenuit vastgeschroefd",
+"steel or brick":"staal of baksteen"}

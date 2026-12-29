@@ -16,7 +16,6 @@
 "Värmland":"Värmland",
 "Northern Värmland":"Värmland noord",
 "layers of {0} and {1} boards":"lagen van {0} en {1} planken",
-"outside of the posts":"buitenkant staanders",
 "every {0} mm (end bays {1}; one whole polycarbonate sheet of {2} per bay), {3} × {4}, collar ties and {5} cross ties":"om de {0} mm (eindvakken {1}; een hele kanaalplaat van {2} per vak), {3} × {4}, hanenbalken en {5} dwarsverbindingen",
 "every {0} mm (end bays {1}; one whole polycarbonate sheet of {2} per bay), {3} × {4}, cross ties and {5} cross ties":"om de {0} mm (eindvakken {1}; een hele kanaalplaat van {2} per vak), {3} × {4}, hanenbalken en {5} dwarsverbindingen",
 "Dig two holes {0} mm deep with {1} mm of gravel at the bottom.":"Graaf twee gaten van {0} mm diep met {1} mm grind onderin.",
@@ -125,4 +124,6 @@
 "Width between the posts":"Breedte tussen de palen",
 "Staple the mesh on, then stand them on the footings and hold them with temporary struts.":"Niet het gaas erop, zet ze dan op de poeren en houd ze met tijdelijke schoren vast.",
 "Bottom and shore":"Bodem en oever",
-"Shore sill":"Oeverbalk"}
+"Shore sill":"Oeverbalk",
+"bays of {0} mm":"vakken van {0} mm",
+"mesh on the outside":"gaas aan de buitenkant"}

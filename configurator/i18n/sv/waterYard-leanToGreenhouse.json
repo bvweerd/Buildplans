@@ -78,9 +78,7 @@
 "omitted.":"utelämnad.",
 "every {0} mm (end bays {1}; half a polycarbonate sheet of {2} per bay), {3} × {4}, collar ties and {5} cross ties":"var {0} mm (ändfack {1}; en halv kanalplastskiva på {2} per fack), {3} × {4}, hanbjälkar och {5} tvärförband",
 "every {0} mm (end bays {1}; half a polycarbonate sheet of {2} per bay), {3} × {4}, cross ties and {5} cross ties":"var {0} mm (ändfack {1}; en halv kanalplastskiva på {2} per fack), {3} × {4}, hanbjälkar och {5} tvärförband",
-"top cut to the roof pitch":"överkanten kapad efter taklutningen",
 "pre-drill {0} mm larger.":"förborra {0} mm större.",
-"without pipes":"utan rör",
 "flat on the ground":"plant på marken",
 "between the trimmers":"mellan växelbärarna",
 "Snow on the roof":"Snö på taket",
@@ -158,4 +156,5 @@
 "wind lifts {0} kN":"vinden lyfter {0} kN",
 "windows do not fit between the end bays":"fönster får inte plats mellan ytterfacken",
 "Without roof windows a greenhouse against a sunny wall gets very hot: keep the door open in summer.":"Utan takfönster blir ett växthus mot en solig vägg mycket varmt: håll dörren öppen på sommaren.",
-"wide hole for the screw head":"brett hål för skruvskallen"}
+"wide hole for the screw head":"brett hål för skruvskallen",
+"into the top rail":"in i överregeln"}

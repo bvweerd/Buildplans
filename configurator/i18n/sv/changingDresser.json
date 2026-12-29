@@ -129,7 +129,6 @@
 "per level a beam {0} × {1} front and back, with {2} carriage bolts M{3} to each upright":"per nivå en balk {0} × {1} fram och bak, med {2} slottbultar M{3} i varje stolpe",
 "boards on two support battens":"brädor på två bärläkter",
 "boards on two ledges":"brädor på två reglar",
-"upright boards, {0} mm apart":"stående brädor, {0} mm isär",
 "screw the boards from inside onto the ledges, hinges on the upright or divider.":"skruva brädorna inifrån på reglarna, gångjärn på gaveln eller mellanväggen.",
 "lightly chamfer the edges":"fasa kanterna lätt",
 "screw them on from below through the support battens.":"skruva fast dem underifrån genom bärläkten.",
@@ -158,4 +157,5 @@
 "glued into one panel":"limmade till en skiva",
 "partitions":"mellanväggar",
 "partitions and fronts":"mellanväggar och luckor",
-"Glue the sides, dividers, drawer floors and back rail to the shelf upside down on a flat table":"Limma sidorna, mellanväggarna, lådbottnarna och den bakre regeln på hyllplanet upp och ner på ett plant bord"}
+"Glue the sides, dividers, drawer floors and back rail to the shelf upside down on a flat table":"Limma sidorna, mellanväggarna, lådbottnarna och den bakre regeln på hyllplanet upp och ner på ett plant bord",
+"screwed on from inside":"skruvad inifrån"}

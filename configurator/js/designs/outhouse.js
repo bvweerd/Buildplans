@@ -2,16 +2,15 @@
 // a container or urine-separating insert, emptied from outside through a hatch, and a vent pipe above the roof.
 import { axes, distribution, layer } from '../blocks/basis.js';
 import { fits } from '../blocks/beam.js';
-import { framedDoor } from '../blocks/door.js';
-import { leanRoof } from '../blocks/leanRoof.js';
 import { finishParameter, number, snowParameter, WIND_QP } from '../blocks/parameters.js';
 import { reportPermit } from '../blocks/permit.js';
 import { raisedFloor } from '../blocks/raisedFloor.js';
-import { casingBoards, smallFrame, studs, uprightBoards } from '../blocks/smallWall.js';
+import { inBoards, shellDoor, shellGables, shellRoof, shellWalls } from '../blocks/smallShell.js';
+import { studs } from '../blocks/smallWall.js';
 import { rad } from '../core/geo.js';
 import { GAMMA, rafterLoad } from '../core/loads.js';
 
-const TB = 20, S = 45, OV = 280, OVR = 120, JOIST = 95, BENCH = 560, BOX = 21, KV = { groups: ['structural'] }, PLANED = { groups: ['planed'] };
+const TB = 20, S = 45, JOIST = 95, BENCH = 560, BOX = 21, KV = { groups: ['structural'] }, PLANED = { groups: ['planed'] };
 /** Opening in the seat: Separett Privy 501 asks for 243 × 322 mm (separett.com and berger-camping.com, read 2026-12-26). */
 const HOLE = { w: 250, d: 330 };
 
@@ -35,99 +34,25 @@ export default {
     const zR = (y) => ZF - (y + Y) * ta;                                      // underside of the rafters, on the front rail
     const xs = studs(-X, X, 600), sp = (xs[1] - xs[0]) / 1000, q = rafterLoad({ sk: +p.snow, pitch: p.pitch, g: 0.35, spacing: sp });
     const hS = [95, 120, 145].find((h) => fits(h, S, 2 * Y, (q * ca * ca) / GAMMA.q)) ?? 145;
-    const k = { b, p, X, Y, ta, ca, zF, ZF, ZR: zR(Y - S), zR, xs, sp, q, hS, zb: 82, dw: 650, dh: Math.min(1950, p.frontHeight - S - 70 - 25) };
-    walls(k); roof(k); gables(k); doors(k); seat(k); vent(k); report(k);
+    const k = { b, p, pitch: p.pitch, X, Y, ta, ca, zF, ZF, ZR: zR(Y - S), zR, xs, sp, q, hS, zb: 82, dw: 650, dh: Math.min(1950, p.frontHeight - S - 70 - 25) };
+    shellWalls(k, { front: doorHole(k), rear: hatchHole(k) }); shellRoof(k); shellGables(k); doors(k); seat(k); vent(k); report(k);
   },
 };
 
 /** Clear openings in the frame: door in the front, hatch for the container in the rear wall. */
 const doorHole = (k) => ({ u0: -k.dw / 2, u1: k.dw / 2, z0: k.zF, z1: k.zF + k.dh, door: true });
 const hatchHole = (k) => ({ u0: -240, u1: 240, z0: k.zF, z1: k.zF + k.p.seatHeight - BOX - S, door: true });
-/** The boards leave 20 mm of the studs free: the leaf closes against them. */
-const inBoards = (o) => ({ ...o, u0: o.u0 - 20, u1: o.u1 + 20, z1: o.z1 + 20 });
-
-function walls(k) {
-  const { b, X, Y, ta, ca, zF, ZF, ZR, zR, zb } = k, D = doorHole(k), H = hatchHole(k), drop = S * ta;
-  k.AF = axes(b, { o: [0, -Y, 0], u: [1, 0, 0], v: [0, 1, 0] });
-  k.AB = axes(b, { o: [0, Y, 0], u: [-1, 0, 0], v: [0, -1, 0] });
-  for (const [name, A, o, z1, bevel, top] of /** @type {[string, any, any, number, number, number][]} */ ([['Front wall', k.AF, D, ZF, -drop, zR(-Y) - 2], ['Rear wall', k.AB, H, ZR, drop, zR(Y + TB) - 2]])) {
-    b.begin(name, 'frame 45 × 45, boards screwed from the inside');
-    smallFrame(A, { u0: -X, u1: X, z0: zF, z1, at: studs(-X, X, 600), openings: [o], headerH: 70, floor: 115, bevel });
-    uprightBoards(A, { size: '20x120', u0: -X - TB, u1: X + TB, z0: zb, top: () => top, openings: [inBoards(o)], boardsMeet: true });
-    casingBoards(A, inBoards(o), true, o.z1 - o.z0 < 600 ? { heights: [0.32, 0.72] } : {});
-    b.end();
-  }
-  // side walls: studs under a sloping top rail, between front and rear wall
-  const yi = Y - S, hv = S / ca, zu = (y) => zR(y) - hv;
-  for (const s of [1, -1]) {
-    b.begin('Side wall', 'studs between the bottom rail and a sloping top rail');
-    const A = axes(b, { o: [s * X, 0, 0], u: [0, 1, 0], v: [-s, 0, 0] });
-    A.block('Bottom rail', '45x45', [-yi, 0, zF], [yi, S, zF + S], KV);
-    for (const f of [0.06, 0.5, 0.94]) A.screw([-yi + f * 2 * yi, S / 2, zF + S], [0, 0, -1], { through: S, receive: 115, insertion: 70, type: 'structuralScrew5', label: 'bottom rail–floor' });
-    A.part('Sloping top rail', '45x45', [[-yi, 0, zu(-yi)], [yi, 0, zu(yi)], [yi, 0, zR(yi)], [-yi, 0, zR(-yi)]], [0, 1, 0], [0, 0, 0].map((_, i) => [1, 0, -ta][i]), { ...KV, angleA: k.p.pitch, angleB: k.p.pitch, remark: 'both ends plumb' });
-    const at = [-yi, -S / 2, yi - S];
-    for (const u of at) {
-      A.part('Stud', '45x45', [[u, 0, zF + S], [u + S, 0, zF + S], [u + S, 0, zu(u + S)], [u, 0, zu(u)]], [0, 1, 0], [0, 0, 1], { ...KV, angleB: k.p.pitch, remark: 'top sawn along the roof' });
-      for (const d of [-10, 10]) {
-        A.screw([u + S / 2 + d, S / 2, zF], [0, 0, 1], { through: S, receive: 200, insertion: 50, type: 'structuralScrew5', label: 'bottom rail–stud (from below)' });
-        A.screw([u + S / 2 + d, S / 2, zR(u + S / 2 + d)], [0, 0, -1], { through: hv, receive: 200, insertion: 50, type: 'structuralScrew5', label: 'sloping top rail–stud (from above)' });
-      }
-    }
-    // noggings in thirds: upright boards held every ≤ 750
-    const nZ = Math.ceil((ZR - zF) / 750);
-    for (let i = 1; i < nZ; i++) for (const [j, [u0, u1]] of [[at[0] + S, at[1]], [at[1] + S, at[2]]].entries()) {
-      const z = zF + (i * (ZR - zF)) / nZ - S / 2 + (j ? S : 0);
-      A.block('Nogging', '45x45', [u0, 0, z], [u1, S, z + S], KV);
-      for (const [u, d] of [[u0 - S, 1], [u1 + S, -1]]) A.screw([u, S / 2, z + S / 2], [d, 0, 0], { through: S, receive: u1 - u0, insertion: 50, type: 'structuralScrew5', label: 'stud–nogging' });
-    }
-    for (const e of [1, -1]) for (let i = 0; i < 4; i++) b.screw({ pos: [s * (X - S / 2), e * (yi - S), zF + 130 + (i * (ZR - zF - 330)) / 3], dir: [0, e, 0], through: S, receive: S, insertion: 40, type: 'structuralScrew5', label: 'corner: side wall–front/rear wall' });
-    b.end();
-  }
-}
-
-function roof(k) {
-  const { b, p, X, Y, ca, zR, xs, hS, ZF, ZR } = k, W = Y + TB, hv = hS / ca;
-  k.R = leanRoof(b, { xs, X: X + TB, tc: TB, hS, y0: -W - OV, y1: W + OVR, Y: W, zR, pitch: p.pitch, cover: 'capSheet', fascia: '22x120' });
-  for (const x of xs) for (const s of [-1, 1]) for (const e of [-9, 9]) { const y = s * (Y - S / 2) + e; b.screw({ pos: [x + S / 2 + e, y, zR(y) + hv], dir: [0, 0, -1], through: hv, receive: S, insertion: 38, type: 'structuralScrew6', label: 'rafter–top rail (from above)' }); }
-  // end rafters also on the sloping rails of the side walls
-  for (const x of [xs[0], xs.at(-1)]) for (const f of [-0.5, 0.5]) { const y = f * Y; b.screw({ pos: [x + S / 2, y, zR(y) + hv], dir: [0, 0, -1], through: hv, receive: S / ca, insertion: 38, type: 'structuralScrew6', label: 'end rafter–sloping top rail (from above)' }); }
-  for (let i = 0; i + 1 < xs.length; i++) for (const [s, z] of [[-1, ZF], [1, ZR]]) {
-    const a = xs[i] + S, c = xs[i + 1], y = s * (Y - S / 2);
-    const ya = y - S / 2, zt = z + 70 - S * k.ta, up = [0, 0, -S * k.ta], o = [0, 0, 0];   // underside planed like the top of the rail
-    b.part({ name: 'Eaves blocking', section: '45x70', ...KV, poly: [[a, ya, zR(ya)], [c, ya, zR(ya)], [c, ya, zt], [a, ya, zt]], translate: [up, up, o, o], n: [0, 1, 0], as: [1, 0, 0], w: 70, remark: 'between the rafters on the top rail; staple insect mesh over the slit above it' });
-    for (const f of [0.2, 0.8]) b.screw({ pos: [a + f * (c - a), y, zt], dir: [0, 0, -1], through: zt - zR(y), receive: S, insertion: 32, type: 'structuralScrew5', label: 'blocking–top rail' });
-    // the slit above the block, on its outer face
-    const yo = s * Y, zo = zt - (s > 0 ? S * k.ta : 0), zr = zR(yo) + hv - 1;
-    b.cladding({ name: 'Insect mesh', poly: [[a, yo, zo - 15], [c, yo, zo - 15], [c, yo, zr], [a, yo, zr]], n: [0, s, 0], as: [1, 0, 0], t: 1, colour: '#8b8f92', kg: 0 });
-  }
-  b.article('insectMesh', Math.ceil(4 * X * 0.15 / 1e2) / 10, 'over the slits under the roof at the front and rear');
-}
-
-function gables(k) {
-  const { b, X, Y, R } = k;
-  for (const s of [1, -1]) {
-    b.begin('Side cladding', 'boards cut along the roof, screwed from the inside');
-    uprightBoards(axes(b, { o: [s * X, 0, 0], u: [0, 1, 0], v: [-s, 0, 0] }), { size: '20x120', u0: -Y, u1: Y, z0: k.zb, top: (y) => R.zB(y) - 2, under: k.hS / k.ca, boardsMeet: true });
-    b.end();
-  }
-}
 
 /** Front door and rear hatch: boards with a frame, closing against the studs. */
 function doors(k) {
   const { b, zF } = k;
-  const leaf = (A, o, note, name, text) => {
-    const u0 = o.u0 + 4, u1 = o.u1 - 5, z0 = o.z0 + 10, z1 = o.z1 - 6;
-    b.begin(name, note);
-    const { yF } = framedDoor(A, { u0, u1, z0, z1, v: 0, size: '20x95', boards: distribution(u0, u1, 95, 2, 'equal').map((q) => [q.a0, q.a1]), hingeExplanation: text });
-    return { u0, u1, z0, z1, yF };
-  };
-  const D = leaf(k.AF, inBoards(doorHole(k)), 'opens outwards; bolt inside, hook outside', 'Door', 'door on the casing'), A = k.AF;
+  const D = shellDoor(b, k.AF, inBoards(doorHole(k)), 'opens outwards; bolt inside, hook outside', 'Door', 'door on the casing'), A = k.AF;
   b.hardware({ id: 'pullHandle', pos: A.p(D.u1 - 47, D.yF, zF + 1000), n: A.d(0, -1, 0), as: A.d(0, 0, 1), size: [150, 30, 30], label: 'door handle' });
   b.hardware({ id: 'pullHandle', pos: A.p(D.u1 - 110, 0, zF + 900), n: A.d(0, 1, 0), as: A.d(0, 0, 1), size: [150, 30, 30], label: 'door handle (inside)' });
   b.hardware({ id: 'towerBolt', pos: A.p(D.u1 - 85, 0, zF + 1100), n: A.d(0, 1, 0), as: A.d(1, 0, 0), size: [100, 30, 12], label: 'sliding bolt (inside)', explanation: 'slides behind a staple on the door stud' });
   b.hardware({ id: 'hasp', pos: A.p(D.u1 + 2, D.yF, zF + 1180), n: A.d(0, -1, 0), as: A.d(1, 0, 0), size: [110, 35, 4], label: 'hasp', explanation: 'keeps the door shut in the wind when nobody is inside; no padlock' });
   b.end();
-  const o = inBoards(hatchHole(k)), H = leaf(k.AB, o, 'for changing the container from outside', 'Rear hatch', 'hatch on the casing'), B = k.AB;
+  const o = inBoards(hatchHole(k)), H = shellDoor(b, k.AB, o, 'for changing the container from outside', 'Rear hatch', 'hatch on the casing'), B = k.AB;
   b.hardware({ id: 'hasp', pos: B.p(H.u1 + 2, H.yF, (H.z0 + H.z1) / 2), n: B.d(0, -1, 0), as: B.d(1, 0, 0), size: [110, 35, 4], label: 'hasp', explanation: 'with a hook, so animals stay out' });
   b.hardware({ id: 'pullHandle', pos: B.p(H.u1 - 47, H.yF, (H.z0 + H.z1) / 2 + 0), n: B.d(0, -1, 0), as: B.d(0, 0, 1), size: [120, 25, 30], label: 'hatch handle' });
   b.end();

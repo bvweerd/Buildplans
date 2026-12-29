@@ -25,8 +25,6 @@
 "back slat from behind":"ruglat van achteren",
 "manufacturer's template":"sjabloon van de fabrikant",
 "low frame rail between them":"spantregel laag ertussen",
-"Heater":"Kachel",
-"Sauna heater":"Saunakachel",
 "upper {0} deep at {1} mm":"bovenste {0} diep op {1} mm",
 "front leg and joist":"voorpoot en ligger",
 "before mounting on the wall":"vóór montage op de wand",
@@ -38,4 +36,5 @@
 "Back rail (on the wall)":"Rugregel (op de wand)",
 "rear leg, front leg and joist(s); lower-bench joist screwed next to it":"achterpoot, voorpoot en ligger(s); onderbank-ligger ernaast geschroefd",
 "Less than {0} cm height difference between the benches: you sit with your knees high.":"Minder dan {0} cm hoogteverschil tussen de banken: je zit met hoge knieën.",
-"warmer and cooler":"warmer en koeler"}
+"warmer and cooler":"warmer en koeler",
+"warmer air":"warmere lucht"}

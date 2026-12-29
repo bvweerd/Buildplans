@@ -15,7 +15,7 @@ export const studs = (a0, a1, c = 600, w = S) => { const n = Math.max(1, Math.ce
 /**
  * Rectangular wall frame: bottom rail (interrupted at a door), top rail, studs at `at`, a nogging rail halfway when the boards
  * would span more than 700, and round every opening two studs, a header (45 × headerH on edge) and, under a window, a sill rail.
- * openings: [{ u0, u1, z0, z1, door? }] (clear size). floor: how much timber lies under the bottom rail.
+ * openings: [{ u0, u1, z0, z1, door? }] (clear size). floor: how much timber lies under the bottom rail (0: nothing, a loose panel).
  * bevel: how much higher the top rail is inside than outside (top planed along a lean-to roof; z1 = its highest edge).
  * topThrough: top rail above the studs is screwed from above (false when something already lies on it).
  */
@@ -28,7 +28,7 @@ export function smallFrame(A, { u0, u1, z0, z1, at, openings = [], headerH = 70,
   for (const [p, q] of rows) {
     A.block('Bottom rail', '45x45', [p, 0, z0], [q, S, z0 + S], G);
     const n = Math.max(2, Math.ceil((q - p) / 500) + 1), ins = Math.min(70, floor - 8);
-    if (q - p > 120) for (let i = 0; i < n; i++) A.screw([p + 60 + (i * (q - p - 120)) / (n - 1), S / 2, z0 + S], [0, 0, -1], { through: S, receive: floor, insertion: ins, type: kskr(S + ins), label: 'bottom rail–floor' });
+    if (floor && q - p > 120) for (let i = 0; i < n; i++) A.screw([p + 60 + (i * (q - p - 120)) / (n - 1), S / 2, z0 + S], [0, 0, -1], { through: S, receive: floor, insertion: ins, type: kskr(S + ins), label: 'bottom rail–floor' });
   }
   if (bevel) { const zo = z1 - Math.max(0, bevel), up = [0, 0, bevel]; A.part('Top rail', '45x45', [[u0, 0, z1 - S], [u1, 0, z1 - S], [u1, 0, zo], [u0, 0, zo]], [0, 1, 0], [1, 0, 0], { ...G, w: S, translate: [[0, 0, 0], [0, 0, 0], up, up], remark: 'top planed along the roof slope' }); }
   else A.block('Top rail', '45x45', [u0, 0, z1 - S], [u1, S, z1], G);

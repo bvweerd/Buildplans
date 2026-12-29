@@ -10,11 +10,7 @@
 "Screw the top boards on from below through the top rails.":"Schroef de bovenplanken van onderaf vast door de bovenregels.",
 "two posts with the runners on them":"twee stijlen met de lopers erop",
 "boards on the top rails":"planken op de bovenregels",
-"assemble it flat":"zet het plat liggend in elkaar",
-"Assemble the steps":"Zet de trap in elkaar",
 "assemble flat on the floor":"plat op de vloer in elkaar zetten",
-"Make every arch on the jig: bend the inner lath against the blocks of the jig (butt joint centred on a block), screw the blocks on by the plan ({0} screws; the long ones at the feet), bend the outer lath over them and screw it from outside into every block. After a few days on the jig the arch keeps its shape.":"Maak elke boog op de mal: buig de binnenlat tegen de klossen (stuik midden op een klosje), schroef de klosjes erop volgens het schema ({0} schroeven; de lange bij de voeten), buig de buitenlat erover en schroef hem van buiten in elk klosje. Na een paar dagen op de mal houdt de boog zijn vorm.",
-"Make every arch half on the jig: bend the inner lath against the blocks of the jig (butt joint centred on a block), screw the blocks on by the plan ({0} screws; the long ones at the feet and against the ridge face), bend the outer lath over them and screw it from outside into every block. Cut the ridge square in the ridge face. After a few days on the jig the arch keeps its shape.":"Maak elke booghelft op de mal: buig de binnenlat tegen de klossen (stuik midden op een klosje), schroef de klosjes erop volgens het schema ({0} schroeven; de lange bij de voeten en tegen het nokvlak), buig de buitenlat erover en schroef hem van buiten in elk klosje. Zaag de nok loodrecht af in het nokvlak. Na een paar dagen op de mal houdt de boog zijn vorm.",
 "two full crates":"twee volle kratten",
 "Tiers":"Lagen",
 "Clear height per shelf":"Vrije hoogte per plank",
@@ -39,4 +35,5 @@
 "Rack for a cellar or cool room":"Rek voor een kelder of koele ruimte",
 "Shelf length per bay":"Schaplengte per vak",
 "Shelves above each other":"Schappen boven elkaar",
-"the floor is the coldest and dirtiest place":"de vloer is de koudste en vuilste plek"}
+"the floor is the coldest and dirtiest place":"de vloer is de koudste en vuilste plek",
+"{0}–{1} °C and {2} % humidity.":"{0}–{1} °C en {2} % luchtvochtigheid."}

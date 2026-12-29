@@ -40,7 +40,6 @@
 "For each A-frame lay two legs on a flat floor.":"Lägg för varje A-ram två ben på ett plant golv.",
 "Glue and screw a corner block on the inside of each corner: {0} screws into the apron, {1} into the leg.":"Limma och skruva en hörnkloss på insidan i varje hörn: {0} skruvar i sargen, {1} i benet.",
 "Loose boards with a gap are more durable.":"Lösa brädor med springa håller längre.",
-"Make two side frames":"Bygg två sidoramar",
 "A solid glued top moves ± {0} mm in width per season: fix it with some play":"En massiv limmad skiva rör sig ± {0} mm i bredd per säsong: fäst den med lite spel",
 "Maximum {0} mm seat height.":"Högst {0} mm sitthöjd.",
 "A-frame centre post":"Mittstolpe A-ram",
@@ -97,7 +96,6 @@
 "determines the width of the top":"bestämmer skivans bredd",
 "at the top beam and at the knot":"vid överbalken och vid knuten",
 "outdoors ≥ {0} mm so water drains away":"utomhus ≥ {0} mm så att vattnet rinner av",
-"outside of the posts":"stolparnas utsida",
 "comfortable is {0}–{1} mm.":"bekvämt är {0}–{1} mm.",
 "check the dimensions {0} mm (feet) and heights against the drawing.":"kontrollera måtten {0} mm (fötter) och höjder mot ritningen.",
 "check for square by measuring the diagonals.":"kontrollera vinkeln genom att mäta diagonalerna.",
@@ -238,4 +236,5 @@
 "Passage cross batten":"Passagens tvärregel",
 "Passage post":"Passagens stolpe",
 "Passage rail":"Passagens regel",
-"boards with a gap":"brädor med springa"}
+"boards with a gap":"brädor med springa",
+"Heaviest carcass":"Tyngsta slaktkropp"}

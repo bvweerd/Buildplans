@@ -2,10 +2,6 @@
 "frame {0} × {1} with the opening":"stomme {0} × {1} med öppningen",
 "lower corners bevelled {0}°":"nedre hörn fasade {0}°",
 "wide and {0} mm high":"bred och {0} mm hög",
-"folded {0} mm over the edges and clamped by the drip edge":"viks {0} mm över kanterna och kläms fast av droppkanten",
-"top cut to the roof pitch":"överkanten kapad efter taklutningen",
-"top edge bevelled to the roof pitch":"överkanten fasad efter taklutningen",
-"top in the roof plane":"överkanten i takplanet",
 "{0}–{1} cm above the ground":"{0}–{1} cm över marken",
 "A mailbox of at least {0} mm high, {1} mm wide and {2} mm deep takes a large letter flat":"I en brevlåda som är minst {0} mm hög, {1} mm bred och {2} mm djup får ett stort brev plats utan att vikas",
 "Add name and address.":"Sätt dit namn och adress.",
@@ -33,7 +29,4 @@
 "PostNord":"PostNord",
 "Trafikverket":"Trafikverket",
 "with the anchor rod in the wet concrete footing":"med ankarjärnet i den våta betongplinten",
-"post {0} mm above ground":"stolpe {0} mm över marken",
-"EPDM in one piece and a drip edge":"EPDM i ett stycke och en droppkant",
-"bevelled to the roof pitch":"fasad till taklutningen",
-"EPDM in one piece and a drip edge all round":"EPDM i ett stycke och droppbleck runt om"}
+"post {0} mm above ground":"stolpe {0} mm över marken"}

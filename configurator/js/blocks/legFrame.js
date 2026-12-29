@@ -6,9 +6,9 @@ export const LEG = 70, RAIL = 45;
 
 /**
  * A: axes (u = length, v = depth, z up), the frame is 2X × 2Y outside; top: top of the legs; rails: rings of rails, each
- * { name, z (underside), h (95 or 70) }.
+ * { name, z (underside), h (95 or 70), open (no rail at the front) }.
  * @param {any} A
- * @param {{ X: number, Y: number, top: number, rails: { name: string, z: number, h: number }[], remark?: string }} o
+ * @param {{ X: number, Y: number, top: number, rails: { name: string, z: number, h: number, open?: boolean }[], remark?: string }} o
  */
 export function legFrame(A, { X, Y, top, rails, remark }) {
   const yi = Y - RAIL, legU = X - RAIL - LEG;
@@ -17,9 +17,9 @@ export function legFrame(A, { X, Y, top, rails, remark }) {
 }
 
 /** Two rails along the front and rear and two across the ends, at height z (underside); the legs stand inside them. */
-function ring(A, { X, Y, yi, legU }, { name, z, h }) {
+function ring(A, { X, Y, yi, legU }, { name, z, h, open = false }) {
   const { b } = A, section = h > 70 ? '45x95' : '45x70';
-  for (const d of [-1, 1]) {
+  for (const d of open ? [1] : [-1, 1]) {
     const v0 = d < 0 ? -Y : yi;
     A.block(`${name} rail`, section, [-X, v0, z], [X, v0 + RAIL, z + h]);
     for (const e of [-1, 1]) {

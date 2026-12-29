@@ -2,7 +2,6 @@
 "Boxes side by side per bay":"Boxen naast elkaar per vak",
 "The braces make the frame stiff.":"De schoren maken het frame stijf.",
 "Turn the shelf over and lay it on the beams: the ledges fall just behind the beams.":"Draai het legbord om en leg het op de liggers: de klampen vallen net achter de liggers.",
-"Clamp the beams front and back onto the uprights, drill through beam and upright (Ø{0}) and fix them with carriage bolts M{1}":"Klem de liggers voor en achter op de staanders, boor door ligger en staander (Ø{0}) en zet ze met slotbouten M{1} vast",
 "Long side to the front":"Lange kant naar voren",
 "Lay the deck boards on them ({0} mm gap) and screw them on from below through the corner cleats.":"Leg de dekplanken erop ({0} mm spleet) en schroef ze van onderaf door de hoekbalkjes vast.",
 "front beam {0} × {1} × {2}":"voorbalk {0} × {1} × {2}",
@@ -26,7 +25,6 @@
 "for each upright drill {0} dowel holes Ø{1} in the end grain and in the board (dowel points), glue dowels, upright and beam ends and clamp the board until the glue is dry.":"boor per staander {0} deuvelgaten Ø{1} in de kopse kant en in de plank (deuvelpennen), lijm deuvels, staander- en liggerkoppen en klem de plank tot de lijm droog is.",
 "top square and flat":"bovenkant haaks en vlak",
 "wide at the front":"breed aan de voorkant",
-"outside of the posts":"buitenkant staanders",
 "fire hazard":"brandgevaar",
 "deck boards on the beams, screwed from below through corner cleats against the beams":"dekplanken op de liggers, van onderaf door hoekbalkjes tegen de liggers geschroefd",
 "deck boards screwed from below onto two ledges":"dekplanken van onderaf op twee klampen geschroefd",
@@ -49,8 +47,6 @@
 "under the top beam":"onder de bovenste ligger",
 "over the uprights, on glued dowels in the end grain of the uprights and glued to the beams":"over de staanders, op gelijmde deuvels in de kopse kant van de staanders en gelijmd op de liggers",
 "per beam {0} screws":"per ligger {0} schroeven",
-"assemble it flat":"zet het plat liggend in elkaar",
-"Assemble the steps":"Zet de trap in elkaar",
 "boards on two ledges":"planken op twee klampen",
 "two legs crossed":"twee poten gekruist",
 "assemble flat on the floor":"plat op de vloer in elkaar zetten",
@@ -70,4 +66,5 @@
 "{0} × SAMLA {1} l (flat) ({2} × {3} × {4} cm), {5} per bay, {6} mm in between, {7} mm above the lid":"{0} × SAMLA {1} l (plat) ({2} × {3} × {4} cm), {5} per vak, {6} mm ertussen, {7} mm boven het deksel",
 "falls {0} mm behind the beam; round the edges":"valt {0} mm achter de ligger; kanten afronden",
 "with {0} rows SAMLA {1} l the rack becomes taller than {2} m.":"met {0} rijen SAMLA {1} l wordt de stelling hoger dan {2} m.",
-"boards from front to rear":"planken van voor naar achter"}
+"boards from front to rear":"planken van voor naar achter",
+"rack laths crossed":"gekruiste roosterlatten"}

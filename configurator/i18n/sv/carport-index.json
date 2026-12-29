@@ -51,7 +51,6 @@
 "concrete strip footing {0} × {1} all round":"betongband {0} × {1} runt om",
 "cut the top to follow the fall":"kapa ovansidan efter fallet",
 "top following the fall":"ovansidan efter fallet",
-"outside of the posts":"stolparnas utsida",
 "van/camper higher":"buss/husbil högre",
 "cm all round over the roof trim":"cm runt om över takkantlisten",
 "roof {0} mm at the high side":"tak {0} mm på den höga sidan",
@@ -207,4 +206,5 @@
 "the carport is too short for a storage of at least {0} mm plus an open part.":"carporten är för kort för ett förråd på minst {0} mm plus en öppen del.",
 "with {0} × {1} the joists do not reach the span at this snow load.":"med {0} × {1} klarar bjälkarna inte spännvidden vid denna snölast.",
 "inside ± {0} mm high":"invändigt ± {0} mm högt",
-"Stub shaft":"Axeltapp"}
+"Stub shaft":"Axeltapp",
+"high at the front":"hög framtill"}

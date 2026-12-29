@@ -2,10 +2,6 @@
 "frame {0} × {1} with the opening":"frame {0} × {1} met de opening",
 "lower corners bevelled {0}°":"onderhoeken afgeschuind {0}°",
 "wide and {0} mm high":"breed en {0} mm hoog",
-"folded {0} mm over the edges and clamped by the drip edge":"{0} mm over de randen gevouwen en geklemd onder de druiprand",
-"top cut to the roof pitch":"bovenkant afgekort onder de dakhelling",
-"top edge bevelled to the roof pitch":"bovenkant afgeschuind onder de dakhelling",
-"top in the roof plane":"bovenkant in het dakvlak",
 "{0}–{1} cm above the ground":"{0}–{1} cm boven de grond",
 "A mailbox of at least {0} mm high, {1} mm wide and {2} mm deep takes a large letter flat":"In een brievenbus van minstens {0} mm hoog, {1} mm breed en {2} mm diep past een grote brief zonder vouwen",
 "Add name and address.":"Zet naam en adres erop.",
@@ -33,7 +29,4 @@
 "PostNord":"PostNord",
 "Trafikverket":"Trafikverket",
 "with the anchor rod in the wet concrete footing":"met de ankerstaaf in de natte betonpoer",
-"post {0} mm above ground":"paal {0} mm boven de grond",
-"EPDM in one piece and a drip edge":"EPDM uit één stuk en een druipstrip",
-"bevelled to the roof pitch":"afgeschuind op de dakhelling",
-"EPDM in one piece and a drip edge all round":"EPDM uit één stuk en rondom een druiprand"}
+"post {0} mm above ground":"paal {0} mm boven de grond"}

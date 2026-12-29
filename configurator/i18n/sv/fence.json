@@ -72,8 +72,7 @@
 "plumb and {0}° in plan":"lodrätt och {0}° sett ovanifrån",
 "{0} × {1} frame with braces":"ram {0} × {1} med strävor",
 "Värmland ± {0} m":"Värmland ± {0} m",
-"Make every arch on the jig: bend the inner lath against the blocks of the jig (butt joint centred on a block), screw the blocks on by the plan ({0} screws; the long ones at the feet), bend the outer lath over them and screw it from outside into every block. After a few days on the jig the arch keeps its shape.":"Bygg varje båge på mallen: böj innerribban mot klossarna (stöt mitt på en kloss), skruva fast klossarna enligt schemat ({0} skruvar; de långa vid fötterna), böj ytterribban över och skruva den utifrån i varje kloss. Efter några dagar på mallen behåller bågen sin form.",
-"Make every arch half on the jig: bend the inner lath against the blocks of the jig (butt joint centred on a block), screw the blocks on by the plan ({0} screws; the long ones at the feet and against the ridge face), bend the outer lath over them and screw it from outside into every block. Cut the ridge square in the ridge face. After a few days on the jig the arch keeps its shape.":"Bygg varje båghalva på mallen: böj innerribban mot klossarna (stöt mitt på en kloss), skruva fast klossarna enligt schemat ({0} skruvar; de långa vid fötterna och mot nockytan), böj ytterribban över och skruva den utifrån i varje kloss. Kapa nocken vinkelrätt i nockytan. Efter några dagar på mallen behåller bågen sin form.",
 "on the front of the post":"på stolpens framsida",
 "Width between the posts":"Bredd mellan stolparna",
-"two posts in concrete":"två stolpar i betong"}
+"two posts in concrete":"två stolpar i betong",
+"joints on a post":"skarvar på en stolpe"}

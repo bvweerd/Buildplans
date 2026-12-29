@@ -79,7 +79,6 @@
 "with the supplied sliding-door guides":"med de medföljande släpdörrsskenorna",
 "cut-out in the plinth":"urtag i sockeln",
 "ventilation gap at the back":"ventilationsspringa baktill",
-"without pipes":"utan rör",
 "≥ {0} mm in the stud":"≥ {0} mm i regeln",
 "crumbling plaster or hollow blocks need a longer plug or an injection anchor.":"smulande puts eller hålblock kräver en längre plugg eller ett kemankare.",
 "Find the studs with a stud finder or a thin nail and move the screw holes to them":"Leta upp reglarna med en regelsökare eller en tunn spik och flytta skruvhålen dit",
@@ -152,4 +151,6 @@
 "the cabinet weighs a few kilos":"skåpet väger några kilo",
 "takes an A{0} print":"rymmer en A{0}-bild",
 "the beads cover {0} mm of its edge":"listerna täcker {0} mm av kanten",
-"boards screwed on from behind":"brädorna skruvas bakifrån"}
+"boards screwed on from behind":"brädorna skruvas bakifrån",
+"% of what they hold":"% av vad de håller",
+"steel or brick":"stål eller tegel"}

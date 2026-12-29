@@ -51,7 +51,6 @@
 "concrete strip footing {0} × {1} all round":"betonband {0} × {1} rondom",
 "cut the top to follow the fall":"bovenkant mee onder het afschot zagen",
 "top following the fall":"bovenkant onder het afschot",
-"outside of the posts":"buitenkant staanders",
 "van/camper higher":"bus/camper hoger",
 "cm all round over the roof trim":"cm rondom over de daktrim",
 "roof {0} mm at the high side":"dak {0} mm aan de hoge kant",
@@ -209,4 +208,5 @@
 "the carport is too short for a storage of at least {0} mm plus an open part.":"de carport is te kort voor een berging van minstens {0} mm plus een open deel.",
 "with {0} × {1} the joists do not reach the span at this snow load.":"met {0} × {1} halen de balken de overspanning niet bij deze sneeuwlast.",
 "inside ± {0} mm high":"binnenin ± {0} mm hoog",
-"Stub shaft":"Asstomp"}
+"Stub shaft":"Asstomp",
+"high at the front":"hoog aan de voorkant"}

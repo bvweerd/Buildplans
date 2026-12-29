@@ -27,7 +27,6 @@
 "Screw the brace on the back from corner to corner: it keeps the loaded rack from leaning sideways.":"Schroef de schoor van hoek tot hoek op de achterkant: zo zakt het volle rek niet scheef.",
 "Screw the lamp rails between the cross rails, under the shelves, from the outside.":"Schroef de lampregels onder de planken tussen de dwarsregels, van buitenaf.",
 "Turn two eye screws into every lamp rail and hang the lights on cords: close above the seedlings, higher as they grow.":"Draai in elke lampregel twee schroefogen en hang de lampen aan koorden: dicht boven de zaailingen, hoger naarmate ze groeien.",
-"wet trays":"natte trays",
 "Trays of {0} × {1} cm stick out {2} mm at this depth":"Trays van {0} × {1} cm steken bij deze diepte {2} mm uit",
 "smaller trays of {0} × {1} cm fit.":"kleinere trays van {0} × {1} cm passen wel.",
 "Only {0} mm between a shelf and the lamp rail above it: seedlings of tomato and pepper need at least {1} mm.":"Slechts {0} mm tussen een plank en de lampregel erboven: zaailingen van tomaat en paprika hebben minstens {1} mm nodig.",
@@ -50,8 +49,6 @@
 "cross rails at the shelf heights":"dwarsregels op de legbordhoogtes",
 "shelf boards and long rails to length":"legbordplanken en langsregels op lengte",
 "with {0} shelves and {1} mm between them it does not fit any higher.":"met {0} legborden en {1} mm ertussen past het niet hoger.",
-"assemble it flat":"zet het plat liggend in elkaar",
-"Assemble the steps":"Zet de trap in elkaar",
 "boards at the front and back fit between the uprights":"planken aan de voor- en achterkant passen tussen de staanders",
 "assemble flat on the floor":"plat op de vloer in elkaar zetten",
 "round rod Ø{0}":"rondhout Ø{0}",
@@ -59,6 +56,6 @@
 "uprights with cross rails":"staanders met dwarsregels",
 "shelving against the wall":"stelling aan de muur",
 "Shelf full books and lamp":"Legplank vol boeken en lamp",
-"Trays":"Bakjes",
 "Rods per side":"Roeden per kant",
-"about {0} kg each":"ongeveer {0} kg per stuk"}
+"about {0} kg each":"ongeveer {0} kg per stuk",
+"Smoking rods":"Rookstokken"}

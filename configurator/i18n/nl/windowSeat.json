@@ -102,7 +102,6 @@
 "per level a beam {0} × {1} front and back, with {2} carriage bolts M{3} to each upright":"per niveau een ligger {0} × {1} voor en achter, met {2} slotbouten M{3} aan elke staander",
 "boards on two support battens":"planken op twee draaglatten",
 "boards on two ledges":"planken op twee klampen",
-"upright boards, {0} mm apart":"staande planken, {0} mm uit elkaar",
 "screw the boards from inside onto the ledges, hinges on the upright or divider.":"planken van binnenuit op de klampen schroeven, scharnieren op de staander of tussenwand.",
 "lightly chamfer the edges":"randen licht afschuinen",
 "screw them on from below through the support battens.":"schroef ze van onderaf door de draaglatten vast.",
@@ -114,6 +113,8 @@
 "vertical boards {0} mm":"staande planken {0} mm",
 "vertical boards {0} × {1} on the side rails":"staande planken {0} × {1} op de zijregels",
 "vertical boards {0} × {1}, screwed from behind onto uprights, back rails and partitions":"staande planken {0} × {1}, van achteren op staanders, achterregels en tussenwanden geschroefd",
+"Electric heater":"Elektrische kachel",
+"Electric sauna heater":"Elektrische saunakachel",
 "screwed from below into the shelf":"van onderaf in de legplank geschroefd",
 "screwed from below into the top":"van onderaf in het bovenblad geschroefd",
 "vertical boards {0} × {1}":"verticale planken {0} × {1}",
@@ -197,4 +198,5 @@
 "partitions":"tussenschotten",
 "partitions and fronts":"tussenschotten en fronten",
 "Glue the sides, dividers, drawer floors and back rail to the shelf upside down on a flat table":"Lijm de zijden, tussenschotten, ladebodems en achterregel ondersteboven op de plank op een vlakke tafel",
-"boards screwed on from inside":"planken van binnenuit vastgeschroefd"}
+"boards screwed on from inside":"planken van binnenuit vastgeschroefd",
+"screwed on from inside":"van binnenuit vastgeschroefd"}

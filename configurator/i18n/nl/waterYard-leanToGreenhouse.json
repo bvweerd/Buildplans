@@ -78,9 +78,7 @@
 "omitted.":"weggelaten.",
 "every {0} mm (end bays {1}; half a polycarbonate sheet of {2} per bay), {3} × {4}, collar ties and {5} cross ties":"om de {0} mm (eindvakken {1}; een halve kanaalplaat van {2} per vak), {3} × {4}, hanenbalken en {5} dwarsverbindingen",
 "every {0} mm (end bays {1}; half a polycarbonate sheet of {2} per bay), {3} × {4}, cross ties and {5} cross ties":"om de {0} mm (eindvakken {1}; een halve kanaalplaat van {2} per vak), {3} × {4}, hanenbalken en {5} dwarsverbindingen",
-"top cut to the roof pitch":"bovenkant afgekort onder de dakhelling",
 "pre-drill {0} mm larger.":"boor {0} mm ruimer voor.",
-"without pipes":"zonder leidingen",
 "flat on the ground":"plat op de grond",
 "between the trimmers":"tussen de trimmers",
 "Snow on the roof":"Sneeuw op het dak",
@@ -158,4 +156,5 @@
 "wind lifts {0} kN":"wind tilt {0} kN",
 "windows do not fit between the end bays":"ramen passen niet tussen de eindvakken",
 "Without roof windows a greenhouse against a sunny wall gets very hot: keep the door open in summer.":"Zonder dakramen wordt een kas tegen een zonnige muur erg heet: houd in de zomer de deur open.",
-"wide hole for the screw head":"wijd gat voor de schroefkop"}
+"wide hole for the screw head":"wijd gat voor de schroefkop",
+"into the top rail":"in de bovenregel"}

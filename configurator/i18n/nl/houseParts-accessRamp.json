@@ -136,6 +136,8 @@
 "stronger":"sterker",
 "between the flats":"tussen de zijden",
 "footings below the frost line":"poeren onder de vorstgrens",
+"Electric heater":"Elektrische kachel",
+"Electric sauna heater":"Elektrische saunakachel",
 "Footings below the frost line":"Poeren onder de vorstgrens",
 "foot of {0} kg":"voet van {0} kg",
 "clear between the flats":"vrij tussen de zijden",
@@ -143,4 +145,5 @@
 "so water runs off":"zodat water eraf loopt",
 "plumb and {0}° in plan":"loodrecht en in bovenaanzicht {0}°",
 "Ladder handrail":"Leuning van de trap",
-"Ladder handrail foot":"Voet van de trapleuning"}
+"Ladder handrail foot":"Voet van de trapleuning",
+"joints on a post":"naden op een staander"}

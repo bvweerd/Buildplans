@@ -136,6 +136,8 @@
 "stronger":"starkare",
 "between the flats":"mellan sidorna",
 "footings below the frost line":"plintar under tjäldjupet",
+"Electric heater":"Elaggregat",
+"Electric sauna heater":"Elektriskt bastuaggregat",
 "Footings below the frost line":"Plintar under tjäldjupet",
 "foot of {0} kg":"fot på {0} kg",
 "clear between the flats":"fritt mellan sidorna",
@@ -143,4 +145,5 @@
 "so water runs off":"så att vattnet rinner av",
 "plumb and {0}° in plan":"lodrätt och {0}° sett ovanifrån",
 "Ladder handrail":"Stegens ledstång",
-"Ladder handrail foot":"Fot för stegens ledstång"}
+"Ladder handrail foot":"Fot för stegens ledstång",
+"joints on a post":"skarvar på en stolpe"}

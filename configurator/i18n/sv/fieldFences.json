@@ -16,7 +16,6 @@
 "Värmland":"Värmland",
 "Northern Värmland":"Norra Värmland",
 "layers of {0} and {1} boards":"lager av {0} och {1} brädor",
-"outside of the posts":"stolparnas utsida",
 "every {0} mm (end bays {1}; one whole polycarbonate sheet of {2} per bay), {3} × {4}, collar ties and {5} cross ties":"var {0} mm (ändfack {1}; en hel kanalplastskiva på {2} per fack), {3} × {4}, hanbjälkar och {5} tvärförband",
 "every {0} mm (end bays {1}; one whole polycarbonate sheet of {2} per bay), {3} × {4}, cross ties and {5} cross ties":"var {0} mm (ändfack {1}; en hel kanalplastskiva på {2} per fack), {3} × {4}, hanbjälkar och {5} tvärförband",
 "Dig two holes {0} mm deep with {1} mm of gravel at the bottom.":"Gräv två hål, {0} mm djupa, med {1} mm grus i botten.",
@@ -125,4 +124,6 @@
 "Width between the posts":"Bredd mellan stolparna",
 "Staple the mesh on, then stand them on the footings and hold them with temporary struts.":"Klamra fast nätet, res sedan väggarna på plintarna och staga dem tillfälligt.",
 "Bottom and shore":"Botten och strand",
-"Shore sill":"Strandsyll"}
+"Shore sill":"Strandsyll",
+"bays of {0} mm":"fack om {0} mm",
+"mesh on the outside":"nät på utsidan"}

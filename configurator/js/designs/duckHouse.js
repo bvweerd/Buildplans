@@ -4,10 +4,9 @@
 // Floor area: SJVFS 2019:23 chapter 6, table 15 (lagen.nu, read 2026-12-27), breeding birds kept indoors only: at most 2 ducks
 // or 1 goose per m². The table is written for farm poultry; the figure for birds that also go out is twice as high. We size for
 // indoors only, so the birds still fit when they have to stay in (bird flu).
-import { axes, bevelledSurface, distribution } from '../blocks/basis.js';
-import { distributeBoards } from '../blocks/distribute.js';
-import { framedDoor } from '../blocks/door.js';
+import { bevelledSurface, distribution } from '../blocks/basis.js';
 import { hutWalls } from '../blocks/hut.js';
+import { cleaningDoor, rampDoor } from '../blocks/hutDoors.js';
 import { finishParameter, number, snowParameter } from '../blocks/parameters.js';
 import { FLOOR_BOARD as TB, raisedFloor } from '../blocks/raisedFloor.js';
 import { dripEdge, roofArticles, roofCovering } from '../blocks/roof.js';
@@ -41,7 +40,7 @@ export default {
     const zr = (y) => zF + bird.height + (Y - y) * ta;
     const k = { b, p, bird, n, area, W, D, X, Y, zF, ta, ca, sa, zr, slope: SLOPE };
     raisedFloor(b, { X, Y });
-    walls(k); ramp(k); cleaningDoor(k); roof(k); report(k);
+    walls(k); rampDoor(k); cleaningDoor(k); roof(k); report(k);
   },
 };
 
@@ -56,46 +55,6 @@ function walls(k) {
   b.cladding({ name: 'Ventilation mesh', poly: [[-X, -Y - 1, za], [X, -Y - 1, za], [X, -Y - 1, zc], [-X, -Y - 1, zc]], n: [0, -1, 0], as: [1, 0, 0], t: 1, colour: '#8c9196', kg: 0.3, seeThrough: 0.6, mesh: true });
   b.article('chickenWire', Math.ceil((2 * X * (zc - za)) / 1e5 + 1) / 10, 'ventilation strip high in the front wall, stapled every 5 cm to the frame');
   b.article('meshStaples', 1, 'ventilation mesh');
-}
-
-/** The front door folds down on two hinges and is the ramp: upright boards with rungs on the side that faces up. */
-function ramp(k) {
-  const { b, Y, zF, open } = k;
-  const u0 = open.u0 - 25, u1 = open.u1 + 25, z1 = open.z1 + 30, y0 = -Y - TB - 22, y1 = -Y - TB;
-  const boards = distributeBoards(u0, u1, 120, 2, 60);
-  b.begin('Ramp door', 'boards with rungs inside; hinged at the bottom, it folds down as the ramp');
-  for (const r of boards) b.block({ name: 'Ramp door board', section: '22x120', groups: ['panel'], rip: r.rip, ripCuts: r.rip ? 1 : 0, min: [r.a0, y0, zF], max: [r.a1, y1, z1], remark: 'untreated inside' });
-  const c0 = open.u0 + 5, c1 = open.u1 - 5;
-  for (let z = zF + 50; z + 45 < open.z1 - 10; z += 110) {
-    b.block({ name: 'Ramp rung', section: '28x45', groups: ['batten'], min: [c0, y1, z], max: [c1, y1 + 28, z + 45], remark: 'on the inside face' });
-    for (const r of boards) {
-      const a = Math.max(r.a0, c0) + 9, c = Math.min(r.a1, c1) - 9;
-      for (const x of c - a >= 25 ? [a, c] : c >= a ? [(a + c) / 2] : []) b.screw({ pos: [x, y1 + 28, z + 22.5], dir: [0, -1, 0], through: 28, receive: 22, insertion: 14, type: 'deckScrew', label: 'rung–ramp door' });
-    }
-  }
-  for (const s of [-1, 1]) {
-    const x = s * (open.u1 - 70);
-    b.hardware({ id: 'teeHinge', pos: [x, y0, zF + 150], n: [0, -1, 0], as: [0, 0, 1], hingeAxis: [1, 0, 0], group: 'ramp', pin: [x, y0, zF], size: [300, 40, 3], label: 'T-hinge', explanation: 'long leaf up the ramp door, short leaf on the threshold boards below it' });
-    b.hardware({ id: 'hasp', pos: [s * (open.u1 - 20), y0, open.z1 - 40], n: [0, -1, 0], as: [0, 0, 1], size: [100, 35, 4], label: 'hasp', explanation: 'two hasps hold the ramp door closed, each with a carabiner (a fox opens a simple hook)' });
-  }
-  b.article('carabiner', 2, 'through the eyes of the two hasps of the ramp door');
-  b.hardware({ id: 'pullHandle', pos: [0, y0, open.z1 - 40], n: [0, -1, 0], as: [1, 0, 0], size: [150, 25, 4], label: 'handle', explanation: 'to lift the ramp door' });
-  b.end();
-}
-
-/** Door over most of the rear wall, to muck out straight from the floor. */
-function cleaningDoor(k) {
-  const { b, Y, zF, rear } = k;
-  const A = axes(b, { o: [0, Y + TB, 0], u: [-1, 0, 0], v: [0, -1, 0] });
-  const u0 = rear.u0 - 30, u1 = rear.u1 + 30, z0 = zF - 20, z1 = rear.z1 + 30;
-  b.begin('Cleaning door', 'overlay door with the frame on the inside, T-hinges at one side, a hasp at the other');
-  const boards = distributeBoards(u0, u1, 95, 2, 40).map((r) => /** @type {[number, number]} */ ([r.a0, r.a1]));
-  framedDoor(A, { u0, u1, z0, z1, v: 0, size: '22x95', boards, casing: 'inside', casingU: [rear.u0 + 4, rear.u1 - 4], casingZ: [zF + 8, rear.z1 - 8], hingeLeft: true, hingeExplanation: 'on the rails; short leaf on the wall boards beside the door' });
-  const zm = (z0 + z1) / 2;
-  b.hardware({ id: 'hasp', pos: A.p(u1 - 40, -22, zm), n: A.d(0, -1, 0), as: A.d(1, 0, 0), size: [70, 35, 4], label: 'hasp', explanation: 'cleaning door closed with a carabiner' });
-  b.hardware({ id: 'pullHandle', pos: A.p(u1 - 45, -22, zm + 90), n: A.d(0, -1, 0), as: A.d(0, 0, 1), size: [130, 25, 4], label: 'handle' });
-  b.article('carabiner', 1, 'through the eye of the hasp of the cleaning door');
-  b.end();
 }
 
 /** Fixed roof: thick boards down the slope on the top rails of the front and rear wall, felt and drip edges. */

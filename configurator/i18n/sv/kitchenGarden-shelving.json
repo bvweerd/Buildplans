@@ -27,7 +27,6 @@
 "Screw the brace on the back from corner to corner: it keeps the loaded rack from leaning sideways.":"Skruva strävan på baksidan från hörn till hörn: då lutar inte den fulla hyllan åt sidan.",
 "Screw the lamp rails between the cross rails, under the shelves, from the outside.":"Skruva fast lampreglarna mellan tvärreglarna, under hyllorna, utifrån.",
 "Turn two eye screws into every lamp rail and hang the lights on cords: close above the seedlings, higher as they grow.":"Skruva i två ögleskruvar i varje lampregel och häng lamporna i snören: tätt ovanför plantorna, högre när de växer.",
-"wet trays":"blöta brätten",
 "Trays of {0} × {1} cm stick out {2} mm at this depth":"Brätten på {0} × {1} cm sticker ut {2} mm vid det här djupet",
 "smaller trays of {0} × {1} cm fit.":"mindre brätten på {0} × {1} cm får plats.",
 "Only {0} mm between a shelf and the lamp rail above it: seedlings of tomato and pepper need at least {1} mm.":"Bara {0} mm mellan ett hyllplan och lampregeln ovanför: plantor av tomat och paprika behöver minst {1} mm.",
@@ -50,8 +49,6 @@
 "cross rails at the shelf heights":"tvärreglar i hyllhöjderna",
 "shelf boards and long rails to length":"hyllbrädor och långreglar till längd",
 "with {0} shelves and {1} mm between them it does not fit any higher.":"med {0} hyllplan och {1} mm emellan ryms den inte högre.",
-"assemble it flat":"montera den liggande",
-"Assemble the steps":"Montera trappan",
 "boards at the front and back fit between the uprights":"brädorna fram och bak passar mellan stolparna",
 "assemble flat on the floor":"montera plant på golvet",
 "round rod Ø{0}":"rundstav Ø{0}",
@@ -59,6 +56,6 @@
 "uprights with cross rails":"stolpar med tvärreglar",
 "shelving against the wall":"hylla mot väggen",
 "Shelf full books and lamp":"Hylla full med böcker och lampa",
-"Trays":"Lådor",
 "Rods per side":"Stänger per sida",
-"about {0} kg each":"cirka {0} kg vardera"}
+"about {0} kg each":"cirka {0} kg vardera",
+"Smoking rods":"Rökstänger"}

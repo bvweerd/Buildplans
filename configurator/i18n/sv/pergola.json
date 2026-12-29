@@ -38,8 +38,6 @@
 "assemble on the ground":"montera på marken",
 "with the ground anchor cast in":"med markankaret ingjutet",
 "posts {0}×{1}, double top beams {2}×{3} on either side of the posts (carriage bolts), joists {4}×{5} on top, knee braces of {6}° against racking.":"stolpar {0}×{1}, dubbla överbalkar {2}×{3} på var sida av stolparna (slottbultar), bjälkar {4}×{5} ovanpå, snedsträvor i {6}° mot snedställning.",
-"assemble it flat":"montera den liggande",
-"Assemble the steps":"Montera trappan",
 "person during maintenance":"person vid underhåll",
 "person doing maintenance":"person vid underhåll",
 "rails between the posts":"reglar mellan stolparna",
@@ -54,4 +52,5 @@
 "flat on the ground":"plant på marken",
 "then raise":"res sedan upp den",
 "At the intermediate arches, screw the cross tie ({0} × {1}) against the side while it is still on the jig, {2} screws per side into the block, at {3} mm height: then the arch also keeps its shape while you raise it.":"Skruva vid mellanbågarna tvärribban ({0} × {1}) mot sidan medan bågen ligger kvar på mallen, {2} skruvar per sida i klossen, på {3} mm höjd: då behåller bågen formen även när du reser den.",
-"At the intermediate arches, put the double cross tie ({0} × {1}) against the arch on both sides while it is still on the jig, {2} carriage bolt M{3} per side through the block, at {4} mm height: then the arch also keeps its shape while you raise it.":"Sätt vid mellanbågarna den dubbla tvärslån ({0} × {1}) mot bågen på båda sidor medan den ligger på mallen, {2} slottbult M{3} per sida genom klossen, på {4} mm höjd: då behåller bågen formen även när den reses."}
+"At the intermediate arches, put the double cross tie ({0} × {1}) against the arch on both sides while it is still on the jig, {2} carriage bolt M{3} per side through the block, at {4} mm height: then the arch also keeps its shape while you raise it.":"Sätt vid mellanbågarna den dubbla tvärslån ({0} × {1}) mot bågen på båda sidor medan den ligger på mallen, {2} slottbult M{3} per sida genom klossen, på {4} mm höjd: då behåller bågen formen även när den reses.",
+"flush with the posts":"i liv med stolparna"}

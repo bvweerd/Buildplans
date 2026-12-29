@@ -109,6 +109,7 @@ import foldingClothesHorse from './foldingClothesHorse.js';
 import keyCabinet from './keyCabinet.js';
 import monitorRiser from './monitorRiser.js';
 import { designs as cheese } from './cheese/index.js';
+import { designs as homestead } from './homestead/index.js';
 
 import { CATEGORIES } from './categories.js';
 export { CATEGORIES };
@@ -144,6 +145,7 @@ export const designs = [
   batBox, hedgehogHouse, duckHouse, chickenRun, outdoorCatHouse, dogBed,
   recyclingCabinet, broomCabinet, pantryCabinet, laundryHamper, foldingClothesHorse, keyCabinet, monitorRiser,
   ...cheese,
+  ...homestead,
 ];
 
 /** Checks on loading whether every design has the fields the rest of the app expects. */

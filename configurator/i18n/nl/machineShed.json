@@ -14,7 +14,6 @@
 "nails per strip end":"nagels per einde van de band",
 "Machines":"Machines",
 "fascia and bargeboards":"boeiboord en windveren",
-"outside of the posts":"buitenkant staanders",
 "on the rear posts":"op de achterstaanders",
 "crosswise into apron and leg, and vertically for the screws into the top.":"dwars naar zarge en poot, en verticaal voor de schroeven naar het blad.",
 "as thick as the wall cladding":"even dik als de gevelbekleding",
@@ -98,9 +97,7 @@
 "wide and {0} mm high":"breed en {0} mm hoog",
 "with this snow load a header of {0} × {1} × {2} mm does not span further.":"bij deze sneeuwlast overspant een overligger van {0} × {1} × {2} mm niet meer.",
 "Footings below the frost line":"Poeren onder de vorstgrens",
-"Heater":"Kachel",
 "on the rafter ends":"op de spantkoppen",
-"Sauna heater":"Saunakachel",
 "top planed along the roof slope":"bovenkant langs de dakhelling geschaafd",
 "wind {0} kN up":"wind {0} kN omhoog",
 "to the outside of the posts":"tot de buitenkant van de palen",
@@ -120,4 +117,6 @@
 "carries ± {0} N per side":"draagt ± {0} N per kant",
 "frame {0} × {1} under the roof slope":"raamwerk {0} × {1} onder de dakhelling",
 "insect mesh over the slit above":"insectengaas over de spleet erboven",
-"through the wall board":"door de wandplank"}
+"through the wall board":"door de wandplank",
+"high at the front":"hoog aan de voorkant",
+"rack laths crossed":"gekruiste roosterlatten"}

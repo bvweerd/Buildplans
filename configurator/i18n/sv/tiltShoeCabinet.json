@@ -2,7 +2,6 @@
 "round over the front edge":"runda av framkanten",
 "Rows of compartments":"Rader med fack",
 "Compartments too small":"Facken för små",
-"wet trays":"blöta brätten",
 "Cheek":"Sidostycke",
 "check that the diagonals are equal.":"kontrollera att diagonalerna är lika.",
 "leaning with {0} kg":"lutar sig med {0} kg",
@@ -51,5 +50,4 @@
 "under the board above":"under brädan ovanför",
 "with a stop at about {0}°":"med stopp vid ungefär {0}°",
 "Compartments":"Fack",
-"front of glued boards":"front av limmade brädor",
-"Trays":"Lådor"}
+"front of glued boards":"front av limmade brädor"}

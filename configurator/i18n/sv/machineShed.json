@@ -14,7 +14,6 @@
 "nails per strip end":"spik per bandände",
 "Machines":"Maskiner",
 "fascia and bargeboards":"vindskivor och fotbräda",
-"outside of the posts":"stolparnas utsida",
 "on the rear posts":"på de bakre stolparna",
 "crosswise into apron and leg, and vertically for the screws into the top.":"tvärs in i sarg och ben, och lodrätt för skruvarna upp i skivan.",
 "as thick as the wall cladding":"lika tjock som fasadpanelen",
@@ -98,9 +97,7 @@
 "wide and {0} mm high":"bred och {0} mm hög",
 "with this snow load a header of {0} × {1} × {2} mm does not span further.":"med den här snölasten klarar en bärlina på {0} × {1} × {2} mm inte längre spännvidd.",
 "Footings below the frost line":"Plintar under tjäldjupet",
-"Heater":"Aggregat",
 "on the rafter ends":"på takstolsändarna",
-"Sauna heater":"Bastuaggregat",
 "top planed along the roof slope":"ovankanten hyvlad efter taklutningen",
 "wind {0} kN up":"vind {0} kN uppåt",
 "to the outside of the posts":"till stolparnas utsida",
@@ -120,4 +117,6 @@
 "carries ± {0} N per side":"bär ± {0} N per sida",
 "frame {0} × {1} under the roof slope":"ram {0} × {1} under takfallet",
 "insect mesh over the slit above":"insektsnät över springan ovanför",
-"through the wall board":"genom väggbrädan"}
+"through the wall board":"genom väggbrädan",
+"high at the front":"hög framtill",
+"rack laths crossed":"korsade gallerribbor"}

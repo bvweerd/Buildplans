@@ -1,7 +1,6 @@
 {"Structural timber has rounded edges":"Konstruktionsvirke har rundade kanter",
 "plasterboard alone holds nothing.":"enbart gips håller ingenting.",
 "Loose boards with a gap are more durable.":"Lösa brädor med springa håller längre.",
-"Make two side frames":"Bygg två sidoramar",
 "A solid glued top moves ± {0} mm in width per season: fix it with some play":"En massiv limmad skiva rör sig ± {0} mm i bredd per säsong: fäst den med lite spel",
 "Heavy machines":"Tunga maskiner",
 "heavier machines":"tyngre maskiner",
@@ -92,4 +91,7 @@
 "oval holes":"ovala hål",
 "boards with a gap":"brädor med springa",
 "Plasterboard alone holds nothing.":"Bara gips håller ingenting.",
-"about {0} kg each":"cirka {0} kg vardera"}
+"about {0} kg each":"cirka {0} kg vardera",
+"% of what they hold":"% av vad de håller",
+"screwed on from inside":"skruvad inifrån",
+"steel or brick":"stål eller tegel"}

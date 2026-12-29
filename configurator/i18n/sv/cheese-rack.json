@@ -10,11 +10,7 @@
 "Screw the top boards on from below through the top rails.":"Skruva fast toppbrädorna underifrån genom toppreglarna.",
 "two posts with the runners on them":"två stolpar med löpskenorna på",
 "boards on the top rails":"brädor på toppreglarna",
-"assemble it flat":"montera den liggande",
-"Assemble the steps":"Montera trappan",
 "assemble flat on the floor":"montera plant på golvet",
-"Make every arch on the jig: bend the inner lath against the blocks of the jig (butt joint centred on a block), screw the blocks on by the plan ({0} screws; the long ones at the feet), bend the outer lath over them and screw it from outside into every block. After a few days on the jig the arch keeps its shape.":"Bygg varje båge på mallen: böj innerribban mot klossarna (stöt mitt på en kloss), skruva fast klossarna enligt schemat ({0} skruvar; de långa vid fötterna), böj ytterribban över och skruva den utifrån i varje kloss. Efter några dagar på mallen behåller bågen sin form.",
-"Make every arch half on the jig: bend the inner lath against the blocks of the jig (butt joint centred on a block), screw the blocks on by the plan ({0} screws; the long ones at the feet and against the ridge face), bend the outer lath over them and screw it from outside into every block. Cut the ridge square in the ridge face. After a few days on the jig the arch keeps its shape.":"Bygg varje båghalva på mallen: böj innerribban mot klossarna (stöt mitt på en kloss), skruva fast klossarna enligt schemat ({0} skruvar; de långa vid fötterna och mot nockytan), böj ytterribban över och skruva den utifrån i varje kloss. Kapa nocken vinkelrätt i nockytan. Efter några dagar på mallen behåller bågen sin form.",
 "two full crates":"två fulla backar",
 "Tiers":"Plan",
 "Clear height per shelf":"Fri höjd per hyllplan",
@@ -39,4 +35,5 @@
 "Rack for a cellar or cool room":"Hylla för en källare eller ett svalt rum",
 "Shelf length per bay":"Hyllans längd per fack",
 "Shelves above each other":"Hyllor ovanför varandra",
-"the floor is the coldest and dirtiest place":"golvet är den kallaste och smutsigaste platsen"}
+"the floor is the coldest and dirtiest place":"golvet är den kallaste och smutsigaste platsen",
+"{0}–{1} °C and {2} % humidity.":"{0}–{1} °C och {2} % luftfuktighet."}

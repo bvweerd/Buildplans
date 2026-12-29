@@ -25,8 +25,6 @@
 "back slat from behind":"ryggribba bakifrån",
 "manufacturer's template":"tillverkarens mall",
 "low frame rail between them":"låg ramregel emellan",
-"Heater":"Aggregat",
-"Sauna heater":"Bastuaggregat",
 "upper {0} deep at {1} mm":"övre {0} djup på {1} mm",
 "front leg and joist":"framben och bärare",
 "before mounting on the wall":"före montering på väggen",
@@ -37,4 +35,5 @@
 "upper {0} deep at {1} mm, {2} trusses":"övre {0} djup på {1} mm, {2} ramar",
 "Back rail (on the wall)":"Ryggregel (på väggen)",
 "Less than {0} cm height difference between the benches: you sit with your knees high.":"Mindre än {0} cm höjdskillnad mellan bänkarna: du sitter med höga knän.",
-"warmer and cooler":"varmare och svalare"}
+"warmer and cooler":"varmare och svalare",
+"warmer air":"varmare luft"}
