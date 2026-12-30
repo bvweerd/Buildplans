@@ -147,4 +147,5 @@
 "Cooling: this cabinet needs ± {w} W in a room of 22 °C, more than the one cooler in the list gives. Place it in a cooler room or fit a second cooler.":"Koeling: deze kast heeft ± {w} W nodig in een kamer van 22 °C, meer dan de ene koeler op de lijst geeft. Zet hem in een koelere ruimte of plaats een tweede koeler.",
 "Climate":"Klimaat",
 "W in a room of {0} °C":"W in een ruimte van {0} °C",
-"screwed on from inside":"van binnenuit vastgeschroefd"}
+"screwed on from inside":"van binnenuit vastgeschroefd",
+"no electronics":"geen elektronica"}

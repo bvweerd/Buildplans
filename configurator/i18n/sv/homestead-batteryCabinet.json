@@ -61,4 +61,6 @@
 "wear a P{0} mask when you saw it.":"använd P{0}-mask när du sågar den.",
 "Wear a P{0} mask too":"Använd P{0}-mask också",
 "plywood {0} mm of {1} × {2} weighs ± {3} kg":"plywood {0} mm på {1} × {2} väger ± {3} kg",
-"Mount the emergency stop beside the feed table, the lid switch, the inverter and the fan controller":"Montera nödstoppet bredvid inmatningsbordet, lockbrytaren, omriktaren och fläktreglaget"}
+"Mount the emergency stop beside the feed table, the lid switch, the inverter and the fan controller":"Montera nödstoppet bredvid inmatningsbordet, lockbrytaren, omriktaren och fläktreglaget",
+"Mount the switch beside the feed table":"Montera brytaren bredvid inmatningsbordet",
+"no electronics":"ingen elektronik"}

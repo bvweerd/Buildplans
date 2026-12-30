@@ -29,8 +29,8 @@ calculations below, so take the tests seriously and expect to adjust something.
 | chaff or short straw in the box | more wind; sieve and blow a second time |
 | straw winds round the drum | stop: the crop is too damp or too long. Cut long straw in half |
 
-The first figures are a start, not a truth: every harvest differs. Write down what worked. With the single-phase motor the speed is
-fixed; another speed means another pulley.
+The first figures are a start, not a truth: every harvest differs. Write down what worked. Without an inverter there are two
+speeds; you move the belt to the other pair of pulleys.
 
 **Spelt** comes out of the drum in its husk and needs a dehuller. **Ergot** (black, longer than a grain) is poisonous: pick it out of rye above all,
 and do not eat or feed a lot that is full of it.
@@ -53,8 +53,37 @@ A person who is allowed to work on mains does this. With inverter:
 - Ordinary RCDs can go blind on the leakage current of an inverter. The manual of the inverter says which type it asks for (often B or F).
 - Earth the motor, the inverter, the bearings and the concave bars: dry straw makes static.
 
-With the single-phase motor: a switch with **no-voltage release**, motor protection and emergency stop, with the switches of
-lid and chutes in the circuit of its coil. Own socket, 16 A slow, RCD 30 mA. There is no brake: the drum runs on.
+Without inverter, on 230 V or 400 V: a **magnetic starter**, wired by the same person.
+
+```
+socket ─ RCD 30 mA ─ magnetic starter with overload relay ─ motor (on 400 V in star)
+coil 230 V ─ emergency stop (NC) ─ lid switch (NC) ─ two chute switches (NC) ─ stop (NC) ─ start (NO), with a holding contact of the starter across it
+```
+
+Every switch that opens lets the starter drop out, and so does a power cut; it stays off until you press start. Never use a starter that
+latches mechanically. A ready-made switch box with a socket (for a router table) cannot take the lid and chute switches. There is no
+brake: the drum runs on. On 230 V: own socket, 16 A slow.
+
+## Driving it without an inverter
+
+| Drive | Speed | For and against |
+|---|---|---|
+| three-phase motor + inverter | any | soft start, brakes; the most expensive electronics |
+| single-phase motor on 230 V | 15 or 18 m/s, by moving the belt | plugs in anywhere; high starting current |
+| used three-phase motor on 400 V | 15 or 18 m/s, by moving the belt | cheapest; needs a 400 V socket, and swapped phases turn the drum backwards |
+
+With beans the second pair of pulleys gives ± 10 m/s instead of 15.
+
+Other ideas, not choices in the design:
+
+- **Cheap inverter without safe torque off**: works when the emergency stop, lid and chute switches drop a magnetic starter *before* the
+  inverter. Not on its program inputs alone, and not for starting and stopping every time.
+- **Treadmill motor with its own controller**: cheap and any speed, but the board is live with mains voltage, some go to full speed when
+  they are switched on, and the motor is open to dust. Only for someone who knows electronics: closed box, magnetic starter in front, and pulleys
+  chosen so that the highest motor speed gives no more than 20 m/s at the drum.
+- **Vacuum cleaner, drill or washing machine motor with a dimmer**: no. Without load these race; the drum is then over its safe speed within seconds.
+- **Dimmer or fan controller on the single-phase motor**: no. It loses its torque and burns out.
+- **Petrol engine**: no. A hot exhaust between straw and dust is a fire.
 
 ## Calculations
 
@@ -118,8 +147,8 @@ where you leave it. All screws go into the wood over a disc, and get glue. 10 g 
 1. Plug out. Turn the drum by hand: 25 mm free over the bars, 8 mm at the ends, nothing touches. All nuts with thread locker.
 2. Lid, belt guard and both chutes on. Direction: seen from the motor side the drum turns **anticlockwise**.
 3. Stand at the left or right front corner, never in line with the pegs or behind the straw chute. Start at 10 Hz, stop, look; then 25, 40 Hz and full
-   speed, two minutes each. It must not shake at any speed; if it does, balance again. The single-phase machine cannot start slowly:
-   switch it on for a second first.
+   speed, two minutes each. It must not shake at any speed; if it does, balance again. Without an inverter it cannot start slowly:
+   use the slow pulleys and switch it on for a second first.
 4. Press the emergency stop at full speed and time how long the drum runs on. Write that time on the lid.
 5. Take the lid off at a standstill and try to start: it must not run. Do the same with each chute.
 6. Ten minutes at full speed. Plug out, feel the bearings (hand-warm is fine), retighten nuts and band clamps.

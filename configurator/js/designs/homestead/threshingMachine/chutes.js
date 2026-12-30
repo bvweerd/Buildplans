@@ -53,9 +53,8 @@ function chute(k, { name, d, x: [x0, x1], angle, S, cover, post, fit = undefined
 }
 
 export function chutes(k) {
-  const { b, s, p } = k;
-  const single = p.drive === 'single';
-  const button = (/** @type {any} */ G) => b.hardware({ id: single ? 'safetySwitch' : 'stopStation', pos: G.point(s.feed[1] + T, 1020, 95), n: [1, 0, 0], as: G.d, size: [110, 66, 50], colour: '#d9b400', label: single ? 'no-volt switch with stop button' : 'start button and emergency stop', explanation: 'beside the feed table, to hit without looking' });
+  const { b, s } = k;
+  const button = (/** @type {any} */ G) => b.hardware({ id: 'stopStation', pos: G.point(s.feed[1] + T, 1020, 95), n: [1, 0, 0], as: G.d, size: [110, 66, 50], colour: '#d9b400', label: 'start button and emergency stop', explanation: 'beside the feed table, to hit without looking' });
   const feed = chute(k, { name: 'Feed chute', d: -1, x: s.feed, angle: 10, S: 1100, cover: 760, post: 900, fit: button });
   const straw = chute(k, { name: 'Straw chute', d: 1, x: s.straw, angle: -30, S: 850, cover: 850, post: 600 });
   return { feed, straw };

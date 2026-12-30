@@ -7,12 +7,13 @@ const HZ = 50, MOTOR = 1400;
 
 /** Pulleys (motor, drum), drum speed and inverter frequency for what is threshed. */
 export function speeds(p, s) {
-  const single = p.drive === 'single', slow = single && p.crop === 'beans', table = { grain: 18, beans: 9 };
+  // without an inverter: step pulleys, the second pair for beans or for a gentler speed for grain
+  const fixed = p.drive !== 'inverter', slow = fixed && p.crop === 'beans', table = { grain: 18, beans: 9 };
   const out = Object.fromEntries(Object.entries(table).map(([crop, v]) => {
     const [m, d] = slow && crop === 'beans' ? [63, 160] : [90, 125], full = (MOTOR * m) / d;
-    return [crop, { m, d, rpm: single ? full : rpmFor(v), hz: single ? HZ : (HZ * rpmFor(v)) / full }];
+    return [crop, { m, d, rpm: fixed ? full : rpmFor(v), hz: fixed ? HZ : (HZ * rpmFor(v)) / full }];
   }));
-  return { single, step: slow, ...out };
+  return { fixed, step: slow, gentle: fixed && !slow ? (MOTOR * 80) / 132 : 0, ...out };
 }
 
 // Hardware goes with the part that holds it: these are called inside the assemblies of the frame, so the manual fits it there.
@@ -20,12 +21,13 @@ export function bearings({ b, s }) {
   for (const e of [-1, 1]) b.hardware({ id: 'flangeBearing25', pos: [e * s.XF, 0, s.za], n: [e, 0, 0], as: [0, 1, 0], size: [130, 60, 25], label: 'flange bearing', explanation: 'on the outside of the bearing rail, 2 bolts M10 with large washers' });
 }
 export function motor({ b, s, p }) {
-  b.hardware({ id: p.drive === 'single' ? 'motor15single' : 'motor15three', pos: [s.XF + FACE + 130, 0, MOTOR_BASE], n: [0, 0, 1], as: [1, 0, 0], size: [160, 180, 12], label: 'motor 1.5 kW', explanation: 'bolted with 4 × M8 in slots of 40 mm to tension the belt', colour: '#3f5a73' });
+  b.hardware({ id: { single: 'motor15single', power: 'motor15used' }[p.drive] ?? 'motor15three', pos: [s.XF + FACE + 130, 0, MOTOR_BASE], n: [0, 0, 1], as: [1, 0, 0], size: [160, 180, 12], label: 'motor 1.5 kW', explanation: 'bolted with 4 × M8 in slots of 40 mm to tension the belt', colour: '#3f5a73' });
 }
 /** Inverter and fan controller on the front wall, away from chaff and straw. */
 export function controls({ b, s, p }) {
   const y = -YI - BOARD, zw = (s.midRail + 95 + s.za) / 2;
-  if (p.drive !== 'single') b.hardware({ id: 'inverter15', pos: [s.XI - 110, y, zw], n: [0, -1, 0], as: [1, 0, 0], size: [230, 170, 130], label: 'frequency inverter', explanation: 'on the front wall, in a dust-tight box; sets the speed of the drum', colour: '#c9ced2' });
+  if (p.drive === 'inverter') b.hardware({ id: 'inverter15', pos: [s.XI - 110, y, zw], n: [0, -1, 0], as: [1, 0, 0], size: [230, 170, 130], label: 'frequency inverter', explanation: 'on the front wall, in a dust-tight box; sets the speed of the drum', colour: '#c9ced2' });
+  else b.hardware({ id: 'motorStarter', pos: [s.XI - 110, y, zw], n: [0, -1, 0], as: [1, 0, 0], size: [130, 170, 100], label: 'magnetic starter', explanation: 'on the front wall; emergency stop, lid switch and chute switches in series with its coil', colour: '#c9ced2' });
   b.hardware({ id: 'fanSpeed', pos: [s.XI - 280, y, zw - 20], n: [0, -1, 0], as: [1, 0, 0], size: [80, 80, 60], label: 'speed controller of the fans', explanation: 'on the front wall: more or less wind', colour: '#e4e6e8' });
 }
 
@@ -36,7 +38,7 @@ export function drive(k) {
   round('Pulley on the drum', [s.belt - 16, 0, s.za], 0, run.d / 2, 32, STEEL);
   round('Pulley on the motor', [s.belt - 16, 0, zm], 0, run.m / 2, 32, STEEL);
   for (const d of [-1, 1]) b.cladding({ name: 'V-belt', poly: [[s.belt - 6, d * run.d / 2, s.za], [s.belt - 6, d * run.m / 2, zm], [s.belt - 6, d * (run.m / 2 - 8), zm], [s.belt - 6, d * (run.d / 2 - 8), s.za]], n: [1, 0, 0], as: [0, 0, 1], t: 12, colour: RUBBER, kg: 0 });
-  b.article(v.step ? 'beltDriveStep' : 'beltDrive', 1, v.step ? 'large motor pulley for grain, small one for beans' : 'from the motor to the drum');
+  b.article(v.step ? 'beltDriveStep' : v.gentle ? 'beltDriveTwo' : 'beltDrive', 1, v.step ? 'large motor pulley for grain, small one for beans' : v.gentle ? 'small motor pulley to start with, large one for full speed' : 'from the motor to the drum');
   round('Motor', [face, 0, zm], 0, AXIS - 6, 270, '#3f5a73', { kg: 16 });
   round('Motor shaft', [face - 50, 0, zm], 0, 12, 50, STEEL);
   guard(k);

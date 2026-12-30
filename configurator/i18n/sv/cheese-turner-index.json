@@ -147,4 +147,5 @@
 "Cooling: this cabinet needs ± {w} W in a room of 22 °C, more than the one cooler in the list gives. Place it in a cooler room or fit a second cooler.":"Kylning: skåpet behöver ± {w} W i ett rum på 22 °C, mer än den enda kylaren i listan ger. Ställ det i ett svalare rum eller montera en andra kylare.",
 "Climate":"Klimat",
 "W in a room of {0} °C":"W i ett rum på {0} °C",
-"screwed on from inside":"skruvad inifrån"}
+"screwed on from inside":"skruvad inifrån",
+"no electronics":"ingen elektronik"}

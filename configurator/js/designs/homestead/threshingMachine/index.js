@@ -26,10 +26,10 @@ const cylinderOn = (b) => (/** @type {string} */ name, /** @type {number[]} */ c
 
 export default {
   id: 'threshingMachine', name: 'Electric threshing machine with winnower', sv: 'Eldrivet tröskverk med rensfläkt', category: 'Kitchen garden', outside: false,
-  description: 'Threshes and cleans the harvest of a small field, ± 1000 kg of grain a year: sheaves in at the front, straw out at the rear, chaff blown away and the grain in a box. Peg drum with a 1.5 kW motor on an ordinary 230 V socket.',
+  description: 'Threshes and cleans the harvest of a small field, ± 1000 kg of grain a year: sheaves in at the front, straw out at the rear, chaff blown away and the grain in a box. Peg drum with a 1.5 kW motor on 230 V, or a used one on 400 V.',
   parameters: [
     { id: 'crop', label: 'What you thresh', group: 'Layout', type: 'choice', defaultValue: 'grain', options: [{ value: 'grain', label: 'grain only: wheat, spelt, rye, barley, oats' }, { value: 'beans', label: 'grain and also beans and peas' }], hint: 'decides the gap between the bars, the sieve and the speed' },
-    { id: 'drive', label: 'Drive', group: 'Layout', type: 'choice', defaultValue: 'inverter', options: [{ value: 'inverter', label: 'three-phase motor with a frequency inverter: any speed, soft start, brakes' }, { value: 'single', label: 'single-phase motor: fixed speed, simpler' }] },
+    { id: 'drive', label: 'Drive', group: 'Layout', type: 'choice', defaultValue: 'inverter', options: [{ value: 'inverter', label: 'three-phase motor with a frequency inverter: any speed, soft start, brakes' }, { value: 'single', label: 'single-phase motor on 230 V: two speeds with step pulleys, no electronics' }, { value: 'power', label: 'used three-phase motor on a 400 V socket: two speeds with step pulleys, cheapest' }] },
     { id: 'drum', label: 'Drum and concave', group: 'Layout', type: 'choice', defaultValue: 'wood', options: [{ value: 'wood', label: 'timber drum, fixed bars: no welding' }, { value: 'steel', label: 'welded steel: stays in balance, concave adjustable and exchangeable' }], hint: 'steel only if you can really weld: a bad weld in the drum is dangerous' },
     number('length', 'Length of the threshing chamber', 600, 750, 600, { hint: 'longer: less grain left in the straw, but less wind per slot' }),
     { id: 'wheels', label: 'Wheels and lifting handles', group: 'Layout', type: 'tick', defaultValue: true, hint: 'moves like a wheelbarrow; in use it stands on its legs' },
@@ -75,12 +75,13 @@ function checks({ b, s }, D) {
 
 function facts({ b, s, p }, { D, box, C, v, M }) {
   const left = s.XF + (M ? M.reach : 0);
-  const wind = (2 * FAN) / 3600 / ((s.channel * 2 * s.XI) / 1e6), run = (crop) => template(p.drive === 'single' ? '{v} m/s = {n} rpm, belt on {a} : {d} mm' : '{v} m/s = {n} rpm, inverter at {f} Hz', { v: Math.round(tipSpeed(v[crop].rpm)), n: Math.round(v[crop].rpm / 10) * 10, f: Math.round(v[crop].hz), a: v[crop].m, d: v[crop].d });
+  const wind = (2 * FAN) / 3600 / ((s.channel * 2 * s.XI) / 1e6), run = (crop) => template(v.fixed ? '{v} m/s = {n} rpm, belt on {a} : {d} mm' : '{v} m/s = {n} rpm, inverter at {f} Hz', { v: Math.round(tipSpeed(v[crop].rpm)), n: Math.round(v[crop].rpm / 10) * 10, f: Math.round(v[crop].hz), a: v[crop].m, d: v[crop].d });
   const depth = 305 + 1100 * Math.cos(Math.PI / 18) + 305 + 850 * Math.cos(Math.PI / 6);
   b.infoLine('Outside dimension (W × D × H)', `${Math.round(left + s.xm)} × ${Math.round(depth)} × ${Math.round(s.top + 21)} mm (with both chutes)`);
   if (M) b.infoLine('Moving it', `two people lift ± ${Math.round(M.lift / 2)} kg each at the handles; ${M.width} mm wide without the chutes`);
   b.infoLine('Capacity', 'estimate: 40–60 kg of clean grain per hour with two people, so 1000 kg in 17 to 25 hours');
   b.infoLine('Drum speed for grain', run('grain'));
+  if (v.gentle) b.infoLine('Gentle speed for grain', template('{v} m/s = {n} rpm, belt on {a} : {d} mm', { v: Math.round(tipSpeed(v.gentle)), n: Math.round(v.gentle / 10) * 10, a: 80, d: 132 }));
   if (p.crop === 'beans') b.infoLine('Drum speed for beans and peas', run('beans'));
   b.infoLine('Drum', `Ø340 mm over ${D.pegs} pegs, ${p.drum === 'steel' ? '15–35 mm (adjustable)' : '25 mm'} clear of the concave`);
   b.infoLine('Concave', `${s.bars} bars Ø12 with ${s.gap.toFixed(0)} mm between them`);
@@ -98,7 +99,15 @@ function facts({ b, s, p }, { D, box, C, v, M }) {
 function advice(b, p, v) {
   b.message('warning', 'The drum kills or maims whoever reaches it. Never shorten the chutes, never run it without lid and belt guard, never push the crop in with your hand: use a wooden stick. Pull the plug and wait until the drum stands still before you open anything. No loose sleeves, scarves, long hair or gloves near the feed table, and no children in the yard while it runs.', 'design.safety');
   b.message('info', 'Test the drum before the first harvest: balance it on two level rails, turn it by hand, then run it empty for ten minutes with everybody out of line with the pegs. Check nuts and band clamps after one hour, and then every day you thresh.');
-  if (v.single) b.message('info', 'Single-phase: use a socket of its own with a 16 A slow fuse and a residual-current device of 30 mA. The switch must not start again by itself after a power cut. The drum runs on for a minute: wait for it.');
+  if (p.drive === 'single') b.message('info', 'Single-phase: use a socket of its own with a 16 A slow fuse and a residual-current device of 30 mA.');
+  if (p.drive === 'power') {
+    b.message('info', 'Used motor: look for 1.5 kW, about 1400 rpm, 230/400 V and feet on the type plate, turn the shaft by hand and have the insulation measured. Connect it in star on 400 V, behind a residual-current device of 30 mA.');
+    b.message('warning', 'Two swapped phases turn the drum the wrong way round. Check the direction every time you use another socket or cable, before you feed anything.');
+  }
+  if (v.fixed) {
+    b.message('info', 'Emergency stop, lid switch and both chute switches go in series with the coil of the magnetic starter: whichever opens stops the motor, and it stays off after a power cut. Nothing brakes the drum: it runs on for a minute, wait for it.');
+    b.message('info', 'Changing the speed: plug out, guard off, slacken the motor, move the belt to the other pair of pulleys and tension it again.');
+  }
   else b.message('info', 'Frequency inverter: connect the motor in delta (3 × 230 V), wire the emergency stop, the lid switch and both chute switches in series to the safe torque off input, set a braking ramp of 10 s and switch automatic restart off. Stop with the ordinary button, which brakes: after the emergency stop the drum runs on. It needs an earthed socket with a residual-current device that suits inverters: ask an electrician.');
   b.message('info', 'Thresh dry: grain below 14 to 15 % moisture that cracks between your teeth, and straw that rustles. Damp straw winds round the drum. Feed a thin, even layer, ears first.');
   b.message('info', 'Broken grain: turn the drum slower. Ears that are not empty: turn it faster or feed less, and send what stays on the sieve through again. Barley, rye and spelt keep part of their husk or awns: a second round helps, but spelt still needs a dehuller.');
@@ -137,6 +146,6 @@ function steps(b, p) {
   b.step('Glue the two chutes, bolt their posts on with star knobs and hold them round the openings: turn hanger bolts into leg and trimmer through the holes of the cleats, and put the star knobs on.');
   b.step('Mount the fans on their board, the pulleys and the motor. Line the pulleys up with a straight lath and check the direction: seen from the motor side the drum turns anticlockwise, down past the feed opening. Tension the belt until it gives 10 mm under your thumb and screw the guard on.');
   if (p.wheels) b.step('Bolt the axle blocks on the legs at the motor end, push the axle through and fit the wheels with a washer and a split pin on both sides: they hang 15 mm above the ground. Bolt the lifting handles on the long rails.');
-  b.step(p.drive === 'single' ? 'Mount the switch beside the feed table, the lid switch, both chute switches and the fan controller; an electrician connects the motor.' : 'Mount the emergency stop beside the feed table, the lid switch, both chute switches, the inverter and the fan controller; an electrician connects them.');
+  b.step(p.drive !== 'inverter' ? 'Mount the emergency stop beside the feed table, the lid switch, both chute switches, the magnetic starter and the fan controller; an electrician connects them.' : 'Mount the emergency stop beside the feed table, the lid switch, both chute switches, the inverter and the fan controller; an electrician connects them.');
   b.step('Hold a tissue behind the channel to see the wind, do the first test of docs/threshing-machine.md and only then feed one sheaf.');
 }

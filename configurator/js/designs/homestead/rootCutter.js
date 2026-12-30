@@ -6,13 +6,15 @@ import { finishParameter, number } from '../../blocks/parameters.js';
 import { roundShape } from '../../blocks/roundShape.js';
 import { sheetPart } from '../../blocks/sheetPart.js';
 import { slope } from '../../blocks/slope.js';
+import { leverCutter } from './leverCutter.js';
 
 const T = 21, XI = 235, YI = 230, R = 215, H = 472, STEEL = '#c3c8cc', YD = 40, FRONT = 47;   // inside of the housing (y = along the shaft); disc; its front at y = YD; the frame before it starts FRONT earlier
 
 export default {
   id: 'rootCutter', name: 'Root cutter for feed beets', sv: 'Rotfruktsskärare för foder', category: 'Animals', outside: false,
-  description: 'Cuts beets, swedes, carrots and pumpkins into strips for sheep, goats, pigs and cows, so nothing gets stuck in a throat: a heavy disc with three knives in a closed housing, turned by hand.',
+  description: 'Cuts beets, swedes, carrots and pumpkins into strips for sheep, goats, pigs and cows, so nothing gets stuck in a throat: a heavy disc with three knives in a closed housing, or a simple lever knife on a trough.',
   parameters: [
+    { id: 'system', label: 'How it cuts', group: 'Layout', type: 'choice', defaultValue: 'disc', options: [{ value: 'disc', label: 'disc with three knives and a crank: for a whole herd' }, { value: 'lever', label: 'lever knife on a trough: a few animals, cheap, no bearings' }] },
     number('clear', 'Height of the outlet', 350, 550, 420, { hint: 'the tub has to fit under it' }),
     { id: 'strip', label: 'Thickness of the strips', group: 'Layout', type: 'choice', defaultValue: '10', options: [{ value: '6', label: '6 mm (lambs, kids, poultry)' }, { value: '10', label: '10 mm (sheep, goats, pigs)' }, { value: '15', label: '15 mm (cattle)' }] },
     finishParameter('none'),
@@ -20,6 +22,7 @@ export default {
   groups: () => ['planed', 'structural'],
   fixMat: () => 'galvanised',
   build(p, b) {
+    if (p.system === 'lever') { leverCutter(p, b); return; }
     const A = axes(b, { u: [0, 1, 0], v: [-1, 0, 0] }), X = XI + T, Y = YI + T, z0 = p.clear, za = z0 + 232;
     b.begin('Housing', 'boards on four legs, screwed from the inside; open below behind the disc');
     const B = boardBox(A, { X: Y, Y: X, z0, H, bottom: false, legs: z0, low: 50, name: 'Housing' });

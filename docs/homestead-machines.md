@@ -46,6 +46,13 @@ says 65 % of that.
 
 ## Root cutter
 
+Two ways, chosen with *How it cuts*. The figures under it are for the disc.
+
 The disc runs 5 mm behind an eight-sided opening that is smaller than the disc, so nothing gets past uncut. Whole or badly cut beets
 are a [known cause of choking](https://www.farmersjournal.ie/focus/winter-feed-equipment/a-clean-beet-adds-value-in-the-ration-192170).
 The feet are wider than the housing against the force on the crank. The output is a guess.
+
+The **lever knife** is for a few animals: flat steel on a bolt along the end of a trough, about a fifth of the cost and without bearings.
+Hard beet asks ± 400 N at the edge, ± 13 kg at the grip. The steel (50 × 4) then bends at ± 26 N/mm², so plain S235 is enough; it only
+needs sharpening more often than tool steel. The feet reach under the grip, otherwise pushing down tips it. The pusher stops 25 mm
+before the knife, so your hand stays outside the trough. It gives slices; a second cut makes strips.
