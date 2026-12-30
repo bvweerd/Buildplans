@@ -4,8 +4,6 @@
 "landing joist":"vilplansbjälke",
 "Landing joist":"Vilplansbjälke",
 "against mice":"mot möss",
-"between the ties":"mellan bindbjälkarna",
-"to the ties":"till bindbjälkarna",
 "Pegs":"Pinnar",
 "Pegs per row":"Pinnar per rad",
 "Screw the pegs from behind through the wall rail (glue + {0} structural screws), slot {1} mm.":"Skruva pinnarna bakifrån genom väggregeln (lim + {0} konstruktionsskruvar), spår {1} mm.",
@@ -81,8 +79,6 @@
 "two rails under the front and rear of the hive, ties between them and legs on the outside":"två reglar under kupans fram- och baksida, tvärreglar emellan och ben på utsidan",
 "use no preservative, pressure-treated timber or insecticide in or on the hive.":"använd inget träskyddsmedel, tryckimpregnerat virke eller insektsmedel i eller på kupan.",
 "We did not check boxes of every Swedish maker: compare the outside size ({0} × {1} mm) before you mix them with bought ones.":"Vi har inte kontrollerat alla svenska tillverkares lådor: jämför yttermåttet ({0} × {1} mm) innan du blandar dem med köpta.",
-"every {0} mm (end bays {1}; one whole polycarbonate sheet of {2} per bay), {3} × {4}, collar ties and {5} cross ties":"var {0} mm (ändfack {1}; en hel kanalplastskiva på {2} per fack), {3} × {4}, hanbjälkar och {5} tvärförband",
-"every {0} mm (end bays {1}; one whole polycarbonate sheet of {2} per bay), {3} × {4}, cross ties and {5} cross ties":"var {0} mm (ändfack {1}; en hel kanalplastskiva på {2} per fack), {3} × {4}, hanbjälkar och {5} tvärförband",
 "and {0} m beside the frame":"och {0} m bredvid ställningen",
 "Insulation EPS {0} mm":"Isolering EPS {0} mm",
 "out of the wind":"i lä",
@@ -90,8 +86,5 @@
 "legs on the outside":"benen på utsidan",
 "better {0}–{1} mm lower":"hellre {0}–{1} mm lägre",
 "anchoring against wind can be done with ground pegs.":"förankring mot vind kan göras med markspett.",
-"every {0} mm (end bays {1}; half a polycarbonate sheet of {2} per bay), {3} × {4}, collar ties and {5} cross ties":"var {0} mm (ändfack {1}; en halv kanalplastskiva på {2} per fack), {3} × {4}, hanbjälkar och {5} tvärförband",
-"every {0} mm (end bays {1}; half a polycarbonate sheet of {2} per bay), {3} × {4}, cross ties and {5} cross ties":"var {0} mm (ändfack {1}; en halv kanalplastskiva på {2} per fack), {3} × {4}, hanbjälkar och {5} tvärförband",
-"{0} × every {1} mm (end bays {2}; a half multiwall sheet of {3} per bay), {4} × {5}, collar beams and {6} cross ties":"{0} × var {1} mm (ändfack {2}; en halv kanalplastskiva på {3} per fack), {4} × {5}, hanbjälkar och {6} tvärförband",
-"{0} × every {1} mm (end bays {2}; a whole multiwall sheet of {3} per bay), {4} × {5}, collar beams and {6} cross ties":"{0} × var {1} mm (ändfack {2}; en hel kanalplastskiva på {3} per fack), {4} × {5}, hanbjälkar och {6} tvärförband",
-"cut {0} mm smaller":"kapade {0} mm mindre"}
+"cut {0} mm smaller":"kapade {0} mm mindre",
+"stands {0} mm lower than the sides":"står {0} mm lägre än sidorna"}

@@ -29,7 +29,6 @@
 "mesh to the underside of the joists":"nät mot golvbjälkarnas undersida",
 "so mice and the dog cannot reach the insulation":"så att möss och hunden inte kommer åt isoleringen",
 "bearer (at an angle), rafter through the wedge into the beam (at an angle), closing board":"bärlist (snett), takstol genom kilen in i balken (snett), täckbräda",
-"plinth seal underneath":"sockellist under",
 "spreading force ± {0} kN per arch foot":"utåtkraft ± {0} kN per bågfot",
 "between the bargeboards":"mellan vindskivorna",
 "fascias and bargeboards":"takfotsbrädor och vindskivor",
@@ -112,4 +111,5 @@
 "Test the draught with a smoking match":"Testa draget med en rykande tändsticka",
 "hatch on the casing":"lucka på fodret",
 "high at the front":"hög framtill",
-"miljökontoret":"miljökontoret"}
+"miljökontoret":"miljökontoret",
+"Skids":"Underreglar"}

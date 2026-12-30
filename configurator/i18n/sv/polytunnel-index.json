@@ -259,7 +259,6 @@
 "two legs crossed":"två ben i kors",
 "bearer (at an angle), rafter through the wedge into the beam (at an angle), closing board":"bärlist (snett), takstol genom kilen in i balken (snett), täckbräda",
 "plant strings on it":"växtsnören på den",
-"plinth seal underneath":"sockellist under",
 "footings ø{0} under the posts of the support rows":"plintar ø{0} under stödradernas stolpar",
 "footings ø{0} for the motor posts":"plintar ø{0} för motorstolparna",
 "screed it level and let it cure for a week":"dra av den i våg och låt den härda en vecka",
@@ -511,4 +510,5 @@
 "heads {0} mm out":"skallarna {0} mm ut",
 "rack laths crossed":"korsade gallerribbor",
 "notched from above":"urtag uppifrån",
-"notched from below":"urtag underifrån"}
+"notched from below":"urtag underifrån",
+"exactly in the middle":"exakt i mitten"}

@@ -183,7 +183,6 @@
 "rails between the posts":"regels tussen de palen",
 "back stringer":"rugligger",
 "wind {0} kN up":"wind {0} kN omhoog",
-"moisture":"vocht",
 "foot of {0} kg":"voet van {0} kg",
 "post {0} mm above ground":"paal {0} mm boven de grond",
 "footings under the posts":"poeren onder de palen",
@@ -205,4 +204,5 @@
 "Ledger on the wall":"Muurbalk",
 "flush with the posts":"gelijk met de staanders",
 "rack laths crossed":"gekruiste roosterlatten",
-"an animal of {0} kg leaning on it":"een dier van {0} kg dat ertegen leunt"}
+"an animal of {0} kg leaning on it":"een dier van {0} kg dat ertegen leunt",
+"bevel the lower edge {0}°":"schuin de onderkant {0}° af"}

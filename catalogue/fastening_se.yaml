@@ -426,6 +426,27 @@ hardware:   # Byggmax 2026-11-30 (krok-och-ogla, katting, vinkeljarn); "från" p
   beltDriveStep: {name: "V-belt drive SPA with step pulleys: 90 and 63 mm on the motor, 125 and 160 mm on the 25 mm shaft, bushes and belt", name_sv: "Kilremsdrift SPA med stegskivor 90/63 och 125/160 mm, bussningar och rem", price_st: 1090, remark: "estimate 2026-12-30; measure the centre distance before you order the belt"}
   plateFan250: {name: "Axial fan Ø250 on a square plate, 230 V, ± 1700 m³/h, with finger guards on both sides", name_sv: "Axialfläkt Ø250 på fyrkantig plåt, 230 V, ca 1700 m³/h, med beröringsskydd", price_st: 749, remark: "estimate 2026-12-30; plate at most 310 mm square"}
   fanSpeed: {name: "Speed controller for fans, 230 V, 3 A, in a housing", name_sv: "Varvtalsreglage för fläktar 230 V 3 A, kapslat", price_st: 349, remark: "estimate 2026-12-30"}
+  # machines for growing and processing food – estimates 2026-12-30, no shop prices looked up
+  ductFan125: {name: "Duct fan Ø125 mm, 230 V, ± 330 m³/h, 320 Pa, with a wall flange and a closing lid", name_sv: "Kanalfläkt Ø125 mm, 230 V, ca 330 m³/h, 320 Pa, med väggfläns och lock", price_st: 799, remark: "estimate 2026-12-30 (ventilation shop)"}
+  slideGate80: {name: "Slide gate Ø80 mm with flange", name_sv: "Skjutspjäll Ø80 mm med fläns", price_st: 129, remark: "estimate 2026-12-30 (dust extraction supplier)"}
+  moistureMeter: {name: "Grain moisture meter", name_sv: "Fukthaltsmätare för spannmål", price_st: 1295, remark: "estimate 2026-12-30 (farm supplier)"}
+  floorMesh: {name: "Stainless steel mesh, mesh 1.5 mm, per m²", name_sv: "Rostfritt nät, maska 1,5 mm, per m²", price_st: 399, remark: "estimate 2026-12-30 (mesh supplier)"}
+  foodBarrel10: {name: "Food-grade barrel 10 litres with a wide screw lid and seal", name_sv: "Livsmedelstunna 10 liter med skruvlock och packning", price_st: 99, remark: "estimate 2026-12-30 (brewing supplier)"}
+  foodBarrel20: {name: "Food-grade barrel 20 litres with a wide screw lid and seal", name_sv: "Livsmedelstunna 20 liter med skruvlock och packning", price_st: 149, remark: "estimate 2026-12-30 (brewing supplier)"}
+  knobBolt120: {name: "Carriage bolt M8 × 120 for a star knob", name_sv: "Vagnsbult M8x120 för stjärnratt", price_st: 12, remark: "estimate 2026-12-30"}
+  stirrupHoe: {name: "Swinging stirrup hoe with shank and two bolts M8 × 70", name_sv: "Pendelhacka med skaft och två skruvar M8x70", price_st: 449, remark: "estimate 2026-12-30 (wheel hoe spare part)"}
+  bush20: {name: "Plastic plain bearing bush with collar, Ø20 inside, Ø28 outside, 45 long", name_sv: "Glidlager av plast med fläns, Ø20/28 x 45", price_st: 39, remark: "estimate 2026-12-30 (machine parts supplier)"}
+  axlePin: {name: "Spring pin Ø5 × 60 mm", name_sv: "Rörpinne Ø5 x 60 mm", price_st: 9, remark: "estimate 2026-12-30"}
+  seedCoulter: {name: "Seed coulter of steel strip with a clamp for the tube and two coach screws M8 × 40", name_sv: "Såbill av plattstål med fäste för slang och två fransk träskruv M8x40", price_st: 149, remark: "estimate 2026-12-30 (spare part, or weld it)"}
+  seedTube: {name: "Clear PVC hose Ø32 mm, per m", name_sv: "Klar PVC-slang Ø32 mm, per m", price_st: 69, remark: "estimate 2026-12-30"}
+  brushStrip: {name: "Brush strip, 10 mm bristles, 1 m", name_sv: "Borstlist, 10 mm borst, 1 m", price_st: 59, remark: "estimate 2026-12-30"}
+  dragChain: {name: "Chain 8 mm, 1 m, with two eye screws", name_sv: "Kätting 8 mm, 1 m, med två öglor", price_st: 99, remark: "estimate 2026-12-30"}
+  rootKnife: {name: "Toothed knife 145 × 40 × 5 mm for a root cutter, with two bolts M6 × 50", name_sv: "Tandad kniv 145x40x5 mm för rotfruktsskärare med två skruvar M6x50", price_st: 189, remark: "estimate 2026-12-30 (spare part, or cut to size by a firm)"}
+  millMotor: {name: "Motor 360 W 230 V, 1400 rpm, flange B14, shaft Ø14, with thermal cut-out and capacitor", name_sv: "Motor 360 W 230 V, 1400 rpm, fläns B14, axel Ø14, med termoskydd och kondensator", price_st: 1290, remark: "estimate 2026-12-30 (motor supplier)"}
+  millStones: {name: "Pair of ceramic-bound corundum millstones Ø100 mm, food-grade, with stone holder and sweep", name_sv: "Par keramiska kvarnstenar av korund Ø100 mm, livsmedelsgodkända, med fäste", price_st: 990, remark: "estimate 2026-12-30 (spare part of a mill maker)"}
+  noVoltSwitch: {name: "Switch with no-voltage release, 230 V, with cable and plug", name_sv: "Brytare med nollspänningsutlösning, 230 V, med kabel och stickpropp", price_st: 299, remark: "estimate 2026-12-30"}
+  flourSpout: {name: "Food-grade tube bend Ø40 mm", name_sv: "Rörböj Ø40 mm, livsmedelsgodkänd", price_st: 49, remark: "estimate 2026-12-30"}
+  pressureSpring: {name: "Compression spring for a bolt M8, 30 mm long, stiff", name_sv: "Tryckfjäder för skruv M8, 30 mm lång, styv", price_st: 15, remark: "estimate 2026-12-30"}
 
 other:
   glueLine_outside: {name: "Exterior wood glue D3", content_ml: 750, price: 79.95, ml_per_connection: 5}

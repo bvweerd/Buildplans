@@ -183,7 +183,6 @@
 "rails between the posts":"reglar mellan stolparna",
 "back stringer":"ryggbärlist",
 "wind {0} kN up":"vind {0} kN uppåt",
-"moisture":"fukt",
 "foot of {0} kg":"fot på {0} kg",
 "post {0} mm above ground":"stolpe {0} mm över marken",
 "footings under the posts":"plintar under stolparna",
@@ -205,4 +204,5 @@
 "Ledger on the wall":"Väggbalk på muren",
 "flush with the posts":"i liv med stolparna",
 "rack laths crossed":"korsade gallerribbor",
-"an animal of {0} kg leaning on it":"ett djur på {0} kg som lutar sig mot den"}
+"an animal of {0} kg leaning on it":"ett djur på {0} kg som lutar sig mot den",
+"bevel the lower edge {0}°":"fasa nederkanten {0}°"}
