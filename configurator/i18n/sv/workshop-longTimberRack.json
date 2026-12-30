@@ -43,4 +43,5 @@
 "the wall only stops the rack from tipping.":"väggen hindrar bara stället från att tippa.",
 "they need {0} mm each to lift a board off.":"de behöver {0} mm vardera för att lyfta av en bräda.",
 "up to {0} m long without sagging":"upp till {0} m långa utan att svikta",
-"with {0} kg at {1} mm each bolt gets {2} N, more than the ± {3} N an M{4} holds in this timber.":"med {0} kg på {1} mm får varje bult {2} N, mer än de ± {3} N en M{4} håller i det här virket."}
+"with {0} kg at {1} mm each bolt gets {2} N, more than the ± {3} N an M{4} holds in this timber.":"med {0} kg på {1} mm får varje bult {2} N, mer än de ± {3} N en M{4} håller i det här virket.",
+"bolts M{0} with large washers":"bultar M{0} med stora brickor"}

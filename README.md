@@ -27,6 +27,7 @@ npm run check                   # calculate all designs
 
 - [docs/fastener-stock.md](docs/fastener-stock.md): a basic stock of screws, bolts and brackets (also [in Dutch](docs/nl/basisvoorraad.md))
 - [docs/joints-and-ergonomics.md](docs/joints-and-ergonomics.md): rules of thumb for joints, and comfortable sizes
+- [docs/threshing-machine.md](docs/threshing-machine.md): settings, wiring, calculations and first test of the threshing machine
 - [docs/glossary.md](docs/glossary.md): shop terms in Swedish, English and Dutch
 - [docs/architecture.md](docs/architecture.md): how the code works, how to add a design
 - [docs/open-work.md](docs/open-work.md): open work and ideas

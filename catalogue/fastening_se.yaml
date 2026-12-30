@@ -406,6 +406,21 @@ hardware:   # Byggmax 2026-11-30 (krok-och-ogla, katting, vinkeljarn); "från" p
   wheelBracket: {name: "Solid rubber wheel Ø200 mm with fixed bracket", name_sv: "Hjul Ø200 mm massivt gummi med fast gaffel", price_st: 149, remark: "estimate 2026-12-29 (DIY store)"}
   drainSheet: {name: "Dimpled drainage sheet for foundations, per m²", name_sv: "Grundmursplatta / luftspaltsskiva per m²", price_st: 59, remark: "estimate 2026-12-29 (DIY store)"}
   drainPipe: {name: "Drainage pipe Ø100 mm, per m", name_sv: "Dräneringsrör Ø100 mm per m", price_st: 29, remark: "estimate 2026-12-29 (DIY store)"}
+  # threshing machine – estimates 2026-12-30, no shop prices looked up
+  shaft25Drum: {name: "Steel shaft Ø25 h9 (C45) with keyway, cut to length, up to 1200 mm", name_sv: "Stålaxel Ø25 h9 med kilspår, kapad, upp till 1200 mm", price_st: 449, remark: "estimate 2026-12-30 (machine parts supplier)"}
+  roundBar12: {name: "Round steel bar Ø12, bright, per m", name_sv: "Rundstång stål Ø12, blank, per m", price_st: 35, remark: "estimate 2026-12-30 (steel merchant)"}
+  pushLock12: {name: "Push-on lock washer for a round bar Ø12, each", name_sv: "Låsbricka (starlock) för axel 12 mm", price_st: 4, remark: "estimate 2026-12-30"}
+  drumPeg: {name: "Threshing peg: hexagon bolt M10 × 100 class 8.8 with two washers and a lock nut", name_sv: "Tröskpinne: sexkantsskruv M10x100 8.8 med två brickor och låsmutter", price_st: 14, remark: "estimate 2026-12-30"}
+  drumPegCoach: {name: "Threshing peg over a disc: coach screw M10 × 140 with washer", name_sv: "Tröskpinne över skiva: fransk träskruv M10x140 med bricka", price_st: 16, remark: "estimate 2026-12-30"}
+  bandClamp: {name: "Stainless band clamp for Ø250–270 mm, 12–14 mm wide, with worm screw", name_sv: "Rostfri slangklämma Ø250–270 mm, bredd 12–14 mm", price_st: 69, remark: "estimate 2026-12-30; two smaller ones in series also work"}
+  motor15three: {name: "Electric motor 1.5 kW, 3-phase 230/400 V, 1400 rpm, IP55, foot mounted (size 90L, shaft Ø24)", name_sv: "Elmotor 1,5 kW 3-fas 230/400 V, 1400 rpm, IP55, fotmontage", price_st: 1890, remark: "estimate 2026-12-30"}
+  motor15single: {name: "Electric motor 1.5 kW, single-phase 230 V with start and run capacitor, 1400 rpm, IP55, foot mounted (size 90L, shaft Ø24)", name_sv: "Elmotor 1,5 kW 1-fas 230 V med start- och driftkondensator, 1400 rpm, IP55", price_st: 2390, remark: "estimate 2026-12-30"}
+  inverter15: {name: "Frequency inverter 1.5 kW, 230 V single-phase in, 3 × 230 V out, with safe torque off (STO), in an IP65 box", name_sv: "Frekvensomriktare 1,5 kW, 1-fas 230 V in, 3x230 V ut, med STO, i IP65-låda", price_st: 2990, remark: "estimate 2026-12-30"}
+  stopStation: {name: "Control station with start button and latching emergency stop, IP65", name_sv: "Manöverlåda med startknapp och nödstopp, IP65", price_st: 349, remark: "estimate 2026-12-30"}
+  beltDrive: {name: "V-belt drive SPA: pulley 90 mm for the motor, 125 mm for the 25 mm shaft, clamping bushes and belt", name_sv: "Kilremsdrift SPA: remskivor 90 och 125 mm med klämbussningar och rem", price_st: 690, remark: "estimate 2026-12-30; measure the centre distance before you order the belt"}
+  beltDriveStep: {name: "V-belt drive SPA with step pulleys: 90 and 63 mm on the motor, 125 and 160 mm on the 25 mm shaft, bushes and belt", name_sv: "Kilremsdrift SPA med stegskivor 90/63 och 125/160 mm, bussningar och rem", price_st: 1090, remark: "estimate 2026-12-30; measure the centre distance before you order the belt"}
+  plateFan250: {name: "Axial fan Ø250 on a square plate, 230 V, ± 1700 m³/h, with finger guards on both sides", name_sv: "Axialfläkt Ø250 på fyrkantig plåt, 230 V, ca 1700 m³/h, med beröringsskydd", price_st: 749, remark: "estimate 2026-12-30; plate at most 310 mm square"}
+  fanSpeed: {name: "Speed controller for fans, 230 V, 3 A, in a housing", name_sv: "Varvtalsreglage för fläktar 230 V 3 A, kapslat", price_st: 349, remark: "estimate 2026-12-30"}
 
 other:
   glueLine_outside: {name: "Exterior wood glue D3", content_ml: 750, price: 79.95, ml_per_connection: 5}
