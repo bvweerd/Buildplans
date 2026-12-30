@@ -28,7 +28,6 @@
 "cloth lets the air through, plastic does not.":"tyg släpper igenom luft, det gör inte plast.",
 "Apples give off ethylene, which makes potatoes sprout and carrots bitter.":"Äpplen avger etylen, som får potatis att gro och morötter att bli beska.",
 "Store apples in another room, or at least in their own bay near the air outlet, and take out rotten fruit every week.":"Förvara äpplen i ett annat rum, eller åtminstone i ett eget fack nära frånluften, och ta bort rutten frukt varje vecka.",
-"round over the top edges":"runda av överkanterna",
 "rack against the wall":"hylla mot väggen",
 "Make the crates to fit":"Gör lådorna efter måtten",
 "the bays are {0} mm wider than a crate.":"facken är {0} mm bredare än en låda.",
@@ -50,4 +49,5 @@
 "walls screwed from inside":"väggar skruvade inifrån",
 "two full crates":"två fulla backar",
 "Tiers":"Plan",
-"Stand the frames up and screw the rear rails and the brace on the back":"Res ramarna och skruva bakreglarna och strävan på baksidan"}
+"Stand the frames up and screw the rear rails and the brace on the back":"Res ramarna och skruva bakreglarna och strävan på baksidan",
+"plywood {0} mm of {1} × {2} weighs ± {3} kg":"plywood {0} mm på {1} × {2} väger ± {3} kg"}

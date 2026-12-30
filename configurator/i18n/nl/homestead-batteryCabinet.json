@@ -2,12 +2,10 @@
 "Front door stop stile":"Aanslagstijl voor",
 "round over the top edge":"bovenrand afronden",
 "boards with a frame and braces":"planken met een raamwerk en schoren",
-"round over the top edges":"bovenranden afronden",
 "on the front post":"op de voorpaal",
 "Electricity":"Elektriciteit",
 "Petrol":"Benzine",
 "in the side wall":"in de zijwand",
-"front and rear rail":"voor- en achterbinder",
 "and well ventilated":"en goed geventileerd",
 "screwed from inside through the rails":"van binnen door de regels geschroefd",
 "a double stile on each front post and a double board over the door":"een dubbele stijl op elke voorpaal en een dubbele plank boven de deur",
@@ -59,4 +57,7 @@
 "use complete LiFePO{0} batteries with a built-in management system and a CE mark, no used car or loose cells.":"gebruik complete LiFePO{0}-accu's met ingebouwd managementsysteem en CE-markering, geen oude auto-accu's of losse cellen.",
 "ventilation grille Ø{0}":"ventilatierooster Ø{0}",
 "ventilation grille Ø{0} on pos {1}":"ventilatierooster Ø{0} op pos {1}",
-"wear a P{0} mask when you saw it.":"draag een P{0}-masker bij het zagen."}
+"ventilation hole Ø{0}":"ventilatiegat Ø{0}",
+"wear a P{0} mask when you saw it.":"draag een P{0}-masker bij het zagen.",
+"Wear a P{0} mask too":"Draag ook een P{0}-masker",
+"plywood {0} mm of {1} × {2} weighs ± {3} kg":"multiplex {0} mm van {1} × {2} weegt ± {3} kg"}

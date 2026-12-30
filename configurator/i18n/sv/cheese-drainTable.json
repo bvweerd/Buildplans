@@ -3,15 +3,9 @@
 "Pour the footings (under every arch foot and under the door posts) and lay the sill on both sides level and square":"Gjut plintarna (under varje bågfot och under dörrposterna) och lägg syllen på båda sidor i våg och i vinkel",
 "the floor gets wet":"golvet blir blött",
 "Set out the posts (diagonals equal), dig {0} holes to below frost depth, pour the footings with the post bases in them, level and in line.":"Sätt ut stolparna (diagonalerna lika), gräv {0} hål till under tjälfritt djup, gjut plintarna med stolpskorna i, i våg och i linje.",
-"boards glued to one panel":"brädor limmade till en skiva",
-"screwed on from below":"skruvad underifrån",
 "rims and joists":"kantbalkar och bjälkar",
 "pour {0} footings under the posts (post base with anchor rod), set the posts {1} × {2} on them (the first and last against the inside of the end gable) and bolt the beam ({3} × {4} × {5}, top at {6} mm) round the post on both sides":"gjut {0} plintar under stolparna (stolpsko med ankarstång), ställ stolparna {1} × {2} på dem (den första och den sista mot gavelns insida) och bulta balken ({3} × {4} × {5}, ovankant på {6} mm) på båda sidor om stolpen",
 "working height {0} mm":"arbetshöjd {0} mm",
-"swivel castor Ø{0}":"länkhjul Ø{0}",
-"swivel castor Ø{0} at pos {1}":"länkhjul Ø{0} vid pos {1}",
-"glued to one panel":"limmade till en panel",
-"swivel castor Ø{0} with brake":"länkhjul Ø{0} med broms",
 "treat the foot with end-grain preservative":"behandla foten med ändträskydd",
 "about {0} mm below your elbow":"cirka {0} mm under armbågen",
 "rails bolted outside the legs":"reglar bultade utanpå benen",
@@ -43,4 +37,6 @@
 "Worktop beside the pans":"Arbetsyta bredvid kantinerna",
 "bearers under the top":"bärreglar under skivan",
 "long rails bolted outside them":"långreglar bultade på utsidan",
-"screwed on from below through the bearers":"skruvad underifrån genom bärreglarna"}
+"screwed on from below through the bearers":"skruvad underifrån genom bärreglarna",
+"Bearers under the top":"Bärreglar under skivan",
+"screws {0} × {1} in pre-drilled holes":"skruvar {0} × {1} i förborrade hål"}

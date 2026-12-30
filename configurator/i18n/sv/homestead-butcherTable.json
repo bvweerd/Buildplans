@@ -1,13 +1,7 @@
 {"between the long rails":"mellan långreglarna",
 "the floor gets wet":"golvet blir blött",
-"boards glued to one panel":"brädor limmade till en skiva",
-"screwed on from below":"skruvad underifrån",
 "hole Ø{0} for the eye bolt":"hål Ø{0} för ögelbulten",
 "working height {0} mm":"arbetshöjd {0} mm",
-"swivel castor Ø{0}":"länkhjul Ø{0}",
-"swivel castor Ø{0} at pos {1}":"länkhjul Ø{0} vid pos {1}",
-"glued to one panel":"limmade till en panel",
-"swivel castor Ø{0} with brake":"länkhjul Ø{0} med broms",
 "treat the foot with end-grain preservative":"behandla foten med ändträskydd",
 "about {0} mm below your elbow":"cirka {0} mm under armbågen",
 "slats from front to rear between the legs":"ribbor framifrån och bakåt mellan benen",
@@ -37,4 +31,6 @@
 "long rails bolted outside them":"långreglar bultade på utsidan",
 "nut and large washer on top":"mutter och stor bricka ovanpå",
 "screwed on from below through the bearers":"skruvad underifrån genom bärreglarna",
-"two posts with a beam on both sides":"två stolpar med en balk på båda sidor"}
+"two posts with a beam on both sides":"två stolpar med en balk på båda sidor",
+"Bearers under the top":"Bärreglar under skivan",
+"screws {0} × {1} in pre-drilled holes":"skruvar {0} × {1} i förborrade hål"}

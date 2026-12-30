@@ -39,7 +39,6 @@
 "top of rails/top panel":"ovansida reglar/topp",
 "wide × {0} deep (with front) × {1} high":"bred × {0} djup (med front) × {1} hög",
 "fire hazard":"brandfara",
-"waste Ø{0} at {1} mm from the wall":"avlopp Ø{0} på {1} mm från väggen",
 "vapour barrier strip under the worktop":"ångspärrlist under bänkskivan",
 "the cabinet in the other leg ({0} deep with front) comes with its side against the blind front, {1} mm from the door":"skåpet i det andra benet ({0} djupt med front) kommer med sidan mot blindfronten, {1} mm från dörren",
 "the cabinet in the other leg butts against it":"skåpet i det andra benet ansluter mot den",
@@ -140,7 +139,6 @@
 "flat front MDF {0}":"slät front MDF {0}",
 "fully integrated {0} cm":"helintegrerad {0} cm",
 "for a built-in oven {0} × {1}":"för en inbyggnadsugn {0} × {1}",
-"front and rear rail":"främre och bakre regel",
 "front {0} mm set back":"framkant {0} mm indragen",
 "pantry cabinet, oven cabinet (drawers + oven recess) or cabinet for a built-in fridge, on adjustable legs with a plinth, anchored to the wall.":"förrådsskåp, ugnsskåp (lådor + ugnsnisch) eller skåp för en inbyggnadskyl, på ställbara ben med sockel, förankrat i väggen.",
 "free space in the corner":"fritt utrymme i hörnet",
@@ -221,4 +219,5 @@
 "the row must consist of standard cabinets":"raden måste bestå av standardskåp",
 "Screw the ledges inside the doors through slotted holes, then the rack cleats on the door boards":"Skruva tvärslåarna på dörrarnas insida genom avlånga hål, sedan hyllklossarna på dörrbrädorna",
 "Screw the ledges inside the doors through slotted holes.":"Skruva tvärslåarna på dörrarnas insida genom avlånga hål.",
-"mounting plate on the side":"montageplatta på sidan"}
+"mounting plate on the side":"montageplatta på sidan",
+"rail on the wall":"regel på väggen"}

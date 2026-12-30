@@ -3,12 +3,10 @@
 "round over the top edge":"runda överkanten",
 "boards with a frame and braces":"brädor med ram och strävor",
 "on a concrete slab":"på en betongplatta",
-"round over the top edges":"runda av överkanterna",
 "Rods":"Stavar",
 "on the front post":"på främre stolpen",
 "Leave the inside bare":"Lämna insidan obehandlad",
 "in the side wall":"i sidoväggen",
-"front and rear rail":"främre och bakre regel",
 "screwed from inside through the rails":"skruvade inifrån genom reglarna",
 "a double stile on each front post and a double board over the door":"en dubbel stolpe på varje framstolpe och en dubbel bräda ovanför dörren",
 "boarding down the slope":"brädor längs fallet",
@@ -71,4 +69,5 @@
 "through a hole in the door":"genom ett hål i dörren",
 "through a steel pipe":"genom ett stålrör",
 "ventilation grille Ø{0}":"ventilationsgaller Ø{0}",
-"ventilation grille Ø{0} on pos {1}":"ventilationsgaller Ø{0} på pos {1}"}
+"ventilation grille Ø{0} on pos {1}":"ventilationsgaller Ø{0} på pos {1}",
+"ventilation hole Ø{0}":"ventilationshål Ø{0}"}

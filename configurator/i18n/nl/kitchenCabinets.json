@@ -39,7 +39,6 @@
 "top of rails/top panel":"bovenkant binders/bovenblad",
 "wide × {0} deep (with front) × {1} high":"breed × {0} diep (met front) × {1} hoog",
 "fire hazard":"brandgevaar",
-"waste Ø{0} at {1} mm from the wall":"afvoer Ø{0} op {1} mm van de muur",
 "vapour barrier strip under the worktop":"dampschermstrip onder het werkblad",
 "the cabinet in the other leg ({0} deep with front) comes with its side against the blind front, {1} mm from the door":"de kast in het andere been ({0} diep met front) komt met zijn zijkant tegen het blindfront, {1} mm van de deur",
 "the cabinet in the other leg butts against it":"de kast in het andere been komt ertegenaan",
@@ -140,7 +139,6 @@
 "flat front MDF {0}":"vlak front MDF {0}",
 "fully integrated {0} cm":"volledig integreerbaar {0} cm",
 "for a built-in oven {0} × {1}":"voor een inbouwoven {0} × {1}",
-"front and rear rail":"voor- en achterbinder",
 "front {0} mm set back":"voorkant {0} mm terug",
 "pantry cabinet, oven cabinet (drawers + oven recess) or cabinet for a built-in fridge, on adjustable legs with a plinth, anchored to the wall.":"voorraadkast, ovenkast (lades + ovennis) of kast voor een inbouwkoelkast, op stelpoten met een plint, aan de muur verankerd.",
 "free space in the corner":"vrije ruimte in de hoek",
@@ -219,4 +217,5 @@
 "the row must consist of standard cabinets":"de rij moet uit standaardkasten bestaan",
 "Screw the ledges inside the doors through slotted holes, then the rack cleats on the door boards":"Schroef de klampen door sleufgaten op de binnenkant van de deuren, daarna de klossen van de rekjes op de deurplanken",
 "Screw the ledges inside the doors through slotted holes.":"Schroef de klampen door sleufgaten op de binnenkant van de deuren.",
-"mounting plate on the side":"montageplaat op de zijkant"}
+"mounting plate on the side":"montageplaat op de zijkant",
+"rail on the wall":"regel aan de muur"}

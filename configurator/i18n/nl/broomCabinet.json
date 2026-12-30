@@ -20,7 +20,6 @@
 "stays in any position":"blijft in elke stand staan",
 "blind front {0} wide":"blindfront {0} breed",
 "top of rails/top panel":"bovenkant binders/bovenblad",
-"waste Ø{0} at {1} mm from the wall":"afvoer Ø{0} op {1} mm van de muur",
 "the cabinet in the other leg butts against it":"de kast in het andere been komt ertegenaan",
 "dowels Ø{0} × {1} (fluted) with wood glue":"deuvels Ø{0} × {1} (geribbeld) met houtlijm",
 "dowels Ø{0} × {1} in the framed front":"deuvels Ø{0} × {1} in het kaderfront",
@@ -64,7 +63,6 @@
 "concealed in the rear corner":"verdekt in de hoek achter",
 "flat MDF {0} for the blind part of the corner cabinet":"vlak MDF {0} voor het blinde deel van de hoekkast",
 "flat front MDF {0}":"vlak front MDF {0}",
-"front and rear rail":"voor- en achterbinder",
 "front {0} mm set back":"voorkant {0} mm terug",
 "side clips onto it":"zijkant klikt erop",
 "like a kitchen maker":"zoals een keukenmaker",
@@ -127,7 +125,6 @@
 "check that your ironing board and vacuum cleaner fit before you build.":"controleer voor je begint of je strijkplank en stofzuiger passen.",
 "for dustpan":"voor stoffer en blik",
 "Glue the side panels":"Lijm de zijpanelen",
-"glued into one panel":"tot één paneel gelijmd",
 "glued side panels, bottom and top with dowels, a partition for the shelf column, a wall rail and a plinth":"gelijmde zijpanelen, bodem en top met deuvels, een tussenschot voor de plankenkolom, een muurregel en een plint",
 "Lay the cabinet on its front and screw the back boards on from behind ({0} mm gap), then the hook rails through the back boards.":"Leg de kast op zijn voorkant en schroef de rugplanken van achteren vast ({0} mm naad), daarna de haakregels door de rugplanken.",
 "mop and ironing board":"dweil en strijkplank",
@@ -150,4 +147,5 @@
 "mounting plate on the side":"montageplaat op de zijkant",
 "boards screwed on from behind":"planken van achteren vastgeschroefd",
 "% of what they hold":"% van wat ze houden",
-"steel or brick":"staal of baksteen"}
+"steel or brick":"staal of baksteen",
+"rail on the wall":"regel aan de muur"}

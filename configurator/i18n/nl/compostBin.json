@@ -27,7 +27,6 @@
 "top below the capping rail":"bovenkant onder de afdekregel",
 "slightly bevel the top at the front":"bovenkant voor iets afschuinen",
 "pine {0} × {1} from front to back":"grenen {0} × {1} van voor naar achter",
-"waste Ø{0} at {1} mm from the wall":"afvoer Ø{0} op {1} mm van de muur",
 "the end wall boards cover the ends":"de gavelplanken dekken de uiteinden",
 "the bottom stays open so worms and soil life can get in.":"de onderkant blijft open zodat wormen en bodemleven erbij kunnen.",
 "on a paving slab":"op een stoeptegel",
@@ -219,4 +218,5 @@
 "bays of {0} mm":"vakken van {0} mm",
 "dry straw":"droog stro",
 "hay or straw":"hooi of stro",
-"on a concrete slab {0} × {1} × {2}":"op een betontegel {0} × {1} × {2}"}
+"on a concrete slab {0} × {1} × {2}":"op een betontegel {0} × {1} × {2}",
+"plywood {0} mm of {1} × {2} weighs ± {3} kg":"multiplex {0} mm van {1} × {2} weegt ± {3} kg"}

@@ -2,12 +2,10 @@
 "Front door stop stile":"Anslagsstolpe fram",
 "round over the top edge":"runda överkanten",
 "boards with a frame and braces":"brädor med ram och strävor",
-"round over the top edges":"runda av överkanterna",
 "on the front post":"på främre stolpen",
 "Electricity":"El",
 "Petrol":"Bensin",
 "in the side wall":"i sidoväggen",
-"front and rear rail":"främre och bakre regel",
 "and well ventilated":"och väl ventilerad",
 "screwed from inside through the rails":"skruvade inifrån genom reglarna",
 "a double stile on each front post and a double board over the door":"en dubbel stolpe på varje framstolpe och en dubbel bräda ovanför dörren",
@@ -59,4 +57,7 @@
 "use complete LiFePO{0} batteries with a built-in management system and a CE mark, no used car or loose cells.":"använd kompletta LiFePO{0}-batterier med inbyggt batteriövervakningssystem och CE-märkning, inga begagnade bilbatterier eller lösa celler.",
 "ventilation grille Ø{0}":"ventilationsgaller Ø{0}",
 "ventilation grille Ø{0} on pos {1}":"ventilationsgaller Ø{0} på pos {1}",
-"wear a P{0} mask when you saw it.":"använd P{0}-mask när du sågar den."}
+"ventilation hole Ø{0}":"ventilationshål Ø{0}",
+"wear a P{0} mask when you saw it.":"använd P{0}-mask när du sågar den.",
+"Wear a P{0} mask too":"Använd P{0}-mask också",
+"plywood {0} mm of {1} × {2} weighs ± {3} kg":"plywood {0} mm på {1} × {2} väger ± {3} kg"}

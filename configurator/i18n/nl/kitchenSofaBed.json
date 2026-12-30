@@ -4,7 +4,6 @@
 "both halves together":"beide helften aan elkaar",
 "front beam {0} × {1} × {2}":"voorbalk {0} × {1} × {2}",
 "Round over the edges.":"Rond de randen af.",
-"round over the top edges":"bovenranden afronden",
 "round over all edges well":"alle randen goed afronden",
 "all screws from inside":"alle schroeven van binnenuit",
 "bottom horizontal when installed":"onderkant horizontaal in ingebouwde stand",
@@ -86,9 +85,6 @@
 "front chamfered {0} mm":"voorkant {0} mm afgeschuind",
 "clear between the armrests":"vrij tussen de leuningen",
 "in front of the boards":"vóór de planken",
-"swivel castor Ø{0}":"zwenkwiel Ø{0}",
-"swivel castor Ø{0} at pos {1}":"zwenkwiel Ø{0} op pos {1}",
-"swivel castor Ø{0} with brake":"zwenkwiel Ø{0} met rem",
 "from {0} with an adult":"vanaf {0} jaar met een volwassene",
 "a person of {0} kg":"een persoon van {0} kg",
 "boards screwed on from behind":"planken van achteren vastgeschroefd"}

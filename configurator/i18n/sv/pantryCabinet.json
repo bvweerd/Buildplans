@@ -21,7 +21,6 @@
 "stays in any position":"stannar i alla lägen",
 "blind front {0} wide":"blindfront {0} bred",
 "top of rails/top panel":"ovansida reglar/topp",
-"waste Ø{0} at {1} mm from the wall":"avlopp Ø{0} på {1} mm från väggen",
 "the cabinet in the other leg butts against it":"skåpet i det andra benet ansluter mot den",
 "dowels Ø{0} × {1} (fluted) with wood glue":"träpluggar Ø{0} × {1} (räfflade) med trälim",
 "dowels Ø{0} × {1} in the framed front":"träpluggar Ø{0} × {1} i ramfronten",
@@ -65,7 +64,6 @@
 "concealed in the rear corner":"dold i bakre hörnet",
 "flat MDF {0} for the blind part of the corner cabinet":"slät MDF {0} för hörnskåpets blinda del",
 "flat front MDF {0}":"slät front MDF {0}",
-"front and rear rail":"främre och bakre regel",
 "front {0} mm set back":"framkant {0} mm indragen",
 "side clips onto it":"sidan klickas fast",
 "like a kitchen maker":"som en snickare",
@@ -134,7 +132,6 @@
 "Glue bottom, fixed shelf, top, wall rail and plinth between the sides with the partitions between them":"Limma botten, fast hyllplan, topp, väggregel och sockel mellan sidorna med mellanväggarna emellan",
 "Glue the side panels":"Limma sidorna",
 "Glue the side panels, bottom, fixed shelf, top, loose shelves and doors from boards":"Limma sidor, botten, fast hyllplan, topp, lösa hyllplan och dörrar av brädor",
-"glued into one panel":"limmade till en skiva",
 "jars and tins above":"burkar och konserver ovanför",
 "Mixed":"Blandat",
 "Mostly boxes and packets":"Mest kartonger och paket",
@@ -161,4 +158,5 @@
 "boards screwed on from behind":"brädorna skruvas bakifrån",
 "% of what they hold":"% av vad de håller",
 "Heaviest carcass":"Tyngsta slaktkropp",
-"steel or brick":"stål eller tegel"}
+"steel or brick":"stål eller tegel",
+"rail on the wall":"regel på väggen"}

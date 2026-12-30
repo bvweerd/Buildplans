@@ -27,7 +27,6 @@
 "top below the capping rail":"ovansida under täckregeln",
 "slightly bevel the top at the front":"fasa ovansidan lätt framtill",
 "pine {0} × {1} from front to back":"furu {0} × {1} framifrån och bakåt",
-"waste Ø{0} at {1} mm from the wall":"avlopp Ø{0} på {1} mm från väggen",
 "the end wall boards cover the ends":"gavelbrädorna täcker ändarna",
 "the bottom stays open so worms and soil life can get in.":"botten är öppen så att maskar och markliv kommer åt.",
 "on a paving slab":"på en betongplatta",
@@ -216,4 +215,5 @@
 "bays of {0} mm":"fack om {0} mm",
 "dry straw":"torr halm",
 "hay or straw":"hö eller halm",
-"on a concrete slab {0} × {1} × {2}":"på en betongplatta {0} × {1} × {2}"}
+"on a concrete slab {0} × {1} × {2}":"på en betongplatta {0} × {1} × {2}",
+"plywood {0} mm of {1} × {2} weighs ± {3} kg":"plywood {0} mm på {1} × {2} väger ± {3} kg"}

@@ -20,7 +20,6 @@
 "stays in any position":"blijft in elke stand staan",
 "blind front {0} wide":"blindfront {0} breed",
 "top of rails/top panel":"bovenkant binders/bovenblad",
-"waste Ø{0} at {1} mm from the wall":"afvoer Ø{0} op {1} mm van de muur",
 "the cabinet in the other leg butts against it":"de kast in het andere been komt ertegenaan",
 "dowels Ø{0} × {1} (fluted) with wood glue":"deuvels Ø{0} × {1} (geribbeld) met houtlijm",
 "dowels Ø{0} × {1} in the framed front":"deuvels Ø{0} × {1} in het kaderfront",
@@ -63,7 +62,6 @@
 "concealed in the rear corner":"verdekt in de hoek achter",
 "flat MDF {0} for the blind part of the corner cabinet":"vlak MDF {0} voor het blinde deel van de hoekkast",
 "flat front MDF {0}":"vlak front MDF {0}",
-"front and rear rail":"voor- en achterbinder",
 "front {0} mm set back":"voorkant {0} mm terug",
 "side clips onto it":"zijkant klikt erop",
 "like a kitchen maker":"zoals een keukenmaker",
@@ -134,7 +132,6 @@
 "Glue bottom, fixed shelf, top, wall rail and plinth between the sides with the partitions between them":"Lijm bodem, vaste plank, top, muurregel en plint tussen de zijden met de tussenschotten ertussen",
 "Glue bottom, shelf, partitions, top, wall rails and plinth between the sides with dowels":"Lijm bodem, plank, tussenschotten, top, muurregels en plint met deuvels tussen de zijden",
 "Glue the panels for sides":"Lijm de panelen voor zijden",
-"glued into one panel":"tot één paneel gelijmd",
 "Let the hinges into the shelf under each front":"Laat de scharnieren in de plank onder elk front in",
 "Line the food-waste bin with the paper bag from your municipality and keep it where you can air it":"Doe de papieren zak van je gemeente in de bak voor etensresten en zet hem waar je kunt luchten",
 "Low cabinet of solid pine for waste sorting: every fraction has a front that tilts open with a bought {0} l bin in it.":"Lage kast van massief grenen voor afval scheiden: elke fractie heeft een front dat openkantelt met een gekochte bak van {0} l erin.",
@@ -166,4 +163,5 @@
 "boards screwed on from behind":"planken van achteren vastgeschroefd",
 "% of what they hold":"% van wat ze houden",
 "Batteries":"Accu's",
-"steel or brick":"staal of baksteen"}
+"steel or brick":"staal of baksteen",
+"rail on the wall":"regel aan de muur"}

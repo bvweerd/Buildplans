@@ -17,7 +17,6 @@
 "stays in any position":"stannar i alla lägen",
 "blind front {0} wide":"blindfront {0} bred",
 "top of rails/top panel":"ovansida reglar/topp",
-"waste Ø{0} at {1} mm from the wall":"avlopp Ø{0} på {1} mm från väggen",
 "the cabinet in the other leg butts against it":"skåpet i det andra benet ansluter mot den",
 "dowels Ø{0} × {1} (fluted) with wood glue":"träpluggar Ø{0} × {1} (räfflade) med trälim",
 "dowels Ø{0} × {1} in the framed front":"träpluggar Ø{0} × {1} i ramfronten",
@@ -62,7 +61,6 @@
 "concealed in the rear corner":"dold i bakre hörnet",
 "flat MDF {0} for the blind part of the corner cabinet":"slät MDF {0} för hörnskåpets blinda del",
 "flat front MDF {0}":"slät front MDF {0}",
-"front and rear rail":"främre och bakre regel",
 "front {0} mm set back":"framkant {0} mm indragen",
 "sight size {0} × {1} mm":"synligt mått {0} × {1} mm",
 "side clips onto it":"sidan klickas fast",
@@ -117,7 +115,6 @@
 "{what}: the empty cabinet stays put; the {n} wall screws are extra ({pull} N, they hold {max} N)":"{what}: det tomma skåpet står kvar; de {n} väggskruvarna är extra ({pull} N, de håller {max} N)",
 "a child of {0} kg hanging on an open door":"ett barn på {0} kg som hänger i en öppen dörr",
 "upright boards glued into one panel":"stående brädor limmade till en skiva",
-"glued into one panel":"limmade till en skiva",
 "Screw the ledges inside the doors through slotted holes, then the rack cleats on the door boards":"Skruva tvärslåarna på dörrarnas insida genom avlånga hål, sedan hyllklossarna på dörrbrädorna",
 "Screw the ledges inside the doors through slotted holes.":"Skruva tvärslåarna på dörrarnas insida genom avlånga hål.",
 "a bunch of keys needs ± {0} mm.":"en nyckelknippa behöver ± {0} mm.",
@@ -153,4 +150,5 @@
 "the beads cover {0} mm of its edge":"listerna täcker {0} mm av kanten",
 "boards screwed on from behind":"brädorna skruvas bakifrån",
 "% of what they hold":"% av vad de håller",
-"steel or brick":"stål eller tegel"}
+"steel or brick":"stål eller tegel",
+"rail on the wall":"regel på väggen"}

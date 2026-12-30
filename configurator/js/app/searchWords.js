@@ -309,6 +309,20 @@ export const SEARCH_WORDS = {
   batteryCabinet: { en: 'battery cabinet, solar power storage, inverter, LiFePO4, off grid', nl: 'accukast voor zonnestroom, accukast, thuisaccu, batterijkast voor zonne-energie, omvormer, zonnepanelen', sv: 'batteriskåp för solel, batteriskåp, solel, växelriktare, hembatteri, off grid' },
   compostToilet: { en: 'composting toilet with urine separation, dry toilet, waterless toilet, cabin', nl: 'composttoilet met urinescheiding, composttoilet, droogtoilet met urinescheiding, toilet zonder water', sv: 'torrtoalett med urinseparering, torrtoalett, urinseparerande toalett, mulltoa, komposttoalett' },
   rootCellar: { en: 'root cellar, earth cellar, food storage, potatoes, turf roof, underground', nl: 'aardkelder met een grasdak, aardkelder, wortelkelder, aardappelkelder, opslag voor groente, ondergronds', sv: 'jordkällare med torvtak, jordkällare, matkällare, potatis, torvtak, rotfrukter' },
+
+  // workshop fitting-out
+  foldDownBench: { en: 'fold-down wall workbench, folding bench, garage workbench, small workshop', nl: 'inklapbare wandwerkbank, inklapbare werkbank voor de wand, opklapbare werkbank, garage', sv: 'fällbar arbetsbänk för vägg, fällbar arbetsbänk, hopfällbar arbetsbänk, garage' },
+  assemblyTable: { en: 'assembly table, glue-up table, outfeed table, bench dogs', nl: 'montagetafel, assemblagetafel, verlijmtafel, werktafel', sv: 'monteringsbord, limbord, arbetsbord' },
+  machineStand: { en: 'rolling stand for a machine, mobile base, planer, bandsaw, drill press', nl: 'verrijdbaar onderstel voor een machine, verrijdbaar onderstel voor machine, machinetafel, vandiktebank, lintzaag, kolomboor', sv: 'rullvagn för maskin, maskinstativ, planhyvel, bandsåg, pelarborr' },
+  sandingTable: { en: 'downdraft sanding table, dust extraction, sanding', nl: 'schuurtafel met afzuiging, stofafzuiging, schuren', sv: 'slipbord med utsug, dammutsug, slipa' },
+  sharpeningStation: { en: 'sharpening station, sharpening bench, water stones, chisels, knives', nl: 'slijpstation, slijptafel, slijpen, wetsteen, beitels, messen', sv: 'slipstation, slipa stämjärn, bryne, knivar' },
+  chargingStation: { en: 'charging station for cordless tools, battery charger, drill holder', nl: 'laadstation voor accugereedschap, accuboormachine, lader, boormachinehouder', sv: 'laddstation för batteriverktyg, skruvdragare, laddare, batterier' },
+  partsCabinet: { en: 'small-parts cabinet with drawers, screw storage, bolts, fittings, organiser', nl: 'sorteerkast met laatjes, schroevenkast, ladenkastje, schroeven, bouten', sv: 'sortimentsskåp med lådor, skruvskåp, skruvar, beslag' },
+  toolCaseRack: { en: 'rack for tool cases, systainer rack, L-Boxx, sortimo', nl: 'rek voor gereedschapskoffers, systainerrek, koffers, L-Boxx', sv: 'hylla för verktygsväskor, systainer, verktygslådor' },
+  longTimberRack: { en: 'wall rack for long timber, lumber rack, boards, mouldings', nl: 'wandrek voor lang hout, houtrek, planken, latten opslag', sv: 'väggställ för långt virke, virkesställ, brädor, lister' },
+  sheetCart: { en: 'cart for sheet material, plywood cart, panel cart, drywall', nl: 'plaatmateriaalwagen, platenwagen, multiplex, gipsplaat', sv: 'skivvagn, plywood, gipsskivor, vagn för skivor' },
+  workshopStool: { en: 'workshop stool, bench stool, work stool', nl: 'werkplaatskruk, kruk, werkkruk', sv: 'verkstadspall, arbetspall' },
+  benchHook: { en: 'bench hook and shooting board, hand saw, plane, jig', nl: 'zaaghaak en schaafplank, schaafbord, handzaag, hulpstuk', sv: 'sågstöd och stötlåda, handsåg, hyvel, stötbräda' },
 };
 
 /** The words for a category (the English name of CATEGORIES is the key): names in the three languages and synonyms. @type {Record<string, { en: string, nl: string, sv: string }>} */

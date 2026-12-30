@@ -28,7 +28,6 @@
 "cloth lets the air through, plastic does not.":"doek laat lucht door, plastic niet.",
 "Apples give off ethylene, which makes potatoes sprout and carrots bitter.":"Appels geven ethyleen af, waardoor aardappels uitlopen en wortels bitter worden.",
 "Store apples in another room, or at least in their own bay near the air outlet, and take out rotten fruit every week.":"Bewaar appels in een andere ruimte, of in elk geval in een eigen vak bij de luchtafvoer, en haal er elke week rot fruit uit.",
-"round over the top edges":"bovenranden afronden",
 "rack against the wall":"rek tegen de muur",
 "Make the crates to fit":"Maak de kisten op maat",
 "the bays are {0} mm wider than a crate.":"de vakken zijn {0} mm breder dan een kist.",
@@ -50,4 +49,5 @@
 "walls screwed from inside":"wanden van binnenuit vastgeschroefd",
 "two full crates":"twee volle kratten",
 "Tiers":"Lagen",
-"Stand the frames up and screw the rear rails and the brace on the back":"Zet de frames rechtop en schroef de achterregels en de schoor op de achterkant"}
+"Stand the frames up and screw the rear rails and the brace on the back":"Zet de frames rechtop en schroef de achterregels en de schoor op de achterkant",
+"plywood {0} mm of {1} × {2} weighs ± {3} kg":"multiplex {0} mm van {1} × {2} weegt ± {3} kg"}

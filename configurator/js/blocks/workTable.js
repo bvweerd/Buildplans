@@ -9,7 +9,7 @@ const T = 28, END = RAIL + LEG;                            // shelf slat; end ra
 
 /**
  * Table 2X × 2Y over the rails, top at H. top: section of the boards along u (gap: between them; glued: one panel); over: how
- * far it reaches past the rails (overU: at the ends); shelf: top of the low rails (0: only a rail ring at 70, no slats); z0: underside of the legs.
+ * far it reaches past the rails (overU: at the ends); shelf: top of the low rails above z0 (0: only a rail ring at 70, no slats); z0: underside of the legs.
  * Returns { zt (underside of the top), t, xi, yi (inside of the rails), legs (centre u, v of a leg) }.
  * @param {any} b
  * @param {{ X: number, Y: number, H: number, top?: string, topGroups?: string[], gap?: number, glued?: boolean, over?: number, overU?: number, shelf?: number, z0?: number, name?: string, outside?: boolean, remark?: string }} o

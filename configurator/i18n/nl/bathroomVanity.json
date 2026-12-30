@@ -53,7 +53,6 @@
 "Vanity cabinet on legs for a countertop washbasin: glued solid top, doors, a shelf that leaves room for the trap, and holes for the pipes.":"Badkamermeubel op poten voor een opzetwaskom: verlijmd massief blad, deuren, een plank die ruimte laat voor de sifon, en gaten voor de leidingen.",
 "Varnish everything at least three times, also inside the holes and the end grain of the legs.":"Lak alles minstens drie keer, ook in de gaten en het kopse hout van de poten.",
 "Washbasin":"Waskom",
-"waste Ø{0} at {1} mm from the wall":"afvoer Ø{0} op {1} mm van de muur",
 "Basin depth {0} → {1} mm":"Diepte van de waskom {0} → {1} mm",
 "Basin width {0} → {1} mm":"Breedte van de waskom {0} → {1} mm",
 "the tap behind it needs {0} mm.":"de kraan erachter heeft {0} mm nodig.",
@@ -107,10 +106,9 @@
 "Carcass: set the bottom rails (front/back) with corner blocks between the corner uprights, and the cross rails under the bottom with corner blocks against the bottom rails.":"Romp: zet de onderregels (voor/achter) met hoekklossen tussen de hoekstaanders, en de dwarsregels onder de bodem met hoekklossen tegen de onderregels.",
 "Carcass: for each lower rail end drill two dowel holes Ø{0} (dowel jig or centre points), {1} mm deep in the end grain and in the upright. Put glue in the holes and on the end grain, insert the dowels and clamp until the glue is dry. Then fit the cross rails under the bottom with corner blocks against the lower rails.":"Romp: boor per onderregeleind twee deuvelgaten Ø{0} (deuvelmal of centreerpennen), {1} mm diep in de kopse kant en in de staander. Lijm in de gaten en op de kopse kant, deuvels erin en klemmen tot de lijm droog is. Zet daarna de dwarsregels onder de bodem met hoekklossen tegen de onderregels.",
 "fix the cabinet to the wall":"zet de kast vast aan de muur",
-"oval holes":"ovale gaten",
 "Compartments":"Vakken",
 "Glue bottom, fixed shelf, top, wall rail and plinth between the sides with the partitions between them":"Lijm bodem, vaste plank, top, muurregel en plint tussen de zijden met de tussenschotten ertussen",
-"glued into one panel":"tot één paneel gelijmd",
 "partitions":"tussenschotten",
 "partitions and fronts":"tussenschotten en fronten",
-"Glue the sides, dividers, drawer floors and back rail to the shelf upside down on a flat table":"Lijm de zijden, tussenschotten, ladebodems en achterregel ondersteboven op de plank op een vlakke tafel"}
+"Glue the sides, dividers, drawer floors and back rail to the shelf upside down on a flat table":"Lijm de zijden, tussenschotten, ladebodems en achterregel ondersteboven op de plank op een vlakke tafel",
+"drill the holes {0} mm wider":"boor de gaten {0} mm ruimer"}

@@ -17,7 +17,6 @@
 "stays in any position":"blijft in elke stand staan",
 "blind front {0} wide":"blindfront {0} breed",
 "top of rails/top panel":"bovenkant binders/bovenblad",
-"waste Ø{0} at {1} mm from the wall":"afvoer Ø{0} op {1} mm van de muur",
 "the cabinet in the other leg butts against it":"de kast in het andere been komt ertegenaan",
 "dowels Ø{0} × {1} (fluted) with wood glue":"deuvels Ø{0} × {1} (geribbeld) met houtlijm",
 "dowels Ø{0} × {1} in the framed front":"deuvels Ø{0} × {1} in het kaderfront",
@@ -62,7 +61,6 @@
 "concealed in the rear corner":"verdekt in de hoek achter",
 "flat MDF {0} for the blind part of the corner cabinet":"vlak MDF {0} voor het blinde deel van de hoekkast",
 "flat front MDF {0}":"vlak front MDF {0}",
-"front and rear rail":"voor- en achterbinder",
 "front {0} mm set back":"voorkant {0} mm terug",
 "sight size {0} × {1} mm":"zichtmaat {0} × {1} mm",
 "side clips onto it":"zijkant klikt erop",
@@ -115,7 +113,6 @@
 "{what}: the empty cabinet stays put; the {n} wall screws are extra ({pull} N, they hold {max} N)":"{what}: de lege kast blijft staan; de {n} muurschroeven zijn extra ({pull} N, ze houden {max} N)",
 "a child of {0} kg hanging on an open door":"een kind van {0} kg dat aan een open deur hangt",
 "upright boards glued into one panel":"staande planken tot één paneel gelijmd",
-"glued into one panel":"tot één paneel gelijmd",
 "Screw the ledges inside the doors through slotted holes, then the rack cleats on the door boards":"Schroef de klampen door sleufgaten op de binnenkant van de deuren, daarna de klossen van de rekjes op de deurplanken",
 "Screw the ledges inside the doors through slotted holes.":"Schroef de klampen door sleufgaten op de binnenkant van de deuren.",
 "a bunch of keys needs ± {0} mm.":"een sleutelbos heeft ± {0} mm nodig.",
@@ -151,4 +148,5 @@
 "the beads cover {0} mm of its edge":"de latjes bedekken {0} mm van de rand",
 "boards screwed on from behind":"planken van achteren vastgeschroefd",
 "% of what they hold":"% van wat ze houden",
-"steel or brick":"staal of baksteen"}
+"steel or brick":"staal of baksteen",
+"rail on the wall":"regel aan de muur"}

@@ -4,7 +4,6 @@
 "both halves together":"båda halvorna ihop",
 "front beam {0} × {1} × {2}":"frambalk {0} × {1} × {2}",
 "Round over the edges.":"Runda kanterna.",
-"round over the top edges":"runda av överkanterna",
 "round over all edges well":"runda av alla kanter ordentligt",
 "all screws from inside":"alla skruvar inifrån",
 "bottom horizontal when installed":"underkanten vågrät när den är monterad",
@@ -86,9 +85,6 @@
 "front chamfered {0} mm":"framkant fasad {0} mm",
 "clear between the armrests":"fritt mellan armstöden",
 "in front of the boards":"framför brädorna",
-"swivel castor Ø{0}":"länkhjul Ø{0}",
-"swivel castor Ø{0} at pos {1}":"länkhjul Ø{0} vid pos {1}",
-"swivel castor Ø{0} with brake":"länkhjul Ø{0} med broms",
 "from {0} with an adult":"från {0} år med en vuxen",
 "a person of {0} kg":"en person på {0} kg",
 "boards screwed on from behind":"brädorna skruvas bakifrån"}

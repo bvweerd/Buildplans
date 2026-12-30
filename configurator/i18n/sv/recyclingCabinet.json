@@ -20,7 +20,6 @@
 "stays in any position":"stannar i alla lägen",
 "blind front {0} wide":"blindfront {0} bred",
 "top of rails/top panel":"ovansida reglar/topp",
-"waste Ø{0} at {1} mm from the wall":"avlopp Ø{0} på {1} mm från väggen",
 "the cabinet in the other leg butts against it":"skåpet i det andra benet ansluter mot den",
 "dowels Ø{0} × {1} (fluted) with wood glue":"träpluggar Ø{0} × {1} (räfflade) med trälim",
 "dowels Ø{0} × {1} in the framed front":"träpluggar Ø{0} × {1} i ramfronten",
@@ -63,7 +62,6 @@
 "concealed in the rear corner":"dold i bakre hörnet",
 "flat MDF {0} for the blind part of the corner cabinet":"slät MDF {0} för hörnskåpets blinda del",
 "flat front MDF {0}":"slät front MDF {0}",
-"front and rear rail":"främre och bakre regel",
 "front {0} mm set back":"framkant {0} mm indragen",
 "side clips onto it":"sidan klickas fast",
 "like a kitchen maker":"som en snickare",
@@ -136,7 +134,6 @@
 "Glue bottom, fixed shelf, top, wall rail and plinth between the sides with the partitions between them":"Limma botten, fast hyllplan, topp, väggregel och sockel mellan sidorna med mellanväggarna emellan",
 "Glue bottom, shelf, partitions, top, wall rails and plinth between the sides with dowels":"Limma botten, hyllplan, mellanväggar, topp, väggreglar och sockel med träplugg mellan sidorna",
 "Glue the panels for sides":"Limma skivorna till sidor",
-"glued into one panel":"limmade till en skiva",
 "Let the hinges into the shelf under each front":"Fäll in gångjärnen i hyllplanet under varje lucka",
 "Line the food-waste bin with the paper bag from your municipality and keep it where you can air it":"Sätt kommunens papperspåse i kärlet för matavfall och ställ det där du kan vädra",
 "Low cabinet of solid pine for waste sorting: every fraction has a front that tilts open with a bought {0} l bin in it.":"Lågt skåp i massiv furu för källsortering: varje fraktion har en lucka som fälls ut med ett köpt kärl på {0} l i.",
@@ -168,4 +165,5 @@
 "boards screwed on from behind":"brädorna skruvas bakifrån",
 "% of what they hold":"% av vad de håller",
 "Batteries":"Batterier",
-"steel or brick":"stål eller tegel"}
+"steel or brick":"stål eller tegel",
+"rail on the wall":"regel på väggen"}

@@ -3,12 +3,10 @@
 "round over the top edge":"bovenrand afronden",
 "boards with a frame and braces":"planken met een raamwerk en schoren",
 "on a concrete slab":"op een betontegel",
-"round over the top edges":"bovenranden afronden",
 "Rods":"Stokken",
 "on the front post":"op de voorpaal",
 "Leave the inside bare":"Laat de binnenkant kaal",
 "in the side wall":"in de zijwand",
-"front and rear rail":"voor- en achterbinder",
 "screwed from inside through the rails":"van binnen door de regels geschroefd",
 "a double stile on each front post and a double board over the door":"een dubbele stijl op elke voorpaal en een dubbele plank boven de deur",
 "boarding down the slope":"planken in de richting van de helling",
@@ -71,4 +69,5 @@
 "through a hole in the door":"door een gat in de deur",
 "through a steel pipe":"door een stalen pijp",
 "ventilation grille Ø{0}":"ventilatierooster Ø{0}",
-"ventilation grille Ø{0} on pos {1}":"ventilatierooster Ø{0} op pos {1}"}
+"ventilation grille Ø{0} on pos {1}":"ventilatierooster Ø{0} op pos {1}",
+"ventilation hole Ø{0}":"ventilatiegat Ø{0}"}

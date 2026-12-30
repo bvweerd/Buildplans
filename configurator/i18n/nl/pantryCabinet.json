@@ -21,7 +21,6 @@
 "stays in any position":"blijft in elke stand staan",
 "blind front {0} wide":"blindfront {0} breed",
 "top of rails/top panel":"bovenkant binders/bovenblad",
-"waste Ø{0} at {1} mm from the wall":"afvoer Ø{0} op {1} mm van de muur",
 "the cabinet in the other leg butts against it":"de kast in het andere been komt ertegenaan",
 "dowels Ø{0} × {1} (fluted) with wood glue":"deuvels Ø{0} × {1} (geribbeld) met houtlijm",
 "dowels Ø{0} × {1} in the framed front":"deuvels Ø{0} × {1} in het kaderfront",
@@ -65,7 +64,6 @@
 "concealed in the rear corner":"verdekt in de hoek achter",
 "flat MDF {0} for the blind part of the corner cabinet":"vlak MDF {0} voor het blinde deel van de hoekkast",
 "flat front MDF {0}":"vlak front MDF {0}",
-"front and rear rail":"voor- en achterbinder",
 "front {0} mm set back":"voorkant {0} mm terug",
 "side clips onto it":"zijkant klikt erop",
 "like a kitchen maker":"zoals een keukenmaker",
@@ -132,7 +130,6 @@
 "Glue bottom, fixed shelf, top, wall rail and plinth between the sides with the partitions between them":"Lijm bodem, vaste plank, top, muurregel en plint tussen de zijden met de tussenschotten ertussen",
 "Glue the side panels":"Lijm de zijpanelen",
 "Glue the side panels, bottom, fixed shelf, top, loose shelves and doors from boards":"Lijm de zijpanelen, bodem, vaste plank, top, losse planken en deuren uit planken",
-"glued into one panel":"tot één paneel gelijmd",
 "jars and tins above":"potten en blikken erboven",
 "Mixed":"Gemengd",
 "Mostly boxes and packets":"Vooral dozen en pakken",
@@ -159,4 +156,5 @@
 "boards screwed on from behind":"planken van achteren vastgeschroefd",
 "% of what they hold":"% van wat ze houden",
 "Heaviest carcass":"Zwaarste karkas",
-"steel or brick":"staal of baksteen"}
+"steel or brick":"staal of baksteen",
+"rail on the wall":"regel aan de muur"}

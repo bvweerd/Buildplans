@@ -1,13 +1,7 @@
 {"between the long rails":"tussen de langsregels",
 "the floor gets wet":"de vloer wordt nat",
-"boards glued to one panel":"planken tot één paneel verlijmd",
-"screwed on from below":"van onderen vastgeschroefd",
 "hole Ø{0} for the eye bolt":"gat Ø{0} voor de oogbout",
 "working height {0} mm":"werkhoogte {0} mm",
-"swivel castor Ø{0}":"zwenkwiel Ø{0}",
-"swivel castor Ø{0} at pos {1}":"zwenkwiel Ø{0} op pos {1}",
-"glued to one panel":"tot één paneel verlijmd",
-"swivel castor Ø{0} with brake":"zwenkwiel Ø{0} met rem",
 "treat the foot with end-grain preservative":"behandel de voet met kopshoutverduurzaming",
 "about {0} mm below your elbow":"ongeveer {0} mm onder je elleboog",
 "slats from front to rear between the legs":"latten van voor naar achter tussen de poten",
@@ -37,4 +31,6 @@
 "long rails bolted outside them":"lange regels er aan de buitenkant tegenaan gebout",
 "nut and large washer on top":"moer en grote ring bovenop",
 "screwed on from below through the bearers":"van onderen door de dragers vastgeschroefd",
-"two posts with a beam on both sides":"twee staanders met aan beide kanten een balk"}
+"two posts with a beam on both sides":"twee staanders met aan beide kanten een balk",
+"Bearers under the top":"Dragers onder het blad",
+"screws {0} × {1} in pre-drilled holes":"schroeven {0} × {1} in voorgeboorde gaten"}
