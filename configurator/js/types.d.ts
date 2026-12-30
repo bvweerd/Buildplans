@@ -51,6 +51,8 @@ export interface Part {
   bent?: boolean;
   /** Next shape of a bent lamination: not counted separately in the parts list, fixed when the piece is fixed. */
   continuationFrom?: Part;
+  /** Plate cut to a free shape, built up from convex shapes: its true outline and openings (world coordinates) for the part drawing. */
+  cut?: { outline: Vec3[]; openings: Vec3[][] };
   /** Number of strips ripped from one board (cutting plan: n strips per board). */
   strips?: number;
   /** Half laps (block halfLap): the notch in profile coordinates and the part that lies in it. */

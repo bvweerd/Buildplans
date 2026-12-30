@@ -382,8 +382,16 @@ function inPoly([x, y], poly) {
   return within;
 }
 
+/** A plate cut to a free shape: its true outline instead of the first of the shapes it is built up from. */
+function flatPlate(d) {
+  if (!d.cut) return d;
+  const uv = (/** @type {any} */ p) => { const q = sub(p, d.origin); return [dot(q, d.U), dot(q, d.V)]; }, out = d.cut.outline.map(uv);
+  const u0 = Math.min(...out.map((p) => p[0])), v0 = Math.min(...out.map((p) => p[1])), shift = (l) => l.map(([u, v]) => [u - u0, v - v0]);
+  return { ...d, origin: add(d.origin, add(mul(d.U, u0), mul(d.V, v0))), profile: shift(out), openings: d.cut.openings.map((l) => shift(l.map(uv))) };
+}
+
 function detail(res, r, x, y, s, width) {
-  const d = r.parts[0];
+  const d = flatPlate(r.parts[0]);
   // bent lamination: before bending a straight strip of the developed length (holes come after laminating)
   const prof = d.bent ? [[0, 0], [d.length, 0], [d.length, d.w], [0, d.w]] : d.profile;
   const Lu = Math.max(...prof.map((p) => p[0])), Wv = Math.max(...prof.map((p) => p[1]));
@@ -402,6 +410,7 @@ function detail(res, r, x, y, s, width) {
   out += txt(x + 8, y + 4.2, done(`${title}   ${r.count}×`), { size: 3, weight: 'bold' });
   remark.forEach((t, i) => (out += txt(x + 8, y + 8 + i * 3, t, { size: 2.3, fill: '#444' })));
   out += `<polygon points='${prof.map(map).map(([a, b]) => `${f(a)},${f(b)}`).join(' ')}' fill='#faf5ea' stroke='#111' stroke-width='0.35'/>`;
+  for (const l of d.openings ?? []) out += `<polygon points='${l.map(map).map(([a, b]) => `${f(a)},${f(b)}`).join(' ')}' fill='#fff' stroke='#111' stroke-width='0.25'/>`;
   for (const l of d.laps ?? []) {
     const [[x0, y1], [x1, y0]] = [map([l.u0, l.v0]), map([l.u1, l.v1])];
     out += rect(x0, y0, x1 - x0, y1 - y0, "fill='#e9f3ec' stroke='#1d6b3a' stroke-width='0.3'");
@@ -495,7 +504,7 @@ function detail(res, r, x, y, s, width) {
   // hardware on this part: draw its position and measure from the end (u = 0) (of all equal copies: e.g. hinges on one door
   // stile, the lock on the other)
   const hardware = [];
-  if (!d.bent) r.parts.forEach((dd) => { for (const e of hardwareAtPart(res, dd)) hardware.push({ ...e, copyItem: dd }); });
+  if (!d.bent) r.parts.forEach((dd) => { for (const e of hardwareAtPart(res, flatPlate(dd))) hardware.push({ ...e, copyItem: dd }); });
   for (const [k, e] of hardware.entries()) {
     const pts = e.corners.map(map);
     const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]);
@@ -598,19 +607,22 @@ function pagesComponents(res, start, options) {
   return res2;
 }
 
-function pageCutPlan(res, page, options) {
+/** Cutting plan, shopping list, costs and assembly steps: one sheet, or more when they do not fit. */
+function pagesCutPlan(res, start, options) {
   const kr = (sek) => money(sek, options.currency);
-  let out = casing();
+  const bodies = [], LAST = 235, frame = casing();       // LAST: here the steps begin, beside the title block
+  let out = '';
   let y = 18;
+  const further = (/** @type {string} */ title) => { bodies.push(out); out = txt(16, 18, title, { size: 3.4, weight: 'bold' }); y = 23; };
   out += txt(16, y, 'CUTTING PLAN', { size: 3.4, weight: 'bold' }) + txt(52, y, `saw cut ${res.cat.sawCut} mm, cross-cut waste ${res.cat.trimLoss} mm per board – numbers = position number · length`, { size: 2.2, fill: '#444' });
   y += 5;
   const sx = 230 / 5400;
   for (const sec of res.cutPlan.sections) {
-    if (y > 225) break;
+    if (y > 223) further('CUTTING PLAN (continued)');
     out += txt(16, y + 3, done(`${sec.section.replaceAll('x', '×')} – ${vt(res.cat.nameGroup(sec.group)).split(/[,(]/)[0]}: ${sec.purchase.map((i) => `${i.count}× ${nl(i.length / 1000)} m`).join(' + ')}  (${vt('utilisation {n}%', { n: Math.round(sec.utilisation * 100) })})`), { size: 2.5, weight: 'bold' });
     y += 5;
     for (const p of sec.boards) {
-      if (y > 228) break;
+      if (y > 228) further('CUTTING PLAN (continued)');
       const x0 = 16;
       out += rect(x0, y, p.length * sx, 5, `fill='#eee' stroke='#111' stroke-width='0.2'${p.stock ? " stroke-dasharray='1 0.6'" : ''}`);
       for (const st of p.pieces) {
@@ -625,10 +637,12 @@ function pageCutPlan(res, page, options) {
     y += 2;
   }
   for (const p of res.cutPlan.sheets.filter((x) => !x.error)) {
+    if (y > LAST) further('CUTTING PLAN (continued)');
     out += txt(16, y + 3, done(`${p.count}× ${vt('sheet')} ${p.thickness}×${p.format.b}×${p.format.l}: ${p.strips.map((st) => st.pieces.map((x) => `${x.pos}:${rnd(x.b)}×${rnd(x.l)}`).join(' + ')).join(' | ')}`.slice(0, 150)), { size: 2.3 });
     y += 4.5;
   }
-  // shopping list + costs at the right
+  // shopping list + costs at the right of the first sheet
+  bodies.push(out); out = '';
   const tx = 290; let ty = 18;
   out += txt(tx, ty, res.material === 'Timber' ? 'TIMBER SHOPPING LIST' : 'MATERIAL SHOPPING LIST', { size: 3, weight: 'bold' }); ty += 2;
   const tableRows = [];
@@ -657,17 +671,17 @@ function pageCutPlan(res, page, options) {
   ty += 18;
   const v = res.sales;
   if (v) out += txt(tx, ty, done(`${vt('Working time ± {n} h', { n: nl(v.hours.toFixed(1)) })} · ${vt('suggested sales price {price}', { price: kr(v.advice) })}`), { size: 2.4, weight: 'bold' });
-  // assembly
-  let my = Math.max(y + 6, 236);
-  if (my > 236) my = 236;
-  out += txt(16, my - 1, 'ASSEMBLY', { size: 3, weight: 'bold' });
-  let yy = my + 3;
-  res.model.steps.forEach((s, i) => {
-    const lines = wrap(done(`${i + 1}. ${vt(s)}`), 150);
-    for (const r of lines) { if (yy < 286) out += txt(16, yy, r, { size: 2.1 }); yy += 2.9; }
-  });
-  out += titleBlock(res, A3.titleBlock, { page, total: TOTAL, scale: '—', title: 'Cutting plan & purchasing' }, options);
-  return out;
+  bodies[0] += out;
+  // steps: under the cutting plan when everything fits there, else on a sheet of their own
+  const lines = res.model.steps.flatMap((s, i) => wrap(done(`${i + 1}. ${vt(s)}`), 150)), under = y <= LAST && lines.length * 2.9 <= 49;
+  out = '';
+  if (under) out += txt(16, 235, 'ASSEMBLY', { size: 3, weight: 'bold' }) + lines.map((r, i) => txt(16, 239 + i * 2.9, r, { size: 2.1 })).join('');
+  else {
+    const fit = 62;                                        // lines on a sheet, above the title block
+    for (let i = 0; i < lines.length; i += fit) bodies.push(txt(16, 18, i ? 'ASSEMBLY (continued)' : 'ASSEMBLY', { size: 3.4, weight: 'bold' }) + lines.slice(i, i + fit).map((r, j) => txt(16, 25 + j * 4, r, { size: 2.6 })).join(''));
+  }
+  bodies[under ? bodies.length - 1 : 0] += out;
+  return bodies.map((body, i) => frame + body + titleBlock(res, A3.titleBlock, { page: start + i, total: TOTAL, scale: '—', title: 'Cutting plan & purchasing' }, options));
 }
 
 /**
@@ -686,7 +700,7 @@ export function makeDrawings(res, options) {
   const b1 = pageOverview(res, 1, TOTAL, o);
   const sams = (res.model.assemblies ?? []).map((asm, i) => pageAssembly(res, asm, 2 + i, o));
   const lower = pagesComponents(res, 2 + sams.length, o);
-  const saw = pageCutPlan(res, 2 + sams.length + lower.length, o);
-  const every = [b1, ...sams, ...lower, saw];
+  const saw = pagesCutPlan(res, 2 + sams.length + lower.length, o);
+  const every = [b1, ...sams, ...lower, ...saw];
   return asPages(every, A3, { fillTotalIn: true });
 }
