@@ -4,6 +4,7 @@
 "A-frame cross rail":"Tvärregel A-ram",
 "bolt M{0} × {1} through ground anchor and post":"skruv M{0} × {1} genom markankare och stolpe",
 "A-frame head rail":"Överregel A-ram",
+"For each A-frame lay two posts on the ground, lay the cross rail and head rail on them (dimensions from the drawing) and drill Ø{0} for the carriage bolts.":"Lägg för varje A-ram två stolpar på marken, lägg tvärregel och överregel på dem (mått från ritningen) och borra Ø{0} för slottbultarna.",
 "on the outside of every post with two bolts":"på utsidan av varje stolpe med två skruvar",
 "a bolt through the lowest hole holds it in the concrete":"en skruv genom det nedersta hålet håller fast det i betongen",
 "two per post through the ground anchor":"två per stolpe genom markankaret",
@@ -92,4 +93,5 @@
 "from {0} with an adult":"från {0} år med en vuxen",
 "bark or sand":"bark eller sand",
 "For children from {0} year.":"För barn från {0} år.",
-"round all edges and corners generously":"runda alla kanter och hörn rejält"}
+"round all edges and corners generously":"runda alla kanter och hörn rejält",
+"drill four holes Ø{0} before welding":"borra fyra hål Ø{0} före svetsningen"}

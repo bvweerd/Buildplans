@@ -219,6 +219,7 @@
 "pre-drill Ø{0} in end grain – bottom rail–floor/joist, king stud–header, jack stud–sill rail, corner: side panel–front/back wall, top rail–gable rail (from below), outer frame–head (top of frame) (outside, against the wall) + glue, outer frame–frame sill (outside, against the wall) + glue":"voorboren Ø{0} bij kopse kant – onderregel–vloer/balk, hoofdstijl–overligger, kreupelstijl–borstweringsregel, hoek: zijwand–voor/achterwand, bovenregel–gevelregel (van onderaf), karm–bovendorpel (buitenkant, tegen de muur) + lijm, karm–onderdorpel (buitenkant, tegen de muur) + lijm",
 "Roof rafter (roof + snow)":"Spar (dak + sneeuw)",
 "doorway with lintel":"deuropening met latei",
+"Concrete footing ø{0}":"Betonpoer ø{0}",
 "boards round the opening":"planken rond de opening",
 "Mixed":"Gemengd",
 "about {0} kN per metre":"ongeveer {0} kN per meter",

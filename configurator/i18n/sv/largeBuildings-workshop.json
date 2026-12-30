@@ -211,6 +211,7 @@
 "pre-drill Ø{0} in end grain – stud–bottom rail (from below), top rail–stud, top rail–king stud, top rail–upper cripple, king stud–bottom rail (from below), jack stud–bottom rail (from below), lower cripple–bottom rail (from below), sill rail–lower cripple":"förborra Ø{0} vid ändträ – stolpe–underregel (underifrån), överregel–stolpe, överregel–huvudregel, överregel–kortling ovan, huvudregel–underregel (underifrån), bärregel–underregel (underifrån), kortling under–underregel (underifrån), bröstningsregel–kortling under",
 "pre-drill Ø{0} in end grain – bottom rail–floor/joist, king stud–header, jack stud–sill rail, corner: side panel–front/back wall, top rail–gable rail (from below), outer frame–head (top of frame) (outside, against the wall) + glue, outer frame–frame sill (outside, against the wall) + glue":"förborra Ø{0} vid ändträ – underregel–golv/bjälke, huvudregel–avväxling, bärregel–bröstningsregel, hörn: sida–fram-/bakvägg, överregel–gavelregel (underifrån), karm–överstycke (utsida, mot väggen) + lim, karm–tröskel (utsida, mot väggen) + lim",
 "doorway with lintel":"dörröppning med överliggare",
+"Concrete footing ø{0}":"Betongplint ø{0}",
 "boards round the opening":"brädor runt urtaget",
 "Mixed":"Blandat",
 "about {0} kN per metre":"cirka {0} kN per meter",

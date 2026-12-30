@@ -45,7 +45,8 @@ export function dividedTexts(page, sources) {
   /** The design files that can show this text; null = the page itself. */
   const usersOf = (key) => {
     if (PIECES.has(key)) return null;
-    const p = piece(key), rarest = words(p).map((w) => having.get(w) ?? []).sort((a, b) => a.length - b.length)[0] ?? [];
+    // not the single letters: 'Ø' before a number is part of the word 'ø60' in the source
+    const p = piece(key), rarest = words(p).filter((w) => w.length > 1).map((w) => having.get(w) ?? []).sort((a, b) => a.length - b.length)[0] ?? [];
     const found = new Set(rarest.filter((f) => text.get(f).includes(p)));
     if ([...found].some((f) => shared.has(f))) return null;
     const users = new Set(sources.filter((f) => needs.get(f).some((x) => found.has(x))));

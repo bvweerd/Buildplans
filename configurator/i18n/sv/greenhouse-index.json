@@ -63,6 +63,7 @@
 "concrete strip footing {0} × {1} along the sides and {2} × {3} under the end gables: {4} m³":"betongband {0} × {1} längs sidorna och {2} × {3} under gavlarna: {4} m³",
 "concrete strip footing {0} × {1} all round":"betongband {0} × {1} runt om",
 "concrete footings under the studs":"betongplintar under reglarna",
+"concrete footings ø{0}":"betongplintar ø{0}",
 "with a lot of snow or a shallow roof two rafters per sheet":"vid mycket snö eller flackt tak två takstolar per skiva",
 "top of top plate":"överkant hammarband",
 "seal the top with anti-dust tape, the bottom with perforated tape.":"tejpa ovankanten med antidamm-tejp, underkanten med perforerad tejp.",

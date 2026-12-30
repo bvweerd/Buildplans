@@ -4,6 +4,7 @@
 "A-frame cross rail":"Dwarsregel A-frame",
 "bolt M{0} × {1} through ground anchor and post":"bout M{0} × {1} door grondanker en paal",
 "A-frame head rail":"Kopregel A-frame",
+"For each A-frame lay two posts on the ground, lay the cross rail and head rail on them (dimensions from the drawing) and drill Ø{0} for the carriage bolts.":"Leg per A-frame twee palen op de grond, zet dwarsregel en kopregel erop (maten uit de tekening) en boor Ø{0} voor de slotbouten.",
 "on the outside of every post with two bolts":"met twee bouten aan de buitenkant van elke paal",
 "a bolt through the lowest hole holds it in the concrete":"een bout door het onderste gat houdt het vast in het beton",
 "two per post through the ground anchor":"twee per paal door het grondanker",
@@ -92,4 +93,5 @@
 "from {0} with an adult":"vanaf {0} jaar met een volwassene",
 "bark or sand":"boomschors of zand",
 "For children from {0} year.":"Voor kinderen vanaf {0} jaar.",
-"round all edges and corners generously":"rond alle kanten en hoeken ruim af"}
+"round all edges and corners generously":"rond alle kanten en hoeken ruim af",
+"drill four holes Ø{0} before welding":"boor vier gaten Ø{0} voor het lassen"}
