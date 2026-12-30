@@ -13,6 +13,7 @@ Only what is still open; finished work is in the git history.
 
 ## Wishes
 
+- [ ] Designs for somebody who can weld (steel frame, timber top): [welding-plan.md](welding-plan.md); waits for the owner's decision.
 - [ ] Cushions: a second brand beside IKEA FRÖSÖN/DUVHOLMEN once reliable sizes are online.
 - [ ] Doors and windows: double door, fanlight, closed board door; real profiles instead of laths once the geometry allows
       non-convex shapes.
