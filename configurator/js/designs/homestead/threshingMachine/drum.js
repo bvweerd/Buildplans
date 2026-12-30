@@ -73,7 +73,7 @@ export function drum(k) {
   b.article('drumPeg', pegs.bolts, 'the teeth of the drum: head inside the barrel, thread locker on the nut');
   b.article('drumPegCoach', pegs.coach, 'the teeth over the discs, screwed through the stave into the disc, with epoxy');
   b.article('bandClamp', L.bands.length, 'round the staves, like the hoops of a barrel');
-  return { pegs: pegs.bolts + pegs.coach, hoop: hoopForce(s, pegs.bolts + pegs.coach, L.bands.length) };
+  return { pegs: pegs.bolts + pegs.coach, hoop: hoopForce(s, pegs.bolts + pegs.coach, L.bands.length), weight: drumWeight(s, pegs.bolts + pegs.coach) };
 }
 
 /** Force in one band clamp when it alone holds the staves, pegs and paddles at full speed (N). */
@@ -85,4 +85,4 @@ function hoopForce(s, pegs, bands) {
 }
 
 /** Weight of the drum with its shaft in N, for the bearing rails. */
-export const drumWeight = (s, pegs) => (8 * ((2 * s.XI * T * (W - T * T22) * 480) / 1e9) + pegs * 0.1 + 9) * GRAVITY;
+const drumWeight = (s, pegs) => (8 * ((2 * s.XI * T * (W - T * T22) * 480) / 1e9) + pegs * 0.1 + 9) * GRAVITY;

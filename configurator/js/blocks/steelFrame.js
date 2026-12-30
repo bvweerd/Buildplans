@@ -170,7 +170,7 @@ export const isTight = (m) => tubeSize(m).s < 2;
 
 /** What every welded design ends with: wire, discs, time, and the warnings. Call it last. */
 export function weldingDone(b, p, { outside = false, timber = true } = {}) {
-  const welds = b.welds ?? [], m = welds.reduce((t, w) => t + len(sub(w.p2, w.p1)), 0) / 1000, steel = b.parts.filter((d) => d.material === 'steel');
+  const welds = b.welds ?? [], m = welds.reduce((t, w) => t + len(sub(w.p2, w.p1)), 0) / 1000, steel = b.parts.filter((d) => d.material === 'steel' && !d.continuationFrom);
   const flush = welds.filter((w) => w.flush).reduce((t, w) => t + len(sub(w.p2, w.p1)), 0) / 1000;
   // wire: a² × length × 7.85 with 100 % for the bead, spatter and tacks
   const kg = welds.reduce((t, w) => t + w.a ** 2 * len(sub(w.p2, w.p1)) * 7.85e-6 * 2, 0);

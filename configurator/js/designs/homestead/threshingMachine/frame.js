@@ -6,14 +6,14 @@ import { BOARD, LEG, LOW, PLY, RAIL, RC, ROD, STUD, OPENING, YI } from './sizes.
 const H = 95;
 
 export function frame(k) {
-  const { b, A, s } = k, xl = s.XI + PLY;
+  const { b, A, s, p } = k, xl = s.XI + PLY;
   b.begin('Frame', 'four legs with bolted rails; the low rails run on to carry the motor');
   for (const e of [-1, 1]) for (const d of [-1, 1]) A.block('Leg', '70x70', [e * xl, d * (YI - LEG), 0], [e * (xl + LEG), d * YI, s.top]);
   for (const d of [-1, 1]) {
     A.block('Long rail', '45x95', [-s.XF, d * YI, s.midRail], [s.XF, d * (YI + RAIL), s.midRail + H]);
-    A.block('Low long rail', '45x95', [-s.XF, d * YI, LOW], [s.xm, d * (YI + RAIL), LOW + H]);
-    A.block('Motor leg', '70x70', [s.xm - LEG, d * (YI - LEG), 0], [s.xm, d * YI, LOW + H]);
-    for (const [x, z] of [[-s.legX, s.midRail], [s.legX, s.midRail], [-s.legX, LOW], [s.legX, LOW], [s.xm - LEG / 2, LOW]]) for (const dz of [23, 72]) b.bolt({ pos: [x, d * (YI + RAIL), z + dz], dir: [0, -d, 0], clamp: RAIL + LEG, d: 8, label: 'long rail–leg' });
+    A.block('Low long rail', '45x95', [-s.XF, d * YI, LOW], [s.xm, d * (YI + RAIL), LOW + H], p.wheels ? { chamfer: { direction: [1, 0, -1], size: 40 } } : {});
+    if (!p.wheels) A.block('Motor leg', '70x70', [s.xm - LEG, d * (YI - LEG), 0], [s.xm, d * YI, LOW + H]);
+    for (const [x, z] of [[-s.legX, s.midRail], [s.legX, s.midRail], [-s.legX, LOW], [s.legX, LOW], ...(p.wheels ? [] : [[s.xm - LEG / 2, LOW]])]) for (const dz of [23, 72]) b.bolt({ pos: [x, d * (YI + RAIL), z + dz], dir: [0, -d, 0], clamp: RAIL + LEG, d: 8, label: 'long rail–leg' });
   }
   for (const e of [-1, 1]) {
     // the bearing rails take the drum and the pull of the belt: bolts through the legs
@@ -42,9 +42,9 @@ export function endWalls(k) {
   const { b, A, s } = k, z0 = s.zf - 54;
   for (const e of [-1, 1]) {
     b.begin('End wall', 'birch plywood; clamp both together and drill all holes in one go');
-    b.sheet({ name: 'End wall', kind: 'birchPlywood', thickness: PLY, min: [e > 0 ? s.XI : -s.XI - PLY, -YI, z0], max: [e > 0 ? s.XI + PLY : -s.XI, YI, s.top], remark: `${s.bars} holes Ø12, every ${s.crop.step}°, on a half circle of radius ${Math.round(RC)} mm round the shaft hole` });
+    b.sheet({ name: 'End wall', kind: 'birchPlywood', thickness: PLY, min: [e > 0 ? s.XI : -s.XI - PLY, -YI, z0], max: [e > 0 ? s.XI + PLY : -s.XI, YI, s.top], ...(k.p.drum === 'steel' ? {} : { remark: `${s.bars} holes Ø12, every ${s.crop.step}°, on a half circle of radius ${Math.round(RC)} mm round the shaft hole` }) });
     A.hole([e * (s.XI + PLY), 0, s.za], [-e, 0, 0], { d: 40, L: PLY, label: 'shaft hole Ø40' });
-    for (const a of s.angles) A.hole([e * (s.XI + PLY), RC * Math.cos(a), s.za + RC * Math.sin(a)], [-e, 0, 0], { d: 2 * ROD, L: PLY, label: 'bar Ø12' });
+    if (k.p.drum !== 'steel') for (const a of s.angles) A.hole([e * (s.XI + PLY), RC * Math.cos(a), s.za + RC * Math.sin(a)], [-e, 0, 0], { d: 2 * ROD, L: PLY, label: 'bar Ø12' });
     b.end();
     for (const d of [-1, 1]) for (let i = 0; i < 6; i++) A.screw([e * s.XI, d * (s.legY + (i % 2 ? 12 : -12)), z0 + 60 + (i * (s.top - z0 - 130)) / 5], [e, 0, 0], { through: PLY, receive: LEG, insertion: 32, type: 'woodScrew', label: 'end wall–leg (from inside)' });
   }

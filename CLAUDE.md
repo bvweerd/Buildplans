@@ -141,6 +141,8 @@ Check them before you deliver a design. `[auto]` = checked by `analysis/verify.j
 - **Multiwall sheet decides the spacing**: whole sheets fit, seam on a truss. Greenhouse 16 mm: 1050 wide, seam 20 → 1070 or
   535, end bay sheet − 28.5. Top rail fails the thrust over two bays: a tie on every truss. Footing under every stud (or a
   strip) with a bracket inside.
+- **What is heavy and used in more than one place moves** (threshing machine, 160 kg): two wheels at the heavy end that hang free
+  in use, handles at the other end; it stands on its legs, never on castors, and no leg lies beyond the axle.
 - **Flat door**: frame + ribs ≤ 200 mm under hardboard, or EPS/PIR 30 mm between ribs ≤ 600 mm with expanding PU glue; sheet
   ≤ 2 mm play per side.
 
@@ -169,6 +171,8 @@ Check them before you deliver a design. `[auto]` = checked by `analysis/verify.j
 - **Timber moves on steel**: screws with a washer through slots, from the hidden side; timber goes on after welding and painting.
 - Open tube ends get a plug, cap or plate; outdoors closed all round or with a drain hole. Weld bare steel only.
 - Flat frames first, joined afterwards; a weld that carries load is not ground flush. Every weld can be reached with the torch.
+- **Turning parts of steel** hold without the weld too: drum bars run through slots in the discs, pegs are bolted with the head
+  inside. What sets a clearance sinks away from the turning part when a bolt works loose.
 - Nothing that lifts or carries people overhead or on the road, no pressure vessels, stoves indoors or play equipment. What carries
   people or a roof is `preliminary: true`: a warning and no sales price (EN 1090).
 - In a stable and around children: no gap for a hoof, head or halter, no sharp rod ends.
@@ -188,4 +192,5 @@ Check them before you deliver a design. `[auto]` = checked by `analysis/verify.j
   (`output/manual.js` derives it from `b.begin`/`b.end` and `b.hardware`).
 - [auto] **Hardware counts as on the shopping list**: `unit: pair` in the catalogue and `count` 1 + 0 or 0.5 + 0.5 per place gives
   "1 pair"; ground anchors and post bases go with the part they hold (`tests/manual.test.mjs`).
-- [auto] **Fits the page**: nothing outside sheet or frame, nothing silently left out.
+- [auto] **Fits the page**: nothing outside sheet or frame, nothing silently left out. The cutting plan and the steps run on over
+  several sheets (`tests/cutPlanSheets.test.mjs`).

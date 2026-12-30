@@ -276,7 +276,10 @@ function welds(res, k) {
     if ([...idx.candidates(p, 1.5)].filter((d) => isSteel(d) && inside(d, p, 1.5)).length < 2) off.add(w.label);
   }
   if (off.size) message('error', `Check: weld (${[...off].slice(0, 3).join(', ')}) does not lie on two steel parts.`, 'verify.weld');
-  const thin = res.model.welds?.length ? k.parts.filter((d) => isSteel(d) && !res.model.welds.some((w) => inside(d, w.p1, 1.5) || inside(d, w.p2, 1.5) || inside(d, mul(add(w.p1, w.p2), 0.5), 1.5))) : [];
+  // a plate of several shapes (continuationFrom) is one piece
+  const has = (/** @type {any} */ d) => res.model.welds.some((w) => inside(d, w.p1, 1.5) || inside(d, w.p2, 1.5) || inside(d, mul(add(w.p1, w.p2), 0.5), 1.5));
+  const steel = res.model.welds?.length ? k.parts.filter(isSteel) : [], welded = new Set(steel.filter(has).map((/** @type {any} */ d) => d.continuationFrom ?? d));
+  const thin = steel.filter((/** @type {any} */ d) => !d.continuationFrom && !welded.has(d));
   if (thin.length) message('error', `Check: ${thin.length} steel part(s) without a weld: ${[...new Set(thin.map(name))].slice(0, 3).join(', ')}.`, 'verify.weld');
 }
 

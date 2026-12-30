@@ -53,6 +53,7 @@ export function top(k) {
     A.hole([e * s.legX, d * s.legY, s.top + 21], [0, 0, -1], { d: 9, L: 21, label: 'hanger bolt M8 (screwed 50 mm into the leg)' });
     b.hardware({ id: 'starKnob', pos: [e * s.legX, d * s.legY, s.top + 21], n: [0, 0, 1], as: [1, 0, 0], size: [26, 26, 8], label: 'star knob M8', explanation: 'on a hanger bolt M8 × 80 in the end of the leg; four knobs, so the drum has stopped before the lid is off' });
   }
+  b.article('hangerBolt80', 4, 'in the ends of the legs, for the lid');
   b.end();
   b.hardware({ id: 'doorSwitch', pos: [s.legX - 12, -yo, s.top - 32], n: [0, -1, 0], as: [1, 0, 0], size: [70, 30, 25], label: 'lid safety switch', explanation: 'its key sits on the lid: the drum cannot run with the lid off', colour: '#c9a227' });
 }

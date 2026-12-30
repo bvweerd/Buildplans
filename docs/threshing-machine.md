@@ -41,28 +41,31 @@ A person who is allowed to work on mains does this. With inverter:
 
 ```
 230 V 16 A socket ─ RCD that suits inverters ─ inverter 1.5 kW ─ screened cable ─ motor, in delta (3 × 230 V)
-                                                 ├─ STO inputs ─ emergency stop (NC) ─ lid switch (NC)
+                                                 ├─ STO inputs ─ emergency stop (NC) ─ lid switch (NC) ─ two chute switches (NC)
                                                  └─ start and stop button (momentary contacts), stop = ramp of 10 s
 230 V ─ speed controller ─ two fans
 ```
 
-- **Safe torque off (STO)**: the emergency stop and the lid switch take the current off the motor without any program in between. The
+- **Safe torque off (STO)**: the emergency stop and the switches of lid and chutes, all in series, take the current off the motor without any program in between. The
   drum is then *not* braked and may run on for up to a minute. The ordinary stop does brake; use that one, and open nothing until the drum stands still.
 - If the inverter trips on overvoltage while braking, make the ramp longer.
 - Automatic restart off, also after a power cut or a fault. Set the rated current of the motor for the overload protection.
 - Ordinary RCDs can go blind on the leakage current of an inverter. The manual of the inverter says which type it asks for (often B or F).
 - Earth the motor, the inverter, the bearings and the concave bars: dry straw makes static.
 
-With the single-phase motor: a switch with **no-voltage release**, motor protection and emergency stop, with the lid switch in the
-circuit of its coil. Own socket, 16 A slow, RCD 30 mA. There is no brake: the drum runs on.
+With the single-phase motor: a switch with **no-voltage release**, motor protection and emergency stop, with the switches of
+lid and chutes in the circuit of its coil. Own socket, 16 A slow, RCD 30 mA. There is no brake: the drum runs on.
 
 ## Calculations
+
+Drum: the timber version.
 
 | What | Value |
 |---|---|
 | Speed over the pegs | π × 0.339 m × 1010 / 60 = 18 m/s |
 | Drum with shaft | ± 21 kg; stored at 1010 rpm ± 1.2 kJ, a 20 kg sack that falls 6 m |
 | Band clamps | they alone could hold staves, pegs and paddles at 20 m/s: up to ± 1270 N each, working load 2500 N. The screws and glue come on top |
+| Wheel axle Ø20 | 91 to 103 N/mm² over a bump, of 235 |
 | Shaft Ø25, C45 | belt pull 600 N, doubled for a jam, 77 mm outside the bearing: 60 N/mm², plus the torque |
 | Wind | 2 × 1400 m³/h through 0.25 × 0.60 m = 5.2 m/s; 4.1 m/s in the 750 mm chamber |
 | Capacity | estimate 40–60 kg/h, so 1000 kg in 17 to 25 hours. Damp or weedy crop: much less |
@@ -71,6 +74,38 @@ Chaff flies at 1–4 m/s, short straw at about 5, wheat only at 7–8. The wind 
 
 The fans must really deliver 1400 m³/h against the resistance of the guards and the channel: compare the curve in the data sheet
 at 30–50 Pa, not the free-air figure.
+
+## Timber or welded steel
+
+The choice *Drum and concave* changes only those two; frame, walls, chutes and winnowing stay timber. A 45 × 95 on edge is stiffer and
+cheaper than thin tube, and timber damps the shaking.
+
+| | Timber | Welded steel |
+|---|---|---|
+| Drum | eight glued staves, band clamps | eight bars 8 × 50 through slots in discs of 8 mm |
+| Balance | can shift when the timber dries or gets damp | stays |
+| Clearance to the pegs | fixed, 25 mm | 15 to 35 mm |
+| Concave | bars through the end walls | loose rack; with beans a second one for grain |
+| You need | drill press or guide | to be able to weld well |
+
+- **The bars go through the discs.** The rim outside a slot holds a bar when its weld breaks. Do not weld bars on the outside of a disc
+  instead. Weld both sides of every crossing over the full 50 mm: 4 mm throat.
+- Order: tack everything on its shaft, straighten until it runs true within 2 mm, weld opposite bars in turn, balance. A disc or ring
+  can be laser-cut from the drawing, or sawn from 8 mm plate with an angle grinder, a drill and a file.
+- A bar carries its own centrifugal force and that of its pegs: 136 N/mm² at 20 m/s with the safety factor in it, of 235 allowed.
+- **The rack** hangs on four M8 bolts in upright slots. A loose bolt lets it sink away from the drum, not into it. Set the clearance with
+  the plug out, turn the drum by hand, tighten all four lock nuts.
+- To change racks the lid, the guide panels and the drum come out.
+- The steel drum is heavier and runs on longer. Look at its welds before every threshing day; a crack means: do not run it.
+
+## Moving it
+
+Two wheels of 400 mm hang 15 mm above the ground at the motor end; two people lift the handles at the other end, ± 25 kg each (30 kg with
+the long steel version), and roll it like a wheelbarrow. In use it stands on its four legs: on wheels it would shake and wander.
+The low rails under the motor come down when you lift: there is room for ± 8 cm of lift at the end of the frame. Plug out, box empty.
+Without the chutes it is 910 mm wide.
+The chutes come off with four star knobs each, and their posts with four more. They do not fold: the feed chute is longer than the
+machine is high. A pallet is no good base: it needs a pallet truck and a hard floor, and lifts the feed table 15 cm too high.
 
 ## Balance
 
@@ -86,7 +121,7 @@ where you leave it. All screws go into the wood over a disc, and get glue. 10 g 
    speed, two minutes each. It must not shake at any speed; if it does, balance again. The single-phase machine cannot start slowly:
    switch it on for a second first.
 4. Press the emergency stop at full speed and time how long the drum runs on. Write that time on the lid.
-5. Loosen the lid at a standstill and try to start: it must not run.
+5. Take the lid off at a standstill and try to start: it must not run. Do the same with each chute.
 6. Ten minutes at full speed. Plug out, feel the bearings (hand-warm is fine), retighten nuts and band clamps.
 7. One sheaf. Look at grain, straw and chaff and set speed and wind. Check nuts and band clamps after one hour and every threshing day.
 

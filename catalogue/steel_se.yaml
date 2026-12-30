@@ -52,3 +52,16 @@ groups:
     sectionList:
       - {size: 12x12, certainty: medium, grade: S235, lengths: [1000, 2000, 3000], price_per_m: 25}
       - {size: 16x16, certainty: medium, grade: S235, lengths: [1000, 2000, 3000], price_per_m: 40}
+
+  steelCut:
+    name: Laser-cut steel plate, cut to your drawing
+    name_sv: Laserskuren stålplåt, svetsbart stål
+    material: steel
+    source: laser cutting firm (estimate, small batch)
+    outside: false
+    density_kg_m3: 7850
+    sawCut_mm: 0
+    trimLoss_mm: 0
+    colour: "#565d64"
+    sectionList:
+      - {size: 8x240, certainty: medium, grade: S235, lengths: [240, 430], price_per_m: 900}

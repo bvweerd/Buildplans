@@ -1,4 +1,5 @@
 // Feed chute (front) and straw chute (rear): closed wooden channels so long that an arm does not reach the drum.
+// They come off without tools for storing and moving, so a safety switch on each keeps the drum from running without it.
 import { distribution } from '../../../blocks/basis.js';
 import { slope } from '../../../blocks/slope.js';
 import { BOARD, OPENING, YI } from './sizes.js';
@@ -8,7 +9,8 @@ const T = 21, POST = 45;
 /** Chute from the wall on side d: x inside width, angle (up or down from the wall), S length, cover length, post at t from the wall. */
 function chute(k, { name, d, x: [x0, x1], angle, S, cover, post, fit = undefined }) {
   const { b, A, s } = k, G = slope(b, { o: [d * (YI + BOARD), s.za], angle, side: d }), cos = G.n[2], tan = G.lead, H = OPENING * cos - 0.5, y0 = YI + BOARD;
-  b.begin(name, 'boards glued edge to edge, sides screwed to the floor and the cover on the sides');
+  const knob = (/** @type {number[]} */ pos, /** @type {number[]} */ n, explanation) => b.hardware({ id: 'starKnob', pos, n, as: [0, 0, 1], size: [26, 26, 8], label: 'star knob M8', explanation });
+  b.begin(name, 'glued and screwed; star knobs hold it to the wall and its posts');
   const floor = distribution(x0, x1, 118, 0, 'equal'), rows = distribution(-T, H, 118, 0, 'equal'), GL = { glued: true };
   for (const q of floor) G.down(`${name} floor`, '21x118', [q.a0, q.a1], [0, S], -T, { plumb: true, ...GL, remark: 'smooth side up' });
   for (const [e, xs] of /** @type {[number, number][]} */ ([[-1, x0 - T], [1, x1]])) {
@@ -19,12 +21,19 @@ function chute(k, { name, d, x: [x0, x1], angle, S, cover, post, fit = undefined
     const xc = e < 0 ? xs - POST : xs + T, y = d * (y0 + POST / 2);
     A.block('Chute cleat', '45x45', [xc, d * y0, s.za - 55], [xc + POST, d * (y0 + POST), s.za + OPENING]);
     const own = Math.sign(e) === (d < 0 ? -1 : 1), xw = own ? xc + POST / 2 : e < 0 ? xc + POST - 12 : xc + 12;
-    for (const z of [35, 105, 180]) b.screw({ pos: [xw, d * (y0 + POST), s.za + z], dir: [0, -d, 0], through: POST + BOARD, receive: 45, insertion: 34, type: 'structuralScrew5', label: 'chute cleat–wall and post' });
+    for (const z of [35, 180]) {
+      A.hole([xw, d * (y0 + POST), s.za + z], [0, -d, 0], { d: 9, L: POST, label: 'hanger bolt M8 (screwed 40 mm into the leg or trimmer)' });
+      knob([xw, d * (y0 + POST), s.za + z], [0, d, 0], 'on a hanger bolt M8 × 120 through the cleat: takes the chute off without tools');
+    }
+    b.article('hangerBolt120', 2, 'in the leg or trimmer behind the wall boards, for the chutes');
     for (const z of [22, 72, 128, 160]) b.screw({ pos: [e < 0 ? xc : xc + POST, y + (z % 5 ? -6 : 6), s.za + z], dir: [-e, 0, 0], through: POST, receive: T, insertion: 14, type: 'woodScrew', label: 'chute cleat–chute side' });
     // post to the floor, bolted to the side
     const zAt = (/** @type {number} */ h) => s.za + post * tan + h / cos, zt = zAt(H) - 35 * Math.abs(tan) - 8;
     A.block('Chute post', '45x70', [xc, d * (y0 + post - 35), 0], [xc + POST, d * (y0 + post + 35), zt]);
-    for (const z of [zAt(28), zt - 42]) b.bolt({ pos: [e < 0 ? x0 : x1, d * (y0 + post), z], dir: [e, 0, 0], clamp: T + POST, d: 8, label: 'chute side–post (round head inside)' });
+    for (const z of [zAt(28), zt - 42]) {
+      b.bolt({ pos: [e < 0 ? x0 : x1, d * (y0 + post), z], dir: [e, 0, 0], clamp: T + POST, d: 8, label: 'chute side–post (round head inside)' });
+      knob([e < 0 ? xc : xc + POST, d * (y0 + post), z], [e, 0, 0], 'instead of a nut: the posts come off the chute and lie flat');
+    }
   }
   const covers = distribution(x0 - T, x1 + T, 118, 0, 'equal'), m = Math.ceil(cover / 220);
   for (const q of covers) G.down(`${name} cover`, '21x118', [q.a0, q.a1], [0, cover], H, { plumb: true, ...GL });
@@ -37,6 +46,9 @@ function chute(k, { name, d, x: [x0, x1], angle, S, cover, post, fit = undefined
   }
   fit?.(G);
   b.end();
+  // on the wall beside the cleat that is away from the corner of the machine
+  const xk = d < 0 ? x1 + T + POST + 40 : x0 - T - POST - 40;
+  b.hardware({ id: 'doorSwitch', pos: [xk, d * y0, s.za + 125], n: [0, d, 0], as: [1, 0, 0], size: [70, 30, 25], label: 'chute safety switch', explanation: 'its key sits on the chute cleat: the drum cannot run with the chute off', colour: '#c9a227' });
   return { G, end: s.za + S * G.d[2], H };
 }
 
