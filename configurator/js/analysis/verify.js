@@ -111,7 +111,7 @@ function coherence(res, k) {
   const { parts, message, name } = k;
   const neighbours = parts.map(() => new Set());
   for (const [i, j] of touchingPairs(parts)) {
-    const a = parts[i], b = parts[j], d = protrusion(a, b);
+    const a = parts[i], b = parts[j], d = a.laps?.some((l) => l.other === b) ? 0 : protrusion(a, b);   // half lap: each has a notch for the other
     if (d > 1) message('error', template('Check: {a} and {b} overlap by {d} mm.', { a: name(a), b: name(b), d: Math.round(d) }), 'verify.protrusion');
     neighbours[i].add(j); neighbours[j].add(i); // touch or overlap
   }

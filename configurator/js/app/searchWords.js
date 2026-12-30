@@ -322,6 +322,11 @@ export const SEARCH_WORDS = {
   longTimberRack: { en: 'wall rack for long timber, lumber rack, boards, mouldings', nl: 'wandrek voor lang hout, houtrek, planken, latten opslag', sv: 'väggställ för långt virke, virkesställ, brädor, lister' },
   sheetCart: { en: 'cart for sheet material, plywood cart, panel cart, drywall', nl: 'plaatmateriaalwagen, platenwagen, multiplex, gipsplaat', sv: 'skivvagn, plywood, gipsskivor, vagn för skivor' },
   workshopStool: { en: 'workshop stool, bench stool, work stool', nl: 'werkplaatskruk, kruk, werkkruk', sv: 'verkstadspall, arbetspall' },
+  roundDiningTable: { en: 'round dining table, circular table, pedestal table, kitchen table', nl: 'ronde eettafel, ronde eetkamertafel, ronde keukentafel, kolomtafel, kruispoot', sv: 'runt matbord, runt köksbord, pelarbord, runda bord' },
+  roundCoffeeTable: { en: 'round coffee table, circular coffee table, sofa table', nl: 'ronde salontafel, ronde koffietafel, banktafel', sv: 'runt soffbord, runda soffbord, kaffebord' },
+  roundSideTable: { en: 'round side table, bedside table, lamp table, three legs, tripod table', nl: 'rond bijzettafeltje, ronde bijzettafel, driepoot, lamptafel', sv: 'runt sidobord, lampbord, trebent bord' },
+  roundGardenTable: { en: 'round garden table, patio table, terrace table', nl: 'ronde tuintafel, terrastafel, ronde buitentafel', sv: 'runt trädgårdsbord, runt utebord, altanbord' },
+  roundPicnicTable: { en: 'round picnic table, picnic bench, 8 seats, garden', nl: 'ronde picknicktafel, picknickbank, 8 personen, tuin', sv: 'runt picknickbord, bänkbord, 8 personer, rastbord' },
   benchHook: { en: 'bench hook and shooting board, hand saw, plane, jig', nl: 'zaaghaak en schaafplank, schaafbord, handzaag, hulpstuk', sv: 'sågstöd och stötlåda, handsåg, hyvel, stötbräda' },
 };
 

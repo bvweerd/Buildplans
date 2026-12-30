@@ -1,8 +1,6 @@
 {"The support bracket drops behind notch blocks under the back.":"Stödbygeln hamnar bakom hackklossar under ryggen.",
 "Garden lounger with a slatted base and a back you can set in three positions ({0}°, {1}°, {2}°) or flat.":"Solsäng för trädgården med ribbotten och en rygg som kan ställas i tre lägen ({0}°, {1}°, {2}°) eller platt.",
 "Glue and screw the packing blocks against the side beams, drill Ø{0} through side beam, packing block and back rail and fix the back section with carriage bolts (washer in between).":"Limma och skruva distansklossarna mot sidobalkarna, borra Ø{0} genom sidobalk, distanskloss och ryggregel och fäst ryggdelen med slottbultar (bricka emellan).",
-"notch":"urtag",
-"Notch block":"Hackkloss",
 "Back up, cross rail behind the desired notch block.":"Ryggen upp, tvärregeln bakom önskad hackkloss.",
 "Screw the slat rails from inside against the side beams and the slats from below through the slat rails":"Skruva ribbreglarna inifrån mot sidobalkarna och ribborna underifrån genom ribbreglarna",
 "Chamfer the bottom corners of the side beams and round over all edges":"Fasa sidobalkarnas nedre hörn och runda alla kanter",
@@ -17,7 +15,6 @@
 "glue and screw the cross rail between the arms, drill Ø{0} and fix the arms to the side beams with carriage bolts.":"limma och skruva tvärregeln mellan armarna, borra Ø{0} och fäst armarna i sidobalkarna med slottbultar.",
 "dimensions from the drawing":"mått från ritningen",
 "with cushion ± {0} cm higher":"med dyna ± {0} cm högre",
-"notch block":"hackkloss",
 "notch blocks for the positions":"hackklossar för lägena",
 "one block per position":"en kloss per läge",
 "hinges on carriage bolts":"vrider sig på slottbultar",
@@ -29,5 +26,4 @@
 "two back rails with slats":"två ryggreglar med ribbor",
 "screwed from inside through the leg":"skruvad inifrån genom benet",
 "screwed from inside through the legs":"skruvad inifrån genom benen",
-"from the head end":"från huvudänden",
-"pre-drill Ø{0} in end grain – notch block–back rail (+ glue)":"förborra Ø{0} vid ändträ – hackkloss–ryggregel (+ lim)"}
+"from the head end":"från huvudänden"}

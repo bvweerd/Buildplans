@@ -387,6 +387,11 @@ function detail(res, r, x, y, s, width) {
   out += txt(x + 8, y + 4.2, done(`${title}   ${r.count}×`), { size: 3, weight: 'bold' });
   remark.forEach((t, i) => (out += txt(x + 8, y + 8 + i * 3, t, { size: 2.3, fill: '#444' })));
   out += `<polygon points='${prof.map(map).map(([a, b]) => `${f(a)},${f(b)}`).join(' ')}' fill='#faf5ea' stroke='#111' stroke-width='0.35'/>`;
+  for (const l of d.laps ?? []) {
+    const [[x0, y1], [x1, y0]] = [map([l.u0, l.v0]), map([l.u1, l.v1])];
+    out += rect(x0, y0, x1 - x0, y1 - y0, "fill='#e9f3ec' stroke='#1d6b3a' stroke-width='0.3'");
+    out += txt((x0 + x1) / 2, y0 - 1, `${rnd(l.u1 - l.u0)} × ${rnd(l.v1 - l.v0)}`, { size: 2, anchor: 'middle', fill: '#1d6b3a' });
+  }
   // centre line
   out += line(ox - 2, oy - (Wv / 2) * s, ox + Lu * s + 2, oy - (Wv / 2) * s, 0.12, "stroke-dasharray='4 1 0.6 1'");
   const bb = { x0: ox, x1: ox + Lu * s, y0: oy - Wv * s, y1: oy };

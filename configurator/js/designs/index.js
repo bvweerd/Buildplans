@@ -110,6 +110,7 @@ import keyCabinet from './keyCabinet.js';
 import monitorRiser from './monitorRiser.js';
 import { designs as cheese } from './cheese/index.js';
 import { designs as homestead } from './homestead/index.js';
+import { roundTables } from './roundTables/index.js';
 import { designs as workshopFitting } from './workshop/index.js';
 
 import { CATEGORIES } from './categories.js';
@@ -148,6 +149,7 @@ export const designs = [
   ...cheese,
   ...homestead,
   ...workshopFitting,
+  ...roundTables,
 ];
 
 /** Checks on loading whether every design has the fields the rest of the app expects. */

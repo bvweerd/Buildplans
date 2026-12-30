@@ -1,8 +1,6 @@
 {"The support bracket drops behind notch blocks under the back.":"De steunbeugel valt achter nokklossen onder de rug.",
 "Garden lounger with a slatted base and a back you can set in three positions ({0}°, {1}°, {2}°) or flat.":"Ligbed voor de tuin met lattenbodem en een rug die je in drie standen ({0}°, {1}°, {2}°) of plat zet.",
 "Glue and screw the packing blocks against the side beams, drill Ø{0} through side beam, packing block and back rail and fix the back section with carriage bolts (washer in between).":"Lijm en schroef de vulklossen tegen de zijbalken, boor Ø{0} door zijbalk, vulklos en rugregel en zet het rugdeel met slotbouten (sluitring ertussen) vast.",
-"notch":"inkeping",
-"Notch block":"Nokklos",
 "Back up, cross rail behind the desired notch block.":"Rug omhoog, dwarsregel achter de gewenste nokklos.",
 "Screw the slat rails from inside against the side beams and the slats from below through the slat rails":"Schroef de latregels van binnenuit tegen de zijbalken en de latten van onderaf door de latregels",
 "Chamfer the bottom corners of the side beams and round over all edges":"Schuin de onderhoeken van de zijbalken af en rond alle randen af",
@@ -17,7 +15,6 @@
 "glue and screw the cross rail between the arms, drill Ø{0} and fix the arms to the side beams with carriage bolts.":"lijm en schroef de dwarsregel tussen de armen, boor Ø{0} en bevestig de armen met slotbouten aan de zijbalken.",
 "dimensions from the drawing":"maten van de tekening",
 "with cushion ± {0} cm higher":"met kussen ± {0} cm hoger",
-"notch block":"nokklos",
 "notch blocks for the positions":"nokklossen voor de standen",
 "one block per position":"per stand één klos",
 "hinges on carriage bolts":"scharniert op slotbouten",
@@ -29,5 +26,4 @@
 "two back rails with slats":"twee rugregels met latten",
 "screwed from inside through the leg":"van binnenuit door de poot geschroefd",
 "screwed from inside through the legs":"van binnenuit door de poten geschroefd",
-"from the head end":"van het hoofdeinde",
-"pre-drill Ø{0} in end grain – notch block–back rail (+ glue)":"voorboren Ø{0} bij kopse kant – nokklos–rugregel (+ lijm)"}
+"from the head end":"van het hoofdeinde"}

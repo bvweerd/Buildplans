@@ -49,6 +49,8 @@ export interface Part {
   continuationFrom?: Part;
   /** Number of strips ripped from one board (cutting plan: n strips per board). */
   strips?: number;
+  /** Half laps (block halfLap): the notch in profile coordinates and the part that lies in it. */
+  laps?: { u0: number; u1: number; v0: number; v1: number; other: Part }[];
   /** round timber (group rundstav): a cylinder along U in 3D */
   round?: boolean;
   finishing?: boolean;
