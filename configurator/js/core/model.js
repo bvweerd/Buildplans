@@ -96,6 +96,7 @@ function newell(pts) {
 /** Is this part timber or sheet (not hardware, cushion, roofing felt, glass)? */
 export const isWood = (d) => d.kind !== 'cladding';
 export const woodParts = (model) => model.parts;
+export const isSteel = (d) => d.material === 'steel';
 /** Shapes of hardware: the plate from b.hardware and the extra shapes from hardwareShape.js (d.hardware.shape). */
 export const hardwareParts = (model) => model.hardwareShapes ?? [];
 /** What one place of hardware adds to the shopping list: 1, 0 for the second half of a piece or pair, 0.5 for one of a pair. */
@@ -133,6 +134,7 @@ export class Builder {
   /** @type {string[] | undefined} */ adjustments;
   /** @type {import('../types').Vec3[][] | undefined} */ chains;
   /** @type {[import('../types').Vec3, import('../types').Vec3][] | undefined} */ glueLineLines;
+  /** @type {import('../types').Weld[] | undefined} through weld() */ welds;
   /** @type {boolean | undefined} through abort(): building stopped, the checks then skip some rules */ aborted;
   /** @type {{id: number, name: string, explanation: string, start: number, perKind?: boolean, turned?: boolean}[] | undefined} open assemblies (stack) */ _asm;
   /** @type {number} last assembly id given out */ _asmCounter = 0;
@@ -286,6 +288,16 @@ export class Builder {
   glueSeamLine(p1, p2) { (this.glueLineLines ??= []).push([p1, p2]); }
 
   /**
+   * Weld along a run of points, on the edge where two steel parts meet. a: throat thickness (at least the wall of the thinnest
+   * tube: then the weld is as strong as the tube). closed: back to the first point. flush: numbers of the runs that are ground
+   * flat because something lies against them; do not count those for the strength.
+   */
+  weld({ points, a, label, closed = false, flush = [] }) {
+    const pad = this._asmPad(), n = points.length;
+    for (let i = 0; i < (closed ? n : n - 1); i++) (this.welds ??= []).push({ p1: points[i], p2: points[(i + 1) % n], a, label, ...(flush.includes(i) ? { flush: true } : {}), ...(pad ? { assembly: pad } : {}) });
+  }
+
+  /**
    * Tipping case: a load P (N) at `armLoad` from the tipping line, against the own weight (+ extraKg) at `armWeight`.
    * calculate.js checks it after building (safety ≥ 1.5).
    * @param {import('../types').Tilt} scenario
@@ -315,7 +327,7 @@ export class Builder {
     const r = this.cat.searchSection(section, g);
     if (!r) {
       const alt = this.cat.sectionList(g).filter((m) => m.split('x')[1] === section.split('x')[1]);
-      this.message('error', `Section ${section.replace('x', '×')} is not a standard size as ${g.map((x) => this.cat.nameGroup(x).split(/[,(]/)[0].trim()).join(' / ')}.${alt.length ? ` Available: ${alt.map((m) => m.replace('x', '×')).join(', ')}.` : ''}`, 'material.section');
+      this.message('error', `Section ${section.replaceAll('x', '×')} is not a standard size as ${g.map((x) => this.cat.nameGroup(x).split(/[,(]/)[0].trim()).join(' / ')}.${alt.length ? ` Available: ${alt.map((m) => m.replace('x', '×')).join(', ')}.` : ''}`, 'material.section');
       return g[0];
     }
     if (r.item.certainty === 'low') this.message('warning', `Section ${section} (${this.cat.nameGroup(r.group)}) may be hard to get – check in the shop.`, 'material.uncertain');
@@ -331,6 +343,7 @@ export class Builder {
     if (o.glued) d.glued = true;             // part of a glued panel (glue lines on the drawing)
     if (o.works) d.works = true;                   // timber that moves (weatherboarding, lap boarding): deliberately 1 fastener per crossing
     if (o.loose) d.loose = o.loose;                      // removable, lies in a rebate or runner (no fastening)
+    if (this.cat.isSteel(group)) { d.material = 'steel'; const { wall } = this.cat.item(group, o.section) ?? {}; if (wall) d.wall = wall; if (group === 'steelRod') d.round = true; }
     if (group === 'dowelRod') d.round = true;       // round timber: a cylinder along d.as in 3D (the 4-corner outline stays for sizes and checks)
     this._checkLength(d);
     this._freshPart(d);
@@ -452,7 +465,7 @@ export class Builder {
   }
 
   _checkLength(d) {
-    const max = Math.max(...this.cat.standardLengths);
+    const max = Math.max(...(isSteel(d) ? this.cat.lengthOptions(d.group, d.section).map((o) => o.length) : this.cat.standardLengths));
     if (d.length > max) this.message('error', `${d.name} is ${Math.round(d.length)} mm – longer than the longest standard length (${max} mm).`, 'material.length');
   }
 
@@ -652,12 +665,13 @@ export class Builder {
     }
   }
 
-  bending({ name, L, t, w, round = false, n = 1, P = 1000, kind = 'middle', grade, E = elasticity({ t, w, grade, outdoor: this.outside }), fmd: own, g = 1.5, duration = 'short', serviceClass = this.outside ? 3 : 1, consequence = 'low', limit = creep(duration, 1) > 1 ? 150 : 200 }) {
+  /** For a tube: `tube` = { A, I, W } from core/steel.js, with E and fmd of steel. */
+  bending({ name, L, t, w, round = false, tube = undefined, n = 1, P = 1000, kind = 'middle', grade, E = elasticity({ t, w, grade, outdoor: this.outside }), fmd: own, g = 1.5, duration = 'short', serviceClass = this.outside ? 3 : 1, consequence = 'low', limit = creep(duration, 1) > 1 ? 150 : 200 }) {
     if (!(L > 0)) return;
     const fmd = own ?? Math.round(bendingStrength({ t, w, grade, duration, serviceClass, outdoor: this.outside }) * 10) / 10;
-    const shape = round ? ROUND : 1, I = (shape * n * w * t ** 3) / 12, W = (shape * n * w * t ** 2) / 6;
+    const shape = round ? ROUND : 1, I = tube ? n * tube.I : (shape * n * w * t ** 3) / 12, W = tube ? n * tube.W : (shape * n * w * t ** 2) / 6;
     const middle = kind === 'middle';
-    const d = (middle ? (P * L ** 3) / (48 * E * I) : (P * L ** 3) / (3 * E * I)) * creep(duration, serviceClass);
+    const d = (middle ? (P * L ** 3) / (48 * E * I) : (P * L ** 3) / (3 * E * I)) * (tube ? 1 : creep(duration, serviceClass));
     const M = middle ? (P * L) / 4 : P * L;
     const sigma = (g * GAMMA_D[consequence] * M) / W;                        // g: load factor γ (EN 13031-1: γ·KFI)
     const max = Math.max(2, middle ? L / limit : L / 100);
@@ -666,9 +680,18 @@ export class Builder {
     const kg = Math.round(P / 10);
     // template(): translate the name (with load case) separately, not every combination as its own key (language.js)
     const comma = (x) => x.toFixed(1), kindText = middle ? 'span' : 'cantilever';
-    if (sigma > fmd) this.message('error', template('Strength: {name} is too weak – {kind} {L} mm, {kg} kg gives {sigma} N/mm² (max {fmd}). Choose thicker wood or a shorter span.', { name, kind: kindText, L: Math.round(L), kg, sigma: comma(sigma), fmd: comma(fmd) }), 'strength.failure');
+    if (tube) this._steelMessage(r);
+    else if (sigma > fmd) this.message('error', template('Strength: {name} is too weak – {kind} {L} mm, {kg} kg gives {sigma} N/mm² (max {fmd}). Choose thicker wood or a shorter span.', { name, kind: kindText, L: Math.round(L), kg, sigma: comma(sigma), fmd: comma(fmd) }), 'strength.failure');
     else if (d > max) this.message('warning', template('Strength: {name} deflects {d} mm at {kg} kg (comfort limit {max} mm) – feels springy. Thicker wood or a shorter {kind} helps.', { name, d: comma(d), kg, max: comma(max), kind: kindText }), 'strength.deflection');
     return r;
+  }
+  /** Adds a strength case of steel that was worked out elsewhere (sway of a frame, core/steel.js). */
+  steelCase(r) { (this.strength ??= []).push(r); this._steelMessage(r); }
+
+  _steelMessage({ name, P, sigma, fmd, deflection, max }) {
+    const kg = Math.round(P / 10), c = (x) => x.toFixed(1);
+    if (sigma > fmd) this.message('error', template('Strength: {name} is too weak – {kg} kg gives {sigma} N/mm² (max {fmd}). Choose a heavier tube.', { name, kg, sigma: c(sigma), fmd: c(fmd) }), 'strength.failure');
+    else if (deflection > max) this.message('warning', template('Strength: {name} moves {d} mm at {kg} kg (comfort limit {max} mm). Choose a heavier tube.', { name, kg, d: c(deflection), max: c(max) }), 'strength.deflection');
   }
   infoLine(label, value) { this.info.push({ label, value }); }
 }

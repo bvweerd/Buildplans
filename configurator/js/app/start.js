@@ -37,7 +37,7 @@ const t = state;
 
 // ---------- loading ----------
 async function loadCatalogue() {
-  const files = ['timber_se.yaml', 'fastening_se.yaml', 'finish_se.yaml'];
+  const files = ['timber_se.yaml', 'fastening_se.yaml', 'finish_se.yaml', 'steel_se.yaml'];
   for (const basis of ['../catalogue/', './catalogue/']) {
     try {
       const texts = await Promise.all(files.map(async (f) => {
@@ -45,7 +45,8 @@ async function loadCatalogue() {
         if (!r.ok) throw new Error(`${f}: ${r.status}`);
         return r.text();
       }));
-      return new Catalogue(...texts.map((x) => load(x)));
+      const [timber, fastening, finish, steel] = texts.map((x) => load(x));
+      return new Catalogue(timber, fastening, finish, steel);
     } catch { /* try the next folder */ }
   }
   throw new Error(tl('Catalogue not found. Start a web server in the root of the repository (e.g. python3 -m http.server) and open /configurator/.'));

@@ -141,8 +141,8 @@ export function polygonArea(q) {
   return Math.abs(a) / 2;
 }
 
-/** Volume of timber in a part in mm³ (profile × thickness). @param {Part} d */
-export const volume = (d) => polygonArea(d.profile) * d.t;
+/** Volume of material in a part in mm³ (profile × thickness; a tube only its wall). @param {Part} d */
+export const volume = (d) => polygonArea(d.profile) * d.t * (d.wall ? 1 - ((d.t - 2 * d.wall) * (d.w - 2 * d.wall)) / (d.t * d.w) : d.round && d.material === 'steel' ? Math.PI / 4 : 1);
 
 // ---------- clipping ----------
 /** Clips a convex polygon (2D) with the half-plane n·p <= c (Sutherland–Hodgman). @param {Vec2[]} poly @param {Vec2} n @param {number} c */

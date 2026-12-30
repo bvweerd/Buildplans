@@ -10,4 +10,4 @@ export const m = (mm) => `${dec(mm / 1000)} m`;
 /** First part of a name, up to the first comma or parenthesis. @param {string} s */
 export const short = (s) => String(s).split(/[,(]/)[0].trim();
 /** "45x95" → "45 × 95". @param {string} d */
-export const section = (d) => d.replace('x', ' × ');
+export const section = (d) => d.replaceAll('x', ' × ');

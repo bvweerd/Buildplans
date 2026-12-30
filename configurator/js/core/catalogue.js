@@ -8,8 +8,9 @@ export function parseSize(size) {
 const r1 = (x) => Math.round(x * 10) / 10;
 
 export class Catalogue {
-  constructor(timber, fastening, finish) {
-    this.timber = timber;
+  /** @param {any} timber @param {any} fastening @param {any} finish @param {any} [steel] groups of steel, beside those of timber */
+  constructor(timber, fastening, finish, steel) {
+    this.timber = steel ? { ...timber, groups: { ...timber.groups, ...steel.groups } } : timber;
     this.fix = fastening;
     this.fin = finish;
   }
@@ -18,6 +19,11 @@ export class Catalogue {
   get sawCut() { return this.timber.sawCut_mm ?? 3; }
   get trimLoss() { return this.timber.trimLoss_mm ?? 0; }
   get offcutUsable() { return this.timber.offcut_usable_mm ?? 300; }
+
+  /** Kerf and trimming loss of a group: a cutting disc takes less than a saw blade. */
+  sawCutOf(group) { return this.timber.groups[group]?.sawCut_mm ?? this.sawCut; }
+  trimLossOf(group) { return this.timber.groups[group]?.trimLoss_mm ?? this.trimLoss; }
+  isSteel(group) { return this.timber.groups[group]?.material === 'steel'; }
 
   item(group, size) { return this.timber.groups[group]?.sectionList.find((d) => d.size === size); }
 

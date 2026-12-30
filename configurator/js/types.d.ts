@@ -24,6 +24,10 @@ export interface Part {
   angleA: number;
   angleB: number;
   sheet?: { kind: string; thickness: number; b: number; l: number };
+  /** Only on steel: the rules for timber (two screws, splitting, sanding) do not apply. */
+  material?: 'steel';
+  /** Wall thickness of a tube (the shape itself is drawn solid). */
+  wall?: number;
   remark?: string;
   /** Normal (thickness), length axis and width axis of the local axes; U × V = n. */
   n: Vec3;
@@ -108,6 +112,18 @@ export interface Screw {
 }
 
 export type Fastening = Bolt | Screw;
+
+/** One straight run of a weld (b.weld). */
+export interface Weld {
+  p1: Vec3;
+  p2: Vec3;
+  /** Throat thickness in mm. */
+  a: number;
+  label: string;
+  /** Grind flush: something lies against it. */
+  flush?: boolean;
+  assembly?: number[];
+}
 
 export interface Hole {
   kind: 'hole';

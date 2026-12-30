@@ -13,7 +13,7 @@ export const { designs } = await imp('configurator/js/designs/index.js');
 export { defaultParams };
 
 const read = (f) => load(fs.readFileSync(path.join(ROOT, 'catalogue', f), 'utf8'));
-export const cat = new Catalogue(read('timber_se.yaml'), read('fastening_se.yaml'), read('finish_se.yaml'));
+export const cat = new Catalogue(read('timber_se.yaml'), read('fastening_se.yaml'), read('finish_se.yaml'), read('steel_se.yaml'));
 
 export const search = (id) => {
   const o = designs.find((x) => x.id === id);

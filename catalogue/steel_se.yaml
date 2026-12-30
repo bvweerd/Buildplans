@@ -1,0 +1,54 @@
+# Steel for welding, read by the configurator: the same shape as the groups in timber_se.yaml. Size = height x width (x wall) in mm.
+# SOURCES: Biltema 2026-12-30 (fyrkantsrör stål, S195, wall 1.5: 40x40x2000 189 kr, 30x30x2000 129 kr). Sizes with certainty "medium"
+#   come from a steel merchant (stålgrossist): their prices are estimates, no price list was public. Ask for a price.
+# grade: yield strength for the check (core/steel.js). Tube without a grade on the label counts as S195 at best: look at the label.
+
+groups:
+  steelTube:
+    name: Square steel tube
+    name_sv: Fyrkantsrör / VKR, svetsbart stål
+    material: steel
+    source: Biltema 2026-12-30 / steel merchant (estimate)
+    outside: false
+    density_kg_m3: 7850
+    sawCut_mm: 1.5      # thin cutting disc
+    trimLoss_mm: 0      # the ends of a bar are square
+    colour: "#3b4046"
+    sectionList:
+      - {size: 30x30x1.5, wall: 1.5, certainty: high,   grade: S195, lengths: [2000], price_per_m: 64.5}
+      - {size: 40x40x1.5, wall: 1.5, certainty: high,   grade: S195, lengths: [2000], price_per_m: 94.5}
+      - {size: 40x40x2,   wall: 2,   certainty: medium, grade: S235, lengths: [2000, 3000], price_per_m: 110}
+      - {size: 40x40x3,   wall: 3,   certainty: medium, grade: S235, lengths: [2000, 3000], price_per_m: 140}
+      - {size: 50x50x2,   wall: 2,   certainty: medium, grade: S235, lengths: [2000, 3000], price_per_m: 135}
+      - {size: 50x50x3,   wall: 3,   certainty: medium, grade: S235, lengths: [2000, 3000], price_per_m: 170}
+
+  steelFlat:
+    name: Flat steel bar
+    name_sv: Plattstång, svetsbart stål
+    material: steel
+    source: steel merchant (estimate)
+    outside: false
+    density_kg_m3: 7850
+    sawCut_mm: 1.5
+    trimLoss_mm: 0
+    colour: "#3b4046"
+    sectionList:
+      - {size: 5x30,  certainty: medium, grade: S235, lengths: [1000, 2000, 3000], price_per_m: 45}
+      - {size: 5x40,  certainty: medium, grade: S235, lengths: [1000, 2000, 3000], price_per_m: 55}
+      - {size: 8x50,  certainty: medium, grade: S235, lengths: [1000, 2000, 3000], price_per_m: 95}
+      - {size: 5x100, certainty: medium, grade: S235, lengths: [1000, 2000, 3000], price_per_m: 130}
+      - {size: 10x100, certainty: medium, grade: S235, lengths: [1000, 2000, 3000], price_per_m: 230}
+
+  steelRod:
+    name: Round steel bar
+    name_sv: Rundstång, svetsbart stål
+    material: steel
+    source: steel merchant (estimate)
+    outside: false
+    density_kg_m3: 7850
+    sawCut_mm: 1.5
+    trimLoss_mm: 0
+    colour: "#3b4046"
+    sectionList:
+      - {size: 12x12, certainty: medium, grade: S235, lengths: [1000, 2000, 3000], price_per_m: 25}
+      - {size: 16x16, certainty: medium, grade: S235, lengths: [1000, 2000, 3000], price_per_m: 40}

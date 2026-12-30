@@ -57,3 +57,11 @@ sandpaper:
   name: Sanding discs Ø125 P80 + P120
   discs_per_m2: 2
   packs: [{discs: 25, price: 199}, {discs: 5, price: 59.95}]
+
+# Paint for welded steel, per choice a list of coats. Estimates 2026-12-30, no shop prices looked up.
+steel:
+  blackPaint:
+    - {name: Anti-rust primer for steel, coverage_m2_per_l: 10, layers: 1, packs: [{l: 0.75, price: 199}, {l: 2.5, price: 549}], remark: "grind the welds, degrease; within a day after grinding"}
+    - {name: Metal paint black semi-matt, coverage_m2_per_l: 10, layers: 2, packs: [{l: 0.75, price: 249}, {l: 2.5, price: 699}], remark: "let it harden for a week before the top goes on"}
+  clearLacquer:
+    - {name: Clear metal lacquer, coverage_m2_per_l: 10, layers: 2, packs: [{l: 0.5, price: 199}, {l: 1, price: 329}], remark: "indoors only; brush off the mill scale and degrease"}

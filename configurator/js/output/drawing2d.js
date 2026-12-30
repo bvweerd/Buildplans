@@ -383,7 +383,7 @@ function detail(res, r, x, y, s, width) {
   let out = '';
   // heading
   out += `<circle cx='${f(x + 3.5)}' cy='${f(y + 3.2)}' r='3' fill='#fff' stroke='#111' stroke-width='0.3'/>` + txt(x + 3.5, y + 4.2, r.pos, { size: 2.8, anchor: 'middle', weight: 'bold' });
-  const title = done(r.kind === 'sheet' ? `${vt(r.name)} – ${vt('sheet {t} mm', { t: r.t })}` : `${vt(r.name)} – ${r.section.replace('x', '×')}`);
+  const title = done(r.kind === 'sheet' ? `${vt(r.name)} – ${vt('sheet {t} mm', { t: r.t })}` : `${vt(r.name)} – ${r.section.replaceAll('x', '×')}`);
   out += txt(x + 8, y + 4.2, done(`${title}   ${r.count}×`), { size: 3, weight: 'bold' });
   remark.forEach((t, i) => (out += txt(x + 8, y + 8 + i * 3, t, { size: 2.3, fill: '#444' })));
   out += `<polygon points='${prof.map(map).map(([a, b]) => `${f(a)},${f(b)}`).join(' ')}' fill='#faf5ea' stroke='#111' stroke-width='0.35'/>`;
@@ -554,7 +554,7 @@ function pagesComponents(res, start, options) {
   flush();
   // parts list at the right of the first sheet
   const col = [{ t: 'Pos', w: 8 }, { t: 'Qty', w: 7, r: true }, { t: 'Part', w: 30 }, { t: 'Section', w: 20 }, { t: 'Length', w: 14, r: true }, { t: 'Angle', w: 18 }, { t: 'Timber', w: 31 }];
-  const tableRows = rows.map((r) => [r.pos, r.count, r.name, r.kind === 'sheet' ? `${r.t}×${rnd(r.sheet.b)}` : r.section.replace('x', '×') + (r.rip ? `→${rnd(r.rip)}` : ''), rnd(r.length), cornerText(r), res.cat.nameGroup(r.group).split(/[,(]/)[0]]);
+  const tableRows = rows.map((r) => [r.pos, r.count, r.name, r.kind === 'sheet' ? `${r.t}×${rnd(r.sheet.b)}` : r.section.replaceAll('x', '×') + (r.rip ? `→${rnd(r.rip)}` : ''), rnd(r.length), cornerText(r), res.cat.nameGroup(r.group).split(/[,(]/)[0]]);
   // parts list and fastenings at the right (next to the details, above the title block); if they do not fit, on the next sheet,
   // if needed on an extra one
   const tx = 270, yMax = A3.titleBlock.y - 4, rowH = 4.2, extra = [''];
@@ -592,7 +592,7 @@ function pageCutPlan(res, page, options) {
   const sx = 230 / 5400;
   for (const sec of res.cutPlan.sections) {
     if (y > 225) break;
-    out += txt(16, y + 3, done(`${sec.section.replace('x', '×')} – ${vt(res.cat.nameGroup(sec.group)).split(/[,(]/)[0]}: ${sec.purchase.map((i) => `${i.count}× ${nl(i.length / 1000)} m`).join(' + ')}  (${vt('utilisation {n}%', { n: Math.round(sec.utilisation * 100) })})`), { size: 2.5, weight: 'bold' });
+    out += txt(16, y + 3, done(`${sec.section.replaceAll('x', '×')} – ${vt(res.cat.nameGroup(sec.group)).split(/[,(]/)[0]}: ${sec.purchase.map((i) => `${i.count}× ${nl(i.length / 1000)} m`).join(' + ')}  (${vt('utilisation {n}%', { n: Math.round(sec.utilisation * 100) })})`), { size: 2.5, weight: 'bold' });
     y += 5;
     for (const p of sec.boards) {
       if (y > 228) break;
@@ -617,7 +617,7 @@ function pageCutPlan(res, page, options) {
   const tx = 290; let ty = 18;
   out += txt(tx, ty, 'TIMBER SHOPPING LIST', { size: 3, weight: 'bold' }); ty += 2;
   const tableRows = [];
-  for (const s of res.cutPlan.sections) for (const i of s.purchase) tableRows.push([done(`${s.section.replace('x', '×')} ${vt(res.cat.nameGroup(s.group)).split(/[,(]/)[0]}`.slice(0, 40)), done(`${i.count}× ${nl(i.length / 1000)} m${i.short ? ' ' + vt('short') : ''}`), kr(i.count * i.length / 1000 * i.pricePerM)]);
+  for (const s of res.cutPlan.sections) for (const i of s.purchase) tableRows.push([done(`${s.section.replaceAll('x', '×')} ${vt(res.cat.nameGroup(s.group)).split(/[,(]/)[0]}`.slice(0, 40)), done(`${i.count}× ${nl(i.length / 1000)} m${i.short ? ' ' + vt('short') : ''}`), kr(i.count * i.length / 1000 * i.pricePerM)]);
   for (const p of res.cutPlan.sheets.filter((x) => !x.error)) tableRows.push([`Sheet ${p.thickness}×${p.format.b}×${p.format.l}`, `${p.count}×`, kr(p.price)]);
   let t = tableData(tx, ty, [{ t: 'Item', w: 70 }, { t: 'Qty', w: 22 }, { t: 'Price*', w: 20, r: true }], tableRows, { size: 2.2, rowH: 3.9 });
   out += t.svg; ty = t.y + 7;

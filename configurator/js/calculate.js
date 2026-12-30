@@ -51,7 +51,7 @@ export function calculate(design, params, cat, options = {}) {
   const cutPlan = makeCutPlan(partsList, cat, parseStock(options.stock));
   for (const s of cutPlan.sections) for (const pl of s.boards) if (pl.too_long) b.message('error', `Piece ${s.section} does not fit in a length you can buy.`, 'material.sawLength');
   const fastening = makeFasteningList(b.fastening, cat, { glueLine: b.glueLine ?? 0, outside: design.outside, other: b.other });
-  const finish = makeFinish(b.parts, cat, p.finish);
+  const finish = makeFinish(b.parts, cat, p.finish, p.steelFinish);
   const costs = makeCosts({ cutPlan, fastening, finish });
   const res = { design, params: p, cat, model: b, partsList, cutPlan, fastening, finish, costs, limits: limits(everyShapes(b).filter((d) => !d.hole)) };
   res.weight = weight(b);

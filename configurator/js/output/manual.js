@@ -369,7 +369,7 @@ export function makeManual(res, options) {
         o += iso([r.parts[0]], [r.parts[0]], { x: x + 2, y: y + 6, w: cw - 4, h: ch - 18 }, { balloons: false });
         o += `<circle cx='${f(x + 6)}' cy='${f(y + 6)}' r='3.2' fill='#fff' stroke='#111' stroke-width='0.3'/>` + txt(x + 6, y + 7.1, r.pos, { size: 3, anchor: 'middle', weight: 'bold' });
         o += txt(x + cw - 4, y + 7, `${r.count}×`, { size: 4, anchor: 'end', weight: 'bold' });
-        const size = r.sheet ? `${r.sheet.thickness} × ${Math.round(r.sheet.b)} × ${Math.round(r.sheet.l)}` : `${r.section.replace('x', ' × ')} × ${Math.round(r.length)}${r.rip ? ` (${Math.round(r.rip)})` : ''}`;
+        const size = r.sheet ? `${r.sheet.thickness} × ${Math.round(r.sheet.b)} × ${Math.round(r.sheet.l)}` : `${r.section.replaceAll('x', ' × ')} × ${Math.round(r.length)}${r.rip ? ` (${Math.round(r.rip)})` : ''}`;
         o += txt(x + cw / 2, y + ch - 5, size, { size: 2.6, anchor: 'middle' });
       });
       pages.push(o);

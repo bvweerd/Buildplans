@@ -1,12 +1,13 @@
 // Parts list, cutting plan (optimised for standard lengths), fastenings, finish and cost estimate.
 
 import { area } from '../core/geo.js';
+import { isSteel } from '../core/model.js';
 
 const rnd = (x) => Math.round(x);
 const r1 = (x) => Math.round(x * 10) / 10;
 
 /** Fixed order of the material groups in the parts list: a change renumbers the positions on drawings people already printed. */
-const GROUP_ORDER = ['worktop_oak', 'saunaRoom', 'birchPlywood', 'douglas', 'hardFibreboard', 'structural', 'batten', 'gluedPanel_pine', 'mdf', 'panel', 'planed', 'plywood', 'dowelRod', 'joinery', 'deckingBoards', 'deckingBoards_spruce', 'pressureTreated'];
+const GROUP_ORDER = ['worktop_oak', 'saunaRoom', 'birchPlywood', 'douglas', 'hardFibreboard', 'structural', 'batten', 'gluedPanel_pine', 'mdf', 'panel', 'planed', 'plywood', 'dowelRod', 'joinery', 'deckingBoards', 'deckingBoards_spruce', 'pressureTreated', 'steelTube', 'steelFlat', 'steelRod'];
 const groupRang = (id) => { const i = GROUP_ORDER.indexOf(id); return i < 0 ? GROUP_ORDER.length : i; };
 
 // ---------- parts list ----------
@@ -34,9 +35,9 @@ export function makePartsList(parts) {
 export function parseStock(text) {
   const out = [];
   for (const line of String(text ?? '').split(/\n|;/)) {
-    const m = line.match(/(\d+)\s*[x×]\s*(\d+)\s*:?\s*(.*)/i);
+    const m = line.match(/(\d+)\s*[x×]\s*(\d+)(?:\s*[x×]\s*(\d+(?:\.\d+)?))?\s*:?\s*(.*)/i);
     if (!m) continue;
-    for (const l of m[3].split(/[,\s]+/).map(Number).filter((x) => x > 0)) out.push({ size: `${m[1]}x${m[2]}`, length: l });
+    for (const l of m[4].split(/[,\s]+/).map(Number).filter((x) => x > 0)) out.push({ size: `${m[1]}x${m[2]}${m[3] ? `x${m[3]}` : ''}`, length: l });
   }
   return out;
 }
@@ -51,7 +52,8 @@ export function parseStock(text) {
  * total wins
  */
 export function makeCutPlan(partsList, cat, stockList = []) {
-  const kerf = cat.sawCut, head = cat.trimLoss, minRest = cat.offcutUsable;
+  let kerf = cat.sawCut, head = cat.trimLoss;   // per section: steel is cut with a thin disc
+  const minRest = cat.offcutUsable;
   const rad = (g) => (g * Math.PI) / 180;
   const perSegmentPart = new Map();
   for (const r of partsList.filter((r) => r.kind !== 'sheet')) {
@@ -96,6 +98,7 @@ export function makeCutPlan(partsList, cat, stockList = []) {
   const stockUsed = [];
   const result = [];
   for (const sec of perSegmentPart.values()) {
+    kerf = cat.sawCutOf(sec.group); head = cat.trimLossOf(sec.group);
     const pieces = sec.pieces.slice().sort((a, b) => b.length - a.length);
     const options = cat.lengthOptions(sec.group, sec.section);
     const maxL = options[options.length - 1].length;
@@ -314,13 +317,15 @@ function sandingDiscs(sp, m2) {
   return { name: sp.name, count: `${r1(m2)} m²`, buying: best.buying, price: Math.round(best.price * 100) / 100, explanation: 'round the edges, remove splinters' };
 }
 
-export function makeFinish(parts, cat, finishId) {
+/** @param {any[]} parts @param {any} cat @param {string} finishId for the timber @param {string} [steelId] for the steel */
+export function makeFinish(parts, cat, finishId, steelId) {
   // d.finishing === false: do not paint (framing); d.applyFinishFactor: share of the surface (e.g. only the outside)
   parts = parts.filter((d) => d.finishing !== false);
-  const m2 = parts.reduce((s, d) => s + area(d) * (d.applyFinishFactor ?? 1), 0) / 1e6;
-  const lines = [];
-  const a = Object.hasOwn(cat.fin.finishes, finishId) ? cat.fin.finishes[finishId] : null;
-  if (a && finishId !== 'none') {
+  const steel = parts.filter(isSteel);
+  parts = parts.filter((d) => !isSteel(d));
+  const surface = (list) => list.reduce((s, d) => s + area(d) * (d.applyFinishFactor ?? 1), 0) / 1e6;
+  const m2 = surface(parts), lines = [];
+  const coat = (a, m2) => {
     const liter = (m2 * a.layers) / a.coverage_m2_per_l * 1.1;
     const vp = a.packs ?? [];
     // cheapest combination (small knapsack, accurate to 0.05 l)
@@ -334,8 +339,10 @@ export function makeFinish(parts, cat, finishId) {
     const tallyList = new Map();
     for (let i = N; i > 0 && choice[i]; i = choice[i].j) tallyList.set(choice[i].v.l, (tallyList.get(choice[i].v.l) ?? 0) + 1);
     lines.push({ name: a.name, count: `${r1(liter)} l`, buying: [...tallyList].map(([l, n]) => `${n} × ${String(l)} l`).join(' + '), price: Math.round(best[N]), explanation: `${r1(m2)} m² × ${a.layers} coats, ${a.coverage_m2_per_l} m²/l${a.remark ? ' – ' + a.remark : ''}` });
-  }
-  lines.push(sandingDiscs(cat.fin.sandpaper, m2));
+  };
+  if (finishId !== 'none' && Object.hasOwn(cat.fin.finishes, finishId)) coat(cat.fin.finishes[finishId], m2);
+  if (parts.length || !steel.length) lines.push(sandingDiscs(cat.fin.sandpaper, m2));
+  for (const a of (steel.length && cat.fin.steel?.[steelId]) || []) coat(a, surface(steel));
   return { m2, lines };
 }
 

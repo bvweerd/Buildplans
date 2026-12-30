@@ -3,7 +3,7 @@
 //  - hideScrews: no screw heads in visible faces (turn round, cleat or pocket hole).
 
 import { dot, sub, add, mul, cross, norm, len, inside, protrusion, spaceIndex } from '../core/geo.js';
-import { woodParts } from '../core/model.js';
+import { isSteel, woodParts } from '../core/model.js';
 
 /**
  * Applies rule 6: every crossing where a board ≥ 70 mm wide is fixed with only one screw gets a second one next to it –
@@ -30,7 +30,7 @@ export function doubleUpScrews(model) {
     const head = idx.at(add(f.pos, mul(f.dir, 1)));
     const recv = head && idx.at(add(f.pos, mul(f.dir, f.L - 1)), 0.6, head);
     if (!head || !recv || Math.abs(dot(f.dir, head.n)) < 0.9) continue;
-    if (head.kind !== 'beam' || head.glued || head.works || head.t > 45 || (head.rip ?? head.w) < 70) continue;
+    if (head.kind !== 'beam' || isSteel(head) || head.glued || head.works || head.t > 45 || (head.rip ?? head.w) < 70) continue;
     const k = `${parts.indexOf(head)}|${parts.indexOf(recv)}`;
     if (!groups.has(k)) groups.set(k, []);
     groups.get(k).push(f);

@@ -12,7 +12,7 @@
 // 11. no board is fixed with a long screw through a high rail (use a corner cleat)
 
 import { dot, sub, add, mul, len, inside, bounds, protrusion, spaceIndex } from '../core/geo.js';
-import { partsFrom, woodParts, otherShapes } from '../core/model.js';
+import { partsFrom, woodParts, otherShapes, isSteel } from '../core/model.js';
 import { template } from '../language.js';
 
 /** Pairs [i, j] (i < j, in order) of parts whose bounds touch or overlap, with 1 mm margin. @param {any[]} parts */
@@ -40,6 +40,7 @@ export function verify(res) {
   Object.assign(k, fastenings(res, k));
   crossingsAndHardware(res, k);
   fixedAndLong(res, k);
+  welds(res, k);
   const { nB, nS } = k;
   return { messages: errors, tallyList: { parts: parts.length, bolts: nB, screws: nS } };
 }
@@ -194,7 +195,7 @@ function fastenings(res, k) {
       const point = add(f.pos, mul(f.dir, f.L - 1));
       const receiver = idx.at(point, 0.6, head);
       // rule 6: the board can be the head part (screw from above) or the receiving part (from below, invisible)
-      const isBoard = (x) => Math.abs(dot(f.dir, x.n)) > 0.9 && x.kind === 'beam' && x.t <= 45 && (x.rip ?? x.w) >= 70 && !x.glued;
+      const isBoard = (x) => Math.abs(dot(f.dir, x.n)) > 0.9 && x.kind === 'beam' && x.t <= 45 && (x.rip ?? x.w) >= 70 && !x.glued && !isSteel(x);
       const board = head && receiver && f.type !== 'skewScrew' && !/hinge/i.test(f.label) ? (isBoard(head) ? head : f.hidden && isBoard(receiver) ? receiver : null) : null;
       if (board) {
         const otherOne = board === head ? receiver : head;
@@ -267,6 +268,18 @@ function crossingsAndHardware(res, k) {
   }
 }
 
+/** Rule 12: a weld joins two steel parts over its whole run and every steel part has one. */
+function welds(res, k) {
+  const { idx, message, name } = k, off = new Set();
+  for (const w of res.model.welds ?? []) for (const t of [0.1, 0.5, 0.9]) {
+    const p = add(w.p1, mul(sub(w.p2, w.p1), t));
+    if ([...idx.candidates(p, 1.5)].filter((d) => isSteel(d) && inside(d, p, 1.5)).length < 2) off.add(w.label);
+  }
+  if (off.size) message('error', `Check: weld (${[...off].slice(0, 3).join(', ')}) does not lie on two steel parts.`, 'verify.weld');
+  const thin = res.model.welds?.length ? k.parts.filter((d) => isSteel(d) && !res.model.welds.some((w) => inside(d, w.p1, 1.5) || inside(d, w.p2, 1.5) || inside(d, mul(add(w.p1, w.p2), 0.5), 1.5))) : [];
+  if (thin.length) message('error', `Check: ${thin.length} steel part(s) without a weld: ${[...new Set(thin.map(name))].slice(0, 3).join(', ')}.`, 'verify.weld');
+}
+
 /** Rules 7 and 11: every part is fixed; no long screw through a high rail. */
 function fixedAndLong(res, k) {
   const { parts, idx, message, name } = k;
@@ -278,6 +291,7 @@ function fixedAndLong(res, k) {
     for (const f of res.model.fastening) if (f.pos && f.dir) pad(f.pos, f.dir, f.L ?? f.clamp ?? 0);
     for (const g of res.model.holes ?? []) pad(g.pos, g.dir, g.L ?? 0);
     for (const [p1, p2] of res.model.glueLineLines ?? []) { const d = sub(p2, p1), L = len(d); for (let k = 0; k <= L; k += 3) mark(add(p1, mul(d, k / (L || 1))), 3); }
+    for (const w of res.model.welds ?? []) for (const t of [0.1, 0.5, 0.9]) mark(add(w.p1, mul(sub(w.p2, w.p1), t)), 1.5);
     // a bent lamination (continuationFrom: shapes of one piece) is fixed when one of its shapes is
     for (const d of parts) if (d.continuationFrom && fixed.has(d)) fixed.add(/** @type {any} */ (d.continuationFrom));
     for (const d of parts) if (d.continuationFrom && fixed.has(/** @type {any} */ (d.continuationFrom))) fixed.add(d);
