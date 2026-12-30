@@ -25,3 +25,14 @@ export function sway({ name, H, h, L, frames = 2, tube, fy, floorRail = false })
   const deflection = floorRail ? 2 * half : half, sigma = (1.5 * GAMMA_D.low * M) / tube.W, max = h / 200;
   return { name, L: h, kind: 'sway', P: H, n: frames, deflection, max, sigma, fmd: fy, ok: sigma <= fy && deflection <= max };
 }
+
+/**
+ * Post under compression N (N, characteristic), hinged at both ends, height h, with the load `e` mm off centre: buckling after
+ * EN 1993-1-1 6.3.1 (curve c, cold-formed tube) plus the bending of that eccentricity. sigma ≤ fy means safe.
+ */
+export function column({ name, N, h, tube, fy, e = 10 }) {
+  const i = Math.sqrt(tube.I / tube.A), slender = h / (i * Math.PI * Math.sqrt(E_STEEL / fy)), phi = 0.5 * (1 + 0.49 * (slender - 0.2) + slender ** 2);
+  const chi = Math.min(1, 1 / (phi + Math.sqrt(phi ** 2 - slender ** 2)));
+  const sigma = 1.5 * GAMMA_D.high * (N / (chi * tube.A) + (N * e) / tube.W);
+  return { name, L: h, kind: 'column', P: N, n: 1, deflection: 0, max: 1, sigma, fmd: fy, ok: sigma <= fy, chi };
+}

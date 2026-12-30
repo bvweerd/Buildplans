@@ -1,7 +1,7 @@
 # Working agreements
 
-Parametric construction drawings and a web configurator for furniture and outbuildings in spruce, with the standard sizes
-of Swedish DIY stores (Byggmax, Bauhaus, Hornbach). Structure, model, languages and how to add a design:
+Parametric construction drawings and a web configurator for furniture and outbuildings in spruce (some on a welded
+steel frame), with the standard sizes of Swedish DIY stores (Byggmax, Bauhaus, Hornbach). Structure, model, languages and how to add a design:
 [docs/architecture.md](docs/architecture.md). All commands: [tools/README.md](tools/README.md). Ideas and open work:
 [docs/open-work.md](docs/open-work.md).
 
@@ -15,7 +15,9 @@ same result (`configurator/js/app/migrate.js`, `tests/links.test.mjs`). Never ed
 ## What a design must be
 
 1. **Solid spruce boards and beams** (planhyvlat, konstruktionsvirke, trall). Sheet material (limfog, plywood) only as an
-   option, unless the design needs it (drawer back). Tops and shelves: loose or glued boards (`top.js`); cabinets: posts +
+   option, unless the design needs it (drawer back). Or a **welded steel frame with timber where you touch it** (`designs/steel/`,
+   `welded: true`), only where steel wins: slender and rigid, heat and knocks, thin outdoors.
+   Tops and shelves: loose or glued boards (`top.js`); cabinets: posts +
    support laths + shelves (`cabinet.js`).
 2. **Something you would want to buy**, not a basic frame. Beam ends bevelled or rounded, rails parallel to sloping posts,
    stiles flush with the boards; protruding rail ends and armrest fronts bevelled at 45° (`chamfer` on `b.block`; smaller than
@@ -31,7 +33,7 @@ same result (`configurator/js/app/migrate.js`, `tests/links.test.mjs`). Never ed
 5. **A setting that does not fit** is adjusted with `b.adjusted(text)` (yellow) or rejected in red, never silently. Limits
    keep the choices useful (door width 350–1000 mm, so 3 and 4 doors fit on 3 m).
 6. **Can be made at home**: DIY-store materials and ordinary tools (cordless drill, mitre, circular/table saw, router); no
-   honeycomb or presses.
+   honeycomb or presses. Welded designs: MIG/MAG or stick and an angle grinder; no TIG, bending machine or plasma cutter.
 
 ## Order of work
 
@@ -160,6 +162,16 @@ Check them before you deliver a design. `[auto]` = checked by `analysis/verify.j
   flashing ≥ 14° and 40 mm past the architrave; droppbleck above. Sash for insulating glass laminated (2 × 45 × 70, 90 deep),
   glass on setting blocks. Windows and outside doors show their U-value (`insulation.js`); above 1.1 W/m²K an info message
   (BFS 2026:9, buildings heated from 50 m²).
+
+**Welded steel** (reasons: [docs/welding-plan.md](docs/welding-plan.md); blocks `steelFrame.js`, `steelRailing.js`)
+- [auto] **Every steel part has a weld and every weld (`b.weld`) lies on two steel parts**; mitred corners and every crossing welded round.
+- Wall ≥ 2 mm by default; 1.5 mm is a choice with a warning. DIY-store tube counts as S195, only merchant tube as S235.
+- **Timber moves on steel**: screws with a washer through slots, from the hidden side; timber goes on after welding and painting.
+- Open tube ends get a plug, cap or plate; outdoors closed all round or with a drain hole. Weld bare steel only.
+- Flat frames first, joined afterwards; a weld that carries load is not ground flush. Every weld can be reached with the torch.
+- Nothing that lifts or carries people overhead or on the road, no pressure vessels, stoves indoors or play equipment. What carries
+  people or a roof is `preliminary: true`: a warning and no sales price (EN 1090).
+- In a stable and around children: no gap for a hoof, head or halter, no sharp rod ends.
 
 **User interface**
 - A person picks a part on the 3D model, a drawing or in the parts list and edits what belongs to it. Which settings belong to

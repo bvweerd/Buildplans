@@ -264,6 +264,10 @@ export interface Design {
   description?: string;
   category?: string;
   outside?: boolean;
+  /** You have to be able to weld for it (shown and searchable). */
+  welded?: boolean;
+  /** Carries people or a roof: a structural engineer has to look at it, and it gets no sales price. */
+  preliminary?: boolean;
   /** The manual merges steps with loose parts up to this many kinds of parts (large buildings). */
   stepKinds?: number;
   marketPrice?: unknown;

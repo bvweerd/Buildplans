@@ -5,13 +5,10 @@
 "Lower handrail is {0} mm":"Nedre ledstång är {0} mm",
 "on {0} mm of packed gravel":"på {0} mm packat grus",
 "One handrail":"En ledstång",
-"Saw the stringers":"Såga bärbalkarna",
-"stringers {0} mm apart":"bärbalkar med {0} mm mellanrum",
 "a steep stair {0}–{1}":"en brant trappa {0}–{1}",
 "gaps of {0} mm":"springor på {0} mm",
 "housed {0} mm":"infräst {0} mm",
 "in each stringer":"i varje vangstycke",
-"Saw the stringers as a mirrored pair and glue and screw the cleats on.":"Såga vangstyckena som ett spegelvänt par och limma och skruva fast bärlisterna.",
 "above the nosings":"ovanför stegnosarna",
 "handrail block":"ledstångskloss",
 "Handrail block":"Ledstångskloss",
@@ -61,7 +58,6 @@
 "this railing meets that.":"detta räcke uppfyller det.",
 "top {0} mm above ground":"överkant {0} mm över marken",
 "top sawn along the slope":"toppen sågad längs lutningen",
-"two stringers":"två vangstycken",
 "upright under the tread":"på högkant under steget",
 "corner of the railing rails":"hörn i räckets reglar",
 "screws every {0} mm along the edges":"skruv var {0} mm längs kanterna",
@@ -186,4 +182,5 @@
 "Ladder handrail":"Stegens ledstång",
 "Ladder handrail foot":"Fot för stegens ledstång",
 "Shore sill":"Strandsyll",
-"Screw the deck boards on":"Skruva på däckbrädorna"}
+"Screw the deck boards on":"Skruva på däckbrädorna",
+"an animal of {0} kg leaning on it":"ett djur på {0} kg som lutar sig mot den"}

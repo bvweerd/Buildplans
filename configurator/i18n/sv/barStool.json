@@ -46,7 +46,6 @@
 "outdoors ≥ {0} mm so water drains away":"utomhus ≥ {0} mm så att vattnet rinner av",
 "then sand flat and cut to size":"slipa sedan plant och kapa till mått",
 "groove {0} × {1} for the bottom":"spår {0} × {1} för botten",
-"wanted":"önskat",
 "dowel jig or marking pins":"plugghålsmall eller markeringstappar",
 "dowels Ø{0} apron":"träpluggar Ø{0} sarg",
 "thinner wood":"tunnare virke",
@@ -60,8 +59,6 @@
 "lay the boards with alternating growth rings, glue the joints and set {0} clamps alternately above/below.":"lägg brädorna med växelvisa årsringar, limma fogarna och sätt {0} limtvingar växelvis över/under.",
 "but the glue must hold it":"men limmet måste hålla",
 "with a person of {0} kg":"med en person på {0} kg",
-"sand flat after {0} hours":"slipa plant efter {0} timmar",
-"sand flat after {0} hours.":"slipa plant efter {0} timmar.",
 "needed with structural timber (rounded edges) for tight glue lines":"behövs med konstruktionsvirke (rundade kanter) för täta limfogar",
 "lower rail with corner blocks":"nedre regel med hörnklossar",
 "oval holes in the top blocks":"ovala hål i skivklossarna",
@@ -99,5 +96,4 @@
 "Overhang at the short sides limited to {0} mm":"Överhänget på kortsidorna begränsat till {0} mm",
 "Overhang at the long sides limited to {0} mm":"Överhänget på långsidorna begränsat till {0} mm",
 "boards with a gap":"brädor med springa",
-"a person of {0} kg":"en person på {0} kg",
-"tips less easily":"tippar mindre lätt"}
+"a person of {0} kg":"en person på {0} kg"}

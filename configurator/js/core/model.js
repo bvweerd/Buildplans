@@ -247,6 +247,7 @@ export class Builder {
    * (nest box entrance, hand hole, cable hole) are also drawn as an opening (3D and elevations): a dark shape on the face
    * of the part where the hole goes in and comes out.
    * outsideSize: the hole is in an outer face; its 0.5 mm shape does not count in the main sizes of the assembly drawing.
+   * @param {any} o
    */
   hole({ pos, dir, d, L, label, to, outsideSize = false }) {
     /** @type {import('../types').Hole} */
@@ -665,7 +666,7 @@ export class Builder {
     }
   }
 
-  /** For a tube: `tube` = { A, I, W } from core/steel.js, with E and fmd of steel. */
+  /** For a tube: `tube` = { I, W } from core/steel.js, with E and fmd of steel. @param {any} o */
   bending({ name, L, t, w, round = false, tube = undefined, n = 1, P = 1000, kind = 'middle', grade, E = elasticity({ t, w, grade, outdoor: this.outside }), fmd: own, g = 1.5, duration = 'short', serviceClass = this.outside ? 3 : 1, consequence = 'low', limit = creep(duration, 1) > 1 ? 150 : 200 }) {
     if (!(L > 0)) return;
     const fmd = own ?? Math.round(bendingStrength({ t, w, grade, duration, serviceClass, outdoor: this.outside }) * 10) / 10;

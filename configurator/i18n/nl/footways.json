@@ -5,13 +5,10 @@
 "Lower handrail is {0} mm":"Onderste leuning is {0} mm",
 "on {0} mm of packed gravel":"op {0} mm aangestampt grind",
 "One handrail":"Eén leuning",
-"Saw the stringers":"Zaag de liggers",
-"stringers {0} mm apart":"liggers {0} mm uit elkaar",
 "a steep stair {0}–{1}":"een steile trap {0}–{1}",
 "gaps of {0} mm":"openingen van {0} mm",
 "housed {0} mm":"{0} mm ingefreesd",
 "in each stringer":"in elke trapboom",
-"Saw the stringers as a mirrored pair and glue and screw the cleats on.":"Zaag de trapbomen als gespiegeld paar en lijm en schroef de klossen erop.",
 "above the nosings":"boven de trapneuzen",
 "handrail block":"leuningklos",
 "Handrail block":"Leuningklos",
@@ -61,7 +58,6 @@
 "this railing meets that.":"deze balustrade voldoet daaraan.",
 "top {0} mm above ground":"bovenkant {0} mm boven de grond",
 "top sawn along the slope":"bovenkant evenwijdig aan de helling gezaagd",
-"two stringers":"twee trapbomen",
 "upright under the tread":"rechtop onder de trede",
 "corner of the railing rails":"hoek van de balustraderegels",
 "screws every {0} mm along the edges":"schroeven om de {0} mm langs de randen",
@@ -186,4 +182,5 @@
 "Ladder handrail":"Leuning van de trap",
 "Ladder handrail foot":"Voet van de trapleuning",
 "Shore sill":"Oeverbalk",
-"Screw the deck boards on":"Schroef de dekplanken vast"}
+"Screw the deck boards on":"Schroef de dekplanken vast",
+"an animal of {0} kg leaning on it":"een dier van {0} kg dat ertegen leunt"}

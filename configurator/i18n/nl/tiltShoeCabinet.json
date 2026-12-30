@@ -5,8 +5,6 @@
 "Cheek":"Wang",
 "check that the diagonals are equal.":"controleer of de diagonalen gelijk zijn.",
 "leaning with {0} kg":"leunen met {0} kg",
-"sand flat after {0} hours":"na {0} uur vlak schuren",
-"sand flat after {0} hours.":"na {0} uur vlak schuren.",
 "cheek":"wang",
 "Dust box cheek":"Wang stofkast",
 "seat cheek":"wang zitting",
@@ -50,4 +48,5 @@
 "under the board above":"onder de plank erboven",
 "with a stop at about {0}°":"met een aanslag bij ongeveer {0}°",
 "Compartments":"Vakken",
-"front of glued boards":"front van gelijmde planken"}
+"front of glued boards":"front van gelijmde planken",
+"boards glued edge to edge":"planken rand aan rand verlijmd"}

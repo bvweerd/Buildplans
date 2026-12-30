@@ -98,7 +98,6 @@
 "{0} × {1} mm (inside ± {2} × {3}), walls clad single":"{0} × {1} mm (invändigt ± {2} × {3}), väggar enkelklädda",
 "{0} × {1} mm (inside ± {2} × {3}), walls clad double":"{0} × {1} mm (invändigt ± {2} × {3}), väggar dubbelklädda",
 "laths over its edges":"läkter över kanterna",
-"on a flat floor":"på ett plant golv",
 "Build the roof upside down":"Bygg taket upp och ned",
 "Fox and marten":"Räv och mård",
 "marten and hawk":"mård och hök",
@@ -110,4 +109,5 @@
 "Jordbruksverket":"Jordbruksverket",
 "dry straw":"torr halm",
 "hay or straw":"hö eller halm",
-"mesh to the frame":"nät på ramen"}
+"mesh to the frame":"nät på ramen",
+"with a snap hook":"med en karbinhake"}

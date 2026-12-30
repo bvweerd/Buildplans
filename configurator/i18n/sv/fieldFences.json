@@ -120,11 +120,14 @@
 "Värmland ± {0} m":"Värmland ± {0} m",
 "{0} × every {1} mm (end bays {2}; a half multiwall sheet of {3} per bay), {4} × {5}, collar beams and {6} cross ties":"{0} × var {1} mm (ändfack {2}; en halv kanalplastskiva på {3} per fack), {4} × {5}, hanbjälkar och {6} tvärförband",
 "{0} × every {1} mm (end bays {2}; a whole multiwall sheet of {3} per bay), {4} × {5}, collar beams and {6} cross ties":"{0} × var {1} mm (ändfack {2}; en hel kanalplastskiva på {3} per fack), {4} × {5}, hanbjälkar och {6} tvärförband",
-"on a flat floor":"på ett plant golv",
 "Width between the posts":"Bredd mellan stolparna",
 "Staple the mesh on, then stand them on the footings and hold them with temporary struts.":"Klamra fast nätet, res sedan väggarna på plintarna och staga dem tillfälligt.",
 "Bottom and shore":"Botten och strand",
 "Shore sill":"Strandsyll",
 "bays of {0} mm":"fack om {0} mm",
 "mesh on the outside":"nät på utsidan",
-"tips less easily":"tippar mindre lätt"}
+"check that both diagonals are equal":"kontrollera att båda diagonalerna är lika",
+"Dig both holes {0} mm deep with {1} mm of gravel.":"Gräv båda hålen {0} mm djupa med {1} mm grus.",
+"Dig both holes {0} mm wide and {1} mm deep with {2} mm of gravel.":"Gräv båda hålen {0} mm breda och {1} mm djupa med {2} mm grus.",
+"Go below the frost line in clay or silt (Värmland ± {0} m), and keep {1} mm clear of the ground for snow.":"Gå under frostgränsen i lera eller silt (Värmland ± {0} m) och håll {1} mm fritt från marken för snö.",
+"Set the posts plumb in concrete, exactly {0} mm apart.":"Gjut in stolparna i lod, exakt {0} mm isär."}

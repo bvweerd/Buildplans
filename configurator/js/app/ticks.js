@@ -18,7 +18,7 @@ export function shoppingItems(res, cat) {
     out.push({ key: n > 1 ? `${key}#${n}` : key, ...item, note: item.note.filter(Boolean).join(' · ') });
   };
   for (const s of res.cutPlan.sections) for (const i of s.purchase)
-    add(`timber|${s.group}|${s.section}|${i.length}|${i.short ? 1 : 0}`, { group: 'Timber', title: `${section(s.section)} · ${m(i.length)}`, note: [short(t(cat.nameGroup(s.group))), cat.group(s.group)?.name_sv, i.short ? t('short length') : ''], buy: `${i.count} ×` });
+    add(`timber|${s.group}|${s.section}|${i.length}|${i.short ? 1 : 0}`, { group: cat.isSteel(s.group) ? 'Steel' : 'Timber', title: `${section(s.section)} · ${m(i.length)}`, note: [short(t(cat.nameGroup(s.group))), cat.group(s.group)?.name_sv, i.short ? t('short length') : ''], buy: `${i.count} ×` });
   for (const p of res.cutPlan.sheets.filter((x) => !x.error))
     add(`sheet|${p.kind}|${p.thickness}|${p.format.b}|${p.format.l}`, { group: 'Timber', title: `${t(cat.sheet(p.kind)?.name ?? p.kind)} · ${p.thickness} × ${p.format.b} × ${p.format.l} mm`, note: [cat.sheet(p.kind)?.name_sv], buy: `${p.count} ×` });
   for (const b of res.fastening) add(`fastener|${b.name}|${b.mat}`, { group: 'Fasteners', title: t(b.name), note: [b.sv, short(t(b.mat))], buy: String(b.buying) });

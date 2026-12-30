@@ -4,7 +4,7 @@
 //   fixMatParameter('hotDipGalvanised')          → choice of fastenings (stainless A2 / C4 hot-dip galvanised [/ stainless A4])
 //   finishParameter(…)                           → choice of finish (options from the catalogue)
 
-/** Number in mm (slider), by default in the group Dimensions with step 10. */
+/** Number in mm (slider), by default in the group Dimensions with step 10. @returns {import('../types').ParameterDef} */
 export const number = (id, label, min, max, defaultValue, extra = {}) => ({ id, label, group: 'Dimensions', type: 'number', unit: 'mm', min, max, step: 10, defaultValue, ...extra });
 
 /** Choice of sections ('22x95' → label '22 × 95 mm'), by default in the group Material. */

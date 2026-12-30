@@ -98,7 +98,6 @@
 "{0} × {1} mm (inside ± {2} × {3}), walls clad single":"{0} × {1} mm (binnen ± {2} × {3}), wanden enkel bekleed",
 "{0} × {1} mm (inside ± {2} × {3}), walls clad double":"{0} × {1} mm (binnen ± {2} × {3}), wanden dubbel bekleed",
 "laths over its edges":"latten over de randen",
-"on a flat floor":"op een vlakke vloer",
 "Build the roof upside down":"Bouw het dak ondersteboven",
 "Fox and marten":"Vos en marter",
 "marten and hawk":"marter en havik",
@@ -110,4 +109,5 @@
 "Jordbruksverket":"Jordbruksverket",
 "dry straw":"droog stro",
 "hay or straw":"hooi of stro",
-"mesh to the frame":"gaas aan het frame"}
+"mesh to the frame":"gaas aan het frame",
+"with a snap hook":"met een karabijnhaak"}

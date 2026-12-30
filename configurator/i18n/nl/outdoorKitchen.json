@@ -7,7 +7,6 @@
 "Footings below the frost line (Värmland ± {0} m), on a base plate on firm ground.":"Poeren onder de vorstgrens (Värmland ± {0} m), op een voetplaat op vaste grond.",
 "joins beam and post":"verbindt balk en paal",
 "kg leaning on it":"kg die ertegen leunt",
-"two planks {0} × {1} screwed together":"twee planken {0} × {1} aan elkaar geschroefd",
 "underside of the tails cut to the height of the fascia":"onderkant van de staarten afgezaagd op de hoogte van het boeibord",
 "front beam {0} × {1} × {2}":"voorbalk {0} × {1} × {2}",
 "Pour the footings (every {0} arches ({1} m) and under the door posts) and lay the sill on both sides level and square":"Stort de poeren (om de {0} bogen ({1} m) en onder de deurposten) en leg de syll aan beide zijden waterpas en haaks",
@@ -105,4 +104,5 @@
 "Rafter (snow {0} kN/m²)":"Spoor (sneeuw {0} kN/m²)",
 "Height under the front beam":"Hoogte onder de voorste balk",
 "Mark out the run beside the hen house (equal diagonals), dig the footings below the frost line, pour them level and set the ground anchors.":"Zet de ren uit naast het kippenhok (gelijke diagonalen), graaf de poeren tot onder de vorstgrens, stort ze waterpas en plaats de grondankers.",
-"Screens on it":"Schermen erop"}
+"Screens on it":"Schermen erop",
+"an animal of {0} kg leaning on it":"een dier van {0} kg dat ertegen leunt"}

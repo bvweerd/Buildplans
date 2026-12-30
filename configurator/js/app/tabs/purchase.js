@@ -17,12 +17,12 @@ function woodRows(res, cat) {
 export function purchaseHtml(res, { cat }) {
   const fix = res.fastening.map((b) => `<tr><td>${esc(t(b.name))}${b.sv ? ` <small>(${esc(b.sv)})</small>` : ''}<br><small>${esc(t(b.explanation))}</small></td><td>${esc(short(t(b.mat)))}</td><td class="n">${b.count}</td><td class="n">${esc(t(b.buying))}</td><td class="n">${kr(b.price)}</td></tr>`).join('');
   const fin = res.finish.lines.map((a) => `<tr><td>${esc(t(a.name))}<br><small>${esc(t(a.explanation))}</small></td><td class="n">${esc(t(a.count))}</td><td class="n">${esc(t(a.buying))}</td><td class="n">${kr(a.price)}</td></tr>`).join('');
-  const k = res.costs;
+  const k = { ...res.costs, material: res.material }, timber = res.material === 'Timber';
   return `
-    <h2>${t('Timber')}</h2>${tableData([['Item'], ['Qty', 1], ['Length / size', 1], ['Price', 1], ['Total', 1]], woodRows(res, cat) + sum(4, 'Subtotal timber', k.wood))}
+    <h2>${t(k.material)}</h2>${tableData([['Item'], ['Qty', 1], ['Length / size', 1], ['Price', 1], ['Total', 1]], woodRows(res, cat) + (timber ? sum(4, 'Subtotal timber', k.wood) : sum(4, 'Subtotal', k.wood)))}
     <h2>${t('Fasteners')}</h2>${tableData([['Item'], ['Material'], ['Needed', 1], ['Buy', 1], ['Total', 1]], fix + sum(4, 'Subtotal fasteners', k.fastening))}
     <h2>${t('Finish')}</h2>${tableData([['Item'], ['Needed', 1], ['Buy', 1], ['Total', 1]], fin + sum(3, 'Subtotal finish', k.finish))}
     <h2>${t('Total')}</h2><div class="tableWrap" tabindex="0"><table><tbody>
-      <tr><td>${t('Timber and sheet material')}</td><td class="n">${kr(k.wood)}</td></tr><tr><td>${t('Fasteners')}</td><td class="n">${kr(k.fastening)}</td></tr>
-      <tr><td>${t('Finish + sandpaper')}</td><td class="n">${kr(k.finish)}</td></tr><tr class="sum"><td>${t('Total (indicative)')}</td><td class="n">${kr(k.total)}</td></tr><tr><td>${t('Estimated total weight (wood, without cushions)')}</td><td class="n">${t('approx. {n} kg', { n: Math.round(res.weight) })}</td></tr></tbody></table></div>`;
+      <tr><td>${timber ? t('Timber and sheet material') : t(res.material)}</td><td class="n">${kr(k.wood)}</td></tr><tr><td>${t('Fasteners')}</td><td class="n">${kr(k.fastening)}</td></tr>
+      <tr><td>${t('Finish + sandpaper')}</td><td class="n">${kr(k.finish)}</td></tr><tr class="sum"><td>${t('Total (indicative)')}</td><td class="n">${kr(k.total)}</td></tr><tr><td>${timber ? t('Estimated total weight (wood, without cushions)') : t('Estimated total weight')}</td><td class="n">${t('approx. {n} kg', { n: Math.round(res.weight) })}</td></tr></tbody></table></div>`;
 }

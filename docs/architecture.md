@@ -28,7 +28,7 @@ A module imports only from its own or a lower layer (`npm run layers`):
 | Layer | Folder in `configurator/js/` | Content |
 |---|---|---|
 | 0–2 | `core/`, `currency.js`, `language.js` | geometry, catalogue, loads and strength, the builder (`model.js`), hardware shapes |
-| 3 | `blocks/` | shared constructions; `blocks/house/` holds the timber-framed building (floor, walls, trusses, facade, wide door, wind bracing, insulation) |
+| 3 | `blocks/` | shared constructions; `steelFrame.js` and `steelRailing.js` hold welded steel; `blocks/house/` holds the timber-framed building (floor, walls, trusses, facade, wide door, wind bracing, insulation) |
 | 4 | `designs/` | one file per design or family, a folder for large ones; register in `index.js`, and `list.js` made from it |
 | 5 | `analysis/` | `corrections` (changes the model, runs first), `verify`, `stability`, `lists`, `sales` |
 | 6 | `calculate.js` | the pipeline |

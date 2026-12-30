@@ -13,6 +13,7 @@ const KNOW = [
 
 export function salesHtml(res) {
   const v = res.sales, ins = v.settings;
+  if (v.notForSale) return `<p>${t('No sales price: this is a preliminary design that carries people or a roof. Steel that is made for somebody else to build with falls under EN 1090 (CE marking) in the EU.')}</p>`;
   const rest = residualValue(res), u = dec(v.hours.toFixed(1));
   return `
     <div class="grid2">

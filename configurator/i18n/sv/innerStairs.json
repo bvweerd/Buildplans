@@ -4,8 +4,6 @@
 "Lower handrail":"Nedre ledstång",
 "Lower handrail is {0} mm":"Nedre ledstång är {0} mm",
 "One handrail":"En ledstång",
-"Saw the stringers":"Såga bärbalkarna",
-"stringers {0} mm apart":"bärbalkar med {0} mm mellanrum",
 "a steep stair {0}–{1}":"en brant trappa {0}–{1}",
 "as a mirrored pair":"som ett spegelvänt par",
 "gaps of {0} mm":"springor på {0} mm",
@@ -16,7 +14,6 @@
 "Length on the floor":"Längd på golvet",
 "pocket hole from below,":"fickhål underifrån,",
 "rout the housings for the treads {0} mm deep":"fräs spåren för stegen {0} mm djupa",
-"Saw the stringers as a mirrored pair and glue and screw the cleats on.":"Såga vangstyckena som ett spegelvänt par och limma och skruva fast bärlisterna.",
 "stringers on the floor":"vangstycken på golvet",
 "Treads in the stringers":"Steg i vangstyckena",
 "a stretcher":"en bår",
@@ -139,7 +136,6 @@
 "this railing meets that.":"detta räcke uppfyller det.",
 "top {0} mm above ground":"överkant {0} mm över marken",
 "top sawn along the slope":"toppen sågad längs lutningen",
-"two stringers":"två vangstycken",
 "upright under the tread":"på högkant under steget",
 "corner of the railing rails":"hörn i räckets reglar",
 "Upper trimmer":"Växel övre",
@@ -178,4 +174,6 @@
 "pre-drill Ø{0} in end grain – deck board–bearer (layer {1}) (from below/behind, head {2} mm countersunk), deck board–bearer (layer {3}) (from below/behind, head {4} mm countersunk), back board–back stringer (from below/behind, head {5} mm countersunk)":"förborra Ø{0} vid ändträ – däckbräda–bärlist (lager {1}) (underifrån/bakifrån, huvud {2} mm försänkt), däckbräda–bärlist (lager {3}) (underifrån/bakifrån, huvud {4} mm försänkt), ryggbräda–ryggbärlist (underifrån/bakifrån, huvud {5} mm försänkt)",
 "adult of {0} kg in the middle":"vuxen på {0} kg i mitten",
 "Ladder handrail":"Stegens ledstång",
-"Ladder handrail foot":"Fot för stegens ledstång"}
+"Ladder handrail foot":"Fot för stegens ledstång",
+"boards glued edge to edge":"brädor limmade kant mot kant",
+"an animal of {0} kg leaning on it":"ett djur på {0} kg som lutar sig mot den"}

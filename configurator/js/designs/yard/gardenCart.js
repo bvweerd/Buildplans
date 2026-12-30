@@ -3,10 +3,11 @@
 // stays level. The axle lies a little behind the middle, so the cart rests on its two front legs; the rear legs stop it from
 // tipping back.
 import { WOOD_OUTSIDE, finishParameter, fixMatParameter, number, speciesParameter } from '../../blocks/parameters.js';
+import { WHEEL_R, cartAxle, cartWheels } from '../../blocks/cartWheels.js';
 import { distribution } from '../../blocks/basis.js';
 import { elasticity } from '../../core/strength.js';
 
-const R = 200, Z0 = 238, H = 95, ZF = Z0 + H + H, XA = -120, SIDE = 190;    // wheel radius, underside of the beams, top of bearers
+const Z0 = 238, H = 95, ZF = Z0 + H + H, XA = -120, SIDE = 190;    // underside of the beams, top of bearers
 const LOADS = {
   l100: { kg: 100, d: 20, label: '100 kg (axle Ø20)' },
   l150: { kg: 150, d: 20, label: '150 kg (axle Ø20)' },
@@ -147,15 +148,11 @@ function legs(k) {
 
 function wheels(k) {
   const { b, load, yb, ye } = k, d = load.d, yc = (yb * 2 + 45) / 2, yw = ye + 60;
-  const disc = (name, y, r, t, colour) => b.cladding({ name, poly: Array.from({ length: 24 }, (_, i) => [XA + r * Math.cos((i * Math.PI) / 12), y, R + r * Math.sin((i * Math.PI) / 12)]), n: [0, 1, 0], as: [1, 0, 0], t, colour, kg: 0 });
-  for (const s of [-1, 1]) {
-    disc('Wheel (bought)', s * yw - 40, R, 80, '#26272a');
-    disc('Wheel rim', s > 0 ? yw + 40 : -yw - 44, 95, 4, '#b9bcc0');
-    b.hardware({ id: d > 20 ? 'cartWheel25' : 'cartWheel400', pos: [XA, s * (yw + 44), R], n: [0, s, 0], as: [1, 0, 0], size: [70, 70, 10], shape: false, label: 'wheel hub', explanation: 'pneumatic wheel 400 mm with a washer and split pin on both sides' });
+  cartWheels(b, { xa: XA, yw, id: d > 20 ? 'cartWheel25' : 'cartWheel400', side: (s) => {
     for (const dx of [-60, 60]) b.hardware({ id: 'axleClamp', pos: [XA + dx, s * yc, Z0 - 28], n: [0, 0, -1], as: [0, 1, 0], size: [55, 25, 4], label: 'axle clamp', explanation: 'screwed into the axle block' });
-  }
+  } });
   const len = 2 * (yw + 70);
-  b.cladding({ name: `Axle Ø${d}`, poly: Array.from({ length: 12 }, (_, i) => [XA + (d / 2) * Math.cos((i * Math.PI) / 6), -yw - 60, Z0 - 28 - d / 2 + (d / 2) * Math.sin((i * Math.PI) / 6)]), n: [0, 1, 0], as: [1, 0, 0], t: len - 20, colour: '#8d9095', kg: (Math.PI * d * d / 4) * len * 7850e-9 });
+  cartAxle(b, { xa: XA, z: Z0 - 28 - d / 2, d, half: yw + 60 });
   b.article(d > 20 ? 'cartAxle25' : 'cartAxle20', 1, `cut to ${Math.round(len)} mm`);
 }
 
@@ -182,7 +179,7 @@ function texts(k) {
   b.size('front', [-X, 0, 0], [X, 0, 0], 'h', 'lower', 0);
   b.size('front', [-X, 0, 0], [-X, 0, top + SIDE], 'v', 'left', 0);
   b.size('front', [-X, 0, 0], [-X, 0, p.handle], 'v', 'left', 1);
-  b.size('front', [XA, 0, 0], [XA, 0, R], 'v', 'right', 0);
+  b.size('front', [XA, 0, 0], [XA, 0, WHEEL_R], 'v', 'right', 0);
   b.size('side', [0, -wide / 2, 0], [0, wide / 2, 0], 'h', 'lower', 0);
   b.size('side', [0, -yi, top], [0, yi, top], 'h', 'upper', 0);
   // from the rear of the box to the grip, over the wheels

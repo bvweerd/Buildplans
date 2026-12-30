@@ -48,7 +48,7 @@ const sections = CATEGORIES.filter((c) => groups.has(c));
 const card = ({ o, costs, kg }) => `<a class="card" href="../configurator/#${o.id}" data-id="${o.id}">
   <img src="img/${o.id}.jpg" alt="${esc(o.name)}" data-t-alt loading="lazy" width="550" height="380">
   <span class="name" data-t>${esc(o.name)}</span><span class="sv">${esc(o.sv)}</span>
-  <span class="fact" data-kr="${costs ? Math.round(costs) : ''}" data-kg="${kg ? Math.round(kg) : ''}"${o.outside ? ' data-outside' : ''}>${costs ? `± ${Math.round(costs).toLocaleString('en-GB')} kr materials` : ''}${kg ? ` · approx. ${Math.round(kg)} kg` : ''}${o.outside ? ' · outdoor' : ''}</span></a>`;
+  <span class="fact" data-kr="${costs ? Math.round(costs) : ''}" data-kg="${kg ? Math.round(kg) : ''}"${o.outside ? ' data-outside' : ''}${o.welded ? ' data-welded' : ''}>${costs ? `± ${Math.round(costs).toLocaleString('en-GB')} kr materials` : ''}${kg ? ` · approx. ${Math.round(kg)} kg` : ''}${o.outside ? ' · outdoor' : ''}${o.welded ? ' · welding needed' : ''}</span></a>`;
 const html = `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title data-t>Gallery: building plans for furniture and outbuildings</title>
@@ -91,6 +91,7 @@ const html = `<!doctype html>
   <label class="kind"><span data-t>Category</span><select id="cat"><option value="" data-t>All categories</option>${sections.map((c) => `<option value="${slug(c)}" data-t>${esc(c)}</option>`).join('')}</select></label>
   <label><span data-t>Price</span><select id="price"><option value="" data-t>Any price</option></select></label>
   <label class="where"><span data-t>Where</span><select id="place"><option value="" data-t>Anywhere</option><option value="in" data-t>Indoors</option><option value="out" data-t>Outdoors</option></select></label>
+  <label><span data-t>Welding</span><select id="weld"><option value="" data-t>With or without</option><option value="no" data-t>No welding</option><option value="yes" data-t>Welding needed</option></select></label>
   <button type="button" id="clear" data-t>Clear</button>
   <p id="count" role="status"></p>
 </form>
@@ -104,14 +105,14 @@ ${sections.map((c) => `<section data-category="${esc(c)}"><h2 data-t>${esc(c)}</
   import { t, currentLanguage, locale } from '../configurator/js/language.js';
 
   const \$ = (s) => document.querySelector(s);
-  const q = \$('#q'), cat = \$('#cat'), price = \$('#price'), place = \$('#place'), main = \$('main'), results = \$('#results'), empty = \$('#empty');
-  const FIELDS = { q, cat, price, place };
+  const q = \$('#q'), cat = \$('#cat'), price = \$('#price'), place = \$('#place'), weld = \$('#weld'), main = \$('main'), results = \$('#results'), empty = \$('#empty');
+  const FIELDS = { q, cat, price, place, weld };
   const PRICES = [[0, 1000], [1000, 3000], [3000, 8000], [8000, 0]];   // kr, materials at the default settings
   // read before translating: the English name is what the search words belong to
   const items = [...document.querySelectorAll('.card')].map((el) => {
     const fact = el.querySelector('.fact');
     return { el, grid: el.parentElement, id: el.dataset.id, name: el.querySelector('.name').textContent, sv: el.querySelector('.sv').textContent,
-      category: el.closest('section').dataset.category, kr: Number(fact.dataset.kr), outside: fact.hasAttribute('data-outside'), local: '' };
+      category: el.closest('section').dataset.category, kr: Number(fact.dataset.kr), outside: fact.hasAttribute('data-outside'), welded: fact.hasAttribute('data-welded'), local: '' };
   });
   // a filtered address: not first everything and then less
   const address = new URLSearchParams(location.search);
@@ -125,7 +126,7 @@ ${sections.map((c) => `<section data-category="${esc(c)}"><h2 data-t>${esc(c)}</
   \$('#intro').innerHTML = t('{n} designs in spruce, in Swedish standard sizes. Click a design to adjust it in the <a href="../configurator/">configurator</a>. Prices are indicative (materials, default settings).', { n: items.length });
   for (const el of document.querySelectorAll('.fact')) {
     const { kr, kg } = el.dataset;
-    el.textContent = [kr && t('± {kr} materials', { kr: Number(kr).toLocaleString(locale()) + ' kr' }), kg && t('approx. {n} kg', { n: kg }), el.hasAttribute('data-outside') && t('outdoor')].filter(Boolean).join(' · ');
+    el.textContent = [kr && t('± {kr} materials', { kr: Number(kr).toLocaleString(locale()) + ' kr' }), kg && t('approx. {n} kg', { n: kg }), el.hasAttribute('data-outside') && t('outdoor'), el.hasAttribute('data-welded') && t('welding needed')].filter(Boolean).join(' · ');
   }
   // the Swedish name is already the title
   if (currentLanguage() === 'sv') for (const el of document.querySelectorAll('.sv')) el.hidden = true;
@@ -135,11 +136,11 @@ ${sections.map((c) => `<section data-category="${esc(c)}"><h2 data-t>${esc(c)}</
   const passes = (x) => {
     const [from, to] = price.value.split('-').map(Number);
     return (!cat.value || slug(x.category) === cat.value) && (!price.value || (x.kr > from && (!to || x.kr <= to)))
-      && (!place.value || x.outside === (place.value === 'out'));
+      && (!place.value || x.outside === (place.value === 'out')) && (!weld.value || x.welded === (weld.value === 'yes'));
   };
 
   function show() {
-    const question = q.value.trim(), filtered = !!(cat.value || price.value || place.value);
+    const question = q.value.trim(), filtered = !!(cat.value || price.value || place.value || weld.value);
     const matches = question ? search(question) : items, shown = matches.filter(passes);
     // ranked in one list while searching, else every card back under its category
     for (const x of question ? shown : items) (question ? results : x.grid).append(x.el);

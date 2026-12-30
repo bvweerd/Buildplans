@@ -23,6 +23,15 @@ screws:
     predrill_mm: 3.0
     price_per_100mm: {stainless_a2: 1.9, stainless_a4: 1.3, hotDipGalvanised: 0.63, galvanised: 0.5}
     packs: [100, 250]
+  facadeScrew:
+    name: Short screw for thin boards outdoors
+    name_sv: Fasadskruv
+    diameter: 4.2
+    lengths: [25, 32]
+    head: pan head with washer, torx
+    predrill_mm: 2.5
+    price_per_100mm: {stainless_a2: 2.8, stainless_a4: 3.5, hotDipGalvanised: 1.9, galvanised: 1.5}   # estimate 2026-12-30
+
   structuralScrew5:
     name: Structural screw
     name_sv: Träskruv / konstruktionsskruv
@@ -341,6 +350,20 @@ hardware:   # Byggmax 2026-11-30 (krok-och-ogla, katting, vinkeljarn); "från" p
   cupHook:     {name: "Cup hook, brass-plated, 25 mm", name_sv: "Skruvkrok mässing 25 mm", price_st: 3, remark: "estimate 2026-12-27; sold in packs of 10"}
   pivotWasher: {name: "Washer M8 between two turning legs, each", name_sv: "Bricka M8 mellan benen, styck", price_st: 1, remark: "estimate 2026-12-27; 2 mm, as under the nut"}
   feltPads:    {name: "Self-adhesive felt pads, sheet", name_sv: "Möbeltassar filt, ark", price_st: 29, remark: "estimate 2026-12-27"}
+
+  # welded steel – estimates 2026-12-30, no shop prices looked up
+  weldWire:    {name: "Welding wire 0.8 mm for steel, reel of 0.9 kg (without gas)", name_sv: "Svetstråd 0,8 mm, rulle 0,9 kg", price_st: 149, remark: "estimate 2026-12-30"}
+  cutDisc:     {name: "Cutting discs Ø125 × 1 mm for steel, 10 pcs", name_sv: "Kapskivor 125×1 mm, 10 st", price_st: 99, remark: "estimate 2026-12-30"}
+  flapDisc:    {name: "Flap disc Ø125, P60", name_sv: "Lamellslipskiva 125 mm K60", price_st: 49, remark: "estimate 2026-12-30"}
+  washer5:     {name: "Washer M5, 15 mm wide, each", name_sv: "Bricka M5, 15 mm", price_st: 1, remark: "estimate 2026-12-30"}
+  tubePlug:    {name: "Plastic plug for square tube, each (same size as the tube)", name_sv: "Ändplugg för fyrkantsrör, styck", price_st: 6, remark: "estimate 2026-12-30"}
+  weldHinge:   {name: "Weld-on hinge 120 mm with grease nipple, each", name_sv: "Påsvetsgångjärn 120 mm med smörjnippel", price_st: 69, remark: "estimate 2026-12-30"}
+  gateHook20:  {name: "Adjustable gate eye to weld on + hook bolt M20 × 200 through the post, each", name_sv: "Grindgångjärn med ögla och gänghake M20×200", price_st: 249, remark: "estimate 2026-12-30"}
+  scrubBrush:  {name: "Scrubbing brush 200 × 55 mm with stiff bristles, wooden back", name_sv: "Skurborste 200 mm, styva borst", price_st: 45, remark: "estimate 2026-12-30"}
+  galvBolt12:  {name: "Hex bolt M12 × 160 with washers and nut, hot-dip galvanised", name_sv: "Sexkantsskruv M12x160 varmförzinkad med brickor och mutter", price_st: 32, remark: "estimate 2026-12-30"}
+  wallScrew8:  {name: "Wall screw 8 × 100 with washer and plug", name_sv: "Skruv 8×100 med bricka och plugg", price_st: 9, remark: "estimate 2026-12-30"}
+  feltGlide:   {name: "Felt glide 34 × 34 × 4 mm, self-adhesive, each", name_sv: "Möbeltass filt, styck", price_st: 5, remark: "estimate 2026-12-30"}
+  rubberFoot:  {name: "Rubber foot 4 mm, glued on, each", name_sv: "Gummifot 4 mm, styck", price_st: 8, remark: "estimate 2026-12-30"}
 
   # cheese dairy (press, draining table, turning cabinet) – estimates 2026-12-29, no shop prices looked up
   gnPanDeep:   {name: "Stainless steel pan GN 1/1, 150 mm deep", name_sv: "Kantin GN 1/1 djup 150 mm, rostfri", price_st: 249, remark: "estimate 2026-12-29 (restaurant supplier)"}

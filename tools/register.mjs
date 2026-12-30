@@ -18,11 +18,11 @@ const sources = [...new Set(designs.map((o) => files.get(o).f))].sort();
 const extra = new Map(sources.map((f) => [f, [...closure(f)].filter((x) => x !== f && !page.has(x))]));
 const modules = [...new Set([...extra.values()].flat())].sort();
 const list = `// Made by tools/register.mjs (npm run register) from index.js: do not edit.
-/** @typedef {{ id: string, name: string, sv?: string, category: string, file: string }} Entry */
+/** @typedef {{ id: string, name: string, sv?: string, category: string, file: string, welded?: boolean }} Entry */
 
 /** Every design in the order of the register, without its code. @type {Entry[]} */
 export const LIST = [
-${designs.map((o) => `  ${JSON.stringify({ id: o.id, name: o.name, sv: o.sv, category: o.category, file: inDesigns(files.get(o).f) })},`).join('\n')}
+${designs.map((o) => `  ${JSON.stringify({ id: o.id, name: o.name, sv: o.sv, category: o.category, file: inDesigns(files.get(o).f), ...(o.welded ? { welded: true } : {}) })},`).join('\n')}
 ];
 
 /** Modules that designs share and the page itself does not load. */

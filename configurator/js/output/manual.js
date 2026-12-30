@@ -5,7 +5,7 @@
 //    isometric view (earlier parts grey, new ones in wood colour with position number) and the fastenings of that step.
 import { dot, sub, add, mul, inside as insideGeo, spaceIndex } from '../core/geo.js';
 import { VIEWS, drawOrder } from './elevation.js';
-import { isWood, woodParts, hardwareParts, everyShapes, piecesAt, GROUND_FIXINGS } from '../core/model.js';
+import { isSteel, isWood, woodParts, hardwareParts, everyShapes, piecesAt, GROUND_FIXINGS } from '../core/model.js';
 import { A4, f, text, wrapText, asPages, outputOptions, idCounter } from './svg.js';
 import { t as vt, once, mark } from '../language.js';
 
@@ -182,6 +182,10 @@ export function makeSteps(res) {
     e.n++; s.fix.set(sl.k, e); s.items.push({ ...sl, pos: b.pos, dir: b.dir, Lw: L });
     if (/glue/i.test(b.label ?? '')) s.glueLine = true;
   }
+  for (const w of m.welds ?? []) {
+    const p = mul(add(w.p1, w.p2), 0.5), k = Math.max(-1, ...[...near.candidates(p, 1.5)].filter((d) => isSteel(d) && stepFrom.has(d) && inside(d, p, 1.5)).map((d) => stepFrom.get(d)));
+    if (k >= 0) (steps[k].welds ??= []).push(w);
+  }
   for (const n of m.glueSeams ?? []) { const k = Math.max(stepFrom.get(n.a) ?? -1, stepFrom.get(n.b) ?? -1); if (k >= 0) steps[k].glueLine = true; }
   return steps;
 }
@@ -206,7 +210,7 @@ function iso(parts, fresh, { x, y, w, h }, { balloons = true, colour = '#e6c48c'
       const c = Math.round(70 * light);
       out += `<polygon points='${pp}' fill='rgb(${c},${c},${c})' stroke='#111' stroke-width='0.15' stroke-linejoin='round'/>`;
     } else if (isFresh.has(d)) {
-      const [r, g, b] = [parseInt(colour.slice(1, 3), 16), parseInt(colour.slice(3, 5), 16), parseInt(colour.slice(5, 7), 16)].map((c) => Math.round(c * light));
+      const own = isSteel(d) ? '#a3b4c2' : colour, [r, g, b] = [1, 3, 5].map((i) => parseInt(own.slice(i, i + 2), 16)).map((c) => Math.round(c * light));
       out += `<polygon points='${pp}' fill='rgb(${r},${g},${b})' stroke='#222' stroke-width='0.25' stroke-linejoin='round'/>`;
     } else {
       const c = Math.round(244 * light + 8);
@@ -311,6 +315,10 @@ function icon(e, x, y) {
   return `<rect x='${f(x)}' y='${f(y - r)}' width='${f(Math.min(25, L))}' height='${f(2 * r)}' rx='${f(r)}' fill='#d9b77e' stroke='#333' stroke-width='0.15'/>`;
 }
 
+/** Welds of this step: red lines on the drawing. */
+const weldLines = (map, s) => (s.welds ?? []).map((w) => { const [x1, y1] = map(w.p1), [x2, y2] = map(w.p2); return `<line x1='${f(x1)}' y1='${f(y1)}' x2='${f(x2)}' y2='${f(y2)}' stroke='#d35400' stroke-width='0.6' stroke-linecap='round'/>`; }).join('');
+/** Torch with an arc: this step is welded. */
+const weldIcon = (x, y) => `<path d='M${f(x + 8)} ${f(y - 8)} L${f(x + 3.2)} ${f(y - 2.4)}' stroke='#333' stroke-width='1.4'/><polygon points='${[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((i) => { const a = (i * Math.PI) / 5, r = i % 2 ? 1 : 2.4; return `${f(x + 2 + r * Math.cos(a))},${f(y + r * Math.sin(a))}`; }).join(' ')}' fill='#f39c12' stroke='#d35400' stroke-width='0.2'/>`;
 const glueLineIcon = (x, y) => `<rect x='${f(x)}' y='${f(y - 5)}' width='5' height='8' rx='1' fill='#f3f3f3' stroke='#333' stroke-width='0.25'/><polygon points='${f(x + 1.5)},${f(y - 5)} ${f(x + 2.5)},${f(y - 8)} ${f(x + 3.5)},${f(y - 5)}' fill='#333'/>` + txt(x + 2.5, y + 1.5, 'D3', { size: 1.8, anchor: 'middle' });
 
 function head(nr, total) {
@@ -345,11 +353,13 @@ export function makeManual(res, options) {
       ['clamps', (x, y) => `<path d='M${x} ${y} h16 v4 h-12 v10 h12 v4 h-16 z' fill='#555'/><rect x='${x + 10}' y='${y + 4}' width='2' height='10' fill='#999'/>`],
       ['sandpaper', (x, y) => `<rect x='${x}' y='${y + 3}' width='20' height='12' fill='#e8d3a5' stroke='#333' stroke-width='0.3'/>`],
     ];
+    const weld = steps.some((s) => s.welds);   // a third row of tools
     gs.forEach(([name, draw], i) => {
-      const x = 16 + (i % 3) * 62, y = 210 + Math.floor(i / 3) * 30;
+      const x = 16 + (i % 3) * 62, y = 210 + Math.floor(i / 3) * (weld ? 26 : 30);
       o += draw(x, y) + txt(x, y + 24, name, { size: 2.6, fill: '#444' });
     });
     if (steps.some((s) => s.glueLine)) o += glueLineIcon(16 + 3 * 62 - 50, 270);
+    if (weld) o += weldIcon(20, 272) + txt(16, 283, 'welding machine', { size: 2.6, fill: '#444' }) + `<circle cx='84' cy='270' r='7' fill='#ddd' stroke='#333' stroke-width='0.3'/><circle cx='84' cy='270' r='1.5' fill='#333'/>` + txt(78, 283, 'angle grinder', { size: 2.6, fill: '#444' });
     // 2 people
     const person = (x, y) => `<circle cx='${x}' cy='${y}' r='3' fill='#333'/><path d='M${x - 5} ${y + 16} q0 -11 5 -11 q5 0 5 11 z' fill='#333'/>`;
     const heavy = (res.weight ?? 0) > 25 || parts.some((d) => d.length > 1800);
@@ -419,7 +429,7 @@ export function makeManual(res, options) {
         const rep2 = s.items.find((e) => e.kind === 'bolt' && hit(e)) ?? s.items.find(hit);
         const small = !s.deferred && (!s.part || s.part === s.nParts) && placed.length;
         o += iso(parts, sParts, { x: x + 2, y: y + 18, w: cw - 4, h: chh - (small ? 48 : 18) - lowerPart }, {
-          na: (map) => (insideG.length ? arrows(map, insideG, sParts, [x, y, cw, chh]) : '') + (rep2 ? detailCircle(parts, rep2, map, { cx: x + cw - 18, cy: y + 33, freshId }) : ''),
+          na: (map) => (insideG.length ? arrows(map, insideG, sParts, [x, y, cw, chh]) : '') + weldLines(map, s.example ? { welds: s.welds?.filter((w) => parts.some((d) => inside(d, mul(add(w.p1, w.p2), 0.5), 1.5))) } : s) + (rep2 ? detailCircle(parts, rep2, map, { cx: x + cw - 18, cy: y + 33, freshId }) : ''),
         });
         if (small) {
           o += `<rect x='${f(x + cw * 0.45)}' y='${f(yo - 60)}' width='${f(cw * 0.53)}' height='32' rx='1.5' fill='#fafafa' stroke='#ccc' stroke-width='0.25'/>`;
@@ -434,7 +444,7 @@ export function makeManual(res, options) {
         o += iso([...now, ...bslNow], fresh, { x: x + 2, y: y + 18, w: cw - 4, h: chh - 18 - lowerPart }, {
           dark, rear,
           balloons: s.kind !== 'hardware',
-          na: (map) => arrows(map, placed, s.parts, [x, y, cw, chh]) + (rep ? detailCircle(now, rep, map, { cx: x + cw - 18, cy: y + 33, freshId }) : '')
+          na: (map) => arrows(map, placed, s.parts, [x, y, cw, chh]) + weldLines(map, s) + (rep ? detailCircle(now, rep, map, { cx: x + cw - 18, cy: y + 33, freshId }) : '')
             + (s.kind === 'hardware' ? hardwareDetail([...now, ...bslNow], s.hardware, map, dark, { cx: x + cw - 18, cy: y + 33, rear, freshId }) : ''),
         });
       }
@@ -456,6 +466,7 @@ export function makeManual(res, options) {
       const rest = everyFix.length - list.length + tally.size - tallyL.length;
       if (rest > 0) o += txt(x + 4, y + chh - 3, vt('+ {n} more type(s): see the fastener list', { n: rest }), { size: 2.2, fill: '#666' });
       if (s.glueLine) o += glueLineIcon(x + cw - 9, y + chh - 8);
+      if (s.welds) o += weldIcon(x + cw - 20, y + chh - 6);
       if (!s.separate && !s.deferred) { placed = now; hardwareTo = bslNow; }
       o = o.slice(0, o0) + `<g data-cel='${x},${y},${cw},${chh}'>` + o.slice(o0) + '</g>';   // data-cel: for tools/manualcheck.mjs
     });

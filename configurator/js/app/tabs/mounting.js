@@ -13,13 +13,14 @@ const CHECK_RULES = [
 const nl1 = (x) => dec(x.toFixed(1));
 const head = (list) => list.map(([k, n]) => `<th${n ? ' class="n"' : ''}>${k ? t(k) : ''}</th>`).join('');
 
-function strengthHtml(st) {
+function strengthHtml(st, steel) {
   if (!st.length) return '';
   return `<h2>${t('Strength')}</h2>
     <p class="hint" style="color:var(--muted)">${t('Simplified calculation based on Eurocode 5: strength class per part (C24 for graded structural timber, otherwise C14), with E = 11 000 N/mm² for C24 and 7 000 N/mm² for C14; allowable bending stress by class, duration of the load and place (indoors, under a roof or in the rain); load × 1.5, for furniture × 0.83 (low consequence class). Deflection comfort limit L/200 (span), L/150 with creep under a lasting load, L/100 (cantilever).')}</p>
+    ${steel ? `<p class="hint" style="color:var(--muted)">${t('Steel after Eurocode 3: yield strength per tube (S195 from the DIY store, S235 from a steel merchant), E = 210 000 N/mm². A weld with a throat as thick as the wall of the tube counts as strong as the tube; a weld that is ground flush does not count. Whether your weld is sound is not something a calculation can see.')}</p>` : ''}
     <p class="hint" style="color:var(--muted)">${t('Not calculated: every connection, shear, buckling and vibration, the bearing capacity of your ground, fire and sliding snow. Ask a structural engineer for a building where people stand or sleep under it, on a site with much snow or wind, or when you change the design. The calculation does not replace approval by a qualified professional.')}</p>
     <div class="tableWrap" tabindex="0"><table><thead><tr>${head([['Case'], ['Span', 1], ['Load', 1], ['Deflection', 1], ['Stress', 1], ['']])}</tr></thead><tbody>
-    ${st.map((r) => `<tr><td>${esc(t(r.name))}</td><td class="n">${Math.round(r.L)} mm${r.kind === 'cantilever' ? ` (${t('cantilever')})` : ''}</td><td class="n">${Math.round(r.P / 10)} kg</td><td class="n">${nl1(r.deflection)} / ${nl1(r.max)} mm</td><td class="n">${nl1(r.sigma)} / ${nl1(r.fmd)} N/mm²</td><td>${r.sigma > r.fmd ? `❌ ${t('too weak')}` : r.deflection > r.max ? `⚠️ ${t('springy')}` : '✅'}</td></tr>`).join('')}
+    ${st.map((r) => `<tr><td>${esc(t(r.name))}</td><td class="n">${Math.round(r.L)} mm${r.kind === 'cantilever' ? ` (${t('cantilever')})` : r.kind === 'sway' ? ` (${t('pushed sideways')})` : r.kind === 'column' ? ` (${t('pressed down')})` : ''}</td><td class="n">${Math.round(r.P / 10)} kg</td><td class="n">${nl1(r.deflection)} / ${nl1(r.max)} mm</td><td class="n">${nl1(r.sigma)} / ${nl1(r.fmd)} N/mm²</td><td>${r.sigma > r.fmd ? `❌ ${t('too weak')}` : r.deflection > r.max ? `⚠️ ${t('springy')}` : '✅'}</td></tr>`).join('')}
     </tbody></table></div>`;
 }
 
@@ -35,12 +36,12 @@ function hingeHtml(st) {
 export function mountingHtml(res, { design }) {
   const c = res.verify;
   return `<h2>${t('Assembly steps')} – ${esc(t(design.name))}</h2><ol class="steps">${res.model.steps.map((s) => `<li>${esc(t(s))}</li>`).join('')}</ol>
-    ${strengthHtml(res.model.strength ?? [])}
+    ${strengthHtml(res.model.strength ?? [], res.material !== 'Timber')}
     ${hingeHtml(res.model.hingeCheck)}
     <h2>${t('Automatic check')}</h2>
     <p>${t('On every change {parts} parts, {bolts} bolts and {screws} screws are checked:', c.tallyList)}</p>
     <ul class="steps">
-      ${CHECK_RULES.map((r) => `<li>${t(r)}</li>`).join('\n      ')}
+      ${[...CHECK_RULES, ...(res.model.welds ? ['Every weld lies on two steel parts, and every steel part has a weld.'] : [])].map((r) => `<li>${t(r)}</li>`).join('\n      ')}
     </ul>
     <p>${c.messages.length ? c.messages.map((m) => `<div class="message ${m.type === 'error' ? 'error' : 'warning'}">${esc(t(m.text))}</div>`).join('') : `<div class="message ok">${t('No problems found.')}</div>`}</p>`;
 }

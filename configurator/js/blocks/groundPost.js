@@ -20,9 +20,14 @@ export const digIn = (H) => Math.max(700, Math.ceil((0.42 * H) / 50) * 50);
 export function groundPost(b, { x, y0, top, dg, name, chamfer = undefined, remark, size = '95x95', r = 125, gravel = false }) {
   const w = parseSize(size).w;
   const d = b.block({ name, section: size, groups: ['pressureTreated'], min: [x - w / 2, y0, -dg], max: [x + w / 2, y0 + w, top], chamfer, remark });
-  const poly = Array.from({ length: 16 }, (_, i) => [x + r * Math.cos((i * Math.PI) / 8), y0 + w / 2 + r * Math.sin((i * Math.PI) / 8), -dg]);
-  b.cladding({ name: gravel ? 'Packed crushed stone' : 'Concrete footing', poly, n: [0, 0, 1], as: [1, 0, 0], t: dg - 40, colour: gravel ? '#a39c8e' : '#b9b6ae', seeThrough: 0.5 });
+  footing(b, { x, y: y0 + w / 2, dg, r, gravel });
   return d;
+}
+
+/** The footing itself (shown only): round, from dg below the ground to 40 mm below it. */
+export function footing(b, { x, y, dg, r = 125, gravel = false }) {
+  const poly = Array.from({ length: 16 }, (_, i) => [x + r * Math.cos((i * Math.PI) / 8), y + r * Math.sin((i * Math.PI) / 8), -dg]);
+  b.cladding({ name: gravel ? 'Packed crushed stone' : 'Concrete footing', poly, n: [0, 0, 1], as: [1, 0, 0], t: dg - 40, colour: gravel ? '#a39c8e' : '#b9b6ae', seeThrough: 0.5 });
 }
 
 /** Stop lath on a gate post behind the leaf: x = face of the post, s = direction into the opening, y0 = back of the leaf. */

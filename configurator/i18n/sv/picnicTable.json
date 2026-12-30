@@ -44,7 +44,6 @@
 "check the dimensions {0} mm (feet) and heights against the drawing.":"kontrollera måtten {0} mm (fötter) och höjder mot ritningen.",
 "check for square by measuring the diagonals.":"kontrollera vinkeln genom att mäta diagonalerna.",
 "then sand flat and cut to size":"slipa sedan plant och kapa till mått",
-"wanted":"önskat",
 "the long beam consists of two parts that are skew-screwed into the middle top ledge.":"långbalken består av två delar som snedskruvas i den mittersta skivregeln.",
 "the table is too high relative to the seat or too short.":"bordet är för högt i förhållande till sitsen eller för kort.",
 "dowel jig or marking pins":"plugghålsmall eller markeringstappar",
@@ -58,8 +57,6 @@
 "lay the boards with alternating growth rings, glue the joints and set {0} clamps alternately above/below.":"lägg brädorna med växelvisa årsringar, limma fogarna och sätt {0} limtvingar växelvis över/under.",
 "leaning/sitting on the top":"lutning/sitta på skivan",
 "nut on the inside.":"mutter på insidan.",
-"sand flat after {0} hours":"slipa plant efter {0} timmar",
-"sand flat after {0} hours.":"slipa plant efter {0} timmar.",
 "needed with structural timber (rounded edges) for tight glue lines":"behövs med konstruktionsvirke (rundade kanter) för täta limfogar",
 "on edge under the middle of the top":"på högkant under mitten av skivan",
 "oval holes in the top blocks":"ovala hål i skivklossarna",
@@ -97,6 +94,5 @@
 "At each crossing drill {0} (rail) or {1} (bench bearer) holes Ø{2} mm right through leg and rail. Fit carriage bolts M{3} with the domed head on the outside; washer + nut on the inside. Tap the domed head into the wood before tightening.":"Borra vid varje korsning {0} (regel) eller {1} (bänkbärare) hål Ø{2} mm tvärs genom ben och regel. Montera slottbultar M{3} med det runda huvudet på utsidan; bricka + mutter på insidan. Knacka in det runda huvudet i träet innan du drar åt.",
 "Glue up the top: rip the edges straight ({0} mm per side), lay the boards with alternating growth rings, glue the seams and place {1} clamps alternately above/below. Scrape off the glue after {2} min, sand flat after {3} hours (K{4} → K{5}).":"Limma skivan: klyv kanterna raka ({0} mm per sida), lägg brädorna med växelvisa årsringar, limma fogarna och sätt {1} limtvingar växelvis över/under. Skrapa bort limmet efter {2} min, slipa plant efter {3} timmar (K{4} → K{5}).",
 "Glue up the top: rip the edges straight ({0} mm per side), lay the boards with alternating growth rings, drill dowel holes, glue the seams and place {1} clamps alternately above/below. Scrape off the glue after {2} min, sand flat after {3} hours (K{4} → K{5}).":"Limma skivan: klyv kanterna raka ({0} mm per sida), lägg brädorna med växelvisa årsringar, borra plugghål, limma fogarna och sätt {1} limtvingar växelvis över/under. Skrapa bort limmet efter {2} min, slipa plant efter {3} timmar (K{4} → K{5}).",
-"on a flat floor":"på ett plant golv",
 "boards with a gap":"brädor med springa",
 "Heaviest carcass":"Tyngsta slaktkropp"}

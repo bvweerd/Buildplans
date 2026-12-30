@@ -4,7 +4,7 @@ import { esc, kr, t } from '../markup.js';
 
 export function infoHtml(res) {
   return `<dl>${res.model.info.map((i) => `<dt>${esc(t(i.label))}</dt><dd>${esc(t(i.value))}</dd>`).join('')}
-    <dt>${t('Timber')}</dt><dd>${kr(res.costs.wood)}</dd><dt>${t('Fasteners')}</dt><dd>${kr(res.costs.fastening)}</dd><dt>${t('Finish')}</dt><dd>${kr(res.costs.finish)}</dd></dl>`;
+    <dt>${t(res.material)}</dt><dd>${kr(res.costs.wood)}</dd><dt>${t('Fasteners')}</dt><dd>${kr(res.costs.fastening)}</dd><dt>${t('Finish')}</dt><dd>${kr(res.costs.finish)}</dd></dl>`;
 }
 
 export function verifyHtml(res) {

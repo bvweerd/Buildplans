@@ -21,7 +21,7 @@ export function partsList(res, cat) {
   const rows = res.partsList.map((r) => `<tr><td class="n">${r.pos}</td><td class="n">${r.count}×</td><td>${esc(t(r.name))}${r.remark ? `<br><small>${esc(t(r.remark))}</small>` : ''}</td>
     <td>${r.kind === 'sheet' ? t('sheet {t} mm', { t: r.t }) : esc(section(r.section)) + (r.rip ? ` → <strong>${Math.round(r.rip)}</strong>` : '')}</td><td class="n">${r.kind === 'sheet' ? `${Math.round(r.sheet.b)} × ${Math.round(r.sheet.l)}` : Math.round(r.length)}</td><td>${corner(r)}</td><td>${esc(short(t(cat.nameGroup(r.group))))}</td></tr>`).join('');
   return `<h2>${t('Parts list')}</h2>
-    <div class="tableWrap" tabindex="0"><table><thead><tr>${head([['Pos', 1], ['Qty', 1], ['Part'], ['Section'], ['Length mm', 1], ['Cut angle'], ['Timber']])}</tr></thead><tbody>${rows}</tbody></table></div>`;
+    <div class="tableWrap" tabindex="0"><table><thead><tr>${head([['Pos', 1], ['Qty', 1], ['Part'], ['Section'], ['Length mm', 1], ['Cut angle'], [res.material === 'Timber' ? 'Timber' : 'Material']])}</tr></thead><tbody>${rows}</tbody></table></div>`;
 }
 
 function balance(res, cat) {
@@ -34,7 +34,7 @@ function balance(res, cat) {
     <div class="tableWrap" tabindex="0"><table><tbody>
       ${row(t('Bought'), tt.boughtM, '100%')}
       ${row(t('In parts'), tt.neededM - tt.outStockM)}
-      ${row(t('Saw kerfs ({saw} mm) + squaring ends ({crossCut} mm/board)', { saw: cat.sawCut, crossCut: cat.trimLoss }), tt.sawM)}
+      ${row(t('Saw kerfs ({saw} mm) + squaring ends ({crossCut} mm/board)', { saw: res.material === 'Timber' ? cat.sawCut : [...new Set(res.cutPlan.sections.map((s) => cat.sawCutOf(s.group)))].join(' / '), crossCut: cat.trimLoss }), tt.sawM)}
       ${row(t('Usable offcuts (≥ {n} mm) – keep', { n: cat.offcutUsable }), tt.restUsableM)}
       ${row(t('Waste (shorter than {n} mm)', { n: cat.offcutUsable }), tt.wasteM)}
       ${tt.nestedM > 0.001 ? small(t('Saved by nesting mitred pieces'), tt.nestedM) : ''}

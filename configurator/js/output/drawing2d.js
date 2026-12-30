@@ -6,7 +6,7 @@
 import { dot, sub, add, mul, len, inside, insideStrict } from '../core/geo.js';
 import { VIEWS, proj, drawOrder, hidden } from './elevation.js';
 import { money, currentCurrency } from '../currency.js';
-import { isWood, everyShapes, inOrder } from '../core/model.js';
+import { isSteel, isWood, everyShapes, inOrder } from '../core/model.js';
 import { A3, f, nl, rnd, text, strokeLine as line, rectangle as rect, wrapText as wrap, asPages, svgPage, TOTAL, outputOptions } from './svg.js';
 import { t as vt, once, mark } from '../language.js';
 
@@ -28,6 +28,9 @@ function modelBBox(parts, V, extra = []) {
   }
   return { a0, a1, b0, b1, wa: a1 - a0, hb: b1 - b0 };
 }
+
+/** Legend of the welds: throat thickness and length together. */
+const weldText = (welds) => done(vt('weld, throat a = {a} mm ({n} m in all)', { a: nl([...new Set(welds.map((w) => w.a))].sort((x, y) => x - y).join(' / ')), n: nl((welds.reduce((t, w) => t + len(sub(w.p2, w.p1)), 0) / 1000).toFixed(1)) }));
 
 // ---------- elevation ----------
 function elevation(res, V, s, ox, oy, { filling = true, fastening = true, parts = everyShapes(res.model), fix = res.model.fastening, chains = true, pick = false } = {}) {
@@ -61,6 +64,13 @@ function elevation(res, V, s, ox, oy, { filling = true, fastening = true, parts 
     out += line(x1, y1, x2, y2, 0.7, "stroke='#2e8b57' stroke-opacity='0.85'");
   }
   if (!set) for (const [p1, p2] of res.model.glueLineLines ?? []) { const [x1, y1] = map(p1), [x2, y2] = map(p2); if (Math.hypot(x2 - x1, y2 - y1) > 0.8) out += line(x1, y1, x2, y2, 0.7, "stroke='#2e8b57' stroke-opacity='0.85'"); }
+  // welds: only what is not behind another part
+  for (const w of res.model.welds ?? []) {
+    const mid = mul(add(w.p1, w.p2), 0.5), [x1, y1] = map(w.p1), [x2, y2] = map(w.p2);
+    if (Math.hypot(x2 - x1, y2 - y1) < 0.8 || (set && !parts.some((d) => isSteel(d) && inside(d, mid, 1.5)))) continue;
+    if (hidden(w, mid, V, parts, { start: 3, step: 5, filter: isWood })) continue;
+    out += line(x1, y1, x2, y2, 0.8, "stroke='#d35400' stroke-opacity='0.9'");
+  }
   for (const k of chains ? res.model.chains ?? [] : []) {
     const pts = k.map(map).map(([x, y]) => `${f(x)},${f(y)}`).join(' ');
     out += `<polyline points='${pts}' fill='none' stroke='#555' stroke-width='0.35' stroke-dasharray='1.2 0.6'/>`;
@@ -149,7 +159,9 @@ function titleBlock(res, { x, y, w, h }, { page, total, scale, title }, { date }
   s += kv(x + w * 0.5, y + 12, 'Scale', scale ?? '—');
   s += kv(x, y + 20, 'Date', date);
   s += kv(x + w * 0.5, y + 20, 'Dimensions', 'mm – European projection');
-  s += kv(x, y + 28, 'Timber', done([...new Set(res.partsList.map((r) => r.group))].map((g) => vt(res.cat.nameGroup(g)).split(/[,(/]/)[0].trim()).join(', ').slice(0, 48)));
+  const kinds = wrap([...new Set(res.partsList.map((r) => r.group))].map((g) => vt(res.cat.nameGroup(g)).split(/[,(/]/)[0].trim()).join(', '), 48, { rough: true });
+  s += kv(x, y + 28, res.material ?? 'Timber', done(kinds[0].trim()));
+  kinds.slice(1, 5).forEach((r, i) => (s += txt(x + 2, y + 38 + i * 3.2, done(r.trim()), { size: 2.6 })));
   const pt = paramText(res);
   s += txt(x + w * 0.5 + 2, y + 31, 'Configuration', { size: 1.9, fill: '#555' });
   wrap(pt, 50, { rough: true }).slice(0, 4).forEach((r, i) => (s += txt(x + w * 0.5 + 2, y + 34.6 + i * 2.8, done(r.trim()), { size: 2.1 })));
@@ -239,6 +251,7 @@ function pageOverview(res, page, total, options) {
   if ((res.model.holes ?? []).length) out += `<circle cx='70' cy='282.5' r='1' fill='#fff' stroke='#1d6b3a' stroke-width='0.3'/>` + txt(72.5, 283.4, 'drill hole (eye bolt, pass-through)', { size: 2.2 });
   const nGlueLine = (res.model.glueSeams ?? []).length + (res.model.glueLineLines ?? []).length;
   if (nGlueLine) out += line(112, 282.5, 118, 282.5, 0.7, "stroke='#2e8b57'") + txt(120, 283.4, `glue line (${nGlueLine}×)`, { size: 2.2 });
+  if (res.model.welds) out += line(142, 282.5, 148, 282.5, 0.8, "stroke='#d35400'") + txt(150, 283.4, weldText(res.model.welds), { size: 2.2 });
   out += titleBlock(res, A3.titleBlock, { page, total, scale: `1:${nl(d)}`, title: 'Overview' }, options);
   return out;
 }
@@ -316,6 +329,8 @@ function pageAssembly(res, asm, page, options) {
   const nS = asm.fix.filter((b) => b.kind === 'screw').length, nB = asm.fix.filter((b) => b.kind === 'bolt').length;
   const nL = (res.model.glueSeams ?? []).filter((n) => set.has(n.a) && set.has(n.b)).length;
   if (nL) out += line(16, 276.5, 22, 276.5, 0.7, "stroke='#2e8b57'") + txt(24, 277.4, `glue line (${nL}×): glue on both faces, clamps, scrape off excess glue after 30 min`, { size: 2.3 });
+  const wl = (res.model.welds ?? []).filter((w) => asm.parts.filter((d) => inside(d, mul(add(w.p1, w.p2), 0.5), 1.5)).length > 1);
+  if (wl.length) out += line(16, 276.5, 22, 276.5, 0.8, "stroke='#d35400'") + txt(24, 277.4, weldText(wl), { size: 2.3 });
   out += txt(16, 282, done(`${vt('{n}× to make', { n: asm.count })}${nS ? ` · ${vt('{n} screws', { n: nS })}` : ''}${nB ? ` · ${vt('{n} bolts', { n: nB })}` : ''} ${vt('each')}${asm.explanation ? ' · ' + vt(asm.explanation) : ''}`.slice(0, 140)), { size: 2.4, weight: 'bold' });
   out += titleBlock(res, A3.titleBlock, { page, total: TOTAL, scale: `1:${nl(dS)}`, title: done(`${vt('Part drawing')}: ${vt(asm.name)}${asm.count > 1 ? ` (${asm.count}×)` : ''}`) }, options);
   return out;
@@ -553,7 +568,7 @@ function pagesComponents(res, start, options) {
   }
   flush();
   // parts list at the right of the first sheet
-  const col = [{ t: 'Pos', w: 8 }, { t: 'Qty', w: 7, r: true }, { t: 'Part', w: 30 }, { t: 'Section', w: 20 }, { t: 'Length', w: 14, r: true }, { t: 'Angle', w: 18 }, { t: 'Timber', w: 31 }];
+  const col = [{ t: 'Pos', w: 8 }, { t: 'Qty', w: 7, r: true }, { t: 'Part', w: 30 }, { t: 'Section', w: 20 }, { t: 'Length', w: 14, r: true }, { t: 'Angle', w: 18 }, { t: res.material === 'Timber' ? 'Timber' : 'Material', w: 31 }];
   const tableRows = rows.map((r) => [r.pos, r.count, r.name, r.kind === 'sheet' ? `${r.t}×${rnd(r.sheet.b)}` : r.section.replaceAll('x', '×') + (r.rip ? `→${rnd(r.rip)}` : ''), rnd(r.length), cornerText(r), res.cat.nameGroup(r.group).split(/[,(]/)[0]]);
   // parts list and fastenings at the right (next to the details, above the title block); if they do not fit, on the next sheet,
   // if needed on an extra one
@@ -601,7 +616,7 @@ function pageCutPlan(res, page, options) {
       for (const st of p.pieces) {
         const w = st.length * sx, xs = x0 + st.offset * sx;
         const sch = st.corner > 0 ? st.w * Math.tan((st.corner * Math.PI) / 180) * sx : 0;
-        out += `<polygon points='${f(xs + sch)},${f(y)} ${f(xs + w)},${f(y)} ${f(xs + w - sch)},${f(y + 5)} ${f(xs)},${f(y + 5)}' fill='#f6e7c8' stroke='#111' stroke-width='0.25'/>`;
+        out += `<polygon points='${f(xs + sch)},${f(y)} ${f(xs + w)},${f(y)} ${f(xs + w - sch)},${f(y + 5)} ${f(xs)},${f(y + 5)}' fill='${res.cat.isSteel(sec.group) ? '#d5dade' : '#f6e7c8'}' stroke='#111' stroke-width='0.25'/>`;
         out += txt(xs + w / 2, y + 3.5, w > 14 ? `${st.pos} · ${rnd(st.length)}` : `${st.pos}`, { size: 2.2, anchor: 'middle' });
       }
       out += txt(x0 + p.length * sx + 2, y + 3.6, `${p.stock ? 'own offcut ' : ''}${nl(p.length / 1000)} m  (remainder ${rnd(Math.max(0, p.rest))}${p.rest >= 1 ? (p.restUsable ? ' keep' : ' waste') : ''})`, { size: 2.2, fill: p.restUsable ? '#1d6b3a' : '#111' });
@@ -615,7 +630,7 @@ function pageCutPlan(res, page, options) {
   }
   // shopping list + costs at the right
   const tx = 290; let ty = 18;
-  out += txt(tx, ty, 'TIMBER SHOPPING LIST', { size: 3, weight: 'bold' }); ty += 2;
+  out += txt(tx, ty, res.material === 'Timber' ? 'TIMBER SHOPPING LIST' : 'MATERIAL SHOPPING LIST', { size: 3, weight: 'bold' }); ty += 2;
   const tableRows = [];
   for (const s of res.cutPlan.sections) for (const i of s.purchase) tableRows.push([done(`${s.section.replaceAll('x', '×')} ${vt(res.cat.nameGroup(s.group)).split(/[,(]/)[0]}`.slice(0, 40)), done(`${i.count}× ${nl(i.length / 1000)} m${i.short ? ' ' + vt('short') : ''}`), kr(i.count * i.length / 1000 * i.pricePerM)]);
   for (const p of res.cutPlan.sheets.filter((x) => !x.error)) tableRows.push([`Sheet ${p.thickness}×${p.format.b}×${p.format.l}`, `${p.count}×`, kr(p.price)]);
@@ -623,7 +638,7 @@ function pageCutPlan(res, page, options) {
   out += t.svg; ty = t.y + 7;
   out += txt(tx, ty, 'COST ESTIMATE*', { size: 3, weight: 'bold' }); ty += 2;
   t = tableData(tx, ty, [{ t: 'Item', w: 70 }, { t: '', w: 22 }, { t: (options.currency ?? currentCurrency()).currency === 'EUR' ? 'EUR' : 'SEK', w: 20, r: true }], [
-    ['Timber and sheet material', '', kr(res.costs.wood)],
+    [res.material === 'Timber' ? 'Timber and sheet material' : res.material, '', kr(res.costs.wood)],
     ['Fasteners', '', kr(res.costs.fastening)],
     ['Finish + sandpaper', '', kr(res.costs.finish)],
     ['TOTAL', '', kr(res.costs.total)],

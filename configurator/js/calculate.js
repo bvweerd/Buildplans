@@ -1,5 +1,5 @@
 // Connects a design + parameters to model, lists, checks and costs.
-import { Builder, everyShapes } from './core/model.js';
+import { Builder, everyShapes, isSteel } from './core/model.js';
 import { limits } from './core/geo.js';
 import { makePartsList, makeCutPlan, makeFasteningList, makeFinish, makeCosts, parseStock } from './analysis/lists.js';
 import { verify, glueSeams } from './analysis/verify.js';
@@ -54,6 +54,9 @@ export function calculate(design, params, cat, options = {}) {
   const finish = makeFinish(b.parts, cat, p.finish, p.steelFinish);
   const costs = makeCosts({ cutPlan, fastening, finish });
   const res = { design, params: p, cat, model: b, partsList, cutPlan, fastening, finish, costs, limits: limits(everyShapes(b).filter((d) => !d.hole)) };
+  const steel = b.parts.filter(isSteel).length;
+  /** What the material list is called: 'Timber' unless there is steel in it. */
+  res.material = !steel ? 'Timber' : steel === b.parts.length ? 'Steel' : 'Timber and steel';
   res.weight = weight(b);
   if (b.parts.length) b.infoLine('Weight', `approx. ${Math.round(res.weight)} kg`);
   checkTipping(b, res.weight);

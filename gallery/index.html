@@ -33,13 +33,14 @@
 </style>
 <noscript><style>.filters { display:none; }</style></noscript>
 </head><body>
-<header><h1 data-t>Gallery</h1><p id="intro" data-n="282">282 designs in spruce, in Swedish standard sizes. Click a design to adjust it in the <a href="../configurator/">configurator</a>. Prices are indicative (materials, default settings).</p>
+<header><h1 data-t>Gallery</h1><p id="intro" data-n="308">308 designs in spruce, in Swedish standard sizes. Click a design to adjust it in the <a href="../configurator/">configurator</a>. Prices are indicative (materials, default settings).</p>
 <p><a id="plans" href="../" data-t>Building plans with cut list and prices</a> · <a href="https://ko-fi.com/bvweerd" target="_blank" rel="noopener" data-t>Support on Ko-fi</a></p></header>
 <form class="filters" role="search" autocomplete="off">
   <label class="find"><span data-t>Search</span><input type="search" id="q" spellcheck="false" enterkeyhint="search" data-t-placeholder placeholder="Search: bench, shed, sauna…"></label>
   <label class="kind"><span data-t>Category</span><select id="cat"><option value="" data-t>All categories</option><option value="garden-furniture" data-t>Garden furniture</option><option value="kitchen-garden" data-t>Kitchen garden</option><option value="animals" data-t>Animals</option><option value="play" data-t>Play</option><option value="decks-fences-paths" data-t>Decks, fences &amp; paths</option><option value="yard-outdoor-living" data-t>Yard &amp; outdoor living</option><option value="outbuildings" data-t>Outbuildings</option><option value="living-room" data-t>Living room</option><option value="kitchen-dining" data-t>Kitchen &amp; dining</option><option value="bedroom-kids-room" data-t>Bedroom &amp; kids' room</option><option value="storage" data-t>Storage</option><option value="workshop" data-t>Workshop</option><option value="bathroom-sauna" data-t>Bathroom &amp; sauna</option><option value="doors-windows" data-t>Doors &amp; windows</option><option value="stairs-walls-floors" data-t>Stairs, walls &amp; floors</option><option value="seasonal-decoration" data-t>Seasonal &amp; decoration</option></select></label>
   <label><span data-t>Price</span><select id="price"><option value="" data-t>Any price</option></select></label>
   <label class="where"><span data-t>Where</span><select id="place"><option value="" data-t>Anywhere</option><option value="in" data-t>Indoors</option><option value="out" data-t>Outdoors</option></select></label>
+  <label><span data-t>Welding</span><select id="weld"><option value="" data-t>With or without</option><option value="no" data-t>No welding</option><option value="yes" data-t>Welding needed</option></select></label>
   <button type="button" id="clear" data-t>Clear</button>
   <p id="count" role="status"></p>
 </form>
@@ -325,7 +326,15 @@
 <a class="card" href="../configurator/#pigHouse" data-id="pigHouse">
   <img src="img/pigHouse.jpg" alt="Pig house for outdoors" data-t-alt loading="lazy" width="550" height="380">
   <span class="name" data-t>Pig house for outdoors</span><span class="sv">Grishus för utegrisar</span>
-  <span class="fact" data-kr="12177" data-kg="348" data-outside>± 12,177 kr materials · approx. 348 kg · outdoor</span></a></div></section>
+  <span class="fact" data-kr="12177" data-kg="348" data-outside>± 12,177 kr materials · approx. 348 kg · outdoor</span></a>
+<a class="card" href="../configurator/#steelHayRack" data-id="steelHayRack">
+  <img src="img/steelHayRack.jpg" alt="Steel hay rack for the wall" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Steel hay rack for the wall</span><span class="sv">Höhäck av stål för vägg</span>
+  <span class="fact" data-kr="1690" data-kg="18" data-outside data-welded>± 1,690 kr materials · approx. 18 kg · outdoor · welding needed</span></a>
+<a class="card" href="../configurator/#steelFarmGate" data-id="steelFarmGate">
+  <img src="img/steelFarmGate.jpg" alt="Field gate of steel tube" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Field gate of steel tube</span><span class="sv">Hagegrind av stålrör</span>
+  <span class="fact" data-kr="5935" data-kg="99" data-outside data-welded>± 5,935 kr materials · approx. 99 kg · outdoor · welding needed</span></a></div></section>
 <section data-category="Play"><h2 data-t>Play</h2><div class="grid"><a class="card" href="../configurator/#climbingTower" data-id="climbingTower">
   <img src="img/climbingTower.jpg" alt="Climbing tower with slide" data-t-alt loading="lazy" width="550" height="380">
   <span class="name" data-t>Climbing tower with slide</span><span class="sv">Klättertorn med rutschkana</span>
@@ -425,7 +434,23 @@
 <a class="card" href="../configurator/#jetty" data-id="jetty">
   <img src="img/jetty.jpg" alt="Removable trestle jetty" data-t-alt loading="lazy" width="550" height="380">
   <span class="name" data-t>Removable trestle jetty</span><span class="sv">Löstagbar bockbrygga</span>
-  <span class="fact" data-kr="7482" data-kg="270" data-outside>± 7,482 kr materials · approx. 270 kg · outdoor</span></a></div></section>
+  <span class="fact" data-kr="7482" data-kg="270" data-outside>± 7,482 kr materials · approx. 270 kg · outdoor</span></a>
+<a class="card" href="../configurator/#steelGardenGate" data-id="steelGardenGate">
+  <img src="img/steelGardenGate.jpg" alt="Garden gate on a steel frame" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Garden gate on a steel frame</span><span class="sv">Trädgårdsgrind med stålram</span>
+  <span class="fact" data-kr="3723" data-kg="48" data-outside data-welded>± 3,723 kr materials · approx. 48 kg · outdoor · welding needed</span></a>
+<a class="card" href="../configurator/#steelStairs" data-id="steelStairs">
+  <img src="img/steelStairs.jpg" alt="Garden stairs with steel stringers" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Garden stairs with steel stringers</span><span class="sv">Utomhustrappa med vangstycken av stål</span>
+  <span class="fact" data-kr="3705" data-kg="80" data-outside data-welded>± 3,705 kr materials · approx. 80 kg · outdoor · welding needed</span></a>
+<a class="card" href="../configurator/#steelRailing" data-id="steelRailing">
+  <img src="img/steelRailing.jpg" alt="Steel railing for a deck or balcony" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Steel railing for a deck or balcony</span><span class="sv">Stålräcke till altan eller balkong</span>
+  <span class="fact" data-kr="3926" data-kg="66" data-outside data-welded>± 3,926 kr materials · approx. 66 kg · outdoor · welding needed</span></a>
+<a class="card" href="../configurator/#steelVerandaPosts" data-id="steelVerandaPosts">
+  <img src="img/steelVerandaPosts.jpg" alt="Steel posts with a beam for a veranda" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Steel posts with a beam for a veranda</span><span class="sv">Stålstolpar med bärlina till veranda</span>
+  <span class="fact" data-kr="4019" data-kg="76" data-outside data-welded>± 4,019 kr materials · approx. 76 kg · outdoor · welding needed</span></a></div></section>
 <section data-category="Yard &amp; outdoor living"><h2 data-t>Yard &amp; outdoor living</h2><div class="grid"><a class="card" href="../configurator/#clothesLine" data-id="clothesLine">
   <img src="img/clothesLine.jpg" alt="Clothes drying frame" data-t-alt loading="lazy" width="550" height="380">
   <span class="name" data-t>Clothes drying frame</span><span class="sv">Torkställning / torkvinda</span>
@@ -497,7 +522,39 @@
 <a class="card" href="../configurator/#batteryCabinet" data-id="batteryCabinet">
   <img src="img/batteryCabinet.jpg" alt="Battery cabinet for solar power" data-t-alt loading="lazy" width="550" height="380">
   <span class="name" data-t>Battery cabinet for solar power</span><span class="sv">Batteriskåp för solel</span>
-  <span class="fact" data-kr="5312" data-kg="97" data-outside>± 5,312 kr materials · approx. 97 kg · outdoor</span></a></div></section>
+  <span class="fact" data-kr="5312" data-kg="97" data-outside>± 5,312 kr materials · approx. 97 kg · outdoor</span></a>
+<a class="card" href="../configurator/#fireBasket" data-id="fireBasket">
+  <img src="img/fireBasket.jpg" alt="Fire basket" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Fire basket</span><span class="sv">Eldkorg</span>
+  <span class="fact" data-kr="1356" data-kg="29" data-outside data-welded>± 1,356 kr materials · approx. 29 kg · outdoor · welding needed</span></a>
+<a class="card" href="../configurator/#grillTripod" data-id="grillTripod">
+  <img src="img/grillTripod.jpg" alt="Grill tripod with a hanging grate" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Grill tripod with a hanging grate</span><span class="sv">Grillstativ med hängande galler</span>
+  <span class="fact" data-kr="2530" data-kg="17" data-outside data-welded>± 2,530 kr materials · approx. 17 kg · outdoor · welding needed</span></a>
+<a class="card" href="../configurator/#weldedFirewoodRack" data-id="weldedFirewoodRack">
+  <img src="img/weldedFirewoodRack.jpg" alt="Firewood rack of steel tube" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Firewood rack of steel tube</span><span class="sv">Vedställ av stålrör</span>
+  <span class="fact" data-kr="2147" data-kg="27" data-outside data-welded>± 2,147 kr materials · approx. 27 kg · outdoor · welding needed</span></a>
+<a class="card" href="../configurator/#steelRoseArch" data-id="steelRoseArch">
+  <img src="img/steelRoseArch.jpg" alt="Rose arch of steel tube" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Rose arch of steel tube</span><span class="sv">Rosenbåge av stålrör</span>
+  <span class="fact" data-kr="3589" data-kg="35" data-outside data-welded>± 3,589 kr materials · approx. 35 kg · outdoor · welding needed</span></a>
+<a class="card" href="../configurator/#plantSupports" data-id="plantSupports">
+  <img src="img/plantSupports.jpg" alt="Steel obelisk for climbing plants" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Steel obelisk for climbing plants</span><span class="sv">Växtstöd, obelisk av rundjärn</span>
+  <span class="fact" data-kr="627" data-kg="10" data-outside data-welded>± 627 kr materials · approx. 10 kg · outdoor · welding needed</span></a>
+<a class="card" href="../configurator/#steelPlanter" data-id="steelPlanter">
+  <img src="img/steelPlanter.jpg" alt="Planter in a welded steel frame" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Planter in a welded steel frame</span><span class="sv">Planteringslåda i stålram</span>
+  <span class="fact" data-kr="3050" data-kg="53" data-outside data-welded>± 3,050 kr materials · approx. 53 kg · outdoor · welding needed</span></a>
+<a class="card" href="../configurator/#bootScraper" data-id="bootScraper">
+  <img src="img/bootScraper.jpg" alt="Boot scraper with brushes" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Boot scraper with brushes</span><span class="sv">Skoskrapa med borstar</span>
+  <span class="fact" data-kr="1431" data-kg="11" data-outside data-welded>± 1,431 kr materials · approx. 11 kg · outdoor · welding needed</span></a>
+<a class="card" href="../configurator/#steelCart" data-id="steelCart">
+  <img src="img/steelCart.jpg" alt="Garden cart on a welded steel frame" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Garden cart on a welded steel frame</span><span class="sv">Trädgårdskärra med svetsad stålram</span>
+  <span class="fact" data-kr="3710" data-kg="46" data-outside data-welded>± 3,710 kr materials · approx. 46 kg · outdoor · welding needed</span></a></div></section>
 <section data-category="Outbuildings"><h2 data-t>Outbuildings</h2><div class="grid"><a class="card" href="../configurator/#machineShed" data-id="machineShed">
   <img src="img/machineShed.jpg" alt="Machine shed (open front)" data-t-alt loading="lazy" width="550" height="380">
   <span class="name" data-t>Machine shed (open front)</span><span class="sv">Maskinskjul / redskapsskjul med öppen front</span>
@@ -673,7 +730,23 @@
 <a class="card" href="../configurator/#roundSideTable" data-id="roundSideTable">
   <img src="img/roundSideTable.jpg" alt="Round side table" data-t-alt loading="lazy" width="550" height="380">
   <span class="name" data-t>Round side table</span><span class="sv">Runt sidobord</span>
-  <span class="fact" data-kr="723" data-kg="4">± 723 kr materials · approx. 4 kg</span></a></div></section>
+  <span class="fact" data-kr="723" data-kg="4">± 723 kr materials · approx. 4 kg</span></a>
+<a class="card" href="../configurator/#weldedCoffeeTable" data-id="weldedCoffeeTable">
+  <img src="img/weldedCoffeeTable.jpg" alt="Coffee table on a welded steel frame" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Coffee table on a welded steel frame</span><span class="sv">Soffbord med svetsat stålunderrede</span>
+  <span class="fact" data-kr="2561" data-kg="32" data-welded>± 2,561 kr materials · approx. 32 kg · welding needed</span></a>
+<a class="card" href="../configurator/#weldedHallTable" data-id="weldedHallTable">
+  <img src="img/weldedHallTable.jpg" alt="Narrow hall table on a welded steel frame" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Narrow hall table on a welded steel frame</span><span class="sv">Hallbord med svetsat stålunderrede</span>
+  <span class="fact" data-kr="2025" data-kg="18" data-welded>± 2,025 kr materials · approx. 18 kg · welding needed</span></a>
+<a class="card" href="../configurator/#weldedDesk" data-id="weldedDesk">
+  <img src="img/weldedDesk.jpg" alt="Desk on a welded steel frame" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Desk on a welded steel frame</span><span class="sv">Skrivbord med svetsat stålunderrede</span>
+  <span class="fact" data-kr="3072" data-kg="46" data-welded>± 3,072 kr materials · approx. 46 kg · welding needed</span></a>
+<a class="card" href="../configurator/#weldedBookcase" data-id="weldedBookcase">
+  <img src="img/weldedBookcase.jpg" alt="Open bookcase with welded steel ladders" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Open bookcase with welded steel ladders</span><span class="sv">Öppen bokhylla med svetsade stålgavlar</span>
+  <span class="fact" data-kr="3636" data-kg="58" data-welded>± 3,636 kr materials · approx. 58 kg · welding needed</span></a></div></section>
 <section data-category="Kitchen &amp; dining"><h2 data-t>Kitchen &amp; dining</h2><div class="grid"><a class="card" href="../configurator/#slimChair" data-id="slimChair">
   <img src="img/slimChair.jpg" alt="Chair with slender back" data-t-alt loading="lazy" width="550" height="380">
   <span class="name" data-t>Chair with slender back</span><span class="sv">Köksstol</span>
@@ -797,7 +870,19 @@
 <a class="card" href="../configurator/#roundDiningTable" data-id="roundDiningTable">
   <img src="img/roundDiningTable.jpg" alt="Round dining table" data-t-alt loading="lazy" width="550" height="380">
   <span class="name" data-t>Round dining table</span><span class="sv">Runt matbord</span>
-  <span class="fact" data-kr="1847" data-kg="44">± 1,847 kr materials · approx. 44 kg</span></a></div></section>
+  <span class="fact" data-kr="1847" data-kg="44">± 1,847 kr materials · approx. 44 kg</span></a>
+<a class="card" href="../configurator/#weldedDiningTable" data-id="weldedDiningTable">
+  <img src="img/weldedDiningTable.jpg" alt="Dining table on a welded steel frame" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Dining table on a welded steel frame</span><span class="sv">Matbord med svetsat stålunderrede</span>
+  <span class="fact" data-kr="3478" data-kg="59" data-welded>± 3,478 kr materials · approx. 59 kg · welding needed</span></a>
+<a class="card" href="../configurator/#weldedBench" data-id="weldedBench">
+  <img src="img/weldedBench.jpg" alt="Dining bench on a welded steel frame" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Dining bench on a welded steel frame</span><span class="sv">Matbänk med svetsat stålunderrede</span>
+  <span class="fact" data-kr="2120" data-kg="23" data-welded>± 2,120 kr materials · approx. 23 kg · welding needed</span></a>
+<a class="card" href="../configurator/#weldedBarStool" data-id="weldedBarStool">
+  <img src="img/weldedBarStool.jpg" alt="Bar stool with a welded steel frame" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Bar stool with a welded steel frame</span><span class="sv">Barstol med svetsat stålunderrede</span>
+  <span class="fact" data-kr="1751" data-kg="10" data-welded>± 1,751 kr materials · approx. 10 kg · welding needed</span></a></div></section>
 <section data-category="Bedroom &amp; kids' room"><h2 data-t>Bedroom &amp; kids' room</h2><div class="grid"><a class="card" href="../configurator/#learningTower" data-id="learningTower">
   <img src="img/learningTower.jpg" alt="Learning tower (kitchen helper)" data-t-alt loading="lazy" width="550" height="380">
   <span class="name" data-t>Learning tower (kitchen helper)</span><span class="sv">Utforskartorn / hjälptorn</span>
@@ -1049,7 +1134,27 @@
 <a class="card" href="../configurator/#benchHook" data-id="benchHook">
   <img src="img/benchHook.jpg" alt="Bench hook and shooting board" data-t-alt loading="lazy" width="550" height="380">
   <span class="name" data-t>Bench hook and shooting board</span><span class="sv">Sågstöd och stötlåda</span>
-  <span class="fact" data-kr="889" data-kg="4">± 889 kr materials · approx. 4 kg</span></a></div></section>
+  <span class="fact" data-kr="889" data-kg="4">± 889 kr materials · approx. 4 kg</span></a>
+<a class="card" href="../configurator/#weldedWorkbench" data-id="weldedWorkbench">
+  <img src="img/weldedWorkbench.jpg" alt="Heavy workbench on a welded steel frame" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Heavy workbench on a welded steel frame</span><span class="sv">Arbetsbänk med svetsat stålstativ</span>
+  <span class="fact" data-kr="4599" data-kg="93" data-welded>± 4,599 kr materials · approx. 93 kg · welding needed</span></a>
+<a class="card" href="../configurator/#weldingTable" data-id="weldingTable">
+  <img src="img/weldingTable.jpg" alt="Welding table" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Welding table</span><span class="sv">Svetsbord</span>
+  <span class="fact" data-kr="5075" data-kg="93" data-welded>± 5,075 kr materials · approx. 93 kg · welding needed</span></a>
+<a class="card" href="../configurator/#weldedMachineStand" data-id="weldedMachineStand">
+  <img src="img/weldedMachineStand.jpg" alt="Stand for a vice or bench grinder" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Stand for a vice or bench grinder</span><span class="sv">Stativ för skruvstycke eller bänkslip</span>
+  <span class="fact" data-kr="1795" data-kg="19" data-welded>± 1,795 kr materials · approx. 19 kg · welding needed</span></a>
+<a class="card" href="../configurator/#weldedArmRack" data-id="weldedArmRack">
+  <img src="img/weldedArmRack.jpg" alt="Material rack with steel arms" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Material rack with steel arms</span><span class="sv">Materialställ med stålarmar</span>
+  <span class="fact" data-kr="3460" data-kg="54" data-welded>± 3,460 kr materials · approx. 54 kg · welding needed</span></a>
+<a class="card" href="../configurator/#welderCart" data-id="welderCart">
+  <img src="img/welderCart.jpg" alt="Cart for a welding machine and gas bottle" data-t-alt loading="lazy" width="550" height="380">
+  <span class="name" data-t>Cart for a welding machine and gas bottle</span><span class="sv">Svetsvagn för svets och gasflaska</span>
+  <span class="fact" data-kr="3655" data-kg="30" data-welded>± 3,655 kr materials · approx. 30 kg · welding needed</span></a></div></section>
 <section data-category="Bathroom &amp; sauna"><h2 data-t>Bathroom &amp; sauna</h2><div class="grid"><a class="card" href="../configurator/#mirrorCabinet" data-id="mirrorCabinet">
   <img src="img/mirrorCabinet.jpg" alt="Bathroom mirror cabinet" data-t-alt loading="lazy" width="550" height="380">
   <span class="name" data-t>Bathroom mirror cabinet</span><span class="sv">Spegelskåp till badrum</span>
@@ -1180,14 +1285,14 @@
   import { t, currentLanguage, locale } from '../configurator/js/language.js';
 
   const $ = (s) => document.querySelector(s);
-  const q = $('#q'), cat = $('#cat'), price = $('#price'), place = $('#place'), main = $('main'), results = $('#results'), empty = $('#empty');
-  const FIELDS = { q, cat, price, place };
+  const q = $('#q'), cat = $('#cat'), price = $('#price'), place = $('#place'), weld = $('#weld'), main = $('main'), results = $('#results'), empty = $('#empty');
+  const FIELDS = { q, cat, price, place, weld };
   const PRICES = [[0, 1000], [1000, 3000], [3000, 8000], [8000, 0]];   // kr, materials at the default settings
   // read before translating: the English name is what the search words belong to
   const items = [...document.querySelectorAll('.card')].map((el) => {
     const fact = el.querySelector('.fact');
     return { el, grid: el.parentElement, id: el.dataset.id, name: el.querySelector('.name').textContent, sv: el.querySelector('.sv').textContent,
-      category: el.closest('section').dataset.category, kr: Number(fact.dataset.kr), outside: fact.hasAttribute('data-outside'), local: '' };
+      category: el.closest('section').dataset.category, kr: Number(fact.dataset.kr), outside: fact.hasAttribute('data-outside'), welded: fact.hasAttribute('data-welded'), local: '' };
   });
   // a filtered address: not first everything and then less
   const address = new URLSearchParams(location.search);
@@ -1201,7 +1306,7 @@
   $('#intro').innerHTML = t('{n} designs in spruce, in Swedish standard sizes. Click a design to adjust it in the <a href="../configurator/">configurator</a>. Prices are indicative (materials, default settings).', { n: items.length });
   for (const el of document.querySelectorAll('.fact')) {
     const { kr, kg } = el.dataset;
-    el.textContent = [kr && t('± {kr} materials', { kr: Number(kr).toLocaleString(locale()) + ' kr' }), kg && t('approx. {n} kg', { n: kg }), el.hasAttribute('data-outside') && t('outdoor')].filter(Boolean).join(' · ');
+    el.textContent = [kr && t('± {kr} materials', { kr: Number(kr).toLocaleString(locale()) + ' kr' }), kg && t('approx. {n} kg', { n: kg }), el.hasAttribute('data-outside') && t('outdoor'), el.hasAttribute('data-welded') && t('welding needed')].filter(Boolean).join(' · ');
   }
   // the Swedish name is already the title
   if (currentLanguage() === 'sv') for (const el of document.querySelectorAll('.sv')) el.hidden = true;
@@ -1211,11 +1316,11 @@
   const passes = (x) => {
     const [from, to] = price.value.split('-').map(Number);
     return (!cat.value || slug(x.category) === cat.value) && (!price.value || (x.kr > from && (!to || x.kr <= to)))
-      && (!place.value || x.outside === (place.value === 'out'));
+      && (!place.value || x.outside === (place.value === 'out')) && (!weld.value || x.welded === (weld.value === 'yes'));
   };
 
   function show() {
-    const question = q.value.trim(), filtered = !!(cat.value || price.value || place.value);
+    const question = q.value.trim(), filtered = !!(cat.value || price.value || place.value || weld.value);
     const matches = question ? search(question) : items, shown = matches.filter(passes);
     // ranked in one list while searching, else every card back under its category
     for (const x of question ? shown : items) (question ? results : x.grid).append(x.el);

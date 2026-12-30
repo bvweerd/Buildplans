@@ -5,8 +5,6 @@
 "Cheek":"Sidostycke",
 "check that the diagonals are equal.":"kontrollera att diagonalerna är lika.",
 "leaning with {0} kg":"lutar sig med {0} kg",
-"sand flat after {0} hours":"slipa plant efter {0} timmar",
-"sand flat after {0} hours.":"slipa plant efter {0} timmar.",
 "cheek":"sidostycke",
 "Dust box cheek":"Dammlådans sida",
 "seat cheek":"sitskind",
@@ -50,4 +48,5 @@
 "under the board above":"under brädan ovanför",
 "with a stop at about {0}°":"med stopp vid ungefär {0}°",
 "Compartments":"Fack",
-"front of glued boards":"front av limmade brädor"}
+"front of glued boards":"front av limmade brädor",
+"boards glued edge to edge":"brädor limmade kant mot kant"}

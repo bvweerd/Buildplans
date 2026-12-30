@@ -47,13 +47,13 @@ export class DesignPicker {
 
   build() {
     const { designs, categories } = this.app;
-    this.items = designs.map((o) => ({ id: o.id, name: o.name, sv: o.sv, local: t(o.name), category: o.category }))
+    this.items = designs.map((o) => ({ id: o.id, name: o.name, sv: o.sv, local: t(o.name), category: o.category, welded: o.welded }))
       .sort((a, b) => a.local.localeCompare(b.local, locale()));
     this.search = makeSearch(this.items);
     this.options = new Map(this.items.map((x) => {
       const el = document.createElement('div');
       el.id = `pick_${x.id}`; el.dataset.id = x.id; el.setAttribute('role', 'option'); el.setAttribute('aria-selected', 'false');
-      el.innerHTML = `<img loading="lazy" width="96" height="66" alt="" src="../gallery/img/${esc(x.id)}.jpg"><span class="what"><span class="name">${esc(x.local)}</span> <span class="fact"><span class="price"></span> <span class="in">${esc(t(x.category))}</span></span></span>`;
+      el.innerHTML = `<img loading="lazy" width="96" height="66" alt="" src="../gallery/img/${esc(x.id)}.jpg"><span class="what"><span class="name">${esc(x.local)}</span> <span class="fact"><span class="price"></span> <span class="in">${esc(t(x.category))}${x.welded ? ` · ${esc(t('welding needed'))}` : ''}</span></span></span>`;
       return [x.id, el];
     }));
     this.category.innerHTML = `<option value="">${esc(t('All categories'))}</option>${categories.map((c) => `<option value="${esc(c)}">${esc(t(c))}</option>`).join('')}`;

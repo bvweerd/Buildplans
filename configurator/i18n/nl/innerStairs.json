@@ -4,8 +4,6 @@
 "Lower handrail":"Onderste leuning",
 "Lower handrail is {0} mm":"Onderste leuning is {0} mm",
 "One handrail":"Eén leuning",
-"Saw the stringers":"Zaag de liggers",
-"stringers {0} mm apart":"liggers {0} mm uit elkaar",
 "a steep stair {0}–{1}":"een steile trap {0}–{1}",
 "as a mirrored pair":"als gespiegeld paar",
 "gaps of {0} mm":"openingen van {0} mm",
@@ -16,7 +14,6 @@
 "Length on the floor":"Lengte op de vloer",
 "pocket hole from below,":"pocketgat van onderen,",
 "rout the housings for the treads {0} mm deep":"frees de groeven voor de treden {0} mm diep",
-"Saw the stringers as a mirrored pair and glue and screw the cleats on.":"Zaag de trapbomen als gespiegeld paar en lijm en schroef de klossen erop.",
 "stringers on the floor":"trapbomen op de vloer",
 "Treads in the stringers":"Treden in de trapbomen",
 "a stretcher":"een brancard",
@@ -139,7 +136,6 @@
 "this railing meets that.":"deze balustrade voldoet daaraan.",
 "top {0} mm above ground":"bovenkant {0} mm boven de grond",
 "top sawn along the slope":"bovenkant evenwijdig aan de helling gezaagd",
-"two stringers":"twee trapbomen",
 "upright under the tread":"rechtop onder de trede",
 "corner of the railing rails":"hoek van de balustraderegels",
 "Upper trimmer":"Raveelregel boven",
@@ -179,4 +175,6 @@
 "Beam ({0} kg in the middle)":"Balk ({0} kg midden)",
 "adult of {0} kg in the middle":"volwassene van {0} kg in het midden",
 "Ladder handrail":"Leuning van de trap",
-"Ladder handrail foot":"Voet van de trapleuning"}
+"Ladder handrail foot":"Voet van de trapleuning",
+"boards glued edge to edge":"planken rand aan rand verlijmd",
+"an animal of {0} kg leaning on it":"een dier van {0} kg dat ertegen leunt"}

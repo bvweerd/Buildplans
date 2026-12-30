@@ -67,5 +67,6 @@ export function makeSales(res, inst = DEFAULT_VALUE_SALES) {
     minimum: roundOff(costPrice),
     advice: roundOff(costPrice + labour),
     market: res.design.marketPrice ?? null,
+    ...(res.design.preliminary ? { notForSale: true } : {}),
   };
 }

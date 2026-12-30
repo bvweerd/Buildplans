@@ -241,6 +241,12 @@ test('gallery: search and filters, kept in the address', async (u) => {
   assert.equal(await cards(u).count(), all);
   assert.ok(await focused(u.page.locator('#q')));
   assert.doesNotMatch(u.page.url(), /q=|price=|place=/);
+  await u.page.locator('#weld').selectOption('yes');
+  const welded = await cards(u).count();
+  for (const fact of await u.page.locator('.card:visible .fact').all()) assert.match(await fact.innerText(), new RegExp(u.t('welding needed')));
+  await u.page.locator('#weld').selectOption('no');
+  assert.equal(await cards(u).count(), all - welded);
+  await u.page.locator('#clear').click();
   await u.page.locator('#cat').selectOption('animals');
   assert.equal(await u.page.locator('h2:visible').count(), 1);
   await u.page.locator('#q').fill('schutting');

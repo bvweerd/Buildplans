@@ -5,7 +5,6 @@
 "crates":"kisten",
 "and someone leaning on it":"en iemand die erop leunt",
 "full basin and someone leaning on it":"volle waskom en iemand die erop leunt",
-"wanted":"gewenst",
 "hole Ø{0} for the carriage bolt":"gat Ø{0} voor de slotbout",
 "leaning with {0} kg":"leunen met {0} kg",
 "working height {0} mm":"werkhoogte {0} mm",
@@ -55,7 +54,6 @@
 "the garden hose is clipped on behind the post":"de tuinslang wordt achter de paal geklemd",
 "the opening must be {0}–{1} mm smaller than its rim on every side.":"de opening moet aan elke kant {0}–{1} mm kleiner zijn dan de rand.",
 "two full crates":"twee volle kratten",
-"on a flat floor":"op een vlakke vloer",
 "Depth set to {d} mm: beside the opening for this basin one board of 145 mm has to be enough.":"Diepte op {d} mm gezet: naast de opening voor deze bak moet één plank van 145 mm genoeg zijn.",
 "cut {0} mm smaller":"{0} mm kleiner gezaagd",
 "Bucket":"Emmer"}
