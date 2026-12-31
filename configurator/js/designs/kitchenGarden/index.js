@@ -4,6 +4,7 @@ import beanTrellis from './beanTrellis.js';
 import rainBarrelStand from './rainBarrelStand.js';
 import harvestCrate from './harvestCrate.js';
 import produceRack from './produceRack.js';
+import raisedBedAccessible from './raisedBedAccessible.js';
 import { seedlingRack, herbDryingRack } from './shelving.js';
 
-export const designs = [fruitCage, beanTrellis, rainBarrelStand, harvestCrate, produceRack, seedlingRack, herbDryingRack];
+export const designs = [fruitCage, beanTrellis, rainBarrelStand, harvestCrate, produceRack, raisedBedAccessible, seedlingRack, herbDryingRack];

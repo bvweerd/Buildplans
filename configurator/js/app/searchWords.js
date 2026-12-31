@@ -54,6 +54,7 @@ export const SEARCH_WORDS = {
   pottingBench: { en: 'potting table, potting bench', nl: 'oppottafel, pottafel, planteringsbord', sv: 'planteringsbord, planteringsbänk, omplantering' },
   fruitCage: { en: 'fruit and brassica cage, berry cage, netting against birds', nl: 'fruit en koolkooi, bessenkooi, vogelnet', sv: 'bärbur med nät, bär och kålbur, fågelnät' },
   beanTrellis: { en: 'climbing frame for beans and peas, pea support', nl: 'klimrek voor bonen en erwten, bonenstaken', sv: 'klätterställning för bönor och ärter, bönstöd, ärtstöd' },
+  raisedBedAccessible: { en: 'accessible raised garden bed, wheelchair garden bed, sitting height, elevated planter, raised bed on legs, standing height, garden table, vegetable trough', nl: 'moestuintafel op zithoogte, rolstoel, moestuinbak op poten, kweektafel, verhoogde moestuin, stahoogte, ouderen', sv: 'odlingsbord i sitthöjd, rullstol, odlingsbord, odlingslåda på ben, upphöjd odlingsbädd, ståhöjd, tillgänglig odling' },
   rainBarrelStand: { en: 'rain barrel stand, water butt', nl: 'standaard voor regentonnen, regenton, watertonhouder', sv: 'ställning för regntunna, regntunnor, vattentunna' },
   harvestCrate: { en: 'harvest crate, stackable box, apple crate', nl: 'oogstkist, stapelbaar, fruitkist, krat', sv: 'skördelåda, stapelbar, fruktlåda, äppellåda, back' },
   plantSteps: { en: 'plant stand, etagere, flower steps', nl: 'plantentrap, etagère, bloemenrek', sv: 'blomtrappa, blomställ, växtställ' },
