@@ -205,6 +205,7 @@ export const SEARCH_WORDS = {
   wardrobe: { en: 'wardrobe with doors, closet, clothes cupboard', nl: 'garderobekast met deuren, kledingkast', sv: 'garderob med dörrar, klädskåp' },
   toyChest: { en: 'toy chest, toy box', nl: 'speelgoedkist, speelgoed', sv: 'leksakslåda, leksakskista, leksaker' },
   aquariumStand: { en: 'aquarium cabinet, aquarium stand, fish tank stand, fish tank, canister filter', nl: 'aquariumkast, aquariummeubel, aquarium onderkast, vissenbak, filter', sv: 'akvariebänk, akvariemöbel, akvarieskåp, underskåp akvarium, ytterfilter, fiskar' },
+  litterBoxCabinet: { en: 'cat litter box cabinet, litter box enclosure, litter tray, cat toilet, cat furniture, hidden litter box', nl: 'kattenbakkast, kattenbakombouw, kattenbakmeubel, kattenbak verbergen, kattentoilet', sv: 'skåp för kattlåda, kattlådeskåp, kattlådsmöbel, dold kattlåda, kattoalett' },
   coatStand: { en: 'coat stand, free-standing coat rack, hat stand, hall tree, umbrella stand, hall, jackets', nl: 'staande kapstok, vrijstaande kapstok, kapstokboom, jassenstandaard, paraplubak, hal, jassen', sv: 'fristående klädhängare, klädträd, rockhängare, hattställ, paraplyställ, hall, jackor' },
   clothesRack: { en: 'clothes rack, open wardrobe, garment rail', nl: 'kledingrek, open garderobe, kledingstang', sv: 'klädställning, öppen garderob, klädstång' },
   bedFrame: { en: 'bed frame with slatted base', nl: 'bedframe met lattenbodem, bed, ledikant', sv: 'sängram med ribbotten, säng' },
