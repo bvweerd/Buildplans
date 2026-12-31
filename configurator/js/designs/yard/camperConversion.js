@@ -8,7 +8,7 @@ import { drawer } from '../../blocks/drawer.js';
 import { lid } from '../../blocks/lid.js';
 import { finishParameter, number } from '../../blocks/parameters.js';
 import { glued } from '../../blocks/pineCabinet.js';
-import { boxShape } from '../../blocks/roundShape.js';
+import { boxShape, roundShape } from '../../blocks/roundShape.js';
 import { ownWeight } from '../../blocks/wallHanging.js';
 
 const P = 45, RAIL = 70, SLAT = 28, SW = 70, END = 22;       // posts 45 × 45, top rails 45 × 70, slats 28 × 70, end boards 22 × 95
@@ -34,9 +34,10 @@ export default {
     number('height', 'Height of the slats', 340, 500, 380, { hint: 'above the load floor; the mattress comes on top. Higher gives deeper drawers and less room to sit' }),
     { id: 'kitchen', label: 'Worktop on the right-hand drawer', group: 'Options', type: 'tick', defaultValue: true },
     { id: 'mattress', label: 'Show a folding mattress of 100 mm', group: 'Options', type: 'tick', defaultValue: false },
+    { id: 'pulledOut', label: 'Show the kitchen drawer pulled out', group: 'Options', type: 'tick', defaultValue: false, isVisible: (p) => p.kitchen },
     finishParameter('furnitureOil'),
   ],
-  groups: () => ['structural', 'planed', 'panel', 'battens'],
+  groups: () => ['structural', 'planed', 'panel', 'batten'],
   fixMat: () => 'galvanised',
   build(p, b) {
     const k = layout(b, p);
@@ -44,6 +45,8 @@ export default {
     frontModule(k);
     joinModules(k);
     drawers(k);
+    for (const d of b.parts) if (['Post', 'Lower rail', 'Top rail', 'End board'].includes(d.name)) d.finishing = false;     // hidden, dry: bare wood will do
+    if (p.kitchen && p.pulledOut) pulledOut(k);
     if (p.mattress) for (const [y0, y1] of [[0, 640], [640, 1280], [1280, k.L]]) boxShape(b, 'Mattress (not included)', [-k.X, y0 + 2, p.height], [k.X, y1 - 2, p.height + 100], '#7d8fa3');
     finish(k, ownWeight(b));
   },
@@ -53,7 +56,7 @@ function layout(b, p) {
   const [, vl, vw, vh] = own(p) ? ['', p.vanLength, p.vanWidth, p.vanHeight] : (VANS[p.van] ?? VANS.transporter);
   const L = Math.min(p.bed, vl - 40), W = vw - 2 * PLAY, X = W / 2, H = p.height;
   if (L < p.bed) b.adjusted(`Bed ${L} mm long: the load floor is ${vl} mm.`);
-  return { b, p, A: axes(b), vl, vh, L, W, X, H, zr: H - SLAT, zp: H - SLAT - RAIL, xs: [-X, -P / 2, X - P] };
+  return { b, p, box: /** @type {any} */ (null), A: axes(b), vl, vh, L, W, X, H, zr: H - SLAT, zp: H - SLAT - RAIL, xs: [-X, -P / 2, X - P] };
 }
 
 /** Frame along the van: lower rail between two posts, top rail over them; dowels and glue. y0…y1 = posts, r0…r1 = top rail. */
@@ -144,6 +147,16 @@ function drawers(k) {
   b.article('hangerBolt80', 2, 'in the outer front posts, for the star knobs of the drawers');
 }
 
+/** The kitchen drawer 550 mm out, with a stove and a water can (display only). */
+function pulledOut({ b, X, zr, box }) {
+  const u0 = P / 2 + 13, u1 = X - P - 13, y0 = -550, z1 = 20 + box.h, wood = '#d8b27a', pale = { seeThrough: 0.7 };
+  boxShape(b, 'Drawer front, pulled out', [1.5, y0 - 21, 8], [X, y0, zr - 6], wood, pale);
+  for (const u of [u0, u1 - 15]) boxShape(b, 'Drawer side, pulled out', [u, y0, 20], [u + 15, -22, z1], wood, pale);
+  boxShape(b, 'Worktop, pulled out', [u0, y0 + 230, z1], [u1, -22, z1 + 21], wood, pale);
+  boxShape(b, 'Water can 10 l (not included)', [u0 + 30, y0 + 30, 45], [u0 + 230, y0 + 200, Math.min(z1 + 60, 345)], '#e7eef2', pale);
+  roundShape(b, 'Spirit stove (not included)', [(u0 + u1) / 2, y0 + 380, z1 + 21], 2, 105, 95, '#8d9297');
+}
+
 /** Straps round the four outer posts, and what the van and the people have to know. */
 function finish(k, kg) {
   const { b, p, L, W, X, H, vl, vh, box } = k, load = 80, m = kg + load;
@@ -156,7 +169,7 @@ function finish(k, kg) {
   b.bending({ name: 'Slat (person of 100 kg over 3 slats)', L: W / 2 - P / 2, t: SLAT, w: SW, P: 1000 / 3 });
   b.bending({ name: 'Middle top rail (person of 100 kg kneeling)', L: L - MOD - 2 * END - 2 * P, t: RAIL, w: P, P: 1000 });
   if (eye > 4000) b.message('error', `Straps: ${Math.round(eye / 10)} daN per lashing eye, more than the 400 daN of a light van.`, 'camper.lashing');
-  b.infoLine('Outside dimension (W × D × H)', `${Math.round(W)} × ${Math.round(L + 21)} × ${H} mm; ± ${Math.round(kg)} kg without mattress and luggage`);
+  b.infoLine('Outside dimension (W × D × H)', `${Math.round(W)} × ${Math.round(L + 21)} × ${H} mm`);
   b.infoLine('Left in the van', `${vl - L - 21} mm of floor in front of the bed, ${vh - H - 100} mm between a mattress of 100 mm and the roof`);
   b.infoLine('Drawer inside', `${Math.round(box.inside)} × ${Math.round(box.deep)} × ${Math.round(box.h - 21)} mm, up to 45 kg with the runners`);
   b.infoLine('Straps', `± ${Math.round(eye / 10)} daN per lashing eye when you brake hard (0.8 g) with ${load} kg of luggage; an eye in a light van usually holds 400 daN (ISO 27956)`);
