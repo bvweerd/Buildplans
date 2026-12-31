@@ -210,6 +210,7 @@ export const SEARCH_WORDS = {
   headboard: { en: 'headboard', nl: 'hoofdeinde, hoofdbord, sänggavel', sv: 'sänggavel, huvudgavel' },
   bunkBed: { en: 'bunk bed, loft bed', nl: 'stapelbed, hoogslaper', sv: 'våningssäng, loftsäng' },
   underBedDrawer: { en: 'under-bed drawer on castors, under bed storage box, rolling drawer', nl: 'onderbedlade op wielen, bedlade, opbergbak onder het bed, rollade', sv: 'sänglåda på hjul, förvaring under sängen, bäddlåda, rullåda' },
+  wallBed: { en: 'folding wall bed, Murphy bed, fold-up bed, guest bed, cabinet bed', nl: 'opklapbed, opklapbaar kastbed, wandbed, logeerbed, bedkast', sv: 'väggsäng fällbar, skåpsäng, fällsäng, gästsäng, uppfällbar säng' },
   daybed: { en: 'daybed with back and arms, sofa bed, guest bed, couch', nl: 'bedbank met rug- en armleuningen, daybed, slaapbank, logeerbed', sv: 'dagbädd med rygg- och armstöd, dagbädd, bäddsoffa, gästsäng, soffa' },
 
   // Storage

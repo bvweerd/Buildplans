@@ -8,6 +8,7 @@ import { axes, cornerBlock, cornerCleat, distribution, layer } from '../blocks/b
 import { tongueBoards } from '../blocks/boarded.js';
 import { dowelJoint } from '../blocks/dowel.js';
 import { finishParameter, number } from '../blocks/parameters.js';
+import { parseSize } from '../core/catalogue.js';
 import { volume } from '../core/geo.js';
 import { isWood } from '../core/model.js';
 
@@ -23,15 +24,16 @@ export default {
     { id: 'mattress', label: 'Mattress width', group: 'Dimensions', type: 'choice', defaultValue: '140', options: ['90', '120', '140', '160'].map((m) => ({ value: m, label: `${m} × 200 cm` })) },
     number('thickness', 'Mattress thickness', 120, 250, 180, { hint: 'foam of 160 to 200 is light and stays in shape; most fittings allow 150 to 250' }),
     { id: 'show', label: 'Show the bed', group: 'Layout', type: 'choice', defaultValue: 'open', options: [{ value: 'open', label: 'folded out' }, { value: 'closed', label: 'folded up' }] },
+    { id: 'sides', label: 'Boards of the sides', group: 'Material', type: 'choice', defaultValue: '22x120', hint: 'baspanel costs about a third: planed side out, sand it; fine for paint or in a niche', options: [{ value: '22x120', label: '22 × 120 baspanel' }, { value: '21x118', label: '21 × 118 planed pine' }] },
     finishParameter('furnitureOil'),
   ],
-  groups: () => ['planed', 'structural', 'tongueGroove'],
+  groups: () => ['planed', 'structural', 'tongueGroove', 'panel'],
   fixMat: () => 'galvanised',
   build(p, b) {
     const M = Number(p.mattress) * 10, side = p.folding === 'side', U = side ? LONG + 10 : M, S = (side ? M : LONG) + 10;
     const reach = Math.hypot(TOP - VP + p.thickness, HEAD), D = Math.ceil((VP + reach + 30) / 10) * 10;   // the head end swings past the wall
-    const X = U / 2 + GAP, z0 = ZP - HEAD, zi = z0 + S + 2 * T + FOLD + 15;                              // top of the folded bed + room to turn
-    const c = { p, b, A: axes(b), M, side, U, S, D, X, Xo: X + 45 + T, H: zi + 45, zi, open: p.show === 'open', z0 };
+    const X = U / 2 + GAP, ts = parseSize(p.sides).t, z0 = ZP - HEAD, zi = z0 + S + 2 * T + FOLD + 15;                              // top of the folded bed + room to turn
+    const c = { p, b, A: axes(b), M, side, U, S, D, X, ts, Xo: X + 45 + ts, H: zi + 45, zi, open: p.show === 'open', z0 };
     cabinet(c); cabinetTop(c);
     const first = b.parts.length;
     bed(c); slats(c); footEnd(c);
@@ -42,21 +44,21 @@ export default {
 
 /** Two sides, each a pivot post, a rear post and glued boards; rails between them, three of them against the wall. */
 function cabinet(c) {
-  const { b, A, X, Xo, D, H, zi } = c, n = Math.ceil((H - 200) / 450);
+  const { p, b, A, X, ts, D, H, zi } = c, n = Math.ceil((H - 200) / 450);
   const zs = Array.from({ length: n + 1 }, (_, i) => 100 + (i * (H - 200)) / n);
   for (const s of [-1, 1]) {
     b.begin('Cabinet side', 'boards glued to one panel, screwed on from inside through both posts');
-    const u = (a, e) => (s > 0 ? [X + a, X + e] : [-X - e, -X - a]), [p0, p1] = u(0, 45), [q0, q1] = u(45, 45 + T);
-    A.block('Pivot post', '45x95', [p0, 0, 0], [p1, POST, H], { visible: 'front', remark: 'front planed and sanded; carries the pivot of the bed' });
+    const u = (a, e) => (s > 0 ? [X + a, X + e] : [-X - e, -X - a]), [p0, p1] = u(0, 45), [q0, q1] = u(45, 45 + ts);
+    A.block('Pivot post', '45x95', [p0, 0, 0], [p1, POST, H], { remark: 'front planed and sanded; plugs over the screws inside; carries the pivot of the bed' });
     A.block('Rear post', '45x45', [p0, D - 45, 0], [p1, D, H]);
-    const rows = distribution(0, D, 118, 0, 'equal');
+    const rows = distribution(0, D, parseSize(p.sides).w, 0, 'equal');
     for (const q of rows) {
-      const d = A.block('Side board', '21x118', [q0, q.a0, 0], [q1, q.a1, H], { rip: q.rip, ripCuts: q.rip ? 1 : 0, remark: 'round over the front edge' });
+      const d = A.block('Side board', p.sides, [q0, q.a0, 0], [q1, q.a1, H], { visible: 'front', rip: q.rip, ripCuts: q.rip ? 1 : 0, remark: 'round over the front edge' });
       d.glued = true;
       for (const [y0, y1] of [[0, POST], [D - 45, D]]) {
         const lo = Math.max(q.a0, y0), hi = Math.min(q.a1, y1);
         if (hi - lo < 24) continue;
-        for (const z of zs) for (const f of hi - lo > 60 ? [0.25, 0.75] : [0.5]) A.screw([s * X, lo + f * (hi - lo), z + (f - 0.5) * 60], [s, 0, 0], { through: 45, receive: T, insertion: 14, type: 'structuralScrew5', label: 'post–side board (from inside)' });
+        for (const z of zs) for (const f of hi - lo > 60 ? [0.25, 0.75] : [0.5]) A.screw([s * X, lo + f * (hi - lo), z + (f - 0.5) * 60], [s, 0, 0], { through: 45, receive: ts, insertion: 14, type: 'structuralScrew5', label: 'post–side board (from inside)' });
       }
     }
     b.glue(rows.length + 1);
@@ -79,10 +81,10 @@ function cabinet(c) {
 
 /** Top of glued boards on corner cleats. */
 function cabinetTop(c) {
-  const { b, A, X, Xo, D, H } = c, AY = A.sub({ u: [0, 1, 0], v: [1, 0, 0] });
+  const { b, A, X, Xo, D, H, ts } = c, AY = A.sub({ u: [0, 1, 0], v: [1, 0, 0] });
   cornerCleat(A, { name: 'Front corner cleat', u0: -X + 2, u1: X - 2, v: 45, side: 1, z: H, outside: false, receive: 45, label: 'corner cleat–front top rail (+ glue)' });
   cornerCleat(A, { name: 'Rear corner cleat', u0: -X + 2, u1: X - 2, v: D - 45, side: -1, z: H, outside: false, receive: 45, label: 'corner cleat–wall rail (+ glue)' });
-  for (const s of [-1, 1]) cornerCleat(AY, { name: 'Side corner cleat', u0: POST + 2, u1: D - 47, v: s * (X + 45), side: -s, z: H, outside: false, receive: T, label: 'corner cleat–side board (+ glue)' });
+  for (const s of [-1, 1]) cornerCleat(AY, { name: 'Side corner cleat', u0: POST + 2, u1: D - 47, v: s * (X + 45), side: -s, z: H, outside: false, receive: ts, label: 'corner cleat–side board (+ glue)' });
   b.begin('Cabinet top', 'boards glued to one panel, screwed on from below through the corner cleats');
   const top = layer(A, { name: 'Cabinet top board', size: '21x118', s: [-Xo - 15, Xo + 15], r: [-20, D], surface: H, distribution: 'equal', glued: true, label: 'cabinet top–corner cleat', filter: /corner cleat/, extra: { remark: 'round over the front and side edges' } });
   b.glue(top.boards.length - 1);
@@ -123,7 +125,7 @@ function bed(c) {
   b.glue(2);
   for (const s of [-1, 1]) {
     b.hardware({ id: 'springBolt80', pos: B.p(s * (x - 34), 0, cross[1]), n: B.d(0, -1, 0), as: B.d(s, 0, 0), size: [62, 34, 9], label: 'spring bolt', explanation: 'one on each side, keeper on the pivot post: the bed stays up until somebody draws both' });
-    b.hardware({ id: 'barHandle320', pos: B.p(s * (x - 160), 0, cross[1]), n: B.d(0, -1, 0), as: B.d(1, 0, 0), size: [160, 12, 30], label: 'handle 320', explanation: 'screwed into the cross rail' });
+    b.hardware({ id: 'barHandle', pos: B.p(s * (x - 280), 0, cross[1]), n: B.d(0, -1, 0), as: B.d(1, 0, 0), size: [180, 12, 30], label: 'handle 160', explanation: 'screwed into the cross rail' });
   }
   b.end();
 }
@@ -216,7 +218,7 @@ function finish(c) {
   b.step('Drill the pivot holes in both posts clamped together, so they are at exactly the same height. Screw the rails between the posts, lying on the floor, then the side panels on from inside.');
   b.step(`Set the cabinet up with two people, plumb and square, and screw the rails at ${r(wall[1] + 47)} and ${r(wall[0] + 47)} mm high to every stud with 8 × 100. Pull hard at the top: nothing may move. Only then screw the top on.`);
   b.step('Glue the bed frame with dowels and corner blocks. Both diagonals must be the same: 5 mm out of square and the bed rubs against the posts.');
-  b.step('Glue and screw the slat cleats, then lay the boards of the front from the middle outwards and fix them through the tongue. Screw head board, foot board and slats on.');
+  b.step('Glue and screw the slat cleats, then turn the frame over, lay the boards of the front from one side to the other and fix them through the tongue. Screw head board, foot board and slats on.');
   b.step('Hang the leg panel on its hinges with the knuckles outside. It has to stand square under the foot board. Screw on the two leg bolts and the felt pads.');
   b.step('Hang the bed in its pivots with two people, without springs, and let it go up and down slowly by hand. The play has to be the same on both sides.');
   b.step('Lay the mattress in and fasten the straps. Only now fit the gas springs or springs, as in the manual of the kit, and set them until the bed stays where you leave it at half height.');
