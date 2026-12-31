@@ -34,7 +34,6 @@
 "mm, square and with a trimmer or joist on all four sides.":"mm, rätvinkligt och med en avväxling eller bjälke på alla fyra sidor.",
 "never let it fall.":"låt den aldrig falla.",
 "Never saw through a joist for this hatch without a structural engineer: that changes the bearing structure of the house.":"Såga aldrig av en bjälke för luckan utan en konstruktör: det ändrar husets bärande stomme.",
-"No gas springs":"Inga gasfjädrar",
 "no wardrobe or piano on it":"ingen garderob eller piano på den",
 "Not for a well, a cistern or a pit with water: those need a locked, child-proof cover.":"Inte för en brunn, cistern eller grop med vatten: de behöver ett låst, barnsäkert lock.",
 "one leaf in the hatch":"ena bladet i luckan",
@@ -65,7 +64,6 @@
 "with a draught strip":"med tätningslist",
 "with bearers for the leaf":"med bärlister för luckan",
 "the leaf is {0} mm wider":"bladet är {0} mm bredare",
-"springs and operator":"fjädrar och motor",
 "Upper trimmer":"Växel övre",
 "Lower trimmer":"Växel nedre",
 "one on each side":"en på varje sida",
@@ -78,6 +76,7 @@
 "pre-drill Ø{0} in end grain – rafter–trimmer, end rail–rafter":"förborra Ø{0} vid ändträ – takstol–växel, gavelregel–takstol",
 "pre-drill Ø{0} in end grain – floor joist–joist, trimmer–header":"förborra Ø{0} vid ändträ – golvbjälke–golvbjälke, växelbärare–växelbjälke",
 "pre-drill Ø{0} in end grain – floor joist–joist, trimmer–header, ground rail–ground rail":"förborra Ø{0} vid ändträ – golvbjälke–golvbjälke, växelbärare–växelbjälke, syll–syll",
+"pre-drill Ø{0} in end grain – stud–wind brace, rail–wind brace, rafter–top rail (angled), rafter–ridge beam (angled), end rail–trimmer, clamping batten + spacer batten–rafter, clamping batten + spacer batten–stud":"förborra Ø{0} vid ändträ – stolpe–vindsträva, regel–vindsträva, takstol–överregel (snett), takstol–nockbalk (snett), gavelregel–växel, klämlist + mellanlist–takstol, klämlist + mellanlist–stolpe",
 "apron and passage":"markremsa och passage",
 "Passage":"Passage",
 "passage cross batten":"passagens tvärregel",
@@ -88,6 +87,6 @@
 "Passage post":"Passagens stolpe",
 "Passage rail":"Passagens regel",
 "drill a hole Ø{0} in the middle":"borra ett hål Ø{0} i mitten",
-"so {0} kg in {1} to {2} hours":"alltså {0} kg på {1} till {2} timmar",
 "hole Ø{0} in the ring":"hål Ø{0} i ringen",
-"round over the upper edges {0} mm":"runda av överkanterna {0} mm"}
+"round over the upper edges {0} mm":"runda av överkanterna {0} mm",
+"round over the upper edge":"runda överkanten"}

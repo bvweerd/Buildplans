@@ -4,6 +4,7 @@
 "the floor gets wet":"golvet blir blött",
 "Set out the posts (diagonals equal), dig {0} holes to below frost depth, pour the footings with the post bases in them, level and in line.":"Sätt ut stolparna (diagonalerna lika), gräv {0} hål till under tjälfritt djup, gjut plintarna med stolpskorna i, i våg och i linje.",
 "rims and joists":"kantbalkar och bjälkar",
+"pour {0} footings under the posts (post base with anchor rod), set the posts {1} × {2} on them (the first and last in the end gable, instead of a gable stud) and bolt the beam ({3} × {4} × {5}, top at {6} mm) round the post on both sides":"gjut {0} plintar under stolparna (stolpsko med ankarstång), ställ stolparna {1} × {2} på dem (den första och den sista i gaveln, i stället för en gavelregel) och bulta balken ({3} × {4} × {5}, ovankant på {6} mm) på båda sidor om stolpen",
 "pour {0} footings under the posts (post base with anchor rod), set the posts {1} × {2} on them (the first and last against the inside of the end gable) and bolt the beam ({3} × {4} × {5}, top at {6} mm) round the post on both sides":"gjut {0} plintar under stolparna (stolpsko med ankarstång), ställ stolparna {1} × {2} på dem (den första och den sista mot gavelns insida) och bulta balken ({3} × {4} × {5}, ovankant på {6} mm) på båda sidor om stolpen",
 "working height {0} mm":"arbetshöjd {0} mm",
 "treat the foot with end-grain preservative":"behandla foten med ändträskydd",

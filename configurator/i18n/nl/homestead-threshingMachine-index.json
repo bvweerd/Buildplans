@@ -174,9 +174,7 @@
 "Lower the drum in from above, push the shaft through the bearings and hubs, and tighten the set screws.":"Laat de trommel van bovenaf zakken, schuif de as door lagers en naven en draai de stelschroeven vast.",
 "more or less wind":"meer of minder wind",
 "more short straw falls through the wider concave, so give it a little more wind.":"door de wijdere dorskorf valt meer kort stro, dus geef iets meer wind.",
-"Mount the emergency stop beside the feed table, the lid switch, the inverter and the fan controller":"Monteer de noodstop naast de invoertafel, de dekselschakelaar, de omvormer en de ventilatorregelaar",
 "Mount the fans on their board, the pulleys and the motor.":"Monteer de ventilatoren op hun plaat, de poelies en de motor.",
-"Mount the switch beside the feed table":"Monteer de schakelaar naast de invoertafel",
 "N each at full speed":"N elk op volle snelheid",
 "Never shorten the chutes, never run it without lid and belt guard, never push the crop in with your hand: use a wooden stick.":"Maak de goten nooit korter, draai nooit zonder deksel en riemkap en duw het gewas nooit met je hand naar binnen: gebruik een houten stok.",
 "No loose sleeves, scarves, long hair or gloves near the feed table, and no children in the yard while it runs.":"Geen losse mouwen, sjaals, lang haar of handschoenen bij de invoertafel, en geen kinderen op het erf zolang hij draait.",
@@ -214,7 +212,6 @@
 "Slide the bars through both end walls, press the lock washers on and bolt the right bearing rail on.":"Schuif de staven door beide eindwanden, druk de borgringen erop en bout de rechter lagerregel vast.",
 "slides out at the left":"schuift er links uit",
 "smooth plywood at {0}° on two cleats":"glad multiplex onder {0}° op twee klossen",
-"so {0} kg in {1} to {2} hours":"dus {0} kg in {1} tot {2} uur",
 "so the drum has stopped before the lid is off":"zodat de trommel stilstaat voordat het deksel eraf is",
 "speed controller of the fans":"snelheidsregelaar van de ventilatoren",
 "start button and emergency stop":"startknop en noodstop",
@@ -409,4 +406,5 @@
 "Hopper lid ledge":"Klamp trechterdeksel",
 "hopper rear":"achterkant trechter",
 "Hopper rear":"Achterkant trechter",
-"scarves":"sjaals"}
+"scarves":"sjaals",
+"lid fully open, both stays locked, brakes on.":"deksel helemaal open, beide scharen vergrendeld, remmen erop."}

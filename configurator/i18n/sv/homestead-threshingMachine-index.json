@@ -174,9 +174,7 @@
 "Lower the drum in from above, push the shaft through the bearings and hubs, and tighten the set screws.":"Sänk ner trumman uppifrån, skjut axeln genom lager och nav och dra åt stoppskruvarna.",
 "more or less wind":"mer eller mindre luft",
 "more short straw falls through the wider concave, so give it a little more wind.":"mer kort halm faller genom den glesare slagskon, så ge lite mer luft.",
-"Mount the emergency stop beside the feed table, the lid switch, the inverter and the fan controller":"Montera nödstoppet bredvid inmatningsbordet, lockbrytaren, omriktaren och fläktreglaget",
 "Mount the fans on their board, the pulleys and the motor.":"Montera fläktarna på sin skiva, remskivorna och motorn.",
-"Mount the switch beside the feed table":"Montera brytaren bredvid inmatningsbordet",
 "N each at full speed":"N vardera vid full hastighet",
 "Never shorten the chutes, never run it without lid and belt guard, never push the crop in with your hand: use a wooden stick.":"Korta aldrig rännorna, kör aldrig utan lock och remskydd och tryck aldrig in grödan med handen: använd en träpinne.",
 "No loose sleeves, scarves, long hair or gloves near the feed table, and no children in the yard while it runs.":"Inga lösa ärmar, halsdukar, långt hår eller handskar vid inmatningsbordet, och inga barn på gården medan den går.",
@@ -214,7 +212,6 @@
 "Slide the bars through both end walls, press the lock washers on and bolt the right bearing rail on.":"Skjut stängerna genom båda gavlarna, tryck på låsbrickorna och bulta fast den högra lagerregeln.",
 "slides out at the left":"dras ut åt vänster",
 "smooth plywood at {0}° on two cleats":"slät plywood i {0}° på två lister",
-"so {0} kg in {1} to {2} hours":"alltså {0} kg på {1} till {2} timmar",
 "so the drum has stopped before the lid is off":"så att trumman har stannat innan locket är av",
 "speed controller of the fans":"varvtalsreglage för fläktarna",
 "start button and emergency stop":"startknapp och nödstopp",
@@ -409,4 +406,5 @@
 "Hopper lid ledge":"List till trattlock",
 "hopper rear":"trattens baksida",
 "Hopper rear":"Trattens baksida",
-"scarves":"halsdukar"}
+"scarves":"halsdukar",
+"lid fully open, both stays locked, brakes on.":"locket helt öppet, båda stagen låsta, bromsarna på."}

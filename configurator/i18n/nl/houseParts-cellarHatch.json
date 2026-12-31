@@ -34,7 +34,6 @@
 "mm, square and with a trimmer or joist on all four sides.":"mm, haaks en met een raveelbalk of vloerbalk aan alle vier de kanten.",
 "never let it fall.":"laat het nooit vallen.",
 "Never saw through a joist for this hatch without a structural engineer: that changes the bearing structure of the house.":"Zaag voor dit luik nooit een balk door zonder constructeur: dat verandert de draagconstructie van het huis.",
-"No gas springs":"Geen gasveren",
 "no wardrobe or piano on it":"geen kledingkast of piano erop",
 "Not for a well, a cistern or a pit with water: those need a locked, child-proof cover.":"Niet voor een put, regenbak of kuil met water: die hebben een afgesloten, kindveilig deksel nodig.",
 "one leaf in the hatch":"één blad in het luik",
@@ -65,7 +64,6 @@
 "with a draught strip":"met een tochtstrip",
 "with bearers for the leaf":"met draaglatten voor het luik",
 "the leaf is {0} mm wider":"het blad is {0} mm breder",
-"springs and operator":"veren en motor",
 "Upper trimmer":"Raveelregel boven",
 "Lower trimmer":"Raveelregel onder",
 "one on each side":"één aan elke kant",
@@ -78,6 +76,7 @@
 "pre-drill Ø{0} in end grain – rafter–trimmer, end rail–rafter":"voorboren Ø{0} bij kopse kant – spant–raveelregel, kopregel–spant",
 "pre-drill Ø{0} in end grain – floor joist–joist, trimmer–header":"voorboren Ø{0} bij kopse kant – vloerbalk–balkje, trimmer–raveelbalk",
 "pre-drill Ø{0} in end grain – floor joist–joist, trimmer–header, ground rail–ground rail":"voorboren Ø{0} bij kopse kant – vloerbalk–balkje, trimmer–raveelbalk, grondregel–grondregel",
+"pre-drill Ø{0} in end grain – stud–wind brace, rail–wind brace, rafter–top rail (angled), rafter–ridge beam (angled), end rail–trimmer, clamping batten + spacer batten–rafter, clamping batten + spacer batten–stud":"voorboren Ø{0} bij kopse kant – stijl–windschoor, regel–windschoor, spant–bovenregel (schuin), spant–nokbalk (schuin), kopregel–raveelregel, klemlat + tussenlat–spant, klemlat + tussenlat–stijl",
 "apron and passage":"grondstrook en doorgang",
 "Passage":"Doorgang",
 "passage cross batten":"dwarslat van de doorgang",
@@ -88,6 +87,6 @@
 "Passage post":"Stijl van de doorgang",
 "Passage rail":"Regel van de doorgang",
 "drill a hole Ø{0} in the middle":"boor een gat Ø{0} in het midden",
-"so {0} kg in {1} to {2} hours":"dus {0} kg in {1} tot {2} uur",
 "hole Ø{0} in the ring":"gat Ø{0} in de ring",
-"round over the upper edges {0} mm":"rond de bovenkanten {0} mm af"}
+"round over the upper edges {0} mm":"rond de bovenkanten {0} mm af",
+"round over the upper edge":"rond de bovenrand af"}

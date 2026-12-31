@@ -92,6 +92,7 @@
 "snow sk {0} kN/m² × μ {1} = {2} kN/m² on the roof":"snö sk {0} kN/m² × μ {1} = {2} kN/m² på taket",
 "snow {0} kN/m² on the roof":"snö {0} kN/m² på taket",
 "snow ≤ {0} kN/m² on the roof":"snö ≤ {0} kN/m² på taket",
+"pour {0} footings under the posts (post base with anchor rod), set the posts {1} × {2} on them (the first and last in the end gable, instead of a gable stud) and bolt the beam ({3} × {4} × {5}, top at {6} mm) round the post on both sides":"gjut {0} plintar under stolparna (stolpsko med ankarstång), ställ stolparna {1} × {2} på dem (den första och den sista i gaveln, i stället för en gavelregel) och bulta balken ({3} × {4} × {5}, ovankant på {6} mm) på båda sidor om stolpen",
 "pour {0} footings under the posts (post base with anchor rod), set the posts {1} × {2} on them (the first and last against the inside of the end gable) and bolt the beam ({3} × {4} × {5}, top at {6} mm) round the post on both sides":"gjut {0} plintar under stolparna (stolpsko med ankarstång), ställ stolparna {1} × {2} på dem (den första och den sista mot gavelns insida) och bulta balken ({3} × {4} × {5}, ovankant på {6} mm) på båda sidor om stolpen",
 "footings below the frost line":"plintar under tjäldjupet",
 "Footings below the frost line":"Plintar under tjäldjupet",
@@ -106,4 +107,5 @@
 "Mark out the run beside the hen house (equal diagonals), dig the footings below the frost line, pour them level and set the ground anchors.":"Sätt ut gården bredvid hönshuset (lika diagonaler), gräv för plintarna till frostfritt djup, gjut dem i våg och sätt i markankarna.",
 "Screens on it":"Skärmar på hyllan",
 "an animal of {0} kg leaning on it":"ett djur på {0} kg som lutar sig mot den",
-"screwed to the post":"skruvad i stolpen"}
+"screwed to the post":"skruvad i stolpen",
+"Height of the worktop {0} → {1} mm":"Bänkskivans höjd {0} → {1} mm"}
