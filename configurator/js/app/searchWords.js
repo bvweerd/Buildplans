@@ -202,6 +202,7 @@ export const SEARCH_WORDS = {
   balanceCourse: { en: 'balance course, balance beam, stepping stones, obstacle course', nl: 'evenwichtsparcours, evenwichtsbalk, stapblokken, balanceren', sv: 'balansbana, balansbom, klivklossar, hinderbana' },
   seesaw: { en: 'seesaw, teeter totter, rocker for children', nl: 'wip, tuinwip, wipwap, speeltoestel', sv: 'gungbräda, vippgunga, lekredskap' },
   footballGoal: { en: 'football goal with ground anchors, soccer goal, net, goalposts', nl: 'voetbaldoel met grondankers, voetbalgoal, doeltje, net', sv: 'fotbollsmål med markförankring, målbur, nät' },
+  sledge: { en: 'sledge for children or firewood, sled, toboggan, winter', nl: 'slee voor kinderen of brandhout, sleetje, houtslee, winter', sv: 'kälke för barn eller ved, pulka, vedkälke, släde, vinter' },
   tableTennisTable: { en: 'table tennis table for outdoors, ping pong table, net', nl: 'tafeltennistafel voor buiten, pingpongtafel, net', sv: 'pingisbord för utomhusbruk, bordtennisbord, pingpong, nät' },
   nightstand: { en: 'bedside table, night stand', nl: 'nachtkastje, nachttafel', sv: 'sängbord, nattduksbord' },
   chestOfDrawers: { en: 'chest of drawers, dresser', nl: 'ladekast, commode', sv: 'byrå, lådhurts' },
