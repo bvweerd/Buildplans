@@ -20208,6 +20208,20 @@
     "two speeds with step pulleys": "twee snelheden met trappoelies",
     "used three-phase motor on a {0} V socket": "gebruikte krachtstroommotor op een {0}V-stopcontact",
     "Grind the knife sharp on one side only, the side away from the trough.": "Slijp het mes aan één kant scherp, de kant die van de goot af is.",
-    "Drill Ø{0} at {1} mm from one end for the knife bolt, and Ø{2} at {3} and {4} mm for the grip.": "Boor Ø{0} op {1} mm van één eind voor de mesbout, en Ø{2} op {3} en {4} mm voor de greep."
+    "Drill Ø{0} at {1} mm from one end for the knife bolt, and Ø{2} at {3} and {4} mm for the grip.": "Boor Ø{0} op {1} mm van één eind voor de mesbout, en Ø{2} op {3} en {4} mm voor de greep.",
+    "AC-{0}": "AC-{0}",
+    "at least {0} A": "minstens {0} A",
+    "before the inverter": "vóór de frequentieregelaar",
+    "cast iron": "gietijzer",
+    "Closed box IP{0} for inverter and contactor, with filter mats and a knob and buttons in the lid": "Gesloten kast IP{0} voor frequentieregelaar en magneetschakelaar, met filtermatten en een knop en drukknoppen in het deksel",
+    "connect the motor in delta ({0} × {1} V), wire the emergency stop, the lid switch and both chute switches in series with the coil of the contactor before the inverter, set a braking ramp of {2} s and switch automatic restart off: the drum may only start with the start button of the inverter.": "sluit de motor in driehoek aan ({0} × {1} V), zet noodstop, dekselschakelaar en beide gootschakelaars in serie met de spoel van de magneetschakelaar vóór de regelaar, stel een remtijd van {2} s in en zet automatisch herstarten uit: de trommel mag alleen starten met de startknop van de regelaar.",
+    "Contactor {0} V coil": "Magneetschakelaar met spoel {0} V",
+    "Flange bearing UCFL{0}": "Flenslager UCFL{0}",
+    "for a {0} mm shaft": "voor een as van {0} mm",
+    "in a closed box": "in een gesloten kast",
+    "in the box": "in de kast",
+    "keeps dust and straw out of the inverter": "houdt stof en stro uit de frequentieregelaar",
+    "with holding contact": "met houdcontact",
+    "with two coach screws M{0} × {1}": "met twee houtdraadbouten M{0} × {1}"
   }
 }

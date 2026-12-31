@@ -40,14 +40,18 @@ and do not eat or feed a lot that is full of it.
 A person who is allowed to work on mains does this. With inverter:
 
 ```
-230 V 16 A socket ─ RCD that suits inverters ─ inverter 1.5 kW ─ screened cable ─ motor, in delta (3 × 230 V)
-                                                 ├─ STO inputs ─ emergency stop (NC) ─ lid switch (NC) ─ two chute switches (NC)
-                                                 └─ start and stop button (momentary contacts), stop = ramp of 10 s
+230 V 16 A socket ─ RCD that suits inverters ─ contactor ─ inverter 1.5 kW ─ screened cable ─ motor, in delta (3 × 230 V)
+contactor coil ─ emergency stop (NC) ─ lid switch (NC) ─ two chute switches (NC) ─ start (NO), with a holding contact across it
+inverter: its own start and stop button and speed knob in the lid of the box, stop = ramp of 10 s
 230 V ─ speed controller ─ two fans
 ```
 
-- **Safe torque off (STO)**: the emergency stop and the switches of lid and chutes, all in series, take the current off the motor without any program in between. The
-  drum is then *not* braked and may run on for up to a minute. The ordinary stop does brake; use that one, and open nothing until the drum stands still.
+- The **contactor before the inverter** takes the mains away when the emergency stop or one of the switches opens, without any program in
+  between, and stays off after a power cut. The drum is then *not* braked and may run on for up to a minute. The ordinary stop of the inverter does
+  brake; use that one, and open nothing until the drum stands still. Do not use the contactor for every start and stop: that wears the inverter.
+- After the contactor closes, the drum must stand still until you press start on the inverter. Test that.
+- An inverter with a built-in safe torque off (STO) is an alternative without this contactor, but costs ± €700 instead of ± €150.
+- A cheap inverter is open (IP20): put it with the contactor in a closed box with filter mats, away from the straw, and blow it clean.
 - If the inverter trips on overvoltage while braking, make the ramp longer.
 - Automatic restart off, also after a power cut or a fault. Set the rated current of the motor for the overload protection.
 - Ordinary RCDs can go blind on the leakage current of an inverter. The manual of the inverter says which type it asks for (often B or F).
@@ -68,7 +72,7 @@ brake: the drum runs on. On 230 V: own socket, 16 A slow.
 
 | Drive | Speed | For and against |
 |---|---|---|
-| three-phase motor + inverter | any | soft start, brakes; the most expensive electronics |
+| three-phase motor + inverter | any | soft start, brakes; needs a box and careful settings |
 | single-phase motor on 230 V | 15 or 18 m/s, by moving the belt | plugs in anywhere; high starting current |
 | used three-phase motor on 400 V | 15 or 18 m/s, by moving the belt | cheapest; needs a 400 V socket, and swapped phases turn the drum backwards |
 
@@ -76,8 +80,6 @@ With beans the second pair of pulleys gives ± 10 m/s instead of 15.
 
 Other ideas, not choices in the design:
 
-- **Cheap inverter without safe torque off**: works when the emergency stop, lid and chute switches drop a magnetic starter *before* the
-  inverter. Not on its program inputs alone, and not for starting and stopping every time.
 - **Treadmill motor with its own controller**: cheap and any speed, but the board is live with mains voltage, some go to full speed when
   they are switched on, and the motor is open to dust. Only for someone who knows electronics: closed box, magnetic starter in front, and pulleys
   chosen so that the highest motor speed gives no more than 20 m/s at the drum.

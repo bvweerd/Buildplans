@@ -20152,6 +20152,20 @@
     "two speeds with step pulleys": "två hastigheter med stegskivor",
     "used three-phase motor on a {0} V socket": "begagnad trefasmotor på ett {0} V-uttag",
     "Grind the knife sharp on one side only, the side away from the trough.": "Slipa kniven vass på bara en sida, den som är vänd från rännan.",
-    "Drill Ø{0} at {1} mm from one end for the knife bolt, and Ø{2} at {3} and {4} mm for the grip.": "Borra Ø{0} {1} mm från ena änden för knivskruven, och Ø{2} vid {3} och {4} mm för handtaget."
+    "Drill Ø{0} at {1} mm from one end for the knife bolt, and Ø{2} at {3} and {4} mm for the grip.": "Borra Ø{0} {1} mm från ena änden för knivskruven, och Ø{2} vid {3} och {4} mm för handtaget.",
+    "AC-{0}": "AC-{0}",
+    "at least {0} A": "minst {0} A",
+    "before the inverter": "före frekvensomriktaren",
+    "cast iron": "gjutjärn",
+    "Closed box IP{0} for inverter and contactor, with filter mats and a knob and buttons in the lid": "Sluten låda IP{0} för frekvensomriktare och kontaktor, med filtermattor samt ratt och knappar i locket",
+    "connect the motor in delta ({0} × {1} V), wire the emergency stop, the lid switch and both chute switches in series with the coil of the contactor before the inverter, set a braking ramp of {2} s and switch automatic restart off: the drum may only start with the start button of the inverter.": "koppla motorn i triangel ({0} × {1} V), koppla nödstopp, lockbrytare och båda rännbrytarna i serie med spolen till kontaktorn före omriktaren, ställ in en bromsramp på {2} s och stäng av automatisk återstart: trumman får bara starta med omriktarens startknapp.",
+    "Contactor {0} V coil": "Kontaktor med {0} V spole",
+    "Flange bearing UCFL{0}": "Flänslager UCFL{0}",
+    "for a {0} mm shaft": "för en {0} mm axel",
+    "in a closed box": "i en sluten låda",
+    "in the box": "i lådan",
+    "keeps dust and straw out of the inverter": "håller damm och halm borta från frekvensomriktaren",
+    "with holding contact": "med hållkontakt",
+    "with two coach screws M{0} × {1}": "med två franska träskruvar M{0} × {1}"
   }
 }

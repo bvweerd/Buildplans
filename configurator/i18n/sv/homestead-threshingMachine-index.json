@@ -175,7 +175,6 @@
 "head inside the drum":"skallen inne i trumman",
 "Hold a tissue behind the channel to see the wind, do the first test of docs/threshing-machine.md and only then feed one sheaf.":"Håll en pappersnäsduk bakom kanalen för att se luften, gör det första provet i docs/threshing-machine.md och mata först därefter in en kärve.",
 "hole Ø{0} exactly in the centre":"hål Ø{0} exakt i mitten",
-"in a dust-tight box":"i en dammtät låda",
 "It needs an earthed socket with a residual-current device that suits inverters: ask an electrician.":"Den behöver ett jordat uttag med en jordfelsbrytare som passar omriktare: fråga en elektriker.",
 "its key sits on the lid":"nyckeln sitter på locket",
 "its top is the upper edge of the concave":"ovansidan är slagskons överkant",
@@ -409,4 +408,7 @@
 "Peg drum with a {0} kW motor on {1} V, or a used one on {2} V.":"Piggtrumma med en motor på {0} kW för {1} V, eller en begagnad för {2} V.",
 "single-phase motor on {0} V":"enfasmotor på {0} V",
 "two speeds with step pulleys":"två hastigheter med stegskivor",
-"used three-phase motor on a {0} V socket":"begagnad trefasmotor på ett {0} V-uttag"}
+"used three-phase motor on a {0} V socket":"begagnad trefasmotor på ett {0} V-uttag",
+"connect the motor in delta ({0} × {1} V), wire the emergency stop, the lid switch and both chute switches in series with the coil of the contactor before the inverter, set a braking ramp of {2} s and switch automatic restart off: the drum may only start with the start button of the inverter.":"koppla motorn i triangel ({0} × {1} V), koppla nödstopp, lockbrytare och båda rännbrytarna i serie med spolen till kontaktorn före omriktaren, ställ in en bromsramp på {2} s och stäng av automatisk återstart: trumman får bara starta med omriktarens startknapp.",
+"in a closed box":"i en sluten låda",
+"keeps dust and straw out of the inverter":"håller damm och halm borta från frekvensomriktaren"}

@@ -175,7 +175,6 @@
 "head inside the drum":"kop in de trommel",
 "Hold a tissue behind the channel to see the wind, do the first test of docs/threshing-machine.md and only then feed one sheaf.":"Houd een zakdoekje achter het kanaal om de wind te zien, doe de eerste test uit docs/threshing-machine.md en voer dan pas één schoof in.",
 "hole Ø{0} exactly in the centre":"gat Ø{0} precies in het midden",
-"in a dust-tight box":"in een stofdichte kast",
 "It needs an earthed socket with a residual-current device that suits inverters: ask an electrician.":"Hij heeft een geaard stopcontact nodig met een aardlekschakelaar die geschikt is voor omvormers: vraag een elektricien.",
 "its key sits on the lid":"de sleutel zit op het deksel",
 "its top is the upper edge of the concave":"de bovenkant is de bovenrand van de dorskorf",
@@ -409,4 +408,7 @@
 "Peg drum with a {0} kW motor on {1} V, or a used one on {2} V.":"Pennentrommel met een motor van {0} kW op {1} V, of een gebruikte op {2} V.",
 "single-phase motor on {0} V":"eenfasemotor op {0} V",
 "two speeds with step pulleys":"twee snelheden met trappoelies",
-"used three-phase motor on a {0} V socket":"gebruikte krachtstroommotor op een {0}V-stopcontact"}
+"used three-phase motor on a {0} V socket":"gebruikte krachtstroommotor op een {0}V-stopcontact",
+"connect the motor in delta ({0} × {1} V), wire the emergency stop, the lid switch and both chute switches in series with the coil of the contactor before the inverter, set a braking ramp of {2} s and switch automatic restart off: the drum may only start with the start button of the inverter.":"sluit de motor in driehoek aan ({0} × {1} V), zet noodstop, dekselschakelaar en beide gootschakelaars in serie met de spoel van de magneetschakelaar vóór de regelaar, stel een remtijd van {2} s in en zet automatisch herstarten uit: de trommel mag alleen starten met de startknop van de regelaar.",
+"in a closed box":"in een gesloten kast",
+"keeps dust and straw out of the inverter":"houdt stof en stro uit de frequentieregelaar"}

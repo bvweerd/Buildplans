@@ -18,7 +18,7 @@ export function speeds(p, s) {
 
 // Hardware goes with the part that holds it: these are called inside the assemblies of the frame, so the manual fits it there.
 export function bearings({ b, s }) {
-  for (const e of [-1, 1]) b.hardware({ id: 'flangeBearing25', pos: [e * s.XF, 0, s.za], n: [e, 0, 0], as: [0, 1, 0], size: [130, 60, 25], label: 'flange bearing', explanation: 'on the outside of the bearing rail, 2 bolts M10 with large washers' });
+  for (const e of [-1, 1]) b.hardware({ id: 'flangeBearing25iron', pos: [e * s.XF, 0, s.za], n: [e, 0, 0], as: [0, 1, 0], size: [130, 60, 25], label: 'flange bearing', explanation: 'on the outside of the bearing rail, 2 bolts M10 with large washers' });
 }
 export function motor({ b, s, p }) {
   b.hardware({ id: { single: 'motor15single', power: 'motor15used' }[p.drive] ?? 'motor15three', pos: [s.XF + FACE + 130, 0, MOTOR_BASE], n: [0, 0, 1], as: [1, 0, 0], size: [160, 180, 12], label: 'motor 1.5 kW', explanation: 'bolted with 4 × M8 in slots of 40 mm to tension the belt', colour: '#3f5a73' });
@@ -26,8 +26,11 @@ export function motor({ b, s, p }) {
 /** Inverter and fan controller on the front wall, away from chaff and straw. */
 export function controls({ b, s, p }) {
   const y = -YI - BOARD, zw = (s.midRail + 95 + s.za) / 2;
-  if (p.drive === 'inverter') b.hardware({ id: 'inverter15', pos: [s.XI - 110, y, zw], n: [0, -1, 0], as: [1, 0, 0], size: [230, 170, 130], label: 'frequency inverter', explanation: 'on the front wall, in a dust-tight box; sets the speed of the drum', colour: '#c9ced2' });
-  else b.hardware({ id: 'motorStarter', pos: [s.XI - 110, y, zw], n: [0, -1, 0], as: [1, 0, 0], size: [130, 170, 100], label: 'magnetic starter', explanation: 'on the front wall; emergency stop, lid switch and chute switches in series with its coil', colour: '#c9ced2' });
+  if (p.drive === 'inverter') {
+    b.hardware({ id: 'inverter15', pos: [s.XI - 110, y, zw], n: [0, -1, 0], as: [1, 0, 0], size: [230, 170, 180], label: 'frequency inverter', explanation: 'on the front wall, in a closed box; sets the speed of the drum', colour: '#c9ced2' });
+    b.article('contactor20', 1, 'in the box, before the inverter: emergency stop, lid switch and chute switches in series with its coil');
+    b.article('inverterBox', 1, 'keeps dust and straw out of the inverter');
+  } else b.hardware({ id: 'motorStarter', pos: [s.XI - 110, y, zw], n: [0, -1, 0], as: [1, 0, 0], size: [130, 170, 100], label: 'magnetic starter', explanation: 'on the front wall; emergency stop, lid switch and chute switches in series with its coil', colour: '#c9ced2' });
   b.hardware({ id: 'fanSpeed', pos: [s.XI - 280, y, zw - 20], n: [0, -1, 0], as: [1, 0, 0], size: [80, 80, 60], label: 'speed controller of the fans', explanation: 'on the front wall: more or less wind', colour: '#e4e6e8' });
 }
 

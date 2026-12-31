@@ -124,7 +124,7 @@ function discLayer(b, poly) { sheetPart(b, { name: 'Disc layer', kind: 'birchPly
 function shaft(b, za) {
   for (const s of [-1, 1]) {
     b.hole({ pos: [0, s * (YI + T), za], dir: [0, -s, 0], d: 28, L: T, label: 'shaft hole Ø28' });
-    b.hardware({ id: 'flangeBearing25', pos: [0, s * (YI + T), za], n: [0, s, 0], as: [1, 0, 0], size: [130, 60, 25], label: 'flange bearing', explanation: 'on the outside of the housing, bolted through the boards with a large washer' });
+    b.hardware({ id: 'flangeBearing25iron', pos: [0, s * (YI + T), za], n: [0, s, 0], as: [1, 0, 0], size: [130, 60, 25], label: 'flange bearing', explanation: 'on the outside of the housing, bolted through the boards with a large washer' });
   }
   const y1 = YI + T + 55;
   roundShape(b, 'Shaft Ø25', [0, -YI - T - 30, za], 1, 12.5, 2 * (YI + T) + 100, STEEL);
