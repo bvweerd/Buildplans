@@ -65,7 +65,7 @@ function hatchHardware(b, A, { X, Xi, yf, zh, L }, { kg, cg }, hx, open) {
   const F = axes(b, { o: [0, yf - GAP, zh], v: [0, -1, 0] }), foot = [-(GAP + 45), -FOOT], ball = [-23, -STUD], sF = [-(GAP + 45), -STAY], sH = [-23, -STAY];
   const g = hatchSprings({ kg, cg, a: [-foot[0], foot[1]], l: [-ball[0], ball[1]], arm: L - 60, open: OPEN });
   for (const s of [-1, 1]) {
-    const put = (R, x, [v, w], id, label, explanation) => b.hardware({ id, pos: R.p(s * x, v, w), n: [-s * (R === F ? 1 : -1), 0, 0], as: R.d(0, 0, 1), size: [40, 30, 4], label, explanation });
+    const put = (R, x, /** @type {number[]} */ [v, w], id, label, explanation) => b.hardware({ id, pos: R.p(s * x, v, w), n: [-s * (R === F ? 1 : -1), 0, 0], as: R.d(0, 0, 1), size: [40, 30, 4], label, explanation });
     put(F, Xi, foot, 'gasSpring785', 'gas spring, foot with ball stud', `gas spring ${g.F} N, ${HATCH_SPRING.out} mm between the ball studs, stroke ${HATCH_SPRING.stroke} mm; thin rod down when the hatch is shut`);
     put(A, Xi - 35, ball, 'ballStud', 'ball stud of the gas spring (hatch)', 'plate with 2 bolts M6 through the spring block');
     const pF = F.p(s * (Xi - 23), ...foot), pA = A.p(s * (Xi - 23), ...ball);

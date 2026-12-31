@@ -11,7 +11,7 @@ import { FREE, frontRail, hutSizes, LOW, rearWorktop, S, shell, shellStrength } 
 
 export default {
   id: 'kamadoHut', name: 'Kamado hut with a hatch', sv: 'Grillskjul för kamado med lucka', category: 'Yard & outdoor living', outside: true,
-  description: 'Closed outdoor kitchen as a small hut: a kamado sunk in the worktop, a cabinet beside it, dark boarded walls and a lean-to roof. The hatch in front swings up on two gas springs and becomes an awning; shut, everything is dry and locked.',
+  description: 'Closed outdoor kitchen as a small hut: a kamado sunk in the worktop, a cabinet beside it, dark boarded walls and a lean-to roof. The hatch in front swings up on two gas springs and becomes an awning; shut, the worktop and the kamado stand dry and out of sight.',
   parameters: [
     ...kamadoParameters(),
     { id: 'side', label: 'Worktop and cabinet', group: 'Layout', type: 'choice', defaultValue: 'left', options: [{ value: 'left', label: 'Left of the kamado' }, { value: 'right', label: 'Right of the kamado' }] },
@@ -82,7 +82,7 @@ function texts(b, p, h, g, w) {
   b.message('info', 'The grey boards keep an air gap behind them: do not fill it. Leave the slits with insect mesh under the roof open; warm, moist air leaves there.');
   reportPermit(b, { m2: (R.width * R.depth) / 1e6, ridge: R.zMax });
   b.article('pavingSlab', k.posts.length * 2, 'under the posts of the kitchen');
-  if (p.colour === 'dark') b.article('blackStain', Math.ceil((b.parts.filter((d) => d.colour).reduce((t, d) => t + (d.w * d.l * 2.2) / 1e6, 0) * 2) / 8 / 2.5), 'wall boards and hatch boards all round, before they go on; two coats');
+  if (p.colour === 'dark') b.article('blackStain', Math.ceil((b.parts.filter((d) => d.colour).reduce((t, d) => t + ((volume(d) / d.t) * 2.2) / 1e6, 0) * 2) / 8 / 2.5), 'wall boards and hatch boards all round, before they go on; two coats');
   sizes(b, h, g, p.hatch === 'open');
   steps(b, w.door);
 }
@@ -105,6 +105,6 @@ function sizes(b, h, g, open) {
   b.size('front', [-X, 0, 0], [X, 0, 0], 'h', 'lower', 1); b.size('front', [-k.e - xc, 0, 0], [k.e - xc, 0, 0], 'h', 'lower', 0);
   b.size('front', [-X, 0, 0], [-X, 0, H], 'v', 'left', 0); b.size('front', [-X, 0, 0], [-X, 0, zR(yf)], 'v', 'left', 1);
   b.size('side', [0, yf, 0], [0, Yo, 0], 'h', 'lower', 0);
-  b.size('side', [0, Yo, H - m.low], [0, Yo, H], 'v', 'right', 0); b.size('side', [0, Yo, 0], [0, Yo, zR(Yo)], 'v', 'right', 1);
-  if (open) { b.size('side', [0, yf - g.out, 0], [0, yf, 0], 'h', 'lower', 0); b.size('side', [0, yf - g.out, 0], [0, yf - g.out, zh - h.L * 0.087], 'v', 'left', 0); }
+  b.size('side', [0, Yo, H - m.low], [0, Yo, H], 'v', 'left', 0); b.size('side', [0, Yo, 0], [0, Yo, zR(Yo)], 'v', 'left', 1);
+  if (open) { b.size('side', [0, yf - g.out, 0], [0, yf, 0], 'h', 'lower', 0); b.size('side', [0, yf - g.out, 0], [0, yf - g.out, zh - h.L * 0.087], 'v', 'right', 0); }
 }

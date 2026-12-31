@@ -20,8 +20,11 @@ export function hutSizes(p, k) {
   const head = (p.headroom - low * Math.cos(OPEN)) / (1 - Math.cos(OPEN)), hot = k.H + dome.high + FREE + CB + (Math.min(dome.back, Yi) - yf) * TAN - 75;
   const zh = Math.ceil(Math.max(head, hot)), zR = (y) => zh + 75 - (y - yf) * TAN;            // zh: hinge line of the hatch
   const q = (0.8 * Number(p.snow) + 0.35) * 1e-3, field = 2 * Xi + POST, line = q * ((Yo - yf) / 2 + 150);
-  const hb = [145, 170, 195].find((h) => fits(h - 5, S, field, line, 1.5, outdoors(h))) ?? 195;
-  const n = Math.max(2, Math.ceil((2 * Xi + 2 * WALL - S) / 600)), x0 = -Xi - WALL, xs = Array.from({ length: n + 1 }, (_, i) => x0 + (i * (2 * Xi + 2 * WALL - S)) / n);
+  const hb = [145, 170, 195].find((h) => fits(h - 5, S, field, 0.8 * line, 1.5, outdoors(h))) ?? 195;
+  const wide = 2 * Xi + 2 * WALL - S;
+  let n = Math.max(2, Math.ceil(wide / 600));
+  while (n < 10 && !fits(HR, S, Yo - yf - S, (q * wide) / n, 1.5, outdoors(HR))) n++;
+  const x0 = -Xi - WALL, xs = Array.from({ length: n + 1 }, (_, i) => x0 + (i * wide) / n);
   return { k, Xi, X: Xi + POST, yf, Yi, Yo, zh, zR, hb, xs, q, line, field, L: zh - low, raised: hot > head + 1, xc: (k.xe[0] + k.xe[1]) / 2, s: k.sides[0].s, dark: p.colour === 'dark' ? { colour: '#2c2d2e' } : {} };
 }
 
@@ -89,7 +92,7 @@ function sideWall(b, h, s) {
   for (const f of [0.1, 0.37, 0.63, 0.9]) { const y = a + f * L; for (const e of [0, 14]) b.screw({ pos: [s < 0 ? x0 + 12 + 18 : x0 + 58 - 18, y + e, zu(y + e)], dir: [0, 0, 1], through: S / COS, receive: HR, insertion: 45, type: 'structuralScrew5', label: 'top rail–end rafter (from below)' }); }
   // boards: whole rows, and a last one cut along the filler rail of the roof
   const hv = HR / COS, zS = (y) => zR(y) + hv - Math.min(95, hv - 5) - 2, zEnd = zS(Yi) - Math.min(42, 118 - (zS(a) - zS(Yi))), A = axes(b, { o: [s * (Xi + WALL), 0, 0], u: [0, 1, 0], v: [s, 0, 0] });
-  const extra = { groups: ['panel'], remark: 'tongue and groove, tongue up', ...dark }, o = { size: '20x120', s: [a, Yi], surface: 0, side: 1, gap: 0, outside: true, extra, filter: /^Wall stud/ };
+  const extra = { groups: ['panel'], remark: 'tongue and groove, tongue up', ...dark }, o = { size: '20x120', s: /** @type {[number, number]} */ ([a, Yi]), surface: 0, side: 1, gap: 0, outside: true, extra, filter: /^Wall stud/ };
   panel(A, { ...o, name: 'Wall board', r: [LOW - 15, zEnd], distribution: 'equal', visible: 'front', label: 'stud–wall board' });
   const poly = clip([[a, zEnd], [Yi, zEnd], [Yi, zEnd + 200], [a, zEnd + 200]], [TAN, 1], zS(0)), w = zS(a) - zEnd;
   A.part('Wall board, top', '20x120', poly.map(([y, z]) => [y, 0, z]), [0, 1, 0], [1, 0, 0], { ...extra, visible: 'front', rip: w, ripCuts: 1, remark: 'cut along the roof' });
@@ -130,7 +133,7 @@ function linings(b, h) {
   const xw = bay > 0 ? Xi - CB : -Xi, zs = (y) => zR(y) - CB - 4;
   b.cladding({ name, poly: [[xw, y0, za], [xw, Yi - CB, za], [xw, Yi - CB, zs(Yi - CB)], [xw, y0, zs(y0)]], n: [1, 0, 0], as: [0, 1, 0], t: CB, kg: kg(1), ...grey });
   b.cladding({ name, poly: [[x0, y0, zR(y0)], [xe, y0, zR(y0)], [xe, Yi, zR(Yi)], [x0, Yi, zR(Yi)]], n: [0, -TAN * COS, -COS], as: [1, 0, 0], t: CB, kg: kg(2), ...grey });
-  b.article('cementBoard', Math.ceil(m2.reduce((t, x) => t + x, 0) * 11) / 10, 'behind, beside and above the kamado; stainless screws in holes 3 mm larger');
+  b.article('cementBoard', Math.ceil(m2.reduce((t, x) => t + x, 0) * 2.2) / 2, 'behind, beside and above the kamado; stainless screws in holes 3 mm larger');
 }
 
 /** Rear part of the worktop on bearers between the kitchen and the rear wall; it ties the two together. */
@@ -149,7 +152,7 @@ export function rearWorktop(b, h) {
     for (const [dy, dx] of [[125, -8], [180, 8]]) b.screw({ pos: [x + dx, yi + dy, z], dir: [0, 0, 1], through: 70, receive: 34, insertion: 20, type: 'structuralScrew5', label: 'bearer–worktop board (from below)' });
   }
   const m = Math.ceil((2 * Xi - S) / 600);
-  for (let i = 0; i <= m; i++) for (const [dx, dz] of [[14, 10], [31, 60]]) b.screw({ pos: [-Xi + (i * (2 * Xi - S)) / m + dx, y1, z + dz], dir: [0, 1, 0], ...T5('rear ledge–wall stud (from the front)', { receive: WALL, insertion: 50 }) });
+  for (let i = 0; i <= m; i++) for (const [dx, dz] of [[14, 12], [31, 46]]) b.screw({ pos: [-Xi + (i * (2 * Xi - S)) / m + dx, y1, z + dz], dir: [0, 1, 0], ...T5('rear ledge–wall stud (from the front)', { receive: WALL, insertion: 50 }) });
   b.block({ name: 'Worktop board', section: '34x145', groups: ['deckingBoards'], min: [-Xi + 3, yi + 100, zu], max: [Xi - 3, Yi - 3, H], visible: 'upper', remark: 'planed smooth, edges rounded' });
   const n = Math.ceil((2 * Xi - 240) / 400);
   for (let i = 0; i <= n; i++) for (const d of [12, 32]) b.screw({ pos: [-Xi + 120 + (i * (2 * Xi - 240)) / n + d, y1 + d, z], dir: [0, 0, 1], through: 70, receive: 34, insertion: 20, type: 'structuralScrew5', label: 'rear ledge–worktop board (from below)' });
@@ -163,8 +166,9 @@ export function frontRail(b, h) {
   for (const x of k.posts) for (const [dx, z] of [[14, 20], [31, 50]]) b.screw({ pos: [x + dx - xc, -yi + 70, LOW + z], dir: [0, -1, 0], through: 70, receive: S, insertion: 30, type: 'structuralScrew5', label: 'post–front bottom rail (from inside)' });
 }
 
+/** Point loads in the middle that give the moment of the spread load (beam) or a little more (rafter). */
 export function shellStrength(b, h) {
-  const P = 0.625 * h.line * h.field, sp = h.xs[1] - h.xs[0], D = h.Yo - h.yf - S;
+  const P = 0.5 * h.line * h.field, sp = h.xs[1] - h.xs[0], D = h.Yo - h.yf - S;
   b.bending({ name: 'Front beam (snow)', L: h.field, t: h.hb - 5, w: S, P, grade: 'C24', duration: 'medium', consequence: 'high' });
   b.bending({ name: 'Roof rafter (snow)', L: D, t: HR, w: S, P: 0.625 * h.q * sp * D, duration: 'medium', consequence: 'high' });
 }
