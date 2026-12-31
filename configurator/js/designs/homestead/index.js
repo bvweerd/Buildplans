@@ -12,6 +12,7 @@ import threshingBox from './threshingBox.js';
 import winnower from './winnower.js';
 import threshingMachine from './threshingMachine/index.js';
 import grainDryer from './grainDryer.js';
+import grainDehuller from './grainDehuller.js';
 import grainMill from './grainMill.js';
 import seedDrill from './seedDrill.js';
 import wheelHoe from './wheelHoe.js';
@@ -31,4 +32,4 @@ import batteryCabinet from './batteryCabinet.js';
 import compostToilet from './compostToilet.js';
 import rootCellar from './rootCellar.js';
 
-export const designs = [milkingStand, hayBox, jarShelf, wormBin, brooder, incubator, butcherTable, fruitPress, fruitMill, threshingBox, winnower, threshingMachine, grainDryer, grainMill, seedDrill, wheelHoe, butterChurn, rootCutter, uncappingTable, honeyExtractor, compostSieve, feedTrough, solarDryer, smoker, chickenTractor, pigHouse, rainTower, solarCollector, batteryCabinet, compostToilet, rootCellar];
+export const designs = [milkingStand, hayBox, jarShelf, wormBin, brooder, incubator, butcherTable, fruitPress, fruitMill, threshingBox, winnower, threshingMachine, grainDryer, grainDehuller, grainMill, seedDrill, wheelHoe, butterChurn, rootCutter, uncappingTable, honeyExtractor, compostSieve, feedTrough, solarDryer, smoker, chickenTractor, pigHouse, rainTower, solarCollector, batteryCabinet, compostToilet, rootCellar];
