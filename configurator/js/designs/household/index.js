@@ -2,5 +2,6 @@
 import aquariumStand from './aquariumStand.js';
 import coatStand from './coatStand.js';
 import litterBoxCabinet from './litterBoxCabinet.js';
+import standingDesk from './standingDesk.js';
 
-export const designs = [coatStand, aquariumStand, litterBoxCabinet];
+export const designs = [coatStand, aquariumStand, litterBoxCabinet, standingDesk];
