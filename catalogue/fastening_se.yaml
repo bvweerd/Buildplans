@@ -527,6 +527,15 @@ hardware:   # Byggmax 2026-11-30 (krok-och-ogla, katting, vinkeljarn); "från" p
   loomRatchet: {name: "Ratchet wheel Ø150 mm with 20 teeth and a square hole 70 mm, 18 mm birch plywood, laser-cut, with pawl and bolt M8 × 90", name_sv: "Spärrhjul Ø150 mm med 20 kuggar och fyrkantshål 70 mm, laserskuret i 18 mm björkplywood, med spärrhake och skruv M8x90", price_st: 249, remark: "estimate 2026-12-31; can also be cut with a jigsaw from an offcut"}
   beamPin20: {name: "Steel pin Ø20 × 130 mm with a spring pin Ø5 × 60", name_sv: "Ståltapp Ø20 × 130 mm med rörpinne Ø5 × 60", price_st: 45, remark: "estimate 2026-12-31 (steel merchant)"}
   windingRod: {name: "Hardwood rod Ø27 × 450 mm (broomstick), to turn the beams", name_sv: "Rundstav av lövträ Ø27 × 450 mm (kvastskaft), för att vrida bommarna", price_st: 39, remark: "estimate 2026-12-31"}
+  # loose boxes for horses
+  stableTube: {name: "Steel tube 3/4 inch (Ø26.9 × 2.65), hot-dip galvanised, per m", name_sv: "Stålrör 3/4 tum (Ø26,9 × 2,65), varmgalvaniserat, per m", price_st: 79, remark: "estimate 2026-12-31 (sold in 6 m)"}
+  steelPin10: {name: "Steel pin Ø10 × 80, sawn from round bar", name_sv: "Stålsprint Ø10 × 80, kapad av rundstång", price_st: 4, remark: "estimate 2026-12-31"}
+  steelAngle30: {name: "Steel angle 30 × 30 × 2, galvanised, with screw holes, per m", name_sv: "Vinkelprofil stål 30 × 30 × 2, förzinkad, med skruvhål, per m", price_st: 65, remark: "estimate 2026-12-31"}
+  stableRail: {name: "Sliding door rail type 30 with wall brackets and stops, per m", name_sv: "Löpskena typ 30 med väggfästen och stopp, per m", price_st: 330, remark: "Bauhaus 2026-12-31 (rail 3 m 789 kr; brackets estimated)"}
+  stableRoller: {name: "Roller type 30 with door strap for a stable, max. 90 kg each", name_sv: "Rullapparat typ 30 med dörrbeslag för stall, max 90 kg/st", price_st: 768, remark: "Bauhaus 2026-12-31 (489 + 279 kr)"}
+  stableGuide: {name: "Floor guide for a stable sliding door", name_sv: "Golvstyrning för stalldörr", price_st: 149, remark: "estimate 2026-12-31"}
+  stableLatch: {name: "Stable latch with spring and keeper, safe for horses", name_sv: "Boxlås med fjäder och bleck, hästsäkert", price_st: 249, remark: "estimate 2026-12-31 (Habo 5210 bolt 192 kr)"}
+  stableHinge: {name: "Hinge plate for a stable door with pin Ø16, bolted", name_sv: "Gångjärn för boxdörr med tapp Ø16, bultat", price_st: 179, remark: "estimate 2026-12-31"}
 
 other:
   glueLine_outside: {name: "Exterior wood glue D3", content_ml: 750, price: 79.95, ml_per_connection: 5}
