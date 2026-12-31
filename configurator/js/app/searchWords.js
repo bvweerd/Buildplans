@@ -121,6 +121,7 @@ export const SEARCH_WORDS = {
   heatPumpCover: { en: 'heat pump cover, air source unit screen', nl: 'warmtepompombouw, warmtepomp, airco ombouw', sv: 'värmepumpsskydd, värmepump, luftvärmepump' },
   mowerGarage: { en: 'robot mower garage, lawn mower shelter', nl: 'garage voor robotmaaier, grasmaaier', sv: 'garage till robotgräsklippare, robotklippare' },
   mailboxStand: { en: 'mailbox stand, letterbox post, post box', nl: 'brievenbusstandaard, brievenbus, postbus', sv: 'brevlådeställ, brevlåda, postlåda' },
+  camperConversion: { en: 'camper module, camper box, van conversion, campervan, bed platform for a van, slide-out kitchen, camping', nl: 'campermodule, camperbox, buscamper, camperombouw, bed in bus, bestelbus, uitschuifkeuken, kamperen', sv: 'campinginredning, campingbox, skåpbil, husbil, vanlife, säng i skåpbil, utdragbart kök, camping' },
   trailerCover: { en: 'light cover for a trailer, trailer canopy, tarpaulin frame, box trailer, moving house, removal, tarp', nl: 'lichte huif voor een aanhanger, aanhangwagen, opbouw, zeil, verhuizing, verhuizen, bakwagen, dekzeil', sv: 'kapellställning till släpvagn, kapell, släp, presenning, flytt, flytta, släpkärra' },
   gardenCart: { en: 'garden hand cart, wagon, wheelbarrow', nl: 'handkar voor de tuin, bolderkar, kruiwagen', sv: 'trädgårdskärra, handkärra, dragkärra, skottkärra' },
 
