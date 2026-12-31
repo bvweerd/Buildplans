@@ -6,9 +6,11 @@ machines has been built yet; prices of bought parts are estimates. Threshing: [t
 | Work | Design |
 |---|---|
 | sowing | `seedDrill` |
-| weeding | `wheelHoe` |
+| weeding; earthing up potatoes | `wheelHoe`, with a stirrup hoe or a ridging body |
+| lifting potatoes | `potatoFork` |
 | threshing and cleaning | `threshingMachine`, or by hand `threshingBox` and `winnower` |
 | drying and keeping | `grainDryer` |
+| husks off oats and spelt | `grainDehuller`, then the `winnower` |
 | flour | `grainMill` |
 | feed beets | `rootCutter` |
 | butter | `butterChurn` |
@@ -56,3 +58,38 @@ The **lever knife** is for a few animals: flat steel on a bolt along the end of 
 Hard beet asks ± 400 N at the edge, ± 13 kg at the grip. The steel (50 × 4) then bends at ± 26 N/mm², so plain S235 is enough; it only
 needs sharpening more often than tool steel. The feet reach under the grip, otherwise pushing down tips it. The pusher stops 25 mm
 before the knife, so your hand stays outside the trough. It gives slices; a second cut makes strips.
+
+## Dehuller
+
+Three ways, and why it became the first:
+
+- **Impact** (a rotor throws the grain against rubber). The [Tiny Oat Collider](https://seedsovereignty.info/home/free-resources/seed-production/seed-processing/tiny-oat-collider-oat-dehuller-project/)
+  (open design, CC BY) was built and tested twice: plywood rotor with 12 channels straight on a 0.25 kW motor of ± 3000 rpm, 1.5 kg/min,
+  ± 90 % clean in 3 to 6 passes, oats at 16 % moisture. A ring of polyurethane of 90 shore worked better than steel, and speed control was
+  hardly used, so no inverter. Spelt comes out of its husk by impact too: in a [laboratory device with compressed air](https://diebodenkultur.boku.ac.at/volltexte/band-49/heft-3/graeber.pdf)
+  nearly completely, with less than 1 % broken at 13–16 % moisture.
+- **Rubber disc in a hand mill**: cheap and gentle, but [± 2 kg per hour](https://eorganic.org/node/13028) and the disc wears.
+- **Hammers in a screen**: the [farm-built machine](https://projects.sare.org/project-reports/fne11-731/) for spelt works very well, at 7.5 kW and $13,000.
+
+Speed: a grain leaves straight channels at ± 1.25 × the speed of the rim (friction 0.3). Ø200 at 2800 rpm = 29 m/s at the rim, ± 37 m/s for the
+grain; for rice [37.5–40 m/s](https://www.mdpi.com/2077-0472/15/22/2380) is best. An oat dehuller [broke spelt](https://eorganic.org/node/13028)
+until it ran much slower, hence Ø160 (23 and ± 29 m/s) for spelt. **That rotor is unproven**, like the throughput.
+[Moister oats break less but keep more husks](https://journal.fi/afs/article/view/5771): 9 % of the grains at 10.4 % moisture, 25 % at 15.4 %.
+
+The rotor turns clockwise, so grain that leaves at the bottom flies square against the chute, which is the lower left side of the ring.
+
+Safety: the rotor weighs ± 1 kg and holds ± 250 J, as much as a brick of 2.5 kg that falls from a roof 10 m high. Stress from turning is below
+1 N/mm², and a bolt holds each wedge (± 120 N) without the glue as well. Round it stand 45 mm of timber and the rubber, held by plates that only
+come off with a spanner. Reach (EN ISO 13857): a round opening up to 40 mm asks 120 mm, the pipe is ± 300 mm long; mesh of 19 mm asks 120 mm, the
+outlet has 250 mm.
+
+## Potatoes
+
+**Earthing up** by hand is normal: ridging bodies for wheel hoes are [sold everywhere](https://growhoss.com/products/plow-set). A person pushes 150–250 N for
+a longer time; turning a strip of loose soil of ± 100 cm² takes about 200 N (20 kN/m², light soil). So light soil, 3 to 5 cm at a time.
+
+**Lifting with a pushed tool does not work**: a share under the ridge moves a strip of 40 × 20 cm, 2 to 4 kN, more than ten times what a person
+can push. So a fork that uses body weight. Shops sell a [harvest fork with 9 tines at 2 inches](https://www.johnnyseeds.com/p-5484-johnnys-520-broadfork.aspx)
+and broadforks with 5 tines for € 118–280. This one has round steel of 16 mm at 58 mm (42 mm between them).
+300 N on the handles gives ± 330 Nm at the bar: spread over all tines that is ± 90 N/mm² (S235), on one tine it is far beyond yielding,
+hence the warning about stones. A fork with four forged tines is the tool for stony ground.
