@@ -13,6 +13,7 @@
 "ring-shank nails per strip end":"kamnagels per stripeind",
 "on the plumb rafter ends":"op de loodrechte sparkoppen",
 "top cut under the roof slope":"bovenkant schuin onder het dakvlak gezaagd",
+"between the rafters on the top rail":"tussen de kepers op de bovenregel",
 "outside of the walls":"buitenkant van de wanden",
 "the slit above it is the ventilation":"de spleet erboven is de ventilatie",
 "tops ripped to the roof pitch":"bovenkanten op de dakhelling gezaagd",
@@ -89,6 +90,7 @@
 "with this snow load a header of {0} × {1} × {2} mm does not span further.":"bij deze sneeuwlast overspant een overligger van {0} × {1} × {2} mm niet meer.",
 "Footings below the frost line":"Poeren onder de vorstgrens",
 "on the rafter ends":"op de spantkoppen",
+"staple insect mesh over the slit above it":"niet insectengaas over de spleet erboven",
 "top planed along the roof slope":"bovenkant langs de dakhelling geschaafd",
 "wind {0} kN up":"wind {0} kN omhoog",
 "to the outside of the posts":"tot de buitenkant van de palen",
@@ -112,4 +114,5 @@
 "high at the front":"hoog aan de voorkant",
 "rack laths crossed":"gekruiste roosterlatten",
 "on the outside of the posts":"aan de buitenkant van de staanders",
-"rails on the outside":"regels aan de buitenkant"}
+"rails on the outside":"regels aan de buitenkant",
+"against the end rafter":"tegen de buitenste dakspar"}

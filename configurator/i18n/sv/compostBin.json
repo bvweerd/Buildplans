@@ -1,6 +1,4 @@
-{"clear of the ground":"fritt från marken",
-"Sockets and switches":"Uttag och strömbrytare",
-"Capping rails on top":"Täckreglar ovanpå",
+{"Capping rails on top":"Täckreglar ovanpå",
 "Firring strip":"Fallregel",
 "Built-up area {0} m²":"Byggnadsarea {0} m²",
 "Build the end walls and dividers flat on the ground: {0} posts, boards with {1} mm gap (a batten as spacer), {2} screws per post.":"Bygg gavlarna och mellanväggarna plant på marken: {0} stolpar, brädor med {1} mm springa (en läkt som distans), {2} skruvar per stolpe.",
@@ -214,4 +212,5 @@
 "Scoop every day":"Skopa varje dag",
 "With the lid open":"Med locket öppet",
 "Weight that folds":"Vikt som fälls",
-"Folds up":"Fälls upp"}
+"Folds up":"Fälls upp",
+"from post to post":"från stolpe till stolpe"}

@@ -18,7 +18,6 @@
 "Bolster":"Tvärbalk",
 "top sawn to the slope":"toppen sågad till lutningen",
 "head sunk":"skallen försänkt",
-"Heaviest carcass":"Tyngsta slaktkropp",
 "an animal of {0} kg leaning on it":"ett djur på {0} kg som lutar sig mot den",
 "brakes":"bromsar",
 "This gives slices.":"Det här ger skivor.",
@@ -176,5 +175,4 @@
 "The lid is too heavy or too low for shop gas springs.":"Locket är för tungt eller för lågt för gasfjädrar från butik.",
 "post {0} mm above it":"stolpen {0} mm ovanför",
 "castors with brakes":"länkhjul med broms",
-"Door guides":"Dörrstyrning",
-"guides":"styrreglar"}
+"The scale should read about {0} kg.":"Vågen ska visa ungefär {0} kg."}

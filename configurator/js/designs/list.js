@@ -210,6 +210,7 @@ export const LIST = [
   {"id":"kamadoKitchen","name":"Outdoor kitchen for a kamado","sv":"Utekök för kamado","category":"Yard & outdoor living","file":"yard/kamadoKitchen.js"},
   {"id":"kamadoCart","name":"Mobile kamado kitchen with a big lid","sv":"Mobilt utekök för kamado med stort lock","category":"Yard & outdoor living","file":"yard/kamadoCart.js"},
   {"id":"camperConversion","name":"Removable camper module for a van","sv":"Lös campinginredning till skåpbil","category":"Yard & outdoor living","file":"yard/camperConversion.js"},
+  {"id":"kamadoHut","name":"Kamado hut with a hatch","sv":"Grillskjul för kamado med lucka","category":"Yard & outdoor living","file":"yard/kamadoHut.js"},
   {"id":"mudKitchen","name":"Mud kitchen","sv":"Utekök för barn","category":"Play","file":"children/mudKitchen.js"},
   {"id":"playKitchen","name":"Play kitchen","sv":"Barnkök","category":"Play","file":"children/playKitchen.js"},
   {"id":"dollHouse","name":"Doll's house (1:12)","sv":"Dockskåp","category":"Play","file":"children/dollHouse.js"},
@@ -472,6 +473,8 @@ export const MODULES = [
   "rack.js",
   "swingBench.js",
   "table.js",
+  "yard/kamadoHatch.js",
+  "yard/kamadoHutShell.js",
   "yard/kamadoLid.js",
 ];
 
@@ -716,7 +719,8 @@ export const NEEDS = {
   "yard/gardenToolCabinet.js": [16,45,73,5,17,48,11,71,36,52],
   "yard/greenhouseBench.js": [5,11,45,16],
   "yard/harvestWashTable.js": [5,40,45,16],
-  "yard/kamadoCart.js": [37,45,53,128,5,17,41,22,48,16,11,71,36,52],
+  "yard/kamadoCart.js": [37,45,53,130,5,17,41,22,48,16,11,71,36,52],
+  "yard/kamadoHut.js": [37,43,45,46,74,128,129,5,17,41,53,22,130,6,39,16,11,71,36,48,52],
   "yard/kamadoKitchen.js": [37,45,5,17,41,53,16,11,71,36],
   "yard/soilSieve.js": [5,45,16],
   "yard/trailerCover.js": [45],

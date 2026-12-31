@@ -13,6 +13,7 @@
 "ring-shank nails per strip end":"ankarspik per bandände",
 "on the plumb rafter ends":"på de lodräta sparrändarna",
 "top cut under the roof slope":"överkanten snedsågad under takfallet",
+"between the rafters on the top rail":"mellan sparrarna på överregeln",
 "outside of the walls":"väggarnas utsida",
 "the slit above it is the ventilation":"springan ovanför är ventilationen",
 "tops ripped to the roof pitch":"ovansidor sågade till taklutningen",
@@ -89,6 +90,7 @@
 "with this snow load a header of {0} × {1} × {2} mm does not span further.":"med den här snölasten klarar en bärlina på {0} × {1} × {2} mm inte längre spännvidd.",
 "Footings below the frost line":"Plintar under tjäldjupet",
 "on the rafter ends":"på takstolsändarna",
+"staple insect mesh over the slit above it":"häfta insektsnät över springan ovanför",
 "top planed along the roof slope":"ovankanten hyvlad efter taklutningen",
 "wind {0} kN up":"vind {0} kN uppåt",
 "to the outside of the posts":"till stolparnas utsida",
@@ -112,4 +114,5 @@
 "high at the front":"hög framtill",
 "rack laths crossed":"korsade gallerribbor",
 "on the outside of the posts":"på utsidan av stolparna",
-"rails on the outside":"reglar på utsidan"}
+"rails on the outside":"reglar på utsidan",
+"against the end rafter":"mot den yttersta takbjälken"}
