@@ -153,7 +153,7 @@ function partition(k, { x }) {
   b.article('steelPin10', 3 * (rows - 1), 'between the planks of a partition, so three planks share a kick');
   const open = p.partition === 'open';
   A.block('Partition capping', '45x145', [-HALF, y0, zc], [HALF, y1, zc + T], { remark: 'round over the edges (r 5)' });
-  for (const s of [-1, 1]) for (const y of [y0 + 35, y1 - 35]) screw(b, 'structuralScrew5', A.p(s * (T + 1), y, zc + T), [0, 0, -1], T, 200, 55, 'capping–plank guide');
+  for (const s of [-1, 1]) for (const y of [y0 + 18, y0 + 52, y1 - 52, y1 - 18]) screw(b, 'structuralScrew5', A.p(s * (T + 1), y, zc + T), [0, 0, -1], T, 200, 55, 'capping–plank guide');
   for (let j = 1, m = Math.ceil((y1 - y0) / 500); j < m; j++) screw(b, 'structuralScrew5', A.p(j % 2 ? 9 : -9, y0 + (j * (y1 - y0)) / m + 38, zc + T), [0, 0, -1], T, BW, 55, 'capping–partition plank');
   for (const s of [-1, 1]) edging(k, 'Steel angle', [x + s * HALF - (s > 0 ? 30 : 0), y0, zc + T], [x + s * HALF + (s > 0 ? 0 : 30), y1, zc + T + 2]);
   if (!open) barsBetween(k, 1, y0, y1, x, zc + T, zt + T);
@@ -169,6 +169,7 @@ function front(k, i) {
   b.block({ name: 'Long jamb piece', section: '45x95', rip: 90, ripCuts: 1, min: [xj + 2 * T, 0, 0], max: [x0, YI, zt], remark: 'behind the header, up to the top plate' });
   for (const f of [0.05, 0.2, 0.4, 0.6, 0.8, 0.96]) b.bolt({ pos: [xj, 45, f * zh], dir: [1, 0, 0], clamp: JW, d: 10, label: 'jamb pieces (round head in the doorway)' });
   b.hardware({ id: 'footingAnchor40', pos: [xj + 2 * T, YO + 21, 45], n: [1, 0, 0], as: [0, 0, 1], size: [90, 40, 2.5], label: 'floor anchor', explanation: 'beside the jamb in the recess of the front: 4 anchor screws 5 × 35 in the wood, 1 concrete screw 10 × 80 in the floor' });
+  if (k.sliding) b.hardware({ id: 'stableGuide', pos: [xj + 45, YO, 32], n: [0, -1, 0], as: [1, 0, 0], size: [70, 60, 6], label: 'floor guide', explanation: 'steel guide that grips round the bottom of the door on both sides, on the jamb and the floor; fit it when the door hangs' });
   b.block({ name: 'Floor sill', section: '45x45', groups: ['pressureTreated'], min: [x0, T, 0], max: [x1, YI, T], remark: 'on a strip of roofing felt' });
   for (const x of [x0 + 120, x1 - 120]) b.hole({ pos: [x, 1.5 * T, T], dir: [0, 0, -1], d: 8, L: T, label: 'concrete screw 10 × 80 into the floor' });
   const ribs = x1 - x0 > 1500 ? [(x0 + x1) / 2 - 35] : [];
@@ -196,9 +197,9 @@ function overhead(k) {
     const a = lines[i], c = lines[i + 1], xa = a.wall ? a.l : i ? a.x : a.l, xb = c.wall ? c.r : i < n - 1 ? c.x : c.r, xj = a.r + door;
     b.block({ name: 'Front header', section: '45x145', min: [xa, YO, zh], max: [xb, 0, zt], remark: 'joints in the middle of a post' });
     b.block({ name: 'Top plate', section: '45x145', min: [xa, YO, zt], max: [xb, YO + PW, zt + T], remark: 'joints in the middle of a post' });
-    for (const x of [xa + 30, xb - 30]) {
-      for (const dz of [35, 110]) screw(b, 'structuralScrew5', [x, YO, zh + dz], [0, 1, 0], T, 2 * T, 70, 'header–post');
-      for (const y of [22, 68]) screw(b, 'structuralScrew6', [x, y, zt + T], [0, 0, -1], T, 300, 95, 'top plate–post');
+    for (const [x, s] of [[xa, 1], [xb, -1]]) {
+      for (const dz of [35, 110]) screw(b, 'structuralScrew5', [x + s * 36, YO, zh + dz], [0, 1, 0], T, 2 * T, 70, 'header–post');
+      for (const y of [22, 68]) for (const e of [20, 52]) screw(b, 'structuralScrew6', [x + s * e, y, zt + T], [0, 0, -1], T, 300, 95, 'top plate–post');
     }
     for (const dz of [35, 110]) screw(b, 'structuralScrew5', [xj + 2.5 * T, YO, zh + dz], [0, 1, 0], T, YI, 70, 'header–long jamb piece');
     for (const y of [22, 68]) screw(b, 'structuralScrew6', [xj + 2.5 * T, y, zt + T], [0, 0, -1], T, 300, 95, 'top plate–long jamb piece');
@@ -242,7 +243,7 @@ function leaf(k, { x0, x1, z0, z1, yo }) {
   for (let r = 0; r < rows; r++) {
     const z = T + r * (BW + G);
     b.block({ name: 'Door plank', section: bs, min: [x0, yi, z], max: [x1, y2, z + BW], visible: 'front', remark: 'smooth side towards the horse' });
-    for (const x of [x0, x1 - PW, xm - HALF]) for (const [dx, dz] of /** @type {[number, number][]} */ ([[35, 38], [110, BW - 38]])) if (x !== xm - HALF || z + dz > z0 + 110) screw(b, 'structuralScrew5', [x + dx, yo, z + dz], [0, 1, 0], T, T, 35, 'door stile–door plank (from the aisle)');
+    for (const x of [x0, x1 - PW, xm - HALF]) for (const [dx, dz] of /** @type {[number, number][]} */ ([[35, 38], [110, BW - 38]])) screw(b, 'structuralScrew5', [x + dx, yo, z + (r || x !== xm - HALF ? dz : BW - 38)], [0, 1, 0], T, T, 35, 'door stile–door plank (from the aisle)');
   }
   b.block({ name: 'Door capping', section: '45x95', rip: 90, ripCuts: 1, min: [x0 + PW, yo, zc], max: [x1 - PW, y2, zc + T], remark: 'round over the edges (r 5)' });
   for (const f of [0.08, 0.36, 0.64, 0.92]) screw(b, 'structuralScrew5', [x0 + PW + f * (L - 2 * PW), yi + 25, zc + T], [0, 0, -1], T, BW, 55, 'capping–door plank');
@@ -268,9 +269,6 @@ function boxDoor(k, i) {
       boxShape(b, 'Roller', [x - 45, yo + T - 12, z1], [x + 45, yo + T + 12, zt - 60], '#6f7679');
     }
     for (const z of [zc - 60, 160]) b.hardware({ id: 'stableLatch', pos: [x0 + 55, yo, z], n: [0, -1, 0], as: [1, 0, 0], size: [100, 45, 8], label: 'stable latch (handle)', explanation: 'sliding door: spring latch that needs two movements, its U-shaped keeper on the post; one high and one at the bottom' });
-    b.end();
-    b.begin('Door guides', 'on the jamb, after the door hangs');
-    b.hardware({ id: 'stableGuide', pos: [xj + 45, YO, 32], n: [0, -1, 0], as: [1, 0, 0], size: [70, 60, 6], label: 'floor guide', explanation: 'steel guide that grips round the bottom of the door on both sides, on the jamb and the floor' });
     b.end();
     return;
   }
