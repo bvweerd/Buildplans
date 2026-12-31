@@ -26,9 +26,10 @@ import smoker from './smoker.js';
 import chickenTractor from './chickenTractor.js';
 import pigHouse from './pigHouse.js';
 import rainTower from './rainTower.js';
+import sandFilter from './sandFilter.js';
 import solarCollector from './solarCollector.js';
 import batteryCabinet from './batteryCabinet.js';
 import compostToilet from './compostToilet.js';
 import rootCellar from './rootCellar.js';
 
-export const designs = [milkingStand, hayBox, jarShelf, wormBin, brooder, incubator, butcherTable, fruitPress, fruitMill, threshingBox, winnower, threshingMachine, grainDryer, grainMill, seedDrill, wheelHoe, butterChurn, rootCutter, uncappingTable, honeyExtractor, compostSieve, feedTrough, solarDryer, smoker, chickenTractor, pigHouse, rainTower, solarCollector, batteryCabinet, compostToilet, rootCellar];
+export const designs = [milkingStand, hayBox, jarShelf, wormBin, brooder, incubator, butcherTable, fruitPress, fruitMill, threshingBox, winnower, threshingMachine, grainDryer, grainMill, seedDrill, wheelHoe, butterChurn, rootCutter, uncappingTable, honeyExtractor, compostSieve, feedTrough, solarDryer, smoker, chickenTractor, pigHouse, rainTower, sandFilter, solarCollector, batteryCabinet, compostToilet, rootCellar];

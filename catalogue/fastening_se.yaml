@@ -461,6 +461,16 @@ hardware:   # Byggmax 2026-11-30 (krok-och-ogla, katting, vinkeljarn); "från" p
   noVoltSwitch: {name: "Switch with no-voltage release, 230 V, with cable and plug", name_sv: "Brytare med nollspänningsutlösning, 230 V, med kabel och stickpropp", price_st: 299, remark: "estimate 2026-12-30"}
   flourSpout: {name: "Food-grade tube bend Ø40 mm", name_sv: "Rörböj Ø40 mm, livsmedelsgodkänd", price_st: 49, remark: "estimate 2026-12-30"}
   pressureSpring: {name: "Compression spring for a bolt M8, 30 mm long, stiff", name_sv: "Tryckfjäder för skruv M8, 30 mm lång, styv", price_st: 15, remark: "estimate 2026-12-30"}
+  # slow sand filter
+  filterDrumUsed: {name: "Used food-grade plastic drum 220 l with loose lid and clamp ring, Ø581 × 940 mm", name_sv: "Begagnat livsmedelsfat av plast 220 l med lock och spännring, Ø581 × 940 mm", price_st: 300, remark: "100–300 per used 200-litre drum in advertisements (finn.no 2026-12-31); that it held food is worth the top price"}
+  filterDrumNew: {name: "New food-grade plastic drum 220 l with loose lid and clamp ring, Ø581 × 940 mm", name_sv: "Nytt livsmedelsgodkänt plastfat 220 l med lock och spännring, Ø581 × 940 mm", price_st: 749, remark: "estimate from £55.99 for a new 210-litre drum (diy.com 2026-12-31); no Swedish shop price found"}
+  filterSand: {name: "Washed sand 0–1 mm, bag of 20 kg", name_sv: "Tvättad sand 0–1 mm, säck 20 kg", price_st: 74.9, remark: "Finja sandlådesand 0–1 mm, Hornbach 2026-12-31"}
+  filterGravel: {name: "Washed gravel 8–16 mm, bag of 20 kg", name_sv: "Tvättad singel eller makadam 8–16 mm, säck 20 kg", price_st: 69.9, remark: "Finja makadam 8–16 mm, Hornbach 2026-12-31"}
+  filterGravelFine: {name: "Washed gravel 2–6 mm, bag of 20 kg", name_sv: "Tvättat grus 2–6 mm, säck 20 kg", price_st: 69.9, remark: "estimate: as gravel 8–16 mm"}
+  filterPipes: {name: "Pipe set 25 mm for one filter drum: tank connector, slotted drain with cap, riser, two tees, regulating valve, drain valve, overflow and insect mesh", name_sv: "Rörsats 25 mm till ett filterfat: tankgenomföring, slitsat dräneringsrör med lock, stigrör, två T-rör, reglerventil, avtappningsventil, bräddavlopp och insektsnät", price_st: 599, remark: "estimate 2026-12-31"}
+  pipeClip25: {name: "Pipe clip 25 mm with screw", name_sv: "Rörklammer 25 mm med skruv", price_st: 8, remark: "estimate 2026-12-31"}
+  floatValve15: {name: "Float valve 1/2 inch for a tank", name_sv: "Flottörventil 1/2 tum för tank", price_st: 200, remark: "Pegler 200.06 incl. VAT, RS 2026-12-31"}
+  barrelPump: {name: "Small submersible pond pump 230 V, 500–1000 l/h, with 5 m hose", name_sv: "Liten dränkbar dammpump 230 V, 500–1000 l/h, med 5 m slang", price_st: 349, remark: "estimate 2026-12-31"}
 
 other:
   glueLine_outside: {name: "Exterior wood glue D3", content_ml: 750, price: 79.95, ml_per_connection: 5}
