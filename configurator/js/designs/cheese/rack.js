@@ -1,12 +1,14 @@
 // Ripening rack for cheese: loose planks on runners, open all round. The clear height follows from the cheese.
+import { parseSize } from '../../core/catalogue.js';
 import { distribution } from '../../blocks/basis.js';
+import { boxBoards } from '../../blocks/boardBox.js';
 import { finishParameter, number } from '../../blocks/parameters.js';
 import { roundShape } from '../../blocks/roundShape.js';
 import { POST, runnerRack } from '../../blocks/runnerRack.js';
 import { template } from '../../language.js';
 import { CHEESE, cheeseKg, FOOD_WOOD, PLANK_REMARK } from './shared.js';
 
-const T = 21, PLAY = 3, AIR = 60;                           // plank, play beside its ends, air above a cheese (and a hand)
+const PLAY = 3, AIR = 60;                                   // play beside its ends, air above a cheese (and a hand)
 
 export default {
   id: 'cheeseRack', name: 'Cheese ripening rack with loose planks', sv: 'Osthylla med lösa plankor', category: 'Storage', outside: false,
@@ -17,11 +19,12 @@ export default {
     number('shelfLength', 'Shelf length per bay', 400, 1000, 800), number('depth', 'Depth', 200, 500, 300),
     number('cheeseDiameter', 'Cheese diameter', 100, 350, 200), number('cheeseHeight', 'Cheese height', 40, 160, 90),
     number('lowest', 'Lowest shelf above the floor', 150, 400, 250, { hint: 'the floor is the coldest and dirtiest place' }),
-    finishParameter('none'),
+    boxBoards('turn the planed side up and sand it'), finishParameter('none'),
   ],
   groups: () => ['structural', 'planed', 'panel', 'batten'],
   fixMat: () => 'stainless_a2',
   build(p, b) {
+    const { t: T, w } = parseSize(p.board);
     let depth = p.depth;
     if (depth < p.cheeseDiameter + 20) { depth = p.cheeseDiameter + 20; b.adjusted(template('Depth set to {d} mm: the cheese and 10 mm on both sides have to fit.', { d: depth })); }
     let clear = p.shelfLength;
@@ -33,7 +36,7 @@ export default {
     runnerRack(b, { xs, z, Hp, yv: -D / 2, ya: D / 2, D, zLow: p.lowest - 95 });
     const along = Math.floor(clear / (p.cheeseDiameter + 20)), deep = Math.floor(D / (p.cheeseDiameter + 20)), perShelf = along * deep, kg = perShelf * cheeseKg(p.cheeseDiameter, H);
     for (const x of xs.slice(0, -1)) for (const zi of z) {
-      for (const q of distribution(-D / 2, D / 2, 118, 6, 'equal')) b.block({ name: 'Shelf plank', section: '21x118', rip: q.rip, ripCuts: q.rip ? 1 : 0, min: [x + P + PLAY, q.a0, zi], max: [x + P + clear - PLAY, q.a1, zi + T], loose: true, visible: 'upper', remark: PLANK_REMARK });
+      for (const q of distribution(-D / 2, D / 2, w, 6, 'equal')) b.block({ name: 'Shelf plank', section: p.board, rip: q.rip, ripCuts: q.rip ? 1 : 0, min: [x + P + PLAY, q.a0, zi], max: [x + P + clear - PLAY, q.a1, zi + T], loose: true, visible: 'upper', remark: PLANK_REMARK });
       for (let i = 0; i < along; i++) for (let j = 0; j < deep; j++) roundShape(b, 'Cheese', [x + P + ((i + 0.5) * clear) / along, -D / 2 + ((j + 0.5) * D) / deep, zi + T], 2, p.cheeseDiameter / 2, H, CHEESE);
     }
     b.bending({ name: 'Shelf plank full of cheese', L: clear, t: T, w: D - 12, P: 0.625 * kg * 9.81, duration: 'long', serviceClass: 2 });

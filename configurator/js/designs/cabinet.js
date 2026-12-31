@@ -26,7 +26,7 @@ export function makeCabinet(preset) {
       { id: 'depth', label: 'Depth', group: 'Dimensions', type: 'number', unit: 'mm', min: r.depth[0], max: r.depth[1], step: 10, defaultValue: s.depth, hint: 'glued panel is max 600 wide' },
       { id: 'structure', label: 'Construction', group: 'Material', type: 'choice', defaultValue: s.structure ?? 'solid', options: [{ value: 'solid', label: 'Solid spruce: uprights + boards' }, { value: 'sheet', label: 'Sheet material (glued laminated panel / plywood)' }] },
       { id: 'upright', label: 'Uprights', group: 'Material', type: 'choice', defaultValue: '45x45', isVisible: (p) => p.structure === 'solid', options: [{ value: '45x45', label: '45 × 45 mm' }, { value: '45x70', label: '45 × 70 mm (70 in depth)' }] },
-      { id: 'shelf', label: 'Shelves', group: 'Material', type: 'choice', defaultValue: s.shelf ?? '21x118', isVisible: (p) => p.structure === 'solid', options: ['21x95', '21x118', '45x95', '45x120'].map((m) => ({ value: m, label: m.replace('x', ' × ') + ' mm' + (m.startsWith('45') ? ' (structural timber, robust)' : ' (planed pine)') })) },
+      { id: 'shelf', label: 'Shelves', group: 'Material', type: 'choice', defaultValue: s.shelf ?? '21x118', isVisible: (p) => p.structure === 'solid', options: ['21x95', '21x118', '45x95', '45x120'].map((m) => ({ value: m, label: m.replace('x', ' × ') + ' mm' + (m.startsWith('45') ? ' (structural timber, robust)' : ' (planed pine)') })).concat(preset.roughShelf ? [{ value: '22x120', label: '22 × 120 baspanel (rough)' }] : []) },
       { id: 'glued', label: 'Glue shelves', group: 'Material', type: 'tick', defaultValue: false, isVisible: (p) => p.structure === 'solid', hint: 'from: loose boards with 3 mm gap' },
       { id: 'connection', label: 'Bottom rail to the upright', group: 'Material', type: 'choice', defaultValue: 'cleats', isVisible: (p) => p.structure === 'solid', options: [{ value: 'cleats', label: 'corner blocks (glued and screwed)' }, { value: 'dowels', label: 'dowels + glue (no blocks in the corners)' }], hint: 'dowels: 2 × Ø8 per rail end, the glue has to hold it; the stiffness comes from the back panel and sides' },
       { id: 'doors', label: 'Doors (ledged door per column)', group: 'Layout', type: 'tick', defaultValue: !!s.doors, isVisible: (p) => p.structure === 'solid' },
@@ -39,7 +39,7 @@ export function makeCabinet(preset) {
       { id: 'legHeight', label: 'Leg length', group: 'Material', type: 'number', unit: 'mm', min: 60, max: 300, step: 10, defaultValue: s.legHeight ?? 150, isVisible: (p) => p.underside === 'legs' },
       finishParameter('furnitureOil'),
     ],
-    groups: () => ['structural', 'planed'],
+    groups: () => (preset.roughShelf ? ['structural', 'planed', 'panel'] : ['structural', 'planed']),
     fixMat: () => 'galvanised',
     build(p, b) { if (p.structure === 'solid') buildSolid(p, b, preset); else buildCabinet(p, b, preset); },
   };

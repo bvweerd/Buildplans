@@ -14,7 +14,7 @@ import { boxParameters, boxBay, boxInfo } from '../blocks/boxes.js';
 const HMAX = 2400, BMAX = MAXL;                // width: beams in one piece (longest standard length minus sawing loss)
 const SY = 45;                                  // post thickness in the depth (beams and braces on it)
 const TL = 45;                                  // beam thickness
-const BRACE = '21x95';                         // braces of the frames and the rear
+const braceOf = (deck) => (deck.startsWith('22') ? '22x95' : '21x95');   // braces of the frames and the rear: baspanel with a baspanel deck
 const FLOOR = 60;                               // lowest beam above the floor
 const JOISTS = ['45x95', '45x120', '45x145'];
 
@@ -27,10 +27,10 @@ export default {
     { id: 'columns', label: 'Bays side by side', group: 'Layout', type: 'number', min: 1, max: 6, step: 1, defaultValue: 2 },
     { id: 'rows', label: 'Rows of boxes stacked', group: 'Layout', type: 'number', min: 1, max: 8, step: 1, defaultValue: 4 },
     { id: 'upright', label: 'Uprights', group: 'Material', type: 'choice', defaultValue: '45x95', options: [{ value: '45x95', label: '45 × 95 mm (95 wide at the front)' }, { value: '45x120', label: '45 × 120 mm (more robust)' }] },
-    { id: 'deck', label: 'Deck boards', group: 'Material', type: 'choice', defaultValue: '21x95', options: [{ value: '21x95', label: '21 × 95 mm planed' }, { value: '21x118', label: '21 × 118 mm planed' }, { value: '45x95', label: '45 × 95 mm structural timber (heavy boxes, deep)' }] },
+    { id: 'deck', label: 'Deck boards', group: 'Material', type: 'choice', defaultValue: '21x95', options: [{ value: '21x95', label: '21 × 95 mm planed' }, { value: '21x118', label: '21 × 118 mm planed' }, { value: '45x95', label: '45 × 95 mm structural timber (heavy boxes, deep)' }, { value: '22x95', label: '22 × 95 baspanel (rough)' }, { value: '22x120', label: '22 × 120 baspanel (rough)' }], hint: 'baspanel costs about a third; turn the planed side up and sand it; the braces follow' },
     finishParameter('none'),
   ],
-  groups: () => ['structural', 'planed'],
+  groups: () => ['structural', 'planed', 'panel'],
   fixMat: () => 'galvanised',
   build(p, b) { buildPalletRack(p, b); },
 };
@@ -38,7 +38,7 @@ export default {
 function buildPalletRack(p, b) {
   const { x, bw, cw, hr, d, q } = boxBay(p);
   const sX = parseSize(p.upright).w;           // width of the post at the front
-  const { t: tp, w: wp } = parseSize(p.deck);
+  const { t: tp, w: wp } = parseSize(p.deck), brace = braceOf(p.deck);
 
   // ---- beam: the lightest that spans the bay (half the load per beam) ----
   const Lv = cw + sX;                            // post centres
@@ -74,7 +74,7 @@ function buildPalletRack(p, b) {
     const end = j === 0 || j === K;
     if (end) b.begin(`Side frame ${j === 0 ? 'left' : 'right'}`, 'two uprights with a zigzag of braces on the outside; assemble flat on the floor');
     for (const y0 of [yF, yB]) b.block({ name: 'Upright', section: p.upright, min: [x0, y0, 0], max: [x0 + sX, y0 + SY, Hs], remark: 'top square and flat (capping board on top)' });
-    if (end) { braces(b, { x: j === 0 ? x0 : x0 + sX, side: j === 0 ? -1 : 1, y0: yF, y1: yB + SY, z0: FLOOR, z1: H }); b.end(); }
+    if (end) { braces(b, { brace, x: j === 0 ? x0 : x0 + sX, side: j === 0 ? -1 : 1, y0: yF, y1: yB + SY, z0: FLOOR, z1: H }); b.end(); }
   }
 
   // ---- beams in front and at the rear, with carriage bolts at every post ----
@@ -153,7 +153,7 @@ function buildPalletRack(p, b) {
   }
 
   // ---- rear braces over the beams: against racking ----
-  const anchors = rearBraces(b, { X, Y, joists: Array.from({ length: N }, (_, i) => [zDeck(i) - hL, zDeck(i)]) });
+  const anchors = rearBraces(b, { brace, X, Y, joists: Array.from({ length: N }, (_, i) => [zDeck(i) - hL, zDeck(i)]) });
 
   // ---- strength ----
   const load = `${x.name} filled (± ${x.kg} kg per box)`;
@@ -169,7 +169,7 @@ function buildPalletRack(p, b) {
   if (N > 1) b.size('front', [-X, 0, zDeck(0) + tp], [-X, 0, zDeck(1) - hL], 'v', 'left', 1);
   b.size('side', [0, -Y, H], [0, Y, H], 'h', 'upper', 0);
   const nBox = K * R * p.perBay;
-  b.infoLine('Outside dimension (W × D × H)', `${Math.round(B)} × ${Math.round(D + 21)} × ${Math.round(H)} mm (depth with the rear braces)`);
+  b.infoLine('Outside dimension (W × D × H)', `${Math.round(B)} × ${Math.round(D + parseSize(brace).t)} × ${Math.round(H)} mm (depth with the rear braces)`);
   b.infoLine('Bays', `${K} × ${R}, each ${Math.round(cw)} wide, ${Math.round(hr)} clear under the beam, ${Math.round(D)} deep`);
   b.infoLine(...boxInfo(p, nBox, cw, hr));
   b.infoLine('Beams', `${joist.replace('x', ' × ')} on edge, ${N} levels front and back`);
@@ -189,11 +189,11 @@ function buildPalletRack(p, b) {
  * between them diagonals that run alternately from front to rear, with plumb-cut ends flush with the outside of the posts; two
  * sloping ends on the same post stay 10 mm apart (as in the upright frame of a pallet rack).
  */
-function braces(b, { x, side, y0, y1, z0, z1 }) {
-  const { t, w } = parseSize(BRACE);
+function braces(b, { brace, x, side, y0, y1, z0, z1 }) {
+  const { t, w } = parseSize(brace);
   const n = [side, 0, 0];
   const rail = (za, name) => {
-    b.block({ name, section: BRACE, min: [side > 0 ? x : x - t, y0, za], max: [side > 0 ? x + t : x, y1, za + w] });
+    b.block({ name, section: brace, min: [side > 0 ? x : x - t, y0, za], max: [side > 0 ? x + t : x, y1, za + w] });
     for (const y of [y0 + 22.5, y1 - 22.5]) b.screw({ pair: true, pos: [x + side * t, y, za + w / 2], dir: [-side, 0, 0], through: t, receive: 95, insertion: 35, type: 'woodScrew', label: 'brace–upright' });
   };
   rail(z0, 'Lower frame rail');
@@ -210,7 +210,7 @@ function braces(b, { x, side, y0, y1, z0, z1 }) {
     const [ya, yb] = s % 2 === 0 ? [y0, y1] : [y1, y0];
     const poly = [[x, ya, lo], [x, ya, lo + wv], [x, yb, hi], [x, yb, hi - wv]];
     const L = Math.hypot(Ly, hi - lo - wv), corner = +(90 - (Math.atan2(hi - lo - wv, Ly) * 180) / Math.PI).toFixed(1);
-    b.part({ name: 'Frame brace', section: BRACE, poly, n, as: [0, (yb - ya) / Ly, 0], length: L, angleA: corner, angleB: corner, remark: 'ends cut vertically, flush with the outside of the uprights' });
+    b.part({ name: 'Frame brace', section: brace, poly, n, as: [0, (yb - ya) / Ly, 0], length: L, angleA: corner, angleB: corner, remark: 'ends cut vertically, flush with the outside of the uprights' });
     for (const [y, z] of [[ya + Math.sign(yb - ya) * 22.5, lo + wv / 2 + 4], [yb - Math.sign(yb - ya) * 22.5, hi - wv / 2 - 4]]) {
       b.screw({ pair: true, pos: [x + side * t, y, z], dir: [-side, 0, 0], through: t, receive: 95, insertion: 35, type: 'woodScrew', label: 'brace–upright' });
     }
@@ -225,9 +225,9 @@ function braces(b, { x, side, y0, y1, z0, z1 }) {
  * beams: [[bottom, top], …] of the rear beams; Y: rear of the beams
  * Returns an x just below the top beam for every apex (place for a wall anchor, through the brace).
  */
-function rearBraces(b, { X, Y, joists }) {
+function rearBraces(b, { brace, X, Y, joists }) {
   if (joists.length < 2) return [];                // one level: low enough, the side frames hold it
-  const { t, w } = parseSize(BRACE);
+  const { t, w } = parseSize(brace);
   const lo = joists[0][0], hi = joists[joists.length - 1][1], zAnchor = joists[joists.length - 1][0] - 25;
   const n = 2 * Math.ceil((2 * X) / 2400), xk = Array.from({ length: n + 1 }, (_, k) => -X + (k * 2 * X) / n);
   const anchors = [];
@@ -239,7 +239,7 @@ function rearBraces(b, { X, Y, joists }) {
     const poly = [[xo, Y, lo], [xo + s * wh, Y, lo], [xb, Y, hi], [xb - s * wh, Y, hi]];
     const middle = (z) => xo + (s * wh) / 2 + ((z - lo) / (hi - lo)) * (xb - s * wh - xo);
     const deg = +((al * 180) / Math.PI).toFixed(1);
-    b.part({ name: 'Rear brace', section: BRACE, poly, n: [0, 1, 0], as: [s, 0, 0], length: Math.hypot(Math.abs(xb - xo), hi - lo) + wh / 2, angleA: deg, angleB: deg, remark: 'ends cut horizontally, flush with the bottom and top beam' });
+    b.part({ name: 'Rear brace', section: brace, poly, n: [0, 1, 0], as: [s, 0, 0], length: Math.hypot(Math.abs(xb - xo), hi - lo) + wh / 2, angleA: deg, angleB: deg, remark: 'ends cut horizontally, flush with the bottom and top beam' });
     for (const [za, zb] of joists) {
       // screws in the part of the beam that the brace covers (not in the middle of the beam at the ends)
       const zm = za === lo ? za + Math.min(30, (zb - za) / 2) : zb === hi ? zb - Math.min(30, (zb - za) / 2) : (za + zb) / 2;

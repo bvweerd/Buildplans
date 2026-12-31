@@ -20227,6 +20227,9 @@
     "turn the planed side inwards and sand it": "draai de geschaafde kant naar binnen en schuur hem",
     "on {0} V": "op {0} V",
     "used three-phase motor with a frequency inverter: the same for less": "gebruikte driefasemotor met frequentieregelaar: hetzelfde voor minder geld",
-    "A plate that says {0}/{1} V, or {2} V only, does not give full power on this inverter: leave that motor.": "Een motor met {0}/{1} V of alleen {2} V op het typeplaatje geeft op deze regelaar geen vol vermogen: laat die staan."
+    "A plate that says {0}/{1} V, or {2} V only, does not give full power on this inverter: leave that motor.": "Een motor met {0}/{1} V of alleen {2} V op het typeplaatje geeft op deze regelaar geen vol vermogen: laat die staan.",
+    "turn the planed side up and sand it": "leg de geschaafde kant boven en schuur hem",
+    "turn the planed side outwards and sand it": "draai de geschaafde kant naar buiten en schuur hem",
+    "the braces follow": "de schoren volgen mee"
   }
 }

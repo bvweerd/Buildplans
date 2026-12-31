@@ -7,8 +7,14 @@ import { screwType } from './parameters.js';
 
 const P = 45;                                             // posts 45 × 45
 
-/** Which boards a box for the shed or the harvest is made of: furniture boards or the much cheaper baspanel. parseSize gives t. */
-export const boxBoards = () => ({ id: 'board', label: 'Boards', group: 'Material', type: 'choice', defaultValue: '21x118', options: [{ value: '21x118', label: '21 × 118 planed pine' }, { value: '22x120', label: '22 × 120 baspanel (rough)' }], hint: 'baspanel costs about a third; turn the planed side inwards and sand it' });
+/**
+ * Which boards something for the shed, the cellar or the harvest is made of: furniture boards or the much cheaper baspanel of the
+ * same width (118 → 120, 95 → 95). parseSize gives t; planed: where the planed side goes.
+ */
+export const boxBoards = (planed = 'turn the planed side inwards and sand it', w = 118) => ({
+  id: 'board', label: 'Boards', group: 'Material', type: 'choice', defaultValue: `21x${w}`, hint: `baspanel costs about a third; ${planed}`,
+  options: [{ value: `21x${w}`, label: `21 × ${w} planed pine` }, w === 95 ? { value: '22x95', label: '22 × 95 baspanel (rough)' } : { value: '22x120', label: '22 × 120 baspanel (rough)' }],
+});
 
 /**
  * Box of 2X × 2Y outside in axes A (u length, v depth, z up), H high above the bottom, from z0.

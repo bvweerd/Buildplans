@@ -1,6 +1,7 @@
 // Wall models (wall at y = 0, the piece sticks out to −y): wall shelf, spice rack, kitchen wall rack, coat rack, ski rack, drying rack, tool wall.
 import { parseSize } from '../core/catalogue.js';
 import { knee } from '../blocks/brace.js';
+import { boxBoards } from '../blocks/boardBox.js';
 import { finishParameter, number } from '../blocks/parameters.js';
 import { rad, norm } from '../core/geo.js';
 import { equalBoards, ripSize } from '../blocks/distribute.js';
@@ -281,25 +282,25 @@ export const dryingRack = { // #85
 export const toolWall = { // #79
   id: 'toolWall', name: 'Tool wall (slatted)', sv: 'Verktygstavla av ribbor', category: 'Workshop', outside: false,
   description: 'Wall of horizontal slats with gaps on vertical rails: hooks and holders slide in anywhere. Simpler alternative to French cleats.',
-  parameters: [number('width', 'Width', 600, 2400, 1200), number('height', 'Height', 400, 1200, 800), number('gap', 'Gap between the slats', 10, 25, 15, { hint: 'hooks ± 15 mm' }), finishParameter('none')],
-  groups: () => ['planed', 'structural'],
+  parameters: [number('width', 'Width', 600, 2400, 1200), number('height', 'Height', 400, 1200, 800), number('gap', 'Gap between the slats', 10, 25, 15, { hint: 'hooks ± 15 mm' }), boxBoards('turn the planed side outwards and sand it', 95), finishParameter('none')],
+  groups: () => ['planed', 'panel', 'structural'],
   fixMat: () => 'galvanised',
   build(p, b) {
-    const B = p.width, H = p.height, g = p.gap, z0 = 900;
+    const { t } = parseSize(p.board), B = p.width, H = p.height, g = p.gap, z0 = 900;
     const nR = Math.max(2, Math.ceil((B - 45) / 600) + 1);
     const xs = Array.from({ length: nR }, (_, i) => -B / 2 + 30 + (i * (B - 105)) / (nR - 1));
     for (const x0 of xs) b.block({ name: 'Vertical rail', section: '45x45', min: [x0, -45, z0], max: [x0 + 45, 0, z0 + H] });
     const n = Math.max(2, Math.ceil((H + g) / (95 + g) - 1e-6)), w = (H - (n - 1) * g) / n;
     for (let i = 0; i < n; i++) {
       const z = z0 + i * (w + g);
-      b.block({ name: 'Slat', section: '21x95', min: [-B / 2, -45 - 21, z], max: [B / 2, -45, z + w], rip: ripSize(w, 95), ripCuts: 1, remark: 'lightly chamfer the top (hooks grip better)' });
-      for (const x0 of xs) b.screw({ fromRear: true, pos: [x0 + 22.5, -66, z + w / 2], dir: [0, 1, 0], through: 21, receive: 45, insertion: 25, type: 'woodScrew', label: 'slat–rail' });
+      b.block({ name: 'Slat', section: p.board, min: [-B / 2, -45 - t, z], max: [B / 2, -45, z + w], rip: ripSize(w, 95), ripCuts: 1, remark: 'lightly chamfer the top (hooks grip better)' });
+      for (const x0 of xs) b.screw({ fromRear: true, pos: [x0 + 22.5, -45 - t, z + w / 2], dir: [0, 1, 0], through: t, receive: 45, insertion: 25, type: 'woodScrew', label: 'slat–rail' });
     }
     b.article('toolHook', Math.round(B / 100), 'hooks to hang between the slats');
     b.message('info', 'Vertical rails with plugs in the wall (every ± 400 mm). Gap ' + g + ' mm: use a spacer batten when screwing.');
     b.size('front', [-B / 2, 0, z0 + H], [B / 2, 0, z0 + H], 'h', 'upper', 0);
     b.size('front', [-B / 2, 0, z0], [-B / 2, 0, z0 + H], 'v', 'left', 0);
-    b.infoLine('Slats', `${n} × 21 × 95${w < 94.99 ? ` (ripped to ${Math.round(w)})` : ''}, gap ${g} mm`);
+    b.infoLine('Slats', `${n} × ${t} × 95${w < 94.99 ? ` (ripped to ${Math.round(w)})` : ''}, gap ${g} mm`);
     b.step('Cut rails and slats; lightly bevel the top of each slat.');
     b.step('Screw the vertical rails level against the wall.');
     b.step(`Screw the slats onto the rails from bottom to top, with a ${g} mm spacer batten.`);

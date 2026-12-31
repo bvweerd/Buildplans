@@ -1,11 +1,13 @@
 // Shelf for preserving jars: shelves screwed on the runners of the post rack, with a rim at the front. Full jars are heavy, so
 // the bay length follows from the load.
+import { parseSize } from '../../core/catalogue.js';
 import { axes, layer } from '../../blocks/basis.js';
+import { boxBoards } from '../../blocks/boardBox.js';
 import { finishParameter, number } from '../../blocks/parameters.js';
 import { roundShape } from '../../blocks/roundShape.js';
 import { POST, runnerRack } from '../../blocks/runnerRack.js';
 
-const T = 21, RIM = 43;
+const RIM = 43, RT = 21;                                   // rim 21 × 43
 
 /** Preserving jars: diameter, height and weight when full (kg). */
 const JARS = {
@@ -23,12 +25,12 @@ export default {
     { id: 'bays', label: 'Bays side by side', group: 'Dimensions', type: 'number', min: 1, max: 3, step: 1, defaultValue: 1 },
     { id: 'tiers', label: 'Shelves above each other', group: 'Dimensions', type: 'number', min: 3, max: 8, step: 1, defaultValue: 6 },
     number('bayWidth', 'Shelf length per bay', 400, 900, 700, { step: 50 }),
-    finishParameter('furnitureOil'),
+    boxBoards('turn the planed side up and sand it'), finishParameter('furnitureOil'),
   ],
   groups: () => ['structural', 'planed', 'panel', 'batten'],
   fixMat: () => 'galvanised',
   build(p, b) {
-    const j = JARS[p.jar] ?? JARS.one, D = Math.max(p.deep * (j.d + 8) + T + 6, 150), pitch = j.h + 45 + T, z0 = 150, P = POST, A = axes(b);
+    const j = JARS[p.jar] ?? JARS.one, T = parseSize(p.board).t, D = Math.max(p.deep * (j.d + 8) + RT + 6, 150), pitch = j.h + 45 + T, z0 = 150, P = POST, A = axes(b);
     const z = Array.from({ length: p.tiers }, (_, i) => z0 + i * pitch), Hp = z[p.tiers - 1] + T + j.h + 60, X = (p.bays * p.bayWidth + (p.bays + 1) * P) / 2;
     const xs = Array.from({ length: p.bays + 1 }, (_, i) => -X + i * (p.bayWidth + P)), along = Math.floor((p.bayWidth - 10) / (j.d + 4));
     if (Hp > 2100) b.message('warning', 'The highest jars are out of reach: choose fewer shelves, or keep a step beside the rack.');
@@ -36,11 +38,11 @@ export default {
     b.begin('Shelves', 'boards screwed on the runners from below, a rim on the front board', { perKind: true });
     for (const x of xs.slice(0, -1)) for (const zi of z) {
       const u0 = x + P + 1, u1 = x + P + p.bayWidth - 1;
-      layer(A, { name: 'Jar shelf board', size: '21x118', s: [u0, u1], r: [-D / 2, D / 2], surface: zi, gap: 3, distribution: 'equal', filter: /Runner/, visible: 'upper', label: 'shelf board–runner' });
-      A.block('Shelf rim', '21x43', [u0 + 29, -D / 2, zi + T], [u1 - 29, -D / 2 + T, zi + T + RIM], { visible: 'front', remark: 'keeps the jars on the shelf; round over the edges' });
+      layer(A, { name: 'Jar shelf board', size: p.board, s: [u0, u1], r: [-D / 2, D / 2], surface: zi, gap: 3, distribution: 'equal', filter: /Runner/, visible: 'upper', label: 'shelf board–runner' });
+      A.block('Shelf rim', '21x43', [u0 + 29, -D / 2, zi + T], [u1 - 29, -D / 2 + RT, zi + T + RIM], { visible: 'front', remark: 'keeps the jars on the shelf; round over the edges' });
       const n = Math.max(2, Math.round(p.bayWidth / 250));
-      for (let i = 0; i < n; i++) A.screw([u0 + 80 + (i * (u1 - u0 - 160)) / (n - 1), -D / 2 + T / 2, zi], [0, 0, 1], { through: T, receive: RIM, insertion: 24, type: 'woodScrew', label: 'shelf board–rim (from below)' });
-      for (let i = 0; i < along; i++) for (let k = 0; k < p.deep; k++) roundShape(b, 'Preserving jar', [x + P + ((i + 0.5) * p.bayWidth) / along, -D / 2 + T + 4 + (k + 0.5) * ((D - T - 6) / p.deep), zi + T], 2, j.d / 2 - 1, j.h, ['#b5532f', '#7d9b46', '#d6a441'][(i + k) % 3], { seeThrough: 0.35 });
+      for (let i = 0; i < n; i++) A.screw([u0 + 80 + (i * (u1 - u0 - 160)) / (n - 1), -D / 2 + RT / 2, zi], [0, 0, 1], { through: T, receive: RIM, insertion: 24, type: 'woodScrew', label: 'shelf board–rim (from below)' });
+      for (let i = 0; i < along; i++) for (let k = 0; k < p.deep; k++) roundShape(b, 'Preserving jar', [x + P + ((i + 0.5) * p.bayWidth) / along, -D / 2 + RT + 4 + (k + 0.5) * ((D - RT - 6) / p.deep), zi + T], 2, j.d / 2 - 1, j.h, ['#b5532f', '#7d9b46', '#d6a441'][(i + k) % 3], { seeThrough: 0.35 });
     }
     b.end();
     const perShelf = along * p.deep, kg = perShelf * j.kg, n = perShelf * p.tiers * p.bays;

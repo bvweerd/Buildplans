@@ -60,7 +60,7 @@ const FRONT_RAIL = 69;                                            // the front r
 export const boxRack = makeCabinet({
   id: 'boxRack', name: 'Shelving for storage boxes (IKEA SAMLA)', sv: 'Hylla för förvaringslådor', category: 'Storage',
   description: 'Open shelving unit with shelves sized for IKEA SAMLA boxes: choose the box and how many go side by side and on top of each other, and the unit follows.',
-  std: { columns: 2, rows: 4, underside: 'plinth', backWall: true, sidePanel: 'closed', shelf: '21x118' },
+  std: { columns: 2, rows: 4, underside: 'plinth', backWall: true, sidePanel: 'closed', shelf: '21x118' }, roughShelf: true,
   range: { width: [400, 2400], height: [400, 2400], depth: [200, 820], columns: 4, rows: 8 },
   derived: {
     parameters: boxParameters(),

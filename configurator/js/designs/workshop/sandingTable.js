@@ -1,6 +1,6 @@
 // Downdraft sanding table: a tight box with a slatted grid on top and a port for the shop vacuum, to stand on a bench or stand.
 import { axes, distribution } from '../../blocks/basis.js';
-import { boardBox } from '../../blocks/boardBox.js';
+import { boardBox, boxBoards } from '../../blocks/boardBox.js';
 import { finishParameter, number } from '../../blocks/parameters.js';
 
 const GAP = 6, SLAT = 43, S = 21;                          // slot between the slats; slat 21 × 43 flat
@@ -12,15 +12,15 @@ export default {
   parameters: [
     number('length', 'Length', 500, 1200, 800, { step: 10 }), number('depth', 'Depth', 400, 700, 500, { step: 10 }),
     { id: 'port', label: 'Dust port', group: 'Options', type: 'choice', defaultValue: '58', options: Object.entries(PORTS).map(([value, o]) => ({ value, label: o.label })) },
-    finishParameter('furnitureOil'),
+    boxBoards(undefined, 95), finishParameter('furnitureOil'),
   ],
-  groups: () => ['planed', 'structural'],
+  groups: () => ['planed', 'panel', 'structural'],
   fixMat: () => 'galvanised',
   build(p, b) {
     const X = p.length / 2, Y = p.depth / 2, A = axes(b), port = PORTS[p.port] ?? PORTS[58], low = S + SLAT, mid = p.length > 700 ? 1 : 0;
     b.begin('Box', 'boards screwed from inside through the posts, bottom boards under the walls; seal all seams');
-    const k = boardBox(A, { X, Y, z0: 0, H: 190, size: '21x95', mid, low, name: 'Box' });
-    b.hole({ pos: [X, 0, k.zb + 30 + port.d / 2], dir: [-1, 0, 0], d: port.d, L: 21, outsideSize: true, label: `hole Ø${port.d} for the hose` });
+    const k = boardBox(A, { X, Y, z0: 0, H: 190, size: p.board, mid, low, name: 'Box' });
+    b.hole({ pos: [X, 0, k.zb + 30 + port.d / 2], dir: [-1, 0, 0], d: port.d, L: k.t, outsideSize: true, label: `hole Ø${port.d} for the hose` });
     b.end();
     const n = grid(A, k), slots = ((n - 1) * GAP * (2 * k.yi - 4)) / 1e6, speed = port.m3h / 3600 / slots;
     const cover = Math.round((100 * Math.max(0, 1 - speed / 1.5)) / 10) * 10;
