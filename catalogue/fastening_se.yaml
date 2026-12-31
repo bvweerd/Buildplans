@@ -170,6 +170,8 @@ hardware:   # Byggmax 2026-11-30 (krok-och-ogla, katting, vinkeljarn); "från" p
   groundScrew71: {name: "Ground screw 71 × 71 × 865 mm with a U-bracket, hot-dip galvanised", name_sv: "Jordankare skruv 71x70x865 mm varmförzinkad", price_st: 129, remark: "Jula 2026-12; Biltema has 71 × 71 × 800 mm"}
   goalNet: {name: "Football goal net, weatherproof, mesh up to 100 mm", name_sv: "Fotbollsnät, väderbeständigt, maska högst 100 mm", price_st: 349, remark: "3 × 2 m from 347 kr (PriceRunner 2026-12); smaller ones about the same"}
   netClip: {name: "Closed net clip of plastic with a screw, each", name_sv: "Sluten nätclips av plast med skruv", price_st: 4, remark: "estimate 2026-12-31"}
+  runnerStrip: {name: "Flat steel bar 3 mm for sledge runners, 25 or 30 mm wide, per m, with countersunk screws", name_sv: "Plattjärn 3 mm till medar, 25 eller 30 mm brett, per m, med försänkta skruvar", price_st: 65, remark: "Hornbach 25 × 4 mm × 2 m 129 kr, 2026-12; Biltema has 25 × 3 and 30 × 3 mm"}
+  pullRope: {name: "Rope 10 mm, 3 m", name_sv: "Rep 10 mm, 3 m", price_st: 45, remark: "estimate 2026-12-31"}
   tableNet: {name: "Table tennis net with two posts on clamps", name_sv: "Pingisnät med nätställning", price_st: 189, remark: "Nordic Games net 189 kr, Bauhaus 2026-12; a heavier set is about 600 kr"}
   lineTape: {name: "White outdoor marking tape 20 mm, roll, with a white paint marker 3 mm", name_sv: "Vit markeringstejp 20 mm för utomhusbruk och vit färgpenna 3 mm", price_st: 149, remark: "estimate 2026-12-31"}
   tablePaint: {name: "Primer for smooth surfaces and dark matt outdoor paint, 1 l each", name_sv: "Häftgrund och mörk matt utomhusfärg, 1 l av varje", price_st: 449, remark: "estimate 2026-12-31"}
