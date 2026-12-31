@@ -102,7 +102,7 @@ export const hardwareParts = (model) => model.hardwareShapes ?? [];
 /** What one place of hardware adds to the shopping list: 1, 0 for the second half of a piece or pair, 0.5 for one of a pair. */
 export const piecesAt = (model, d) => model._pieces?.get(d) ?? 1;
 /** Fixings to the ground (post base, ground anchor): in the manual they go with the part they hold, wherever the design makes them. */
-export const GROUND_FIXINGS = new Set(['postIron', 'postShoe', 'postShoe96', 'footingAnchor40', 'footingAnchor65', 'groundScrew76']);
+export const GROUND_FIXINGS = new Set(['postIron', 'postShoe', 'postShoe96', 'footingAnchor40', 'footingAnchor65', 'groundScrew76', 'groundScrew71']);
 /** Other shapes: cushions, roofing felt, glass, insulation, a wall for orientation. */
 export const otherShapes = (model) => model.otherShapes ?? [];
 /** Everything that is drawn, in the order it was made. */
