@@ -5,5 +5,6 @@ import windowShutters from './windowShutters.js';
 import cellarHatch from './cellarHatch.js';
 import ceilingBoards from './ceilingBoards.js';
 import slatWall from './slatWall.js';
+import understairsCupboard from './understairsCupboard.js';
 
-export const designs = [accessRamp, garageDoors, windowShutters, cellarHatch, ceilingBoards, slatWall];
+export const designs = [accessRamp, garageDoors, windowShutters, cellarHatch, ceilingBoards, slatWall, understairsCupboard];

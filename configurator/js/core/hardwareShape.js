@@ -37,7 +37,7 @@ export function hardwareShape(b, e) {
     cylinder(b, 'hingePin', add(add(p, mul(n, t)), mul(a, -45)), a, 9, 90, DARK);
   }
   if (id === 'teeHinge') heads([[-l * 0.35, 0], [0, 0], [l * 0.35, 0]]);
-  if (['hasp', 'towerBolt', 'flushBolt', 'cabinHook', 'foldingConsole', 'castor', 'castor100', 'mortiseLock', 'rimLock'].includes(id)) heads([[-l * 0.4, 0], [l * 0.4, 0]]);
+  if (['hasp', 'towerBolt', 'flushBolt', 'cabinHook', 'foldingConsole', 'castor', 'castor100', 'castorFixed50', 'mortiseLock', 'rimLock'].includes(id)) heads([[-l * 0.4, 0], [l * 0.4, 0]]);
   switch (id) {
     case 'hinge75': case 'exteriorHinge': case 'windowHinge': case 'springHinge100': case 'teeHinge': {
       // hinge knuckle (pin) along the hinge axis, at the pin position (usually the edge of the door or lid)
@@ -107,9 +107,9 @@ export function hardwareShape(b, e) {
       cylinder(b, 'eye bolt neck', pos, n, 6, 8, DARK);
       break;
     }
-    case 'castor': case 'castor100': {
+    case 'castor': case 'castorFixed50': case 'castor100': {
       // plate + fork + wheel: Ø50, total height ± 75, or Ø100, total height 128
-      const [r, high] = id === 'castor' ? [25, 75] : [50, 128], wheel = add(pos, mul(n, high - r));
+      const [r, high] = id !== 'castor100' ? [25, 75] : [50, 128], wheel = add(pos, mul(n, high - r));
       for (const s of [-1, 1]) smallBlock(b, 'wheelFork', add(add(pos, mul(n, 6)), mul(W, (s * 14))), as, W, 40, 1, 3, DARK) && prism(b, 'wheelFork', [add(pos, add(mul(W, s * 14), mul(as, -15))), add(pos, add(mul(W, s * 14), mul(as, 15))), add(add(pos, mul(n, high - r)), add(mul(W, s * 14), mul(as, 8))), add(add(pos, mul(n, high - r)), add(mul(W, s * 14), mul(as, -8)))], W, 3, DARK);
       cylinder(b, 'wheel', add(wheel, mul(W, -10)), W, r, 20, '#1d1d1d');
       break;

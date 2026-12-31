@@ -100,6 +100,7 @@ export const SEARCH_WORDS = {
   footbridge: { en: 'small bridge over a ditch, footbridge', nl: 'bruggetje over een sloot, brug, tuinbrug', sv: 'liten gångbro över dike, bro, träbro' },
   decking: { en: 'deck tile, duckboard, decking', nl: 'vlonder, tegelvlonder, terrastegel', sv: 'trallruta, trall, trädäcksruta' },
   terrace: { en: 'terrace, deck on joists, decking, patio', nl: 'terras, vlonder op balken, vlonderterras', sv: 'altan, trädäck, trall på golvreglar, uteplats' },
+  understairsCupboard: { en: 'understairs cupboard, under stairs storage, pull-out units, staircase drawers, shoe storage, coat cupboard, vacuum cleaner', nl: 'trapkast met uitschuifbare kasten, trapkast, onder de trap, uittrekbare kast, schoenen, jassen, opbergruimte', sv: 'förvaring under trappan med utdragsvagnar, trappförvaring, under trappan, utdragslådor, skor, kläder, städskåp' },
   accessRamp: { en: 'ramp to a door, wheelchair ramp, access ramp, pram, walker, wheelbarrow, threshold', nl: 'helling naar een deur, rolstoelhelling, oprijplaat, kinderwagen, rollator, hellingbaan, drempel', sv: 'ramp till en dörr, rullstolsramp, entré, tillgänglighetsramp, barnvagn, rollator, handikappramp' },
   outdoorStairs: { en: 'outdoor stairs with platform, porch steps', nl: 'buitentrap met bordes, trap, opstapje', sv: 'utomhustrappa med plattform, entrétrappa, farstutrappa' },
   fence: { en: 'fence, garden fence, privacy screen, wind screen', nl: 'schutting, privacyscherm, hek, tuinscherm', sv: 'plank, staket, insynsskydd, vindskydd' },
