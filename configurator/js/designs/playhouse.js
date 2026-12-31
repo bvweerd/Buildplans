@@ -8,6 +8,7 @@ import { finishParameter, number, screwType, snowParameter, WIND_QP } from '../b
 import { reportPermit } from '../blocks/permit.js';
 import { FLOOR_BOARD as TB, raisedFloor } from '../blocks/raisedFloor.js';
 import { roofArticles } from '../blocks/roof.js';
+import { pane } from '../blocks/smallShell.js';
 import { casingBoards, smallFrame, studs, uprightBoards } from '../blocks/smallWall.js';
 import { rafterLoad } from '../core/loads.js';
 import { norm, rad } from '../core/geo.js';
@@ -85,22 +86,6 @@ function gableBoards(k) {
     b.begin('Gable cladding', 'boards cut along the roof slope, screwed from the inside');
     uprightBoards(axes(b, { o: [s * X, 0, 0], u: [0, 1, 0], v: [-s, 0, 0] }), { size: '20x120', u0: -Y, u1: Y, z0: 82, top: (y) => zT(y) - 2, breaks: [0], under: RH / k.ca });
     b.end();
-  }
-}
-
-/** Unbreakable pane against the inside of the boards, held by beads on the studs. */
-function pane(k, A, o) {
-  const { b } = k, t = 4, g = 3, P = (u, z) => A.p(u, 0, z), w = 27, tb = 15;
-  b.cladding({ name: 'Clear sheet 4 mm', poly: [P(o.u0 + g, o.z0 + g), P(o.u1 - g, o.z0 + g), P(o.u1 - g, o.z1 - g), P(o.u0 + g, o.z1 - g)], n: A.d(0, 1, 0), as: A.d(1, 0, 0), t, colour: '#cfe4ee', kg: ((o.u1 - o.u0) * (o.z1 - o.z0) * t * 1.2) / 1e6, seeThrough: true });
-  b.article('clearSheet4', Math.ceil(((o.u1 - o.u0) * (o.z1 - o.z0)) / 1e4) / 100, 'window pane; leave 3 mm room all round');
-  const bead = (min, max) => A.block('Glazing bead', '15x27', min, max, { groups: ['planed'] });
-  for (const [a, d] of [[o.u0, 1], [o.u1, -1]]) {
-    bead([Math.min(a, a + d * tb), t, o.z0], [Math.max(a, a + d * tb), t + w, o.z1]);
-    for (const f of [0.15, 0.85]) A.screw([a + d * tb, t + w / 2, o.z0 + f * (o.z1 - o.z0)], [-d, 0, 0], { through: tb, receive: S, insertion: 25, type: 'woodScrew', label: 'glazing bead–stud' });
-  }
-  for (const [a, d] of [[o.z0, 1], [o.z1, -1]]) {
-    bead([o.u0 + tb, t, Math.min(a, a + d * tb)], [o.u1 - tb, t + w, Math.max(a, a + d * tb)]);
-    for (const f of [0.15, 0.85]) A.screw([o.u0 + f * (o.u1 - o.u0), t + w / 2, a + d * tb], [0, 0, -d], { through: tb, receive: S, insertion: 25, type: 'woodScrew', label: 'glazing bead–stud' });
   }
 }
 

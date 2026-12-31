@@ -90,7 +90,7 @@ export function uprightBoards(A, { name = 'Wall board', size, u0, u1, z0, top, b
             .map((h) => ({ ...h, d: A.b.parts.find((x) => SLOPING.test(x.name) && inside(x, A.p(h.u, 6, h.s))) })).filter((h) => h.d && h.s > za + 10);
           for (const h of hits) for (const e of hits.length === 1 ? [-11, 11] : [0]) screw(h.s + e, h.u, h.d);
         }
-        fasten(A.b, { filter: under ? new RegExp(`^(?!Roof rafter$|Sloping top rail$|Floor board$${other})`) : new RegExp(`^(?!Floor board$${other})`),   // edge of a floor board: too far to screw through
+        fasten(A.b, { filter: under ? new RegExp(`^(?!Roof rafter$|Sloping top rail$|(Floor|Deck) board$${other})`) : new RegExp(`^(?!(Floor|Deck) board$${other})`),   // edge of a floor or deck board: too far to screw through
           r0: r.a0, r1: r.a1, s0: za, s1: Math.max(zl, zr), rear: (s, u) => A.p(u, 6, s), rOf: A.uOf, except: parts,
           place: (s, u, d) => { for (const e of r.a1 - r.a0 < 70 && inside(d, A.p(u, 6, s - 19)) && inside(d, A.p(u, 6, s + 19)) ? [-11, 11] : [0]) screw(s + e, u, d); } });
       }

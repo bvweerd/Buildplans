@@ -13,19 +13,41 @@ const TB = 20, S = 45, KV = { groups: ['structural'] };
 /** The boards leave 20 mm of the studs free: the leaf closes against them. */
 export const inBoards = (o) => ({ ...o, u0: o.u0 - 20, u1: o.u1 + 20, z1: o.z1 + 20 });
 
+/** Unbreakable pane against the inside of the boards, held by beads on the studs. */
+export function pane(k, A, o) {
+  const { b } = k, t = 4, g = 3, P = (u, z) => A.p(u, 0, z), w = 27, tb = 15;
+  b.cladding({ name: 'Clear sheet 4 mm', poly: [P(o.u0 + g, o.z0 + g), P(o.u1 - g, o.z0 + g), P(o.u1 - g, o.z1 - g), P(o.u0 + g, o.z1 - g)], n: A.d(0, 1, 0), as: A.d(1, 0, 0), t, colour: '#cfe4ee', kg: ((o.u1 - o.u0) * (o.z1 - o.z0) * t * 1.2) / 1e6, seeThrough: true });
+  b.article('clearSheet4', Math.ceil(((o.u1 - o.u0) * (o.z1 - o.z0)) / 1e4) / 100, 'window pane; leave 3 mm room all round');
+  const bead = (min, max) => A.block('Glazing bead', '15x27', min, max, { groups: ['planed'] });
+  for (const [a, d] of [[o.u0, 1], [o.u1, -1]]) {
+    bead([Math.min(a, a + d * tb), t, o.z0], [Math.max(a, a + d * tb), t + w, o.z1]);
+    for (const f of [0.15, 0.85]) A.screw([a + d * tb, t + w / 2, o.z0 + f * (o.z1 - o.z0)], [-d, 0, 0], { through: tb, receive: S, insertion: 25, type: 'woodScrew', label: 'glazing bead–stud' });
+  }
+  for (const [a, d] of [[o.z0, 1], [o.z1, -1]]) {
+    bead([o.u0 + tb, t, Math.min(a, a + d * tb)], [o.u1 - tb, t + w, Math.max(a, a + d * tb)]);
+    for (const f of [0.15, 0.85]) A.screw([o.u0 + f * (o.u1 - o.u0), t + w / 2, a + d * tb], [0, 0, -d], { through: tb, receive: S, insertion: 25, type: 'woodScrew', label: 'glazing bead–stud' });
+  }
+}
+
+/** Hole in the boards round a window: a rebate of 15 mm in front of the pane. */
+const inWindow = (o) => ({ ...o, u0: o.u0 + 15, u1: o.u1 - 15, z0: o.z0 + 15, z1: o.z1 - 15 });
+
 /**
- * Four walls with the frame inside. front, rear: the opening in each wall ({ u0, u1, z0, z1, door }); Sets k.AF
+ * Four walls with the frame inside. An opening with `window` gets a pane instead of a leaf; k.zbF: underside of the front boards
+ * when a deck lies there; k.frameFloor: 0 when the design screws the bottom rails of front and rear itself. front, rear: the opening in each wall ({ u0, u1, z0, z1, door }); Sets k.AF
  * and k.AB, the axes of the front and the rear wall.
  */
 export function shellWalls(k, { front: D, rear: H }) {
-  const { b, X, Y, ta, ca, zF, ZF, ZR, zR, zb, under = 115, extraAt = [] } = k, drop = S * ta;
+  const { b, X, Y, ta, ca, zF, ZF, ZR, zR, zb, under = 115, extraAt = [], zbF = k.zb, frameFloor = under } = k, drop = S * ta;
   k.AF = axes(b, { o: [0, -Y, 0], u: [1, 0, 0], v: [0, 1, 0] });
   k.AB = axes(b, { o: [0, Y, 0], u: [-1, 0, 0], v: [0, -1, 0] });
   for (const [name, A, o, z1, bevel, top] of /** @type {[string, any, any, number, number, number][]} */ ([['Front wall', k.AF, D, ZF, -drop, zR(-Y) - 2], ['Rear wall', k.AB, H, ZR, drop, zR(Y + TB) - 2]])) {
+    const hole = o.window ? inWindow(o) : inBoards(o);
     b.begin(name, 'frame 45 × 45, boards screwed from the inside');
-    smallFrame(A, { u0: -X, u1: X, z0: zF, z1, at: [...studs(-X, X, 600), ...extraAt], openings: [o], headerH: 70, floor: under, bevel });
-    uprightBoards(A, { size: '20x120', u0: -X - TB, u1: X + TB, z0: zb, top: () => top, openings: [inBoards(o)], boardsMeet: true });
-    casingBoards(A, inBoards(o), true, o.z1 - o.z0 < 600 ? { heights: [0.32, 0.72] } : {});
+    smallFrame(A, { u0: -X, u1: X, z0: zF, z1, at: [...studs(-X, X, 600), ...extraAt], openings: [o], headerH: 70, floor: frameFloor, bevel });
+    uprightBoards(A, { size: '20x120', u0: -X - TB, u1: X + TB, z0: A === k.AF ? zbF : zb, top: () => top, openings: [hole], boardsMeet: true });
+    casingBoards(A, hole, !o.window, o.z1 - o.z0 < 600 ? { heights: [0.32, 0.72] } : {});
+    if (o.window) pane(k, A, o);
     b.end();
   }
   // side walls: studs under a sloping top rail, between front and rear wall

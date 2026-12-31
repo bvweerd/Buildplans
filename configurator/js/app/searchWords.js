@@ -88,6 +88,7 @@ export const SEARCH_WORDS = {
 
   // Play
   climbingTower: { en: 'climbing tower with slide, play tower, climbing frame', nl: 'klimtoren met glijbaan, speeltoren, klimrek', sv: 'klättertorn med rutschkana, lektorn, rutschbana' },
+  treeHouse: { en: 'tree house, treehouse, tree fort, play hut on posts, stilt house, den, children', nl: 'boomhut, boomhuis, speelhut op palen, hut op poten, kinderen', sv: 'trädkoja, koja, kojan i trädet, lekstuga på stolpar, barn' },
   playhouse: { en: 'playhouse, wendy house, children', nl: 'speelhuisje, speelhuis, kinderen', sv: 'lekstuga, lekhus, barn' },
   swingSet: { en: 'swing set, swings, children', nl: 'schommel, schommelframe, speeltoestel', sv: 'gungställning, gunga, lekställning' },
   sandpit: { en: 'sandpit with seat edge and lid, sandbox', nl: 'zandbak met zitrand en deksel, zandkist', sv: 'sandlåda med sittkant och lock, sand' },
@@ -165,6 +166,8 @@ export const SEARCH_WORDS = {
   sideboard: { en: 'sideboard, low cabinet with doors, dresser', nl: 'dressoir, lage kast met deuren, buffetkast', sv: 'skänk, lågt skåp med dörrar, sideboard' },
   sewingTable: { en: 'sewing table with sunken machine, sewing machine cabinet, sewing desk, quilting table, craft table', nl: 'naaitafel met verzonken naaimachine, naaimachinetafel, naaimeubel, quilttafel, hobbytafel', sv: 'sybord med nedsänkt symaskin, symaskinsbord, symöbel, quiltbord, hobbybord' },
   desk: { en: 'desk with drawer unit, writing table, home office', nl: 'bureau met ladeblok, schrijftafel, thuiswerken', sv: 'skrivbord med hurts, arbetsbord, hemmakontor' },
+  standingDesk: { en: 'sit-stand desk on an electric frame, standing desk, height-adjustable desk, home office, cable tray', nl: 'zit-sta-bureau op een elektrisch onderstel, sta-bureau, in hoogte verstelbaar bureau, thuiswerken, kabelgoot', sv: 'höj- och sänkbart skrivbord på elstativ, ståbord, höjbart skrivbord, hemmakontor, kabelränna' },
+  libraryWall: { en: 'library wall with a rolling ladder, built-in bookcase, bookshelf wall, home library, library ladder, rolling ladder, ladder rail', nl: 'boekenwand met rollende ladder, bibliotheekwand, bibliotheekladder, wandkast, boekenkast over de hele muur, ladder op rail', sv: 'bokvägg med rullande biblioteksstege, bibliotek, platsbyggd bokhylla, bibliotekstege, stege på skena' },
   roomDivider: { en: 'room divider, folding screen', nl: 'kamerscherm, vouwscherm, roomdivider', sv: 'rumsavdelare, vikskärm' },
   radiatorCover: { en: 'radiator cover', nl: 'radiatorombouw, radiator, verwarming ombouw', sv: 'elementskydd, element, radiatorskydd' },
   firewoodRack: { en: 'indoor firewood rack, log holder, fireplace', nl: 'haardhoutrek binnen, houtrek, openhaard', sv: 'vedställ inomhus, vedkorg, kamin' },
@@ -211,6 +214,7 @@ export const SEARCH_WORDS = {
   footballGoal: { en: 'football goal with ground anchors, soccer goal, net, goalposts', nl: 'voetbaldoel met grondankers, voetbalgoal, doeltje, net', sv: 'fotbollsmål med markförankring, målbur, nät' },
   sledge: { en: 'sledge for children or firewood, sled, toboggan, winter', nl: 'slee voor kinderen of brandhout, sleetje, houtslee, winter', sv: 'kälke för barn eller ved, pulka, vedkälke, släde, vinter' },
   pizzaOvenStand: { en: 'stand for a pizza oven, pizza oven table, outdoor oven, dome oven, wood-fired oven', nl: 'onderstel voor een pizzaoven, pizzaoventafel, buitenoven, koepeloven, houtoven', sv: 'pizzaugnsbord, bord till pizzaugn, vedugn, kupolugn, stativ för ugn, utekök' },
+  sjoelbak: { en: 'Dutch shuffleboard, sjoelbak, sjoelen, shuffleboard table, table shuffleboard, disc game, game table', nl: 'sjoelbak, sjoelen, sjoeltafel, sjoelschijven, schuifspel, spel', sv: 'shuffleboard, holländskt shuffleboard, sjoelbak, sjoelen, spelbord, brickspel, bordsspel' },
   tableTennisTable: { en: 'table tennis table for outdoors, ping pong table, net', nl: 'tafeltennistafel voor buiten, pingpongtafel, net', sv: 'pingisbord för utomhusbruk, bordtennisbord, pingpong, nät' },
   nightstand: { en: 'bedside table, night stand', nl: 'nachtkastje, nachttafel', sv: 'sängbord, nattduksbord' },
   chestOfDrawers: { en: 'chest of drawers, dresser', nl: 'ladekast, commode', sv: 'byrå, lådhurts' },

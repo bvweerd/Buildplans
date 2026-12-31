@@ -2,6 +2,8 @@
 import footballGoal from './footballGoal.js';
 import sledge from './sledge.js';
 import pizzaOvenStand from './pizzaOven/index.js';
+import sjoelbak from './sjoelbak.js';
+import treeHouse from './treeHouse.js';
 import tableTennisTable from './tableTennisTable.js';
 
-export const designs = [tableTennisTable, footballGoal, sledge, pizzaOvenStand];
+export const designs = [tableTennisTable, footballGoal, sledge, pizzaOvenStand, sjoelbak, treeHouse];
