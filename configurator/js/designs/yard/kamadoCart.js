@@ -11,7 +11,7 @@ const S = 45, WHEEL = 232, Z0 = WHEEL + S, BEAM = 95;
 const GUST = 10, press = (v) => 1.3 * 0.625 * v * v * 1e-6;
 
 export default {
-  id: 'kamadoCart', name: 'Mobile outdoor kitchen with a kamado and a big lid', sv: 'Mobilt utekök för kamado med stort lock', category: 'Yard & outdoor living', outside: true,
+  id: 'kamadoCart', name: 'Mobile kamado kitchen with a big lid', sv: 'Mobilt utekök för kamado med stort lock', category: 'Yard & outdoor living', outside: true,
   description: 'Kitchen on wheels with a kamado sunk in the worktop. One big lid on gas springs covers it all, kamado included; open, it is a shelf, a screen and a short canopy behind the cook.',
   parameters: [
     ...kamadoParameters(),
