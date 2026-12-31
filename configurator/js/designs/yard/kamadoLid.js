@@ -71,7 +71,7 @@ function frames(b, A, { zT, zU, C, u0, u1, mid, vF, s }) {
 }
 
 function walls(b, A, { zT, u0, u1, vF }) {
-  const o = { size: '17x95', gap: 0, outside: true, filter: /^(Lid upright|Side stud|Corner lath|Spring cleat)$/, extra: { groups: ['panel'], remark: 'tongue and groove, tongue up' } };
+  const o = { size: '17x95', gap: 0, narrow: 40, outside: true, filter: /^(Lid upright|Side stud|Corner lath|Spring cleat)$/, extra: { groups: ['panel'], remark: 'tongue and groove, tongue up' } };
   const low = -UPS - HANG, inner = (v, d) => axes(b, { o: A.p(0, v, 0), u: A.d(1, 0, 0), v: A.d(0, d, 0), w: A.d(0, 0, 1) });
   panel(inner(vF, 1), { ...o, name: 'Lid board (front)', s: [u0 - WT, u1 + WT], r: [low, zT(vF + WT)], surface: 0, side: 1, visible: 'front', label: 'upright–front board' });
   panel(inner(WT, -1), { ...o, name: 'Lid board (rear)', s: [u0, u1], r: [5, zT(WT)], surface: 0, side: 1, label: 'upright–rear board' });
@@ -111,9 +111,9 @@ export function fixedBack(b, k, q) {
     for (const dz of [20, 72]) { screw(yR, 24, z0 + dz + 6, 70, 'packing block–base beam'); screw(yH, 44, z0 + dz, S, 'back stud–packing block'); }
     for (const dx of [20, 50]) screw(yH, dx, H - 34 - 22, S, 'back stud–hinge beam');
   }
-  panel(axes(b, { o: [0, yR, 0], v: [0, -1, 0] }), { name: 'Back board (fixed back)', size: '17x95', s: k.xe, r: [H + 1, zH - 5], surface: 0, side: 1, gap: 0, distribution: 'equal', outside: true, filter: /^Back stud$/, visible: 'front', extra: { groups: ['panel'] }, label: 'back stud–board' });
+  panel(axes(b, { o: [0, yR, 0], v: [0, -1, 0] }), { name: 'Back board (fixed back)', size: '22x120', s: k.xe, r: [H + 1, zH - 5], surface: 0, side: 1, gap: 0, distribution: 'equal', outside: true, filter: /^Back stud$/, visible: 'front', extra: { groups: ['panel'] }, label: 'back stud–board' });
   b.end();
-  const a = -k.e + 30, c = k.e - 30, y = yR - WT - 11;
+  const a = -k.e + 30, c = k.e - 30, y = yR - 33;
   b.cladding({ name: 'Heat shield (aluminium)', poly: [[a, y, H + 8], [c, y, H + 8], [c, y, zH - 12], [a, y, zH - 12]], n: [0, 1, 0], as: [1, 0, 0], t: 1, kg: 0.3, colour: '#d5d8da' });
   b.article('aluSheet1', Math.ceil(((c - a) * (UPS - 20) * 1.05) / 1e5) / 10, 'heat shield behind the kamado, on 10 mm of washers');
 }

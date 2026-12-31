@@ -41,6 +41,7 @@ export default {
     showKamado(b, k);
     const body = buildLid(b, k, q, A), g = lidHardware(b, k, q, A, body, open);
     pushHandles(b, k, s);
+    for (const e of [-1, 1]) lidCatch(b, k, e, open);
     kamadoStrength(b, k);
     const w = stability(b, k, q, body, g, cart);
     texts(b, p, k, q, { body, g, w, cart, open });
@@ -75,7 +76,17 @@ function wheel(b, x, y, f, fixed) {
 
 /** Two handles on the posts at the end with the swivel wheels. */
 function pushHandles(b, k, s) {
-  for (const f of [-1, 1]) b.hardware({ id: 'pullHandle', pos: [s * (k.ends[s > 0 ? 1 : 0].post + 22), f * (k.yi - 35), k.H - 240], n: [s, 0, 0], as: [0, 0, 1], size: [150, 30, 3], label: 'push handle', explanation: 'screws through the end boards into the post' });
+  for (const f of [-1, 1]) b.hardware({ id: 'pullHandle', pos: [s * (k.ends[s > 0 ? 1 : 0].post + 22), f * (k.yi - 35), k.H - 300], n: [s, 0, 0], as: [0, 0, 1], size: [150, 30, 3], label: 'push handle', explanation: 'screws through the end boards into the post' });
+}
+
+/** Bracket flush with the side of the lid, with a storm hook: keeps the shut lid down in a storm and while the cart rolls. */
+function lidCatch(b, k, s, open) {
+  const x = s * (k.ends[s > 0 ? 1 : 0].post + 22), y = -(k.yi - 35), z = k.H - 45;
+  b.block({ name: 'Catch bracket', section: '45x95', min: [Math.min(x, x + s * 95), y - 22.5, z - 155], max: [Math.max(x, x + s * 95), y + 22.5, z], chamfer: { direction: [s, 0, -1], size: 45 }, remark: 'flush with the outside of the lid' });
+  // clear of the seams between the end boards
+  const row = k.H - 36 - k.zWall + 4, step = row / Math.ceil(row / 124), clear = (d, by) => { let v = d; for (let r; (r = (z - v - k.zWall) % step) < 8 || r > step - 12;) v += by; return v; };
+  for (const d of [clear(80, -2), clear(125, 2)]) b.screw({ pos: [x - s * 67, y, z - d], dir: [s, 0, 0], through: 67, receive: 95, insertion: 53, type: 'structuralScrew6', label: 'post–catch bracket (from inside)' });
+  b.hardware({ id: 'cabinHook', pos: [x + s * 95, y, open ? z - 50 : z + 2], n: [s, 0, 0], as: [0, 0, 1], size: [80, 12, 5], label: 'storm hook (lid)', explanation: 'keeps the shut lid down in the wind and while the cart rolls' });
 }
 
 /** Flat beam under the rear edge of the worktop: the studs of the fixed back are screwed to it. */
@@ -117,7 +128,7 @@ function texts(b, p, k, q, { body, g, w, cart, open }) {
   b.message('info', `Other springs: weigh the finished lid at its front edge with a luggage scale. The scale should read about ${Math.round(g.without / 9.81)} kg with the springs off. For every kilo more or less choose ${Math.round((g.ideal / g.without) * 9.81)} N more or less per spring, with the same length and stroke. Does it spring open by itself on a warm day, take a lighter pair; is it heavy in the frost, a stronger one.`, 'kamado.otherSprings');
   b.message('info', `The gas springs may not get hotter than 80 °C: they sit at the ends, at least ${Math.round(g.heat)} mm from the bowl. Mount them with the thin rod down when the lid is shut, and never drill or open one.`, 'kamado.springHeat');
   b.message('info', 'The lid turns backwards: leave room behind the cart, away from walls, hedges and the neighbours. The open shelf in the lid carries spice jars and tongs, at most 5 kg; empty it before you shut the lid.', 'kamado.lidRoom');
-  b.message('info', 'Roll the cart over firm paving only, lid shut, kamado cold and its dome fastened, with two people; over a kerb or a door sill on boards. Brush off snow deeper than 200 mm.', 'kamado.roll');
+  b.message('info', 'Roll the cart over firm paving only, lid shut and hooked, kamado cold and its dome fastened, with two people; over a kerb or a door sill on boards. Brush off snow deeper than 200 mm.', 'kamado.roll');
   sizes(b, k, q, open);
   b.step('Measure your own kamado, with its hinge and handle, and change the settings when it differs. Buy the gas springs last, when you have weighed the lid.');
   b.step('Screw the bolsters under the base beams and bolt the wheels on: the fixed ones under the kamado, the swivel wheels with brakes at the other end.');
@@ -126,7 +137,7 @@ function texts(b, p, k, q, { body, g, w, cart, open }) {
   b.step('Cut the round hole in the two halves of the fibre cement plate with a jigsaw and a hard-metal blade, outdoors, with a P3 dust mask.');
   b.step('Assemble the lid on the worktop: frames, walls from inside, roof boards, EPDM and drip edges, and the heat shield on washers.');
   b.step(`Hang the lid on its hinges while it is shut. Open it with two people, prop it, fit the locking stays, and only then the gas springs. Bring it down slowly the first time and check that the springs keep some stroke (${Math.round(g.short)} mm shut, at least 318).`);
-  b.step('Lift in the kamado with two or three people, brakes on. Shut the lid by hand and check the room above the cap and behind the hinge.');
+  b.step('Lift in the kamado with two or three people, brakes on. Shut the lid by hand, fasten the two storm hooks, and check the room above the cap and behind the hinge.');
 }
 
 function sizes(b, k, q, open) {

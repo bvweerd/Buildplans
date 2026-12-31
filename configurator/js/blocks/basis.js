@@ -130,8 +130,9 @@ const positions = (a, c) => { const L = c - a; if (L < 260) return [(a + c) / 2]
  * Fixes a board to everything behind it. The board covers [r0, r1] across and [s0, s1] along; rear(s, r) gives the world
  * point just behind the board, rOf(world point) the r coordinate, place(s, r, part) drives the screw. 2 screws per part
  * within the overlap (above each other if possible, otherwise side by side), long overlaps every ± 50 cm.
+ * narrow: a board below this width gets one screw per part.
  */
-export function fasten(b, { r0, r1, s0, s1, rear, rOf, place, except = [], filter = null, pairFrom = 40 }) {
+export function fasten(b, { r0, r1, s0, s1, rear, rOf, place, except = [], filter = null, pairFrom = 40, narrow = 70 }) {
   const hw = r1 - r0, mid = (r0 + r1) / 2, per = new Map();
   for (const t of [r0 + 10, mid - hw / 4, mid, mid + hw / 4, r1 - 10]) for (const r of pieces(b, (x) => rear(x, t), s0, s1, except, filter)) {
     const e = per.get(r.d) ?? { a: r.a, c: r.c }; e.a = Math.min(e.a, r.a); e.c = Math.max(e.c, r.c); per.set(r.d, e);
@@ -143,7 +144,7 @@ export function fasten(b, { r0, r1, s0, s1, rear, rOf, place, except = [], filte
     if (hi < lo) continue;
     const rows = hw < 70 ? [(lo + hi) / 2] : hi - lo >= 30 ? [lo + 4, hi - 4] : [(lo + hi) / 2];
     for (const sm of positions(r.a, r.c)) {
-      const ss = rows.length === 1 && hw >= 70 && r.c - r.a >= pairFrom ? [sm - 12, sm + 12].map((x) => Math.min(Math.max(x, r.a + 8), r.c - 8)) : [sm];
+      const ss = rows.length === 1 && hw >= narrow && r.c - r.a >= pairFrom ? [sm - 12, sm + 12].map((x) => Math.min(Math.max(x, r.a + 8), r.c - 8)) : [sm];
       for (const t of rows) for (const x of ss) if (inside(d, rear(x, t), -3)) { place(x, t, d); n++; }
     }
   }
@@ -169,7 +170,7 @@ export function distribution(a0, a1, w, gap, kind = 'full') {
  * direction 'upright': boards along z (s = z), side by side along u (r = u)
  * fastening 'inside' (default): from behind through the support into the board; 'outside': through the board.
  */
-export function panel(A, { name, size, s: [s0, s1], r: [r0, r1], surface, side = 1, direction = 'lying', distribution: kind = 'full', gap = 3, fastening = 'inside', label = undefined, filter = null, extra = {}, outside = false, visible = undefined, pairFrom = undefined }) {
+export function panel(A, { name, size, s: [s0, s1], r: [r0, r1], surface, side = 1, direction = 'lying', distribution: kind = 'full', gap = 3, fastening = 'inside', label = undefined, filter = null, extra = {}, outside = false, visible = undefined, narrow = undefined, pairFrom = undefined }) {
   if (visible !== undefined) extra = { ...extra, visible };
   const { t, w } = parseSize(size);
   const [va, vc] = side > 0 ? [surface, surface + t] : [surface - t, surface];
@@ -185,7 +186,7 @@ export function panel(A, { name, size, s: [s0, s1], r: [r0, r1], surface, side =
   const pt = (s, r) => (direction === 'lying' ? A.p(s, vRear, r) : A.p(r, vRear, s));
   const rOf = direction === 'lying' ? A.zOf : A.uOf;
   for (const { q } of pl) fasten(A.b, {
-    r0: q.a0, r1: q.a1, s0, s1, rear: pt, rOf, except: every, filter, pairFrom,
+    r0: q.a0, r1: q.a1, s0, s1, rear: pt, rOf, except: every, filter, pairFrom, narrow,
     place: (s, r, d) => {
       const loc = (vv) => (direction === 'lying' ? [s, vv, r] : [r, vv, s]);
       if (fastening === 'inside') {

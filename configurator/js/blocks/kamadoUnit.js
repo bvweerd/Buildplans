@@ -196,9 +196,9 @@ function worktop(b, k) {
 /** End walls and backs of horizontal boards, on the outside of the posts. closedBack: also behind the kamado. */
 export function kamadoWalls(b, k, { size = '22x120', closedBack = false }) {
   const { yi, H, zRail, zDoor, ends, e } = k, zl = k.zFace ?? zDoor, G = { groups: ['panel'] };
-  for (const { s, post } of ends) panel(axes(b, { o: [s * post, 0, 0], u: [0, 1, 0], v: [s, 0, 0] }), { name: 'End board', size, s: [-yi - S, yi + S], r: [k.zWall ?? zl, H - T - 2], surface: 0, side: 1, gap: 4, filter: /^Post$/, outside: true, visible: 'front', extra: G, label: 'post–end board' });
+  for (const { s, post } of ends) panel(axes(b, { o: [s * post, 0, 0], u: [0, 1, 0], v: [s, 0, 0] }), { name: 'End board', size, s: [-yi - S, yi + S], r: [k.zWall ?? zl, H - T - 2], surface: 0, side: 1, gap: 4, distribution: 'equal', filter: /^Post$/, outside: true, visible: 'front', extra: G, label: 'post–end board' });
   const spans = closedBack ? [[-ends[0].post, ends[1].post]] : k.sides.map(({ s, W }) => (s > 0 ? [e, e + 2 * S + W] : [-e - 2 * S - W, -e]));
-  for (const s of spans) panel(axes(b, { o: [0, yi, 0] }), { name: 'Back board', size, s, r: [zl, zRail - 2], surface: 0, side: 1, gap: 4, fastening: 'rear', filter: /^Post$/, outside: true, extra: G, label: 'back board–post' });
+  for (const s of spans) panel(axes(b, { o: [0, yi, 0] }), { name: 'Back board', size, s, r: [zl, zRail - 2], surface: 0, side: 1, gap: 4, distribution: 'equal', fastening: 'rear', filter: /^Post$/, outside: true, extra: G, label: 'back board–post' });
 }
 
 /** Framed doors between the face stiles from x0 to x1: one leaf, or two when it is wide. */
