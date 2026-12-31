@@ -461,6 +461,14 @@ hardware:   # Byggmax 2026-11-30 (krok-och-ogla, katting, vinkeljarn); "från" p
   noVoltSwitch: {name: "Switch with no-voltage release, 230 V, with cable and plug", name_sv: "Brytare med nollspänningsutlösning, 230 V, med kabel och stickpropp", price_st: 299, remark: "estimate 2026-12-30"}
   flourSpout: {name: "Food-grade tube bend Ø40 mm", name_sv: "Rörböj Ø40 mm, livsmedelsgodkänd", price_st: 49, remark: "estimate 2026-12-30"}
   pressureSpring: {name: "Compression spring for a bolt M8, 30 mm long, stiff", name_sv: "Tryckfjäder för skruv M8, 30 mm lång, styv", price_st: 15, remark: "estimate 2026-12-30"}
+  # poultry table
+  killingCone: {name: "Killing cone for chickens, stainless, with back plate", name_sv: "Slakttratt för höns, rostfri, med väggfäste", price_st: 449, remark: "estimate 2026-12-31 after foreign shops (about 50 USD each; no Swedish listing found)"}
+  pluckingHook: {name: "Stainless poultry hook with two slots for the feet", name_sv: "Rostfri fjäderfäkrok med två spår för fötterna", price_st: 59, remark: "estimate 2026-12-31; a stainless S-hook works too"}
+  hdpeSheet: {name: "White HDPE sheet 10 mm, food-grade, cut to size, per m²", name_sv: "Vit HDPE-skiva 10 mm, livsmedelsgodkänd, på mått, per m²", price_st: 1200, remark: "estimate 2026-12-31 (plastics shop that cuts to size; RS asks 1034 kr without VAT for half a square metre)"}
+  stainlessTop: {name: "Stainless worktop sheet 1200 × 600 mm", name_sv: "Rostfri slät toppskiva 1200×600 mm", price_st: 2552, remark: "Bygghemma 2026-12-31 (Vilan Stainless, sale price; normally 3645 kr)"}
+  sanitarySealant: {name: "Sanitary silicone, tube", name_sv: "Sanitetssilikon, patron", price_st: 79, remark: "estimate 2026-12-31"}
+  wasteValve: {name: "Waste valve 1½\" with strainer and plug, stainless", name_sv: "Bottenventil 1½\" med sil och propp, rostfri", price_st: 129, remark: "estimate 2026-12-31 (DIY store)"}
+  bucketFood: {name: "Food-grade bucket 12 l", name_sv: "Livsmedelsgodkänd hink 12 l", price_st: 49, remark: "estimate 2026-12-31"}
 
 other:
   glueLine_outside: {name: "Exterior wood glue D3", content_ml: 750, price: 79.95, ml_per_connection: 5}
