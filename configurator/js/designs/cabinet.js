@@ -179,6 +179,7 @@ function buildCabinet(p, b, preset) {
 //   contents(c)    what goes in the bays, before the back panel
 //   fronts(c)      drawers or doors of its own instead of the ledged doors
 //   finish(c)      strength, sizes, info and steps of its own
+//   anchors        number of wall anchors (default 2)
 //   origin         middle of the cabinet on the floor, when it stands inside another design (own fronts and finish needed)
 export function buildSolid(p, b, preset) {
   const c = solidLayout(p, b, preset);
@@ -402,14 +403,14 @@ function solidTabletop(c) {
 }
 
 /** Doors: ledged door per bay, hinges on the inside, handle on the other side. */
-function solidDoors(c) {
+export function solidDoors(c) {
   const { b, A, X, k, tD, tp, cw, zbot, zTop, xL, levels, yv } = c;
   const zd0 = zbot, zd1 = zTop - 3, yd = yv - 21;
   for (let j = 0; j < k; j++) {
     const xA = (j === 0 ? -X : xL(j) - tD / 2) + 1.5, xB = (j === k - 1 ? X : xL(j) + cw + tD / 2) - 1.5;
     // wide bay (> 650): a pair of doors, each hinged at its outer side (a wide low door on two hinges close together would sag,
     // see the hinge check)
-    const pair = xB - xA > 650, xm = (xA + xB) / 2;
+    const pair = c.pairs ?? xB - xA > 650, xm = (xA + xB) / 2;
     for (const [nr, xa, xb, left, ka, kb] of /** @type {[number, number, number, boolean, number, number][]} */ (pair
       ? [[1, xA, xm - 1.5, true, xL(j) + 3, xm - 30], [2, xm + 1.5, xB, false, xm + 30, xL(j) + cw - 3]]
       : [[0, xA, xB, j % 2 === 0, xL(j) + 3, xL(j) + cw - 3]])) {
@@ -460,14 +461,15 @@ function solidPlinth(c) {
 }
 
 /** Strength, stability, sizes, info and steps. */
-function solidStrengthAndInfo(c) {
+export function solidStrengthAndInfo(c) {
   const { p, b, preset, D, H, k, R, X, tp, wp, ov, cw, hr, zbot, xL, yv, bw, xT, yTa } = c;
   // ---- strength, stability ----
   const q = preset.loadPerM ?? 0.25;
   b.bending({ name: `Shelf full ${preset.loadName ?? 'books'}`, L: cw, t: tp, w: p.glued ? D : bw, n: 1, P: 0.625 * q * cw * ((p.glued ? D : bw) / 300), duration: 'long' });
   if (H > 1000 || H > 3 * D) {
-    b.message('warning', 'Tall cabinet: fix it to the wall with 2 angle brackets (tipping hazard, especially with children).');
-    b.wallAnchor({ side: 1, explanation: 'anchor the cabinet to the wall' });
+    // preset.anchors: a wall of cabinets needs more than two
+    b.message('warning', preset.anchors ? `Fix it to the wall with ${preset.anchors} angle brackets, in studs or solid masonry (tipping hazard).` : 'Tall cabinet: fix it to the wall with 2 angle brackets (tipping hazard, especially with children).');
+    b.wallAnchor({ side: 1, ...(preset.anchors ? { count: preset.anchors } : {}), explanation: 'anchor the cabinet to the wall' });
   }
   if (p.sidePanel === 'open' && !p.backWall && H > 600) b.message('warning', 'Without a back panel and sides the cabinet is not rigid (racking): fix it to the wall or choose a back panel.');
 

@@ -541,6 +541,10 @@ hardware:   # Byggmax 2026-11-30 (krok-och-ogla, katting, vinkeljarn); "från" p
   sjoelDiscs: {name: "Sjoelbak discs, beech Ø52 × 13 mm, set of 30", name_sv: "Sjoelbrickor av bok Ø52x13 mm, 30 st", price_st: 390, remark: "estimate 2026-12-31 (about 35 euro in Dutch game shops); size from the regulations of the Dutch federation"}
   slidingWax: {name: "Silicone spray for shuffleboards", name_sv: "Silikonspray för shuffleboard, burk", price_st: 89, remark: "estimate 2026-12-31"}
   deskFrame: {name: "Electric sit-stand desk frame, two motors, width 1100–1600 mm, lifts 120 kg, with hand switch", name_sv: "Elstativ för höj- och sänkbart skrivbord, två motorer, 110–160 cm, 120 kg", price_st: 2999, remark: "estimate 2026-12-31: Elgiganten sells a bare frame of 1400 mm for 60 kg at 2499 kr; complete desks 1999 kr (Jula, 1200 × 600) to 5590 kr (Bygghemma, two motors)"}
+  ladderRail: {name: "Steel ladder rail Ø30 mm with joints and end stops, per started m", name_sv: "Stegskena av stål Ø30 mm med skarvar och ändstopp, per påbörjad m", price_st: 390, remark: "estimate 2026-12-31: sets with a rail of 2 m cost 348–752 dollar online, divided over the parts; no Swedish shop price found"}
+  ladderBracket: {name: "Bracket for a ladder rail", name_sv: "Fäste för stegskena", price_st: 149, remark: "estimate 2026-12-31: sets with a rail of 2 m cost 348–752 dollar online, divided over the parts; no Swedish shop price found"}
+  ladderHook: {name: "Ladder hook with roller, 75 kg each", name_sv: "Stegkrok med rulle, 75 kg per styck", price_st: 690, remark: "estimate 2026-12-31: sets with a rail of 2 m cost 348–752 dollar online, divided over the parts; no Swedish shop price found"}
+  ladderWheel: {name: "Floor wheel for a ladder, with a spring brake", name_sv: "Golvhjul för stege, med fjäderbroms", price_st: 490, remark: "estimate 2026-12-31: sets with a rail of 2 m cost 348–752 dollar online, divided over the parts; no Swedish shop price found"}
 
 other:
   glueLine_outside: {name: "Exterior wood glue D3", content_ml: 750, price: 79.95, ml_per_connection: 5}
