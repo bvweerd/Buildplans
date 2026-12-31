@@ -115,6 +115,7 @@ import { designs as homestead } from './homestead/index.js';
 import { roundTables } from './roundTables/index.js';
 import { designs as workshopFitting } from './workshop/index.js';
 import { designs as steel } from './steel/index.js';
+import { designs as outdoorPlay } from './outdoorPlay/index.js';
 
 import { CATEGORIES } from './categories.js';
 export { CATEGORIES };
@@ -155,6 +156,7 @@ export const designs = [
   ...workshopFitting,
   ...roundTables,
   ...steel,
+  ...outdoorPlay,
 ];
 
 /** Checks on loading whether every design has the fields the rest of the app expects. */
