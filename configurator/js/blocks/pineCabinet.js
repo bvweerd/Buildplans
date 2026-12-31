@@ -5,6 +5,7 @@
 import { axes, distribution, fasten, panel } from './basis.js';
 import { dowelJoint } from './dowel.js';
 import { countHinges } from './kitchenCabinet.js';
+import { parseSize } from '../core/catalogue.js';
 import { screwType } from './parameters.js';
 import { WALLS } from './wallHanging.js';
 import { template } from '../language.js';
@@ -19,9 +20,9 @@ export function pineFrame(b, W, H, D) {
   return { b, A: axes(b), W, H, D, X, xi: X - T, yF: -D, yB: -TB };
 }
 
-/** Panel of glued boards: `along` = the grain ('x' | 'y' | 'z'); the boards lie side by side over the other long axis. */
-export function glued(b, { name, min, max, along, board = 118, extra = {} }) {
-  const thin = [0, 1, 2].find((i) => Math.abs(max[i] - min[i] - T) < 0.01 || Math.abs(max[i] - min[i] - TB) < 0.01);
+/** Panel of glued boards: `along` = the grain ('x' | 'y' | 'z'); the boards lie side by side over the other long axis. thick × board: their section. */
+export function glued(b, { name, min, max, along, board = 118, thick = T, extra = {} }) {
+  const thin = [0, 1, 2].find((i) => Math.abs(max[i] - min[i] - thick) < 0.01 || Math.abs(max[i] - min[i] - TB) < 0.01);
   const t = Math.round(max[thin] - min[thin]), len = 'xyz'.indexOf(along), across = [0, 1, 2].find((i) => i !== thin && i !== len);
   const list = distribution(min[across], max[across], t === TB ? 95 : board, 0, 'equal'), w = t === TB ? 95 : board;
   const parts = list.map((q) => {
@@ -85,13 +86,14 @@ export function pinShelf(c, { x0, x1, z, y0, y1 = c.yB - 1, name = 'Shelf' }) {
 
 /**
  * Door of upright boards glued into one panel, kept flat by ledges inside, on concealed cup hinges, with a bar handle.
- * side: hinge side; zLedges: undersides of the ledges; xIn: the ledges stay between these; extra(): more on the door.
+ * side: hinge side; zLedges: undersides of the ledges; xIn: the ledges stay between these; extra(): more on the door;
+ * group: name of the door, needed when more than one door hinges on the same side; size: its boards.
  */
-export function pineDoor(c, { xa, xb, za, zb, side, zLedges, xIn, zHandle, extra = null }) {
-  const { b, A, yF } = c, left = side === 'left', y0 = yF - T;
+export function pineDoor(c, { xa, xb, za, zb, side, zLedges, xIn, zHandle, extra = null, group = undefined, size = '21x118' }) {
+  const { b, A, yF } = c, left = side === 'left', { t, w } = parseSize(size), y0 = yF - t;
   const id = b.begin(`Door ${Math.round(xb - xa)} × ${Math.round(zb - za)}`, 'upright boards glued into one panel, ledges inside, concealed hinges');
   for (const z of zLedges) A.block('Door ledge', '21x43', [xIn[0], yF, z], [xIn[1], yF + T, z + 43], { remark: 'inside the cabinet; keeps the door flat. Slotted holes, no glue' });
-  const list = distribution(xa, xb, 118, 0, 'equal').map((r) => ({ r, d: A.block('Door board', '21x118', [r.a0, y0, za], [r.a1, yF, zb], { visible: 'front', glued: true, rip: r.rip, ripCuts: r.rip ? 1 : 0 }) }));
+  const list = distribution(xa, xb, w, 0, 'equal').map((r) => ({ r, d: A.block('Door board', size, [r.a0, y0, za], [r.a1, yF, zb], { visible: 'front', glued: true, rip: r.rip, ripCuts: r.rip ? 1 : 0 }) }));
   for (const { r, d } of list) fasten(b, { r0: r.a0, r1: r.a1, s0: za, s1: zb, rear: (s, x) => [x, yF + 6, s], rOf: (v) => v[0], except: [d], filter: /Door ledge/,
     place: (s, x) => b.screw({ pos: [x, yF + T, s], dir: [0, -1, 0], through: T, receive: T, insertion: 14, type: 'woodScrew', label: 'ledge–door (from inside)' }) });
   if (list.length > 1) b.glue(list.length - 1);
@@ -103,7 +105,7 @@ export function pineDoor(c, { xa, xb, za, zb, side, zLedges, xIn, zHandle, extra
   for (let i = 0; i < n; i++) {
     const z = za + 90 + (i * (h - 180)) / (n - 1);
     b.hole({ pos: [left ? xa + 22.5 : xb - 22.5, yF, z], dir: [0, -1, 0], d: 35, L: 13, label: 'cup hole Ø35 × 13 (hinge)' });
-    b.hardware({ id: 'cupHinge', leafId: id, pos: [xs, yF + 37, z], n: [left ? 1 : -1, 0, 0], as: [0, 1, 0], hingeAxis: [0, 0, 1], pin: [left ? xa : xb, yF, 0], size: [50, 40, 12], label: 'hinge CLIP top BLUMOTION', explanation: `door ${side}: mounting plate on the side panel, 37 mm from the front` });
+    b.hardware({ id: 'cupHinge', leafId: id, ...(group ? { group } : {}), pos: [xs, yF + 37, z], n: [left ? 1 : -1, 0, 0], as: [0, 1, 0], hingeAxis: [0, 0, 1], pin: [left ? xa : xb, yF, 0], size: [50, 40, 12], label: 'hinge CLIP top BLUMOTION', explanation: `door ${side}: mounting plate on the side panel, 37 mm from the front` });
   }
   return { id, n };
 }

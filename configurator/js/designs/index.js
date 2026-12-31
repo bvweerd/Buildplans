@@ -110,6 +110,7 @@ import foldingClothesHorse from './foldingClothesHorse.js';
 import keyCabinet from './keyCabinet.js';
 import monitorRiser from './monitorRiser.js';
 import { designs as cheese } from './cheese/index.js';
+import { designs as household } from './household/index.js';
 import { designs as homestead } from './homestead/index.js';
 import { roundTables } from './roundTables/index.js';
 import { designs as workshopFitting } from './workshop/index.js';
@@ -150,6 +151,7 @@ export const designs = [
   recyclingCabinet, broomCabinet, pantryCabinet, laundryHamper, foldingClothesHorse, keyCabinet, monitorRiser,
   ...cheese,
   ...homestead,
+  ...household,
   ...workshopFitting,
   ...roundTables,
   ...steel,
