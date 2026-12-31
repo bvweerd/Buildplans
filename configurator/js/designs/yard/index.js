@@ -8,5 +8,6 @@ import gardenArbour from './gardenArbour.js';
 import wellHouse from './wellHouse.js';
 import trailerCover from './trailerCover.js';
 import kamadoKitchen from './kamadoKitchen.js';
+import kamadoCart from './kamadoCart.js';
 
-export const designs = [harvestWashTable, soilSieve, gardenToolCabinet, gardenCart, wellHouse, gardenArbour, greenhouseBench, trailerCover, kamadoKitchen];
+export const designs = [harvestWashTable, soilSieve, gardenToolCabinet, gardenCart, wellHouse, gardenArbour, greenhouseBench, trailerCover, kamadoKitchen, kamadoCart];
