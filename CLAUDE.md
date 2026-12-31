@@ -138,6 +138,9 @@ Check them before you deliver a design. `[auto]` = checked by `analysis/verify.j
     the arch plane: the clamping rail lies between the arches, screwed at an angle from inside into the block.
   - sheet seams on a stud; door ≤ half a sheet. Sill ends flush with the end arch, each with its own bracket (no stub).
   - anchors: standard brackets 90 × 90 × 40/65 with a concrete screw. Cannot carry the snow: say "sweep snow / film off".
+- **A tarpaulin is pulled over continuous rounded edges**: laths along both eaves and one at the front, flush, and a higher
+  middle lath, so it is tight and rain runs off to both sides; never over loose lath ends or a gap at the front edge. The steps give the tensioning order.
+  The tarpaulin carries: few frames (bays up to 1.3 m by strength), no lath wall.
 - **Multiwall sheet decides the spacing**: whole sheets fit, seam on a truss. Greenhouse 16 mm: 1050 wide, seam 20 → 1070 or
   535, end bay sheet − 28.5. Top rail fails the thrust over two bays: a tie on every truss. Footing under every stud (or a
   strip) with a bracket inside.
