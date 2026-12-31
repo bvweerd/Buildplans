@@ -203,6 +203,7 @@ export const LIST = [
   {"id":"wellHouse","name":"Pump house over a secured well","sv":"Pumphus över säkrad brunn","category":"Outbuildings","file":"yard/wellHouse.js"},
   {"id":"gardenArbour","name":"Arbour with a seat","sv":"Berså med bänk","category":"Garden furniture","file":"yard/gardenArbour.js"},
   {"id":"greenhouseBench","name":"Greenhouse staging","sv":"Planteringsbord för växthus","category":"Kitchen garden","file":"yard/greenhouseBench.js"},
+  {"id":"trailerCover","name":"Light cover for a trailer","sv":"Kapellställning till släpvagn","category":"Yard & outdoor living","file":"yard/trailerCover.js"},
   {"id":"mudKitchen","name":"Mud kitchen","sv":"Utekök för barn","category":"Play","file":"children/mudKitchen.js"},
   {"id":"playKitchen","name":"Play kitchen","sv":"Barnkök","category":"Play","file":"children/playKitchen.js"},
   {"id":"dollHouse","name":"Doll's house (1:12)","sv":"Dockskåp","category":"Play","file":"children/dollHouse.js"},
@@ -669,5 +670,6 @@ export const NEEDS = {
   "yard/greenhouseBench.js": [4,10,41,15],
   "yard/harvestWashTable.js": [4,36,41,15],
   "yard/soilSieve.js": [4,41,15],
+  "yard/trailerCover.js": [41],
   "yard/wellHouse.js": [4,37,41,44,15,48],
 };

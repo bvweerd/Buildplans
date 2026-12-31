@@ -238,6 +238,11 @@ hardware:   # Byggmax 2026-11-30 (krok-och-ogla, katting, vinkeljarn); "från" p
   insectMesh:    {name: "Insect mesh (glass fibre or aluminium), per m²", name_sv: "Insektsnät per m²", price_st: 49, remark: "estimate 2026-12-26; check in the shop"}
   hiveMesh:      {name: "Hive mesh (varroa mesh), galvanised, mesh 3 × 3 mm, per m²", name_sv: "Varroanät / kupnät 3×3 mm per m²", price_st: 250, remark: "estimate 2026-12; beekeeping shops sell it per piece for the hive floor"}
   hiveFrame:     {name: "Hive frame, low normal (LN) 366 × 222, wired, with foundation", name_sv: "Lågnormalram trådad med vaxkaka", price_st: 35, remark: "estimate 2026-12; beekeeping shops, frame and wax foundation often sold separately"}
+  trailerStrap:  {name: "Ratchet strap 35 mm × 6 m with hooks, LC 1000 daN (EN 12195-2)", name_sv: "Spännband 35 mm × 6 m med krok, LC 1000 daN", price_st: 119, remark: "estimate 2026-12-31"}
+  tarpLight:     {name: "Reinforced PE tarpaulin with eyelets, ± 250 g/m², per m²", name_sv: "Presenning armerad med öljetter 250 g/m², per m²", price_st: 20, remark: "estimate 2026-12-31"}
+  tarpHeavy:     {name: "PVC tarpaulin with eyelets, ± 600 g/m², per m²", name_sv: "PVC-presenning med öljetter 600 g/m², per m²", price_st: 75, remark: "estimate 2026-12-31"}
+  tarpCord:      {name: "Elastic cord 8 mm × 20 m with hooks", name_sv: "Expanderlina 8 mm × 20 m med krokar", price_st: 149, remark: "estimate 2026-12-31"}
+  wingNut8:      {name: "Wing nut M8", name_sv: "Vingmutter M8", price_st: 5, remark: "estimate 2026-12-31"}
   hiveStrap:     {name: "Ratchet strap 25 mm × 5 m", name_sv: "Spännband 25 mm × 5 m", price_st: 49, remark: "estimate 2026-12"}
   groundPeg:     {name: "Ground peg, steel, 500 mm, with screw holes, hot-dip galvanised", name_sv: "Markspik / markankare 500 mm varmförzinkad", price_st: 59, remark: "estimate 2026-12"}
   gardenNet:    {name: "Berry net against birds, mesh 8 mm, per m²", name_sv: "Bärnät maska 8 mm per m²", price_st: 3, remark: "Hornbach 2026-12-26 (Floraself 10 × 4 m 119 kr); knotless, sewn or tied together at the seams"}

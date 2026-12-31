@@ -6,5 +6,6 @@ import gardenCart from './gardenCart.js';
 import greenhouseBench from './greenhouseBench.js';
 import gardenArbour from './gardenArbour.js';
 import wellHouse from './wellHouse.js';
+import trailerCover from './trailerCover.js';
 
-export const designs = [harvestWashTable, soilSieve, gardenToolCabinet, gardenCart, wellHouse, gardenArbour, greenhouseBench];
+export const designs = [harvestWashTable, soilSieve, gardenToolCabinet, gardenCart, wellHouse, gardenArbour, greenhouseBench, trailerCover];
