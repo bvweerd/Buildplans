@@ -49,8 +49,8 @@ function hiveStand(c) {
   const { b, p, X, xf } = c, A = axes(b), zs = p.stand, zb = zs - RAIL, n = p.hives;
   b.begin('Hive stand', 'two rails on trestles; the front rail is bolted to the front posts');
   const xs = spread(-X + 200, X - 200, 1250);
-  for (const [i, x] of xs.entries()) {
-    b.begin(`Trestle ${i + 1}`, 'cross beam bolted beside two legs');
+  for (const x of xs) {
+    b.begin('Trestle', 'cross beam bolted beside two legs');
     A.block('Trestle beam', '45x95', [x - T, R1, zb - 95], [x, R2 + T, zb], FRAME);
     for (const [y0, s] of [[R1, 1], [R2 + T, -1]]) {
       A.block('Trestle leg', '45x95', [x, y0, 0], [x + T, y0 + s * 95, zb], { ...FRAME, remark: 'on a paving slab' });
