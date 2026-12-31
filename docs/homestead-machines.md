@@ -6,7 +6,8 @@ machines has been built yet; prices of bought parts are estimates. Threshing: [t
 | Work | Design |
 |---|---|
 | sowing | `seedDrill` |
-| weeding | `wheelHoe` |
+| weeding; earthing up potatoes | `wheelHoe`, with a stirrup hoe or a ridging body |
+| lifting potatoes | `potatoFork` |
 | threshing and cleaning | `threshingMachine`, or by hand `threshingBox` and `winnower` |
 | drying and keeping | `grainDryer` |
 | husks off oats and spelt | `grainDehuller`, then the `winnower` |
@@ -81,3 +82,14 @@ Safety: the rotor weighs ± 1 kg and holds ± 250 J, as much as a brick of 2.5 k
 1 N/mm², and a bolt holds each wedge (± 120 N) without the glue as well. Round it stand 45 mm of timber and the rubber, held by plates that only
 come off with a spanner. Reach (EN ISO 13857): a round opening up to 40 mm asks 120 mm, the pipe is ± 300 mm long; mesh of 19 mm asks 120 mm, the
 outlet has 250 mm.
+
+## Potatoes
+
+**Earthing up** by hand is normal: ridging bodies for wheel hoes are [sold everywhere](https://growhoss.com/products/plow-set). A person pushes 150–250 N for
+a longer time; turning a strip of loose soil of ± 100 cm² takes about 200 N (20 kN/m², light soil). So light soil, 3 to 5 cm at a time.
+
+**Lifting with a pushed tool does not work**: a share under the ridge moves a strip of 40 × 20 cm, 2 to 4 kN, more than ten times what a person
+can push. So a fork that uses body weight. Shops sell a [harvest fork with 9 tines at 2 inches](https://www.johnnyseeds.com/p-5484-johnnys-520-broadfork.aspx)
+and broadforks with 5 tines for € 118–280. This one has round steel of 16 mm at 58 mm (42 mm between them).
+300 N on the handles gives ± 330 Nm at the bar: spread over all tines that is ± 90 N/mm² (S235), on one tine it is far beyond yielding,
+hence the warning about stones. A fork with four forged tines is the tool for stony ground.
