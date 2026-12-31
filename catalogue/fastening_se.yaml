@@ -471,6 +471,15 @@ hardware:   # Byggmax 2026-11-30 (krok-och-ogla, katting, vinkeljarn); "från" p
   pipeClip25: {name: "Pipe clip 25 mm with screw", name_sv: "Rörklammer 25 mm med skruv", price_st: 8, remark: "estimate 2026-12-31"}
   floatValve15: {name: "Float valve 1/2 inch for a tank", name_sv: "Flottörventil 1/2 tum för tank", price_st: 200, remark: "Pegler 200.06 incl. VAT, RS 2026-12-31"}
   barrelPump: {name: "Small submersible pond pump 230 V, 500–1000 l/h, with 5 m hose", name_sv: "Liten dränkbar dammpump 230 V, 500–1000 l/h, med 5 m slang", price_st: 349, remark: "estimate 2026-12-31"}
+  # floor loom – estimates 2026-12-31 unless a source is named
+  weavingReed: {name: "Weaving reed of stainless steel, 120 mm high, up to 100 cm, dents to choose", name_sv: "Vävsked rostfri, 120 mm hög, upp till 100 cm, valfri täthet", price_st: 650, remark: "estimate 2026-12-31 (weaving shop)"}
+  heddles100: {name: "Texsolv heddles 268 mm, bundle of 100", name_sv: "Texsolv solv 268 mm, bunt om 100", price_st: 120, remark: "$9.53 and up for 100 (tisseetfile.com), 90 kr used (finn.no), 2026-12-31"}
+  loomPulleys: {name: "Pulley set for a counterbalance loom: one pulley Ø75 and two pulleys Ø38 with hooks and cord", name_sv: "Trissor till trissvävstol: en trissa Ø75 och två trissor Ø38 med krokar och snöre", price_st: 220, remark: "estimate 2026-12-31 (weaving shop)"}
+  loomCord: {name: "Texsolv cord 20 m with 50 arrow pegs", name_sv: "Texsolvsnöre 20 m med 50 pilar", price_st: 350, remark: "estimate 2026-12-31 (weaving shop)"}
+  loomApron: {name: "Two canvas aprons with tie-on bars, and two lease sticks", name_sv: "Två framknytningsdukar med käppar och två skälkäppar", price_st: 250, remark: "estimate 2026-12-31"}
+  loomRatchet: {name: "Ratchet wheel Ø150 mm with 20 teeth and a square hole 70 mm, 18 mm birch plywood, laser-cut, with pawl and bolt M8 × 90", name_sv: "Spärrhjul Ø150 mm med 20 kuggar och fyrkantshål 70 mm, laserskuret i 18 mm björkplywood, med spärrhake och skruv M8x90", price_st: 249, remark: "estimate 2026-12-31; can also be cut with a jigsaw from an offcut"}
+  beamPin20: {name: "Steel pin Ø20 × 130 mm with a spring pin Ø5 × 60", name_sv: "Ståltapp Ø20 × 130 mm med rörpinne Ø5 × 60", price_st: 45, remark: "estimate 2026-12-31 (steel merchant)"}
+  windingRod: {name: "Hardwood rod Ø27 × 450 mm (broomstick), to turn the beams", name_sv: "Rundstav av lövträ Ø27 × 450 mm (kvastskaft), för att vrida bommarna", price_st: 39, remark: "estimate 2026-12-31"}
 
 other:
   glueLine_outside: {name: "Exterior wood glue D3", content_ml: 750, price: 79.95, ml_per_connection: 5}
