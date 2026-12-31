@@ -4,17 +4,17 @@ import { distribution } from '../../../blocks/basis.js';
 import { slope } from '../../../blocks/slope.js';
 import { BOARD, OPENING, YI } from './sizes.js';
 
-const T = 21, POST = 45;
+const POST = 45;
 
 /** Chute from the wall on side d: x inside width, angle (up or down from the wall), S length, cover length, post at t from the wall. */
 function chute(k, { name, d, x: [x0, x1], angle, S, cover, post, fit = undefined }) {
-  const { b, A, s } = k, G = slope(b, { o: [d * (YI + BOARD), s.za], angle, side: d }), cos = G.n[2], tan = G.lead, H = OPENING * cos - 0.5, y0 = YI + BOARD;
+  const { b, A, s, T, size, w } = k, G = slope(b, { o: [d * (YI + BOARD), s.za], angle, side: d }), cos = G.n[2], tan = G.lead, H = OPENING * cos - 0.5, y0 = YI + BOARD;
   const knob = (/** @type {number[]} */ pos, /** @type {number[]} */ n, explanation) => b.hardware({ id: 'starKnob', pos, n, as: [0, 0, 1], size: [26, 26, 8], label: 'star knob M8', explanation });
   b.begin(name, 'glued and screwed; star knobs hold it to the wall and its posts');
-  const floor = distribution(x0, x1, 118, 0, 'equal'), rows = distribution(-T, H, 118, 0, 'equal'), GL = { glued: true };
-  for (const q of floor) G.down(`${name} floor`, '21x118', [q.a0, q.a1], [0, S], -T, { plumb: true, ...GL, remark: 'smooth side up' });
+  const floor = distribution(x0, x1, w, 0, 'equal'), rows = distribution(-T, H, w, 0, 'equal'), GL = { glued: true };
+  for (const q of floor) G.down(`${name} floor`, size, [q.a0, q.a1], [0, S], -T, { plumb: true, ...GL, remark: 'smooth side up' });
   for (const [e, xs] of /** @type {[number, number][]} */ ([[-1, x0 - T], [1, x1]])) {
-    for (const q of rows) G.edge(`${name} side`, '21x118', xs, [0, S], [q.a0, q.a1], GL);
+    for (const q of rows) G.edge(`${name} side`, size, xs, [0, S], [q.a0, q.a1], GL);
     const xo = e < 0 ? xs : xs + T, n = Math.ceil(S / 220);
     for (let i = 0; i < n; i++) G.screw(xo, 40 + (i * (S - 80)) / (n - 1), -T / 2, [-e, 0, 0], { through: T, receive: 100, insertion: 29, type: 'woodScrew', label: 'chute side–floor (+ glue)' });
     // cleat outside against the wall
@@ -35,8 +35,8 @@ function chute(k, { name, d, x: [x0, x1], angle, S, cover, post, fit = undefined
       knob([e < 0 ? xc : xc + POST, d * (y0 + post), z], [e, 0, 0], 'instead of a nut: the posts come off the chute and lie flat');
     }
   }
-  const covers = distribution(x0 - T, x1 + T, 118, 0, 'equal'), m = Math.ceil(cover / 220);
-  for (const q of covers) G.down(`${name} cover`, '21x118', [q.a0, q.a1], [0, cover], H, { plumb: true, ...GL });
+  const covers = distribution(x0 - T, x1 + T, w, 0, 'equal'), m = Math.ceil(cover / 220);
+  for (const q of covers) G.down(`${name} cover`, size, [q.a0, q.a1], [0, cover], H, { plumb: true, ...GL });
   for (const xs of [x0 - T / 2, x1 + T / 2]) for (let i = 0; i < m; i++) G.screw(xs, H * tan + 45 + (i * (cover - 90)) / (m - 1), H + T, G.n.map((v) => -v), { through: T, receive: 100, insertion: 29, type: 'woodScrew', label: 'chute cover–side (+ glue)' });
   b.glue(floor.length + 2 * rows.length + covers.length + 2);
   // rails between the posts: one near the ground, one under the floor
@@ -53,7 +53,7 @@ function chute(k, { name, d, x: [x0, x1], angle, S, cover, post, fit = undefined
 }
 
 export function chutes(k) {
-  const { b, s } = k;
+  const { b, s, T } = k;
   const button = (/** @type {any} */ G) => b.hardware({ id: 'stopStation', pos: G.point(s.feed[1] + T, 1020, 95), n: [1, 0, 0], as: G.d, size: [110, 66, 50], colour: '#d9b400', label: 'start button and emergency stop', explanation: 'beside the feed table, to hit without looking' });
   const feed = chute(k, { name: 'Feed chute', d: -1, x: s.feed, angle: 10, S: 1100, cover: 760, post: 900, fit: button });
   const straw = chute(k, { name: 'Straw chute', d: 1, x: s.straw, angle: -30, S: 850, cover: 850, post: 600 });

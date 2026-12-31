@@ -111,7 +111,7 @@ hardware:   # Byggmax 2026-11-30 (krok-och-ogla, katting, vinkeljarn); "från" p
   climbingHold: {name: "Climbing hold for children with M10 bolt and drive-in nut, each", name_sv: "Klättergrepp för barn med M10-bult och islagsmutter", price_st: 25, remark: "estimate, no shop price looked up"}
   carabiner: {name: "Screw-lock carabiner", name_sv: "Karbinhake Habo 245", price_st: 110}
   chainRoll8:   {name: "Chain 8 mm galvanised, 2 m, max 320 kg", name_sv: "Kätting 8 mm Habo J8LL varmgalv", price_st: 319}
-  showerSet:   {name: "Outdoor shower set with mixer, hand shower and head, stainless steel", name_sv: "Utedusch med blandare, rostfri", price_st: 1995, remark: "estimate, no shop price looked up; fits a mounting board of 145 mm"}
+  showerSet:   {name: "Outdoor shower set with mixer, hand shower and head, stainless steel", name_sv: "Utedusch med blandare, rostfri", price_st: 1390, remark: "estimate 2026-12-31: complete sets 495–1 995 kr; fits a mounting board of 145 mm"}
   pavingSlab:  {name: "Concrete paving slab 400 × 400 × 50 mm", name_sv: "Betongplatta 400x400x50", price_st: 49, remark: "estimate, no shop price looked up"}
   cementBoard: {name: "Fibre cement board 8 mm (non-combustible), per m²", name_sv: "Fibercementskiva 8 mm per m²", price_st: 249, remark: "estimate, no shop price looked up; class A2-s1,d0 or A1"}
   washingLine: {name: "Washing line, plastic-coated with a steel or fibre core, 20 m", name_sv: "Tvättlina plastad 20 m", price_st: 79, remark: "estimate, no shop price looked up"}
@@ -276,7 +276,7 @@ hardware:   # Byggmax 2026-11-30 (krok-och-ogla, katting, vinkeljarn); "från" p
   downpipeOutlet: {name: "EPDM/rubber roof outlet ø70 (through the roof trim to the downpipe)", name_sv: "Takbrunn / utkastare ø70", price_st: 199, remark: "indicative"}
   pirTape:      {name: "Aluminium joint tape for PIR, roll 25 m", name_sv: "Aluminiumtejp för PIR, 25 m", price_st: 119, remark: "indicative"}
   multiwall16: {name: "Polycarbonate sheet 16 mm (clear, UV side outside), per m²", name_sv: "Kanalplast polykarbonat 16 mm per m²", price_st: 349, remark: "indicative; channels vertical / in the direction of the fall"}
-  solarPanel440: {name: "Solar panel 440 W, 1762 × 1134 × 30 mm", name_sv: "Solpanel 440 W 1762x1134x30", price_st: 1100, remark: "size from data sheets (Trina, TW Solar, Jinko) 2026-12-26; price is an estimate"}
+  solarPanel440: {name: "Solar panel 440 W, 1762 × 1134 × 30 mm", name_sv: "Solpanel 440 W 1762x1134x30", price_st: 1100, remark: "size from data sheets (Trina, TW Solar, Jinko) 2026-12-26; 1 100–1 400 kr per panel, 2026-12-31"}
   solarRail:     {name: "Aluminium mounting rail 40 × 40 for solar panels, per m", name_sv: "Montageskena aluminium 40x40 för solpanel per m", price_st: 79, remark: "estimate 2026-12-26; with hammer-head bolts and splice pieces from the same system"}
   solarFoot:     {name: "L-foot for a mounting rail, stainless, with 2 screws 8 × 40 and hammer-head bolt", name_sv: "L-fäste för montageskena med skruv", price_st: 35, remark: "estimate 2026-12-26"}
   solarClampEnd: {name: "End clamp for solar panels, 30 mm, black", name_sv: "Ändklämma solpanel 30 mm", price_st: 25, remark: "estimate 2026-12-26"}
@@ -367,7 +367,7 @@ hardware:   # Byggmax 2026-11-30 (krok-och-ogla, katting, vinkeljarn); "från" p
 
   # cheese dairy (press, draining table, turning cabinet) – estimates 2026-12-29, no shop prices looked up
   gnPanDeep:   {name: "Stainless steel pan GN 1/1, 150 mm deep", name_sv: "Kantin GN 1/1 djup 150 mm, rostfri", price_st: 249, remark: "estimate 2026-12-29 (restaurant supplier)"}
-  gnPanPerforated: {name: "Perforated stainless steel pan GN 1/1, 65 mm deep", name_sv: "Perforerad kantin GN 1/1 djup 65 mm, rostfri", price_st: 219, remark: "estimate 2026-12-29 (restaurant supplier)"}
+  gnPanPerforated: {name: "Perforated stainless steel pan GN 1/1, 65 mm deep", name_sv: "Perforerad kantin GN 1/1 djup 65 mm, rostfri", price_st: 219, remark: "171 kr without VAT, 2026-12-31"}
   wheyTray:    {name: "Stainless steel tray with a spout for a cheese press", name_sv: "Rostfri bricka med pip till ostpress", price_st: 249, remark: "estimate 2026-12-29 (cheese-making shop)"}
   stemPin:     {name: "Steel pin Ø12 × 120, stainless, for the press stem", name_sv: "Rostfri sprint 12 × 120 mm", price_st: 39, remark: "estimate 2026-12-29; an M12 bolt works too"}
   flangeBearing25: {name: "Flange bearing with two holes for a 25 mm shaft (UCFL205, plastic or stainless housing), with two coach screws M10 × 40", name_sv: "Flänslager UCFL205 för 25 mm axel med två franska träskruvar M10x40", price_st: 189, remark: "estimate 2026-12-29"}
@@ -381,18 +381,18 @@ hardware:   # Byggmax 2026-11-30 (krok-och-ogla, katting, vinkeljarn); "från" p
   controlBox:  {name: "Control box IP65 with emergency stop, 24 V 5 A power supply, fuse, ESP32 board and motor driver", name_sv: "Kopplingslåda IP65 med nödstopp, 24 V 5 A nätdel, säkring, ESP32-kort och motordrivare", price_st: 1190, remark: "estimate 2026-12-29, sum of the parts"}
   climateSensor: {name: "Temperature and humidity sensor SHT31 in a splash-proof housing", name_sv: "Temperatur- och fuktgivare SHT31 i kapsling", price_st: 149, remark: "estimate 2026-12-29"}
   fogger24:    {name: "Ultrasonic fogger 24 V with a fan, for a water tray", name_sv: "Ultraljudsdimmare 24 V med fläkt", price_st: 299, remark: "estimate 2026-12-29"}
-  wallCooler:  {name: "Through-the-wall thermoelectric cooler, ± 60 W at 10 °C difference, with its own power supply", name_sv: "Termoelektrisk kylare för väggmontage, ca 60 W vid 10 °C skillnad, med nätdel", price_st: 1990, remark: "estimate 2026-12-29; read the cooling power from the data sheet"}
+  wallCooler:  {name: "Through-the-wall thermoelectric cooler, ± 60 W at 10 °C difference, with its own power supply", name_sv: "Termoelektrisk kylare för väggmontage, ca 60 W vid 10 °C skillnad, med nätdel", price_st: 1990, remark: "estimate 2026-12-29; read the cooling power from the data sheet. A ready-made wine room cooler costs €2 500 and up"}
   pvcLining:   {name: "Smooth white PVC wall sheet 3 mm, per m²", name_sv: "Slät vit PVC-skiva 3 mm per m²", price_st: 189, remark: "estimate 2026-12-29"}
   pressureLatch: {name: "Compression latch for a cool box door", name_sv: "Excenterlås för kylboxdörr", price_st: 129, remark: "estimate 2026-12-29"}
   plasticTray: {name: "Plastic drip and water tray, ± 400 × 300 × 40 mm", name_sv: "Plastbricka ca 400×300×40 mm", price_st: 79, remark: "estimate 2026-12-29"}
-  controlBoxIncubator: {name: "Incubator set 230 V: thermostat with humidity sensor, heating element ± 60 W and fan", name_sv: "Kläckningssats 230 V: termostat med fuktgivare, värmeelement ca 60 W och fläkt", price_st: 549, remark: "estimate 2026-12-29 (poultry supplier)"}
+  controlBoxIncubator: {name: "Incubator set 230 V: thermostat with humidity sensor, heating element ± 60 W and fan", name_sv: "Kläckningssats 230 V: termostat med fuktgivare, värmeelement ca 60 W och fläkt", price_st: 349, remark: "estimate 2026-12-31: thermostat STC-3028 from $5 online, the certified heating element with cut-out is most of it"}
   bottleJack: {name: "Hydraulic bottle jack, 2 tonnes, closed height ± 180 mm", name_sv: "Flaskdomkraft 2 ton", price_st: 199, remark: "estimate 2026-12-29 (car accessories)"}
   pressCloth: {name: "Press cloth, food-grade polyester, 1 × 1 m", name_sv: "Presskuk / pressduk 1 × 1 m", price_st: 79, remark: "estimate 2026-12-29 (home brewing supplier)"}
   shaft25Long: {name: "Stainless shaft Ø25 with keyway, cut to length, up to 1000 mm", name_sv: "Rostfri axel Ø25 med kilspår, upp till 1000 mm", price_st: 349, remark: "estimate 2026-12-29 (machine parts supplier)"}
   crankHandle: {name: "Crank for a 25 mm shaft, 200–250 mm, with turning grip", name_sv: "Vev för axel 25 mm med roterande handtag", price_st: 249, remark: "estimate 2026-12-29 (machine parts supplier)"}
-  crankDrive: {name: "Crank with bevel gear 1:3 for a 25 mm shaft", name_sv: "Vev med vinkelväxel 1:3 för axel 25 mm", price_st: 899, remark: "estimate 2026-12-29 (beekeeping supplier)"}
+  crankDrive: {name: "Crank with bevel gear 1:3 for a 25 mm shaft", name_sv: "Vev med vinkelväxel 1:3 för axel 25 mm", price_st: 519, remark: "€46.49 (Lega hand drive for a honey extractor, sold out), 2026-12-31; quality ones cost €119–149"}
   drumScrews: {name: "Stainless screws 5 × 40 (A2), 60 pieces", name_sv: "Rostfri skruv 5 × 40 A2, 60 st", price_st: 89, remark: "estimate 2026-12-29 (hardware store)"}
-  honeyDrum: {name: "Food-grade drum Ø520 × 600 mm with honey tap", name_sv: "Livsmedelsgodkänt kärl Ø520 × 600 mm med honungskran", price_st: 799, remark: "estimate 2026-12-29 (beekeeping supplier)"}
+  honeyDrum: {name: "Food-grade drum Ø520 × 600 mm with honey tap", name_sv: "Livsmedelsgodkänt kärl Ø520 × 600 mm med honungskran", price_st: 799, remark: "estimate 2026-12-31: food-grade drum of 60 l €27 and a honey tap €40; this one is wider"}
   stainlessMesh: {name: "Stainless steel mesh, mesh 6 × 6 mm, per m²", name_sv: "Rostfritt nät, maska 6 × 6 mm, per m²", price_st: 349, remark: "estimate 2026-12-29 (beekeeping supplier)"}
   boxFan: {name: "Household fan Ø300–400 mm with three speeds", name_sv: "Golv- eller bordsfläkt 300–400 mm, tre hastigheter", price_st: 299, remark: "estimate 2026-12-29 (DIY store)"}
   thermometerProbe: {name: "Digital thermometer with a probe on a cable, 0–300 °C", name_sv: "Digital termometer med sladdgivare, 0–300 °C", price_st: 199, remark: "estimate 2026-12-29 (household store)"}
@@ -433,9 +433,9 @@ hardware:   # Byggmax 2026-11-30 (krok-och-ogla, katting, vinkeljarn); "från" p
   plateFan250: {name: "Axial fan Ø250 on a square plate, 230 V, ± 1700 m³/h, with finger guards on both sides", name_sv: "Axialfläkt Ø250 på fyrkantig plåt, 230 V, ca 1700 m³/h, med beröringsskydd", price_st: 1290, remark: "€109–195 in German shops, 2026-12-31; plate at most 310 mm square"}
   fanSpeed: {name: "Speed controller for fans, 230 V, 3 A, in a housing", name_sv: "Varvtalsreglage för fläktar 230 V 3 A, kapslat", price_st: 349, remark: "estimate 2026-12-30"}
   # machines for growing and processing food – estimates 2026-12-30, no shop prices looked up
-  ductFan125: {name: "Duct fan Ø125 mm, 230 V, ± 330 m³/h, 320 Pa, with a wall flange and a closing lid", name_sv: "Kanalfläkt Ø125 mm, 230 V, ca 330 m³/h, 320 Pa, med väggfläns och lock", price_st: 799, remark: "estimate 2026-12-30 (ventilation shop)"}
+  ductFan125: {name: "Duct fan Ø125 mm, 230 V, ± 330 m³/h, 320 Pa, with a wall flange and a closing lid", name_sv: "Kanalfläkt Ø125 mm, 230 V, ca 330 m³/h, 320 Pa, med väggfläns och lock", price_st: 1050, remark: "€92.50–94.87 for 328 m³/h, 2026-12-31 (S&P TD-350/125)"}
   slideGate80: {name: "Slide gate Ø80 mm with flange", name_sv: "Skjutspjäll Ø80 mm med fläns", price_st: 129, remark: "estimate 2026-12-30 (dust extraction supplier)"}
-  moistureMeter: {name: "Grain moisture meter", name_sv: "Fukthaltsmätare för spannmål", price_st: 1295, remark: "estimate 2026-12-30 (farm supplier)"}
+  moistureMeter: {name: "Grain moisture meter", name_sv: "Fukthaltsmätare för spannmål", price_st: 635, remark: "simple probe meter, Amazon.se 2026-12-31; meters for a farm cost 3 700 kr and up"}
   floorMesh: {name: "Stainless steel mesh, mesh 1.5 mm, per m²", name_sv: "Rostfritt nät, maska 1,5 mm, per m²", price_st: 399, remark: "estimate 2026-12-30 (mesh supplier)"}
   foodBarrel10: {name: "Food-grade barrel 10 litres with a wide screw lid and seal", name_sv: "Livsmedelstunna 10 liter med skruvlock och packning", price_st: 99, remark: "estimate 2026-12-30 (brewing supplier)"}
   foodBarrel20: {name: "Food-grade barrel 20 litres with a wide screw lid and seal", name_sv: "Livsmedelstunna 20 liter med skruvlock och packning", price_st: 149, remark: "estimate 2026-12-30 (brewing supplier)"}
@@ -451,7 +451,7 @@ hardware:   # Byggmax 2026-11-30 (krok-och-ogla, katting, vinkeljarn); "från" p
   knifeBolt: {name: "Bolt M8 × 70 with lock nut and two large washers", name_sv: "Skruv M8x70 med låsmutter och två stora brickor", price_st: 15, remark: "estimate 2026-12-30"}
   lockPin: {name: "Locking pin Ø8 × 70 mm with string", name_sv: "Låssprint Ø8 x 70 mm med snöre", price_st: 25, remark: "estimate 2026-12-30"}
   rootKnife: {name: "Toothed knife 145 × 40 × 5 mm for a root cutter, with two bolts M6 × 50", name_sv: "Tandad kniv 145x40x5 mm för rotfruktsskärare med två skruvar M6x50", price_st: 189, remark: "estimate 2026-12-30 (spare part, or cut to size by a firm)"}
-  millMotor: {name: "Motor 360 W 230 V, 1400 rpm, flange B14, shaft Ø14, with thermal cut-out and capacitor", name_sv: "Motor 360 W 230 V, 1400 rpm, fläns B14, axel Ø14, med termoskydd och kondensator", price_st: 1290, remark: "estimate 2026-12-30 (motor supplier)"}
+  millMotor: {name: "Motor 360 W 230 V, 1400 rpm, flange B14, shaft Ø14, with thermal cut-out and capacitor", name_sv: "Motor 360 W 230 V, 1400 rpm, fläns B14, axel Ø14, med termoskydd och kondensator", price_st: 1290, remark: "€113.76, 2026-12-31"}
   millStones: {name: "Pair of ceramic-bound corundum millstones Ø100 mm, food-grade, with stone holder and sweep", name_sv: "Par keramiska kvarnstenar av korund Ø100 mm, livsmedelsgodkända, med fäste", price_st: 990, remark: "estimate 2026-12-30 (spare part of a mill maker)"}
   noVoltSwitch: {name: "Switch with no-voltage release, 230 V, with cable and plug", name_sv: "Brytare med nollspänningsutlösning, 230 V, med kabel och stickpropp", price_st: 299, remark: "estimate 2026-12-30"}
   flourSpout: {name: "Food-grade tube bend Ø40 mm", name_sv: "Rörböj Ø40 mm, livsmedelsgodkänd", price_st: 49, remark: "estimate 2026-12-30"}

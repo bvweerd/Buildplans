@@ -541,7 +541,7 @@ export const NEEDS = {
   "homestead/solarCollector.js": [41,49,66],
   "homestead/solarDryer.js": [4,41,69,15,16,44,10,67,33,48],
   "homestead/threshingBox.js": [4,7,41,15,37],
-  "homestead/threshingMachine/index.js": [4,41,49,97,98,99,100,101,102,103,104,61,105,15,56,37,11,71,7,54],
+  "homestead/threshingMachine/index.js": [4,7,41,49,97,98,99,100,101,102,103,104,61,105,15,37,56,11,71,54],
   "homestead/uncappingTable.js": [41,40,36,49,4,68,15],
   "homestead/wheelHoe.js": [4,11,41,49,65,15],
   "homestead/winnower.js": [4,7,41,49,15,37],

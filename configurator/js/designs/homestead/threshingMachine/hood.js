@@ -37,21 +37,21 @@ export function guidePanels(k) {
 }
 
 export function top(k) {
-  const { b, A, s } = k, xl = s.XI + PLY + LEG, u = s.XI + PLY + (LEG - 43) / 2, yo = YI + BOARD;
+  const { b, A, s, T, size, w } = k, xl = s.XI + PLY + LEG, u = s.XI + PLY + (LEG - 43) / 2, yo = YI + BOARD;
   b.begin('Lid', 'glued boards on two ledges that drop between the legs; four star knobs hold it down');
-  lid(A, { name: 'Lid board', size: '21x118', s: [-xl, xl], boards: distribution(-yo, yo, 118, 0, 'equal'), surface: s.top, ledges: [-u - 43, u], kv: [-YI + LEG + 5, YI - LEG - 5], ledgeName: 'Lid ledge', ledgeSize: '21x43', flat: true, ledgeExtra: { groups: ['planed'] }, extra: { glued: true, remark: 'round the edges' } });
+  lid(A, { name: 'Lid board', size, s: [-xl, xl], boards: distribution(-yo, yo, w, 0, 'equal'), surface: s.top, ledges: [-u - 43, u], kv: [-YI + LEG + 5, YI - LEG - 5], ledgeName: 'Lid ledge', ledgeSize: '21x43', flat: true, ledgeExtra: { groups: ['planed'] }, extra: { glued: true, remark: 'round the edges' } });
   b.glue(5);
   // short guide laths under the lid, between the panels: rear to front, a little further each time
   const t = Math.tan((TURN * Math.PI) / 180), start = -s.XI + B45 + 20 + LEAD + 45, count = Math.max(1, Math.floor((s.straw[0] - 40 - start) / 120) + 1);
   for (let i = 0; i < count; i++) {
     const x = start + i * 120, dir = [Math.sin(Math.atan(t)), -Math.cos(Math.atan(t)), 0], side = [-dir[1], dir[0], 0], at = (/** @type {number} */ m, /** @type {number} */ q) => [x + dir[0] * m + side[0] * q, dir[1] * m + side[1] * q, s.top - 45];
     b.part({ name: 'Lid guide lath', section: '45x45', poly: [at(-46, -22.5), at(46, -22.5), at(46, 22.5), at(-46, 22.5)], n: [0, 0, 1], as: dir });
-    for (const m of [-30, 30]) for (const q of [-9, 9]) b.screw({ pos: at(m + q / 2, q), dir: [0, 0, 1], through: 45, receive: 21, insertion: 15, type: 'woodScrew', label: 'guide lath–lid (from below)' });
+    for (const m of [-30, 30]) for (const q of [-9, 9]) b.screw({ pos: at(m + q / 2, q), dir: [0, 0, 1], through: 45, receive: T, insertion: 15, type: 'woodScrew', label: 'guide lath–lid (from below)' });
   }
-  b.hardware({ id: 'pullHandle', pos: [0, -yo + 60, s.top + 21], n: [0, 0, 1], as: [1, 0, 0], size: [150, 30, 30], label: 'lid handle' });
+  b.hardware({ id: 'pullHandle', pos: [0, -yo + 60, s.top + T], n: [0, 0, 1], as: [1, 0, 0], size: [150, 30, 30], label: 'lid handle' });
   for (const e of [-1, 1]) for (const d of [-1, 1]) {
-    A.hole([e * s.legX, d * s.legY, s.top + 21], [0, 0, -1], { d: 9, L: 21, label: 'hanger bolt M8 (screwed 50 mm into the leg)' });
-    b.hardware({ id: 'starKnob', pos: [e * s.legX, d * s.legY, s.top + 21], n: [0, 0, 1], as: [1, 0, 0], size: [26, 26, 8], label: 'star knob M8', explanation: 'on a hanger bolt M8 × 80 in the end of the leg; four knobs, so the drum has stopped before the lid is off' });
+    A.hole([e * s.legX, d * s.legY, s.top + T], [0, 0, -1], { d: 9, L: T, label: 'hanger bolt M8 (screwed 50 mm into the leg)' });
+    b.hardware({ id: 'starKnob', pos: [e * s.legX, d * s.legY, s.top + T], n: [0, 0, 1], as: [1, 0, 0], size: [26, 26, 8], label: 'star knob M8', explanation: 'on a hanger bolt M8 × 80 in the end of the leg; four knobs, so the drum has stopped before the lid is off' });
   }
   b.article('hangerBolt80', 4, 'in the ends of the legs, for the lid');
   b.end();

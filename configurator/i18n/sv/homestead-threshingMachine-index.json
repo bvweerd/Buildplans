@@ -411,4 +411,8 @@
 "used three-phase motor on a {0} V socket":"begagnad trefasmotor på ett {0} V-uttag",
 "connect the motor in delta ({0} × {1} V), wire the emergency stop, the lid switch and both chute switches in series with the coil of the contactor before the inverter, set a braking ramp of {2} s and switch automatic restart off: the drum may only start with the start button of the inverter.":"koppla motorn i triangel ({0} × {1} V), koppla nödstopp, lockbrytare och båda rännbrytarna i serie med spolen till kontaktorn före omriktaren, ställ in en bromsramp på {2} s och stäng av automatisk återstart: trumman får bara starta med omriktarens startknapp.",
 "in a closed box":"i en sluten låda",
-"keeps dust and straw out of the inverter":"håller damm och halm borta från frekvensomriktaren"}
+"keeps dust and straw out of the inverter":"håller damm och halm borta från frekvensomriktaren",
+"baspanel costs about a third":"baspanel kostar ungefär en tredjedel",
+"turn the planed side inwards and sand it":"vänd den hyvlade sidan inåt och slipa den",
+"used three-phase motor with a frequency inverter: the same for less":"begagnad trefasmotor med frekvensomriktare: samma sak för mindre pengar",
+"A plate that says {0}/{1} V, or {2} V only, does not give full power on this inverter: leave that motor.":"En motor med {0}/{1} V eller bara {2} V på märkskylten ger inte full effekt på den här omriktaren: låt den vara."}

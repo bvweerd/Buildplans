@@ -25,7 +25,7 @@ export default {
     legFrame(A, { X, Y, top, rails: [{ name: 'Top', z: top - 95, h: 95 }, { name: 'Low', z: 90, h: 70 }] });
     for (const s of [-1, 1]) {
       A.hole([s * X, 0, za], [-s, 0, 0], { d: 28, L: RAIL, label: 'shaft hole Ø28' });
-      b.hardware({ id: 'flangeBearing25', pos: [s * X, 0, za], n: [s, 0, 0], as: [0, 1, 0], size: [130, 60, 25], label: 'flange bearing', explanation: 'on the outside of the end rail, 2 screws' });
+      b.hardware({ id: 'flangeBearing25iron', pos: [s * X, 0, za], n: [s, 0, 0], as: [0, 1, 0], size: [130, 60, 25], label: 'flange bearing', explanation: 'on the outside of the end rail, 2 screws' });
     }
     b.end();
     cradle(b, A, { V, half, xs, za });

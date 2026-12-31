@@ -1,12 +1,14 @@
 // Electric threshing machine with winnower for a smallholding (± 1000 kg of grain a year). Axial flow: the crop goes in at one
 // end, turns round with a peg drum over a concave of steel bars and leaves as straw at the other end. Grain and chaff fall
 // through the bars, over two pans, into the wind of two fans. Calculations, wiring and first test: docs/threshing-machine.md.
+import { parseSize } from '../../../core/catalogue.js';
 import { axes } from '../../../blocks/basis.js';
+import { boxBoards } from '../../../blocks/boardBox.js';
 import { finishParameter, number } from '../../../blocks/parameters.js';
 import { roundShape } from '../../../blocks/roundShape.js';
 import { template } from '../../../language.js';
 import { chutes } from './chutes.js';
-import { drive } from './drive.js';
+import { byInverter, drive } from './drive.js';
 import { drum } from './drum.js';
 import { concave, endWalls, frame, walls } from './frame.js';
 import { guidePanels, top } from './hood.js';
@@ -29,16 +31,16 @@ export default {
   description: 'Threshes and cleans the harvest of a small field, ± 1000 kg of grain a year: sheaves in at the front, straw out at the rear, chaff blown away and the grain in a box. Peg drum with a 1.5 kW motor on 230 V, or a used one on 400 V.',
   parameters: [
     { id: 'crop', label: 'What you thresh', group: 'Layout', type: 'choice', defaultValue: 'grain', options: [{ value: 'grain', label: 'grain only: wheat, spelt, rye, barley, oats' }, { value: 'beans', label: 'grain and also beans and peas' }], hint: 'decides the gap between the bars, the sieve and the speed' },
-    { id: 'drive', label: 'Drive', group: 'Layout', type: 'choice', defaultValue: 'inverter', options: [{ value: 'inverter', label: 'three-phase motor with a frequency inverter: any speed, soft start, brakes' }, { value: 'single', label: 'single-phase motor on 230 V: two speeds with step pulleys, no electronics' }, { value: 'power', label: 'used three-phase motor on a 400 V socket: two speeds with step pulleys, cheapest' }] },
+    { id: 'drive', label: 'Drive', group: 'Layout', type: 'choice', defaultValue: 'inverter', options: [{ value: 'inverter', label: 'three-phase motor with a frequency inverter: any speed, soft start, brakes' }, { value: 'inverterUsed', label: 'used three-phase motor with a frequency inverter: the same for less, on 230 V' }, { value: 'single', label: 'single-phase motor on 230 V: two speeds with step pulleys, no electronics' }, { value: 'power', label: 'used three-phase motor on a 400 V socket: two speeds with step pulleys, cheapest' }] },
     { id: 'drum', label: 'Drum and concave', group: 'Layout', type: 'choice', defaultValue: 'wood', options: [{ value: 'wood', label: 'timber drum, fixed bars: no welding' }, { value: 'steel', label: 'welded steel: stays in balance, concave adjustable and exchangeable' }], hint: 'steel only if you can really weld: a bad weld in the drum is dangerous' },
     number('length', 'Length of the threshing chamber', 600, 750, 600, { hint: 'longer: less grain left in the straw, but less wind per slot' }),
     { id: 'wheels', label: 'Wheels and lifting handles', group: 'Layout', type: 'tick', defaultValue: true, hint: 'moves like a wheelbarrow; in use it stands on its legs' },
-    finishParameter('none'),
+    boxBoards(), finishParameter('none'),
   ],
   groups: (p) => ['structural', 'planed', 'panel', ...(p.drum === 'steel' ? ['steelFlat', 'steelRod', 'steelCut'] : [])],
   fixMat: () => 'galvanised',
   build(p, b) {
-    const steel = p.drum === 'steel', s = sizes(p), k = { p, b, s, A: axes(b), round: (...a) => roundShape(b, .../** @type {[any, any, any, any, any, any, any]} */ (a)), cylinder: cylinderOn(b) };
+    const steel = p.drum === 'steel', s = sizes(p), { t: T, w } = parseSize(p.board), k = { p, b, s, T, w, size: p.board, A: axes(b), round: (...a) => roundShape(b, .../** @type {[any, any, any, any, any, any, any]} */ (a)), cylinder: cylinderOn(b) };
     frame(k);
     endWalls(k);
     channel(k);
@@ -73,11 +75,11 @@ function checks({ b, s }, D) {
   b.tilt({ name: 'a push against the top', P: 200, armLoad: s.top, armWeight: YI });
 }
 
-function facts({ b, s, p }, { D, box, C, v, M }) {
+function facts({ b, s, p, T }, { D, box, C, v, M }) {
   const left = s.XF + (M ? M.reach : 0);
   const wind = (2 * FAN) / 3600 / ((s.channel * 2 * s.XI) / 1e6), run = (crop) => template(v.fixed ? '{v} m/s = {n} rpm, belt on {a} : {d} mm' : '{v} m/s = {n} rpm, inverter at {f} Hz', { v: Math.round(tipSpeed(v[crop].rpm)), n: Math.round(v[crop].rpm / 10) * 10, f: Math.round(v[crop].hz), a: v[crop].m, d: v[crop].d });
   const depth = 305 + 1100 * Math.cos(Math.PI / 18) + 305 + 850 * Math.cos(Math.PI / 6);
-  b.infoLine('Outside dimension (W × D × H)', `${Math.round(left + s.xm)} × ${Math.round(depth)} × ${Math.round(s.top + 21)} mm (with both chutes)`);
+  b.infoLine('Outside dimension (W × D × H)', `${Math.round(left + s.xm)} × ${Math.round(depth)} × ${Math.round(s.top + T)} mm (with both chutes)`);
   if (M) b.infoLine('Moving it', `two people lift ± ${Math.round(M.lift / 2)} kg each at the handles; ${M.width} mm wide without the chutes`);
   b.infoLine('Capacity', 'estimate: 40–60 kg of clean grain per hour with two people, so 1000 kg in 17 to 25 hours');
   b.infoLine('Drum speed for grain', run('grain'));
@@ -90,18 +92,20 @@ function facts({ b, s, p }, { D, box, C, v, M }) {
   b.infoLine('Grain box', `± ${Math.round(box.litres)} l, ${Math.round(box.litres * 0.75)} kg of wheat`);
   b.infoLine('Feed table', `front edge ${Math.round(C.feed.end)} mm above the floor`);
   b.size('front', [-left, 0, 0], [s.xm, 0, 0], 'h', 'lower', 0);
-  b.size('front', [-s.XF, 0, 0], [-s.XF, 0, s.top + 21], 'v', 'left', 0);
+  b.size('front', [-s.XF, 0, 0], [-s.XF, 0, s.top + T], 'v', 'left', 0);
   b.size('front', [s.xm, 0, 0], [s.xm, 0, s.za], 'v', 'right', 0);
   b.size('side', [0, -YI - RAIL, 0], [0, YI + RAIL, 0], 'h', 'lower', 0);
-  b.size('side', [0, YI + BOARD, 0], [0, YI + BOARD, s.top + 21], 'v', 'right', 0);
+  b.size('side', [0, YI + BOARD, 0], [0, YI + BOARD, s.top + T], 'v', 'right', 0);
 }
 
 function advice(b, p, v) {
   b.message('warning', 'The drum kills or maims whoever reaches it. Never shorten the chutes, never run it without lid and belt guard, never push the crop in with your hand: use a wooden stick. Pull the plug and wait until the drum stands still before you open anything. No loose sleeves, scarves, long hair or gloves near the feed table, and no children in the yard while it runs.', 'design.safety');
   b.message('info', 'Test the drum before the first harvest: balance it on two level rails, turn it by hand, then run it empty for ten minutes with everybody out of line with the pegs. Check nuts and band clamps after one hour, and then every day you thresh.');
   if (p.drive === 'single') b.message('info', 'Single-phase: use a socket of its own with a 16 A slow fuse and a residual-current device of 30 mA.');
+  if (p.drive === 'power' || p.drive === 'inverterUsed') b.message('info', 'Used motor: look for 1.5 kW, about 1400 rpm, 230/400 V and feet on the type plate, turn the shaft by hand and have the insulation measured.');
+  if (p.drive === 'inverterUsed') b.message('info', 'A plate that says 400/690 V, or 400 V only, does not give full power on this inverter: leave that motor.');
   if (p.drive === 'power') {
-    b.message('info', 'Used motor: look for 1.5 kW, about 1400 rpm, 230/400 V and feet on the type plate, turn the shaft by hand and have the insulation measured. Connect it in star on 400 V, behind a residual-current device of 30 mA.');
+    b.message('info', 'Connect it in star on 400 V, behind a residual-current device of 30 mA.');
     b.message('warning', 'Two swapped phases turn the drum the wrong way round. Check the direction every time you use another socket or cable, before you feed anything.');
   }
   if (v.fixed) {
@@ -146,6 +150,6 @@ function steps(b, p) {
   b.step('Glue the two chutes, bolt their posts on with star knobs and hold them round the openings: turn hanger bolts into leg and trimmer through the holes of the cleats, and put the star knobs on.');
   b.step('Mount the fans on their board, the pulleys and the motor. Line the pulleys up with a straight lath and check the direction: seen from the motor side the drum turns anticlockwise, down past the feed opening. Tension the belt until it gives 10 mm under your thumb and screw the guard on.');
   if (p.wheels) b.step('Bolt the axle blocks on the legs at the motor end, push the axle through and fit the wheels with a washer and a split pin on both sides: they hang 15 mm above the ground. Bolt the lifting handles on the long rails.');
-  b.step(p.drive !== 'inverter' ? 'Mount the emergency stop beside the feed table, the lid switch, both chute switches, the magnetic starter and the fan controller; an electrician connects them.' : 'Mount the emergency stop beside the feed table, the lid switch, both chute switches, the inverter and the fan controller; an electrician connects them.');
+  b.step(!byInverter(p) ? 'Mount the emergency stop beside the feed table, the lid switch, both chute switches, the magnetic starter and the fan controller; an electrician connects them.' : 'Mount the emergency stop beside the feed table, the lid switch, both chute switches, the inverter and the fan controller; an electrician connects them.');
   b.step('Hold a tissue behind the channel to see the wind, do the first test of docs/threshing-machine.md and only then feed one sheaf.');
 }

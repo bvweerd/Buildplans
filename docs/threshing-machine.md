@@ -73,6 +73,7 @@ brake: the drum runs on. On 230 V: own socket, 16 A slow.
 | Drive | Speed | For and against |
 |---|---|---|
 | three-phase motor + inverter | any | soft start, brakes; needs a box and careful settings |
+| used three-phase motor + inverter | any | the same for less; the plate has to say 230/400 V, else no full power on 230 V |
 | single-phase motor on 230 V | 15 or 18 m/s, by moving the belt | plugs in anywhere; high starting current |
 | used three-phase motor on 400 V | 15 or 18 m/s, by moving the belt | cheapest; needs a 400 V socket, and swapped phases turn the drum backwards |
 

@@ -1,11 +1,12 @@
 // Grain bin with a drying floor: a duct fan blows outside air under a slatted floor and up through the grain. Dries a batch in a
 // few days and is the mouse-proof store after it. Numbers and sources: docs/homestead-machines.md.
+import { parseSize } from '../../core/catalogue.js';
 import { axes, distribution } from '../../blocks/basis.js';
-import { boardBox } from '../../blocks/boardBox.js';
+import { boardBox, boxBoards } from '../../blocks/boardBox.js';
 import { finishParameter } from '../../blocks/parameters.js';
 import { roundShape } from '../../blocks/roundShape.js';
 
-const T = 21, Y = 400, SKID = 45, AIR = 145, SLAT = 21, DEPTH = 700, HEAD = 100, BULK = 750;   // half the depth; air space; grain depth; room above it; kg/m³
+const Y = 400, SKID = 45, AIR = 145, SLAT = 21, DEPTH = 700, HEAD = 100, BULK = 750;   // half the depth; air space; grain depth; room above it; kg/m³
 const FAN = { hole: 125, flow: 330, pressure: 320 };                                          // free flow (m³/h), pressure without flow (Pa)
 
 /** Air (m³/h) where the fan curve meets the resistance of `area` m² of wheat, `h` m deep (ASAE D272: 27000·v²/ln(1 + 8.77·v), + 30 % for dust). */
@@ -23,24 +24,24 @@ export default {
   description: 'Dries the threshed grain and then keeps it: a duct fan blows air under a slatted floor and up through the grain, a mesh lid lets the damp out and keeps the mice away.',
   parameters: [
     { id: 'batch', label: 'Grain in one filling', group: 'Dimensions', type: 'number', unit: 'kg', min: 250, max: 600, step: 50, defaultValue: 500, hint: 'wheat, 70 cm deep; oats weigh a third less' },
-    finishParameter('none'),
+    boxBoards(), finishParameter('none'),
   ],
-  groups: () => ['planed', 'structural'],
+  groups: () => ['planed', 'panel', 'structural'],
   fixMat: () => 'galvanised',
   build(p, b) {
-    const A = axes(b), yi = Y - T, long = p.batch / BULK / ((2 * yi / 1000) * (DEPTH / 1000)) * 1000, X = Math.ceil((long / 2 + T) / 5) * 5, xi = X - T;
+    const { t: T, w } = parseSize(p.board), A = axes(b), yi = Y - T, long = p.batch / BULK / ((2 * yi / 1000) * (DEPTH / 1000)) * 1000, X = Math.ceil((long / 2 + T) / 5) * 5, xi = X - T;
     const mid = Math.max(1, Math.ceil((2 * xi) / 480) - 1), H = AIR + SLAT + DEPTH + HEAD;
-    skids(A, X);
+    skids(A, X, T);
     b.begin('Bin', 'boards on posts, screwed from the inside');
-    const B = boardBox(A, { X, Y, z0: SKID, H, mid, low: 50, name: 'Bin' }), zf = B.zb + AIR + SLAT;
+    const B = boardBox(A, { X, Y, z0: SKID, H, mid, low: 50, size: p.board, name: 'Bin' }), zf = B.zb + AIR + SLAT;
     ties(b, A, { xi, yi, mid, z: zf + DEPTH * 0.55 });
     b.end();
     floor(b, A, { xi, yi, z: B.zb });
-    openings(b, A, { X, zf, zb: B.zb });
+    openings(b, A, { X, T, zf, zb: B.zb });
     const top = meshCover(b, A, { X, Y, xi, yi, z: B.top });
     const area = (4 * xi * yi) / 1e6, q = airflow(area, DEPTH / 1000), water = p.batch * (18 - 13) / (100 - 13), days = water / ((q * 1.2 * 1.5 * 24) / 1000);
     const bay = (2 * xi - 45) / (mid + 1);
-    b.bending({ name: 'Bin wall between two posts', L: bay, t: T, w: 118, P: (0.5 * BULK * 9.81e-9 * DEPTH * 118 * bay) / 2, duration: 'long' });
+    b.bending({ name: 'Bin wall between two posts', L: bay, t: T, w, P: (0.5 * BULK * 9.81e-9 * DEPTH * w * bay) / 2, duration: 'long' });
     b.infoLine('Outside dimension (W × D × H)', `${2 * X} × ${2 * Y} × ${Math.round(top)} mm`);
     b.infoLine('Air through the grain', `± ${Math.round(q / 10) * 10} m³/h`);
     b.infoLine('Drying from 18 to 13 % moisture', `± ${Math.ceil(days)} to ${Math.ceil(days * 2)} days, ${Math.round(water)} kg of water`);
@@ -61,7 +62,7 @@ export default {
   },
 };
 
-function skids(A, X) {
+function skids(A, X, T) {
   const n = Math.max(3, Math.ceil((2 * X - 95) / 520) + 1), b = A.b;
   b.begin('Skids', 'battens under the bottom: the bin stands free of the floor');
   for (let i = 0; i < n; i++) {
@@ -103,7 +104,7 @@ function floor(b, A, { xi, yi, z }) {
 
 /** Lid of flat laths on the rim all round, so there is no slot for a mouse; two laths under it drop inside the walls. */
 function meshCover(b, A, { X, Y, xi, yi, z }) {
-  const W = 69;
+  const W = 69, T = 21;
   b.newUnit();
   b.begin('Mesh lid', 'flat frame on the rim with fine mesh under it; the laths below keep it in place');
   for (const d of [-1, 1]) A.block('Lid stile', '21x69', [-X, d * Y, z], [X, d * (Y - W), z + T], { visible: 'upper' });
@@ -121,7 +122,7 @@ function meshCover(b, A, { X, Y, xi, yi, z }) {
   return z + T;
 }
 
-function openings(b, A, { X, zf, zb }) {
+function openings(b, A, { X, T, zf, zb }) {
   const zv = zb + AIR / 2 + 2, zs = zf + 48;
   A.hole([-X, 0, zv], [1, 0, 0], { d: FAN.hole + 3, L: T, label: 'opening for the fan Ø128' });
   b.hardware({ id: 'ductFan125', pos: [-X, 0, zv], n: [-1, 0, 0], as: [0, 1, 0], size: [170, 140, 4], label: 'duct fan with flange', explanation: 'blows into the space under the floor' });

@@ -1,7 +1,8 @@
 // Incubator for hens' eggs: an insulated box with a window in the lid. Heat, moisture and turning are simple to follow; the
 // thermostat is a bought one with its own certified heating element.
+import { parseSize } from '../../core/catalogue.js';
 import { axes } from '../../blocks/basis.js';
-import { boardBox, liftLid } from '../../blocks/boardBox.js';
+import { boardBox, boxBoards, liftLid } from '../../blocks/boardBox.js';
 import { finishParameter } from '../../blocks/parameters.js';
 import { boxShape, roundShape } from '../../blocks/roundShape.js';
 
@@ -13,18 +14,18 @@ export default {
   parameters: [
     { id: 'rows', label: 'Rows of eggs', group: 'Dimensions', type: 'number', min: 2, max: 6, step: 1, defaultValue: 4 },
     { id: 'perRow', label: 'Eggs per row', group: 'Dimensions', type: 'number', min: 4, max: 8, step: 1, defaultValue: 6 },
-    finishParameter('none'),
+    boxBoards(), finishParameter('none'),
   ],
   groups: () => ['planed', 'structural', 'panel'],
   fixMat: () => 'galvanised',
   build(p, b) {
-    const n = p.rows * p.perRow, gridL = p.perRow * EGG + 40, gridW = p.rows * (EGG + 6) + 20;
+    const n = p.rows * p.perRow, T = parseSize(p.board).t, gridL = p.perRow * EGG + 40, gridW = p.rows * (EGG + 6) + 20;
     // inside: the grid, beside it room for heater and fan; the posts stand in the insulation
-    const X = (gridL + 130) / 2 + PIR + 21, Y = Math.max(gridW / 2 + 15, 150) + PIR + 21, H = 300, A = axes(b);
+    const X = (gridL + 130) / 2 + PIR + T, Y = Math.max(gridW / 2 + 15, 150) + PIR + T, H = 300, A = axes(b);
     b.begin('Box', 'boards screwed from the inside through the corner posts, bottom from below');
-    const B = boardBox(A, { X, Y, z0: 0, H, low: 45 });
+    const B = boardBox(A, { X, Y, z0: 0, H, low: 45, size: p.board });
     b.end();
-    const L = liftLid(A, { X, Y, xi: B.xi, yi: B.yi, z: B.top });
+    const L = liftLid(A, { X, Y, xi: B.xi, yi: B.yi, z: B.top, size: p.board });
     insulation(b, B);
     grid(b, A, { p, B, gridL, gridW });
     const area = (2 * (2 * X * 2 * Y) + 2 * H * (2 * X + 2 * Y)) / 1e6, watt = Math.ceil((area * 0.75 * 17.5 + 6) / 5) * 5;

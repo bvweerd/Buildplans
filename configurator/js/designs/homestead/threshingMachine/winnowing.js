@@ -6,10 +6,10 @@ import { sheetPart } from '../../../blocks/sheetPart.js';
 import { slope } from '../../../blocks/slope.js';
 import { LEG, PLY, YI } from './sizes.js';
 
-const CL = 21, CH = 33, PAN = 12, FT = 21;                 // cleat (thick × high), plywood of pans and ceiling, floor board
+const CL = 21, CH = 33, PAN = 12;                          // cleat (thick × high), plywood of pans and ceiling
 
 export function channel(k) {
-  const { b, A, s } = k, X = s.XI;
+  const { b, A, s, T: FT, size, w } = k, X = s.XI;
   // cleats on the inside of the end walls carry every board and pan
   b.begin('Wind channel', 'floor, threshold and ceiling on cleats against the end walls');
   const cleat = (/** @type {number} */ e, y0, y1, z, name) => {
@@ -19,8 +19,8 @@ export function channel(k) {
   };
   for (const [a, c] of [[-YI, s.drop[0]], [s.drop[1], YI]]) {
     for (const e of [-1, 1]) cleat(e, a + 4, c - 4, s.zf - FT - CH, 'Floor cleat');
-    for (const q of distribution(a, c, 118, 0, 'equal')) {
-      A.block('Channel floor board', '21x118', [-X, q.a0, s.zf - FT], [X, q.a1, s.zf], { rip: q.rip, ripCuts: q.rip ? 1 : 0 });
+    for (const q of distribution(a, c, w, 0, 'equal')) {
+      A.block('Channel floor board', size, [-X, q.a0, s.zf - FT], [X, q.a1, s.zf], { rip: q.rip, ripCuts: q.rip ? 1 : 0 });
       for (const e of [-1, 1]) for (const f of [0.25, 0.75]) A.screw([e * (X - CL / 2), q.a0 + f * (q.a1 - q.a0), s.zf - FT - CH], [0, 0, 1], { through: CH, receive: FT, insertion: 12, type: 'woodScrew', label: 'cleat–floor board (from below)' });
     }
   }
@@ -71,9 +71,9 @@ export function grainBox(k) {
   const { b, s, p } = k, A = axes(b, { o: [0, 8, 0] }), X = s.XI + 25, Y = 205;
   b.newUnit();
   b.begin('Grain box', 'loose box under the channel; slides out at the left', { turned: true });
-  const B = boardBox(A, { X, Y, z0: 0, H: 174, name: 'Grain box', extra: { glued: true } });
+  const B = boardBox(A, { X, Y, z0: 0, H: 174, size: k.size, name: 'Grain box', extra: { glued: true } });
   b.glue(8);
-  for (const e of [-1, 1]) A.hole([e * X, -35, 140], [-e, 0, 0], { d: 30, L: 21, to: A.p(e * X, 35, 140), label: 'hand hole 30 × 100' });
+  for (const e of [-1, 1]) A.hole([e * X, -35, 140], [-e, 0, 0], { d: 30, L: B.t, to: A.p(e * X, 35, 140), label: 'hand hole 30 × 100' });
   b.end();
   b.newUnit();
   b.begin('Sieve tray', 'loose frame with mesh on the rim of the grain box');

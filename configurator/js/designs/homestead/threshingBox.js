@@ -1,6 +1,6 @@
 // Threshing box: a tray with raised slats and a rubbing board that frees grain, beans and seeds from the ears, with a loose sieve.
 import { axes, distribution } from '../../blocks/basis.js';
-import { boardBox, meshLid } from '../../blocks/boardBox.js';
+import { boardBox, boxBoards, meshLid } from '../../blocks/boardBox.js';
 import { finishParameter, number } from '../../blocks/parameters.js';
 
 export default {
@@ -9,20 +9,20 @@ export default {
   parameters: [
     number('length', 'Length', 600, 1000, 800), number('width', 'Width', 400, 600, 500),
     { id: 'mesh', label: 'Mesh', group: 'Layout', type: 'choice', defaultValue: 'weldMesh6', options: [{ value: 'weldMesh6', label: 'fine, 6 × 6 mm (wheat, rye, seeds)' }, { value: 'chickenWire', label: 'medium, 13 × 13 mm (beans, peas)' }] },
-    finishParameter('none'),
+    boxBoards(), finishParameter('none'),
   ],
-  groups: () => ['planed', 'structural'],
+  groups: () => ['planed', 'panel', 'structural'],
   fixMat: () => 'galvanised',
   build(p, b) {
     const X = p.length / 2, Y = p.width / 2, A = axes(b), H = 236;
     b.begin('Box', 'boards screwed from the inside through the corner posts, bottom from below', { turned: true });
-    const B = boardBox(A, { X, Y, z0: 0, H, name: 'Box' });
+    const B = boardBox(A, { X, Y, z0: 0, H, size: p.board, name: 'Box' });
     // ribs: laths flat on the bottom, screwed from below
     const n = Math.floor((2 * B.xi - 130) / 60);
     for (let i = 0; i <= n; i++) {
       const u = -B.xi + 55 + (i * (2 * B.xi - 110 - 27)) / n;
       A.block('Threshing rib', '15x27', [u, -B.yi + 50, B.zb], [u + 27, B.yi - 50, B.zb + 15], { remark: 'break the edges only a little: they do the rubbing' });
-      for (const v of [-1, 0, 1]) A.screw([u + 13.5, v * (B.yi - 75), 0], [0, 0, 1], { through: 21, receive: 15, insertion: 9, type: 'woodScrew', label: 'bottom board–rib (from below)' });
+      for (const v of [-1, 0, 1]) A.screw([u + 13.5, v * (B.yi - 75), 0], [0, 0, 1], { through: B.t, receive: 15, insertion: 9, type: 'woodScrew', label: 'bottom board–rib (from below)' });
     }
     b.end();
     const top = meshLid(A, { X, Y, z: B.top, xi: B.xi, yi: B.yi, name: 'Sieve', mesh: p.mesh });

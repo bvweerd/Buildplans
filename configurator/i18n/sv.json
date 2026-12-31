@@ -20166,6 +20166,11 @@
     "in the box": "i lådan",
     "keeps dust and straw out of the inverter": "håller damm och halm borta från frekvensomriktaren",
     "with holding contact": "med hållkontakt",
-    "with two coach screws M{0} × {1}": "med två franska träskruvar M{0} × {1}"
+    "with two coach screws M{0} × {1}": "med två franska träskruvar M{0} × {1}",
+    "baspanel costs about a third": "baspanel kostar ungefär en tredjedel",
+    "turn the planed side inwards and sand it": "vänd den hyvlade sidan inåt och slipa den",
+    "on {0} V": "på {0} V",
+    "used three-phase motor with a frequency inverter: the same for less": "begagnad trefasmotor med frekvensomriktare: samma sak för mindre pengar",
+    "A plate that says {0}/{1} V, or {2} V only, does not give full power on this inverter: leave that motor.": "En motor med {0}/{1} V eller bara {2} V på märkskylten ger inte full effekt på den här omriktaren: låt den vara."
   }
 }

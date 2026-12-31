@@ -5,10 +5,13 @@ import { YI, BOARD, MOTOR_BASE, rpmFor } from './sizes.js';
 const DEEP = 95, YG = 100, T = 21, FACE = DEEP + T + 3, STEEL = '#9aa3a9', RUBBER = '#26292b', AXIS = 90;   // guard: inside depth and half width; motor shaft above its feet
 const HZ = 50, MOTOR = 1400;
 
+/** Any speed, with a new or a used motor. */
+export const byInverter = (p) => p.drive === 'inverter' || p.drive === 'inverterUsed';
+
 /** Pulleys (motor, drum), drum speed and inverter frequency for what is threshed. */
 export function speeds(p, s) {
   // without an inverter: step pulleys, the second pair for beans or for a gentler speed for grain
-  const fixed = p.drive !== 'inverter', slow = fixed && p.crop === 'beans', table = { grain: 18, beans: 9 };
+  const fixed = !byInverter(p), slow = fixed && p.crop === 'beans', table = { grain: 18, beans: 9 };
   const out = Object.fromEntries(Object.entries(table).map(([crop, v]) => {
     const [m, d] = slow && crop === 'beans' ? [63, 160] : [90, 125], full = (MOTOR * m) / d;
     return [crop, { m, d, rpm: fixed ? full : rpmFor(v), hz: fixed ? HZ : (HZ * rpmFor(v)) / full }];
@@ -21,12 +24,12 @@ export function bearings({ b, s }) {
   for (const e of [-1, 1]) b.hardware({ id: 'flangeBearing25iron', pos: [e * s.XF, 0, s.za], n: [e, 0, 0], as: [0, 1, 0], size: [130, 60, 25], label: 'flange bearing', explanation: 'on the outside of the bearing rail, 2 bolts M10 with large washers' });
 }
 export function motor({ b, s, p }) {
-  b.hardware({ id: { single: 'motor15single', power: 'motor15used' }[p.drive] ?? 'motor15three', pos: [s.XF + FACE + 130, 0, MOTOR_BASE], n: [0, 0, 1], as: [1, 0, 0], size: [160, 180, 12], label: 'motor 1.5 kW', explanation: 'bolted with 4 × M8 in slots of 40 mm to tension the belt', colour: '#3f5a73' });
+  b.hardware({ id: { single: 'motor15single', power: 'motor15used', inverterUsed: 'motor15used' }[p.drive] ?? 'motor15three', pos: [s.XF + FACE + 130, 0, MOTOR_BASE], n: [0, 0, 1], as: [1, 0, 0], size: [160, 180, 12], label: 'motor 1.5 kW', explanation: 'bolted with 4 × M8 in slots of 40 mm to tension the belt', colour: '#3f5a73' });
 }
 /** Inverter and fan controller on the front wall, away from chaff and straw. */
 export function controls({ b, s, p }) {
   const y = -YI - BOARD, zw = (s.midRail + 95 + s.za) / 2;
-  if (p.drive === 'inverter') {
+  if (byInverter(p)) {
     b.hardware({ id: 'inverter15', pos: [s.XI - 110, y, zw], n: [0, -1, 0], as: [1, 0, 0], size: [230, 170, 180], label: 'frequency inverter', explanation: 'on the front wall, in a closed box; sets the speed of the drum', colour: '#c9ced2' });
     b.article('contactor20', 1, 'in the box, before the inverter: emergency stop, lid switch and chute switches in series with its coil');
     b.article('inverterBox', 1, 'keeps dust and straw out of the inverter');

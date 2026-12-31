@@ -20222,6 +20222,11 @@
     "in the box": "in de kast",
     "keeps dust and straw out of the inverter": "houdt stof en stro uit de frequentieregelaar",
     "with holding contact": "met houdcontact",
-    "with two coach screws M{0} × {1}": "met twee houtdraadbouten M{0} × {1}"
+    "with two coach screws M{0} × {1}": "met twee houtdraadbouten M{0} × {1}",
+    "baspanel costs about a third": "baspanel kost ongeveer een derde",
+    "turn the planed side inwards and sand it": "draai de geschaafde kant naar binnen en schuur hem",
+    "on {0} V": "op {0} V",
+    "used three-phase motor with a frequency inverter: the same for less": "gebruikte driefasemotor met frequentieregelaar: hetzelfde voor minder geld",
+    "A plate that says {0}/{1} V, or {2} V only, does not give full power on this inverter: leave that motor.": "Een motor met {0}/{1} V of alleen {2} V op het typeplaatje geeft op deze regelaar geen vol vermogen: laat die staan."
   }
 }

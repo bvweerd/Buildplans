@@ -411,4 +411,8 @@
 "used three-phase motor on a {0} V socket":"gebruikte krachtstroommotor op een {0}V-stopcontact",
 "connect the motor in delta ({0} × {1} V), wire the emergency stop, the lid switch and both chute switches in series with the coil of the contactor before the inverter, set a braking ramp of {2} s and switch automatic restart off: the drum may only start with the start button of the inverter.":"sluit de motor in driehoek aan ({0} × {1} V), zet noodstop, dekselschakelaar en beide gootschakelaars in serie met de spoel van de magneetschakelaar vóór de regelaar, stel een remtijd van {2} s in en zet automatisch herstarten uit: de trommel mag alleen starten met de startknop van de regelaar.",
 "in a closed box":"in een gesloten kast",
-"keeps dust and straw out of the inverter":"houdt stof en stro uit de frequentieregelaar"}
+"keeps dust and straw out of the inverter":"houdt stof en stro uit de frequentieregelaar",
+"baspanel costs about a third":"baspanel kost ongeveer een derde",
+"turn the planed side inwards and sand it":"draai de geschaafde kant naar binnen en schuur hem",
+"used three-phase motor with a frequency inverter: the same for less":"gebruikte driefasemotor met frequentieregelaar: hetzelfde voor minder geld",
+"A plate that says {0}/{1} V, or {2} V only, does not give full power on this inverter: leave that motor.":"Een motor met {0}/{1} V of alleen {2} V op het typeplaatje geeft op deze regelaar geen vol vermogen: laat die staan."}

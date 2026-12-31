@@ -7,6 +7,9 @@ import { screwType } from './parameters.js';
 
 const P = 45;                                             // posts 45 × 45
 
+/** Which boards a box for the shed or the harvest is made of: furniture boards or the much cheaper baspanel. parseSize gives t. */
+export const boxBoards = () => ({ id: 'board', label: 'Boards', group: 'Material', type: 'choice', defaultValue: '21x118', options: [{ value: '21x118', label: '21 × 118 planed pine' }, { value: '22x120', label: '22 × 120 baspanel (rough)' }], hint: 'baspanel costs about a third; turn the planed side inwards and sand it' });
+
 /**
  * Box of 2X × 2Y outside in axes A (u length, v depth, z up), H high above the bottom, from z0.
  * bottom: boards under the walls (false: open below); drain: gap between them; mid: extra posts in the long walls;

@@ -1,6 +1,6 @@
 // Brooder for chicks: a box with a mesh lid and a warm end under a heating plate, so the chicks choose their own temperature.
 import { axes } from '../../blocks/basis.js';
-import { boardBox, meshLid } from '../../blocks/boardBox.js';
+import { boardBox, boxBoards, meshLid } from '../../blocks/boardBox.js';
 import { finishParameter, number } from '../../blocks/parameters.js';
 import { boxShape } from '../../blocks/roundShape.js';
 
@@ -10,15 +10,15 @@ export default {
   parameters: [
     { id: 'chicks', label: 'Chicks', group: 'Dimensions', type: 'number', min: 5, max: 30, step: 1, defaultValue: 15 },
     number('height', 'Wall height', 350, 600, 450, { hint: 'chicks jump 400 mm high after three weeks' }),
-    finishParameter('none'),
+    boxBoards(), finishParameter('none'),
   ],
-  groups: () => ['planed', 'structural'],
+  groups: () => ['planed', 'panel', 'structural'],
   fixMat: () => 'galvanised',
   build(p, b) {
     // 0.05 m² per chick up to six weeks, length to depth 1.6
     const m2 = Math.max(0.4, p.chicks * 0.05), D = Math.round(Math.sqrt(m2 / 1.6) * 100) * 10 + 42, L = Math.round((m2 * 1e6) / (D - 42) / 10) * 10 + 42, X = L / 2, Y = D / 2, A = axes(b);
     b.begin('Box', 'boards screwed from the inside through the posts, bottom from below');
-    const B = boardBox(A, { X, Y, z0: 0, H: p.height, mid: L > 1000 ? 1 : 0 });
+    const B = boardBox(A, { X, Y, z0: 0, H: p.height, size: p.board, mid: L > 1000 ? 1 : 0 });
     b.end();
     const top = meshLid(A, { X, Y, z: B.top, xi: B.xi, yi: B.yi });
     boxShape(b, 'Heating plate (not included)', [-B.xi + 60, -Math.min(150, B.yi - 60), B.zb + 120], [-B.xi + 60 + Math.min(400, B.xi - 80), Math.min(150, B.yi - 60), B.zb + 145], '#d9b23a');
