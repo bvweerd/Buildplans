@@ -24,7 +24,6 @@
 "Rods per side":"Roeden per kant",
 "boards from front to rear":"planken van voor naar achter",
 "Bare wooden cabinet for cold and warm smoking of ham, sausage, fish and cheese: rods and grates on runners, vents you can set, and the smoke from a generator or a firebox beside it.":"Kale houten kast om ham, worst, vis en kaas koud en warm te roken: stokken en roosters op draaglatten, instelbare ventilatie, en rook uit een rookgenerator of een vuurkist ernaast.",
-"Bucket":"Emmer",
 "Cold smoking ({0}–{1} °C) does not kill bacteria: salt and dry the meat or fish first by a tested recipe.":"Koud roken ({0}–{1} °C) doodt geen bacteriën: zout en droog vlees of vis eerst volgens een beproefd recept.",
 "Firebox":"Vuurkist",
 "For warm smoking the core has to reach {0} °C":"Bij warm roken moet de kern {0} °C worden",
@@ -64,11 +63,9 @@
 "on a concrete slab {0} × {1} × {2}":"op een betontegel {0} × {1} × {2}",
 "on the lowest runners":"op de laagste draaglatten",
 "over the holes in the side walls":"over de gaten in de zijwanden",
-"steel or brick":"staal of baksteen",
 "the resin and tar make the smoke bitter and unhealthy.":"hars en teer maken de rook bitter en ongezond.",
 "through a hole in the door":"door een gat in de deur",
 "through a steel pipe":"door een stalen pijp",
 "ventilation grille Ø{0}":"ventilatierooster Ø{0}",
 "ventilation grille Ø{0} on pos {1}":"ventilatierooster Ø{0} op pos {1}",
-"ventilation hole Ø{0}":"ventilatiegat Ø{0}",
-"Flour dust burns":"Meelstof brandt"}
+"ventilation hole Ø{0}":"ventilatiegat Ø{0}"}

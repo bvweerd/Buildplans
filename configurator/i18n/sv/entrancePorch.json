@@ -91,7 +91,6 @@
 "Värmland":"Värmland",
 "Northern Värmland":"Norra Värmland",
 "Front and rear beam":"Främre och bakre balk",
-"pine {0} × {1} from front to back":"furu {0} × {1} framifrån och bakåt",
 "angle anchors {0} × {1} × {2}":"vinkelankare {0} × {1} × {2}",
 "king stud":"huvudregel",
 "top cut under the roof slope":"överkanten snedsågad under takfallet",
@@ -114,7 +113,6 @@
 "Footings below the frost line (Värmland ± {0} m) in clay or silt.":"Fundament under tjälgränsen (Värmland ± {0} m) i lera eller silt.",
 "bearers bolted to the posts":"bärbalkar bultade i stolparna",
 "kg/m² on the floor":"kg/m² på golvet",
-"rails on the inside":"reglar på insidan",
 "back stringer":"ryggbärlist",
 "against wind lifting the roof":"mot att vinden lyfter taket",
 "on top of the posts":"ovanpå stolparna",
@@ -222,4 +220,6 @@
 "frame {0} × {1} under the roof slope":"ram {0} × {1} under takfallet",
 "through the wall board":"genom väggbrädan",
 "an animal of {0} kg leaning on it":"ett djur på {0} kg som lutar sig mot den",
-"Height under the beam":"Höjd under balken"}
+"Height under the beam":"Höjd under balken",
+"shelf {0} mm below the top":"hylla {0} mm under ovansidan",
+"boards from front to back":"brädor från framkant till bakkant"}

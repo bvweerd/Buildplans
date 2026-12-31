@@ -37,7 +37,6 @@
 "on the front of the stile":"på ramstyckets framsida",
 "on the rail against the wall":"på skenan mot väggen",
 "over the wall lining":"över väggfodret",
-"plasterboard alone holds nothing.":"enbart gips håller ingenting.",
 "Rail header between two studs":"Bärbalk för skenan mellan två reglar",
 "rail on spacers on the header":"skena på distanser på bärbalken",
 "Screw the header into every stud":"Skruva bärbalken i varje regel",
@@ -65,6 +64,6 @@
 "Skirting board thickness":"Golvlistens tjocklek",
 "someone of {0} kg hanging on it":"någon på {0} kg som hänger i den",
 "child of {0} kg hanging on it":"barn på {0} kg som hänger i den",
-"Plasterboard alone holds nothing.":"Bara gips håller ingenting.",
 "plywood {0} mm of {1} × {2} weighs ± {3} kg":"plywood {0} mm på {1} × {2} väger ± {3} kg",
-"hole Ø{0} for the bolt M{1}":"hål Ø{0} för bulten M{1}"}
+"hole Ø{0} for the bolt M{1}":"hål Ø{0} för bulten M{1}",
+"frame plug {0} × {1}), countersunk and plugged":"karmplugg {0} × {1}), försänkt och pluggad"}

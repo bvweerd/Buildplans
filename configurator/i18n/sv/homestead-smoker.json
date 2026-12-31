@@ -24,7 +24,6 @@
 "Rods per side":"Stänger per sida",
 "boards from front to rear":"brädor framifrån och bakåt",
 "Bare wooden cabinet for cold and warm smoking of ham, sausage, fish and cheese: rods and grates on runners, vents you can set, and the smoke from a generator or a firebox beside it.":"Obehandlat träskåp för kall- och varmrökning av skinka, korv, fisk och ost: stänger och galler på bärlister, ställbara ventiler och röken från en rökgenerator eller en eldstad bredvid.",
-"Bucket":"Hink",
 "Cold smoking ({0}–{1} °C) does not kill bacteria: salt and dry the meat or fish first by a tested recipe.":"Kallrökning ({0}–{1} °C) dödar inga bakterier: salta och torka kött eller fisk först enligt ett beprövat recept.",
 "Firebox":"Eldstad",
 "For warm smoking the core has to reach {0} °C":"Vid varmrökning måste kärnan nå {0} °C",
@@ -64,11 +63,9 @@
 "on a concrete slab {0} × {1} × {2}":"på en betongplatta {0} × {1} × {2}",
 "on the lowest runners":"på de nedersta bärlisterna",
 "over the holes in the side walls":"över hålen i sidoväggarna",
-"steel or brick":"stål eller tegel",
 "the resin and tar make the smoke bitter and unhealthy.":"kåda och tjära gör röken besk och ohälsosam.",
 "through a hole in the door":"genom ett hål i dörren",
 "through a steel pipe":"genom ett stålrör",
 "ventilation grille Ø{0}":"ventilationsgaller Ø{0}",
 "ventilation grille Ø{0} on pos {1}":"ventilationsgaller Ø{0} på pos {1}",
-"ventilation hole Ø{0}":"ventilationshål Ø{0}",
-"Flour dust burns":"Mjöldamm brinner"}
+"ventilation hole Ø{0}":"ventilationshål Ø{0}"}

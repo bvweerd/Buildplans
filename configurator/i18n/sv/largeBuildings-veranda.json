@@ -165,7 +165,6 @@
 "Screw the clamping profiles onto the clamping rails.":"Skruva klämprofilerna på klämreglarna.",
 "Transverse stability":"Stabilitet tvärs",
 "U-profiles":"U-profiler",
-"pine {0} × {1} from front to back":"furu {0} × {1} framifrån och bakåt",
 "the deflection stays limited, so the polycarbonate sheet stays in the profiles.":"nedböjningen förblir begränsad, så att kanalplasten sitter kvar i profilerna.",
 "laid flat":"lagd på flatsidan",
 "angle anchors {0} × {1} × {2}":"vinkelankare {0} × {1} × {2}",
@@ -179,7 +178,6 @@
 "Wall stringer":"Väggvang",
 "two legs crossed":"två ben i kors",
 "two planks screwed together":"två plankor hopskruvade",
-"rails on the inside":"reglar på insidan",
 "rails between the posts":"reglar mellan stolparna",
 "back stringer":"ryggbärlist",
 "wind {0} kN up":"vind {0} kN uppåt",
@@ -205,4 +203,6 @@
 "flush with the posts":"i liv med stolparna",
 "rack laths crossed":"korsade gallerribbor",
 "an animal of {0} kg leaning on it":"ett djur på {0} kg som lutar sig mot den",
-"bevel the lower edge {0}°":"fasa nederkanten {0}°"}
+"bevel the lower edge {0}°":"fasa nederkanten {0}°",
+"shelf {0} mm below the top":"hylla {0} mm under ovansidan",
+"boards from front to back":"brädor från framkant till bakkant"}

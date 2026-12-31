@@ -5,8 +5,6 @@
 "replace it when it rots":"vervang hem als hij rot",
 "Electricity":"Elektriciteit",
 "post on the floor":"paal op de vloer",
-"Bottom and shore":"Bodem en oever",
-"Shore sill":"Oeverbalk",
 "Apples and pears give off ethylene, which makes potatoes sprout: store them apart.":"Appels en peren geven ethyleen af, waardoor aardappels uitlopen: bewaar ze apart.",
 "Carbon dioxide can collect at the floor":"Koolzuurgas kan zich bij de vloer ophopen",
 "Cellar of heavy treated timber under a mound of soil: cool, dark and moist all year, so potatoes, carrots, cabbage and apples keep until spring without electricity.":"Kelder van zwaar verduurzaamd hout onder een heuvel van grond: het hele jaar koel, donker en vochtig, zodat aardappels, wortels, kool en appels zonder stroom tot het voorjaar goed blijven.",
@@ -40,7 +38,6 @@
 "fill at least {0} mm of washed gravel against the walls, because clay presses twice as hard.":"vul tegen de wanden minstens {0} mm gewassen grind aan, want klei drukt twee keer zo hard.",
 "heads {0} mm out":"koppen {0} mm uitstekend",
 "holds the edge of the turf":"houdt de rand van de zoden tegen",
-"in washed gravel":"in gewassen grind",
 "joints on a beam":"naden op een balk",
 "joints on a post":"naden op een staander",
 "keeps the feet of the posts apart":"houdt de voeten van de staanders uit elkaar",
@@ -63,4 +60,5 @@
 "tight against the post":"strak tegen de staander",
 "two posts with a beam on them, stop blocks against the posts and a strut at the floor":"twee staanders met een balk erop, stopblokken tegen de staanders en een stempel bij de vloer",
 "two posts, the beam on top, the floor strut between the feet and the stop blocks tight against the posts.":"twee staanders, de balk erop, de vloerstempel tussen de voeten en de stopblokken strak tegen de staanders.",
-"{0}–{1} °C and {2} % humidity.":"{0}–{1} °C en {2} % luchtvochtigheid."}
+"{0}–{1} °C and {2} % humidity.":"{0}–{1} °C en {2} % luchtvochtigheid.",
+"Electricity and water":"Elektriciteit en water"}

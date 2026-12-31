@@ -40,9 +40,7 @@
 "draw the centre line of the runner on it":"teken de hartlijn van de geleider erop af",
 "Drawers above each other":"Lades boven elkaar",
 "from the lower edge":"vanaf de onderkant",
-"groove {0} × {1} for the bottom":"groef {0} × {1} voor de bodem",
 "in the groove all round":"rondom in de groef",
-"pine {0} × {1} from front to back":"grenen {0} × {1} van voor naar achter",
 "the inner part on the drawer side":"het binnenste deel op de ladezijkant",
 "a drawer bay is between {0} and {1} mm wide.":"een ladenvak is tussen {0} en {1} mm breed.",
 "a front needs at least {0} mm for the runner behind it.":"een front heeft minstens {0} mm nodig voor de geleider erachter.",
@@ -95,7 +93,6 @@
 "over the whole length":"op de hele lat",
 "on the front post":"op de voorpaal",
 "cat of {0} kg on the edge":"kat van {0} kg op de rand",
-"panel MDF {0} in a groove":"paneel MDF {0} in een groef",
 "per level a beam {0} × {1} front and back, with {2} carriage bolts M{3} to each upright":"per niveau een ligger {0} × {1} voor en achter, met {2} slotbouten M{3} aan elke staander",
 "boards on two support battens":"planken op twee draaglatten",
 "boards on two ledges":"planken op twee klampen",
@@ -123,7 +120,6 @@
 "glue the boards together.":"de planken onderling verlijmen.",
 "Door too low for two ledges":"Deur te laag voor twee klampen",
 "Without a back panel and sides the cabinet is not rigid (racking): fix it to the wall or choose a back panel.":"Zonder achterwand en zijkanten is de kast niet stijf (schranken): zet hem aan de muur vast of kies een achterwand.",
-"dowelled":"gedeuveld",
 "Carcass: set the bottom rails (front/back) with corner blocks between the corner uprights, and the cross rails under the bottom with corner blocks against the bottom rails.":"Romp: zet de onderregels (voor/achter) met hoekklossen tussen de hoekstaanders, en de dwarsregels onder de bodem met hoekklossen tegen de onderregels.",
 "Carcass: for each lower rail end drill two dowel holes Ø{0} (dowel jig or centre points), {1} mm deep in the end grain and in the upright. Put glue in the holes and on the end grain, insert the dowels and clamp until the glue is dry. Then fit the cross rails under the bottom with corner blocks against the lower rails.":"Romp: boor per onderregeleind twee deuvelgaten Ø{0} (deuvelmal of centreerpennen), {1} mm diep in de kopse kant en in de staander. Lijm in de gaten en op de kopse kant, deuvels erin en klemmen tot de lijm droog is. Zet daarna de dwarsregels onder de bodem met hoekklossen tegen de onderregels.",
 "-{0} mm of air above it":"-{0} mm lucht erboven",
@@ -192,4 +188,6 @@
 "partitions and fronts":"tussenschotten en fronten",
 "Glue the sides, dividers, drawer floors and back rail to the shelf upside down on a flat table":"Lijm de zijden, tussenschotten, ladebodems en achterregel ondersteboven op de plank op een vlakke tafel",
 "boards screwed on from inside":"planken van binnenuit vastgeschroefd",
-"screwed on from inside":"van binnenuit vastgeschroefd"}
+"screwed to the post":"aan de paal geschroefd",
+"on the bottom and {0} mm up the walls":"op de bodem en {0} mm hoog tegen de wanden",
+"screwed on from above":"van bovenaf vastgeschroefd"}

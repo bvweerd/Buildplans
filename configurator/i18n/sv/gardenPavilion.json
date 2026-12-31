@@ -46,7 +46,6 @@
 "Värmland":"Värmland",
 "Northern Värmland":"Norra Värmland",
 "Cheek":"Sidostycke",
-"pine {0} × {1} from front to back":"furu {0} × {1} framifrån och bakåt",
 "angle anchors {0} × {1} × {2}":"vinkelankare {0} × {1} × {2}",
 "children's hands!":"barnhänder!",
 "across the flats":"över sidorna",
@@ -122,7 +121,6 @@
 "round table Ø{0}–{1} m with {2} chairs":"runt bord Ø{0}–{1} m med {2} stolar",
 "saw blade tilted {0}° and {1}°":"klingan lutad {0}° och {1}°",
 "saw blade tilted {0}° at both ends":"klingan lutad {0}° i båda ändar",
-"saw from an offcut":"sågas av en spillbit",
 "Saw the king block.":"Såga nockklossen.",
 "sawn to a hexagon":"sågad till sexkant",
 "Screw the inner rim planks into a ring on the footings, fit the joists between them, then the outer planks.":"Skruva ihop de inre kantplankorna till en ring på plintarna, sätt golvbjälkarna emellan, sedan de yttre plankorna.",
@@ -181,4 +179,6 @@
 "Ladder handrail":"Stegens ledstång",
 "Ladder handrail foot":"Fot för stegens ledstång",
 "boards from front to rear":"brädor framifrån och bakåt",
-"hole Ø{0} in the ring":"hål Ø{0} i ringen"}
+"hole Ø{0} in the ring":"hål Ø{0} i ringen",
+"boards from front to back":"brädor från framkant till bakkant",
+"Electricity and water":"El och vatten"}

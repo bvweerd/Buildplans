@@ -1,9 +1,6 @@
 {"Knee braces with {0}° at both ends":"Korbelen met {0}° aan beide uiteinden",
 "Pairs of skis per side":"Paar ski's per kant",
-"Pegs":"Pennen",
-"Pegs per row":"Pennen per rij",
 "Space between the pegs":"Ruimte tussen de pennen",
-"Screw the pegs from behind through the wall rail (glue + {0} structural screws), slot {1} mm.":"Schroef de pennen van achteren door de muurregel (lijm + {0} constructieschroeven), gleuf {1} mm.",
 "Screw the pegs from the other side through the top rail (glue + {0} screws), the capping board from below.":"Schroef de pennen van de andere kant door de bovenregel (lijm + {0} schroeven), de afdekplank van onderaf.",
 "Tail battens from below through the foot beams, upstand from below through the tail batten.":"Staartlatten van onderaf door de voetbalken, opstaande rand van onderaf door de staartlat.",
 "Poles can hang between the pegs too.":"Stokken kunnen tussen de pennen meehangen.",
@@ -22,6 +19,6 @@
 "skis of {0}–{1} m":"ski's van {0}–{1} m",
 "upright and two knee braces":"staander en twee korbelen",
 "from the other side,":"van de andere kant,",
-"anchoring against wind can be done with ground pegs.":"verankeren tegen wind kan met grondpennen.",
 "chamfer the foot beams at the top of the end, chamfer the pegs at the front.":"voetbalken boven aan de kop afschuinen, pennen voor afschuinen.",
-"front chamfered {0} mm":"voorkant {0} mm afgeschuind"}
+"front chamfered {0} mm":"voorkant {0} mm afgeschuind",
+"length of the foot":"lengte van de voet"}

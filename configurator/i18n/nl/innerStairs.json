@@ -147,7 +147,6 @@
 "Side stretcher":"Zijtussenregel",
 "stretcher":"tussenregel",
 "Stretcher":"Tussenregel",
-"pine {0} × {1} from front to back":"grenen {0} × {1} van voor naar achter",
 "angle anchors {0} × {1} × {2}":"hoekankers {0} × {1} × {2}",
 "kg in the middle":"kg in het midden",
 "children's hands!":"kinderhanden!",
@@ -160,7 +159,6 @@
 "Wall stringer":"Wandboom",
 "comfortable":"comfortabel",
 "trimmer":"raveelregel",
-"rails on the inside":"regels aan de binnenkant",
 "back stringer":"rugligger",
 "set the trimmers between the rafters, the fixed head rail above them, and make the window frame {0} × {1} with polycarbonate sheet.":"zet de raveelregels tussen de spanten, de vaste kopregel erboven, en maak het raamkader {0} × {1} met kanaalplaat.",
 "post {0} mm above ground":"paal {0} mm boven de grond",
@@ -178,4 +176,7 @@
 "Ladder handrail foot":"Voet van de trapleuning",
 "boards glued edge to edge":"planken rand aan rand verlijmd",
 "an animal of {0} kg leaning on it":"een dier van {0} kg dat ertegen leunt",
-"so {0} kg in {1} to {2} hours":"dus {0} kg in {1} tot {2} uur"}
+"so {0} kg in {1} to {2} hours":"dus {0} kg in {1} tot {2} uur",
+"shelf {0} mm below the top":"plank {0} mm onder de bovenkant",
+"boards from front to back":"planken van voor naar achter",
+"pulling":"trekken"}

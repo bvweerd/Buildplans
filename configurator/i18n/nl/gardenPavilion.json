@@ -46,7 +46,6 @@
 "Värmland":"Värmland",
 "Northern Värmland":"Värmland noord",
 "Cheek":"Wang",
-"pine {0} × {1} from front to back":"grenen {0} × {1} van voor naar achter",
 "angle anchors {0} × {1} × {2}":"hoekankers {0} × {1} × {2}",
 "children's hands!":"kinderhanden!",
 "across the flats":"over de zijden",
@@ -122,7 +121,6 @@
 "round table Ø{0}–{1} m with {2} chairs":"ronde tafel Ø{0}–{1} m met {2} stoelen",
 "saw blade tilted {0}° and {1}°":"zaagblad {0}° en {1}° gekanteld",
 "saw blade tilted {0}° at both ends":"zaagblad aan beide koppen {0}° gekanteld",
-"saw from an offcut":"uit een reststuk gezaagd",
 "Saw the king block.":"Zaag het nokblok.",
 "sawn to a hexagon":"zeshoekig gezaagd",
 "Screw the inner rim planks into a ring on the footings, fit the joists between them, then the outer planks.":"Schroef de binnenste randbalken op de poeren tot een ring, zet de vloerbalken ertussen, daarna de buitenste.",
@@ -181,4 +179,6 @@
 "Ladder handrail":"Leuning van de trap",
 "Ladder handrail foot":"Voet van de trapleuning",
 "boards from front to rear":"planken van voor naar achter",
-"hole Ø{0} in the ring":"gat Ø{0} in de ring"}
+"hole Ø{0} in the ring":"gat Ø{0} in de ring",
+"boards from front to back":"planken van voor naar achter",
+"Electricity and water":"Elektriciteit en water"}

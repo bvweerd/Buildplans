@@ -1,4 +1,6 @@
-{"% of the required strength ({0} % = exactly to the standard; governing: asymmetric snow, {1} / {2} N/mm²), deflection {3} mm":"% van de vereiste sterkte ({0} % = precies volgens de norm; maatgevend: sneeuw asymmetrisch, {1} / {2} N/mm²), doorbuiging {3} mm",
+{"Dig the holes for the footings and a trench of {0} mm with gravel for the foot.":"Graaf de gaten voor de poeren en een sleuf van {0} mm met grind voor de voet.",
+"Dig the holes for the footings and the posts and a trench of {0} mm with gravel for the foot.":"Graaf de gaten voor de poeren en de palen en een sleuf van {0} mm met grind voor de voet.",
+"% of the required strength ({0} % = exactly to the standard; governing: asymmetric snow, {1} / {2} N/mm²), deflection {3} mm":"% van de vereiste sterkte ({0} % = precies volgens de norm; maatgevend: sneeuw asymmetrisch, {1} / {2} N/mm²), doorbuiging {3} mm",
 "% of the required strength ({0} % = exactly to the standard; governing: asymmetric snow, {1} / {2} N/mm²), deflection {3} mm (max. {4}), cross tie connection {5} %, ridge bolts ample":"% van de vereiste sterkte ({0} % = precies volgens de norm; maatgevend: sneeuw asymmetrisch, {1} / {2} N/mm²), doorbuiging {3} mm (max. {4}), dwarslatverbinding {5} %, nokbouten ruim",
 "% of the required strength ({0} % = exactly to the standard; governing: uniform snow, {1} / {2} N/mm²), deflection {3} mm":"% van de vereiste sterkte ({0} % = precies volgens de norm; maatgevend: sneeuw gelijkmatig, {1} / {2} N/mm²), doorbuiging {3} mm",
 "% of the required strength ({0} % = exactly to the standard; governing: uniform snow, {1} / {2} N/mm²), deflection {3} mm (max. {4}), cross tie connection {5} %, ridge bolts ample":"% van de vereiste sterkte ({0} % = precies volgens de norm; maatgevend: sneeuw gelijkmatig, {1} / {2} N/mm²), doorbuiging {3} mm (max. {4}), dwarslatverbinding {5} %, nokbouten ruim",
@@ -46,7 +48,6 @@
 "Make the jig for half an arch":"Maak de mal voor een halve boog",
 "up to {0} kN each":"tot {0} kN elk",
 "nails per strip end":"nagels per einde van de band",
-"no digging":"niet graven",
 "After a few days on the jig the arch keeps its shape.":"Na een paar dagen op de mal houdt de boog zijn vorm.",
 "Stick anti-hotspot tape on the arches.":"Plak anti-hotspottape op de bogen.",
 "Design basis EN {0}-{1} class B{2}":"Rekenbasis EN {0}-{1} klasse B{2}",
@@ -367,7 +368,6 @@
 "cm of fresh snow":"cm verse sneeuw",
 "pre-drill {0} mm larger.":"boor {0} mm ruimer voor.",
 "footings under the posts":"poeren onder de palen",
-"studs every {0} mm":"stijlen om de {0} mm",
 "crossed straps {0} × {1} on the back wall and both side walls":"gekruiste strips {0} × {1} op de achterwand en beide zijgevels",
 "crossed straps {0} × {1} on the back wall and one side wall":"gekruiste strips {0} × {1} op de achterwand en één zijgevel",
 "crossed straps {0} × {1} on the back wall and no side wall":"gekruiste strips {0} × {1} op de achterwand en geen zijgevel",
@@ -505,6 +505,7 @@
 "residual waste":"restafval",
 "hole Ø{0} for the cord":"gat Ø{0} voor het koord",
 "Stub shaft":"Asstomp",
+"stub shafts":"asstompen",
 "Heaviest carcass":"Zwaarste karkas",
 "bays of {0} mm":"vakken van {0} mm",
 "heads {0} mm out":"koppen {0} mm uitstekend",
@@ -512,4 +513,5 @@
 "notched from above":"inkepingen van boven",
 "notched from below":"inkepingen van onderen",
 "exactly in the middle":"precies in het midden",
-"lower is lighter":"lager is lichter"}
+"lower is lighter":"lager is lichter",
+"lighter fork":"lichtere vork"}

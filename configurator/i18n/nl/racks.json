@@ -17,7 +17,6 @@
 "Screw the shelf boards onto the cross rails":"Schroef de legbordplanken op de dwarsregels",
 "Rung":"Sport",
 "Sturdy shelving for boxes, paint and tools.":"Stevige stelling voor dozen, verf en gereedschap.",
-"Sturdy sawhorse":"Stevige zaagbok",
 "Too many shelves for this height.":"Te veel legborden voor deze hoogte.",
 "Stepped rack against a wall or fence for pot plants":"Trapvormig rek tegen een muur of schutting voor potplanten",
 "Anchor the shelving to the wall.":"Veranker de stelling aan de muur.",
@@ -60,7 +59,6 @@
 "rung":"sport",
 "uprights with cross rails":"staanders met dwarsregels",
 "shelving against the wall":"stelling aan de muur",
-"sturdy":"stevig",
 "for boots":"voor laarzen",
 "sides with rails so nothing falls out, top for kindling and matches.":"zijkanten met regels zodat er niets uitvalt, bovenblad voor aanmaakhout en lucifers.",
 "hole Ø{0} for the rung":"gat Ø{0} voor de sport",
@@ -69,4 +67,9 @@
 "Strength: Shelf ({0} kg pots/books) deflects {1} mm at {2} kg (comfort limit {3} mm) – feels springy. Thicker wood or a shorter span helps.":"Sterkte: Legplank ({0} kg potten/boeken) buigt {1} mm door bij {2} kg (comfortgrens {3} mm) – voelt verend. Dikker hout of kortere overspanning helpt.",
 "pre-drill Ø{0} in end grain – block–upright (corner block + glue), slat rail–side beam (+ glue), side beam–ladder stile (from inside), guard rail–ladder stile (from inside), small block–rung (corner block + glue), knee brace–upright":"voorboren Ø{0} bij kopse kant – klos–staander (hoekklos + lijm), latregel–zijbalk (+ lijm), zijbalk–ladderstijl (van binnenuit), valregel–ladderstijl (van binnenuit), klosje–sport (hoekklos + lijm), korbeel–staander",
 "ramp rung":"klimlat",
-"Ramp rung":"Klimlat"}
+"Ramp rung":"Klimlat",
+"large cats":"grote katten",
+"most cats":"de meeste katten",
+"small cats":"kleine katten",
+"blankets":"dekens",
+"towels":"handdoeken"}

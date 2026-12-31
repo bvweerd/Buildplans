@@ -5,8 +5,6 @@
 "replace it when it rots":"byt den när den ruttnar",
 "Electricity":"El",
 "post on the floor":"stolpe på golvet",
-"Bottom and shore":"Botten och strand",
-"Shore sill":"Strandsyll",
 "Apples and pears give off ethylene, which makes potatoes sprout: store them apart.":"Äpplen och päron avger eten, som får potatis att gro: förvara dem åtskilda.",
 "Carbon dioxide can collect at the floor":"Koldioxid kan samlas vid golvet",
 "Cellar of heavy treated timber under a mound of soil: cool, dark and moist all year, so potatoes, carrots, cabbage and apples keep until spring without electricity.":"Källare av grovt impregnerat virke under en jordkulle: sval, mörk och fuktig året om, så potatis, morötter, kål och äpplen håller till våren utan el.",
@@ -40,7 +38,6 @@
 "fill at least {0} mm of washed gravel against the walls, because clay presses twice as hard.":"fyll minst {0} mm tvättat grus mot väggarna, för lera trycker dubbelt så hårt.",
 "heads {0} mm out":"skallarna {0} mm ut",
 "holds the edge of the turf":"håller torvens kant",
-"in washed gravel":"i tvättat grus",
 "joints on a beam":"skarvar på en balk",
 "joints on a post":"skarvar på en stolpe",
 "keeps the feet of the posts apart":"håller isär stolparnas fötter",
@@ -63,4 +60,5 @@
 "tight against the post":"tätt mot stolpen",
 "two posts with a beam on them, stop blocks against the posts and a strut at the floor":"två stolpar med en balk ovanpå, stoppklossar mot stolparna och en sträva vid golvet",
 "two posts, the beam on top, the floor strut between the feet and the stop blocks tight against the posts.":"två stolpar, balken ovanpå, golvsträvan mellan fötterna och stoppklossarna tätt mot stolparna.",
-"{0}–{1} °C and {2} % humidity.":"{0}–{1} °C och {2} % luftfuktighet."}
+"{0}–{1} °C and {2} % humidity.":"{0}–{1} °C och {2} % luftfuktighet.",
+"Electricity and water":"El och vatten"}

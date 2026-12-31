@@ -1,5 +1,4 @@
-{"Sturdy sawhorse":"Stadig sågbock",
-"upright cords":"stående snören",
+{"upright cords":"stående snören",
 "cords both ways":"snören åt båda hållen",
 "cords":"snören",
 "Rods":"Stavar",
@@ -7,7 +6,6 @@
 "round rod Ø{0}":"rundstav Ø{0}",
 "round rod ø{0}":"rundstav ø{0}",
 "stands on the floor":"står på golvet",
-"sturdy":"stadig",
 "knot on the outside":"knut på utsidan",
 "spare hole Ø{0} for the pivot":"extrahål Ø{0} för vridpunkten",
 "both ends sawn level":"båda ändarna vågrätt kapade",
@@ -43,4 +41,5 @@
 "between the two legs, on the carriage bolt":"mellan de två benen, på vagnsbulten",
 "Smoking rods":"Rökstänger",
 "plywood {0} mm of {1} × {2} weighs ± {3} kg":"plywood {0} mm på {1} × {2} väger ± {3} kg",
-"exactly in the middle":"exakt i mitten"}
+"exactly in the middle":"exakt i mitten",
+"Check the diagonals and clamp until dry.":"Kontrollera diagonalerna och spänn tills limmet torkat."}

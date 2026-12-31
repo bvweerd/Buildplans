@@ -6,13 +6,13 @@
 "Bolt the long rails to the legs, screw the end rails on and check the diagonals.":"Bulta långreglarna på benen, skruva fast kortreglarna och kontrollera diagonalerna.",
 "Bolt the gate to the end rails.":"Bulta fast grinden i gavelreglarna.",
 "Bolt the two arms beside the uprights and screw the shelf boards on.":"Bulta fast de två armarna bredvid stolparna och skruva på hyllbrädorna.",
-"Bucket":"Hink",
 "Close the turning bar and drill the hole for the pin through both upper rails and the bar at once.":"Stäng den rörliga halsregeln och borra hålet för sprinten genom båda överreglarna och regeln samtidigt.",
 "Horned animals need a wider gate opening above the neck: leave the turning bar fully open when the head goes through.":"Behornade djur behöver en vidare öppning ovanför halsen: ha den rörliga regeln helt öppen när huvudet går igenom.",
 "Lay the two uprights on two rails, put the neck bars between them and screw the other two rails on.":"Lägg de två stolparna på två reglar, sätt halsreglarna emellan och skruva på de andra två reglarna.",
 "Let the animal walk on and eat a few days before you close the gate.":"Låt djuret gå upp och äta några dagar innan du stänger grinden.",
 "Measure the neck of your own animal just behind the ears: the bars must stop the head, not touch the throat.":"Mät halsen på ditt eget djur precis bakom öronen: reglarna ska stoppa huvudet, inte röra strupen.",
 "Never leave an animal alone in the gate.":"Lämna aldrig ett djur ensamt i grinden.",
+"Opening between the bars":"Öppning mellan spjälorna",
 "Round all edges the animal touches and sand them":"Runda alla kanter som djuret rör vid och slipa dem",
 "Screw the deck boards on":"Skruva på däckbrädorna",
 "Screw the deck boards on with equal gaps.":"Skruva på däckbrädorna med lika mellanrum.",
@@ -38,4 +38,6 @@
 "tie it to the gate with a cord":"bind den i grinden med ett snöre",
 "two arms with boards and a rim":"två armar med brädor och en kant",
 "two pairs of rails":"två par reglar",
-"{0}–{1} mm to milk from a stool":"{0}–{1} mm för att mjölka från en pall"}
+"{0}–{1} mm to milk from a stool":"{0}–{1} mm för att mjölka från en pall",
+"Hooves":"Klövar",
+"Horned animals":"Djur med horn"}

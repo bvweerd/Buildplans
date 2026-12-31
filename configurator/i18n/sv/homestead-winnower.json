@@ -49,4 +49,15 @@
 "Hopper corner lath":"Hörnlist tratt",
 "hopper lid":"trattlock",
 "Hopper lid":"Trattlock",
-"Hopper side":"Sida tratt"}
+"Hopper side":"Sida tratt",
+"hopper floor":"trattbotten",
+"Hopper floor":"Trattbotten",
+"hopper front":"trattens framsida",
+"Hopper front":"Trattens framsida",
+"hopper lid board":"bräda till trattlock",
+"Hopper lid board":"Bräda till trattlock",
+"hopper lid ledge":"list till trattlock",
+"Hopper lid ledge":"List till trattlock",
+"hopper rear":"trattens baksida",
+"Hopper rear":"Trattens baksida",
+"Try it with {0} kg first.":"Prova först med {0} kg."}

@@ -2,7 +2,6 @@
 "per beam {0} screws":"per ligger {0} schroeven",
 "two legs crossed":"twee poten gekruist",
 "stronger":"sterker",
-"% of what they hold":"% van wat ze houden",
 "Bolt a foot to the outside of each post and stand the frame up.":"Bout een voet aan de buitenkant van elke staander en zet het frame rechtop.",
 "Bolt with large washers.":"Bout met grote ringen.",
 "Bolts between beam and post":"Bouten tussen balk en staander",
@@ -48,4 +47,6 @@
 "wait until the juice stops":"wacht tot het sap ophoudt",
 "a stack of {0} mm thick":"een stapel van {0} mm dik",
 "bolts M{0} with large washers":"bouten M{0} met grote ringen",
-"on the outside of the posts":"aan de buitenkant van de staanders"}
+"on the outside of the posts":"aan de buitenkant van de staanders",
+"pulling":"trekken",
+"rinse before use":"spoelen voor gebruik"}

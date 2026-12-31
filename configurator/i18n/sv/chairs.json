@@ -15,10 +15,6 @@
 "Smaller back angle or lower back.":"Mindre ryggvinkel eller lägre rygg.",
 "Low lounge chair for one person with wide armrests for a glass and an angled back.":"Låg loungestol för en person med breda armstöd för ett glas och lutande rygg.",
 "Lay the armrest on it (inside flush with the legs) and screw it from below through the arm supports.":"Lägg armstödet på (insidan jäms med benen) och skruva fast det underifrån genom armkonsolerna.",
-"Lay the top face down on a blanket, put the base upside down on it, centre it and screw it from below through the corner cleats":"Lägg skivan med fina sidan nedåt på en filt, ställ underredet upp och ned på den, centrera och skruva fast underifrån genom hörnläkten",
-"Lay the top face down on a blanket, put the base upside down on it, centre it and screw it from below through the corner blocks":"Lägg skivan med fina sidan nedåt på en filt, ställ underredet upp och ned på den, centrera och skruva fast underifrån genom hörnläkten",
-"Lay the seat good side down on a blanket, set the base upside down on it, centre it and screw it on from below through the corner cleats":"Lägg sitsen med fina sidan nedåt på en filt, ställ underredet upp och ned på den, centrera och skruva fast underifrån genom hörnläkten",
-"Lay the seat good side down on a blanket, set the base upside down on it, centre it and screw it on from below through the corner blocks":"Lägg sitsen med fina sidan nedåt på en filt, ställ underredet upp och ned på den, centrera och skruva fast underifrån genom hörnläkten",
 "Glue and screw a corner block on the inside of each corner: {0} screws into the apron, {1} into the leg.":"Limma och skruva en hörnkloss på insidan i varje hörn: {0} skruvar i sargen, {1} i benet.",
 "Glue and screw them from inside against the outside of the rear legs":"Limma och skruva dem inifrån mot bakbenens utsida",
 "Loose boards with a gap are more durable.":"Lösa brädor med springa håller längre.",
@@ -34,7 +30,6 @@
 "Too small for these legs and overhang":"För litet för dessa ben och detta överhäng",
 "Too low for this apron.":"För låg för den här sargen.",
 "Join both side frames with the long aprons.":"Förbind båda sidoramarna med de långa sargerna.",
-"side aprons first.":"sidosargerna först.",
 "with a person {0}° back":"med en person {0}° bakåt",
 "Cut the back stiles":"Kapa ryggstolparna",
 "For each leg cut an arm support from {0} × {1} (both ends {2}°, round the angled edge) and screw it against the outside of the leg.":"Kapa för varje ben en armkonsol av {0} × {1} (båda ändarna {2}°, runda den sneda kanten) och skruva fast den mot benets utsida.",
@@ -53,7 +48,6 @@
 "outdoors ≥ {0} mm so water drains away":"utomhus ≥ {0} mm så att vattnet rinner av",
 "structural screws per end":"konstruktionsskruvar per ände",
 "then sand flat and cut to size":"slipa sedan plant och kapa till mått",
-"groove {0} × {1} for the bottom":"spår {0} × {1} för botten",
 "dowel jig or marking pins":"plugghålsmall eller markeringstappar",
 "through the arm support":"genom armkonsolen",
 "thinner wood":"tunnare virke",
@@ -136,4 +130,5 @@
 "overhanging the front":"med utsprång framtill",
 "boards with a gap":"brädor med springa",
 "a person of {0} kg":"en person på {0} kg",
-"Stub shaft":"Axeltapp"}
+"Stub shaft":"Axeltapp",
+"stub shafts":"axeltappar"}

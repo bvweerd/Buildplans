@@ -70,7 +70,6 @@
 "cords both ways":"snören åt båda hållen",
 "cords":"snören",
 "Set out the posts (diagonals equal), dig {0} holes to below frost depth, pour the footings with the post bases in them, level and in line.":"Sätt ut stolparna (diagonalerna lika), gräv {0} hål till under tjälfritt djup, gjut plintarna med stolpskorna i, i våg och i linje.",
-"pine {0} × {1} from front to back":"furu {0} × {1} framifrån och bakåt",
 "hole Ø{0} (hole Ø{1} for the rung (+ glue))":"hål Ø{0} (hål Ø{1} för pinnen (+ lim))",
 "angle anchors {0} × {1} × {2}":"vinkelankare {0} × {1} × {2}",
 "rung block":"kloss steg",
@@ -159,7 +158,6 @@
 "Barrier at the ladder":"Räcke vid stegen",
 "Barrier at the slide":"Räcke vid rutschkanan",
 "With slide and ladder":"Med rutschkana och stege",
-"rails on the inside":"reglar på insidan",
 "back stringer":"ryggbärlist",
 "rung":"stegpinne",
 "pour {0} footings under the posts (post base with anchor rod), set the posts {1} × {2} on them (the first and last against the inside of the end gable) and bolt the beam ({3} × {4} × {5}, top at {6} mm) round the post on both sides":"gjut {0} plintar under stolparna (stolpsko med ankarstång), ställ stolparna {1} × {2} på dem (den första och den sista mot gavelns insida) och bulta balken ({3} × {4} × {5}, ovankant på {6} mm) på båda sidor om stolpen",
@@ -181,4 +179,8 @@
 "Ladder handrail":"Stegens ledstång",
 "Ladder handrail foot":"Fot för stegens ledstång",
 "with rungs between them":"med stegpinnar mellan",
-"an animal of {0} kg leaning on it":"ett djur på {0} kg som lutar sig mot den"}
+"an animal of {0} kg leaning on it":"ett djur på {0} kg som lutar sig mot den",
+"Not a certified product":"Ingen certifierad produkt",
+"shelf {0} mm below the top":"hylla {0} mm under ovansidan",
+"boards from front to back":"brädor från framkant till bakkant",
+"at the ground {0} m deep":"{0} m djupt vid marken"}

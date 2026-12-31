@@ -91,7 +91,6 @@
 "Värmland":"Värmland",
 "Northern Värmland":"Värmland noord",
 "Front and rear beam":"Voor- en achterbalk",
-"pine {0} × {1} from front to back":"grenen {0} × {1} van voor naar achter",
 "angle anchors {0} × {1} × {2}":"hoekankers {0} × {1} × {2}",
 "king stud":"hoofdstijl",
 "top cut under the roof slope":"bovenkant schuin onder het dakvlak gezaagd",
@@ -114,7 +113,6 @@
 "Footings below the frost line (Värmland ± {0} m) in clay or silt.":"Fundering onder de vorstgrens (Värmland ± {0} m) in klei of leem.",
 "bearers bolted to the posts":"liggers met bouten aan de palen",
 "kg/m² on the floor":"kg/m² op de vloer",
-"rails on the inside":"regels aan de binnenkant",
 "back stringer":"rugligger",
 "against wind lifting the roof":"tegen het opwaaien van het dak",
 "on top of the posts":"boven op de palen",
@@ -222,4 +220,6 @@
 "frame {0} × {1} under the roof slope":"raamwerk {0} × {1} onder de dakhelling",
 "through the wall board":"door de wandplank",
 "an animal of {0} kg leaning on it":"een dier van {0} kg dat ertegen leunt",
-"Height under the beam":"Hoogte onder de balk"}
+"Height under the beam":"Hoogte onder de balk",
+"shelf {0} mm below the top":"plank {0} mm onder de bovenkant",
+"boards from front to back":"planken van voor naar achter"}

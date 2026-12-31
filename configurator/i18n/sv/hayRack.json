@@ -1,8 +1,5 @@
 {"crown up":"kröken uppåt",
 "crown upwards":"kullrig sida uppåt",
-"Pegs":"Pinnar",
-"Pegs per row":"Pinnar per rad",
-"Screw the pegs from behind through the wall rail (glue + {0} structural screws), slot {1} mm.":"Skruva pinnarna bakifrån genom väggregeln (lim + {0} konstruktionsskruvar), spår {1} mm.",
 "Gap between the slats":"Springa mellan ribborna",
 "about {0} months":"cirka {0} månader",
 "ewes in the last two months before lambing":"tackor under de sista två månaderna före lamning",
@@ -66,9 +63,9 @@
 "slats with {0} mm gap":"ribbor med {0} mm springa",
 "round the top edge":"runda överkanten",
 "SJVFS {0}:{1}":"SJVFS {0}:{1}",
-"anchoring against wind can be done with ground pegs.":"förankring mot vind kan göras med markspett.",
 "never wider than {0} mm":"aldrig bredare än {0} mm",
 "dairy goat":"mjölkget",
 "goat":"get",
 "lambs":"lamm",
-"on the outside of the posts":"på utsidan av stolparna"}
+"on the outside of the posts":"på utsidan av stolparna",
+"Horned animals":"Djur med horn"}

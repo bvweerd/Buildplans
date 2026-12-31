@@ -165,7 +165,6 @@
 "Screw the clamping profiles onto the clamping rails.":"Schroef de klemprofielen op de klemregels.",
 "Transverse stability":"Stabiliteit dwars",
 "U-profiles":"U-profielen",
-"pine {0} × {1} from front to back":"grenen {0} × {1} van voor naar achter",
 "the deflection stays limited, so the polycarbonate sheet stays in the profiles.":"de doorbuiging blijft begrensd, zodat de kanaalplaat in de profielen blijft.",
 "laid flat":"plat gelegd",
 "angle anchors {0} × {1} × {2}":"hoekankers {0} × {1} × {2}",
@@ -179,7 +178,6 @@
 "Wall stringer":"Wandboom",
 "two legs crossed":"twee poten gekruist",
 "two planks screwed together":"twee planken aan elkaar geschroefd",
-"rails on the inside":"regels aan de binnenkant",
 "rails between the posts":"regels tussen de palen",
 "back stringer":"rugligger",
 "wind {0} kN up":"wind {0} kN omhoog",
@@ -205,4 +203,6 @@
 "flush with the posts":"gelijk met de staanders",
 "rack laths crossed":"gekruiste roosterlatten",
 "an animal of {0} kg leaning on it":"een dier van {0} kg dat ertegen leunt",
-"bevel the lower edge {0}°":"schuin de onderkant {0}° af"}
+"bevel the lower edge {0}°":"schuin de onderkant {0}° af",
+"shelf {0} mm below the top":"plank {0} mm onder de bovenkant",
+"boards from front to back":"planken van voor naar achter"}

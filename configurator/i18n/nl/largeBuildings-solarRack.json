@@ -74,7 +74,6 @@
 "length and number after a pull-out test on the spot":"lengte en aantal na een trekproef ter plekke",
 "let into the ground as far as it is thicker than {0} mm":"in de grond verzonken voor zover dikker dan {0} mm",
 "move the rails to suit.":"verschuif de rails zo dat het past.",
-"no digging":"niet graven",
 "on a strip of felt":"op een strook dakvilt",
 "over the ends of the base beams":"over de einden van de voetbalken",
 "panels give voltage as soon as light falls on them.":"panelen geven spanning zodra er licht op valt.",
@@ -110,8 +109,9 @@
 "crossed straps {0} × {1} on the back wall and one side wall":"gekruiste strips {0} × {1} op de achterwand en één zijgevel",
 "crossed straps {0} × {1} on the back wall and no side wall":"gekruiste strips {0} × {1} op de achterwand en geen zijgevel",
 "about {0} kg each":"ongeveer {0} kg per stuk",
-"Bottom and shore":"Bodem en oever",
-"Shore sill":"Oeverbalk",
 "rack laths crossed":"gekruiste roosterlatten",
 "burns through easily":"je brandt er snel doorheen",
-"Flour dust burns":"Meelstof brandt"}
+"choose at least {0} mm for it.":"kies daarvoor minstens {0} mm.",
+"three quarters":"driekwart",
+"Choose at least {0} mm.":"Kies minstens {0} mm.",
+"friction {0}":"wrijving {0}"}

@@ -1,5 +1,4 @@
-{"Sturdy sawhorse":"Stevige zaagbok",
-"upright cords":"staande touwen",
+{"upright cords":"staande touwen",
 "cords both ways":"touwen in twee richtingen",
 "cords":"touwen",
 "Rods":"Stokken",
@@ -7,7 +6,6 @@
 "round rod Ø{0}":"rondhout Ø{0}",
 "round rod ø{0}":"rondhout ø{0}",
 "stands on the floor":"staat op de vloer",
-"sturdy":"stevig",
 "knot on the outside":"knoop aan de buitenkant",
 "spare hole Ø{0} for the pivot":"reservegat Ø{0} voor het draaipunt",
 "both ends sawn level":"beide einden waterpas afgezaagd",
@@ -43,4 +41,5 @@
 "between the two legs, on the carriage bolt":"tussen de twee poten, op de slotbout",
 "Smoking rods":"Rookstokken",
 "plywood {0} mm of {1} × {2} weighs ± {3} kg":"multiplex {0} mm van {1} × {2} weegt ± {3} kg",
-"exactly in the middle":"precies in het midden"}
+"exactly in the middle":"precies in het midden",
+"Check the diagonals and clamp until dry.":"Controleer de diagonalen en klem tot de lijm droog is."}

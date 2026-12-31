@@ -1,10 +1,6 @@
 {"between the long rails":"tussen de langsregels",
 "Structural timber has rounded edges":"Constructiehout heeft afgeronde randen",
 "Rung block":"Klosje sport",
-"Lay the top face down on a blanket, put the base upside down on it, centre it and screw it from below through the corner cleats":"Leg het blad met de goede kant naar beneden op een deken, zet het onderstel ondersteboven erop, centreer en schroef het van onderaf vast door de hoekbalkjes",
-"Lay the top face down on a blanket, put the base upside down on it, centre it and screw it from below through the corner blocks":"Leg het blad met de goede kant naar beneden op een deken, zet het onderstel ondersteboven erop, centreer en schroef het van onderaf vast door de hoekbalkjes",
-"Lay the seat good side down on a blanket, set the base upside down on it, centre it and screw it on from below through the corner cleats":"Leg het zitvlak met de goede kant naar beneden op een deken, zet het onderstel ondersteboven erop, centreer en schroef het van onderaf vast door de hoekbalkjes",
-"Lay the seat good side down on a blanket, set the base upside down on it, centre it and screw it on from below through the corner blocks":"Leg het zitvlak met de goede kant naar beneden op een deken, zet het onderstel ondersteboven erop, centreer en schroef het van onderaf vast door de hoekbalkjes",
 "Loose boards with a gap are more durable.":"Losse planken met een spleet zijn duurzamer.",
 "A solid glued top moves ± {0} mm in width per season: fix it with some play":"Massief verlijmd blad werkt ± {0} mm in de breedte per seizoen: bevestig met wat ruimte",
 "Rung":"Sport",
@@ -93,7 +89,6 @@
 "tube with the fixing strip welded flush with its top":"koker met de bevestigingsstrip gelijk met de bovenkant gelast",
 "two legs and a top rail":"twee poten en een bovenregel",
 "under the screw heads in the slots":"onder de schroefkoppen in de sleufgaten",
-"wall screw {0} mm with washer":"muurschroef {0} mm met ring",
 "washer under the head":"ring onder de kop",
 "Weld outdoors or with good ventilation, away from timber, sawdust and solvents, with a mask, gloves and cotton clothes.":"Las buiten of met goede ventilatie, uit de buurt van hout, zaagsel en oplosmiddelen, met een laskap, handschoenen en katoenen kleding.",
 "weld short runs at low current and let it cool in between, otherwise you burn through.":"las korte stukjes met een lage stroom en laat het tussendoor afkoelen, anders brand je erdoorheen.",
@@ -116,5 +111,4 @@
 "Wide desk without anything in the way of your knees: timber top on a steel frame that does not wobble while you type.":"Breed bureau zonder iets in de weg van je knieën: houten blad op een stalen frame dat niet wiebelt als je typt.",
 "Workbench that does not give way when you plane, hammer or clamp: {0} mm tube, thick top and a shelf for heavy things.":"Werkbank die niet meegeeft als je schaaft, hamert of klemt: koker van {0} mm, dik blad en een plank voor zware dingen.",
 "Feet wider than the top":"Voet breder dan de bovenkant",
-"so {0} kg in {1} to {2} hours":"dus {0} kg in {1} tot {2} uur",
-"Flour dust burns":"Meelstof brandt"}
+"so {0} kg in {1} to {2} hours":"dus {0} kg in {1} tot {2} uur"}

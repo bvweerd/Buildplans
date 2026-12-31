@@ -73,9 +73,7 @@
 "draw the centre line of the runner on it":"rita skenans mittlinje på den",
 "Drawers above each other":"Lådor ovanför varandra",
 "from the lower edge":"från underkanten",
-"groove {0} × {1} for the bottom":"spår {0} × {1} för botten",
 "in the groove all round":"i spåret runt om",
-"pine {0} × {1} from front to back":"furu {0} × {1} framifrån och bakåt",
 "the inner part on the drawer side":"den inre delen på lådsidan",
 "a drawer bay is between {0} and {1} mm wide.":"ett lådfack är mellan {0} och {1} mm brett.",
 "a front needs at least {0} mm for the runner behind it.":"en front behöver minst {0} mm för skenan bakom.",
@@ -124,7 +122,6 @@
 "fewer rows/columns or a larger cabinet.":"färre rader/kolumner eller ett större skåp.",
 "fixed from below at the bottom":"nedtill fäst underifrån",
 "cat of {0} kg on the edge":"katt på {0} kg på kanten",
-"panel MDF {0} in a groove":"fyllning MDF {0} i ett spår",
 "per level a beam {0} × {1} front and back, with {2} carriage bolts M{3} to each upright":"per nivå en balk {0} × {1} fram och bak, med {2} slottbultar M{3} i varje stolpe",
 "boards on two support battens":"brädor på två bärläkter",
 "boards on two ledges":"brädor på två reglar",
@@ -155,4 +152,4 @@
 "partitions":"mellanväggar",
 "partitions and fronts":"mellanväggar och luckor",
 "Glue the sides, dividers, drawer floors and back rail to the shelf upside down on a flat table":"Limma sidorna, mellanväggarna, lådbottnarna och den bakre regeln på hyllplanet upp och ner på ett plant bord",
-"screwed on from inside":"skruvad inifrån"}
+"for a child up to {0} years":"för ett barn upp till {0} år"}

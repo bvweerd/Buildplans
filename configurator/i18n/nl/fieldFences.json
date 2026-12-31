@@ -114,8 +114,6 @@
 "Värmland ± {0} m":"Värmland ± {0} m",
 "Width between the posts":"Breedte tussen de palen",
 "Staple the mesh on, then stand them on the footings and hold them with temporary struts.":"Niet het gaas erop, zet ze dan op de poeren en houd ze met tijdelijke schoren vast.",
-"Bottom and shore":"Bodem en oever",
-"Shore sill":"Oeverbalk",
 "bays of {0} mm":"vakken van {0} mm",
 "mesh on the outside":"gaas aan de buitenkant",
 "check that both diagonals are equal":"controleer of beide diagonalen gelijk zijn",
@@ -123,4 +121,5 @@
 "Dig both holes {0} mm wide and {1} mm deep with {2} mm of gravel.":"Graaf beide gaten {0} mm breed en {1} mm diep met {2} mm grind.",
 "Go below the frost line in clay or silt (Värmland ± {0} m), and keep {1} mm clear of the ground for snow.":"Ga in klei of leem tot onder de vorstgrens (Värmland ± {0} m) en houd {1} mm vrij van de grond voor sneeuw.",
 "Set the posts plumb in concrete, exactly {0} mm apart.":"Zet de palen loodrecht in beton, precies {0} mm uit elkaar.",
-"on the outside of the posts":"aan de buitenkant van de staanders"}
+"on the outside of the posts":"aan de buitenkant van de staanders",
+"shelf {0} mm below the top":"plank {0} mm onder de bovenkant"}

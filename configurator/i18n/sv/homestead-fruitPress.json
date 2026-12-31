@@ -2,7 +2,6 @@
 "per beam {0} screws":"per balk {0} skruvar",
 "two legs crossed":"två ben i kors",
 "stronger":"starkare",
-"% of what they hold":"% av vad de håller",
 "Bolt a foot to the outside of each post and stand the frame up.":"Skruva en fot med bult på utsidan av varje stolpe och res ramen.",
 "Bolt with large washers.":"Bulta med stora brickor.",
 "Bolts between beam and post":"Bultar mellan balk och stolpe",
@@ -48,4 +47,6 @@
 "wait until the juice stops":"vänta tills musten slutar rinna",
 "a stack of {0} mm thick":"en trave på {0} mm",
 "bolts M{0} with large washers":"bultar M{0} med stora brickor",
-"on the outside of the posts":"på utsidan av stolparna"}
+"on the outside of the posts":"på utsidan av stolparna",
+"pulling":"dragning",
+"rinse before use":"skölj före användning"}

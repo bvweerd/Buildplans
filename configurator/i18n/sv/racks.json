@@ -17,7 +17,6 @@
 "Screw the shelf boards onto the cross rails":"Skruva hyllbrädorna på tvärreglarna",
 "Rung":"Pinne",
 "Sturdy shelving for boxes, paint and tools.":"Stadig hylla för lådor, färg och verktyg.",
-"Sturdy sawhorse":"Stadig sågbock",
 "Too many shelves for this height.":"För många hyllplan för den här höjden.",
 "Stepped rack against a wall or fence for pot plants":"Trappformat ställ mot en vägg eller ett staket för krukväxter",
 "Anchor the shelving to the wall.":"Förankra hyllan i väggen.",
@@ -60,7 +59,6 @@
 "rung":"stegpinne",
 "uprights with cross rails":"stolpar med tvärreglar",
 "shelving against the wall":"hylla mot väggen",
-"sturdy":"stadig",
 "for boots":"för stövlar",
 "sides with rails so nothing falls out, top for kindling and matches.":"sidor med reglar så att inget faller ut, ovanskiva för tändved och tändstickor.",
 "hole Ø{0} for the rung":"hål Ø{0} för stegpinnen",
@@ -69,4 +67,9 @@
 "Strength: Shelf ({0} kg pots/books) deflects {1} mm at {2} kg (comfort limit {3} mm) – feels springy. Thicker wood or a shorter span helps.":"Hållfasthet: Hyllplan ({0} kg krukor/böcker) böjer ned {1} mm vid {2} kg (komfortgräns {3} mm) – känns fjädrande. Tjockare virke eller kortare spännvidd hjälper.",
 "pre-drill Ø{0} in end grain – block–upright (corner block + glue), slat rail–side beam (+ glue), side beam–ladder stile (from inside), guard rail–ladder stile (from inside), small block–rung (corner block + glue), knee brace–upright":"förborra Ø{0} vid ändträ – kloss–stolpe (hörnkloss + lim), ribbregel–sidobalk (+ lim), sidobalk–stegens sidostycke (inifrån), skyddsräcke–stegens sidostycke (inifrån), kloss–stegpinne (hörnkloss + lim), snedsträva–stolpe",
 "ramp rung":"steglist",
-"Ramp rung":"Steglist"}
+"Ramp rung":"Steglist",
+"large cats":"stora katter",
+"most cats":"de flesta katter",
+"small cats":"små katter",
+"blankets":"filtar",
+"towels":"handdukar"}

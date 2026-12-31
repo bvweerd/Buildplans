@@ -5,10 +5,6 @@
 "round over the top edge":"bovenrand afronden",
 "Hand hole in the seat":"Handgat in de zitting",
 "Short apron corner cleat":"Hoekbalkje zarge kort",
-"Lay the top face down on a blanket, put the base upside down on it, centre it and screw it from below through the corner cleats":"Leg het blad met de goede kant naar beneden op een deken, zet het onderstel ondersteboven erop, centreer en schroef het van onderaf vast door de hoekbalkjes",
-"Lay the top face down on a blanket, put the base upside down on it, centre it and screw it from below through the corner blocks":"Leg het blad met de goede kant naar beneden op een deken, zet het onderstel ondersteboven erop, centreer en schroef het van onderaf vast door de hoekbalkjes",
-"Lay the seat good side down on a blanket, set the base upside down on it, centre it and screw it on from below through the corner cleats":"Leg het zitvlak met de goede kant naar beneden op een deken, zet het onderstel ondersteboven erop, centreer en schroef het van onderaf vast door de hoekbalkjes",
-"Lay the seat good side down on a blanket, set the base upside down on it, centre it and screw it on from below through the corner blocks":"Leg het zitvlak met de goede kant naar beneden op een deken, zet het onderstel ondersteboven erop, centreer en schroef het van onderaf vast door de hoekbalkjes",
 "Glue and screw a corner block on the inside of each corner: {0} screws into the apron, {1} into the leg.":"Lijm en schroef in elke hoek een hoekklos aan de binnenkant: {0} schroeven in de zarge, {1} in de poot.",
 "Loose boards with a gap are more durable.":"Losse planken met een spleet zijn duurzamer.",
 "A solid glued top moves ± {0} mm in width per season: fix it with some play":"Massief verlijmd blad werkt ± {0} mm in de breedte per seizoen: bevestig met wat ruimte",
@@ -27,7 +23,6 @@
 "longer for tall people":"langer voor lange mensen",
 "rear stretcher":"achterste tussenregel",
 "Rear stretcher":"Achterste tussenregel",
-"side aprons first.":"eerst de zijregels.",
 "side stretcher":"zijtussenregel",
 "Side stretcher":"Zijtussenregel",
 "someone of {0} kg stands on it":"iemand van {0} kg staat erop",
@@ -45,7 +40,6 @@
 "Apron to the leg":"Zarge aan de poot",
 "outdoors ≥ {0} mm so water drains away":"buiten ≥ {0} mm zodat water wegloopt",
 "then sand flat and cut to size":"daarna vlak schuren en op maat zagen",
-"groove {0} × {1} for the bottom":"groef {0} × {1} voor de bodem",
 "dowel jig or marking pins":"deuvelmal of markeerpinnen",
 "thinner wood":"dunner hout",
 "every {0} cm per joint":"elke {0} cm per naad",
@@ -98,4 +92,5 @@
 "Overhang at the short sides limited to {0} mm":"Overstek aan de korte kanten begrensd op {0} mm",
 "Overhang at the long sides limited to {0} mm":"Overstek aan de lange kanten begrensd op {0} mm",
 "boards with a gap":"planken met een voeg",
-"a person of {0} kg":"een persoon van {0} kg"}
+"a person of {0} kg":"een persoon van {0} kg",
+"with dowels and glue":"met deuvels en lijm"}

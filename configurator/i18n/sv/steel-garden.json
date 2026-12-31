@@ -97,7 +97,6 @@
 "then two coats of metal paint.":"sedan två lager metallfärg.",
 "Touch up every scratch":"Bättra på varje repa",
 "under the screw heads in the slots":"under skruvskallarna i de avlånga hålen",
-"wall screw {0} mm with washer":"väggskruv {0} mm med bricka",
 "washer under the head":"bricka under skallen",
 "Weld outdoors or with good ventilation, away from timber, sawdust and solvents, with a mask, gloves and cotton clothes.":"Svetsa utomhus eller med god ventilation, långt från trä, sågspån och lösningsmedel, med svetshjälm, handskar och bomullskläder.",
 "weld short runs at low current and let it cool in between, otherwise you burn through.":"svetsa korta strängar med låg ström och låt svalna emellan, annars bränner du igenom.",
@@ -155,5 +154,6 @@
 "Two closed steel frames with rails between them that keep a stack of firewood upright and off the ground, against a wall under the eaves.":"Två slutna stålramar med reglar mellan som håller en vedtrave upprätt och från marken, mot en vägg under takfoten.",
 "Width at the bottom":"Bredd nedtill",
 "bars of {0} mm":"stänger på {0} mm",
-"Flour dust burns":"Mjöldamm brinner",
-"Walking distance":"Gångsträcka"}
+"Walking distance":"Gångsträcka",
+"two holes Ø{0}":"två hål Ø{0}",
+"Drill two holes Ø{0}.":"Borra två hål Ø{0}."}

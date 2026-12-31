@@ -1,7 +1,6 @@
 {"round over all edges well":"runda av alla kanter ordentligt",
 "round over the front edges":"runda av framkanterna",
 "capping board on top":"täckbräda ovanpå",
-"pine {0} × {1} from front to back":"furu {0} × {1} framifrån och bakåt",
 "bearers and boards to length":"bärreglar och brädor i längd",
 "short side {0} × {1} mm":"kortsida {0} × {1} mm",
 "over the whole length":"på hela listen",
@@ -9,7 +8,6 @@
 "boards on two ledges":"brädor på två reglar",
 "front of the bench":"bänkens framsida",
 "table of {0}–{1} m with {2} chairs":"bord på {0}–{1} m med {2} stolar",
-"dowelled":"dymlad",
 "At the corner the boards of the short side go onto the corner post of the long bench.":"I hörnet fästs kortsidans brädor på den långa bänkens hörnstolpe.",
 "Build each bench apart":"Bygg varje bänk för sig",
 "Corner bench with backrest for a dining corner, with storage under hinged lids.":"Hörnsoffa med ryggstöd för matplatsen, med förvaring under gångjärnsförsedda lock.",
@@ -54,4 +52,5 @@
 "the lids hang on it":"locken hänger i den",
 "with its edge {0}–{1} mm over the front of the benches":"med kanten {0}–{1} mm in över bänkarnas framkant",
 "boards screwed on from inside":"brädorna skruvas inifrån",
-"screwed on from inside":"skruvad inifrån"}
+"screwed to the post":"skruvad i stolpen",
+"screwed on from above":"fastskruvade ovanifrån"}

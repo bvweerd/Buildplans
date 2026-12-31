@@ -1,10 +1,6 @@
 {"between the long rails":"mellan långreglarna",
 "Structural timber has rounded edges":"Konstruktionsvirke har rundade kanter",
 "Rung block":"Kloss steg",
-"Lay the top face down on a blanket, put the base upside down on it, centre it and screw it from below through the corner cleats":"Lägg skivan med fina sidan nedåt på en filt, ställ underredet upp och ned på den, centrera och skruva fast underifrån genom hörnläkten",
-"Lay the top face down on a blanket, put the base upside down on it, centre it and screw it from below through the corner blocks":"Lägg skivan med fina sidan nedåt på en filt, ställ underredet upp och ned på den, centrera och skruva fast underifrån genom hörnläkten",
-"Lay the seat good side down on a blanket, set the base upside down on it, centre it and screw it on from below through the corner cleats":"Lägg sitsen med fina sidan nedåt på en filt, ställ underredet upp och ned på den, centrera och skruva fast underifrån genom hörnläkten",
-"Lay the seat good side down on a blanket, set the base upside down on it, centre it and screw it on from below through the corner blocks":"Lägg sitsen med fina sidan nedåt på en filt, ställ underredet upp och ned på den, centrera och skruva fast underifrån genom hörnläkten",
 "Loose boards with a gap are more durable.":"Lösa brädor med springa håller längre.",
 "A solid glued top moves ± {0} mm in width per season: fix it with some play":"En massiv limmad skiva rör sig ± {0} mm i bredd per säsong: fäst den med lite spel",
 "Rung":"Pinne",
@@ -93,7 +89,6 @@
 "tube with the fixing strip welded flush with its top":"rör med fästlisten svetsad i nivå med ovansidan",
 "two legs and a top rail":"två ben och en toppregel",
 "under the screw heads in the slots":"under skruvskallarna i de avlånga hålen",
-"wall screw {0} mm with washer":"väggskruv {0} mm med bricka",
 "washer under the head":"bricka under skallen",
 "Weld outdoors or with good ventilation, away from timber, sawdust and solvents, with a mask, gloves and cotton clothes.":"Svetsa utomhus eller med god ventilation, långt från trä, sågspån och lösningsmedel, med svetshjälm, handskar och bomullskläder.",
 "weld short runs at low current and let it cool in between, otherwise you burn through.":"svetsa korta strängar med låg ström och låt svalna emellan, annars bränner du igenom.",
@@ -116,5 +111,4 @@
 "Wide desk without anything in the way of your knees: timber top on a steel frame that does not wobble while you type.":"Brett skrivbord utan något i vägen för knäna: träskiva på en stålram som inte vinglar när du skriver.",
 "Workbench that does not give way when you plane, hammer or clamp: {0} mm tube, thick top and a shelf for heavy things.":"Arbetsbänk som inte ger efter när du hyvlar, hamrar eller spänner: rör på {0} mm, tjock skiva och ett hyllplan för tunga saker.",
 "Feet wider than the top":"Foten bredare än toppen",
-"so {0} kg in {1} to {2} hours":"alltså {0} kg på {1} till {2} timmar",
-"Flour dust burns":"Mjöldamm brinner"}
+"so {0} kg in {1} to {2} hours":"alltså {0} kg på {1} till {2} timmar"}

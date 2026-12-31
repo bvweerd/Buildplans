@@ -147,7 +147,6 @@
 "Side stretcher":"Sidotvärslå",
 "stretcher":"tvärslå",
 "Stretcher":"Tvärslå",
-"pine {0} × {1} from front to back":"furu {0} × {1} framifrån och bakåt",
 "angle anchors {0} × {1} × {2}":"vinkelankare {0} × {1} × {2}",
 "kg in the middle":"kg på mitten",
 "children's hands!":"barnhänder!",
@@ -160,7 +159,6 @@
 "Wall stringer":"Väggvang",
 "comfortable":"bekvämt",
 "trimmer":"växel",
-"rails on the inside":"reglar på insidan",
 "back stringer":"ryggbärlist",
 "set the trimmers between the rafters, the fixed head rail above them, and make the window frame {0} × {1} with polycarbonate sheet.":"sätt växlarna mellan takstolarna, det fasta överstycket ovanför, och bygg fönsterramen {0} × {1} med kanalplast.",
 "post {0} mm above ground":"stolpe {0} mm över marken",
@@ -177,4 +175,7 @@
 "Ladder handrail foot":"Fot för stegens ledstång",
 "boards glued edge to edge":"brädor limmade kant mot kant",
 "an animal of {0} kg leaning on it":"ett djur på {0} kg som lutar sig mot den",
-"so {0} kg in {1} to {2} hours":"alltså {0} kg på {1} till {2} timmar"}
+"so {0} kg in {1} to {2} hours":"alltså {0} kg på {1} till {2} timmar",
+"shelf {0} mm below the top":"hylla {0} mm under ovansidan",
+"boards from front to back":"brädor från framkant till bakkant",
+"pulling":"dragning"}

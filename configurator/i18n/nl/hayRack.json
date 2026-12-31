@@ -1,8 +1,5 @@
 {"crown up":"bolle kant boven",
 "crown upwards":"bolle kant boven",
-"Pegs":"Pennen",
-"Pegs per row":"Pennen per rij",
-"Screw the pegs from behind through the wall rail (glue + {0} structural screws), slot {1} mm.":"Schroef de pennen van achteren door de muurregel (lijm + {0} constructieschroeven), gleuf {1} mm.",
 "Gap between the slats":"Spleet tussen de latten",
 "about {0} months":"ongeveer {0} maanden",
 "ewes in the last two months before lambing":"ooien in de laatste twee maanden voor het lammeren",
@@ -66,9 +63,9 @@
 "slats with {0} mm gap":"latten met {0} mm spleet",
 "round the top edge":"rond de bovenrand af",
 "SJVFS {0}:{1}":"SJVFS {0}:{1}",
-"anchoring against wind can be done with ground pegs.":"verankeren tegen wind kan met grondpennen.",
 "never wider than {0} mm":"nooit breder dan {0} mm",
 "dairy goat":"melkgeit",
 "goat":"geit",
 "lambs":"lammeren",
-"on the outside of the posts":"aan de buitenkant van de staanders"}
+"on the outside of the posts":"aan de buitenkant van de staanders",
+"Horned animals":"Dieren met hoorns"}

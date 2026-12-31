@@ -1,9 +1,6 @@
 {"Knee braces with {0}° at both ends":"Snedsträvor med {0}° i båda ändar",
 "Pairs of skis per side":"Par skidor per sida",
-"Pegs":"Pinnar",
-"Pegs per row":"Pinnar per rad",
 "Space between the pegs":"Utrymme mellan pinnarna",
-"Screw the pegs from behind through the wall rail (glue + {0} structural screws), slot {1} mm.":"Skruva pinnarna bakifrån genom väggregeln (lim + {0} konstruktionsskruvar), spår {1} mm.",
 "Screw the pegs from the other side through the top rail (glue + {0} screws), the capping board from below.":"Skruva pinnarna från andra sidan genom överregeln (lim + {0} skruvar), täckbrädan underifrån.",
 "Tail battens from below through the foot beams, upstand from below through the tail batten.":"Baklister underifrån genom fotbalkarna, uppstående kant underifrån genom baklisten.",
 "Poles can hang between the pegs too.":"Stavarna kan också hänga mellan pinnarna.",
@@ -22,6 +19,6 @@
 "skis of {0}–{1} m":"skidor på {0}–{1} m",
 "upright and two knee braces":"stolpe och två snedsträvor",
 "from the other side,":"från andra sidan,",
-"anchoring against wind can be done with ground pegs.":"förankring mot vind kan göras med markspett.",
 "chamfer the foot beams at the top of the end, chamfer the pegs at the front.":"fasa fotbalkarna upptill vid änden, fasa pinnarna framtill.",
-"front chamfered {0} mm":"framkant fasad {0} mm"}
+"front chamfered {0} mm":"framkant fasad {0} mm",
+"length of the foot":"fotens längd"}

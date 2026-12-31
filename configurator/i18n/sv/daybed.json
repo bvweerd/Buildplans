@@ -19,7 +19,6 @@
 "clear between the armrests":"fritt mellan armstöden",
 "Inside height {0} mm":"Invändig höjd {0} mm",
 "inside height {0}–{1} mm":"invändig höjd {0}–{1} mm",
-"dowelled":"dymlad",
 "A daybed is a bed for adults and older children: not for children under {0}, who can fall or climb over the arms.":"En dagbädd är en säng för vuxna och äldre barn: inte för barn under {0} år, som kan ramla eller klättra över armstöden.",
 "Armrest above the slats":"Armstöd över ribborna",
 "Back above the slats":"Ryggstöd över ribborna",
@@ -47,4 +46,5 @@
 "slats and boards to length":"ribbor och brädor till längd",
 "the castors go under it":"hjulen sitter under dem",
 "two adults on the bed":"två vuxna på sängen",
-"two adults sitting on the front edge":"två vuxna på framkanten"}
+"two adults sitting on the front edge":"två vuxna på framkanten",
+"also for adults":"även för vuxna"}

@@ -15,10 +15,6 @@
 "Smaller back angle or lower back.":"Kleinere rughoek of lagere rug.",
 "Low lounge chair for one person with wide armrests for a glass and an angled back.":"Lage loungestoel voor één persoon met brede armleuningen voor een glas en een schuine rug.",
 "Lay the armrest on it (inside flush with the legs) and screw it from below through the arm supports.":"Leg de armleuning erop (binnenkant gelijk met de poten) en schroef hem van onderaf door de armsteunen vast.",
-"Lay the top face down on a blanket, put the base upside down on it, centre it and screw it from below through the corner cleats":"Leg het blad met de goede kant naar beneden op een deken, zet het onderstel ondersteboven erop, centreer en schroef het van onderaf vast door de hoekbalkjes",
-"Lay the top face down on a blanket, put the base upside down on it, centre it and screw it from below through the corner blocks":"Leg het blad met de goede kant naar beneden op een deken, zet het onderstel ondersteboven erop, centreer en schroef het van onderaf vast door de hoekbalkjes",
-"Lay the seat good side down on a blanket, set the base upside down on it, centre it and screw it on from below through the corner cleats":"Leg het zitvlak met de goede kant naar beneden op een deken, zet het onderstel ondersteboven erop, centreer en schroef het van onderaf vast door de hoekbalkjes",
-"Lay the seat good side down on a blanket, set the base upside down on it, centre it and screw it on from below through the corner blocks":"Leg het zitvlak met de goede kant naar beneden op een deken, zet het onderstel ondersteboven erop, centreer en schroef het van onderaf vast door de hoekbalkjes",
 "Glue and screw a corner block on the inside of each corner: {0} screws into the apron, {1} into the leg.":"Lijm en schroef in elke hoek een hoekklos aan de binnenkant: {0} schroeven in de zarge, {1} in de poot.",
 "Glue and screw them from inside against the outside of the rear legs":"Lijm en schroef ze van binnenuit tegen de buitenkant van de achterpoten",
 "Loose boards with a gap are more durable.":"Losse planken met een spleet zijn duurzamer.",
@@ -34,7 +30,6 @@
 "Too small for these legs and overhang":"Te klein voor deze poten en overstek",
 "Too low for this apron.":"Te laag voor deze zarge.",
 "Join both side frames with the long aprons.":"Verbind beide zijframes met de lange zargen.",
-"side aprons first.":"eerst de zijregels.",
 "with a person {0}° back":"met een persoon {0}° achterover",
 "Cut the back stiles":"Zaag de rugstijlen",
 "For each leg cut an arm support from {0} × {1} (both ends {2}°, round the angled edge) and screw it against the outside of the leg.":"Zaag per poot een armsteun uit {0} × {1} (beide uiteinden {2}°, schuine kant afronden) en schroef hem tegen de buitenkant van de poot.",
@@ -53,7 +48,6 @@
 "outdoors ≥ {0} mm so water drains away":"buiten ≥ {0} mm zodat water wegloopt",
 "structural screws per end":"constructieschroeven per eind",
 "then sand flat and cut to size":"daarna vlak schuren en op maat zagen",
-"groove {0} × {1} for the bottom":"groef {0} × {1} voor de bodem",
 "dowel jig or marking pins":"deuvelmal of markeerpinnen",
 "through the arm support":"door de armsteun",
 "thinner wood":"dunner hout",
@@ -139,4 +133,5 @@
 "overhanging the front":"steekt aan de voorkant over",
 "boards with a gap":"planken met een voeg",
 "a person of {0} kg":"een persoon van {0} kg",
-"Stub shaft":"Asstomp"}
+"Stub shaft":"Asstomp",
+"stub shafts":"asstompen"}

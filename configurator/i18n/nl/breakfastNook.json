@@ -1,7 +1,6 @@
 {"round over all edges well":"alle randen goed afronden",
 "round over the front edges":"de voorranden afronden",
 "capping board on top":"afdekplank erop",
-"pine {0} × {1} from front to back":"grenen {0} × {1} van voor naar achter",
 "bearers and boards to length":"draagregels en planken op lengte",
 "short side {0} × {1} mm":"korte kant {0} × {1} mm",
 "over the whole length":"op de hele lat",
@@ -9,7 +8,6 @@
 "boards on two ledges":"planken op twee klampen",
 "front of the bench":"voorkant van de bank",
 "table of {0}–{1} m with {2} chairs":"tafel van {0}–{1} m met {2} stoelen",
-"dowelled":"gedeuveld",
 "At the corner the boards of the short side go onto the corner post of the long bench.":"In de hoek gaan de planken van de korte zijde op de hoekstijl van de lange bank.",
 "Build each bench apart":"Bouw elke bank apart",
 "Corner bench with backrest for a dining corner, with storage under hinged lids.":"Hoekbank met rugleuning voor een eethoek, met opbergruimte onder scharnierende deksels.",
@@ -54,4 +52,5 @@
 "the lids hang on it":"de deksels hangen eraan",
 "with its edge {0}–{1} mm over the front of the benches":"met de rand {0}–{1} mm over de voorkant van de banken",
 "boards screwed on from inside":"planken van binnenuit vastgeschroefd",
-"screwed on from inside":"van binnenuit vastgeschroefd"}
+"screwed to the post":"aan de paal geschroefd",
+"screwed on from above":"van bovenaf vastgeschroefd"}

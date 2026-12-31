@@ -97,7 +97,6 @@
 "then two coats of metal paint.":"dan twee lagen metaallak.",
 "Touch up every scratch":"Werk elke kras bij",
 "under the screw heads in the slots":"onder de schroefkoppen in de sleufgaten",
-"wall screw {0} mm with washer":"muurschroef {0} mm met ring",
 "washer under the head":"ring onder de kop",
 "Weld outdoors or with good ventilation, away from timber, sawdust and solvents, with a mask, gloves and cotton clothes.":"Las buiten of met goede ventilatie, uit de buurt van hout, zaagsel en oplosmiddelen, met een laskap, handschoenen en katoenen kleding.",
 "weld short runs at low current and let it cool in between, otherwise you burn through.":"las korte stukjes met een lage stroom en laat het tussendoor afkoelen, anders brand je erdoorheen.",
@@ -155,5 +154,6 @@
 "Two closed steel frames with rails between them that keep a stack of firewood upright and off the ground, against a wall under the eaves.":"Twee gesloten stalen frames met regels ertussen die een stapel haardhout rechtop en van de grond houden, tegen een muur onder de dakrand.",
 "Width at the bottom":"Breedte onderaan",
 "bars of {0} mm":"staven van {0} mm",
-"Flour dust burns":"Meelstof brandt",
-"Walking distance":"Loopafstand"}
+"Walking distance":"Loopafstand",
+"two holes Ø{0}":"twee gaten Ø{0}",
+"Drill two holes Ø{0}.":"Boor twee gaten Ø{0}."}

@@ -33,7 +33,6 @@
 "fine flour ± {0} g per minute":"fijn meel ± {0} g per minuut",
 "Fix the lower stone with its sweep on the shaft.":"Zet de onderste steen met zijn veger vast op de as.",
 "Fix the upper stone under the lid plate, set it on the springs and star knobs and check that the stones run parallel.":"Bevestig de bovenste steen onder de dekplaat, zet die op de veren en sterknoppen en controleer of de stenen evenwijdig lopen.",
-"Flour dust burns":"Meelstof brandt",
 "four bolts M{0} in its flange":"vier bouten M{0} in de flens",
 "four glued sides on corner laths":"vier gelijmde zijden op hoeklatten",
 "four glued sides on corner posts":"vier gelijmde zijden op hoekposten",
@@ -74,4 +73,14 @@
 "turns per minute":"omwentelingen per minuut",
 "upper stone under the lid plate":"bovenste steen onder de dekplaat",
 "Vacuum the chamber and brush the stones":"Zuig de kamer uit en borstel de stenen",
-"Grinds your own grain to fine flour or coarse feed: ceramic stones on a small motor in a housing of solid wood, with a hopper on top and a bowl under the spout.":"Maalt je eigen graan tot fijn meel of grof voer: keramische stenen op een kleine motor in een kast van massief hout, met een trechter bovenop en een kom onder de uitloop."}
+"Grinds your own grain to fine flour or coarse feed: ceramic stones on a small motor in a housing of solid wood, with a hopper on top and a bowl under the spout.":"Maalt je eigen graan tot fijn meel of grof voer: keramische stenen op een kleine motor in een kast van massief hout, met een trechter bovenop en een kom onder de uitloop.",
+"hopper floor":"trechterbodem",
+"Hopper floor":"Trechterbodem",
+"hopper front":"voorkant trechter",
+"Hopper front":"Voorkant trechter",
+"hopper lid board":"plank trechterdeksel",
+"Hopper lid board":"Plank trechterdeksel",
+"hopper rear":"achterkant trechter",
+"Hopper rear":"Achterkant trechter",
+"on the motor shaft":"op de motoras",
+"Use a switch that stays off after a power cut, and an outlet with a residual-current device.":"Gebruik een schakelaar die na stroomuitval uit blijft en een stopcontact met aardlekschakelaar."}

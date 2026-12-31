@@ -49,4 +49,15 @@
 "Hopper corner lath":"Hoeklat trechter",
 "hopper lid":"trechterdeksel",
 "Hopper lid":"Trechterdeksel",
-"Hopper side":"Zijkant trechter"}
+"Hopper side":"Zijkant trechter",
+"hopper floor":"trechterbodem",
+"Hopper floor":"Trechterbodem",
+"hopper front":"voorkant trechter",
+"Hopper front":"Voorkant trechter",
+"hopper lid board":"plank trechterdeksel",
+"Hopper lid board":"Plank trechterdeksel",
+"hopper lid ledge":"klamp trechterdeksel",
+"Hopper lid ledge":"Klamp trechterdeksel",
+"hopper rear":"achterkant trechter",
+"Hopper rear":"Achterkant trechter",
+"Try it with {0} kg first.":"Probeer het eerst met {0} kg."}

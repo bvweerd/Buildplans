@@ -40,9 +40,7 @@
 "draw the centre line of the runner on it":"rita skenans mittlinje på den",
 "Drawers above each other":"Lådor ovanför varandra",
 "from the lower edge":"från underkanten",
-"groove {0} × {1} for the bottom":"spår {0} × {1} för botten",
 "in the groove all round":"i spåret runt om",
-"pine {0} × {1} from front to back":"furu {0} × {1} framifrån och bakåt",
 "the inner part on the drawer side":"den inre delen på lådsidan",
 "a drawer bay is between {0} and {1} mm wide.":"ett lådfack är mellan {0} och {1} mm brett.",
 "a front needs at least {0} mm for the runner behind it.":"en front behöver minst {0} mm för skenan bakom.",
@@ -95,7 +93,6 @@
 "over the whole length":"på hela listen",
 "on the front post":"på främre stolpen",
 "cat of {0} kg on the edge":"katt på {0} kg på kanten",
-"panel MDF {0} in a groove":"fyllning MDF {0} i ett spår",
 "per level a beam {0} × {1} front and back, with {2} carriage bolts M{3} to each upright":"per nivå en balk {0} × {1} fram och bak, med {2} slottbultar M{3} i varje stolpe",
 "boards on two support battens":"brädor på två bärläkter",
 "boards on two ledges":"brädor på två reglar",
@@ -123,7 +120,6 @@
 "glue the boards together.":"limma ihop brädorna med varandra.",
 "Door too low for two ledges":"Dörren för låg för två reglar",
 "Without a back panel and sides the cabinet is not rigid (racking): fix it to the wall or choose a back panel.":"Utan bakstycke och sidor är skåpet inte styvt (det kan skeva sig): fäst det i väggen eller välj ett bakstycke.",
-"dowelled":"dymlad",
 "-{0} mm of air above it":"-{0} mm luft ovanför",
 "A thermostat under a seat measures warm air and closes too early: fit a thermostat with a remote sensor.":"En termostat under en sits mäter varm luft och stänger för tidigt: montera en termostat med fjärrgivare.",
 "Boverket BFS {0}:{1}":"Boverket BFS {0}:{1}",
@@ -190,4 +186,6 @@
 "partitions and fronts":"mellanväggar och luckor",
 "Glue the sides, dividers, drawer floors and back rail to the shelf upside down on a flat table":"Limma sidorna, mellanväggarna, lådbottnarna och den bakre regeln på hyllplanet upp och ner på ett plant bord",
 "boards screwed on from inside":"brädorna skruvas inifrån",
-"screwed on from inside":"skruvad inifrån"}
+"screwed to the post":"skruvad i stolpen",
+"on the bottom and {0} mm up the walls":"på botten och {0} mm upp på väggarna",
+"screwed on from above":"fastskruvade ovanifrån"}

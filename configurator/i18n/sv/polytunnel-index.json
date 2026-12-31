@@ -1,4 +1,6 @@
-{"% of the required strength ({0} % = exactly to the standard; governing: asymmetric snow, {1} / {2} N/mm²), deflection {3} mm":"% av den erforderliga hållfastheten ({0} % = exakt enligt normen; dimensionerande: osymmetrisk snö, {1} / {2} N/mm²), nedböjning {3} mm",
+{"Dig the holes for the footings and a trench of {0} mm with gravel for the foot.":"Gräv hålen för plintarna och ett dike på {0} mm med grus för foten.",
+"Dig the holes for the footings and the posts and a trench of {0} mm with gravel for the foot.":"Gräv hålen för plintarna och stolparna och ett dike på {0} mm med grus för foten.",
+"% of the required strength ({0} % = exactly to the standard; governing: asymmetric snow, {1} / {2} N/mm²), deflection {3} mm":"% av den erforderliga hållfastheten ({0} % = exakt enligt normen; dimensionerande: osymmetrisk snö, {1} / {2} N/mm²), nedböjning {3} mm",
 "% of the required strength ({0} % = exactly to the standard; governing: asymmetric snow, {1} / {2} N/mm²), deflection {3} mm (max. {4}), cross tie connection {5} %, ridge bolts ample":"% av den erforderliga hållfastheten ({0} % = exakt enligt normen; dimensionerande: osymmetrisk snö, {1} / {2} N/mm²), nedböjning {3} mm (max. {4}), tvärslåförbindning {5} %, nockbultar gott och väl",
 "% of the required strength ({0} % = exactly to the standard; governing: uniform snow, {1} / {2} N/mm²), deflection {3} mm":"% av den erforderliga hållfastheten ({0} % = exakt enligt normen; dimensionerande: jämnt fördelad snö, {1} / {2} N/mm²), nedböjning {3} mm",
 "% of the required strength ({0} % = exactly to the standard; governing: uniform snow, {1} / {2} N/mm²), deflection {3} mm (max. {4}), cross tie connection {5} %, ridge bolts ample":"% av den erforderliga hållfastheten ({0} % = exakt enligt normen; dimensionerande: jämn snö, {1} / {2} N/mm²), nedböjning {3} mm (max. {4}), tvärslåförbindning {5} %, nockbultar gott och väl",
@@ -46,7 +48,6 @@
 "Make the jig for half an arch":"Bygg mallen för en halv båge",
 "up to {0} kN each":"upp till {0} kN vardera",
 "nails per strip end":"spik per bandände",
-"no digging":"ingen grävning",
 "After a few days on the jig the arch keeps its shape.":"Efter några dagar på mallen behåller bågen sin form.",
 "Stick anti-hotspot tape on the arches.":"Klistra anti-hotspottejp på bågarna.",
 "Design basis EN {0}-{1} class B{2}":"Beräkningsgrund EN {0}-{1} klass B{2}",
@@ -367,7 +368,6 @@
 "cm of fresh snow":"cm nysnö",
 "pre-drill {0} mm larger.":"förborra {0} mm större.",
 "footings under the posts":"plintar under stolparna",
-"studs every {0} mm":"reglar var {0} mm",
 "crossed straps {0} × {1} on the back wall and both side walls":"korsade band {0} × {1} på bakväggen och båda gavlarna",
 "crossed straps {0} × {1} on the back wall and one side wall":"korsade band {0} × {1} på bakväggen och en gavel",
 "crossed straps {0} × {1} on the back wall and no side wall":"korsade band {0} × {1} på bakväggen och ingen gavel",
@@ -505,6 +505,7 @@
 "residual waste":"restavfall",
 "hole Ø{0} for the cord":"hål Ø{0} för linan",
 "Stub shaft":"Axeltapp",
+"stub shafts":"axeltappar",
 "Heaviest carcass":"Tyngsta slaktkropp",
 "bays of {0} mm":"fack om {0} mm",
 "heads {0} mm out":"skallarna {0} mm ut",
@@ -512,4 +513,5 @@
 "notched from above":"urtag uppifrån",
 "notched from below":"urtag underifrån",
 "exactly in the middle":"exakt i mitten",
-"lower is lighter":"lägre är lättare"}
+"lower is lighter":"lägre är lättare",
+"lighter fork":"lättare grep"}

@@ -4,9 +4,6 @@
 "landing joist":"vilplansbjälke",
 "Landing joist":"Vilplansbjälke",
 "against mice":"mot möss",
-"Pegs":"Pinnar",
-"Pegs per row":"Pinnar per rad",
-"Screw the pegs from behind through the wall rail (glue + {0} structural screws), slot {1} mm.":"Skruva pinnarna bakifrån genom väggregeln (lim + {0} konstruktionsskruvar), spår {1} mm.",
 "a colony winters in one or two and needs three to five in summer":"ett samhälle övervintrar i en eller två lådor och behöver tre till fem på sommaren",
 "a storm tips an empty hive over":"en storm välter en tom kupa",
 "along the edges only":"bara längs kanterna",
@@ -85,6 +82,6 @@
 "boards on two ledges":"brädor på två reglar",
 "legs on the outside":"benen på utsidan",
 "better {0}–{1} mm lower":"hellre {0}–{1} mm lägre",
-"anchoring against wind can be done with ground pegs.":"förankring mot vind kan göras med markspett.",
 "cut {0} mm smaller":"kapade {0} mm mindre",
-"stands {0} mm lower than the sides":"står {0} mm lägre än sidorna"}
+"stands {0} mm lower than the sides":"står {0} mm lägre än sidorna",
+"shelf {0} mm below the top":"hylla {0} mm under ovansidan"}

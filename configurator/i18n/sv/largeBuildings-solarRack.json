@@ -74,7 +74,6 @@
 "length and number after a pull-out test on the spot":"längd och antal efter dragprov på platsen",
 "let into the ground as far as it is thicker than {0} mm":"nedsänkt i marken så långt den är tjockare än {0} mm",
 "move the rails to suit.":"flytta skenorna så att det passar.",
-"no digging":"ingen grävning",
 "on a strip of felt":"på en remsa takpapp",
 "over the ends of the base beams":"över fotbalkarnas ändar",
 "panels give voltage as soon as light falls on them.":"paneler ger spänning så fort ljus faller på dem.",
@@ -110,8 +109,9 @@
 "crossed straps {0} × {1} on the back wall and one side wall":"korsade band {0} × {1} på bakväggen och en gavel",
 "crossed straps {0} × {1} on the back wall and no side wall":"korsade band {0} × {1} på bakväggen och ingen gavel",
 "about {0} kg each":"cirka {0} kg vardera",
-"Bottom and shore":"Botten och strand",
-"Shore sill":"Strandsyll",
 "rack laths crossed":"korsade gallerribbor",
 "burns through easily":"bränns lätt igenom",
-"Flour dust burns":"Mjöldamm brinner"}
+"choose at least {0} mm for it.":"välj minst {0} mm för den.",
+"three quarters":"trekvarts storlek",
+"Choose at least {0} mm.":"Välj minst {0} mm.",
+"friction {0}":"friktion {0}"}
