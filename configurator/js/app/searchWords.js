@@ -86,6 +86,7 @@ export const SEARCH_WORDS = {
 
   // Play
   climbingTower: { en: 'climbing tower with slide, play tower, climbing frame', nl: 'klimtoren met glijbaan, speeltoren, klimrek', sv: 'klättertorn med rutschkana, lektorn, rutschbana' },
+  treeHouse: { en: 'tree house, treehouse, tree fort, play hut on posts, stilt house, den, children', nl: 'boomhut, boomhuis, speelhut op palen, hut op poten, kinderen', sv: 'trädkoja, koja, kojan i trädet, lekstuga på stolpar, barn' },
   playhouse: { en: 'playhouse, wendy house, children', nl: 'speelhuisje, speelhuis, kinderen', sv: 'lekstuga, lekhus, barn' },
   swingSet: { en: 'swing set, swings, children', nl: 'schommel, schommelframe, speeltoestel', sv: 'gungställning, gunga, lekställning' },
   sandpit: { en: 'sandpit with seat edge and lid, sandbox', nl: 'zandbak met zitrand en deksel, zandkist', sv: 'sandlåda med sittkant och lock, sand' },
