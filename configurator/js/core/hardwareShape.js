@@ -127,8 +127,8 @@ export function hardwareShape(b, e) {
       break;
     }
     case 'foldingConsole': {
-      // L bracket: second leg under the top
-      smallBlock(b, 'bracket arm', add(pos, mul(as, l / 2)), mul(n, 1), as, 250, w, 4);
+      // L bracket: second leg under the top; 20 mm thick or less = folded flat, the design draws the arm itself
+      if (t > 20) smallBlock(b, 'bracket arm', add(pos, mul(as, l / 2)), mul(n, 1), as, 250, w, 4);
       break;
     }
     case 'footingAnchor40': case 'footingAnchor65': {

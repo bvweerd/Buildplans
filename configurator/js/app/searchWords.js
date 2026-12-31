@@ -156,6 +156,7 @@ export const SEARCH_WORDS = {
   bookcase: { en: 'bookcase, bookshelf, books', nl: 'boekenkast, boeken, boekenrek', sv: 'bokhylla, böcker' },
   recordCabinet: { en: 'record cabinet for LPs, vinyl', nl: 'platenkast, LP, vinyl, lp kast', sv: 'skivhylla, LP, vinylskivor' },
   sideboard: { en: 'sideboard, low cabinet with doors, dresser', nl: 'dressoir, lage kast met deuren, buffetkast', sv: 'skänk, lågt skåp med dörrar, sideboard' },
+  sewingTable: { en: 'sewing table with sunken machine, sewing machine cabinet, sewing desk, quilting table, craft table', nl: 'naaitafel met verzonken naaimachine, naaimachinetafel, naaimeubel, quilttafel, hobbytafel', sv: 'sybord med nedsänkt symaskin, symaskinsbord, symöbel, quiltbord, hobbybord' },
   desk: { en: 'desk with drawer unit, writing table, home office', nl: 'bureau met ladeblok, schrijftafel, thuiswerken', sv: 'skrivbord med hurts, arbetsbord, hemmakontor' },
   roomDivider: { en: 'room divider, folding screen', nl: 'kamerscherm, vouwscherm, roomdivider', sv: 'rumsavdelare, vikskärm' },
   radiatorCover: { en: 'radiator cover', nl: 'radiatorombouw, radiator, verwarming ombouw', sv: 'elementskydd, element, radiatorskydd' },

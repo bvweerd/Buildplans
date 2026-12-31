@@ -84,8 +84,8 @@ function leaf(c) {
   const hinge = p.selfClosing ? { id: 'springHinge100', size: [100, 36, 3], label: 'spring hinge 100' } : { id: 'hinge75', size: [75, 36, 3], label: 'hinge 75' };
   for (const z of [UNDER + 85, H - 85]) b.hardware({ ...hinge, pos: A.p(a, -h + 18, z), n: A.d(-1, 0, 0), as: [0, 0, 1], hingeAxis: [0, 0, 1], pin: A.p(a - 1.5, -h - 3, z), explanation: 'let into the stile, knuckle on the landing side; screws 4 × 30' });
   for (const z of [H - 50, H - 135]) {
-    b.hardware({ id: 'springBolt80', pos: A.p(e - 34, h, z), n: A.d(0, 1, 0), as: A.d(1, 0, 0), size: [62, 34, 9], label: 'spring bolt', explanation: 'on the stair side, away from the child; the knobs 85 mm apart, so one adult hand draws both' });
-    b.hardware({ id: 'springBolt80', count: 0, pos: A.p(c.X - S + 14, h, z), n: A.d(0, 1, 0), as: [0, 0, 1], size: [34, 22, 14], label: 'keeper of the bolt', explanation: 'on the latch post' });
+    b.hardware({ id: 'springBolt80', pos: A.p(e - 34, h, z), n: A.d(0, 1, 0), as: A.d(1, 0, 0), size: [62, 34, 9], label: 'spring bolt', explanation: 'on the stair side, away from the child; the knobs 85 mm apart, so one adult hand draws both; the keepers on the latch post' });
+    b.cladding({ name: 'Keeper of the bolt', poly: [A.p(c.X - S + 3, h, z - 17), A.p(c.X - S + 25, h, z - 17), A.p(c.X - S + 25, h, z + 17), A.p(c.X - S + 3, h, z + 17)], n: A.d(0, 1, 0), as: [0, 0, 1], t: 14, colour: '#3a3f44', kg: 0 });
   }
   b.end();
 }
