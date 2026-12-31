@@ -119,6 +119,8 @@ hardware:   # Byggmax 2026-11-30 (krok-och-ogla, katting, vinkeljarn); "från" p
   castorFixed200: {name: "Fixed wheel Ø200 mm, rubber, plate 140 × 110, 232 mm high, 200 kg", name_sv: "Fast hjul 200 mm med platta, max 200 kg", price_st: 299, remark: "estimate 2026-12-31; the swivel wheel without brake costs 349 kr at Jula"}
   gasSpring540: {name: "Gas spring 540 mm, stroke 230 mm, with ball joints and one ball stud plate", name_sv: "Gasfjäder 540 mm, slaglängd 230 mm, med kulled", price_st: 179, remark: "Jula 2026-12-31 (max. 40 kg); other forces to order, price then an estimate"}
   aluSheet1:  {name: "Aluminium sheet 1 mm, per m²", name_sv: "Aluminiumplåt slät 1 mm per m²", price_st: 399, remark: "estimate 2026-12-31"}
+  gasSpring785: {name: "Gas spring 785 mm, stroke 350 mm, with ball sockets, force of your choice, each", name_sv: "Gasfjäder 785 mm, slag 350 mm, kulkopplingar", price_st: 249, remark: "estimate 2026-12-31; stainless ones cost more"}
+  blackStain: {name: "Black opaque wood stain for outdoors, 2.5 l", name_sv: "Svart täcklasyr utomhus 2,5 l", price_st: 349, remark: "estimate 2026-12-31; 8 m² per litre, two coats"}
   ballStud:   {name: "Plate with ball stud for a gas spring, with 2 bolts M6", name_sv: "Fästplatta med kula för gasfjäder", price_st: 39, remark: "estimate 2026-12-31"}
   lockStay:   {name: "Locking stay for a heavy lid, 500 mm, locks when open, 80 kg, each", name_sv: "Låsbart luckstag 500 mm", price_st: 249, remark: "estimate 2026-12-31"}
   lidBuffer:  {name: "Rubber buffer 25 mm high, with screw", name_sv: "Gummibuffert 25 mm", price_st: 19, remark: "estimate 2026-12-31"}

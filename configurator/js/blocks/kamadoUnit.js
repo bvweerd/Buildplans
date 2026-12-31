@@ -227,14 +227,14 @@ export function kamadoStrength(b, k) {
   return e;
 }
 
-/** What every buyer of a kamado has to know, for both designs. */
+/** What every buyer of a kamado has to know. k.hut: it stands under a roof, and the design itself says what that asks. */
 export function kamadoTexts(b, p, k) {
   const { m, R, H } = k;
   b.infoLine('Kamado', `bowl ± ${m.D} mm, ${m.low} mm from under its feet to the worktop, ${m.up} mm above it, up to ${Math.round(m.kg[1])} kg`);
   b.infoLine('Round hole', `Ø ${m.D + 20} mm in the plate (10 mm of air round the ceramic); the timber stays ${AIR} mm away from it`);
   b.infoLine('Shelf for the kamado', `top of the stone tile ${Math.round(H - m.low)} mm above the bottom`);
   b.message('warning', `Buy the kamado first and measure it: the hole (Ø ${m.D + 20} mm) and the height of the shelf follow from it. Your maker's manual comes before this drawing; some ask 600 mm or more to combustible material beside and above the dome.`, 'kamado.measure');
-  b.message('warning', 'Only outdoors in the open air, never indoors, in a garage, or under a low roof, awning or parasol: burning charcoal gives carbon monoxide, and sparks fly from the cap.', 'kamado.outdoors');
+  if (!k.hut) b.message('warning', 'Only outdoors in the open air, never indoors, in a garage, or under a low roof, awning or parasol: burning charcoal gives carbon monoxide, and sparks fly from the cap.', 'kamado.outdoors');
   b.message('info', 'Keep the vent at the bottom and the space in front of it free: it lets the air in, and sparks can fall out of it. Nothing that burns on or under the shelf of the kamado; charcoal and firelighters go in the closed cabinet, ash in a metal bucket with a lid.', 'kamado.vent');
   b.message('info', 'Set the kamado on its own ceramic feet or stand, so air flows under it, and lift it in with two or three people: take out the grid, the fire ring and the fire box first. Never lift it by the hinge or the side shelves.', 'kamado.lift');
   b.message('info', 'Food never directly on pressure-treated timber: use a cutting board. Hot grids and the heat deflector go on the grey plate or on a stone, not on the boards.', 'kamado.food');

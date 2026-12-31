@@ -34,3 +34,29 @@ export function gasSprings({ kg, cv, cw, a, l, arm, open = Math.PI / 2, share = 
     top: F * at(0).rise * WARM,
   };
 }
+
+/** Longer spring for a hatch that swings up. */
+export const HATCH_SPRING = { out: 785, stroke: 350 };
+
+/**
+ * Two gas springs under a hatch that hangs down when shut and swings up over `open` rad. Coordinates from the hinge line: y
+ * inwards, z up. kg, cg: the hatch and its centre of gravity when shut; a: ball stud on the post; l: on the shut hatch;
+ * arm: distance from the hinge to the handle. The force is the smallest that still holds the open hatch at −10 °C with 10 % to spare.
+ */
+export function hatchSprings({ kg, cg, a, l, arm, open, spring = HATCH_SPRING }) {
+  const at = ([y, z], th) => [y * Math.cos(th) + z * Math.sin(th), z * Math.cos(th) - y * Math.sin(th)];
+  const weight = (th) => (-kg * 9.81 * at(cg, th)[0]) / 1000;                                // Nm, + shuts the hatch
+  const geo = (th) => { const q = at(l, th), L = Math.hypot(q[0] - a[0], q[1] - a[1]); return { L, lever: (a[1] * q[0] - a[0] * q[1]) / L, rise: 1 + (RISE * (spring.out - L)) / spring.stroke }; };
+  const push = (F, th) => { const s = geo(th); return (2 * F * s.rise * s.lever) / 1000; };  // Nm, + opens it
+  const ideal = (1.1 * weight(open)) / push(COLD, open), F = SPRING.forces.find((x) => x >= ideal - 1) ?? SPRING.forces.at(-1);
+  const hand = (f, th) => ((weight(th) - push(F * f, th)) / arm) * 1000;                     // N at the handle: + lift, − pull down
+  const swing = Array.from({ length: 41 }, (_, i) => (open * i) / 40), lens = swing.map((th) => geo(th).L);
+  const rises = swing.find((th) => hand(1, th) < 0) ?? open;
+  return {
+    F, ideal, fits: ideal <= SPRING.forces.at(-1), short: Math.min(...lens), long: Math.max(...lens),
+    reaches: Math.min(...lens) >= spring.out - spring.stroke + 8 && Math.max(...lens) <= spring.out - 5,
+    lift: Math.max(...swing.map((th) => hand(1, th))), liftCold: Math.max(...swing.map((th) => hand(COLD, th))), shut: hand(1, 0),
+    pull: -Math.min(...swing.map((th) => hand(1, th))), pullWarm: -Math.min(...swing.map((th) => hand(WARM, th))),
+    holds: push(F * COLD, open) / weight(open), rises: (rises * 180) / Math.PI, without: (weight(open) / arm) * 1000,
+  };
+}

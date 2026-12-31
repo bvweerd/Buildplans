@@ -10,5 +10,6 @@ import camperConversion from './camperConversion.js';
 import trailerCover from './trailerCover.js';
 import kamadoKitchen from './kamadoKitchen.js';
 import kamadoCart from './kamadoCart.js';
+import kamadoHut from './kamadoHut.js';
 
-export const designs = [harvestWashTable, soilSieve, gardenToolCabinet, gardenCart, wellHouse, gardenArbour, greenhouseBench, trailerCover, kamadoKitchen, kamadoCart, camperConversion];
+export const designs = [harvestWashTable, soilSieve, gardenToolCabinet, gardenCart, wellHouse, gardenArbour, greenhouseBench, trailerCover, kamadoKitchen, kamadoCart, camperConversion, kamadoHut];

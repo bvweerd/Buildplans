@@ -341,6 +341,7 @@ export class Builder {
     const group = o.group ?? this._group(o.section, o.groups);
     const d = makePart({ ...o, t, w: o.rip ?? w, group });
     if (o.rip) { d.rip = o.rip; d.ripCuts = o.ripCuts ?? 1; }
+    if (o.colour) d.colour = o.colour;       // painted part: its colour in 3D
     if (o.glued) d.glued = true;             // part of a glued panel (glue lines on the drawing)
     if (o.works) d.works = true;                   // timber that moves (weatherboarding, lap boarding): deliberately 1 fastener per crossing
     if (o.loose) d.loose = o.loose;                      // removable, lies in a rebate or runner (no fastening)
