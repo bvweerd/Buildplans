@@ -14,8 +14,9 @@ machines has been built yet; prices of bought parts are estimates. Threshing: [t
 | flour | `grainMill` |
 | feed beets | `rootCutter` |
 | butter | `butterChurn` |
+| kindling | `kindlingSplitter` |
 
-Left out on purpose: an oil press (tonnes of force and a hardened screw) and a log splitter. Timber wins nothing there and a mistake
+Left out on purpose: an oil press (tonnes of force and a hardened screw) and a hydraulic log splitter. Timber wins nothing there and a mistake
 is dangerous.
 
 ## Seed drill
@@ -93,3 +94,11 @@ can push. So a fork that uses body weight. Shops sell a [harvest fork with 9 tin
 and broadforks with 5 tines for € 118–280. This one has round steel of 16 mm at 58 mm (42 mm between them).
 300 N on the handles gives ± 330 Nm at the bar: spread over all tines that is ± 90 N/mm² (S235), on one tine it is far beyond yielding,
 hence the warning about stones. A fork with four forged tines is the tool for stony ground.
+
+## Kindling splitter
+
+The blade stands still and the hammer moves, as in the cast-iron splitters from the shop (ring of 165–230 mm, [1 495 kr](https://www.pricerunner.se/sp/kindling-cracker.html),
+lever models on the wall ± 450 kr). The blow (± 65 J for 2 kg) goes straight down through blade, steel pad and base board, so no screw carries it.
+The ring ends 90 mm above the edge: the hammer meets the wood and the rim before the blade. Flat S235 with an edge of 30° is enough for wood.
+A bought splitting wedge ([199 kr](https://www.jula.se/catalog/tradgard/motorsagar-och-vedklyvning/vedbearbetning/avverkningsverktyg/klyvkil-015326/)) was left out: it
+tapers, has no holes and works loose between straight timber.
