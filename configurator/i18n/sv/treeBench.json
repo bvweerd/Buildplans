@@ -50,4 +50,5 @@
 "{0} mm free between the flats: trunk max. ± {1} mm ({2} cm room to grow all round)":"{0} mm fritt mellan sidorna: stam max ± {1} mm ({2} cm tillväxtutrymme runt om)",
 "{0} mm free between the armrests: trunk max. ± {1} mm ({2} cm room to grow all round)":"{0} mm fritt mellan armstöden: stam max ± {1} mm ({2} cm tillväxtutrymme runt om)",
 "Backrest (inside, back towards the tree)":"Ryggstöd (insida, ryggen mot trädet)",
-"inside (back towards the trunk): {0} boards per side, {1}° backwards, top at {2} mm":"insida (ryggen mot stammen): {0} brädor per sida, {1}° bakåt, ovansida på {2} mm"}
+"inside (back towards the trunk): {0} boards per side, {1}° backwards, top at {2} mm":"insida (ryggen mot stammen): {0} brädor per sida, {1}° bakåt, ovansida på {2} mm",
+"Build the front barrier, the barrier round the trunk and the ladder.":"Bygg räcket på framsidan, räcket runt stammen och stegen."}

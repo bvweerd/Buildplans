@@ -111,7 +111,6 @@
 "hole Ø{0} for the carriage bolt":"gat Ø{0} voor de slotbout",
 "use D{0} or PU glue, and expect small cracks due to shrinking and swelling.":"gebruik D{0}- of PU-lijm, en reken op scheurtjes door krimpen en zwellen.",
 "corner cleat under the top":"hoekbalkje onder het blad",
-"corner blocks on the inside":"hoekklossen aan de binnenzijde",
 "corner blocks glued and screwed":"hoekklossen gelijmd en geschroefd",
 "horizontal when installed":"horizontaal in het werk",
 "wood dowel Ø{0} every {1} cm per joint":"houtdeuvel Ø{0} elke {1} cm per naad",
@@ -227,4 +226,6 @@
 "Passage rail":"Regel van de doorgang",
 "boards with a gap":"planken met een voeg",
 "exactly in the middle":"precies in het midden",
-"short side {0} mm":"korte zijde {0} mm"}
+"short side {0} mm":"korte zijde {0} mm",
+"seated":"zittend",
+"Length of the top":"Lengte van het blad"}

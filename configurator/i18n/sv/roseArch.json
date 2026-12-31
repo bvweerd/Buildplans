@@ -1,7 +1,6 @@
 {"deep on {0} mm of gravel":"djup på {0} mm grus",
 "Frost can lift short footings in clay or silt: there":"Tjäle kan lyfta korta plintar i lera eller silt",
 "go below the frost line":"gå där under frostfritt djup",
-"the leaf closes against it":"bladet stänger mot den",
 "against post and beam":"mot stolpe och balk",
 "Värmland":"Värmland",
 "Northern Värmland":"Norra Värmland",
@@ -49,4 +48,5 @@
 "Passage post":"Passagens stolpe",
 "Passage rail":"Passagens regel",
 "Height under the beam":"Höjd under balken",
-"Walking distance":"Gångsträcka"}
+"Walking distance":"Gångsträcka",
+"Mark out the six posts with equal diagonals, clear of the roots, and dig holes {0} mm deep with {1} mm of gravel.":"Märk ut de sex stolparna med lika diagonaler, fritt från rötterna, och gräv {0} mm djupa hål med {1} mm grus."}

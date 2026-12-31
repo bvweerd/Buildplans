@@ -2,7 +2,6 @@
 "At {0} mm height a maximum of {1} rungs fit (at least {2} mm between them): {3} used.":"Bij {0} mm hoogte passen maximaal {1} sporten (minstens {2} mm ertussen): {3} gebruikt.",
 "Height above the ground":"Hoogte boven de grond",
 "Rung block":"Klosje sport",
-"the leaf closes against it":"de vleugel sluit ertegen",
 "kg leaning on it":"kg die ertegen leunt",
 "Rung":"Sport",
 "Rods":"Stokken",
@@ -156,4 +155,8 @@
 "bars of {0} mm":"staven van {0} mm",
 "Walking distance":"Loopafstand",
 "two holes Ø{0}":"twee gaten Ø{0}",
-"Drill two holes Ø{0}.":"Boor twee gaten Ø{0}."}
+"Drill two holes Ø{0}.":"Boor twee gaten Ø{0}.",
+"guide rung":"geleidersport",
+"Guide rung":"Geleidersport",
+"Put on the rafters, the boarding and the felt, and lay the bark or sand.":"Breng de daksporen, het dakbeschot en het dakleer aan en leg de schors of het zand.",
+"Put on the rafters, the boarding and the felt, then hang the door, and lay the bark or sand.":"Breng de daksporen, het dakbeschot en het dakleer aan, hang daarna de deur af en leg de schors of het zand."}

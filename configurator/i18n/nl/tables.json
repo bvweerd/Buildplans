@@ -49,7 +49,6 @@
 "hot pans on a trivet":"hete pannen op een onderzetter",
 "corner cleat under the top":"hoekbalkje onder het blad",
 "angle brackets on the jetty boards":"hoekijzers op de steigerplanken",
-"corner blocks on the inside":"hoekklossen aan de binnenzijde",
 "corner blocks glued and screwed":"hoekklossen gelijmd en geschroefd",
 "wood dowel Ø{0} every {1} cm per joint":"houtdeuvel Ø{0} elke {1} cm per naad",
 "kg pots/books":"kg potten/boeken",
@@ -108,4 +107,5 @@
 "Overhang at the short sides limited to {0} mm":"Overstek aan de korte kanten begrensd op {0} mm",
 "Overhang at the long sides limited to {0} mm":"Overstek aan de lange kanten begrensd op {0} mm",
 "boards with a gap":"planken met een voeg",
-"short side {0} mm":"korte zijde {0} mm"}
+"short side {0} mm":"korte zijde {0} mm",
+"seated":"zittend"}

@@ -1,7 +1,6 @@
 {"deep on {0} mm of gravel":"diep op {0} mm grind",
 "Frost can lift short footings in clay or silt: there":"In klei of leem kan vorst ondiepe poeren optillen",
 "go below the frost line":"ga daar dieper dan de vorstgrens",
-"the leaf closes against it":"de vleugel sluit ertegen",
 "against post and beam":"tegen paal en balk",
 "Värmland":"Värmland",
 "Northern Värmland":"Värmland noord",
@@ -49,4 +48,5 @@
 "Passage post":"Stijl van de doorgang",
 "Passage rail":"Regel van de doorgang",
 "Height under the beam":"Hoogte onder de balk",
-"Walking distance":"Loopafstand"}
+"Walking distance":"Loopafstand",
+"Mark out the six posts with equal diagonals, clear of the roots, and dig holes {0} mm deep with {1} mm of gravel.":"Zet de zes palen uit met gelijke diagonalen, vrij van de wortels, en graaf gaten van {0} mm diep met {1} mm grind."}

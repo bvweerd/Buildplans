@@ -25,7 +25,6 @@
 "holes Ø{0} in the bottom":"hål Ø{0} i botten",
 "hole Ø{0} (hole Ø{1} for the rung (+ glue))":"hål Ø{0} (hål Ø{1} för pinnen (+ lim))",
 "use a mattress of max.":"använd en madrass på max.",
-"corner blocks on the inside":"hörnklossar på insidan",
 "loft bed with a desk underneath":"loftsäng med skrivbord under",
 "across the width the end panels of both beds stiffen the frame":"på bredden gör båda sängarnas gavlar ramen styv",
 "in length and width":"på längden och bredden",
@@ -60,4 +59,6 @@
 "Side beam (upright, adult on the edge)":"Sidobalk (stående, vuxen på kanten)",
 "Back raised to {0} mm above the slats":"Ryggstödet upp till {0} mm över ribborna",
 "ramp rung":"steglist",
-"Ramp rung":"Steglist"}
+"Ramp rung":"Steglist",
+"guide rung":"stegpinne",
+"Guide rung":"Stegpinne"}

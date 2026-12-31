@@ -42,7 +42,6 @@
 "two arms and a knee brace":"två armar och en snedsträva",
 "two posts at the front":"två stolpar framtill",
 "upstand behind the cladding":"uppvik bakom panelen",
-"top {0} mm above ground":"överkant {0} mm över marken",
 "front beam {0} × {1} × {2}":"frambalk {0} × {1} × {2}",
 "in the load-bearing studs of the house or in masonry":"i husets bärande reglar eller i murverk",
 "never only in the cladding":"aldrig bara i panelen",
@@ -51,8 +50,6 @@
 "highest point {0} mm":"högsta punkt {0} mm",
 "drifted snow":"drivsnö",
 "plumb and {0}° in plan":"lodrätt och {0}° sett ovanifrån",
-"post {0} mm above ground":"stolpe {0} mm över marken",
 "footings under the posts":"plintar under stolparna",
-"Rafter (snow {0} kN/m²)":"Taksparre (snö {0} kN/m²)",
 "Height under the front beam":"Höjd under främre balken",
 "ledger to the wall":"väggbalk mot väggen"}

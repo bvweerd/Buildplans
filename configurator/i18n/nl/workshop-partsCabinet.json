@@ -92,9 +92,6 @@
 "{what}: the empty cabinet stays put; the {n} wall screws are extra ({pull} N, they hold {max} N)":"{what}: de lege kast blijft staan; de {n} muurschroeven zijn extra ({pull} N, ze houden {max} N)",
 "a child of {0} kg hanging on an open door":"een kind van {0} kg dat aan een open deur hangt",
 "upright boards glued into one panel":"staande planken tot één paneel gelijmd",
-"Glue bottom, fixed shelf, top, wall rail and plinth between the sides with the partitions between them":"Lijm bodem, vaste plank, top, muurregel en plint tussen de zijden met de tussenschotten ertussen",
-"partitions":"tussenschotten",
-"partitions and fronts":"tussenschotten en fronten",
 "mounting plate on the side":"montageplaat op de zijkant",
 "boards screwed on from behind":"planken van achteren vastgeschroefd",
 "Dowel the sides to the fronts, screw the back between them and the bottom under them.":"Zet de zijkanten met deuvels aan de fronten, schroef de achterkant ertussen en de bodem eronder.",
@@ -120,7 +117,4 @@
 "slides on the laths":"schuift op de latten",
 "top and bottom with dowels":"boven- en onderkant met deuvels",
 "wall screw through the wall rail":"muurschroef door de wandregel",
-"the knobs {0} mm apart":"de knoppen {0} mm uit elkaar",
-"Partitions":"Tussenwanden",
-"Open partitions":"Open tussenwanden",
-"between the partitions":"tussen de tussenwanden"}
+"the knobs {0} mm apart":"de knoppen {0} mm uit elkaar"}

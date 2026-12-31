@@ -57,7 +57,6 @@
 "measured along the back":"gemeten langs de rug",
 "angle between seat and back":"hoek tussen zitting en rug",
 "corner cleat under the top":"hoekbalkje onder het blad",
-"corner blocks on the inside":"hoekklossen aan de binnenzijde",
 "corner blocks glued and screwed":"hoekklossen gelijmd en geschroefd",
 "horizontal when installed":"horizontaal in het werk",
 "wood dowel Ø{0} every {1} cm per joint":"houtdeuvel Ø{0} elke {1} cm per naad",
@@ -135,4 +134,5 @@
 "a person of {0} kg":"een persoon van {0} kg",
 "Stub shaft":"Asstomp",
 "stub shafts":"asstompen",
-"short side {0} mm":"korte zijde {0} mm"}
+"short side {0} mm":"korte zijde {0} mm",
+"seated":"zittend"}

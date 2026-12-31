@@ -103,9 +103,6 @@
 "{what}: the empty cabinet stays put; the {n} wall screws are extra ({pull} N, they hold {max} N)":"{what}: de lege kast blijft staan; de {n} muurschroeven zijn extra ({pull} N, ze houden {max} N)",
 "a child of {0} kg hanging on an open door":"een kind van {0} kg dat aan een open deur hangt",
 "upright boards glued into one panel":"staande planken tot één paneel gelijmd",
-"Glue bottom, fixed shelf, top, wall rail and plinth between the sides with the partitions between them":"Lijm bodem, vaste plank, top, muurregel en plint tussen de zijden met de tussenschotten ertussen",
-"partitions":"tussenschotten",
-"partitions and fronts":"tussenschotten en fronten",
 "mounting plate on the side":"montageplaat op de zijkant",
 "in the left side":"in de linkerkant",
 "boards screwed on from behind":"planken van achteren vastgeschroefd",
@@ -161,7 +158,4 @@
 "the less litter in the room":"hoe minder korrels in de kamer",
 "the longer the walk over the grate":"hoe langer de weg over het rooster",
 "Width of the cat door":"Breedte van de kattendeur",
-"Width of the entry":"Breedte van de entree",
-"Partitions":"Tussenwanden",
-"Open partitions":"Open tussenwanden",
-"between the partitions":"tussen de tussenwanden"}
+"Width of the entry":"Breedte van de entree"}

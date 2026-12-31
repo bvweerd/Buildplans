@@ -45,7 +45,6 @@
 "every {0} cm per joint":"elke {0} cm per naad",
 "use D{0} or PU glue, and expect small cracks due to shrinking and swelling.":"gebruik D{0}- of PU-lijm, en reken op scheurtjes door krimpen en zwellen.",
 "corner cleat under the top":"hoekbalkje onder het blad",
-"corner blocks on the inside":"hoekklossen aan de binnenzijde",
 "corner blocks glued and screwed":"hoekklossen gelijmd en geschroefd",
 "wood dowel Ø{0} every {1} cm per joint":"houtdeuvel Ø{0} elke {1} cm per naad",
 "short side {0} × {1} mm":"korte kant {0} × {1} mm",
@@ -94,4 +93,5 @@
 "boards with a gap":"planken met een voeg",
 "a person of {0} kg":"een persoon van {0} kg",
 "with dowels and glue":"met deuvels en lijm",
-"short side {0} mm":"korte zijde {0} mm"}
+"short side {0} mm":"korte zijde {0} mm",
+"seated":"zittend"}

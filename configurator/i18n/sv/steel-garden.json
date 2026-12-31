@@ -2,7 +2,6 @@
 "At {0} mm height a maximum of {1} rungs fit (at least {2} mm between them): {3} used.":"Vid {0} mm höjd ryms högst {1} pinnar (minst {2} mm emellan): {3} används.",
 "Height above the ground":"Höjd över mark",
 "Rung block":"Kloss steg",
-"the leaf closes against it":"bladet stänger mot den",
 "kg leaning on it":"kg som lutar sig mot den",
 "Rung":"Pinne",
 "Rods":"Stavar",
@@ -156,4 +155,8 @@
 "bars of {0} mm":"stänger på {0} mm",
 "Walking distance":"Gångsträcka",
 "two holes Ø{0}":"två hål Ø{0}",
-"Drill two holes Ø{0}.":"Borra två hål Ø{0}."}
+"Drill two holes Ø{0}.":"Borra två hål Ø{0}.",
+"guide rung":"stegpinne",
+"Guide rung":"Stegpinne",
+"Put on the rafters, the boarding and the felt, and lay the bark or sand.":"Montera taksparrar, råspont och takpapp och lägg ut bark eller sand.",
+"Put on the rafters, the boarding and the felt, then hang the door, and lay the bark or sand.":"Montera taksparrar, råspont och takpapp, häng sedan dörren och lägg ut bark eller sand."}

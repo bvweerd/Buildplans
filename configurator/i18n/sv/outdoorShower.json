@@ -1,6 +1,5 @@
 {"deep on {0} mm of gravel":"djup på {0} mm grus",
 "plane the top with a slight fall":"hyvla ovansidan med svagt fall",
-"the leaf closes against it":"bladet stänger mot den",
 "Gap between the slats":"Springa mellan ribborna",
 "Pour the footings (every {0} arches ({1} m) and under the door posts) and lay the sill on both sides level and square":"Gjut plintarna (var {0}:e båge ({1} m) och under dörrposterna) och lägg syllen på båda sidor i våg och i vinkel",
 "Pour the footings (under every arch foot and under the door posts) and lay the sill on both sides level and square":"Gjut plintarna (under varje bågfot och under dörrposterna) och lägg syllen på båda sidor i våg och i vinkel",
@@ -61,4 +60,6 @@
 "screwed to the post":"skruvad i stolpen",
 "Electricity and water":"El och vatten",
 "rinse before use":"skölj före användning",
-"towels":"handdukar"}
+"towels":"handdukar",
+"Posts and rims":"Stolpar och kantbalkar",
+"Screw the joists between the rims, then bolt the knee braces in both directions.":"Skruva fast reglarna mellan kantbalkarna och bulta sedan snedsträvorna i båda riktningarna."}

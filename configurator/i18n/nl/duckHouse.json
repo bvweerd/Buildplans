@@ -13,7 +13,6 @@
 "skid":"onderlegger",
 "Skid":"Onderlegger",
 "tongue-and-groove floor":"vloer van råspont",
-"top cut under the roof slope":"bovenkant schuin onder het dakvlak gezaagd",
 "treated for ground contact":"geïmpregneerd voor grondcontact",
 "between the floor joists":"tussen de vloerbalken",
 "boards on laths outside the front and rear wall and inside the end walls":"planken op latten buiten de voor- en achterwand en binnen de zijwanden",
@@ -28,8 +27,6 @@
 "rungs":"sporten",
 "rung":"sport",
 "Low at the rear":"Laag aan de achterkant",
-"upright tongue-and-groove boards":"staande planken met mes en groef",
-"top planed along the roof slope":"bovenkant langs de dakhelling geschaafd",
 "walls double clad":"wanden dubbel bekleed",
 "walls single clad":"wanden enkel bekleed",
 "perch support":"drager zitstok",
@@ -94,8 +91,6 @@
 "Night house for ducks or a few geese on the ground: a low wide door that folds down as the ramp, ventilation high under the roof, a wide door in the rear to muck out and latches a fox cannot open.":"Nachthok op de grond voor eenden of een paar ganzen: een lage brede deur die als loopplank omlaag klapt, ventilatie hoog onder het dak, een brede deur achter om uit te mesten en sluitingen die een vos niet openkrijgt.",
 "Ramp rung":"Klimlat",
 "folds flat.":"klapt plat in.",
-"frame {0} × {1} under the roof slope":"raamwerk {0} × {1} onder de dakhelling",
-"through the wall board":"door de wandplank",
 "Jordbruksverket":"Jordbruksverket",
 "dry straw":"droog stro",
 "hay or straw":"hooi of stro",
@@ -107,4 +102,6 @@
 "Skids":"Onderlatten",
 "stapled every {0} mm":"elke {0} mm geniet",
 "Weight that folds":"Gewicht dat meeklapt",
-"Folds up":"Klapt op"}
+"Folds up":"Klapt op",
+"guide rung":"geleidersport",
+"Guide rung":"Geleidersport"}

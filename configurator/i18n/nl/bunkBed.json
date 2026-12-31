@@ -25,7 +25,6 @@
 "holes Ø{0} in the bottom":"gaatjes Ø{0} in de bodem",
 "hole Ø{0} (hole Ø{1} for the rung (+ glue))":"gat Ø{0} (gat Ø{1} voor de sport (+ lijm))",
 "use a mattress of max.":"gebruik een matras van max.",
-"corner blocks on the inside":"hoekklossen aan de binnenzijde",
 "loft bed with a desk underneath":"hoogslaper met bureau eronder",
 "across the width the end panels of both beds stiffen the frame":"in de breedte maken de kopschotten van beide bedden het frame stijf",
 "in length and width":"in lengte én breedte",
@@ -61,4 +60,6 @@
 "Make the two end frames: {0} uprights + end beam(s) + end panel battens; screw the blocks into the uprights and the end panel boards from inside through the battens.":"Maak de twee kopeinden: {0} staanders + kopbalk(en) + kopschotlatten; schroef de klossen in de staanders en de kopschotplanken van binnenuit door de latten.",
 "Back raised to {0} mm above the slats":"Rugleuning tot {0} mm boven de latten",
 "ramp rung":"klimlat",
-"Ramp rung":"Klimlat"}
+"Ramp rung":"Klimlat",
+"guide rung":"geleidersport",
+"Guide rung":"Geleidersport"}

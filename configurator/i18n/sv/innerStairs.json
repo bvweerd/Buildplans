@@ -134,7 +134,6 @@
 "Stringer":"Vangstycke",
 "the last nosing":"den sista stegnosen",
 "this railing meets that.":"detta räcke uppfyller det.",
-"top {0} mm above ground":"överkant {0} mm över marken",
 "top sawn along the slope":"toppen sågad längs lutningen",
 "upright under the tread":"på högkant under steget",
 "corner of the railing rails":"hörn i räckets reglar",
@@ -161,7 +160,6 @@
 "trimmer":"växel",
 "back stringer":"ryggbärlist",
 "set the trimmers between the rafters, the fixed head rail above them, and make the window frame {0} × {1} with polycarbonate sheet.":"sätt växlarna mellan takstolarna, det fasta överstycket ovanför, och bygg fönsterramen {0} × {1} med kanalplast.",
-"post {0} mm above ground":"stolpe {0} mm över marken",
 "between the trimmers":"mellan växelbärarna",
 "Trimmer":"Växling",
 "pre-drill Ø{0} in end grain – rafter–trimmer, end rail–rafter":"förborra Ø{0} vid ändträ – takstol–växel, gavelregel–takstol",
@@ -175,5 +173,4 @@
 "Ladder handrail foot":"Fot för stegens ledstång",
 "boards glued edge to edge":"brädor limmade kant mot kant",
 "an animal of {0} kg leaning on it":"ett djur på {0} kg som lutar sig mot den",
-"shelf {0} mm below the top":"hylla {0} mm under ovansidan",
 "boards from front to back":"brädor från framkant till bakkant"}

@@ -72,7 +72,6 @@
 "Screw the shelf boards on from below.":"Skruva fast hyllbrädorna underifrån.",
 "Set the shelf until the ruler lies flat on both, then tighten the bolts.":"Justera hyllan tills linjalen ligger plant på båda och dra sedan åt bultarna.",
 "Set the two shelf beams between front rail and rear apron with corner blocks.":"Sätt de två hyllbalkarna mellan främre regeln och bakre sargen med hörnklossar.",
-"shelf {0} mm below the top":"hylla {0} mm under ovansidan",
 "Shelf under the machine":"Hylla under maskinen",
 "short boards glued to one panel":"korta brädor limmade till en skiva",
 "so the leaf can move":"så att klaffen kan röra sig",
@@ -105,4 +104,5 @@
 "with a free arm":"med friarm",
 "without the handwheel":"utan handhjulet",
 "you see the bobbin":"du ser spolen",
-"with dowels and glue":"med pluggar och lim"}
+"with dowels and glue":"med pluggar och lim",
+"front screwed on from inside":"fronten skruvas inifrån"}

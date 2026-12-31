@@ -36,7 +36,6 @@
 "anchoring set":"förankringssats",
 "foot of {0} kg":"fot på {0} kg",
 "top sawn to the slope":"toppen sågad till lutningen",
-"Rafter (snow {0} kN/m²)":"Taksparre (snö {0} kN/m²)",
 "down to the rear":"faller bakåt",
 "head sunk":"skallen försänkt",
 "insect mesh over the slit above":"insektsnät över springan ovanför",
@@ -226,4 +225,5 @@
 "The hatch is too heavy for shop gas springs.":"Luckan är för tung för gasfjädrar från butik.",
 "The hatch is too large for the locking stays.":"Luckan är för stor för de låsbara stagen.",
 "Choose a narrower cabinet or less headroom.":"Välj ett smalare skåp eller lägre höjd.",
-"and its shelf has to stay clear of the ground.":"och dess hylla måste gå fri från marken."}
+"and its shelf has to stay clear of the ground.":"och dess hylla måste gå fri från marken.",
+"Not in the price":"Ingår inte i priset"}

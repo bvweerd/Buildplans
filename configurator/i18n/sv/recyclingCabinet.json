@@ -113,7 +113,6 @@
 "Fractions":"Fraktioner",
 "from the top left":"från övre vänster",
 "front of glued boards":"front av limmade brädor",
-"Glue bottom, fixed shelf, top, wall rail and plinth between the sides with the partitions between them":"Limma botten, fast hyllplan, topp, väggregel och sockel mellan sidorna med mellanväggarna emellan",
 "Glue bottom, shelf, partitions, top, wall rails and plinth between the sides with dowels":"Limma botten, hyllplan, mellanväggar, topp, väggreglar och sockel med träplugg mellan sidorna",
 "Glue the panels for sides":"Limma skivorna till sidor",
 "Let the hinges into the shelf under each front":"Fäll in gångjärnen i hyllplanet under varje lucka",
@@ -124,8 +123,6 @@
 "newspapers and residual waste":"tidningar och restavfall",
 "Number of fractions":"Antal fraktioner",
 "one leaf let into the shelf":"ena bladet infällt i hyllplanet",
-"partitions":"mellanväggar",
-"partitions and fronts":"mellanväggar och luckor",
 "residual waste":"restavfall",
 "Screw on the stays so the front stops at {0}°, and fit the handles.":"Skruva fast stoppbanden så att luckan stannar vid {0}°, och montera handtagen.",
 "screw the cleat to the back of the front, then screw the floor to cleat, sides and back lip from below.":"skruva klossen på frontens baksida, sedan botten underifrån i kloss, sidor och bakre list.",
@@ -145,7 +142,4 @@
 "boards screwed on from behind":"brädorna skruvas bakifrån",
 "Batteries":"Batterier",
 "rail on the wall":"regel på väggen",
-"wall rails and plinth between the sides":"väggreglarna och sockeln mellan sidorna",
-"Partitions":"Mellanväggar",
-"Open partitions":"Öppna mellanväggar",
-"between the partitions":"mellan mellanväggarna"}
+"wall rails and plinth between the sides":"väggreglarna och sockeln mellan sidorna"}

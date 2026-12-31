@@ -19,7 +19,6 @@
 "wall handrail":"väggledstång",
 "Wall handrail":"Väggledstång",
 "boards along the front":"brädor längs framsidan",
-"crown up":"kröken uppåt",
 "then fit the other end blocks and noggings, and fix every joist at a slant to the support.":"montera sedan övriga ändkortlingar och kortlingar, och snedskruva varje bjälke i upplaget.",
 "Transverse knee brace":"Snedsträva tvärs",
 "Lay weed fabric under the sand":"Lägg markduk under sanden",
@@ -102,7 +101,6 @@
 "Sweden, inside a detailed plan (detaljplan): a deck (altan) higher than {0} m needs a building permit (bygglov) when it lies more than {1} m from a building":"Sverige, inom detaljplan: en altan högre än {0} m kräver bygglov när den ligger mer än {1} m från en byggnad",
 "the last nosing":"den sista stegnosen",
 "this railing meets that.":"detta räcke uppfyller det.",
-"top {0} mm above ground":"överkant {0} mm över marken",
 "top sawn along the slope":"toppen sågad längs lutningen",
 "up to {0} kN each":"upp till {0} kN vardera",
 "upright under the tread":"på högkant under steget",
@@ -143,7 +141,6 @@
 "footings below the frost line":"plintar under tjäldjupet",
 "Footings below the frost line":"Plintar under tjäldjupet",
 "foot of {0} kg":"fot på {0} kg",
-"post {0} mm above ground":"stolpe {0} mm över marken",
 "Värmland ± {0} m":"Värmland ± {0} m",
 "on a base plate":"på en grundplatta",
 "base plate at least {0} × {1} mm":"grundplatta minst {0} × {1} mm",
@@ -154,6 +151,7 @@
 "Ladder handrail":"Stegens ledstång",
 "Ladder handrail foot":"Fot för stegens ledstång",
 "an animal of {0} kg leaning on it":"ett djur på {0} kg som lutar sig mot den",
-"shelf {0} mm below the top":"hylla {0} mm under ovansidan",
 "boards from front to back":"brädor från framkant till bakkant",
-"splice boards and knee braces":"skarvbrädor och snedstag"}
+"splice boards and knee braces":"skarvbrädor och snedstag",
+"Posts and rims":"Stolpar och kantbalkar",
+"Screw the joists between the rims, then bolt the knee braces in both directions.":"Skruva fast reglarna mellan kantbalkarna och bulta sedan snedsträvorna i båda riktningarna."}

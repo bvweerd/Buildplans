@@ -50,7 +50,6 @@
 "no blocks in the corners":"inga klossar i hörnen",
 "flush with the front of the uprights":"jäms med stolparnas framsida",
 "corner cleats and boards to length":"hörnläkt och brädor till längd",
-"corner blocks on the inside":"hörnklossar på insidan",
 "tipping hazard":"risk för tippning",
 "anchor the cabinet to the wall":"förankra skåpet i väggen",
 "ledged door per column":"klampdörr per kolumn",
@@ -64,7 +63,6 @@
 "shallow compartments, optionally without back for ventilation.":"grunda fack, eventuellt utan bakstycke för ventilation.",
 "paperback":"pocketbok",
 "boards on two support battens":"brädor på två bärläkter",
-"boards on two ledges":"brädor på två reglar",
 "screw the boards from inside onto the ledges, hinges on the upright or divider.":"skruva brädorna inifrån på reglarna, gångjärn på gaveln eller mellanväggen.",
 "lightly chamfer the edges":"fasa kanterna lätt",
 "screw them on from below through the support battens.":"skruva fast dem underifrån genom bärläkten.",
@@ -97,10 +95,6 @@
 "bends too much under {0} full SAMLA {1} l over {2} mm.":"böjs för mycket under {0} fulla SAMLA {1} l över {2} mm.",
 "with {0} rows SAMLA {1} l the rack becomes taller than {2} m.":"med {0} rader SAMLA {1} l blir hyllan högre än {2} m.",
 "Compartments":"Fack",
-"Glue bottom, fixed shelf, top, wall rail and plinth between the sides with the partitions between them":"Limma botten, fast hyllplan, topp, väggregel och sockel mellan sidorna med mellanväggarna emellan",
-"partitions":"mellanväggar",
-"partitions and fronts":"mellanväggar och luckor",
 "Glue the sides, dividers, drawer floors and back rail to the shelf upside down on a flat table":"Limma sidorna, mellanväggarna, lådbottnarna och den bakre regeln på hyllplanet upp och ner på ett plant bord",
-"Partitions":"Mellanväggar",
-"Open partitions":"Öppna mellanväggar",
-"between the partitions":"mellan mellanväggarna"}
+"Fix it to the wall with {0} angle brackets":"Fäst den i väggen med {0} vinkelbeslag",
+"in studs or solid masonry":"i reglar eller massivt murverk"}

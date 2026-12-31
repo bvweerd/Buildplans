@@ -102,9 +102,7 @@
 "Handrails on both sides":"Leuningen aan beide kanten",
 "wall handrail":"wandleuning",
 "Wall handrail":"Wandleuning",
-"crown up":"bolle kant boven",
 "heart side down":"hartzijde onder",
-"the leaf closes against it":"de vleugel sluit ertegen",
 "anchor stringer on slab on pos {0}":"trapboom op tegel verankeren op pos {0}",
 "crown upwards":"bolle kant boven",
 "Handrail":"Leuning",
@@ -139,4 +137,5 @@
 "plumb and {0}° in plan":"loodrecht en in bovenaanzicht {0}°",
 "Ladder handrail":"Leuning van de trap",
 "Ladder handrail foot":"Voet van de trapleuning",
-"joints on a post":"naden op een staander"}
+"joints on a post":"naden op een staander",
+"at most about {0} for a wheelchair":"hoogstens zo'n {0} voor een rolstoel"}

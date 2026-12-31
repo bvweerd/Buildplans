@@ -42,7 +42,6 @@
 "two arms and a knee brace":"twee armen en een schoor",
 "two posts at the front":"twee palen aan de voorkant",
 "upstand behind the cladding":"opstand achter de gevelbekleding",
-"top {0} mm above ground":"bovenkant {0} mm boven de grond",
 "front beam {0} × {1} × {2}":"voorbalk {0} × {1} × {2}",
 "in the load-bearing studs of the house or in masonry":"in de dragende stijlen van het huis of in metselwerk",
 "never only in the cladding":"nooit alleen in de gevelbekleding",
@@ -51,8 +50,6 @@
 "highest point {0} mm":"hoogste punt {0} mm",
 "drifted snow":"opgewaaide sneeuw",
 "plumb and {0}° in plan":"loodrecht en in bovenaanzicht {0}°",
-"post {0} mm above ground":"paal {0} mm boven de grond",
 "footings under the posts":"poeren onder de palen",
-"Rafter (snow {0} kN/m²)":"Spoor (sneeuw {0} kN/m²)",
 "Height under the front beam":"Hoogte onder de voorste balk",
 "ledger to the wall":"muurbalk aan de muur"}

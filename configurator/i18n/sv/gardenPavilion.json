@@ -40,7 +40,6 @@
 "stringer":"vangstycke",
 "Stringer":"Vangstycke",
 "the last nosing":"den sista stegnosen",
-"top {0} mm above ground":"överkant {0} mm över marken",
 "top sawn along the slope":"toppen sågad längs lutningen",
 "upright under the tread":"på högkant under steget",
 "Back stringer":"Ryggbärlist",
@@ -160,7 +159,6 @@
 "king post":"kungsstolpe",
 "King post":"Kungsstolpe",
 "mitred at the corners":"i gering i hörnen",
-"post {0} mm above ground":"stolpe {0} mm över marken",
 "Värmland ± {0} m":"Värmland ± {0} m",
 "Dust box cheek":"Dammlådans sida",
 "seat cheek":"sitskind",
@@ -186,4 +184,6 @@
 "boards from front to rear":"brädor framifrån och bakåt",
 "hole Ø{0} in the ring":"hål Ø{0} i ringen",
 "boards from front to back":"brädor från framkant till bakkant",
-"Electricity and water":"El och vatten"}
+"Electricity and water":"El och vatten",
+"Posts and rims":"Stolpar och kantbalkar",
+"Screw the joists between the rims, then bolt the knee braces in both directions.":"Skruva fast reglarna mellan kantbalkarna och bulta sedan snedsträvorna i båda riktningarna."}

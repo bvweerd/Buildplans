@@ -50,7 +50,6 @@
 "no blocks in the corners":"geen klossen in de hoeken",
 "flush with the front of the uprights":"gelijk met de voorkant van de staanders",
 "corner cleats and boards to length":"hoekbalkjes en planken op lengte",
-"corner blocks on the inside":"hoekklossen aan de binnenzijde",
 "tipping hazard":"kantelgevaar",
 "anchor the cabinet to the wall":"kast aan de muur verankeren",
 "ledged door per column":"klampdeur per kolom",
@@ -64,7 +63,6 @@
 "shallow compartments, optionally without back for ventilation.":"ondiepe vakken, eventueel zonder achterwand voor ventilatie.",
 "paperback":"paperback",
 "boards on two support battens":"planken op twee draaglatten",
-"boards on two ledges":"planken op twee klampen",
 "screw the boards from inside onto the ledges, hinges on the upright or divider.":"planken van binnenuit op de klampen schroeven, scharnieren op de staander of tussenwand.",
 "lightly chamfer the edges":"randen licht afschuinen",
 "screw them on from below through the support battens.":"schroef ze van onderaf door de draaglatten vast.",
@@ -99,10 +97,6 @@
 "bends too much under {0} full SAMLA {1} l over {2} mm.":"buigt te veel door onder {0} volle SAMLA {1} l over {2} mm.",
 "with {0} rows SAMLA {1} l the rack becomes taller than {2} m.":"met {0} rijen SAMLA {1} l wordt de stelling hoger dan {2} m.",
 "Compartments":"Vakken",
-"Glue bottom, fixed shelf, top, wall rail and plinth between the sides with the partitions between them":"Lijm bodem, vaste plank, top, muurregel en plint tussen de zijden met de tussenschotten ertussen",
-"partitions":"tussenschotten",
-"partitions and fronts":"tussenschotten en fronten",
 "Glue the sides, dividers, drawer floors and back rail to the shelf upside down on a flat table":"Lijm de zijden, tussenschotten, ladebodems en achterregel ondersteboven op de plank op een vlakke tafel",
-"Partitions":"Tussenwanden",
-"Open partitions":"Open tussenwanden",
-"between the partitions":"tussen de tussenwanden"}
+"Fix it to the wall with {0} angle brackets":"Zet de kast met {0} hoekijzers aan de muur vast",
+"in studs or solid masonry":"in stijlen of massief metselwerk"}

@@ -20,7 +20,6 @@
 "every {0} cm per joint":"var {0} cm per fog",
 "use D{0} or PU glue, and expect small cracks due to shrinking and swelling.":"använd D{0}- eller PU-lim, och räkna med små sprickor av krympning och svällning.",
 "corner cleat under the top":"hörnläkt under skivan",
-"corner blocks on the inside":"hörnklossar på insidan",
 "corner blocks glued and screwed":"hörnklossar limmade och skruvade",
 "wood dowel Ø{0} every {1} cm per joint":"träplugg Ø{0} var {1} cm per skarv",
 "short side {0} × {1} mm":"kortsida {0} × {1} mm",
@@ -66,4 +65,5 @@
 "Sturdy stool for the workbench":"Stadig pall för arbetsbänken",
 "high enough for fine work, with a shelf between the legs for your feet or a tray of tools, and a hand hole to move it.":"hög nog för finarbete, med en hylla mellan benen för fötterna eller en verktygsbricka, och ett handhål för att flytta den.",
 "workbench of {0} mm":"arbetsbänk på {0} mm",
-"short side {0} mm":"kortsida {0} mm"}
+"short side {0} mm":"kortsida {0} mm",
+"seated":"sittande"}

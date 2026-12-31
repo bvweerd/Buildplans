@@ -13,7 +13,6 @@
 "skid":"med",
 "Skid":"Med",
 "tongue-and-groove floor":"golv av råspont",
-"top cut under the roof slope":"överkanten snedsågad under takfallet",
 "treated for ground contact":"impregnerad för markkontakt",
 "between the floor joists":"mellan golvbjälkarna",
 "boards on laths outside the front and rear wall and inside the end walls":"brädor på reglar utanför fram- och bakväggen och innanför gavlarna",
@@ -28,8 +27,6 @@
 "rungs":"pinnar",
 "rung":"stegpinne",
 "Low at the rear":"Lågt baktill",
-"upright tongue-and-groove boards":"stående spontade brädor",
-"top planed along the roof slope":"ovankanten hyvlad efter taklutningen",
 "walls double clad":"väggar dubbelklädda",
 "walls single clad":"väggar enkelklädda",
 "perch support":"bärläkt sittpinne",
@@ -94,8 +91,6 @@
 "Night house for ducks or a few geese on the ground: a low wide door that folds down as the ramp, ventilation high under the roof, a wide door in the rear to muck out and latches a fox cannot open.":"Natthus på marken för ankor eller några gäss: en låg bred dörr som fälls ned till ramp, ventilation högt under taket, en bred dörr baktill för utmockning och lås som en räv inte får upp.",
 "Ramp rung":"Steglist",
 "folds flat.":"fälls ihop platt.",
-"frame {0} × {1} under the roof slope":"ram {0} × {1} under takfallet",
-"through the wall board":"genom väggbrädan",
 "Jordbruksverket":"Jordbruksverket",
 "dry straw":"torr halm",
 "hay or straw":"hö eller halm",
@@ -107,4 +102,6 @@
 "Skids":"Underreglar",
 "stapled every {0} mm":"häftat var {0} mm",
 "Weight that folds":"Vikt som fälls",
-"Folds up":"Fälls upp"}
+"Folds up":"Fälls upp",
+"guide rung":"stegpinne",
+"Guide rung":"Stegpinne"}

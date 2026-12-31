@@ -111,7 +111,6 @@
 "Drill the cup holes Ø{0}, {1} mm deep, fit the hinges and varnish all sides.":"Borra koppörrhålen Ø{0}, {1} mm djupa, montera gångjärnen och lacka alla sidor.",
 "Drill the rows of Ø{0} holes for the shelf supports in the sides with a strip of hardboard as a template, then the dowel holes.":"Borra hålraderna Ø{0} för hyllbärarna i sidorna med en masonitremsa som mall, sedan pluggshålen.",
 "fixed shelf and top with dowels":"fast hyllplan och topp med träplugg",
-"Glue bottom, fixed shelf, top, wall rail and plinth between the sides with the partitions between them":"Limma botten, fast hyllplan, topp, väggregel och sockel mellan sidorna med mellanväggarna emellan",
 "Glue the side panels":"Limma sidorna",
 "Glue the side panels, bottom, fixed shelf, top, loose shelves and doors from boards":"Limma sidor, botten, fast hyllplan, topp, lösa hyllplan och dörrar av brädor",
 "jars and tins above":"burkar och konserver ovanför",
@@ -119,8 +118,6 @@
 "Mostly boxes and packets":"Mest kartonger och paket",
 "Mostly jars and tins":"Mest burkar och konserver",
 "on a corner cleat screwed to the door":"på en kloss skruvad på dörren",
-"partitions":"mellanväggar",
-"partitions and fronts":"mellanväggar och luckor",
 "Put the heaviest jars low.":"Ställ de tyngsta burkarna lågt.",
 "shelf and top with dowels":"hyllplan och topp med träplugg",
 "Shelf full of preserve jars":"Hyllplan fullt med konservburkar",
@@ -136,7 +133,4 @@
 "mounting plate on the side":"montageplatta på sidan",
 "boards screwed on from behind":"brädorna skruvas bakifrån",
 "rail on the wall":"regel på väggen",
-"post {0} mm above it":"stolpen {0} mm ovanför",
-"Partitions":"Mellanväggar",
-"Open partitions":"Öppna mellanväggar",
-"between the partitions":"mellan mellanväggarna"}
+"post {0} mm above it":"stolpen {0} mm ovanför"}

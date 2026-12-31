@@ -111,7 +111,6 @@
 "Fractions":"Fracties",
 "from the top left":"van linksboven",
 "front of glued boards":"front van gelijmde planken",
-"Glue bottom, fixed shelf, top, wall rail and plinth between the sides with the partitions between them":"Lijm bodem, vaste plank, top, muurregel en plint tussen de zijden met de tussenschotten ertussen",
 "Glue bottom, shelf, partitions, top, wall rails and plinth between the sides with dowels":"Lijm bodem, plank, tussenschotten, top, muurregels en plint met deuvels tussen de zijden",
 "Glue the panels for sides":"Lijm de panelen voor zijden",
 "Let the hinges into the shelf under each front":"Laat de scharnieren in de plank onder elk front in",
@@ -122,8 +121,6 @@
 "newspapers and residual waste":"kranten en restafval",
 "Number of fractions":"Aantal fracties",
 "one leaf let into the shelf":"één blad in de plank ingelaten",
-"partitions":"tussenschotten",
-"partitions and fronts":"tussenschotten en fronten",
 "residual waste":"restafval",
 "Screw on the stays so the front stops at {0}°, and fit the handles.":"Schroef de stoppers vast zodat het front bij {0}° stopt, en monteer de grepen.",
 "screw the cleat to the back of the front, then screw the floor to cleat, sides and back lip from below.":"schroef de klos op de achterkant van het front, daarna de bodem van onderen op klos, zijkanten en achterrandje.",
@@ -143,7 +140,4 @@
 "boards screwed on from behind":"planken van achteren vastgeschroefd",
 "Batteries":"Accu's",
 "rail on the wall":"regel aan de muur",
-"wall rails and plinth between the sides":"de wandregels en de plint tussen de zijkanten",
-"Partitions":"Tussenwanden",
-"Open partitions":"Open tussenwanden",
-"between the partitions":"tussen de tussenwanden"}
+"wall rails and plinth between the sides":"de wandregels en de plint tussen de zijkanten"}

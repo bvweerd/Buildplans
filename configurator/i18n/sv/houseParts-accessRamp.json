@@ -102,9 +102,7 @@
 "Handrails on both sides":"Ledstänger på båda sidor",
 "wall handrail":"väggledstång",
 "Wall handrail":"Väggledstång",
-"crown up":"kröken uppåt",
 "heart side down":"kärnsidan nedåt",
-"the leaf closes against it":"bladet stänger mot den",
 "anchor stringer on slab on pos {0}":"förankra vangstycke på platta på pos {0}",
 "crown upwards":"kullrig sida uppåt",
 "Handrail":"Ledstång",
@@ -139,4 +137,5 @@
 "plumb and {0}° in plan":"lodrätt och {0}° sett ovanifrån",
 "Ladder handrail":"Stegens ledstång",
 "Ladder handrail foot":"Fot för stegens ledstång",
-"joints on a post":"skarvar på en stolpe"}
+"joints on a post":"skarvar på en stolpe",
+"at most about {0} for a wheelchair":"högst ungefär {0} för en rullstol"}

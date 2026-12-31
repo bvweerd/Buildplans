@@ -19,7 +19,6 @@
 "wall handrail":"wandleuning",
 "Wall handrail":"Wandleuning",
 "boards along the front":"planken langs de voorkant",
-"crown up":"bolle kant boven",
 "then fit the other end blocks and noggings, and fix every joist at a slant to the support.":"plaats daarna de andere eindklossen en tussenklossen, en zet elke balk schuin aan de oplegging vast.",
 "Transverse knee brace":"Korbeel dwars",
 "Lay weed fabric under the sand":"Leg worteldoek (markduk) onder het zand",
@@ -102,7 +101,6 @@
 "Sweden, inside a detailed plan (detaljplan): a deck (altan) higher than {0} m needs a building permit (bygglov) when it lies more than {1} m from a building":"Zweden, binnen een bestemmingsplan (detaljplan): een terras (altan) hoger dan {0} m heeft een bouwvergunning (bygglov) nodig als het meer dan {1} m van een gebouw ligt",
 "the last nosing":"de laatste tredeneus",
 "this railing meets that.":"deze balustrade voldoet daaraan.",
-"top {0} mm above ground":"bovenkant {0} mm boven de grond",
 "top sawn along the slope":"bovenkant evenwijdig aan de helling gezaagd",
 "up to {0} kN each":"tot {0} kN elk",
 "upright under the tread":"rechtop onder de trede",
@@ -143,7 +141,6 @@
 "footings below the frost line":"poeren onder de vorstgrens",
 "Footings below the frost line":"Poeren onder de vorstgrens",
 "foot of {0} kg":"voet van {0} kg",
-"post {0} mm above ground":"paal {0} mm boven de grond",
 "Värmland ± {0} m":"Värmland ± {0} m",
 "on a base plate":"op een voetplaat",
 "base plate at least {0} × {1} mm":"voetplaat minstens {0} × {1} mm",
@@ -154,6 +151,7 @@
 "Ladder handrail":"Leuning van de trap",
 "Ladder handrail foot":"Voet van de trapleuning",
 "an animal of {0} kg leaning on it":"een dier van {0} kg dat ertegen leunt",
-"shelf {0} mm below the top":"plank {0} mm onder de bovenkant",
 "boards from front to back":"planken van voor naar achter",
-"splice boards and knee braces":"lasplanken en schoren"}
+"splice boards and knee braces":"lasplanken en schoren",
+"Posts and rims":"Palen en randbalken",
+"Screw the joists between the rims, then bolt the knee braces in both directions.":"Schroef de balken tussen de randbalken en bout daarna de schoren in beide richtingen."}

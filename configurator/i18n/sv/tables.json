@@ -49,7 +49,6 @@
 "hot pans on a trivet":"heta kastruller på ett underlägg",
 "corner cleat under the top":"hörnläkt under skivan",
 "angle brackets on the jetty boards":"vinkeljärn på bryggbrädorna",
-"corner blocks on the inside":"hörnklossar på insidan",
 "corner blocks glued and screwed":"hörnklossar limmade och skruvade",
 "wood dowel Ø{0} every {1} cm per joint":"träplugg Ø{0} var {1} cm per skarv",
 "kg pots/books":"kg krukor/böcker",
@@ -106,4 +105,5 @@
 "Overhang at the short sides limited to {0} mm":"Överhänget på kortsidorna begränsat till {0} mm",
 "Overhang at the long sides limited to {0} mm":"Överhänget på långsidorna begränsat till {0} mm",
 "boards with a gap":"brädor med springa",
-"short side {0} mm":"kortsida {0} mm"}
+"short side {0} mm":"kortsida {0} mm",
+"seated":"sittande"}

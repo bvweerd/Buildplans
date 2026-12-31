@@ -109,7 +109,6 @@
 "Drill the cup holes Ø{0}, {1} mm deep, fit the hinges and varnish all sides.":"Boor de potgaten Ø{0}, {1} mm diep, monteer de scharnieren en lak alle zijden.",
 "Drill the rows of Ø{0} holes for the shelf supports in the sides with a strip of hardboard as a template, then the dowel holes.":"Boor de gatenrijen Ø{0} voor de plankdragers in de zijden met een strook hardboard als mal, daarna de deuvelgaten.",
 "fixed shelf and top with dowels":"vaste plank en top met deuvels",
-"Glue bottom, fixed shelf, top, wall rail and plinth between the sides with the partitions between them":"Lijm bodem, vaste plank, top, muurregel en plint tussen de zijden met de tussenschotten ertussen",
 "Glue the side panels":"Lijm de zijpanelen",
 "Glue the side panels, bottom, fixed shelf, top, loose shelves and doors from boards":"Lijm de zijpanelen, bodem, vaste plank, top, losse planken en deuren uit planken",
 "jars and tins above":"potten en blikken erboven",
@@ -117,8 +116,6 @@
 "Mostly boxes and packets":"Vooral dozen en pakken",
 "Mostly jars and tins":"Vooral potten en blikken",
 "on a corner cleat screwed to the door":"op een klos die op de deur geschroefd is",
-"partitions":"tussenschotten",
-"partitions and fronts":"tussenschotten en fronten",
 "Put the heaviest jars low.":"Zet de zwaarste potten laag.",
 "shelf and top with dowels":"plank en top met deuvels",
 "Shelf full of preserve jars":"Plank vol weckpotten",
@@ -134,7 +131,4 @@
 "mounting plate on the side":"montageplaat op de zijkant",
 "boards screwed on from behind":"planken van achteren vastgeschroefd",
 "rail on the wall":"regel aan de muur",
-"post {0} mm above it":"paal {0} mm erboven",
-"Partitions":"Tussenwanden",
-"Open partitions":"Open tussenwanden",
-"between the partitions":"tussen de tussenwanden"}
+"post {0} mm above it":"paal {0} mm erboven"}

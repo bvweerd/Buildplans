@@ -5,7 +5,6 @@
 "short side {0} × {1} mm":"korte kant {0} × {1} mm",
 "over the whole length":"op de hele lat",
 "on the front post":"op de voorpaal",
-"boards on two ledges":"planken op twee klampen",
 "front of the bench":"voorkant van de bank",
 "table of {0}–{1} m with {2} chairs":"tafel van {0}–{1} m met {2} stoelen",
 "At the corner the boards of the short side go onto the corner post of the long bench.":"In de hoek gaan de planken van de korte zijde op de hoekstijl van de lange bank.",
@@ -54,4 +53,5 @@
 "boards screwed on from inside":"planken van binnenuit vastgeschroefd",
 "screwed to the post":"aan de paal geschroefd",
 "screwed on from above":"van bovenaf vastgeschroefd",
-"short side {0} mm":"korte zijde {0} mm"}
+"short side {0} mm":"korte zijde {0} mm",
+"boards on the end":"planken op het eind"}

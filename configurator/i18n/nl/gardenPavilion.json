@@ -40,7 +40,6 @@
 "stringer":"trapboom",
 "Stringer":"Trapboom",
 "the last nosing":"de laatste tredeneus",
-"top {0} mm above ground":"bovenkant {0} mm boven de grond",
 "top sawn along the slope":"bovenkant evenwijdig aan de helling gezaagd",
 "upright under the tread":"rechtop onder de trede",
 "Back stringer":"Rugligger",
@@ -160,7 +159,6 @@
 "king post":"nokpaal",
 "King post":"Nokpaal",
 "mitred at the corners":"op de hoeken in verstek",
-"post {0} mm above ground":"paal {0} mm boven de grond",
 "Värmland ± {0} m":"Värmland ± {0} m",
 "Dust box cheek":"Wang stofkast",
 "seat cheek":"wang zitting",
@@ -186,4 +184,6 @@
 "boards from front to rear":"planken van voor naar achter",
 "hole Ø{0} in the ring":"gat Ø{0} in de ring",
 "boards from front to back":"planken van voor naar achter",
-"Electricity and water":"Elektriciteit en water"}
+"Electricity and water":"Elektriciteit en water",
+"Posts and rims":"Palen en randbalken",
+"Screw the joists between the rims, then bolt the knee braces in both directions.":"Schroef de balken tussen de randbalken en bout daarna de schoren in beide richtingen."}

@@ -105,9 +105,6 @@
 "{what}: the empty cabinet stays put; the {n} wall screws are extra ({pull} N, they hold {max} N)":"{what}: det tomma skåpet står kvar; de {n} väggskruvarna är extra ({pull} N, de håller {max} N)",
 "a child of {0} kg hanging on an open door":"ett barn på {0} kg som hänger i en öppen dörr",
 "upright boards glued into one panel":"stående brädor limmade till en skiva",
-"Glue bottom, fixed shelf, top, wall rail and plinth between the sides with the partitions between them":"Limma botten, fast hyllplan, topp, väggregel och sockel mellan sidorna med mellanväggarna emellan",
-"partitions":"mellanväggar",
-"partitions and fronts":"mellanväggar och luckor",
 "mounting plate on the side":"montageplatta på sidan",
 "in the left side":"i vänster sida",
 "boards screwed on from behind":"brädorna skruvas bakifrån",
@@ -163,7 +160,4 @@
 "the less litter in the room":"desto mindre kattsand i rummet",
 "the longer the walk over the grate":"ju längre väg över gallret",
 "Width of the cat door":"Kattdörrens bredd",
-"Width of the entry":"Ingångens bredd",
-"Partitions":"Mellanväggar",
-"Open partitions":"Öppna mellanväggar",
-"between the partitions":"mellan mellanväggarna"}
+"Width of the entry":"Ingångens bredd"}

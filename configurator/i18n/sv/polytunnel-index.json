@@ -16,7 +16,6 @@
 "Cross tie in the arches":"Tvärslå i bågarna",
 "EN {0}-{1} is the standard for (production) greenhouses: shorter design life, so less snow and wind and lighter arches":"EN {0}-{1} är normen för (produktions)växthus: kortare dimensionerande livslängd, alltså mindre snö och vind och lättare bågar",
 "A severe winter or storm that occurs once every {0}–{1} years is more than the greenhouse can take":"En hård vinter eller storm som inträffar en gång på {0}–{1} år klarar växthuset inte",
-"crown up":"kröken uppåt",
 "Every arch foot and the end of the sill with an angle anchor and a concrete screw on the strip footing.":"Varje bågfot och syllens ände med ett vinkelankare och en betongskruv på grundbandet.",
 "Film inside on the frame, taut, under clamping battens {0} × {1} in the middle of stiles and rails.":"Folie invändigt på ramen, sträckt, under klämlister {0} × {1} mitt på stycken och tvärstycken.",
 "Film inside on the frame, taut, under clamping battens {0} × {1} in the middle of studs and rails.":"Folie invändigt på ramen, sträckt, under klämlister {0} × {1} mitt på stycken och tvärstycken.",
@@ -513,4 +512,7 @@
 "notched from below":"urtag underifrån",
 "exactly in the middle":"exakt i mitten",
 "lower is lighter":"lägre är lättare",
-"lighter fork":"lättare grep"}
+"lighter fork":"lättare grep",
+"roof chord":"takunderram",
+"Roof chord":"Takunderram",
+"wider sags sooner":"bredare sviktar tidigare"}

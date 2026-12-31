@@ -111,7 +111,6 @@
 "hole Ø{0} for the carriage bolt":"hål Ø{0} för slottbulten",
 "use D{0} or PU glue, and expect small cracks due to shrinking and swelling.":"använd D{0}- eller PU-lim, och räkna med små sprickor av krympning och svällning.",
 "corner cleat under the top":"hörnläkt under skivan",
-"corner blocks on the inside":"hörnklossar på insidan",
 "corner blocks glued and screwed":"hörnklossar limmade och skruvade",
 "horizontal when installed":"vågrät i monterat läge",
 "wood dowel Ø{0} every {1} cm per joint":"träplugg Ø{0} var {1} cm per skarv",
@@ -222,4 +221,6 @@
 "Passage rail":"Passagens regel",
 "boards with a gap":"brädor med springa",
 "exactly in the middle":"exakt i mitten",
-"short side {0} mm":"kortsida {0} mm"}
+"short side {0} mm":"kortsida {0} mm",
+"seated":"sittande",
+"Length of the top":"Skivans längd"}

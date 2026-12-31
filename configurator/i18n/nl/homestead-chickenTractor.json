@@ -13,7 +13,6 @@
 "skid":"onderlegger",
 "Skid":"Onderlegger",
 "tongue-and-groove floor":"vloer van råspont",
-"top cut under the roof slope":"bovenkant schuin onder het dakvlak gezaagd",
 "treated for ground contact":"geïmpregneerd voor grondcontact",
 "between the floor joists":"tussen de vloerbalken",
 "boards on laths outside the front and rear wall and inside the end walls":"planken op latten buiten de voor- en achterwand en binnen de zijwanden",
@@ -30,8 +29,6 @@
 "rungs":"sporten",
 "rung":"sport",
 "Low at the rear":"Laag aan de achterkant",
-"upright tongue-and-groove boards":"staande planken met mes en groef",
-"top planed along the roof slope":"bovenkant langs de dakhelling geschaafd",
 "walls double clad":"wanden dubbel bekleed",
 "walls single clad":"wanden enkel bekleed",
 "perch support":"drager zitstok",
@@ -71,8 +68,6 @@
 "ventilation strip high in the front wall":"ventilatiestrook hoog in de voorwand",
 "Ramp rung":"Klimlat",
 "folds flat.":"klapt plat in.",
-"frame {0} × {1} under the roof slope":"raamwerk {0} × {1} onder de dakhelling",
-"through the wall board":"door de wandplank",
 "Build the roof on the finished walls, lay it on and hook it.":"Bouw het dak op de afgewerkte wanden, leg het erop en haak het vast.",
 "Build the two side panels of the run flat, join them with the cross rails and staple the mesh on the outside.":"Bouw de twee zijpanelen van de ren plat, verbind ze met de dwarsregels en niet het gaas aan de buitenkant vast.",
 "Close the ramp first.":"Doe eerst de loopklep dicht.",
@@ -118,4 +113,6 @@
 "Skids":"Onderlatten",
 "stapled every {0} mm":"elke {0} mm geniet",
 "Weight that folds":"Gewicht dat meeklapt",
-"Folds up":"Klapt op"}
+"Folds up":"Klapt op",
+"guide rung":"geleidersport",
+"Guide rung":"Geleidersport"}

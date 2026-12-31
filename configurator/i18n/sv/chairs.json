@@ -57,7 +57,6 @@
 "measured along the back":"mätt längs ryggen",
 "angle between seat and back":"vinkel mellan sits och rygg",
 "corner cleat under the top":"hörnläkt under skivan",
-"corner blocks on the inside":"hörnklossar på insidan",
 "corner blocks glued and screwed":"hörnklossar limmade och skruvade",
 "horizontal when installed":"vågrät i monterat läge",
 "wood dowel Ø{0} every {1} cm per joint":"träplugg Ø{0} var {1} cm per skarv",
@@ -132,4 +131,5 @@
 "a person of {0} kg":"en person på {0} kg",
 "Stub shaft":"Axeltapp",
 "stub shafts":"axeltappar",
-"short side {0} mm":"kortsida {0} mm"}
+"short side {0} mm":"kortsida {0} mm",
+"seated":"sittande"}

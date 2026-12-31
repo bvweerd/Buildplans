@@ -13,7 +13,6 @@
 "skid":"med",
 "Skid":"Med",
 "tongue-and-groove floor":"golv av råspont",
-"top cut under the roof slope":"överkanten snedsågad under takfallet",
 "treated for ground contact":"impregnerad för markkontakt",
 "between the floor joists":"mellan golvbjälkarna",
 "boards on laths outside the front and rear wall and inside the end walls":"brädor på reglar utanför fram- och bakväggen och innanför gavlarna",
@@ -30,8 +29,6 @@
 "rungs":"pinnar",
 "rung":"stegpinne",
 "Low at the rear":"Lågt baktill",
-"upright tongue-and-groove boards":"stående spontade brädor",
-"top planed along the roof slope":"ovankanten hyvlad efter taklutningen",
 "walls double clad":"väggar dubbelklädda",
 "walls single clad":"väggar enkelklädda",
 "perch support":"bärläkt sittpinne",
@@ -71,8 +68,6 @@
 "ventilation strip high in the front wall":"ventilationsspringa högt i framväggen",
 "Ramp rung":"Steglist",
 "folds flat.":"fälls ihop platt.",
-"frame {0} × {1} under the roof slope":"ram {0} × {1} under takfallet",
-"through the wall board":"genom väggbrädan",
 "Build the roof on the finished walls, lay it on and hook it.":"Bygg taket på de färdiga väggarna, lägg på det och haka fast det.",
 "Build the two side panels of the run flat, join them with the cross rails and staple the mesh on the outside.":"Bygg rastgårdens två sidopaneler liggande, förbind dem med tvärreglarna och häfta nätet på utsidan.",
 "Close the ramp first.":"Stäng rampen först.",
@@ -118,4 +113,6 @@
 "Skids":"Underreglar",
 "stapled every {0} mm":"häftat var {0} mm",
 "Weight that folds":"Vikt som fälls",
-"Folds up":"Fälls upp"}
+"Folds up":"Fälls upp",
+"guide rung":"stegpinne",
+"Guide rung":"Stegpinne"}
