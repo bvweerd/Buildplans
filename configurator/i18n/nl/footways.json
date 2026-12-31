@@ -171,7 +171,6 @@
 "kN/m² on the ground":"kN/m² op de grond",
 "This span and width ask for more than ten beams: choose a narrower bridge or a smaller span.":"Deze overspanning en breedte vragen meer dan tien langsliggers: kies een smallere brug of een kleinere overspanning.",
 "back stringer":"rugligger",
-"flat on the ground":"plat op de grond",
 "post {0} mm above ground":"paal {0} mm boven de grond",
 "pre-drill Ø{0} in end grain – deck board–bearer (layer {1}) (from below/behind, head {2} mm countersunk), back board–back stringer (from below/behind, head {3} mm countersunk)":"voorboren Ø{0} bij kopse kant – dekplank–ligger (laag {1}) (van onderaf/achteren, kop {2} mm verzonken), rugplank–rugligger (van onderaf/achteren, kop {3} mm verzonken)",
 "pre-drill Ø{0} in end grain – deck board–bearer (layer {1}) (from below/behind, head {2} mm countersunk), deck board–bearer (layer {3}) (from below/behind, head {4} mm countersunk), back board–back stringer (from below/behind, head {5} mm countersunk)":"voorboren Ø{0} bij kopse kant – dekplank–ligger (laag {1}) (van onderaf/achteren, kop {2} mm verzonken), dekplank–ligger (laag {3}) (van onderaf/achteren, kop {4} mm verzonken), rugplank–rugligger (van onderaf/achteren, kop {5} mm verzonken)",
@@ -182,4 +181,5 @@
 "Walking distance":"Loopafstand",
 "shelf {0} mm below the top":"plank {0} mm onder de bovenkant",
 "boards from front to back":"planken van voor naar achter",
-"lines of {0} mm along the edges":"lijnen van {0} mm langs de randen"}
+"lines of {0} mm along the edges":"lijnen van {0} mm langs de randen",
+"for ever":"blijvend"}

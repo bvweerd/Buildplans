@@ -34,7 +34,6 @@
 "because of the wind under the roof":"på grund av vinden under taket",
 "between a lid at {0} mm and the rafters":"mellan ett lock på {0} mm och takstolarna",
 "boards on a frame with a brace":"brädor på en ram med sträva",
-"Carbon monoxide":"Kolmonoxid",
 "Check the manual of your grill before you build.":"Kontrollera grillens manual innan du bygger.",
 "chosen for the snow":"vald för snön",
 "Depth between the outsides of the posts":"Djup mellan stolparnas utsidor",
@@ -97,7 +96,6 @@
 "footings below the frost line":"plintar under tjäldjupet",
 "Footings below the frost line":"Plintar under tjäldjupet",
 "wind on the screen":"vind på skärmen",
-"flat on the ground":"plant på marken",
 "shields the EPS":"skyddar cellplasten",
 "Värmland ± {0} m":"Värmland ± {0} m",
 "lip {0} mm all round":"kant {0} mm runt om",
@@ -108,4 +106,5 @@
 "Screens on it":"Skärmar på hyllan",
 "an animal of {0} kg leaning on it":"ett djur på {0} kg som lutar sig mot den",
 "screwed to the post":"skruvad i stolpen",
-"Height of the worktop {0} → {1} mm":"Bänkskivans höjd {0} → {1} mm"}
+"Height of the worktop {0} → {1} mm":"Bänkskivans höjd {0} → {1} mm",
+"splice boards and knee braces":"skarvbrädor och snedstag"}

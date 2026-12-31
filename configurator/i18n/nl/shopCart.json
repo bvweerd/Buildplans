@@ -62,7 +62,6 @@
 "Glue up the top: rip the edges straight ({0} mm per side), lay the boards with alternating growth rings, glue the seams and place {1} clamps alternately above/below. Scrape off the glue after {2} min, sand flat after {3} hours (K{4} → K{5}).":"Blad verlijmen: rip de randen recht ({0} mm per kant), leg de planken met afwisselende jaarringen, lijm de naden en zet {1} lijmklemmen afwisselend boven/onder. Lijm na {2} min afsteken, na {3} uur vlak schuren (K{4} → K{5}).",
 "Glue up the top: rip the edges straight ({0} mm per side), lay the boards with alternating growth rings, drill dowel holes, glue the seams and place {1} clamps alternately above/below. Scrape off the glue after {2} min, sand flat after {3} hours (K{4} → K{5}).":"Blad verlijmen: rip de randen recht ({0} mm per kant), leg de planken met afwisselende jaarringen, boor deuvelgaten, lijm de naden en zet {1} lijmklemmen afwisselend boven/onder. Lijm na {2} min afsteken, na {3} uur vlak schuren (K{4} → K{5}).",
 "boards with a gap":"planken met een voeg",
-"about {0} kg each":"ongeveer {0} kg per stuk",
 "Make the cart wider.":"Maak de wagen breder.",
 "leaning on the long edge of the top":"leunen op de lange rand van het blad",
 "pushed sideways over a threshold":"zijwaarts over een drempel geduwd",
@@ -70,4 +69,5 @@
 "Screw the shelf boards on from below.":"Schroef de planken er van onderaf op.",
 "rails on the outside":"regels aan de buitenkant",
 "bolsters across":"dwarsbalken overdwars",
-"lid fully open, both stays locked, brakes on.":"deksel helemaal open, beide scharen vergrendeld, remmen erop."}
+"lid fully open, both stays locked, brakes on.":"deksel helemaal open, beide scharen vergrendeld, remmen erop.",
+"castors with brakes":"zwenkwielen met rem"}

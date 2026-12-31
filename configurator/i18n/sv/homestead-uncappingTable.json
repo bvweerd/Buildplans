@@ -5,7 +5,6 @@
 "thinner wood":"tunnare virke",
 "rims and joists":"kantbalkar och bjälkar",
 "for at least {0} m³":"för minst {0} m³",
-"working height {0} mm":"arbetshöjd {0} mm",
 "Glue and screw base and top between the side panels (clamps, right angle), slide the back with glue in the groove and check the diagonals. Let it dry overnight.":"Limma och skruva botten och topp mellan sidorna (limtvingar, rät vinkel), skjut in bakstycket med lim i spåret och kontrollera diagonalerna. Låt torka över natten.",
 "Glue and dowel base and top between the side panels (clamps, right angle), slide the back with glue in the groove and check the diagonals. Let it dry overnight.":"Limma och plugga botten och topp mellan sidorna (limtvingar, rät vinkel), skjut in bakstycket med lim i spåret och kontrollera diagonalerna. Låt torka över natten.",
 "treat the foot with end-grain preservative":"behandla foten med ändträskydd",
@@ -50,4 +49,6 @@
 "screws {0} × {1} in pre-drilled holes":"skruvar {0} × {1} i förborrade hål",
 "a perforated pan {0} mm deep in a closed one of {1} mm with a waste valve":"en perforerad kantin, {0} mm djup, i en tät på {1} mm med bottenventil",
 "three quarters":"trekvarts storlek",
-"slats from front to rear":"ribbor framifrån och bakåt"}
+"slats from front to rear":"ribbor framifrån och bakåt",
+"post {0} mm above it":"stolpen {0} mm ovanför",
+"screwed from below through cleats":"skruvade underifrån genom hörnlister"}

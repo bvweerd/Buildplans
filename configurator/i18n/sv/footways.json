@@ -171,7 +171,6 @@
 "kN/m² on the ground":"kN/m² på marken",
 "This span and width ask for more than ten beams: choose a narrower bridge or a smaller span.":"Den här spännvidden och bredden kräver fler än tio längsbalkar: välj en smalare bro eller en kortare spännvidd.",
 "back stringer":"ryggbärlist",
-"flat on the ground":"plant på marken",
 "post {0} mm above ground":"stolpe {0} mm över marken",
 "pre-drill Ø{0} in end grain – deck board–bearer (layer {1}) (from below/behind, head {2} mm countersunk), back board–back stringer (from below/behind, head {3} mm countersunk)":"förborra Ø{0} vid ändträ – däckbräda–bärlist (lager {1}) (underifrån/bakifrån, huvud {2} mm försänkt), ryggbräda–ryggbärlist (underifrån/bakifrån, huvud {3} mm försänkt)",
 "pre-drill Ø{0} in end grain – deck board–bearer (layer {1}) (from below/behind, head {2} mm countersunk), deck board–bearer (layer {3}) (from below/behind, head {4} mm countersunk), back board–back stringer (from below/behind, head {5} mm countersunk)":"förborra Ø{0} vid ändträ – däckbräda–bärlist (lager {1}) (underifrån/bakifrån, huvud {2} mm försänkt), däckbräda–bärlist (lager {3}) (underifrån/bakifrån, huvud {4} mm försänkt), ryggbräda–ryggbärlist (underifrån/bakifrån, huvud {5} mm försänkt)",
@@ -182,4 +181,5 @@
 "Walking distance":"Gångsträcka",
 "shelf {0} mm below the top":"hylla {0} mm under ovansidan",
 "boards from front to back":"brädor från framkant till bakkant",
-"lines of {0} mm along the edges":"linjer på {0} mm längs kanterna"}
+"lines of {0} mm along the edges":"linjer på {0} mm längs kanterna",
+"for ever":"för alltid"}

@@ -64,4 +64,5 @@
 "Overhang at the short sides limited to {0} mm":"Överhänget på kortsidorna begränsat till {0} mm",
 "Overhang at the long sides limited to {0} mm":"Överhänget på långsidorna begränsat till {0} mm",
 "boards with a gap":"brädor med springa",
-"with dowels and glue":"med pluggar och lim"}
+"with dowels and glue":"med pluggar och lim",
+"short side {0} mm":"kortsida {0} mm"}

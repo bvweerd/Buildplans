@@ -51,7 +51,6 @@
 "against voles, mesh under the planter if needed.":"tegen woelmuizen eventueel gaas onder de bak.",
 "pre-drill near the end grain":"voorboren bij de kopse kant",
 "walls from {0} piece":"wanden uit {0} stuk",
-"working height {0} mm":"werkhoogte {0} mm",
 "drainage hole Ø{0} in the EPDM bottom":"afwateringsgat Ø{0} in de EPDM-bodem",
 "Planter too small for these posts.":"Bak te klein voor deze palen.",
 "EPDM on the wall":"EPDM op de wand",
@@ -62,4 +61,5 @@
 "Base panel {0} × {1} does not exist in preserved timber: decking {2} × {3} used.":"Baspanel {0} × {1} bestaat niet geïmpregneerd: trall {2} × {3} gebruikt.",
 "EPDM {0} mm in {1} piece {2} × {3} mm: base + walls, corners folded (do not cut), {4} mm over the top of the wall; holes Ø{5} in the base":"EPDM {0} mm uit {1} stuk {2} × {3} mm: bodem + wanden, hoeken gevouwen (niet knippen), {4} mm over de bovenkant van de wand; gaatjes Ø{5} in de bodem",
 "bottom + walls from {0} piece (holes in the bottom)":"bodem + wanden uit {0} stuk (gaatjes in de bodem)",
-"mid post with {0} short side boards":"middenpaal met {0} planken korte zijde"}
+"mid post with {0} short side boards":"middenpaal met {0} planken korte zijde",
+"short side {0} mm":"korte zijde {0} mm"}

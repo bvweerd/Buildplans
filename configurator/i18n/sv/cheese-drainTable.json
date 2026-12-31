@@ -6,7 +6,6 @@
 "rims and joists":"kantbalkar och bjälkar",
 "pour {0} footings under the posts (post base with anchor rod), set the posts {1} × {2} on them (the first and last in the end gable, instead of a gable stud) and bolt the beam ({3} × {4} × {5}, top at {6} mm) round the post on both sides":"gjut {0} plintar under stolparna (stolpsko med ankarstång), ställ stolparna {1} × {2} på dem (den första och den sista i gaveln, i stället för en gavelregel) och bulta balken ({3} × {4} × {5}, ovankant på {6} mm) på båda sidor om stolpen",
 "pour {0} footings under the posts (post base with anchor rod), set the posts {1} × {2} on them (the first and last against the inside of the end gable) and bolt the beam ({3} × {4} × {5}, top at {6} mm) round the post on both sides":"gjut {0} plintar under stolparna (stolpsko med ankarstång), ställ stolparna {1} × {2} på dem (den första och den sista mot gavelns insida) och bulta balken ({3} × {4} × {5}, ovankant på {6} mm) på båda sidor om stolpen",
-"working height {0} mm":"arbetshöjd {0} mm",
 "treat the foot with end-grain preservative":"behandla foten med ändträskydd",
 "about {0} mm below your elbow":"cirka {0} mm under armbågen",
 "rails bolted outside the legs":"reglar bultade utanpå benen",
@@ -42,4 +41,5 @@
 "Bearers under the top":"Bärreglar under skivan",
 "screws {0} × {1} in pre-drilled holes":"skruvar {0} × {1} i förborrade hål",
 "a perforated pan {0} mm deep in a closed one of {1} mm with a waste valve":"en perforerad kantin, {0} mm djup, i en tät på {1} mm med bottenventil",
-"slats from front to rear":"ribbor framifrån och bakåt"}
+"slats from front to rear":"ribbor framifrån och bakåt",
+"screwed from below through cleats":"skruvade underifrån genom hörnlister"}

@@ -16,7 +16,6 @@
 "Footings below the frost line":"Poeren onder de vorstgrens",
 "top planed along the roof slope":"bovenkant langs de dakhelling geschaafd",
 "from {0} × {1} planed to {2} mm high":"uit {0} × {1} geschaafd tot {2} mm hoog",
-"flat on the ground":"plat op de grond",
 "marten":"marter",
 "Snow on the roof":"Sneeuw op het dak",
 "top planed to the slope":"bovenkant op de helling geschaafd",
@@ -101,4 +100,5 @@
 "Jordbruksverket":"Jordbruksverket",
 "mesh on the outside":"gaas aan de buitenkant",
 "shut":"dicht",
-"the knuckle proud":"de knoop steekt uit"}
+"the knuckle proud":"de knoop steekt uit",
+"post {0} mm above it":"paal {0} mm erboven"}

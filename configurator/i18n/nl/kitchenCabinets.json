@@ -134,7 +134,6 @@
 "pantry cabinet, oven cabinet (drawers + oven recess) or cabinet for a built-in fridge, on adjustable legs with a plinth, anchored to the wall.":"voorraadkast, ovenkast (lades + ovennis) of kast voor een inbouwkoelkast, op stelpoten met een plint, aan de muur verankerd.",
 "free space in the corner":"vrije ruimte in de hoek",
 "of which {0} visible as filler strip":"waarvan {0} zichtbaar als paslat",
-"working height {0} mm":"werkhoogte {0} mm",
 "cut stiles and rails from MDF {0}, rout the groove {1} × {2} and the profile on the inner edge, dowel and glue the frame round the MDF {3} panel":"zaag stijlen en regels uit MDF {0}, frees de groef {1} × {2} en het profiel aan de binnenrand, deuvel en lijm het kader om het paneel MDF {3}",
 "cut them to size":"zaag ze op maat",
 "fix the side panels from inside.":"zet de zijpanelen van binnenuit vast.",
@@ -198,4 +197,6 @@
 "mounting plate on the side":"montageplaat op de zijkant",
 "rail on the wall":"regel aan de muur",
 "Lay the seat upside down on a blanket, put the frame on it and screw through the middle of the slots with a washer: hand tight, so the wood can move ± {0} mm per side with the seasons.":"Leg de zitting ondersteboven op een deken, zet het frame erop en schroef door het midden van de sleufgaten met een ring: handvast, zodat het hout met de seizoenen ± {0} mm per kant kan werken.",
-"Lay the top upside down on a blanket, put the frame on it and screw through the middle of the slots with a washer: hand tight, so the wood can move ± {0} mm per side with the seasons.":"Leg het blad ondersteboven op een deken, zet het frame erop en schroef door het midden van de sleufgaten met een ring: handvast, zodat het hout met de seizoenen ± {0} mm per kant kan werken."}
+"Lay the top upside down on a blanket, put the frame on it and screw through the middle of the slots with a washer: hand tight, so the wood can move ± {0} mm per side with the seasons.":"Leg het blad ondersteboven op een deken, zet het frame erop en schroef door het midden van de sleufgaten met een ring: handvast, zodat het hout met de seizoenen ± {0} mm per kant kan werken.",
+"Door guides":"Deurgeleiding",
+"guides":"geleidelatten"}

@@ -66,4 +66,5 @@
 "Overhang at the short sides limited to {0} mm":"Overstek aan de korte kanten begrensd op {0} mm",
 "Overhang at the long sides limited to {0} mm":"Overstek aan de lange kanten begrensd op {0} mm",
 "boards with a gap":"planken met een voeg",
-"with dowels and glue":"met deuvels en lijm"}
+"with dowels and glue":"met deuvels en lijm",
+"short side {0} mm":"korte zijde {0} mm"}

@@ -35,7 +35,6 @@
 "wrist height with arms hanging":"handledshöjd med hängande armar",
 "rails screwed onto the legs, top of glued beams, loose boards or sheet, with lower shelf.":"reglar skruvade på benen, skiva av limmade balkar, lösa brädor eller skiva, med underhylla.",
 "rip the edges straight ({0} mm per side), lay the boards with alternating growth rings, glue the joints and set {1} clamps alternately above/below.":"klyv kanterna raka ({0} mm per sida), lägg brädorna med växelvisa årsringar, limma fogarna och sätt {1} limtvingar växelvis över/under.",
-"working height {0} mm":"arbetshöjd {0} mm",
 "finish visible edges with a moulding (e.g. {0}×{1} planed) or round them over and varnish well.":"avsluta synliga kanter med en list (t.ex. {0}×{1} planhyvlad) eller runda dem och lacka väl.",
 "without ripping you get visible grooves in the glue lines.":"utan att klyva får du synliga spår i limfogarna.",
 "heavy machine {0} kg":"tung maskin {0} kg",
@@ -56,4 +55,5 @@
 "workbench of {0} mm":"arbetsbänk på {0} mm",
 "rails under the top":"reglar under skivan",
 "rails on the outside":"reglar på utsidan",
-"then the long rails":"sedan de långa reglarna"}
+"then the long rails":"sedan de långa reglarna",
+"short side {0} mm":"kortsida {0} mm"}

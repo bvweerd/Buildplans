@@ -7,7 +7,6 @@
 "child of {0} kg leaning on it":"kind van {0} kg leunt ertegen",
 "adult of {0} kg leaning on it":"volwassene van {0} kg leunt erop",
 "boards on a frame with a brace":"planken op een frame met een schoor",
-"Carbon monoxide":"Koolmonoxide",
 "Height of the worktop":"Hoogte van het werkblad",
 "bearer (at an angle), rafter through the wedge into the beam (at an angle), closing board":"ligger (schuin), spant door de wig in de balk (schuin), sluitplank",
 "stronger":"sterker",
@@ -18,7 +17,6 @@
 "bolster":"draagbalk",
 "Bolster":"Draagbalk",
 "top sawn to the slope":"bovenkant op de helling gezaagd",
-"about {0} kg each":"ongeveer {0} kg per stuk",
 "head sunk":"kop verzonken",
 "Heaviest carcass":"Zwaarste karkas",
 "an animal of {0} kg leaning on it":"een dier van {0} kg dat ertegen leunt",
@@ -175,4 +173,8 @@
 "only for the model and the drawings":"alleen voor het model en de tekeningen",
 "open, it is a shelf, a screen and a short canopy behind the cook.":"open is het een plank, een scherm en een korte luifel achter de kok.",
 "the cart stays the same":"de wagen blijft hetzelfde",
-"The lid is too heavy or too low for shop gas springs.":"Het deksel is te zwaar of te laag voor gasveren uit de winkel."}
+"The lid is too heavy or too low for shop gas springs.":"Het deksel is te zwaar of te laag voor gasveren uit de winkel.",
+"post {0} mm above it":"paal {0} mm erboven",
+"castors with brakes":"zwenkwielen met rem",
+"Door guides":"Deurgeleiding",
+"guides":"geleidelatten"}

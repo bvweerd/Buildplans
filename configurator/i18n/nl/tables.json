@@ -74,7 +74,6 @@
 "from leg to leg":"van poot tot poot",
 "reduce the overhang or choose thinner legs.":"verklein de overstek of kies dunnere poten.",
 "finish with cooking oil":"werk af met spijsolie",
-"working height {0} mm":"werkhoogte {0} mm",
 "bag of soil {0} kg ×{1}":"zak aarde {0} kg ×{1}",
 "apron {0} mm back from the outside of the leg":"zarge {0} mm terug van de buitenkant poot",
 "finish visible edges with a moulding (e.g. {0}×{1} planed) or round them over and varnish well.":"zichtbare randen afwerken met een lijst (bv. {0}×{1} planhyvlad) of afronden en goed lakken.",
@@ -108,4 +107,5 @@
 "Make two side frames: {0} legs + short apron (+ short lower rail), apron {1} mm back from the outside of the leg (spacer block). Glue and screw a corner block on the inside of each corner: {2} screws into the apron, {3} into the leg.":"Maak twee zijframes: {0} poten + korte zarge (+ korte onderregel), zarge {1} mm terug van de buitenkant poot (afstandsklosje). Lijm en schroef in elke hoek een hoekklos aan de binnenkant: {2} schroeven in de zarge, {3} in de poot.",
 "Overhang at the short sides limited to {0} mm":"Overstek aan de korte kanten begrensd op {0} mm",
 "Overhang at the long sides limited to {0} mm":"Overstek aan de lange kanten begrensd op {0} mm",
-"boards with a gap":"planken met een voeg"}
+"boards with a gap":"planken met een voeg",
+"short side {0} mm":"korte zijde {0} mm"}

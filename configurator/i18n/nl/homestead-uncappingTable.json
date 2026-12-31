@@ -5,7 +5,6 @@
 "thinner wood":"dunner hout",
 "rims and joists":"randbalken en balken",
 "for at least {0} m³":"voor minstens {0} m³",
-"working height {0} mm":"werkhoogte {0} mm",
 "Glue and screw base and top between the side panels (clamps, right angle), slide the back with glue in the groove and check the diagonals. Let it dry overnight.":"Lijm en schroef bodem en bovenblad tussen de zijwanden (lijmklemmen, haakse hoek), schuif de achterwand met lijm in de groef en controleer de diagonalen. Laat een nacht drogen.",
 "Glue and dowel base and top between the side panels (clamps, right angle), slide the back with glue in the groove and check the diagonals. Let it dry overnight.":"Lijm en deuvel bodem en bovenblad tussen de zijwanden (lijmklemmen, haakse hoek), schuif de achterwand met lijm in de groef en controleer de diagonalen. Laat een nacht drogen.",
 "treat the foot with end-grain preservative":"behandel de voet met kopshoutverduurzaming",
@@ -50,4 +49,6 @@
 "screws {0} × {1} in pre-drilled holes":"schroeven {0} × {1} in voorgeboorde gaten",
 "a perforated pan {0} mm deep in a closed one of {1} mm with a waste valve":"een geperforeerde bak van {0} mm diep in een dichte van {1} mm met een afvoerplug",
 "three quarters":"driekwart",
-"slats from front to rear":"latten van voor naar achter"}
+"slats from front to rear":"latten van voor naar achter",
+"post {0} mm above it":"paal {0} mm erboven",
+"screwed from below through cleats":"van onderaf door hoeklatten geschroefd"}

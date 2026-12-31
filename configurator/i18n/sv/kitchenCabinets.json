@@ -134,7 +134,6 @@
 "pantry cabinet, oven cabinet (drawers + oven recess) or cabinet for a built-in fridge, on adjustable legs with a plinth, anchored to the wall.":"förrådsskåp, ugnsskåp (lådor + ugnsnisch) eller skåp för en inbyggnadskyl, på ställbara ben med sockel, förankrat i väggen.",
 "free space in the corner":"fritt utrymme i hörnet",
 "of which {0} visible as filler strip":"varav {0} synligt som passbit",
-"working height {0} mm":"arbetshöjd {0} mm",
 "cut stiles and rails from MDF {0}, rout the groove {1} × {2} and the profile on the inner edge, dowel and glue the frame round the MDF {3} panel":"kapa stycken och tvärstycken av MDF {0}, fräs spåret {1} × {2} och profilen på innerkanten, plugga och limma ramen runt fyllningen MDF {3}",
 "cut them to size":"kapa dem till mått",
 "fix the side panels from inside.":"fäst täcksidorna inifrån.",
@@ -199,4 +198,6 @@
 "mounting plate on the side":"montageplatta på sidan",
 "rail on the wall":"regel på väggen",
 "Lay the seat upside down on a blanket, put the frame on it and screw through the middle of the slots with a washer: hand tight, so the wood can move ± {0} mm per side with the seasons.":"Lägg sitsen upp och ner på en filt, ställ ramen på den och skruva genom mitten av de avlånga hålen med en bricka: handdraget, så att träet kan röra sig ± {0} mm per sida med årstiderna.",
-"Lay the top upside down on a blanket, put the frame on it and screw through the middle of the slots with a washer: hand tight, so the wood can move ± {0} mm per side with the seasons.":"Lägg skivan upp och ner på en filt, ställ ramen på den och skruva genom mitten av de avlånga hålen med en bricka: handdraget, så att träet kan röra sig ± {0} mm per sida med årstiderna."}
+"Lay the top upside down on a blanket, put the frame on it and screw through the middle of the slots with a washer: hand tight, so the wood can move ± {0} mm per side with the seasons.":"Lägg skivan upp och ner på en filt, ställ ramen på den och skruva genom mitten av de avlånga hålen med en bricka: handdraget, så att träet kan röra sig ± {0} mm per sida med årstiderna.",
+"Door guides":"Dörrstyrning",
+"guides":"styrreglar"}

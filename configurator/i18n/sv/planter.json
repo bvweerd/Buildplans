@@ -51,7 +51,6 @@
 "against voles, mesh under the planter if needed.":"mot sorkar eventuellt nät under lådan.",
 "pre-drill near the end grain":"förborra vid ändträet",
 "walls from {0} piece":"väggar av {0} stycke",
-"working height {0} mm":"arbetshöjd {0} mm",
 "drainage hole Ø{0} in the EPDM bottom":"dräneringshål Ø{0} i EPDM-botten",
 "Planter too small for these posts.":"Lådan för liten för de här stolparna.",
 "EPDM on the wall":"EPDM på väggen",
@@ -62,4 +61,5 @@
 "Base panel {0} × {1} does not exist in preserved timber: decking {2} × {3} used.":"Baspanel {0} × {1} finns inte tryckimpregnerad: trall {2} × {3} används.",
 "EPDM {0} mm in {1} piece {2} × {3} mm: base + walls, corners folded (do not cut), {4} mm over the top of the wall; holes Ø{5} in the base":"EPDM {0} mm av {1} stycke {2} × {3} mm: botten + väggar, hörnen vikta (klipp inte), {4} mm över väggens överkant; hål Ø{5} i botten",
 "bottom + walls from {0} piece (holes in the bottom)":"botten + väggar av {0} stycke (hål i botten)",
-"mid post with {0} short side boards":"mittstolpe med {0} brädor på kortsidan"}
+"mid post with {0} short side boards":"mittstolpe med {0} brädor på kortsidan",
+"short side {0} mm":"kortsida {0} mm"}

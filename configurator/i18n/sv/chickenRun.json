@@ -16,7 +16,6 @@
 "Footings below the frost line":"Plintar under tjäldjupet",
 "top planed along the roof slope":"ovankanten hyvlad efter taklutningen",
 "from {0} × {1} planed to {2} mm high":"av {0} × {1} hyvlad till {2} mm höjd",
-"flat on the ground":"plant på marken",
 "marten":"mård",
 "Snow on the roof":"Snö på taket",
 "top planed to the slope":"ovansidan hyvlad till lutningen",
@@ -101,4 +100,5 @@
 "Jordbruksverket":"Jordbruksverket",
 "mesh on the outside":"nät på utsidan",
 "shut":"stängt",
-"the knuckle proud":"knuten sticker ut"}
+"the knuckle proud":"knuten sticker ut",
+"post {0} mm above it":"stolpen {0} mm ovanför"}

@@ -34,7 +34,6 @@
 "King block":"Nokblok",
 "wall height {0} mm":"wandhoogte {0} mm",
 "set the trimmers between the rafters, the fixed head rail above them, and make the window frame {0} × {1} with polycarbonate sheet.":"zet de raveelregels tussen de spanten, de vaste kopregel erboven, en maak het raamkader {0} × {1} met kanaalplaat.",
-"flat on the ground":"plat op de grond",
 "like Torsby":"zoals Torsby",
 "{max} hens (4 per m²), perch {stick} m ({n} hens), {nest} nest boxes":"{max} kippen (4 per m²), zitstok {stick} m ({n} kippen), {nest} legnesten",
 "{n} hens is too many for {opp} m² of coop (± 4 per m²): choose a larger coop or fewer hens.":"{n} kippen is te veel voor {opp} m² nachthok (± 4 per m²): kies een groter hok of minder kippen.",
@@ -200,4 +199,8 @@
 "overlay door with the frame on the inside":"opdekdeur met het frame aan de binnenkant",
 "perch upright":"staander zitstok",
 "Perch upright":"Staander zitstok",
-"bolted to the posts":"aan de palen gebout"}
+"bolted to the posts":"aan de palen gebout",
+"Partitions":"Tussenwanden",
+"Open partitions":"Open tussenwanden",
+"between the partitions":"tussen de tussenwanden",
+"Top of the partitions":"Bovenkant van de tussenwanden"}

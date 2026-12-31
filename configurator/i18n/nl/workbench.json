@@ -35,7 +35,6 @@
 "wrist height with arms hanging":"polshoogte bij hangende armen",
 "rails screwed onto the legs, top of glued beams, loose boards or sheet, with lower shelf.":"regels op de poten geschroefd, blad van verlijmde balken, losse planken of plaat, met onderplank.",
 "rip the edges straight ({0} mm per side), lay the boards with alternating growth rings, glue the joints and set {1} clamps alternately above/below.":"rip de randen recht ({0} mm per kant), leg de planken met afwisselende jaarringen, lijm de naden en zet {1} lijmklemmen afwisselend boven/onder.",
-"working height {0} mm":"werkhoogte {0} mm",
 "finish visible edges with a moulding (e.g. {0}×{1} planed) or round them over and varnish well.":"zichtbare randen afwerken met een lijst (bv. {0}×{1} planhyvlad) of afronden en goed lakken.",
 "without ripping you get visible grooves in the glue lines.":"zonder rippen krijg je zichtbare groeven in de lijmnaden.",
 "heavy machine {0} kg":"zware machine {0} kg",
@@ -56,4 +55,5 @@
 "workbench of {0} mm":"werkbank van {0} mm",
 "rails under the top":"regels onder het blad",
 "rails on the outside":"regels aan de buitenkant",
-"then the long rails":"dan de lange regels"}
+"then the long rails":"dan de lange regels",
+"short side {0} mm":"korte zijde {0} mm"}

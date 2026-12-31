@@ -34,7 +34,6 @@
 "King block":"Nockkloss",
 "wall height {0} mm":"vägghöjd {0} mm",
 "set the trimmers between the rafters, the fixed head rail above them, and make the window frame {0} × {1} with polycarbonate sheet.":"sätt växlarna mellan takstolarna, det fasta överstycket ovanför, och bygg fönsterramen {0} × {1} med kanalplast.",
-"flat on the ground":"plant på marken",
 "like Torsby":"som Torsby",
 "{max} hens (4 per m²), perch {stick} m ({n} hens), {nest} nest boxes":"{max} höns (4 per m²), sittpinne {stick} m ({n} höns), {nest} värpholkar",
 "{n} hens is too many for {opp} m² of coop (± 4 per m²): choose a larger coop or fewer hens.":"{n} höns är för många för {opp} m² hönshus (± 4 per m²): välj ett större hus eller färre höns.",
@@ -200,4 +199,8 @@
 "overlay door with the frame on the inside":"utanpåliggande dörr med ramen på insidan",
 "perch upright":"stolpe sittpinne",
 "Perch upright":"Stolpe sittpinne",
-"bolted to the posts":"bultad i stolparna"}
+"bolted to the posts":"bultad i stolparna",
+"Partitions":"Mellanväggar",
+"Open partitions":"Öppna mellanväggar",
+"between the partitions":"mellan mellanväggarna",
+"Top of the partitions":"Mellanväggarnas övre del"}
