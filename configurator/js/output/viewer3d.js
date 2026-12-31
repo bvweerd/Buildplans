@@ -27,7 +27,7 @@ function partGroup(d, cat, lineMaterial) {
     geo.translate(c.x, c.y, c.z);
     strokeLine.length = 0;
   }
-  const colour = new THREE.Color(d.kind === 'cladding' ? d.colour : cat.colour(d.group));
+  const colour = new THREE.Color(d.kind === 'cladding' ? d.colour : d.colour ?? cat.colour(d.group));
   const hsl = {}; colour.getHSL(hsl);
   colour.setHSL(hsl.h, hsl.s, hsl.l * (0.94 + (((d.pos ?? 0) * 37) % 10) / 100));
   // see-through cladding (glass, multiwall sheet): d.seeThrough = opacity 0…1

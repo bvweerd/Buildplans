@@ -5,7 +5,7 @@
 // under (timber under the bottom rails that the screws may use, default 115); extraAt: more studs in the front and rear.
 import { axes, distribution } from './basis.js';
 import { framedDoor } from './door.js';
-import { leanRoof } from './leanRoof.js';
+import { eavesBlocking, leanRoof } from './leanRoof.js';
 import { casingBoards, smallFrame, studs, uprightBoards } from './smallWall.js';
 
 const TB = 20, S = 45, KV = { groups: ['structural'] };
@@ -63,15 +63,7 @@ export function shellRoof(k, { front = 280, rear = 120 } = {}) {
   for (const x of xs) for (const s of [-1, 1]) for (const e of [-9, 9]) { const y = s * (Y - S / 2) + e; b.screw({ pos: [x + S / 2 + e, y, zR(y) + hv], dir: [0, 0, -1], through: hv, receive: S, insertion: 38, type: 'structuralScrew6', label: 'rafter–top rail (from above)' }); }
   // end rafters also on the sloping rails of the side walls
   for (const x of [xs[0], xs.at(-1)]) for (const f of [-0.5, 0.5]) { const y = f * Y; b.screw({ pos: [x + S / 2, y, zR(y) + hv], dir: [0, 0, -1], through: hv, receive: S / ca, insertion: 38, type: 'structuralScrew6', label: 'end rafter–sloping top rail (from above)' }); }
-  for (let i = 0; i + 1 < xs.length; i++) for (const [s, z] of [[-1, ZF], [1, ZR]]) {
-    const a = xs[i] + S, c = xs[i + 1], y = s * (Y - S / 2);
-    const ya = y - S / 2, zt = z + 70 - S * k.ta, up = [0, 0, -S * k.ta], o = [0, 0, 0];   // underside planed like the top of the rail
-    b.part({ name: 'Eaves blocking', section: '45x70', ...KV, poly: [[a, ya, zR(ya)], [c, ya, zR(ya)], [c, ya, zt], [a, ya, zt]], translate: [up, up, o, o], n: [0, 1, 0], as: [1, 0, 0], w: 70, remark: 'between the rafters on the top rail; staple insect mesh over the slit above it' });
-    for (const f of [0.2, 0.8]) b.screw({ pos: [a + f * (c - a), y, zt], dir: [0, 0, -1], through: zt - zR(y), receive: S, insertion: 32, type: 'structuralScrew5', label: 'blocking–top rail' });
-    // the slit above the block, on its outer face
-    const yo = s * Y, zo = zt - (s > 0 ? S * k.ta : 0), zr = zR(yo) + hv - 1;
-    b.cladding({ name: 'Insect mesh', poly: [[a, yo, zo - 15], [c, yo, zo - 15], [c, yo, zr], [a, yo, zr]], n: [0, s, 0], as: [1, 0, 0], t: 1, colour: '#8b8f92', kg: 0 });
-  }
+  for (let i = 0; i + 1 < xs.length; i++) for (const [s, z] of [[-1, ZF], [1, ZR]]) eavesBlocking(b, { xs: xs.slice(i, i + 2), ya: s * (Y - S / 2) - S / 2, s, zt: z + 70 - S * k.ta, zR, hv, bev: S * k.ta, ...KV });
   b.article('insectMesh', Math.ceil(4 * X * 0.15 / 1e2) / 10, 'over the slits under the roof at the front and rear');
 }
 

@@ -151,7 +151,7 @@ function stayForce({ kg, cw }, sA, sL) {
 }
 
 /** Bar between two points in a plane of constant x (display). len: only the first part of it. */
-function rod(b, p, q, w, colour, name, len = undefined, t = w) {
+export function rod(b, p, q, w, colour, name, len = undefined, t = w) {
   const d = [0, q[1] - p[1], q[2] - p[2]], L = Math.hypot(...d), e = d.map((x) => x / L), m = [0, -e[2] * w / 2, e[1] * w / 2], E = p.map((x, i) => x + e[i] * Math.min(L, len ?? L));
   const at = (c, f) => [c[0] - t / 2, c[1] + f * m[1], c[2] + f * m[2]];
   b.cladding({ name, poly: [at(p, -1), at(E, -1), at(E, 1), at(p, 1)], n: [1, 0, 0], as: e, t, colour });
