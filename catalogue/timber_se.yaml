@@ -338,6 +338,19 @@ sheets:
       15: [[1220, 2440], [1525, 1525]]
       18: [[1220, 2440], [1525, 1525]]
     price_per_m2: {12: 330, 15: 400, 18: 470}
+  filmFacedPlywood:
+    name: Film-faced plywood (exterior glue, smooth phenolic film on both sides)
+    name_sv: Formplywood
+    source: Bauhaus Formplywood Basic Twin 21 x 1200 x 2500, 1495 kr, 2026-12
+    colour: "#5a4334"
+    density_kg_m3: 600
+    offcuts: true   # narrow pieces are also sawn from the offcut behind a wide one
+    thicknesses: [21]
+    formats_per_thickness:
+      21: [[1200, 2500]]
+    price_per_m2: {21: 498}
+    referencePrices_sek_2026:
+      21x1200x2500: 1495
 
 roundTimber:
   name_sv: Rundstav (furu/bok)

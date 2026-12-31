@@ -168,6 +168,16 @@ export function makeCutPlan(partsList, cat, stockList = []) {
 }
 
 // ---------- sheet plan ----------
+/** Puts piece s in the offcut at the end of strip x, side by side with others of at most the same length. */
+function inOffcut(x, s, fl, kerf) {
+  const c = x.column ?? { offset: x.used, l: s.l, b: 0 };
+  if (c.offset + s.l > fl + 1e-6 || s.l > c.l + 1e-6 || c.b + s.b > x.b + 1e-6) return false;
+  x.pieces.push({ ...s, offset: c.offset, offsetB: c.b });
+  if (!x.column) x.used += s.l + kerf;
+  x.column = { ...c, b: c.b + s.b + kerf };
+  return true;
+}
+
 function makeSheetPlan(partsList, cat) {
   const kerf = cat.sawCut;
   const groups = new Map();
@@ -180,6 +190,7 @@ function makeSheetPlan(partsList, cat) {
   for (const g of groups.values()) {
     // formats [width, length]
     const formats = cat.sheetFormats(g.kind, g.thickness);
+    const stack = cat.sheet(g.kind)?.offcuts;    // dear sheet: narrow pieces also side by side in the offcut behind a wide one
     const stripsModel = cat.sheetIsStrips(g.kind); // plywood: strips side by side from one sheet
     if (stripsModel) {
       // plywood: make strips per format (per width, lengths FFD), then divide strips of different widths side by side over the
@@ -194,6 +205,7 @@ function makeSheetPlan(partsList, cat) {
         for (const [sb, list] of perB) {
           const own = [];
           for (const s of list) {
+            if (stack && strips.some((x) => inOffcut(x, s, fl, kerf))) continue;
             let st = own.find((x) => x.used + s.l <= fl + 1e-6);
             if (!st) { st = { b: sb, used: 0, pieces: [] }; own.push(st); }
             st.pieces.push({ ...s, offset: st.used }); st.used += s.l + kerf;
