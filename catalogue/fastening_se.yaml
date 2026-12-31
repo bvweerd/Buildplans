@@ -538,6 +538,8 @@ hardware:   # Byggmax 2026-11-30 (krok-och-ogla, katting, vinkeljarn); "från" p
   stableGuide: {name: "Floor guide for a stable sliding door", name_sv: "Golvstyrning för stalldörr", price_st: 149, remark: "estimate 2026-12-31"}
   stableLatch: {name: "Stable latch with spring and keeper, safe for horses", name_sv: "Boxlås med fjäder och bleck, hästsäkert", price_st: 249, remark: "estimate 2026-12-31 (Habo 5210 bolt 192 kr)"}
   stableHinge: {name: "Hinge plate for a stable door with pin Ø16, bolted", name_sv: "Gångjärn för boxdörr med tapp Ø16, bultat", price_st: 179, remark: "estimate 2026-12-31"}
+  sjoelDiscs: {name: "Sjoelbak discs, beech Ø52 × 13 mm, set of 30", name_sv: "Sjoelbrickor av bok Ø52x13 mm, 30 st", price_st: 390, remark: "estimate 2026-12-31 (about 35 euro in Dutch game shops); size from the regulations of the Dutch federation"}
+  slidingWax: {name: "Silicone spray for shuffleboards", name_sv: "Silikonspray för shuffleboard, burk", price_st: 89, remark: "estimate 2026-12-31"}
 
 other:
   glueLine_outside: {name: "Exterior wood glue D3", content_ml: 750, price: 79.95, ml_per_connection: 5}

@@ -208,6 +208,7 @@ export const SEARCH_WORDS = {
   footballGoal: { en: 'football goal with ground anchors, soccer goal, net, goalposts', nl: 'voetbaldoel met grondankers, voetbalgoal, doeltje, net', sv: 'fotbollsmål med markförankring, målbur, nät' },
   sledge: { en: 'sledge for children or firewood, sled, toboggan, winter', nl: 'slee voor kinderen of brandhout, sleetje, houtslee, winter', sv: 'kälke för barn eller ved, pulka, vedkälke, släde, vinter' },
   pizzaOvenStand: { en: 'stand for a pizza oven, pizza oven table, outdoor oven, dome oven, wood-fired oven', nl: 'onderstel voor een pizzaoven, pizzaoventafel, buitenoven, koepeloven, houtoven', sv: 'pizzaugnsbord, bord till pizzaugn, vedugn, kupolugn, stativ för ugn, utekök' },
+  sjoelbak: { en: 'Dutch shuffleboard, sjoelbak, sjoelen, shuffleboard table, table shuffleboard, disc game, game table', nl: 'sjoelbak, sjoelen, sjoeltafel, sjoelschijven, schuifspel, spel', sv: 'shuffleboard, holländskt shuffleboard, sjoelbak, sjoelen, spelbord, brickspel, bordsspel' },
   tableTennisTable: { en: 'table tennis table for outdoors, ping pong table, net', nl: 'tafeltennistafel voor buiten, pingpongtafel, net', sv: 'pingisbord för utomhusbruk, bordtennisbord, pingpong, nät' },
   nightstand: { en: 'bedside table, night stand', nl: 'nachtkastje, nachttafel', sv: 'sängbord, nattduksbord' },
   chestOfDrawers: { en: 'chest of drawers, dresser', nl: 'ladekast, commode', sv: 'byrå, lådhurts' },
