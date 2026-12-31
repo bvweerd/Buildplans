@@ -12,5 +12,6 @@ import longTimberRack from './longTimberRack.js';
 import sheetCart from './sheetCart.js';
 import workshopStool from './workshopStool.js';
 import benchHook from './benchHook.js';
+import sawmillGuide from './sawmillGuide.js';
 
-export const designs = [foldDownBench, assemblyTable, machineStand, sandingTable, sharpeningStation, chargingStation, partsCabinet, toolCaseRack, longTimberRack, sheetCart, workshopStool, benchHook];
+export const designs = [foldDownBench, assemblyTable, machineStand, sandingTable, sharpeningStation, chargingStation, partsCabinet, toolCaseRack, longTimberRack, sheetCart, workshopStool, benchHook, sawmillGuide];

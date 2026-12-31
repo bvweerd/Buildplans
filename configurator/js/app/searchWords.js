@@ -360,6 +360,7 @@ export const SEARCH_WORDS = {
   roundSideTable: { en: 'round side table, bedside table, lamp table, three legs, tripod table', nl: 'rond bijzettafeltje, ronde bijzettafel, driepoot, lamptafel', sv: 'runt sidobord, lampbord, trebent bord' },
   roundGardenTable: { en: 'round garden table, patio table, terrace table', nl: 'ronde tuintafel, terrastafel, ronde buitentafel', sv: 'runt trädgårdsbord, runt utebord, altanbord' },
   roundPicnicTable: { en: 'round picnic table, picnic bench, 8 seats, garden', nl: 'ronde picknicktafel, picknickbank, 8 personen, tuin', sv: 'runt picknickbord, bänkbord, 8 personer, rastbord' },
+  sawmillGuide: { en: 'log bed, first-cut guide and drying stack, chainsaw mill, milling logs, sawmill, drying lumber, stickers, air drying boards', nl: 'stambed, geleider voor de eerste snede en droogstapel, planken zagen met een kettingzaag, stammen zagen, zagerij, hout drogen, stapellatten', sv: 'stockbädd, styrning för första snittet och torkstapel, motorsågverk, såga egna brädor, kedjesågverk, virkestorkning, strö' },
   benchHook: { en: 'bench hook and shooting board, hand saw, plane, jig', nl: 'zaaghaak en schaafplank, schaafbord, handzaag, hulpstuk', sv: 'sågstöd och stötlåda, handsåg, hyvel, stötbräda' },
 
   // Welded steel
