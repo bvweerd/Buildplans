@@ -38,13 +38,13 @@ export function workTable(b, { X, Y, H, top = '45x95', topGroups = ['structural'
   return { zt, t, yi, us, legs: { u: X - RAIL - LEG / 2, v: yi - LEG / 2 } };
 }
 
-/** Slatted shelf between the legs, on cleats against the long rails (k: b, A, X, Y, yi); zt: top of the rails. */
-export function slattedShelf({ b, A, X, Y, yi }, zt) {
+/** Slatted shelf between the legs, on cleats against the long rails (k: b, A, X, Y, yi; outside: treated timber); zt: top of the rails. */
+export function slattedShelf({ b, A, X, Y, yi, outside = false }, zt) {
   const u1 = X - END - 6;
-  const cleats = [-1, 1].map((d) => cornerCleat(A, { name: 'Shelf cleat', u0: -u1, u1, v: d * yi, side: -d, z: zt, outside: false, receive: RAIL, label: 'corner cleat–shelf rail (+ glue)' }));
+  const cleats = [-1, 1].map((d) => cornerCleat(A, { name: 'Shelf cleat', u0: -u1, u1, v: d * yi, side: -d, z: zt, outside, receive: RAIL, label: 'corner cleat–shelf rail (+ glue)' }));
   b.begin('Shelf', 'slats from front to rear between the legs, screwed from below');
   for (const q of distribution(-u1, u1, 70, 18, 'equal')) {
-    A.block('Shelf slat', '28x70', [q.a0, -Y, zt], [q.a1, Y, zt + T], { groups: ['batten'], rip: q.rip, ripCuts: q.rip ? 1 : 0, visible: 'upper' });
+    A.block('Shelf slat', '28x70', [q.a0, -Y, zt], [q.a1, Y, zt + T], { groups: [outside ? 'pressureTreated' : 'batten'], rip: q.rip, ripCuts: q.rip ? 1 : 0, visible: 'upper' });
     for (const c of cleats) for (const u of [q.a0 + 16, q.a1 - 16]) c.lower(u, { receive: T, label: 'slat–cleat (from below)' });
   }
   b.end();
