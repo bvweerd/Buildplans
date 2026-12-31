@@ -72,6 +72,7 @@ export const SEARCH_WORDS = {
   birdFeeder: { en: 'bird feeder with roof on a post, bird table, birds', nl: 'vogelvoederhuis met dak op een paal, voederplank, vogels', sv: 'fågelbord med tak på stolpe, fågelmatare, fåglar' },
   catTree: { en: 'cat scratching post, cat tree, cat', nl: 'krabpaal, kattenpaal, kattenboom, kat, poes', sv: 'klösträd, katt, klösstolpe' },
   beehive: { en: 'beehive, bees', nl: 'bijenkast, bijen, imker', sv: 'bikupa, bin, biodling, lågnormal' },
+  beeShelter: { en: 'bee shelter, apiary, bee house, hive stand with roof, beekeeping, rain cover for hives', nl: 'bijenstal voor een rij kasten, bijenstal, bijenhuis, bijenkasten overdekt, kastenstandaard, imker', sv: 'bipaviljong, tak över bikupor, bigård, bihus, kupställning, biodling' },
   rabbitHutch: { en: 'rabbit hutch with run, rabbits, guinea pig', nl: 'konijnenhok met ren, konijn, konijnen, cavia', sv: 'kaninbur med rastgård, kanin, kaninhus, marsvin' },
   fieldShelter: { en: 'field shelter for sheep or goats, animal shelter', nl: 'schuilstal voor schapen of geiten, weidehut, schaap, geit', sv: 'ligghall för får och getter, vindskydd för djur, get' },
   hayRack: { en: 'hay rack, hay feeder, sheep, goats, horse', nl: 'hooiruif, hooi, ruif', sv: 'höhäck med tak, hö, foderhäck' },
