@@ -355,6 +355,9 @@ hardware:   # Byggmax 2026-11-30 (krok-och-ogla, katting, vinkeljarn); "från" p
   cupHook:     {name: "Cup hook, brass-plated, 25 mm", name_sv: "Skruvkrok mässing 25 mm", price_st: 3, remark: "estimate 2026-12-27; sold in packs of 10"}
   pivotWasher: {name: "Washer M8 between two turning legs, each", name_sv: "Bricka M8 mellan benen, styck", price_st: 1, remark: "estimate 2026-12-27; 2 mm, as under the nut"}
   feltPads:    {name: "Self-adhesive felt pads, sheet", name_sv: "Möbeltassar filt, ark", price_st: 29, remark: "estimate 2026-12-27"}
+  springHinge100: {name: "Spring hinge 100 mm, self-closing, galvanised, each", name_sv: "Gångjärn med fjäder 100 mm, förzinkat", price_st: 30, remark: "Bauhaus 2026-12-31 (Suki 29.95 kr)"}
+  springBolt80: {name: "Spring-loaded slide bolt 60–80 mm with keeper", name_sv: "Fjäderbelastad skjutregel 60–80 mm med slutbleck", price_st: 59, remark: "estimate 2026-12-31 (a plain slide bolt is 54 kr at Hornbach)"}
+  acrylicSheet5: {name: "Acrylic sheet 5 mm, clear, 500 × 750 mm", name_sv: "Akrylskiva 5 mm klar, 500 × 750 mm", price_st: 399, remark: "estimate 2026-12-31 (Bauhaus 750 × 1000: 799 kr)"}
 
   # welded steel – estimates 2026-12-30, no shop prices looked up
   weldWire:    {name: "Welding wire 0.8 mm for steel, reel of 0.9 kg (without gas)", name_sv: "Svetstråd 0,8 mm, rulle 0,9 kg", price_st: 149, remark: "estimate 2026-12-30"}

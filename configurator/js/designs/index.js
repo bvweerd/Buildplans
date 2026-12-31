@@ -22,6 +22,7 @@ import { designs as gardenAndPlay } from './gardenAndPlay.js';
 import sunLounger from './sunLounger.js';
 import bunkBed from './bunkBed.js';
 import { designs as innerStairs } from './innerStairs.js';
+import stairGate from './stairGate.js';
 import partitionWall from './partitionWall.js';
 import slidingDoor from './slidingDoor.js';
 import wainscoting from './wainscoting.js';
@@ -128,7 +129,7 @@ export const designs = [
   sideTable, tvUnit, coffeeTableFlap, slimChair,
   ...homeFurniture,
   wineRack, wallWineRack, foldingSawhorse,
-  ...innerStairs, partitionWall, slidingDoor, wainscoting, timberFloor, eavesCupboard,
+  ...innerStairs, stairGate, partitionWall, slidingDoor, wainscoting, timberFloor, eavesCupboard,
   ...tables, ...chairs,
   ...farmAnimals,
   ...cabinets,
