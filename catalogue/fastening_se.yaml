@@ -469,6 +469,10 @@ hardware:   # Byggmax 2026-11-30 (krok-och-ogla, katting, vinkeljarn); "från" p
   sanitarySealant: {name: "Sanitary silicone, tube", name_sv: "Sanitetssilikon, patron", price_st: 79, remark: "estimate 2026-12-31"}
   wasteValve: {name: "Waste valve 1½\" with strainer and plug, stainless", name_sv: "Bottenventil 1½\" med sil och propp, rostfri", price_st: 129, remark: "estimate 2026-12-31 (DIY store)"}
   bucketFood: {name: "Food-grade bucket 12 l", name_sv: "Livsmedelsgodkänd hink 12 l", price_st: 49, remark: "estimate 2026-12-31"}
+  # sheep handling pen
+  strapHinge300: {name: "Strap hinge 300 mm with hook bolt M12, hot-dip galvanised", name_sv: "Grindgångjärn 300 mm med gånghake M12, varmgalvaniserat", price_st: 129, remark: "estimate 2026-12-31"}
+  backPole: {name: "Round pole Ø33 mm, 1 m, hardwood or pine", name_sv: "Rundstav Ø33 mm, 1 m", price_st: 66, remark: "Bauhaus 2026-12-23 (Moelven ø33 × 2400, 159 kr)"}
+  hurdleCoupling: {name: "Hurdle coupling: four eye screws and a drop pin", name_sv: "Koppling för fårgrind: fyra öglor och en sprint", price_st: 45, remark: "estimate 2026-12-31"}
 
 other:
   glueLine_outside: {name: "Exterior wood glue D3", content_ml: 750, price: 79.95, ml_per_connection: 5}

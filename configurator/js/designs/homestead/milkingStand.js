@@ -1,9 +1,9 @@
 // Milking stand for goats and sheep: a deck on a leg frame with a head gate. The gate is one fixed and one turning bar between two
 // pairs of rails; a pin through the upper rails holds the turning bar.
 import { axes, layer } from '../../blocks/basis.js';
+import { headGate } from '../../blocks/headGate.js';
 import { legFrame } from '../../blocks/legFrame.js';
 import { finishParameter, number } from '../../blocks/parameters.js';
-import { roundShape } from '../../blocks/roundShape.js';
 
 const T = 28, UP = 45, UW = 70, R = 28, RW = 70;           // deck; upright 45 × 70; gate rails 28 × 70
 const KINDS = {
@@ -38,23 +38,9 @@ export default {
 
 /** Uprights bolted to the front end rail, two pairs of rails with the neck bars between them. */
 function gate(b, { X, Y, H, zt, a }) {
-  const yu = Y - 45, z1 = H + a.throat, z2 = z1 + 430, top = z2 + RW + 60, x0 = X, x1 = X + UP;
+  const yu = Y - 45, z1 = H + a.throat, z2 = z1 + 430, top = z2 + RW + 60, x0 = X;
   b.begin('Head gate', 'two uprights, two pairs of rails, one fixed and one turning bar');
-  for (const s of [-1, 1]) b.block({ name: 'Gate upright', section: '45x70', min: [x0, Math.min(s * yu, s * (yu - UW)), 70], max: [x1, Math.max(s * yu, s * (yu - UW)), top], chamfer: { direction: [0, 0, 1], size: 15 } });
-  for (const [z, name] of /** @type {[number, string][]} */ ([[z1, 'Lower gate rail'], [z2, 'Upper gate rail']])) for (const e of [-1, 1]) {
-    const xa = e < 0 ? x0 - R : x1;
-    b.block({ name, section: '28x70', min: [xa, -yu, z], max: [xa + R, yu, z + RW], remark: 'round over the edges' });
-    for (const s of [-1, 1]) for (const [dy, dz] of e < 0 ? [[-18, 18], [18, 52]] : [[-18, 52], [18, 18]]) b.screw({ pos: [e < 0 ? xa : xa + R, s * (yu - UW / 2) + dy, z + dz], dir: [-e, 0, 0], through: R, receive: UP, insertion: 32, type: 'deckScrew', label: 'gate rail–upright' });
-  }
-  // neck opening in the middle: the fixed bar on one side, the turning one on the other
-  const n = a.neck / 2, bar = (name, y, extra = {}) => b.block({ name, section: '45x70', min: [x0, y, z1 - 60], max: [x1, y + UW, z2 + RW + 60], remark: 'round over the edges well', ...extra });
-  bar('Fixed neck bar', -n - UW);
-  for (const z of [z1, z2]) for (const e of [-1, 1]) for (const [dy, dz] of e < 0 ? [[-18, 18], [18, 52]] : [[-18, 52], [18, 18]]) b.screw({ pos: [e < 0 ? x0 - R : x1 + R, -n - UW / 2 + dy, z + dz], dir: [-e, 0, 0], through: R, receive: UP, insertion: 32, type: 'deckScrew', label: 'gate rail–fixed bar' });
-  bar('Turning neck bar', n);
-  b.bolt({ pos: [x0 - R, n + UW / 2, z1 + RW / 2], dir: [1, 0, 0], clamp: UP + 2 * R, d: 10, label: 'pivot of the neck bar (do not tighten; second nut)' });
-  b.hole({ pos: [x0 - R, n + UW / 2, z2 + RW / 2], dir: [1, 0, 0], d: 13, L: UP + 2 * R, label: 'pin that closes the gate' });
-  roundShape(b, 'Gate pin', [x0 - R - 25, n + UW / 2, z2 + RW / 2], 0, 6, UP + 2 * R + 50, '#8d9296');
-  b.article('stemPin', 1, 'through the upper gate rails and the turning bar; tie it to the gate with a cord');
+  headGate(b, { x0, yu, zu: 70, z1, neck: a.neck, top });
   b.end();
   for (const s of [-1, 1]) for (const z of [zt - 57, 105]) b.bolt({ pos: [X + UP, s * (yu - UW / 2), z], dir: [-1, 0, 0], clamp: UP + 45 + 70, d: 8, label: 'gate upright–end rail–leg' });
   return { yu, top };

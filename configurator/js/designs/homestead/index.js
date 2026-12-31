@@ -1,5 +1,6 @@
 // Designs for people who grow, keep and make their own food: animals, keeping and processing the harvest, water and warmth.
 import milkingStand from './milkingStand.js';
+import sheepHandling from './sheepHandling.js';
 import hayBox from './hayBox.js';
 import jarShelf from './jarShelf.js';
 import wormBin from './wormBin.js';
@@ -32,4 +33,4 @@ import batteryCabinet from './batteryCabinet.js';
 import compostToilet from './compostToilet.js';
 import rootCellar from './rootCellar.js';
 
-export const designs = [milkingStand, hayBox, jarShelf, wormBin, brooder, incubator, butcherTable, poultryTable, fruitPress, fruitMill, threshingBox, winnower, threshingMachine, grainDryer, grainMill, seedDrill, wheelHoe, butterChurn, rootCutter, uncappingTable, honeyExtractor, compostSieve, feedTrough, solarDryer, smoker, chickenTractor, pigHouse, rainTower, solarCollector, batteryCabinet, compostToilet, rootCellar];
+export const designs = [milkingStand, sheepHandling, hayBox, jarShelf, wormBin, brooder, incubator, butcherTable, poultryTable, fruitPress, fruitMill, threshingBox, winnower, threshingMachine, grainDryer, grainMill, seedDrill, wheelHoe, butterChurn, rootCutter, uncappingTable, honeyExtractor, compostSieve, feedTrough, solarDryer, smoker, chickenTractor, pigHouse, rainTower, solarCollector, batteryCabinet, compostToilet, rootCellar];

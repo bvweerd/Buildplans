@@ -1,4 +1,4 @@
-// Slaughter and plucking table for chickens: killing cones hang over stainless pans with a drain to a bucket, beside them a washable
+// Slaughter and plucking table for poultry: killing cones hang over stainless pans with a drain to a bucket, beside them a washable
 // worktop with a splash back and hooks for plucking, and a low stand for the scalding pan.
 // Law: SJVFS 2020:22 (reprint of 2019:8) chapter 5 section 1 (cones allowed), 7 sections 3 and 18 (stunning), 8 section 3 (bleeding).
 import { axes, cornerCleat, distribution } from '../../blocks/basis.js';
@@ -16,7 +16,7 @@ const TOPS = {
 const HOOKS = 1780, TOP = 1850;
 
 export default {
-  id: 'poultryTable', name: 'Slaughter and plucking table for chickens', sv: 'Slakt- och plockbord för höns', category: 'Animals', outside: false,
+  id: 'poultryTable', name: 'Slaughter and plucking table for poultry', sv: 'Slakt- och plockbord för höns', category: 'Animals', outside: false,
   description: 'One place for the whole job when you keep chickens for your own table: killing cones over pans with a drain, a washable worktop with a splash back, hooks to pluck at eye level and a stand for the scalding pan.',
   parameters: [
     { id: 'pans', label: 'Killing cones (each over its own pan)', group: 'Dimensions', type: 'number', min: 1, max: 3, step: 1, defaultValue: 2 },
