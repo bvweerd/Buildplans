@@ -47,7 +47,7 @@ same result (`configurator/js/app/migrate.js`, `tests/links.test.mjs`). Never ed
    check is green. Compare with the same thing online (Byggmax, Bauhaus, IKEA, byggbeskrivning); deviate only on purpose.
    Check in the UI too: drawings legible, nothing outside the sheet, every choice changes the preview, longest texts in
    Dutch and Swedish fit. Every assembly you make separately has its own drawing (`b.begin`/`b.end`).
-4. **Before every commit** `npm run quick`: types, layers, translation, unit tests, and check, snapshot, manual and model texts
+4. **Before every commit** a code review (below) and `npm run quick`: types, layers, translation, unit tests, and check, snapshot, manual and model texts
    for the designs the change touches (shared code: all of them). CI runs everything for every design; not through a pipe.
    After a new or renamed design `npm run register`; after any change of timber `npm run timber`; when `tests/pages.test.mjs` says so `npm run pages`; after a UI change `npm run uitest`; after a
    change to the manual, steps or assemblies `npm run manualcheck`, also with `UI_LANG=nl` and `UI_LANG=sv`. At the defaults
@@ -55,6 +55,21 @@ same result (`configurator/js/app/migrate.js`, `tests/links.test.mjs`). Never ed
 5. **A deliberate design change**: first the code commit, then `npm run snapshot -- --update` in its own commit that names
    the changed designs. Look into a difference with `node tools/snapshot.mjs --show <id> <case>`.
 6. `main` is the live site (GitHub Pages); refactoring branches are merged by the owner. Report what the review found and what you changed.
+
+## Code review
+
+Every change gets a code review before it is merged or handed over, also a small one and also one made by an agent. A green
+test run is not a review: the first one of the stock and Nextcloud parts found 26 defects that every test had let through.
+
+- **By somebody else than the maker**: a fresh agent (`/code-review`) or a person, who reads the whole diff and the files around
+  it, not a summary. A large change is split by part (storage, stock, designs), with a reviewer for each.
+- **Look for what tests do not see**: data that is lost, doubled or mixed between devices, tabs or people; a failure nobody is
+  told about; old links and files that no longer open; wrong counts and units; input from outside that ends up as HTML.
+- **A new or changed design** is read as a carpenter and a parent would: can it be made in the order of the steps and can
+  every screw still be reached, does it work and can it be moved, what happens with children, glass, wind and tipping.
+- **Prove a finding** with a short script or a setting that shows the wrong result. Fix the cause, and add a test that fails
+  before the fix. Test data is not made to fit the code: write the expected result down first.
+- **Report** what was found, what was fixed, and what was left and why. Nothing serious stays open.
 
 ## Guards: lessons from the owner's feedback
 
@@ -155,6 +170,8 @@ Check them before you deliver a design. `[auto]` = checked by `analysis/verify.j
   strip) with a bracket inside.
 - **What is heavy and used in more than one place moves** (threshing machine, 160 kg): two wheels at the heavy end that hang free
   in use, handles at the other end; it stands on its legs, never on castors, and no leg lies beyond the axle.
+- **Moving is worked out** (`blocks/moving.js`): one person lifts up to 25 kg. Above that first wheels or a lever that sets it on
+  wheels, then loose halves; "carry it with three people" is no answer. Where people play, the levers are loose.
 - **Flat door**: frame + ribs ≤ 200 mm under hardboard, or EPS/PIR 30 mm between ribs ≤ 600 mm with expanding PU glue; sheet
   ≤ 2 mm play per side.
 
