@@ -260,8 +260,8 @@ function strengthAndInfo(p, b, k) {
   b.size('upper', [-L / 2, -B / 2, 0], [-L / 2, B / 2, 0], 'v', 'left', 0);
 
   b.step('Cut the side boards and posts to length. Short side boards are 2 × board thickness shorter than the width.');
-  b.step('For each short side screw the boards onto two corner posts (2 screws per board per post, pre-drill near the end grain).');
-  b.step('Stand the two short sides up and screw the long side boards to them. Check for square with the diagonals.');
+  b.step('For each short side screw the boards to two corner posts, from inside through the posts (2 screws per board per post).');
+  b.step('Stand the two short sides up and screw the long side boards to them, also from inside. Check for square with the diagonals.');
   b.step('Glue and screw a corner trim 28 × 45 on the short side at every corner, flush with the long wall: it covers the end grain of the long boards. From inside through the corner post (with posts 95 × 95 from outside, countersunk and filled).');
   if (nLong || nShort) b.step('Screw the intermediate posts to the inside of the long (and wide) sides.');
   if (liner !== 'none') b.step(liner === 'bin'

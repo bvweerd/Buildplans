@@ -68,7 +68,7 @@ function carcass(c) {
 function tray(c, k, t, n) {
   const { b, A, yF, p } = c, x0 = c.x(k), z0 = c.z(t), zf = z0 + 2, mid = x0 + WC / 2;
   const front = { x0: x0 + 2, x1: x0 + WC - 2, z1: z0 + HC - 5 };               // room above: the wood moves
-  const xa = x0 + 3, xb = x0 + WC - 3, len = BIN.d + 30;                 // tray floor behind the front
+  const xa = x0 + 3, xb = x0 + WC - 3, len = BIN.d + 50;                 // tray floor behind the front
   b.newUnit();
   const what = FRACTIONS[n] ?? 'spare';
   const id = b.begin('Tilting door', 'front of glued boards; tray of 15 mm boards with low sides, a back lip and a cleat against the front');
@@ -94,7 +94,7 @@ function tray(c, k, t, n) {
   for (const x of [x0 + 70, x0 + WC - 70]) b.hardware({ id: 'hinge75', leafId: id, group: `compartment ${n + 1}`, pos: [x, yF + 18, zf - 2], n: [0, 0, 1], as: [1, 0, 0], hingeAxis: [1, 0, 0], pin: [x, yF, zf - 2], size: [75, 35, 2], label: 'hinge 75', explanation: 'under the front, one leaf let into the shelf, the other on the tray' });
   // the bought bin (shown, not made)
   const bx = mid - BIN.w / 2, by = y0 + 30;
-  b.cladding({ name: 'Sorting bin', poly: [[bx, by, zf + TB], [bx + BIN.w, by, zf + TB], [bx + BIN.w, by + BIN.d - 10, zf + TB], [bx, by + BIN.d - 10, zf + TB]], n: [0, 0, 1], as: [1, 0, 0], t: BIN.h, colour: ['#6f8f5a', '#d8b13a', '#4f7fae', '#6b6b6b'][n % 4], kg: 0 });
+  b.cladding({ name: 'Sorting bin', poly: [[bx, by, zf + TB], [bx + BIN.w, by, zf + TB], [bx + BIN.w, by + BIN.d, zf + TB], [bx, by + BIN.d, zf + TB]], n: [0, 0, 1], as: [1, 0, 0], t: BIN.h, colour: ['#6f8f5a', '#d8b13a', '#4f7fae', '#6b6b6b'][n % 4], kg: 0 });
   b.article('sortingBin', 1, `20 l, ${BIN.w} × ${BIN.d} × ${BIN.h} mm, one per front`);
   if (k === 0 && t === 0 && p.depth - TB < T + len + 5) b.message('error', 'Too shallow for the bin and its tray.');
   c.what = c.what ?? [];

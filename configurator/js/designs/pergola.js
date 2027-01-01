@@ -221,7 +221,7 @@ export const trellis = { // #36
     b.infoLine('Outside dimension', `${2 * X + 60} × ${Math.round(pw / 2 - yOff0)} × ${H + 45} mm`);
     b.infoLine('Trellis', `2 layers 28 × 45 at 45°, centre-to-centre ${d} mm, ${crossing} crossings`);
     b.step('Cut posts, rails and capping rail. Make the frame flat on the ground: rails between the posts (2 structural screws per end).');
-    b.step('Lay the first layer of slats at 45° over the frame (start with a slat through a corner, use a spacer block), cut the ends flush with the edge and screw them onto the frame.');
+    b.step('Lay the first layer of slats at 45° over the frame (start with a slat through a corner, use a spacer block), cut the ends flush with the edge and screw them on from the rear through the frame.');
     b.step('Lay the second layer square to the first and fix every crossing (small screw or stainless rivet + exterior glue).');
     b.step('Cover strip: cut four battens with mitres and screw them all round over the slat ends (stainless, countersunk). Screw the capping rail onto the posts, stand the screen up, bolt a ground anchor to the outside of each post and cast it in a concrete footing.');
   },

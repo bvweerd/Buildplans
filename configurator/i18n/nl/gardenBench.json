@@ -11,8 +11,7 @@
 "Make a frame for each side":"Maak per zijkant een frame",
 "Place the middle rail under the seat.":"Plaats de middenregel onder de zitting.",
 "Round over all edges, sand and finish.":"Rond alle randen af, schuur en werk af.",
-"Screw the back boards onto the back stiles, from bottom to top, with spacers for the gap.":"Schroef de rugplanken op de rugstijlen, van onder naar boven, met afstandhouders voor de spleet.",
-"Screw the seat boards onto the rails":"Schroef de zitplanken op de regels",
+"Screw the back boards on from behind":"Schroef de achterplanken van achteren vast",
 "with a person {0}° back":"met een persoon {0}° achterover",
 "For each leg cut an arm support from {0} × {1} (both ends {2}°, round the angled edge) and screw it against the outside of the leg.":"Zaag per poot een armsteun uit {0} × {1} (beide uiteinden {2}°, schuine kant afronden) en schroef hem tegen de buitenkant van de poot.",
 "For each leg cut an arm support from {0} × {1} with an angled bottom ({2}°) and screw it against the outside of the leg.":"Zaag per poot een armsteun uit {0} × {1} met een schuine onderkant ({2}°) en schroef hem tegen de buitenkant van de poot.",
@@ -51,4 +50,6 @@
 "overhanging the front":"steekt aan de voorkant over",
 "a person of {0} kg":"een persoon van {0} kg",
 "Stub shaft":"Asstomp",
-"stub shafts":"asstompen"}
+"stub shafts":"asstompen",
+"Glue and screw the corner cleats against the back stiles and screw the back boards on from behind through them, from bottom to top, with spacers for the gap.":"Lijm en schroef de hoekbalkjes tegen de rugstijlen en schroef de rugplanken er van achteren door vast, van onder naar boven, met afstandhouders voor de spleet.",
+"Glue and screw the corner cleats against the rails, tops flush, and screw the seat boards on from below through them":"Lijm en schroef de hoekbalkjes tegen de regels, bovenkanten gelijk, en schroef de zitplanken er van onderaf door vast"}

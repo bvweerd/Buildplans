@@ -28,7 +28,7 @@ export const pictureFrame = { // #57
     piece('Side batten', [[Bo / 2, 0], [Bo / 2, Ho], [B / 2, Ho - w], [B / 2, w]], [0, 0, 1], Ho);
     for (const [sx, sz] of [[-1, 0], [1, 0], [-1, 1], [1, 1]]) b.glueSeamLine([sx * B / 2, 0, sz ? Ho - w : w], [sx * Bo / 2, 0, sz ? Ho : 0]);   // mitres
     b.glue(4);
-    b.message('info', `Rout a 8 × ${Math.min(10, t - 6)} mm rebate on the back (router, rebate bit). Have the glass/mirror and backing board (e.g. plywood 4 mm) cut to ${B + 16} × ${H + 16} mm.`);
+    b.message('info', `Rout an 8 × ${Math.min(10, t - 6)} mm rebate on the back (router, rebate bit). Have the glass/mirror and backing board (e.g. plywood 4 mm) cut to ${B + 16} × ${H + 16} mm.`);
     b.size('front', [-Bo / 2, 0, Ho], [Bo / 2, 0, Ho], 'h', 'upper', 0);
     b.size('front', [-B / 2, 0, 0], [B / 2, 0, 0], 'h', 'lower', 0);
     b.size('front', [-Bo / 2, 0, 0], [-Bo / 2, 0, Ho], 'v', 'left', 0);

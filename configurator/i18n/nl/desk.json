@@ -20,8 +20,8 @@
 "Fit the plinth between the uprights (front and sides, {0} mm back), with corner blocks on the inside.":"Plint tussen de staanders zetten (voor en zijkanten, {0} mm terug), met hoekklossen aan de binnenkant.",
 "Rows of compartments":"Rijen vakken",
 "Rip to width where needed, sand everything before assembly (P{0} → P{1}) and lightly round over visible edges.":"Rip op breedte waar nodig, schuur alles vóór montage (K{0} → K{1}) en rond zichtkanten licht af.",
-"Screw the lower shelf slats onto the lower rails":"Schroef de latten van de onderplank op de onderregels",
 "Screw the side panels on from below through the bottom":"Schroef de zijwanden van onderaf door de bodem vast",
+"Screw the seat rim onto walls and posts (fit the mitres first), round over all edges and sand splinter-free.":"Schroef de zitrand op wanden en palen (verstekken eerst passen), rond alle randen af en schuur splintervrij.",
 "For each compartment screw the support battens (+ glue) and lay the shelves on them":"Schroef per vak de draaglatten (+ lijm) en leg de legplanken erop",
 "Sand the visible edges before assembly.":"Schuur de zichtkanten vóór montage.",
 "Gap between the slats":"Spleet tussen de latten",
@@ -205,4 +205,6 @@
 "in studs or solid masonry":"in stijlen of massief metselwerk",
 "front end {0} mm back and bevelled":"voorkant {0} mm terug en afgeschuind",
 "end {0} mm back and bevelled":"uiteinde {0} mm terug en afgeschuind",
-"chamfer the edges {0} mm":"schuin de randen {0} mm af"}
+"chamfer the edges {0} mm":"schuin de randen {0} mm af",
+"from below through the corner cleats":"van onderaf door de hoekbalkjes",
+"Screw the lower shelf slats on from below through the lower rails":"Schroef de latten van de onderplank van onderaf vast door de onderregels"}

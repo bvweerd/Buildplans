@@ -11,8 +11,7 @@
 "Make a frame for each side":"Bygg en ram för varje sida",
 "Place the middle rail under the seat.":"Placera mittregeln under sitsen.",
 "Round over all edges, sand and finish.":"Runda alla kanter, slipa och ytbehandla.",
-"Screw the back boards onto the back stiles, from bottom to top, with spacers for the gap.":"Skruva ryggbrädorna på ryggstolparna, nerifrån och upp, med distanser för springan.",
-"Screw the seat boards onto the rails":"Skruva sittbrädorna på reglarna",
+"Screw the back boards on from behind":"Skruva fast ryggbrädorna bakifrån",
 "with a person {0}° back":"med en person {0}° bakåt",
 "For each leg cut an arm support from {0} × {1} (both ends {2}°, round the angled edge) and screw it against the outside of the leg.":"Kapa för varje ben en armkonsol av {0} × {1} (båda ändarna {2}°, runda den sneda kanten) och skruva fast den mot benets utsida.",
 "For each leg cut an arm support from {0} × {1} with an angled bottom ({2}°) and screw it against the outside of the leg.":"Kapa för varje ben en armkonsol av {0} × {1} med sned undersida ({2}°) och skruva fast den mot benets utsida.",
@@ -50,4 +49,6 @@
 "overhanging the front":"med utsprång framtill",
 "a person of {0} kg":"en person på {0} kg",
 "Stub shaft":"Axeltapp",
-"stub shafts":"axeltappar"}
+"stub shafts":"axeltappar",
+"Glue and screw the corner cleats against the back stiles and screw the back boards on from behind through them, from bottom to top, with spacers for the gap.":"Limma och skruva hörnläkten mot ryggstolparna och skruva fast ryggbrädorna bakifrån genom dem, nerifrån och upp, med distanser för springan.",
+"Glue and screw the corner cleats against the rails, tops flush, and screw the seat boards on from below through them":"Limma och skruva hörnläkten mot reglarna, ovankanterna jäms, och skruva fast sittbrädorna underifrån genom dem"}

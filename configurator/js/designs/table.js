@@ -355,7 +355,7 @@ function strengthAndInfo(p, b, preset, k) {
     b.step(`Make two side frames: 2 legs + short apron (+ short lower rail), apron ${recess} mm back from the outside of the leg (spacer block). Glue and screw a corner block on the inside of each corner: 2 screws into the apron, 2 into the leg.`);
   }
   b.step('Join both side frames with the long aprons. Check for square (equal diagonals) before the glue sets.');
-  if (p.lowerBoard) b.step('Screw the lower shelf slats onto the lower rails (pre-drill).');
+  if (p.lowerBoard) b.step('Screw the lower shelf slats on from below through the lower rails (pre-drill).');
   b.step(`Lay the ${preset.sitting ? 'seat surface' : 'sheet'} with the good side down on a blanket, put the underframe upside down on it, centre it and screw it from below through the corner cleats (with a glued top, make the holes in the cleats oval across the grain, so that the top can move).`);
   b.step('Finish according to the finishing list.');
 }

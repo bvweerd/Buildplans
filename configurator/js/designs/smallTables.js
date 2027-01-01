@@ -23,20 +23,20 @@ export const cSideTable = { // #42
     // top to the post: corner block in the inner corner (from the inside, no screw through the top)
     cornerBlock(axes(b), { from: [L / 2 - t - 21, -W / 2 + 20, H - t - 43], to: [L / 2 - t, W / 2 - 20, H - t], size: '21x43', targets: [{ dir: [1, 0, 0], thickness: t, label: 'block–upright' }, { dir: [0, 0, 1], thickness: t, label: 'block–sheet' }] });
     for (const y of ys) {
-      b.screw({ pos: [L / 2 - t / 2, y, 0], dir: [0, 0, 1], through: t, receive: H - 2 * t, insertion: 35, type: 'woodScrew', label: 'foot–upright (from below) + 2 dowels' });
+      b.screw({ pos: [L / 2 - t / 2, y, 0], dir: [0, 0, 1], through: t, receive: H - 2 * t, insertion: 35, type: 'woodScrew', label: 'foot–upright (from below, + glue)' });
     }
     const n = ys.length;
     b.glue(Math.ceil((3 * (n - 1) * t * L * 1e-6 * 200) / 5) + 4);
     b.extraTime.push({ label: '3 glue panels + sand flat', min: 3 * (15 + (n - 1) * 6) });
     b.bending({ name: 'Table top (cantilevered, laptop 5 kg)', L: L - t, t, w: W, n: 1, P: 50, kind: 'cantilever' });
-    b.message('info', 'Join the corners with glue + dowels Ø8 (or a few countersunk screws with wooden plugs). The table is stable as long as the foot is under the sofa.');
+    b.message('info', 'The table is stable as long as the foot is under the sofa. Stick felt pads under the foot; they also keep the screw heads off the floor.');
     b.size('front', [-L / 2, 0, H], [L / 2, 0, H], 'h', 'upper', 0);
     b.size('front', [L / 2, 0, 0], [L / 2, 0, H], 'v', 'right', 0);
     b.size('side', [0, -W / 2, H], [0, W / 2, H], 'h', 'upper', 0);
     b.infoLine('Outside dimension', `${L} × ${W} × ${H} mm, ${n} boards per panel`);
     b.step('Glue three panels (top, upright, foot) from boards 21 × 118, rip the outer boards to width; sand flat after 24 hours.');
-    b.step('Cut the panels to length, drill dowel holes in the ends of the upright and in the top and foot.');
-    b.step('Glue and clamp the top and foot to the upright; check for square. Round over the edges and finish.');
+    b.step('Cut the panels to length. Glue and screw the corner block across the inside of the upright, flush with its top.');
+    b.step('Glue the foot under the upright and screw it on from below, heads countersunk. Glue the top on the upright and screw it on from below through the corner block; check for square. Round over the edges and finish.');
   },
 };
 // ===================================================================== folding wall table

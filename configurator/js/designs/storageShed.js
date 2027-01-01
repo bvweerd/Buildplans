@@ -456,7 +456,7 @@ function strengthAndInfo(c) {
   b.step('Clad the front above the doors with short boards.');
   b.step(`Make the ${nDoor === 1 ? 'door' : 'doors'}: boards with a frame on the outside: two stiles over the full height, rails between them (three for a tall door: bottom, middle, top) and in every bay a brace from the bottom at the hinge side to the top at the lock side, at each end fitting with two saw cuts in the corner between rail and stile (mark on the door); screw from inside through the boards into the ledges. Paint the Z in a contrasting colour (white) if you like. Hang them with T-hinges, fit the handle, hasp${nDoor >= 2 ? ' and slide bolts on the fixed door of each pair' : ''}.`);
   if (p.shelves > 0) b.step('Inside, for each shelf screw a rail between the front and intermediate studs and a cleat on the rear studs, and lay the shelves on them (boards across the depth).');
-  b.step('Paint everything with linseed-oil paint (e.g. Falu red or linseed oil paint), 2 coats; end grain extra.');
+  b.step('Paint everything with Falu red or linseed-oil paint, 2 coats; end grain extra.');
 }
 
 // Example: wide shed with 4 doors (2 × double, a middle stud in the centre)

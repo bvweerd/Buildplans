@@ -185,12 +185,14 @@ export function distribution(a0, a1, w, gap, kind = 'full') {
  * direction 'lying'  : boards along u (s = u), stacked along z (r = z)
  * direction 'upright': boards along z (s = z), side by side along u (r = u)
  * fastening 'inside' (default): from behind through the support into the board; 'outside': through the board.
+ * ripLow: the ripped boards at r0 instead of r1 (a whole board at the top, e.g. for a hand hole).
  */
-export function panel(A, { name, size, s: [s0, s1], r: [r0, r1], surface, side = 1, direction = 'lying', distribution: kind = 'full', gap = 3, fastening = 'inside', label = undefined, filter = null, extra = {}, outside = false, visible = undefined, narrow = undefined, pairFrom = undefined }) {
+export function panel(A, { name, size, s: [s0, s1], r: [r0, r1], surface, side = 1, direction = 'lying', distribution: kind = 'full', gap = 3, fastening = 'inside', label = undefined, filter = null, extra = {}, outside = false, visible = undefined, narrow = undefined, pairFrom = undefined, ripLow = false }) {
   if (visible !== undefined) extra = { ...extra, visible };
   const { t, w } = parseSize(size);
   const [va, vc] = side > 0 ? [surface, surface + t] : [surface - t, surface];
-  const pl = distribution(r0, r1, w, gap, kind).map((q) => ({
+  const row = distribution(r0, r1, w, gap, kind);
+  const pl = (ripLow ? row.map((q) => ({ ...q, a0: r0 + r1 - q.a1, a1: r0 + r1 - q.a0 })).reverse() : row).map((q) => ({
     q,
     d: direction === 'lying'
       ? A.block(name, size, [s0, va, q.a0], [s1, vc, q.a1], { rip: q.rip, ripCuts: q.rip ? 1 : 0, ...extra })

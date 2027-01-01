@@ -2,7 +2,6 @@
 "A pergola catches a lot of wind once climbing plants or fabric are on it":"En pergola tar mycket vind när klätterväxter eller duk kommer på den",
 "bolt M{0} × {1} through ground anchor and post":"skruv M{0} × {1} genom markankare och stolpe",
 "Transverse knee brace":"Snedsträva tvärs",
-"Lay the first layer of slats at {0}° over the frame (start with a slat through a corner, use a spacer block), cut the ends flush with the edge and screw them onto the frame.":"Lägg det första lagret ribbor i {0}° över ramen (börja med en ribba genom ett hörn, använd en distanskloss), kapa ändarna jäms med kanten och skruva fast dem på ramen.",
 "Lay the joists at equal spacing and screw them from above onto the beams.":"Lägg bjälkarna med lika avstånd och skruva fast dem uppifrån på balkarna.",
 "Lay the second layer square to the first and fix every crossing":"Lägg det andra lagret vinkelrätt mot det första och fäst varje korsning",
 "For each row lay the posts on the ground and clamp the two top beams on either side":"Lägg för varje rad stolparna på marken och spänn fast de två överbalkarna på var sida",
@@ -46,4 +45,5 @@
 "flush with the posts":"i liv med stolparna",
 "between the two beams":"mellan de två balkarna",
 "screwed to the post":"skruvad i stolpen",
-"front flush with the post":"framkant i liv med stolpen"}
+"front flush with the post":"framkant i liv med stolpen",
+"Lay the first layer of slats at {0}° over the frame (start with a slat through a corner, use a spacer block), cut the ends flush with the edge and screw them on from the rear through the frame.":"Lägg det första lagret ribbor i {0}° över ramen (börja med en ribba genom ett hörn, använd en distanskloss), kapa ändarna jäms med kanten och skruva fast dem bakifrån genom ramen."}

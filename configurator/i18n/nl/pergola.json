@@ -2,7 +2,6 @@
 "A pergola catches a lot of wind once climbing plants or fabric are on it":"Een pergola vangt veel wind als er klimplanten of doek op komen",
 "bolt M{0} × {1} through ground anchor and post":"bout M{0} × {1} door grondanker en paal",
 "Transverse knee brace":"Korbeel dwars",
-"Lay the first layer of slats at {0}° over the frame (start with a slat through a corner, use a spacer block), cut the ends flush with the edge and screw them onto the frame.":"Leg de eerste laag latten onder {0}° over het frame (begin met een lat door een hoek, gebruik een afstandsklos), zaag de uiteinden af gelijk met de rand en schroef ze op het frame.",
 "Lay the joists at equal spacing and screw them from above onto the beams.":"Leg de liggers op gelijke afstand en schroef ze van bovenaf op de balken.",
 "Lay the second layer square to the first and fix every crossing":"Leg de tweede laag haaks op de eerste en zet elk kruispunt vast",
 "For each row lay the posts on the ground and clamp the two top beams on either side":"Leg per rij de palen op de grond en klem de twee bovenbalken aan weerszijden",
@@ -47,4 +46,5 @@
 "flush with the posts":"gelijk met de staanders",
 "between the two beams":"tussen de twee balken",
 "screwed to the post":"aan de paal geschroefd",
-"front flush with the post":"voorkant gelijk met de stijl"}
+"front flush with the post":"voorkant gelijk met de stijl",
+"Lay the first layer of slats at {0}° over the frame (start with a slat through a corner, use a spacer block), cut the ends flush with the edge and screw them on from the rear through the frame.":"Leg de eerste laag latten onder {0}° over het frame (begin met een lat door een hoek, gebruik een afstandsklos), zaag de uiteinden af gelijk met de rand en schroef ze van achteren vast door het frame."}

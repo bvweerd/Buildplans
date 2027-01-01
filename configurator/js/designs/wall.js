@@ -55,7 +55,7 @@ export const wallShelf = { // #47
     b.infoLine('Shelf', `${L} × ${D} × ${tp} mm on ${n} brackets`);
     b.step(`Cut the bracket parts; brace with both ends 45° (one vertical, one horizontal), ripped from 21×43 to ${bs} mm.`);
     b.step('For each bracket glue and screw: arm against the wall piece (screw from behind), brace between them (glue + a screw through arm and wall piece).');
-    b.step('Screw the brackets level to the wall and the shelf from above onto the arms.');
+    b.step('Screw the brackets to the wall, level, and the shelf on from below through the arms.');
   },
 };
 
@@ -112,8 +112,8 @@ function makeWallRack(preset) {
       b.size('side', [0, -D, H], [0, 0, H], 'h', 'upper', 0);
       b.infoLine('Outside dimension', `${B} × ${D} × ${H} mm`);
       b.step('Cut sides, boards, rims and hanging batten to length and sand everything (K120 → K180).');
-      b.step('Glue and screw the shelves between the sides (2 screws per side, pre-drill, countersink the heads and fill with wood plugs if you like).');
-      b.step('Fit the rims and the hanging batten, finish and hang.');
+      b.step('Drill the blind dowel holes Ø6 in the sides (not right through) and in the ends of the shelves, rims and hanging batten.');
+      b.step('Glue shelves, rims and hanging batten with their dowels between the sides, clamp them and check the diagonals. Finish and hang.');
     },
   };
 }
@@ -185,7 +185,7 @@ export const coatRack = { // #55
     b.size('front', [-L / 2, 0, zh], [-L / 2, 0, zt + t], 'v', 'left', 0);
     b.infoLine('Outside dimension', `${L + 40} × ${D} × ${hp + t} mm, ${p.hooks} hooks`);
     b.step('Cut hanging board, hat shelves and brackets (triangle, 45°). Round over the visible edges and sand (K120 → K180).');
-    b.step('Glue and screw the brackets from behind through the hanging board; screw the hat shelves on.');
+    b.step('Glue and screw the brackets from behind through the hanging board and the corner cleats between them, tops flush; screw the hat shelves on from below through cleats and brackets.');
     b.step('Finish, fit the hooks and hang the coat rack level.');
   },
 };
@@ -302,8 +302,8 @@ export const toolWall = { // #79
     b.size('front', [-B / 2, 0, z0], [-B / 2, 0, z0 + H], 'v', 'left', 0);
     b.infoLine('Slats', `${n} × ${t} × 95${w < 94.99 ? ` (ripped to ${Math.round(w)})` : ''}, gap ${g} mm`);
     b.step('Cut rails and slats; lightly bevel the top of each slat.');
-    b.step('Screw the vertical rails level against the wall.');
-    b.step(`Screw the slats onto the rails from bottom to top, with a ${g} mm spacer batten.`);
+    b.step(`Lay the slats face down with a ${g} mm spacer batten and screw the vertical rails on from behind, 2 screws per crossing.`);
+    b.step('Hold the tool wall level against the wall and screw it on through the gaps between the slats, through the rails into the plugs.');
   },
 };
 

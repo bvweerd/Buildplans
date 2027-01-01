@@ -490,7 +490,7 @@ export function solidStrengthAndInfo(c) {
   b.step('Cut uprights, rails, support battens, corner cleats and boards to length (cut-list). Rip to width where needed, sand everything before assembly (P120 → P180) and lightly round over visible edges.');
   if (p.connection === 'dowels') b.step('Carcass: for each lower rail end drill two dowel holes Ø8 (dowel jig or centre points), 27 mm deep in the end grain and in the upright. Put glue in the holes and on the end grain, insert the dowels and clamp until the glue is dry. Then fit the cross rails under the bottom with corner blocks against the lower rails.');
   else b.step('Carcass: set the bottom rails (front/back) with corner blocks between the corner uprights, and the cross rails under the bottom with corner blocks against the bottom rails.');
-  b.step('Lay the bottom on the rails and screw it on from below. ' + (k > 1 ? 'Set the partitions (glued boards) on the bottom; screw them on from below through cross rail and bottom and at the top with corner cleats under the top.' : ''));
+  b.step('Lay the bottom on the rails and screw it on from below.' + (k > 1 ? ' Set the partitions (glued boards) on the bottom; screw them on from below through cross rail and bottom and at the top with corner cleats under the top.' : ''));
   b.step('For each compartment screw the support battens (+ glue) and lay the shelves on them; screw them on from below through the support battens.');
   if (p.backWall) b.step('Back panel: fix vertical boards (3 mm gap) from inside through the back rails and uprights – this makes the cabinet rigid.');
   if (p.sidePanel === 'closed') b.step('Sides: fix vertical boards from inside through the side rails and uprights; the bottom is flush with the bottom rail at the front.');

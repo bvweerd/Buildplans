@@ -102,7 +102,7 @@ export const mitreSawTable = { // #81
     b.infoLine('Saw bay', `${Wz} mm wide, ${p.sawHeight} mm lowered`);
     b.step('Cut the legs, rails and boards (cut-list). Measure your mitre saw first: height from the base to the saw table.');
     b.step('Make four leg pairs with cross rails (at the saw bay also the lower cross rail) and join them with the long rails.');
-    b.step('Screw the wing boards and platform boards onto the cross rails; lay the lower shelf boards.');
+    b.step('Screw the wing boards, platform boards and lower shelf boards on from below through the cross rails.');
     b.step('Fix the saw, check with a straightedge that saw table and wings are level (shim if necessary).');
   },
 };

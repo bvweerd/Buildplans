@@ -81,10 +81,13 @@ function buildChest(p, b, preset) {
     const y0 = sy > 0 ? yi - rs : -yi;
     A.block('Bottom rail', '45x45', [-xb, y0, 0], [xb, y0 + rs, rs], { groups: groupPost });
   }
+  // A hand hole needs a wide board at the top: when the top boards would be ripped narrow, the whole board goes on top and
+  // the ripped ones at the bottom (behind the plinth); otherwise the hole would end up low, behind the plinth.
+  const ripLow = p.handles === 'handHole' && distribution(0, hb, w, 0).some((q) => q.a1 > hb - 1 && q.a1 - q.a0 < 70) && w >= 70;
   // ---- walls: long walls over the full length, short walls between them ----
-  for (const sy of [1, -1]) panel(A.sub({ o: [0, sy * yi, 0], u: [1, 0, 0], v: [0, sy, 0] }), { name: 'Long wall board', size: p.board, s: [-L / 2, L / 2], r: [0, hb], surface: 0, side: 1, gap: 0, label: 'wall board–corner post/rail', filter, outside });
+  for (const sy of [1, -1]) panel(A.sub({ o: [0, sy * yi, 0], u: [1, 0, 0], v: [0, sy, 0] }), { name: 'Long wall board', size: p.board, s: [-L / 2, L / 2], r: [0, hb], surface: 0, side: 1, gap: 0, label: 'wall board–corner post/rail', filter, outside, ripLow });
   for (const sx of [1, -1]) {
-    const wall = panel(A.sub({ o: [sx * xi, 0, 0], u: [0, 1, 0], v: [sx, 0, 0] }), { name: 'Short wall board', size: p.board, s: [-yi, yi], r: [0, hb], surface: 0, side: 1, gap: 0, label: 'wall board–corner post', filter, outside });
+    const wall = panel(A.sub({ o: [sx * xi, 0, 0], u: [0, 1, 0], v: [sx, 0, 0] }), { name: 'Short wall board', size: p.board, s: [-yi, yi], r: [0, hb], surface: 0, side: 1, gap: 0, label: 'wall board–corner post', filter, outside, ripLow });
     carryHandle(b, p.handles, { sx, L, hb, t, wall, outside });
   }
   b.end();
@@ -167,7 +170,7 @@ function buildChest(p, b, preset) {
   b.size('front', [-L / 2, 0, 0], [L / 2, 0, 0], 'h', 'lower', 0);
   b.size('front', [-L / 2, 0, 0], [-L / 2, 0, hb], 'v', 'left', 0);
   b.size('side', [0, -B / 2, 0], [0, B / 2, 0], 'h', 'lower', 0);
-  b.step('Cut wall boards, corner posts, bottom rails and lid parts to length; the top wall board is ripped lengthwise to width so the height is exactly right.');
+  b.step(`Cut wall boards, corner posts, bottom rails and lid parts to length; the ${ripLow ? 'lower wall boards are' : 'top wall board is'} ripped lengthwise to width so the height is exactly right.`);
   b.step('Set up the corner posts and bottom rails and screw the wall boards on from inside (2 screws per board per post, + glue): no screw heads on the outside.');
   b.step(`Finish: saw the plinth (${plinthM.replace('x', ' × ')}) in mitre all round and glue + screw it from inside through base rails and corner posts; above it on every corner a corner lath (${lathM.replace('x', ' × ')}) over the end grain, flush with the long wall, also screwed from inside through the corner post. Round the visible edges slightly.`);
   b.step(`Lay the ${outside ? 'base laths (gap for drainage)' : 'base sheet'} on the base rails and screw them from below.`);

@@ -20,8 +20,8 @@
 "Fit the plinth between the uprights (front and sides, {0} mm back), with corner blocks on the inside.":"Sätt sockeln mellan gavlarna (fram och sidor, {0} mm indragen), med hörnklossar på insidan.",
 "Rows of compartments":"Rader med fack",
 "Rip to width where needed, sand everything before assembly (P{0} → P{1}) and lightly round over visible edges.":"Klyv till bredd där det behövs, slipa allt före montering (P{0} → P{1}) och runda synliga kanter lätt.",
-"Screw the lower shelf slats onto the lower rails":"Skruva den nedre hyllans ribbor på de nedre reglarna",
 "Screw the side panels on from below through the bottom":"Skruva fast sidorna underifrån genom botten",
+"Screw the seat rim onto walls and posts (fit the mitres first), round over all edges and sand splinter-free.":"Skruva sittkanten på väggar och stolpar (passa in geringarna först), runda alla kanter och slipa flisfritt.",
 "For each compartment screw the support battens (+ glue) and lay the shelves on them":"Skruva för varje fack bärläkten (+ lim) och lägg hyllorna på dem",
 "Sand the visible edges before assembly.":"Slipa de synliga kanterna före montering.",
 "Gap between the slats":"Springa mellan ribborna",
@@ -201,4 +201,6 @@
 "in studs or solid masonry":"i reglar eller massivt murverk",
 "front end {0} mm back and bevelled":"framänden {0} mm indragen och fasad",
 "end {0} mm back and bevelled":"änden {0} mm indragen och fasad",
-"chamfer the edges {0} mm":"fasa kanterna {0} mm"}
+"chamfer the edges {0} mm":"fasa kanterna {0} mm",
+"from below through the corner cleats":"underifrån genom hörnläkten",
+"Screw the lower shelf slats on from below through the lower rails":"Skruva fast den nedre hyllans ribbor underifrån genom de nedre reglarna"}

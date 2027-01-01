@@ -151,7 +151,7 @@ function texts({ b, p }) {
   b.step('Cut all parts. Stand two legs with the long rails on a flat floor, clamp, check for square and drill for the carriage bolts; do the same at the rear.');
   b.step('Stand the two sides up and screw on the end rails and the shelf end rails; check the diagonals seen from above.');
   b.step('Fit the basin bearer between the long rails, then glue and screw the corner cleats flush with the top of rails and bearer.');
-  b.step('Lay the counter boards upside down in place, mark the opening, turn the table over your head or lie under it and screw up through the cleats. Do the same with the draining slats, with a spacer of 8 mm.');
+  b.step('Lay the counter boards on the floor with the good side down and mark the opening, set the frame upside down on them and screw through the cleats. Do the same with the draining slats, with a spacer of 8 mm.');
   b.step('Screw on the shelf slats from below.');
   if (p.tapPost) b.step('Bolt the tap post to the two rear rails, screw the tap on it and couple the hose behind the post.');
   b.step('Run a bead of sealant round the opening and set the sink or tub in it. Fit the waste and a drain hose.');

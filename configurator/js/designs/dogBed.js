@@ -103,6 +103,7 @@ function report(k) {
   b.infoLine('Entry', template('{h} mm high at the front, slats {s} mm from the floor', { h: zFront, s: ZS }));
   b.infoLine('Slats', template('{n} slats, {gap} mm apart', { n: k.slats, gap: Math.round(gap) }));
   b.message('info', 'Measure your dog lying stretched out: the cushion should be at least as long, and some 20 cm longer for a dog that likes to stretch. Buy the cushion first and measure it.');
+  b.message('info', 'The corner posts take 45 × 45 mm in the corners of the base: a filled cushion gives way there, a block of foam needs its corners cut off.');
   b.message('info', 'Round every edge well and sand it: the dog will rest its chin on it. Use hard wax oil or a water-based finish and let it cure fully; glue felt pads under the legs on a wooden floor.');
   b.size('front', [-L / 2, 0, 0], [L / 2, 0, 0], 'h', 'lower', 0);
   b.size('front', [-L / 2, -W / 2, 0], [-L / 2, -W / 2, zFront], 'v', 'left', 0);

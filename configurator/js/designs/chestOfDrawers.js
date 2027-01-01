@@ -114,7 +114,7 @@ function finishChest(p, c, d) {
 
   b.step('Cut uprights, rails, bearers and boards to length (cut-list). Glue top, bottom, partition and drawer fronts from boards: rip the edges straight, clamp, let dry 24 hours and sand flat.');
   b.step('Carcass: set the bottom rails (front/back) with corner blocks between the corner uprights, and the cross rails under the bottom with corner blocks against the bottom rails.');
-  b.step('Lay the bottom on the rails and screw it on from below. ' + (k > 1 ? 'Set the partitions (glued boards) on the bottom; screw them on from below through cross rail and bottom and at the top with corner cleats under the top.' : ''));
+  b.step('Lay the bottom on the rails and screw it on from below.' + (k > 1 ? ' Set the partitions (glued boards) on the bottom; screw them on from below through cross rail and bottom and at the top with corner cleats under the top.' : ''));
   b.step('Glue and screw the runner bearers level and square to the front, 2 mm behind the front of the uprights: use one spacer board per height, so left and right are the same.');
   b.step('Back panel: fix vertical boards (3 mm gap) from behind onto the back rails and uprights; check first that the diagonals are equal. Then fix the sides from inside, and the top from below.');
   b.step(`Drawer boxes: mill the groove 9 × 7 for the bottom, 12 mm above the lower edge. Glue and screw the sides onto inner front and back, with the bottom in the groove. Each box is ${2 * 13} mm narrower than the space between the bearers (${Math.round(cw - 42)} mm): measure your own cabinet before you cut.`);

@@ -59,7 +59,7 @@ export const palletBench = { // #14
     b.step('Cut stringers and boards; round over all edges and end grain (that makes the difference from a real pallet).');
     b.step(`Build ${p.layers} "pallets": bottom deck, 4 stringers on edge, top deck with 25 mm gap.`);
     b.step('Stack the layers and join them on the inside with small angle brackets (invisible). Finish and lay cushions on it.');
-    if (p.back) b.step('Set the back stringers upright next to the seat stringers that run through at the back and bolt them on (2 carriage bolts M10 per layer). Screw the back boards from the front onto the back stringers, above the seat.');
+    if (p.back) b.step('Set the back stringers upright next to the seat stringers that run through at the back and bolt them on (2 carriage bolts M10 per layer). Screw the back boards on from behind through the back stringers, above the seat.');
   },
 };
 

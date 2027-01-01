@@ -106,6 +106,6 @@ export default {
     b.step(`Lay the two front uprights flat and screw the front rails onto them (glue + 1 screw per crossing, pre-drill Ø2.5). Spacer block of ${pitchZ - lw} mm between the rails. Do the same with the rear frame.`);
     b.step('Join front and rear frame with the side battens on the outside. Check for square (measure diagonals).');
     b.step(`For each row screw ${k + 1} bearers onto the rails, centre-to-centre ${bay} mm (a ${gap} mm block as a spacer between the bearers).`);
-    b.step('Screw the top boards onto the side battens (10 mm overhang all round), round over the edges and finish.');
+    b.step('Screw the top boards on from below through the side battens (10 mm overhang all round), round over the edges and finish.');
   },
 };

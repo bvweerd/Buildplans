@@ -280,8 +280,8 @@ function strengthAndInfo(b, p, k) {
   b.step('Cut all parts (cut-list). Back stiles: cut the bottom at the back angle (becomes horizontal), top square – cut one first, use it as a template for the others.');
   b.step('Make a frame for each side: front leg and vertical rear leg on the floor, seat rail on the inside, the angled back stile again inside against it. Check seat height and back angle and drill Ø11 for the carriage bolts (at the back through the leg, rail and back stile).');
   b.step('Stand both side frames up and join them with the long rails front and back (2 structural screws per end) and the bottom rail between the front legs.' + (middle ? ' Place the middle rail under the seat.' : ''));
-  b.step(`Screw the seat boards onto the rails (gap ${sp} mm, start at the front with an even overhang).`);
-  b.step('Screw the back boards onto the back stiles, from bottom to top, with spacers for the gap.');
+  b.step(`Glue and screw the corner cleats against the rails, tops flush, and screw the seat boards on from below through them (gap ${sp} mm, start at the front with an even overhang).`);
+  b.step('Glue and screw the corner cleats against the back stiles and screw the back boards on from behind through them, from bottom to top, with spacers for the gap.');
   if (p.armrest) {
     const ovA = parseSize(p.armBoard).w - parseSize(p.frame).t;
     b.step(ovA >= 80

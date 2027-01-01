@@ -2,6 +2,7 @@
 "Serving tray with a bottom of glued slats, low side rims and higher end pieces with a hand hole.":"Dienblad met bodem van verlijmde latten, lage zijranden en hogere kopse kanten met een greepgat.",
 "End piece with handle":"Kopstuk met greep",
 "Glue and screw the end pieces and side rims around the bottom":"Lijm en schroef de kopstukken en zijranden om de bodem",
+"Fit the rims and the hanging batten, finish and hang.":"Monteer de randjes en de ophanglat, werk af en hang op.",
 "Rack for the worktop or in a cupboard: upright dividers on a base board.":"Rekje voor op het aanrecht of in een kastje: rechtopstaande schotjes op een voetplank.",
 "Rows of compartments":"Rijen vakken",
 "Mark the dividers on the base board":"Teken de schotten af op de voetplank",
@@ -12,7 +13,6 @@
 "Cut end pieces, side rims (rip to {0} mm) and bottom slats.":"Zaag kopstukken, zijranden (rippen op {0} mm) en bodemlatten.",
 "Cut base board and dividers":"Zaag voetplank en schotten",
 "round the top corners":"bovenhoeken afronden",
-"countersink and plug the heads":"koppen verzinken en stoppen",
 "glue them and screw from below":"lijm ze en schroef van onderaf",
 "rims and joists":"randbalken en balken",
 "round over the top corners of the dividers (R {0}) and sand everything smooth.":"rond de bovenhoeken van de schotten af (R {0}) en schuur alles glad.",
@@ -27,4 +27,6 @@
 "two holes Ø{0}":"twee gaten Ø{0}",
 "Drill two holes Ø{0}.":"Boor twee gaten Ø{0}.",
 "Posts and rims":"Palen en randbalken",
-"Screw the joists between the rims, then bolt the knee braces in both directions.":"Schroef de balken tussen de randbalken en bout daarna de schoren in beide richtingen."}
+"Screw the joists between the rims, then bolt the knee braces in both directions.":"Schroef de balken tussen de randbalken en bout daarna de schoren in beide richtingen.",
+"Drill the blind dowel holes Ø{0} in the end pieces (not right through) and in the ends of the rims and the bottom.":"Boor de blinde deuvelgaten Ø{0} in de kopstukken (niet helemaal door) en in de uiteinden van de randen en de bodem.",
+"Glue the side rims against the bottom and the end pieces with their dowels against both":"Lijm de zijranden tegen de bodem en de kopstukken met hun deuvels tegen beide"}

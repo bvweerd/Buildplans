@@ -9,7 +9,6 @@
 "Glue and screw a corner block on the inside of each corner: {0} screws into the apron, {1} into the leg.":"Limma och skruva en hörnkloss på insidan i varje hörn: {0} skruvar i sargen, {1} i benet.",
 "Loose boards with a gap are more durable.":"Lösa brädor med springa håller längre.",
 "A solid glued top moves ± {0} mm in width per season: fix it with some play":"En massiv limmad skiva rör sig ± {0} mm i bredd per säsong: fäst den med lite spel",
-"Screw the lower shelf slats onto the lower rails":"Skruva den nedre hyllans ribbor på de nedre reglarna",
 "Gap between the slats":"Springa mellan ribborna",
 "Too small for these legs and overhang":"För litet för dessa ben och detta överhäng",
 "Too low for this apron.":"För låg för den här sargen.",
@@ -67,4 +66,6 @@
 "boards with a gap":"brädor med springa",
 "with dowels and glue":"med pluggar och lim",
 "short side {0} mm":"kortsida {0} mm",
-"seated":"sittande"}
+"seated":"sittande",
+"from below through the corner cleats":"underifrån genom hörnläkten",
+"Screw the lower shelf slats on from below through the lower rails":"Skruva fast den nedre hyllans ribbor underifrån genom de nedre reglarna"}

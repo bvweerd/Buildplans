@@ -115,7 +115,7 @@ function finishWardrobe(p, c, hanging) {
   b.step('Cut uprights, rails, battens and boards to length (cut-list). Rip to width where needed, sand everything before assembly (P120 → P180) and lightly round over visible edges.');
   if (p.glued) b.step('Glue the bottom, shelves and top each into a panel (rip the edges straight), let dry 24 hours and sand flat.');
   b.step('Carcass: set the bottom rails (front/back) with corner blocks between the corner uprights, and the cross rails under the bottom with corner blocks against the bottom rails.');
-  b.step('Lay the bottom on the rails and screw it on from below. ' + (k > 1 ? 'Set the partitions (glued boards) on the bottom; screw them on from below through cross rail and bottom and at the top with corner cleats under the top.' : ''));
+  b.step('Lay the bottom on the rails and screw it on from below.' + (k > 1 ? ' Set the partitions (glued boards) on the bottom; screw them on from below through cross rail and bottom and at the top with corner cleats under the top.' : ''));
   b.step(`Screw the support battens (+ glue) ${RECESS + 8} mm behind the front and lay the shelves on them; screw them on from below. The shelves stay ${RECESS} mm behind the front, so the ledges and braces of the doors fit in front of them.`);
   if (hanging) b.step('Clothes rail: screw the rod between its two battens (pre-drill the end grain, with glue), push it up against the battens of the hat shelf and screw the battens to upright and divider.');
   b.step('Back panel: fix vertical boards (3 mm gap) from behind onto the back rails and uprights; check first that the diagonals are equal. Then fix the sides from inside, and the top from below.');

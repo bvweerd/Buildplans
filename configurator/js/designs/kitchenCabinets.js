@@ -146,7 +146,7 @@ export const cornerCabinet = {
     b.infoLine('Outside dimension', `${B} wide × ${D + KITCHEN.tF} deep (with front) × ${H + hP} high`);
     b.infoLine('Door', `${Math.round(door.x1 - door.x0)} wide, hinges ${door.side} (opens away from the corner); blank front ${Math.round(blind.x1 - blind.x0)} wide, of which ${p.fillerStrip - N / 2} visible as filler strip`);
     b.infoLine('Places', `the cabinet in the other leg (${D + KITCHEN.tF} deep with front) comes with its side against the blind front, ${p.fillerStrip} mm from the door; that cabinet also gets a filler strip so the fronts meet at right angles`);
-    if (r.shelves) b.message('info', 'Tip: a carousel or LeMans swing-out unit makes the blind corner accessible; which then replaces the shelf.');
+    if (r.shelves) b.message('info', 'Tip: a carousel or LeMans swing-out unit makes the blind corner accessible and then replaces the shelf.');
     common(p, b, { drawers: 0 });
     steps(b, p, { drawers: 0, kind: 'lower' });
   },

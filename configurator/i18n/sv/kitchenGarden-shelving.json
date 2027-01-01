@@ -1,7 +1,6 @@
 {"on the cross rails":"på tvärreglarna",
 "Make the side frames flat on the floor":"Bygg sidoramarna plant på golvet",
 "Bottom shelf limited to {0} mm":"Nedersta hyllan begränsad till {0} mm",
-"Screw the shelf boards onto the cross rails":"Skruva hyllbrädorna på tvärreglarna",
 "Too many shelves for this height.":"För många hyllplan för den här höjden.",
 "Anchor the shelving to the wall.":"Förankra hyllan i väggen.",
 "upright cords":"stående snören",
@@ -50,4 +49,5 @@
 "round rod Ø{0}":"rundstav Ø{0}",
 "round rod ø{0}":"rundstav ø{0}",
 "uprights with cross rails":"stolpar med tvärreglar",
-"shelving against the wall":"hylla mot väggen"}
+"shelving against the wall":"hylla mot väggen",
+"Screw the shelf boards on from below through the cross rails":"Skruva fast hyllbrädorna underifrån genom tvärreglarna"}

@@ -9,8 +9,8 @@
 "With cushions on top.":"Met kussens erop.",
 "Back {0} mm above the deck boards":"Rug {0} mm boven de dekplanken",
 "Back stringer":"Rugligger",
-"Screw the back boards from the front onto the back stringers, above the seat.":"Schroef de rugplanken van voren op de rugliggers, boven de zitting.",
 "Stack the layers and join them on the inside with small angle brackets":"Stapel de lagen en zet ze aan de binnenkant aan elkaar met kleine hoekijzers",
+"Screw the back boards on from behind":"Schroef de achterplanken van achteren vast",
 "Finish and lay cushions on it.":"Werk af en leg er kussens op.",
 "Cut stringers and boards":"Zaag liggers en planken",
 "Set the back stringers upright next to the seat stringers that run through at the back and bolt them on":"Zet de rugliggers rechtop naast de achter doorlopende liggers van de zitting en bout ze vast",
@@ -32,4 +32,5 @@
 "pre-drill Ø{0} in end grain – deck board–bearer (layer {1}) (from below/behind, head {2} mm countersunk), back board–back stringer (from below/behind, head {3} mm countersunk)":"voorboren Ø{0} bij kopse kant – dekplank–ligger (laag {1}) (van onderaf/achteren, kop {2} mm verzonken), rugplank–rugligger (van onderaf/achteren, kop {3} mm verzonken)",
 "pre-drill Ø{0} in end grain – deck board–bearer (layer {1}) (from below/behind, head {2} mm countersunk), deck board–bearer (layer {3}) (from below/behind, head {4} mm countersunk), back board–back stringer (from below/behind, head {5} mm countersunk)":"voorboren Ø{0} bij kopse kant – dekplank–ligger (laag {1}) (van onderaf/achteren, kop {2} mm verzonken), dekplank–ligger (laag {3}) (van onderaf/achteren, kop {4} mm verzonken), rugplank–rugligger (van onderaf/achteren, kop {5} mm verzonken)",
 "layers joined together (inside)":"lagen aan elkaar (binnenkant)",
-"boards with a gap":"planken met een voeg"}
+"boards with a gap":"planken met een voeg",
+"Screw the back boards on from behind through the back stringers, above the seat.":"Schroef de rugplanken van achteren vast door de rugliggers, boven de zitting."}

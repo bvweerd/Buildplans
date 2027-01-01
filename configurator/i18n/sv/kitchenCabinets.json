@@ -22,6 +22,7 @@
 "Screw the LEGRABOX runners onto the side panels, screw bottom and back into the sides, clip the drawers in and set the fronts on the front fixings":"Skruva LEGRABOX-skenorna på sidorna, skruva botten och bakstycke i lådsidorna, klicka i lådorna och sätt fronterna på frontfästena",
 "Screw the hanging rail level onto the wall, hook the cabinet on with the cabinet hangers and adjust height and depth.":"Skruva upphängningsskenan i våg på väggen, haka på skåpet med skåpupphängningarna och justera höjd och djup.",
 "Screw the adjustable legs under the bottom, level the cabinets, screw them together with cabinet connectors and clip the plinth on.":"Skruva de ställbara benen under botten, ställ skåpen i våg, skruva ihop dem med skåpförbindare och klicka fast sockeln.",
+"Screw the seat rim onto walls and posts (fit the mitres first), round over all edges and sand splinter-free.":"Skruva sittkanten på väggar och stolpar (passa in geringarna först), runda alla kanter och slipa flisfritt.",
 "Too short: sink cabinet, dishwasher and hob cabinet together are {0} mm.":"För kort: diskbänksskåp, diskmaskin och hällskåp är tillsammans {0} mm.",
 "Cut-outs":"Ursparningar",
 "Dishwasher front {0} × {1}":"Diskmaskinsfront {0} × {1}",
@@ -47,7 +48,6 @@
 "door(s) with a shelf":"dörr(ar) med ett hyllplan",
 "dowels Ø{0} × {1} (fluted) with wood glue":"träpluggar Ø{0} × {1} (räfflade) med trälim",
 "dowels Ø{0} × {1} in the framed front":"träpluggar Ø{0} × {1} i ramfronten",
-"which then replaces the shelf.":"som då ersätter hyllplanet.",
 "through both side panels":"genom båda sidorna",
 "opens away from the corner":"öppnas bort från hörnet",
 "a carousel or LeMans swing-out unit makes the blind corner accessible":"en karusell eller LeMans-utdragsenhet gör blindhörnet åtkomligt",
@@ -197,4 +197,5 @@
 "mounting plate on the side":"montageplatta på sidan",
 "rail on the wall":"regel på väggen",
 "Lay the seat upside down on a blanket, put the frame on it and screw through the middle of the slots with a washer: hand tight, so the wood can move ± {0} mm per side with the seasons.":"Lägg sitsen upp och ner på en filt, ställ ramen på den och skruva genom mitten av de avlånga hålen med en bricka: handdraget, så att träet kan röra sig ± {0} mm per sida med årstiderna.",
-"Lay the top upside down on a blanket, put the frame on it and screw through the middle of the slots with a washer: hand tight, so the wood can move ± {0} mm per side with the seasons.":"Lägg skivan upp och ner på en filt, ställ ramen på den och skruva genom mitten av de avlånga hålen med en bricka: handdraget, så att träet kan röra sig ± {0} mm per sida med årstiderna."}
+"Lay the top upside down on a blanket, put the frame on it and screw through the middle of the slots with a washer: hand tight, so the wood can move ± {0} mm per side with the seasons.":"Lägg skivan upp och ner på en filt, ställ ramen på den och skruva genom mitten av de avlånga hålen med en bricka: handdraget, så att träet kan röra sig ± {0} mm per sida med årstiderna.",
+"a carousel or LeMans swing-out unit makes the blind corner accessible and then replaces the shelf.":"en karusell eller LeMans-utdrag gör det blinda hörnet åtkomligt och ersätter då hyllplanet."}

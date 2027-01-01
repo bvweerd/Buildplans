@@ -57,8 +57,8 @@ export const servingTray = { // #69
     b.size('side', [0, -W / 2, 95], [0, W / 2, 95], 'h', 'upper', 0);
     b.infoLine('Outside dimension', `${L} × ${W} × 95 mm`);
     b.step('Cut end pieces, side rims (rip to 50 mm) and bottom slats. Drill two holes Ø25 in each end piece and saw out the hand hole between them; sand round.');
-    b.step('Glue the bottom slats into a panel and let dry; sand flat.');
-    b.step('Glue and screw the end pieces and side rims around the bottom (pre-drill, countersink and plug the heads).');
+    b.step('Glue the bottom slats into a panel and let dry; sand flat. Drill the blind dowel holes Ø6 in the end pieces (not right through) and in the ends of the rims and the bottom.');
+    b.step('Glue the side rims against the bottom and the end pieces with their dowels against both; clamp until the glue is dry.');
     b.step('Finish with food-safe oil or varnish.');
   },
 };

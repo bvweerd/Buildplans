@@ -176,11 +176,14 @@ function topAndSeatings(p, b, k) {
 /** Braces from the seat bearer at an angle to the long beam; false when they get too steep. */
 function braces(p, b, k) {
   const { Hc, frames, supBottomZ, supMid, supTop, tf, wf, xb } = k;
-  const xt = Math.max(120, xb - (Hc - wf / 2 - supMid));   // ± 45°
-  const U = xb - xt;
-  let beta = rad(45), h = 0;
-  for (let i = 0; i < 30; i++) { h = wf / Math.cos(beta); beta = Math.atan((Hc - wf - supTop + h) / U); }
-  h = wf / Math.cos(beta);
+  let xt = Math.max(120, xb - (Hc - wf / 2 - supMid)), U = 0, beta = 0, h = 0;   // ± 45°
+  // further to the middle when that is needed to stay within the 50° of a mitre saw; the braces pass on either side of the beam
+  for (; ; xt -= 10) {
+    U = xb - xt; beta = rad(45);
+    for (let i = 0; i < 30; i++) { h = wf / Math.cos(beta); beta = Math.atan((Hc - wf - supTop + h) / U); }
+    h = wf / Math.cos(beta);
+    if (beta * 180 / Math.PI <= 50 || xt <= 40) break;
+  }
   const zb = supMid;
   if (beta * 180 / Math.PI > 60) { b.message('error', `Brace too steep (${Math.round(beta * 180 / Math.PI)}°): the table is too high relative to the seat or too short. Lower table, higher seat or smaller overhang.`); b.abort(); return null; }
   // (u, z): u = distance inwards from the seat bearer; lower edge z = supTop - h + u·tanβ, upper edge + h
@@ -249,10 +252,11 @@ function strengthAndInfo(p, b, k) {
   b.step('Cut all parts according to the cut list. Legs: cut both ends parallel at the angle shown. Braces likewise. Round over all visible edges and sand.');
   b.step(`For each A-frame lay two legs on a flat floor. Lay the top rail (above) and bench support (below) on them; check the dimensions ${Math.round(2 * (yF + d))} mm (feet) and heights against the drawing. Fix with 2 clamps or temporary screws.`);
   b.step(`At each crossing drill ${wf >= 120 ? 2 : '1 (rail) or 2 (bench bearer)'} holes Ø${10 + 1} mm right through leg and rail. Fit carriage bolts M10 with the domed head on the outside; washer + nut on the inside. Tap the domed head into the wood before tightening.`);
-  b.step('Stand both A-frames up at the right distance. First screw on the two outer top boards (2 screws per rail); check for square by measuring the diagonals.');
-  b.step(`Screw down the other top boards${glued ? ' (the glued top as a whole)' : ` with ${gap} mm spacers`}. Screws ±25 mm from the edge, pre-drill at the end grain.`);
+  b.step('Glue and screw the corner cleats against the top rails and the bench supports, tops flush: the boards are fixed through them, so no screw shows on top.');
+  b.step('Stand both A-frames up at the right distance and check for square by measuring the diagonals.');
   if (middle) b.step('Long table: set the third A-frame exactly in the middle; the long beam consists of two parts that are skew-screwed into the middle top ledge.');
   b.step('Screw the long beam (on edge) between the two top rails, in the middle under the top – this leaves room for the knees under the top. Place the braces next to the long beam, angled upwards from the bench support, and fix them with structural screws through the bench support and through the brace into the long beam.');
-  b.step(`Screw the seat boards onto the bench supports (gap ${gapSeat} mm).`);
+  b.step(glued ? 'Lay the glued top on and screw it on from below through the corner cleats; make the holes in the cleats oval across the grain.' : `Lay the top boards on with ${gap} mm spacers and screw them on from below through the corner cleats, 2 screws per board and cleat.`);
+  b.step(`Screw the seat boards on in the same way, from below through the corner cleats (gap ${gapSeat} mm).`);
   b.step('Check all bolts after a few weeks (wood shrinks) and retighten them. Finish according to the finishing list.');
 }

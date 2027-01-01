@@ -22,6 +22,7 @@
 "Screw the LEGRABOX runners onto the side panels, screw bottom and back into the sides, clip the drawers in and set the fronts on the front fixings":"Schroef de LEGRABOX-geleiders op de zijwanden, schroef bodem en achterwand in de zijkanten, klik de lades erin en zet de fronten op de frontbevestiging",
 "Screw the hanging rail level onto the wall, hook the cabinet on with the cabinet hangers and adjust height and depth.":"Schroef de ophangrail waterpas op de muur, haak de kast met de kastophangers in en stel hoogte en diepte bij.",
 "Screw the adjustable legs under the bottom, level the cabinets, screw them together with cabinet connectors and clip the plinth on.":"Schroef de stelpoten onder de bodem, zet de kastten waterpas, schroef ze met kastverbinders aan elkaar en klik de plint op de clips.",
+"Screw the seat rim onto walls and posts (fit the mitres first), round over all edges and sand splinter-free.":"Schroef de zitrand op wanden en palen (verstekken eerst passen), rond alle randen af en schuur splintervrij.",
 "Too short: sink cabinet, dishwasher and hob cabinet together are {0} mm.":"Te kort: spoelkast, vaatwasser en kookplaatkast samen zijn {0} mm.",
 "Cut-outs":"Uitsparingen",
 "Dishwasher front {0} × {1}":"Vaatwasserfront {0} × {1}",
@@ -47,7 +48,6 @@
 "door(s) with a shelf":"deur(en) met een legplank",
 "dowels Ø{0} × {1} (fluted) with wood glue":"deuvels Ø{0} × {1} (geribbeld) met houtlijm",
 "dowels Ø{0} × {1} in the framed front":"deuvels Ø{0} × {1} in het kaderfront",
-"which then replaces the shelf.":"die vervangt dan de legplank.",
 "through both side panels":"door beide zijwanden",
 "opens away from the corner":"draait van de hoek weg",
 "a carousel or LeMans swing-out unit makes the blind corner accessible":"een draaiplateau of LeMans-uitzwenkkorf maakt de blinde hoek bereikbaar",
@@ -196,4 +196,5 @@
 "mounting plate on the side":"montageplaat op de zijkant",
 "rail on the wall":"regel aan de muur",
 "Lay the seat upside down on a blanket, put the frame on it and screw through the middle of the slots with a washer: hand tight, so the wood can move ± {0} mm per side with the seasons.":"Leg de zitting ondersteboven op een deken, zet het frame erop en schroef door het midden van de sleufgaten met een ring: handvast, zodat het hout met de seizoenen ± {0} mm per kant kan werken.",
-"Lay the top upside down on a blanket, put the frame on it and screw through the middle of the slots with a washer: hand tight, so the wood can move ± {0} mm per side with the seasons.":"Leg het blad ondersteboven op een deken, zet het frame erop en schroef door het midden van de sleufgaten met een ring: handvast, zodat het hout met de seizoenen ± {0} mm per kant kan werken."}
+"Lay the top upside down on a blanket, put the frame on it and screw through the middle of the slots with a washer: hand tight, so the wood can move ± {0} mm per side with the seasons.":"Leg het blad ondersteboven op een deken, zet het frame erop en schroef door het midden van de sleufgaten met een ring: handvast, zodat het hout met de seizoenen ± {0} mm per kant kan werken.",
+"a carousel or LeMans swing-out unit makes the blind corner accessible and then replaces the shelf.":"een carrousel of LeMans-uitzwenkdeel maakt de blinde hoek bereikbaar en vervangt dan de legplank."}

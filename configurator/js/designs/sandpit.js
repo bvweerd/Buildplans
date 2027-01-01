@@ -94,7 +94,7 @@ export const sandpit = { // #32
     b.step('Screw the long wall boards on from inside through the corner posts, then the short walls between them (2 screws per board per post). Check the diagonals.');
     b.step('Glue and screw a corner trim 28 × 45 on the short wall at every corner, flush with the long wall, from inside through the corner post: no end grain and no screw heads on the outside.');
     b.step('Dig the sandpit 3–5 cm in, lay weed fabric and set the box level.');
-    b.step('Screw the seat rim onto walls and posts (fit the mitres first), round over all edges and sand splinter-free.');
+    b.step('Glue and screw the corner cleats inside along the top of the walls and screw the seat rim on from below through them (fit the mitres first), round over all edges and sand splinter-free.');
     if (p.lid) b.step('Build the two lid halves: boards on two ledges (ledges inside the seat rim), screwed from below through the ledges: no screw heads on top. Round the edges.');
   },
 };

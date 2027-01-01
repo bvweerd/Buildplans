@@ -124,5 +124,7 @@ function running(b, ys, F) {
   b.article('seedTube', ys.length * 0.3, 'from the seed board to behind the coulters');
   b.article('brushStrip', 1, 'two pieces of 500 mm on the roller beds');
   b.article('dragChain', 1, 'behind the coulters, between the two beams: closes the rows');
-  roundShape(b, 'Drag chain', [-300, -YI + 20, 8], 1, 8, 2 * YI - 40, '#8d9095');
+  // hangs from an eye screw under each beam and drags over the soil between them
+  roundShape(b, 'Drag chain', [-280, -YB - 22, 8], 1, 6, 2 * YB + 44, '#8d9095');
+  for (const e of [-1, 1]) roundShape(b, 'Drag chain', [-280, e * (YB + 22), 8], 2, 6, F.zb - 8, '#8d9095');
 }

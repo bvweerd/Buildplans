@@ -26,7 +26,8 @@ export default {
 };
 
 function build(p, b) {
-  const MB = +p.mattressB, X = (2000 + 2 * PLAY) / 2, Y = (MB + 2 * PLAY) / 2, zLath = p.height;
+  // the front legs run on to the armrests beside the mattress: 45 mm of room for them at both ends
+  const MB = +p.mattressB, X = (2000 + 2 * PLAY) / 2 + 45, Y = (MB + 2 * PLAY) / 2, zLath = p.height;
   const zTop = zLath + 40, zBot = zTop - BW, zRail = zLath - LATH.t;
   const Ha = zLath + p.armHeight, Hb = zLath + Math.max(p.backHeight, p.armHeight + 80);
   if (p.backHeight < p.armHeight + 80) b.adjusted(`Back raised to ${Hb - zLath} mm above the slats: it stays at least 80 mm above the arms.`);

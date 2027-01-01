@@ -137,7 +137,7 @@ function buildRack(p, b, preset) {
   b.step('Make the side frames flat on the floor: 2 uprights + cross rails at the shelf heights (2 screws per crossing, glue).');
   b.step('Stand the frames up, screw the long rails on at the back and check for square.');
   if (preset.rearBrace && zl.length > 1) b.step('Screw the brace on the back from corner to corner: it keeps the loaded rack from leaning sideways.');
-  b.step('Screw the shelf boards onto the cross rails (boards at the front and back fit between the uprights).');
+  b.step('Screw the shelf boards on from below through the cross rails (boards at the front and back fit between the uprights).');
   preset.finish?.(p, b, { B, D, H, st, sw, zs, frameX, zTop, tr, wr });
   if (H > 1000) b.step('Anchor the shelving to the wall.');
 }

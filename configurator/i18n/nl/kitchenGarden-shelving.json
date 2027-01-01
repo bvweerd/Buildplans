@@ -1,7 +1,6 @@
 {"on the cross rails":"op de dwarsregels",
 "Make the side frames flat on the floor":"Maak de zijframes plat op de vloer",
 "Bottom shelf limited to {0} mm":"Onderste legbord begrensd op {0} mm",
-"Screw the shelf boards onto the cross rails":"Schroef de legbordplanken op de dwarsregels",
 "Too many shelves for this height.":"Te veel legborden voor deze hoogte.",
 "Anchor the shelving to the wall.":"Veranker de stelling aan de muur.",
 "upright cords":"staande touwen",
@@ -50,4 +49,5 @@
 "round rod Ø{0}":"rondhout Ø{0}",
 "round rod ø{0}":"rondhout ø{0}",
 "uprights with cross rails":"staanders met dwarsregels",
-"shelving against the wall":"stelling aan de muur"}
+"shelving against the wall":"stelling aan de muur",
+"Screw the shelf boards on from below through the cross rails":"Schroef de legbordplanken van onderaf vast door de dwarsregels"}

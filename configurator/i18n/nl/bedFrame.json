@@ -4,9 +4,7 @@
 "Free-standing headboard against the wall behind the bed: two uprights, vertical panels and a capping board.":"Los hoofdeinde dat tegen de muur achter het bed staat: twee staanders, verticale panelen en een afdekplank.",
 "Fit the centre beam with centre legs.":"Plaats de middenbalk met middenpoten.",
 "Round over the top edges of the beams.":"Rond de bovenranden van de balken af.",
-"Screw the capping board on, finish it and fix the headboard to the wall with {0} angle brackets.":"Schroef de afdekplank erop, werk af en zet het hoofdeinde met {0} hoekijzers aan de muur.",
 "Screw the end beams to the legs ({0} structural screws per leg, pre-drill), then the side beams.":"Schroef de kopbalken op de poten ({0} constructieschroeven per poot, voorboren), dan de zijbalken.",
-"Screw the rails between the head legs and fix the headboard boards onto them.":"Schroef de regels tussen de hoofdpoten en de planken van het hoofdeinde erop.",
 "Screw the rails between the uprights, check for square and screw the panels on":"Schroef de regels tussen de staanders, controleer haaksheid en schroef de panelen erop",
 "Lightly chamfer the edges of the panels (block plane or sanding block) for a V-groove.":"Schuin de randen van de panelen licht af (schaafje of schuurblok) voor een V-groef.",
 "Sturdy bed frame in structural timber for a {0}–{1} × {2} cm mattress, with slatted base and optional headboard.":"Stevig bedframe van constructiehout voor een matras van {0}–{1} × {2} cm, met lattenbodem en optioneel hoofdeinde.",
@@ -27,4 +25,8 @@
 "round the front and corners":"voorkant en hoeken afronden",
 "Side beam (upright, person on the edge)":"Zijbalk (staand, persoon op de rand)",
 "Back raised to {0} mm above the slats":"Rugleuning tot {0} mm boven de latten",
-"chamfer the edges {0} mm":"schuin de randen {0} mm af"}
+"chamfer the edges {0} mm":"schuin de randen {0} mm af",
+"Screw the capping board on from below through the top rail, finish it and fix the headboard to the wall with {0} angle brackets.":"Schroef de afdekplank van onderaf vast door de bovenregel, werk af en zet het hoofdeinde met {0} hoekijzers aan de muur.",
+"Screw the rails between the head legs and screw the headboard boards on from behind through the rails.":"Schroef de regels tussen de hoofdpoten en schroef de planken van het hoofdeinde er van achteren door vast.",
+"Screw the rails between the uprights, check for square and screw the panels on from behind through the rails":"Schroef de regels tussen de staanders, controleer de haaksheid en schroef de panelen van achteren vast door de regels",
+"ends flush with the top of the slats":"eindigt gelijk met de bovenkant van de latten"}

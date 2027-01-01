@@ -26,7 +26,7 @@ export default {
     const zs = clearOfRails(Array.from({ length: p.shelves }, (_, i) => DECK + 60 + Math.round((i * (p.height - 60)) / p.shelves)), [mid]);
     const R = cabinetRunners(k, zs, { name: 'Shelf runner' });
     shelves(k, R, zs);
-    lining(k);
+    lining(k, mid);
     cabinetVents(k, [DECK + 90, zTop - 70]);
     cabinetRoof(k);
     b.wallAnchor({ side: 1, xs: [-X + 100, X - 100], explanation: 'fixes the cabinet to a post frame or a masonry wall' });
@@ -45,7 +45,7 @@ export default {
     b.step('Screw the boards on from inside and lay the floor boards.');
     b.step('Glue up the door stiles and the head board in two layers and screw them on from inside. Make the doors flat on the floor and hang them.');
     b.step('Screw the shelf runners on the posts and the shelf boards on the runners.');
-    b.step('Line the walls, the floor and the inside of the doors with fibre cement board between the posts; wear a P3 mask when you saw it.');
+    b.step('Line the walls, the floor and the inside of the doors with fibre cement board between the posts and the rails, cut out round the shelf runners; wear a P3 mask when you saw it.');
     b.step('Saw the vent holes, screw the grilles on and make the roof. Fix the cabinet to the wall before the batteries go in.');
   },
 };
@@ -67,11 +67,14 @@ function shelves({ b, p }, R, zs) {
 }
 
 /** Fibre cement 8 mm on floor and walls (display; ordered per m²). */
-function lining({ b, p, X, yv, ya, DECK }) {
+function lining({ b, p, X, yv, ya, DECK }, mid) {
   const z1 = DECK + p.height - 20, xi = X - P, c = '#c9cbc8', t = 8;
   const m2 = (2 * xi * (ya - yv) + 2 * (ya - yv) * p.height + 2 * 2 * X * p.height) / 1e6;
-  boxShape(b, 'Fibre cement board', [-xi + 1, ya - t - 0.5, DECK + 1], [xi - 1, ya - 0.5, z1], c, { kg: (2 * xi * p.height * t * 1.5) / 1e6 });
-  for (const s of [-1, 1]) boxShape(b, 'Fibre cement board', [Math.min(s * (X - 0.5), s * (X - t)), yv + P + 1, DECK + 1], [Math.max(s * (X - 0.5), s * (X - t)), ya - P - 1, z1], c, { kg: ((ya - yv) * p.height * t * 1.5) / 1e6 });
+  // below and above the middle rails
+  for (const [a, e] of [[DECK + 1, mid - 1], [mid + P + 1, z1]]) {
+    boxShape(b, 'Fibre cement board', [-xi + 1, ya - t - 0.5, a], [xi - 1, ya - 0.5, e], c, { kg: (2 * xi * (e - a) * t * 1.5) / 1e6 });
+    for (const s of [-1, 1]) boxShape(b, 'Fibre cement board', [Math.min(s * (X - 0.5), s * (X - t)), yv + P + 1, a], [Math.max(s * (X - 0.5), s * (X - t)), ya - P - 1, e], c, { kg: ((ya - yv) * (e - a) * t * 1.5) / 1e6 });
+  }
   b.article('cementBoard', Math.ceil(m2 * 1.1 * 10) / 10, 'walls, floor and inside of the doors, screwed between the posts');
   b.article('smokeAlarmLinked', 1, 'linked pair: one in the cabinet, one in the house');
 }

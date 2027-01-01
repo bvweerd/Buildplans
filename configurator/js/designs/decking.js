@@ -47,7 +47,7 @@ function makeDecking(preset) {
       b.size('front', [-L2 / 2, 0, 0], [-L2 / 2, 0, hr + t], 'v', 'left', 0);
       b.infoLine('Outside dimension', `${L2} × ${B} × ${hr + t} mm`);
       b.step('Cut slats and bearers to length, round over all edges and sand.');
-      b.step(`Lay the bearers parallel, lay the slats on them with ${p.gap} mm spacers and screw them down (pre-drill near the ends).`);
+      b.step(`Lay the bearers parallel, lay the slats on them with ${p.gap} mm spacers, turn the whole over and screw the slats on from below through the bearers (pre-drill).`);
     },
   };
 }

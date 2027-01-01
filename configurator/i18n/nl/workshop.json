@@ -6,7 +6,6 @@
 "Make four leg pairs with cross rails (at the saw bay also the lower cross rail) and join them with the long rails.":"Maak vier potenparen met dwarsregels (bij het zaagvak ook de lagere dwarsregel) en verbind ze met de langsregels.",
 "Measure your mitre saw first":"Meet eerst je afkortzaag",
 "Lower shelf for storage.":"Onderplank voor opslag.",
-"Screw the wing boards and platform boards onto the cross rails":"Schroef de vleugelplanken en de platformplanken op de dwarsregels",
 "Leg splay":"Spreiding poten",
 "Workbench with a lowered middle section for the mitre saw, so the saw table is level with the wings left and right":"Werkbank met een verlaagd middendeel voor de afkortzaag, zodat de zaagtafel gelijk ligt met de vleugels links en rechts",
 "Cut the legs with both ends parallel at the splay angle":"Zaag de poten met beide uiteinden parallel onder de spreidingshoek",
@@ -20,7 +19,6 @@
 "height from the base to the saw table.":"hoogte van de voet tot de zaagtafel.",
 "kg in the middle":"kg in het midden",
 "buy everything ×{0} for {1} sawhorses":"koop alles ×{0} voor {1} zaagbokken",
-"lay the lower shelf boards.":"leg de onderplanken.",
 "shim if necessary":"onderleggen indien nodig",
 "over the whole length":"op de hele lat",
 "legs with head rail and cross rail":"poten met kopregel en dwarsregel",
@@ -33,4 +31,5 @@
 "Lay the top with the good side down, put the underframe upside down on it with equal overhang all round and screw it from below through the corner cleats.":"Leg het blad met de goede kant naar beneden, zet het onderstel ondersteboven erop met gelijke overstek rondom en schroef het van onderaf vast door de hoekbalkjes.",
 "Lay the top with the good side down, put the underframe upside down on it with equal overhang all round and screw it from below through the top rails (countersink the hole).":"Leg het blad met de goede kant naar beneden, zet het onderstel ondersteboven erop met gelijke overstek rondom en schroef het van onderaf vast door de bovenregels (gat verzinken).",
 "Beam ({0} kg in the middle)":"Balk ({0} kg midden)",
-"adult of {0} kg in the middle":"volwassene van {0} kg in het midden"}
+"adult of {0} kg in the middle":"volwassene van {0} kg in het midden",
+"Screw the wing boards, platform boards and lower shelf boards on from below through the cross rails.":"Schroef de planken van de vleugels, het plateau en het onderste legbord van onderaf vast door de dwarsregels."}

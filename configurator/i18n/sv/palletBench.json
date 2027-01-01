@@ -9,8 +9,8 @@
 "With cushions on top.":"Med dynor ovanpå.",
 "Back {0} mm above the deck boards":"Rygg {0} mm över däckbrädorna",
 "Back stringer":"Ryggbärlist",
-"Screw the back boards from the front onto the back stringers, above the seat.":"Skruva ryggbrädorna framifrån på ryggbärlinorna, ovanför sitsen.",
 "Stack the layers and join them on the inside with small angle brackets":"Stapla lagren och förbind dem på insidan med små vinkeljärn",
+"Screw the back boards on from behind":"Skruva fast ryggbrädorna bakifrån",
 "Finish and lay cushions on it.":"Ytbehandla och lägg dynor på.",
 "Cut stringers and boards":"Kapa bärlinor och brädor",
 "Set the back stringers upright next to the seat stringers that run through at the back and bolt them on":"Res ryggbärlinorna bredvid sitsens bakåt genomgående bärlinor och bulta fast dem",
@@ -32,4 +32,5 @@
 "pre-drill Ø{0} in end grain – deck board–bearer (layer {1}) (from below/behind, head {2} mm countersunk), back board–back stringer (from below/behind, head {3} mm countersunk)":"förborra Ø{0} vid ändträ – däckbräda–bärlist (lager {1}) (underifrån/bakifrån, huvud {2} mm försänkt), ryggbräda–ryggbärlist (underifrån/bakifrån, huvud {3} mm försänkt)",
 "pre-drill Ø{0} in end grain – deck board–bearer (layer {1}) (from below/behind, head {2} mm countersunk), deck board–bearer (layer {3}) (from below/behind, head {4} mm countersunk), back board–back stringer (from below/behind, head {5} mm countersunk)":"förborra Ø{0} vid ändträ – däckbräda–bärlist (lager {1}) (underifrån/bakifrån, huvud {2} mm försänkt), däckbräda–bärlist (lager {3}) (underifrån/bakifrån, huvud {4} mm försänkt), ryggbräda–ryggbärlist (underifrån/bakifrån, huvud {5} mm försänkt)",
 "layers joined together (inside)":"lagren sammanfogade (insida)",
-"boards with a gap":"brädor med springa"}
+"boards with a gap":"brädor med springa",
+"Screw the back boards on from behind through the back stringers, above the seat.":"Skruva fast ryggbrädorna bakifrån genom ryggbärlinorna, ovanför sitsen."}

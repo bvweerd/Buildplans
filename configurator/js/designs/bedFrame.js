@@ -27,7 +27,8 @@ export const bedFrame = {
     const beam = '45x145', { t: tb, w: wb } = parseSize(beam);
     const slatRail = '45x45', lath = '34x70', { t: tl, w: wl } = parseSize(lath);
     const space = 10;                                     // play for the mattress
-    const Xi = ML / 2 + space, Yi = MB / 2 + space;      // inside of the beams (X = length, Y = width)
+    // inside of the beams (X = length, Y = width); the head legs run on beside the mattress, so they get their own room
+    const Xi = (ML + 2 * space + (p.headboard ? pt : 0)) / 2, Yi = MB / 2 + space;
     const Xo = Xi + tb, Yo = Yi + tb;
     const zLath = p.height;                                 // top of the slats
     const zBeamTop = zLath + 40, zBeamBottomZ = zBeamTop - wb;   // the beam sticks out 40 mm above the slats (keeps the mattress in place)
@@ -36,17 +37,19 @@ export const bedFrame = {
     const hMain = p.headboard ? p.headHeight : zBeamTop;
     // first the two end frames: 2 legs (inside the beams) + end beam outside, screwed from the inside
     const zMiddle = (dz) => (zBeamTop + zBeamBottomZ) / 2 + dz * wb;
+    // the other legs end flush with the slats: the mattress lies over them
+    const legTop = (head) => (head && p.headboard ? hMain : zLath), zScrews = (head) => (head && p.headboard ? [zMiddle(-0.25), zMiddle(0.25)] : [zBeamBottomZ + 25, zLath - 25]);
     for (const sx of [-1, 1]) {
       const main = sx < 0;                                // headboard at -X
       b.begin(main ? 'Head end frame' : 'Foot end frame', `2 legs${main && p.headboard ? ' (running through to the headboard)' : ''} + head beam, screwed from inside through the leg`);
       for (const sy of [1, -1]) {
         const x0 = sx > 0 ? Xi - pt : -Xi, y0 = sy > 0 ? Yi - pt : -Yi;
-        b.block({ name: main && p.headboard ? 'Head end leg' : 'Leg', section: p.leg, min: [x0, y0, 0], max: [x0 + pt, y0 + pt, main ? hMain : zBeamTop] });
+        b.block({ name: main && p.headboard ? 'Head end leg' : 'Leg', section: p.leg, min: [x0, y0, 0], max: [x0 + pt, y0 + pt, legTop(main)], ...(main && p.headboard ? {} : { remark: 'ends flush with the top of the slats, under the mattress' }) });
       }
       const x0 = sx > 0 ? Xi : -Xo;
       b.block({ name: 'End beam', section: beam, min: [x0, -Yi, zBeamBottomZ], max: [x0 + tb, Yi, zBeamTop] });
-      for (const e of [1, -1]) for (const dz of [-0.25, 0.25])
-        b.screw({ pos: [sx * (Xi - pt), e * (Yi - pt / 2), zMiddle(dz)], dir: [sx, 0, 0], through: pt, receive: tb, insertion: 35, type: 'structuralScrew6', label: 'leg–end beam (from inside)' });
+      for (const e of [1, -1]) for (const z of zScrews(main))
+        b.screw({ pos: [sx * (Xi - pt), e * (Yi - pt / 2), z], dir: [sx, 0, 0], through: pt, receive: tb, insertion: 35, type: 'structuralScrew6', label: 'leg–end beam (from inside)' });
       b.end();
     }
     // then the side beams (along X) on the outside of the legs
@@ -54,8 +57,8 @@ export const bedFrame = {
       const y0 = s > 0 ? Yi : -Yo;
       b.block({ name: 'Side beam', section: beam, min: [-Xo, y0, zBeamBottomZ], max: [Xo, y0 + tb, zBeamTop] });
       // from the inside through the leg into the beam: no screw head outside
-      for (const e of [1, -1]) for (const dz of [-0.25, 0.25])
-        b.screw({ pos: [e * (Xi - pt / 2), s * (Yi - pt), zMiddle(dz)], dir: [0, s, 0], through: pt, receive: tb, insertion: 35, type: 'structuralScrew6', label: 'leg–side beam (from inside)' });
+      for (const e of [1, -1]) for (const z of zScrews(e < 0))
+        b.screw({ pos: [e * (Xi - pt / 2), s * (Yi - pt), z], dir: [0, s, 0], through: pt, receive: tb, insertion: 35, type: 'structuralScrew6', label: 'leg–side beam (from inside)' });
       // slat rail on the inside of the side beam, between the legs
       const yr = s > 0 ? Yi - 45 : -Yi;
       b.block({ name: 'Slat rail', section: slatRail, min: [-(Xi - pt), yr, zRailBottomZ], max: [Xi - pt, yr + 45, zRailTop] });
@@ -117,7 +120,7 @@ export const bedFrame = {
     b.step('Screw the end beams to the legs (2 structural screws per leg, pre-drill), then the side beams. Measure the diagonals.');
     b.step('Glue and screw the slat rails to the inside of the side beams.' + (middle ? ' Fit the centre beam with centre legs.' : ''));
     b.step('Lay the slats with equal spacing (spacer block) and screw them down.');
-    if (p.headboard) b.step('Screw the rails between the head legs and fix the headboard boards onto them.');
+    if (p.headboard) b.step('Screw the rails between the head legs and screw the headboard boards on from behind through the rails.');
   },
 };
 
@@ -147,8 +150,8 @@ export const headboard = { // #72
     b.size('front', [-X, 0, 0], [-X, 0, H], 'v', 'left', 0);
     b.infoLine('Outside dimension', `${B + 30} × 118 × ${H} mm`);
     b.step('Cut uprights, rails, panels and capping board. Lightly chamfer the edges of the panels (block plane or sanding block) for a V-groove.');
-    b.step('Screw the rails between the uprights, check for square and screw the panels on (3 mm gap).');
-    b.step('Screw the capping board on, finish it and fix the headboard to the wall with 2 angle brackets.');
+    b.step('Screw the rails between the uprights, check for square and screw the panels on from behind through the rails (3 mm gap).');
+    b.step('Screw the capping board on from below through the top rail, finish it and fix the headboard to the wall with 2 angle brackets.');
   },
 };
 

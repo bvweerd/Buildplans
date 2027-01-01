@@ -77,8 +77,8 @@ function fittings(b, { X, Y, top, left, xm }) {
   b.hardware({ id: 'showerSet', pos: [xm, yb, 1450], n: [0, -1, 0], as: [0, 0, 1], size: [900, 50, 35], colour: '#c3c7ca', label: 'shower set', explanation: 'bought outdoor shower with mixer: fix it with the screws that come with it; head at about 2.1 m' });
   const ring = Array.from({ length: 16 }, (_, i) => [xm + 100 * Math.cos((i * Math.PI) / 8), yb - 330 + 100 * Math.sin((i * Math.PI) / 8), 2095]);
   b.cladding({ name: 'Shower head', poly: ring, n: [0, 0, 1], as: [1, 0, 0], t: 12, colour: '#c3c7ca' });
-  b.cladding({ name: 'Shower arm', poly: [[xm - 10, yb - 340, 2107], [xm + 10, yb - 340, 2107], [xm + 10, yb, 2107], [xm - 10, yb, 2107]], n: [0, 0, 1], as: [0, 1, 0], t: 18, colour: '#c3c7ca' });
-  b.cladding({ name: 'Shower arm', poly: [[xm - 10, yb - 20, 1890], [xm + 10, yb - 20, 1890], [xm + 10, yb, 1890], [xm - 10, yb, 1890]], n: [0, 0, 1], as: [1, 0, 0], t: 217, colour: '#c3c7ca' });
+  b.cladding({ name: 'Shower arm', poly: [[xm - 10, yb - 340, 2107], [xm + 10, yb - 340, 2107], [xm + 10, yb - 50, 2107], [xm - 10, yb - 50, 2107]], n: [0, 0, 1], as: [0, 1, 0], t: 18, colour: '#c3c7ca' });
+  b.cladding({ name: 'Shower arm', poly: [[xm - 10, yb - 70, 1890], [xm + 10, yb - 70, 1890], [xm + 10, yb - 50, 1890], [xm - 10, yb - 50, 1890]], n: [0, 0, 1], as: [1, 0, 0], t: 217, colour: '#c3c7ca' });
   if (!left) return;
   // hook rail between the battens of the left screen
   const x = -X - PW + S, y0 = -Y + PW, y1 = Y;
@@ -105,7 +105,7 @@ function duckboard(b, { X, Y }) {
     for (const x of xj) for (const [dx, y] of at) b.screw({ pos: [x + dx, y, JOIST + FLOOR], dir: [0, 0, -1], through: FLOOR, receive: JOIST, insertion: 27, type: 'deckScrew', label: 'floor slat–joist' });
   }
   b.end();
-  for (const x of [xj[0], xj.at(-1)]) for (const y of [ya + 110, yb - 110]) b.cladding({ name: 'Paving slab', poly: [[x - 100, y - 100, -50], [x + 100, y - 100, -50], [x + 100, y + 100, -50], [x - 100, y + 100, -50]], n: [0, 0, 1], as: [1, 0, 0], t: 50, colour: '#b9b6ae' });
+  for (const x of [xj[0], xj.at(-1)]) for (const y of [ya + 205, yb - 205]) b.cladding({ name: 'Paving slab', poly: [[x - 100, y - 100, -50], [x + 100, y - 100, -50], [x + 100, y + 100, -50], [x - 100, y + 100, -50]], n: [0, 0, 1], as: [1, 0, 0], t: 50, colour: '#b9b6ae' });
   b.article('pavingSlab', 4, 'under the corners of the duckboard, level in the gravel');
 }
 

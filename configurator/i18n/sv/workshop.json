@@ -6,7 +6,6 @@
 "Make four leg pairs with cross rails (at the saw bay also the lower cross rail) and join them with the long rails.":"Gör fyra benpar med tvärreglar (vid sågfacket även den lägre tvärregeln) och förbind dem med långreglarna.",
 "Measure your mitre saw first":"Mät din kapsåg först",
 "Lower shelf for storage.":"Nedre hylla för förvaring.",
-"Screw the wing boards and platform boards onto the cross rails":"Skruva vingbrädorna och plattformsbrädorna på tvärreglarna",
 "Leg splay":"Benens spridning",
 "Workbench with a lowered middle section for the mitre saw, so the saw table is level with the wings left and right":"Arbetsbänk med sänkt mittdel för kapsågen, så att sågbordet ligger i jämnhöjd med vingarna till vänster och höger",
 "Cut the legs with both ends parallel at the splay angle":"Kapa benen med båda ändarna parallella i spridningsvinkeln",
@@ -20,7 +19,6 @@
 "height from the base to the saw table.":"höjd från foten till sågbordet.",
 "kg in the middle":"kg på mitten",
 "buy everything ×{0} for {1} sawhorses":"köp allt ×{0} för {1} sågbockar",
-"lay the lower shelf boards.":"lägg de nedre hyllbrädorna.",
 "shim if necessary":"klossa under vid behov",
 "over the whole length":"på hela listen",
 "legs with head rail and cross rail":"ben med överregel och tvärregel",
@@ -32,4 +30,5 @@
 "splayed legs with an end rail under the beam and a cross rail":"snedställda ben med en ändregel under balken och en tvärregel",
 "Lay the top with the good side down, put the underframe upside down on it with equal overhang all round and screw it from below through the corner cleats.":"Lägg skivan med fina sidan nedåt, ställ underredet upp och ned på den med lika utsprång runt om och skruva fast underifrån genom hörnläkten.",
 "Lay the top with the good side down, put the underframe upside down on it with equal overhang all round and screw it from below through the top rails (countersink the hole).":"Lägg skivan med fina sidan nedåt, ställ underredet upp och ned på den med lika utsprång runt om och skruva fast underifrån genom överreglarna (försänk hålet).",
-"adult of {0} kg in the middle":"vuxen på {0} kg i mitten"}
+"adult of {0} kg in the middle":"vuxen på {0} kg i mitten",
+"Screw the wing boards, platform boards and lower shelf boards on from below through the cross rails.":"Skruva fast vingbrädorna, plattformsbrädorna och de nedre hyllbrädorna underifrån genom tvärreglarna."}

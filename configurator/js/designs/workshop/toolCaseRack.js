@@ -24,7 +24,7 @@ export default {
   groups: () => ['structural', 'planed', 'panel', 'batten'],
   fixMat: () => 'galvanised',
   build(p, b) {
-    const c = CASES[p.case] ?? CASES.systainer, play = 8, bay = c.w + play, D = c.d + 20, P = POST, pitch = p.caseHeight + 20, z0 = 130;
+    const c = CASES[p.case] ?? CASES.systainer, play = 8, bay = c.w + play, D = c.d + 20, P = POST, pitch = p.caseHeight + RUNNER.h + 12, z0 = 130;   // the case slides in under the runners of the next one
     const tiers = Math.min(p.tiers, Math.floor((2000 - z0) / pitch));
     if (tiers < p.tiers) b.adjusted(`Cases above each other ${p.tiers} → ${tiers}: higher than 2 m you cannot lift a case out safely.`);
     const z = Array.from({ length: tiers }, (_, i) => z0 + i * pitch), Hp = z0 + tiers * pitch + RUNNER.h;

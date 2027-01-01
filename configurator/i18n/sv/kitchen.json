@@ -2,6 +2,7 @@
 "Serving tray with a bottom of glued slats, low side rims and higher end pieces with a hand hole.":"Serveringsbricka med botten av limmade ribbor, låga sidokanter och högre gavlar med greppshål.",
 "End piece with handle":"Gavel med handtag",
 "Glue and screw the end pieces and side rims around the bottom":"Limma och skruva gavlarna och sidokanterna runt botten",
+"Fit the rims and the hanging batten, finish and hang.":"Montera kantlisterna och upphängningslisten, ytbehandla och häng upp.",
 "Rack for the worktop or in a cupboard: upright dividers on a base board.":"Ställ för bänken eller i ett skåp: stående avdelare på en fotbräda.",
 "Rows of compartments":"Rader med fack",
 "Mark the dividers on the base board":"Märk ut avdelarna på fotbrädan",
@@ -12,7 +13,6 @@
 "Cut end pieces, side rims (rip to {0} mm) and bottom slats.":"Kapa gavlar, sidokanter (klyv till {0} mm) och bottenribbor.",
 "Cut base board and dividers":"Kapa fotbräda och avdelare",
 "round the top corners":"runda de övre hörnen",
-"countersink and plug the heads":"försänk och plugga skruvhuvudena",
 "glue them and screw from below":"limma dem och skruva underifrån",
 "rims and joists":"kantbalkar och bjälkar",
 "round over the top corners of the dividers (R {0}) and sand everything smooth.":"runda avdelarnas övre hörn (R {0}) och slipa allt slätt.",
@@ -27,4 +27,6 @@
 "two holes Ø{0}":"två hål Ø{0}",
 "Drill two holes Ø{0}.":"Borra två hål Ø{0}.",
 "Posts and rims":"Stolpar och kantbalkar",
-"Screw the joists between the rims, then bolt the knee braces in both directions.":"Skruva fast reglarna mellan kantbalkarna och bulta sedan snedsträvorna i båda riktningarna."}
+"Screw the joists between the rims, then bolt the knee braces in both directions.":"Skruva fast reglarna mellan kantbalkarna och bulta sedan snedsträvorna i båda riktningarna.",
+"Drill the blind dowel holes Ø{0} in the end pieces (not right through) and in the ends of the rims and the bottom.":"Borra de blinda plugghålen Ø{0} i gavelstyckena (inte rakt igenom) och i ändarna på kanterna och bottnen.",
+"Glue the side rims against the bottom and the end pieces with their dowels against both":"Limma sidokanterna mot bottnen och gavelstyckena med sina pluggar mot båda"}

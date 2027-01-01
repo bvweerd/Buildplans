@@ -124,6 +124,6 @@ function buildLadder(p, b, preset) {
   b.step('Cut the stiles with both ends parallel at the angle (cut one, use that as a template).');
   b.step(rung ? 'Drill holes Ø27 in the inside of the stiles for the rungs, not right through, and glue the rungs in.' : 'Glue and screw the blocks to the inside of the stiles, measured level (the stiles are angled!).');
   b.step('Join the stiles with the top rail and check that the ladder is not skewed.');
-  if (!rung) b.step('Lay the shelves on the blocks and screw them on.');
+  if (!rung) b.step('Lay the shelves on the blocks and screw them on from below.');
   b.step('Set the ladder against the wall and fix the top.');
 }
