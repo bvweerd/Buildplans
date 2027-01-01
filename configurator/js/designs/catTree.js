@@ -4,8 +4,9 @@
 //  - platforms on two bearers on both sides of the post, with two carriage bolts M10 right through.
 import { axes, distribution } from '../blocks/basis.js';
 import { finishParameter, number } from '../blocks/parameters.js';
+import { ROPE, ropeWrap } from '../blocks/ropeWrap.js';
 
-const P = 95, B = 45, T = 21, ROPE = 8, CAT = 8;               // post, bearers and base boards, platforms, rope, heavy cat (kg)
+const P = 95, B = 45, T = 21, CAT = 8;                         // post, bearers and base boards, platforms, heavy cat (kg)
 
 export default {
   id: 'catTree', name: 'Cat scratching post', sv: 'Klösträd', category: 'Animals', outside: false,
@@ -100,14 +101,7 @@ function platforms(c) {
 function ropes(c) {
   const { p, b, z0, H, xa, ya, xb, yb, h1, h2 } = c, parts = [[xa, ya, z0 + 15, h2 - T - B - 5], [xa, ya, h2 + 5, H - T - B - 5], ...(p.rope === 'both' ? [[xb, yb, z0 + 15, h1 - T - B - 5]] : [])];
   let m = 0;
-  for (const [x, y, za, zb] of parts) {
-    const h = zb - za, q = P / 2;
-    m += ((h / ROPE) * (4 * P + Math.PI * ROPE)) / 1000;
-    for (const [n, as, w] of /** @type {[number[], number[], number][]} */ ([[[1, 0, 0], [0, 1, 0], q], [[-1, 0, 0], [0, 1, 0], q], [[0, 1, 0], [1, 0, 0], q + ROPE], [[0, -1, 0], [1, 0, 0], q + ROPE]])) {
-      const pt = (u, z) => [x + n[0] * q + as[0] * u, y + n[1] * q + as[1] * u, z];
-      b.cladding({ name: 'Sisal rope', poly: [pt(-w, za), pt(w, za), pt(w, zb), pt(-w, zb)], n, as: [0, 0, 1], t: ROPE, colour: '#a98d5b', kg: h * 0.0004 });
-    }
-  }
+  for (const [x, y, za, zb] of parts) m += ropeWrap(b, { x, y, q: P / 2, za, zb });
   c.rope = Math.ceil((m * 1.05) / 5) * 5;
   b.article('sisalRope', c.rope, 'real sisal without oil or colouring; glued and wound turn against turn, both ends screwed down');
 }

@@ -20,15 +20,16 @@ export const boxBoards = (planed = 'turn the planed side inwards and sand it', w
  * Box of 2X × 2Y outside in axes A (u length, v depth, z up), H high above the bottom, from z0.
  * bottom: boards under the walls (false: open below); drain: gap between them; mid: extra posts in the long walls;
  * legs: the posts run this far down below the walls (then without bottom); ends: which ends are closed [−u, +u];
+ * flush: the posts of an open end stand at its very edge, for a front frame;
  * low: the posts stop this far under the rim (room for the ledges of a lid); outside: screws for outdoors.
  * Returns { zb (inside of the bottom), top, xi, yi (inside of the walls), t }.
  * @param {any} A
- * @param {{ X: number, Y: number, z0: number, H: number, size?: string, bottom?: boolean, drain?: number, mid?: number, low?: number, legs?: number, ends?: boolean[], outside?: boolean, name?: string, extra?: Record<string, any> }} o
+ * @param {{ X: number, Y: number, z0: number, H: number, size?: string, bottom?: boolean, drain?: number, mid?: number, low?: number, legs?: number, ends?: boolean[], flush?: boolean, outside?: boolean, name?: string, extra?: Record<string, any> }} o
  */
-export function boardBox(A, { X, Y, z0, H, size = '21x118', bottom = true, drain = 0, mid = 0, low = 0, legs = 0, ends = [true, true], outside = false, name = 'Box', extra = {} }) {
+export function boardBox(A, { X, Y, z0, H, size = '21x118', bottom = true, drain = 0, mid = 0, low = 0, legs = 0, ends = [true, true], flush = false, outside = false, name = 'Box', extra = {} }) {
   const { t, w } = parseSize(size), zb = z0 + (bottom ? t : 0), top = zb + H, xi = X - t, yi = Y - t, rows = distribution(zb, top, w, 0, 'equal');
   const G = { groups: ['structural'] }, wall = { visible: 'front', ...extra };
-  const us = [-xi, ...Array.from({ length: mid }, (_, i) => -P / 2 + (i + 1 - (mid + 1) / 2) * ((2 * xi - P) / (mid + 1))), xi - P];
+  const us = [flush && !ends[0] ? -X : -xi, ...Array.from({ length: mid }, (_, i) => -P / 2 + (i + 1 - (mid + 1) / 2) * ((2 * xi - P) / (mid + 1))), flush && !ends[1] ? X - P : xi - P];
   for (const [i, u] of us.entries()) for (const d of [-1, 1]) A.block(i === 0 || i === us.length - 1 ? `${name} corner post` : `${name} post`, '45x45', [u, d * yi, zb - legs], [u + P, d * (yi - P), top - low], G);
   for (const q of rows) {
     const h = q.a1 - q.a0, R = { rip: q.rip, ripCuts: q.rip ? 1 : 0, ...wall };
