@@ -11,7 +11,6 @@
 "Depth of the cabinet":"Diepte van de kast",
 "Depth of the doors":"Diepte van de deuren",
 "dowel and glue the frames, glue and screw the corner cleats in top and bottom.":"deuvel en lijm de kaders, lijm en schroef de hoeklatten boven- en onderin.",
-"drill the dowel holes with a jig, glue sides, top and bottom and check the diagonals.":"boor de deuvelgaten met een mal, lijm zijkanten, boven- en onderplank en controleer de diagonalen.",
 "drill the other screw holes {0} mm wider, so the panel can shrink and swell.":"boor de andere schroefgaten {0} mm ruimer, zodat het paneel kan krimpen en uitzetten.",
 "drills":"boormachines",
 "Glue the panel along the hinge stile only":"Lijm het paneel alleen langs de scharnierstijl vast",
@@ -48,6 +47,9 @@
 "wide face to the wall":"brede kant tegen de wand",
 "wide with the doors open":"breed met de deuren open",
 "Drill the dowel holes with a jig":"Boor de deuvelgaten met een mal",
+"Drill the dowel holes with a jig.":"Boor de deuvelgaten met een mal.",
 "Clear height per shelf":"Vrije hoogte per plank",
 "Places for drills":"Plaatsen voor boormachines",
-"chamfer the edges {0} mm":"schuin de randen {0} mm af"}
+"chamfer the edges {0} mm":"schuin de randen {0} mm af",
+"box of planed pine":"bak van geschaafd grenen",
+"Glue top and bottom upright in one side, put the other side on their dowels and check the diagonals.":"Lijm boven- en onderblad rechtop in de ene zijkant, zet de andere zijkant op hun deuvels en controleer de diagonalen."}

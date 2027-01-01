@@ -5,6 +5,7 @@ import { finishParameter } from '../../blocks/parameters.js';
 import { roundShape } from '../../blocks/roundShape.js';
 
 const XI = 125, YI = 125, T = 21, D = 95, R = D / 2, ZR = 45, H = 354;   // inside of the box; drum 95 × 95; rails; wall height
+const TEETH = 6, FACE = YI - 45 - T;                        // how far the screw heads stick out; face of the breast boards (5.5 mm from the teeth)
 const STEEL = '#c3c8cc';
 
 export default {
@@ -19,13 +20,16 @@ export default {
   fixMat: () => 'stainless_a2',
   build(p, b) {
     const A = axes(b), X = XI + T, Y = YI + T, z = ZR, za = z + 95, xr = p.tub / 2 + 60;
-    b.begin('Hopper', 'boards screwed from the inside through the corner posts, breast boards between the posts');
+    b.begin('Hopper', 'two sides screwed from the inside through the corner posts, two from outside under wood plugs; breast boards between the posts');
     const B = boardBox(A, { X, Y, z0: z, H, bottom: false, name: 'Hopper' });
     // the space beside the drum is filled between the posts: the fruit is torn against these boards
+    // a packing board behind each breast board brings it up to the teeth: whatever passes the gap is pulp
     for (const s of [-1, 1]) {
-      A.block('Breast board', '45x145', [-XI + 45, s * YI, za - 72], [XI - 45, s * (YI - 45), za + 73], { remark: 'bevel the upper edge towards the drum; ± 25 mm of play beside the screws' });
-      for (const u of [-55, 55]) for (const dz of [-45, 45]) A.screw([u, s * (YI - 45), za + dz], [0, s, 0], { through: 45, receive: T, insertion: 15, type: 'structuralScrew5', label: 'breast board–hopper side (from inside)' });
+      A.block('Breast packing', '21x69', [-XI + 45, s * YI, za - 34.5], [XI - 45, s * (YI - T), za + 34.5], { remark: 'behind the breast board; its thickness sets the gap to the teeth' });
+      A.block('Breast board', '45x145', [-XI + 45, s * (YI - T), za - 72], [XI - 45, s * FACE, za + 73], { remark: 'bevel the upper edge towards the drum; ± 6 mm of play beside the screw heads' });
+      for (const u of [-55, 55]) for (const dz of [-20, 20]) A.screw([u, s * Y, za + dz], [0, -s, 0], { through: 2 * T, receive: 45, insertion: 28, type: 'structuralScrew5', label: 'hopper side–breast board (from outside, countersunk + wood plug)' });
     }
+    b.article('woodDowel', 8, 'wood plugs Ø10 over the countersunk screws of the breast boards');
     b.end();
     b.begin('Rails', 'two flat rails that rest on the tub');
     for (const s of [-1, 1]) {
@@ -44,9 +48,10 @@ export default {
     b.size('front', [-xr, 0, 0], [xr, 0, 0], 'h', 'lower', 0);
     b.size('front', [-X, 0, 0], [-X, 0, B.top], 'v', 'left', 0);
     b.size('side', [0, -Y, 0], [0, Y, 0], 'h', 'lower', 0);
-    b.step('Screw the hopper together from the inside and the breast boards between the posts.');
-    b.step('Plane the drum round (Ø95) or to sixteen sides, drill the centre hole on a drill press and put in the screws in shifted rows.');
-    b.step('Slide the shaft through both ends and the drum, fix the hubs and screw the bearings on the outside. The drum has to turn freely with 4 mm of play at both ends.');
+    b.step('Screw two opposite sides of the hopper on two posts each from the inside, flat on the bench. The last two go on from outside, with sunk screws under wood plugs: inside there is no room for a screwdriver.');
+    b.step('Screw the breast boards with their packing between the posts, ± 6 mm from the screw heads of the drum. Want coarser pulp? Plane the packing 2 to 4 mm thinner.');
+    b.step('Plane the drum round (Ø95) or to sixteen sides, drill the centre hole on a drill press and put in the screws in shifted rows. Let the hub in at one end and drill the access hole to its set screw.');
+    b.step('Slide the shaft through both ends and the drum, tighten the set screw of the hub through its access hole and screw the bearings on the outside. The drum has to turn freely with 4 mm of play at both ends.');
     b.step('Screw the hopper on the rails from below and put the crank on.');
   },
 };
@@ -57,6 +62,7 @@ function drum(b, A, za) {
   b.begin('Drum', 'round block with rows of stainless screws on a shaft');
   b.block({ name: 'Mill drum', section: '95x95', min: [-L / 2, -R, za - R], max: [L / 2, R, za + R], loose: true, remark: 'plane to Ø95; hole Ø25 through the centre; 8 rows of 7 screws 5 × 40, heads 6 mm out' });
   b.hole({ pos: [-L / 2, 0, za], dir: [1, 0, 0], d: 25, L, label: 'shaft Ø25' });
+  b.hole({ pos: [-L / 2 + 15, 0, za + R], dir: [0, 0, -1], d: 12, L: R - 12.5, label: 'access hole Ø12 for the key of the set screw in the hub' });
   b.hardware({ id: 'shaftHub25', pos: [-L / 2, 0, za], n: [-1, 0, 0], as: [0, 1, 0], size: [60, 60, 3], label: 'hub', explanation: 'let in flush at the end of the drum, fixes it to the shaft' });
   b.end();
   b.article('drumScrews', 1, 'the teeth of the drum');

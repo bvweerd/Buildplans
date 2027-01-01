@@ -2,6 +2,7 @@
 // non-combustible plate with a round hole round the bowl, a cabinet beside it and the worktop. Used by the fixed kitchen and
 // the cart. The kamado stands at x = 0, y = 0; the cook at −y.
 import { axes, clearOfBolts, distribution, panel } from './basis.js';
+import { cementBoard } from './cementBoard.js';
 import { framedDoor } from './door.js';
 import { hinge } from './lid.js';
 import { number } from './parameters.js';
@@ -57,14 +58,17 @@ function railToPost(b, x, s, y, z, label) {
   for (const d of [20, 50]) b.screw({ pos: [x, y - Math.sign(y) * d, z + clearOfBolts(b, (k) => [x, y - Math.sign(y) * d, z + k], [s, 0, 0], 80, { steps: [0, 10, -10, 13, -13] })], dir: [s, 0, 0], through: S, receive: S, insertion: 35, type: 'structuralScrew5', label });
 }
 
-/** Posts, rails, shelf with tile, lining, plate, worktop and cabinet floors. */
-export function kamadoFrame(b, k, { shelves }) {
-  b.begin('Frame', 'pairs of posts with their cross rails first, then the long rails');
+/** walls: with end walls, whose boards go on the posts first; rearBeam: a beam against the rear rail, before the ledge covers the screws. */
+export function kamadoFrame(b, k, { shelves, walls = false, rearBeam = () => {} }) {
+  k.walls = walls;
   posts(b, k);
+  rearBeam();
   b.end();
+  plateLedges(b, k);
   kamadoShelf(b, k);
   for (const c of k.sides) cabinetShelves(b, k, c, shelves);
   worktop(b, k);
+  if (!k.hut) faceStiles(b, k);
 }
 
 function posts(b, k) {
@@ -76,7 +80,16 @@ function posts(b, k) {
     if (c) xs.push([s > 0 ? e + S + c.W : -e - 2 * S - c.W, s]);
   }
   k.posts = xs.map(([x]) => x).sort((p, q) => p - q);
-  for (const x of k.posts) for (const f of [-1, 1]) b.block({ name: 'Post', section: '45x70', min: [x, f > 0 ? yi - 70 : -yi, z0], max: [x + S, f > 0 ? yi : -yi + 70, H - T] });
+  const pair = (/** @type {number} */ x) => { for (const f of [-1, 1]) b.block({ name: 'Post', section: '45x70', min: [x, f > 0 ? yi - 70 : -yi, z0], max: [x + S, f > 0 ? yi : -yi + 70, H - T] }); };
+  const isEnd = (/** @type {number} */ x) => k.walls && (x === k.posts[0] || x === k.posts.at(-1));
+  if (k.walls) for (const c of k.ends) {
+    b.begin('End wall', 'two posts flat on the floor, boards screwed on from inside, before the rails cover the posts');
+    pair(c.s > 0 ? c.post - S : -c.post);
+    endBoards(b, k, c);
+    b.end();
+  }
+  b.begin('Frame', 'pairs of posts with their cross rails first, then the long rails');
+  for (const x of k.posts) if (!isEnd(x)) pair(x);
   const cross = (name, size, x, z, h, s, zs, label) => {              // s: side of the rail on which the post stands
     b.block({ name, section: size, min: [x, -yi, z], max: [x + S, yi, z + h] });
     for (const y of [-yi, yi]) railToPost(b, s > 0 ? x : x + S, s, y, zs, label);
@@ -85,7 +98,9 @@ function posts(b, k) {
     const x = s > 0 ? a : -a - S;
     cross('Ledge rail', '45x95', x, H - CB - 95, 95, s, H - 79, 'ledge rail–post');
     b.block({ name: 'Shelf rail', section: '45x70', min: [x, -yi, zS], max: [x + S, yi, zS + 70], remark: 'carries the kamado: bolted to the posts' });
-    for (const f of [-1, 1]) for (const [d, dz] of [[33, 20], [50, 50]]) b.bolt({ pos: [s * a, f * (yi - d), zS + dz], dir: [s, 0, 0], clamp: 2 * S, d: 8, label: 'shelf rail–post (nut countersunk)' });
+    // in an end wall the boards cover the place of a nut: coach screws from inside
+    if (isEnd(s > 0 ? e : -e - S)) { for (const f of [-1, 1]) for (const [d, dz] of [[20, 20], [50, 50]]) b.hardware({ id: 'coachScrew80', pos: [s * a, f * (yi - d), zS + dz], n: [-s, 0, 0], as: [0, 1, 0], size: [24, 24, 8], label: 'coach screw 8 × 80 (shelf rail–post)', explanation: 'from inside through the shelf rail into the post; drill 8 mm in the rail, 5.5 mm in the post' }); }
+    else for (const f of [-1, 1]) for (const [d, dz] of [[33, 20], [50, 50]]) b.bolt({ pos: [s * a, f * (yi - d), zS + dz], dir: [s, 0, 0], clamp: 2 * S, d: 8, label: 'shelf rail–post (nut countersunk)' });
     const c = k.sides.find((q) => q.s === s);
     if (!c) continue;
     for (const [z, zs] of [[zRail, H - 59], [k.zb, k.zb + 47]]) {
@@ -97,16 +112,30 @@ function posts(b, k) {
   for (const f of [-1, 1]) {
     b.block({ name: 'Long rail', section: '45x70', min: [x0, f > 0 ? yi : -yi - S, zRail], max: [x1, f > 0 ? yi + S : -yi, zRail + 70] });
     for (const x of k.posts) for (const z of [H - 94, H - 44]) b.screw({ pos: [x + S / 2, f * (yi - 70), z], dir: [0, f, 0], through: 70, receive: S, insertion: 30, type: 'structuralScrew5', label: 'post–long rail (from inside)' });
+  }
+}
+
+/** Ledges for the plate against the long rails. */
+function plateLedges(b, k) {
+  const { a, yi, H } = k;
+  b.begin('Plate ledges', 'against the long rails, screwed from inside');
+  for (const f of [-1, 1]) {
     b.block({ name: 'Plate ledge', section: '28x70', min: [-a, f > 0 ? a : -yi, H - CB - 70], max: [a, f > 0 ? yi : -a, H - CB] });
     const n = Math.max(1, Math.ceil((2 * a - 100) / 350));
     for (let i = 0; i <= n; i++) for (const z of [H - 66, H - 46]) b.screw({ pos: [-a + 50 + (i * (2 * a - 100)) / n, f * a, z], dir: [0, f, 0], through: 28, receive: S, insertion: 27, type: 'deckScrew', label: 'plate ledge–long rail' });
-    // face frame: the doors hang between these stiles, flush with the rail above
-    if (f < 0) for (const x of k.posts) {
-      const zl = k.zFace ?? 0;
-      b.block({ name: 'Face stile', section: '45x45', min: [x, -yi - S, zl], max: [x + S, -yi, zRail] });
-      for (const z of [zl + 60, zl + 100, (zl + zRail) / 2, zRail - 60, zRail - 30]) b.screw({ pos: [x + S / 2 + (z === zRail - 30 ? 8 : 0), -yi + 70, z + clearOfBolts(b, (k) => [x + S / 2, -yi + 70, z + k], [0, -1, 0], 100)], dir: [0, -1, 0], through: 70, receive: S, insertion: 30, type: 'structuralScrew5', label: 'post–face stile (from inside)' });
-    }
   }
+  b.end();
+}
+
+/** Face frame: the doors hang between these stiles, flush with the rail above. After the worktop: they cover its screws from below. */
+export function faceStiles(b, k) {
+  const { yi, zRail } = k, zl = k.zFace ?? 0;
+  b.begin('Face stiles', 'in front of the posts under the long rail, screwed from inside');
+  for (const x of k.posts) {
+    b.block({ name: 'Face stile', section: '45x45', min: [x, -yi - S, zl], max: [x + S, -yi, zRail] });
+    for (const z of [zl + 60, zl + 100, (zl + zRail) / 2, zRail - 60, zRail - 30]) b.screw({ pos: [x + S / 2 + (z === zRail - 30 ? 8 : 0), -yi + 70, z + clearOfBolts(b, (k) => [x + S / 2, -yi + 70, z + k], [0, -1, 0], 100)], dir: [0, -1, 0], through: 70, receive: S, insertion: 30, type: 'structuralScrew5', label: 'post–face stile (from inside)' });
+  }
+  b.end();
 }
 
 /** Shelf of thick boards on the bolted rails, fibre cement board, stone tile and the lining of the bay. */
@@ -131,7 +160,7 @@ function kamadoShelf(b, k) {
   for (const s of [-1, 1]) sheet([[s < 0 ? -e : 0, -yi, H - CB], [s < 0 ? 0 : e, -yi, H - CB], [s < 0 ? 0 : e, yi, H - CB], [s < 0 ? -e : 0, yi, H - CB]], [0, 0, 1], [1, 0, 0], (2 * e * yi) / 1e6);
   roundShape(b, 'Round hole', [0, 0, H], 2, k.R + 10, 0.5, '#1f2021');
   m2 += (4 * e * yi) / 1e6;
-  b.article('cementBoard', Math.ceil(m2 * 11) / 10, 'plate round the bowl, on the shelf and against the posts; stainless screws in holes 3 mm larger');
+  cementBoard(b, Math.ceil(m2 * 11) / 10, 'plate round the bowl, on the shelf and against the posts; stainless screws in holes 3 mm larger');
   const h = Math.max(200, Math.min(300, m.base / 2 + 25)), zt = zShelf + CB;
   b.cladding({ name: 'Stone tile', poly: [[-h, -h, zt], [h, -h, zt], [h, h, zt], [-h, h, zt]], n: [0, 0, 1], as: [1, 0, 0], t: TILE, colour: '#8f8e89', kg: (4 * h * h * TILE * 2.3) / 1e6 });
   b.article('porcelainPaver', 1, h < 300 ? `under the kamado, cut to ${Math.round(2 * h)} × ${Math.round(2 * h)} mm` : 'under the kamado');
@@ -161,7 +190,7 @@ function cabinetShelves(b, k, { s, W }, shelves) {
     const h = i ? S : 70;
     for (const q of distribution(-yi, yi, 95, 8, 'full')) {
       b.block({ name: 'Shelf board', section: '22x95', min: [x0, q.a0, z], max: [x1, q.a1, z + ST], rip: q.rip, ripCuts: q.rip ? 1 : 0 });
-      for (const x of [x0 + S / 2, x1 - S / 2]) for (const [j, y] of [q.a0 + 14, q.a1 - 14].entries()) b.screw({ pos: [x + (j ? 5 : -5), y, z - h], dir: [0, 0, 1], through: h, receive: ST, insertion: ST - 7, type: 'structuralScrew5', label: 'cabinet rail–shelf board (from below)' });
+      for (const x of [x0 + S / 2, x1 - S / 2]) for (const [j, y] of [q.a0 + 14, q.a1 - 14].entries()) b.screw(k.onBolster && !i ? { pos: [x + (j ? 5 : -5), y, z + ST], dir: [0, 0, -1], through: ST, receive: h, insertion: 33, type: 'deckScrew', label: 'shelf board–cabinet rail (from above, inside the cabinet)' } : { pos: [x + (j ? 5 : -5), y, z - h], dir: [0, 0, 1], through: h, receive: ST, insertion: ST - 7, type: 'structuralScrew5', label: 'cabinet rail–shelf board (from below)' });
     }
   }
 }
@@ -193,12 +222,17 @@ function worktop(b, k) {
   b.end();
 }
 
-/** End walls and backs of horizontal boards, on the outside of the posts. closedBack: also behind the kamado. */
-export function kamadoWalls(b, k, { size = '22x120', closedBack = false }) {
-  const { yi, H, zRail, zDoor, ends, e } = k, zl = k.zFace ?? zDoor, G = { groups: ['panel'] };
-  for (const { s, post } of ends) panel(axes(b, { o: [s * post, 0, 0], u: [0, 1, 0], v: [s, 0, 0] }), { name: 'End board', size, s: [-yi - S, yi + S], r: [k.zWall ?? zl, H - T - 2], surface: 0, side: 1, gap: 4, distribution: 'equal', filter: /^Post$/, outside: true, visible: 'front', extra: G, label: 'post–end board' });
+const WALL = { size: '22x120', extra: { groups: ['panel'] } };
+/** Boards of an end wall (c of k.ends), from inside through its two posts. */
+function endBoards(b, k, { s, post }) {
+  panel(axes(b, { o: [s * post, 0, 0], u: [0, 1, 0], v: [s, 0, 0] }), { name: 'End board', size: WALL.size, s: [-k.yi - S, k.yi + S], r: [k.zWall ?? k.zFace ?? k.zDoor, k.H - T - 2], surface: 0, side: 1, gap: 4, distribution: 'equal', filter: /^Post$/, outside: true, visible: 'front', extra: WALL.extra, label: 'post–end board' });
+}
+
+/** Backs of horizontal boards on the outside of the posts. closedBack: also behind the kamado. */
+export function kamadoWalls(b, k, { closedBack = false }) {
+  const { yi, zRail, zDoor, ends, e } = k, zl = k.zFace ?? zDoor;
   const spans = closedBack ? [[-ends[0].post, ends[1].post]] : k.sides.map(({ s, W }) => (s > 0 ? [e, e + 2 * S + W] : [-e - 2 * S - W, -e]));
-  for (const s of spans) panel(axes(b, { o: [0, yi, 0] }), { name: 'Back board', size, s, r: [zl, zRail - 2], surface: 0, side: 1, gap: 4, distribution: 'equal', fastening: 'rear', filter: /^Post$/, outside: true, extra: G, label: 'back board–post' });
+  for (const s of spans) panel(axes(b, { o: [0, yi, 0] }), { name: 'Back board', ...WALL, s, r: [zl, zRail - 2], surface: 0, side: 1, gap: 4, distribution: 'equal', fastening: 'rear', filter: /^Post$/, outside: true, label: 'back board–post' });
 }
 
 /** Framed doors between the face stiles from x0 to x1: one leaf, or two when it is wide. */

@@ -106,10 +106,12 @@ function seat(c) {
   A.block('Rear seat rail', '45x95', [-xi, y1 - 45, zS], [xi, y1, zb], { rip: 95 - T, ripCuts: 1, remark: 'under the seat boards' });
   for (const s of [-1, 1]) for (const [y, e] of [[y0, -1], [y1 - 90, 1]])
     cornerBlock(A, { from: [s * (xi - 45), y, zS], to: [s * xi, y + 45, zb - 33], targets: [{ dir: [s, 0, 0], thickness: 45, label: 'block–seat side rail' }, { dir: [0, e, 0], thickness: 45, label: 'block–seat rail' }] });
+  b.begin('Seat', 'boards screwed onto three cleats from below; dropped in between the rails and screwed to them from inside');
   const remark = 'against the rail, 21 mm below the top of the seat; glue and screw', AY = A.sub({ u: [0, 1, 0], v: [1, 0, 0] });
   for (const s of [-1, 1]) cornerCleat(AY, { name: 'Seat cleat', u0: y0, u1: y1 - 45, v: s * xi, side: -s, z: zb, outside: false, receive: 45, label: 'seat cleat–side rail (+ glue)', remark });
   cornerCleat(A, { name: 'Seat cleat', u0: -xi + T, u1: xi - T, v: y1 - 45, side: -1, z: zb, outside: false, receive: 45, label: 'seat cleat–rear seat rail (+ glue)', remark });
   layer(A, { name: 'Seat board', visible: 'upper', size: '21x95', s: [-xi, xi], r: [y0, yE], surface: zb, distribution: 'equal', gap: 4, label: 'seat board–seat cleat', filter: /Seat cleat/, extra: { remark: 'round over the edges' } });
+  b.end();
   b.bending({ name: 'Seat boards (person of 100 kg on 3 boards)', L: 2 * xi, t: T, w: 90, n: 3, P: 1000 });
 }
 
@@ -157,7 +159,7 @@ function finish(c) {
   b.step('Runners: cut the short boards at the angle of the list. Glue and screw the second layer onto the first with the joints staggered by half a piece. Saw the lower edge to the arc with a jigsaw, then clamp both runners together and plane and sand them to the same shape. Round off both ends.');
   b.step('Sides (left and right mirrored): lay the legs flat, glue and screw the seat side rail and the upper arm rail onto them from inside, then the arm board from below.');
   b.step('Glue the runners against the inside of the legs, drill the holes Ø11 through leg and runner, put the carriage bolts in from outside and drive the screws from inside. Set the two stretchers between the runners, with a wood plug over each screw.');
-  b.step('Join the sides with the front and rear seat rail and corner blocks. Glue and screw the seat cleats, lay the seat boards on them with 4 mm between them and screw them on from below.');
-  b.step('Back: screw the boards onto the two rails from behind and fit the capping board. Glue and screw the back stiles inside against the side rails and screw the back on from behind.');
+  b.step('Join the sides with the front and rear seat rail and corner blocks. Screw the seat boards from below onto the three seat cleats on the bench, with 4 mm between them, drop the seat in between the rails and glue and screw the cleats to the rails from inside.');
+  b.step('Back: screw the boards onto the two rails from behind and fit the capping board. Glue and screw the two stiles onto it from behind, set the back between the sides and screw the stiles from inside to the side rails.');
   b.step('Try the chair on a flat floor before you finish it. When it leans too far back, plane nothing: move your weight first, then put a thin felt strip under the rear half of the runners. Oil the wood.');
 }

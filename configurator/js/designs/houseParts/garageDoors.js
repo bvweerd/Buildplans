@@ -53,7 +53,10 @@ function stops({ p, b, A, X, H, vb }) {
     for (let i = 0, n = Math.ceil((H - 240) / 400) + 1; i < n; i++) screw([s * (X - 28), v, GROUND + 100 + (i * (H - 260)) / (n - 1)], [s, 0, 0]);
   }
   lath([-X, vb + 2, H - 28], [X, vb + 47, H]);
-  for (let i = 0, n = Math.ceil((2 * X - 200) / 400) + 1; i < n; i++) screw([-X + 100 + (i * (2 * X - 200)) / (n - 1), v, H - 28], [0, 0, 1]);
+  for (let i = 0, n = Math.ceil((2 * X - 200) / 400) + 1; i < n; i++) {
+    const x = -X + 100 + (i * (2 * X - 200)) / (n - 1);
+    screw([Math.abs(x) < 60 ? 70 : x, v, H - 28], [0, 0, 1]);          // clear of the closing batten, which is already on the leaf
+  }
   if (p.insulated) b.article('sealStrip', Math.ceil((2 * X + 3 * H) / 6000), 'on the stop laths and behind the seam of the leaves');
 }
 
@@ -70,7 +73,7 @@ function leaf({ p, b, X, H, vb, z0, z1, lw }, s) {
     b.hardware({ id: 'strapHinge', pos: A.p(STRAP / 2 - 5, -BT, z), n: A.d(0, -1, 0), as: A.d(1, 0, 0), hingeAxis: [0, 0, 1], pin: A.p(-PLAY / 2, -BT, z), size: [STRAP, 40, 5], crop: true, label: 'strap hinge', explanation: 'on all three rails, bolted through boards and frame; turn the top hook upside down, so nobody can lift the leaf off' });
     // through the middle of a board, so none of them splits
     const mid = boards.map((d) => (A.extent(d, 'u')[0] + A.extent(d, 'u')[1]) / 2), near = (u) => mid.reduce((m, x) => (Math.abs(x - u) < Math.abs(m - u) ? x : m));
-    for (const u of [50, 290, 470].map(near)) b.bolt({ pos: A.p(u, -BT, z), dir: A.d(0, 1, 0), clamp: BT + vb, d: 10, label: 'strap hinge–leaf' });
+    for (const u of [50, 290, 470].map(near)) b.bolt({ pos: A.p(u, -BT - 5, z), dir: A.d(0, 1, 0), clamp: 5 + BT + vb, d: 10, label: 'strap hinge–leaf' });
     b.hole({ pos: A.p(-PLAY - 48, -BT, z), dir: A.d(0, 1, 0), d: 17, L: BT + PW, label: 'hook bolt M16 × 180 through casing and frame post' });
   }
   const bolt = (z, turn, label, explanation) => b.hardware({ id: 'dropBolt', pos: A.p(lw - 62, vb, z), n: A.d(0, 1, 0), as: [0, 0, turn], size: [495, 40, 16], label, explanation });
@@ -112,7 +115,7 @@ function surroundings({ b, X, H }) {
   const e = X + PW + 2, top = H + PW + 2;
   plate(-e - 350, -e, 0, top + 300); plate(e, e + 350, 0, top + 300); plate(-e, e, top, top + 300);
   b.article('groundSleeve', 3, 'one in the middle and one beside the garage for each open leaf, cast in concrete');
-  b.article('concreteFooting', 2, 'small footings for the sleeves that hold the open leaves');
+  b.article('concreteFooting', 3, 'small footings for the three sleeves of the drop bolts');
 }
 
 function strength({ p, b, H, lw }) {
@@ -140,8 +143,8 @@ function info({ p, b, X, H, vb, lw, z0, z1 }) {
   b.message('info', p.insulated ? 'Insulated leaves only help in a building that is insulated itself. Keep the ventilation of the garage open, and close the gap below with a brush strip.' : 'An unheated garage should have air: the gap below helps to dry a wet car. Never run an engine inside, not even with the doors open.');
   b.step('Measure the opening at three places in both directions. Make the frame on the floor, check the diagonals and paint it, with the end grain twice.');
   b.step('Set the frame plumb and flush in the opening on packers, bolt it to the wall and screw the casing on. Fill the joint with sealing strip.');
-  b.step(`Glue and screw both leaves on a flat floor. The braces run up from the hinge side to the middle.${p.insulated ? ' Screw the boards on, turn the leaf, fit the insulation and close it with plywood.' : ' Turn the leaf and screw the boards on from the inside.'}`);
+  b.step(`Glue and screw both leaves on a flat floor. The braces run up from the hinge side to the middle.${p.insulated ? ' Screw the boards on, turn the leaf, fit the insulation and close it with plywood.' : ' Turn the leaf and screw the boards on from the inside. Screw the closing batten on the inside of the left leaf.'}`);
   b.step('Bolt the strap hinges to the leaves. Stand each leaf in the opening on packers of 15 mm, mark the hooks, drill the posts and fit the hook bolts.');
-  b.step('With both leaves shut and level: screw on the stop laths and the closing batten, then fit the lock and the bolts.');
+  b.step('With both leaves shut and level: screw on the stop laths, then fit the lock and the bolts.');
   b.step('Turn each leaf fully open and mark where its bolt comes down. Cast a sleeve there and one in the middle, flush with the ground, open at the bottom so water runs out.');
 }

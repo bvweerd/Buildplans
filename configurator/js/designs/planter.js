@@ -64,8 +64,8 @@ export default {
     const k = { B, H, L, hb, nShort, nLong, nScrew, nameMiddle, postH, postXLong, postYShort, posts, pp, screwType, t, w, xi, xsMid, yi, ysMid, z0 };
     shortOnesFlanks(p, b, k);
     longFlanks(p, b, k);
-    cornerLathsAndEdge(p, b, k);
     base(p, b, k);
+    cornerLathsAndEdge(p, b, k);
     Object.assign(k, linerLay(p, b, k));
     strengthAndInfo(p, b, k);
   },
@@ -96,19 +96,18 @@ function shortOnesFlanks(p, b, k) {
 /** Middle posts in the long sides and the long side boards. */
 function longFlanks(p, b, k) {
   const { B, L, nScrew, nameMiddle, postH, postXLong, posts, pp, screwType, t, w, xsMid, yi, z0 } = k;
+  const sides = Array.from({ length: p.rows }, (_, r) => [1, -1].map((s) => ({ s, z: z0 + r * w }))).flat();
+  for (const { s, z } of sides) {
+    const y0 = s > 0 ? yi : -B / 2;
+    b.block({ name: 'Long side board', visible: 'front', section: p.board, min: [-L / 2, y0, z], max: [L / 2, y0 + t, z + w] });
+  }
+  // the middle posts go in against the boards
   for (const x0 of xsMid) for (const sy of [1, -1]) {
     const y0 = sy > 0 ? yi - pp : -yi;
     b.block({ name: nameMiddle, section: p.post, min: [x0, y0, 0], max: [x0 + pp, y0 + pp, postH] });
     posts.push(x0);
   }
-  for (let r = 0; r < p.rows; r++) {
-    const z = z0 + r * w;
-    for (const s of [1, -1]) {
-      const y0 = s > 0 ? yi : -B / 2;
-      b.block({ name: 'Long side board', visible: 'front', section: p.board, min: [-L / 2, y0, z], max: [L / 2, y0 + t, z + w] });
-      for (const x of postXLong) for (const f of nScrew) b.screw({ fromRear: true, pos: [x, s * B / 2, z + f * w], dir: [0, -s, 0], through: t, receive: pp, type: screwType, label: 'side board–post' });
-    }
-  }
+  for (const { s, z } of sides) for (const x of postXLong) for (const f of nScrew) b.screw({ fromRear: true, pos: [x, s * B / 2, z + f * w], dir: [0, -s, 0], through: t, receive: pp, type: screwType, label: 'side board–post' });
 }
 
 /** Corner laths over the end grain and the capping board with mitred corners. */
@@ -121,10 +120,6 @@ function cornerLathsAndEdge(p, b, k) {
   if (p.coverEdge) {
     const [ra, wr] = t > 28 ? ['28x145', 145] : ['28x120', 120], ov = 20, Xo = L / 2 + tl + ov, Yo = B / 2 + ov, Xi = Xo - wr, Yi = Yo - wr;
     const edge = (name, pts, as, Lr) => b.part({ name, visible: 'upper', section: ra, groups: ['deckingBoards', 'pressureTreated', 'structural'], poly: pts.map(([x, y]) => [x, y, H]), n: [0, 0, 1], as, length: Lr, angleA: 45, angleB: 45, remark: 'mitre 45°, round the edges' });
-    edge('Long capping rim', [[-Xo, -Yo], [Xo, -Yo], [Xi, -Yi], [-Xi, -Yi]], [1, 0, 0], 2 * Xo);
-    edge('Long capping rim', [[-Xi, Yi], [Xi, Yi], [Xo, Yo], [-Xo, Yo]], [1, 0, 0], 2 * Xo);
-    edge('Short capping rim', [[-Xo, -Yo], [-Xi, -Yi], [-Xi, Yi], [-Xo, Yo]], [0, 1, 0], 2 * Yo);
-    edge('Short capping rim', [[Xo, -Yo], [Xo, Yo], [Xi, Yi], [Xi, -Yi]], [0, 1, 0], 2 * Yo);
     // fixed from the inside: per post a corner block next to it, against the wall and under the capping board (screwed into the post and up
     // into the board; no screws in the top of the board)
     const A = axes(b);
@@ -140,6 +135,10 @@ function cornerLathsAndEdge(p, b, k) {
       const xk = sx > 0 ? xi - 45 : -xi;
       cleat([xk, yk, H - 70], [xk + 45, yk + 45, H], [0, -toward, 0]);
     }
+    edge('Long capping rim', [[-Xo, -Yo], [Xo, -Yo], [Xi, -Yi], [-Xi, -Yi]], [1, 0, 0], 2 * Xo);
+    edge('Long capping rim', [[-Xi, Yi], [Xi, Yi], [Xo, Yo], [-Xo, Yo]], [1, 0, 0], 2 * Xo);
+    edge('Short capping rim', [[-Xo, -Yo], [-Xi, -Yi], [-Xi, Yi], [-Xo, Yo]], [0, 1, 0], 2 * Yo);
+    edge('Short capping rim', [[Xo, -Yo], [Xo, Yo], [Xi, Yi], [Xi, -Yi]], [0, 1, 0], 2 * Yo);
     b.glue(4);
   }
 }
@@ -262,12 +261,12 @@ function strengthAndInfo(p, b, k) {
   b.step('Cut the side boards and posts to length. Short side boards are 2 × board thickness shorter than the width.');
   b.step('For each short side screw the boards to two corner posts, from inside through the posts (2 screws per board per post).');
   b.step('Stand the two short sides up and screw the long side boards to them, also from inside. Check for square with the diagonals.');
-  b.step('Glue and screw a corner trim 28 × 45 on the short side at every corner, flush with the long wall: it covers the end grain of the long boards. From inside through the corner post (with posts 95 × 95 from outside, countersunk and filled).');
   if (nLong || nShort) b.step('Screw the intermediate posts to the inside of the long (and wide) sides.');
+  if (p.raised) b.step('Screw the bottom rails on the inside against the bottom board, lay the bottom slats on them with a 10 mm gap and screw them on.');
+  b.step('Glue and screw a corner trim 28 × 45 on the short side at every corner, flush with the long wall: it covers the end grain of the long boards. From inside through the corner post (with posts 95 × 95 from outside, countersunk and filled).');
   if (liner !== 'none') b.step(liner === 'bin'
     ? 'Liner: lay the EPDM in one piece in the planter, push it into the corners and fold the surplus at each corner flat against the short wall as a triangle (do not cut). Fold the excess length over the top of the wall and fix it there with roofing nails every 150 mm. Punch holes Ø10 in the bottom between the slats.'
     : 'Liner: lay the EPDM strip round against the walls (150 mm overlap at a corner, folded 100 mm inwards at the bottom), fold the excess length over the top of the wall and fix it with roofing nails every 150 mm.');
-  if (p.coverEdge) b.step('Cut the capping rim with mitre angles of 45° (test corner first), and screw it on from below via the blocks, with 20 mm overhang beyond walls and corner trims. Round over the edges.');
-  if (p.raised) b.step('Screw the bottom rails on the inside against the bottom board, lay the bottom slats on them with a 10 mm gap and screw them on. Lay weed fabric on the bottom.');
-  else b.step('Set the planter on a level surface; against voles, mesh under the planter if needed.');
+  if (p.coverEdge) b.step('Glue and screw a corner block beside every post, flush with the top of the wall. Cut the capping rim with mitre angles of 45° (test corner first), and screw it on from below via the blocks, with 20 mm overhang beyond walls and corner trims. Round over the edges.');
+  if (!p.raised) b.step('Set the planter on a level surface; against voles, mesh under the planter if needed.');
 }

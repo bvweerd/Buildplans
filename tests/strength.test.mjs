@@ -7,6 +7,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { axialStrength, bendingStrength, creep, elasticity, shopGrade } from '../configurator/js/core/strength.js';
 import { ballast, boltsM10, driftShape, footingSide, rafterLoad, snowShape, tieForce, uplift } from '../configurator/js/core/loads.js';
+import { checkHinges } from '../configurator/js/analysis/stability.js';
 import { GREENHOUSE_NORM, SNOW_ZONES, WIND_QP } from '../configurator/js/blocks/parameters.js';
 import { designs, runDesign } from '../tools/lib.mjs';
 
@@ -157,8 +158,12 @@ test('sagging: every hinged door is checked, also when its hinges are set outsid
   // interior door by hand: H = (1.35 · G · e + 1.5 · 400 N · width) / a
   const [d] = design('interiorDoor').hingeCheck;
   near(d.H, (1.35 * d.kg * 9.81 * d.e + 1.5 * 400 * d.wide) / d.a);
-  const low = design('nightstand', { width: 320, height: 580, depth: 250, upright: '45x70', shelf: '45x95', glued: true, doors: true, sidePanel: 'open', rows: 1, backWall: false, legHeight: 260 });
-  assert.ok(low.messages.some((m) => m.code === 'strength.hinge'), 'hinges 113 mm apart: warning');
+  // the same door with its hinges only 100 mm apart
+  const low = design('litterBoxCabinet'), pins = low.hardwareItems.filter((h) => h.id === 'cupHinge'), top = Math.max(...pins.map((h) => h.pos[2]));
+  assert.ok(!low.messages.some((m) => m.code === 'strength.hinge'));
+  for (const h of pins) if (h.pos[2] < top) h.pos = [h.pos[0], h.pos[1], top - 100];
+  checkHinges(low);
+  assert.ok(low.messages.some((m) => m.code === 'strength.hinge'), 'hinges 100 mm apart: message');
 });
 
 test('loads per support: the support between two others carries a whole field', () => {

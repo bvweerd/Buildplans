@@ -15,12 +15,14 @@ const CLAD = { size: '20x120', z0: 82 };
  * Front and rear wall with their openings, and two ends under the slope of the roof.
  * frontAt: stud positions of the front wall; frontOpenings / rearOpenings: see smallFrame; vent: the front boards stop this far
  * below the roof, on a rail between the studs (the design closes the strip with mesh).
+ * inner: makes what is screwed on through the outside of the frames (an inner wall).
+ * First the four frames, then the boards: those of the front and rear wall lie over the corner screws and the edges of the end boards.
  * Returns the frame heights zFt (front) and zBt (rear) and the studs of both walls.
  */
-export function hutWalls(k, { frontAt = studs(-k.X, k.X, 700), frontOpenings = [], rearOpenings = [], vent = 0, rearExplanation = 'frame 45 × 45, boards screwed from the inside' }) {
+export function hutWalls(k, { frontAt = studs(-k.X, k.X, 700), frontOpenings = [], rearOpenings = [], vent = 0, rearExplanation = 'frame 45 × 45, screwed on the floor', inner = undefined }) {
   const { b, X, Y, zF, zr, ta } = k;
   const zFt = zr(-Y + S), zBt = zr(Y);                          // top of the front and rear frame
-  b.begin('Front wall', 'frame 45 × 45 with the opening, boards screwed from the inside');
+  b.begin('Front wall', 'frame 45 × 45 with the opening, screwed on the floor');
   const AF = axes(b, { o: [0, -Y, 0], u: [1, 0, 0], v: [0, 1, 0] });
   const front = smallFrame(AF, { u0: -X, u1: X, z0: zF, z1: zFt, at: frontAt, openings: frontOpenings, headerH: 45, floor: 90 }).main;
   if (vent) {
@@ -32,28 +34,32 @@ export function hutWalls(k, { frontAt = studs(-k.X, k.X, 700), frontOpenings = [
       for (const [e, d] of [[p - S, 1], [u + S, -1]]) for (const dz of [-10, 10]) AF.screw([e, S / 2 + dz / 2, zt - S / 2 + dz], [d, 0, 0], { through: S, receive: u - p, insertion: 50, type: 'structuralScrew5', label: 'stud–vent rail' });
     });
   }
-  uprightBoards(AF, { ...CLAD, u0: -X - TB, u1: X + TB, top: () => zr(-Y) - vent, openings: frontOpenings });
   b.end();
   b.begin('Rear wall', rearExplanation);
   const AB = axes(b, { o: [0, Y, 0], u: [-1, 0, 0], v: [0, -1, 0] });
   const rear = smallFrame(AB, { u0: -X, u1: X, z0: zF, z1: zBt, at: studs(-X, X, 700), openings: rearOpenings, headerH: 45, floor: 90 }).main;
-  uprightBoards(AB, { ...CLAD, u0: -X - TB, u1: X + TB, top: () => zr(Y + TB), openings: rearOpenings });
   b.end();
   for (const s of [1, -1]) endWall(k, s, zFt, zBt);
+  inner?.();
+  b.begin('Wall boards', 'upright, screwed from the inside; the two ends first, then the front and the rear over their edges');
+  for (const s of [1, -1]) uprightBoards(axes(b, { o: [s * X, 0, 0], u: [0, 1, 0], v: [-s, 0, 0] }), { ...CLAD, u0: -Y, u1: Y, top: zr, under: S / k.ca });
+  uprightBoards(AF, { ...CLAD, u0: -X - TB, u1: X + TB, top: () => zr(-Y) - vent, openings: frontOpenings, boardsMeet: true });
+  uprightBoards(AB, { ...CLAD, u0: -X - TB, u1: X + TB, top: () => zr(Y + TB), openings: rearOpenings, boardsMeet: true });
+  b.end();
   return { zFt, zBt, front: /** @type {number[]} */ (front), rear: /** @type {number[]} */ (rear) };
 }
 
-/** One end: bottom rail and sloping top rail between front and rear wall, boards cut under the slope. */
+/** Frame of one end: bottom rail and sloping top rail between front and rear wall. */
 function endWall(k, s, zFt, zBt) {
   const { b, X, Y, zF, zr, ta } = k;
-  b.begin('End wall', 'bottom rail and sloping top rail between front and rear wall, boards cut under the slope');
+  b.begin('End wall', 'bottom rail and sloping top rail between front and rear wall');
   const x0 = s > 0 ? X - S : -X, yi = Y - S, h = S / k.ca;
   b.block({ name: 'Bottom rail', section: '45x45', ...KV, min: [x0, -yi, zF], max: [x0 + S, yi, zF + S] });
   b.part({ name: 'Sloping top rail', section: '45x45', ...KV, poly: [[x0, -yi, zr(-yi) - h], [x0, yi, zr(yi) - h], [x0, yi, zr(yi)], [x0, -yi, zr(-yi)]], n: [1, 0, 0], as: [0, k.ca, -k.sa], length: (2 * yi) / k.ca + S * ta, angleA: k.slope, angleB: k.slope, remark: 'both ends plumb' });
   for (const e of [1, -1]) {
     for (const dz of [-10, 10]) b.screw({ pos: [x0 + 22.5 + dz, e * Y, zF + 22.5 + dz], dir: [0, -e, 0], through: S, receive: 200, insertion: 50, type: 'structuralScrew5', label: 'corner: front/rear wall–end wall' });
     const zc = zr(e * yi) - h / 2 - (e > 0 ? 3 : 0);
-    for (const dz of [-9, 9]) b.screw({ pos: [x0 + 22.5 + dz, e * Y, zc + dz * 0.6], dir: [0, -e, 0], through: S, receive: 200, insertion: 50, type: 'structuralScrew5', label: 'corner: front/rear wall–sloping rail' });
+    for (const [dx, dz] of [[-12, -5], [4, 5]]) b.screw({ pos: [x0 + 22.5 + dx, e * Y, zc + dz], dir: [0, -e, 0], through: S, receive: 200, insertion: 50, type: 'structuralScrew5', label: 'corner: front/rear wall–sloping rail' });
   }
   // halfway a rail when the boards are long
   if (zFt - zF > 750) {
@@ -61,8 +67,6 @@ function endWall(k, s, zFt, zBt) {
     b.block({ name: 'Nogging', section: '45x45', ...KV, min: [x0, -yi, zn], max: [x0 + S, yi, zn + S] });
     for (const e of [1, -1]) b.screw({ pos: [x0 + 22.5, e * Y, zn + 30], dir: [0, -e, 0], through: S, receive: 200, insertion: 50, type: 'structuralScrew5', label: 'stud–nogging' });
   }
-  const A = axes(b, { o: [s * X, 0, 0], u: [0, 1, 0], v: [-s, 0, 0] });
-  uprightBoards(A, { ...CLAD, u0: -Y, u1: Y, top: zr, under: S / k.ca });
   b.end();
 }
 

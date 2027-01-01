@@ -1,6 +1,17 @@
 // Foundations of the timber-framed buildings: joists on edge beams and footings, or a concrete slab with a raised plinth.
 import { distribution } from '../basis.js';
-import { besideJoint, lengths, spacing } from './common.js';
+import { BRACKET, houseUplift } from '../../core/loads.js';
+import { template } from '../../language.js';
+import { WIND_QP } from '../parameters.js';
+import { besideJoint, G_ROOF, lengths, spacing } from './common.js';
+
+/** Design uplift (kN) on one footing under the windward long wall: wind on the house less 0.9 times roof, walls and floor. */
+function footingLift(c, n) {
+  const { p, L, D, ov, yw, zTop, zRidge, midBeam } = c, m = (/** @type {number} */ v) => v / 1000;
+  // the joists end on the middle beam: then the outer rows carry only half the floor
+  const G = G_ROOF * m(L) * m(D + 2 * ov) + 0.35 * 2 * m(L + D) * m(p.wallHeight) + 0.4 * m(L) * m(D) * (midBeam ? 0.5 : 1);
+  return houseUplift({ qp: WIND_QP[p.wind] ?? 0.55, L: m(L), D: m(D), ov: m(ov), lever: m(2 * yw - 45), zTop: m(zTop), rise: m(zRidge - zTop), G }) / (n - 1);
+}
 
 /**
  * Foundation: edge beams on concrete footings, floor joists between them, floor boards on top; deep buildings get a middle beam.
@@ -12,18 +23,20 @@ export function joistFloor(c) {
   const x0 = -X + tF, x1 = X - tF;
   const xVB = [...spacing(x0, x1, ts, midBeam ? joistSpacing - ts : joistSpacing), ...(c.extraJoists ?? [])];   // positions of the floor joists
   const nP = Math.max(2, Math.ceil((L - 2 * tF) / (c.footStep ?? 1500)) + 1), xF = c.chassis ?? Array.from({ length: nP }, (_, i) => x0 + 100 + (i * (L - 2 * tF - 200)) / (nP - 1));
+  // brackets per footing under the long walls by the wind; a middle beam is not lifted
+  const U = c.chassis ? 0 : footingLift(c, nP), per = Math.min(2, Math.max(1, Math.ceil(U / BRACKET)));
   for (const s of midBeam ? [-1, 0, 1] : [-1, 1]) {
     const y0 = s < 0 ? -yw : s > 0 ? yw - ts : -ts / 2, runs = lengths(x0, x1, xF);
     for (const [a, e] of runs) b.block({ name: s ? 'Edge beam' : 'Middle beam', section: `45x${hV}`, ...TREATED, min: [a, y0, zB0], max: [e, y0 + ts, zB0 + hV] });
     for (const x of xF) {
       if (!c.chassis) b.cladding({ name: 'Concrete footing ø200', poly: [[x - 100, y0 + 22.5 - 100, 0], [x + 100, y0 + 22.5 - 100, 0], [x + 100, y0 + 22.5 + 100, 0], [x - 100, y0 + 22.5 + 100, 0]], n: [0, 0, 1], as: [1, 0, 0], t: zB0, colour: '#9a9a9a', kg: 0 });
       const joint = runs.length > 1 && Math.abs(x - runs[0][1]) < 1;
-      if (!c.chassis) for (const dx of joint ? [-60, 60] : [0]) b.angleBracket({ c: [x + dx, s <= 0 ? y0 + ts : y0, zB0], nA: [0, 0, 1], nB: [0, s <= 0 ? 1 : -1, 0], explanation: 'edge beam on the concrete footing (expansion bolt)' });
+      if (!c.chassis) for (const dx of joint ? [-60, 60] : s && per > 1 ? [-30, 30] : [0]) b.angleBracket({ c: [x + dx, s <= 0 ? y0 + ts : y0, zB0], nA: [0, 0, 1], nB: [0, s <= 0 ? 1 : -1, 0], baseA: 'concrete', explanation: 'edge beam on the concrete footing' });
       if (joint) for (const [y, n] of s ? [[s < 0 ? y0 : y0 + ts, s]] : [[y0, -1]]) b.hardware({ id: 'nailPlate', pos: [x, y, zB0 + hV / 2], n: [0, n, 0], as: [1, 0, 0], size: [160, 100, 1.5], label: 'nail plate (joint in the beam)', explanation: 'joint in the edge beam, straight above a footing' });
     }
   }
-  c.nP = nP;
-  if (!c.chassis) b.article('concreteFooting', (midBeam ? 3 : 2) * nP, 'footings under the edge beams, dug in below frost depth, on a base plate (size in the info)');
+  c.nP = nP; c.footLift = U;
+  if (U > per * BRACKET * 1.02) b.message('warning', template('Uplift: the wind lifts each footing under the long walls with {U} kN, its angle brackets hold {holds} kN. Let a structural engineer choose stronger post anchors, cast in the footings.', { U: U.toFixed(1), holds: (per * BRACKET).toFixed(1) }), 'wind.uplift');
   // the joists of both halves lie side by side on the middle beam, so each can be screwed straight through it
   const halves = midBeam ? [[-yw + ts, -ts / 2, -1, 0], [ts / 2, yw - ts, 1, ts]] : [[-yw + ts, yw - ts, 0, 0]];
   const joists = [];

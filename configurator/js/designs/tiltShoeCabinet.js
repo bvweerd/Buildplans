@@ -43,7 +43,6 @@ function panelBoards(k, name, a, c, along, extra = {}) {
 function carcass(k) {
   const { b, A, X, yf, yb, xi, zu, H, n, h } = k;
   b.begin('Carcass', 'two sides of glued boards, bottom, shelves and back rails between them on dowels, the top on top');
-  for (const s of [-1, 1]) panelBoards(k, 'Side', [s * xi, yf, 0], [s * (xi + T), yb, zu], 'z', { visible: 'front', remark: 'round over the front edge' });
   for (let i = 0; i < n; i++) {
     const z = FOOT + i * (T + h);
     panelBoards(k, i ? 'Shelf between the compartments' : 'Bottom board', [-xi, yf, z], [xi, yb, z + T], 'x', { visible: 'upper' });
@@ -53,6 +52,8 @@ function carcass(k) {
     A.block('Back rail', '21x69', [-xi, yb - T, zr - 69], [xi, yb, zr]);
     for (const s of [-1, 1]) dowelJoint(b, { at: [zr - 50, zr - 20].map((zz) => A.p(s * xi, yb - T / 2, zz)), dir: [s, 0, 0], d: 8, L: 30, into: 12, seam: [A.p(s * xi, yb - T / 2, zr - 66), A.p(s * xi, yb - T / 2, zr - 3)], label: 'back rail–side' });
   }
+  // after the boards between them: the sides go onto their dowels from both ends
+  for (const s of [-1, 1]) panelBoards(k, 'Side', [s * xi, yf, 0], [s * (xi + T), yb, zu], 'z', { visible: 'front', remark: 'round over the front edge' });
   panelBoards(k, 'Top board', [-X, -k.D / 2, zu], [X, yb, H], 'x', { visible: 'upper', remark: 'round over the edges' });
   for (const s of [-1, 1]) dowelJoint(b, { at: [yf + 30, yb - 30].map((y) => A.p(s * (xi + T / 2), y, zu)), dir: [0, 0, 1], d: 8, L: 30, into: 14, seam: [A.p(s * (xi + T / 2), yf + 4, zu), A.p(s * (xi + T / 2), yb - 4, zu)], label: 'side–top' });
   b.wallAnchor({ side: 1, explanation: 'fix the cabinet to the wall (the brackets are not optional)' });

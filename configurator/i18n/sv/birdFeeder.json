@@ -41,8 +41,6 @@
 "Saw both gables from one board each, screw them to the posts and fix the hanging beam between them.":"Såga vardera gaveln ur en bräda, skruva dem på stolparna och fäst hängbjälken mellan dem.",
 "Saw the bevels on the bearers and bolt them on both sides of the post, flush with its top.":"Såga fasningarna på bärreglarna och bulta dem på var sida om stolpen, i jämnhöjd med dess topp.",
 "Screw on the roof boards from the eaves up":"Skruva takbrädorna från takfoten och uppåt",
-"Screw the corner posts on from below, then the edges round tray and posts.":"Skruva hörnstolparna underifrån och sedan kanterna runt bricka och stolpar.",
-"Screw the tray boards on them with {0} mm gaps.":"Skruva brickbrädorna på dem med {0} mm springor.",
 "Screw them round the post one after the other.":"Skruva dem runt stolpen en efter en.",
 "seed can be brushed out":"frön kan borstas ut",
 "Sick or dead birds":"Sjuka eller döda fåglar",
@@ -59,4 +57,7 @@
 "from November to April":"från november till april",
 "Stone holders":"Stenhållare",
 "sloping {0}° on both sides":"lutande {0}° på båda sidor",
-"Length of the slope":"Släntens längd"}
+"Length of the slope":"Släntens längd",
+"counterbore Ø{0} × {1} for the screw head":"försänkt hål Ø{0} × {1} för skruvskallen",
+"Drill the counterbores under them and screw the tray boards on from below with {0} mm gaps.":"Borra de försänkta hålen undertill och skruva fast brädorna i foderbrickan underifrån med {0} mm springor.",
+"Screw the edges round the tray, stand the corner posts in the corners and screw them on from below and through the edges.":"Skruva fast kanterna runt foderbrickan, ställ hörnstolparna i hörnen och skruva fast dem underifrån och genom kanterna."}

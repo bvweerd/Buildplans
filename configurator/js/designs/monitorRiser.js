@@ -37,7 +37,7 @@ export default {
 /** Side pieces (boards lying, grain from front to back), the shelf on top with dowels, and a rail at the back. */
 function stand(c) {
   const { b, A, X, Y, H, sides } = c;
-  b.begin('Stand', 'glued shelf on two sides with dowels; a back rail between them');
+  b.begin('Stand', 'glued shelf on two sides with dowels; a back rail and the drawer floors between them', { together: true });
   const upright = (name, x) => {
     for (const q of distribution(0, H, 95, 0, 'equal')) A.block(name, '21x95', [x, -Y, q.a0], [x + T, Y, q.a1], { rip: q.rip, ripCuts: q.rip ? 1 : 0, visible: 'front', ...(distribution(0, H, 95, 0, 'equal').length > 1 ? { glued: true } : {}) });
     for (const y of [-Y + 30, 0, Y - 30]) dowelJoint(b, { at: [[x + T / 2, y, H]], dir: [0, 0, 1], L: 40, into: 13, seam: [[x + T / 2, y - 12, H], [x + T / 2, y + 12, H]], label: 'side–shelf' });
@@ -46,6 +46,7 @@ function stand(c) {
     upright('Side panel', s > 0 ? X - T : -X);
     if (sides.includes(s)) upright('Divider', s > 0 ? X - 2 * T - c.p.drawerWidth : -X + T + c.p.drawerWidth);
   }
+  for (const s of sides) drawerFloor(c, s);
   const top = distribution(-Y, Y, 118, 0, 'equal');
   for (const q of top) A.block('Shelf', '21x118', [-X, q.a0, H], [X, q.a1, H + T], { rip: q.rip, ripCuts: q.rip ? 1 : 0, glued: true, visible: 'upper', remark: 'round over the edges' });
   b.glue(top.length - 1);
@@ -57,13 +58,18 @@ function stand(c) {
   b.end();
 }
 
-/** Drawer of 15 mm pine that slides on a floor board, the front flush between side and divider. */
-function drawer(c, s) {
-  const { p, b, A, X, Y, H } = c, x0 = s > 0 ? X - T - p.drawerWidth : -X + T, x1 = x0 + p.drawerWidth;
+/** Floor board of a drawer, dowelled between side and divider. */
+function drawerFloor(c, s) {
+  const { p, b, A, X, Y } = c, x0 = s > 0 ? X - T - p.drawerWidth : -X + T, x1 = x0 + p.drawerWidth;
   A.block('Drawer floor', '15x95', [x0, -Y, 0], [x1, -Y + 95, TF], { glued: true });
   for (const q of distribution(-Y + 95, Y, 95, 0, 'equal')) A.block('Drawer floor', '15x95', [x0, q.a0, 0], [x1, q.a1, TF], { rip: q.rip, ripCuts: q.rip ? 1 : 0, glued: true, visible: 'upper' });
   b.glue(3);
   for (const [x, dir] of [[x0, -1], [x1, 1]]) dowelJoint(b, { at: [-Y + 30, Y - 30].map((y) => [x, y, TF / 2]), dir: [dir, 0, 0], d: 6, L: 30, into: 13, seam: [[x, -Y + 5, TF / 2], [x, Y - 5, TF / 2]], label: 'drawer floor–side' });
+}
+
+/** Drawer of 15 mm pine that slides on a floor board, the front flush between side and divider. */
+function drawer(c, s) {
+  const { p, b, A, X, Y, H } = c, x0 = s > 0 ? X - T - p.drawerWidth : -X + T, x1 = x0 + p.drawerWidth;
   b.newUnit();                                             // the drawer lies loose on the floor board
   const room = H - TF - 3, h = Math.min(95, room - 9 - 2), z0 = TF + 1, a = x0 + 1.5, e = x1 - 1.5, len = 2 * Y - 30;
   b.begin('Drawer', 'box of 15 mm pine on a plywood bottom, front glued and screwed on from inside');
@@ -101,7 +107,7 @@ function finish(c) {
   if (sides.length) b.infoLine('Inside of a drawer (W × D × H)', `${c.drawerInside} mm`);
   b.step('Glue the shelf from boards, and the sides and drawer floors; let them dry overnight, sand flat and cut to size.');
   b.step('Drill the dowel holes with a jig: 13 mm deep into the underside of the shelf. Saw the cable slot and round its edges.');
-  b.step('Glue the sides' + (sides.length ? ', dividers, drawer floors' : '') + ' and back rail to the shelf upside down on a flat table; check that everything is square.');
+  b.step(sides.length ? 'Glue the back rail and the drawer floors between the sides and dividers, and press this frame onto the dowels of the shelf at once, upside down on a flat table; check that everything is square.' : 'Glue the back rail between the sides and press them onto the dowels of the shelf at once, upside down on a flat table; check that everything is square.');
   if (sides.length) b.step('Drawers: screw the bottom under sides, front and back, then screw the drawer front on from inside. Sand the edges until the drawer slides easily and rub the floor with candle wax.');
   b.step('Varnish all sides and stick the felt pads under the sides.');
 }

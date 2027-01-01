@@ -1,15 +1,17 @@
 // Wall models (wall at y = 0, the piece sticks out to −y): wall shelf, spice rack, kitchen wall rack, coat rack, ski rack, drying rack, tool wall.
 import { parseSize } from '../core/catalogue.js';
+import { dowelJoint } from '../blocks/dowel.js';
 import { knee } from '../blocks/brace.js';
 import { boxBoards } from '../blocks/boardBox.js';
 import { finishParameter, number } from '../blocks/parameters.js';
 import { rad, norm } from '../core/geo.js';
+import { orderHouseFixings } from '../blocks/houseFixings.js';
 import { equalBoards, ripSize } from '../blocks/distribute.js';
 import { axes, cornerCleat } from '../blocks/basis.js';
 
 export const wallShelf = { // #47
   id: 'wallShelf', name: 'Wall shelf with brackets', sv: 'Vägghylla med konsoler', category: 'Living room', outside: false,
-  description: 'Wall shelf on wooden brackets (wall piece, support arm and brace of 45°). Brackets every 60 cm.',
+  description: 'Wall shelf on wooden brackets (wall piece, support arm and brace of 45°). Brackets at most 80 cm apart, with a wall rail between them.',
   parameters: [
     { id: 'length', label: 'Length', group: 'Dimensions', type: 'number', unit: 'mm', min: 400, max: 2400, step: 10, defaultValue: 1000 },
     { id: 'board', label: 'Shelf', group: 'Material', type: 'choice', defaultValue: '21x118', options: ['21x118', '45x145', '45x195'].map((m) => ({ value: m, label: m.replace('x', ' × ') + ' mm' })) },
@@ -41,21 +43,32 @@ export const wallShelf = { // #47
       // brace: glue + a screw through the arm (from above, under the shelf) and through the wall part (from behind) at 70 % of the cut: there the
       // brace (45°) is deep enough for the screw point
       const u = 0.7 * h45, ins = Math.max(10, Math.min(30, Math.floor(u - 4))), ty = wc + ins <= 60 ? 'woodScrew' : 'structuralScrew5';
-      b.screw({ pos: [xc, -wc - reach + u, zs], dir: [0, 0, -1], through: wc, receive: ins + 4, insertion: ins, type: ty, label: 'arm–brace (+ glue)' });
-      b.screw({ pos: [xc, 0, s0 + u], dir: [0, -1, 0], through: wc, receive: ins + 4, insertion: ins, type: ty, label: 'wall piece–brace (+ glue)' });
+      b.screw({ pos: [xc - 4, -wc - reach + u, zs], dir: [0, 0, -1], through: wc, receive: ins + 4, insertion: ins, type: ty, label: 'arm–brace (+ glue)' });
+      b.screw({ pos: [xc + 4, 0, s0 + u], dir: [0, -1, 0], through: wc, receive: ins + 4, insertion: ins, type: ty, label: 'wall piece–brace (+ glue)' });
       b.glue(3);
       b.end();
-      b.screw({ fromRear: true, pos: [xc, -armL / 2 - wc / 2, zs + tp], dir: [0, 0, -1], through: tp, receive: wc, type: 'woodScrew', label: 'board–arm' });
     }
+    // wall rails between the brackets: the brace keeps a drill away from the wall piece and from the arm, not from these
+    for (let i = 0; i + 1 < n; i++) {
+      const a = xs[i] + tc / 2, e = xs[i + 1] - tc / 2, m = Math.max(2, Math.ceil((e - a) / 300) + 1);
+      b.block({ name: 'Wall rail', section: '21x43', min: [a, -21, zs - 43], max: [e, 0, zs], remark: 'between the brackets, top flush: carries the shelf and the wall screws' });
+      for (const [x, d, h] of [[a, -1, 0], [e, 1, 7]]) dowelJoint(b, { at: [10, 26].map((z) => [x, -10.5, zs - 43 + z + h]), dir: [d, 0, 0], d: 6, L: 30, into: 9, seam: [[x, -10.5, zs - 40], [x, -10.5, zs - 3]], label: 'wall rail–bracket' });
+      for (let q = 0; q < m; q++) b.screw({ pos: [a + 30 + (q * (e - a - 60)) / (m - 1), -10.5, zs - 43], dir: [0, 0, 1], through: 43, receive: tp, insertion: Math.min(14, tp - 6), type: 'woodScrew', label: 'wall rail–shelf (from below)' });
+      for (const x of [a + 60, e - 60]) b.hole({ pos: [x, -21, zs - 21], dir: [0, 1, 0], d: 8, L: 21, label: 'wall: screw 8 × 100 through the rail' });
+      b.article('wallScrew8', 2, 'through the wall rails', { withPlace: true });
+    }
+    // in front the shelf lies on a dowel in every arm
+    for (const xc of xs) dowelJoint(b, { at: [[xc, -armL + 20, zs]], dir: [0, 0, 1], L: 40, into: 13, seam: [[xc, -armL + 12, zs], [xc, -armL + 28, zs]], label: 'arm–shelf' });
     b.block({ name: 'Shelf', visible: 'upper', section: p.board, min: [-L / 2, -D, zs], max: [L / 2, 0, zs + tp] });
     b.bending({ name: 'Shelf (books 25 kg/m)', L: (L - 200) / (n - 1), t: tp, w: D, n: 1, P: 0.625 * 0.25 * ((L - 200) / (n - 1)) * 1.5, duration: 'long' });
-    b.message('info', `Wall piece of each bracket with 2 plugs + screws (5×60) into the wall; use a spirit level. Brackets every ${Math.round((L - 200) / (n - 1))} mm.`);
+    b.message('info', `Two screws 8 × 100 through every wall rail into the wall: in a stud or a plug, so move them to the studs. Brackets every ${Math.round((L - 200) / (n - 1))} mm.`);
     b.size('front', [-L / 2, 0, zs + tp], [L / 2, 0, zs + tp], 'h', 'upper', 0);
     b.size('side', [0, -D, zs + tp], [0, 0, zs + tp], 'h', 'upper', 0);
     b.infoLine('Shelf', `${L} × ${D} × ${tp} mm on ${n} brackets`);
     b.step(`Cut the bracket parts; brace with both ends 45° (one vertical, one horizontal), ripped from 21×43 to ${bs} mm.`);
     b.step('For each bracket glue and screw: arm against the wall piece (screw from behind), brace between them (glue + a screw through arm and wall piece).');
-    b.step('Screw the brackets to the wall, level, and the shelf on from below through the arms.');
+    b.step('Glue the wall rails with dowels between the brackets, flat on a table, in one go: the tops of rails and arms in one plane.');
+    b.step('Screw the wall rails to the wall, level. Lay the shelf on the dowels of the arms with a drop of glue and screw it on from below through the wall rails.');
   },
 };
 
@@ -77,10 +90,6 @@ function makeWallRack(preset) {
       const { t, w: D } = parseSize(p.depth);
       const B = p.width, H = p.height, n = p.boards;
       const z0 = 0;
-      for (const sx of [1, -1]) {
-        const x0 = sx > 0 ? B / 2 - t : -B / 2;
-        b.block({ name: 'Side', section: p.depth, min: [x0, -D, z0], max: [x0 + t, 0, z0 + H] });
-      }
       const zs = Array.from({ length: n }, (_, i) => (n === 1 ? 0 : (i * (H - t)) / (n - 1)));
       if (n > 1 && (H - t) / (n - 1) < 90) { b.message('error', 'Too many shelves for this height.'); b.abort(); return; }
       for (const z of zs) {
@@ -98,22 +107,32 @@ function makeWallRack(preset) {
       b.block({ name: 'Hanging batten', section: '21x43', min: [-B / 2 + t, -21, zl], max: [B / 2 - t, 0, zl + 43] });
       for (const sx of [1, -1]) for (const dz of [-10, 10]) b.hole({ pos: [sx * (B / 2 - 4), -10.5, zl + 21.5 + dz], dir: [-sx, 0, 0], d: 6, L: t - 4 + 25, label: 'blind dowel Ø6 + glue (side–hanging batten)' });
       b.glue(2);
+      // the sides last: each goes onto all its dowels at once
+      for (const sx of [1, -1]) {
+        const x0 = sx > 0 ? B / 2 - t : -B / 2;
+        b.block({ name: 'Side', section: p.depth, min: [x0, -D, z0], max: [x0 + t, 0, z0 + H] });
+      }
+      // one article for all the dowels above, and the screws into the wall
+      b.article('woodDowel', b.holes.filter((h) => /^blind dowel Ø6/.test(h.label)).length, 'Ø6 × 40, with wood glue');
+      for (const sx of [1, -1]) b.hole({ pos: [sx * (B / 2 - t - Math.min(60, B / 6)), -21, zl + 21.5], dir: [0, 1, 0], d: 6, L: 21, label: 'wall: screw 6 × 80 in a stud or a plug' });
+      orderHouseFixings(b);
       b.bending({ name: 'Shelf (jars/bottles 5 kg)', L: B - 2 * t, t, w: D, n: 1, P: 50, duration: 'long' });
       if (preset.hooks) {
         const nh = Math.max(3, Math.round(B / 120));
         for (let i = 0; i < nh; i++) {
           const x = -B / 2 + t + ((B - 2 * t) * (i + 0.5)) / nh;
-          b.hardware({ id: 'toolHook', pos: [x, -D / 2, 0], n: [0, 0, -1], as: [1, 0, 0], size: [8, 8, 60], colour: '#2a2a2a', label: 'hook', explanation: 'hooks under the bottom shelf (cups, oven gloves)' });
+          b.hardware({ id: 'cupHook', pos: [x, -D / 2, 0], n: [0, 0, -1], as: [1, 0, 0], size: [8, 8, 40], colour: '#2a2a2a', label: 'cup hook', explanation: 'screwed in under the bottom shelf (cups, oven gloves)' });
         }
       }
-      b.message('info', 'Hanging: through the hanging batten with 2 plugs and screws in the wall.' + (preset.hooks ? ' Screw hooks (S-hooks) under the bottom shelf.' : ''));
+      b.message('info', 'Hanging: through the hanging batten with 2 plugs and screws in the wall.' + (preset.hooks ? ' Screw the cup hooks in under the bottom shelf; pre-drill Ø2.' : ''));
       b.size('front', [-B / 2, 0, H], [B / 2, 0, H], 'h', 'upper', 0);
       b.size('front', [-B / 2, 0, 0], [-B / 2, 0, H], 'v', 'left', 0);
       b.size('side', [0, -D, H], [0, 0, H], 'h', 'upper', 0);
       b.infoLine('Outside dimension', `${B} × ${D} × ${H} mm`);
       b.step('Cut sides, boards, rims and hanging batten to length and sand everything (K120 → K180).');
       b.step('Drill the blind dowel holes Ø6 in the sides (not right through) and in the ends of the shelves, rims and hanging batten.');
-      b.step('Glue shelves, rims and hanging batten with their dowels between the sides, clamp them and check the diagonals. Finish and hang.');
+      b.step('Put glue and dowels in the ends of the shelves, rims and hanging batten, set them all on one side lying flat, press the other side on, clamp and check the diagonals.');
+      b.step('Finish it, find the studs or drill for plugs, and screw the rack to the wall through the hanging batten, level.' + (preset.hooks ? ' Screw the cup hooks in under the bottom shelf.' : ''));
     },
   };
 }
@@ -168,6 +187,7 @@ export const coatRack = { // #55
       const n = Math.max(2, Math.ceil((u1 - u0 - 40) / 250) + 1);
       for (let j = 0; j < n; j++) hb.lower(u0 + 20 + (j * (u1 - u0 - 40)) / (n - 1), { receive: t, label: 'hat shelf–corner cleat (from below)' });
     }
+    const hookAt = [];
     for (let i = 0; i < p.hooks; i++) {           // hooks visible in 3D (not in the cut list), not on a bracket
       let x = -L / 2 + (L / p.hooks) * (i + 0.5);
       const c = xs.find((q) => Math.abs(q - x) < 30);
@@ -176,10 +196,16 @@ export const coatRack = { // #55
         x = c + (x >= c ? opz : -opz);
       }
       x = Math.max(-L / 2 + 12, Math.min(L / 2 - 12, x));
+      hookAt.push(x);
       b.hardware({ id: 'hookSmall', pos: [x, -21, zh + 65], n: [0, -1, 0], as: [0, 0, 1], size: [50, 14, 3], colour: '#2a2a2a', label: 'coat hook', explanation: `every ${Math.round(L / p.hooks)} mm on the hanging board` });
     }
+    // into the wall: low in the hanging board, between the hooks, where a screwdriver passes under the shelf
+    const nw = Math.max(3, Math.ceil((L - 120) / 600) + 1), taken = [...xs.map((x) => [x, t / 2 + 12]), ...hookAt.map((x) => [x, 20])];
+    const free = (x) => { for (let d = 0; d < 80; d += 2) for (const v of [x + d, x - d]) if (Math.abs(v) < L / 2 - 25 && taken.every(([q, r]) => Math.abs(q - v) >= r)) return v; return x; };
+    for (let i = 0; i < nw; i++) b.hole({ pos: [free(-L / 2 + 60 + (i * (L - 120)) / (nw - 1)), -t, zh + 45], dir: [0, 1, 0], d: 6, L: t, label: 'wall: screw 6 × 80 in a stud or a plug' });
+    orderHouseFixings(b);
     b.bending({ name: 'Hat shelf (bags, hats 10 kg)', L: (L - 160) / (nc - 1), t, w: 118, n: 2, P: 100, duration: 'long' });
-    b.message('info', 'Hanging: hanging board with 3–4 plugs and screws (6 × 60) in the wall, top of the hat shelf at ± 1.75 m.');
+    b.message('info', `Hanging: ${nw} screws 6 × 80 through the hanging board, in studs or plugs; top of the hat shelf at ± 1.75 m. Move the holes to the studs: plasterboard alone holds nothing.`);
     b.size('front', [-L / 2 - 20, 0, zt + t], [L / 2 + 20, 0, zt + t], 'h', 'upper', 0);
     b.size('side', [0, -D, zt + t], [0, 0, zt + t], 'h', 'upper', 0);
     b.size('front', [-L / 2, 0, zh], [-L / 2, 0, zt + t], 'v', 'left', 0);
@@ -196,7 +222,7 @@ export const skiRack = { // #84
   description: 'Wall rack for skis: pairs of pegs between which the skis hang (tip up), with a pole shelf underneath. Also for the shed or carport.',
   parameters: [{ id: 'pairs', label: 'Pair of skis', group: 'Dimensions', type: 'number', min: 1, max: 8, step: 1, defaultValue: 4 }, number('groove', 'Space between the pegs', 40, 90, 60, { hint: 'cross-country ± 50, alpine ± 80' }), finishParameter('woodOil')],
   groups: () => ['pressureTreated', 'structural'],
-  fixMat: () => 'galvanised',
+  fixMat: () => 'hotDipGalvanised',
   build(p, b) {
     const n = p.pairs, g = p.groove, a = g + 45 + 110;      // centres per pair (peg + slot + room for the binding)
     const L = n * a + 60, zl = 1500;
@@ -221,15 +247,19 @@ export const skiRack = { // #84
       b.block({ name: 'Side rail', section: '45x45', min: [x0, -90, zs], max: [x0 + 45, -45, zl + 95] });
       for (const z of [zs + 47.5, zl + 47.5]) b.screw({ pos: [x0 + 22.5, -90, z], dir: [0, 1, 0], through: 45, receive: 45, insertion: 35, type: 'structuralScrew5', label: 'side rail–wall rail' });
     }
+    // into the wall: above and below each other on both rails, in the room between two pairs of skis
+    const mids = Array.from({ length: n + 1 }, (_, i) => (i === 0 ? -L / 2 + 65 : i === n ? L / 2 - 65 : -L / 2 + 30 + i * a)).filter((_, i) => i === 0 || i === n || i % Math.max(1, Math.floor(600 / a)) === 0);
+    for (const z of [zs + 30, zl + 68]) for (const x of mids) b.hole({ pos: [x, -45, z], dir: [0, 1, 0], d: 6, L: 45, label: 'wall: screw 6 × 120 in a stud or a plug' });
+    orderHouseFixings(b);
     { const nh = Math.max(2, Math.ceil(L / 500)); for (let i = 0; i < nh; i++) b.angleBracket({ c: [-L / 2 + 120 + (i * (L - 240)) / (nh - 1), -45, zs + 95], nA: [0, -1, 0], nB: [0, 0, -1], explanation: 'support the pole shelf' }); }
     b.bending({ name: 'Peg (skis 4 kg)', L: 180, t: 45, w: 45, n: 1, P: 40 * 1.5, kind: 'cantilever' });
-    b.message('info', 'Wall rails with plugs/anchor bolts in the wall (or on the studs of the shed), every ± 500 mm.');
+    b.message('info', `Wall rails: ${2 * mids.length} screws 6 × 120 in the studs of the shed or in plugs, half of them in each rail. Move the holes to the studs.`);
     b.size('front', [-L / 2, 0, zl + 95], [L / 2, 0, zl + 95], 'h', 'upper', 0);
     b.size('front', [-L / 2, 0, 0], [-L / 2, 0, zl + 95], 'v', 'left', 0);
     b.infoLine('Places', `${n} pair of skis, ${2 * n} poles`);
     b.step('Cut wall rails, pegs and pole shelf. Round over the front of the pegs; drill the holes Ø30 in the pole shelf.');
     b.step('Screw the pins from behind through the wall rail (glue + 2 structural screws), groove ' + g + ' mm.');
-    b.step('Hang the wall rails level; pole shelf on the bottom rail with angle brackets underneath.');
+    b.step('Screw the pole shelf on the pole rail with the angle brackets underneath, and the two side rails on both wall rails: one piece. Hang it level and screw both rails to the wall.');
   },
 };
 
@@ -252,6 +282,7 @@ export const dryingRack = { // #85
       // hanging: through board and support rail into the wall, countersunk and filled with a wood plug
       for (const z of [z0 + 60, z0 + H - 60]) b.hole({ pos: [x, -42, z], dir: [0, 1, 0], d: 10, L: 42, label: 'wall: screw 6 × 80 + plug, Ø10 countersunk and filled with a wood plug' });
     }
+    orderHouseFixings(b);
     b.article('woodDowel', 4, 'wooden plug Ø10 over the countersunk wall screws (glue in, plane flush)');
     const pin = (x, z, len) => {
       const d = 27, dy = Math.cos(a), dz = Math.sin(a);
@@ -294,16 +325,20 @@ export const toolWall = { // #79
     for (let i = 0; i < n; i++) {
       const z = z0 + i * (w + g);
       b.block({ name: 'Slat', section: p.board, min: [-B / 2, -45 - t, z], max: [B / 2, -45, z + w], rip: ripSize(w, 95), ripCuts: 1, remark: 'lightly chamfer the top (hooks grip better)' });
-      for (const x0 of xs) b.screw({ fromRear: true, pos: [x0 + 22.5, -45 - t, z + w / 2], dir: [0, 1, 0], through: t, receive: 45, insertion: 25, type: 'woodScrew', label: 'slat–rail' });
+      for (const x0 of xs) for (const d of w >= 70 ? [-1, 1] : [0]) b.screw({ fromRear: true, pos: [x0 + 22.5 + d * 8, -45 - t, z + w / 2 + d * 0.24 * w], dir: [0, 1, 0], through: t, receive: 45, insertion: 25, type: 'woodScrew', label: 'slat–rail' });
     }
+    // wall screws in the gaps between the slats: at the top, at the bottom and every ≤ 450 mm between
+    const m = Math.min(n - 1, Math.max(2, Math.ceil(H / 450))), gaps = Array.from({ length: m }, (_, i) => Math.round(m > 1 ? (i * (n - 2)) / (m - 1) : 0));
+    for (const x0 of xs) for (const i of gaps) b.hole({ pos: [x0 + 22.5, -45, z0 + (i + 1) * (w + g) - g / 2], dir: [0, 1, 0], d: 7, L: 45, label: 'wall screw through the rail' });
+    b.article('houseScrew6', xs.length * gaps.length, 'on the wall: as long as the timber + 50 mm in the stud or plug');
     b.article('toolHook', Math.round(B / 100), 'hooks to hang between the slats');
-    b.message('info', 'Vertical rails with plugs in the wall (every ± 400 mm). Gap ' + g + ' mm: use a spacer batten when screwing.');
+    b.message('info', 'Vertical rails on studs, or with plugs in masonry. Gap ' + g + ' mm: use a spacer batten when screwing.');
     b.size('front', [-B / 2, 0, z0 + H], [B / 2, 0, z0 + H], 'h', 'upper', 0);
     b.size('front', [-B / 2, 0, z0], [-B / 2, 0, z0 + H], 'v', 'left', 0);
     b.infoLine('Slats', `${n} × ${t} × 95${w < 94.99 ? ` (ripped to ${Math.round(w)})` : ''}, gap ${g} mm`);
     b.step('Cut rails and slats; lightly bevel the top of each slat.');
     b.step(`Lay the slats face down with a ${g} mm spacer batten and screw the vertical rails on from behind, 2 screws per crossing.`);
-    b.step('Hold the tool wall level against the wall and screw it on through the gaps between the slats, through the rails into the plugs.');
+    b.step('Hold the tool wall level against the wall and screw it on through the gaps between the slats, through the rails into the studs or plugs.');
   },
 };
 

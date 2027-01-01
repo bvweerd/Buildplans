@@ -51,7 +51,7 @@ export default {
 /** Sides, bottom, top, partition, wall rail and plinth. */
 function carcass(c) {
   const { b, H, yF, yB } = c;
-  b.begin('Carcass', 'glued side panels, bottom and top with dowels, a partition for the shelf column, a wall rail and a plinth');
+  b.begin('Carcass', 'glued side panels, bottom and top with dowels, a partition for the shelf column, a wall rail and a plinth', { together: true });
   sidePanels(c);
   fixedBoard(c, { name: 'Bottom', z: PLINTH, extra: { visible: 'upper' } });
   fixedBoard(c, { name: 'Top', z: H - T });
@@ -116,7 +116,7 @@ function finish(c, kg, door) {
   b.infoLine('Room for broom and vacuum cleaner', `${Math.round(x1 - x0)} wide, ${D - TB - 25} deep, hooks ${Math.round(clear)} mm above the bottom`);
   b.step('Glue the side panels, bottom, top, partition and doors from boards; let them dry overnight, sand flat and cut to size.');
   b.step('Drill the dowel holes with a jig. Glue bottom, top, wall rail and plinth between the sides' + (c.col ? ' with the partition between bottom and top' : '') + '; clamp and check the diagonals.');
-  b.step('Lay the cabinet on its front and screw the back boards on from behind (2 mm gap), then the hook rails through the back boards. Screw in the hooks.');
+  b.step('Lay the cabinet on its front and screw the back boards on from behind (2 mm gap). Turn it on its side: one holds the hook rails inside, the other screws them on through the back boards. Screw in the hooks.');
   b.step('Screw the ledges inside the doors through slotted holes, drill the cup holes Ø35, 13 mm deep, and fit the hinges. Varnish all sides.');
   b.step('Stand the cabinet in place, screw it to the wall through the wall rail, put in the shelves, then hang and adjust the doors.');
 }

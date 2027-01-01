@@ -124,7 +124,7 @@ function braces(k) {
     b.hardware({ id: 'bracing', count: 0, pos: [(x0 + x1) / 2, y, (za + ze) / 2], n: [0, 1, 0], as: norm([x1 - x0, 0, s * (ze - za)]), size: [L + 60, 40, 2], label: 'wind bracing strip', explanation: 'crosswise on the rear legs of the outer bays, pulled tight, 10 anchor nails per end' });
     m += L / 1000 + 0.1;
   }
-  b.article('bracing', Math.ceil(m / 10), 'crosswise on the rear legs'); b.article('anchorNail', 1, 'for straps and angle brackets');
+  b.article('bracing', Math.ceil(m / 10), 'crosswise on the rear legs'); b.article('anchorNail', 1, 'for the straps');
 }
 
 /** Rails, panels and clamps (bought): drawn, counted in the articles. */
@@ -166,6 +166,7 @@ function foundation(k) {
   }
   if (kind === 'screws') { b.article('groundScrew76', 2 * xs.length, 'length and number after a pull-out test on the spot'); b.infoLine('Ground screws', `${2 * xs.length} pieces, each has to hold ${nl(F.pull)} kN of pull (design value)`); }
   if (kind === 'footings') { b.article('concrete', Math.ceil(((2 * xs.length * kg) / 2400) * 10) / 10, `${2 * xs.length} footings of ${kg} kg`); b.infoLine('Footings', `${2 * xs.length} pieces of at least ${kg} kg (${nl(kg / 2400, 2)} m³) against ${nl(F.pull)} kN of pull, to frost-free depth, base at least ${footingSide(k.down)} × ${footingSide(k.down)} mm`); }
+  if (kind !== 'screws') b.article('expansionBolt10', 4 * xs.length, 'one in every steel angle, in the concrete');
   for (const x of xs) for (const y of foot) for (const d of [-1, 1]) b.hardware({ id: 'footingAnchor65', pos: [x + (d * T) / 2, y, Z0 + 45], n: [d, 0, 0], as: [0, 0, 1], size: [90, 65, 2.5], label: 'anchor base beam on foundation', explanation: how });
 }
 

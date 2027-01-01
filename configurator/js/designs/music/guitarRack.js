@@ -22,25 +22,25 @@ export default {
   fixMat: () => 'galvanised',
   build(p, b) {
     const A = axes(b), pitch = +p.pitch, X = (p.count * pitch) / 2 + 20, W = 2 * (X + PT);
-    for (const s of [-1, 1]) {
-      const pts = [[-190, 0], [230, 0], [230, 790], [110, 790], [-190, 180]].map(([v, z]) => A.p(s > 0 ? X : -X - PT, v, z));
-      sheetPart(b, { name: 'Side', kind: 'birchPlywood', thickness: PT, poly: pts, n: [1, 0, 0], as: [0, 0, 1], remark: 'round over the edges and the corners', visible: 'front' });
-    }
     const rail = (name, size, a, c, pts, visible = 'front') => {
       A.block(name, size, [-X, ...a], [X, ...c], { visible: visible || undefined });
       for (const s of [-1, 1]) dowelJoint(b, { at: pts.map(([v, z]) => A.p(s * X, v, z)), dir: [s, 0, 0], L: 50, d: 10, into: 12, seam: [A.p(s * X, a[0] + 3, a[1] + 3), A.p(s * X, c[0] - 3, c[1] - 3)], label: 'rail–side' });
     };
-    for (const y of BODY) {
-      rail('Body rail', '45x45', [y, ZR], [y + 45, ZR + 45], [[y + 12, ZR + 12], [y + 33, ZR + 33]]);
-      b.cladding({ name: 'Foam strip', poly: [[-X + 2, y + 2, ZR + 45], [X - 2, y + 2, ZR + 45], [X - 2, y + 43, ZR + 45], [-X + 2, y + 43, ZR + 45]], n: [0, 0, 1], as: [1, 0, 0], t: PAD, colour: '#4a4d52', kg: 0 });
-    }
     rail('Top rail', '45x45', [YT, ZP - 22.5], [YT + 45, ZP + 22.5], [[YT + 12, ZP - 10], [YT + 33, ZP + 10]], '');
-    rail('Back stretcher', '21x95', [200, 250], [221, 345], [[210.5, 275], [210.5, 320]]);
     for (let i = 0; i <= p.count; i++) {
       const x = -X + 20 + i * pitch;
       A.block('Peg (round rod ø27)', '27x27', [x - 13.5, YT - 110, ZP - 13.5], [x + 13.5, YT, ZP + 13.5], { groups: ['dowelRod'], remark: 'round over the front end' });
       A.screw([x, YT + 45, ZP], [0, -1, 0], { through: 45, receive: 110, insertion: 50, type: 'structuralScrew5', label: 'top rail–peg (from behind, + glue)' });
       roundShape(b, 'Foam tube', [x, YT - 112, ZP], 1, 20, 104, '#4a4d52');
+    }
+    for (const y of BODY) {
+      rail('Body rail', '45x45', [y, ZR], [y + 45, ZR + 45], [[y + 12, ZR + 12], [y + 33, ZR + 33]]);
+      b.cladding({ name: 'Foam strip', poly: [[-X + 2, y + 2, ZR + 45], [X - 2, y + 2, ZR + 45], [X - 2, y + 43, ZR + 45], [-X + 2, y + 43, ZR + 45]], n: [0, 0, 1], as: [1, 0, 0], t: PAD, colour: '#4a4d52', kg: 0 });
+    }
+    rail('Back stretcher', '21x95', [200, 250], [221, 345], [[210.5, 275], [210.5, 320]]);
+    for (const s of [-1, 1]) {
+      const pts = [[-190, 0], [230, 0], [230, 790], [110, 790], [-190, 180]].map(([v, z]) => A.p(s > 0 ? X : -X - PT, v, z));
+      sheetPart(b, { name: 'Side', kind: 'birchPlywood', thickness: PT, poly: pts, n: [1, 0, 0], as: [0, 0, 1], remark: 'round over the edges and the corners', visible: 'front' });
     }
     b.glue(1);
     b.article('foamTube', Math.ceil(((p.count + 1) * 0.11 + 4 * X / 1000) * 10) / 10, 'over the pegs; slit open along the two body rails and glued');
@@ -59,7 +59,7 @@ export default {
     b.step('Saw the two sides, clamp them together and plane the edges the same. Round over and sand.');
     b.step('Cut the four rails to the same length. Mark the pegs on the top rail and screw and glue them on from behind, square to the rail.');
     b.step('Drill the dowel holes in the ends of the rails, transfer them to the sides with centre points and drill those 12 mm deep: use a depth stop.');
-    b.step('Glue the rails between the sides, clamp, and check that the rack stands flat and square.');
+    b.step('Lay one side flat and glue all four rails upright in it. Lay the other side on all the dowels at once, clamp, and check that the rack stands flat and square.');
     b.step('Oil the wood. Glue the foam along the body rails and slide the foam tubes over the pegs.');
   },
 };

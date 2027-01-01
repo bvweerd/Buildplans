@@ -1,6 +1,7 @@
 // Window seat: a built-in bench under a window, with hinged lids or drawers. A radiator under the window stays free: a box
 // on each side of it and a slatted seat over it, open in front.
 import { axes, cornerCleat } from '../blocks/basis.js';
+import { benchFeet } from '../blocks/benchFeet.js';
 import { BOTTOM, PLINTH, SEAT, baysFor, benchBox, benchStrength } from '../blocks/benchBox.js';
 import { finishParameter, number } from '../blocks/parameters.js';
 import { buildDrawerCabinet } from './chestOfDrawers.js';
@@ -30,6 +31,7 @@ export default {
     if (p.storage === 'drawers') return drawers(p, b, H);
     const A = axes(b, { o: [-p.length / 2, -p.depth / 2, 0] }), n = baysFor(p.length);
     benchBox(A, { L: p.length, D: p.depth, H, ends: ['panel', 'panel'], bays: n });
+    benchFeet(A, b.parts);
     benchStrength(b, p.length, n);
     finish(p, b, H, [[-p.length / 2, p.length / 2]]);
     b.infoLine('Storage', `${n} lids, inside ± ${Math.round(H - SEAT - PLINTH - BOTTOM)} mm high`);
@@ -65,8 +67,9 @@ function overRadiator(p, b, H) {
   const n = baysFor(side);
   for (const s of [-1, 1]) {
     if (s > 0) b.newUnit();
-    const A = axes(b, { o: [s < 0 ? -L / 2 : gap / 2, -D / 2, 0] });
+    const A = axes(b, { o: [s < 0 ? -L / 2 : gap / 2, -D / 2, 0] }), made = b.parts.length;
     benchBox(A, { L: side, D, H, ends: ['panel', 'panel'], bays: n });
+    benchFeet(A, b.parts.slice(made));
   }
   benchStrength(b, side, n);
   bridge(b, { L: gap, D, H, rail });
@@ -123,8 +126,8 @@ function finish(p, b, H, sections) {
 function boxSteps(b) {
   b.step('Cut posts, rails, bearers and boards to length (cut-list). Sand everything before assembly; chamfer the edges of the front boards.');
   b.step('Screw the plinth pieces to the underside of the plywood bottom, set back 30 mm at the front.');
-  b.step('Screw the rear rail to the ends of the bearers, stand the posts on the bottom and screw the rail to the rear posts. Screw and glue every bearer down onto its front post.');
+  b.step('Screw the rear rail to the ends of the bearers, screw the posts on the bottom from below through the plinth, with the base on its side, and screw the rear posts to the rail from behind. Screw and glue every bearer down onto its front post.');
   b.step('Screw the front and end boards to the posts from inside; start flush with the underside of the bottom.');
   b.step('Glue the corner cleats to the rear rail and screw the seat strip on from below.');
-  b.step('Screw each lid together on its two ledges, hang it with two hinges on the underside of the seat strip and fit the soft-close lid stay.');
+  b.step('Screw each lid together on its two ledges, let two hinges into the joint with the seat strip, a leaf in each edge and the knuckle on top, and fit the soft-close lid stay.');
 }

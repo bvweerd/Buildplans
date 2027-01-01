@@ -15,7 +15,7 @@ function walls(k) {
   if (open[0].z1 + S > zr(-Y + S) - S) { b.message('error', 'The opening does not fit under the front wall.'); b.abort(); return; }
   k.open = open[0]; k.xp = u0 + dw + 60;                          // inner wall: its boards start here
   const atF = studs(-X, X, 700).filter((x) => !p.lobby || Math.abs(x - (k.xp + TB)) > 100 || x === -X);
-  hutWalls(k, { frontAt: [...atF, ...(p.lobby ? [k.xp + TB] : [])], frontOpenings: open });
+  hutWalls(k, { frontAt: [...atF, ...(p.lobby ? [k.xp + TB] : [])], frontOpenings: open, inner: p.lobby ? () => lobby(k) : undefined });
 }
 
 /** Inner wall beside the opening: the dog walks round it to its bed. */
@@ -63,6 +63,6 @@ export function dogHut(b, p, dog, { width, height, beds = 1 }) {
   const zF = 70 + 70 + TB, ta = Math.tan(rad(SLOPE)), ca = Math.cos(rad(SLOPE)), sa = Math.sin(rad(SLOPE));
   const zr = (y) => zF + Hi + 5 + (Y - y) * ta;                 // underside of the roof boards: lowest at the rear (+y)
   const k = { b, p, dog, Ls, Di, Hi, dw, dh, sill, Li, X, Y, zF, ta, ca, sa, zr, slope: SLOPE };
-  raisedFloor(b, { X, Y, insulated: p.insulated }); walls(k); if (p.lobby) lobby(k); roof(k);
+  raisedFloor(b, { X, Y, insulated: p.insulated }); walls(k); roof(k);
   return k;
 }

@@ -1,6 +1,6 @@
 // The cabinet round the rotor: a floor on a leg frame, side walls that carry the bearings (timber on timber down to the floor),
 // a rear wall and a roof. Cooled: foam between the studs and a smooth lining; in a cellar: boards with gaps for air.
-import { axes, distribution, layer, panel } from '../../../blocks/basis.js';
+import { axes, distribution, layer, panel, slantedScrew } from '../../../blocks/basis.js';
 import { legFrame } from '../../../blocks/legFrame.js';
 import { boxShape } from '../../../blocks/roundShape.js';
 import { climateHardware, driveHardware } from './drive.js';
@@ -21,7 +21,9 @@ export function cabinet(k) {
   rearWall(k);
   front(k);
   b.begin('Roof', 'boards from front to rear, screwed from below through the top plates');
-  layer(F, { name: 'Roof board', size: '22x120', s: [s.y0 - 82, s.y1 + 32], r: [-s.Xo - 12, s.Xo + 12], surface: s.Zt, gap: 2, distribution: 'equal', filter: /plate|header/, visible: 'upper', label: 'roof board–top plate' });
+  layer(F, { name: 'Roof board', size: '22x120', s: [s.y0 - 82, s.y1 + 32], r: [-s.Xo - 12, s.Xo + 12], surface: s.Zt, gap: 2, distribution: 'equal', filter: /Top plate \(rear\)|header/, visible: 'upper', label: 'roof board–top plate' });
+  // the outer boards also on the side plates, between the posts
+  for (const e of [-1, 1]) for (const f of [0.3, 0.5, 0.7]) b.screw({ pos: [e * (s.Xi + 30), s.y0 + f * (s.y1 - s.y0), s.Zt - R45], dir: [0, 0, 1], through: R45, receive: 22, insertion: 15, type: S5, label: 'side top plate–roof board (from below)' });
   b.end();
   if (k.cooled) insulation(k);
 }
@@ -78,7 +80,7 @@ function rearWall(k) {
   b.begin('Rear wall', 'plates and studs between the side walls; boards screwed on from behind');
   for (const [name, z] of /** @type {[string, number][]} */ ([['Bottom plate (rear)', s.Zd], ['Top plate (rear)', zq]])) {
     A.block(name, '45x45', [-s.Xi, 0, z], [s.Xi, R45, z + R45]);
-    for (const e of [-1, 1]) for (const d of [-1, 1]) A.screw([e * (s.Xi + R45), 22.5 + d * 9, z + 22.5 + d * 9], [-e, 0, 0], { through: R45, receive: 300, insertion: 45, type: S5, label: 'side wall–rear plate' });
+    for (const e of [-1, 1]) for (const dz of [12, 33]) slantedScrew(A, [e * s.Xi, 0, z + dz], e, 1, 'rear plate–side wall');
   }
   const n = Math.max(1, Math.ceil((2 * s.Xi) / 600) - 1);
   for (let i = 1; i <= n; i++) {
@@ -105,7 +107,7 @@ function front(k) {
   const { b, s } = k;
   for (const [name, z] of /** @type {[string, number][]} */ ([['Door sill', s.Zd], ['Door header', s.Zt - R45]])) {
     b.block({ name, section: '45x45', min: [-s.Xi, s.y0, z], max: [s.Xi, s.y0 + R45, z + R45] });
-    for (const e of [-1, 1]) for (const d of [-1, 1]) b.screw({ pos: [e * (s.Xi + R45), s.y0 + 22.5 + d * 9, z + 22.5 + d * 9], dir: [-e, 0, 0], through: R45, receive: 300, insertion: 45, type: S5, label: 'side wall–sill or header' });
+    for (const e of [-1, 1]) for (const dz of [12, 33]) slantedScrew(axes(b), [e * s.Xi, s.y0 + R45, z + dz], e, -1, 'sill or header–side wall');
   }
   fixPlate(k, s.y0 + 22.5, 'door sill–floor');
 }

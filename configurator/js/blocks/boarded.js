@@ -45,7 +45,7 @@ export function boardedLeaf(A, { u0, u1, z0, z1, v = 0, size = '21x95', mid = nu
     pocketScrew([ur - s * du, m, hi - 12], [0, 0, 1], 'door brace–door rail'); pocketScrew([ur - s * 12, m, hi - dz], [s, 0, 0], 'door brace–door stile');
     b.glue(2);
   }
-  tongueBoards(A, { name: 'Door board', size: '12x85', u: [u0, u1], s: [z0, z1], v: v + t, supports: rails.map(([a, c]) => (a + c) / 2), depth: t, L: 25, visible: undefined, edgeLabel: 'filled', remark: 'smooth side to the back; do not glue: the boards have to move' });
+  tongueBoards(A, { name: 'Door board', size: '12x85', u: [u0, u1], s: [z0, z1], v: v + t, supports: rails.map(([a, c]) => (a + c) / 2), depth: t, L: 30, visible: undefined, edgeLabel: 'filled', remark: 'smooth side to the back; do not glue: the boards have to move' });
   const area = ((u1 - u0) * (z1 - z0)) / 1e6, frame = (2 * (z1 - z0) + rails.length * (u1 - u0)) * w / 1e6;
   return { rails, w, back: v + t + 12, kg: 480 * (area * 0.012 + frame * 0.021 * (braces ? 1.25 : 1)) };
 }

@@ -1,7 +1,8 @@
 // Keeps the stock of this browser as bookings (items.js). Every change reads the stored bookings first and joins them with its own, so
 // another tab or another device (app/sync/) never loses one. The text box of the settings is the timber of the same stock;
-// its old key `stock` is still written, so the offcuts of an older version came along and that version can still read them.
-import { add, balance, cleanBooking, difference, forPlan, fromText, merge, take, textOf } from './items.js';
+// its old key `stock` is still written, for the lines that are not timber and for an older version; it is read as timber only when there
+// are no bookings yet.
+import { add, balance, cleanBooking, forPlan, merge, retype, takeSame, textOf } from './items.js';
 
 const KEY = 'bookings', TEXT = 'stock', VERSION = 1;
 
@@ -12,19 +13,28 @@ export class StockStore {
   constructor(storage, now = Date.now) {
     this.storage = storage; this.now = now;
     /** @type {Booking[]} */ this.bookings = [];
-    /** the booking that the text box is filling */ this.typing = /** @type {string | null} */ (null);
+    /** the booking that the text box is filling, and the text before it */ this.typing = /** @type {{ id: string, before: string } | null} */ (null);
     /** the last change could not be saved */ this.unsaved = false;
     /** @type {Set<(how: 'own' | 'typed' | 'other') => void>} */ this.listeners = new Set();
     this.load();
+    if (!this.storage.read(KEY, null)) this.takeOld();
   }
 
-  /** Reads what is stored, also by another tab. */
+  /** Reads what is stored, also by another tab. Books nothing. */
   load() {
     this.join(this.storage.read(KEY, null)?.bookings);
-    const text = this.storage.read(TEXT, ''), known = textOf(this.items, text);
-    this.text = typeof text === 'string' ? text : '';
-    if (this.text.trim() && known !== this.text.split('\n').filter((l) => l.trim()).join('\n')) this.type(this.text, 'text');   // of a version without bookings
+    const text = this.storage.read(TEXT, '');
+    this.text = textOf(this.items, typeof text === 'string' ? text : '');
     this.typing = null;
+  }
+
+  /** The offcuts of a version without bookings. */
+  takeOld() {
+    const text = this.storage.read(TEXT, ''), old = retype([], '', typeof text === 'string' ? text : '');
+    if (!old.in.length) return;
+    this.text = text;
+    this.join([{ id: this.newId(), at: this.now(), what: 'text', ...old }]);
+    this.storage.write(KEY, { version: VERSION, bookings: this.bookings });
   }
 
   /** @param {any} list */
@@ -38,7 +48,8 @@ export class StockStore {
   /** @param {'own' | 'typed' | 'other'} how */
   save(how) {
     this.join(this.storage.read(KEY, null)?.bookings);
-    if (how !== 'typed') { this.typing = null; this.text = textOf(this.items, this.text); }
+    if (how !== 'typed') this.typing = null;
+    this.text = textOf(this.items, this.text);
     this.unsaved = ![this.storage.write(KEY, { version: VERSION, bookings: this.bookings }), this.storage.write(TEXT, this.text)].every(Boolean);
     for (const fn of this.listeners) fn(how);
   }
@@ -62,23 +73,25 @@ export class StockStore {
   undo(id) {
     const b = this.bookings.find((x) => x.id === id);
     if (!b || this.undone(id) || b.what === 'undo') return [];
-    const { taken, short } = take(add(this.items, b.out), b.in);
-    this.book('undo', { in: b.out, out: taken }, { id: `undo:${id}`, of: id, name: b.name });
+    // what this used may come from a purchase that was taken back afterwards: that has nowhere to go back to
+    const later = this.bookings.filter((u) => u.what === 'undo' && u.at > b.at), owed = balance([...later, ...this.bookings.filter((x) => later.some((u) => u.of === x.id))]).items;
+    const back = takeSame(owed, b.out).short, { taken, short } = takeSame(add(this.items, back), b.in);
+    this.book('undo', { in: back, out: taken }, { id: `undo:${id}`, of: id, name: b.name });
     return short;
   }
 
   /** The booking of something that was made and is not undone. @param {string} key */
   built(key) { return this.bookings.findLast((b) => b.what === 'built' && b.key === key && !this.undone(b.id)); }
 
-  /** The text box changed: one booking as long as somebody goes on typing. @param {string} text @param {'typed' | 'text'} [how] */
-  type(text, how = 'typed') {
-    this.typing ??= this.newId();
-    const base = balance(this.bookings.filter((b) => b.id !== this.typing)).items, { typing: id } = this;
-    const at = Math.max(this.now(), (this.bookings.find((b) => b.id === id)?.at ?? 0) + 1);   // newer than the one it replaces
+  /** A text box changed: one booking as long as somebody goes on typing, of what differs from the text before.
+   * @param {string} text @param {string} before what the box showed until now; the stock can have more by then */
+  type(text, before) {
+    this.typing ??= { id: this.newId(), before };
+    const { id, before: first } = this.typing, old = this.bookings.find((b) => b.id === id);
+    const move = retype(balance(this.bookings.filter((b) => b.id !== id)).items, first, text);
     this.text = text;
-    this.join([{ id, at, what: 'text', ...difference(base, fromText(base, text)) }]);
-    if (how === 'typed') this.save('typed');
-    else { this.storage.write(KEY, { version: VERSION, bookings: this.bookings }); }
+    if (old || move.in.length || move.out.length) this.join([{ id, at: Math.max(this.now(), (old?.at ?? 0) + 1), what: 'text', ...move }]);   // newer than the one it replaces
+    this.save('typed');
   }
   endTyping() { this.typing = null; }
 
@@ -103,7 +116,7 @@ export class StockStore {
 
   /** Another tab wrote something. @param {string | null} key */
   changed(key) {
-    if (key !== null && !key.endsWith(KEY)) return;
+    if (key !== null && ![KEY, TEXT].some((k) => key === `buildplans.${k}`)) return;
     if (key === null) this.bookings = [];   // everything was cleared
     this.load();
     for (const fn of this.listeners) fn('other');

@@ -35,6 +35,7 @@ export default {
     b.begin('Frame', 'two beams with a cross piece, two handles and struts, bolted');
     const F = walkingFrame(b, { yb: YB, beam: '45x70', front: 190, tool: TOOL, from: -300, grip: p.grip, bar: BAR, d: D, hole: 28, holeLabel: 'bush Ø28 for the axle' });
     crossPiece(A, { name: 'Rear cross piece', size: '45x70', yb: YB, x: TOOL - 22.5, z: F.zb, depth: 70 });
+    for (const e of [-1, 1]) b.hardware({ id: 'bush20', pos: [0, e * (YB + 45), WHEEL_R], n: [0, e, 0], as: [1, 0, 0], size: [40, 40, 4], label: 'plastic bush Ø20', explanation: 'with a collar, pressed into the beam' });
     b.end();
     const top = hopper(b, A, F, ys);
     const C = cells(p.seed, p.rate, pitch), S = SEED[p.seed];
@@ -53,11 +54,11 @@ export default {
     b.size('front', [-F.total, 0, 0], [WHEEL_R, 0, 0], 'h', 'lower', 0);
     b.size('front', [-F.total, 0, 0], [-F.total, 0, p.grip], 'v', 'left', 0);
     b.size('side', [0, ys[0], 0], [0, ys[1], 0], 'h', 'lower', 0);
-    b.step('Drill the bush holes through both beams at once, screw the rear cross piece between them and bolt on handles, struts and crossbar.');
+    b.step('Drill the bush holes through both beams at once, press the bushes in, screw the rear cross piece between the beams and bolt on handles, struts and crossbar.');
     b.step('Turn or plane the roller round, drill the centre hole on a drill press and drill the cells with a depth stop, evenly round.');
     b.step('Screw the hopper ends against the beams and put the two roller beds between them; the roller lies between the beds with 1.5 mm of play. Glue the brush strips on the beds: they wipe the cells level.');
-    b.step('Screw the seed board under the beds with a hole exactly under every ring of cells, and the sloping boards on top.');
-    b.step('Push the axle through and pin the roller and the driven wheel to it; the other wheel turns freely. Then put on coulters, tubes and the drag chain.');
+    b.step('Screw the seed board under the beds with a hole exactly under every ring of cells, and the sloping boards on top. Screw the coulters to the rear bed.');
+    b.step('Push the axle through and pin the roller and the driven wheel to it; the other wheel turns freely. Then put on the tubes and the drag chain.');
     b.step('Calibrate it with the seed you are going to sow.');
   },
 };
@@ -73,7 +74,6 @@ function hopper(b, A, F, ys) {
     }
     b.glue(1);
     A.hole([0, e * YI, WHEEL_R], [0, e, 0], { d: 28, L: T, label: 'bush Ø28 for the axle' });
-    b.hardware({ id: 'bush20', pos: [0, e * (YB + 45), WHEEL_R], n: [0, e, 0], as: [1, 0, 0], size: [40, 40, 4], label: 'plastic bush Ø20', explanation: 'with a collar, pressed into the beam' });
     // clamping laths hold the glued ends flat and close them at the top
     for (const x of [-XE, XE - 33]) {
       A.block('End lath', '21x33', [x, e * YB, F.zt + 2], [x + 33, e * (YB + T), ze]);
@@ -94,6 +94,7 @@ function hopper(b, A, F, ys) {
   A.block('Seed board', '21x118', [-59, -YI, F.zb - T], [59, YI, F.zb], { remark: 'holes Ø32 under the cells, widened above to a funnel; hollow out 5 mm under the roller' });
   for (const y of ys) A.hole([0, y, F.zb], [0, 0, -1], { d: 32, L: T, label: 'seed tube Ø32' });
   for (const s of [-1, 1]) for (const y of [-YI + 25, -85, 85, YI - 25].map((v) => (ys.some((q) => Math.abs(q - v) < 20) ? v + 40 : v))) A.screw([s * 46, y, F.zb - T], [0, 0, 1], { through: T, receive: 70, insertion: 30, type: 'woodScrew', label: 'seed board–roller bed (from below)' });
+  for (const y of ys) b.hardware({ id: 'seedCoulter', pos: [-BED - 45, y, WHEEL_R], n: [-1, 0, 0], as: [0, 0, 1], size: [60, 30, 6], label: 'coulter', explanation: 'two coach screws M8 × 40 in the rear bed; the slot sets the depth' });
   b.end();
   const L = axes(b, { u: [0, 1, 0], v: [-1, 0, 0] });
   return liftLid(L, { X: YB + T, Y: XE, xi: YI, yi: BED + HOP / 2 - 12, z: ze, over: 10, clear: 6 }).top + 30;
@@ -116,7 +117,6 @@ function running(b, ys, F) {
   cartAxle(b, { xa: 0, z: WHEEL_R, d: D, half: yw + 60 });
   b.article('cartAxle20', 1, `cut to ${2 * yw + 140} mm`);
   for (const y of ys) {
-    b.hardware({ id: 'seedCoulter', pos: [-BED - 45, y, WHEEL_R], n: [-1, 0, 0], as: [0, 0, 1], size: [60, 30, 6], label: 'coulter', explanation: 'two coach screws M8 × 40 in the rear bed; the slot sets the depth' });
     const x = -BED - 45;
     b.cladding({ name: 'Coulter', poly: [[x - 6, y - 3, F.zb + 5], [x - 6, y - 3, -35], [x + 40, y - 3, 10], [x + 6, y - 3, F.zb - 30]], n: [0, 1, 0], as: [0, 0, 1], t: 6, colour: STEEL, kg: 0.4 });
     b.cladding({ name: 'Seed tube', poly: [[14, y - 14, F.zb - T], [-14, y - 14, F.zb - T], [x - 34, y - 14, 25], [x - 8, y - 14, 15]], n: [0, 1, 0], as: [0, 0, 1], t: 28, colour: '#7f8f77', kg: 0, seeThrough: 0.3 });

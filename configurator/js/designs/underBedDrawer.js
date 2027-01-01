@@ -45,7 +45,7 @@ export default {
     if (inside[2] < 100) b.message('info', `Only ${Math.round(insideHeight(Ht, p.lid))} mm inside: a higher bed gives more room.`);
     b.step('Measure the clear height under your bed at several places before you cut: floors are rarely level.');
     b.step('Cut the boards, cleats and posts. Glue the boards of the walls edge to edge and saw the grip hole in the front.');
-    b.step('Screw the cleats flat inside the walls, flush with each other, and screw the walls together through the four corner posts, all from inside.');
-    b.step('Lay the bottom on the cleats (check for square) and screw and glue it from above; screw the four castors under the end cleats.');
+    b.step('Screw the cleats flat inside the four walls, flush with each other. Stand the walls up, lay the bottom on the cleats (check for square) and screw and glue it from above: it holds the walls together.');
+    b.step('Then glue the four corner posts in the corners on top of the bottom and screw them to the walls from inside: with the posts in, the bottom no longer fits. Screw the four castors under the end cleats.');
   },
 };

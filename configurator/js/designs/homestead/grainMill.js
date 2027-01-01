@@ -36,17 +36,17 @@ export default {
     b.size('front', [-X, 0, 0], [-X, 0, zl + DECK], 'v', 'left', 0);
     b.size('side', [0, -X, 0], [0, X, 0], 'h', 'lower', 0);
     b.step('Buy the motor and the stones first: the holes and the height of the housing follow from their sizes.');
-    b.step('Glue the sides from two or three boards, plane them flat and screw them on the corner posts from the inside.');
+    b.step('Glue the sides from two or three boards, plane them flat and screw front and rear on two corner posts each, flat on the bench, from the inside. The two sides come last and go on from outside, with sunk screws under wood plugs: inside there is no room for a screwdriver.');
     b.step('Glue the deck and the chamber block, saw the round chamber with a router on a trammel and seal both with flour-safe oil or shellac.');
     b.step('Bolt the motor under the deck with its shaft in the centre and lower the deck on its cleats. Fix the lower stone with its sweep on the shaft.');
     b.step('Fix the upper stone under the lid plate, set it on the springs and star knobs and check that the stones run parallel.');
-    b.step('Glue the hopper on the lid plate and connect the switch. Grind two handfuls of wheat first and throw that flour away.');
+    b.step('Build the hopper the same way and screw it on the lid plate from below and connect the switch. Grind two handfuls of wheat first and throw that flour away.');
   },
 };
 
 function housing(b, A, top) {
   const P = 45, zp = FOOT + MOTOR - 45, rows = distribution(FOOT, top, 118, 0, 'equal');
-  b.begin('Housing', 'four glued sides on corner posts, screwed from the inside');
+  b.begin('Housing', 'four glued sides on corner posts: front and rear screwed from the inside, the two sides from outside under wood plugs');
   for (const e of [-1, 1]) for (const d of [-1, 1]) A.block('Corner post', '45x45', [e * XI, d * XI, 0], [e * (XI - P), d * (XI - P), zp], { remark: 'stands 25 mm lower than the sides: air for the motor' });
   for (const q of rows) {
     const R2 = { rip: q.rip, ripCuts: q.rip ? 1 : 0, glued: true, visible: 'front' };
@@ -57,11 +57,12 @@ function housing(b, A, top) {
       if (z > zp - 20) continue;
       for (const e of [-1, 1]) for (const d of [-1, 1]) {
         A.screw([e * (XI - 14), d * (XI - P), z], [0, d, 0], { through: P, receive: T, insertion: 15, type: 'structuralScrew5', label: 'post–front or rear (from inside)' });
-        A.screw([e * (XI - P), d * (XI - 31), z + 9], [e, 0, 0], { through: P, receive: T, insertion: 15, type: 'structuralScrew5', label: 'post–side (from inside)' });
+        A.screw([e * X, d * (XI - 31), z + 9], [-e, 0, 0], { through: T, receive: P, insertion: 28, type: 'woodScrew', label: 'side–post (from outside, countersunk + wood plug, + glue)' });
       }
     }
   }
   b.glue(4 * rows.length);
+  b.article('woodDowel', 8 * rows.length, 'wood plugs Ø10 over the countersunk screws in the sides: between the posts there is no room for a screwdriver');
   // cleats carry the deck
   for (const d of [-1, 1]) {
     A.block('Deck cleat', '21x43', [-XI, d * XI, FOOT + MOTOR - 43], [XI, d * (XI - T), FOOT + MOTOR]);
@@ -113,7 +114,7 @@ function lidPlate(b, A, z) {
 /** Hopper on the lid plate, screwed on from below, with a loose lid. */
 function hopper(b, A, z, H) {
   const o = 78, i = o - T, rows = distribution(z, z + H, 118, 0, 'equal'), top = z + H;
-  b.begin('Hopper', 'four glued sides on corner laths, screwed on from below');
+  b.begin('Hopper', 'front and rear screwed on corner laths from the inside, the two sides from outside under wood plugs; the whole screwed on from below');
   for (const e of [-1, 1]) for (const d of [-1, 1]) A.block('Hopper corner lath', '21x33', [e * i, d * i, z], [e * (i - T), d * (i - T), top - 25], { rip: 21, ripCuts: 1, remark: 'bevel the inner corner' });
   for (const q of rows) {
     const R2 = { rip: q.rip, ripCuts: q.rip ? 1 : 0, glued: true, visible: 'front' };
@@ -122,7 +123,7 @@ function hopper(b, A, z, H) {
     for (const f of [0.25, 0.65]) for (const e of [-1, 1]) for (const d of [-1, 1]) {
       const zs = Math.min(q.a0 + f * (q.a1 - q.a0), top - 50);
       A.screw([e * (i - 8), d * (i - T), zs], [0, d, 0], { through: T, receive: T, insertion: 14, type: 'woodScrew', label: 'corner lath–hopper (from inside, + glue)' });
-      A.screw([e * (i - T), d * (i - 13), zs + 12], [e, 0, 0], { through: T, receive: T, insertion: 14, type: 'woodScrew', label: 'corner lath–hopper (from inside, + glue)' });
+      A.screw([e * o, d * (i - 13), zs + 12], [-e, 0, 0], { through: T, receive: T, insertion: 14, type: 'woodScrew', label: 'hopper side–corner lath (from outside, countersunk + wood plug, + glue)' });
     }
   }
   b.glue(4 * rows.length);

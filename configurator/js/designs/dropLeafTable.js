@@ -85,10 +85,11 @@ function gate(k, s, open) {
   const { b, F, G, zu } = k, yp = s * (F + LEG / 2), top = zu - 2;
   const A = axes(b, { o: [0, yp, 0], u: open ? [0, s, 0] : [s, 0, 0], v: open ? [1, 0, 0] : [0, 1, 0] });
   b.begin('Gate leg', 'pivot stile, leg and two rails with dowels and glue; hung on two wooden pivots');
-  A.block('Pivot stile', '45x45', [-LEG / 2, -LEG / 2, H_LOW], [LEG / 2, LEG / 2, top]);
-  A.block('Gate leg post', '45x45', [G - LEG / 2, -LEG / 2, 0], [G + LEG / 2, LEG / 2, top]);
   rail(b, A, 'Gate top rail', '21x69', [LEG / 2, -T / 2, top - 69], [G - LEG / 2, T / 2, top], 'u');
   rail(b, A, 'Gate low rail', '21x69', [LEG / 2, -T / 2, H_LOW + 5], [G - LEG / 2, T / 2, H_LOW + 74], 'u');
+  // stile and leg after the rails: they go onto the dowels at both ends
+  A.block('Pivot stile', '45x45', [-LEG / 2, -LEG / 2, H_LOW], [LEG / 2, LEG / 2, top]);
+  A.block('Gate leg post', '45x45', [G - LEG / 2, -LEG / 2, 0], [G + LEG / 2, LEG / 2, top]);
   b.hole({ pos: [0, yp, H_LOW - 25], dir: [0, 0, 1], d: 12, L: 50, label: 'pivot dowel Ø12 × 50, glued in the block, loose in the stile (wax)' });
   b.hole({ pos: [0, yp, top - 25], dir: [0, 0, 1], d: 12, L: 25 + 2 + 14, label: 'pivot dowel Ø12 × 40, glued in the stile, loose in the top (wax)' });
   b.end();
@@ -130,7 +131,7 @@ function finish(k) {
   b.infoLine('Gate', `swings ${Math.round(G)} mm out of the frame; ${Math.round(W - 50)} mm under the leaf`);
   b.step('Glue up the top and both leaves, leave them flat for 24 hours and sand. Rout the rule joint: round-over on the fixed top, matching cove on the leaves.');
   b.step('Build the frame: long sides first (legs, apron, low rail), then join them with the end rails. Dowel and glue, check the diagonals.');
-  b.step('Glue and screw the pivot blocks to the low rails from inside. Build the two gates flat on the bench.');
+  b.step('Glue and screw the pivot blocks to the low rails from inside. Build the two gates flat on the bench: both rails first, then press the stile and the leg onto their dowels and clamp.');
   b.step('Drill the pivot holes exactly plumb above each other, in the block and under the top. Glue the dowels on one side only and wax the other.');
   b.step('Set the gates on their lower pivots, lower the top onto the frame and the upper pivots, and screw the top on from below through the corner cleats (oval holes).');
   b.step('Lay the table upside down, set the leaves against the top with a sheet of paper in the joint and screw the rule joint hinges on. Try the movement before you finish the wood.');

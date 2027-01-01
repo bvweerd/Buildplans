@@ -1,6 +1,7 @@
 // Dresser with changing top: a chest of drawers (chestOfDrawers.js) with a raised frame for a changing pad on the top. The frame is screwed on
 // from below, from inside the top drawers: later it comes off and a plain chest of drawers is left.
-import { buildDrawerCabinet } from './chestOfDrawers.js';
+import { BEARER_STEP, buildDrawerCabinet } from './chestOfDrawers.js';
+import { solidSteps } from './cabinet.js';
 import { cornerBlock } from '../blocks/basis.js';
 import { finishParameter, number, sizeChoice } from '../blocks/parameters.js';
 
@@ -27,11 +28,11 @@ export default {
   fixMat: () => 'galvanised',
   build(p, b) {
     // two columns: the divider stands under the middle of the frame, the screws of the frame on both sides of it
+    let f = null;
     buildDrawerCabinet({ ...p, columns: 2 }, b, (c, d) => {
       b.wallAnchor({ side: 1, explanation: 'anchor the dresser to the wall' });
-      const f = p.frame ? changingFrame(p, c) : null;
       finish(p, c, d, f);
-    });
+    }, [0, 0, 0], (c) => { if (p.frame) f = changingFrame(p, c); });
   },
 };
 
@@ -78,11 +79,10 @@ function finish(p, c, d, f) {
   b.infoLine('Outside dimension (W × D × H)', `${Math.round(2 * xT)} × ${Math.round(yTa - front)} × ${H + (f ? EDGE : 0)} mm`);
   b.infoLine('Drawers', `${d.list.length}: inside ${Math.round(big.inside)} × ${Math.round(big.deep)} mm, runners ${d.NL} mm`);
   b.step('Cut uprights, rails, bearers and boards to length (cut-list). Glue top, bottom, partition and drawer fronts from boards: rip the edges straight, clamp, let dry 24 hours and sand flat.');
-  b.step('Carcass: set the bottom rails (front/back) with corner blocks between the corner uprights, and the cross rails under the bottom with corner blocks against the bottom rails.');
-  b.step('Lay the bottom on the rails and screw it on from below. Set the partition (glued boards) on the bottom; screw it on from below through cross rail and bottom and at the top with corner cleats under the top.');
-  b.step('Glue and screw the runner bearers level and square to the front, 2 mm behind the front of the uprights: use one spacer board per height, so left and right are the same.');
-  b.step('Back panel: fix vertical boards (3 mm gap) from behind onto the back rails and uprights; check first that the diagonals are equal. Then fix the sides from inside, and the top from below.');
+  solidSteps(c, { shelves: false, between: () => {
+    if (f) b.step('Changing frame: glue and screw the corner blocks into the corners and round over every edge. Finish it with an oil or varnish that is safe for toys (EN 71-3). Put it on the top and drive the six screws from below, while there are no drawers yet. To take it off later, pull out the top drawers, remove these screws and fill the holes on the inside.');
+    b.step(BEARER_STEP);
+  } });
   b.step(`Make the drawer boxes, screw the runners (${d.NL} mm) onto bearers and drawer sides and hang the drawers. Put the fronts in place with 3 mm spacers and screw them on from inside the drawer.`);
-  if (f) b.step('Changing frame: glue and screw the corner blocks into the corners and round over every edge. Finish it with an oil or varnish that is safe for toys (EN 71-3). Put it on the top and drive the six screws from below, from inside the space of the top drawers. To take it off later, remove these screws and fill the holes on the inside.');
   b.step('Put the dresser in its place, push the back against the wall and screw the two angle brackets under the top to the wall.');
 }

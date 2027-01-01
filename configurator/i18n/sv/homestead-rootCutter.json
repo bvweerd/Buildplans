@@ -1,7 +1,9 @@
 {"bolted through the board":"bultad genom brädan",
 "layers of {0} and {1} boards":"lager av {0} och {1} brädor",
 "Wash your hands":"Tvätta händerna",
+"Fix the cage to the shaft with the two hubs, lower it into the drum and bolt the bridge over it.":"Fäst korgen på axeln med de två naven, sänk ner den i kärlet och bulta bryggan över.",
 "Pusher":"Påmatare",
+"Slide the shaft through both ends and the drum, fix the hubs and screw the bearings on the outside.":"Skjut axeln genom båda gavlarna och trumman, fäst naven och skruva lagren på utsidan.",
 "on the end of the shaft":"på axelns ände",
 "pusher board":"bräda påmatare",
 "pusher grip":"grepp påmatare",
@@ -100,8 +102,10 @@
 "Try it with {0} kg first.":"Prova först med {0} kg.",
 "washer on both sides":"bricka på båda sidor",
 "the knuckle proud":"knuten sticker ut",
+"Level the plinth first with thin slips.":"Ställ först sockeln i våg med tunna kilar.",
 "pusher ear":"tryckplattans öra",
 "Pusher ear":"Tryckplattans öra",
 "boards on the rails":"brädor på reglarna",
 "eight-sided {0} × {1}":"åttkantig {0} × {1}",
-"flush with the rear":"i liv med baksidan"}
+"flush with the rear":"i liv med baksidan",
+"with a washer on both sides":"med en bricka på båda sidor"}

@@ -77,6 +77,7 @@ export const roundPicnicTable = {
     b.bending({ name: 'Table bearer (leaning on the edge)', L: Math.max(50, yE - ci), t: wB, w: T, n: 1, P: 1000, kind: 'cantilever' });
     b.tilt({ name: 'two people on the outer edge of one bench', P: 1600, armLoad: Math.max(1, a1 - 60 - (uL + 95)), armWeight: uL + 95 });
     b.infoLine('Seats', '8 people, 2 on each bench');
+    b.infoLine('Opening between two benches', `${Math.round((a0 - half(a0)) * Math.SQRT2)} mm at the table, ${Math.round((a1 - half(a1)) * Math.SQRT2)} mm at the outside: step over the corner`);
     b.infoLine('Space needed', `${Math.round(2 * a1)} mm across the benches, plus 600 mm all round to walk past`);
     b.message('info', 'Set the eight legs on paving slabs or gravel, not in wet grass: the end grain soaks up water. Brush the ends with end grain sealer.');
     b.message('info', 'Heavy: assemble it where it is going to stand.');

@@ -6,17 +6,19 @@ import { axes, bevelledSurface, distribution } from '../../blocks/basis.js';
 import { fits, kskr } from '../../blocks/beam.js';
 import { framedDoor } from '../../blocks/door.js';
 import { hinge } from '../../blocks/lid.js';
+import { balance } from '../../blocks/moving.js';
 import { finishParameter, fixMatParameter, number, snowParameter, speciesParameter, windParameter, WIND_QP, WOOD_OUTSIDE_PANEL } from '../../blocks/parameters.js';
 import { reportPermit } from '../../blocks/permit.js';
 import { smallRoof } from '../../blocks/postBox.js';
 import { raisedFloor } from '../../blocks/raisedFloor.js';
 import { casingBoards, smallFrame, studs, uprightBoards } from '../../blocks/smallWall.js';
+import { strapCrosses } from '../../blocks/strapBracing.js';
 import { rafterLoad } from '../../core/loads.js';
 import { bendingStrength } from '../../core/strength.js';
 import { norm, rad } from '../../core/geo.js';
 import { template } from '../../language.js';
 
-const S = 45, TB = 20, PITCH = 8, OV = 120, SLOT = 250, SEAT = 450, BD = 240;
+const S = 45, TB = 20, PITCH = 8, OV = 120, SLOT = 250, SEAT = 450, BD = 370;
 const KV = { groups: ['structural'] }, PANEL = { groups: ['panel'] };
 
 function sizes(p) {
@@ -70,6 +72,13 @@ function sides(b, k, open) {
   }
 }
 
+/** Crossed straps: the whole rear wall, under the slots in front and on the right, beside the door on the left; the boarded roof ties them. */
+function straps(b, k, open) {
+  const { X, Y, zF, zR } = k, z0 = zF + 22, e = 22, low = open.z0 - 22, xi = X - S, yi = Y - S;
+  strapCrosses(b, [{ a: [-X + e, yi], c: [X - e, yi], z0, za: zR(yi) - 22, n: [0, -1, 0] }, { a: [-X + e, -yi], c: [X - e, -yi], z0, za: low, n: [0, 1, 0] },
+    { a: [xi, -yi + e], c: [xi, yi - e], z0, za: low, n: [-1, 0, 0] }, { a: [-xi, open.left[0].u1 + e], c: [-xi, yi - e], z0, za: zR(yi) - 22, n: [1, 0, 0] }]);
+}
+
 /** Rafters falling to the back, blocking over front and rear wall, boards with EPDM. */
 function roof(b, k) {
   const { X, Y, ta, ca, sa, zR, hv, xs, RH } = k, y0 = -Y - TB - OV, y1 = Y + TB + OV;
@@ -118,7 +127,7 @@ function flap(b, A, o, name) {
   A.block('Flap head lath', '20x95', [u0, -2 * TB, z1], [u1, -TB, z1 + 95], { ...PANEL, remark: 'over the flap: carries the hinges' });
   for (const u of [u0 + 40, um, u1 - 40]) A.screw([u, -2 * TB, z1 + 40], [0, 1, 0], { through: 2 * TB, receive: S, insertion: 35, type: 'structuralScrew5', label: 'head lath–header (through the wall board)' });
   A.block('Ledge', '20x95', [o.u0, 0, o.z0], [o.u1, 95, o.z0 + TB], { ...PANEL, remark: 'rest for elbows or a lens; glue a strip of felt on it' });
-  for (const u of [o.u0 + 30, um, o.u1 - 30]) b.screw({ pos: A.p(u, S / 2, o.z0 - S + 5), dir: [0, 0, 1], through: S - 5, receive: TB, insertion: 15, type: 'structuralScrew5', label: 'sill rail–ledge (from below, head countersunk 5 mm)' });
+  for (const u of [o.u0 + 30, um, o.u1 - 30]) b.screw({ pos: A.p(u, S / 2, o.z0 - S + 9), dir: [0, 0, 1], through: S - 9, receive: TB, insertion: 14, type: 'structuralScrew5', label: 'sill rail–ledge (from below, head countersunk 9 mm)' });
 }
 
 /** Low door in the left side: boards with a frame outside, a hasp outside and a bolt inside. */
@@ -127,7 +136,7 @@ function door(b, k, open) {
   const u0 = o.u0 + 4, u1 = o.u1 - 6, z0 = o.z0 + 12, z1 = o.z1 - 6;
   b.begin(template('Door {w} × {h}', { w: Math.round(u1 - u0), h: Math.round(z1 - z0) }), 'boards with a frame and braces outside');
   const { yF, zK, ks } = framedDoor(A, { u0, u1, z0, z1, v: 0, size: '20x95', boards: distribution(u0, u1, 95, 3, 'equal').map((q) => [q.a0, q.a1]), hingeExplanation: 'door on the casing' });
-  b.hardware({ id: 'pullHandle', pos: A.p(u1 - 47, yF, zK[0] + ks + 250), n: A.d(0, -1, 0), as: A.d(0, 0, 1), size: [140, 30, 30], label: 'door handle', explanation: 'one outside and one inside', count: 2 });
+  b.hardware({ id: 'pullHandle', pos: A.p(u1 - 47, yF, Math.min(zK[0] + 850, zK[1] - 100)), n: A.d(0, -1, 0), as: A.d(0, 0, 1), size: [140, 30, 30], label: 'door handle', explanation: 'one outside and one inside', count: 2 });
   b.hardware({ id: 'towerBolt', pos: A.p(u1 - 70, 0, (z0 + z1) / 2), n: A.d(0, 1, 0), as: A.d(1, 0, 0), size: [100, 30, 12], label: 'sliding bolt', explanation: 'inside, keeps the door shut and quiet' });
   b.end();
 }
@@ -144,13 +153,12 @@ function bench(b, k) {
     const ya = rear ? yr - 2 * S : yr - BD + S;
     b.block({ name: 'Bench leg', section: '45x45', ...KV, min: [x, ya, zF], max: [x + S, ya + S, zr + 70] });
     for (const z of [zr + 20, zr + 50]) b.screw({ pos: [x + S / 2, rear ? ya : yr - BD, z], dir: [0, 1, 0], through: S, receive: S, insertion: 40, type: 'structuralScrew5', label: rear ? 'bench leg–seat rail' : 'front seat rail–bench leg' });
-    b.screw({ pos: [x + S / 2, ya + (rear ? 0 : S), zF + 40], dir: norm([0, rear ? 0.5 : -0.5, -0.866]), through: 46, receive: TB, insertion: 18, type: 'structuralScrew5', label: 'bench leg–floor (at a slant)' });
+    b.screw({ pos: [x + S / 2, ya + (rear ? 0 : S), zF + 37], dir: norm([0, rear ? 0.5 : -0.5, -0.866]), through: 43, receive: TB + 3, insertion: 17, type: 'structuralScrew5', label: 'bench leg–floor (at a slant)' });
   }
-  for (const [i, ya] of [yr - 250, yr - 120].entries()) {
-    const yb = i ? yr : yr - 130;
-    b.block({ name: 'Seat board', section: '20x120', ...PANEL, min: [x0, ya, zr + 70], max: [x1, yb, zs], remark: 'round the front edge, sand it smooth' });
-    const rail = i ? yr - S / 2 : yr - BD + S / 2;
-    for (const x of [x0 + 60, 0, x1 - 60]) b.screw({ pos: [x, rail, zs], dir: [0, 0, -1], through: TB, receive: 70, insertion: 35, type: 'deckScrew', label: 'seat board–rail' });
+  // boards across, so every one lies on both rails
+  for (const q of distribution(x0, x1, 120, 5, 'equal')) {
+    b.block({ name: 'Seat board', section: '20x120', ...PANEL, rip: q.rip, ripCuts: q.rip ? 1 : 0, min: [q.a0, yr - BD - 10, zr + 70], max: [q.a1, yr, zs], remark: 'round the front edge, sand it smooth' });
+    for (const y of [yr - S / 2, yr - BD + S / 2]) for (const f of [0.25, 0.75]) b.screw({ pos: [q.a0 + f * (q.a1 - q.a0), y + (f - 0.5) * 12, zs], dir: [0, 0, -1], through: TB, receive: 70, insertion: 35, type: 'deckScrew', label: 'seat board–rail' });
   }
   b.end();
   b.bending({ name: 'Seat rail (a person of 100 kg)', L: x1 - x0 - 130, t: 70, w: S, n: 2, P: 1000 });
@@ -181,6 +189,7 @@ function report(b, p, k, r, open, wind) {
   b.infoLine('Inside (W × D)', `${Math.round(2 * (X - S))} × ${Math.round(2 * (Y - S))} mm, ${Math.round(zR(Y - S) - zF)} mm high at the back`);
   b.infoLine('Seat and slots', `seat ${SEAT} mm; slots from ${open.z0 - zF} to ${open.z1 - zF} mm above the floor, ${Math.round(2 * X - 300)} mm wide in front, ${Math.round(2 * Y - 400)} mm in the right side`);
   b.infoLine('Door (W × H)', `${open.left[0].u1 - open.left[0].u0} × ${open.dh} mm in the left side`);
+  b.infoLine('Weight', `± ${Math.round(balance(b).kg)} kg finished: assemble it where it will stand`);
   b.infoLine('Wind', `${(wind.F / 1000).toFixed(1)} kN on a side wall: held by the weight and ${wind.n} screw anchors (about 1 kN each in firm ground; pull to test)`);
   b.message('info', 'Stand it on flat stones or slabs under the skids, door away from where you watch. Screw the anchors in and strap the floor frame down, also when it only stands for a weekend.');
   b.message('info', 'Hunting: you need the hunting right or the landowner\'s permission where the hide stands, and every rule for a safe shot applies as outside it: know what is behind the target. Near houses, paths or water birds, ask first (nature reserves and bird protection areas have their own rules).');
@@ -192,12 +201,12 @@ function report(b, p, k, r, open, wind) {
   b.size('side', [0, -Y - TB, 0], [0, Y + TB, 0], 'h', 'lower', 0);
   b.size('side', [0, Y + TB, 0], [0, Y + TB, zR(Y)], 'v', 'right', 0);
   b.text('side', [0, 0, zR(0) + 250], `${PITCH}°`);
-  b.step('Screw joists and rim joists together on the skids and lay the floor.');
-  b.step('Build the four frames flat with their openings, stand them on the floor, screw the corners and the bottom rails; board front and rear from the inside.');
-  b.step('Lay the rafters, screw them to the top rails, fit the blocking, then board the sides: they are screwed into the end rafters as well.');
-  b.step('Screw the roof boards, spread the EPDM in one piece and nail the drip edges over it.');
+  b.step('Choose the place first: finished, the hide is too heavy to carry. Make the floor frame on its skids and the four frames flat at home, with their openings, and carry them there one by one.');
+  b.step('Set the skids level on flat stones or slabs, lay the floor and screw in the anchors.');
+  b.step('Stand the frames on the floor, screw the corners and the bottom rails and strap the floor to the anchors. Check the diagonals, nail the straps crosswise on the inside and pull them tight. Board front and rear from the inside.');
+  b.step('Lay the rafters, screw them to the top rails, fit the blocking, then the roof boards, the EPDM in one piece and the drip edges over it.');
+  b.step('Board the sides from the inside: they are screwed into the end rafters as well.');
   b.step('Make the flaps on their battens, hang them on the head laths and fit the stays and ledges. Make and hang the door, then the bench.');
-  b.step('Carry the hide to its place (floor and walls can be taken apart at the corners), set it on stones and anchor it.');
 }
 
 export default {
@@ -219,6 +228,7 @@ export default {
     const open = openings(p, k, b);
     frontRear(b, k, open);
     sides(b, k, open);
+    straps(b, k, open);
     const r = roof(b, k);
     sideBoards(b, k, open);
     flap(b, axes(b, { o: [0, -k.Y, 0], u: [1, 0, 0], v: [0, 1, 0] }), open.front[0], 'Flap front');

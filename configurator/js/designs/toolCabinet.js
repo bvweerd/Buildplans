@@ -44,12 +44,12 @@ export default {
 function carcass(c) {
   const { b, X, D, H, xi, z1, zi, zt, zc, w } = c, size = `21x${w}`;
   b.begin('Carcass', 'dowelled box with rails, cleat and posts at the rear, back boards, shelves and tool rails', { perKind: true });
-  for (const i of [0, 1]) {
-    const y0 = -D + i * w, extra = { glued: true };
-    for (const x of [-X, xi]) b.block({ name: 'Side', section: size, min: [x, y0, Z0], max: [x + T, y0 + w, z1], ...extra });
-    b.block({ name: 'Bottom', section: size, min: [-xi, y0, Z0], max: [xi, y0 + w, zi], ...extra });
-    b.block({ name: 'Top', section: size, min: [-xi, y0, zt], max: [xi, y0 + w, z1], ...extra });
-  }
+  const panel = (name, x0, x1, z0, z2) => { for (const i of [0, 1]) b.block({ name, section: size, min: [x0, -D + i * w, z0], max: [x1, -D + (i + 1) * w, z2], glued: true }); };
+  panel('Bottom', -xi, xi, Z0, zi);
+  panel('Top', -xi, xi, zt, z1);
+  // the sides after them: bottom and top have dowels at both ends
+  panel('Side', -X, -xi, Z0, z1);
+  panel('Side', xi, X, Z0, z1);
   b.glue(4);
   for (const s of [-1, 1]) for (const z of [Z0 + T / 2, zt + T / 2])
     dowelJoint(b, { at: [0.12, 0.31, 0.5, 0.69, 0.88].map((f) => [s * xi, -D * f, z]), dir: [s, 0, 0], L: 40, into: 13, seam: [[s * xi, -D, z], [s * xi, 0, z]], label: 'top/bottom–side' });
@@ -111,7 +111,8 @@ function backAndShelves(c) {
 function toolRail(b, { name, size, x0, x1, y, z, boards, dir }) {
   const h = parseSize(size).w, y1 = y - dir * T;
   b.block({ name, section: size, min: [x0, Math.min(y, y1), z - h / 2], max: [x1, Math.max(y, y1), z + h / 2] });
-  for (const q of boards) for (const dx of [-0.25, 0.25]) b.screw({ pos: [(q.a0 + q.a1) / 2 + dx * (q.a1 - q.a0), y1, z + (h > 60 ? 80 * dx : 0)], dir: [0, dir, 0], through: T, receive: T, insertion: 14, type: 'woodScrew', label: 'tool rail–boards' });
+  // on the back: between the screws that come from behind
+  for (const q of boards) for (const dx of dir > 0 ? [-0.12, 0.12] : [-0.25, 0.25]) b.screw({ pos: [(q.a0 + q.a1) / 2 + dx * (q.a1 - q.a0), y1, z + (h > 60 ? 80 * dx : 0)], dir: [0, dir, 0], through: T, receive: T, insertion: 14, type: 'woodScrew', label: 'tool rail–boards' });
   const n = Math.max(3, Math.floor((x1 - x0 - 40) / 90));
   for (let i = 0; i < n; i++) b.hardware({ id: 'toolHook', pos: [x0 + 20 + ((x1 - x0 - 40) * (i + 0.5)) / n, y1, z], n: [0, -dir, 0], as: [0, 0, 1], size: [30, 8, 26], colour: '#2a2a2a', label: 'tool hook', explanation: 'on the tool rails, every ± 90 mm; move them to suit your tools' });
 }
@@ -173,7 +174,7 @@ function finishCabinet(c, body, doors) {
   // worst case: both doors open straight out
   const load = p.load + 2 * p.doorLoad, kg = body + doors + load;
   const e = ((body + p.load) * (D / 2) + (doors + 2 * p.doorLoad) * (D + X / 2)) / kg;
-  wallCheck(b, { kg, e, h: zl + 24 - Z0, top: 2 * wall.xs.length, all: 2 * wall.xs.length, wall: p.wall, short: wall.short });
+  wallCheck(b, { kg, e, h: zl + 24 - Z0, top: 2 * wall.xs.length, all: 3 * wall.xs.length, wall: p.wall, short: wall.short });
   b.message('info', 'Heavy tools low and near the hinges. A door full of tools swings on by itself: a magnetic catch in the top keeps it closed, a stop on the wall keeps it off the lamp.');
 
   const yf = -D - GAP - d;
@@ -186,7 +187,7 @@ function finishCabinet(c, body, doors) {
   b.infoLine('Weight', `cabinet ± ${Math.round(body)} kg + doors ± ${Math.round(doors)} kg + tools ${load} kg`);
   b.step('Glue up the panels: two boards for each side, the top and the bottom, and the front panels of the doors. Leave them in the clamps for a night, sand flat and cut to size.');
   b.step('French cleat: rip a 45 × 95 lengthwise at 45° for the cabinet cleat, and another for the wall cleat. The two sloping edges fit on each other.');
-  b.step('Carcass: drill the dowel holes with a jig, glue sides, top and bottom and check the diagonals. Screw in the lower and the upper rail, then the cabinet cleat under the upper rail and the side posts, all flush at the rear.');
+  b.step('Carcass: drill the dowel holes with a jig. Glue top and bottom upright in one side, put the other side on their dowels and check the diagonals. Screw in the lower and the upper rail, then the cabinet cleat under the upper rail and the side posts, all flush at the rear.');
   b.step('Lay the carcass face down and screw the back boards on from behind, 2 mm apart. ' + (c.shelves ? 'Then the shelf cleats and the shelves.' : ''));
   b.step('Doors: dowel and glue the frames, glue and screw the corner cleats in top and bottom. Glue the panel along the hinge stile only; drill the other screw holes 1 mm wider, so the panel can shrink and swell.');
   b.step('Screw the tool rails across the back and the doors and set the hooks where your tools need them.');

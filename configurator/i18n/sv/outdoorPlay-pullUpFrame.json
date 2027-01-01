@@ -4,12 +4,9 @@
 "bark or sand":"bark eller sand",
 "drill a hole Ø{0} in the middle":"borra ett hål Ø{0} i mitten",
 "bars of {0} mm":"stänger på {0} mm",
-"also for adults":"även för vuxna",
 "edges filed smooth":"kanterna filade släta",
-"for adults":"för vuxna",
 "Put on the rafters, the boarding and the felt, and lay the bark or sand.":"Montera taksparrar, råspont och takpapp och lägg ut bark eller sand.",
 "Put on the rafters, the boarding and the felt, then hang the door, and lay the bark or sand.":"Montera taksparrar, råspont och takpapp, häng sedan dörren och lägg ut bark eller sand.",
-"about two sets of concrete":"ungefär två satser betong",
 "adult of {0} kg swinging":"vuxen på {0} kg som gungar",
 "caps in the ends of the tubes":"lock i rörändarna",
 "Clamp the posts that share a bar together and drill the hole Ø{0} through both, square, with a drilling guide.":"Spänn ihop stolparna som delar stång och borra hålet Ø{0} genom båda, vinkelrätt, med borrstöd.",
@@ -25,7 +22,6 @@
 "in front, behind and beside it, without edging, stones or other equipment.":"framför, bakom och bredvid, utan kanter, stenar eller annan utrustning.",
 "Level the bars, prop the posts plumb and fill up with concrete.":"Ställ stängerna i våg, stötta stolparna i lod och fyll med betong.",
 "Ø{0} and {1} mm deep, with {2} mm of gravel.":"Ø{0} och {1} mm djupa, med {2} mm grus.",
-"per post a hole Ø{0}":"ett hål Ø{0} per stolpe",
 "Pull-up bar Ø{0}":"Räckstång Ø{0}",
 "Put the bars through the posts first, then stand the whole frame in the holes.":"Trä först stängerna genom stolparna och ställ sedan hela ställningen i hålen.",
 "Round over every edge and oil the holes.":"Runda alla kanter och olja hålen.",
@@ -43,4 +39,6 @@
 "two at different heights":"två på olika höjd",
 "your reach with stretched arms plus {0} mm":"din räckhöjd med sträckta armar plus {0} mm",
 "hole Ø{0} through the front of the post into the bar, for the locking screw":"hål Ø{0} genom stolpens framsida in i stången, för låsskruven",
-"{0} × {1}, one per post through the hole Ø{2} in the bar: locks the bar":"{0} × {1}, en per stolpe genom hålet Ø{2} i stången: låser stången"}
+"{0} × {1}, one per post through the hole Ø{2} in the bar: locks the bar":"{0} × {1}, en per stolpe genom hålet Ø{2} i stången: låser stången",
+"Posts with the bars":"Stolpar med stängerna",
+"the bars go through the posts before the whole frame stands in the holes":"stängerna träs genom stolparna innan hela ställningen står i hålen"}

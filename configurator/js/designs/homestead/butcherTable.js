@@ -1,13 +1,13 @@
 // Butcher table with a hanging frame: a glued top on a working table, and two posts bolted to its ends that carry a double beam
 // with eyes for the gambrel hooks.
 import { finishParameter, number } from '../../blocks/parameters.js';
-import { workTable } from '../../blocks/workTable.js';
+import { SLOTS, workTable } from '../../blocks/workTable.js';
 
 const P = 70, BH = 145, BL = 200;                          // post; hanging beam 45 × 145; block between the beams
 
 export default {
   id: 'butcherTable', name: 'Butcher table with hanging frame', sv: 'Slaktbord med hängställning', category: 'Kitchen & dining', outside: false,
-  description: 'Solid table for cutting up game, a pig or a lamb, with a frame above one side to hang the carcass or the quarters at working height while you skin and bone.',
+  description: 'Solid table for cutting up game, a pig or a lamb, with a frame above it to hang the carcass or the quarters at working height while you skin and bone.',
   parameters: [
     number('length', 'Table length', 1200, 2000, 1500, { step: 50 }), number('depth', 'Depth', 600, 800, 700, { step: 50 }),
     number('height', 'Working height', 800, 950, 900, { hint: 'about 100 mm below your elbow' }),
@@ -35,7 +35,8 @@ export default {
     if (p.frame) b.size('side', [0, Y, 0], [0, Y, top], 'v', 'right', 0);
     b.step('Cut the legs and rails; drill the bolt holes in the long rails and legs together. Bolt them, screw the end rails on and check the diagonals.');
     b.step('Screw the bearers between the long rails, tops flush, and the shelf on its cleats.');
-    b.step('Glue the top boards with waterproof glue (D4), plane them flat and screw the top on from below.');
+    b.step('Glue the top boards with waterproof glue (D4), plane them flat.');
+    b.step(SLOTS);
     if (p.frame) b.step('Bolt the two posts to the end rails, bolt the beams on both sides and the blocks with the eyes between them.');
   },
 };
@@ -54,7 +55,7 @@ function frame(b, { p, X, zt }) {
     b.block({ name: 'Eye block', section: '70x70', min: [x - BL / 2, -h, z0], max: [x + BL / 2, h, z0 + P] });
     for (const d of [-1, 1]) b.bolt({ pos: [x + d * 55, -h - 45, z0 + 35], dir: [0, 1, 0], clamp: P + 90, d: 10, label: 'hanging beams–eye block' });
     b.hole({ pos: [x, 0, z0], dir: [0, 0, 1], d: 13, L: P, label: 'hole for the eye bolt' });
-    b.hardware({ id: 'liftingEye', pos: [x, 0, z0], n: [0, 0, -1], as: [1, 0, 0], size: [40, 40, 6], label: 'eye bolt M12', explanation: 'through the block, nut and large washer on top' });
+    b.hardware({ id: 'liftingEye', pos: [x, 0, z0], n: [0, 0, -1], as: [1, 0, 0], size: [40, 40, 6], label: 'eye bolt M12', explanation: 'shank of 100 mm, through the block; nut and large washer on top' });
   }
   b.end();
   for (const s of [-1, 1]) for (const [dy, z] of [[-14, 222], [14, 248], [-14, zt - 65], [14, zt - 30]]) b.bolt({ pos: [s * (X + P), dy, z], dir: [-s, 0, 0], clamp: P + 45, d: 10, label: 'frame post–end rail' });

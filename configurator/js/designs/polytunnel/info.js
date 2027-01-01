@@ -1,3 +1,4 @@
+import { footings } from '../../blocks/footings.js';
 import { volume } from '../../core/geo.js';
 import { LAT, S_SWEEP, ZC } from './structure.js';
 import { kN, nl } from './helpers.js';
@@ -15,16 +16,19 @@ export function strength(b, p, k) {
   G += bandM3 * 24;                                     // the concrete strip helps to hold the tunnel down
   const Up = Math.max(0, 1.5 * NB.kfi * qp * 0.8 * ((L * B) / 1e6) - 0.9 * G), nAnchor = 2 * footingX.size + 4 + 4, nFooting = band ? (motor ? 2 : 0) : 2 * footingX.size + 4 + (motor ? 2 : 0);
   if (Up / nAnchor > 2.0) b.message('warning', `Uplift: ${kN(Up)} kN net upward on ${nAnchor} anchors (${kN(Up / nAnchor)} kN each): use heavier anchors and ${band ? 'a heavier kerb' : 'larger footings (≥ 0.1 m³), or more footings'}.`);
-  if (nFooting) b.article('concreteFooting', nFooting, band ? `${nFooting} footings ø200 for the motor posts, to below frost depth` : `${nFooting} footings ø200: ${footingText} under the sill plate and under the door posts (bottom rail end wall)${motor ? ', two for the motor posts' : ''}, to below the frost line`);
+  if (!band) {
+    const n = 2 * footingX.size, foot = footings(b, n, { N: ((Math.max(0.5, r.sk) + 0.1) * 1.25 * L * B) / 1e6 / n, U: Up / nAnchor });
+    footings(b, 4, { N: 1, U: Up / nAnchor });
+    b.infoLine('Footing', `${foot.text} (bearing capacity of the ground 100 kN/m²)`);
+  }
+  if (motor) footings(b, 2, { N: 1 });
   if (band) {
     b.article('concrete', Math.ceil(bandM3 * 1.05 * 4) / 4, `concrete strip footing ${bW} × ${BH} along the sides and ${bWk} × ${BH} under the end gables: ${nl(bandM3, 2)} m³ + 5 %`);
     b.article('reinforcement10', Math.ceil((4 * (bandL + 0.5 * (bandL / 6000) * 1000)) / 6000), `4 bars Ø10 (2 bottom, 2 top) all round, overlap 500 mm, bent round at the corners`);
     b.article('formwork', Math.ceil((2 * (2 * (L + 50) + 2 * (B + 50))) / 1000), 'on both sides of the strip for the top ± 100 mm (above the ground); the trench itself is the formwork');
     b.article('crushedRock', Math.ceil((((2 * (L + 50) * (bW + 100) + 2 * B * (bWk + 100)) * 100) / 1e9) * 1.9 * 10) / 10, '100 mm crushed stone 0–16 compacted under the strip footing');
   }
-  { const n40 = b.hardwareItems.filter((e) => e.id === 'footingAnchor40').length, n65 = b.hardwareItems.filter((e) => e.id === 'footingAnchor65').length;
-    b.article('concreteScrew', n40 + n65, `one per angle anchor in the footing (pre-drill hole Ø8)`);
-    b.article('anchorBolt', Math.ceil((4 * n40 + 6 * n65) / 100), `${4 * n40 + 6 * n65} pieces: 4 per angle anchor 90 × 90 × 40, 6 per reinforced angle anchor`); }
+  b.article('concreteScrew', b.hardwareItems.filter((e) => e.id.startsWith('footingAnchor')).length, 'one per angle anchor in the footing (pre-drill hole Ø8)');
   return { G, Up, nAnchor, nFooting, r };
 }
 

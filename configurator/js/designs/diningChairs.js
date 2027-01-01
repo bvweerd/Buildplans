@@ -51,8 +51,9 @@ function buildChair(b, p, kind) {
   /** Point of the back: s along the legs from the seat, n behind their front. */
   const at = (x, s, n) => [x, yf + s * sb + n * cb, H + s * cb - n * sb];
   const k = { b, p, kind, A: axes(b), beta, cb, sb, H, hp, zS: hp - AP.w, X, xi: X - LEG, yo, yf, Yv, nr, LB, at, d: [0, sb, cb], top: H + LB * cb };
+  if (kind === 'slats') slats(k);                            // dowelled between the rear legs: before the aprons join them
   legs(k); seatFrame(k); seat(k);
-  if (kind === 'boards') boards(k); else slats(k);
+  if (kind === 'boards') boards(k);
   finish(k);
 }
 
@@ -85,13 +86,13 @@ function seatFrame(k) {
   const sets = [[Yv + RECESS, 1], [yo - RECESS, -1]];        // outer face of front and rear apron, inward direction
   for (const s of [1, -1]) {
     A.block('Side apron', '21x69', [s * xIn, Yv + LEG, zS], [s * xa, yf, hp], { remark: `${RECESS} mm back from the outside of the legs` });
-    for (const [y, e] of [[Yv + LEG, -1], [yf, 1]]) cornerBlock(A, { from: [s * (xIn - kd), y, zS], to: [s * xIn, y - e * 45, zk], extra: rip, targets: [{ dir: [s, 0, 0], thickness: AP.t, label: 'block–apron' }, { dir: [0, e, 0], thickness: LEG, label: 'block–leg' }] });
+    for (const [y, e] of [[Yv + LEG, -1], [yf, 1]]) cornerBlock(A, { from: [s * (xIn - kd), y, zS], to: [s * xIn, y - e * 45, zk], extra: rip, targets: [{ dir: [s, 0, 0], thickness: AP.t, label: 'block–apron', at: [0.2, 0.6] }, { dir: [0, e, 0], thickness: LEG, label: 'block–leg', at: [0.4, 0.8] }] });
     cleat(k, 'Side corner cleat', [s * (xIn - 21), Yv + RECESS + AP.t + 22], [s * xIn, yf - 3], [s, 0, 0], 2);
   }
   for (const [y, e] of sets) {
     const yi = y + e * AP.t;
     A.block(e > 0 ? 'Front apron' : 'Rear apron', '21x69', [-xi, y, zS], [xi, yi, hp]);
-    for (const s of [1, -1]) cornerBlock(A, { from: [s * (xi - 45), yi, zS], to: [s * xi, yi + e * kd, zk], extra: rip, targets: [{ dir: [0, -e, 0], thickness: AP.t, label: 'block–apron' }, { dir: [s, 0, 0], thickness: LEG, label: 'block–leg' }] });
+    for (const s of [1, -1]) cornerBlock(A, { from: [s * (xi - 45), yi, zS], to: [s * xi, yi + e * kd, zk], extra: rip, targets: [{ dir: [0, -e, 0], thickness: AP.t, label: 'block–apron', at: [0.4, 0.8] }, { dir: [s, 0, 0], thickness: LEG, label: 'block–leg', at: [0.2, 0.6] }] });
     cleat(k, e > 0 ? 'Front corner cleat' : 'Rear corner cleat', [-xi, yi], [xi, yi + e * 21], [0, -e, 0], 3);
   }
   b.glue(8);
@@ -115,7 +116,7 @@ function seat(k) {
   const up = (x, y) => A.screw([x, y, hp - 33], [0, 0, 1], { through: 33, receive: SEAT, insertion: 12, type: 'woodScrew', label: 'corner cleat–seat (from below)' });
   for (const q of distribution(-p.depth / 2, yf, BOARD.w, 0, 'full')) {
     A.block('Seat board', BOARD.size, [-X, q.a0, hp], [X, q.a1, H], { visible: 'upper', glued: true, rip: q.rip, ripCuts: q.rip ? 1 : 0, remark: 'glued; front and sides rounded' });
-    const lo = Math.max(q.a0, yc + 22) + 12, hi = Math.min(q.a1, yf - 3) - 12;
+    const lo = Math.max(q.a0 + 12, Yv + LEG + 54), hi = Math.min(q.a1 - 12, yf - 54);   // clear of the corner blocks under the cleat
     if (hi >= lo) for (const s of [1, -1]) for (const y of hi - lo > 30 ? [lo, hi] : [(lo + hi) / 2]) up(s * (xIn - 10.5), y);
   }
   for (const f of [-0.5, 0.5]) up(f * xi, yc + 10.5);
@@ -139,20 +140,20 @@ function boards(k) {
   b.bending({ name: 'Back board (leaning back)', L: 2 * X - LEG, t: BOARD.t, w: BOARD.w, n: 2, P: 400 });
 }
 
-/** Two rails dowelled between the legs, with upright slats dowelled between them. */
+/** Upright slats dowelled between two rails, which go between the rear legs with dowels. */
 function slats(k) {
   const { b, xi, at, d, cb, sb, LB } = k, n = [0, cb, -sb], mid = IN + BOARD.t / 2;
   const s0 = Math.min(85, LB - 240), s1 = s0 + LOW.w, s2 = LB - 6 - BOARD.w, s3 = LB - 6;
-  b.begin('Back', 'two rails with upright slats between them, all with dowels and glue');
-  for (const [name, a, c, size] of /** @type {[string, number, number, string][]} */ ([['Lower back rail', s0, s1, LOW.size], ['Top back rail', s2, s3, BOARD.size]])) {
-    b.part({ name, visible: 'front', section: size, poly: [at(-xi, a, IN), at(xi, a, IN), at(xi, c, IN), at(-xi, c, IN)], n, as: [1, 0, 0], length: 2 * xi, remark: 'round the edges' });
-    for (const s of [1, -1]) dowelJoint(b, { at: [a + 18, c - 18].map((u) => at(s * xi, u, mid)), dir: [s, 0, 0], d: 8, L: 50, seam: [at(s * xi, a + 4, mid), at(s * xi, c - 4, mid)], label: 'back rail–rear leg' });
-  }
+  b.begin('Back', 'upright slats between two rails, all with dowels and glue');
   const m = Math.max(3, Math.round((2 * xi - 40) / (SLAT.w + 40))), g = (2 * xi - m * SLAT.w) / (m + 1);
   for (let i = 0; i < m; i++) {
     const x0 = -xi + g + i * (SLAT.w + g), x1 = x0 + SLAT.w, x = (x0 + x1) / 2;
     b.part({ name: 'Back slat', visible: 'front', section: SLAT.size, poly: [at(x0, s1, IN), at(x1, s1, IN), at(x1, s2, IN), at(x0, s2, IN)], n, as: d, length: s2 - s1, remark: 'round the long edges' });
     for (const [u, e] of [[s1, -1], [s2, 1]]) dowelJoint(b, { at: [at(x, u, mid)], dir: d.map((v) => e * v), d: 8, L: 40, seam: [at(x0 + 4, u, mid), at(x1 - 4, u, mid)], label: 'slat–back rail' });
+  }
+  for (const [name, a, c, size] of /** @type {[string, number, number, string][]} */ ([['Lower back rail', s0, s1, LOW.size], ['Top back rail', s2, s3, BOARD.size]])) {
+    b.part({ name, visible: 'front', section: size, poly: [at(-xi, a, IN), at(xi, a, IN), at(xi, c, IN), at(-xi, c, IN)], n, as: [1, 0, 0], length: 2 * xi, remark: 'round the edges' });
+    for (const s of [1, -1]) dowelJoint(b, { at: [a + 18, c - 18].map((u) => at(s * xi, u, mid)), dir: [s, 0, 0], d: 8, L: 50, seam: [at(s * xi, a + 4, mid), at(s * xi, c - 4, mid)], label: 'back rail–rear leg' });
   }
   b.end();
   b.bending({ name: 'Top back rail (leaning back)', L: 2 * xi, t: BOARD.t, w: BOARD.w, n: 1, P: 400 });

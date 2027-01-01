@@ -16,7 +16,6 @@
 "Glue the two side frames, posts with rails and bars, and check the diagonals.":"Limma de två sidoramarna, stolpar med reglar och spjälor, och kontrollera diagonalerna.",
 "Keep the distance to the stove that its manual gives for timber":"Håll det avstånd till kaminen som dess bruksanvisning anger för trä",
 "Lay the floor boards on the long rails with {0} mm between them and screw them on from below.":"Lägg bottenbrädorna på de långa reglarna med {0} mm mellanrum och skruva fast dem underifrån.",
-"Let them dry, then glue the long rails, aprons and rear bars between them.":"Låt dem torka och limma sedan de långa reglarna, sargerna och de bakre spjälorna emellan.",
 "litres of split wood":"liter kluven ved",
 "Mark the heights on all four posts together, clamped side by side.":"Märk ut höjderna på alla fyra stolparna samtidigt, hopspända sida vid sida.",
 "screwed on from below through corner cleats":"fastskruvad underifrån genom hörnläkt",
@@ -27,4 +26,7 @@
 "otherwise hardly any firewood fits above it.":"annars ryms knappt någon ved ovanför.",
 "Too low for a shelf in the middle":"För låg för en hylla i mitten",
 "Bottom shelf lowered to {0} mm: otherwise hardly any firewood fits above it.":"Nedersta hyllan sänkt till {0} mm: annars ryms knappt någon ved ovanför.",
-"Too low for a shelf in the middle: left out.":"För låg för en hylla i mitten: utelämnad."}
+"Too low for a shelf in the middle: left out.":"För låg för en hylla i mitten: utelämnad.",
+"aprons and bars between the two side frames":"sarger och stänger mellan de två sidoramarna",
+"dowelled and glued in one go":"dymlade och limmade på en gång",
+"Let them dry, then glue the long rails, aprons and rear bars between them in one go.":"Låt dem torka och limma sedan långreglarna, sargerna och de bakre stängerna mellan dem i ett svep."}

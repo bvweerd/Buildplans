@@ -63,6 +63,7 @@
 "Width of the opening":"Breedte van de opening",
 "with a draught strip":"met een tochtstrip",
 "with bearers for the leaf":"met draaglatten voor het luik",
+"Carry the stairs in with two or three people, level the treads and screw the top bearer to the trimmer.":"Draag de trap met twee of drie mensen naar binnen, stel de treden waterpas en schroef de bovenregel aan de raveelbalk.",
 "the leaf is {0} mm wider":"het blad is {0} mm breder",
 "Upper trimmer":"Raveelregel boven",
 "Lower trimmer":"Raveelregel onder",
@@ -72,6 +73,7 @@
 "and well ventilated":"en goed geventileerd",
 "between the trimmers":"tussen de trimmers",
 "lip {0} mm all round":"rand {0} mm rondom",
+"Screw in the cross rails and the trimmers: they carry the edge of the plate, so set them exactly flush.":"Schroef de dwarsregels en de ravelingen erin: ze dragen de rand van de plaat, dus zet ze precies gelijk.",
 "Trimmer":"Raveling",
 "pre-drill Ø{0} in end grain – rafter–trimmer, end rail–rafter":"voorboren Ø{0} bij kopse kant – spant–raveelregel, kopregel–spant",
 "pre-drill Ø{0} in end grain – floor joist–joist, trimmer–header":"voorboren Ø{0} bij kopse kant – vloerbalk–balkje, trimmer–raveelbalk",
@@ -89,4 +91,10 @@
 "drill a hole Ø{0} in the middle":"boor een gat Ø{0} in het midden",
 "hole Ø{0} in the ring":"gat Ø{0} in de ring",
 "round over the upper edges {0} mm":"rond de bovenkanten {0} mm af",
-"round over the upper edge":"rond de bovenrand af"}
+"round over the upper edge":"rond de bovenrand af",
+"both ends rest on the bearers, the front end {0} mm clear of the ring so the leaf can turn":"beide einden rusten op de draaglatten, het voorste einde {0} mm vrij van de rand zodat het luik kan draaien",
+"glue on the middle of the board":"lijm op het midden van de plank",
+"in a hole Ø{0},":"in een gat Ø{0},",
+"Put a dab of glue under the middle of every board and screw the ledges on from below: drill a hole Ø{0} to {1} mm under the boards for every screw, so short screws reach.":"Doe een dot lijm onder het midden van elke plank en schroef de klampen er van onderaf op: boor voor elke schroef een gat Ø{0} tot {1} mm onder de planken, zodat korte schroeven genoeg zijn.",
+"hatch trimmer":"luikraveling",
+"Hatch trimmer":"Luikraveling"}

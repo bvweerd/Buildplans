@@ -48,8 +48,8 @@
 "screwed from inside through the side beam":"skruvad inifrån genom sidobalken",
 "adult on the edge":"vuxen på kanten",
 "sitting height to the underside of the top bunk":"sitthöjd till översängens undersida",
+"hand or foot {0} kg":"hand eller fot {0} kg",
 "The upper bed is not for children under {0} years, and nobody may jump on it.":"Överslafen är inte för barn under {0} år, och man får inte hoppa på den.",
-"Openings in the guard rail ≤ {0} mm":"Öppningar i fallskyddet ≤ {0} mm",
 "check this after building.":"kontrollera det efter bygget.",
 "At {0} mm height at most {1} rungs fit (at least {2} mm between them): {3} used.":"Vid {0} mm höjd ryms högst {1} pinnar (minst {2} mm emellan): {3} används.",
 "pre-drill Ø{0} in end grain – ledge–lid board (from below), rung–ramp, side panel–support (from outside)":"förborra Ø{0} vid ändträ – regel–lockbräda (underifrån), stegpinne–landgång, sida–bärläkt (utifrån)",
@@ -63,4 +63,6 @@
 "Guide rung":"Stegpinne",
 "Stand the end frames up and join them with the side beams: screw these blocks into the uprights without glue, so that the bed comes apart again for a move.":"Res gavelramarna och förbind dem med sidobalkarna: skruva dessa klossar i stolparna utan lim, så att sängen kan tas isär vid en flytt.",
 "glue and screw the blocks into the uprights and the end panel boards from inside through the battens.":"limma och skruva klossarna i stolparna och skruva gavelbrädorna inifrån genom läkten.",
-"rail between the posts":"regel mellan stolparna"}
+"rail between the posts":"regel mellan stolparna",
+"screw {0} × {1} through the batten":"skruv {0} × {1} genom listen",
+"Openings in the guard rail between {0} and {1} mm: check this after building.":"Öppningar i skyddsräcket mellan {0} och {1} mm: kontrollera detta efter bygget."}

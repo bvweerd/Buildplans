@@ -6,7 +6,7 @@
 //  - flap: block lid (boards from below through the ledges), grip hole, hinge.
 import { parseSize } from '../core/catalogue.js';
 import { axes, cornerBlock, distribution } from '../blocks/basis.js';
-import { lid, gripHole, hinge } from '../blocks/lid.js';
+import { lid, gripHole, hinge, ledgeReach, KNUCKLE } from '../blocks/lid.js';
 import { finishParameter } from '../blocks/parameters.js';
 
 const APRON = { '2x95': { boards: [95, 95], label: '2 × 21 × 95 glued (190 mm, compartment ± 135 mm high)' }, '95+69': { boards: [95, 69], label: '21 × 95 + 21 × 69 glued (164 mm, compartment ± 110 mm high)' } };
@@ -50,6 +50,7 @@ export default {
     const z0 = hp - hz;                               // underside of the apron
     if (z0 < 120) { b.message('error', `Too low for this apron: ${Math.round(z0)} mm is left under the apron (at least 120).`); b.abort(); return; }
     const xIn = X - recess - tz, yIn = Y - recess - tz; // inside of the aprons
+    const yBk = Y - tz;                               // rear apron flush with the legs: the flap turns on its outside, clear of them
     const lx = 2 * (X - pp), ly = 2 * (Y - pp);       // between the legs
     const kd = pp - tz - recess;                       // depth of the corner block (within the shadow of the leg)
     const zb = z0 + hl + tb;                          // top of the bottom: the corner blocks start there
@@ -78,16 +79,16 @@ export default {
       apron('Short apron', [x0, -ly / 2, z0], [x0 + tz, ly / 2, hp]);
       for (const e of [1, -1]) {
         const xa = sx > 0 ? xIn - kdk : -xIn, ya = e > 0 ? ly / 2 - 45 : -ly / 2;
-        cornerBlock(A, { from: [xa, ya, zb], to: [xa + kdk, ya + 45, hp], extra: cleatExtra, targets: [{ dir: [sx, 0, 0], thickness: tz, label: 'block–apron' }, { dir: [0, e, 0], thickness: pp, label: 'block–leg' }] });
+        cornerBlock(A, { from: [xa, ya, zb], to: [xa + kdk, ya + 45, hp], extra: cleatExtra, targets: [{ dir: [sx, 0, 0], thickness: tz, label: 'block–apron', at: [0.2, 0.6] }, { dir: [0, e, 0], thickness: pp, label: 'block–leg', at: [0.4, 0.8] }] });
       }
       b.end();
     }
     for (const sy of [1, -1]) {
-      const y0 = sy > 0 ? yIn : -yIn - tz;
+      const y0 = sy > 0 ? yBk : -yIn - tz;
       apron('Long apron', [-lx / 2, y0, z0], [lx / 2, y0 + tz, hp]);
       for (const e of [1, -1]) {
-        const xa = e > 0 ? lx / 2 - 45 : -lx / 2, ya = sy > 0 ? yIn - kdk : -yIn;
-        cornerBlock(A, { from: [xa, ya, zb], to: [xa + 45, ya + kdk, hp], extra: cleatExtra, targets: [{ dir: [0, sy, 0], thickness: tz, label: 'block–apron' }, { dir: [e, 0, 0], thickness: pp, label: 'block–leg' }] });
+        const xa = e > 0 ? lx / 2 - 45 : -lx / 2, ya = sy > 0 ? yBk - kdk : -yIn;
+        cornerBlock(A, { from: [xa, ya, zb], to: [xa + 45, ya + kdk, hp], extra: cleatExtra, targets: [{ dir: [0, sy, 0], thickness: tz, label: 'block–apron', at: [0.4, 0.8] }, { dir: [e, 0, 0], thickness: pp, label: 'block–leg', at: [0.2, 0.6] }] });
       }
     }
 
@@ -102,7 +103,7 @@ export default {
       }
     };
     for (const sy of [1, -1]) {
-      const y0 = sy > 0 ? yIn - 21 : -yIn;
+      const y0 = sy > 0 ? yBk - 21 : -yIn;
       lath([-lx / 2, y0, z0], [lx / 2, y0 + 21, z0 + hl], [0, sy, 0], Math.max(2, Math.ceil(lx / 250)), true);
     }
     for (const sx of [1, -1]) {
@@ -112,9 +113,9 @@ export default {
     const zBo = z0 + hl;
     const base = distribution(-lx / 2, lx / 2, 95, 2, 'full');
     for (const q of base) {
-      b.block({ name: 'Bottom board', section: '21x95', rip: q.rip, ripCuts: q.rip ? 1 : 0, min: [q.a0, -yIn, zBo], max: [q.a1, yIn, zBo + tb] });
+      b.block({ name: 'Bottom board', section: '21x95', rip: q.rip, ripCuts: q.rip ? 1 : 0, min: [q.a0, -yIn, zBo], max: [q.a1, yBk, zBo + tb] });
       const xm = (q.a0 + q.a1) / 2, dx = (q.a1 - q.a0) >= 70 ? [-(q.a1 - q.a0) / 4, (q.a1 - q.a0) / 4] : [0];
-      for (const sy of [1, -1]) for (const d of dx) b.screw({ pos: [xm + d, sy * (yIn - 10.5), z0], dir: [0, 0, 1], through: hl, insertion: 12, type: 'woodScrew', label: 'bottom slat–bottom board (from below)' });
+      for (const sy of [1, -1]) for (const d of dx) b.screw({ pos: [xm + d, sy > 0 ? yBk - 10.5 : 10.5 - yIn, z0], dir: [0, 0, 1], through: hl, insertion: 12, type: 'woodScrew', label: 'bottom slat–bottom board (from below)' });
     }
     for (const sx of [1, -1]) {
       const x0 = sx > 0 ? lx / 2 : -xIn;
@@ -132,11 +133,11 @@ export default {
     const { t: tk, w: hk } = parseSize('21x69');
     if (hp - hk < zb + 20) { b.message('error', 'Bay too shallow for the ledges of the flap.'); b.abort(); return; }
     b.begin('Flap', 'boards on ledges (screwed from below); hinges at the back');
-    lid(A, { name: 'Flap board', size: p.board, s: [-L / 2, L / 2], boards, surface: hp, ledges: lathX.map((x) => x - tk / 2), kv: [-(yIn - 8), yIn - 8], ledgeName: 'Flap ledge', ledgeSize: '21x69', label: 'flap board–ledge (from below)', extra: { remark: 'round the edges; front of the front board rounded' } });
+    lid(A, { name: 'Flap board', size: p.board, s: [-L / 2, L / 2], boards, surface: hp, ledges: lathX.map((x) => x - tk / 2), kv: [Y + KNUCKLE - ledgeReach(Y + KNUCKLE + yIn, hk - KNUCKLE), yBk - 8], ledgeName: 'Flap ledge', ledgeSize: '21x69', label: 'flap board–ledge (from below)', extra: { remark: 'round the edges; front of the front board rounded' } });
     gripHole(A, { pos: [0, (boards[0].a0 + boards[0].a1) / 2, hp + t], L: t });
     b.end();
     const xsch = L > 1000 ? [-(lx / 2 - 100), 0, lx / 2 - 100] : [-(lx / 2 - 100), lx / 2 - 100];
-    for (const x of xsch) hinge(b, { kind: 'hinge75', pos: [x, Y - recess, hp - 40], n: [0, 1, 0], as: [0, 0, 1], hingeAxis: [1, 0, 0], group: 'flap', explanation: 'flap on the rear apron: top on the apron, the other leaf under the flap' });
+    for (const x of xsch) hinge(b, { kind: 'hinge75', pos: [x, Y, hp - 40], pin: [x, Y + KNUCKLE, hp - KNUCKLE], n: [0, 1, 0], as: [0, 0, 1], hingeAxis: [1, 0, 0], group: 'flap', explanation: 'flap on the rear apron: top on the apron, the other leaf under the flap' });
     for (const sx of [1, -1]) b.hardware({ id: 'lidStay', count: sx > 0 ? 1 : 0, pos: [sx * xIn, yIn - kdk - 120, hp - 30], n: [-sx, 0, 0], as: [0, 1, 0], size: [140, 25, 4], label: 'flap stay (gas strut)', explanation: 'holds the flap open and slows its closing (soft-close)' });
     b.bending({ name: 'Flap board (leaning, feet on it)', L: lathX.length === 3 ? kx : 2 * kx, t, w: bw, n: 2, P: 500 });
 
@@ -153,7 +154,7 @@ export default {
 
     b.step(`Cut legs, apron boards, corner blocks (45 × 45${kd < 45 ? `, ripped to ${kd}` : ''}), bottom slats and boards and the flap parts to length. For each apron glue the two boards together (clamps, leave to dry overnight) and plane the joint flat.`);
     b.step(`Make two side frames: 2 legs + short apron, ${recess} mm back from the outside of the leg (spacer block), top flush. Glue and screw a corner block on the inside in every corner (2 screws into the apron, 2 in the leg).`);
-    b.step('Set the long aprons between the side frames, also with corner blocks. Check the diagonals.');
+    b.step('Set the long aprons between the side frames, also with corner blocks: the rear one flush with the outside of the legs, so the flap turns clear of them. Check the diagonals.');
     b.step('Glue and screw the bottom slats against the underside of the aprons; lay the bottom boards across them (the last one ripped) and the ripped bottom strips between the legs, and screw them on from below through the slats.');
     b.step('Flap: screw the boards from below through the ledges (that fall exactly inside the aprons). Drill the hand hole (2 × Ø30, cut out in between, round the edges). Fit the hinges at the back and the two gas struts between short apron and ledge.');
   },

@@ -20,39 +20,49 @@ export function panTable(b, p, text = WHEY) {
   const A = axes(b), k = { p, b, A, L, text, X, Y, yi, zt, H, u0: -X + left, uR: X - right };
   b.begin('Base', 'four legs, rails bolted outside the legs, bearers between the pans');
   legFrame(A, { X, Y, top: zt, rails: [{ name: 'Top', z: zt - RH, h: RH }, { name: 'Shelf', z: SHELF, h: SH }], remark: 'treat the foot with end-grain preservative; the floor gets wet' });
-  bearers(k);
+  // the cleats of both tops go on first: between the end rail and the nearest bearer there is no room for a screwdriver later on
+  const ends = [-1, 1].map((s) => crossCleat(k, 'End rail cleat', s * (X - RAIL), -s, 'corner cleat–end rail (+ glue)'));
   b.end();
-  boards(k, 'End board', -X, k.u0 - 14, k.u0 - RAIL);
-  boards(k, 'Worktop board', k.uR + 14, X, k.uR);
+  const last = bearers(k);
+  boards(k, 'End board', -X, k.u0 - 14, k.u0 - RAIL, [ends[0], last[0]]);
+  boards(k, 'Worktop board', k.uR + 14, X, k.uR, [ends[1], last[1]]);
   if (p.shelf) slattedShelf(k, SHELF + SH);
   pans(k);
   return k;
 }
 
-/** Bearers across, under both edges of every pan. */
-function bearers({ p, A, Y, yi, zt, u0 }) {
+/** Cleat from front to rear for the boards, against the face at u = face; side: which way it stands. Returns { x, k }. */
+function crossCleat({ b, yi, zt }, name, face, side, label) {
+  const B = axes(b, { u: [0, 1, 0], v: [1, 0, 0] });
+  return { x: face + side * 10.5, k: cornerCleat(B, { name, u0: -yi + LEG, u1: yi - LEG, v: face, side, z: zt, outside: false, receive: RAIL, label }) };
+}
+
+/** Bearers across, under both edges of every pan; the outer two get their cleat first, flat on the bench. Returns those cleats [left, right]. */
+function bearers(k) {
+  const { b, p, A, Y, yi, zt, u0 } = k, cleats = [];
   for (let i = 0; i <= p.pans; i++) {
+    const s = i === 0 ? -1 : i === p.pans ? 1 : 0;
+    b.begin(s ? 'Outer bearers' : 'Bearers', s ? 'pan bearer with its cleat, flat on the bench, then between the long rails' : 'pan bearers between the long rails');
     const u = u0 - RAIL + i * PITCH;
     A.block('Pan bearer', '45x95', [u, -yi, zt - RH], [u + RAIL, yi, zt], { remark: 'the rims of the pans rest on it' });
     for (const d of [-1, 1]) for (const dz of [25, 70]) A.screw([u + RAIL / 2, d * Y, zt - dz], [0, -d, 0], { through: RAIL, receive: yi, insertion: 55, type: 'structuralScrew5', label: 'long rail–pan bearer' });
+    if (s) cleats.push(crossCleat(k, 'Bearer cleat', s < 0 ? u : u + RAIL, s, 'corner cleat–bearer (+ glue)'));
+    b.end();
   }
+  return cleats;
 }
 
-/** Boards from front to rear on [u0, u1], screwed from below through cleats on the end rail and on the bearer at `ub`. */
-function boards(k, name, u0, u1, ub) {
+/** Boards from front to rear on [u0, u1], screwed from below through the cross cleats cl on the end rail and on the bearer at `ub`. */
+function boards(k, name, u0, u1, ub, cl) {
   const { b, A, X, Y, yi, zt, H } = k, s = u0 < -X + 1 ? -1 : 1;
-  const B = axes(b, { u: [0, 1, 0], v: [1, 0, 0] });
   b.begin(s < 0 ? 'End top' : 'Worktop', 'boards from front to rear, screwed from below through the cleats');
   // inside of the end rail (between the legs) and the side of the bearer that looks at the boards
   const end = s * (X - RAIL), bearer = s < 0 ? ub : ub + RAIL;
-  const cl = [];
   const long = [];
   for (const d of [-1, 1]) {
-    const a = s < 0 ? end + LEG : bearer, c = s < 0 ? bearer : end - LEG;
+    const a = s < 0 ? end + LEG : bearer + 24, c = s < 0 ? bearer - 24 : end - LEG;   // 24: clear of the cleat on the bearer
     if (c - a > 90) long.push({ a, c, k: cornerCleat(A, { name: 'Long rail cleat', u0: a, u1: c, v: d * yi, side: -d, z: zt, outside: false, receive: RAIL, label: 'corner cleat–long rail (+ glue)' }) });
   }
-  cl.push({ x: end - s * 10.5, k: cornerCleat(B, { name: 'End rail cleat', u0: -yi + LEG, u1: yi - LEG, v: end, side: -s, z: zt, outside: false, receive: RAIL, label: 'corner cleat–end rail (+ glue)' }) });
-  if (Math.abs(bearer - end) > 60) cl.push({ x: bearer + s * 10.5, k: cornerCleat(B, { name: 'Bearer cleat', u0: -yi + LEG, u1: yi - LEG, v: bearer, side: s, z: zt, outside: false, receive: RAIL, label: 'corner cleat–bearer (+ glue)' }) });
   for (const q of distribution(u0, u1, 120, 3, 'equal')) {
     A.block(name, '28x120', [q.a0, -Y, zt], [q.a1, Y, H], { groups: ['deckingBoards_spruce'], rip: q.rip, ripCuts: q.rip ? 1 : 0, visible: 'upper', remark: 'smooth side up; round over the edges' });
     let n = 0;

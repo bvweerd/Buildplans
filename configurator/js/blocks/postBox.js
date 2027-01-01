@@ -6,7 +6,7 @@
 import { parseSize } from '../core/catalogue.js';
 import { equalBoards } from './distribute.js';
 import { norm } from '../core/geo.js';
-import { componentAt, distribution } from './basis.js';
+import { componentAt, distribution, freeHeight } from './basis.js';
 import { dripEdge, roofBoarding } from './roof.js';
 
 const P = 45;                                             // posts 45 × 45
@@ -72,10 +72,13 @@ export function lathWall(A, { name, size, u0, u1, z0, top, rows, gap, railH = 45
     const za = top(a), zc = top(a + w), sloping = Math.abs(za - zc) > 0.01;
     const lath = A.part(name, size, [[a, 0, z0], [a + w, 0, z0], [a + w, 0, zc], [a, 0, za]], [0, 1, 0], [0, 0, 1], { visible: 'front', length: Math.max(za, zc) - z0, ...(sloping ? { remark: 'top cut to the roof pitch' } : {}), ...(w < full ? { rip: w, ripCuts: 1 } : {}) });
     for (const zr of rows(a + w / 2)) for (const [du, dz] of w >= 70 ? [[-w / 2 + 16, 0], [w / 2 - 16, 0]] : railH >= 70 ? [[0, -railH / 2 + 18], [0, railH / 2 - 18]] : [[0, 0]]) {
-      const z = zr + dz;
+      const z1 = zr + dz;
       // the outer laths lie partly beside the post: stay over the timber behind
-      const um = [du, du / 2, 0, 10, -10].map((d) => a + w / 2 + d).find((x) => x >= within[0] && x <= within[1] && componentAt(b, A.p(x, -8, z), [lath]));
-      if (um !== undefined) b.screw({ fromRear: true, pos: A.p(um, t, z), dir: A.d(0, -1, 0), through: t, receive: P, insertion: 20, type: 'deckScrew', label: `${name.toLowerCase()}–rail` });
+      const um = [du, du / 2, 0, 10, -10].map((d) => a + w / 2 + d).find((x) => x >= within[0] && x <= within[1] && componentAt(b, A.p(x, -8, z1), [lath]));
+      if (um === undefined) continue;
+      // in a corner post: above or below the rail that butts on its other side
+      const z = freeHeight(b, (h) => A.p(um, -8, h), A.d(0, 1, 0), z1, { except: [lath], on: (h) => h > z0 + 20 && h < Math.min(za, zc) - 20 });
+      b.screw({ fromRear: true, pos: A.p(um, t, z), dir: A.d(0, -1, 0), through: t, receive: P, insertion: 20, type: 'deckScrew', label: `${name.toLowerCase()}–rail` });
     }
   }
   return g;

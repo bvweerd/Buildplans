@@ -34,7 +34,10 @@ export function wallFrame(c, { kick = 0, sides = [-1, 1] } = {}) {
     A.block('Wall stud', '45x95', [u, 0, zs], [u + T, PW, Math.min(top(u), top(u + T))], { ...FRAME, remark: slope ? `top sawn to the roof pitch (${p.pitch}°), against the rafter` : undefined });
     for (const v of [28, 67]) A.screw([u + T / 2, v, LOW], [0, 0, 1], { through: T, receive: 400, insertion: 70, type: 'structuralScrew5', label: 'sill–stud (from below)' });
     const zt = Math.min(top(u), top(u + T));
-    for (const d of [-1, 1]) A.screw([u + T / 2 + (d * T) / 2, T / 2, zt - 42], [-d * 0.42, 0, 1], { through: 46, receive: 90, insertion: 44, type: 'structuralScrew5', label: 'stud–timber above (at an angle)' });
+    // one on each side; beside a post or a beam both on the free side
+    const free = (/** @type {number} */ d) => ![3, 25, 70].some((k) => b.parts.some((x) => inside(x, A.p(u + T / 2 + (d * T) / 2 + d * 0.39 * k, T / 2, zt - 42 - 0.92 * k), -0.5)));
+    const ds = free(-1) === free(1) ? [-1, 1] : free(1) ? [1, 1] : [-1, -1];
+    for (const [i, d] of ds.entries()) A.screw([u + T / 2 + (d * T) / 2, T * (i ? 0.7 : 0.3), zt - 42], [-d * 0.42, 0, 1], { through: 46, receive: 90, insertion: 44, type: 'structuralScrew5', label: 'stud–timber above (at an angle)' });
   };
   for (const s of sides) {
     const A = axes(b, { o: [s * X, 0, 0], u: [0, 1, 0], v: [-s, 0, 0] });

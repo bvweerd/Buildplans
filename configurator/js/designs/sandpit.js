@@ -3,6 +3,7 @@ import { distributeBoards } from '../blocks/distribute.js';
 import { axes, cornerCleat, cornerLaths } from '../blocks/basis.js';
 import { WOOD_OUTSIDE_PANEL, finishParameter, fixMatParameter, number, speciesParameter } from '../blocks/parameters.js';
 import { lid, gripHole } from '../blocks/lid.js';
+import { ownWeight } from '../blocks/wallHanging.js';
 
 // ===================================================================== sandpit
 export const sandpit = { // #32
@@ -20,6 +21,10 @@ export const sandpit = { // #32
   build(p, b) {
     const X = p.length / 2, Y = p.width / 2, t = 28, w = 145, Hw = p.rows * w;
     const pl = '28x145', post = '45x45';
+    for (const sx of [1, -1]) for (const sy of [1, -1]) {
+      const x0 = sx > 0 ? X - t - 45 : -X + t, y0 = sy > 0 ? Y - t - 45 : -Y + t;
+      b.block({ name: 'Corner post', section: post, min: [x0, y0, 0], max: [x0 + 45, y0 + 45, Hw] });
+    }
     // walls
     for (let r = 0; r < p.rows; r++) {
       const z0 = r * w, zc = z0 + w / 2;
@@ -36,20 +41,9 @@ export const sandpit = { // #32
         }
       }
     }
-    for (const sx of [1, -1]) for (const sy of [1, -1]) {
-      const x0 = sx > 0 ? X - t - 45 : -X + t, y0 = sy > 0 ? Y - t - 45 : -Y + t;
-      b.block({ name: 'Corner post', section: post, min: [x0, y0, 0], max: [x0 + 45, y0 + 45, Hw] });
-    }
     // corner laths over the end grain of the long wall boards (chest lesson)
     const tl = cornerLaths(b, { L: 2 * X, B: 2 * Y, t, pp: 45, z0: 0, z1: Hw, size: '28x45' });
     b.glue(2);
-    // seat rim with mitred corners (20 mm overhang past walls and corner laths)
-    const ov = 20, Xo = X + tl + ov, Yo = Y + ov, Xi = Xo - w, Yi = Yo - w;
-    const edge = (name, pts, as, L) => b.part({ name, visible: 'upper', section: pl, poly: pts.map(([x, y]) => [x, y, Hw]), n: [0, 0, 1], as, length: L, angleA: 45, angleB: 45, remark: 'mitre 45°, round the edges' });
-    edge('Long seat rim', [[-Xo, -Yo], [Xo, -Yo], [Xi, -Yi], [-Xi, -Yi]], [1, 0, 0], 2 * Xo);
-    edge('Long seat rim', [[-Xi, Yi], [Xi, Yi], [Xo, Yo], [-Xo, Yo]], [1, 0, 0], 2 * Xo);
-    edge('Short seat rim', [[-Xo, -Yo], [-Xi, -Yi], [-Xi, Yi], [-Xo, Yo]], [0, 1, 0], 2 * Yo);
-    edge('Short seat rim', [[Xo, -Yo], [Xo, Yo], [Xi, Yi], [Xi, -Yi]], [0, 1, 0], 2 * Yo);
     // corner cleats (läkt 28 × 45, block cornerCleat) inside along the top of the walls, between the corner posts: the seat rim is screwed from
     // below through the cleat – no screw in the seat, no long screw through the wall
     const nx = Math.max(2, Math.round(2 * X / 400)), ny = Math.max(2, Math.round(2 * Y / 400));
@@ -60,6 +54,14 @@ export const sandpit = { // #32
       for (let i = 0; i <= ny; i++) short.lower(-Y + 120 + (i * (2 * Y - 240)) / ny, { receive: t, label: 'seat rim–corner cleat (from below, + glue)' });
     }
     b.glue(4);
+    // seat rim with mitred corners (20 mm overhang past walls and corner laths)
+    const ov = 20, Xo = X + tl + ov, Yo = Y + ov, Xi = Xo - w, Yi = Yo - w;
+    const edge = (name, pts, as, L) => b.part({ name, visible: 'upper', section: pl, poly: pts.map(([x, y]) => [x, y, Hw]), n: [0, 0, 1], as, length: L, angleA: 45, angleB: 45, remark: 'mitre 45°, round the edges' });
+    edge('Long seat rim', [[-Xo, -Yo], [Xo, -Yo], [Xi, -Yi], [-Xi, -Yi]], [1, 0, 0], 2 * Xo);
+    edge('Long seat rim', [[-Xi, Yi], [Xi, Yi], [Xo, Yo], [-Xo, Yo]], [1, 0, 0], 2 * Xo);
+    edge('Short seat rim', [[-Xo, -Yo], [-Xi, -Yi], [-Xi, Yi], [-Xo, Yo]], [0, 1, 0], 2 * Yo);
+    edge('Short seat rim', [[Xo, -Yo], [Xo, Yo], [Xi, Yi], [Xi, -Yi]], [0, 1, 0], 2 * Yo);
+    const kg = ownWeight(b);
     // lid: two halves, boards across the width on two ledges
     if (p.lid) {
       const lp = '34x145', g = 5, zD = Hw + t;
@@ -93,8 +95,8 @@ export const sandpit = { // #32
     b.step('Cut wall boards, corner posts and seat rim pieces (mitre 45° on the mitre saw – cut a test corner).');
     b.step('Screw the long wall boards on from inside through the corner posts, then the short walls between them (2 screws per board per post). Check the diagonals.');
     b.step('Glue and screw a corner trim 28 × 45 on the short wall at every corner, flush with the long wall, from inside through the corner post: no end grain and no screw heads on the outside.');
-    b.step('Dig the sandpit 3–5 cm in, lay weed fabric and set the box level.');
-    b.step('Glue and screw the corner cleats inside along the top of the walls and screw the seat rim on from below through them (fit the mitres first), round over all edges and sand splinter-free.');
+    b.step('Glue and screw the corner cleats inside along the top of the walls. Lay the seat rim upside down on a flat floor (fit the mitres first), set the box upside down on it and screw the rim on through the cleats. Round over all edges and sand splinter-free.');
+    b.step(`Dig a bed 3–5 cm deep and lay the weed fabric. Turn the box over with ${Math.max(2, Math.ceil(kg / 25))} people (± ${Math.round(kg)} kg) and set it level.`);
     if (p.lid) b.step('Build the two lid halves: boards on two ledges (ledges inside the seat rim), screwed from below through the ledges: no screw heads on top. Round the edges.');
   },
 };

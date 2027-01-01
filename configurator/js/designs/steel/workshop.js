@@ -1,4 +1,5 @@
 // Welded things for the workshop: a welding table, a stand for a vice or grinder, a rack with arms and a cart for the welder.
+import { CASTOR, castor100 } from '../../blocks/castor.js';
 import { number } from '../../blocks/parameters.js';
 import { FOOT, bar, beamOf as beam, choice, evenly, feet, flatBar, floorScrew, mitredFrame, paintParameter, tick, tubeParameter, tubeSize, TUBES, wallScrew, weldRound, weldingDone } from '../../blocks/steelFrame.js';
 import { E_STEEL, sway } from '../../core/steel.js';
@@ -163,7 +164,6 @@ export const armRack = {
 };
 
 // ---------- cart for the welding machine ----------
-const CASTOR = 128;
 /** @type {import('../../types').Design} */
 export const welderCart = {
   ...base, id: 'welderCart', name: 'Cart for a welding machine and gas bottle', sv: 'Svetsvagn för svets och gasflaska',
@@ -179,7 +179,7 @@ export const welderCart = {
     b.begin('Base', 'mitred frame, flat bars under both ends for the castors, bars for the floor');
     mitredFrame(b, { pts: [[-X, -Y, zb], [X, -Y, zb], [X, Y, zb], [-X, Y, zb]], n: [0, 0, 1], section: p.tube, names: ['Long base tube', 'Short base tube', 'Long base tube', 'Short base tube'], label: 'corner of the base' });
     for (const e of [-1, 1]) {
-      bar(b, { name: 'Castor plate', section: '10x100', p: [e * (X - 50), -Y, zb - 5], q: [e * (X - 50), Y, zb - 5], n: [0, 0, 1], remark: 'drill for the castors first' });
+      bar(b, { name: 'Castor plate', section: '10x100', p: [e * (X - 50), -Y, zb - 5], q: [e * (X - 50), Y, zb - 5], n: [0, 0, 1], remark: 'first drill and tap four holes M8 for each castor (80 × 60 mm): the tubes above leave no room for nuts' });
       for (const y of [-1, 1]) b.weld({ points: [[e * (X - 98), y * (Y - T), zb], [e * (X - T - 5), y * (Y - T), zb]], a: 3, label: 'castor plate–base' });
     }
     const floor = (z, a, c, name) => { for (const y of evenly(-Y + T + 20, Y - T - 20, 75)) bar(b, { name, section: '5x40', p: [a, y, z - 2.5], q: [c, y, z - 2.5], n: [0, 0, 1], weld: 'pq', a: 3, label: 'shelf bar–frame', sides: [0, 2] }); };
@@ -202,16 +202,16 @@ export const welderCart = {
     const hx = X + 90;
     for (const y of [-1, 1]) bar(b, { name: 'Handle arm', section: '5x40', p: [X, y * (Y - 45), zu + T / 2], q: [hx, y * (Y - 45), zu + T / 2], n: [0, 1, 0], weld: 'p', a: 2, label: 'handle–top', sides: [0, 2] });
     bar(b, { name: 'Handle', section: '16x16', p: [hx - 12, -(Y - 47.5), zu + T / 2], q: [hx - 12, Y - 47.5, zu + T / 2], n: [0, 0, 1], weld: 'pq', a: 3, label: 'handle' });
-    for (const e of [-1, 1]) for (const y of [-1, 1]) b.hardware({ id: 'castor100', pos: [e * (X - 50), y * (Y - 50), CASTOR], n: [0, 0, -1], as: [1, 0, 0], size: [90, 80, 4], colour: '#8a8d91', label: 'swivel castor Ø100 with brake', explanation: 'under the castor plate, 4 bolts M8' });
+    for (const e of [-1, 1]) for (const y of [-1, 1]) castor100(b, e * (X - 50), y * (Y - 55), { under: 'under the castor plate', bolts: true, across: true });
     b.bending({ name: 'Long top tube (machine of 60 kg)', L: X - xm - 2 * T, P: 600, ...st });
     b.bending({ name: 'Long base tube (100 kg in one place)', L: 2 * X - 200, P: 1000, ...st });
-    b.tilt({ name: 'pushing the machine sideways at the top with 10 kg', P: 100, armLoad: zt, armWeight: Y - 50, extraKg: 40, advice: 'Wider or lower cart.' });
+    b.tilt({ name: 'pushing the machine sideways at the top with 10 kg', P: 100, armLoad: zt, armWeight: Y - 55, extraKg: 40, advice: 'Wider or lower cart.' });
     b.size('front', [-X, 0, zt], [X, 0, zt], 'h', 'upper', 0); b.size('front', [-X, 0, 0], [-X, 0, zt], 'v', 'left', 0); b.size('front', [-X, 0, 0], [xm, 0, 0], 'h', 'lower', 0);
     b.size('side', [0, -Y, zt], [0, Y, zt], 'h', 'upper', 0);
     main(b, p);
     b.message('info', 'Never move the cart with the gas bottle loose: the chain is always closed, and the valve has its cap on during transport.');
     weldingDone(b, p, { timber: false });
     b.step('Weld the base and the top flat on the floor, then the uprights between them; check square on all sides.');
-    b.step('Bolt the castors under the castor plates and hang the chain in the holes of the bottle guides.');
+    b.step('Bolt the castors into the tapped holes of the castor plates, with thread locker, and hang the chain in the holes of the bottle guides.');
   },
 };

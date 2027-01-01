@@ -1,17 +1,18 @@
 // Building of the large timber-framed buildings from the house blocks, and what they share in checks, messages and texts.
 import { buildDoor } from '../../blocks/door.js';
 import { buildWindow, GLASS, glassParameter } from '../../blocks/window.js';
+import { footings, footingStep } from '../../blocks/footings.js';
 import { facadeCladding } from '../../blocks/house/facade.js';
 import { joistFloor, slab } from '../../blocks/house/foundation.js';
 import { doubleGate, sectionalDoor } from '../../blocks/house/gate.js';
 import { insulate } from '../../blocks/house/insulate.js';
 import { brace } from '../../blocks/house/racking.js';
-import { eavesBlocks, roof, trusses } from '../../blocks/house/trusses.js';
+import { bargeboards, eavesBlocks, roof, STUD_ANCHORS, trusses } from '../../blocks/house/trusses.js';
 import { walls } from '../../blocks/house/walls.js';
 import { translated } from '../../blocks/moveTo.js';
 import { finishParameter, number, snowParameter, windParameter } from '../../blocks/parameters.js';
 import { reportPermit, reportPreliminary } from '../../blocks/permit.js';
-import { footingSide, GAMMA, GROUND } from '../../core/loads.js';
+import { GAMMA, GROUND } from '../../core/loads.js';
 import { template } from '../../language.js';
 
 const mod = (a, e) => Array.from({ length: e - a + 1 }, (_, i) => a + i).map((m) => ({ value: String(m), label: `M${m} (${m * 100} mm)` }));
@@ -64,17 +65,18 @@ export function buildHouse(c, o) {
   const { b, X, tF, ws, yw, openings, L, D } = c;
   if (c.slab) slab(c); else joistFloor(c);
   walls(c);
-  trusses(c);
-  eavesBlocks(c);
-  roof(c);
-  facadeCladding(c);
-  frames(c, o);
-  if (o.insulated) insulate(c, { floor: c.slab ? 0 : c.hV === 170 ? 145 : c.hV });
   const xi = X - tF - ws, yi = yw - ws;
   brace(c, [
     { name: 'front', A: c.YFront, u0: -xi, u1: xi, open: openings.front, wide: D }, { name: 'rear', A: c.YBack, u0: -xi, u1: xi, open: openings.rear, wide: D },
     { name: 'left', A: c.ALeft, u0: -yi + 12, u1: yi - 12, open: openings.left, wide: L }, { name: 'right', A: c.ARight, u0: -yi + 12, u1: yi - 12, open: openings.right, wide: L },
   ]);
+  trusses(c);
+  eavesBlocks(c);
+  roof(c);
+  facadeCladding(c);
+  bargeboards(c);
+  frames(c, o);
+  if (o.insulated) insulate(c, { floor: c.slab ? 0 : c.hV >= 170 ? 145 : 95, carried: true });
   strength(c);
   paintOutside(b);
   return c;
@@ -101,8 +103,9 @@ function strength(c) {
   }
   b.bending({ name: 'Floor joist', L: c.span, t: hV, w: ts, n: 1, P: 0.625 * (c.qFloor + 0.4) * 1e-3 * c.joistSpacing * c.span, ...own });
   b.bending({ name: 'Edge beam between two footings', L: c.footStep, t: hV, w: ts, n: 1, P: 0.625 * c.qEdge * c.footStep, ...own });
-  const N = c.qEdge * c.footStep / 1000 * 1.1, foot = footingSide(N);
-  b.infoLine('Footings', `${(c.midBeam ? 3 : 2) * c.nP} pieces, ± ${nl(N)} kN per footing: base plate at least ${foot} × ${foot} mm (bearing capacity of the ground ${GROUND} kN/m²)`);
+  const N = c.qEdge * c.footStep / 1000 * 1.1, n = (c.midBeam ? 3 : 2) * c.nP, { text: foot, cast } = footings(b, 2 * c.nP, { N, U: c.footLift }), mid = c.midBeam ? footings(b, c.nP, { N }).text : '';
+  c.footCast = cast;
+  b.infoLine('Footings', `${n} pieces, ± ${nl(N)} kN per footing${c.footLift ? `, wind lifts up to ${nl(c.footLift)} kN` : ''}: ${foot}${mid && mid !== foot ? `, under the middle beam ${mid}` : ''} (bearing capacity of the ground ${GROUND} kN/m²)`);
 }
 
 /** Sizes, info lines and messages every large building shares. */
@@ -134,15 +137,16 @@ const FIRE = {
 /** Steps shared by the three buildings. */
 export function steps(b, c, { insulated }) {
   if (c.slab) b.step('Foundation: let the engineer design slab, plinth, drainage and frost protection and have it cast. Check the diagonals and the height of the plinth before you order timber.');
-  else b.step('Footings: dig the holes to frost-free depth, lay a base plate under each footing (size in the info), set the form tubes level at height (equal diagonals) and fill them with concrete. Fix the beams on them, joints straight above a footing.');
+  else b.step('Footings: dig the holes to frost-free depth, ' + footingStep(c) + ' Fix the beams on them, joints straight above a footing.');
   if (c.slab) b.step('Lay the sill gasket on the plinth and fix the preserved bottom rails with concrete screws, also right beside every door.');
-  else b.step('Screw the joists between the beams and lay the floorboards, their joints on a joist and never beside each other.');
+  else b.step('Screw the joists between the beams and check the diagonals. ' + (insulated ? 'Nail battens along the underside of the joists, lay the boards for under the floor on them and press the wool between the joists. ' : '') + 'Then the floorboards, their joints on a joist and never beside each other.');
   b.step('Make the walls flat on the floor: bottom rail, studs, top rail, header with king and jack studs at every opening. Raise them, plumb them and brace them temporarily. Then screw on the second top rail; its joint lies at least 1 m from the joint below.');
   b.step('Screw the bracing sheets to the inside of the walls with openings, with the screw spacing from the info; nail the straps crosswise and tight on the closed walls. Do this before the roof goes on.');
-  b.step(`Make the trusses on the ground: two rafters, tie${c.hanger ? ' and hanger' : ''}, carriage bolts and nail plates. Set them straight above the studs and screw them to the top rail; gable rails under the end trusses.`);
+  b.step(`Make the trusses on the ground: two rafters, tie${c.hanger ? ' and hanger' : ''}, carriage bolts and nail plates. Set them straight above the studs and screw them to the top rail, with a storm anchor at both ends of every truss; gable rails under the end trusses.${c.studAnchors ? ' ' + STUD_ANCHORS : ''}`);
   b.step('Close the eaves: a block between every two trusses on the top rail, insect mesh over the gap above it. The roof needs that gap for ventilation, so keep the insulation clear of it.');
-  b.step('Roof boarding with its joints on a rafter, underlay, drip edges, shingles and ridge strips. Fascia and bargeboards. Gutters and downpipes are not in the lists.');
-  if (insulated) b.step('Tape the wind barrier over the studs, screw the battens through it and close the gap at the bottom with mesh. Leave the gap open at the top, so the wall and the roof space can dry.');
-  b.step('Horizontal cladding from bottom to top (tongue up), joints on a stud, one countersunk screw per stud; corner boards on the corners.');
+  b.step('Roof boarding with its joints on a rafter, underlay, drip edges, shingles and ridge strips. Then the fascias. Gutters and downpipes are not in the lists.');
+  if (insulated) b.step('When the roof is tight, press the wool between the studs from the outside. Tape the wind barrier over the studs, screw the battens through it and close the gap at the bottom with mesh. Leave the gap open at the top, so the wall and the roof space can dry.');
+  b.step('Horizontal cladding from bottom to top (tongue up), joints on a stud, one countersunk screw per stud; corner boards on the corners. Last the bargeboards on the gables, over the top boards and pushed up behind the drip edge.');
   b.step('Set doors and windows with folding wedges, frame screws and sealing strip; paint everything.');
+  if (insulated) b.step('Staple the vapour barrier under the ties and on the walls, over the bracing sheets, overlaps and holes taped. Wool between the ties and a second layer crosswise over them, laid from the gable or a hatch. Then the lining you choose.');
 }

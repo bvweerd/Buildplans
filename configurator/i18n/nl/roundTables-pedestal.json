@@ -2,9 +2,8 @@
 "Chairs fit all round, and only four small feet touch the ground.":"Er passen rondom stoelen aan en maar vier kleine voeten raken de grond.",
 "Clamp the four posts in the corners of the crosses, check that they stand plumb, drill the bolt holes through post, beam and post, and tighten the bolts.":"Klem de vier staanders in de hoeken van de kruisen, controleer of ze te lood staan, boor de boutgaten door staander, balk en staander en draai de bouten aan.",
 "Do not sit or stand on the edge":"Ga niet op de rand zitten of staan",
-"Glue the boards for the top, flatten the panel and screw it on from below through the slotted holes.":"Lijm de planken voor het blad, maak het paneel vlak en schroef het van onderen door de sleufgaten vast.",
+"Glue the boards for the top and flatten the panel.":"Lijm de planken voor het blad en maak het paneel vlak.",
 "Glue the half laps square and glue and screw the blocks under the ends of the foot.":"Lijm de halfhoutverbindingen haaks en lijm en schroef de blokken onder de uiteinden van de voet.",
-"Lay the boards upside down on the floor with spacers, put the frame on them and screw the bearers on from below.":"Leg de planken ondersteboven op de vloer met afstandhouders ertussen, zet het onderstel erop en schroef de dragers van onderen vast.",
 "Let the wood get used to the room for two weeks before you glue the top, and keep the table away from a radiator.":"Laat het hout twee weken aan de kamer wennen voordat je het blad lijmt, en zet de tafel niet bij een radiator.",
 "Posts of the column":"Staanders van de kolom",
 "Round over both edges and sand.":"Rond beide randen af en schuur ze.",
@@ -15,7 +14,6 @@
 "Screw the two bearers on the upper cross.":"Schroef de twee dragers op het bovenste kruis.",
 "Take three passes with the router.":"Frees in drie gangen.",
 "The two beams have their bolts at different heights, so they miss each other.":"De twee balken hebben hun bouten op verschillende hoogten, zodat die elkaar niet raken.",
-"a router or jigsaw on a lath that turns on a screw in the middle of the underside.":"een bovenfrees of decoupeerzaag aan een lat die om een schroef in het midden van de onderkant draait.",
 "a table on one column can tip over then.":"een tafel op één kolom kan dan kantelen.",
 "a thick glued top, a column of four posts and no legs in the way, so there is always room for one more chair.":"een dik verlijmd blad, een kolom van vier staanders en geen poten in de weg, dus er kan altijd nog een stoel bij.",
 "buy it to the length in the list and saw the curve afterwards":"koop hem op de lengte in de lijst en zaag de ronding achteraf",
@@ -42,4 +40,8 @@
 "Roof chord":"Dakligger",
 "round over the lower edge {0} mm":"rond de onderrand {0} mm af",
 "two beams on edge":"twee balken op hun kant",
-"plate with {0} screws {1} × {2} under the bearer":"plaat met {0} schroeven {1} × {2} onder de drager"}
+"plate with {0} screws {1} × {2} under the bearer":"plaat met {0} schroeven {1} × {2} onder de drager",
+"Lay the boards upside down on the floor with spacers and screw two laths across them for the time being.":"Leg de planken met tussenruimte ondersteboven op de vloer en schroef er voorlopig twee latten dwars overheen.",
+"Lay the boards upside down on the floor, put the frame on them, screw the bearers on from below and take the two laths off.":"Leg de planken ondersteboven op de vloer, zet het frame erop, schroef de liggers van onderaf vast en haal de twee latten eraf.",
+"Lay the top upside down, put the frame on it and screw it on from below through the slotted holes.":"Leg het blad ondersteboven, zet het frame erop en schroef het van onderaf vast door de sleufgaten.",
+"Saw the circle now, while the middle of the underside is still free: a router or jigsaw on a lath that turns on a screw in that middle.":"Zaag de cirkel nu, terwijl het midden van de onderkant nog vrij is: een bovenfrees of decoupeerzaag aan een lat die om een schroef in dat midden draait."}

@@ -126,9 +126,10 @@ export class Catalogue {
     return { type, d: s.diameter, L, too_short: L < minLength - 0.5 };
   }
 
-  chooseBolt(d, clamp) {
+  /** nuts: 2 for a joint that turns; ring and nut of M12 take 4 mm more than those of the smaller ones. */
+  chooseBolt(d, clamp, nuts = 1) {
     const b = this.fix.bolts.carriageBolt;
-    const needed = clamp + this.fix.bolts.height_nut_ring_mm;
+    const needed = clamp + this.fix.bolts.height_nut_ring_mm + (d >= 12 ? 4 : 0) + (nuts - 1) * (d - 2);
     const L = b.lengths.find((l) => l >= needed) ?? b.lengths[b.lengths.length - 1];
     return { d, L, too_short: L < needed };
   }

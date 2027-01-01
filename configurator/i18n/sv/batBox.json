@@ -34,13 +34,11 @@
 "Outside you may leave the wood bare":"Utvändigt kan träet lämnas obehandlat",
 "overhanging the front":"med utsprång framtill",
 "pipistrelle":"pipistrell",
-"Plane the top edges to the slope if needed, screw the roof on and fold the roofing felt round it.":"Hyvla vid behov överkanterna efter lutningen, skruva fast taket och vik takpappen runt det.",
 "rear edge flush with the back of the box":"bakkanten i liv med holkens baksida",
 "ripped from a board":"klyvd ur en bräda",
 "Saw the grooves in the faces that come inside and on the landing board.":"Såga spåren i de sidor som hamnar inåt och på landningsbrädan.",
 "sawn face with grooves inwards":"sågade sidan med spår inåt",
 "Screw the front boards on, joints tight.":"Skruva fast frontbrädorna med täta fogar.",
-"Screw the hanging batten behind the back and hang the box with two stainless screws through the holes":"Skruva upphängningslisten bakom bakstycket och häng holken med två rostfria skruvar genom hålen",
 "Screw the partition boards on the rear spacers (they start {0} mm up and stop below the roof), then the front spacers on top, through them into the partition.":"Skruva mellanväggens brädor på de bakre distanserna (de börjar {0} mm upp och slutar under taket), sedan de främre distanserna ovanpå, in i mellanväggen.",
 "small mouse-eared bats":"små mustaschfladdermöss",
 "thin wall between the two chambers":"tunn vägg mellan de två kamrarna",
@@ -57,4 +55,8 @@
 "Flat crevice box for bats in the summer, for a wall or a tree: untreated boards with grooves to climb, one or two narrow chambers open underneath, a landing board below them and a roof with roofing felt.":"Platt springholk för fladdermöss på sommaren, för vägg eller träd: obehandlade brädor med klätterspår, en eller två smala kammare öppna nedtill, en landningsbräda under dem och ett tak med takpapp.",
 "Width of the crevice":"Springans bredd",
 "closes the side beside the partition":"stänger sidan bredvid mellanväggen",
-"warmer air":"varmare luft"}
+"warmer air":"varmare luft",
+"Hang the box with two stainless screws through the holes":"Häng upp holken med två rostfria skruvar genom hålen",
+"Plane the top edges to the slope if needed.":"Hyvla överkanterna till lutningen om det behövs.",
+"Screw the hanging batten behind the back.":"Skruva fast upphängningslisten bakom ryggen.",
+"Screw the roof on and fold the roofing felt round it.":"Skruva fast taket och vik takpappen runt det."}

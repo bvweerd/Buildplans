@@ -43,7 +43,7 @@ const RAIL = { size: '45x145', t: 45, w: 145 }, SLAT = { size: '34x70', t: 34, w
 function endFrame(k, e) {
   const { p, b, A, leg, Xi, Yi, zBot, zTop, zFoot } = k, head = e < 0 && p.headboard, xm = e * (Xi + 22.5);
   const cap = leg > 80 ? { size: '21x118', t: 21, w: 118 } : { size: '21x95', t: 21, w: 95 }, H = head ? p.headHeight - cap.t : zFoot;
-  b.begin(e < 0 ? 'Head end frame' : 'Foot end frame', `two posts with the end rail dowelled and glued between them${head ? ', and the headboard' : ''}`);
+  b.begin(e < 0 ? 'Head end frame' : 'Foot end frame', `two posts with the end rail dowelled and glued between them${head ? ', and the headboard' : ''}`, { together: ['Head post', 'End rail', 'Headboard rail'] });
   for (const s of [-1, 1]) A.block(head ? 'Head post' : 'Corner post', p.leg, [e * Xi, s * Yi, 0], [e * (Xi + leg), s * (Yi + leg), H], { remark: head ? 'round over the long edges' : 'round over the long edges and the top' });
   A.block('End rail', RAIL.size, [e * Xi, -Yi, zBot], [e * (Xi + 45), Yi, zTop], { remark: 'round over the top edges' });
   for (const s of [-1, 1]) dowelJoint(b, { at: [zBot + 20, zBot + 72.5, zTop - 20].map((z) => [xm, s * Yi, z]), dir: [0, s, 0], d: 10, L: 80, into: 40, seam: [[xm, s * Yi, zBot + 5], [xm, s * Yi, zTop - 5]], label: 'end rail–post' });
@@ -61,7 +61,7 @@ function headboardPanel(k, cap, H) {
   }
   for (const [y0, y1] of equalBoards(-Yi, Yi, BOARD.w, 3)) {
     A.block('Headboard board', BOARD.size, [x1, y0, zTop + 3], [x0, y1, H], { visible: 'front', rip: ripSize(y1 - y0, BOARD.w), ripCuts: 1, remark: 'edges lightly chamfered' });
-    for (const z of zr) for (const dz of [-15, 15]) A.screw([x1 - 45, (y0 + y1) / 2, z + 35 + dz], [1, 0, 0], { through: 45, receive: BOARD.t, insertion: 15, type: 'woodScrew', label: 'headboard rail–board (from behind)' });
+    for (const z of zr) for (const dz of [-8, 8]) A.screw([x1 - 45, (y0 + y1) / 2, z + 35 + dz], [1, 0, 0], { through: 45, receive: BOARD.t, insertion: 15, type: 'woodScrew', label: 'headboard rail–board (from behind)' });
   }
   const xc = -Xi - leg / 2, Yo = Yi + leg;
   A.block('Capping board', cap.size, [xc - cap.w / 2, -Yo - 12, H], [xc + cap.w / 2, Yo + 12, H + cap.t], { visible: 'upper', remark: 'round over all edges' });
@@ -127,8 +127,8 @@ function texts(k) {
   const { p, b, middle } = k;
   b.step('Cut posts, rails, boards and slats to length (cut list). Round over every edge you can touch and sand everything now: later you cannot reach the corners.');
   b.step('Drill the dowel holes Ø10 with a dowel jig: three in each end of the end rails, 42 mm deep, and the same in the posts.' + (p.headboard ? ' Each end of a headboard rail gets two.' : ''));
-  if (p.headboard) b.step('Screw the boards onto the headboard rails from behind with 3 mm between them, lying on a flat floor.');
-  b.step(`Glue the two end frames and clamp them square until the glue is dry.${p.headboard ? ' Then dowel and glue the capping board on top.' : ''}`);
+  b.step('Glue the two end frames, all rails between the posts in one go, and clamp them square until the glue is dry.');
+  if (p.headboard) b.step('Lay the head end on a flat floor and screw the boards onto the headboard rails from behind with 3 mm between them. Then dowel and glue the capping board on top.');
   b.step('Glue and screw the slat rails to the inside of the side rails.');
   b.step('Clamp each side rail between the posts, drill the bolt holes Ø9 through the post into the end of the rail, and the holes for the barrel nuts from the inside. Sink the heads and tighten the bolts. Use no glue here: eight bolts out, and the bed goes through the door.');
   if (middle) b.step('Screw the centre legs to the centre beam and set the beam between the blocks on the end rails, without glue.');
@@ -154,17 +154,37 @@ export const headboard = { // #72
       b.block({ name: 'Panel', visible: 'front', section: p.panel, min: [x0, -45 - 21, 200], max: [x1, -45, H - 21], rip: ripSize(x1 - x0, wp), ripCuts: 1, remark: 'edges lightly chamfered' });
       for (const z of zr) b.screw({ pair: true, fromRear: true, pos: [(x0 + x1) / 2, -66, z + 35], dir: [0, 1, 0], through: 21, receive: 45, insertion: 25, type: 'woodScrew', label: 'panel–rail (countersink, fill)' });
     }
-    b.block({ name: 'Capping board', visible: 'upper', section: '21x118', min: [-X - 15, -100, H - 21], max: [X + 15, 18, H], remark: 'round the front and corners' });
-    { const n = Math.max(2, Math.ceil((2 * X - 90) / 400) + 1); for (let i = 0; i < n; i++) b.screw({ pair: true, fromRear: true, pos: [-X + 45 + 25 + (i * (2 * X - 140)) / (n - 1), -22.5, H], dir: [0, 0, -1], through: 21, receive: 70, insertion: 15, type: 'woodScrew', label: 'capping board–rail' }); }
-    b.wallAnchor({ side: 1, explanation: 'headboard against the wall (tipping)' });
+    b.block({ name: 'Capping board', visible: 'upper', section: '21x118', min: [-X - 15, -97, H - 21], max: [X + 15, 21, H], remark: 'round the front and corners' });
+    { const n = Math.max(2, Math.ceil((2 * X - 90) / 400) + 1); for (let i = 0; i < n; i++) b.screw({ pair: true, fromRear: true, pos: [-X + 45 + 78 + (i * (2 * X - 246)) / (n - 1), -22.5, H], dir: [0, 0, -1], through: 21, receive: 70, insertion: 15, type: 'woodScrew', label: 'capping board–rail' }); }
+    hangingCleats(b, X - 130, zr[1]);
     b.size('front', [-X - 15, 0, H], [X + 15, 0, H], 'h', 'upper', 0);
     b.size('front', [-X, 0, 0], [-X, 0, H], 'v', 'left', 0);
     b.infoLine('Outside dimension', `${B + 30} × 118 × ${H} mm`);
     b.step('Cut uprights, rails, panels and capping board. Lightly chamfer the edges of the panels (block plane or sanding block) for a V-groove.');
     b.step('Drill two dowel holes Ø10 in each end of the rails, 52 mm deep, and 32 mm deep in the uprights. Glue the rails between the uprights and clamp the frame square until the glue is dry.');
-    b.step('Screw the panels on from behind through the rails (3 mm gap).');
-    b.step('Screw the capping board on from below through the top rail, finish it and fix the headboard to the wall with 2 angle brackets.');
+    b.step('Screw the panels onto the rails from behind (3 mm gap).');
+    b.step('Rip two boards 21 × 95 lengthwise at 45°: the two sloping edges fit on each other. Glue and screw the rail cleat to the back of the top rail, with its sloping edge down and the point against the wall.');
+    b.step('Screw the capping board on from below and finish the headboard. Screw the wall cleat level to the wall, lift the headboard over it and let it down: it stands on the floor and the cleats hold it against the wall. Nothing of the fixing is in sight.');
   },
 };
+
+/**
+ * Two bevelled cleats in the 21 mm that the capping board sticks out at the back: one on the top rail (underside at z), one on the wall.
+ * Nobody reaches a wall screw behind the panels, so the headboard is lifted over the wall cleat.
+ */
+function hangingCleats(b, a, z) {
+  const t = 21, h = 65, zw = z + t - h;
+  const cleat = (name, poly, n, translate, remark) => b.part({ name, section: '21x95', w: h, rip: h, ripCuts: 2, poly, n, as: [1, 0, 0], translate, remark });
+  b.begin('Cleats', 'one on the top rail, one on the wall: the headboard is lifted over it');
+  cleat('Rail cleat', [[-a, 0, z + t], [a, 0, z + t], [a, 0, z + h], [-a, 0, z + h]], [0, 1, 0], [[0, 0, -t], [0, 0, -t], [0, 0, 0], [0, 0, 0]], 'lower edge sawn at 45°, the point against the wall');
+  const n = Math.max(2, Math.ceil((2 * a - 80) / 300) + 1);
+  for (let i = 0; i < n; i++) b.screw({ pos: [-a + 40 + (i * (2 * a - 80)) / (n - 1), t, z + 42 + (i % 2 ? 7 : -7)], dir: [0, -1, 0], through: t, receive: 45, insertion: 29, type: 'woodScrew', label: 'rail cleat–top rail (from behind, + glue)' });
+  b.glue(1);
+  cleat('Wall cleat', [[-a, t, zw], [a, t, zw], [a, t, z], [-a, t, z]], [0, -1, 0], [[0, 0, 0], [0, 0, 0], [0, 0, t], [0, 0, t]], 'upper edge sawn at 45°, the point away from the wall');
+  const m = Math.max(2, Math.ceil((2 * a - 160) / 600) + 1);
+  for (let i = 0; i < m; i++) b.hole({ pos: [-a + 80 + (i * (2 * a - 160)) / (m - 1), 0, z - 22], dir: [0, 1, 0], d: 8, L: t, label: 'wall: screw 8 × 100 through the cleat' });
+  b.article('wallScrew8', m, 'wall cleat of the headboard');
+  b.end();
+}
 
 export const designs = [bedFrame, headboard];

@@ -1,4 +1,5 @@
 {"Check that the diagonals are equal.":"Kontrollera att diagonalerna är lika.",
+"Mark out the slots ({0} mm, centre to centre {1} mm) and screw the cheeks from below through the lower rails.":"Märk av spåren ({0} mm, centrumavstånd {1} mm) och skruva fast sidostyckena underifrån genom de nedre reglarna.",
 "Cheek":"Sidostycke",
 "check that the diagonals are equal.":"kontrollera att diagonalerna är lika.",
 "cheek":"sidostycke",
@@ -45,7 +46,6 @@
 "with a stop at about {0}°":"med stopp vid ungefär {0}°",
 "front of glued boards":"front av limmade brädor",
 "boards glued edge to edge":"brädor limmade kant mot kant",
-"deep and {0} mm high":"djup och {0} mm hög",
 "at least {0} mm wide and {1} mm deep inside":"minst {0} mm bred och {1} mm djup invändigt",
 "cheek below":"vangen under",
 "cheeks":"kinder"}

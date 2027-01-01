@@ -76,13 +76,13 @@ function info(c) {
   b.size('front', [h, 0, 0], [h, 0, c.zTop], 'v', 'right', 0);
   b.size('side', [0, -h, 0], [0, h, 0], 'h', 'lower', 0);
   b.step('Dig four footings below frost depth (Torsby ± 1 m), set the formwork tubes level and to size (equal diagonals), fill them and set the post bases in.');
-  b.step('Set the posts in the post bases, bolt the floor beams front and back to the inside of the posts and screw the joists in between; mind the trimming for the hatch.');
+  b.step('Set the posts in the post bases, bolt the floor beams front and back to the inside of the posts and screw the joists in between: first the two trimmers of the hatch with the header between them, then the others.');
   b.step('Screw the floor boards on (2 mm gap), the hatch with its battens in the opening and the hinges on the floor. Hang the ramp on the ledger under the hatch.');
   b.step('Screw the wall boards to the posts and corner blocks from inside; a strip of mesh at the top of the front and back walls for ventilation. Fit the door posts and hang the door.');
   b.step('Put the wall plates on the posts (long screws from above), then the king post and the hips against it, the rafters in the middle of each roof face, the sarking and the shingles with drip edge. Staple the mesh under the eaves.');
   b.step('Watertight at the apex and the hips: lay the underlay over the hips (150 mm overlap) and turn it 100 mm up against the king post. Lay the shingles up to the king post and cover the hips with hip strips (shingles cut in three, folded over the hip), from bottom to top with 125 mm overlap, nails only under the next strip. Then lay the zinc collar on each roof face over the shingles and the top hip strips, with a 125 mm upstand against the king post (nail only along the top). Finally fit the cap on the king post: it covers the end grain and laps over the upstand with a 60 mm skirt; nail the skirt into the king post above the upstand.');
   b.step('Fit the nest boxes and the perch supports; put litter (wood shavings, straw) on the floor and in the nests.');
-  if (p.run) b.step('Run: bolt the ground rails to the posts, staple the aviary mesh to posts, ground rails and floor beams, hang the mesh door and lay a 40 cm strip of mesh flat on the ground all round (or bury it) against digging.');
+  if (p.run) b.step('Run: bolt the ground rails to the posts and screw the two run posts between the ground rail and the floor beam, at an angle from the front. Staple the aviary mesh to posts, ground rails and floor beams, hang the mesh door and lay a 40 cm strip of mesh flat on the ground all round (or bury it) against digging.');
 }
 
 export const designs = [henHouse];

@@ -1,5 +1,6 @@
 // Guest house of at most 30 m²: insulated walls, floor and ceiling, escape window, room for a wet room (not designed here).
 import { buildHouse, choice, common, describe, GROUPS, steps } from './build.js';
+import { doorstepMessage } from '../../blocks/stairs.js';
 import { layout } from './layout.js';
 
 const q = common({ length: [4000, 8000, 7000], depth: [3600, 5400, 4200], wallHeight: [2400, 2450], pitch: 20, glass: 'triple', windowB: '10', windowH: '12' });
@@ -29,6 +30,7 @@ export default {
     const c = buildHouse(layout(p, b, o), o), m2 = (c.L * c.D) / 1e6;
     describe(c, { use: 'guest', insulated: true });
     escape(b, c);
+    doorstepMessage(b, c.zV);
     if (m2 > 30) b.message('warning', `Footprint ${m2.toFixed(1)} m²: larger than the 30 m² that are free of a building permit inside a detailed plan. Make the house shorter or less deep, or apply for a permit.`, 'permit.plan');
     b.message('info', 'Permit in Sweden: a guest house without a kitchen and bathroom of its own counts as an outbuilding, one that is a complete dwelling as a komplementbostadshus; the limits for size and height are the same (PBL chapter 9 sections 4 and 5, since 1 December 2025). It has to be smaller than the main house. Water, drains, ventilation or a stove have to be notified (anmälan) and wait for the starting clearance (startbesked).', 'permit.info');
     b.message('info', 'Energy: the Swedish energy rules (BFS 2026:9) do not apply to a building with less than 50 m² of heated floor. For comparison, parts of larger buildings may reach at most 0.18 (wall), 0.13 (roof) and 0.15 (floor) W/m²K when they are altered.', 'insulation');

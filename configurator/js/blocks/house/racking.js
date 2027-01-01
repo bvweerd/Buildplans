@@ -13,8 +13,8 @@ const T = 12, nl = (/** @type {number} */ v) => v.toFixed(1);
 /** Full-height parts of a wall between the corner and the openings: [[u0, u1], …]. */
 function piers(a, e, open) {
   const out = []; let at = a;
-  // 12 mm clear of the opening: the architrave lies there
-  for (const o of [...open].sort((p, q) => p.u0 - q.u0)) { if (o.u0 - at > 14) out.push([at, o.u0 - 12]); at = o.u1 + 12; }
+  // 22 mm clear of the opening: the architrave lies there
+  for (const o of [...open].sort((p, q) => p.u0 - q.u0)) { if (o.u0 - at > 24) out.push([at, o.u0 - 22]); at = o.u1 + 22; }
   if (e - at > 1) out.push([at, e]);
   return out;
 }

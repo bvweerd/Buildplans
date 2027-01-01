@@ -4,7 +4,7 @@ import { axes, distribution } from '../../blocks/basis.js';
 import { boardBox, liftLid } from '../../blocks/boardBox.js';
 import { finishParameter, number } from '../../blocks/parameters.js';
 import { boxShape, roundShape } from '../../blocks/roundShape.js';
-import { workTable } from '../../blocks/workTable.js';
+import { SLOTS, workTable } from '../../blocks/workTable.js';
 
 const Y = 300, UP = 95, ARM = 70, VP = 40, VU = 140;                 // half the depth; upright 45 × 95; shelf arm; centre lines of press and upright
 const SHELF = [-90, Y], BLOCK = 145, LAYERS = 4, HOP = 125, OIL = '#d9a520', STEEL = '#b9bec3';
@@ -42,7 +42,7 @@ export default {
     b.infoLine('Outside dimension (W × D × H)', `${2 * X + 90} × ${2 * Y} × ${zs + 70 + (hand && p.hopper ? 262 : 0)} mm`);
     b.infoLine('Output', k.output);
     b.infoLine('Seed for one litre', '± 3 kg of rapeseed or 3.5 kg of black sunflower seed');
-    texts(b, hand);
+    texts(b, hand, p.hopper);
     b.size('front', [-X, 0, 0], [X, 0, 0], 'h', 'lower', 0);
     b.size('front', [-X, 0, 0], [-X, 0, H], 'v', 'left', 0);
     b.size('front', [-X, 0, 0], [-X, 0, zs + 45], 'v', 'left', 1);
@@ -50,17 +50,20 @@ export default {
   },
 };
 
-function texts(b, hand) {
+function texts(b, hand, hopper) {
   b.message('info', 'Buy the press first and check its holes, its height and the place of the nozzle against the drawing.');
   if (hand) b.message('info', 'Only burn the lamp under the nozzle with the steel tray under it, keep cloths and paper away and never leave it alone. The nozzle and the barrel get hot enough to burn your skin.');
   else b.message('info', 'Plug the press into an outlet with a residual-current device. Push seed down with the pusher that comes with it, never with a finger or a spoon, and pull the plug before you open the barrel.');
   b.message('info', 'Cloths with seed oil can catch fire by themselves: spread them out to dry outdoors or keep them in a closed tin with water.');
   b.message('info', 'Press only clean, dry food-grade seed: rapeseed of a low-erucic (double zero) variety, never seed treated for sowing. Remove stones and metal, they ruin the screw.');
   b.message('info', 'Let the oil settle for 3 to 7 days, pour off the clear part and filter it. Keep it dark and cool and use it within 3 months. Feed the press cake fresh or dry it: it goes rancid.');
-  b.step('Build the table: legs, rails and bearers first, then the glued top from below.');
+  b.step('Build the table: legs, rails and bearers first, then the glued top.');
+    b.step(SLOTS);
   b.step('Bolt the two uprights outside the end rails, bolt the arms to them and screw the shelf on from below.');
   if (hand) b.step('Glue and screw the press block layer by layer, screw it to the top from below and bolt the press on it with the barrel over the jar.');
-  else b.step('Set the press on the right half of the top and lead the cable away from the hot barrel.');
+  if (hand) b.step('Slide the shaft extension on the press, lock its set screws and put the crank on the end: it turns outside the rack upright.');
+  if (hand && hopper) b.step('Seed hopper: screw two sides on their posts from the inside, the last two from outside with sunk screws under wood plugs, and the bottom from below. Drill the hole Ø34 through the bottom and, right above the filling hole of the press, through the shelf. Push the hose through both holes into the press.');
+  if (!hand) b.step('Set the press on the right half of the top and lead the cable away from the hot barrel.');
   b.step('Make the filter rack; it stays loose, so you can wash it.');
   b.step('Press a handful of seed as a trial and throw that oil away: it takes the grease of the factory with it.');
 }
@@ -93,7 +96,8 @@ function handPress(b, A, { X, H, up, hose }) {
   for (let i = 0; i < LAYERS; i++) {
     A.block('Press block layer', '45x145', [u0, v0, H + i * 45], [u0 + BLOCK, v0 + 200, H + i * 45 + 45], { glued: true });
     const d = i % 2 ? 12 : 0;
-    for (const e of [-1, 1]) for (const g of [-1, 1]) A.screw([up + e * (45 - d), VP + g * (70 - d), i ? H + i * 45 + 45 : H - 45], [0, 0, i ? -1 : 1], { through: 45, receive: 45, insertion: i ? 40 : 35, type: 'structuralScrew5', label: i ? 'press block layers (+ glue)' : 'worktop–press block (from below)' });
+    // the first layer from under the worktop: clear of the top bearer, which ends 45 mm beside the middle of the block
+    for (const e of [-1, 1]) for (const g of [-1, 1]) A.screw([up + (i || e > 0 ? e * (45 - d) : -52), VP + g * (70 - d), i ? H + i * 45 + 45 : H - 45], [0, 0, i ? -1 : 1], { through: 45, receive: 45, insertion: i ? 40 : 35, type: 'structuralScrew5', label: i ? 'press block layers (+ glue)' : 'worktop–press block (from below)' });
   }
   b.glue(LAYERS);
   b.hardware({ id: 'handOilPress', pos: [up, VP, top], n: [0, 0, 1], as: [0, 1, 0], size: [130, 60, 12], colour: STEEL, label: 'hand oil press', explanation: 'with its two bolts on the press block, the nozzle to the left' });
@@ -101,6 +105,7 @@ function handPress(b, A, { X, H, up, hose }) {
   roundShape(b, 'Oil press', [up, VP, top + 12], 2, 24, 188, STEEL, { kg: 2.3 });
   roundShape(b, 'Press barrel', [up - 170, VP, za], 0, 20, 260, STEEL);
   roundShape(b, 'Crank shaft', [up + 90, VP, za], 0, 8, X + 60 - up - 90, STEEL);
+  b.article('pressShaftExtension', 1, 'between the press and its crank, so the crank turns outside the rack upright');
   b.cladding({ name: 'Press crank', poly: [[X + 60, VP - 12, za], [X + 60, VP + 12, za], [X + 60, VP + 10, za - 160], [X + 60, VP - 10, za - 160]], n: [1, 0, 0], as: [0, 0, 1], t: 8, colour: STEEL });
   roundShape(b, 'Crank grip', [X + 68, VP, za - 148], 0, 14, 100, '#7a4a2a');
   jar(b, [up - 125, VP, H], 42, 150);
@@ -127,7 +132,7 @@ function electricPress(b, { X, H }) {
 function seedHopper(b, A, { up, z }) {
   const S = A.sub({ o: [up, VP, z] });
   b.newUnit();
-  b.begin('Seed hopper', 'box screwed from the inside through its corner posts; stands loose on the shelf');
+  b.begin('Seed hopper', 'two sides screwed from the inside through the corner posts, two from outside under wood plugs; stands loose on the shelf');
   const B = boardBox(S, { X: HOP, Y: HOP, z0: 0, H: 220, low: 50, name: 'Hopper' });
   S.hole([0, 0, B.zb], [0, 0, -1], { d: 34, L: B.zb, label: 'seed hole Ø34' });
   b.end();

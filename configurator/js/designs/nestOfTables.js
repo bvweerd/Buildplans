@@ -38,7 +38,6 @@ function table(b, { W, D, H, y0 }) {
   const A = axes(b), x = W / 2, xi = x - T, y1 = y0 + D, z = H - T, ys = [0, 1, 2, 3].map((i) => y0 + 25 + (i * (D - 50 - T)) / 3);
   b.newUnit();
   b.begin(`Table ${W} × ${D} × ${H}`, 'top and two side panels of glued boards, rail at the rear; dowels and glue');
-  glued(b, { name: 'Top', min: [-x, y0, z], max: [x, y1, H], along: 'x', extra: { visible: 'upper', remark: 'boards in line with those of the sides; round over the edges 2 mm' } });
   for (const s of [-1, 1]) {
     const xm = s * (x - T / 2);
     glued(b, { name: 'Side panel', min: [s > 0 ? xi : -x, y0, 0], max: [s > 0 ? x : -xi, y1, z], along: 'z', extra: { visible: 'front', remark: 'plane the lower edge 2 mm hollow in the middle, so the table stands on its corners' } });
@@ -46,6 +45,8 @@ function table(b, { W, D, H, y0 }) {
     dowelJoint(b, { at: [18, 50].map((d) => [s * xi, y1 - T / 2, z - d]), dir: [s, 0, 0], L: 40, into: 13, seam: [[s * xi, y1 - T / 2, z - RAIL + 3], [s * xi, y1 - T / 2, z - 3]], label: 'rear rail–side' });
   }
   A.block('Rear rail', '21x69', [-xi, y1 - T, z - RAIL], [xi, y1, z], { remark: 'flush with the rear; also glued to the top' });
+  // the top last: the rail has to go between two sides that can still move apart
+  glued(b, { name: 'Top', min: [-x, y0, z], max: [x, y1, H], along: 'x', extra: { visible: 'upper', remark: 'boards in line with those of the sides; round over the edges 2 mm' } });
   b.glueSeamLine([-xi + 20, y1 - T / 2, z], [xi - 20, y1 - T / 2, z]); b.glue(1);
   for (const s of [-1, 1]) for (const y of [y0 + 30, y1 - 30]) b.hardware({ id: 'feltPads', count: 0, pos: [s * (x - T / 2), y, 0], n: [0, 0, -1], as: [0, 1, 0], size: [30, 16, 2], colour: '#77726a', label: 'felt pad' });
   b.end();
@@ -63,7 +64,8 @@ function finish(p, b, list) {
   b.infoLine('Outside dimension (W × D × H)', `${a.W} × ${a.D} × ${a.H} mm`);
   b.infoLine('Tables', list.map((t) => `${t.W} × ${t.D} × ${t.H} mm`).join(' · '));
   b.infoLine('Play', `${SIDE} mm beside and ${UP} mm above each smaller table`);
-  b.step('Glue boards into panels: one long panel per table that gives side, top and side in that order, so the grain runs on over the corners. Let it dry overnight, sand it flat and cut it square to length (cut list).');
+  b.step('For every row of boards, saw a side piece, the top piece and the other side piece one after the other from the same board, 5 mm longer than the cut list, and number them: the grain then runs on over the corners.');
+  b.step('Glue the pieces into a top and two sides per table, in the same order of rows. Let them dry overnight, sand them flat and saw them square to the length of the cut list.');
   b.step('Drill the dowel holes Ø8 with a dowel jig, always from the front edge: 27 mm deep in the end grain of the sides, 14 mm deep in the underside of the top. Drill the holes for the rear rail the same way.');
   b.step('Glue the rear rail between the two sides, then the top on the sides and on the rail. Clamp with a straight piece of wood over the joint and check the diagonals at the front.');
   b.step('Build the largest table first and measure the opening before you cut the next one: 8 mm play on each side and above it.');

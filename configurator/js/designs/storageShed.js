@@ -2,6 +2,7 @@
 // against the wall, low in front) of råspont with underlay and shingles.
 // Axes: x = width, y = depth (front −, wall +), z = height.
 import { dripEdge, roofBoarding, roofCovering, bargeboard, tailCut } from '../blocks/roof.js';
+import { balance, carryInfo } from '../blocks/moving.js';
 import { rad, norm } from '../core/geo.js';
 import { axes, bevelledSurface } from '../blocks/basis.js';
 import { finishParameter, fixMatParameter, snowParameter } from '../blocks/parameters.js';
@@ -11,6 +12,7 @@ import { bendingStrength } from '../core/strength.js';
 import { framedDoor } from '../blocks/door.js';
 import { glazing } from '../blocks/window.js';
 import { translated } from '../blocks/moveTo.js';
+import { screwsAcross } from '../blocks/distribute.js';
 
 const GROUPS = ['pressureTreated', 'panel', 'deckingBoards', 'joinery'];   // framing pressure-treated, cladding ytterpanel, floor decking
 
@@ -125,8 +127,12 @@ function foundation(c) {
     const g = 5, n = Math.ceil((D + g) / (120 + g) - 1e-6), bw = (D - (n - 1) * g) / n;
     for (let i = 0; i < n; i++) {
       const y0 = yv + i * (bw + g);
-      b.block({ name: 'Floor board', visible: 'upper', section: floor, rip: bw < 119.99 ? bw : undefined, ripCuts: 1, min: [-X, y0, zS], max: [X, y0 + bw, zV] });
-      for (const x0 of xs) for (const yy of bw >= 60 ? [y0 + bw * 0.27, y0 + bw * 0.73] : [y0 + bw / 2]) b.screw({ fromRear: true, pos: [x0 + 22.5, yy, zV], dir: [0, 0, -1], through: 28, receive: 95, type: 'deckScrew', label: 'floor board–beam' });
+      b.block({ name: 'Floor board', section: floor, rip: bw < 119.99 ? bw : undefined, ripCuts: 1, min: [-X, y0, zS], max: [X, y0 + bw, zV] });
+      // the outer boards lie on the beam as well: one screw in the beam, two in the joist
+      for (const x0 of xs) for (const yy of bw >= 60 ? [y0 + bw * 0.27, y0 + bw * 0.73] : [y0 + bw / 2]) {
+        const mixed = (i === 0 || i === n - 1) && yy > yv + 45 && yy < ya - 45;
+        for (const dx of mixed ? [-11, 11] : [0]) b.screw({ pos: [x0 + 22.5 + dx, yy, zV], dir: [0, 0, -1], through: 28, receive: 95, insertion: 27, type: 'deckScrew', label: 'floor board–beam' });
+      }
     }
   }
   b.message('info', 'Foundation: set the floor joists on concrete slabs or plinth blocks (frost-proof enough for a light shed), level, with gravel underneath. Keep 20 mm between the back wall and the house wall for ventilation.');
@@ -272,7 +278,20 @@ function sideWindow(c, s, { y0, y1, z0, z1 }) {
  */
 function walls(c) {
   const { p, b, X, yv, ya, clad, zS, zV, zU, zT, yAch, zB, zDb, xs } = c;
-  b.begin('Walls', 'cladding of the rear and the sides, before the shed goes to its place');
+  if (p.backWall) {
+    b.begin('Back wall', 'cladding of the rear, before the shed goes to its place')
+    for (const [x0, x1] of slats(-X, X)) {
+      b.block({ name: 'Back cladding', section: clad, rip: x1 - x0 < 94.99 ? x1 - x0 : undefined, ripCuts: 1, min: [x0, ya, 30], max: [x1, yAch, zU(ya) - 2] });
+    }
+    for (const [x0, x1] of slats(-X, X)) {
+      const stud = xs.find((q) => q + 45 > x0 + 8 && q < x1 - 8);
+      const xm = stud === undefined ? (x0 + x1) / 2 : Math.min(x1 - 6, Math.max(x0 + 6, stud + 22.5));
+      for (const z of [zS / 2, zB - 50]) if (stud !== undefined || z === zS / 2) b.screw({ pair: true, pos: [xm, yAch, z], dir: [0, -1, 0], through: 22, receive: 45, insertion: 25, type: 'woodScrew', label: 'back cladding–framing' });
+    }
+    b.end();
+  }
+  carryInfo(b, balance(b), 'Moving to its place');
+  b.begin('Walls', 'cladding of the sides, then the brackets to the house');
   // sides: the top follows the roof slope (up to the underside of the bargeboard)
   for (const s of [1, -1]) {
     const xb = s > 0 ? X : -X - 22;
@@ -305,19 +324,9 @@ function walls(c) {
       } else if (ym > yv && ym < ya) for (const z of [45, 80, zm, zDb - 40]) b.screw({ pos: [s * (X + 22), ym, z], dir: [-s, 0, 0], through: 22, receive: 45, insertion: 25, type: 'woodScrew', label: 'cladding–stud' });
     }
   }
-  // rear wall
-  if (p.backWall) {
-    for (const [x0, x1] of slats(-X, X)) {
-      b.block({ name: 'Back cladding', section: clad, rip: x1 - x0 < 94.99 ? x1 - x0 : undefined, ripCuts: 1, min: [x0, ya, 30], max: [x1, yAch, zU(ya) - 2] });
-    }
-    for (const [x0, x1] of slats(-X, X)) {
-      const stud = xs.find((q) => q + 45 > x0 + 8 && q < x1 - 8);
-      const xm = stud === undefined ? (x0 + x1) / 2 : Math.min(x1 - 6, Math.max(x0 + 6, stud + 22.5));
-      for (const z of [zS / 2, zB - 50]) if (stud !== undefined || z === zS / 2) b.screw({ pair: true, pos: [xm, yAch, z], dir: [0, -1, 0], through: 22, receive: 45, insertion: 25, type: 'woodScrew', label: 'back cladding–framing' });
-    }
-  }
   // to the house wall: angle brackets on the rear of both side walls, high and low (with plugs in the wall)
-  for (const s of [1, -1]) for (const z of [zV + 250, zB - 250]) b.angleBracket({ c: [s * (X + 22), yAch, z], nA: [s, 0, 0], nB: [0, -1, 0], explanation: 'fix the shed to the facade, with wall plugs' });
+  for (const s of [1, -1]) for (const z of [zV + 250, zB - 250]) b.angleBracket({ c: [s * (X + 22), yAch, z], nA: [s, 0, 0], nB: [0, -1, 0], baseB: 'own', explanation: 'fix the shed to the facade with two wall screws 8 × 100 and plugs' });
+  b.article('wallScrew8', 8, 'the angle brackets to the facade, two each; in a timber facade straight into the studs');
   b.end();
 }
 
@@ -398,12 +407,12 @@ function shelves(c) {
       for (let k = 0; k < m; k++) {
         const [o0, o1] = opening(k);
         b.block({ name: 'Front shelf rail', section: st, min: [o0, yv + 25, z - 70], max: [o1, yv + 70, z] });
-        b.screw({ pair: true, pos: [o0 - 45, yv + 47, z - 35 + 12], dir: [1, 0, 0], through: 45, receive: 300, insertion: 80, type: 'structuralScrew6', label: 'stud–shelf rail' });
-        b.screw({ pair: true, pos: [o1 + 45, yv + 47, z - 35 - 12], dir: [-1, 0, 0], through: 45, receive: 300, insertion: 80, type: 'structuralScrew6', label: 'stud–shelf rail' });
+        // from the back of the rail at an angle into the stud: the cladding, or the rail of the next opening, closes the other side of the stud
+        for (const [x, d, dz] of [[o0 + 30, -1, 55], [o0 + 30, -1, 25], [o1 - 30, 1, 43], [o1 - 30, 1, 13]]) b.screw({ pos: [x, yv + 70, z - dz], dir: [d * 0.707, -0.707, 0], through: 42, receive: 60, insertion: 38, type: 'structuralScrew5', label: 'shelf rail–stud (at an angle, from inside)' });
         const ly0 = yv + 25, ly1 = ya - 70;
         for (const [x0, x1] of slats(o0, o1, 10)) {
           b.block({ name: 'Shelf', visible: 'upper', section: clad, rip: x1 - x0 < 94.99 ? x1 - x0 : undefined, ripCuts: 1, min: [x0, ly0, z], max: [x1, ly1, z + 22] });
-          for (const y of [ly0 + 22, ly1 - 22]) b.screw({ fromRear: true, pos: [(x0 + x1) / 2, y, z + 22], dir: [0, 0, -1], through: 22, receive: 45, insertion: 25, type: 'woodScrew', label: 'shelf–rail' });
+          for (const y of [ly0 + 22, ly1 - 22]) for (const x of screwsAcross(x0, x1)) b.screw({ fromRear: true, pos: [x, y, z + 22], dir: [0, 0, -1], through: 22, receive: 45, insertion: 25, type: 'structuralScrew5', label: 'shelf–rail' });
         }
       }
     }
@@ -450,7 +459,8 @@ function strengthAndInfo(c) {
   b.step('Lay concrete slabs or plinth blocks level on gravel, 20 mm from the wall. Make the foundation: front and rear beam with floor joists between (max. 600 c/c), check the diagonals. Screw the floor boards on.');
   b.step(`Stand the studs on the floor: 2 angled structural screws per stud from outside through floor and foundation. Bevel the top of the door beam and back rail at ${p.roofPitch}° (circular saw tilted), place them on the studs and screw down from above. Fit the side rails between the front and rear studs.`);
   b.step(`Cut the rafters with both ends square (${p.roofPitch}°), lay them on the door beam and back rail and fix them with hurricane ties (takstolsankare, on the inside). Screw a block between every two rafters on the door beam${p.backWall ? ' and the back rail' : ''} and staple insect mesh over the slit above it.`);
-  b.step((p.backWall ? 'Clad the back wall and the sides' : 'Clad the sides') + ' with vertical weatherboards (3 mm gap, bottom 30 mm above the ground, top along the roof slope; leave the last 95 mm of the sides free for the bargeboard). Then put the shed in its place, 20 mm from the house wall, level it and fix it to the wall with angle brackets.');
+  if (p.backWall) b.step('Clad the back wall with vertical weatherboards (3 mm gap, bottom 30 mm above the ground): against the house you cannot reach it any more.');
+  b.step('Slide the shed on two planks to its place, 20 mm from the house wall, while it is still light (see Moving to its place), and level it. Clad the sides, top along the roof slope; leave the last 95 mm free for the bargeboard. Then fix the shed to the wall with the angle brackets.');
   b.step('Screw the roof boarding (råspont) onto the rafters, with the tongue facing up (ridge). Fit the fascia and bargeboards.');
   b.step('Roof: drip edge along the front and sides, underlay (YAP 2200) parallel to the front edge with 10 cm overlap, nailed down. Shingles: start with a starter row along the front edge, then row by row upwards, 4 nails per strip. Finish the top against the wall with a strip of underlay running 10 cm up the wall, covered with a wall trim.');
   b.step('Clad the front above the doors with short boards.');

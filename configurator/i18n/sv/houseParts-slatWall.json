@@ -17,7 +17,6 @@
 "Keep the wall {0} mm away from a stove and its flue or more when the stove asks for it, and away from candles.":"Håll väggen {0} mm från en kamin och dess rökkanal, eller mer om kaminen kräver det, och borta från levande ljus.",
 "laths screwed to cross laths from behind":"ribbor skruvade bakifrån i tvärribbor",
 "Lay the felt between the cross laths and stick it to the laths.":"Lägg filten mellan tvärribborna och fäst den på ribborna.",
-"Lay the laths face down in it, square the ends and screw the cross laths on with one screw per lath.":"Lägg ribborna med framsidan nedåt i den, rikta ändarna i vinkel och skruva på tvärribborna med en skruv per ribba.",
 "let one wall run into the corner and end the other with a lath against it, or finish an outside corner with an end board.":"låt den ena väggen gå in i hörnet och avsluta den andra mot den med en ribba, eller avsluta ett ytterhörn med en ändbräda.",
 "Never cover a junction box.":"Täck aldrig över en kopplingsdosa.",
 "Oil them and paint the cross laths black before you screw anything together.":"Olja dem och måla tvärribborna svarta innan du skruvar ihop något.",
@@ -69,4 +68,7 @@
 "candles":"ljus",
 "Route":"Väg",
 "candles and soap":"ljus och tvål",
-"Candles per stick":"Ljus per sticka"}
+"Candles per stick":"Ljus per sticka",
+"Notch the legs over the skirting board and screw the mantelpiece to the wall with the two brackets.":"Gör urtag i benen för golvlisten och skruva spiselkransen i väggen med de två vinklarna.",
+"Notch the legs over the skirting board and screw the mantelpiece to the wall with the two brackets under the lower rail, in the top of the opening.":"Såga ur benen för golvlisten och skruva spiselomfattningen i väggen med de två vinkelbeslagen under den nedre regeln, i öppningens överkant.",
+"Lay the laths face down in it, square the ends, then glue and screw the cross laths on with one screw per lath: the screw only holds {0} mm.":"Lägg ribborna med framsidan nedåt i jiggen, rikta ändarna och limma och skruva på tvärläkten med en skruv per ribba: skruven ensam fäster bara {0} mm."}

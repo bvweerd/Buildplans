@@ -4,6 +4,8 @@ import { limits } from './core/geo.js';
 import { makePartsList, makeCutPlan, makeFasteningList, makeFinish, makeCosts, parseStock } from './analysis/lists.js';
 import { verify, glueSeams } from './analysis/verify.js';
 import { clearBolts, doubleUpScrews, hideScrews } from './analysis/corrections.js';
+import { spreadScrews } from './analysis/spread.js';
+import { bracketScrews } from './analysis/bracketScrews.js';
 import { weight, checkTipping, checkHinges } from './analysis/stability.js';
 import { makeSales } from './analysis/sales.js';
 
@@ -48,12 +50,14 @@ export function calculate(design, params, cat, options = {}) {
   b.hidden = hideScrews(b);                   // rule: no screw heads in visible faces
   const moved = clearBolts(b);                // rule: no screw runs into a bolt (safety net)
   if (moved) b.moved = moved;
+  spreadScrews(b);                            // two joints that want the same spot: one screw a few mm aside
   b.deriveAssemblies();                           // part drawings, after the corrections (with their screws)
+  bracketScrews(b);
   b.glueSeams = glueSeams(b);                          // for the drawings
   const partsList = makePartsList(b.parts);
   const cutPlan = makeCutPlan(partsList, cat, typeof options.stock === 'object' ? options.stock : parseStock(options.stock));
   for (const s of cutPlan.sections) for (const pl of s.boards) if (pl.too_long) b.message('error', `Piece ${s.section} does not fit in a length you can buy.`, 'material.sawLength');
-  const fastening = makeFasteningList(b.fastening, cat, { glueLine: b.glueLine ?? 0, outside: design.outside, other: b.other });
+  const fastening = makeFasteningList(b.fastening, cat, { glueLine: b.glueLine ?? 0, glueName: b.glueName, outside: b.wetGlue || (design.wetGlue ?? design.outside), other: b.other });
   const finish = makeFinish(b.parts, cat, p.finish, p.steelFinish);
   const costs = makeCosts({ cutPlan, fastening, finish });
   const res = { design, params: p, cat, model: b, partsList, cutPlan, fastening, finish, costs, limits: limits(everyShapes(b).filter((d) => !d.hole)) };

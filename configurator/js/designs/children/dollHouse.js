@@ -51,7 +51,7 @@ function box(k) {
   for (const s of [-1, 1]) glue(b, [s * (X - T / 2), 10, Hw - T], [s * (X - T / 2), D - 10, Hw - T]);
   b.article('panelPin', 1, 'pins 1.6 × 40 every 100 mm through the outer part into the edge, while the glue sets');
   // under the attic floor, the upright leg against the back wall: the long screw goes through both into the wall of the room
-  for (const s of [-1, 1]) b.angleBracket({ c: [s * (xi - 60), D, Hw - T], nA: [0, 0, -1], nB: [0, -1, 0], id: 'bracket40', leg: 40, wide: 20, explanation: 'fix the house to the wall (under the attic floor), so a child cannot pull it over' });
+  for (const s of [-1, 1]) b.angleBracket({ c: [s * (xi - 60), D, Hw - T], nA: [0, 0, -1], nB: [0, -1, 0], baseB: 'wall', id: 'bracket40', leg: 40, wide: 20, explanation: 'fix the house to the wall (under the attic floor), so a child cannot pull it over' });
   b.end();
 }
 

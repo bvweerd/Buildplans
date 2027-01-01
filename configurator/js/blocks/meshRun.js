@@ -36,9 +36,11 @@ export function longWall(k, side) {
   for (const x of xs) for (const dx of [11, S - 11]) b.screw({ pos: [x + dx, side < 0 ? y0 + DEEP : y0, zb - 35], dir: norm([0, side, 1]), through: 50, receive: 60, insertion: 40, type: 'structuralScrew5', label: 'stud–top rail (at an angle)' });
   for (const x of xs) for (const d of [-16, 16]) b.screw({ pos: [x + S / 2, yc + d, zr(yc + d) - 1], dir: [0, 0, -1], through: zr(yc + d) - 1 - zb, receive: 300, insertion: 55, type: 'structuralScrew5', label: 'top rail–stud (from above)' });
   const A = axes(b, { o: [0, side < 0 ? -h : h, 0], u: [1, 0, 0], v: [0, -side, 0] });
-  xs.slice(1).forEach((x1, i) => {
-    const a = xs[i] + S, z = zn + (i % 2) * S, last = i === xs.length - 2;
-    b.block({ name: 'Wall rail', section: '45x70', ...WOOD, min: [a, y0, z], max: [x1, y0 + DEEP, z + S] });
+  // the end bays with their braces first: the rail of the next bay comes in front of the screws through the stud
+  const bays = xs.slice(1).map((x1, i) => ({ x1, i, last: i === xs.length - 2 })).sort((p, q) => Number(q.i === 0 || q.last) - Number(p.i === 0 || p.last));
+  bays.forEach(({ x1, i, last }) => {
+    const a = xs[i] + S, z = zn + (i % 2) * S;
+    b.block({ name: i === 0 || last ? 'Wall rail of the end bay' : 'Wall rail', section: '45x70', ...WOOD, min: [a, y0, z], max: [x1, y0 + DEEP, z + S] });
     butt(b, [a - S, yc, z + S / 2], [1, 0, 0], x1 - a, 'stud–wall rail');
     butt(b, [x1 + S, yc, z + S / 2], [-1, 0, 0], x1 - a, 'stud–wall rail');
     if (i === 0 || last) braces(k, A, i === 0 ? [a, x1] : [x1, a], z, zb);
@@ -112,6 +114,20 @@ export function endWall(k, far, { half, head, opening }) {
   b.end();
 }
 
+/**
+ * Batten 45 × 70 beside a door that lies on the studs: as thick as the door, so the short leaf of the hinges and the eye of the hasp lie flush with
+ * it. x: outside of the door frame, out: direction of the door from there (±1), s: side of the opening, edge: edge of the door, half: half the clear opening. Screwed through
+ * the stud, the bottom rail and the rail halfway, from the other side; the mesh runs under it.
+ */
+export function doorBatten(k, { x, out, s, edge, z1, half }) {
+  const { b, zn } = k, y0 = edge + s * 5, y1 = y0 + s * DEEP, lo = Math.min(y0, y1), xa = x - out * DEEP;
+  b.block({ name: 'Door batten', section: '45x70', ...WOOD, min: [Math.min(x, x + out * S), lo, Z0], max: [Math.max(x, x + out * S), lo + DEEP, z1], remark: 'as thick as the door, over the mesh' });
+  const drive = (y, z, to) => b.screw({ pos: [xa, y, z], dir: [out, 0, 0], through: DEEP, receive: S, insertion: 30, type: 'structuralScrew5', label: `${to}–door batten (from the other side)` });
+  const stud = y0 + s * 11, n = Math.ceil((z1 - Z0 - 300) / 450);
+  for (let i = 0; i <= n; i++) drive(stud, Z0 + 130 + (i * (z1 - Z0 - 200)) / n, 'door stud');
+  for (const [z, to] of [[Z0 + S / 2, 'end rail'], [zn + S / 2, 'end wall rail']]) if (to === 'end rail' || k.h - DEEP - half - S >= 120) for (const d of [36, 58]) drive(y0 + s * d, z, to);
+}
+
 /** Rafter at x (left side), rh high, from y0 to y1, held by screws at an angle in both top rails. */
 export function rafter(k, { x, y0, y1, rh, name = 'Rafter' }) {
   const { b, h, ta, ca, zr } = k, hv = rh / ca, P = (y, z) => [x, y, z];
@@ -175,6 +191,6 @@ function anchors(k, side) {
   const { b, h } = k, xs = k.anchored ?? k.xs;
   for (const x of xs) b.hardware({ id: 'postIron', pos: [x + S / 2, side * h, Z0 + 105], n: [0, side, 0], as: [0, 0, 1], size: [210, 40, 8], colour: '#555', label: 'ground anchor', explanation: k.anchored ? 'on the outside of the studs under the roof and at the far end, with 4 anchor screws in the stud at least 75 mm above its foot and a bolt through the lowest hole, 290 mm down in the concrete' : 'on the outside of every stud under the mesh, with 4 anchor screws in the stud at least 75 mm above its foot and a bolt through the lowest hole, 290 mm down in the concrete' });
   b.article('ironBolt', xs.length, 'one through the lowest hole of every ground anchor, in the concrete');
-  if (side < 0) b.article('anchorBolt', 1, 'the ground anchors on the studs');
+  b.anchorScrews(4 * xs.length);
 }
 

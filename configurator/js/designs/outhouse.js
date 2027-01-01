@@ -2,11 +2,13 @@
 // a container or urine-separating insert, emptied from outside through a hatch, and a vent pipe above the roof.
 import { axes, distribution, layer } from '../blocks/basis.js';
 import { fits } from '../blocks/beam.js';
+import { footings } from '../blocks/footings.js';
 import { finishParameter, number, snowParameter, WIND_QP } from '../blocks/parameters.js';
 import { reportPermit } from '../blocks/permit.js';
 import { raisedFloor } from '../blocks/raisedFloor.js';
 import { inBoards, shellDoor, shellGables, shellRoof, shellWalls } from '../blocks/smallShell.js';
 import { studs } from '../blocks/smallWall.js';
+import { strapCrosses } from '../blocks/strapBracing.js';
 import { rad } from '../core/geo.js';
 import { GAMMA, rafterLoad } from '../core/loads.js';
 
@@ -35,9 +37,16 @@ export default {
     const xs = studs(-X, X, 600), sp = (xs[1] - xs[0]) / 1000, q = rafterLoad({ sk: +p.snow, pitch: p.pitch, g: 0.35, spacing: sp });
     const hS = [95, 120, 145].find((h) => fits(h, S, 2 * Y, (q * ca * ca) / GAMMA.q)) ?? 145;
     const k = { b, p, pitch: p.pitch, X, Y, ta, ca, zF, ZF, ZR: zR(Y - S), zR, xs, sp, q, hS, zb: 82, dw: 650, dh: Math.min(1950, p.frontHeight - S - 70 - 25) };
-    shellWalls(k, { front: doorHole(k), rear: hatchHole(k) }); shellRoof(k); shellGables(k); doors(k); seat(k); vent(k); report(k);
+    shellWalls(k, { front: doorHole(k), rear: hatchHole(k) }); straps(k); shellRoof(k); shellGables(k); doors(k); seat(k); vent(k); report(k);
   },
 };
+
+/** Crossed straps on the closed side walls and on the rear wall above the seat; the boarded roof ties the front with the door to them. */
+function straps(k) {
+  const { b, X, Y, ca, zF, p, zR } = k, ya = -Y + S + 22, yc = Y - S - 22, top = (/** @type {number} */ y) => zR(y) - S / ca / 2;
+  strapCrosses(b, [{ a: [-X + 22, Y - S], c: [X - 22, Y - S], z0: zF + p.seatHeight + 30, za: zR(Y - S) - 22, n: [0, -1, 0] },
+    ...[-1, 1].map((s) => ({ a: [s * (X - S), ya], c: [s * (X - S), yc], z0: zF + 22, za: top(ya), zc: top(yc), n: [-s, 0, 0] }))]);
+}
 
 /** Clear openings in the frame: door in the front, hatch for the container in the rear wall. */
 const doorHole = (k) => ({ u0: -k.dw / 2, u1: k.dw / 2, z0: k.zF, z1: k.zF + k.dh, door: true });
@@ -78,7 +87,7 @@ function seat(k) {
     for (const e of [-10, 10]) b.screw({ pos: [x + S / 2 + e, yf + S / 2, zb], dir: [0, 0, -1], through: 70, receive: 200, insertion: 50, type: 'structuralScrew5', label: 'seat front rail–leg (from above, under the seat)' });
   }
   // top: whole boards in front and behind, short ones beside the opening
-  const yh = y0 - 12 + 118, yh1 = yh + HOLE.d, top = (s, r) => layer(A, { name: 'Seat board', size: '21x118', s, r, surface: zb, gap: 0, label: 'bearer–seat board', extra: PLANED, visible: 'upper' });
+  const yh = y0 - 12 + 118, yh1 = yh + HOLE.d, top = (s, r) => layer(A, { name: 'Seat board', size: '21x118', s, r, surface: zb, gap: 0, label: 'bearer–seat board', sink: 5, extra: PLANED, visible: 'upper' });
   top([-xi, xi], [y0 - 12, yh]); top([-xi, xi], [yh1, yr]);
   top([-xi, -HOLE.w / 2], [yh, yh1]); top([HOLE.w / 2, xi], [yh, yh1]);
   // front boards, screwed from behind through the legs
@@ -116,11 +125,11 @@ function report(k) {
   const F = Math.round(WIND_QP.garden * 1000 * 1.1 * ((D * R.zMax) / 1e6) * 0.8);
   // footings heavy enough to hold the narrow building: the two on the lifting side work at twice the lever arm
   const own = b.parts.reduce((t, d) => t + (d.length * d.t * d.w) / 1e9, 0) * 450 + R.m2 * 5, kg = Math.max(60, Math.ceil(((1.6 * F * R.zMax * 0.52) / X / 9.81 - own) / 4 / 10) * 10);
-  b.infoLine('Footings', `4 pieces, at least ${kg} kg of concrete each (${Math.ceil(kg / 25)} bags of 25 kg), against wind on the side`);
+  const f = footings(b, 4, { N: 2, U: (0.9 * 9.81 * kg) / 1000 });
+  b.infoLine('Footings', `4 pieces, ${f.text}, together with the soil on it at least ${kg} kg each, against wind on the side`);
   b.tilt({ name: 'wind on the side (garden)', P: F, armLoad: R.zMax * 0.52, armWeight: X, extraKg: Math.round(R.m2 * 5) + 2 * 2 * kg, advice: 'Heavier footings or a wider outhouse.' });
   for (const s of [1, -1]) for (const e of [1, -1]) b.hardware({ id: 'postIron', pos: [s * (X - S), e * (Y - 90), 80], n: [-s, 0, 0], as: [0, 0, 1], size: [160, 40, 8], colour: '#555', label: 'ground anchor', explanation: 'on the inside of the outer skids and the joist above, 4 anchor screws each; 340 mm in the concrete' });
-  b.article('anchorBolt', 1, 'the ground anchors on skid and joist');
-  b.article('concreteFooting', 4, 'one under each corner, with the ground anchor cast in');
+  b.anchorScrews(16);
   b.infoLine('Outside dimension (W × D × H)', `${Math.round(pW)} × ${Math.round(D)} × ${Math.round(R.zMax)} mm, roof ${Math.round(R.width)} × ${Math.round(R.depth)} mm`);
   b.infoLine('Inside (W × D)', `${2 * (X - S)} × ${2 * (Y - S)} mm, ${Math.round(2 * (Y - S) - BENCH)} mm in front of the seat box`);
   b.infoLine('Height inside', `${p.frontHeight} mm at the front, ${Math.round(ZR - zF)} mm at the rear`);
@@ -138,8 +147,8 @@ function report(k) {
   b.size('side', [0, Y + TB, 0], [0, Y + TB, k.zR(Y)], 'v', 'right', 0);
   b.size('side', [0, -Y - TB, 0], [0, -Y - TB, R.zMax], 'v', 'left', 0);
   b.size('side', [0, Y - S - BENCH, zF], [0, Y - S - BENCH, zF + p.seatHeight], 'v', 'left', 1);
-  b.step('Level the ground, cast four footings with ground anchors and lay slabs under the skids. Screw the joist frame together, fix it on the skids and lay the floor.');
-  b.step('Build the front and rear frame flat on the floor with the tops planed along the roof slope. Stand them up, screw the side frames between them and check the diagonals.');
+  b.step('Level the ground, cast four footings, foot and tube in one, with ground anchors and lay slabs under the skids. Screw the joist frame together, fix it on the skids and lay the floor.');
+  b.step('Build the front and rear frame flat on the floor with the tops planed along the roof slope. Stand them up, screw the side frames between them and check the diagonals. Nail the straps crosswise on the inside of side and rear walls and pull them tight.');
   b.step('Screw on the rafters and the blocking, then the boards from the inside: tongue and groove tight, the tops of the side boards cut along the roof. Fix the casings.');
   b.step('Screw down the råspont, nail fascias, bargeboards and drip edges, and lay the roofing felt from the low edge up. Staple insect mesh over the slits.');
   b.step('Build the seat box: legs and rails, bearers, the front boards from behind and the seat boards from below. Sand and oil the seat boards three times, also underneath.');

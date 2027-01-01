@@ -31,9 +31,13 @@ export default {
     for (const z of zs) shelf(k, A, z);
     cashBox(k, A, zs[0]);
     cabinetRoof(k);
+    // the wind blows into the open front and tips the stall backwards: the front pegs have the long lever
+    b.begin('On the spot', 'four pegs driven in beside the posts');
+    for (const s of [-1, 1]) for (const y of [yv + 22, ya - 22]) b.hardware({ id: 'groundPeg', pos: [s * X, y, 40], n: [s, 0, 0], as: [0, 0, 1], size: [70, 30, 5], label: 'ground peg', explanation: 'beside every post, against the wind' });
+    b.end();
     b.bending({ name: 'Shelf boards (40 kg of potatoes)', L: 2 * (X - P - 28), t: T, w: 95, n: 4, P: 0.625 * 400, duration: 'medium' });
     b.tilt({ name: 'someone leaning on the front of a shelf, 30 kg', P: 300, armLoad: 40, armWeight: (ya - yv) / 2, advice: 'Make it deeper, or fix it to two pegs in the ground.' });
-    for (const s of [-1, 1]) b.hardware({ id: 'groundPeg', pos: [s * X + s * 0, ya - 60, 40], n: [s, 0, 0], as: [0, 0, 1], size: [70, 30, 5], label: 'ground peg', explanation: 'beside the rear posts, against the wind' });
+    b.article('pavingSlab300', 4, 'under the posts, level; shifted inwards, so the pegs go into the ground beside them');
     b.infoLine('Outside dimension (W × D × H)', `${p.width} × ${p.depth} × ${Math.round(zT(ya + T) + 25)} mm`);
     b.infoLine('Shelves', `${n} sloping ones at ${zs.map((z) => Math.round(z)).join(' and ')} mm, and the floor shelf at ${Math.round(DECK)} mm`);
     b.message('info', 'Selling your own eggs, vegetables and flowers at the gate is usually allowed without a permit; jam, bread and honey fall under food rules. Ask the municipality once, and write your name, the date and the price on everything.');
@@ -49,7 +53,7 @@ export default {
     b.step('Screw the shelf bearers to the posts, 10° down to the front. Make the shelves with their front lath on a flat floor and screw them on the bearers from below.');
     b.step('Screw the money box to the right-hand front post, from inside the box.');
     b.step('Screw on the roof boards, glue the EPDM and fit the drip edge. Paint the stall in a colour you see from the road.');
-    b.step('Stand it on paving slabs, level it and drive the two pegs beside the rear posts.');
+    b.step('Stand it on paving slabs, level it and drive the four pegs beside the posts.');
   },
 };
 

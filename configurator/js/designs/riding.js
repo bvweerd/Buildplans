@@ -43,6 +43,7 @@ const saddleRack = {
       for (const [x, f] of [[-25, 0.25], [25, 0.75], [25, 0.25], [-25, 0.75]]) A.screw([x, q.a0 + f * (q.a1 - q.a0), zr - S], [0, 0, 1], { through: S, receive: 21, insertion: 15, type: 'woodScrew', label: 'shelf rail–slat (from below)' });
     }
     b.end();
+    b.article('woodDowel', 8 * (two ? 2 : 1), 'wooden plugs Ø10 over the sunk screws of the saddle boards');
     b.tilt({ name: 'a saddle of 15 kg hung on one side only', P: 150, armLoad: 20, armWeight: X, advice: 'Longer feet.' });
     b.infoLine('Outside dimension (W × D × H)', `${2 * X} × ${L} × ${H} mm`);
     b.infoLine('Support', `${L} mm long, sloping 45° on both sides, 95 mm free for the spine`);

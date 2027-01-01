@@ -83,6 +83,9 @@ export interface Part {
 
 export interface Bolt {
   kind: 'bolt';
+  /** A wing nut, star knob or eye nut from the hardware list goes on it: no hexagonal nut on the shopping list. */
+  nut?: 'nutHex' | 'nutLock' | 'nutWing' | false;
+  nuts?: number;
   d: number;
   L: number;
   clamp: number;
@@ -91,6 +94,8 @@ export interface Bolt {
   mat: string;
   label: string;
   hole: number;
+  /** With a lock nut. */
+  lock?: boolean;
   doubled?: boolean;
   hidden?: boolean;
   moved?: boolean;
@@ -150,12 +155,16 @@ export interface Hardware {
   size: number[];
   label: string;
   explanation?: string;
+  /** What a bracket leg is screwed to, when not timber. */
+  base?: 'wall' | 'concrete' | 'own';
   /** The 'cladding' part that shows the hardware in 3D. */
   part: Part;
   /** Hinges only: all hinges of one group share one axis. */
   hingeAxis?: Vec3;
   group?: string;
   pin?: Vec3;
+  /** T-hinge on a lid that is drawn open: direction and face of its short leaf */
+  leaf?: { dir: Vec3, n: Vec3 };
   /** assembly id of the leaf (door/window) when the hinge was set outside that assembly */
   leafId?: number;
 }
@@ -207,7 +216,11 @@ export interface BuildGroup {
   depth: number;
   /** The manual shows every kind of part in its own step, however many kinds there are (otherwise up to five). */
   perKind?: boolean;
+  /** Glued in one go: all kinds of parts (true) or the named ones in one step of the manual. */
+  together?: boolean | string[];
   turned?: boolean;
+  /** Made on its own and placed in the rest at the end: the manual keeps it apart until then. */
+  apart?: boolean;
 }
 
 /** A tipping case; analysis/stability.js checks G · armWeight ≥ need · P · armLoad. */
@@ -270,6 +283,8 @@ export interface Design {
   description?: string;
   category?: string;
   outside?: boolean;
+  /** Waterproof glue although the design stands inside (it is washed). */
+  wetGlue?: boolean;
   /** You have to be able to weld for it (shown and searchable). */
   welded?: boolean;
   /** The 3D view opens at eye level instead of from above: for what hangs on the wall with the important side under a shelf. */

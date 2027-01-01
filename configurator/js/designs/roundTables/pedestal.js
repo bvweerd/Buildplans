@@ -111,8 +111,9 @@ export function pedestalTable({ id, name, sv, category, description, outside = f
       b.step('Glue the half laps square and glue and screw the blocks under the ends of the foot.');
       b.step('Clamp the four posts in the corners of the crosses, check that they stand plumb, drill the bolt holes through post, beam and post, and tighten the bolts. The two beams have their bolts at different heights, so they miss each other.');
       b.step('Screw the two bearers on the upper cross.');
-      b.step(outside ? 'Lay the boards upside down on the floor with spacers, put the frame on them and screw the bearers on from below.' : 'Glue the boards for the top, flatten the panel and screw it on from below through the slotted holes.');
-      b.step('Saw the circle: a router or jigsaw on a lath that turns on a screw in the middle of the underside. Take three passes with the router. Round over both edges and sand.');
+      b.step(outside ? 'Lay the boards upside down on the floor with spacers and screw two laths across them for the time being.' : 'Glue the boards for the top and flatten the panel.');
+      b.step('Saw the circle now, while the middle of the underside is still free: a router or jigsaw on a lath that turns on a screw in that middle. Take three passes with the router. Round over both edges and sand.');
+      b.step(outside ? 'Lay the boards upside down on the floor, put the frame on them, screw the bearers on from below and take the two laths off.' : 'Lay the top upside down, put the frame on it and screw it on from below through the slotted holes.');
     },
   };
 }

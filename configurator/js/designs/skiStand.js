@@ -49,6 +49,8 @@ function build(p, b) {
     b.end();
   }
 
+  b.article('hardwoodDowel16', 4, 'between upright, foot beam and top rail');
+
   // ---- top rail with capping board and braces lengthwise ----
   b.block({ name: 'Top rail', section: '45x95', min: [-X, -22.5, zR], max: [X, 22.5, H] });
   for (const s of [1, -1]) {
@@ -61,7 +63,7 @@ function build(p, b) {
   }
   b.block({ name: 'Capping board', visible: 'upper', section: '28x120', groups: ['deckingBoards'], min: [-X - 30, -60, H], max: [X + 30, 60, H + 28], chamfer: { direction: [0, 0, 1], size: 6 } });
   const nA = Math.max(3, Math.round((2 * X) / 400));
-  for (let i = 0; i < nA; i++) b.screw({ fromRear: true, pos: [-X + 60 + (i * (2 * X - 120)) / (nA - 1), 0, H + 28], dir: [0, 0, -1], through: 28, receive: 95, type: 'deckScrew', label: 'capping board–top rail (from below)' });
+  for (let i = 0; i < nA; i++) b.screw({ fromRear: true, pos: [-X + 105 + (i * (2 * X - 210)) / (nA - 1), 0, H + 28], dir: [0, 0, -1], through: 28, receive: 95, type: 'deckScrew', label: 'capping board–top rail (from below)' });
 
   // ---- pegs: per pair of skis two pegs with a slot between them ----
   const x0 = -X + 70 + 20;
@@ -78,15 +80,17 @@ function build(p, b) {
     }
   }
 
-  // ---- tail laths with upstand ----
+  // ---- tail laths with upstand: screwed together first, because the foot beam closes off the outer screws ----
   for (const side of sides) {
     const y0 = side * ys - 47.5;
+    b.begin('Tail batten with upstand', 'upstand screwed on from below, before the batten goes on the foot beams');
     b.block({ name: 'Tail batten', section: '45x95', min: [-X, y0, zV], max: [X, y0 + 95, zV + 45] });
-    for (const s of [1, -1]) b.screw({ pair: true, pos: [xs(s), side * ys, zV + 45], dir: [0, 0, -1], through: 45, receive: 145, insertion: 45, type: 'structuralScrew5', label: 'tail batten–foot beam' });
     const yr = side > 0 ? y0 + 95 - 28 : y0;
     b.block({ name: 'Upstand', section: '28x45', min: [-X, yr, zV + 45], max: [X, yr + 28, zV + 45 + 45] });
     const nR = Math.max(3, Math.round((2 * X) / 400));
     for (let i = 0; i < nR; i++) b.screw({ fromRear: true, pos: [-X + 50 + (i * (2 * X - 100)) / (nR - 1), yr + 14, zV + 90], dir: [0, 0, -1], through: 45, receive: 45, type: 'structuralScrew5', label: 'rim–tail batten (from below)' });
+    b.end();
+    for (const s of [1, -1]) b.screw({ pair: true, pos: [xs(s), side * ys, zV + 45], dir: [0, 0, -1], through: 45, receive: 145, insertion: 45, type: 'structuralScrew5', label: 'tail batten–foot beam' });
   }
 
   // ---- strength & stability ----
@@ -103,5 +107,5 @@ function build(p, b) {
   b.step('End frames: drill Ø16 in upright and foot beam, glue the dowel in and set the upright on it; screw the two knee braces on. Measure for square.');
   b.step('Set the top rail on the uprights (dowel + glue) and screw the knee braces on lengthwise.');
   b.step('Screw the pegs from the other side through the top rail (glue + 2 screws), the capping board from below.');
-  b.step('Tail battens from below through the foot beams, upstand from below through the tail batten. Poles can hang between the pegs too.');
+  b.step('Screw the upstands from below to the tail battens, then the tail battens from above to the foot beams. Poles can hang between the pegs too.');
 }

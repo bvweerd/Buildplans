@@ -16,16 +16,17 @@ export default {
   build(p, b) {
     const X = p.length / 2, Y = p.width / 2, A = axes(b), H = 236;
     b.begin('Box', 'boards screwed from the inside through the corner posts, bottom from below', { turned: true });
-    const B = boardBox(A, { X, Y, z0: 0, H, size: p.board, name: 'Box' });
+    const B = boardBox(A, { X, Y, z0: 0, H, size: p.board, low: 25, name: 'Box' });
     // ribs: laths flat on the bottom, screwed from below
     const n = Math.floor((2 * B.xi - 130) / 60);
     for (let i = 0; i <= n; i++) {
       const u = -B.xi + 55 + (i * (2 * B.xi - 110 - 27)) / n;
       A.block('Threshing rib', '15x27', [u, -B.yi + 50, B.zb], [u + 27, B.yi - 50, B.zb + 15], { remark: 'break the edges only a little: they do the rubbing' });
-      for (const v of [-1, 0, 1]) A.screw([u + 13.5, v * (B.yi - 75), 0], [0, 0, 1], { through: B.t, receive: 15, insertion: 9, type: 'woodScrew', label: 'bottom board–rib (from below)' });
+      for (const v of [-1, 0, 1]) A.screw([u + 13.5, v * (B.yi - 75), 0], [0, 0, 1], { through: B.t, receive: 15, insertion: 9, type: 'woodScrew', label: 'bottom board–rib (from below, + glue)' });
     }
+    b.glue(n + 1);
     b.end();
-    const top = meshLid(A, { X, Y, z: B.top, xi: B.xi, yi: B.yi, name: 'Sieve', mesh: p.mesh });
+    const top = meshLid(A, { X, Y, z: B.top, xi: B.xi, yi: B.yi, name: 'Sieve', mesh: p.mesh, hooks: false });
     rubbingBoard(b, A, B.zb + 15);
     b.bending({ name: 'Bottom boards (leaning on the rubbing board)', L: 2 * B.yi, t: 21, w: 110, n: 2, P: 500 });
     b.infoLine('Outside dimension (W × D × H)', `${p.length} × ${p.width} × ${Math.round(top)} mm`);
@@ -37,7 +38,7 @@ export default {
     b.size('side', [0, -Y, 0], [0, Y, 0], 'h', 'lower', 0);
     b.step('Screw the long boards on two corner posts each, flat on the table, from the inside.');
     b.step('Screw the ends between them and the bottom boards on from below.');
-    b.step('Lay the ribs in with equal gaps and screw them on through the bottom.');
+    b.step('Glue the ribs in with equal gaps and screw them on through the bottom: they are rubbed sideways all day.');
     b.step('Make the sieve frame, staple the mesh on from below and try it on the rim.');
     b.step('Glue the rubbing board with its ribs and grip.');
   },
@@ -52,10 +53,11 @@ function rubbingBoard(b, A, z0) {
   for (let i = 0; i < 5; i++) {
     const u = -r + 10 + i * 63;
     A.block('Rubbing rib', '15x27', [u, -y, z - 15], [u + 27, y, z], { loose: true });
-    for (const v of [-70, -30, 30, 70]) A.screw([u + 13.5, v, z + 21], [0, 0, -1], { through: 21, receive: 15, insertion: 9, type: 'woodScrew', label: 'rubbing board–rib' });
+    for (const v of [-70, -30, 30, 70]) A.screw([u + 13.5, v, z + 21], [0, 0, -1], { through: 21, receive: 15, insertion: 9, type: 'woodScrew', label: 'rubbing board–rib (+ glue)' });
   }
   A.block('Rubbing grip', '45x45', [-r + 30, -22.5, z + 21], [r - 30, 22.5, z + 66], { loose: true, remark: 'round over well' });
-  for (const u of [-70, 0, 70]) for (const v of [-9, 9]) A.screw([u + v * 2, v, z], [0, 0, 1], { through: 21, receive: 45, insertion: 30, type: 'woodScrew', label: 'rubbing board–grip (from below)' });
-  b.glue(3);
+  // in the gaps between the ribs, so you can get at them
+  for (const [u, v] of [[-95, -9], [-95, 9], [-32, -9], [31, 9], [94, -9], [94, 9]]) A.screw([u, v, z], [0, 0, 1], { through: 21, receive: 45, insertion: 30, type: 'woodScrew', label: 'rubbing board–grip (from below)' });
+  b.glue(8);
   b.end();
 }

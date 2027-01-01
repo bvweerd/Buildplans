@@ -4,6 +4,7 @@
 // Boverket: covers must take people jumping on them and not be opened by young children). The well keeps its own locked,
 // tight cover of concrete, composite or steel; this house keeps the pump dry and out of sight above it.
 import { axes, bevelledSurface } from '../../blocks/basis.js';
+import { equalBoards } from '../../blocks/distribute.js';
 import { hinge } from '../../blocks/lid.js';
 import { WOOD_OUTSIDE_PANEL, finishParameter, fixMatParameter, number, speciesParameter, snowParameter } from '../../blocks/parameters.js';
 import { lathWall, postFrame, smallRoof } from '../../blocks/postBox.js';
@@ -25,6 +26,7 @@ export default {
     const zT = (y) => p.height + P + (ya - y) * tan;
     const k = { b, p, warm, X, D, yv, ya, ca, sa, tan, zT };
     walls(k);
+    lockBlock(k);
     if (warm) insulate(k);
     lid(k);
     feet(k);
@@ -74,6 +76,17 @@ function insulate({ b, X, yv, ya, zT }) {
   b.end();
 }
 
+/** Block for the staple of the hasp on the front wall, flush with the skirt of the lid. Its bolts go in before the insulation: the nuts are inside, so nobody takes the lock off from outside. */
+function lockBlock({ b, X, yv, ca, zT }) {
+  const zLow = zT(yv) + LH / ca - (LH + 45) / ca - 6, yBlock = yv - T - 28, boards = equalBoards(-X - T, X + T, 95, 1);
+  // clear of the seams between the boards
+  const clear = (/** @type {number} */ x) => { const [a, c] = boards.find(([, e]) => e > x) ?? boards[0]; return Math.min(Math.max(x, a + 22), c - 22); };
+  b.begin('Lock block', 'block for the staple of the hasp, bolted through the front boards');
+  b.block({ name: 'Staple block', section: '28x145', rip: 95, ripCuts: 1, min: [-105, yBlock, zLow - 95], max: [105, yv - T, zLow] });
+  for (const x of [-45, 45]) b.bolt({ pos: [clear(x), yBlock, zLow - 60], dir: [0, 1, 0], clamp: 28 + T, d: 8, label: 'staple block–front board (nut inside)' });
+  b.end();
+}
+
 /** Lid: boarding with EPDM on ledges 45 × 95 that lie on the walls, a skirt on the front and sides, hinges at the rear. */
 function lid(k) {
   const { b, p, warm, X, yv, ya, zT, ca, sa } = k, dir = [0, ca, -sa], n = [0, sa, ca];
@@ -102,12 +115,6 @@ function lid(k) {
     b.part({ name: 'Side skirt', section: '28x145', poly: [Q(SKIRT, a, -zs), Q(Ls, a, -zs), Q(Ls, a, 0), Q(SKIRT, a, 0)], n: [1, 0, 0], as: dir, length: Ls - SKIRT, rip: zs < 144.9 ? zs : undefined, ripCuts: 1 });
     for (const s of sk) for (const h of [-70, -25]) b.screw({ pos: Q(s + P / 2, e < 0 ? a : c, h), dir: [-e, 0, 0], through: SKIRT, receive: 2 * xo, insertion: 40, type: 'structuralScrew5', label: 'side skirt–lid ledge' });
   }
-  b.end();
-  // lock: hasp from the skirt down to a block on the front wall that lies flush with the skirt
-  const zLow = zT(yv) + LH / ca - zs / ca - 6, yBlock = yv - T - 28;
-  b.begin('Lock block', 'block for the staple of the hasp');
-  b.block({ name: 'Staple block', section: '28x145', rip: 95, ripCuts: 1, min: [-95, yBlock, zLow - 95], max: [95, yv - T, zLow] });
-  for (const x of [-60, 60]) for (const dz of [25, 70]) b.screw({ pos: [x, yBlock, zLow - 95 + dz], dir: [0, 1, 0], through: 28, receive: T, insertion: 16, type: 'deckScrew', label: 'staple block–front board' });
   b.end();
   b.hardware({ id: 'hasp', pos: Q(0, 0, -zs + 45), n: dir.map((v) => -v), as: [0, 0, -1], size: [140, 40, 4], label: 'hasp', explanation: 'hinge part on the skirt, staple on the block; close it with a padlock' });
   b.article('padlock', 1, 'for the hasp');
@@ -144,7 +151,7 @@ function checks(k) {
   b.infoLine('Inside', `${p.width} × ${p.depth} × ${p.height} mm`);
   b.step('Check the well cover first: approved, whole, tight, locked and anchored. Without that, do not build this over a well.');
   b.step('Make two side frames of posts and rails, join them with the front and rear rails and check the diagonals.');
-  b.step('Screw the boards on from inside, 15 mm clear of the slab.' + (warm ? ' Cut the insulation tight into the bays and close it with the lining boards.' : ''));
+  b.step('Screw the boards on from inside, 15 mm clear of the slab. Bolt the block for the padlock to the front, with the nuts inside.' + (warm ? ' Cut the insulation tight into the bays and close it with the lining boards.' : ''));
   b.step('Make the lid upside down: ledges, then the boarding, the skirt and the EPDM with its drip edge.' + (warm ? ' Glue the insulation between the ledges.' : ''));
   b.step('Set the house on its slab, fix the brackets, hang the lid on the hinges and fit the stays, the hasp and the padlock.');
 }

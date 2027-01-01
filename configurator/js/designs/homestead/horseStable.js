@@ -3,6 +3,7 @@
 // Sizes: SJVFS 2021:30 (reprint of 2019:17) ch. 3 § 17–18 and table 1; bars at most 50–60 mm apart, planks 40 mm and solid up to 0.8 × withers:
 // German guidelines (BMELV); a kick gives up to 8.7 kN and walls should take 350 J (SLU, epsilon 8162). All read 2026-12-31.
 import { axes } from '../../blocks/basis.js';
+import { orderHouseFixings } from '../../blocks/houseFixings.js';
 import { fixMatParameter, number } from '../../blocks/parameters.js';
 import { boxShape, roundShape } from '../../blocks/roundShape.js';
 import { template } from '../../language.js';
@@ -42,7 +43,7 @@ export default {
     
   ],
   groups: () => ['structural'],
-  fixMat: () => 'galvanised',
+  fixMat: () => 'hotDipGalvanised',     // an unheated, damp building that is washed out
   build(p, b) {
     const k = layout(p, b);
     for (let i = 0; i <= k.n; i++) post(k, i);
@@ -50,7 +51,7 @@ export default {
     for (let i = 0; i < k.n; i++) front(k, i);
     overhead(k);
     for (let i = 0; i < k.n; i++) boxDoor(k, i);
-    report(k); strength(k); advice(k);
+    orderHouseFixings(b); report(k); strength(k); advice(k);
   },
 };
 
@@ -125,8 +126,10 @@ function post(k, i) {
     screw(b, 'structuralScrew5', [xm + s * e, T, z], [0, -1, 0], T, T, 35, 'post piece–post front piece');
     screw(b, 'structuralScrew5', [xm - s * e, 2 * T, z], [0, -1, 0], T, T, 35, 'post piece–post piece');
   }
-  if (wall) for (const [f, dy] of [[0.06, 22], [0.35, 66], [0.65, 22], [0.94, 66]]) b.hole({ pos: [wall < 0 ? r : l, dy, f * zt], dir: [wall, 0, 0], d: 10, L: END, label: 'frame screw 10 × 160 into the wall of the building' });
-  else b.hardware({ id: 'footingAnchor40', pos: [l, YO + 21, 45], n: [-1, 0, 0], as: [0, 0, 1], size: [90, 40, 2.5], label: 'floor anchor', explanation: 'beside the post in the recess of the front: 4 anchor screws 5 × 35 in the wood, 1 concrete screw 10 × 80 in the floor' });
+  if (wall) for (const [f, dy] of [[0.06, 22], [0.35, 66], [0.65, 22], [0.94, 66]]) { b.hole({ pos: [wall < 0 ? r : l, dy, f * zt], dir: [wall, 0, 0], d: 10, L: END, label: 'frame screw 10 × 160 into the wall of the building' }); }
+  else {
+    b.hardware({ id: 'footingAnchor40', pos: [l, YO + 21, 45], n: [-1, 0, 0], as: [0, 0, 1], size: [90, 40, 2.5], label: 'floor anchor', explanation: 'beside the post in the recess of the front: 4 anchor screws 5 × 35 in the wood, 1 concrete screw 10 × 80 in the floor' });
+  }
   b.end();
 }
 
@@ -135,9 +138,9 @@ function partition(k, { x }) {
   const { b, D, zt, zc, rows, BW, bs, p } = k, A = axes(b, { o: [x, 0, 0] }), y0 = YI, y1 = D - T;
   b.begin('Partition', 'wall post, guides, loose planks, capping and bars');
   A.block('Partition wall post', '45x145', [-HALF, y1, 0], [HALF, D, zt + T], { remark: 'plumb against the wall of the building' });
-  for (const [u, z] of [[-40, 0.05], [40, 0.05], [0, 0.35], [0, 0.65], [-40, 0.93], [40, 0.93]]) b.hole({ pos: A.p(u, y1, z * zt), dir: [0, 1, 0], d: 10, L: T, label: 'frame screw 10 × 120 into the wall of the building' });
+  for (const [u, z] of [[-40, 0.05], [40, 0.05], [0, 0.35], [0, 0.65], [-40, 0.93], [40, 0.93]]) { b.hole({ pos: A.p(u, y1, z * zt), dir: [0, 1, 0], d: 10, L: T, label: 'frame screw 10 × 120 into the wall of the building' }); }
   A.block('Floor sill', '45x45', [-T / 2, y0, 0], [T / 2, y1, T], { groups: ['pressureTreated'], remark: 'on a strip of roofing felt' });
-  for (let j = 0, m = Math.max(1, Math.ceil((y1 - y0 - 300) / 700)); j <= m; j++) b.hole({ pos: A.p(0, y0 + 150 + (j * (y1 - y0 - 300)) / m, T), dir: [0, 0, -1], d: 8, L: T, label: 'concrete screw 10 × 80 into the floor' });
+  for (let j = 0, m = Math.max(1, Math.ceil((y1 - y0 - 300) / 700)); j <= m; j++) { b.hole({ pos: A.p(0, y0 + 150 + (j * (y1 - y0 - 300)) / m, T), dir: [0, 0, -1], d: 8, L: T, label: 'concrete screw 10 × 80 into the floor' }); }
   const zs = (m) => Array.from({ length: m + 1 }, (_, j) => 70 + (j * (zc - 140)) / m);
   for (const s of [-1, 1]) for (const [ya, back] of /** @type {[number, boolean][]} */ ([[y0, false], [y1 - 70, true]])) {
     const u = s * (T / 2 + 1);
@@ -303,6 +306,8 @@ function strength(k) {
 
 function report(k) {
   const { b, p, c, w, d, D, H, zt, zh, zc, lines, n, door, area, side } = k, xa = lines[0].l, xb = lines[n].r, out = YO - (k.sliding ? RUN + 2 * T : 0);
+  const anchors = b.hardwareItems.filter((h) => h.id === 'footingAnchor40').length;
+  b.article('concreteScrew', b.holes.filter((h) => h.label.startsWith('concrete screw')).length + anchors, 'sills and floor anchors to the floor');
   b.article('stableTube', Math.ceil(k.bars * 10) / 10, 'sawn to length, edges filed smooth; loose in the holes');
   b.infoLine('Outside dimension (W × D × H)', `${Math.round(xb - xa)} × ${Math.round(D - out)} × ${H} mm`);
   b.infoLine('Box, clear', `${w} × ${d} mm = ${((w * d) / 1e6).toFixed(1)} m²`);
@@ -320,10 +325,10 @@ function report(k) {
   b.size('side', [0, out, 0], [0, D, 0], 'h', 'lower', 1);
   b.step('Mark the row on the floor: the front line, the middle of every partition, the diagonals. Find out what the floor and the walls are made of and choose the anchors for it.');
   b.step('Screw every post together from its three pieces, with the shorter piece at the front. Set the posts plumb with a temporary brace and anchor them to the floor and the wall.');
-  b.step('Lay the header on the short post pieces and the jambs, screw it to the posts and the long jamb pieces, and lay the top plate flat on top of it.');
   b.step('Partitions: wall post and floor sill first, then the guides. Drop the planks in from above, with three steel pins between every two planks. Screw the capping on.');
-  b.step('Drill the holes for the bars in the capping and in the rail above it at the same time, so they line up. Set the bars in the capping, lower the partition tie over them and screw it down.');
-  b.step('Close the front beside the door: battens on the post and the jamb, planks from the bottom up, screwed from the aisle, then the capping. The bars go in from below, while the capping is still loose.');
+  b.step('Fronts: bolt the jamb pieces together and anchor them to the floor. Screw the battens on the post and the jamb, the planks from the bottom up from the aisle, then the capping.');
+  b.step('Drill the holes for the bars in the cappings and in the rails that come above them at the same time, so they line up. Set the bars in the cappings of partitions and fronts.');
+  b.step('Lay the header on the short post pieces and the jambs and screw it on. Lower the top plate over the bars of the fronts and the ties over those of the partitions, and screw them down.');
   b.step(k.sliding ? 'Make the doors flat on the floor. Bolt the rail level to the header, hang the door on its rollers, fit both stops, the floor guide and the latches.' : 'Make the doors flat on the floor, hang them on three hinges with 8 mm of room on both sides, and fit the latches.');
   b.step('Round over every edge a horse can reach, fix the steel angle on the cappings, file the screw heads smooth and feel along everything with your bare hand.');
   if (c.kg > 650) b.infoLine('Planks', '45 × 195 mm, for a heavy horse');

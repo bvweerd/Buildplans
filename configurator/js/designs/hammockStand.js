@@ -1,6 +1,8 @@
 // Hammock stand: a double base beam on two cross feet, leaning posts and struts between the beam planks, all bolted. The height
 // of the hooks follows from the angle of the ropes, because the pull on the posts does too.
 import { clip, norm, rad } from '../core/geo.js';
+import { leverGeometry, leverInfo, leverParameters, leverStep, leverWheels } from '../blocks/leverWheel.js';
+import { balance } from '../blocks/moving.js';
 import { finishParameter, fixMatParameter, number } from '../blocks/parameters.js';
 
 const PW = 95, BT = 45, BH = 145, Z0 = PW, LEAN = 12, SEAT = 450;
@@ -15,6 +17,7 @@ export default {
     { id: 'people', label: 'For', group: 'Load', type: 'choice', defaultValue: 'two', options: [{ value: 'one', label: 'one person (up to 120 kg)' }, { value: 'two', label: 'two people (up to 200 kg together)' }] },
     { id: 'ropeAngle', label: 'Angle of the ropes', group: 'Dimensions', type: 'number', unit: '°', min: 25, max: 35, step: 1, defaultValue: 30, hint: '30° lies best; flatter pulls much harder on the posts' },
     number('footWidth', 'Width of the cross feet', 1000, 1600, 1300, { hint: 'wider = steadier when you get in' }),
+    ...leverParameters('Standing on its feet'),
     fixMatParameter('hotDipGalvanised'), finishParameter('woodOil'),
   ],
   groups: () => ['pressureTreated'],
@@ -25,7 +28,9 @@ export default {
     const Xb = g.foot + 260;
     for (const s of [-1, 1]) side(b, { s, g, W: p.footWidth / 2, foot: g.foot });
     base(b, { Xb, g });
-    hammock(b, p.span / 2 - 5, zh);
+    // pair beside the middle of the base: the far end hardly has to be lifted, and with one end on the ground it cannot tip over
+    const m = balance(b), lever = p.wheels === 'lever' ? leverGeometry({ along: 0, dir: 1, faces: [[-PW / 2 - BT, -1], [PW / 2 + BT, 1]], pivot: [-60, Z0 + 105], pegZ: Z0 + 40, lift: 80, width: p.footWidth, rope: false }) : null;
+    if (p.position !== 'moving' || !lever) hammock(b, p.span / 2 - 5, zh);
     b.article('carabiner', 2, 'between the eye bolts and the rings of the hammock');
 
     b.bending({ name: 'Post above the strut (pull of the hammock)', L: top, t: PW, w: PW, P: across, kind: 'cantilever' });
@@ -35,7 +40,12 @@ export default {
     b.infoLine('Outside dimension (L × W × H)', `${Math.round(2 * Math.max(Xb, g.xMax))} × ${p.footWidth} × ${Math.round(g.zMax)} mm`);
     b.infoLine('Height of the hooks', `${zh} mm: with ropes at ${p.ropeAngle}° the middle of the hammock hangs at ± ${SEAT} mm`);
     b.infoLine('Pull on each hook', `${(T / 1000).toFixed(1)} kN (${Math.round(T / 10)} kg) along the rope, ${(H / 1000).toFixed(1)} kN of it horizontal`);
-    texts(b, p, { g, zh, Xb });
+    if (lever) {
+      b.bending({ name: 'Base beam at the pin holes of the lever wheels', L: p.span, t: BH, w: BT, n: 1.6, P: (4 * H * (zh - Z0 - BH / 2)) / p.span });
+      leverInfo(b, lever, m, g.foot);
+    }
+    texts(b, p, { g, zh, Xb, lever });
+    if (lever) leverWheels(b, lever, { moving: p.position === 'moving', store: [-600, p.footWidth / 2 + 300] });
   },
 };
 
@@ -64,7 +74,7 @@ function side(b, { s, g, W, foot }) {
     b.screw({ pos: at(q, y), dir: dir([-g.m[0], -g.m[1]]), through: PW, receive: 90, insertion: 45, type: 'structuralScrew6', label: 'post–strut' });
   }
   // eye bolt right through the post, square to it
-  b.hardware({ id: 'liftingEye', pos: at(g.face, 0), n: dir([-g.m[0], -g.m[1]]), as: dir(g.u), size: [40, 40, 4], label: 'eye bolt', explanation: 'M12 through the post, large washer and nut on the outside' });
+  b.hardware({ id: 'eyeBolt140', pos: at(g.face, 0), n: dir([-g.m[0], -g.m[1]]), as: dir(g.u), size: [40, 40, 4], label: 'eye bolt', explanation: 'M12 through the post, large washer and nut on the outside' });
   b.hole({ pos: at(g.face, 0), dir: dir(g.m), d: 13, L: PW, label: 'hole Ø13 for the eye bolt' });
   b.end();
   b.block({ name: 'Cross foot', section: '95x95', min: [s * foot - PW / 2, -W, 0], max: [s * foot + PW / 2, W, PW], chamfer: { direction: [0, 0, 1], size: 45 }, remark: 'upper corners bevelled 45°' });
@@ -88,7 +98,8 @@ function base(b, { Xb, g }) {
   }
 }
 
-function texts(b, p, { g, zh, Xb }) {
+function texts(b, p, { g, zh, Xb, lever }) {
+  if (lever) b.message('info', 'Take the hammock off before you put the lever wheels on, and never use it while the stand is on its wheels. Keep fingers and feet away from the cross feet when it comes down, and take the levers off at once.');
   b.message('info', `Hang the hammock with its ropes at about ${p.ropeAngle}°: hang it higher or tighter and the pull grows fast (at 15° twice as much as at 30°). A hammock with spreader bars hangs flatter and tips more easily: choose a Mexican or Brazilian one.`);
   b.message('info', 'Stand it on level, firm ground or paving. Sit down in the middle first; no jumping or standing up in the hammock, and no hard surface or sharp objects under it. Tighten the bolts again after a few weeks: timber shrinks.');
   b.message('warning', 'Safety: check the eye bolts, carabiners and ropes every spring. For children: only with an adult nearby, because a hammock can turn over.');
@@ -102,5 +113,10 @@ function texts(b, p, { g, zh, Xb }) {
   b.step('Screw each strut to its post from the outside, drill Ø13 for the eye bolt square through the post and fit it with a large washer.');
   b.step('Lay one base plank flat, lay both posts with their struts on it at the drawn places and the second plank on top; drill Ø11 through all three and fit the carriage bolts.');
   b.step('Turn the frame upright with two people, set it on the cross feet and screw the planks from above to the feet with 8 mm screws.');
+  if (lever) {
+    b.step('Drill two holes Ø20 square through each base plank at the drawn places, clear of the bolts, and press plugs into both sides.');
+    leverStep(b, lever);
+    b.step('To move the stand: put the two lower pins through the planks first, they are the stops. Hang a lever on each side with its pin, the handles leaning to the left, and secure the pins with their linch pins. Pull the handles up and to the right until the levers rest against the stops. Lift the right-hand end a little by its post and pull.');
+  }
   b.step('Hang the hammock with the carabiners and load it carefully with the full weight before you trust it.');
 }

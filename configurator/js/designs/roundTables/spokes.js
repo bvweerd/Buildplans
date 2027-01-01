@@ -49,10 +49,11 @@ export function spokeTable({ id, name, sv, category, description, std, range, se
         b.glue(1);
       }
 
+      const cleats = hr > 80 ? A.map((a) => cornerCleat(a, { u0: 60, u1: Math.round(ut - wh + 12), v: T, z, outside: false, receive: T })) : [];
       roundTop(b, { R, z, section: p.topSection, glued: true });
-      for (const a of A) {
+      for (const [i, a] of A.entries()) {
         if (hr > 80) {
-          const c = cornerCleat(a, { u0: 60, u1: Math.round(ut - wh + 12), v: T, z, outside: false, receive: T });
+          const c = cleats[i];
           for (const f of [0.2, 0.8]) c.lower(60 + f * (ut - wh - 48), { receive: tt, label: 'top–corner cleat (from below, in a slotted hole)' });
         } else for (const u of [68, Lr - 18]) {
           const ins = Math.min(tt - 7, 20), up = u > ut ? 0.3 * hr : 0;

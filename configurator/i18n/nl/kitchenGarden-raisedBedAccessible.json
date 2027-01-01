@@ -2,6 +2,7 @@
 "Bottom slat under wet soil":"Bodemlat onder natte aarde",
 "a stretcher":"een brancard",
 "Gap between the slats":"Spleet tussen de latten",
+"Glue the footrest and rear stretcher together with the aprons between the side frames":"Lijm de voetsteun en de achterste regel samen met de bovenregels tussen de zijframes",
 "rear stretcher":"achterste tussenregel",
 "Rear stretcher":"Achterste tussenregel",
 "side stretcher":"zijtussenregel",
@@ -10,7 +11,6 @@
 "Stretcher":"Tussenregel",
 "armrests":"armleuningen",
 "top {0} deep at {1} mm":"boven {0} diep op {1} mm",
-"on a paving slab":"op een stoeptegel",
 "lower {0} deep at {1} mm":"onder {0} diep op {1} mm",
 "over the whole length":"op de hele lat",
 "between the armrests":"tussen de leuningen",
@@ -86,4 +86,6 @@
 "Width of a place":"Breedte van een plaats",
 "level in both directions":"waterpas in beide richtingen",
 "Mark out the six posts with equal diagonals, clear of the roots, and dig holes {0} mm deep with {1} mm of gravel.":"Zet de zes palen uit met gelijke diagonalen, vrij van de wortels, en graaf gaten van {0} mm diep met {1} mm grind.",
-"Back stretcher":"Achterregel"}
+"Back stretcher":"Achterregel",
+"head let in flush":"kop vlak ingelaten",
+"At the end frames let the bolt heads into the outside of the legs: the end boards lie over them.":"Laat bij de eindframes de boutkoppen in de buitenkant van de poten in: de kopplanken komen eroverheen."}

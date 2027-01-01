@@ -127,9 +127,9 @@ export function gluedPanel(b, { name, section, x0, x1, y0, y1, z, title = 'Shelf
 }
 
 /** Hole through a steel tube with a screw into the wall. pos: on the face away from the wall, dir: to the wall. */
-export function wallScrew(b, { pos, dir, through }) {
+export function wallScrew(b, { pos, dir, through, id = 'wallScrew8', label = 'wall screw 8 mm with washer' }) {
   b.hole({ pos, dir, d: 9, L: through, label: 'hole Ø9 for the wall screw' });
-  b.hardware({ id: 'wallScrew8', pos, n: mul(dir, -1), as: [1, 0, 0], size: [16, 16, 5], label: 'wall screw 8 mm with washer', explanation: 'into a stud, or with a plug in masonry' });
+  b.hardware({ id, pos, n: mul(dir, -1), as: [1, 0, 0], size: [16, 16, 5], label, explanation: 'into a stud, or with a plug in masonry' });
 }
 
 /** Hole through a steel foot plate with an anchor into a concrete floor. pos: top of the plate. */

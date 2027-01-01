@@ -8,7 +8,6 @@
 "Bolt the two arms beside the uprights and screw the shelf boards on.":"Bulta fast de två armarna bredvid stolparna och skruva på hyllbrädorna.",
 "Close the turning bar and drill the hole for the pin through both upper rails and the bar at once.":"Stäng den rörliga halsregeln och borra hålet för sprinten genom båda överreglarna och regeln samtidigt.",
 "Horned animals need a wider gate opening above the neck: leave the turning bar fully open when the head goes through.":"Behornade djur behöver en vidare öppning ovanför halsen: ha den rörliga regeln helt öppen när huvudet går igenom.",
-"Lay the two uprights on two rails, put the neck bars between them and screw the other two rails on.":"Lägg de två stolparna på två reglar, sätt halsreglarna emellan och skruva på de andra två reglarna.",
 "Let the animal walk on and eat a few days before you close the gate.":"Låt djuret gå upp och äta några dagar innan du stänger grinden.",
 "Measure the neck of your own animal just behind the ears: the bars must stop the head, not touch the throat.":"Mät halsen på ditt eget djur precis bakom öronen: reglarna ska stoppa huvudet, inte röra strupen.",
 "Never leave an animal alone in the gate.":"Lämna aldrig ett djur ensamt i grinden.",
@@ -23,7 +22,6 @@
 "Stand the stand against a wall on the side where you do not milk.":"Ställ pallen mot en vägg på den sida där du inte mjölkar.",
 "a rubber mat gives more grip but keeps the wood wet.":"en gummimatta ger bättre grepp men håller träet blött.",
 "an old or heavily pregnant animal needs it lower":"ett gammalt eller högdräktigt djur behöver den lägre",
-"closed by the turning bar and a pin":"stängs med den rörliga regeln och en sprint",
 "dairy goat":"mjölkget",
 "dwarf goat":"dvärgget",
 "four legs in a ring of rails under the deck":"fyra ben i en ring av reglar under däcket",
@@ -41,4 +39,7 @@
 "{0}–{1} mm to milk from a stool":"{0}–{1} mm för att mjölka från en pall",
 "Hooves":"Klövar",
 "Horned animals":"Djur med horn",
-"the box plus {0} mm on both sides":"boxen plus {0} mm på båda sidor"}
+"the box plus {0} mm on both sides":"boxen plus {0} mm på båda sidor",
+"hole Ø{0} for the pin":"hål Ø{0} för sprinten",
+"with the turning bar open":"med den vridbara bommen öppen",
+"Lay the two uprights on two rails, put the neck bars between them, the fixed one against its upright, and screw the other two rails on.":"Lägg de två ståndarna på två reglar, lägg halsbommarna mellan dem, den fasta mot sin ståndare, och skruva på de andra två reglarna."}

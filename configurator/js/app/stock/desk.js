@@ -2,6 +2,7 @@
 import { openBuilt } from './built.js';
 import { Finder } from './finder.js';
 import { StockPanel } from './panel.js';
+import { TypingBox } from './typing.js';
 import { t } from '../markup.js';
 import { onOtherTab } from '../host.js';
 
@@ -18,18 +19,17 @@ export class StockDesk {
   constructor(state, app) {
     this.state = state; this.app = app;
     const { stock: store } = state, cat = () => state.cat, find = () => this.finder.open(), made = () => this.made();
-    this.finder = new Finder({ store, cat, type: (text) => { store.type(text); }, choose: (id) => { if (id !== state.design.id) app.choose(id); } });
+    this.finder = new Finder({ store, cat, choose: (id) => { if (id !== state.design.id) app.choose(id); } });
     this.panel = new StockPanel({ store, cat, notice: app.notice, made, find, scan: RECEIPT ? () => this.scan() : null });
-    this.box = $('#stock'); this.box.value = store.text;
+    this.box = new TypingBox($('#stock'), store);
     if (store.items.length) $('#stockBlock').open = true;
-    this.box.addEventListener('input', () => store.type(this.box.value));
-    this.box.addEventListener('change', () => store.endTyping());
+    $('#stock').addEventListener('input', () => this.box.book());
+    $('#stock').addEventListener('change', () => this.box.end());
     $('#stockOpen').addEventListener('click', () => this.panel.open());
     for (const b of ['#stockFind', '#designFind']) $(b).addEventListener('click', find);
     $('#stockMade').addEventListener('click', made);
-    store.onChange(() => {
-      if (this.box !== document.activeElement) this.box.value = store.text;
-      this.panel.draw(); app.plan();
+    store.onChange((how) => {
+      this.box.show(); this.finder.changed(how); this.panel.draw(); app.plan();
     });
     onOtherTab((key) => store.changed(key));
   }

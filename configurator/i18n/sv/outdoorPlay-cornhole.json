@@ -1,6 +1,5 @@
 {"round the top corner":"runda det övre hörnet",
 "official size":"officiellt mått",
-"Bolt them inside the frame with a washer between, and screw the cross bar between them.":"Skruva fast dem med bult innanför ramen med en bricka emellan, och skruva tvärslån mellan benen.",
 "centre {0} mm below the top edge":"centrum {0} mm under överkanten",
 "cm of strong cotton with {0} to {1} g of maize or plastic granules.":"cm av kraftig bomull med {0} till {1} g majs eller plastgranulat.",
 "foot sawn along the ground":"foten sågad längs marken",
@@ -10,7 +9,6 @@
 "Have the plywood sawn to size.":"Låt såga plywooden till rätt mått.",
 "Maize attracts mice":"Majs lockar möss",
 "Mark the centre of the hole {0} mm below the top edge, in the middle, and saw Ø{1} with a jigsaw or hole saw":"Märk hålets centrum {0} mm under överkanten, i mitten, och såga Ø{1} med sticksåg eller hålsåg",
-"Open the legs against the top rail and check that the top edge is {0} mm high.":"Fäll ut benen mot den övre regeln och kontrollera att överkanten är {0} mm hög.",
 "Paint your own pattern before the last coat.":"Måla ditt eget mönster före sista lagret.",
 "point on the board, {0} points through the hole, and the points of the teams cancel each other out.":"poäng på brädan, {0} poäng genom hålet, och lagens poäng tar ut varandra.",
 "round the top corner so it turns":"runda det övre hörnet så att det kan svänga",
@@ -31,4 +29,6 @@
 "official":"officiellt",
 "to practise":"för träning",
 "Two sloping boards with a hole for the bean bag game cornhole, in the official size, with folding legs so they store flat.":"Två lutande brädor med hål för kastspelet cornhole, i officiell storlek, med fällbara ben så att de förvaras platt.",
-"from the front edge":"från framkanten"}
+"from the front edge":"från framkanten",
+"Bolt them inside the frame with a washer between and a wing nut inside, and screw the cross bar between them.":"Bulta fast dem innanför ramen med en bricka emellan och en vingmutter på insidan, och skruva tvärslån mellan dem.",
+"Open the legs against the top rail, tighten the wing nuts and check that the top edge is {0} mm high.":"Fäll ut benen mot överregeln, dra åt vingmuttrarna och kontrollera att överkanten är {0} mm hög."}

@@ -3,6 +3,8 @@
 // 2026-12-26). They give no distance between bars; the gap here is our own choice: a muzzle goes in, a head or horn does not.
 import { axes, bevelledSurface, distribution } from '../blocks/basis.js';
 import { fits } from '../blocks/beam.js';
+import { leverGeometry, leverInfo, leverParameters, leverStep, leverWheels } from '../blocks/leverWheel.js';
+import { balance } from '../blocks/moving.js';
 import { finishParameter, number, snowParameter } from '../blocks/parameters.js';
 import { dripEdge, roofArticles, roofCovering } from '../blocks/roof.js';
 import { rad } from '../core/geo.js';
@@ -23,7 +25,7 @@ export default {
     number('length', 'Length', 1200, 2400, 1800, { step: 50 }),
     number('height', 'Height of the hay box', 950, 1250, 1050, { hint: 'top of the slats above the ground; higher for goats' }),
     number('gap', 'Largest gap between the slats', 40, 60, 50, { step: 5, hint: 'narrower wastes less hay; never wider than 60 mm for horned animals and lambs' }),
-    snowParameter(), finishParameter('none'),
+    snowParameter(), ...leverParameters('Standing on its runners'), finishParameter('none'),
   ],
   groups: () => ['structural', 'panel', 'deckingBoards_spruce'],
   fixMat: () => 'hotDipGalvanised',
@@ -33,7 +35,14 @@ export default {
     const q = (snowShape(PITCH) * Number(p.snow) + 0.25) * 1e-3 * (PO + OVER), Ls = 2 * X - PX;
     const hp = [95, 120, 145].find((h) => fits(h, S, Ls, q, 1.5, { grade: shopGrade(h, S, true), fmd: bendingStrength({ t: h, w: S, duration: 'medium', serviceClass: 3, outdoor: true }) })) ?? 145;
     const k = { b, p, X, ta, ca, sa, zt, zr, q, hp, Ls, yr: 700 };
-    feet(k); trough(k); hayBox(k); roof(k); report(k);
+    feet(k); trough(k); hayBox(k); roof(k);
+    const m = balance(b);
+    // pair on the trough sides beside the middle: with one end on the ground it cannot tip over;
+    // the handle stays under the eaves and, leaning 43° at the start, clear of the left-hand post
+    k.lever = p.wheels === 'lever' ? leverGeometry({ along: 0, dir: 1, faces: [[-YP, -1], [YP, 1]], past: 7, pivot: [-38, Z_RIM + 135], pegZ: Z_RIM + 32, lift: 80, handle: Math.min(900, zr(PO) - Z_RIM - 155, (X - PX - 110) / 0.68), width: 2 * k.yr }) : null;
+    if (k.lever) leverInfo(b, k.lever, m, X - PX / 2);
+    report(k);
+    if (k.lever) leverWheels(b, k.lever, { moving: p.position === 'moving', store: [-600, k.yr + 300] });
   },
 };
 
@@ -136,12 +145,13 @@ function report(k) {
   b.bending({ name: 'Roof plate (snow)', L: k.Ls, t: k.hp, w: S, P: 0.625 * k.q * k.Ls, duration: 'medium' });
   b.bending({ name: 'Roof boards (snow)', L: 2 * YP, t: TB, w: 1000, P: 0.625 * (k.q / (PO + OVER)) * 1000 * 2 * YP, duration: 'medium' });
   b.tilt({ name: 'animals push with 45 kg against the top of the hay box', P: 450, armLoad: zt, armWeight: yr, advice: 'Peg the runners to the ground.' });
-  b.article('groundPeg', 4, 'one at every end of the runners, driven in beside them and screwed on: the wind can lift or tip an empty rack');
+  b.anchorScrews(16); b.article('groundPeg', 4, 'one at every end of the runners, driven in beside them and screwed on: the wind can lift or tip an empty rack');
   b.infoLine('Outside dimension (L × W × H)', `${2 * x1} × ${Math.round(Math.max(2 * yr, ye - ya))} × ${Math.round(zTop)} mm`);
   b.infoLine('Eating places', `${once} animals at once (${a.m.toFixed(2)} m each, both sides)`);
   b.infoLine('Gap between the slats', `${Math.round(gap)} mm, the same everywhere`);
   b.infoLine('Hay', `approx. ${kg} kg of loose hay, filled over the high side: opening ${Math.round(plateZ(k, -1) - zt)} mm`);
   b.message('info', 'Heads and horns: a gap of 40–60 mm lets a muzzle in and keeps the head out. The rules we read give no number; this is our own choice. Check with your smallest lamb or kid and the thinnest horn, and never leave out a slat.');
+  if (k.lever) b.message('info', 'Move the rack only when it is empty and the animals are in another field. Take the levers and pins away straight after, press the plugs into the holes and peg the runners to the ground again.');
   b.message('info', 'Hang no hay net in or beside the rack: feet and horns get caught in it.');
   b.message('info', 'Place it level on paving slabs or gravel, at least 2 m clear of walls on both long sides (SJVFS 2023:34 for sheep). Clean the trough every day: wet or mouldy hay makes animals ill.');
   b.message('info', 'All timber is untreated because animals gnaw on it. Use no paint or oil where they can reach.');
@@ -157,7 +167,13 @@ function report(k) {
   b.step('Screw the bearers between the trough sides and the floor boards on them, 3 mm apart.');
   b.step('Round the edges of the slats. Lay both rails of each side flat on the floor and screw the slats on with a spacer between them. Screw the sides to the trough floor from below.');
   b.step('Bolt the trough between the end frames and screw the top rails on their supports.');
+  if (k.lever) b.step('Drill two holes Ø20 square through each trough side at the drawn places and press plugs into both sides.');
   b.step('Screw the end boards on. Feel along every edge with your hand: no splinter, screw point or sharp corner where animals eat.');
   b.step('Bolt the roof plates to the posts, screw the boards on down the slope and nail on the drip edge and the roofing felt.');
   b.step('Set the rack level, drive the pegs in at the ends of the runners and screw them on.');
+  if (k.lever) {
+    leverStep(b, k.lever);
+    b.step('To move the rack with two people: pull the pegs out and take the plugs out. Put the two lower pins through the trough sides first, they are the stops. Hang a lever on each side with its pin, the handles leaning to the left, and secure the pins with their linch pins. Pull the handles up and to the right until the levers rest against the stops.');
+    b.step('Lay the rope round the two posts at the right-hand end, under the trough, lift that end a little and pull; the other person steadies the rack. Go straight up or down a slope, never across it.');
+  }
 }

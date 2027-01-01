@@ -4,16 +4,16 @@
 // bendable polycarbonate 10 mm with H-profiles on the arches.
 // Axes: x = length (0 … L), y = width (0 … B), z = height; the arches stand in planes x = const.
 // Concept: docs/polytunnel-concept.md. The structure (loads, structural system, arch and block pattern) is in structure.js; here the parameters
-// and the choice of the arch, then the parts in building order: foundation.js (sill, footings) → arches.js (arches, purlins, ridge) →
-// support.js (tie or support rows) → cladding.js (side wall) → facades.js (end walls) → cladding.js (roof, roll-up motor, wind bracing) →
+// and the choice of the arch, then the parts in building order: foundation.js (sill, footings) → arches.js (arches, ridge) →
+// support.js (tie or support rows) → arches.js (purlins) → cladding.js (wind bracing, side wall, roll tubes) → facades.js (end walls) → cladding.js (roof, roll-up motor) →
 // info.js (anchoring, sizes, info, steps). Every part gets the shared sizes in `k` and returns what the next ones need.
 import { finishParameter, fixMatParameter, speciesParameter, snowParameter, windParameter, normParameter } from '../../blocks/parameters.js';
 import { CLADDING, BX, SPACING, MAT, PC_B, chooseArch, sheetLength } from './structure.js';
 import { solePlate, foundation } from './foundation.js';
-import { arches, purlins, ridge, purlinSurfaces } from './arches.js';
+import { arches, purlins, ridge, purlinSurfaces, ridgePurlin } from './arches.js';
 import { collarTie, supportRows } from './support.js';
 import { facadeSizes, endWalls } from './facades.js';
-import { sideWall, roofCladding, rollMotor, bracing } from './cladding.js';
+import { sideWall, roofCladding, rollMotor, bracing, rollTubes } from './cladding.js';
 import { strength, info } from './info.js';
 
 export const polytunnel = {
@@ -63,17 +63,20 @@ export const polytunnel = {
     Object.assign(k, solePlate(b, p, k));
     Object.assign(k, foundation(b, p, k));
     Object.assign(k, arches(b, p, k));
-    Object.assign(k, purlins(b, p, k));
+    // ridge joint and cross tie on the floor, then the support rows; purlins and wind bracing once the arches stand
     Object.assign(k, ridge(b, p, k));
     Object.assign(k, collarTie(b, p, k));
     Object.assign(k, supportRows(b, p, k));
+    Object.assign(k, purlins(b, p, k));
+    ridgePurlin(b, p, k);
+    bracing(b, p, k);
     Object.assign(k, purlinSurfaces(b, p, k));
     Object.assign(k, sideWall(b, p, k));
+    rollTubes(b, p, k);
     Object.assign(k, facadeSizes(b, p, k));
     endWalls(b, p, k);
     Object.assign(k, roofCladding(b, p, k));
     Object.assign(k, rollMotor(b, p, k));
-    Object.assign(k, bracing(b, p, k));
     Object.assign(k, strength(b, p, k));
     Object.assign(k, info(b, p, k));
   },

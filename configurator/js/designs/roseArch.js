@@ -2,7 +2,7 @@
 // small gable. Calculated as if it were completely overgrown, because then the wind pushes against a wall of leaves.
 import { rad } from '../core/geo.js';
 import { knee } from '../blocks/brace.js';
-import { digIn, groundPost } from '../blocks/groundPost.js';
+import { digIn, groundPost, postConcrete } from '../blocks/groundPost.js';
 import { finishParameter, fixMatParameter, number, WIND_QP, windParameter } from '../blocks/parameters.js';
 import { bendingStrength, GAMMA_D } from '../core/strength.js';
 
@@ -30,7 +30,7 @@ export default {
     for (const s of [-1, 1]) sidePanel(k, s);
     for (const s of [-1, 1]) beam(k, s);
     if (gable) gableTop(k); else flatTop(k);
-    b.article('concreteFooting', 4, `one per post, ${dg} mm deep on 100 mm of gravel`);
+    postConcrete(b, 4, { dg, r: P > 70 ? 125 : 100, size: `${P}x${P}` });
     b.bending({ name: 'Post (storm on the overgrown arch)', L: w.lever, t: P, w: P, n: 4, P: w.F, kind: 'cantilever', duration: 'instantaneous' });
     b.bending({ name: 'Beam (wet growth and snow, 60 kg)', L: p.width + P, t: BH, w: S, P: 600, duration: 'medium' });
     if (!w.ok) b.message('warning', 'At this windy place an overgrown arch of this size is too much for posts of 95 × 95: prune the growth back in autumn, or choose a smaller arch.');

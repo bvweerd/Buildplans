@@ -1,9 +1,10 @@
 // Mailbox stand (brevlådeställ): boards on two or three posts for one or more mailboxes, with a small roof.
 import { bevelledSurface, distribution } from '../blocks/basis.js';
+import { digIn, footing, postConcrete } from '../blocks/groundPost.js';
 import { WOOD_OUTSIDE_PANEL, finishParameter, fixMatParameter, number, snowParameter, speciesParameter } from '../blocks/parameters.js';
 import { smallRoof } from '../blocks/postBox.js';
 
-const P = 95, SHOE = 50, OPENING = 60;                   // post, post foot above the ground, opening of the mailbox below its top
+const P = 95, OPENING = 60;                              // post; opening of the mailbox below its top
 
 export default {
   id: 'mailboxStand', name: 'Mailbox stand', sv: 'Brevlådeställ', category: 'Yard & outdoor living', outside: true,
@@ -24,11 +25,13 @@ export default {
     const yFront = yp - tB - p.boxD, y0 = yFront - 100, y1 = P / 2 + 110, zT = (y) => zBoxTop + 300 + (yFront - y) * tan + (P + p.boxD) * tan;
     const inset = 60, nP = Math.max(2, Math.ceil((L - 2 * inset - P) / 900) + 1), xc = Array.from({ length: nP }, (_, i) => -X + inset + P / 2 + (i * (L - 2 * inset - P)) / (nP - 1));
     const zPost = p.roof ? null : zBoxTop + 40;
+    // in one line across the wind and the snow on the roof: the posts stand in the ground, a post base would bend
+    const dg = digIn(zPost ?? zT(-yp));
     for (const x of xc) {
       const ztop = (y) => zPost ?? zT(y);
-      b.part({ name: 'Post', section: '95x95', poly: [[x - P / 2, yp, SHOE], [x - P / 2, -yp, SHOE], [x - P / 2, -yp, ztop(-yp)], [x - P / 2, yp, ztop(yp)]], n: [1, 0, 0], as: [0, 0, 1], length: ztop(yp) - SHOE, remark: p.roof ? 'top cut at 10°' : 'saw the top at a slight slope, so water runs off' });
-      b.hardware({ id: 'postShoe96', pos: [x, 0, SHOE], n: [0, 0, -1], as: [1, 0, 0], size: [95, 95, 6], colour: '#555', label: 'post base', explanation: 'with the anchor rod in the wet concrete footing, post 50 mm above ground' });
-      b.article('concreteFooting', 1, 'one per post, to below the frost line');
+      b.part({ name: 'Post', section: '95x95', groups: ['pressureTreated'], poly: [[x - P / 2, yp, -dg], [x - P / 2, -yp, -dg], [x - P / 2, -yp, ztop(-yp)], [x - P / 2, yp, ztop(yp)]], n: [1, 0, 0], as: [0, 0, 1], length: ztop(yp) + dg, remark: p.roof ? `${dg} mm in the ground, top cut at 10°` : `${dg} mm in the ground; saw the top at a slight slope, so water runs off` });
+      footing(b, { x, y: 0, dg });
+      postConcrete(b, 1, { dg });
     }
     // boards behind the mailboxes, screwed on every post; the ends pass the outer posts
     b.begin('Back panel', 'boards that carry the mailboxes');
@@ -55,9 +58,10 @@ export default {
     if (p.roof) b.size('side', [0, y0, 0], [0, y1, 0], 'h', 'lower', 0);
     b.infoLine('Outside dimension', p.roof ? `${Math.round(L + 100)} × ${Math.round(y1 - y0)} × ${Math.round(zHigh)} mm` : `${Math.round(L)} × ${Math.round(P / 2 - yFront)} × ${Math.round(zHigh)} mm`);
     b.infoLine('Places', `${p.boxes} mailbox${p.boxes > 1 ? 'es' : ''} of ${p.boxB} × ${p.boxH} mm, opening at ${p.opening} mm`);
-    b.step('Cast the footings with the post bases at the distance on the drawing, in line and level.');
-    b.step('Cut the posts to length and bolt them in the post bases; check them with a level in both directions.');
-    b.step('Screw the back boards on the posts with 5 mm between them.');
+    b.bending({ name: 'Post (somebody leans on the mailboxes)', L: p.opening + 200, t: P, w: P, n: 1, P: 500, kind: 'cantilever', duration: 'short' });
+    b.step(`Cut the posts to length. Dig the holes, ${dg + 100} mm deep, and pack 100 mm of gravel in the bottom.`);
+    b.step('Lay the posts flat side by side at the distance on the drawing and screw the back boards on them with 5 mm between them.');
+    b.step('Stand the frame in the holes with two people, check it with a level in both directions, prop it and pour the concrete. Let it harden for a week.');
     if (p.roof) b.step('Bolt the roof arms beside the posts, screw on the boarding, lay the EPDM in one piece and clamp it with the drip edge.');
     b.step('Screw the mailboxes on the back boards at the same height: opening 90–110 cm above the ground. Add name and address.');
   },

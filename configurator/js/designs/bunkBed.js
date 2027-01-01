@@ -85,27 +85,27 @@ function beds(p, b, ctx) {
       const ya = s > 0 ? ym + 70 - t : -ym - 70, yb = ya + t, yi = s > 0 ? ya : yb;
       b.block({ name: 'Side beam', section: '45x145', min: [-xm, ya, z0], max: [xm, yb, z1] });
       for (const e of [1, -1]) cornerBlock(A, { from: [e * (xm - 45), yi - s * 25, z0], to: [e * xm, yi, kz], extra: { rip: 25, ripCuts: 1 }, targets: [{ dir: [0, s, 0], thickness: 45, label: 'block–side beam' }, { dir: [e, 0, 0], thickness: 70, label: 'block–upright', dry: true }] });
-      // slat rail between the corner blocks, from the inside against the side beam
+      // slat rail from the inside against the side beam; it stops short of the corner blocks, whose screws into the uprights stay free
       const yr0 = s > 0 ? yi - 45 : yi;
-      b.block({ name: 'Slat rail', section: '45x45', min: [-(xm - 45), yr0, kz - 45], max: [xm - 45, yr0 + 45, kz] });
+      b.block({ name: 'Slat rail', section: '45x45', min: [-(xm - 110), yr0, kz - 45], max: [xm - 110, yr0 + 45, kz] });
       const n = Math.max(3, Math.round(2 * xm / 400));
-      for (let i = 0; i < n; i++) b.screw({ pos: [-(xm - 45) + 60 + (i * (2 * xm - 210)) / (n - 1), s > 0 ? yr0 : yr0 + 45, kz - 22.5], dir: [0, s, 0], through: 45, receive: 45, insertion: 35, type: 'structuralScrew5', label: 'slat rail–side beam (+ glue)' });
+      for (let i = 0; i < n; i++) b.screw({ pos: [-(xm - 110) + 40 + (i * (2 * xm - 300)) / (n - 1), s > 0 ? yr0 : yr0 + 45, kz - 22.5], dir: [0, s, 0], through: 45, receive: 45, insertion: 35, type: 'structuralScrew5', label: 'slat rail–side beam (+ glue)' });
     }
     for (const e of [1, -1]) endGrain('End beam', '45x145', z0, z1, e);
     // slatted base: ± 50 mm between slats, slats up to the posts
     const ylat = ym + 25;
     for (const q of distribution(-xm, xm, wl, 50, 'equal')) {
       b.block({ name: 'Slat', section: lath, rip: q.rip, ripCuts: q.rip ? 1 : 0, min: [q.a0, -ylat, zL - tl], max: [q.a1, ylat, zL] });
-      for (const s of [1, -1]) b.screw({ fromRear: true, pos: [(q.a0 + q.a1) / 2, s * (ym + 2.5), zL], dir: [0, 0, -1], through: tl, receive: 45, type: 'woodScrew', label: 'slat–slat rail (from below)' });
+      for (const s of [1, -1]) b.screw({ fromRear: true, pos: [(q.a0 + q.a1) / 2, s * (ym + 2.5), zL], dir: [0, 0, -1], through: tl, receive: 45, type: 'structuralScrew5', label: 'slat–slat rail (from below)' });
     }
     if (upper) {
-      // guard: two rails 45x95 (openings ≤ 75 mm), interrupted at the ladder
-      const hV = zRail - z1, nR = Math.max(1, Math.ceil((hV - 75) / (95 + 75))), g = (hV - nR * 95) / nR;
-      const rr = Array.from({ length: nR }, (_, i) => [z1 + g + i * (95 + g), z1 + g + i * (95 + g) + 95]);
+      // guard: rails 45x70 with openings of 60 to 75 mm (no finger, hand or foot gets stuck), interrupted at the ladder
+      const hV = zRail - z1, w = 70, nR = Math.max(1, Math.ceil((hV - 75) / (w + 75))), g = (hV - nR * w) / nR;
+      const rr = Array.from({ length: nR }, (_, i) => [z1 + g + i * (w + g), z1 + g + i * (w + g) + w]);
       for (const [za, zc] of rr) {
-        along('Guard rail', '45x95', za, zc, -1);
-        along('Guard rail', '45x95', za, zc, 1, -xm, xa, [-1]);
-        along('Guard rail', '45x95', za, zc, 1, xb, xm, [1]);
+        along('Guard rail', '45x70', za, zc, -1);
+        along('Guard rail', '45x70', za, zc, 1, -xm, xa, [-1]);
+        along('Guard rail', '45x70', za, zc, 1, xb, xm, [1]);
       }
     }
     b.end();
@@ -137,7 +137,7 @@ function endPanels(p, b, ctx) {
       }
       for (const q of pl) {
         b.block({ name: 'End panel board', section: board, rip: q.rip, ripCuts: q.rip ? 1 : 0, min: [xp, -ym, q.a0], max: [xp + 21, ym, q.a1] });
-        for (const s of [1, -1]) b.screw({ fromRear: true, pair: true, pos: [xp + (e > 0 ? 21 : 0), s * (ym - 21.5), (q.a0 + q.a1) / 2], dir: [-e, 0, 0], through: 21, receive: 21, type: 'woodScrew', label: 'end panel board–slat (from inside)' });
+        for (const s of [1, -1]) b.screw({ pair: true, pos: [xi - e * 21, s * (ym - 21.5), (q.a0 + q.a1) / 2], dir: [e, 0, 0], through: 21, receive: 21, insertion: 14, type: 'woodScrew', label: 'end panel board–slat (from inside)' });
       }
     }
     b.end();
@@ -152,8 +152,8 @@ function ladder(p, b, ctx) {
   const zT = upper.z1;                                 // top rung flush with the side beam
   for (const [x0, e] of [[xa - 45, -1], [xb, 1]]) {
     b.block({ name: 'Ladder stile', section: '45x70', min: [x0, yL, 0], max: [x0 + 45, yL + 70, zRail], chamfer: { direction: [0, 0, 1], size: 10 } });
-    const zs = [upper.z0 + 30, upper.z1 - 30, ...(lower ? [lower.z0 + 40, lower.z1 - 40] : [])];
-    for (const z of zs) b.screw({ pos: [x0 + 22.5, ym + 25, z], dir: [0, 1, 0], through: 45, receive: 70, insertion: 35, type: 'structuralScrew5', label: 'side beam–ladder stile (from inside)' });
+    // above the slats: lower down the slat rails cover the heads
+    for (const { z1 } of [upper, ...(lower ? [lower] : [])]) for (const [dx, z] of [[-10, z1 - 40], [10, z1 - 18]]) b.screw({ pos: [x0 + 22.5 + dx, ym + 25, z], dir: [0, 1, 0], through: 45, receive: 70, insertion: 35, type: 'structuralScrew5', label: 'side beam–ladder stile (from inside)' });
     // guard rails on the ladder side end on the stile: from the inside through the rail into the stile
     for (const d of b.parts.filter((q) => q.name === 'Guard rail')) {
       const pts = [...d.lower, ...d.upper], lo = [0, 1, 2].map((i) => Math.min(...pts.map((q) => q[i]))), hi = [0, 1, 2].map((i) => Math.max(...pts.map((q) => q[i])));
@@ -162,8 +162,7 @@ function ladder(p, b, ctx) {
     }
     void e;
   }
-  const nS = Math.max(3, Math.ceil((zT - 200) / 280));
-  const step = (zT - 200) / nS;
+  const nS = Math.ceil(zT / 280), step = zT / nS;      // all steps the same, the first one from the floor too
   for (let i = 0; i < nS; i++) {
     const zt = zT - i * step;
     b.block({ name: 'Rung', section: '45x70', min: [xa, yL, zt - 45], max: [xb, yL + 70, zt], chamfer: { direction: [0, 1, 0], size: 8 } });
@@ -204,7 +203,7 @@ function strengthAndInfo(p, b, ctx) {
   b.bending({ name: 'Slat (child 80 kg, spread over 2 slats)', L: 2 * ym, t: tl, w: wl, n: 2, P: 800, consequence: 'high' });
   b.bending({ name: 'Side beam (upright, adult on the edge)', L: 2 * xm, t: 145, w: 45, n: 1, P: 1000, consequence: 'high' });
   b.bending({ name: 'Rung (adult)', L: xb - xa, t: 45, w: 70, n: 1, P: 1000, consequence: 'high' });
-  b.message('warning', 'The upper bed is not for children under 6 years, and nobody may jump on it. Openings in the guard rail ≤ 75 mm: check this after building.');
+  b.message('warning', 'The upper bed is not for children under 6 years, and nobody may jump on it. Openings in the guard rail between 60 and 75 mm: check this after building.');
   b.message('info', 'Fix the bed to the wall with 2 angle brackets. Fall protection round the top bunk ≥ 160 mm above the mattress; use a mattress of max. ' + p.mattress + ' mm.');
   b.wallAnchor({ side: -1, explanation: 'anchor the bed to the wall (side without ladder)' });
 

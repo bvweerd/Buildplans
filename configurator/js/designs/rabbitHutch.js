@@ -116,7 +116,7 @@ function ramp(k) {
   b.begin('Ramp', 'three laths side by side with a cross lath every 100 mm');
   for (const y of [y0, y0 + S, y0 + 2 * S]) {
     b.part({ name: 'Ramp beam', section: '45x45', ...KV, poly: [[x0, y, 0], [x0 + (tv * c) / s, y, 0], [xa, y, zt - tv], [xa, y, zt]], n: [0, 1, 0], as: [c, 0, s], length: L, angleA: 50, angleB: 40, remark: 'lower end flat on the ground, upper end plumb against the bearer' });
-    b.screw({ pos: [xa + S, y + S / 2, zt - 8], dir: [-1, 0, -0.5], through: S * 1.118, receive: 200, insertion: 50, type: 'structuralScrew5', label: 'floor bearer–ramp' });
+    for (const e of [-1, 1]) b.screw({ pos: [xa + S, y + S / 2 + e * 10, zt - 30 - e * 4], dir: [-1, 0, -0.25], through: S * 1.031, receive: 200, insertion: 50, type: 'structuralScrew5', label: 'floor bearer–ramp' });
   }
   const n = Math.floor((L - 160) / 100);
   for (let i = 0; i <= n; i++) {
@@ -233,7 +233,7 @@ function roof(k) {
   const lath = (name, s0) => b.part({ name, section: '45x45', ...KV, poly: [Q(s0, -x1 + 5, -S), Q(s0, x1 - 5, -S), Q(s0 + S, x1 - 5, -S), Q(s0 + S, -x1 + 5, -S)], n, as: [1, 0, 0], length: 2 * x1 - 10 });
   const s1 = sOf(-FT) - 6 - S, s2 = sOf(D + TB) + 3 + S * (sa / ca);
   lath('Front roof lath', s1); lath('Rear roof lath', s2);
-  const inner = [], sa0 = sOf(S) + 12, sa1 = sOf(D - S) - 12;
+  const inner = [], sa0 = sOf(S) + 12, sa1 = sOf(D - S) - 35;      // clear of the rear top rail when the roof turns up
   for (const x0 of [-X + S + 32, X - 2 * S - 32]) {
     inner.push(x0);
     b.part({ name: 'Inner roof lath', section: '45x45', ...KV, poly: [Q(sa0, x0, -S), Q(sa0, x0 + S, -S), Q(sa1, x0 + S, -S), Q(sa1, x0, -S)], n, as: d, length: sa1 - sa0, remark: 'keeps the roof square and in place' });

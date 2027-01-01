@@ -1,8 +1,8 @@
 {"Risers":"Stootborden",
 "Width of the steps":"Breedte van de treden",
+"Mark out the slots ({0} mm, centre to centre {1} mm) and screw the cheeks from below through the lower rails.":"Teken de gleuven af ({0} mm, hart-op-hart {1} mm) en schroef de wangen van onderaf door de onderregels.",
 "drive it {0} mm into the ground":"sla hem {0} mm de grond in",
 "Cheek":"Wang",
-"on geotextile":"op worteldoek",
 "cheek":"wang",
 "Dust box cheek":"Wang stofkast",
 "seat cheek":"wang zitting",
@@ -34,7 +34,6 @@
 "Start at the bottom.":"Begin onderaan.",
 "two cheeks and a back board":"twee wangen en een achterplank",
 "With more than three steps a handrail on one side helps in the dark and when it freezes.":"Bij meer dan drie treden helpt een leuning aan één kant in het donker en als het vriest.",
-"wrapped in geotextile":"ingepakt in geotextiel",
 "Height from bottom to top":"Hoogte van onder tot boven",
 "In a garden {0} mm or more walks better":"In een tuin loopt {0} mm of meer beter",
 "Length of the slope":"Lengte van het talud",
@@ -45,4 +44,5 @@
 "risers of {0} mm and treads of {1} mm.":"optreden van {0} mm en aantreden van {1} mm.",
 "Steps of treated boards filled with gravel, each frame standing on the one below.":"Treden van geïmpregneerde planken, gevuld met grind, waarbij elk raam op het vorige staat.",
 "too steep to walk down safely.":"te steil om veilig af te dalen.",
-"cheeks":"wangen"}
+"cheeks":"wangen",
+"under the gravel of every frame":"onder het grind van elk raam"}

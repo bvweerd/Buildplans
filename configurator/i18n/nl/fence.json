@@ -42,7 +42,6 @@
 "made as a single gate.":"uitgevoerd als enkele poort.",
 "On a drive the gate may not open over the road.":"Bij een oprit mag de poort niet over de weg openen.",
 "One leaf of {0} mm hangs too heavily on its post (at most {1} mm): made as a double gate.":"Eén vleugel van {0} mm hangt te zwaar aan zijn paal (hoogstens {1} mm): uitgevoerd als dubbele poort.",
-"one per gate post":"één per poortpaal",
 "Screw the stop lath behind the seam, fix the drop bolt with its tube in the ground, and the latch.":"Schroef de aanslaglat achter de naad, monteer de grondgrendel met zijn buis in de grond, en de klink.",
 "Screw the stop lath to the lock post, so the closed leaf rests against it, and fix the latch.":"Schroef de aanslaglat op de sluitpaal, zodat de gesloten vleugel ertegen rust, en monteer de klink.",
 "Set the leaf between the posts on blocks of {0} mm, screw the T-hinges to the rails and bolt them through the posts.":"Zet de vleugel tussen de palen op blokken van {0} mm, schroef de T-gehengen op de regels en bout ze door de palen.",
@@ -74,4 +73,7 @@
 "for ever":"blijvend",
 "Dig a hole Ø{0} and {1} mm deep, with {2} mm of gravel at the bottom.":"Graaf een gat Ø{0} en {1} mm diep, met {2} mm grind op de bodem.",
 "Ø{0} and {1} mm deep, with {2} mm of gravel.":"Ø{0} en {1} mm diep, met {2} mm grind.",
-"Screw the capping rail on top.":"Schroef de afdekregel erbovenop."}
+"Screw the capping rail on top.":"Schroef de afdekregel erbovenop.",
+"one through the long blade of every hinge":"één door het lange blad van elk scharnier",
+"the rail and a board":"de regel en een plank",
+"with a carriage bolt M{0} through blade":"met een slotbout M{0} door blad"}

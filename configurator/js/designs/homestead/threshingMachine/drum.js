@@ -27,7 +27,7 @@ function face(s, /** @type {number} */ i) {
 function paddle(b, s, i) {
   const { r, at } = face(s, i), xa = s.XI - OUT + 10, xb = s.XI - 72;
   b.part({ name: 'Throwing paddle', section: '45x45', poly: [at(xa, RA, -22.5), at(xb, RA, -22.5), at(xb, RA, 22.5), at(xa, RA, 22.5)], n: r, as: [1, 0, 0], remark: 'round over the outer edges' });
-  for (const x of [xa + 34, xb - 34]) b.bolt({ pos: at(x, INNER), dir: r, clamp: T + PADDLE, d: 8, label: 'paddle (head inside the drum, lock nut)' });
+  for (const x of [xa + 34, xb - 34]) b.bolt({ pos: at(x, INNER), dir: r, clamp: T + PADDLE, d: 8, nut: 'nutLock', label: 'paddle (head inside the drum, lock nut)' });
 }
 
 /** Bevelled stave i with its pegs; returns how many of them are bolts and how many screws into a disc. */

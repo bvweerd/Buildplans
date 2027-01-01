@@ -80,7 +80,6 @@
 "Hang both leaves, adjust them in line, fix the stop lath and the drop bolt with its tube in the ground, and then the latch.":"Häng båda grindbladen, justera dem i linje, fäst anslagslisten och spanjoletten med dess rör i marken, och sedan klinkan.",
 "Hang it with the lock side {0} mm high, adjust it with the hook bolts, and let the closed leaf rest on its block.":"Häng det med låssidan {0} mm högre, justera med gånghakarna och låt det stängda bladet vila på sin kloss.",
 "Hang the leaf, screw the stop lath and the rest block to the lock post and fix the latch.":"Häng grindbladet, skruva fast anslagslisten och stödklossen i låsstolpen och fäst klinkan.",
-"hinge and lock post":"gångjärns- och låsstolpe",
 "In every bay the brace runs from the bottom at the hinge side to the top at the lock side, so it is pressed":"I varje fack går strävan från nederkanten på gångjärnssidan till överkanten på låssidan, så den blir tryckt",
 "Keep {0} mm clear of the ground for snow and gravel, and the swing level or falling away from the hinge post.":"Håll {0} mm fritt från marken för snö och grus, och låt svängytan vara plan eller luta bort från gångjärnsstolpen.",
 "low fence (staket) usually needs no building permit":"lågt staket kräver oftast inget bygglov",
@@ -115,6 +114,8 @@
 "Go below the frost line in clay or silt (Värmland ± {0} m), and keep {1} mm clear of the ground for snow.":"Gå under frostgränsen i lera eller silt (Värmland ± {0} m) och håll {1} mm fritt från marken för snö.",
 "Set the posts plumb in concrete, exactly {0} mm apart.":"Gjut in stolparna i lod, exakt {0} mm isär.",
 "on the outside of the posts":"på utsidan av stolparna",
-"deep and {0} mm high":"djup och {0} mm hög",
 "Check that both diagonals are equal.":"Kontrollera att båda diagonalerna är lika.",
-"Dig a hole Ø{0} and {1} mm deep, with {2} mm of gravel at the bottom.":"Gräv ett hål Ø{0} och {1} mm djupt, med {2} mm grus i botten."}
+"Dig a hole Ø{0} and {1} mm deep, with {2} mm of gravel at the bottom.":"Gräv ett hål Ø{0} och {1} mm djupt, med {2} mm grus i botten.",
+"one through the long blade of every hinge":"en genom det långa bladet på varje gångjärn",
+"one through the long blade of every hinge and the rail":"en genom det långa bladet på varje gångjärn och regeln",
+"Let it harden for a week.":"Låt det härda en vecka."}

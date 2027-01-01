@@ -66,20 +66,25 @@ function leaf(c) {
   Object.assign(c, { n, g, w, top: rails[0][1] });
   b.newUnit();
   b.begin('Gate leaf', 'round bars glued into two rails, stiles with dowels; no nail or screw to come loose');
+  // the order of gluing: bars into the bottom rail, top rail over them, then a stile on each end
+  const rail = (i) => A.block(i ? 'Top rail' : 'Bottom rail', '45x45', [u0, -h, rails[i][0]], [u1, h, rails[i][1]], { remark: `${n} holes Ø${BAR}, ${LET_IN} mm deep; drill both rails clamped together` });
+  rail(0);
+  roundBars(A, { u0, n, g, zb: rails[0][1], zt: rails[1][0] });
+  rail(1);
   A.block('Hinge stile', '45x45', [a, -h, UNDER], [u0, h, H], { remark: 'round over all edges (r 5)' });
   A.block('Latch stile', '45x70', [u1, -h, UNDER], [e, h, H], { remark: 'round over all edges (r 5)' });
-  for (const [i, [z0, z1]] of rails.entries()) {
-    A.block(i ? 'Top rail' : 'Bottom rail', '45x45', [u0, -h, z0], [u1, h, z1], { remark: `${n} holes Ø${BAR}, ${LET_IN} mm deep; drill both rails clamped together` });
+  for (const [z0, z1] of rails) {
     for (const [u, s] of [[u0, -1], [u1, 1]]) dowelJoint(b, { at: [z0 + 12, z0 + 33].map((z) => A.p(u, 0, z)), dir: A.d(s, 0, 0), d: 10, L: 60, into: 30, seam: [A.p(u, 0, z0 + 3), A.p(u, 0, z1 - 3)], label: 'rail–stile' });
   }
-  roundBars(A, { u0, n, g, zb: rails[0][1], zt: rails[1][0] });
   const hinge = p.selfClosing ? { id: 'springHinge100', size: [100, 36, 3], label: 'spring hinge 100' } : { id: 'hinge75', size: [75, 36, 3], label: 'hinge 75' };
   for (const z of [UNDER + 85, H - 85]) b.hardware({ ...hinge, pos: A.p(a, -h + 18, z), n: A.d(-1, 0, 0), as: [0, 0, 1], hingeAxis: [0, 0, 1], pin: A.p(a - 1.5, -h - 3, z), explanation: 'let into the stile, knuckle on the landing side; screws 4 × 30' });
+  const keepers = [];
   for (const z of [H - 50, H - 135]) {
     b.hardware({ id: 'springBolt80', pos: A.p(e - 34, h, z), n: A.d(0, 1, 0), as: A.d(1, 0, 0), size: [62, 34, 9], label: 'spring bolt', explanation: 'on the stair side, away from the child; the knobs 85 mm apart, so one adult hand draws both; the keepers on the latch post' });
-    b.cladding({ name: 'Keeper of the bolt', poly: [A.p(c.X - S + 3, h, z - 17), A.p(c.X - S + 25, h, z - 17), A.p(c.X - S + 25, h, z + 17), A.p(c.X - S + 3, h, z + 17)], n: A.d(0, 1, 0), as: [0, 0, 1], t: 14, colour: '#3a3f44', kg: 0 });
+    keepers.push(() => b.cladding({ name: 'Keeper of the bolt', poly: [A.p(c.X - S + 3, h, z - 17), A.p(c.X - S + 25, h, z - 17), A.p(c.X - S + 25, h, z + 17), A.p(c.X - S + 3, h, z + 17)], n: A.d(0, 1, 0), as: [0, 0, 1], t: 14, colour: '#3a3f44', kg: 0 }));
   }
   b.end();
+  for (const keeper of keepers) keeper();                  // on the latch post, not on the leaf
 }
 
 /** Strength, warnings, sizes and steps. */

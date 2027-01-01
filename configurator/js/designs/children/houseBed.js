@@ -80,6 +80,17 @@ function roof(k) {
   k.zt = zt;
 }
 
+/** The eaves keep the posts off the wall: an arm beside each rear post reaches it, with a bracket on its end. */
+function wallArms(k) {
+  const { b, A, Xi, Yi, Yo, E } = k, z = E - 200, yW = Yo + 70 + W * Q;   // the eaves of the rafters touch the wall
+  for (const s of [-1, 1]) {
+    const x = s * (Xi - T), xe = s * (Xi - 2 * T);
+    A.block('Wall arm', '45x70', [x, Yi + T, z], [xe, yW, z + W], { remark: 'from the rear post to the wall; round over the edges' });
+    for (const [dy, dz] of [[18, 20], [52, 50]]) A.screw([xe, Yi + T + dy, z + dz], [s, 0, 0], { through: T, receive: T, insertion: 32, type: 'structuralScrew6', label: 'wall arm–post (from inside)' });
+    b.angleBracket({ c: [xe, yW, z + W / 2], nA: [-s, 0, 0], nB: [0, -1, 0], explanation: 'from the wall arm to the wall: climbing children make it rock', id: 'bracket70', leg: 70, wide: 40 });
+  }
+}
+
 function finish(k) {
   const { b, MB, ML, Xi, Yi, Yo, zl, z0, z1, E, peak, zt, n, gap } = k, L = 2 * (Xi - T), r = Math.round;
   b.bending({ name: 'Slat (adult of 80 kg reading a story, on 2 slats)', L: 2 * Yi - T, t: LATH.t, w: LATH.w, n: 2, P: 800, duration: 'medium' });
@@ -88,7 +99,7 @@ function finish(k) {
   b.bending({ name: 'Eaves beam (child of 40 kg hanging on it)', L, t: W, w: T, P: 400 });
   b.cladding({ name: 'Mattress', poly: [[-ML / 2, -MB / 2, zl], [ML / 2, -MB / 2, zl], [ML / 2, MB / 2, zl], [-ML / 2, MB / 2, zl]], n: [0, 0, 1], as: [1, 0, 0], t: 120, colour: '#d9d4c6', kg: 9 });
   b.tilt({ name: 'child of 40 kg hanging on the outside of the roof', P: 400, armLoad: 60, armWeight: Yo, advice: 'Choose a wider mattress.' });
-  b.wallAnchor({ side: 1, xs: [-Xi + T / 2, Xi - T / 2], explanation: 'from the rear posts to the wall: climbing children make it rock' });
+  wallArms(k);
   b.message('warning', 'The roof is for a cloth and lights, not for climbing: say so, and screw the bed to the wall. No cords, chains or curtain loops longer than 200 mm where a small child sleeps, and lights on batteries only.');
   b.message('info', 'Openings a child can get into are under 60 mm or over 230 mm here. Keep it that way when you add a fence or a gate: between those sizes a head or a foot gets stuck.');
   b.message('info', 'Use a lacquer, paint or oil that is safe for toys (EN 71-3). Lift the mattress every week: so near the floor it can get damp underneath.');
@@ -106,5 +117,5 @@ function finish(k) {
   b.step('Glue and screw the slat rails inside the side rails. Stand the gables up with a helper and screw the side rails and the eaves beams to the posts from inside.');
   b.step('Screw the end rails between the side rails. Set the ridge between the rafters and screw it from both sides.');
   b.step('Check the diagonals, screw the slats down with equal gaps and glue plugs over the sunk screws. Lacquer, and let it air for a week.');
-  b.step('Fix the rear posts to the wall with the two brackets.');
+  b.step('Screw a wall arm to the inside of each rear post, its end against the wall, and fix both arms to the wall with the two brackets.');
 }

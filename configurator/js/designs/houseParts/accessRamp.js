@@ -4,7 +4,7 @@
 // at 0.9 m that goes 300 mm past the end. A second rail at 0.7 m suits a person who sits.
 import { axes } from '../../blocks/basis.js';
 import { distributeBoards } from '../../blocks/distribute.js';
-import { digIn, groundPost } from '../../blocks/groundPost.js';
+import { digIn, groundPost, postConcrete } from '../../blocks/groundPost.js';
 import { finishParameter, fixMatParameter, number } from '../../blocks/parameters.js';
 
 const T = 34, BW = 145, JH = 145, S = 45, KERB = 70, TIP = 95, PW = 95, RAIL = 70, FIELD = 1690, LONGEST = 5200, NEAR = 100;
@@ -66,14 +66,13 @@ function stringers({ b, A, R, H, k, ca, sa, end, ys, Y, zt, tip, joints }) {
     for (const u of joints) { const [a, e] = u === R ? [R, R + S] : [u - S / 2, u + S / 2], z = zt(a) - 30; bracket(a, y, -1, z); bracket(e, y, 1, z); }
     for (const dz of [30, 75, 115]) b.screw({ pos: A.p(end, y, H - T - dz), dir: A.d(-1, 0, 0), through: S, receive: 500, insertion: 75, type: 'structuralScrew6', label: 'end board–landing joist' });
   }
-  b.article('anchorBolt', Math.ceil((ys.length * joints.length * 2 * 8) / 100) || 1, 'the angle brackets');
   b.end();
 }
 
 /** Round footing under a stringer or cross board, below the ground. */
 function footing({ b, A, dg }, u, y, top) {
-  b.cladding({ name: 'Concrete footing', poly: Array.from({ length: 16 }, (_, i) => A.p(u + 100 * Math.cos((i * Math.PI) / 8), y + 100 * Math.sin((i * Math.PI) / 8), -dg)), n: [0, 0, 1], as: [1, 0, 0], t: top + dg, colour: '#b9b6ae' });
-  b.article('concreteFooting', 1, 'under the stringers and beside them for the posts; below the frost line');
+  b.cladding({ name: 'Concrete footing', poly: Array.from({ length: 16 }, (_, i) => A.p(u + 150 * Math.cos((i * Math.PI) / 8), y + 150 * Math.sin((i * Math.PI) / 8), -dg)), n: [0, 0, 1], as: [1, 0, 0], t: top + dg, colour: '#b9b6ae' });
+  b.article('concreteFooting300', 1, 'under the stringers; 600 mm deep, longer tubes and more concrete where the frost goes deeper');
 }
 
 /** Paving slabs under the level foot of the stringers that have no post there. */
@@ -97,7 +96,7 @@ function supports(c) {
     footing(c, joint && u === c.R ? u + S / 2 : u, y, z);
     // an angle anchor on the stringer, or beside it on the cross board
     const at = last ? { pos: A.p(end - S, y + s * 70, z + 45), n: A.d(-1, 0, 0) } : joint ? { pos: A.p(u === c.R ? u + S : u + S / 2, y + s * 70, z + 47), n: A.d(1, 0, 0) } : { pos: A.p(u, y + (s * S) / 2, z + 52), n: A.d(0, s, 0) };
-    b.hardware({ id: 'footingAnchor65', ...at, as: [0, 0, 1], size: [90, 65, 2.5], label: 'anchor frame on footing', explanation: '4 anchor screws 5 × 35 in the timber, 1 concrete screw 10 × 80 in the footing' });
+    b.hardware({ id: 'footingAnchor65', ...at, as: [0, 0, 1], size: [90, 65, 2.5], label: 'anchor frame on footing', explanation: '6 anchor screws 5 × 35 in the timber, 1 concrete screw 10 × 80 in the footing' });
     screws++;
   }
   if (screws) b.article('concreteScrew', screws, 'the anchors on the footings');
@@ -106,7 +105,7 @@ function supports(c) {
     const x = postAt(c, u), z1 = railTop(c, x - PW / 2) - 8, zs = [lower(x) + 35, zt(x) - 54], w = A.p(x, 0, 0)[0];
     groundPost(b, { x: w, y0: s > 0 ? Y : -Y - PW, top: z1, dg, name: 'Handrail post', r: 125, remark: 'heart side up; bevel the top outwards so water runs off' });
     for (const [i, z] of zs.entries()) b.bolt({ pos: A.p(x + (i ? 12 : -12), s * (Y + PW), z), dir: A.d(0, -s, 0), clamp: PW + S, d: 10, label: 'handrail post–stringer' });
-    b.article('concreteFooting', 1);
+    postConcrete(b, 1, { dg });
   }
 }
 

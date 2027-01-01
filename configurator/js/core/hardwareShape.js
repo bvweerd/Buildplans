@@ -22,6 +22,16 @@ function smallBlock(b, name, c, a, n, l, br, t, colour = METAL) {
   return prism(b, name, [P(-1, -1), P(1, -1), P(1, 1), P(-1, 1)], N, t, colour);
 }
 
+/**
+ * Where the short leaf of a T-hinge lies: from the pin away from the long leaf, on the same face. A design that draws a lid open
+ * says with `leaf` where the leaf lies then.
+ * @param {any} e @returns {{ dir: any, n: any, off?: number }} off: face of the leaf beside the pin, along n
+ */
+export function shortLeaf(e) {
+  const r = norm(sub(e.pos, e.pin ?? e.pos));
+  return e.leaf ?? { dir: mul(dot(r, r) > 0.5 ? r : e.as, -1), n: e.n };
+}
+
 /** Adds the shape to a hardware item e = {id, pos, n, as, size, hingeAxis, pin}. */
 export function hardwareShape(b, e) {
   const { id, pos, n, as, size } = e, [l, w, t] = size, top = add(pos, mul(n, t));
@@ -54,8 +64,8 @@ export function hardwareShape(b, e) {
       cylinder(b, 'hingePin', add(add(p, mul(n, t)), mul(a, -L / 2)), a, id === 'exteriorHinge' ? 7 : 5, L, DARK);
       if (id === 'teeHinge') {
         // short leaf of the T on the other part (on the other side of the pin)
-        const r = norm(sub(pos, p)), rear = dot(r, r) > 0.5 ? mul(r, -1) : mul(as, -1);
-        smallBlock(b, 'T-hinge (short leaf)', add(p, mul(rear, 35)), a, n, 90, 70, t);
+        const q = shortLeaf(e);
+        smallBlock(b, 'T-hinge (short leaf)', add(add(p, mul(q.n, q.off ?? 0)), mul(q.dir, 35)), a, q.n, 90, 70, t);
       }
       break;
     }
@@ -111,7 +121,7 @@ export function hardwareShape(b, e) {
       cylinder(b, 'padlockEye', add(top, mul(as, l * 0.35)), n, 9, 20, DARK);
       break;
     }
-    case 'liftingEye': case 'swingBracket': {
+    case 'liftingEye': case 'eyeBoltShort': case 'eyeBolt80': case 'eyeBolt140': case 'eyeBolt240': case 'swingBracket': {
       // eye bolt: ring of 8 segments in the plane (n, as)
       const R = 20, c = add(pos, mul(n, 8 + R));
       for (let i = 0; i < 8; i++) {

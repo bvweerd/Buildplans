@@ -3,12 +3,14 @@
 import { axes } from '../blocks/basis.js';
 import { fits, kskr } from '../blocks/beam.js';
 import { knee } from '../blocks/brace.js';
+import { footings } from '../blocks/footings.js';
 import { leanRoof } from '../blocks/leanRoof.js';
 import { finishParameter, number, snowParameter, WIND_QP, windParameter } from '../blocks/parameters.js';
 import { reportPermit } from '../blocks/permit.js';
 import { uprightBoards } from '../blocks/smallWall.js';
+import { strapCrosses } from '../blocks/strapBracing.js';
 import { rad } from '../core/geo.js';
-import { ballast, CP, footingSide, GAMMA, rafterLoad, snowShape, uplift } from '../core/loads.js';
+import { CP, GAMMA, rafterLoad, snowShape, uplift } from '../core/loads.js';
 import { template } from '../language.js';
 
 const TC = 20, RT = 45, PW = 95, OV = 300, OVR = 200, G_ROOF = 0.35;
@@ -33,7 +35,7 @@ export default {
   fixMat: () => 'hotDipGalvanised',
   build(p, b) {
     const k = layout(p, b);
-    posts(k); beams(k); rails(k); roof(k); cladding(k); braces(k); report(k);
+    posts(k); beams(k); braces(k); rails(k); roof(k); cladding(k); report(k);
   },
 };
 
@@ -77,7 +79,6 @@ function posts(k) {
   }
   b.end();
   k.n = xf.length + xr.length + 2 * ys.length;
-  b.article('concreteFooting', k.n, `${k.n} footings below the frost line, each on a base plate (size in the info)`);
 }
 
 /** Double header over the opening and double beam on the rear posts; tops ripped to the roof pitch. */
@@ -105,21 +106,19 @@ function beams(k) {
 /** Horizontal rails on the outside of the posts: they carry the upright boards. */
 function rails(k) {
   const { b, X, Y, xr, yf, yb, ys, zR } = k;
-  const wall = (name, A, u0, u1, at, zTop, zPost = 0) => {
+  const wall = (name, A, u0, u1, at, zTop) => {
     b.begin(name, 'rails on the outside of the posts');
     const z0 = 130, z1 = zTop - 95, n = Math.max(1, Math.ceil((z1 - z0) / 800));
     for (let i = 0; i <= n; i++) {
       const z = z0 + (i * (z1 - z0)) / n;
       A.block(i ? 'Wall rail' : 'Bottom wall rail', '45x95', [u0, 0, z], [u1, RT, z + 95], i ? { groups: ['structural'] } : TREATED);
-      // the top rail of the rear wall lies on the beam: both screws in the beam, not one in the post under it
-      const lo = i === n && zPost ? Math.max(z + 22.5, zPost + 14) : z + 22.5;
-      for (const u of at) for (const d of [-1, 1]) A.screw([Math.min(Math.max(u + d * 14, u0 + 12), u1 - 12), 0, d < 0 ? lo : z + 72.5], [0, 1, 0], { through: RT, receive: PW, insertion: 65, type: kskr(RT + 65), label: 'wall rail–post' });
+      for (const u of at) for (const d of [-1, 1]) A.screw([Math.min(Math.max(u + d * 14, u0 + 12), u1 - 12), 0, z + (d < 0 ? 22.5 : 72.5)], [0, 1, 0], { through: RT, receive: PW, insertion: 65, type: kskr(RT + 65), label: 'wall rail–post' });
     }
     b.end();
   };
   k.AR = axes(b, { o: [0, Y - TC, 0], u: [1, 0, 0], v: [0, -1, 0] });
-  k.zRail = zR(Y - TC) - 5;
-  wall('Rear wall', k.AR, -X + TC, X - TC, xr, k.zRail, k.zRear);
+  // the top rails stay under the rear beam: behind it nobody can drive the screws of the boards
+  wall('Rear wall', k.AR, -X + TC, X - TC, xr, k.zRear - 5);
   k.AS = [-1, 1].map((s) => axes(b, { o: [s * (X - TC), 0, 0], u: [0, 1, 0], v: [-s, 0, 0] }));
   for (const A of k.AS) wall('Side wall', A, -Y, Y - TC - RT, [yf, ...ys, yb], k.zRear - 5);
 }
@@ -143,19 +142,24 @@ function roof(k) {
   for (let i = 0; i + 1 < xs.length; i++) {
     const a = xs[i] + RT, c = xs[i + 1], y1 = Y - TC, z0 = zR(y1 - RT), h = [145, 120, 95].find((x) => x <= hS - 40) ?? 95;
     b.block({ name: 'Eaves board', section: `45x${h}`, groups: ['structural'], min: [a, y1 - RT, z0], max: [c, y1, z0 + h], remark: 'between the rafters over the rear wall; the slit above it is the ventilation' });
-    for (const [x, d] of [[a - RT, 1], [c + RT, -1]]) for (const dz of [-1, 1]) b.screw({ pos: [x, y1 - RT / 2 + d * 8, z0 + h / 2 + dz * (h / 4) + d * 7], dir: [d, 0, 0], through: RT, receive: c - a, insertion: 60, type: 'structuralScrew5', label: 'rafter–eaves board' });
+    // the bargeboard closes the outside of the end rafters: there from inside, at an angle
+    for (const [x, d] of [[a - RT, 1], [c + RT, -1]]) for (const dz of [-1, 1]) if (d > 0 ? !i : i + 2 === xs.length) b.screw({ pos: [x + d * (RT + 30), y1 - RT, z0 + h / 2 + dz * (h / 4)], dir: [-d * 0.707, 0.707, 0], through: 42, receive: 60, insertion: 38, type: 'structuralScrew5', label: 'eaves board–end rafter (at an angle, from inside)' });
+    else b.screw({ pos: [x, y1 - RT / 2 + d * 8, z0 + h / 2 + dz * (h / 4) + d * 7], dir: [d, 0, 0], through: RT, receive: c - a, insertion: 60, type: 'structuralScrew5', label: 'rafter–eaves board' });
     const zt = R.zB(y1) - 1;
     b.cladding({ name: 'Insect mesh', poly: [[a, y1, z0 + h - 15], [c, y1, z0 + h - 15], [c, y1, zt], [a, y1, zt]], n: [0, 1, 0], as: [1, 0, 0], t: 1, colour: '#8b8f92', kg: 0 });
     run += c - a; slit = zt - z0 - h;
   }
   b.article('insectMesh', Math.ceil((run * (slit + 40)) / 1e5) / 10, `over the slit of ${Math.round(slit)} mm above the eaves boards, stapled on`);
-  b.article('anchorBolt', Math.ceil((xs.length * 2 * 8 + (k.xf.length + k.xr.length) * 14) / 100), 'anchor screws for the angle brackets, 8 per bracket');
+  b.anchorScrews((k.xf.length + k.xr.length) * 8);      // in the post bases
 }
 
 function cladding(k) {
   const { b, p, X, Y, zR, R } = k, size = '20x120', z0 = 100;
   b.begin('Cladding', 'upright tongue-and-groove boards, screwed from the inside through the rails');
-  uprightBoards(k.AR, { size, boardsMeet: true, u0: -X + TC, u1: X - TC, z0, top: () => zR(Y) - 2 });
+  // from both corners to the middle, so a whole board lies behind each corner post and the ripped one in the middle
+  const e = X - TC, half = 120 * Math.floor(e / 120), mirror = axes(b, { o: [0, Y - TC, 0], u: [-1, 0, 0], v: [0, -1, 0] });
+  uprightBoards(k.AR, { size, boardsMeet: true, u0: -e, u1: half - e, z0, top: () => zR(Y) - 2 });
+  uprightBoards(mirror, { size, boardsMeet: true, u0: -e, u1: e - half, z0, top: () => zR(Y) - 2 });
   // also over the eaves boards, up to the boarding between the rafters
   k.AS.forEach((A) => uprightBoards(A, { size, boardsMeet: true, u0: -Y, u1: Y, z0, top: (y) => R.zB(y) - 2, under: k.hS / k.ca }));
   b.end();
@@ -179,17 +183,8 @@ function braces(k) {
   }
   b.end();
   k.r = r;
-  let m = 0, n = 0;
-  const cross = (p0, p1, z0, z1, nrm) => { for (const [a, c] of [[p0, p1], [p1, p0]]) {
-    const v = [c[0] - a[0], c[1] - a[1], z1 - z0], L = Math.hypot(...v);
-    b.hardware({ id: 'bracing', count: 0, pos: [(a[0] + c[0]) / 2, (a[1] + c[1]) / 2, (z0 + z1) / 2], n: nrm, as: v.map((x) => x / L), size: [L, 40, 2], label: 'wind bracing strip', explanation: 'crosswise over the posts, pulled tight and nailed with anchor nails' });
-    m += L / 1000; n++;
-  } };
-  const yi = yb - PW / 2;
-  cross([xr[0], yi], [xr.at(-1), yi], 200, zRear - 60, [0, -1, 0]);
-  for (const s of [-1, 1]) { const x = s * (k.xo - PW / 2); cross([x, yf], [x, yb], 200, zRear - 60, [-s, 0, 0]); }
-  b.article('bracing', Math.ceil((m * 1.1) / 10), `${m.toFixed(1)} m of strap`);
-  b.article('anchorNail', 1, `10 ring-shank nails per strip end, ${2 * n} ends`);
+  const yi = yb - PW / 2, xi = k.xo - PW / 2, z = { z0: 200, za: zRear - 60 };
+  strapCrosses(b, [{ a: [xr[0], yi], c: [xr.at(-1), yi], ...z, n: [0, -1, 0] }, ...[-1, 1].map((s) => ({ a: [s * xi, yf], c: [s * xi, yb], ...z, n: [-s, 0, 0] }))]);
 }
 
 function report(k) {
@@ -199,13 +194,12 @@ function report(k) {
   b.bending({ name: 'Rear beam (roof + snow)', L: k.fr, t: k.HR - 60 * ta, w: 90, P: 0.625 * q * trib * k.fr, grade: 'C24', duration: 'medium', serviceClass: 3 });
   // forces on the busiest post: a front post between two openings carries a whole field
   const wide = bays > 1 ? field : field / 2 + 150, A = (wide * trib) / 1e6, qp = WIND_QP[p.wind] ?? 0.55, N = q * 1e3 * A + 0.5;
-  const U = uplift({ qp, cp: CP_OPEN, area: A, g: G_ROOF }), kg = ballast(U);
-  const side = Math.max(300, footingSide(N), Math.ceil(Math.sqrt(kg / 1500) * 20) * 50);
+  const U = uplift({ qp, cp: CP_OPEN, area: A, g: G_ROOF }), { text: foot, kg } = footings(b, k.n, { N, U });
   b.infoLine('Openings', `${bays} × ${Math.round(free)} mm wide and ${p.clearHeight} mm high (${Math.round(p.clearHeight - k.r)} mm beside the posts, under the knee braces)`);
   b.infoLine('Header', `2 × 45 × ${H} mm over ${Math.round(field)} mm`);
   b.infoLine('Force per post', `snow and roof ${nl(N)} kN down, wind under the roof ${nl(U)} kN up (design value)`);
-  b.infoLine('Footing per post', `base plate at least ${side} × ${side} mm, 1 m deep; concrete with the soil on it together at least ${kg} kg`);
-  if (U > 0) b.message('info', template('Uplift: the wind blows in at the open front and lifts the roof with up to {U} kN per post. Post bases, brackets and base plates on the footings hold it down: fill the holes with the base plate at the bottom and ram the soil on it in layers. A loose tube of concrete is too light ({kg} kg needed).', { U: nl(U), kg }), 'wind.uplift');
+  b.infoLine('Footing per post', `${foot}, 1.1 m deep; concrete with the soil on it together at least ${kg} kg`);
+  if (U > 0) b.message('info', template('Uplift: the wind blows in at the open front and lifts the roof with up to {U} kN per post. Post bases, brackets and the wide foot of the footings hold it down: cast the foot in one with the tube and ram the soil on it in layers. A tube on a loose slab is too light ({kg} kg needed).', { U: nl(U), kg }), 'wind.uplift');
   // wind on the closed rear wall and the roof edge, taken by the straps
   const side1 = (1.5 * qp * CP.wall * (p.length / 1000) * (R.zMax / 2000)) / 2;
   b.infoLine('Wind bracing', `crossed straps 40 × 2 on the rear wall and both side walls (wind ${nl(side1)} kN per side wall), knee braces in the front`);
@@ -224,10 +218,10 @@ function report(k) {
   b.size('front', [X, -Y, 0], [X, -Y, R.zMax], 'v', 'right', 0);
   b.size('side', [0, -Y, 0], [0, Y, 0], 'h', 'lower', 0);
   b.size('side', [0, Y, 0], [0, Y, zR(Y)], 'v', 'right', 0);
-  b.step('Mark out the posts (equal diagonals), dig the holes to below the frost line, lay the base plates and cast the footings with the post bases, all at one height.');
+  b.step('Mark out the posts (equal diagonals), dig the holes to below the frost line, as wide as the foot, set the tubes and cast foot and tube in one go with the post bases, all at one height.');
   b.step('Stand the posts up, brace them plumb in both directions and saw them to height with a level line.');
   b.step('Rip the tops of the beam planks to the roof pitch, screw the planks together and lift the header and the rear beam onto the posts. Fix them with the brackets.');
-  b.step('Screw the wall rails to the outside of the posts, the treated one at the bottom. Fit the knee braces and pull the straps tight, then remove the temporary braces.');
+  b.step('Fit the knee braces, nail the straps crosswise on the inside of the posts and pull them tight; now the temporary braces can go. Screw the wall rails to the outside of the posts, the treated one at the bottom.');
   b.step('Lay the rafters, screw them from above into the beams and fix the storm anchors. Fit the eaves boards between them and staple insect mesh over the slit above.');
   b.step('Screw the råspont from the rear to the front, two screws per rafter. Fascias, bargeboards and drip edges, then roll the roofing felt from the low edge up.');
   b.step('Screw the upright boards on from the inside, starting at a front corner; cut the tops along the roof. Fit the cover boards at the front and paint.');

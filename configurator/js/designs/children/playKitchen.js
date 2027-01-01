@@ -2,7 +2,7 @@
 // shelf. No electrics. Finger safety: the doors stand 13 mm clear all round and turn on steel pins inside their own thickness, with
 // the edge at the pins rounded half round, so the gap stays 13 mm while they move (rule of thumb: a gap that takes a 5 mm rod has to take
 // a 12 mm rod in every position). Tipping: screwed to the wall.
-import { axes, cornerCleat } from '../../blocks/basis.js';
+import { axes, cornerBlock, cornerCleat } from '../../blocks/basis.js';
 import { finishParameter, number } from '../../blocks/parameters.js';
 
 const T = 18, GAP = 13, PIN = T / 2, TB = 9, BASE = 60, RAIL = 69;
@@ -23,7 +23,7 @@ export default {
   build(p, b) {
     const W = p.width, H = p.height, D = p.depth, xi = W / 2 - T, top = H - T;    // xi: inner face of the sides; top: under the worktop
     const k = { b, p, W, H, D, xi, top, railZ: top - RAIL };
-    carcass(k); worktop(k); front(k); doors(k); if (p.splash) splash(k); report(k);
+    carcass(k); doors(k); worktop(k); front(k); if (p.splash) splash(k); report(k);
   },
 };
 
@@ -36,7 +36,7 @@ function cleatUnder(b, x, s, z, y0, y1, receive = 17) {
 
 function carcass(k) {
   const { b, D, xi, top, W } = k;
-  b.begin('Cabinet', 'two sides, bottom shelf, divider and two cupboard shelves on corner cleats, plywood back');
+  b.begin('Cabinet', 'two sides, bottom shelf, divider and two cupboard shelves on corner cleats, plywood back and the front rail for the knobs');
   for (const s of [-1, 1]) panel(b, 'Side', [s * xi, 0, 0], [s * (W / 2), D, top], { visible: 'front', remark: 'round the front edge and the lower corners' });
   panel(b, 'Bottom shelf', [-xi, 0, BASE - T], [xi, D, BASE], { visible: 'upper' });
   for (const s of [-1, 1]) {
@@ -60,21 +60,21 @@ function carcass(k) {
   for (const s of [-1, 1]) for (const z of [BASE + 30, zm - 40, top - 60]) screw(s * (W / 2 - T / 2), z);
   for (const x of [-xi + 30, 0, xi - 30]) screw(x, BASE - T / 2);
   screw(0, zm - 40);
+  // the front rail is fixed to the sides, before the worktop: the upper pins of the doors go through it
+  b.block({ name: 'Front rail', section: '21x69', visible: 'front', min: [-xi, 0, k.railZ], max: [xi, 21, top], remark: 'for the knobs; lower edge rounded' });
+  for (const s of [-1, 1]) cornerBlock(axes(b), { name: 'Front rail block', size: '21x33', from: [s * xi, 21, k.railZ], to: [s * (xi - 33), 42, top], targets: [{ dir: [s, 0, 0], thickness: T, label: 'side' }, { dir: [0, -1, 0], thickness: 21, label: 'front rail' }] });
+  k.railCleat = cornerCleat(axes(b), { name: 'Rail cleat', u0: 34 - xi, u1: xi - 34, v: 21, side: 1, z: top, outside: false, receive: 21, label: 'rail cleat–front rail (+ glue)' });
+  for (const x of [-xi + 55, -xi + 125, -xi + 195]) b.hardware({ id: 'woodKnob', pos: [x, 0, k.railZ + RAIL / 2], n: [0, -1, 0], as: [1, 0, 0], size: [40, 40, 2], colour: '#c9a267', label: 'knob', explanation: 'hob knobs on the front rail, screwed tight from behind' });
+  k.topCleats = [-1, 1].map((s) => cleatUnder(b, s * xi, -s, top, 45, D - 10));
   b.end();
 }
 
 function worktop(k) {
-  const { b, W, D, H, xi, top, railZ } = k;
-  b.begin('Worktop', 'with the front rail for the knobs on a cleat');
+  const { b, W, D, H, xi, top } = k;
+  b.begin('Worktop', 'on the cabinet when the doors hang, screwed from below through the cleats');
   panel(b, 'Worktop', [-W / 2, -10, top], [W / 2, D, H], { visible: 'upper', remark: 'round the front edge and corners' });
-  for (const s of [-1, 1]) {
-    const cl = cleatUnder(b, s * xi, -s, top, 45, D - 10);
-    for (const y of [75, D / 2, D - 40]) cl.lower(y, { receive: T, label: 'worktop–cleat (from below)' });
-  }
-  b.block({ name: 'Front rail', section: '21x69', visible: 'front', min: [-xi, 0, railZ], max: [xi, 21, top], remark: 'for the knobs; lower edge rounded' });
-  const back = cornerCleat(axes(b), { name: 'Rail cleat', u0: -xi, u1: xi, v: 21, side: 1, z: top, outside: false, receive: 21, label: 'rail cleat–front rail (+ glue)' });
-  for (const u of [-xi + 60, -60, 60, xi - 60]) back.lower(u, { receive: T, label: 'worktop–rail cleat (from below)' });
-  for (const x of [-xi + 55, -xi + 125, -xi + 195]) b.hardware({ id: 'woodKnob', pos: [x, 0, railZ + RAIL / 2], n: [0, -1, 0], as: [1, 0, 0], size: [40, 40, 2], colour: '#c9a267', label: 'knob', explanation: 'hob knobs on the front rail, screwed tight from behind' });
+  for (const cl of k.topCleats) for (const y of [75, D / 2, D - 40]) cl.lower(y, { receive: T, label: 'worktop–cleat (from below)' });
+  for (const u of [-xi + 60, -60, 60, xi - 60]) k.railCleat.lower(u, { receive: T, label: 'worktop–rail cleat (from below)' });
   b.end();
 }
 
@@ -151,7 +151,7 @@ function report(k) {
   b.size('side', [0, D + TB, 0], [0, D + TB, top + T], 'v', 'right', 0);
   b.step('Cut the panels and the plywood; round the edges, and round the pin side of both doors half round with a router (radius 9 mm).');
   b.step('Drill the pivot holes Ø6 with a drill stand or a jig: 9 mm from the front and 22 mm from the face of side or divider, right through the front rail. Glue the lower pins into the bottom shelf.');
-  b.step('Screw cleats on sides and divider, build bottom, divider and shelves between the sides and screw on the back panel.');
-  b.step('Set each door on its lower pin and drop the upper pin through the front rail into the door, before the worktop goes on. Then fit the stops and catches.');
-  b.step('Screw on the worktop from below, the splashback and the shelf, the knobs from behind, and paint the hob rings. Screw the kitchen to the wall.');
+  b.step('Screw cleats on sides and divider, build bottom, divider and shelves between the sides and screw on the back panel. Glue and screw the front rail between the sides on a block in each corner, and fit its knobs from behind.');
+  b.step('Set each door on its lower pin and drop the upper pin through the front rail into the door: the worktop covers the hole later. Then fit the stops and catches.');
+  b.step('Screw on the worktop from below, the splashback and the shelf, and paint the hob rings. Screw the kitchen to the wall.');
 }

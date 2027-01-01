@@ -1,5 +1,5 @@
 // Garden gate and field gate on a welded steel frame: the mitred corners keep the leaf square, so it needs no timber braces.
-import { digIn, footing, groundPost, stopLath } from '../../blocks/groundPost.js';
+import { digIn, footing, groundPost, postConcrete, stopLath } from '../../blocks/groundPost.js';
 import { finishParameter, number } from '../../blocks/parameters.js';
 import { bar, beamOf, choice, evenly, mitredFrame, paintParameter, tubeParameter, tubeSize, weldingDone } from '../../blocks/steelFrame.js';
 
@@ -63,7 +63,7 @@ export const steelGardenGate = {
     b.end();
     for (const z of [z0 + 150, H - 150]) b.hardware({ id: 'weldHinge', pos: [h * (X - G / 2), y0, z], n: [0, -1, 0], as: [0, 0, 1], size: [120, 20, 16], hingeAxis: [0, 0, 1], pin: [h * (X - G / 2), y0 - 8, z], group: 'gate leaf', label: 'weld-on hinge', explanation: 'one half on the post, the other on the stile' });
     const lw = xb - xa, M = 400 * lw + kg * 9.81 * lw / 2;
-    b.article('concreteFooting', 2, `one per gate post, ${dg} mm deep on 100 mm of gravel`);
+    postConcrete(b, 2, { dg, size: '50x50' });
     b.bending({ name: 'Gate post (leaf with a load of 40 kg at its end)', L: H, P: M / H, kind: 'cantilever', ...beamOf(b, '50x50x3') });
     b.size('front', [-X, 0, 0], [X, 0, 0], 'h', 'lower', 0); b.size('front', [-X - PT, 0, 0], [-X - PT, 0, top + 8], 'v', 'left', 0); b.size('front', [X + PT, 0, -dg], [X + PT, 0, 0], 'v', 'right', 0);
     b.infoLine('Outside dimension', `${p.width + 2 * PT} × ${top + 8} mm`);
@@ -119,7 +119,7 @@ export const steelFarmGate = {
     for (const z of [z0 + 150, H - 150]) b.hardware({ id: 'gateHook20', pos: [h * (X - GX / 2), y0, z], n: [0, -1, 0], as: [0, 0, 1], size: [60, 36, 20], hingeAxis: [0, 0, 1], pin: [h * (X - GX / 2), y0 - 10, z], group: 'gate leaf', label: 'gate eye on hook bolt M20 (hinge)', explanation: 'eye welded on the stile, hook bolt right through the post' });
     for (const z of [z0 + 150, H - 150]) b.hole({ pos: [h * X, 0, z], dir: [h, 0, 0], d: 21, L: GP, label: 'hole Ø21 for the hook bolt M20' });
     const kg = b.parts.filter((d) => d.material === 'steel').reduce((t, d) => t + d.length * (d.wall ? 4 * (T - d.wall) * d.wall : d.t * d.w) * 7.85e-6, 0), M = 1000 * lw + (kg * 9.81 * lw) / 2, st = beamOf(b, p.tube);
-    b.article('concreteFooting', 6, `holes of 400 mm, ${dg} mm deep on 100 mm of gravel`);
+    b.article('concreteBag', Math.ceil(2 * ((Math.PI * 0.2 ** 2 - (GP / 1000) ** 2) * dg / 1000) / 0.0115), `two holes of 400 mm, ${dg} mm deep on 100 mm of gravel, filled round the posts`);
     b.bending({ name: 'Gate post (somebody of 100 kg hanging on the end)', L: H, t: GP, w: GP, P: M / H, kind: 'cantilever' });
     // the leaf as a truss: rails and tie; the top rail carries somebody climbing in the middle of a bay
     b.bending({ name: 'Top rail (100 kg in the middle of a bay)', L: (ib - ia) / 2, P: 1000, ...st });

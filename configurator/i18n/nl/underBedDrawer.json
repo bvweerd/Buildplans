@@ -1,5 +1,6 @@
 {"Height of top of slats":"Hoogte bovenkant latten",
 "boards screwed from inside":"planken van binnenuit geschroefd",
+"walls from {0} piece":"wanden uit {0} stuk",
 "Inside height {0} mm":"Binnenhoogte {0} mm",
 "inside height {0}–{1} mm":"binnenhoogte {0}–{1} mm",
 "A bed of {0} cm or wider has legs under the middle: there the drawer can be at most {1} mm deep.":"Een bed van {0} cm of breder heeft poten onder het midden: daar mag de lade hooguit {1} mm diep zijn.",
@@ -14,7 +15,6 @@
 "Measure the clear height under your bed at several places before you cut: floors are rarely level.":"Meet de vrije hoogte onder je bed op meerdere plaatsen voor je zaagt: vloeren zijn zelden waterpas.",
 "Only {0} mm under the bed":"Maar {0} mm onder het bed",
 "Raise the slats of the bed or use flat boxes.":"Zet de latten van het bed hoger of gebruik platte bakken.",
-"Screw the cleats flat inside the walls, flush with each other, and screw the walls together through the four corner posts, all from inside.":"Schroef de klossen plat aan de binnenkant van de wanden, gelijk met elkaar, en schroef de wanden door de vier hoekstijlen aan elkaar, alles van binnenuit.",
 "Shallow drawer on low castors for under the bed, with a grip hole and an optional loose lid against dust.":"Ondiepe lade op lage wielen voor onder het bed, met een handgat en een optioneel los deksel tegen stof.",
 "The bed frame with slatted base of this site":"Het bedframe met lattenbodem van deze site",
 "The height follows from the bed.":"De hoogte volgt uit het bed.",
@@ -30,4 +30,8 @@
 "the same figure as in the settings of the bed":"hetzelfde getal als in de instellingen van het bed",
 "a wheelchair needs {0}–{1} mm between the legs":"een rolstoel heeft {0}–{1} mm tussen de poten nodig",
 "from wall to wall":"van muur tot muur",
-"high and {0} mm high":"hoog en {0} mm hoog"}
+"high and {0} mm high":"hoog en {0} mm hoog",
+"Screw the cleats flat inside the four walls, flush with each other.":"Schroef de draaglatten plat binnen de vier wanden, gelijk met elkaar.",
+"Screw the four castors under the end cleats.":"Schroef de vier zwenkwielen onder de eindlatten.",
+"Stand the walls up, lay the bottom on the cleats (check for square) and screw and glue it from above: it holds the walls together.":"Zet de wanden rechtop, leg de bodem op de latten (controleer de haaksheid) en schroef en lijm hem van bovenaf: hij houdt de wanden bij elkaar.",
+"Then glue the four corner posts in the corners on top of the bottom and screw them to the walls from inside: with the posts in, the bottom no longer fits.":"Lijm dan de vier hoekstijlen in de hoeken boven op de bodem en schroef ze van binnenuit aan de wanden: met de stijlen erin past de bodem niet meer."}

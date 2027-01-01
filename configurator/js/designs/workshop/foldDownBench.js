@@ -20,7 +20,7 @@ export default {
   groups: () => ['structural', 'batten'],
   fixMat: () => 'galvanised',
   build(p, b) {
-    const L = p.length, X = L / 2, H = p.height, zt = H - T, xg = X - 75, most = Math.floor((xg - 62 + STRIP + 2) / 10) * 10, depth = Math.min(p.depth, most);
+    const L = p.length, X = L / 2, H = p.height, zt = H - T, xg = X - 75, most = Math.floor((xg + 60) / 10) * 10, depth = Math.min(p.depth, most);
     if (depth < p.depth) b.adjusted(`Depth ${p.depth} → ${depth} mm: the two gates have to fold flat beside each other. A longer bench can be deeper.`);
     const Dp = depth - STRIP - 2, c = { p, b, A: axes(b), L, X, H, zt, xg, Dp, y0: -STRIP - 2, reach: Dp - 40 };
     const wall = wallPart(c);
@@ -41,7 +41,7 @@ export default {
     b.step('Fix the wall rail dead level, its top 45 mm below the working height, and the two uprights under it.');
     b.step('Glue and screw the lath under the strip against the front of the rail, tops flush, and screw the strip on it from below.');
     b.step('Glue the top boards, plane the panel flat and screw the two bearers and stops under it.');
-    b.step('Make the two gates: stile, arm and knee brace, square and exactly equal. Hang them on the uprights with three hinges each.');
+    b.step('Make the two gates: stile, arm and knee brace, square and exactly equal. Hang them on the uprights with three hinges each, on the inner faces, so they fold towards each other.');
     b.step('Lay the top against the strip, upside down on the gates if you work alone, and screw the hinges on the underside. Test it with your own weight before you use it.');
   },
 };
@@ -72,7 +72,7 @@ function wallPart(c) {
 /** Hinged top with a bearer over each gate, and a stop that holds the gate square. */
 function top(c) {
   const { b, A, X, H, zt, xg, Dp, y0 } = c, rows = distribution(y0 - Dp, y0, 95, 0, 'equal');
-  b.begin('Hinged top', 'boards glued to one panel, with a bearer and a stop per gate');
+  const leafId = b.begin('Hinged top', 'boards glued to one panel, with a bearer and a stop per gate');
   for (const q of rows) b.block({ name: 'Bench top board', section: '45x95', min: [-X, q.a0, zt], max: [X, q.a1, H], rip: q.rip, ripCuts: q.rip ? 1 : 0, glued: true, visible: 'upper', remark: 'round over the edges' });
   b.glue(rows.length - 1);
   for (const s of [-1, 1]) {
@@ -89,7 +89,7 @@ function top(c) {
   gripHole(A, { pos: [0, y0 - Dp + 60, H], L: T });
   b.end();
   const m = c.L > 1500 ? 4 : 3, u = xg - 140;
-  for (let i = 0; i < m; i++) b.hardware({ id: 'hinge75', pos: [-u + (i * 2 * u) / (m - 1), y0 + 1, zt], n: [0, 0, -1], as: [1, 0, 0], hingeAxis: [1, 0, 0], group: 'top', size: [75, 35, 2], label: 'hinge 75', explanation: 'under the joint between the strip and the hinged top' });
+  for (let i = 0; i < m; i++) b.hardware({ id: 'hinge75', pos: [-u + (i * 2 * u) / (m - 1), y0 + 1, zt], n: [0, 0, -1], as: [1, 0, 0], hingeAxis: [1, 0, 0], group: 'top', leafId, size: [75, 35, 2], label: 'hinge 75', explanation: 'under the joint between the strip and the hinged top' });
 }
 
 /** Gate: stile, arm and knee brace in one plane, hinged on the upright; drawn turned out. */
@@ -104,5 +104,6 @@ function gate(c, s) {
   const fix = (receive, label) => ({ receive, insertion: 45, type: 'structuralScrew5', label });
   knee(b, { size: '45x70', corner: [x0, ys, z1 - 70], post: [0, 0, -1], beam: [0, -1, 0], n: [1, 0, 0], r: c.r, fastening: { a: 50, k: 45, spread: [-9, 9], post: fix(70, 'knee brace–gate stile'), beam: fix(70, 'knee brace–gate arm') } });
   b.end();
-  for (const z of [z1 - 90, (z0 + z1) / 2, z0 + 60]) b.hardware({ id: 'hinge75', pos: [s * xg + (s * T) / 2, -T - 1, z], n: [s, 0, 0], as: [0, 0, 1], hingeAxis: [0, 0, 1], group: `gate ${s}`, pin: [s * xg + (s * T) / 2, -T, z], size: [75, 35, 2], label: 'hinge 75', explanation: 'gate on the wall upright' });
+  // the pin on the inner edge: on the outer one the stile would jam against the upright
+  for (const z of [z1 - 90, (z0 + z1) / 2, z0 + 60]) b.hardware({ id: 'hinge75', pos: [s * xg - (s * T) / 2, -T - 1, z], n: [-s, 0, 0], as: [0, 0, 1], hingeAxis: [0, 0, 1], group: `gate ${s}`, pin: [s * xg - (s * T) / 2, -T, z], size: [75, 35, 2], label: 'hinge 75', explanation: 'on the inner face of the gate: it folds inwards' });
 }

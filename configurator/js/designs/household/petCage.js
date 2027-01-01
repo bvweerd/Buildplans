@@ -78,7 +78,7 @@ function finish({ p, b, X, Y, F, H, box }) {
   b.article('cageLiner', Math.ceil(liner * 10) / 10, 'in one piece, folded up 150 mm along the walls; or a shop tray of plastic');
   b.bending({ name: 'Floor (child of 30 kg climbing in)', L: 0.9 * Y, t: ST, w: 400, P: 300 });
   b.tilt({ name: 'child of 30 kg hanging on the edge', P: 300, armLoad: 10, armWeight: Y, advice: 'Make the pen deeper, or fix it to the wall.' });
-  b.infoLine('Outside dimension (L × D × H)', `${p.length} × ${p.width} × ${Math.round(box.top + (p.lid ? 42 : 0))} mm`);
+  b.infoLine('Outside dimension (L × D × H)', `${p.length} × ${p.width} × ${Math.round(box.top + (p.lid ? 21 : 0))} mm`);
   b.infoLine('Floor', `${area.toFixed(2)} m², walls ${H} mm above it`);
   b.message('info', 'Guinea pigs live in pairs or groups. The smallest floor allowed in Sweden is in SJVFS 2019:15 (Jordbruksverket): check it for the number you keep. More floor is always better than more height.');
   b.message('info', 'Give every animal its own hiding place with two exits, hay in a rack, and water. Stand the pen out of the sun and the draught, not next to the television.');

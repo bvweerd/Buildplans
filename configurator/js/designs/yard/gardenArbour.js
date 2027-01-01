@@ -107,7 +107,7 @@ function seat(k) {
     b.block({ name: 'Seat board', section: '28x120', min: [-Xi, q.a0, zs], max: [Xi, q.a1, SEAT], rip: q.a1 - q.a0 < 119.9 ? q.a1 - q.a0 : undefined, ripCuts: 1, visible: 'upper', remark: 'round over the edges' });
     for (const c of cleats) {
       const a = Math.max(q.a0 + 12, u0 + 10), e = Math.min(q.a1 - 12, u1 - 10);
-      if (e >= a) for (const y of e - a >= 30 ? [a, e] : [(a + e) / 2]) c.lower(y, { receive: T, label: 'seat board–cleat (from below)' });
+      if (e >= a) for (const y of e - a >= 20 ? [a, e] : [(a + e) / 2]) c.lower(y, { receive: T, label: 'seat board–cleat (from below)' });
     }
   }
   b.end();
@@ -147,7 +147,7 @@ function back(k) {
 /** Trellis on both sides (outside the posts) and above the back (behind the rear posts). */
 function trellis(k) {
   const { b, Xi, Xo, yf, yb, yPf, zT } = k, z0 = SEAT + 260, top = zT(yb) - 140;
-  const nH = Math.max(3, Math.round((top - z0) / 200));
+  const nH = Math.max(3, Math.round((top - z0) / 200));       // screws in the rear posts 15 mm aside: the knee braces have theirs in the middle
   const zs = Array.from({ length: nH + 1 }, (_, i) => z0 + (i * (top - z0 - LW)) / nH);
   b.begin('Side trellis', 'level laths on the posts, upright laths over them');
   const yv = [yf + P + (yPf - yf - P) * 0.33 - LW / 2, yf + P + (yPf - yf - P) * 0.67 - LW / 2];
@@ -156,7 +156,7 @@ function trellis(k) {
     const [h0, h1] = x(Xo, Xo + T), [v0, v1] = x(Xo + T, Xo + 2 * T);
     for (const z of zs) {
       b.block({ name: 'Trellis lath', section: '28x45', min: [h0, yf, z], max: [h1, yb, z + LW] });
-      for (const y of [yf + P / 2, yPf + P / 2]) b.screw({ pos: [s * (Xo + T), y, z + LW / 2], dir: [-s, 0, 0], through: T, receive: P, insertion: 30, type: 'deckScrew', label: 'trellis lath–post' });
+      for (const y of [yf + P / 2, yPf + P / 2 - 15]) b.screw({ pos: [s * (Xo + T), y, z + LW / 2], dir: [-s, 0, 0], through: T, receive: P, insertion: 30, type: 'deckScrew', label: 'trellis lath–post' });
     }
     for (const y of yv) {
       b.block({ name: 'Upright trellis lath', section: '28x45', min: [v0, y, zs[0] - 60], max: [v1, y + LW, zs.at(-1) + LW + 60] });
@@ -169,7 +169,7 @@ function trellis(k) {
   const rows = Array.from({ length: nB + 1 }, (_, i) => zb + (i * (top - zb - LW)) / nB);
   for (const z of rows) {
     b.block({ name: 'Back trellis lath', section: '28x45', min: [-Xo, yb, z], max: [Xo, yb + T, z + LW] });
-    for (const s of [-1, 1]) b.screw({ pos: [s * (Xi + P / 2), yb + T, z + LW / 2], dir: [0, -1, 0], through: T, receive: P, insertion: 30, type: 'deckScrew', label: 'trellis lath–post' });
+    for (const s of [-1, 1]) b.screw({ pos: [s * (Xi + P / 2 - 15), yb + T, z + LW / 2], dir: [0, -1, 0], through: T, receive: P, insertion: 30, type: 'deckScrew', label: 'trellis lath–post' });
   }
   const nV = Math.max(3, Math.round((2 * Xi) / 250) - 1);
   for (let i = 1; i <= nV; i++) {

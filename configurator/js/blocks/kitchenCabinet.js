@@ -36,6 +36,10 @@ const DRAWER = [  // Legrabox side heights: [id, side height, smallest front hei
   ['legrabox_m', 90.5, 120], ['legrabox_k', 128.5, 170], ['legrabox_c', 177, 230], ['legrabox_f', 241, 300],
 ];
 
+/** Height of the upright front rail under a sink or hob, and of the rail for the wall screws. */
+export const CUT_RAIL = 36;
+const WALL_RAIL = 80;
+
 /** Niche heights of built-in fridges (EN/manufacturers) per height of the tall cabinet. */
 export const FRIDGE_NICHE = { 1950: 1580, 2100: 1780, 2250: 1940 };
 
@@ -47,10 +51,12 @@ export const countHinges = (h) => (h <= 900 ? 2 : h <= 1600 ? 3 : h <= 2000 ? 4 
  * (flush or frame), fronts from bottom to top (door, drawer, niche or flap; h: relative front height, or mm when fixed;
  * appliance: fridge), hinge side of a single door, number of shelves per door bay, connection (pocket holes or dowels),
  * door over part of the width (corner cabinet) and blind front.
+ * cutout: a sink or hob comes in the worktop above it: both rails stand upright then, out of the way of the cut-out.
+ * afterCarcass: called when the carcass is finished, before the fronts (legs, hangers and connectors go on then).
  * Returns { xs (inside of the sides), t, fronts (with z0, z1) }.
  */
 export function kitchenCabinet(b, o) {
-  const { kind, B, H, D, z0 = 0, front = 'casing', fronts, hinge = 'left', shelves = 1, connection = 'pocket', door: doorX, blind } = o;
+  const { kind, B, H, D, z0 = 0, front = 'casing', fronts, hinge = 'left', shelves = 1, connection = 'pocket', door: doorX, blind, cutout = false } = o;
   const pl = CORPUS[o.corpus ?? 'mdf19'], t = pl.t, X = B / 2, yv = -D / 2, ya = D / 2, N = KITCHEN.seam, tF = KITCHEN.tF;
   const z1 = z0 + H, xi = X - t;                           // inside of the sides: ±xi
   const yA = ya - 16, tA = 6;                              // back panel: 16 mm from the wall
@@ -82,13 +88,14 @@ export function kitchenCabinet(b, o) {
   const connect = (from, to, dir, label, side, tOnt) => (pocket && side ? pockets(from, to, dir, label, side, tOnt) : dowels(from, to, dir, label));
   const LOWER = [0, 0, -1], UPPER = [0, 0, 1];
 
-  const k = { B, UPPER, D, N, LOWER, X, blind, doorX, dowels, front, fronts, shelves, pl, sheet, pocket, hinge, kind, t, tA, tF, connect, xi, yA, ya, yv, z0, z1 };
+  const k = { cutout, B, UPPER, D, N, LOWER, X, blind, doorX, dowels, front, fronts, shelves, pl, sheet, pocket, hinge, kind, t, tA, tF, connect, xi, yA, ya, yv, z0, z1 };
   Object.assign(k, corpus(b, o, k));
   Object.assign(k, frontHeights(b, o, k));
+  o.afterCarcass?.();
   Object.assign(k, makeFronts(b, o, k));
   const { shelfCounter, nHinge, out, zIn0, zIn1 } = k;
   if (nDowel) b.article('woodDowel', nDowel, 'dowels Ø8 × 35 (fluted) with wood glue: carcass');
-  if (nPocket) b.message('info', `Pocket holes: ${nPocket} holes with a pocket-hole jig (Kreg, set to 19 mm) in the hidden side – underside of the bottom, top of rails/top panel – with glue in the joint.`);
+  if (nPocket) b.message('info', `Pocket holes: ${nPocket} holes with a pocket-hole jig (Kreg, set to 19 mm) in the hidden side – ${kind === 'upper' ? 'top of the top panel; the bottom gets dowels, since a pocket hole would show there' : 'underside of the bottom, top of rails/top panel'} – with glue in the joint.`);
   return { t, xi, zIn0, zIn1, fronts: out, nHinge, shelves: shelfCounter };
 }
 
@@ -118,13 +125,12 @@ export function frontPanel(b, { x0, x1, z0, z1, y0, front, rail = 70, drawer = f
   return { casing: true, rail };
 }
 
-/** Levelling feet under the bottom (4, 6 when > 600 wide) and (plinth: true) a plinth on clips, 60 mm behind the fronts. */
-export function levelFeetAndPlinth(b, { B, D, hP, plinth = true, ventGrille = false }) {
+/** Levelling feet under the bottom (4, 6 when > 600 wide); returns { xs, yPlinth } for the plinth on clips, 60 mm behind the fronts. */
+export function levelFeet(b, { B, D, hP }) {
   const X = B / 2, yv = -D / 2, ya = D / 2;
   const xs = B > 600 ? [-X + 50, 0, X - 50] : [-X + 50, X - 50];
   const yPlinth = yv - KITCHEN.tF + 60;                     // front of the plinth
   for (const x of xs) for (const y of [yPlinth + 16 + 40, ya - 60]) b.hardware({ id: 'levelFoot', pos: [x, y, hP], n: [0, 0, -1], as: [1, 0, 0], size: [50, 50, hP], colour: '#2f2f2f', label: 'adjustable leg', explanation: `adjustable in height (${hP} mm), screwed under the bottom` });
-  if (plinth) plinthPiece(b, { x0: -X, x1: X, y0: yPlinth, hP, clips: xs, ventGrille });
   return { xs, yPlinth };
 }
 
@@ -145,15 +151,22 @@ export function cabinetHangers(b, { B, D, z1, t }) {
   b.article('hangingRail', Math.ceil(B / 2000), 'hanging rail on the wall, with plugs every 300 mm in the wall');
 }
 
+const WIDE = 800;                                          // above it a cabinet with doors gets a partition
+
 /** Carcass: sides, bottom, rails, shelves. */
 function corpus(b, o, k) {
-  const { UPPER, LOWER, X, pl, sheet, pocket, kind, t, connect, xi, ya, yv, z0, z1 } = k;
-  b.begin(kind === 'upper' ? 'Wall cabinet carcass' : kind === 'tall' ? 'Tall cabinet carcass' : 'Base cabinet carcass', `${pl.label.replace(/ \(.*/, '')}: side panels, base${kind === 'lower' ? ', front and rear rail' : ', top'}, back in a groove; ${pocket ? 'pocket holes' : 'dowels'} + glue`);
+  const { B, UPPER, LOWER, X, pl, sheet, pocket, kind, t, tA, yA, cutout, connect, xi, ya, yv, z0, z1 } = k;
+  b.begin(kind === 'upper' ? 'Wall cabinet carcass' : kind === 'tall' ? 'Tall cabinet carcass' : 'Base cabinet carcass', `${pl.label.replace(/ \(.*/, '')}: side panels, base${kind === 'lower' ? ', front and rear rail' : ', top'}, back in a groove; ${pocket ? 'pocket holes' : 'dowels'} + glue`, { together: !pocket || B > WIDE });
   for (const s of [-1, 1]) sheet('Side panel', [s < 0 ? -X : xi, yv, z0], [s < 0 ? -xi : X, ya, z1], { remark: `groove 6 × 8 for the back, 16 mm from the rear edge; row of holes Ø5 (system 32) for the shelf pins${kind === 'lower' ? '' : ''}` });
   sheet('Bottom', [-xi, yv, z0], [xi, ya, z0 + t], { visible: 'upper' });
   for (const s of [-1, 1]) connect([s * xi, yv + 30, z0 + t / 2], [s * xi, ya - 30, z0 + t / 2], [-s, 0, 0], 'side panel–bottom', kind === 'upper' ? null : LOWER);
   let zTop;                                               // underside of the top panel or rails
-  if (kind === 'lower') {
+  const BACK = [0, 1, 0];                                  // hidden side of an upright rail
+  if (cutout) {
+    zTop = z1 - CUT_RAIL;
+    sheet('Front rail', [-xi, yv, zTop], [xi, yv + t, z1], { remark: 'upright, so the cut-out in the worktop stays clear of it' });
+    for (const s of [-1, 1]) connect([s * xi, yv + t / 2, zTop + 1], [s * xi, yv + t / 2, z1 - 1], [-s, 0, 0], 'side panel–rail', BACK);
+  } else if (kind === 'lower') {
     zTop = z1 - t;
     sheet('Front rail', [-xi, yv, zTop], [xi, yv + 100, z1], { remark: 'flat, the worktop is screwed to it from below' });
     sheet('Rear rail', [-xi, ya - 100, zTop], [xi, ya, z1]);
@@ -162,6 +175,15 @@ function corpus(b, o, k) {
     zTop = z1 - t;
     sheet('Top', [-xi, yv, zTop], [xi, ya, z1]);
     for (const s of [-1, 1]) connect([s * xi, yv + 30, zTop + t / 2], [s * xi, ya - 30, zTop + t / 2], [-s, 0, 0], 'side panel–top', UPPER);
+  }
+  // through this rail the cabinet is screwed to the wall: an open drawer with pans, or a child on it, tips it otherwise
+  if (kind !== 'upper') {
+    const zw = (cutout ? z1 : zTop) - WALL_RAIL, zu = cutout ? z1 : zTop, yr = yA - tA;
+    sheet('Wall rail', [-xi, yr - t, zw], [xi, yr, zu], { remark: 'against the back panel; carries the wall screws' });
+    for (const s of [-1, 1]) connect([s * xi, yr - t / 2, zw + 8], [s * xi, yr - t / 2, zu - 8], [-s, 0, 0], 'side panel–wall rail', BACK);
+    b.sheet({ name: 'Wall filler', kind: 'mdf', thickness: 16, min: [-xi, yA, zw], max: [xi, ya, zTop], remark: 'fills the space between back panel and wall behind the wall rail; glued on' });
+    b.glueSeamLine([-xi + 20, yA, (zw + zTop) / 2], [xi - 20, yA, (zw + zTop) / 2]); b.glue(1);
+    for (const s of [-1, 1]) b.hole({ pos: [s * (xi - 60), yr - t, zw + 26], dir: [0, 1, 0], d: 6, L: t + tA + 16, label: 'wall: screw 6 × 100 in a stud or a plug' });
   }
   return { zTop };
 }
@@ -193,6 +215,11 @@ function frontHeights(b, o, k) {
   const boardLower = (f) => Math.max(zIn0, f.z0, ...fixedOnes.filter((v) => v.z1 <= f.z0 + t + 1).map((v) => v.z1));
   const boardUpper = (f) => Math.min(zIn1, f.z1, ...fixedOnes.filter((v) => v.z0 >= f.z1 - t - 1).map((v) => v.z0));
 
+  // fixed divider in wide cabinets with doors, behind the seam (otherwise the shelves sag); dowelled at both ends, so glued with the carcass
+  const doorBay = fronts.some((f) => f.kind === 'door' && !f.appliance);
+  const between = !doorX && doorBay && B > WIDE && fronts.every((f) => f.kind === 'door' || f === fronts[fronts.length - 1]);
+  if (between) for (const f of out) if (f.kind === 'door' && !f.appliance) partition(b, f, { ...k, zIn0, zIn1 });
+
   // back panel: in the groove, glued; open behind an appliance (ventilation, plug)
   const open = out.filter((f) => f.kind === 'niche' || f.appliance === 'fridge').map((f) => [f.z0 - t / 2, f.z1 + t / 2]);
   let pieces = [[z0 + t, zTop]];
@@ -204,10 +231,15 @@ function frontHeights(b, o, k) {
     b.glue(2);
   }
   b.end();                                                // carcass
-  // fixed divider in wide cabinets with doors (otherwise the shelves sag)
-  const doorBay = fronts.some((f) => f.kind === 'door' && !f.appliance);
-  const between = !doorX && doorBay && B > 800 && fronts.every((f) => f.kind === 'door' || f === fronts[fronts.length - 1]);
   return { boardUpper, boardLower, between, out, zIn0, zIn1 };
+}
+
+/** Fixed divider behind the seam of two doors. */
+function partition(b, f, { pl, kind, t, tA, dowels, yA, yv, zIn0, zIn1 }) {
+  const zt0 = Math.max(zIn0, f.z0), zt1 = Math.min(zIn1, f.z1), ys = [yv + 30, yA - tA - 30];
+  b.sheet({ name: 'Partition', kind: pl.kind, thickness: t, min: [-t / 2, yv, zt0], max: [t / 2, yA - tA - (kind === 'upper' ? 0 : t), zt1], remark: 'fixed: keeps the shelves short and the cabinet straight' });
+  dowels([0, ys[0], zt0], [0, ys[1], zt0], [0, 0, 1], 'bottom–partition');
+  if (zt1 >= zIn1 - 1) dowels([0, ys[0], zt1], [0, ys[1], zt1], [0, 0, -1], kind === 'lower' ? 'rail–partition' : 'top–partition');
 }
 
 /** Fronts: doors, drawers and blind front. */
@@ -279,13 +311,6 @@ function makeFronts(b, o, k) {
     if (f.kind === 'door') {
       const two = !doorX && B > 600;
       const pages = doorX ? [[doorX.x0, doorX.x1, doorX.side]] : two ? [[xF0, -N / 2, 'left'], [N / 2, xF1, 'right']] : [[xF0, xF1, hinge]];
-      // fixed divider behind the seam
-      if (two && between) {
-        const zt0 = Math.max(zIn0, f.z0), zt1 = Math.min(zIn1, f.z1);
-        b.sheet({ name: 'Partition', kind: pl.kind, thickness: t, min: [-t / 2, yv, zt0], max: [t / 2, yA - tA, zt1], remark: 'fixed: keeps the shelves short and the cabinet straight' });
-        dowels([0, yv + 30, zt0], [0, yA - tA - 30, zt0], [0, 0, 1], 'bottom–partition');
-        if (zt1 >= zIn1 - 1) dowels([0, yv + 30, zt1], [0, yA - tA - 30, zt1], [0, 0, -1], kind === 'lower' ? 'rail–partition' : 'top–partition');
-      }
       for (const [xa, xb, side] of pages) {
         const asmD = b.begin(`Door ${Math.round(xb - xa)} × ${Math.round(hF)}`, front === 'casing' ? 'framed front: stiles and rails MDF 19 with dowels, panel MDF 6 in a groove' : 'flat front MDF 19, painted');
         frontPanel(b, { x0: xa, x1: xb, z0: f.z0, z1: f.z1, y0: yF0, front, rail: hF > 300 ? 70 : 50 });

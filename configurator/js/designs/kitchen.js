@@ -38,27 +38,32 @@ export const servingTray = { // #69
   fixMat: () => 'galvanised',
   build(p, b) {
     const L = p.length, W = p.width, tk = 15;
-    // ends (high, hand hole) and side edges (low)
+    let nDowel = 0;
+    const dowel = (pos, dir, joint) => { nDowel++; b.hole({ pos, dir, d: 6, L: tk - 4 + 18, label: `blind dowel Ø6 + glue (${joint})` }); };
+    // bottom: slats 15×69 lengthwise, glued to one panel, and a low rim on each long side
+    for (const [y0, y1] of equalBoards(-W / 2 + tk, W / 2 - tk, 69, 0)) {
+      b.block({ name: 'Bottom slat', section: '15x69', glued: true, min: [-L / 2 + tk, y0, 0], max: [L / 2 - tk, y1, 15], rip: ripSize(y1 - y0, 69), ripCuts: 1 });
+      for (const s of [1, -1]) dowel([s * (L / 2 - 4), (y0 + y1) / 2, 7.5], [-s, 0, 0], 'end piece–bottom');
+    }
+    for (const s of [1, -1]) {
+      const y0 = s > 0 ? W / 2 - tk : -W / 2;
+      b.block({ name: 'Side rim', section: '15x69', min: [-L / 2 + tk, y0, 0], max: [L / 2 - tk, y0 + tk, 50], rip: 50, remark: 'ripped to 50 mm' });
+      for (const e of [1, -1]) for (const dz of [-8, 8]) dowel([e * (L / 2 - 4), s * (W / 2 - tk / 2), 25 + dz], [-e, 0, 0], 'end piece–side rim');
+    }
+    // the ends last: each goes onto all its dowels at once
     for (const s of [1, -1]) {
       const x0 = s > 0 ? L / 2 - tk : -L / 2;
       b.block({ name: 'End piece with handle', section: '15x95', min: [x0, -W / 2, 0], max: [x0 + tk, W / 2, 95], remark: 'hand hole 25 × 110 mm (2 holes Ø25 + jigsaw), round over the top', rip: undefined });
       b.hole({ pos: [s > 0 ? L / 2 : -L / 2, -42.5, 65], to: [s > 0 ? L / 2 : -L / 2, 42.5, 65], dir: [-s, 0, 0], d: 25, L: tk, label: 'hand hole 25 × 110 (2× Ø25 centre to centre 85, cut out in between)' });
-      const y0 = s > 0 ? W / 2 - tk : -W / 2;
-      b.block({ name: 'Side rim', section: '15x69', min: [-L / 2 + tk, y0, 0], max: [L / 2 - tk, y0 + tk, 50], rip: 50, remark: 'ripped to 50 mm' });
-      for (const sy of [1, -1]) for (const dz of [-8, 8]) b.hole({ pos: [s * (L / 2 - 4), sy * (W / 2 - tk / 2), 25 + dz], dir: [-s, 0, 0], d: 6, L: tk - 4 + 18, label: 'blind dowel Ø6 + glue (end piece–side rim)' });
     }
-    // bottom: slats 15×69 lengthwise, glued between the edges
-    for (const [y0, y1] of equalBoards(-W / 2 + tk, W / 2 - tk, 69, 0)) {
-      b.block({ name: 'Bottom slat', section: '15x69', glued: true, min: [-L / 2 + tk, y0, 0], max: [L / 2 - tk, y1, 15], rip: ripSize(y1 - y0, 69), ripCuts: 1 });
-      for (const s of [1, -1]) b.hole({ pos: [s * (L / 2 - 4), (y0 + y1) / 2, 7.5], dir: [-s, 0, 0], d: 6, L: tk - 4 + 18, label: 'blind dowel Ø6 + glue (end piece–bottom)' });
-    }
+    b.article('woodDowel', nDowel, 'Ø6 × 30, with wood glue');
     b.glue(6);
     b.size('front', [-L / 2, 0, 95], [L / 2, 0, 95], 'h', 'upper', 0);
     b.size('side', [0, -W / 2, 95], [0, W / 2, 95], 'h', 'upper', 0);
     b.infoLine('Outside dimension', `${L} × ${W} × 95 mm`);
     b.step('Cut end pieces, side rims (rip to 50 mm) and bottom slats. Drill two holes Ø25 in each end piece and saw out the hand hole between them; sand round.');
     b.step('Glue the bottom slats into a panel and let dry; sand flat. Drill the blind dowel holes Ø6 in the end pieces (not right through) and in the ends of the rims and the bottom.');
-    b.step('Glue the side rims against the bottom and the end pieces with their dowels against both; clamp until the glue is dry.');
+    b.step('Glue the side rims against the bottom, then press the two end pieces with their dowels onto both; clamp until the glue is dry.');
     b.step('Finish with food-safe oil or varnish.');
   },
 };

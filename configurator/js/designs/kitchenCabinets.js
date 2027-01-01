@@ -1,9 +1,10 @@
 // Kitchen cabinets in standard sizes (EN 1116), built from the block kitchen cabinet: base cabinet, wall cabinet (door or flap), tall
 // cabinet (storage, oven or built-in fridge), corner cabinet (blind) and a kitchen block: a row of base cabinets with a worktop (solid oak
 // or glued pine) and side panels or side plinths.
+import { orderHouseFixings } from '../blocks/houseFixings.js';
 import { finishParameter } from '../blocks/parameters.js';
 import { translated } from '../blocks/moveTo.js';
-import { CORPUS, KITCHEN, FRIDGE_NICHE, kitchenCabinet, cabinetHangers, levelFeetAndPlinth, plinthPiece, frontPanel } from '../blocks/kitchenCabinet.js';
+import { CORPUS, KITCHEN, FRIDGE_NICHE, kitchenCabinet, cabinetHangers, levelFeet, plinthPiece, frontPanel, CUT_RAIL } from '../blocks/kitchenCabinet.js';
 import { handleParameter, pull } from '../blocks/pull.js';
 
 const choices = (list, fmt = (v) => `${v} mm`) => list.map((v) => ({ value: v, label: fmt(v) }));
@@ -29,10 +30,19 @@ const DISHWASHER = { label: 'dishwasher (niche)', fronts: [] };
 const cabinetOptions = (p) => ({ corpus: p.corpus, front: p.front, connection: p.connection });
 
 const common = (p, b, info) => {
-  b.infoLine('Carcass', `${CORPUS[p.corpus].label}; back panel MDF 6 in a groove; ${p.connection === 'pocket' ? 'pocket holes + glue in the hidden side (underside of the bottom, top of rails/top panel)' : 'dowels Ø8 + glue'}`);
+  b.infoLine('Carcass', `${CORPUS[p.corpus].label}; back panel MDF 6 in a groove; ${p.connection === 'pocket' ? 'pocket holes + glue in the hidden side' : 'dowels Ø8 + glue'}`);
   b.infoLine('Hardware', 'Blum CLIP top BLUMOTION 110° (soft-close, 3D adjustable)' + (info.drawers ? ', LEGRABOX pure drawers (full extension, BLUMOTION, 40 kg)' : '') + (info.flap ? ', AVENTOS HK top flap (stays in any position)' : ''));
   b.message('info', 'Paint: MDF first with an MDF primer (edges twice, light sanding in between), then 2 coats of furniture lacquer or 2K lacquer (can also go to a spray shop). Drill the cup holes Ø35 with a hinge-cup bit in a drill press or with a drilling jig.');
 };
+
+/** Cabinet on adjustable legs, which go on before the fronts, and its plinth. */
+function onFeet(b, o, ventGrille = false) {
+  const { B, D, z0: hP } = o;
+  let feet = { xs: [0], yPlinth: 0 };
+  const r = kitchenCabinet(b, { ...o, afterCarcass: () => { feet = levelFeet(b, { B, D, hP }); } });
+  plinthPiece(b, { x0: -B / 2, x1: B / 2, y0: feet.yPlinth, hP, clips: feet.xs, ventGrille });
+  return r;
+}
 
 export const baseCabinet = {
   id: 'kitchen-baseCabinet', name: 'Kitchen: base cabinet', sv: 'Köksskåp: bänkskåp', category: 'Kitchen & dining', outside: false,
@@ -46,8 +56,7 @@ export const baseCabinet = {
   fixMat: () => 'galvanised',
   build(p, b) {
     const B = +p.width, H = +p.height, D = KITCHEN.lowerDeep, hP = p.plinth, ind = LAYOUT[p.layout];
-    const r = kitchenCabinet(b, { kind: 'lower', B, H, D, z0: hP, ...cabinetOptions(p), fronts: ind.fronts, hinge: p.hinge, shelves: 1 });
-    levelFeetAndPlinth(b, { B, D, hP });
+    const r = onFeet(b, { kind: 'lower', B, H, D, z0: hP, ...cabinetOptions(p), fronts: ind.fronts, hinge: p.hinge, shelves: 1, cutout: p.layout === 'sink' });
     const drawers = ind.fronts.filter((f) => f.kind === 'drawer').length;
     sizes(b, { B, D, z0: hP, H, tF: KITCHEN.tF });
     b.infoLine('Outside dimension', `${B} wide × ${D + KITCHEN.tF} deep (with front) × ${H + hP} high`);
@@ -73,8 +82,7 @@ export const wallCabinet = {
     const B = +p.width, H = +p.height, D = KITCHEN.upperDeep, z0 = 0, flap = p.layout === 'flap';
     const nL = H >= 900 ? 2 : H >= 600 ? 1 : 0;
     if (flap && H > 600) b.message('error', 'A flap (AVENTOS HK top) works up to 600 mm front height: choose 360 or 600 high, or doors.', 'design');
-    const r = kitchenCabinet(b, { kind: 'upper', B, H, D, z0, ...cabinetOptions(p), fronts: [{ kind: flap ? 'flap' : 'door', h: 1, shelves: nL }], hinge: p.hinge });
-    cabinetHangers(b, { B, D, z1: H, t: r.t });
+    const r = kitchenCabinet(b, { kind: 'upper', B, H, D, z0, ...cabinetOptions(p), fronts: [{ kind: flap ? 'flap' : 'door', h: 1, shelves: nL }], hinge: p.hinge, afterCarcass: () => cabinetHangers(b, { B, D, z1: H, t: CORPUS[p.corpus].t }) });
     sizes(b, { B, D, z0, H, tF: KITCHEN.tF });
     b.infoLine('Outside dimension', `${B} wide × ${D + KITCHEN.tF} deep (with front) × ${H} high`);
     b.infoLine('Hanging height', 'bottom 500–550 mm above the worktop');
@@ -108,9 +116,7 @@ export const highCabinet = {
     const fronts = ind === 'oven' ? [{ kind: 'drawer', h: 1 }, { kind: 'drawer', h: 1 }, { kind: 'niche', h: 600, fixed: true }, { kind: 'door', h: 2, shelves: 1 }]
       : ind === 'fridge' ? [{ kind: 'door', appliance: 'fridge', h: FRIDGE_NICHE[H] + 18, fixed: true }, { kind: 'door', h: 1, shelves: 0 }]
         : [{ kind: 'door', h: 1.3, shelves: 2 }, { kind: 'door', h: 1, shelves: 2 }];
-    const r = kitchenCabinet(b, { kind: 'tall', B, H, D, z0: hP, ...cabinetOptions(p), fronts, hinge: p.hinge });
-    levelFeetAndPlinth(b, { B, D, hP, ventGrille: ind === 'fridge' });
-    b.wallAnchor({ side: 1, explanation: 'anchor the tall cabinet to the wall (tipping hazard)' });
+    const r = onFeet(b, { kind: 'tall', B, H, D, z0: hP, ...cabinetOptions(p), fronts, hinge: p.hinge }, ind === 'fridge');
     sizes(b, { B, D, z0: hP, H, tF: KITCHEN.tF });
     b.infoLine('Outside dimension', `${B} wide × ${D + KITCHEN.tF} deep (with front) × ${H + hP} high`);
     b.infoLine('Fronts', r.fronts.map((f) => `${f.kind === 'niche' ? 'oven recess' : f.appliance ? 'fridge front' : f.kind} ${Math.round(f.z1 - f.z0)}`).join(', ') + ' mm high (bottom → top)');
@@ -141,8 +147,7 @@ export const cornerCabinet = {
     const xd = s * (X - blindB);                            // limit blind / door
     const door = s < 0 ? { x0: xd + N / 2, x1: X - N / 2, side: 'right' } : { x0: -X + N / 2, x1: xd - N / 2, side: 'left' };
     const blind = s < 0 ? { x0: -X + N / 2, x1: xd - N / 2 } : { x0: xd + N / 2, x1: X - N / 2 };
-    const r = kitchenCabinet(b, { kind: 'lower', B, H, D, z0: hP, ...cabinetOptions(p), fronts: [{ kind: 'door', h: 1 }], door, blind, shelves: 1 });
-    levelFeetAndPlinth(b, { B, D, hP });
+    const r = onFeet(b, { kind: 'lower', B, H, D, z0: hP, ...cabinetOptions(p), fronts: [{ kind: 'door', h: 1 }], door, blind, shelves: 1 });
     sizes(b, { B, D, z0: hP, H, tF: KITCHEN.tF });
     b.infoLine('Outside dimension', `${B} wide × ${D + KITCHEN.tF} deep (with front) × ${H + hP} high`);
     b.infoLine('Door', `${Math.round(door.x1 - door.x0)} wide, hinges ${door.side} (opens away from the corner); blank front ${Math.round(blind.x1 - blind.x0)} wide, of which ${p.fillerStrip - N / 2} visible as filler strip`);
@@ -212,6 +217,8 @@ export const kitchenBlock = {
       b.adjusted(`No dishwasher: it must stand between two cabinets; in its place a cabinet ${vw} wide.`);
       cabinets.push({ B: vw, ind: 'door' });
     }
+    // what the worktop is sawn out for above a cabinet
+    const cutoutOf = (k) => (k.ind === 'sink' ? 'sink bowl' : k.ind === 'drawers3' && p.hob ? 'hob' : '');
     // ---- cabinets ----
     let x = -L / 2;
     const seams = [], legsX = [], zTop = hP + H, yv = -D / 2, ya = D / 2;
@@ -229,15 +236,19 @@ export const kitchenBlock = {
         k.x0 = x; x += k.B;
         continue;
       }
-      kitchenCabinet(Bd, { kind: 'lower', B: k.B, H, D, z0: hP, ...cabinetOptions(p), fronts: ind.fronts, hinge: i % 2 ? 'right' : 'left', shelves: 1 });
-      const { xs } = levelFeetAndPlinth(Bd, { B: k.B, D, hP, plinth: false });
-      legsX.push(...xs.map((v) => v + xc));
+      const last = i === cabinets.length - 1;
+      kitchenCabinet(Bd, {
+        kind: 'lower', B: k.B, H, D, z0: hP, ...cabinetOptions(p), fronts: ind.fronts, hinge: i % 2 ? 'right' : 'left', shelves: 1, cutout: !!cutoutOf(k),
+        afterCarcass: () => {
+          legsX.push(...levelFeet(Bd, { B: k.B, D, hP }).xs.map((v) => v + xc));
+          // cabinet connectors, once all carcasses stand side by side: 2 per seam, through both sides
+          if (last) for (const xn of seams) for (const z of [hP + 120, zTop - 120]) b.hardware({ id: 'cabinetConnector', pos: [xn, yv + 40, z], n: [1, 0, 0], as: [0, 0, 1], size: [20, 20, 38], label: 'cabinet connector', explanation: 'through both side panels (pre-drill Ø5), cabinets tight against each other' });
+        },
+      });
       drawers += ind.fronts.filter((f) => f.kind === 'drawer').length;
       k.x0 = x; x += k.B;
-      if (i < cabinets.length - 1 && cabinets[i + 1].ind !== 'dishwasher') seams.push(x);
+      if (!last && cabinets[i + 1].ind !== 'dishwasher') seams.push(x);
     }
-    // cabinet connectors: 2 per seam, through both sides
-    for (const xn of seams) for (const z of [hP + 120, zTop - 120]) b.hardware({ id: 'cabinetConnector', pos: [xn, yv + 40, z], n: [1, 0, 0], as: [0, 0, 1], size: [20, 20, 38], label: 'cabinet connector', explanation: 'through both side panels (pre-drill Ø5), cabinets tight against each other' });
     const midSeam = seams.length ? seams.reduce((a, c) => (Math.abs(c) < Math.abs(a) ? c : a), seams[0]) : 0;
     // ---- plinth (MDF 16, pieces ≤ 2400, joint at a cabinet seam) and end finish ----
     const yPlinth = yv - tF + 60, end = { [-1]: p.left, [1]: p.right };
@@ -262,10 +273,15 @@ export const kitchenBlock = {
     const LW = xW1 - xW0, yW0 = ya - wb.deep, seamsW = LW > wb.maxL ? [midSeam] : [];
     const limits = [xW0, ...seamsW, xW1], pieces = limits.slice(0, -1).map((a, i) => [a, limits[i + 1]]);
     const cutout = [];
-    for (const k of cabinets) if (k.ind === 'sink' || (k.ind === 'drawers3' && p.hob)) cutout.push(`${k.ind === 'sink' ? 'sink bowl' : 'hob'} centred at ${Math.round(k.x0 + k.B / 2 - xW0)} mm from the left`);
+    for (const k of cabinets) if (cutoutOf(k)) cutout.push(`${cutoutOf(k)} centred at ${Math.round(k.x0 + k.B / 2 - xW0)} mm from the left`);
     b.begin('Worktop', `${wb.label.replace(/ \(.*/, '')}; ${pieces.length > 1 ? 'two pieces with worktop connectors, ' : ''}screwed from below through the ties (slotted holes: the wood moves)`);
     for (const [a, c] of pieces) b.sheet({ name: 'Worktop', kind: wb.kind, thickness: wb.t, min: [a, yW0, zTop], max: [c, ya, zTop + wb.t], visible: 'upper', remark: `${wb.deep} deep (${Math.round(ya - yW0 - D - tF)} mm for the fronts); ${cutout.join('; ') || 'no cutouts'} (manufacturer's template); oil all round, also the underside and the cut-outs` });
-    for (const k of cabinets.filter((k2) => k2.ind !== 'dishwasher')) for (const xx of [k.x0 + 60, k.x0 + k.B - 60]) for (const y of [yv + 50, ya - 50]) b.screw({ pos: [xx, y, zTop - 19], dir: [0, 0, 1], through: 19, receive: wb.t, insertion: wb.t - 8, type: 'woodScrew', label: 'rail–worktop (from below, slotted hole)' });
+    for (const k of cabinets.filter((k2) => k2.ind !== 'dishwasher')) for (const xx of [k.x0 + 60, k.x0 + k.B - 60]) {
+      if (!cutoutOf(k)) { for (const y of [yv + 50, ya - 50]) b.screw({ pos: [xx, y, zTop - 19], dir: [0, 0, 1], through: 19, receive: wb.t, insertion: wb.t - 8, type: 'woodScrew', label: 'rail–worktop (from below, slotted hole)' }); continue; }
+      // upright rails beside a cut-out: through the front one, and a small bracket on the wall rail
+      b.screw({ pos: [xx, yv + 9.5, zTop - CUT_RAIL], dir: [0, 0, 1], through: CUT_RAIL, receive: wb.t, insertion: wb.t - 8, type: 'woodScrew', label: 'rail–worktop (from below, slotted hole)' });
+      b.angleBracket({ c: [xx, ya - 22 - CORPUS[p.corpus].t, zTop], nA: [0, -1, 0], nB: [0, 0, -1], id: 'bracket40', leg: 40, wide: 20, explanation: 'worktop on the wall rail, beside the cut-out' });
+    }
     for (const xn of seamsW) {
       for (const y of [yW0 + 100, (yW0 + ya) / 2, ya - 100]) b.hardware({ id: 'worktopConnector', pos: [xn, y, zTop], n: [0, 0, -1], as: [1, 0, 0], size: [150, 30, 20], label: 'worktop connector', explanation: 'in a routed recess on the underside, pulls the joint tight' });
       b.glueSeamLine([xn, yW0 + 20, zTop + wb.t / 2], [xn, ya - 20, zTop + wb.t / 2]); b.glue(1);
@@ -278,7 +294,7 @@ export const kitchenBlock = {
     b.infoLine('Cabinets', cabinets.map((k) => `${k.B} ${(LAYOUT[k.ind] ?? DISHWASHER).label.replace(/ \(.*|:.*/, '')}`).join(' | ') + ' (left → right)');
     b.infoLine('Worktop', `${Math.round(LW)} × ${wb.deep} × ${wb.t} mm; working height ${zTop + wb.t} mm${pieces.length > 1 ? `; joint above the cabinet joint at ${Math.round(seamsW[0] - xW0)} mm` : ''}`);
     if (vw) b.infoLine('Dishwasher', `recess ${vw} wide × ${H + hP} high (under the worktop), next to the sink cabinet: fully integrated model with recess height ${H + hP - 20}–${H + hP + 5}; vapour barrier strip under the worktop, brackets on the side walls of the neighbouring cabinets; make the plinth ${Math.max(0, hP - 20)} mm high at that point or use a model with a sliding hinge (door slides along the plinth)`);
-    if (cutout.length) b.infoLine('Cut-outs', cutout.join('; ') + ': saw them with a jigsaw along the template of the hob/sink, edge ≥ 50 mm from the front, and oil the sawn edges (water!)');
+    if (cutout.length) b.infoLine('Cut-outs', cutout.join('; ') + ': saw them with a jigsaw along the template of the hob/sink, the edge just behind the upright front rail (± 75 mm from the front of the worktop), and oil the sawn edges (water!)');
     b.message('info', 'Worktop: solid wood moves with the seasons – screw it in slotted holes in the rails, leave 5 mm at the wall and oil it all round (also underneath and in the cut-outs) before installation.');
     common(p, b, { drawers });
     steps(b, p, { drawers, kind: 'lower', block: true });
@@ -292,19 +308,30 @@ function sizes(b, { B, D, z0, H, tF }) {
   b.size('side', [0, -D / 2 - tF, z0 + H], [0, D / 2, z0 + H], 'h', 'upper', 0);
 }
 
+/** Wall screws on the list, and why they are needed. */
+function wallScrews(b, tall) {
+  orderHouseFixings(b);
+  b.message('warning', tall ? 'Screw the cabinet to the wall before you load it: a tall, shallow cabinet tips over when a child climbs on a shelf.' : 'Screw the cabinet to the wall before you hang the drawers and doors: one full drawer pulled right out tips an empty cabinet forward.');
+}
+
 function steps(b, p, { drawers, kind, flap = false, block = false }) {
   const pocket = p.connection === 'pocket';
   b.step('Have the sheets cut to size (cut list; the timber merchant cuts square and splinter-free) or cut them with a plunge saw and guide rail. Rout the groove 6 × 8 for the back panel in the sides, bottom and top.');
   b.step(pocket
-    ? 'With the pocket-hole jig (set to 19 mm) drill the angled holes in the hidden side: underside of the bottom (and the fixed shelves), top of the rails and top panel. With a drilling jig drill the hole rows Ø5 for the shelf supports and the runners (32 system, 37 mm from the front).'
+    ? kind === 'upper' ? 'With the pocket-hole jig (set to 19 mm) drill the angled holes in the hidden side: the top of the top panel. The bottom gets dowels Ø8, drilled with a dowel jig: a pocket hole would show there. With a drilling jig drill the hole rows Ø5 for the shelf supports and the runners (32 system, 37 mm from the front).'
+      : 'With the pocket-hole jig (set to 19 mm) drill the angled holes in the hidden side: underside of the bottom (and the fixed shelves), top of the rails and top panel. With a drilling jig drill the hole rows Ø5 for the shelf supports and the runners (32 system, 37 mm from the front).'
     : 'With a dowel jig drill the dowel holes Ø8 (12 deep in the face, 23 in the end grain) and with a drilling jig the hole rows Ø5 for the shelf supports and the runners (32 system, 37 mm from the front).');
   b.step(`${pocket ? 'Glue and screw' : 'Glue and dowel'} ${kind === 'lower' ? 'the base and the ties' : 'base and top'} between the side panels (clamps, right angle), slide the back with glue in the groove and check the diagonals. Let it dry overnight.`);
   if (p.front === 'casing') b.step('Framed fronts: cut stiles and rails from MDF 19, rout the groove 6 × 10 and the profile on the inner edge, dowel and glue the frame round the MDF 6 panel (dowels: no screw holes in the back of a front). Sand, primer and paint (see the message).');
   else b.step('Fronts: cut them to size, round over the edges (R2), shed, primer and paint (see the message).');
-  if (kind !== 'upper') b.step(`Screw the levelling feet under the base, set the cabinet${block ? 's' : ''} level${block ? ', screw them together with cabinet connectors' : ''} and click the plinth on the clips.`);
-  else b.step('Screw the hanging rail level onto the wall, hook the cabinet on with the cabinet hangers and adjust height and depth.');
+  if (kind !== 'upper') {
+    b.step(`Screw the levelling feet under the base and set the cabinet${block ? 's' : ''} level${block ? ' side by side; join them with cabinet connectors through the side panels' : ''}.`);
+    b.step('Find the studs or drill for plugs and screw every cabinet to the wall with two screws through the wall rail, the back panel and the filler behind it. Only then do the drawers and doors go in.');
+    wallScrews(b, kind === 'tall');
+  } else b.step('Screw the hanging rail level onto the wall, hook the cabinet on with the cabinet hangers and adjust height and depth.');
   b.step(`Drill the cup holes Ø35 in the ${flap ? 'flap' : 'doors'}, press in the hinges, click them on the mounting plates and set the seams to 3 mm.${flap ? ' Screw the AVENTOS power units onto the side panels, clip the arms onto the flap and adjust the force until the flap stays in any position.' : ''}${drawers ? ' Screw the LEGRABOX runners onto the side panels, screw bottom and back into the sides, clip the drawers in and set the fronts on the front fixings (adjustable in height and sideways).' : ''} Screw on the handles (drilling jig).`);
-  if (block) b.step('Oil the worktop all round, cut the cut-outs, lay it on the cabinets (5 mm from the wall) and screw it from below through the rails; fix the side panels from inside.');
+  if (kind !== 'upper') b.step(block ? 'Screw the side panels on from inside and click the plinth on the clips.' : 'Click the plinth on the clips.');
+  if (block) b.step('Oil the worktop all round, cut the cut-outs, lay it on the cabinets (5 mm from the wall) and screw it from below through the rails; beside the cut-outs small brackets hold it at the rear.');
 }
 
 export const designs = [baseCabinet, wallCabinet, highCabinet, cornerCabinet, kitchenBlock];

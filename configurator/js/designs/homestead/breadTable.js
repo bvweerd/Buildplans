@@ -8,7 +8,7 @@ import { postLath } from '../../blocks/lathShelf.js';
 import { END } from '../../blocks/panTable.js';
 import { finishParameter, number } from '../../blocks/parameters.js';
 import { boxShape, roundShape } from '../../blocks/roundShape.js';
-import { workTable } from '../../blocks/workTable.js';
+import { SLOTS, workTable } from '../../blocks/workTable.js';
 import { handleParameter, pull } from '../../blocks/pull.js';
 
 const OVER = 60, SHELF = 150, SLAT = 28, TRAY = 475, P = 45, T = 21;   // overhang; low rails; slat; width between the posts
@@ -157,11 +157,12 @@ function report(k) {
   b.infoLine('Flour bins', `${nb} × ± ${flour} kg of flour`);
   if (k.watt) b.infoLine('Heat needed', `± ${k.watt} W to keep 28 °C in a kitchen of 20 °C`);
   b.step('Cut the legs and rails; drill the bolt holes in the long rails and legs together. Bolt them, screw the end rails on and check the diagonals. Screw the bearers between the long rails and the slats on their cleats.');
-  b.step('Rip the boards of the top to equal width and glue them with water-resistant glue (D3), heart side alternately up and down. Plane or sand flat, round over the edges and screw the top on from below.');
+  b.step('Rip the boards of the top to equal width and glue them with water-resistant glue (D3), heart side alternately up and down. Plane or sand flat, and round over the edges.');
+  b.step(SLOTS);
   if (p.edge) b.step('Glue and screw the rear edge against the rear of the top, from behind, so no crumbs fall between them.');
   b.step('Cupboard: screw the boards to the four posts from the inside, then bottom and top. Glue on the two front stiles, which hide the board ends. Screw the rack laths to the posts, level in pairs.');
   b.step('Racks: lay the battens in a jig, screw the slats on from below, sand them and round every edge. Try whether they slide easily.');
-  b.step('Flour bins: screw the boards to the corner posts from the inside, the bottom from below and the handle on the front. Rub candle wax on the slats, so the bins slide.');
+  b.step('Flour bins: screw the short ends on two corner posts each from the inside, flat on the bench, then the long sides, also from the inside; the bottom from below and the handle on the front. Rub candle wax on the slats, so the bins slide.');
   if (proof(p)) {
     b.step('Glue the door boards on a flat floor and screw on the ledges. Fix hinges, handle and magnet; the door closes against the front frame.');
     b.step('Drill the four ventilation holes in the rear. Screw the heater by its feet on the bottom, feed the cable through a lower hole and lay the sensor on the lowest rack. Let it run empty for two hours under your eyes and measure the temperature on every rack before you use it.');

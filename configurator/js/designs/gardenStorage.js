@@ -4,7 +4,7 @@ import { roofCovering, roofBoarding, dripEdge } from '../blocks/roof.js';
 import { parseSize } from '../core/catalogue.js';
 import { norm, rad } from '../core/geo.js';
 import { axes, clearOfBolts, cornerBlock, bevelledSurface } from '../blocks/basis.js';
-import { knee } from '../blocks/brace.js';
+import { brace, knee } from '../blocks/brace.js';
 import { WOOD_OUTSIDE, WOOD_OUTSIDE_PANEL, finishParameter, fixMatParameter, number, speciesParameter } from '../blocks/parameters.js';
 import { ballast, CP, uplift } from '../core/loads.js';
 
@@ -66,10 +66,10 @@ export const bikeRack = { // #37
     b.infoLine('Outside dimension', `${Math.round(L + 90)} × ${Math.round(yP1 + R - (yF - 47.5))} × ${H} mm`);
     b.infoLine('Places', `${n} bikes, centre-to-centre ${a} mm, slot ${g} mm`);
     b.step('Cut the end rails, lower rails, posts, braces, back rail and cheeks; generously round the front top corner of the cheeks (jigsaw) and sand all edges.');
-    b.step('Screw the lower rails between the end rails (2 structural screws per end) and check the diagonals.');
+    b.step('Screw a corner block beside every end of the lower rails, against the inside of the end rails and against the side of the lower rail, with glue. Check the diagonals.');
     b.step('Set the posts outside against the end rails (drill Ø11, 2 carriage bolts M10) and screw the braces behind them: against the post and lapped flat against the end rail.');
     b.step('Screw the back rail against the front of the posts.');
-    b.step(`Mark out the slots (${g} mm, centre to centre ${a} mm) and screw the cheeks from below through the lower rails.`);
+    b.step(`Mark out the slots (${g} mm, centre to centre ${a} mm). Lay the rack on its back and screw the cheeks on from below through the lower rails.`);
   },
 };
 // ===================================================================== firewood store
@@ -123,7 +123,7 @@ export const logStore = { // #27
       for (const q of distributeBoards(xa, xb, w, gap)) {
         const x0 = q.a0, wq = q.a1 - q.a0;
         b.block({ name: 'Floor slat', section: lath, groups: ['deckingBoards', 'pressureTreated', 'panel'], rip: q.rip, ripCuts: 1, min: [x0, y0, 95], max: [x0 + wq, y1, 123] });
-        for (const yy of [y0 + 22.5, y1 - 22.5]) b.screw({ fromRear: true, pos: [x0 + wq / 2, yy, 123], dir: [0, 0, -1], through: 28, receive: 95, type: 'deckScrew', label: 'floor slat–floor joist' });
+        for (const yy of [y0 + 22.5, y1 - 22.5]) for (const f of wq >= 60 ? [0.25, 0.75] : [0.5]) b.screw({ pos: [x0 + f * wq, yy + (f - 0.5) * 16, 123], dir: [0, 0, -1], through: 28, receive: 95, insertion: 27, type: 'deckScrew', label: 'floor slat–floor joist' });
       }
     }
     // rafters: sloping, rest on the rear corner of front and rear beam
@@ -245,6 +245,14 @@ export const canoeRack = { // #40
       b.block({ name: 'Long rail', section: '45x95', min: [-Lr / 2 + 45, y - 22.5, zl], max: [Lr / 2 - 45, y + 22.5, zl + 95] });
       for (const s of [1, -1]) for (const dz of [25, 70]) b.screw({ pos: [s * Lr / 2, y, zl + dz], dir: [-s, 0, 0], through: 45, receive: 300, insertion: 55, type: 'structuralScrew5', label: 'leg–long rail' });
     }
+    b.article('boatPadding', Math.ceil(zArm.reduce((m, z) => m + 4 * (yc(z) + d + p.projection), 0) / 1000), 'on the arms and the faces of the stop blocks; glue or staple underneath');
+    // a brace from corner to corner against the inside of the legs on both sides, in opposite directions: the rack cannot fold lengthwise
+    for (const sy of [1, -1]) {
+      const A = axes(b, { o: [0, sy * (yF - d), 0], v: [0, -sy * ca, -Math.sin(a)], w: [0, -sy * Math.sin(a), ca] }), v0 = (zl + 115) / ca, v1 = (H - 170) / ca, u = Lr / 2;
+      const { t, centre } = brace(A, { name: 'Long brace', size: '22x95', u0: -sy * u, v0, u1: sy * u, v1, remark: 'against the inside of the legs; both ends flush with the leg' });
+      for (const e of [-1, 1]) for (const k of [0, 1]) A.screw([e * (u - 22.5) + (k ? 8 : -8), t, e * sy < 0 ? v0 + 18 + k * 28 : v1 - 18 - k * 28], [0, -1, 0], { through: t, receive: 95, insertion: 33, type: 'deckScrew', label: 'long brace–leg (from inside)' });
+      void centre;
+    }
     b.bending({ name: 'Support arm (boat 30 kg per side)', L: p.projection + d, t: 95, w: 45, n: 1, P: 1.5 * 150, kind: 'cantilever', duration: 'long', consequence: 'high' });
     const armLoad = yc(zArm[0]) + d + p.projection / 2 - (yF + d);   // boat outside the foot?
     if (armLoad > 0) b.tilt({ name: 'boat on one side on the top level', P: 300, armLoad, armWeight: yF + d, extraKg: 0, advice: 'Larger spread, shorter arms or anchor the rack.' });
@@ -260,7 +268,8 @@ export const canoeRack = { // #40
     b.step('Cut the legs (both ends 15°), support arms (bottom corners angled), stop blocks, long rails and ridge beam.');
     b.step('For each A-frame lay two legs on the ground, lay the support arms on them at the right height and drill Ø11 for the carriage bolts (2 per crossing).');
     b.step('Stand the A-frames up, screw the long rails between them and lay the ridge beam flat on the tops (screws from above, angle brackets on the inside).');
-    b.step('Screw the stop blocks onto the arms and cover the arms.');
+    b.step('Measure both diagonals, then screw a brace from corner to corner against the inside of the legs, on both sides and in opposite directions.');
+    b.step('Screw the stop blocks onto the arms and glue or staple the padding on the arms and the blocks.');
   },
 };
 

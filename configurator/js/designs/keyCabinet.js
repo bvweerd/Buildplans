@@ -3,6 +3,7 @@
 // behind the door, so no screw shows.
 import { axes, panel } from '../blocks/basis.js';
 import { dowelJoint } from '../blocks/dowel.js';
+import { orderHouseFixings } from '../blocks/houseFixings.js';
 import { finishParameter, number } from '../blocks/parameters.js';
 import { screwIntoRails } from '../blocks/pineCabinet.js';
 import { wallParameter, WALLS } from '../blocks/wallHanging.js';
@@ -36,12 +37,13 @@ export default {
 
 function box(c) {
   const { b, A, X, xi, H, yB, yF } = c, ys = [yF + 16, yB - 16];
+  // the sides last: they go onto the dowels of top and bottom from both ends
   b.begin('Carcass', 'sides, top and bottom with 2 dowels per corner, back boards screwed on from behind');
-  for (const s of [-1, 1]) A.block('Side panel', '21x69', [s > 0 ? xi : -X, yF, 0], [s > 0 ? X : -xi, yB, H], { visible: 'front' });
   for (const [name, z] of /** @type {[string, number][]} */ ([['Bottom', 0], ['Top', H - T]])) {
     A.block(name, '21x69', [-xi, yF, z], [xi, yB, z + T], { visible: 'upper' });
     for (const s of [-1, 1]) dowelJoint(b, { at: ys.map((y) => [s * xi, y, z + T / 2]), dir: [s, 0, 0], L: 40, into: 13, seam: [[s * xi, yF + 3, z + T / 2], [s * xi, yB - 3, z + T / 2]], label: 'top/bottom–side' });
   }
+  for (const s of [-1, 1]) A.block('Side panel', '21x69', [s > 0 ? xi : -X, yF, 0], [s > 0 ? X : -xi, yB, H], { visible: 'front' });
   b.end();
 }
 
@@ -105,6 +107,7 @@ function door(c) {
 function finish(c) {
   const { p, b, X, xi, H, yB, yF, w, h } = c, wall = WALLS[p.wall];
   for (const x of [-(xi - 30), xi - 30]) b.hole({ pos: [x, yB, H - T - 70], dir: [0, 1, 0], d: 5, L: TB, label: `wall: screw 5 × 60 ${p.wall === 'studs' ? 'in a stud or nogging' : 'in a plug'}` });
+  orderHouseFixings(b);
   b.infoLine('Wall fixing', `2 screws near the top; the cabinet weighs a few kilos, each screw holds ${wall.pull} N`);
   b.message('info', 'Keep the house keys out of sight of a window or a letterbox: hang it away from the front door.');
   b.size('front', [-X, 0, H], [X, 0, H], 'h', 'upper', 0);
@@ -115,7 +118,7 @@ function finish(c) {
   b.infoLine('Sight size of the picture or mirror', `${Math.round(p.front === 'mirror' ? w : w - 42)} × ${Math.round(p.front === 'mirror' ? h : h - 42)} mm`);
   b.infoLine('Hooks', `${c.hookCount} in ${c.rows} rows`);
   b.step('Cut the boards, frame pieces and the panel to size; sand them before assembly.');
-  b.step('Drill the dowel holes with a jig. Glue the box and check the diagonals; screw the back boards on from behind, then the hook rails from behind.');
+  b.step('Drill the dowel holes with a jig. Glue bottom and top into one side, then put the other side on. Check the diagonals and screw the back boards on from behind, then the hook rails from behind.');
   b.step('Door: glue the frame with dowels on a flat surface. Drill the cup holes Ø35, 13 mm deep, and screw the panel on the back.');
   b.step(p.front === 'mirror' ? 'Glue the mirror into the recess with mirror adhesive and lay the door flat until it is dry.' : 'Lay the picture and the clear sheet in the recess and fix the mitred beads with finishing nails; push the nails in at an angle, without hammering on the sheet.');
   b.step('Screw in the hooks, fit the knob, catch and hinges, and hang the cabinet level with two screws through the back.');

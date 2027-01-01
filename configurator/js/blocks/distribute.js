@@ -5,7 +5,7 @@
  */
 export function equalBoards(a0, a1, w, g) {
   const n = Math.max(1, Math.ceil((a1 - a0 + g) / (w + g) - 1e-6)), b = (a1 - a0 - (n - 1) * g) / n;
-  return Array.from({ length: n }, (_, i) => /** @type {[number, number]} */ ([a0 + i * (b + g), a0 + i * (b + g) + b]));
+  return Array.from({ length: n }, (_, i) => /** @type {[number, number]} */ ([a0 + i * (b + g), i < n - 1 ? a0 + i * (b + g) + b : a1]));   // the last one ends at a1 exactly
 }
 
 /** Ripped width when b is smaller than the shop size w, otherwise undefined. @param {number} b @param {number} w */
@@ -38,3 +38,6 @@ export function distributeBoards(a0, a1, w, gap, min = 25) {
   }
   return out;
 }
+
+/** Places of the screws across a board from a0 to a1 (mm): two from 70 mm wide, about a quarter from the edges, so it cannot cup; else one. */
+export const screwsAcross = (/** @type {number} */ a0, /** @type {number} */ a1) => (a1 - a0 >= 70 ? [a0 + 0.24 * (a1 - a0), a1 - 0.24 * (a1 - a0)] : [(a0 + a1) / 2]);

@@ -1,4 +1,5 @@
 {"Check that the diagonals are equal.":"Controleer of de diagonalen gelijk zijn.",
+"Mark out the slots ({0} mm, centre to centre {1} mm) and screw the cheeks from below through the lower rails.":"Teken de gleuven af ({0} mm, hart-op-hart {1} mm) en schroef de wangen van onderaf door de onderregels.",
 "Cheek":"Wang",
 "check that the diagonals are equal.":"controleer of de diagonalen gelijk zijn.",
 "cheek":"wang",
@@ -45,7 +46,6 @@
 "with a stop at about {0}°":"met een aanslag bij ongeveer {0}°",
 "front of glued boards":"front van gelijmde planken",
 "boards glued edge to edge":"planken rand aan rand verlijmd",
-"deep and {0} mm high":"diep en {0} mm hoog",
 "at least {0} mm wide and {1} mm deep inside":"binnenin minstens {0} mm breed en {1} mm diep",
 "cheek below":"wang eronder",
 "cheeks":"wangen"}

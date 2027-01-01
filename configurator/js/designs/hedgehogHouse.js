@@ -53,7 +53,14 @@ function walls(k) {
   for (const sx of [-1, 1]) for (const sy of [-1, 1]) {
     const x0 = sx < 0 ? -L / 2 : L / 2 - POST, y0 = sy < 0 ? -D / 2 : D / 2 - POST;
     b.block({ name: 'Corner post', section: '45x45', min: [x0, y0, zF], max: [x0 + POST, y0 + POST, zT], remark: 'inside the corner' });
-    for (const d of [-9, 9]) b.screw({ pos: [x0 + POST / 2 + d, y0 + POST / 2 - sx * sy * d, zF - FLOOR], dir: [0, 0, 1], through: FLOOR, receive: H, insertion: 38, type: 'deckScrew', label: 'floor–corner post (from below)' });
+    // over a batten both screws go through that too, side by side in the part of the post above it
+    const q = k.skids.find((s) => Math.min(s + SKID, x0 + POST) - Math.max(s, x0) >= 24), on = q === undefined ? 0 : SKID;
+    // beside a batten: in the middle of what is left of the post
+    const free = k.skids.reduce(([a, c], s) => (s + SKID <= a || s >= c ? [a, c] : s <= a ? [s + SKID, c] : [a, s]), [x0, x0 + POST]);
+    for (const d of [-10, 10]) {
+      const x = q === undefined ? (free[0] + free[1]) / 2 + d * Math.min(1, (free[1] - free[0] - 24) / 20) : (Math.min(q + SKID, x0 + POST) + Math.max(q, x0)) / 2;
+      b.screw({ pos: [x, y0 + POST / 2 - sx * sy * d, zF - FLOOR - on], dir: [0, 0, 1], through: FLOOR + on, receive: H, insertion: 38, type: on ? 'structuralScrew5' : 'deckScrew', label: 'floor–corner post (from below)' });
+    }
   }
   const screws = (pos, dir, za, h, label) => { for (const f of [0.25, 0.75]) b.screw({ pos: [pos[0], pos[1], za + f * h], dir, through: T, receive: POST, insertion: 33, type: 'deckScrew', label }); };
   for (const [za, zc, h] of courses) {
@@ -89,7 +96,7 @@ function tunnel(k) {
   }
   for (const [xa, xs] of [[x0, x0 + T / 2], [xe1, xe1 + T / 2]]) {
     b.block({ name: 'Tunnel side', section: '22x145', rip: DOOR, ripCuts: 1, min: [xa, y0, zF], max: [xa + T, -Y, zr] });
-    for (const y of [y0 + 40, y0 + 110, y0 + 180, y0 + 250]) b.screw({ pos: [xs, y, z0], dir: [0, 0, 1], through: FLOOR, receive: DOOR, insertion: 33, type: 'deckScrew', label: 'tunnel floor–tunnel side (from below)' });
+    for (const y of [y0 + 40, y0 + 110, y0 + 180, y0 + 250]) b.screw({ pos: [xs, y, 0], dir: [0, 0, 1], through: SKID + FLOOR, receive: DOOR, insertion: 33, type: 'structuralScrew5', label: 'batten and tunnel floor–tunnel side (from below)' });
   }
   for (const i of [0, 1]) {
     const ya = y0 + i * COURSE, yc = ya + COURSE;
@@ -153,6 +160,6 @@ function report(k) {
   b.step('Cut the boards. Screw the floor boards on the two battens with 2 mm gaps.');
   b.step('Screw the corner posts to the floor from below, then the walls to the posts: first the lower course with the entrance in the front, then the upper course. Drill the air holes in the upper back board.');
   if (wall) b.step('Screw the inner wall on: through the front wall into its end and from below through the floor.');
-  else b.step('Tunnel: screw the floor boards on the battens, the two sides from below and the roof boards on top. Round the edges of the entrance.');
+  else b.step('Tunnel: screw the floor boards on the battens, the two sides from below through the battens and the roof boards on top. Round the edges of the entrance.');
   b.step('Screw the lid boards on the two battens from below, nail the roofing felt round them, set the lid on and close the two stays.');
 }

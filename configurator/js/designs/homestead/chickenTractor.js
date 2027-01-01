@@ -33,7 +33,7 @@ export default {
     k.open = { u0: -130, u1: 130, z0: zF, z1: zF + 330, door: true };
     const wr = (Math.floor((2 * X - 338) / 97) * 97 - 62) / 2;        // the door over it takes whole boards of 95 with 2 mm between them
     k.rear = { u0: -wr, u1: wr, z0: zF, z1: zF + 430, door: true };
-    hutWalls(k, { frontOpenings: [k.open], rearOpenings: [k.rear], vent: VENT, rearExplanation: 'frame 45 × 45 with the opening for eggs and cleaning, boards screwed from the inside' });
+    hutWalls(k, { frontOpenings: [k.open], rearOpenings: [k.rear], vent: VENT, rearExplanation: 'frame 45 × 45 with the opening for eggs and cleaning' });
     vent(k);
     rampDoor(k); cleaningDoor(k); perch(k); wheels(k);
     const R = liftOffRoof(k);
@@ -67,7 +67,7 @@ function wheels(k) {
   const { b, X, Y } = k, xo = X + TB, ya = Y - AXLE, x1 = xo + 30, half = x1 + 105;
   b.begin('Wheels and pulling bar', 'axle through the floor joists, two shafts along the sides with a bar between them');
   roundShape(b, 'Axle Ø20', [-half, ya, WHEEL], 0, 10, 2 * half, '#8d9095');
-  b.article('cartAxle20', Math.ceil((2 * half) / 1200), `sawn to ${Math.round(2 * half)} mm`);
+  b.article(2 * half > 1200 ? 'cartAxle20Long' : 'cartAxle20', 1, `in one piece, sawn to ${Math.round(2 * half)} mm`);
   for (const d of b.parts.filter((q) => q.name === 'Floor joist')) b.hole({ pos: [d.middle[0] - S / 2, ya, WHEEL], dir: [1, 0, 0], d: 22, L: S, label: 'hole Ø22 for the axle' });
   for (const s of [-1, 1]) {
     roundShape(b, 'Wheel Ø260', [s > 0 ? x1 : -x1 - 85, ya, WHEEL], 0, WHEEL, 85, '#33383c');
@@ -85,7 +85,7 @@ function wheels(k) {
 
 /** Mesh run in front of the house: two side panels, two ends, cross rails and a hatch. */
 function run({ b, p, X, Y }) {
-  const L = Math.max(1500, Math.ceil((p.hens * 0.75e6) / (2 * X) / 100) * 100), y1 = -Y - TB - 25, y0 = y1 - L, G = { groups: ['structural'] };
+  const L = Math.max(1500, Math.ceil((p.hens * 0.75e6) / (2 * X) / 100) * 100), y1 = -Y - TB - 5, y0 = y1 - L, G = { groups: ['structural'] };
   b.newUnit();
   b.begin('Run', 'two side panels, two ends and cross rails; mesh on the outside');
   for (const s of [-1, 1]) smallFrame(axes(b, { o: [s * X, 0, 0], u: [0, 1, 0], v: [-s, 0, 0] }), { u0: y0, u1: y1, z0: 0, z1: RH, at: studs(y0, y1, 700), floor: 0 });
@@ -111,6 +111,12 @@ function run({ b, p, X, Y }) {
     roundShape(b, 'Wheel Ø200', [s * (X - S / 2) - 20, y0 - 112, 105], 0, 100, 40, '#33383c');
   }
   b.end();
+  // one eye on the top rail of the run, one right above it in the corner stud of the house, a carabiner through both
+  for (const s of [-1, 1]) {
+    const x = s * (X - S / 2);
+    b.hardware({ id: 'eyeScrew', pos: [x, y1 - 25, RH], n: [0, 0, 1], as: [1, 0, 0], size: [16, 16, 3], label: 'eye screw for the carabiner', explanation: 'on the top rail of the run' });
+    b.hardware({ id: 'eyeScrew', pos: [x, -Y - TB, RH + 45], n: [0, -1, 0], as: [1, 0, 0], size: [16, 16, 3], label: 'eye screw for the carabiner', explanation: 'through the wall board into the corner stud of the house' });
+  }
   b.article('carabiner', 2, 'run to the eyes on the house');
   b.size('side', [0, y0, 0], [0, y1, 0], 'h', 'lower', 1);
   b.size('side', [0, y0, 0], [0, y0, RH], 'v', 'left', 0);
@@ -145,7 +151,7 @@ function report({ b, p, X, Y, zr, open }, { W, D, R, L }) {
   b.step('Clamp the floor joists together and drill the hole Ø22 for the axle through all of them. Screw them between the rim joists, lay the frame on the treated skids with the bevelled ends at the rear and screw the floor boards on.');
   b.step('Build the frames of the front and rear wall flat, stand them on the floor and connect them with the bottom rails and sloping top rails of the two ends.');
   b.step('Screw the boards on from the inside, sawing the door openings first. Staple the ventilation mesh to the front frame.');
-  b.step('Screw the rungs on the ramp door and hang it on the two hinges at the bottom. Build the cleaning door and hang it in the rear.');
+  b.step('Screw the trim as thick as the doors on: a board under the ramp opening, boards beside both openings. Screw the rungs on the ramp door and hang it on the two hinges at the bottom. Build the cleaning door and hang it in the rear.');
   b.step('Fit the perch. Push the axle through the holes in the floor joists and fix the wheels with washers and split pins. Bolt the shafts to the corner studs and screw the bar between them. Build the roof on the finished walls, lay it on and hook it.');
-  if (L) b.step('Build the two side panels of the run flat, join them with the cross rails and staple the mesh on the outside. Hang the hatch.');
+  if (L) b.step('Build the two side panels of the run flat, join them with the cross rails and staple the mesh on the outside. Hang the hatch. Turn two eye screws in the top rails and two in the corner studs of the house just above them, and clip run and house together with the carabiners.');
 }

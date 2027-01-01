@@ -1,4 +1,5 @@
 // How things in stock are called on the screen: the names of the shopping list, from the catalogue. Pure.
+import { NUTS } from '../../analysis/lists.js';
 import { dec, m, section, short, t } from '../markup.js';
 
 /** @typedef {import('./items.js').Item} Item */
@@ -11,7 +12,7 @@ function rawName(i, cat) {
   if (Object.hasOwn(screws, id)) return i.length ? `${screws[id].name} ${screws[id].diameter}×${i.length}` : screws[id].name;
   if (id === 'carriageBolt') return `Carriage bolt ${i.size ?? ''}×${i.length ?? ''}`;
   if (id === 'washer') return `Washer ${i.size ?? ''} (large)`;
-  if (id === 'nutHex') return `Nut ${i.size ?? ''}`;
+  if (Object.hasOwn(NUTS, id)) return `${NUTS[id]} ${i.size ?? ''}`;
   return (hardware[id] ?? other[id])?.name;
 }
 
@@ -44,7 +45,7 @@ export function articles(cat) {
   for (const [id, s] of Object.entries(screws)) for (const length of s.lengths) put({ id, length });
   for (const d of bolts.carriageBolt.diameters) {
     for (const length of bolts.carriageBolt.lengths) put({ id: 'carriageBolt', size: `M${d}`, length });
-    for (const id of ['washer', 'nutHex']) put({ id, size: `M${d}` });
+    for (const id of ['washer', ...Object.keys(NUTS)]) put({ id, size: `M${d}` });
   }
   for (const id of Object.keys(hardware)) put({ id });
   for (const [id, a] of Object.entries(other)) if (a.name) put({ id, unit: a.content_ml ? 'l' : 'pcs' });

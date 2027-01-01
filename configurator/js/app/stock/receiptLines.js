@@ -2,7 +2,7 @@
 //
 // Privacy: a receipt also holds the card, the customer and the cashier. Nothing below the total is read, known lines of that kind
 // are dropped, a line without a price counts only when it names a material, and long numbers are taken out of what is shown.
-import { BOLT, FINISHES, HARDWARE, NOT_AN_ARTICLE, NUT, SCREWS, SHEETS, TIMBER, TOTAL } from './receiptWords.js';
+import { BOLT, FINISHES, HARDWARE, NOT_AN_ARTICLE, NUT, PACK, SCREWS, SHEETS, TIMBER, TOTAL } from './receiptWords.js';
 
 /** Lower case, without accents. @param {string} s */
 export const plain = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
@@ -10,9 +10,11 @@ export const num = (/** @type {string} */ s) => Number(s.replace(',', '.'));
 export const cents = (/** @type {number} */ x) => Math.round(x * 100) / 100;
 const near = (/** @type {number} */ a, /** @type {number} */ b) => Math.abs(a - b) <= Math.max(0.03, b * 0.003);
 
-/** A price at the end of a line: "12,95", "€ 1.299,00 B", "387:45 kr", "129:-", "4,00-". Two spaces come before "1 299,00". */
-const PRICE = /(?:^|[\s€=])(-\s?)?(?:€|eur|sek|kr)?\s?((?:(?<=\s\s|^|€\s?)\d{1,2} \d{3}|\d{1,2}\.\d{3}|\d{1,5}))\s?(?:[.,:]\s?(\d{2})|:-|(?=\s?kr\b))(-)?\s?(?:€|eur|sek|kr)?(?:\/\s?(?:st|stk|stuk|m|pcs)\b)?\.?(?:\s+(?:[a-eh*]|(?<=\s\s\d+[.,]\d\d\s+)l|\d{1,2}\s?%))?\s*$/i;
-const PIECES = 'st|stk|stuks?|stycken|pcs|pce|ea|fp|forp|förp|pak|pk|doos|ds';
+/** A price at the end of a line: "12,95", "€ 1.299,00 B", "387:45 kr", "129:-", "4,00-", "12,95/st". Two spaces come before "1 299,00". */
+const PRICE = /(?:^|[\s€=])(-\s?)?(?:€|eur|sek|kr)?\s?((?:(?<=\s\s|^|€\s?)\d{1,2} \d{3}|\d{1,2}\.\d{3}|\d{1,5}))\s?(?:[.,:]\s?(\d{2})|:-|(?=\s?kr\b))(-)?\s?(?:€|eur|sek|kr)?(?:\/\s?(st|stk|stuk|m1?|lm|pcs)\b)?\.?(?:\s+(?:[a-eh*]|(?<=\s\s\d+[.,]\d\d\s+)l|\d{1,2}\s?%))?\s*$/i;
+const PIECES = 'st|stk|stuks?|stycken|pcs|pce|ea|fp|forp|förp|pak|pk|paket|pkt|doos|ds|bunt|pall';
+/** PK alone is a pack; in a name it is a flat head. */
+const isPack = (/** @type {string | undefined} */ unit = '') => PACK.test(plain(unit)) || /^\s*pk\s*$/i.test(unit);
 const METRES = /^(?:lm|m1|mtr|m)$/i;
 const UNIT_PRICE = new RegExp(`(?:^|\\s)(\\d{1,4}(?:[.,]\\d{1,3})?)\\s?(${PIECES}|lm|m1|mtr|m)?\\.?\\s?(?:[x*@]|à|á|a)\\s*$`, 'i');
 const LAST_COUNT = new RegExp(`(?:^|\\s)(\\d{1,4}(?:[.,]\\d{1,3})?)\\s?(${PIECES}|lm|m1|mtr)\\.?\\s*$`, 'i');
@@ -21,13 +23,14 @@ const SAID_COUNT = /(?:aantal|antal|qty|quantity)\s*:?\s*(\d{1,3})\b/i;
 
 /**
  * Takes the prices and the quantity off a line. metres: sold by the metre; each: the price of one;
- * loose: the quantity is only a number before the name, which can also be a speck beside the paper.
+ * loose: the quantity is only a number before the name, which can also be a speck beside the paper;
+ * perMetre: `each` is for a metre; pack: the quantity is of packs.
  * @param {string} line
  */
 export function readLine(line) {
-  let body = line, minus = false, loose = false;
+  let body = line, minus = false, loose = false, perMetre = false, pack = false;
   /** @type {number | null} */ let count = null; /** @type {number | null} */ let metres = null; /** @type {number | null} */ let each = null;
-  const take = (/** @type {RegExpMatchArray} */ m) => { if (METRES.test(m[2] ?? '')) metres = num(m[1]); else count = num(m[1]); body = body.slice(0, m.index).trimEnd(); };
+  const take = (/** @type {RegExpMatchArray} */ m) => { if (METRES.test(m[2] ?? '')) metres = num(m[1]); else { count = num(m[1]); pack = isPack(m[2]); } body = body.slice(0, m.index).trimEnd(); };
   /** @type {number[]} */ const prices = [];
   for (let m; prices.length < 3 && (m = body.match(PRICE)); ) {
     if (m[1] || m[4]) minus = true;
@@ -39,13 +42,17 @@ export function readLine(line) {
     prices.unshift(Number(m[2].replace(/[ .]/g, '')) + part);
     body = body.slice(0, m.index).trimEnd();
     const q = body.match(UNIT_PRICE);
-    if (q) { each = prices[0]; take(q); break; }   // "3 st x 12,95": the price just taken is the price of one
+    if (q || m[5]) {   // "3 st x 12,95" or "12,95/st": the price just taken is the price of one
+      each = prices[0]; perMetre = !q && METRES.test(m[5]);
+      if (q) take(q);
+      break;
+    }
   }
   const said = body.match(SAID_COUNT), ahead = body.match(FIRST_COUNT), last = body.match(LAST_COUNT), bare = body.match(/(?:^|\s)(\d{1,3})\s*$/);
   if (count !== null || metres !== null) {
     if (ahead && Number(ahead[1]) === count) body = body.slice(ahead[0].length);
   } else if (said) { count = Number(said[1]); body = body.replace(said[0], ' ').trim(); }
-  else if (ahead) { count = Number(ahead[1]); loose = /^\d+\s+$/.test(ahead[0]) && count > 1; body = body.slice(ahead[0].length); }
+  else if (ahead) { count = Number(ahead[1]); pack = isPack(ahead[0].replace(/[\d.]/g, '')); loose = /^\d+\s+$/.test(ahead[0]) && count > 1; body = body.slice(ahead[0].length); }
   else if (last) take(last);
   else if (prices.length > 1) {   // columns: number, price of one, total
     const [one, total] = prices.slice(-2), n = Math.round(total / one);
@@ -53,7 +60,7 @@ export function readLine(line) {
     else if (n >= 1 && near(n * one, total)) count = n;
   }
   if (count !== null && !(count > 0 && Number.isInteger(count))) count = null;
-  return { body: body.trim(), prices, count, metres, each, minus, loose };
+  return { body: body.trim(), prices, count, metres, each, minus, loose, perMetre, pack };
 }
 
 /** What a scan adds: a space after a decimal comma ("284, 04"), and specks at the start and end of a line. @param {string} s */
@@ -81,6 +88,7 @@ const SIZE = /\d\s?(?:mm|cm)?\s?x\s?\d/i;
 
 /** @param {ReturnType<typeof readLine>} r the price of the whole line */
 function priceOf(r) {
+  if (r.perMetre && r.metres === null) return r.prices.length > 1 ? r.prices.at(-1) : null;   // the length is not known here
   const sum = r.each === null ? null : cents(r.each * (r.count ?? r.metres ?? 1));
   return r.each === null ? r.prices.at(-1) ?? null : r.prices.length > 1 ? r.prices.at(-1) : sum;
 }
@@ -88,7 +96,7 @@ function priceOf(r) {
 function addQuantity(a, q) {
   const sum = priceOf(q);
   if (q.count !== null && q.count === a.count && (a.loose || (sum !== null && a.price !== null && near(sum, a.price)))) { a.loose = false; a.price ??= sum; return; }   // said twice
-  if (q.metres !== null) a.metres = q.metres; else a.packs = q.count ?? 1;
+  if (q.metres !== null) a.metres = q.metres; else { a.packs = q.count ?? 1; a.pack ||= q.pack; }
   if (sum !== null && (a.price === null || sum > a.price)) a.price = sum;
 }
 /** Does this quantity belong to the article above it? @param {Article | undefined} a @param {ReturnType<typeof readLine>} q */

@@ -1,8 +1,9 @@
 // Rolling stand for a bench machine (planer, bandsaw, drill press, mitre saw): the working table on braked castors, made as wide
 // as the machine needs to stay upright.
+import { castorBolsters, ON_BOLSTERS } from '../../blocks/castor.js';
 import { finishParameter, number } from '../../blocks/parameters.js';
 import { boxShape } from '../../blocks/roundShape.js';
-import { CASTOR, legCastors, workTable } from '../../blocks/workTable.js';
+import { SLOTS, workTable } from '../../blocks/workTable.js';
 
 export default {
   id: 'machineStand', name: 'Rolling stand for a machine', sv: 'Rullvagn för maskin', category: 'Workshop', outside: false,
@@ -18,9 +19,9 @@ export default {
   groups: () => ['structural', 'planed', 'batten'],
   fixMat: () => 'galvanised',
   build(p, b) {
-    const OV = 20, X = p.length / 2 - OV, Y = p.width / 2 - OV, H = p.height, z0 = p.castors ? CASTOR : 0, hm = p.machineHeight;
+    const OV = 20, X = p.length / 2 - OV, Y = p.width / 2 - OV, H = p.height, z0 = p.castors ? ON_BOLSTERS : 0, hm = p.machineHeight;
     const T = workTable(b, { X, Y, H, top: '45x95', over: OV, shelf: 110, z0, name: 'Top', remark: undefined });
-    if (p.castors) legCastors(b, T.legs);
+    if (p.castors) castorBolsters(b, { X, Y, ...T.legs });
     boxShape(b, 'Machine (example)', [-X + 60, -Y + 60, H], [X - 60, Y - 60, H + hm], '#9aa5ad', { seeThrough: 0.35 });
     const own = 25, arm = T.legs.v - (p.castors ? 35 : -35), kg = own + p.load;      // a castor turned inwards stands 35 mm in
     b.tilt({ name: 'pushing a board through the machine (10 kg)', P: 100, armLoad: H + hm / 2, armWeight: arm, kg, advice: 'Make the stand wider or lower, or screw a wider foot under it.' });
@@ -36,8 +37,9 @@ export default {
     b.size('side', [0, -Y - OV, 0], [0, Y + OV, 0], 'h', 'lower', 0);
     b.step('Cut the legs and rails; drill the bolt holes in the long rails and legs together. Bolt them, screw the end rails on and check the diagonals.');
     b.step('Screw the bearers between the long rails, tops flush, and the shelf on its cleats.');
-    b.step('Glue the top boards on edge-straight joints, plane the panel flat and screw it on from below through the bearers.');
-    if (p.castors) b.step('Turn the stand over and screw the castors under the legs, in pre-drilled holes.');
+    b.step('Glue the top boards on edge-straight joints and plane the panel flat.');
+    b.step(SLOTS);
+    if (p.castors) b.step('Turn the stand over, screw a bolster flat under each pair of legs (pre-drill Ø4 into the end grain) and a castor under it, straight below every leg.');
     b.step('Mark the holes of the machine on the top, drill through and bolt it down.');
   },
 };

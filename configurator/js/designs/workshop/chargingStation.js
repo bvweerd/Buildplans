@@ -24,9 +24,9 @@ export default {
     const inner = p.tools * PITCH + FOOT + 6, W = inner + 2 * T, zs = T + HANG, H = zs + T + p.shelves * (p.shelfHeight + T);
     const c = pineFrame(b, W, H, p.bodyDepth);
     b.begin('Carcass', 'glued sides, shelves and top with dowels');
-    sidePanels(c);
     for (let i = 0; i <= p.shelves; i++) fixedBoard(c, { name: i === p.shelves ? 'Top' : 'Shelf', z: zs + i * (p.shelfHeight + T), extra: { visible: 'upper' } });
     wallRail(c, { z: H - T - 69 });
+    sidePanels(c);                                           // after them: the boards between the sides have dowels at both ends
     b.end();
     hangers(c, p.tools, zs);
     backBoards(c, 0);
@@ -46,7 +46,7 @@ export default {
     b.step('Measure your widest drill first: its body has to fit between the hanger boards and its handle through the slot.');
     b.step('Glue the panels for the sides, shelves and top; drill the cable holes near the rear edge.');
     b.step('Screw a foot board under every hanger board, glue the hangers under the lowest shelf with dowels and check the slots with a drill.');
-    b.step('Glue the shelves, top and wall rail between the sides with dowels, check the diagonals and screw the back boards on.');
+    b.step('Lay one side flat and glue the shelves, top and wall rail upright in it with dowels. Put the other side on all the dowels at once, clamp, check the diagonals and screw the back boards on.');
     b.step('Screw the cabinet to the wall through the wall rail, fix the power strip under a shelf and lead the cables through the holes.');
   },
 };

@@ -31,13 +31,13 @@ export default {
   build(p, b) {
     const { t: T, w } = parseSize(p.board), A = axes(b), yi = Y - T, long = p.batch / BULK / ((2 * yi / 1000) * (DEPTH / 1000)) * 1000, X = Math.ceil((long / 2 + T) / 5) * 5, xi = X - T;
     const mid = Math.max(1, Math.ceil((2 * xi) / 480) - 1), H = AIR + SLAT + DEPTH + HEAD;
-    skids(A, X, T);
     b.begin('Bin', 'boards on posts, screwed from the inside');
     const B = boardBox(A, { X, Y, z0: SKID, H, mid, low: 50, size: p.board, name: 'Bin' }), zf = B.zb + AIR + SLAT;
     ties(b, A, { xi, yi, mid, z: zf + DEPTH * 0.55 });
-    b.end();
-    floor(b, A, { xi, yi, z: B.zb });
     openings(b, A, { X, T, zf, zb: B.zb });
+    b.end();
+    skids(A, X, T);
+    floor(b, A, { xi, yi, z: B.zb });
     const top = meshCover(b, A, { X, Y, xi, yi, z: B.top });
     const area = (4 * xi * yi) / 1e6, q = airflow(area, DEPTH / 1000), water = p.batch * (18 - 13) / (100 - 13), days = water / ((q * 1.2 * 1.5 * 24) / 1000);
     const bay = (2 * xi - 45) / (mid + 1);
@@ -54,10 +54,10 @@ export default {
     b.size('front', [-X, 0, 0], [-X, 0, B.top], 'v', 'left', 0);
     b.size('front', [X, 0, B.zb], [X, 0, zf], 'v', 'right', 0);
     b.size('side', [0, -Y, 0], [0, Y, 0], 'h', 'lower', 0);
-    b.step('Screw the bottom boards on the skids and build the walls on them, from the inside through the posts.');
-    b.step('Saw the round holes for the fan and the slide before the floor goes in, and screw the cross ties between the posts.');
+    b.step('Build the walls from the inside through the posts, screw the bottom boards under them and the cross ties between the posts.');
+    b.step('Saw the round holes for the fan and the slide before the floor goes in. Screw the fan with its flange over its hole and seal it. Put the slide on the other end.');
+    b.step('Set the bin on the skids and screw it to them from inside, through the bottom.');
     b.step('Drill the air holes in the outer runners, lay the three runners on the bottom and screw the slats on them. Staple the fine mesh over the slats and 30 mm up against the walls.');
-    b.step('Screw the fan with its flange over its hole and seal it. Put the slide on the other end.');
     b.step('Make the mesh lid. Test with a sheet of paper over the grain: it has to lift a little everywhere.');
   },
 };

@@ -57,7 +57,7 @@ function panelsOnWall({ b, A, H, s, v, panels, zs, at, wool }) {
     for (let j = a; j < e; j++) {
       const u = (j + 0.5) * s;
       A.block('Slat', '15x27', [u - SW / 2, v1, 0], [u + SW / 2, v1 + ST, H], { visible: 'front', remark: 'straight ones only; round over the front edges (r 2)' });
-      for (const z of zs) b.screw({ pos: A.p(u, v, z + CW / 2 + (j % 2 ? 14 : -14)), dir: A.d(0, 1, 0), through: CT, receive: ST, insertion: 10, type: 'woodScrew', label: 'cross lath–slat (from behind)' });
+      for (const z of zs) b.screw({ pos: A.p(u, v, z + CW / 2 + (j % 2 ? 14 : -14)), dir: A.d(0, 1, 0), through: CT, receive: ST, insertion: 10, type: 'woodScrew', label: 'cross lath–slat (from behind, + glue)' });
     }
     // felt in the bays between the cross laths
     const bay = [0, ...zs.flatMap((z) => [z, z + CW]), H];
@@ -98,7 +98,7 @@ function info({ b, A, W, H, N, s, k, v, wool, panels }) {
   b.message('info', 'Sockets and switches: have an electrician bring the box forward to the front of the laths and close it off from the wool. Saw the laths round it on the bench, with a cross lath above and below the hole. Never cover a junction box.');
   b.message('info', 'Corner: let one wall run into the corner and end the other with a lath against it, or finish an outside corner with an end board. Outside wall or cellar: only on a dry wall; wool on the inside of a cold wall can bring damp, so choose the felt there or ask for advice.');
   b.step('Sort the laths, sand them and round over the front edges. Oil them and paint the cross laths black before you screw anything together.');
-  b.step(`Make a jig: two straight stops and spacers of ${(s - SW).toFixed(1)} mm. Lay the laths face down in it, square the ends and screw the cross laths on with one screw per lath. Drill first, with a depth stop: the laths are only 15 mm thick.`);
+  b.step(`Make a jig: two straight stops and spacers of ${(s - SW).toFixed(1)} mm. Lay the laths face down in it, square the ends, then glue and screw the cross laths on with one screw per lath: the screw only holds 10 mm. Drill first, with a depth stop: the laths are only 15 mm thick.`);
   b.step(wool ? 'Staple the cloth to the back. Screw the battens plumb on the wall, straight behind the screw gaps, and press the wool between them.' : 'Lay the felt between the cross laths and stick it to the laths.');
   b.step('Hold the first panel level on two spacers of 10 mm and screw it through the gaps with black screws. Set the next one against it: the gap at the joint is the same as the others.');
 }

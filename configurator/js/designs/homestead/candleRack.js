@@ -9,6 +9,7 @@ import { boxShape, roundShape } from '../../blocks/roundShape.js';
 const P = 45, R = 22, RH = 95, STEP = 60;                   // rack posts; rails 22 × 95; from candle to candle
 const Q = 28, DEEP = 250, PITCH = 95, WIDE = 600;           // cure rack: posts 28 × 45; depth, pitch and width
 const T = 21, SW = 70, SH = 74;                             // mould: boards, inside width and height
+const CURE = Q + LATH_HIGH + 10;                            // top of the lowest curing shelf: its laths stay 10 mm off the floor
 const candles = (/** @type {any} */ p) => p.what !== 'soap', soap = (/** @type {any} */ p) => p.what !== 'candles';
 
 export default {
@@ -67,20 +68,25 @@ function dippingRack(b, p, x0) {
 
 /** Slatted shelves between two frames: air all round the bars. */
 function cureRack(b, p, x0) {
-  const A = axes(b, { o: [x0, 0, 0] }), X = WIDE / 2, Y = DEEP / 2, z1 = 70, H = z1 + (p.shelves - 1) * PITCH + 90, ui = X - Q;
+  const A = axes(b, { o: [x0, 0, 0] }), X = WIDE / 2, Y = DEEP / 2, z1 = CURE, H = z1 + (p.shelves - 1) * PITCH + 90, ui = X - Q;
   b.newUnit();
-  b.begin('Curing rack', 'two frames of posts and laths, joined by rear rails; slats screwed on from below');
+  const n = 4, g = (DEEP - n * 45) / (n - 1), rows = Array.from({ length: n }, (_, i) => ({ a0: -Y + i * (45 + g), a1: -Y + i * (45 + g) + 45 }));
+  // every shelf on the bench, then between the posts: under a shelf that is already in there is no room for the screwdriver
+  const fixes = [];
+  for (let i = 0; i < p.shelves; i++) {
+    const z = z1 + i * PITCH;
+    b.begin('Curing shelf', 'two laths with slats, screwed together upside down on the bench');
+    for (const s of [-1, 1]) fixes.push(postLath(A, { name: 'Shelf lath', size: '22x95', rip: LATH_HIGH, u: s * ui, s, z: z - Q, v: [-Y, Y], at: [-Y + 22, Y - 22], receive: Q, insertion: 18, label: 'shelf lath–post (+ glue)', later: true }));
+    lathBoards(A, { name: 'Curing slat', size: '28x45', u: [-ui + 1, ui - 1], rows, z, clear: [-Y + 24, Y - 8], extra: { groups: ['batten'], remark: 'sand smooth' } });
+    b.end();
+  }
+  b.begin('Curing rack', 'posts and rear rails round the shelves');
   for (const s of [-1, 1]) for (const d of [-1, 1]) A.block('Curing rack post', '28x45', [s * X, d * Y, 0], [s * ui, d * (Y - 45), H], { groups: ['batten'] });
   for (const z of [0, H - RH]) {
     A.block('Rear rail', '22x95', [-X, Y, z], [X, Y + R, z + RH], { groups: ['panel'], remark: 'keeps the rack square' });
     for (const s of [-1, 1]) for (const [du, dz] of [[-5, 25], [5, 70]]) A.screw([s * (X - Q / 2) + du, Y + R, z + dz], [0, -1, 0], { through: R, receive: 45, insertion: 28, type: 'woodScrew', label: 'rear rail–post (from behind)' });
   }
-  const n = 4, g = (DEEP - n * 45) / (n - 1), rows = Array.from({ length: n }, (_, i) => ({ a0: -Y + i * (45 + g), a1: -Y + i * (45 + g) + 45 }));
-  for (let i = 0; i < p.shelves; i++) {
-    const z = z1 + i * PITCH;
-    for (const s of [-1, 1]) postLath(A, { name: 'Shelf lath', size: '22x95', rip: LATH_HIGH, u: s * ui, s, z: z - Q, v: [-Y, Y], at: [-Y + 22, Y - 22], receive: Q, insertion: 18, label: 'shelf lath–post (+ glue)' });
-    lathBoards(A, { name: 'Curing slat', size: '28x45', u: [-ui + 1, ui - 1], rows, z, clear: [-Y + 24, Y - 8], extra: { groups: ['batten'], remark: 'sand smooth' } });
-  }
+  for (const fix of fixes) fix();
   b.glue(2 * p.shelves);
   b.end();
   const along = Math.floor((2 * ui - 20) / (p.bar + 20)), deep = 2;
@@ -128,7 +134,7 @@ function cutter(b, p, x0) {
 }
 
 function texts(b, p) {
-  const hc = p.candle + 105, hs = 70 + (p.shelves - 1) * PITCH + 90, dc = (p.perStick * STEP + 20) + 2 * (R + 30);
+  const hc = p.candle + 105, hs = CURE + (p.shelves - 1) * PITCH + 90, dc = (p.perStick * STEP + 20) + 2 * (R + 30);
   b.infoLine('Outside dimension', candles(p) ? (soap(p) ? `${WIDE + 4} × ${Math.max(dc, DEEP + R)} × ${Math.max(hc, hs)} mm for the largest of the parts` : `604 × ${dc} × ${hc} mm`) : `${WIDE} × ${DEEP + R} × ${hs} mm for the largest of the parts`);
   if (candles(p)) {
     b.article('thermometerProbe', 1, 'for the wax and the lye; keep the wax between 70 and 75 °C');
@@ -143,7 +149,7 @@ function texts(b, p) {
     b.message('warning', 'Lye (sodium hydroxide) blinds and burns: always wear tight safety glasses, long rubber gloves and long sleeves, and work by an open window or under the hood. Pour the lye into the cold water, never the water on the lye. Keep children and animals out.');
     b.message('warning', 'Splashes: rinse at once with plenty of water, the eyes for 15 minutes, and call an emergency number. No aluminium pots. Weigh every oil and calculate the lye with a soap calculator; never guess.');
     b.message('info', 'Line the mould with baking paper every time: the soap bites into bare wood, and the paper lifts the loaf out. Cut it after one or two days and let the bars cure for four to six weeks, turned every week, in a dry room without sun.');
-    b.step('Curing rack: screw the laths to the posts, level in pairs, and the rear rails on. Screw the slats on from below, sanded first.');
+    b.step('Curing rack: make the shelves on the bench first. Screw the slats, sanded, on their two laths from below. Screw the rear rails to the rear posts, then screw and glue every shelf level between the posts, through its laths from the inside.');
     b.step('Soap mould: rip the bottom and the ends, screw the sides against them and check that the inside is square and smooth. Fold a strip of baking paper to fit.');
     b.step(`Cutting guide: glue the two base boards. Set the guide boards with the blade itself between them, so the slit is just wide enough, and screw them on from below. Screw the stop on ${p.bar} mm from the slit.`);
     b.step('Use: lay the loaf between the guide boards, push it against the stop and press a wide straight knife or plaster blade down through the slit.');

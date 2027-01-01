@@ -1,6 +1,7 @@
 // Rolling shop cart: a stand of posts and rails on two bolsters with braked castors straight under the legs, a thick glued top,
 // drawers or a middle shelf, and the top rails run on into a push handle.
 import { axes } from '../blocks/basis.js';
+import { CASTOR, castor100 } from '../blocks/castor.js';
 import { drawer, runnerLength } from '../blocks/drawer.js';
 import { finishParameter, number, sizeChoice } from '../blocks/parameters.js';
 import { stand } from '../blocks/stand.js';
@@ -8,7 +9,7 @@ import { buildTop } from '../blocks/top.js';
 import { ownWeight } from '../blocks/wallHanging.js';
 import { handleParameter } from '../blocks/pull.js';
 
-const CASTOR = 128, OV = 25, REACH = 130, ROD = 33;          // height of the castor; overhang of the top; handle
+const OV = 25, REACH = 130, ROD = 33;          // overhang of the top; handle
 
 export default {
   id: 'shopCart', name: 'Rolling shop cart', sv: 'Verkstadsvagn på hjul', category: 'Workshop', outside: false,
@@ -47,7 +48,7 @@ function base({ b, X, Y, st }) {
     const x0 = s < 0 ? -X : X - 145;
     b.begin('Bolster', 'flat under the legs, with two castors');
     b.block({ name: 'Bolster', section: '45x145', min: [x0, -Y, CASTOR], max: [x0 + 145, Y, CASTOR + 45] });
-    for (const sy of [-1, 1]) b.hardware({ id: 'castor100', pos: [x0 + 72.5, sy * (Y - 55), CASTOR], n: [0, 0, -1], as: [1, 0, 0], size: [105, 85, 4], colour: '#8a8d91', label: 'swivel castor Ø100 with brake', explanation: 'plate with 4 screws 6 × 40 under the bolster, straight under the leg' });
+    for (const sy of [-1, 1]) castor100(b, x0 + 72.5, sy * (Y - 55));
     b.end();
     const up = (x, y, label) => b.screw({ pos: [x, y, CASTOR], dir: [0, 0, 1], through: 45, receive: 70, insertion: 55, type: 'structuralScrew6', label });
     for (const sy of [-1, 1]) {
@@ -114,8 +115,8 @@ function finishCart(c) {
   b.size('side', [0, -Y + 55, 0], [0, Y - 55, 0], 'h', 'lower', 0);
   b.infoLine('Outside dimension', `${Math.round(2 * X + OV + REACH)} × ${Math.round(2 * Y + 2 * OV)} × ${H} mm`);
   b.step('Make two side frames: two legs with the short rails on the inside, screwed through the legs (pre-drill Ø4). Join them with the long rails on the outside; the two top rails run on for the handle.');
-  b.step('Screw the bolsters under the rails from below, then the castors under the bolsters, straight under the legs. Set the cart on its wheels and check that it stands level.');
   b.step('Glue the corner cleats against the inside of the long rails and screw the shelf boards on from below.');
+  b.step('Screw the bolsters under the rails from below, then the castors under the bolsters, straight under the legs. Set the cart on its wheels and check that it stands level.');
   b.step('Glue the handle between the ends of the top rails and screw it from outside; pre-drill the end grain.');
   if (rows) b.step('Screw the runner bearers to the legs, level and parallel. Build the drawers, hang them on the runners and screw the fronts on last, from inside, with 3 mm between them.');
   b.step('Lay the top face down, set the cart upside down on it with equal overhang and screw it on from below through the top rails.');

@@ -47,18 +47,19 @@ function sideFrames(c) {
     const side = i === 0 ? -1 : i === frames.length - 1 ? 1 : 0;
     b.begin(side ? 'Outer frame' : 'Middle frame', `posts, rails and corner blocks${side ? '; upright boards screwed on from inside' : ''}`);
     for (const y of [y0, y1 - P]) A.block('Post', '45x45', [x, y, 0], [x + P, y + P, hp], { remark: 'plastic glide under the end grain: the floor gets wet' });
+    if (!side) for (const z of [60, hp - P]) A.block('Middle rail', '45x45', [x, y0 + P, z], [x + P, y1 - P, z + P]);
+    else {
+      const xr = side > 0 ? x + P - T : x;
+      for (const z of [60, hp - LOW]) A.block('Side rail', '21x69', [xr, y0 + P, z], [xr + T, y1 - P, z + LOW]);
+      // the boards first: blocks and cleat then cover the heads of their screws
+      panel(A.sub({ o: [side * X, 0, 0], u: [0, 1, 0], v: [side, 0, 0] }), { name: 'Side board', visible: 'front', size: '15x95', s: [20, hp], r: [y0, y1], surface: 0, side: 1, direction: 'standing', distribution: 'equal', label: 'side board–side rail/post', filter: /Post|Side rail/, extra: { remark: 'ends 20 mm above the floor' } });
+      cornerCleat(A.sub({ u: [0, 1, 0], v: [1, 0, 0] }), { name: 'Top cleat', u0: y0 + P, u1: y1 - P, v: side > 0 ? xr : xr + T, side: -side, z: hp, outside: false, receive: T, label: 'top cleat–side rail (+ glue)' });
+    }
     for (const [y, e] of [[y0 + P, -1], [y1 - 2 * P, 1]]) {
       // corner blocks inside the thickness of the frame: beside the thin rail of an outer frame, above or below the thick one of a middle frame
       const xa = side > 0 ? x : x + T, blocks = side ? [[xa, 60, 60 + LOW], [xa, hp - LOW, hp - 33]] : [[x, 60 + P, 60 + 2 * P], [x, hp - 2 * P, hp - P]];
       blocks.forEach(([xb, z0, z1], k) => cornerBlock(A, { from: [xb, y, z0], to: [xb + (side ? P - T : P), y + P, z1], ...(side ? { extra: { rip: P - T, ripCuts: 1 } } : {}),
         targets: [side ? { dir: [side, 0, 0], thickness: T, label: 'block–side rail' } : { dir: [0, 0, k ? 1 : -1], thickness: P, label: 'block–side rail' }, { dir: [0, e, 0], thickness: P, label: 'block–post' }] }));
-    }
-    if (!side) for (const z of [60, hp - P]) A.block('Middle rail', '45x45', [x, y0 + P, z], [x + P, y1 - P, z + P]);
-    else {
-      const xr = side > 0 ? x + P - T : x;
-      for (const z of [60, hp - LOW]) A.block('Side rail', '21x69', [xr, y0 + P, z], [xr + T, y1 - P, z + LOW]);
-      cornerCleat(A.sub({ u: [0, 1, 0], v: [1, 0, 0] }), { name: 'Top cleat', u0: y0 + P, u1: y1 - P, v: side > 0 ? xr : xr + T, side: -side, z: hp, outside: false, receive: T, label: 'top cleat–side rail (+ glue)' });
-      panel(A.sub({ o: [side * X, 0, 0], u: [0, 1, 0], v: [side, 0, 0] }), { name: 'Side board', visible: 'front', size: '15x95', s: [20, hp], r: [y0, y1], surface: 0, side: 1, direction: 'standing', distribution: 'equal', label: 'side board–side rail/post', filter: /Post|Side rail/, extra: { remark: 'ends 20 mm above the floor' } });
     }
     b.end();
   });
@@ -134,7 +135,7 @@ function finish(c) {
   b.infoLine('Opening per machine', `${m.w} × ${c.hp - RAIL} mm (w × h), ${D} mm deep with ${p.rear} mm for the hoses`);
   if (p.bay !== 'none') b.infoLine('Open bay', `${p.bayWidth} mm wide, ${p.shelves} shelves with ${r(c.clear)} mm between them; ${p.rear} mm free behind the shelves`);
   b.step('Measure your machines, with the feet screwed out and the hoses connected, and find the tap, the drain and the socket. Check the clearances in the manuals and change the sizes before you cut.');
-  b.step('Frames: join front and rear post with the upper and lower rail and glued corner blocks. Screw the upright boards onto the outer frames from inside, and glue and screw the top cleats.');
+  b.step('Frames: lay front and rear post with the upper and lower rail flat and screw the upright boards of the outer frames on from inside. Then glue and screw the corner blocks in the corners and the top cleats along the upper rails.');
   b.step('Set the frames upright and join them with the front and rear rails and corner blocks; the low rail goes behind the machines. Check the diagonals and that a machine passes everywhere.');
   if (p.bay !== 'none') b.step('Open bay: glue and screw the support battens to the posts, level left and right, and screw the shelves on from below.');
   b.step('Glue the worktop from boards (rip the edges straight), let it dry 24 hours and sand it flat. Lay it on the frames and screw it on from below; make the holes oval across the grain, so it can move.');

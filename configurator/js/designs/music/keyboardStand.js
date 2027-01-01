@@ -36,7 +36,8 @@ export default {
     b.size('front', [-X, 0, 0], [-X, 0, H], 'v', 'left', 0);
     b.size('side', [0, front, 0], [0, back, 0], 'h', 'lower', 0);
     b.infoLine('Outside dimension (W × D × H)', `${2 * X} × ${Math.round(back - front)} × ${H + LIP} mm`);
-    b.infoLine('Room for the knees', `${H - FW} mm high, ${2 * X - 90} mm wide between the end frames`);
+    b.infoLine('Room for the knees', `${H} mm high under the keyboard, ${2 * X - 90} mm wide between the end frames`);
+    if (H < 600) b.message('warning', `Room for the knees: ${H} mm under the keyboard, 600 mm is comfortable. Make the stand higher.`);
     b.message('info', 'The keyboard lies loose on rubber against the back board. Hang the sustain pedal cable and the adapter over the lower board, so nobody trips and pulls the keyboard down.');
     b.step('Cut the feet, uprights and top beams. Saw the knee braces at 45° on both ends. Round over every edge and sand.');
     b.step('Make two end frames: glue and screw the foot from below and the top beam from above on the upright, both flush at the side. Check with a square and set the knee brace in the corner.');

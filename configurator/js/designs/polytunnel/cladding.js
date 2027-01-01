@@ -2,6 +2,8 @@ import { norm } from '../../core/geo.js';
 import { BX, MAT, ZC } from './structure.js';
 import { FILM_B, PC_L, RG, nl } from './helpers.js';
 
+const OUT = 140;                                          // the roll tube projects this far for the motor
+
 // Roll-up side: clamping rail between the arches (± 1 m high), film on a roll tube. Per bay a piece 45 × 70 between the arches, outside
 // flush with the outside of the arch: the roof film stays in one plane over arch and rail (no raised rail that lifts the film and makes
 // it flap). Each end with 2 screws at an angle from the inside through the rail into the block of the arch (the rail is on a segment
@@ -34,6 +36,23 @@ export function sideWall(b, p, k) {
   return { outsideFacet, hRole, roleRows };
 }
 
+// roll tubes, cranks and eye screws: with the clamping rails, before the film
+export function rollTubes(b, p, k) {
+  const { B, L, V, cs, nB, outsideFacet, role, sR, spacing } = k, motor = role && p.rollingUp === 'motor', MOT = { out: OUT };
+  if (!role || p.cladding !== 'film') return;
+  for (const side of [-1, 1]) {
+    // roll tube on the sill (closed position), crank at the rear end, eye screws for the cord (zigzag)
+    const ys = side < 0 ? 28 : B - 28, yb = side < 0 ? 0 : B, { tan, Q } = outsideFacet(side < 0 ? sR : V.nS - 1 - sR);
+    const xEnd = motor ? L + MOT.out : L;
+    b.hardware({ id: 'rollTube', count: 0, pos: [xEnd / 2, ys, 145], n: [0, 0, 1], as: [1, 0, 0], size: [xEnd, 32, 32], colour: '#c9ccd0', label: 'roller tube Ø 32', explanation: `lower edge of the roll film taped around it; closes tight on the sill plate${motor ? `; projects ${MOT.out} mm beyond the rear gable for the motor` : ''}` });
+    if (!motor) b.hardware({ id: 'rollCrank', pos: [L - 25, ys, 145], n: [0, 0, 1], as: [0, 1, 0], size: [40, 40, 6], label: 'roll-up crank', explanation: 'on the end of the roller tube, hook up high and low with the hook on the end arch' });
+    for (const xc of cs) {
+      b.hardware({ id: 'eyeScrew', pos: [xc, yb, 100], n: [0, side, 0], as: [0, 0, 1], size: [20, 20, 3], label: 'cord eye screw (sill)' });
+      if (xc < cs[nB]) b.hardware({ id: 'eyeScrew', pos: Q(xc + spacing / 2, -35, -22.5), n: tan.map((v) => -v), as: [1, 0, 0], size: [20, 20, 3], label: 'cord eye screw (clamping rail)' });
+    }
+  }
+}
+
 // roof cladding: film or multiwall sheet over the arches
 export function roofCladding(b, p, k) {
   const { L, R, V, jaw, role, roleRows, sR, ym } = k;
@@ -55,7 +74,7 @@ export function roofCladding(b, p, k) {
 export function rollMotor(b, p, k) {
   const { B, L, R, V, jaw, archM, outsideFacet, cs, doorTop, doorH, dl, dr, facadeOpp, got, hRole, spacing, nB, seamStuds, sheet, role, sR } = k;
   const motor = role && p.rollingUp === 'motor';
-  const MOT = { out: 140, x: L + 80, off: Math.min(1000, dl - 140 - 250), hP: 700 };
+  const MOT = { out: OUT, x: L + 80, off: Math.min(1000, dl - 140 - 250), hP: 700 };
   const motorSideWall = (side, ys) => {
     const yb = side < 0 ? 0 : B, yP = yb - side * MOT.off, xP = MOT.x, PW = 95;
     b.begin('Roller motor', 'roller motor on the end of the roller tube, climbing arm on the motor post on a post base');
@@ -88,18 +107,7 @@ export function rollMotor(b, p, k) {
       b.cladding({ name: 'Greenhouse film along the sill plate', poly: [[0, yb, 0], [L, yb, 0], [L, yb, 146], [0, yb, 146]], n: [0, side, 0], as: [1, 0, 0], t: 1, colour: jaw.colour, seeThrough: jaw.seeThrough, kg: 0 });
       b.cladding({ name: 'Clamp profile sill plate', poly: [[0, yb + side, 60], [L, yb + side, 60], [L, yb + side, 90], [0, yb + side, 90]], n: [0, side, 0], as: [1, 0, 0], t: 8, colour: '#b9bdc1', kg: 0 });
     }
-    if (role) for (const side of [-1, 1]) {
-      // roll tube on the sill (closed position), crank at the rear end, eye screws for the cord (zigzag)
-      const ys = side < 0 ? 28 : B - 28, yb = side < 0 ? 0 : B, { tan, Q } = outsideFacet(side < 0 ? sR : V.nS - 1 - sR);
-      const xEnd = motor ? L + MOT.out : L;
-      b.hardware({ id: 'rollTube', count: 0, pos: [xEnd / 2, ys, 145], n: [0, 0, 1], as: [1, 0, 0], size: [xEnd, 32, 32], colour: '#c9ccd0', label: 'roller tube Ø 32', explanation: `lower edge of the roll film taped around it; closes tight on the sill plate${motor ? `; projects ${MOT.out} mm beyond the rear gable for the motor` : ''}` });
-      if (motor) motorSideWall(side, ys);
-      else b.hardware({ id: 'rollCrank', pos: [L - 25, ys, 145], n: [0, 0, 1], as: [0, 1, 0], size: [40, 40, 6], label: 'roll-up crank', explanation: 'on the end of the roller tube, hook up high and low with the hook on the end arch' });
-      for (const xc of cs) {
-        b.hardware({ id: 'eyeScrew', pos: [xc, yb, 100], n: [0, side, 0], as: [0, 0, 1], size: [20, 20, 3], label: 'cord eye screw (sill)' });
-        if (xc < cs[nB]) b.hardware({ id: 'eyeScrew', pos: Q(xc + spacing / 2, -35, -22.5), n: tan.map((v) => -v), as: [1, 0, 0], size: [20, 20, 3], label: 'cord eye screw (clamping rail)' });
-      }
-    }
+    if (motor) for (const side of [-1, 1]) motorSideWall(side, side < 0 ? 28 : B - 28);
     const roleArch = role ? hRole + 300 : 0;                  // roll film: from the sill into the clamping profile + 300 to roll up
     const facadeM2 = (2 * (facadeOpp + 0.6 * 2 * R)) / 1e6;
     // roof film in one piece of a width on sale, ± 0.5 m extra all round (in the ground, around the end arches)

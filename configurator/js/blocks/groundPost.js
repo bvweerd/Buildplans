@@ -24,6 +24,15 @@ export function groundPost(b, { x, y0, top, dg, name, chamfer = undefined, remar
   return d;
 }
 
+/**
+ * Bags of concrete for n posts that stand in the ground without a form tube: what the hole of `footing` takes, less the post in it.
+ * size: section of the post, its outside for a tube.
+ */
+export function postConcrete(b, n, { dg, r = 125, size = '95x95' }) {
+  const [t, w] = size.split('x').map(Number), m3 = ((Math.PI * r * r - t * w) * (dg - 40)) / 1e9;
+  b.article('concreteBag', Math.ceil(n * m3 * 87 - 0.05), `one hole Ø${2 * r} per post, ${dg} mm deep on 100 mm of gravel; no form tube`);
+}
+
 /** The footing itself (shown only): round, from dg below the ground to 40 mm below it. */
 export function footing(b, { x, y, dg, r = 125, gravel = false }) {
   const poly = Array.from({ length: 16 }, (_, i) => [x + r * Math.cos((i * Math.PI) / 8), y + r * Math.sin((i * Math.PI) / 8), -dg]);

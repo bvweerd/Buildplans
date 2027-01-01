@@ -73,6 +73,7 @@
 "between the trimmers":"mellan växelbärarna",
 "Snow on the roof":"Snö på taket",
 "on the front rail":"på den främre regeln",
+"Screw in the cross rails and the trimmers: they carry the edge of the plate, so set them exactly flush.":"Skruva i tvärreglarna och växlingarna: de bär plattans kant, så sätt dem exakt i liv.",
 "Trimmer":"Växling",
 "{0} × {1} mm (inside ± {2} × {3}), walls clad single":"{0} × {1} mm (invändigt ± {2} × {3}), väggar enkelklädda",
 "{0} × {1} mm (inside ± {2} × {3}), walls clad double":"{0} × {1} mm (invändigt ± {2} × {3}), väggar dubbelklädda",
@@ -88,7 +89,6 @@
 "about {0} kN per metre":"cirka {0} kN per meter",
 "against the house wall":"mot husväggen",
 "angle anchor on the inside of stud and sole plate: {0} anchor screws {1} × {2} in the wood, {3} concrete screw {4} × {5} in the footing":"vinkelankare på insidan av regel och syll: {0} ankarskruvar {1} × {2} i träet, {3} betongskruv {4} × {5} i plinten",
-"base at least {0} mm square on firm ground":"minst {0} mm i fyrkant på fast mark",
 "between the rafters on the front rail":"mellan takstolarna på främre hammarbandet",
 "birdsmouth {0} mm on the front rail":"fågelnäbb {0} mm på främre hammarbandet",
 "birdsmouth on the front rail":"fågelnäbb på främre hammarbandet",
@@ -108,7 +108,6 @@
 "fix the ledger in load-bearing studs or in masonry":"fäst väggbalken i bärande reglar eller i murverk",
 "flashing over the joint with the house":"droppbleck över skarven mot huset",
 "flat sole plate and upright studs {0} × {1}":"plan syll och stående reglar {0} × {1}",
-"footings ø{0} under the front studs and the end walls":"plintar ø{0} under främre reglarna och gavlarna",
 "Front stud for wind":"Främre regel mot vind",
 "Greenhouse against the house wall with a timber frame and {0} mm polycarbonate multiwall sheet: ledger on the wall, low front wall, a door in one end and opening windows high in the roof.":"Växthus mot husväggen med trästomme och {0} mm kanalplast av polykarbonat: väggbalk på muren, låg framvägg, dörr i en gavel och öppningsbara fönster högt i taket.",
 "hang it with three hinges and fit the handle and hasp.":"häng den på tre gångjärn och montera handtag och överfall.",
@@ -144,4 +143,7 @@
 "windows do not fit between the end bays":"fönster får inte plats mellan ytterfacken",
 "Without roof windows a greenhouse against a sunny wall gets very hot: keep the door open in summer.":"Utan takfönster blir ett växthus mot en solig vägg mycket varmt: håll dörren öppen på sommaren.",
 "wide hole for the screw head":"brett hål för skruvskallen",
-"into the top rail":"in i överregeln"}
+"into the top rail":"in i överregeln",
+"counterbore Ø{0} × {1} for the screw head":"försänkt hål Ø{0} × {1} för skruvskallen",
+"hatch trimmer":"luckväxel",
+"Hatch trimmer":"Luckväxel"}

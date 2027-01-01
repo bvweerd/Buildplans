@@ -2,6 +2,7 @@
 "Dig the sandpit {0}–{1} cm in, lay weed fabric and set the box level.":"Gräv ned sandlådan {0}–{1} cm, lägg markduk och ställ lådan i våg.",
 "The lid is a cover, not a play floor: do not stand or jump on it.":"Locket är ett skydd, inte ett lekgolv: stå eller hoppa inte på det.",
 "Lay weed fabric under the sand":"Lägg markduk under sanden",
+"Lay weed fabric on the bottom.":"Lägg markduk på botten.",
 "Glue and screw a corner trim {0} × {1} on the short wall at every corner, flush with the long wall, from inside through the corner post: no end grain and no screw heads on the outside.":"Limma och skruva en hörnlist {0} × {1} på kortväggen i varje hörn, jäms med långväggen, inifrån genom hörnstolpen: inget ändträ och inga skruvhuvuden på utsidan.",
 "Screw the long wall boards on from inside through the corner posts, then the short walls between them":"Skruva fast de långa väggbrädorna inifrån genom hörnstolparna, sedan kortväggarna emellan",
 "Screw the seat rim onto walls and posts (fit the mitres first), round over all edges and sand splinter-free.":"Skruva sittkanten på väggar och stolpar (passa in geringarna först), runda alla kanter och slipa flisfritt.",
@@ -14,6 +15,7 @@
 "keeps cats and leaves out":"håller katter och löv ute",
 "child of {0} kg sitting on it":"barn på {0} kg sitter på den",
 "someone of {0} kg sitting on it":"någon på {0} kg som sitter på den",
+"boards on two ledges":"brädor på två reglar",
 "boards on two ledges (ledges inside the seat rim), screwed from below through the ledges: no screw heads on top.":"brädor på två reglar (reglarna innanför sittkanten), skruvade underifrån genom reglarna: inga skruvhuvuden ovanpå.",
 "screws per board per post":"skruvar per bräda per stolpe",
 "boards screwed from below":"brädor skruvade underifrån",
@@ -23,4 +25,9 @@
 "cut a test corner":"kapa ett provhörn",
 "Lay weed membrane (markduk) under the sand: weeds stay away and water runs off. Fill with play sand (± {0} litres).":"Lägg markduk under sanden: ogräset hålls borta och vattnet rinner av. Fyll med sandlådesand (± {0} liter).",
 "a person of {0} kg sitting on it":"en person på {0} kg som sitter på den",
-"Glue and screw the corner cleats inside along the top of the walls and screw the seat rim on from below through them (fit the mitres first), round over all edges and sand splinter-free.":"Limma och skruva hörnläkten på insidan längs väggarnas ovankant och skruva fast sittkanten underifrån genom dem (passa in geringarna först), runda alla kanter och slipa flisfritt."}
+"Glue and screw the corner cleats inside along the top of the walls and screw the seat rim on from below through them (fit the mitres first), round over all edges and sand splinter-free.":"Limma och skruva hörnläkten på insidan längs väggarnas ovankant och skruva fast sittkanten underifrån genom dem (passa in geringarna först), runda alla kanter och slipa flisfritt.",
+"Dig a bed {0}–{1} cm deep and lay the weed fabric.":"Gräv en bädd {0}–{1} cm djup och lägg markduken.",
+"Glue and screw the corner cleats inside along the top of the walls.":"Limma och skruva hörnläkten på insidan längs väggarnas överkant.",
+"Lay the seat rim upside down on a flat floor (fit the mitres first), set the box upside down on it and screw the rim on through the cleats.":"Lägg sittkanten upp och ner på ett plant golv (passa in geringarna först), ställ lådan upp och ner på den och skruva fast kanten genom läkten.",
+"Round over all edges and sand splinter-free.":"Runda av alla kanter och slipa splitterfritt.",
+"Turn the box over with {0} people (± {1} kg) and set it level.":"Vänd lådan med {0} personer (± {1} kg) och ställ den i våg."}

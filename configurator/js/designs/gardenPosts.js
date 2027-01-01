@@ -2,18 +2,18 @@
 // treated post of 95 × 95 cast in the ground; pipe and cable run in a covered duct on the back.
 import { knee } from '../blocks/brace.js';
 import { axes, distribution } from '../blocks/basis.js';
-import { digIn, groundPost } from '../blocks/groundPost.js';
+import { digIn, groundPost, postConcrete } from '../blocks/groundPost.js';
 import { finishParameter, fixMatParameter, number } from '../blocks/parameters.js';
 import { boxShape, roundShape } from '../blocks/roundShape.js';
 
-const P = 95, H2 = P / 2;
+const P = 95, H2 = P / 2, GRID = 98;                  // post; height of the grid under the tap
 const common = { category: 'Yard & outdoor living', outside: true, groups: () => ['pressureTreated', 'deckingBoards', 'panel'] };
 const material = () => [fixMatParameter('stainless_a2'), finishParameter('woodOil')];
 
 /** The post with its footing. */
 function post(b, top, dg, remark) {
   groundPost(b, { x: 0, y0: -H2, top, dg, name: 'Post', remark });
-  b.article('concreteFooting', 1, `round the post, ${dg} mm deep on 100 mm of gravel`);
+  postConcrete(b, 1, { dg });
 }
 
 /** Covered duct on the back of the post: two laths with 39 mm between them, and a board that unscrews. */
@@ -29,15 +29,15 @@ function duct(b, top, what) {
   b.end();
 }
 
-/** Bar across the front of the post for a hose or cable in loops, with a stop board so it does not slide off. y: front of what it hangs on. */
-function hangBar(b, { z, w = 300, label }) {
-  const y1 = -H2, y0 = y1 - 95;
-  b.begin(label, 'a flat bar screwed on through the post, with a stop board in front');
-  b.block({ name: 'Hanging bar', section: '45x95', min: [-w / 2, y0, z], max: [w / 2, y1, z + 45], remark: 'round over the top edges well: a hose kinks on a sharp edge' });
-  for (const x of [-25, 25]) b.screw({ pos: [x, H2, z + 22], dir: [0, -1, 0], through: P, receive: 95, insertion: 60, type: 'structuralScrew6', label: 'post–hanging bar (from behind)' });
-  b.block({ name: 'Stop board', section: '22x95', min: [-w / 2, y0 - 22, z], max: [w / 2, y0, z + 95], chamfer: { direction: [0, 0, 1], size: 20 }, remark: 'round the edges' });
-  for (const x of [-w / 2 + 35, 0, w / 2 - 35]) for (const dx of [-9, 9]) b.screw({ pos: [x + dx, y0 - 22, z + 22 + dx], dir: [0, 1, 0], through: 22, receive: 95, insertion: 33, type: 'deckScrew', label: 'stop board–hanging bar' });
-  b.end();
+/** Bar on a face of the post for a hose or cable in loops, with a stop board so it does not slide off. A: u along the bar, v outwards from the face (0 = middle of the post). */
+function hangBar(A, { z, from, to, label, screwLabel }) {
+  const v0 = H2, v1 = v0 + 95;
+  A.b.begin(label, 'a flat bar screwed on through the post, with a stop board in front');
+  A.block('Hanging bar', '45x95', [from, v0, z], [to, v1, z + 45], { remark: 'round over the top edges well: a hose kinks on a sharp edge' });
+  for (const u of [-25, 25]) A.screw([u, -H2, z + 22], [0, 1, 0], { through: P, receive: 95, insertion: 60, type: 'structuralScrew6', label: screwLabel });
+  A.block('Stop board', '22x95', [from, v1, z], [to, v1 + 22, z + 95], { chamfer: { direction: [0, 0, 1], size: 20 }, remark: 'round the edges' });
+  for (const u of [from + 35, (from + to) / 2, to - 35]) for (const du of [-9, 9]) A.screw([u + du, v1 + 22, z + 22 + du], [0, -1, 0], { through: 22, receive: 95, insertion: 33, type: 'deckScrew', label: 'stop board–hanging bar' });
+  A.b.end();
 }
 
 /** Three sizes that every post needs. */
@@ -98,21 +98,22 @@ const waterPost = {
   build(p, b) {
     const top = p.height - 28, dg = digIn(p.height), zTap = top - 130, zBar = Math.round(p.height * 0.42), yc = H2 + 67 + 15;
     post(b, top, dg, 'one hole Ø28 for the pipe');
+    // beside the post: in front of it the water has to fall free from the tap on the grid
+    hangBar(axes(b, { u: [0, 1, 0], v: [1, 0, 0] }), { z: zBar, from: -90, to: 190, label: 'Hose hanger', screwLabel: 'post–hanging bar (through the post from the other side)' });
     duct(b, top, 'pipe');
-    hangBar(b, { z: zBar, label: 'Hose hanger' });
     b.block({ name: 'Cap', section: '28x145', min: [-72.5, -yc + 30, top], max: [72.5, yc, p.height], remark: 'plane the top with a slight fall to the front; round the edges' });
     for (const x of [-25, 25]) b.screw({ pos: [x, x / 2, p.height], dir: [0, 0, -1], through: 28, receive: 600, insertion: 47, type: 'deckScrew', label: 'cap–post' });
     b.hole({ pos: [0, H2, zTap], dir: [0, -1, 0], d: 28, L: P, label: 'hole Ø28 for the pipe' });
     b.hardware({ id: 'gardenTap', pos: [0, -H2, zTap], n: [0, -1, 0], as: [0, 0, 1], size: [70, 45, 90], colour: '#b08d3c', label: 'outdoor tap', explanation: 'on a wall plate, screwed to the front of the post' });
     if (p.grid) grid(b);
     b.infoLine('Height', `${p.height} mm; tap at ${zTap} mm, hose bar at ${zBar + 45} mm`);
-    b.infoLine('Under the tap', `${zTap - zBar - 95} mm to the stop board: a watering can hangs or stands on the grid`);
+    b.infoLine('Under the tap', `± ${zTap - 45 - (p.grid ? GRID : 0)} mm free for a bucket or a watering can`);
     b.message('info', 'Frost: lay the supply pipe below the frost line or make it fall to a drain valve in the house, and empty it before winter. A pipe that stays full splits the tap.');
     b.message('info', 'Connection to drinking water: use a tap with a built-in non-return valve, so water from the hose can never run back into the mains.');
     sizes(b, { top, dg, xw: 72.5 });
     b.size('front', [0, 0, 0], [0, 0, zTap], 'v', 'right', 0);
     b.step('Saw the post and the laths, drill the hole Ø28 for the pipe and oil all end grain and the inside of the hole.');
-    b.step('Screw the hanging bar on from behind through the post and its stop board on from the front, before the duct closes the back.');
+    b.step('Screw the hanging bar on the side of the post, through the post from the other side, and its stop board on the bar. Then the two laths of the duct on the back.');
     b.step(dig(dg) + ' Lay the supply pipe in its trench first, so it comes up at the back of the post.');
     b.step('Set the post plumb and cast it in. Lead the pipe up between the laths with insulation round it, through the hole to the tap, and test it under pressure.');
     b.step(p.grid ? 'Screw the cover and the cap on. Lay the grid on a bed of gravel, so spilled water sinks away.' : 'Screw the cover and the cap on. Lay gravel under the tap, so spilled water sinks away.');
@@ -121,13 +122,13 @@ const waterPost = {
 
 /** Loose grid in front of the post for a bucket or watering can. */
 function grid(b) {
-  const y1 = -H2 - 130, y0 = y1 - 500;
+  const y1 = -H2 - 20, y0 = y1 - 500;
   b.newUnit();
   b.begin('Grid', 'slats on two bearers, loose on the gravel');
-  for (const s of [-1, 1]) b.block({ name: 'Grid bearer', section: '45x70', min: [s > 0 ? 145 : -190, y0, 0], max: [s > 0 ? 190 : -145, y1, 70] });
+  for (const s of [-1, 1]) b.block({ name: 'Grid bearer', section: '45x70', min: [s > 0 ? 145 : -190, y0, 0], max: [s > 0 ? 190 : -145, y1, GRID - 28] });
   for (const q of distribution(y0, y1, 95, 10, 'equal')) {
-    b.block({ name: 'Grid slat', section: '28x120', groups: ['deckingBoards'], rip: q.a1 - q.a0, ripCuts: 1, min: [-250, q.a0, 70], max: [250, q.a1, 98], remark: 'round the edges' });
-    for (const s of [-1, 1]) for (const f of [0.25, 0.75]) b.screw({ pos: [s * 167.5, q.a0 + f * (q.a1 - q.a0), 98], dir: [0, 0, -1], through: 28, receive: 70, insertion: 40, type: 'deckScrew', label: 'grid slat–bearer' });
+    b.block({ name: 'Grid slat', section: '28x120', groups: ['deckingBoards'], rip: q.a1 - q.a0, ripCuts: 1, min: [-250, q.a0, GRID - 28], max: [250, q.a1, GRID], remark: 'round the edges' });
+    for (const s of [-1, 1]) for (const f of [0.25, 0.75]) b.screw({ pos: [s * 167.5, q.a0 + f * (q.a1 - q.a0), GRID], dir: [0, 0, -1], through: 28, receive: 70, insertion: 40, type: 'deckScrew', label: 'grid slat–bearer' });
   }
   b.end();
 }
@@ -145,8 +146,8 @@ const chargerPost = {
   build(p, b) {
     const top = p.height - 45, dg = digIn(p.height), A = axes(b), z0 = top - p.boardH, yB = -H2 - 45, W = p.boardW, zBar = z0 - 260;
     post(b, top, dg, 'one hole Ø28 for the cable');
+    hangBar(axes(b, { v: [0, -1, 0] }), { z: zBar, from: -150, to: 150, label: 'Cable hanger', screwLabel: 'post–hanging bar (from behind)' });
     duct(b, top, 'cable');
-    hangBar(b, { z: zBar, label: 'Cable hanger' });
     b.begin('Board for the box', 'upright boards on two cross pieces, screwed on from behind');
     for (const z of [z0 + 30, top - 30 - 95]) {
       A.block('Cross piece', '45x95', [-W / 2 + 20, yB, z], [W / 2 - 20, -H2, z + 95]);
@@ -175,7 +176,7 @@ const chargerPost = {
     b.size('front', [0, 0, 0], [0, 0, z0], 'v', 'right', 0);
     b.size('front', [0, 0, z0], [0, 0, top], 'v', 'right', 0);
     b.step('Hold the box against the boards and mark its screws and the cable entry. Saw the parts, drill the hole Ø28 through the post behind it and oil all end grain.');
-    b.step('Lay the post on trestles. Screw on the cross pieces, then the boards; put the screws in the middle where the box covers them. Screw the cable hanger on from behind.');
+    b.step('Lay the post on trestles. Screw the cable hanger on from behind and then the two laths of the duct on the back. Turn it over and screw on the cross pieces, then the boards; put the screws in the middle where the box covers them.');
     b.step(dig(dg) + ' Have the conduit come up at the back of the post.');
     b.step('Set the post plumb and cast it in. Pull the cable up through the duct, screw on the cover and the cap and plug the holes.');
     b.step('Leave the connection and the test to the electrician.');

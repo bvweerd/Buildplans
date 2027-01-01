@@ -35,6 +35,12 @@ export function legLoad(kg, nP) {
   return { perLeg, slab: Math.max(300, Math.ceil(Math.sqrt((perLeg * 9.81) / 0.03) / 100) * 100) };
 }
 
+/** The slabs under the legs: 300 mm, or as many of 400 mm as the load per leg asks for. */
+export function legSlabs(b, { slab, nP }) {
+  const why = 'under every leg, level on 100 mm of compacted gravel';
+  if (slab <= 300) b.article('pavingSlab300', 2 * nP, why); else b.article('pavingSlab', 2 * nP * Math.ceil(slab / 400) ** 2, why);
+}
+
 /** Two legs with a cross rail bolted against their side, on concrete slabs. */
 function legs(b, { xm, D, H, side, inset }) {
   const yL = D / 2 - inset - BT - PW, x0 = side > 0 ? xm + PW / 2 : xm - PW / 2 - BT, zr = 40;

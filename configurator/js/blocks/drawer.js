@@ -19,6 +19,9 @@ const HEIGHTS = /** @type {[number, number[]][]} */ ([[69, [69]], [95, [95]], [1
 /** Nominal length of the runner (steps of 50) for a clear depth. */
 export const runnerLength = (deep) => Math.min(600, Math.floor((deep - 5) / 50) * 50);
 
+/** Middle of the runner for a front whose lower edge is at z0: the bearers go in before the drawer. */
+export const runnerHeight = (z0, low) => Math.max(low, z0 + 12) + 35;
+
 /**
  * u0/u1: faces of the runner bearers; y0: front of the carcass; NL: runner length; front: { x0, x1, z0, z1 }; low/high: the
  * box stays between these heights; frontSize: boards of the front.
@@ -29,13 +32,14 @@ export function drawer(A, { u0, u1, y0, NL, front, low, high, frontSize = '21x11
   const a = u0 + RUNNER, c = u1 - RUNNER, zb = Math.max(low, z0 + 12), y1 = y0 + NL;
   const fits = HEIGHTS.filter(([h]) => zb + h <= Math.min(high, z1 - 10));
   const [h, widths] = fits[fits.length - 1] ?? HEIGHTS[0];
-  const zRunner = zb + 35;
-  b.begin(`Drawer ${Math.round(x1 - x0)} × ${Math.round(z1 - z0)}`, 'box of planed pine, bottom plywood 9 mm in a groove, front screwed on from inside');
+  const zRunner = runnerHeight(z0, low);
+  b.begin(`Drawer ${Math.round(x1 - x0)} × ${Math.round(z1 - z0)}`, 'box of planed pine: slide the bottom (plywood 9 mm) in its groove before the second side goes on; front screwed on from inside');
   // box
+  const side = (u, w, zs) => A.block('Drawer side', `15x${w}`, [u, y0, zs], [u + 15, y1, zs + w], { ...(widths.length > 1 ? { glued: true } : {}), remark: 'groove 9 × 7 for the bottom, 12 mm from the lower edge' });
   let z = zb;
   for (const w of widths) {
     const joined = widths.length > 1 ? { glued: true } : {};
-    for (const u of [a, c - 15]) A.block('Drawer side', `15x${w}`, [u, y0, z], [u + 15, y1, z + w], { ...joined, remark: 'groove 9 × 7 for the bottom, 12 mm from the lower edge' });
+    side(a, w, z);
     for (const [name, v] of /** @type {[string, number][]} */ ([['Inner drawer front', y0], ['Drawer back', y1 - 21]])) {
       A.block(name, `21x${w}`, [a + 15, v, z], [c - 15, v + 21, z + w], joined);
       for (const s of [-1, 1]) for (const dz of [18, w - 18]) A.screw([s < 0 ? a : c, v + 10.5, z + dz], [-s, 0, 0], { through: 15, receive: 60, insertion: 30, type: 'woodScrew', label: 'drawer side–front/back (+ glue)' });
@@ -47,6 +51,8 @@ export function drawer(A, { u0, u1, y0, NL, front, low, high, frontSize = '21x11
   const zg = zb + 12, bw = c - a - 30, bl = NL - 42, zm = zg + 4.5;
   const P0 = A.p(a + 15, y0 + 21, zg), P1 = A.p(c - 15, y1 - 21, zg + 9);
   b.sheet({ name: 'Drawer bottom', kind: 'plywood', thickness: 9, min: P0.map((x, i) => Math.min(x, P1[i])), max: P0.map((x, i) => Math.max(x, P1[i])), visible: 'upper', remark: 'in the groove all round (+ 7 mm on every side), glued' });
+  // the second side last: the groove holds the bottom on all four sides
+  for (const [i, w] of widths.entries()) side(c - 15, w, zb + widths.slice(0, i).reduce((q, v) => q + v, 0));
   for (const u of [a + 15, c - 15]) b.glueSeamLine(A.p(u, y0 + 40, zm), A.p(u, y1 - 40, zm));
   for (const v of [y0 + 21, y1 - 21]) b.glueSeamLine(A.p(a + 30, v, zm), A.p(c - 30, v, zm));
   b.glue(2);

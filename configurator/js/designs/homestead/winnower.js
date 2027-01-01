@@ -71,11 +71,12 @@ function cover(b, A, { X, Y, B, uh, size }) {
     for (const d of [-1, 1]) for (const f of [0.2, 0.8]) A.screw([q.a0 + f * (q.a1 - q.a0), d * (Y - T / 2), B.top + T], [0, 0, -1], { through: T, receive: 100, insertion: 28, type: 'woodScrew', label: 'cover board–channel side' });
   }
   b.end();
-  const C = axes(b, { o: [uh, 0, 0] }), Xh = 86, z = B.top + T;
+  const C = axes(b, { o: [uh, 0, 0], u: [0, 1, 0], v: [1, 0, 0] }), Xh = 86, z = B.top + T;
   b.begin('Hopper', 'box without a bottom over the slot, screwed on from below');
-  const K = boardBox(C, { X: Xh, Y: Y - 40, z0: z, H: HOP, size, bottom: false, name: 'Hopper' });
+  // too narrow for a drill across: the short walls with their posts first, flat on the table, then the long walls along the free length
+  const K = boardBox(C, { X: Y - 40, Y: Xh, z0: z, H: HOP, size, bottom: false, name: 'Hopper' });
   // the walls stand on the cover boards, screwed on from below
-  for (const e of [-1, 1]) for (const f of [-0.8, -0.3, 0.3, 0.8]) C.screw([e * (Xh - T / 2), f * K.yi, B.top], [0, 0, 1], { through: T, receive: 118, insertion: 34, type: 'woodScrew', label: 'cover board–hopper (from below)' });
+  for (const e of [-1, 1]) for (const f of [-0.8, -0.3, 0.3, 0.8]) C.screw([f * K.xi, e * (Xh - T / 2), B.top], [0, 0, 1], { through: T, receive: 118, insertion: 34, type: 'woodScrew', label: 'cover board–hopper (from below)' });
   b.end();
 }
 

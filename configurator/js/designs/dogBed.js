@@ -68,15 +68,17 @@ function base(k) {
   const { b, Li, Wi, middle } = k;
   const xi = Li / 2, yi = Wi / 2, A = axes(b);
   b.begin('Slatted base', 'slats on a cleat along front and back, screwed from below');
+  const x0 = -xi + P + 4, x1 = xi - P - 4, w = 69, n = Math.max(3, Math.round((x1 - x0 + 30) / (w + 30))), gap = (x1 - x0 - n * w) / (n - 1);
+  // feet of the middle bearer under a gap between two slats: beside it there is room to screw the slats on
+  const feet = [-1, 1].map((s) => x0 + Math.round((s * Li / 4 - x0 + gap / 2) / (w + gap)) * (w + gap) - gap / 2);
   const cleats = [[-yi, 1], [yi, -1]].map(([v, side]) => cornerCleat(A, { name: 'Slat cleat', u0: -xi + P, u1: xi - P, v, side, z: ZS - T, outside: false, receive: T, label: 'cleat–front or back (+ glue)', remark: 'against the board, top 89 mm from the floor; glue and screw' }));
   if (middle) {
     b.block({ name: 'Middle bearer', section: '45x45', groups: ['structural'], min: [-xi, -P / 2, ZS - T - P], max: [xi, P / 2, ZS - T], remark: 'on two feet, halves the span of the slats' });
-    for (const x of [-Li / 4, Li / 4]) {
+    for (const x of feet) {
       b.block({ name: 'Foot', section: '45x45', groups: ['structural'], min: [x - P / 2, -P / 2, 0], max: [x + P / 2, P / 2, ZS - T - P] });
       b.screw({ pos: [x, 0, ZS - T], dir: [0, 0, -1], through: P, receive: ZS - T - P, insertion: 15, type: 'woodScrew', label: 'middle bearer–foot' });
     }
   }
-  const x0 = -xi + P + 4, x1 = xi - P - 4, w = 69, n = Math.max(3, Math.round((x1 - x0 + 30) / (w + 30))), gap = (x1 - x0 - n * w) / (n - 1);
   for (let i = 0; i < n; i++) {
     const a = x0 + i * (w + gap);
     b.block({ name: 'Slat', section: '21x69', visible: 'upper', min: [a, -yi + 1, ZS - T], max: [a + w, yi - 1, ZS], remark: 'edges rounded' });

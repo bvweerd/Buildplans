@@ -21,7 +21,7 @@ export default {
     if (p.workHeight < low) { b.adjusted(`Height of the worktop ${p.workHeight} → ${low} mm: this kamado reaches ${kamadoOf(p).low} mm below the worktop, and its shelf has to stay clear of the ground.`); p = { ...p, workHeight: low }; }
     const sides = [-1, 1].filter((s) => p.sides === 'both' || (p.sides === 'left') === (s < 0)).map((s) => ({ s, W: p.cabinetWidth }));
     const k = unitSizes(p, { sides });
-    kamadoFrame(b, k, { shelves: p.shelves });
+    kamadoFrame(b, k, { shelves: p.shelves, walls: true });
     kamadoWalls(b, k, {});
     let door;
     if (p.doors) for (const { s, W } of sides) door = kamadoDoors(b, k, s > 0 ? k.e + 45 : -k.e - 45 - W, s > 0 ? k.e + 45 + W : -k.e - 45, 'Cabinet door');
@@ -47,9 +47,10 @@ function texts(b, p, k, door) {
   b.size('side', [0, yF, 0], [0, yR, 0], 'h', 'lower', 1); b.size('side', [0, -yi, 0], [0, yi, 0], 'h', 'lower', 0);
   b.size('upper', [-k.e, yF, H], [k.e, yF, H], 'h', 'lower', 0);
   b.step('Measure your own kamado: the largest diameter, the height from under its feet to just below the steel band, and the hinge. Change the settings when they differ.');
-  b.step('Screw the cross rails to the pairs of posts, bolt the two shelf rails for the kamado, and join the pairs with the long rails. Check both diagonals.');
+  b.step('Make the two end walls flat: two posts with the boards on, screwed from inside, before a rail covers the posts.');
+  b.step('Screw the cross rails to the pairs of posts, fix the two shelf rails for the kamado with bolts (coach screws in an end wall), and join the pairs with the long rails. Check both diagonals.');
   b.step('Screw the ledges for the plate to the long rails, then the shelf boards from below.');
-  b.step('Screw the worktop boards from below, before the face stiles go under the front rail. Then the face stiles, the end walls from inside and the backs.');
+  b.step('Screw the worktop boards from below, before the face stiles go under the front rail. Then the face stiles and the backs.');
   b.step('Cut the round hole in the two halves of the fibre cement plate with a jigsaw and a hard-metal blade, outdoors, with a P3 dust mask. Lay the board on the shelf, fix the lining, and lay the stone tile level.');
   b.step('Lift in the kamado with two or three people, without its inner parts. Lay the halves of the plate round the bowl and check 10 mm of air all round.');
   if (door) b.step('Hang the doors between the face stiles with 4 mm all round, and fit the handles and hooks.');

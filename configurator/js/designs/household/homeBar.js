@@ -8,6 +8,7 @@ import { knee } from '../../blocks/brace.js';
 import { LATH_HIGH, lathBoards, postLath } from '../../blocks/lathShelf.js';
 import { finishParameter, number, sizeChoice } from '../../blocks/parameters.js';
 import { parseSize } from '../../core/catalogue.js';
+import { inside } from '../../core/geo.js';
 import { template } from '../../language.js';
 
 const P = 45, PW = 70, LOW = 10, BOTTOM = 100;              // posts 45 × 70 flat against the front; boards clear of the floor; lowest shelf
@@ -80,16 +81,19 @@ function frontPart(c, r) {
   if (!corner) endPanel(c, A, L, -1);
   us.slice(1).forEach((u, i) => bay(c, A, us[i] + PW, u, i === 0 && p.fridge));
   const work = corner ? 0 : 20;
-  top(c, A, 'Work top board', [-tf, P, Hw], [corner ? L - P : L + tf, D + work, Hw], c.t, { u: [...us, ...(corner ? [L - PW] : [])], v: [P + 60, D - 70] });
+  corbels(c, A, posts);
   top(c, A, 'Bar top board', [-tf - 30, -p.overhang, p.height], [corner ? L + p.overhang : L + tf + 30, BACK, p.height], c.t, null);
-  consoles(c, A, posts, [0, L]);
+  barTopScrews(c, A, posts);
+  frontRails(c, A, posts);
+  top(c, A, 'Work top board', [-tf, P, Hw], [corner ? L - P : L + tf, D + work, Hw], c.t, { u: [...us, ...(corner ? [L - PW] : [])], v: [P + 60, D - 70] });
+  footRail(c, A, posts, [0, L]);
 }
 
 /** Side part of the L: starts at the back of the front part; its first frame is made of posts of the front part. */
 function cornerPart(c, A0) {
   const { b, p, D, L, tf, Hw } = c, A = A0.sub({ o: [L, D, 0], u: [0, 1, 0], v: [-1, 0, 0] }), len = p.side - D, us = framesOf({ from: 0, to: len, firstBay: 0 }, false);
   for (const u of us) frame(c, A, u);
-  frontFrame(c, A, { a: P - D, e: len, posts: [-PW, ...us], from: PW - D });
+  frontFrame(c, A, { a: P - D, e: len, posts: [-PW, ...us] });
   A0.screw([L - P / 2, 0, c.Hu - P / 2], [0, 1, 0], { pair: true, through: P, receive: 200, insertion: 55, type: 'structuralScrew5', label: 'plate–plate at the corner' });
   boards(c, A, { a: -D, e: len, lathStart: false });
   endPanel(c, A, len, -1);
@@ -99,11 +103,14 @@ function cornerPart(c, A0) {
   b.begin('Corner lath', 'carries the edge of the work top across the corner');
   postLath(S, { name: 'Work top lath', size: '22x95', u: 0, s: 1, z: c.zb, v: [-D - PW + 8, 0], at: [-D - PW / 2, -P / 2], receive: P, label: 'work top lath–post' });
   b.end();
-  top(c, A, 'Work top board', [0, P, Hw], [len + tf, D, Hw], c.t, { u: us, v: [P + 60, D - 70] });
+  corbels(c, A, [-PW, ...us]);
   top(c, A, 'Bar top board', [BACK - D, -p.overhang, p.height], [len + tf + 30, BACK, p.height], c.t, null);
   const vs = [-p.overhang + 60, -p.overhang / 2 + 20, 30, BACK - 40], zj = p.height - c.t / 2;
   dowelJoint(b, { at: vs.map((v) => A.p(BACK - D, v, zj)), dir: A.d(-1, 0, 0), d: 10, L: 60, seam: [A.p(BACK - D, -p.overhang + 10, zj), A.p(BACK - D, BACK - 10, zj)], label: 'bar top at the corner' });
-  consoles(c, A, [-PW, ...us], [-D - tf - FOOT.deep + PW, len]);
+  barTopScrews(c, A, [-PW, ...us]);
+  frontRails(c, A, [-PW, ...us], PW - D);
+  top(c, A, 'Work top board', [0, P, Hw], [len + tf, D, Hw], c.t, { u: us, v: [P + 60, D - 70] });
+  footRail(c, A, [-PW, ...us], [-D - tf - FOOT.deep + PW, len]);
 }
 
 /** Axes seen from behind the bar: laths and shelves have their front there. */
@@ -137,13 +144,27 @@ function cornerFrame(c, A) {
   b.end();
 }
 
-/** Plate over the tall posts and, between them, rails that close the gap behind the work top. */
-function frontFrame(c, A, { a, e, posts, from = undefined }) {
-  const { Hu, zb } = c;
+/** Plate over the tall posts. */
+function frontFrame(c, A, { a, e, posts }) {
+  const { Hu } = c;
   A.block('Top plate', '45x45', [a, 0, Hu - P], [e, P, Hu]);
   for (const u of posts) for (const k of [-20, 20]) A.screw([u + PW / 2 + k, P / 2, Hu], [0, 0, -1], { through: P, receive: 200, insertion: 60, type: 'structuralScrew5', label: 'top plate–post (from above, under the bar top)' });
+}
+
+/** Rails between the tall posts, which close the gap behind the work top. They come after the bar top: that is screwed from below. */
+function frontRails(c, A, posts, from = undefined) {
+  const { b, zb, tf } = c, front = b.parts.filter((d) => d.name === 'Front board');
   const faces = [...(from === undefined ? [] : [from]), ...posts.slice(0, -1).map((u) => u + PW)], ends = from === undefined ? posts.slice(1) : posts;
-  faces.forEach((u, i) => A.block('Front rail', '45x45', [u, 0, zb], [ends[i], P, zb + P], { remark: 'closes the gap behind the work top; screwed to the front boards' }));
+  faces.forEach((u, i) => {
+    A.block('Front rail', '45x45', [u, 0, zb], [ends[i], P, zb + P], { remark: 'closes the gap behind the work top; screwed to the front boards' });
+    const n = Math.max(2, Math.ceil((ends[i] - u) / 400) + 1);
+    for (let k = 0; k < n; k++) {
+      const x = u + 30 + (k * (ends[i] - u - 60)) / (n - 1);
+      // high and low in turn, clear of the joint between two boards
+      const z = [11, 34, 16, 29, 22].slice(k % 2).map((q) => zb + q).find((q) => [-7, 7].every((h) => front.some((d) => inside(d, A.p(x, -tf / 2, q + h), 0) && inside(d, A.p(x, -tf / 2, q), 0)))) ?? zb + P / 2;
+      A.screw([x, P, z], [0, -1, 0], { through: P, receive: tf, insertion: tf - 6, type: 'woodScrew', label: 'front rail–front board (from behind)' });
+    }
+  });
 }
 
 /** Front boards, screwed on from inside, with a lath over the end grain at the outer corners. */
@@ -155,7 +176,7 @@ function boards(c, A, { a, e, lathStart }) {
     for (let i = 0; i < n; i++) A.screw([x, P, 45 + (i * (Hu - 190)) / (n - 1)], [0, -1, 0], { through: P, receive: tf, insertion: tf - 6, type: 'woodScrew', label: 'post–corner lath (from inside)' });
   }
   b.begin('Front', 'boards along the front, screwed on from inside');
-  panel(A, { name: 'Front board', size: p.front, s: [lathStart ? P - tf : a, e - P + tf], r: [LOW, Hu], surface: 0, side: -1, gap: 0, label: 'frame–front board', filter: /Front post|Top plate|Front rail/, visible: 'front', pairFrom: 15, narrow: 0 });
+  panel(A, { name: 'Front board', size: p.front, s: [lathStart ? P - tf : a, e - P + tf], r: [LOW, Hu], surface: 0, side: -1, gap: 0, label: 'frame–front board', filter: /Front post|Top plate/, visible: 'front', pairFrom: 15, narrow: 0 });
   b.end();
 }
 
@@ -203,9 +224,9 @@ function top(c, A, name, lo, hi, t, on) {
   if (on) for (const u of on.u) for (const v of on.v) for (const k of [-22, 22]) A.screw([Math.max(lo[0] + 20, Math.min(hi[0] - 20, u + PW / 2 + k)), Math.min(v, c.D - 85), c.zb - P], [0, 0, 1], { through: P, receive: t, insertion: Math.min(30, t - 7), type: t > 30 ? 'structuralScrew5' : 'woodScrew', label: 'bearer–work top (from below, slotted hole)' });
 }
 
-/** Corbels under the bar top at every tall post, screws through the plate, and the foot rail with its blocks. */
-function consoles(c, A, posts, [a, e]) {
-  const { b, p, t, tf, Hu } = c, la = p.overhang - 30, r = Math.min(170, la - tf - 75), ins = Math.min(30, t - 7), kind = t > 30 ? 'structuralScrew5' : 'woodScrew';
+/** Corbels under the bar top at every tall post. */
+function corbels(c, A, posts) {
+  const { b, p, tf, Hu } = c, la = p.overhang - 30, r = Math.min(170, la - tf - 75);
   for (const u of posts) {
     const m = u + PW / 2, h45 = 45 * Math.SQRT2, k = r - h45 + 12;
     b.begin('Corbel', 'arm with a brace at 45°; screw it on from inside, before the bar top is on');
@@ -215,15 +236,25 @@ function consoles(c, A, posts, [a, e]) {
     for (const q of [-11, 11]) {
       A.screw([m + q, -tf - k, Hu], [0, 0, -1], { through: 70, receive: 50, insertion: 40, type: 'structuralScrew5', label: 'arm–brace (from above, under the bar top)' });
       A.screw([m + q, P, Hu - 70 - k], [0, -1, 0], { through: P + tf, receive: 50, insertion: 40, type: 'structuralScrew5', label: 'post and front–brace (from inside)' });
-      A.screw([m + q, -la + 42, Hu - 70], [0, 0, 1], { through: 70, receive: t, insertion: ins, type: 'structuralScrew5', label: 'arm–bar top (from below, slotted hole)' });
     }
     b.glue(1);
     b.end();
   }
+}
+
+/** Screws from below into the bar top: through the arms and through the plate. */
+function barTopScrews(c, A, posts) {
+  const { p, t, Hu } = c, la = p.overhang - 30, ins = Math.min(30, t - 7), kind = t > 30 ? 'structuralScrew5' : 'woodScrew';
+  for (const u of posts) for (const q of [-11, 11]) A.screw([u + PW / 2 + q, -la + 42, Hu - 70], [0, 0, 1], { through: 70, receive: t, insertion: ins, type: 'structuralScrew5', label: 'arm–bar top (from below, slotted hole)' });
   for (let i = 1; i < posts.length; i++) {
     const u0 = posts[i - 1] + PW, w = posts[i] - u0, n = Math.max(2, Math.ceil(w / 300));
     for (let j = 0; j < n; j++) A.screw([u0 + (w * (j + 0.5)) / n, P / 2, Hu - P], [0, 0, 1], { through: P, receive: t, insertion: ins, type: kind, label: 'top plate–bar top (from below)' });
   }
+}
+
+/** Foot rail on blocks in front of the boards. */
+function footRail(c, A, posts, [a, e]) {
+  const { b, p, tf } = c;
   if (!p.footRail) return;
   const v0 = -tf - FOOT.deep, corner = c.corner && a === 0;
   for (const u of posts) {
@@ -260,9 +291,10 @@ function finish(c, r) {
   b.step('Rip the edges of the top boards straight and glue the work top and the bar top first, each to one panel: they dry while you build the rest. Sand them flat and round over the edges.');
   b.step('Screw the frames together flat on the floor: front post, rear post and bearer. Draw the heights of the shelf laths on all posts at once and screw the laths on (+ glue).');
   b.step('Stand the frames up with the lowest shelves between them, screw the plate on the tall posts and check that everything is level and square.');
-  b.step('Fit the corner laths, then the front boards and the end boards from below, screwed on from inside. The rails behind the work top go in last, screwed through them into the boards.');
+  b.step('Fit the corner laths, then the front boards and the end boards from below, screwed on from inside.');
   b.step('Corbels: screw the brace to the arm from above, hold the corbel against the front at each post and screw it on from inside.');
+  b.step('Lay the bar top on the plate and the corbels and screw it on from below, with slotted holes in the arms so that the wood can move. Do this before the rails and the work top: they take the room for the screwdriver.');
+  b.step('Fit the rails between the tall posts, flush with the underside of the work top, and screw them to the front boards from behind. Lay the work top on the bearers and screw it on from below, through slotted holes.');
   if (p.footRail) b.step('Foot rail: screw the blocks on from inside, mark the dowel holes with centre points and glue the rail on the blocks.');
-  b.step('Lay the work top on the bearers and the bar top on the plate and the corbels, and screw both on from below, with slotted holes in bearers and arms so that the wood can move.');
   if (corner) b.step('At the corner the two bar tops meet in a glued joint with dowels: make that joint on the bar, with the tops lying on the plates.');
 }

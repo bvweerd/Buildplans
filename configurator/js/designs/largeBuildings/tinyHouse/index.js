@@ -4,7 +4,7 @@ import { joistFloor } from '../../../blocks/house/foundation.js';
 import { facadeCladding } from '../../../blocks/house/facade.js';
 import { insulate } from '../../../blocks/house/insulate.js';
 import { brace } from '../../../blocks/house/racking.js';
-import { eavesBlocks, roof, trusses } from '../../../blocks/house/trusses.js';
+import { bargeboards, eavesBlocks, roof, STUD_ANCHORS, trusses } from '../../../blocks/house/trusses.js';
 import { walls } from '../../../blocks/house/walls.js';
 import { finishParameter, number, snowParameter, windParameter } from '../../../blocks/parameters.js';
 import { GLASS, glassParameter } from '../../../blocks/window.js';
@@ -48,15 +48,16 @@ export default {
     drawTrailer(b, t);
     joistFloor(c);
     const brackets = chassisBrackets(c, members, c.joistX);
-    walls(c); trusses(c); eavesBlocks(c); roof(c); facadeCladding(c);
-    frames(c, { doorType: 'insulated', windowType: 'swinging' });
-    const insulation = insulate(c, { floor: JOIST, rafters: WOOL });
-    b.article('zincSheet', Math.ceil(insulation.plan * 1.15), 'under the floor frame, against mice and road water; lay it on the chassis before the frame, joints glued');
+    walls(c);
     const { openings, L } = c, xi = c.X - c.tF - WS, yi = c.yw - WS;
     brace(c, [
       { name: 'front', A: c.YFront, u0: -xi, u1: xi, open: openings.front, wide: DEPTH }, { name: 'rear', A: c.YBack, u0: -xi, u1: xi, open: openings.rear, wide: DEPTH },
       { name: 'left', A: c.ALeft, u0: -yi + 12, u1: yi - 12, open: openings.left, wide: L }, { name: 'right', A: c.ARight, u0: -yi + 12, u1: yi - 12, open: openings.right, wide: L },
     ]);
+    trusses(c); eavesBlocks(c); roof(c); facadeCladding(c); bargeboards(c);
+    frames(c, { doorType: 'insulated', windowType: 'swinging' });
+    const insulation = insulate(c, { floor: JOIST, rafters: WOOL });
+    b.article('zincSheet', Math.ceil(insulation.plan * 1.15), 'under the floor frame, against mice and road water; lay it on the chassis before the frame, joints glued');
     const l = withLoft ? loft(c) : null;
     if (l) guard(c, l);
     paintOutside(b);
@@ -66,7 +67,7 @@ export default {
     describe(c, t, l);
     weightMessages(b, w, p);
     messages(b, l);
-    steps(b, l);
+    steps(b, c, l);
   },
 };
 
@@ -139,15 +140,15 @@ function messages(b, l) {
   b.message('info', 'Left out: inner ceiling, interior, kitchen, bathroom, electrics, water, heating, ladder and steps to the door. Nobody rides in the house; close and lock door and windows, and take the corner steadies up before driving.');
 }
 
-function steps(b, l) {
+function steps(b, c, l) {
   b.step('Order the trailer first. Measure its platform, the height and the place of the cross members, and put it level on its steadies, not on the tyres.');
   b.step('Lay the steel sheet on the chassis, build the floor frame on it and bolt it to the cross members with the steel angles. Let the sheet stand out to the edge of the platform and glue a flashing over that edge, turned up behind the cladding, so rain runs off. Wool between the joists, then the floorboards.');
   b.step('Make the walls flat on the floor: bottom rail, studs, top rail, king and jack studs with a double header at every opening. Raise them, plumb them and screw the corners.');
-  b.step('Screw the plywood on the inside of all four walls after the wool and the vapour barrier, with the spacing from the info: on the road this keeps the house square. Glue is not needed, but leave out no screw.');
-  b.step('Make the trusses on the ground: two rafters and a tie with carriage bolts and nail plates. Set them straight above the studs and close the eaves with blocks and mesh.');
+  b.step('Staple the vapour barrier on the inside of all four walls and screw the plywood over it, with the spacing from the info: on the road this keeps the house square. Glue is not needed, but leave out no screw.');
+  b.step('Make the trusses on the ground: two rafters and a tie with carriage bolts and nail plates. Set them straight above the studs, with a storm anchor at both ends of every truss, and close the eaves with blocks and mesh.' + (c.studAnchors ? ' ' + STUD_ANCHORS : ''));
   if (l) b.step('Screw the loft boards on the ties from below, and make the guard at the edge.');
-  b.step('Roof boarding, underlay, drip edges and the steel roof in full lengths from eaves to ridge. Fascia and bargeboards. No gutters: they make the house too wide for the road.');
-  b.step('Wind barrier, battens and cladding with one screw per stud; corner boards. Set door and windows, paint everything.');
+  b.step('Roof boarding, underlay, drip edges and the steel roof in full lengths from eaves to ridge. Then the fascias. No gutters: they make the house too wide for the road.');
+  b.step('When the roof is tight: wool between the studs from the outside, wind barrier, battens and cladding with one screw per stud; corner boards. Last the bargeboards on the gables, over the top boards and pushed up behind the drip edge. Set door and windows, paint everything.');
   b.step('Drive to a weighbridge with the bare shell. Work out from the result what the interior may weigh, and only then buy it.');
   b.step('After the first 50 km: tighten the bolts to the chassis and the wheel nuts, and look for cracks and doors that stick.');
 }

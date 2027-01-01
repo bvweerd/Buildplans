@@ -36,21 +36,25 @@ export function makePartsList(parts) {
  * @typedef {{ sheet: string, thickness: number, width: number, length: number, count: number }} StockSheet
  */
 
-/** Stock text "45x95 1200, 800\n45x145: 2000" → [{size, length}] */
-export function parseStock(text) {
-  const out = [];
-  for (const line of String(text ?? '').split(/\n|;/)) {
-    const m = line.match(/(\d+)\s*[x×]\s*(\d+)(?:\s*[x×]\s*(\d+(?:\.\d+)?))?\s*:?\s*(.*)/i);
-    if (!m) continue;
-    for (const l of m[4].split(/[,\s]+/).map(Number).filter((x) => x > 0)) out.push({ size: `${m[1]}x${m[2]}${m[3] ? `x${m[3]}` : ''}`, length: l });
-  }
-  return out;
-}
+/** A shorter length is a slip (metres instead of mm, or a number that is not finished yet), not a board. */
+const MIN_LENGTH = 50;
+
+/** The lines of a stock text that start with a section: [section, what stands behind it]. @param {any} text @returns {[string, string[]][]} */
+const stockLines = (text) => String(text ?? '').split(/\n|;/).flatMap((line) => {
+  const m = line.match(/(\d+)\s*[x×]\s*(\d+)(?:\s*[x×]\s*(\d+(?:\.\d+)?))?\s*:?\s*(.*)/i);
+  return m ? [/** @type {[string, string[]]} */ ([`${m[1]}x${m[2]}${m[3] ? `x${m[3]}` : ''}`, m[4].split(/[,\s]+/).filter(Boolean)])] : [];
+});
+
+/** Stock text "45x95 1200, 800\n45x145: 2000" → [{size, length}], in whole mm */
+export const parseStock = (/** @type {any} */ text) => stockLines(text).flatMap(([size, words]) => words.map((x) => Math.floor(Number(x))).filter((x) => x >= MIN_LENGTH).map((length) => ({ size, length })));
+
+/** Lengths that are too short to be a board, as they were typed: probably metres. @param {string} text @returns {string[]} */
+export const tooShort = (text) => stockLines(text).flatMap(([, words]) => words.filter((x) => Number(x) < MIN_LENGTH));
 
 /** Boards of the plan that would be bought, taken from own boards instead: null when one of them is not there.
- * @param {any[]} boards @param {StockBoard[]} own @param {number} kerf */
+ * Boards that go for this wood only come first when they are as long. @param {any[]} boards @param {StockBoard[]} own @param {number} kerf */
 function exactlyBought(boards, own, kerf) {
-  const left = own.slice().sort((a, b) => a.length - b.length), out = [];
+  const left = own.slice().sort((a, b) => a.length - b.length || Number(!a.group) - Number(!b.group)), out = [];
   for (const p of boards) {
     const i = left.findIndex((v) => v.length >= p.used - kerf - 1e-6);
     if (i < 0) return null;
@@ -79,7 +83,8 @@ function takeOwnSheets(sheets, stock) {
 // ---------- cutting plan ----------
 /**
  * Per (group, section): divides all pieces over boards.
- * - first your own boards and offcuts (stock, free), then lengths for sale; what was bought for this very plan is used that way
+ * - first your own boards and offcuts (stock, free), then lengths for sale; what was bought for this very plan is used that way.
+ *   A board is used once: what one section takes is gone for the next, so boards of a known wood go before those of any wood
  * - kerf (3 mm) per cut, measured along the board (angled cut: /cos α)
  * - trimming loss (10 mm) at the start of every bought board
  * - pieces with parallel mitres (legs, braces) are nested: they share the angled cut (saves w·tan α per piece)
@@ -132,6 +137,7 @@ export function makeCutPlan(partsList, cat, stockList = /** @type {(StockBoard |
 
   const stockUsed = [];
   const result = [];
+  /** own boards that no section has taken yet */ const left = /** @type {StockBoard[]} */ (stockList.filter((v) => 'size' in v));
   for (const sec of perSegmentPart.values()) {
     kerf = cat.sawCutOf(sec.group); head = cat.trimLossOf(sec.group);
     const pieces = sec.pieces.slice().sort((a, b) => b.length - a.length);
@@ -157,9 +163,9 @@ export function makeCutPlan(partsList, cat, stockList = /** @type {(StockBoard |
       return best;
     };
     // 1. own stock
-    const own = /** @type {StockBoard[]} */ (stockList.filter((v) => 'size' in v && v.size === sec.section && (!v.group || v.group === sec.group)));
+    const own = left.filter((v) => v.size === sec.section && (!v.group || v.group === sec.group));
     const vr = own.map((v) => ({ cap: v.length, length: v.length, used: 0, pieces: [], stock: true, pricePerM: 0, ...(v.group ? { ownGroup: v.group } : {}) }))
-      .sort((a, b) => a.cap - b.cap);
+      .sort((a, b) => Number(!a.ownGroup) - Number(!b.ownGroup) || a.cap - b.cap);
     const rest = [];
     for (const s of pieces) if (!place(vr, s, null)) rest.push(s);
     let vrUsed = vr.filter((p) => p.pieces.length);
@@ -173,7 +179,9 @@ export function makeCutPlan(partsList, cat, stockList = /** @type {(StockBoard |
     for (const p of every) {
       p.rest = Math.max(0, p.length - p.used);
       p.restUsable = p.rest >= minRest;
-      if (p.stock) stockUsed.push({ size: sec.section, length: p.length });
+      if (!p.stock) continue;
+      stockUsed.push({ size: sec.section, length: p.length });
+      left.splice(left.findIndex((v) => v.size === sec.section && v.length === p.length && v.group === p.ownGroup), 1);
     }
     const purchase = new Map();
     for (const p of best.boards) {
@@ -211,6 +219,9 @@ export function makeCutPlan(partsList, cat, stockList = /** @type {(StockBoard |
 }
 
 // ---------- sheet plan ----------
+/** Nuts of the carriage bolts: names on the shopping list. @type {Record<string, string>} */
+export const NUTS = { nutHex: 'Nut', nutLock: 'Lock nut', nutWing: 'Wing nut' };
+
 /** Puts piece s in the offcut at the end of strip x, side by side with others of at most the same length. */
 function inOffcut(x, s, fl, kerf) {
   const c = x.column ?? { offset: x.used, l: s.l, b: 0 };
@@ -322,13 +333,14 @@ function packaging(count, options) {
   return { text: `${n} × fp ${g}`, pcs: n * g };
 }
 
-export function makeFasteningList(fix, cat, { glueLine = 0, outside = true, other = [] } = {}) {
+export function makeFasteningList(fix, cat, { glueLine = 0, glueName = undefined, outside = true, other = [] } = {}) {
   const map = new Map();
   const matName = (m) => cat.fix.materials[m]?.name ?? m;
   for (const f of fix) {
     const key = f.kind === 'bolt' ? `bolt|${f.d}|${f.L}|${f.mat}` : `screw|${f.type}|${f.L}|${f.mat}`;
-    if (!map.has(key)) map.set(key, { ...f, count: 0, labels: new Set() });
+    if (!map.has(key)) map.set(key, { ...f, count: 0, labels: new Set(), nutCount: /** @type {Record<string, number>} */ ({}) });
     const e = map.get(key); e.count++; if (f.label) e.labels.add(f.label);
+    if (f.kind === 'bolt' && f.nut !== false) { const id = f.nut ?? 'nutHex'; e.nutCount[id] = (e.nutCount[id] ?? 0) + (f.nuts ?? 1); }
   }
   const lines = [];
   for (const e of map.values()) {
@@ -337,13 +349,14 @@ export function makeFasteningList(fix, cat, { glueLine = 0, outside = true, othe
       lines.push({ name: `Carriage bolt M${e.d}×${e.L}`, sv: 'Slottbult', mat: matName(e.mat), count: e.count, buying: `${e.count} pcs`, priceSt: price, price: r1(price * e.count), explanation: `drill hole Ø${e.hole} mm – ${[...e.labels].join(', ')}` });
       const b = cat.fix.bolts;
       lines.push({ name: `Washer M${e.d} (large)`, sv: 'Bricka', mat: matName(e.mat), count: e.count, buying: `${e.count} pcs`, priceSt: b.washer.price_st[e.mat], price: r1(b.washer.price_st[e.mat] * e.count), explanation: 'under the nut' });
-      lines.push({ name: `Nut M${e.d}`, sv: 'Mutter', mat: matName(e.mat), count: e.count, buying: `${e.count} pcs`, priceSt: b.nutHex.price_st[e.mat], price: r1(b.nutHex.price_st[e.mat] * e.count), explanation: '' });
+      for (const [id, n] of Object.entries(e.nutCount)) lines.push({ name: `${NUTS[id]} M${e.d}`, sv: b[id].name_sv, mat: matName(e.mat), count: n, buying: `${n} pcs`, priceSt: b[id].price_st[e.mat], price: r1(b[id].price_st[e.mat] * n), explanation: '' });
     } else {
       const s = cat.fix.screws[e.type];
       const spare = Math.ceil(e.count * 1.1);
       const v = packaging(spare, s.packs);
       const priceSt = cat.screwPrice(e.type, e.L, e.mat);
-      lines.push({ name: `${s.name} ${String(s.diameter)}×${e.L}`, sv: s.name_sv, mat: matName(e.mat), count: e.count, buying: v.text, priceSt, price: r1(priceSt * v.pcs), explanation: `${s.predrill_mm ? `pre-drill Ø${String(s.predrill_mm)} in end grain – ` : ''}${[...e.labels].join(', ')}` });
+      const name = cat.fix.materials[e.mat]?.outside ? s.name.replace(' (indoors)', '') : s.name;   // stainless or hot-dip galvanised: for outside too
+      lines.push({ name: `${name} ${String(s.diameter)}×${e.L}`, sv: s.name_sv, mat: matName(e.mat), count: e.count, buying: v.text, priceSt, price: r1(priceSt * v.pcs), explanation: `${s.predrill_mm ? `pre-drill Ø${String(s.predrill_mm)} in end grain – ` : ''}${[...e.labels].join(', ')}` });
     }
   }
   for (const o of other) {
@@ -351,7 +364,7 @@ export function makeFasteningList(fix, cat, { glueLine = 0, outside = true, othe
     lines.push({ name: o.name, sv: o.sv ?? '', mat: '', count: o.count, buying: v.text, priceSt: o.priceSt, price: r1(o.priceSt * v.pcs), explanation: o.explanation ?? '' });
   }
   if (glueLine > 0) {
-    const l = outside ? cat.fix.other.glueLine_outside : cat.fix.other.glueLine_inside;
+    const l = cat.fix.other[glueName ?? (outside ? 'glueLine_outside' : 'glueLine_inside')];
     const ml = glueLine * l.ml_per_connection;
     // a small bottle when that is enough
     const small = l.small && ml <= l.small.content_ml, pack = small ? l.small : l, n = Math.max(1, Math.ceil(ml / pack.content_ml));

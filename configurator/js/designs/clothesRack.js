@@ -4,6 +4,7 @@ import { parseSize } from '../core/catalogue.js';
 import { fits, lasting } from '../blocks/beam.js';
 import { knee } from '../blocks/brace.js';
 import { finishParameter } from '../blocks/parameters.js';
+import { screwsAcross } from '../blocks/distribute.js';
 
 export default {
   id: 'clothesRack', name: 'Clothes rack (open wardrobe)', sv: 'Klädställning', category: 'Bedroom & kids\' room', outside: false,
@@ -50,7 +51,7 @@ export default {
     const held = !holds(33, Lr), Ls = held ? Lr / 2 : Lr, dr = holds(27, Ls) ? 27 : 33;
     const zr = H - (held ? 115 : 60), yr = held ? 22.5 - dr / 2 : 0;
     b.block({ name: `Rod (round rod ø${dr})`, section: `${dr}x${dr}`, groups: ['dowelRod'], min: [-(B / 2 - st), yr - dr / 2, zr - dr / 2], max: [B / 2 - st, yr + dr / 2, zr + dr / 2] });
-    for (const s of [1, -1]) b.screw({ pair: true, pos: [s * B / 2, yr, zr], dir: [-s, 0, 0], through: st, receive: 60, insertion: 30, type: 'woodScrew', label: 'upright–rod (+ glue)' });
+    for (const s of [1, -1]) b.screw({ pair: true, pos: [s * B / 2, yr, zr], dir: [-s, 0, 0], through: st, receive: 80, insertion: 45, type: 'structuralScrew5', label: 'upright–rod (+ glue)' });
     if (held) {
       b.block({ name: 'Top rail', section: '45x45', min: [-(B / 2 - st), -22.5, H - 50], max: [B / 2 - st, 22.5, H - 5] });
       for (const s of [1, -1]) b.screw({ pair: true, pos: [s * B / 2, 0, H - 27.5], dir: [-s, 0, 0], through: st, receive: 80, type: 'structuralScrew5', label: 'upright–top rail' });
@@ -70,7 +71,7 @@ export default {
         const y0 = sy > 0 ? sw / 2 + 5 : -sw / 2 - 5 - wpl;
         if (Math.max(Math.abs(y0), Math.abs(y0 + wpl)) > D / 2 - 10) { b.message('warning', 'Foot too shallow for the lower board.'); break; }
         b.block({ name: 'Lower shelf', visible: 'upper', section: pl, min: [xa, y0, wv], max: [xb, y0 + wpl, wv + 22] });
-        for (const s of [1, -1]) b.screw({ fromRear: true, pos: [s * (B / 2 - st / 2), y0 + wpl / 2, wv + 22], dir: [0, 0, -1], through: 22, receive: wv, type: 'woodScrew', label: 'lower shelf–foot beam' });
+        for (const s of [1, -1]) for (const y of screwsAcross(y0, y0 + wpl)) b.screw({ fromRear: true, pos: [s * (B / 2 - st / 2), y, wv + 22], dir: [0, 0, -1], through: 22, receive: wv, type: 'woodScrew', label: 'lower shelf–foot beam' });
       }
     }
     b.article('woodDowel', 2, 'dowels Ø10 foot beam–upright (with wood glue)');
@@ -86,6 +87,6 @@ export default {
     b.step('Screw each upright from below through the foot beam (structural screw 6 mm, pre-drill), with a dowel Ø10 and glue in between, and screw the braces (45°) on the outside against upright and foot beam.');
     b.step('Fix the rod with screws: screw from outside through the upright into the end of the round rod (pre-drill, with glue).');
     if (held) b.step('Screw the top rail between the uprights and the rod hanger against the middle of it, and screw the hanger from behind into the rod (pre-drill), so the rod does not sag.');
-    if (p.lowerBoard) b.step('Screw the long rails between the uprights and lay the bottom shelf on them.');
+    b.step('Screw the long rail between the uprights.' + (p.lowerBoard ? ' Lay the boards of the lower shelf on the foot beams, on both sides of the uprights, and screw them on.' : ''));
   },
 };

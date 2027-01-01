@@ -2,7 +2,9 @@
 // for the shape (BFS 2024:9, Boverket's guidance on stairs): openings between treads ≤ 100 mm; 2 × rise + going 600–650 mm.
 import { deg } from '../core/geo.js';
 import { bendingStrength } from '../core/strength.js';
+import { template } from '../language.js';
 import { fits } from './beam.js';
+import { footings } from './footings.js';
 
 /** Treads: boards from front to back (gap 10) and the going they give (5 mm free behind the last board). */
 export const TREADS = {
@@ -51,6 +53,9 @@ export function stairs(A, S, { width, support = 'rim' }) {
       for (const u of [30, 115, w0 + 30, cl - 15]) b.screw({ pos: A.p(u0 + u, vi + s * 22.5, zt - 45), dir: [0, 0, 1], through: 45, receive: 45, insertion: 35, type: 'structuralScrew5', label: 'cleat–tread (from below)' });
     }
   }
+  const hb = r >= 150 ? 145 : r >= 125 ? 120 : 95, zB = height - hb, zs = hb > 100 ? [25, hb / 2, hb - 25] : [25, hb - 25];
+  A.block('Stair bearer', `45x${hb}`, [run, T, zB], [end, width - T, height], { visible: 'upper', remark: 'level with the deck: the last nosing; round over the front edge (r 5)' });
+  for (const [v, d] of [[0, 1], [width, -1]]) for (const z of zs) b.screw({ pos: A.p(end - 22.5, v, zB + z), dir: A.d(0, d, 0), through: T, receive: inner, insertion: 75, type: 'structuralScrew6', label: 'stringer–stair bearer' });
   for (let i = 1; i < n; i++) {
     let u = (i - 1) * g;
     for (const { m, w } of boards) { A.block('Tread', m, [u, T, i * r - T], [u + w, width - T, i * r], { visible: 'upper', remark: 'round over the front edge (r 5)' }); u += w + GAP; }
@@ -60,9 +65,6 @@ export function stairs(A, S, { width, support = 'rim' }) {
     A.block('Safety lath', '28x45', [ul, T + 46, zl], [ul + 28, width - T - 46, zl + 45], { remark: 'upright under the tread: opening ≤ 100 mm' });
     for (let j = 0; j < nS; j++) b.screw({ pos: A.p(ul + 14, T + 95 + (j * (inner - 190)) / (nS - 1), zl), dir: [0, 0, 1], through: 45, receive: 45, insertion: 35, type: 'structuralScrew5', label: 'safety lath–tread (from below)' });
   }
-  const hb = r >= 150 ? 145 : r >= 125 ? 120 : 95, zB = height - hb, zs = hb > 100 ? [25, hb / 2, hb - 25] : [25, hb - 25];
-  A.block('Stair bearer', `45x${hb}`, [run, T, zB], [end, width - T, height], { visible: 'upper', remark: 'level with the deck: the last nosing; round over the front edge (r 5)' });
-  for (const [v, d] of [[0, 1], [width, -1]]) for (const z of zs) b.screw({ pos: A.p(end - 22.5, v, zB + z), dir: A.d(0, d, 0), through: T, receive: inner, insertion: 75, type: 'structuralScrew6', label: 'stringer–stair bearer' });
   if (support === 'wall') {
     const nW = Math.max(2, Math.ceil((inner - 200) / 600) + 1);
     for (let j = 0; j < nW; j++) b.hole({ pos: A.p(run, T + 100 + (j * (inner - 200)) / (nW - 1), zB + hb / 2), dir: A.d(1, 0, 0), d: 10, L: 45, label: 'wall screw 10 × 120 with washer (in studs or masonry)' });
@@ -90,10 +92,18 @@ function stairLegs(A, { lower, k, end }, width) {
     for (const u of [u0 + 25, u1 - 25]) b.screw({ pos: A.p(u, v, lower(u) - 45), dir: A.d(0, s * 0.35, 0.94), through: 48, receive: 150, insertion: 60, type: 'structuralScrew6', label: 'stair leg–stringer (at a slant)' });
     b.hardware({ id: 'postShoe96', pos: A.p(end / 2, v0 + 47.5, 0), n: [0, 0, -1], as: [1, 0, 0], size: [95, 95, 6], colour: '#555', label: 'post base', explanation: 'cast in the concrete footing, 50 mm above ground' });
   }
-  b.article('concreteFooting', 2, 'footings under the stair legs, below the frost line');
+  footings(b, 2, { N: 2 });
 }
 
 /** Notes that go with every stair. */
 export function stairMessages(b) {
   b.message('info', 'Stairs in Sweden (BFS 2024:9): openings between the treads at most 100 mm, and a handrail that is easy to grip on both sides (one side is enough on a few steps). Set the foot on level paving slabs or footings on 200 mm of compacted crushed stone, so frost does not lift it.');
+}
+
+/** What to put in front of a door whose floor lies `h` mm above the ground: it is not part of the design. */
+export function doorstepMessage(b, h) {
+  const n = Math.ceil(h / 190), r = Math.round(h / n);
+  b.message('info', n > 2
+    ? template('Floor {h} mm above the ground: put a stair of {n} treads in front of the door (rises of {r} mm), at least 300 mm deep and wider than the door. Not drawn and not in the lists.', { h: Math.round(h), n: n - 1, r })
+    : template('Floor {h} mm above the ground: put one step in front of the door ({r} mm high), at least 300 mm deep and wider than the door, for example of concrete slabs or a treated box on gravel. Not drawn and not in the lists.', { h: Math.round(h), r }));
 }

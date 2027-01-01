@@ -4,12 +4,13 @@ import { axes, distribution } from '../blocks/basis.js';
 import { bar, toPlane } from '../blocks/bar.js';
 import { fits, kskr } from '../blocks/beam.js';
 import { distributeBoards } from '../blocks/distribute.js';
+import { footings } from '../blocks/footings.js';
 import { finishParameter, number, screwType, snowParameter, WIND_QP, windParameter } from '../blocks/parameters.js';
 import { reportPermit } from '../blocks/permit.js';
 import { roofArticles } from '../blocks/roof.js';
 import { stairs, stairSizes } from '../blocks/stairs.js';
 import { add, clip, inside, mul, norm, rad } from '../core/geo.js';
-import { ballast, CP, footingSide, GAMMA, rafterLoad, snowShape, uplift } from '../core/loads.js';
+import { CP, GAMMA, rafterLoad, snowShape, uplift } from '../core/loads.js';
 import { template } from '../language.js';
 
 const PW = 95, S = 45, TB = 20, TF = 28, Z0 = 40, OV = 250, G_ROOF = 0.4, WALL = 850, UP = [0, 0, 1];
@@ -34,9 +35,9 @@ export default {
   fixMat: () => 'hotDipGalvanised',
   build(p, b) {
     const k = layout(p, b);
-    platform(k); floorBoards(k); posts(k); ringBeam(k); braces(k); rafters(k); boarding(k);
+    platform(k); step(k); floorBoards(k); posts(k); ringBeam(k); braces(k); rafters(k); boarding(k);
     if (p.walls === 'low') lowWalls(k);
-    step(k); strength(k); report(k);
+    strength(k); report(k);
   },
 };
 
@@ -87,7 +88,6 @@ function platform(k) {
   for (const { r } of corners) { const c = mul(r, (A - S) / ch); b.cladding({ name: 'Concrete footing', poly: Array.from({ length: 16 }, (_, i) => [c[0] + 125 * Math.cos((i * Math.PI) / 8), c[1] + 125 * Math.sin((i * Math.PI) / 8), 0]), n: UP, as: [1, 0, 0], t: Z0, colour: '#b9b6ae' }); }
   for (const s of sides) for (const e of [-1, 1]) b.hardware({ id: 'footingAnchor65', pos: at(sum(mul(s.n, Ai), mul(s.t, e * (Ai * th - 50))), Z0 + 45), n: mul(s.n, -1), as: UP, size: [90, 65, 2.5], label: 'anchor rim on footing', explanation: 'inside, both sides of every corner: anchor screws 5 × 35 in the rim, 1 concrete screw 10 × 80 in the footing' });
   b.article('concreteScrew', 2 * N, 'angle anchors of the rim');
-  b.article('concreteFooting', N, 'one under every corner, below the frost line, on a base plate (size in the info)');
   // joists across, an odd number of bays: none runs into a corner of the hexagon
   let n = Math.ceil((2 * Ai + S) / 430); if (n % 2 === 0) n++;
   const ys = Array.from({ length: n - 1 }, (_, i) => -Ai - S / 2 + ((i + 1) * (2 * Ai + S)) / n);
@@ -279,7 +279,7 @@ function lowWalls(k) {
     for (let i = 0; i < n; i++) {
       const x = -L / 2 + i * (95 + gap), P = (/** @type {number} */ u, /** @type {number} */ z) => at(sum(mul(s.n, A - 25), mul(s.t, u)), z);
       b.part({ name: 'Low wall board', section: '20x95', ...PANEL, poly: [P(x, zf + 30), P(x + 95, zf + 30), P(x + 95, zf + WALL - S), P(x, zf + WALL - S)], n: s.n, as: UP, length: WALL - S - 30, remark: 'round the edges' });
-      for (const z of zr) for (const d of [22, 73]) { const u = Math.max(-free(A - 70) + 14, Math.min(free(A - 70) - 14, x + d)); b.screw({ pos: at(sum(mul(s.n, A - 70), mul(s.t, u)), z + 35 + (d > 50 ? 10 : -10)), dir: s.n, through: S, receive: TB, insertion: 14, type: screwType(S + 14, true), label: 'low wall board (from the inside)' }); }
+      for (const z of zr) for (const d of [22, 73]) { const u = Math.max(-free(A - 70) + 14, Math.min(free(A - 70) - 14, x + d)); b.screw({ pos: at(sum(mul(s.n, A - 66), mul(s.t, u)), z + 35 + (d > 50 ? 10 : -10)), dir: s.n, through: S - 4, receive: TB, insertion: 14, type: screwType(S + 10, true), label: 'low wall board (from the inside, head 4 mm countersunk)' }); }
     }
     bar(b, { name: 'Wall capping', section: '45x95', ...KV, visible: 'upper', o: at(mul(s.n, A + 12), zf + WALL - S), d: s.t, h: mul(s.n, -1), n: UP, ends, remark: 'round the edges; between the posts' });
     const lc = free(A - 70) - 90, nc = Math.max(2, Math.ceil((2 * lc) / 400));
@@ -306,9 +306,8 @@ function strength(k) {
   const plan = (N * A * A * Math.tan(Math.PI / N)) / 1e6, rise = (A * k.ta) / 1000, W = (qh * plan) / N, push = (W * (A / k.ch / 1000) / 3) / rise, tie = push / (2 * Math.sin(Math.PI / N));
   b.infoLine('Pull in the ring beam', `${tie.toFixed(1)} kN (design value); the strap with 8 nails on each side of a corner holds ± 8 kN`);
   if (tie > 8) b.message('warning', template('Thrust: the rafters push the ring beam outwards with {F} kN, a strap holds 8 kN. Use two straps above each other at every corner, or choose a steeper roof.', { F: tie.toFixed(1) }), 'strength.thrust');
-  const roof = m2 / N, U = uplift({ qp: WIND_QP[p.wind] ?? 0.55, cp: CP.canopy, area: roof, g: G_ROOF }), F = q * 1e3 * roof + (Q_FLOOR * 1e3 * plan) / N + 1, kg = ballast(U);
-  const foot = Math.max(300, footingSide(F), Math.ceil(Math.sqrt(kg / 1500) * 20) * 50);
-  b.infoLine('Footing per corner', `${F.toFixed(1)} kN down, wind ${U.toFixed(1)} kN up: base plate at least ${foot} × ${foot} mm; concrete with the soil on it together at least ${kg} kg`);
+  const roof = m2 / N, U = uplift({ qp: WIND_QP[p.wind] ?? 0.55, cp: CP.canopy, area: roof, g: G_ROOF }), F = q * 1e3 * roof + (Q_FLOOR * 1e3 * plan) / N + 1, { text: foot, kg } = footings(b, N, { N: F, U });
+  b.infoLine('Footing per corner', `${F.toFixed(1)} kN down, wind ${U.toFixed(1)} kN up: ${foot}; concrete with the soil on it together at least ${kg} kg`);
   reportPermit(b, { m2: plan, ridge: zMax });
   k.plan = plan;
 }
@@ -331,12 +330,13 @@ function report(k) {
   b.size('side', [0, -A, 0], [0, A, 0], 'h', 'lower', 0);
   b.size('side', [0, -A - st.end, 0], [0, -A, 0], 'h', 'lower', 0);
   b.size('side', [0, A, zp], [0, A, zb], 'v', 'right', 0);
-  b.step(hex ? 'Mark out the hexagon with a cord: the sides are as long as the distance from the middle to a corner. Dig the footings to below the frost line, lay the base plates and cast them level.' : 'Mark out the square: equal diagonals. Dig the footings to below the frost line, lay the base plates and cast them level.');
+  b.step(hex ? 'Mark out the hexagon with a cord: the sides are as long as the distance from the middle to a corner. Dig the footings to below the frost line and cast them level, foot and tube in one.' : 'Mark out the square: equal diagonals. Dig the footings to below the frost line and cast them level, foot and tube in one.');
   b.step('Screw the inner rim planks into a ring on the footings, fit the joists between them, then the outer planks. Check that all corners are equally far from the middle and fix the anchors.');
+  b.step('Screw the step together and hang it on the rim with the screws from the inside: under the floor boards you cannot reach them.');
   b.step('Lay the floor boards from the middle outwards with 5 mm spacers and saw them off along the rim in one go.');
   b.step('Stand the posts on their marks, fix the brackets with the long screws into the rim and brace them plumb. Lay the ring beam on them, screw it down and nail the straps round the corners. Fit the knee braces.');
   b.step('Saw the king block. Put up two opposite hip rafters with the king block between them on a prop, then the other hips. Fit the wedges and the jack rafters in pairs, left and right of a hip at the same time.');
   b.step('Fascias round the rafter ends, then the råspont from the eaves up, face by face, sawn along the hip. Drip edge, underlay, shingles and hip strips; fit the collar round the king block with sealant.');
   if (p.walls === 'low') b.step('Screw the wall rails between the posts, the boards from the inside with equal gaps and the capping from below.');
-  b.step('Fit the steps, sand and round everything that hands touch, and paint. Tighten the screws after the first year.');
+  b.step('Sand and round everything that hands touch, and paint. Tighten the screws after the first year.');
 }

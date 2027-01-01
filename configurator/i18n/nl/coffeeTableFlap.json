@@ -8,7 +8,6 @@
 "Cut legs, apron boards, corner blocks ({0} × {1}), bottom slats and boards and the flap parts to length.":"Zaag poten, zargeplanken, hoekklossen ({0} × {1}), bodemlatten en -planken en de klepdelen op lengte.",
 "Cut legs, apron boards, corner blocks ({0} × {1}, ripped to {2}), bottom slats and boards and the flap parts to length.":"Zaag poten, zargeplanken, hoekklossen ({0} × {1}, geript op {2}), bodemlatten en -planken en de klepdelen op lengte.",
 "Do not open the flap with cups on it":"Zet de klep niet open met kopjes erop",
-"Set the long aprons between the side frames, also with corner blocks.":"Zet de lange zarges tussen de zijframes, ook met hoekklossen.",
 "top the same height or slightly lower":"blad even hoog of iets lager",
 "top on the apron":"blad op de zarge",
 "bottom slats against the aprons":"bodemlatten tegen de zarges",
@@ -50,4 +49,5 @@
 "{0} legs + short apron ({1} boards glued), corner blocks glued and screwed":"{0} poten + korte zarge ({1} planken verlijmd), hoekklossen gelijmd en geschroefd",
 "hand hole {0} × {1} ({2}× Ø{3} centre to centre {4}, cut out in between, round the edges)":"handgat {0} × {1} ({2}× Ø{3} hart op hart {4}, ertussen uitzagen, randen afronden)",
 "Staple the mesh on, then stand them on the footings and hold them with temporary struts.":"Niet het gaas erop, zet ze dan op de poeren en houd ze met tijdelijke schoren vast.",
-"hinged at the rear":"achter scharnierend"}
+"hinged at the rear":"achter scharnierend",
+"Set the long aprons between the side frames, also with corner blocks: the rear one flush with the outside of the legs, so the flap turns clear of them.":"Zet de lange zarges tussen de zijframes, ook met hoekklossen: de achterste gelijk met de buitenkant van de poten, zodat de klep er vrij langs draait."}

@@ -10,8 +10,8 @@ import { handleParameter, pull } from '../blocks/pull.js';
 
 /** Bought sorting bin of 20 l: width × depth × height. */
 const BIN = { w: 338, d: 246, h: 330 };
-const WC = BIN.w + 2 * TB + 16, HC = 460;                  // compartment: room for the tray, and for the bin to tilt
-const CH = 95, ANGLE = 30;                                  // height of the tray sides; opening angle of the front
+const WC = BIN.w + 2 * TB + 16, HC = 470;                  // compartment: room for the tray, and for the bin to tilt
+const CH = 95, ANGLE = 40;                                  // height of the tray sides; opening angle: the bin comes out past the shelf above
 /** Fractions in the order of use at home; the first n get a compartment. */
 const FRACTIONS = ['food waste', 'plastic packaging', 'paper packaging', 'residual waste', 'metal', 'glass (clear and coloured)', 'newspapers', 'deposit bottles and batteries'];
 
@@ -90,13 +90,13 @@ function tray(c, k, t, n) {
   }
   A.block('Tray back lip', '15x69', [xa + TB, y1 - TB, zf + TB], [xb - TB, y1, zf + TB + 69]);
   for (const x of [xa + 60, xb - 60]) b.screw({ pos: [x, y1 - TB / 2, zf], dir: [0, 0, 1], through: TB, receive: 69, insertion: 25, type: 'woodScrew', label: 'tray floor–back lip (from below)' });
+  // the bought bin (shown, not made): part of the tray, for it tilts out with it
+  const bx = mid - BIN.w / 2, by = y0 + 30;
+  b.cladding({ name: 'Sorting bin', poly: [[bx, by, zf + TB], [bx + BIN.w, by, zf + TB], [bx + BIN.w, by + BIN.d, zf + TB], [bx, by + BIN.d, zf + TB]], n: [0, 0, 1], as: [1, 0, 0], t: BIN.h, colour: ['#6f8f5a', '#d8b13a', '#4f7fae', '#6b6b6b'][n % 4], kg: 0 });
   pull(b, { pos: [mid, yF, front.z1 - 45], n: [0, -1, 0], as: [1, 0, 0] });
   b.end();
   // hinges in the 2 mm gap under the front, the knuckle at the front edge
   for (const x of [x0 + 70, x0 + WC - 70]) b.hardware({ id: 'hinge75', leafId: id, group: `compartment ${n + 1}`, pos: [x, yF + 18, zf - 2], n: [0, 0, 1], as: [1, 0, 0], hingeAxis: [1, 0, 0], pin: [x, yF, zf - 2], size: [75, 35, 2], label: 'hinge 75', explanation: 'under the front, one leaf let into the shelf, the other on the tray' });
-  // the bought bin (shown, not made)
-  const bx = mid - BIN.w / 2, by = y0 + 30;
-  b.cladding({ name: 'Sorting bin', poly: [[bx, by, zf + TB], [bx + BIN.w, by, zf + TB], [bx + BIN.w, by + BIN.d, zf + TB], [bx, by + BIN.d, zf + TB]], n: [0, 0, 1], as: [1, 0, 0], t: BIN.h, colour: ['#6f8f5a', '#d8b13a', '#4f7fae', '#6b6b6b'][n % 4], kg: 0 });
   b.article('sortingBin', 1, `20 l, ${BIN.w} × ${BIN.d} × ${BIN.h} mm, one per front`);
   if (k === 0 && t === 0 && p.depth - TB < T + len + 5) b.message('error', 'Too shallow for the bin and its tray.');
   c.what = c.what ?? [];
@@ -120,6 +120,6 @@ function finish(c, kg, total) {
   b.step('Glue the panels for sides, bottom, shelf, top, partitions and fronts; let them dry overnight, sand flat and cut to size.');
   b.step('Glue bottom, shelf, partitions, top, wall rails and plinth between the sides with dowels; clamp and check every compartment for square. Screw the back boards on from behind.');
   b.step('Trays: screw the cleat to the back of the front, then screw the floor to cleat, sides and back lip from below. All screws are inside or underneath.');
-  b.step('Let the hinges into the shelf under each front, screw them on and hang the tray; adjust until the gaps are even. Screw on the stays so the front stops at 30°, and fit the handles.');
+  b.step(`Let the hinges into the shelf under each front, screw them on and hang the tray; adjust until the gaps are even. Screw on the stays so the front stops at ${ANGLE}°, and fit the handles. Try it with a bin: it has to come out past the shelf above.`);
   b.step('Varnish, screw the cabinet to the wall through a wall rail, and put in the bins.');
 }

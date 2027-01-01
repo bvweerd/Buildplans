@@ -32,10 +32,11 @@ export const nightstand = makeCabinet({ // #70
 export const recordCabinet = makeCabinet({ // #51
   id: 'recordCabinet', name: 'Record cabinet (LPs)', sv: 'Skivhylla', category: 'Living room',
   description: 'Cabinet for vinyl LPs (315 × 315 mm): compartments at least 330 mm high and 320 mm deep.',
-  std: { width: 900, height: 820, depth: 360, columns: 2, rows: 2, underside: 'legs', legHeight: 100 },
+  std: { width: 900, height: 900, depth: 360, columns: 2, rows: 2, underside: 'legs', legHeight: 100 },
   range: { width: [400, 1800], height: [420, 1800], depth: [340, 420] },
   loadPerM: 0.45, loadName: 'LPs (45 kg/m)',
   info: (p, wc, hr) => [['LPs', hr >= 330 ? `± ${Math.round((wc / 1000) * 80 * p.columns * p.rows)} records` : 'compartments too low for LPs (min. 330 mm)']],
+  check: (p, b, wc, hr) => { if (hr < 330) b.message('warning', `The compartments are ${Math.round(hr)} mm high: a record sleeve needs 330 mm. Choose a higher cabinet or fewer rows.`); },
 });
 
 export const shoeCabinet = makeCabinet({ // #30 (indoors)

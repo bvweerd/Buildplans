@@ -1,5 +1,6 @@
 // Deck on joists (terrace, platform of an outdoor stair): decking boards – joists c/c ≤ 600 with a rim – double beams – posts on
 // post bases, or footings straight under the beams (low) or under the joists (very low). Free-standing: no moisture at the house.
+import { footings } from './footings.js';
 import { axes } from './basis.js';
 import { fits, MAXL } from './beam.js';
 import { knee } from './brace.js';
@@ -25,8 +26,9 @@ export function deckLevels(b, { H, board, joist }) {
   return { tb, jh, zj, zb, low, posts, zf: posts ? 50 : zb, size: `45x${jh}` };
 }
 
-function footing(b, x, y, z) {
-  const poly = Array.from({ length: 16 }, (_, i) => [x + 100 * Math.cos((i * Math.PI) / 8), y + 100 * Math.sin((i * Math.PI) / 8), 0]);
+/** r 100 under a post base, 150 where an angle anchor beside the beam needs concrete round its screw. */
+function footing(b, x, y, z, r) {
+  const poly = Array.from({ length: 16 }, (_, i) => [x + r * Math.cos((i * Math.PI) / 8), y + r * Math.sin((i * Math.PI) / 8), 0]);
   b.cladding({ name: 'Concrete footing', poly, n: [0, 0, 1], as: [1, 0, 0], t: z, colour: '#b9b6ae' });
 }
 
@@ -38,9 +40,9 @@ function beamRow(b, { yc, x0, x1, xs, K, out, end, sr }) {
   for (const x of line(x0 + 80, x1 - 80, 500)) for (const dz of [30, jh - 30]) b.screw({ pos: [x, yc - 45, zb + dz], dir: [0, 1, 0], through: 45, receive: 45, insertion: 35, type: 'structuralScrew5', label: 'beam plank–beam plank' });
   b.end();
   for (const [i, x] of xs.entries()) {
-    footing(b, x, yc, zf);
+    footing(b, x, yc, zf, posts ? 100 : 150);
     if (!posts) {
-      for (const s of [-1, 1]) b.hardware({ id: 'footingAnchor65', pos: [x, yc + s * 45, zb + 45], n: [0, s, 0], as: [0, 0, 1], size: [90, 65, 2.5], label: 'anchor beam on footing', explanation: 'both sides of the beam: 4 anchor screws 5 × 35, 1 concrete screw 10 × 80 in the footing' });
+      for (const s of [-1, 1]) b.hardware({ id: 'footingAnchor65', pos: [x, yc + s * 45, zb + 45], n: [0, s, 0], as: [0, 0, 1], size: [90, 65, 2.5], label: 'anchor beam on footing', explanation: 'both sides of the beam: 6 anchor screws 5 × 35, 1 concrete screw 10 × 80 in the footing' });
       b.article('concreteScrew', 2, 'angle anchors of the beams');
       continue;
     }
@@ -100,9 +102,10 @@ function edgeSpots({ a0, a1 }, e, y0, y1) {
 
 /**
  * The deck x0 … x1, y0 (front) … y1 (rear) with its top at H. K = deckLevels(…); xj = joistLine(x0, x1).
+ * beforeBoards: makes what has to reach the inside of the rim: railing posts with their nuts, stairs hung from behind.
  * edgePairs: the first and last board lie on rim and joist, two screws in each. Returns { footings, load } (kN on the busiest footing).
  */
-export function deck(b, { x0, x1, y0, y1, H, board, gap = 5, K, xj, noggings = [], edgePairs = false }) {
+export function deck(b, { x0, x1, y0, y1, H, board, gap = 5, K, xj, noggings = [], edgePairs = false, beforeBoards = () => {} }) {
   const { tb, jh, zj, low, zf } = K, { w } = parseSize(board), s = xj[1] - xj[0], L = x1 - x0;
   const over = Math.min(250, (y1 - y0) / 6), ya = y0 + 45 + over, yb = y1 - 45 - over;
   const span = longest(jh, 45, Q * s, 3600), rows = line(ya, yb, span), sr = rows[1] - rows[0];
@@ -112,11 +115,12 @@ export function deck(b, { x0, x1, y0, y1, H, board, gap = 5, K, xj, noggings = [
     xs = line(x0 + PW / 2, x1 - PW / 2, a);
     for (const [i, y] of rows.entries()) beamRow(b, { yc: y, x0, x1, xs, K, sr, out: i === 0 ? -1 : 1, end: i === 0 || i === rows.length - 1 });
     b.bending({ name: 'Beam (350 kg/m² on the deck)', L: xs[1] - xs[0], t: jh, w: 45, n: 2, P: 0.625 * qb * (xs[1] - xs[0]), duration: 'medium', consequence: 'high' });
-  } else for (const y of rows) for (const x of xj) footing(b, x, y, zf);
+  } else for (const y of rows) for (const x of xj) footing(b, x, y, zf, 150);
   joistFrame(b, { x0, x1, y0, y1, xj, K, noggings });
   if (!low) for (const x of xj) for (const y of rows) for (const d of [-1, 1]) b.screw({ pos: [x + d * 22.5, y + d * 20, zj + 40], dir: [-d * 0.4, 0, -1], through: 43, receive: 100, insertion: 57, type: 'structuralScrew5', label: 'joist–beam (at an angle)' });
   else for (const x of xj) for (const y of rows) b.hardware({ id: 'footingAnchor40', pos: [x + (x > (x0 + x1) / 2 ? -22.5 : 22.5), y, zj + 45], n: [x > (x0 + x1) / 2 ? -1 : 1, 0, 0], as: [0, 0, 1], size: [90, 40, 2.5], label: 'anchor joist on footing', explanation: '4 anchor screws 5 × 35 in the joist, 1 concrete screw 10 × 80 in the footing' });
   if (low) b.article('concreteScrew', xs.length * rows.length, 'angle anchors of the joists');
+  beforeBoards();
   // boards along the front, the last one ripped at the rear
   b.begin('Decking', `boards ${board.replace('x', ' × ')}, ${gap} mm apart, 2 deck screws per joist`);
   for (const q of distributeBoards(y0, y1, w, gap, 60)) {
@@ -127,11 +131,17 @@ export function deck(b, { x0, x1, y0, y1, H, board, gap = 5, K, xj, noggings = [
   }
   b.end();
   const n = xs.length * rows.length, tribX = low ? s : xs.length > 2 ? 1.25 * (xs[1] - xs[0]) : L / 2, load = (Q * 1000 * tribX * (rows.length > 2 ? 1.25 * sr : sr / 2 + over + 45)) / 1e6;
-  b.article('concreteFooting', n, `footings under the ${low ? 'joists' : 'beams'}, below the frost line`);
+  let base = `base plate at least ${footingSide(load)} × ${footingSide(load)} mm`;
+  if (K.posts && !low) base = footings(b, n, { N: load }).text;
+  else {
+    b.article('concreteFooting300', n, `footings under the ${low ? 'joists' : 'beams'}; 600 mm deep, longer tubes and more concrete where the frost goes deeper`);
+    b.article('footingPlate', n, 'under every footing; larger when the info asks for it');
+  }
+  b.article('geotextile', Math.ceil((L * (y1 - y0)) / 1e6), 'weed cloth under the deck, with 50 mm of gravel on it');
   b.bending({ name: 'Deck board (foot of 100 kg, over several joists)', L: s - 45, t: tb, w, n: 1, P: 800 });
   b.bending({ name: 'Joist (350 kg/m² on the deck)', L: sr, t: jh, w: 45, n: 1, P: 0.625 * Q * s * sr, duration: 'medium', consequence: 'high' });
   b.infoLine('Joists', `45 × ${jh} c/c ${Math.round(s)} mm, ${rows.length} rows of support, ${n} footings`);
-  b.infoLine('Footings', `up to ${load.toFixed(1)} kN each: base plate at least ${footingSide(load)} × ${footingSide(load)} mm on firm ground`);
+  b.infoLine('Footings', `up to ${load.toFixed(1)} kN each: ${base} on firm ground`);
   return { rows, xs, load };
 }
 

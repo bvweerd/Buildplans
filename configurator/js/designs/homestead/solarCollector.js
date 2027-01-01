@@ -36,8 +36,9 @@ export default {
     for (const [z, what] of /** @type {[number, string][]} */ ([[Z0 + 140, 'air in from the room'], [z1 - 140, 'warm air to the room (fan)']])) b.hole({ pos: [0, 0, z], dir: [0, -1, 0], d: 100, L: BK, label: `Ø100: ${what}` });
     const { xs, short } = wallPositions(p.width, p.wall, { margin: 60 });
     for (const z of [Z0 + S / 2 + 6, z1 - S / 2 - 6]) for (const x of xs) b.hole({ pos: [x, yf, z], dir: [0, 1, 0], d: 7, L: D + BK, label: 'wall screw through the rail' });
+    b.article('wallScrew200', 2 * xs.length, 'through the top and the bottom rail into the studs (at least 50 mm), or in a long plug in masonry; longer where the cladding is thicker');
     const kg = ownWeight(b) + (p.width * p.height * 6) / 1e6;
-    wallCheck(b, { kg, e: 55, h: p.height - S, top: xs.length, all: 2 * xs.length, wall: p.wall, short });
+    wallCheck(b, { kg, e: 55, h: p.height - S, top: xs.length, all: 2 * xs.length, wall: p.wall, short, bought: false });
     report(p, b, { X, z1, yf });
   },
 };
@@ -95,7 +96,7 @@ function report(p, b, { X, z1, yf }) {
   b.step('Screw the frame together, check the diagonals and screw the plywood on from behind. Saw the two holes Ø100.');
   b.step('Glue the insulation between the rails and tape the joints. Paint everything inside matt black and let it dry in the sun.');
   b.step('Screw the black sheet on the middle rail with distance pieces, 200 mm short of both ends.');
-  b.step('Drill the holes in the wall, fit the ducts and hang the box with a strip of sealing tape round each hole.');
+  b.step('Drill the holes in the wall, fit the ducts and stick sealing tape round each hole. Screw a level lath on the wall where the underside of the box comes, lift the box on it with two people and screw it to the wall through the top and the bottom rail. Take the lath away.');
   b.step('Screw the ledge laths in, lay the polycarbonate on a sealing strip with 3 mm play all round and hold it with the beads.');
   b.step('Fit the fan inside and its small solar panel beside the collector: it runs when the sun shines.');
 }

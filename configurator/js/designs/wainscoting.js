@@ -1,6 +1,7 @@
 // Wainscoting: tongue-and-groove boards on battens along a wall, with a skirting board, a capping shelf and optional hooks.
 // Every board is screwed through its tongue only, so it can swell and shrink; the gaps at floor and side walls are covered.
 import { axes } from '../blocks/basis.js';
+import { orderHouseFixings } from './houseParts/fixings.js';
 import { tongueBoards } from '../blocks/boarded.js';
 import { finishParameter, number } from '../blocks/parameters.js';
 
@@ -26,7 +27,7 @@ export default {
     // battens: behind the skirting, under the shelf and at most 500 mm between them
     const nM = Math.max(0, Math.ceil((zt - 116) / 500) - 1), lo = FLOOR + 20, hi = zt - BW, zs = Array.from({ length: nM + 2 }, (_, i) => Math.round(lo + (i * (hi - lo)) / (nM + 1)));
     const c = { p, b, A, L, H, free, zt, zs, v: BT + T };
-    battens(c); boards(c); trim(c); info(c);
+    battens(c); boards(c); trim(c); orderHouseFixings(b); info(c);
   },
 };
 
@@ -43,7 +44,7 @@ function battens({ b, A, L, zs, free }) {
 
 function boards({ b, A, L, zt, zs, free }) {
   b.begin('Boards', 'from left to right, plumb, each screwed through its tongue');
-  tongueBoards(A, { name: 'Panel board', size: '12x85', u: [free.left ? 0 : END, L - (free.right ? 0 : END)], s: [FLOOR, zt], v: BT, supports: zs.map((z) => z + BW / 2), depth: BT, L: 25, edgeLabel: 'under the corner lath', remark: 'let the boards lie in the room for a week first; no glue' });
+  tongueBoards(A, { name: 'Panel board', size: '12x85', u: [free.left ? 0 : END, L - (free.right ? 0 : END)], s: [FLOOR, zt], v: BT, supports: zs.map((z) => z + BW / 2), depth: BT, L: 30, edgeLabel: 'under the corner lath', remark: 'let the boards lie in the room for a week first; no glue' });
   b.end();
 }
 

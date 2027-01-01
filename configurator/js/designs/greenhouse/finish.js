@@ -1,6 +1,7 @@
 // Greenhouse: structural check (strength, thrust, wind, uplift), wind bracing, sizes, info and steps.
+import { footings } from '../../blocks/footings.js';
 import { norm, volume } from '../../core/geo.js';
-import { ballast, CP, footingSide } from '../../core/loads.js';
+import { CP, footing, footingSide } from '../../core/loads.js';
 import { SHEET, sheetAllowed } from './sizes.js';
 import { template } from '../../language.js';
 
@@ -21,17 +22,14 @@ export function structure(c) {
   // 3. wall studs under wind, gable studs under wind
   b.bending({ name: `Stud long wall ${S.replace('x', ' × ')} for wind (qp ${qp.toFixed(2)} kN/m²)`, L: H - 90, t: SD, w: 45, n: 1, P: 0.625 * ((g * qp * CP.wall * spacing) / 1000) * (H - 90), g, grade: 'C24', serviceClass: 2, consequence: 'high' });
   b.bending({ name: `Facade stud ${S.replace('x', ' × ')} for wind`, L: H - 90, t: SD, w: 45, n: 1, P: 0.625 * ((g * qp * CP.wall * 500) / 1000) * (H - 90), g, grade: 'C24', serviceClass: 2, consequence: 'high' });
-  // 4. stability across: wind on the long wall → roof plane → end gables (wind bracing)
-  const Alang = (L * (H + (Ztop - H) / 2)) / 1e6;
-  const FCross = (g * qp * CP.wall * Alang) / 2;          // kN per end gable
-  // 5. foundation: footings under every stud of the long walls (the flat bottom rail spans nothing) and under the gable studs every
+  // 4. foundation: footings under every stud of the long walls (the flat bottom rail spans nothing) and under the gable studs every
   // ≤ 1200 mm (always the door studs), or a continuous concrete strip. The footing stands 50 mm further in, so the anchor on
   // the inside of stud + bottom rail lies on it too.
   const band = p.foundation === 'band', atF = band ? 'band' : 'footing';
-  const footings = [], anchors = [];
+  const spots = [], anchors = [];
   for (const side of [-1, 1]) for (const x of xs) {
     const yv = side < 0 ? SD : B - SD;
-    footings.push([x + 22.5, side < 0 ? SD / 2 + 50 : B - SD / 2 - 50]);
+    spots.push([x + 22.5, side < 0 ? SD / 2 + 50 : B - SD / 2 - 50]);
     anchors.push({ pos: [x + 22.5, yv, 45], n: [0, -side, 0], what: 'stud and bottom rail of the long wall' });
   }
   for (const gv of facades) {
@@ -42,7 +40,7 @@ export function structure(c) {
     candidate.forEach((y, q) => {
       const next = q + 1 < candidate.length ? candidate[q + 1] : B - SD / 2;
       if (!door(y) && next - last <= 1200) return;
-      footings.push([xp, y]); last = y;
+      spots.push([xp, y]); last = y;
       anchors.push({ pos: [xi, y, 45], n: [-gv.nx, 0, 0], what: door(y) ? 'door stud and bottom rail of the end wall' : 'facade stud and bottom rail of the end wall' });
     });
   }
@@ -56,11 +54,8 @@ export function structure(c) {
   if (band) {
     for (const side of [-1, 1]) bay('Concrete kerb long wall', -25, L + 25, side < 0 ? -25 : B - bW + 25, side < 0 ? bW - 25 : B + 25, BH);
     for (const x0 of [-25, L + 25 - bW]) bay('Concrete kerb end wall', x0, x0 + bW, bW - 25, B - bW + 25, BH);
-  } else for (const [px, py] of footings) {
-    const r = 100, poly = Array.from({ length: 8 }, (_, q) => [px + r * Math.cos((q + 0.5) * Math.PI / 4), py + r * Math.sin((q + 0.5) * Math.PI / 4), 0]);
-    b.cladding({ name: 'Concrete footing (top, rest in the ground)', poly, n: [0, 0, -1], as: [1, 0, 0], t: 100, colour: '#a7a9ab', kg: 0 });
   }
-  // 6. uplift: suction on the roof against its own weight (and the strip) → anchors
+  // 5. uplift: suction on the roof against its own weight (and the strip) → anchors
   let G = 0;
   for (const d of b.parts) G += (volume(d) * 1e-9 * b.cat.density(d.group) * 9.81) / 1000;   // kN (density from the catalogue)
   G += (m2 * 2.7 * 9.81) / 1000 + bandM3 * 24;
@@ -69,25 +64,35 @@ export function structure(c) {
   const Up1 = (Up * (spacing / 1000) * ((B / 2 + ovR) / 1000)) / Aplan;   // kN per stud of the long walls: these carry the rafters, the gables hardly any
   const anchorKap = 2.0;                                  // kN per corner anchor (indicative, 1 concrete screw + 4 anchor screws)
   if (Up1 > anchorKap) b.message('warning', template(band ? 'Uplift: {up} kN net upward, {one} kN on each anchor of the long walls: use reinforced angle anchors and a heavier kerb.' : 'Uplift: {up} kN net upward, {one} kN on each anchor of the long walls: use reinforced angle anchors and larger footings (≥ 0.1 m³).', { up: kN(Up), one: kN(Up1) }));
-  if (!band) b.article('concreteFooting', footings.length, `${footings.length} footings ø200 under the long-wall studs and under the gable and door studs, to below frost depth`);
-  else {
+  // the footings of the long walls hold it down in the wind: a cast foot under the form tube, with the soil on it as ballast
+  const nWall = band ? 0 : 2 * xs.length, N1 = ((sD + 0.15) * spacing * B) / 2e6, pull = Math.max(0.1, Up1), foot = footing({ N: N1, U: pull });
+  if (!band) for (const [px, py] of spots) {
+    const r = 100, poly = Array.from({ length: 8 }, (_, q) => [px + r * Math.cos((q + 0.5) * Math.PI / 4), py + r * Math.sin((q + 0.5) * Math.PI / 4), 0]);
+    b.cladding({ name: 'Concrete footing (top, rest in the ground)', poly, n: [0, 0, -1], as: [1, 0, 0], t: 100, colour: '#a7a9ab', kg: 0 });
+  }
+  if (!band) {
+    footings(b, nWall, { N: N1, U: pull });
+    footings(b, spots.length - nWall, { N: 1 });
+  } else {
     b.article('concrete', Math.ceil(bandM3 * 1.05 * 4) / 4, `concrete strip footing ${bW} × ${BH} all round: ${bandM3.toFixed(2)} m³ + 5 %`);
     b.article('reinforcement10', Math.ceil((4 * (bandL + 0.5 * (bandL / 6000) * 1000)) / 6000), '4 bars Ø10 (2 bottom, 2 top) all round, overlap 500 mm, bent round at the corners');
     b.article('formwork', Math.ceil((2 * (2 * (L + 50) + 2 * (B + 50))) / 1000), 'on both sides of the strip for the top ± 100 mm (above the ground); the trench itself is the formwork');
     b.article('crushedRock', Math.ceil((((2 * (L + 50) * (bW + 100) + 2 * B * (bW + 100)) * 100) / 1e9) * 1.9 * 10) / 10, '100 mm crushed stone 0–16 compacted under the strip footing');
   }
   b.article('concreteScrew', anchors.length, 'one per angle anchor in the foundation (pre-drill hole Ø8)');
-  b.article('anchorBolt', Math.ceil((4 * anchors.length) / 100), `${4 * anchors.length} pieces: 4 per angle anchor 90 × 90 × 40`);
-  const perWall = anchors.length / 2, nAnchor = anchors.length, nFooting = band ? 0 : footings.length;
-  Object.assign(c, { Hsp, FCross, G, Aplan, anchorKap, perWall, nAnchor, nFooting, band, bandM3, Up, Up1 });
+  const perWall = anchors.length / 2, nAnchor = anchors.length, nFooting = band ? 0 : spots.length;
+  Object.assign(c, { Hsp, G, Aplan, anchorKap, perWall, nAnchor, nFooting, foot, N1, band, bandM3, Up });
 }
 
 /**
  * Wind bracing: perforated steel strap, crossed on the inside of the end gables (next to the door) and on the trusses of the end
- * bays of the roof (under the sheet). Then the info about loads and stability.
+ * bays of the roof (under the sheet, so made before the cladding).
  */
-export function bracing(c) {
-  const { p, b, N, g, L, B, H, SD, ca, mu, sD, qp, loadSheet, yr, spacing, xs, nV, tieEvery, FGable, braceKap, baysNeeded, facades, doorIn, dl, dr, P, nD, Hsp, FCross, G, Aplan, anchorKap, nAnchor, nFooting, band, bandM3, Up, Up1 } = c;
+export function windBracing(c) {
+  const { b, g, L, B, H, SD, ca, qp, Ztop, yr, xs, nV, facades, doorIn, dl, dr, P, nD } = c;
+  // stability across: wind on the long wall → roof plane → end gables (wind bracing)
+  const Alang = (L * (H + (Ztop - H) / 2)) / 1e6;
+  const FCross = (g * qp * CP.wall * Alang) / 2;          // kN per end gable
   const stripKap = 8.0;                                  // kN tension per strap (40 × 2 mm, ± 10 anchor nails per end; indicative)
   let stripM = 0, nStrip = 0, facadeKap = Infinity;
   const strip = (pa, pc, nrm, label) => {
@@ -95,6 +100,7 @@ export function bracing(c) {
     b.hardware({ id: 'bracing', count: 0, pos: pa.map((v, i) => (v + pc[i]) / 2), n: nrm, as: norm(d), size: [Ls, 40, 2], label, explanation: 'nailed over studs and rails with ring-shank nails' });
     stripM += Ls / 1000; nStrip++;
   };
+  b.begin('Wind bracing', 'perforated steel strips crosswise, nailed on before the windows and the cladding');
   const zones = (withDoor) => (withDoor ? [[SD + 45, dl - 45], [dr + 45, B - SD - 45]] : [[SD + 45, B - SD - 45]]);
   for (const [k, g] of facades.entries()) {
     const zs = zones(doorIn(k)).filter(([y0, y1]) => y1 - y0 >= 300);
@@ -117,15 +123,22 @@ export function bracing(c) {
     strip(P(right, xa2, 80, 0), P(right, xb2, yr / ca - 80, 0), nD(right), 'roof wind bracing strip');
     strip(P(right, xb2, 80, 0), P(right, xa2, yr / ca - 80, 0), nD(right), 'roof wind bracing strip');
   }
+  b.end();
   b.article('bracing', Math.ceil(stripM / 10), `${nStrip} straps, ${kN(stripM)} m: crosswise in the end walls and in the end bays of both roof faces`);
   b.article('anchorNail', Math.ceil((nStrip * 2 * 10 + 50) / 250), '± 10 ring-shank nails per strip end');
+  Object.assign(c, { FCross, facadeKap });
+}
+
+/** Info about loads and stability. */
+export function loadInfo(c) {
+  const { p, b, N, g, mu, sD, qp, loadSheet, spacing, nV, tieEvery, FGable, braceKap, baysNeeded, Hsp, FCross, facadeKap, G, Aplan, anchorKap, nAnchor, nFooting, foot, N1, band, bandM3, Up } = c;
   const nl2 = (v) => v.toFixed(2);
   b.infoLine('Load', `${N.name}: snow sk ${nl2(+p.snow * N.s)} kN/m²${N.s < 1 ? ` (${String(p.snow)} × ${nl2(N.s)})` : ''} × μ ${nl2(mu)} = ${nl2(sD)} kN/m² on the roof (snow stays); wind qp ${nl2(qp)} kN/m²${N.kfi < 1 ? `; γ × KFI ${String(N.kfi)}` : ''}`);
   b.infoLine('Polycarbonate sheet', `${Math.round(spacing - 45)} mm clear between the rafters: carries ± ${sheetAllowed(spacing - 45).toFixed(2)} kN/m², required ${loadSheet.toFixed(2)} kN/m²`);
   b.infoLine('Spreading force', `${kN(Hsp / 1000)} kN per rafter; cross tie every ${tieEvery} rafters with 2 × 2 bolts M10`);
   b.infoLine('Longitudinal stability', `wind on the end gable ${kN(FGable)} kN → ${Math.min(baysNeeded, nV)} bay(s) with wind braces per long wall (± ${kN(2 * braceKap * Math.min(baysNeeded, nV))} kN per wall)`);
   b.infoLine('Transverse stability', `wind on the long wall ${kN(2 * FCross)} kN → ${kN(FCross)} kN per end gable via wind bracing strips (± ${kN(facadeKap)} kN) and the roof bracing`);
-  if (!band) b.infoLine('Footings', `each footing at least ${ballast(Up1)} kg against uplift and a base plate of ${footingSide(((sD + 0.15) * spacing * B) / 2e6)} × ${footingSide(((sD + 0.15) * spacing * B) / 2e6)} mm (bearing capacity of the ground 100 kN/m²)`);
+  if (!band) b.infoLine('Footings', `under the long-wall studs a cast foot of ${foot.side} × ${foot.side} × 100 mm: with the soil on it at least ${foot.kg} kg against uplift; the load of the roof asks for ${footingSide(N1)} × ${footingSide(N1)} mm (bearing capacity of the ground 100 kN/m²)`);
   b.infoLine('Anchoring', `${band ? `concrete strip footing ${300} × ${400} all round (${nl2(bandM3)} m³)` : `${nFooting} concrete footings ø200`}, ${nAnchor} angle anchors 90 × 90 × 40; self-weight ± ${kN(G)} kN, upward wind ${kN(g * qp * CP.roof * Aplan)} kN (net ${kN(Up)} kN, ± ${anchorKap} kN per anchor)`);
   // strength as % of what the standard asks (weakest part; 100 % = exactly enough)
   const weakPart = (b.strength ?? []).map((r) => ({ r, pct: Math.min(r.fmd / r.sigma, r.max / r.deflection) * 100 })).sort((a2, c2) => a2.pct - c2.pct)[0];
@@ -136,7 +149,7 @@ export function bracing(c) {
 
 /** Finish, sizes, info, messages and steps. */
 export function sizesAndInfo(c) {
-  const { p, b, k, L, B, H, S, Ztop, spacing, xs, cs, tieEvery, Lv, nWindows, m2 } = c;
+  const { p, b, k, L, B, H, S, Ztop, spacing, xs, cs, tieEvery, Lv, nWindows, m2, foot } = c;
   for (const d of b.parts) d.applyFinishFactor = 1;
   b.size('front', [0, 0, 0], [0, B, 0], 'h', 'lower', 0);
   b.size('front', [0, 0, 0], [0, 0, H], 'v', 'left', 0);
@@ -153,13 +166,13 @@ export function sizesAndInfo(c) {
   b.message('info', 'Greenhouse in an open spot, ridge preferably east-west. Foundation level and square (diagonals equal); a damp-proof strip (bitumen or EPDM) between concrete and sole plate.');
   b.message('info', 'Polycarbonate sheet: UV side facing out, channels in the direction of fall (vertical); seal the top with anti-dust tape, the bottom with perforated tape. Pre-drill holes 2 mm larger.');
 
-  b.step(p.foundation === 'band' ? 'Dig a trench all round to below frost depth, 100 mm compacted crushed stone, reinforcement 4 × Ø10, formwork for the top 100 mm and pour the strip footing level and square (diagonals equal).' : 'Set the concrete footings (form tube ø200 to below frost depth) under every long-wall stud and under the gable and door studs, 50 mm inwards; tops level, set out square (diagonals equal).');
+  b.step(p.foundation === 'band' ? 'Dig a trench all round to below frost depth, 100 mm compacted crushed stone, reinforcement 4 × Ø10, formwork for the top 100 mm and pour the strip footing level and square (diagonals equal).' : `Dig the holes to below frost depth, 50 mm inwards: ${foot.side} × ${foot.side} under every long-wall stud, ø200 under the gable and door studs. Under the long walls pour a foot 100 mm thick over the whole bottom, set the form tube ø200 in the wet concrete and fill it in the same go; then tamp the soil back in layers on the foot: this weight holds the greenhouse down in a storm. Set the other form tubes and fill them. Tops level, set out square (diagonals equal).`);
   b.step('Make the long walls flat on the ground: sole and top plate, studs on every rafter, wind braces in the end bays. Stand them up on the foundation (damp-proof strip underneath) and fix every stud with an angle anchor 90 × 90 × 40 on the inside: 4 anchor screws into stud and sole plate, one concrete screw 10 × 80 into the concrete.');
-  b.step('Make the end gables: sole and top plate, gable studs, door studs. Set them between the long walls, screw the corner studs to the end studs and anchor the door studs and the gable studs above a footing with an angle anchor.');
+  b.step('Make the end gables: sole and top plate, gable studs, door studs, and on the top plate the short gable studs and the centre stud under the ridge. Set them between the long walls, screw the corner studs to the end studs and anchor the door studs and the gable studs above a footing with an angle anchor.');
   b.step('Temporarily set the ridge beam on two props. For each rafter position place the two rafters (birdsmouth on the top plate, skew-screwed into top plate and ridge – timber framing, no angle brackets) and bolt the collar ties to them.');
-  b.step('Bolt the cross ties onto the top plates next to the rafters. Set the short gable studs and the centre stud under the ridge, and the eaves rails between the rafters on the top plates.');
+  b.step('Bolt the cross ties onto the top plates next to the rafters. Set the eaves rails between the rafters on the top plates.');
   b.step('Nail the wind bracing strips crosswise on the inside of the end gables and on the rafters of the end bays (pulled taut, ± 10 ring-shank nails per end).');
   if (nWindows) b.step('Awning windows: put the trimmer rails between the trusses, the fixed head rail above them, and make the window frame 45 × 45 with multiwall sheet. Hang the window with two window hinges on the head rail and fit the ' + (p.opener === 'automatic' ? 'automatic opener.' : 'casement stay.'));
   b.step('Clad the walls, gables and roof with polycarbonate sheet 16 mm (U-profile and anti-dust tape on the edges). On every joint above a rafter or stud lay a spacer batten between the sheet edges and screw a clamping batten on with an EPDM strip underneath. Ridge profile over it.');
-  b.step(`Make the door${p.doors === 'both' ? 's' : ''}: frame 45 × 70 with Z-braces, multiwall sheet on it; hang it with three T-hinges and fit the handle and hasp.`);
+  b.step(`Make the door${p.doors === 'both' ? 's' : ''}: frame 45 × 70 with Z-braces, multiwall sheet on it; hang it with three lift-off hinges and fit the handle and hasp.`);
 }

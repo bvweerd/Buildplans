@@ -41,7 +41,7 @@ export const loungeTable = makeTable({ // #12
 export const bathroomStool = makeTable({ // #87
   handHole: true, id: 'bathroomStool', name: 'Bathroom stool / shower bench', sv: 'Badrumspall', category: 'Bathroom & sauna', sitting: true,
   description: 'Slatted stool for bathroom or sauna; slats with gaps so water drains away. Finish with varnish or oil, stainless screws.',
-  std: { length: 450, width: 330, height: 450, overhang: 10, leg: '45x45', apron: '21x69', topType: 'boards', topSection: '21x95', topDirection: 'width', finish: 'lacquer' },
+  std: { length: 450, width: 330, height: 450, overhang: 10, leg: '45x45', apron: '21x69', topType: 'boards', topSection: '21x95', topDirection: 'width', topGap: 7, finish: 'lacquer' },
   range: { length: [300, 900], width: [250, 450], height: [250, 550] }, load: { P: 1000, name: 'person of 100 kg' },
 });
 

@@ -2,6 +2,7 @@
 // so the page keeps answering while it looks.
 import { matchDesign, sortMatches } from '../../analysis/leftover.js';
 import { openDialog } from './dialog.js';
+import { TypingBox } from './typing.js';
 import { entryOf } from '../../designs/load.js';
 import { dec, esc, kr, m, section, short, t } from '../markup.js';
 import { picture } from '../host.js';
@@ -21,7 +22,7 @@ function toGet({ buy }, cat) {
 }
 
 export class Finder {
-  /** @param {{ store: import('./store.js').StockStore, cat: () => any, type: (text: string) => void, choose: (id: string) => void }} app */
+  /** @param {{ store: import('./store.js').StockStore, cat: () => any, choose: (id: string) => void }} app */
   constructor(app) { this.app = app; this.run = 0; this.timer = 0; }
 
   open() {
@@ -32,16 +33,22 @@ export class Finder {
       <p id="finderCount" role="status"></p><div id="finderList"></div>
       <p class="hint">${t('Every design at its default sizes. Screws, hardware and finish come on top. After choosing one, the cutting plan uses your stock.')}</p>`;
     const box = /** @type {HTMLTextAreaElement} */ (body.querySelector('textarea'));
-    box.value = store.text;
-    const typed = () => { clearTimeout(this.timer); this.timer = 0; this.app.type(box.value); this.search(); };
+    this.box = new TypingBox(box, store);
+    const typed = () => { clearTimeout(this.timer); this.timer = 0; this.box.book(); this.search(); };
     box.addEventListener('input', () => { clearTimeout(this.timer); this.timer = window.setTimeout(typed, 250); });
-    box.addEventListener('change', () => { if (this.timer) typed(); store.endTyping(); });
+    box.addEventListener('change', () => { if (this.timer) typed(); this.box.end(); });
     body.addEventListener('click', (e) => {
       const b = /** @type {HTMLElement} */ (e.target).closest('[data-id]'); if (!b) return;
       dialog.close(); this.app.choose(/** @type {HTMLElement} */ (b).dataset.id);
     });
     if (!store.items.length) box.focus();
     this.search();
+  }
+
+  /** The stock changed while this is open: something came from another tab or device. @param {string} how */
+  changed(how) {
+    if (how !== 'other' || !this.body?.isConnected || !this.body.closest('dialog[open]')) return;
+    this.box.show(); this.search();
   }
 
   async search() {

@@ -4,7 +4,7 @@
 import { axes, cornerCleat } from '../../blocks/basis.js';
 import { finishParameter, number } from '../../blocks/parameters.js';
 import { roundShape } from '../../blocks/roundShape.js';
-import { norm, rad } from '../../core/geo.js';
+import { norm, rad, volume } from '../../core/geo.js';
 import { buildSolid, solidDoors, solidStrengthAndInfo } from '../cabinet.js';
 
 const BOOKS = 0.3;                                          // N/mm: 30 kg of books per metre of shelf, 300 deep
@@ -43,6 +43,8 @@ export default {
     const above = Array.from({ length: n - 1 }, (_, i) => from + (i + 1) * hr + i * 21), low = p.cupboards ? [(floor + zc) / 2 - 10, zc] : [];
     buildSolid({ ...p, width: 2 * X, columns: k, rows: n + low.length, upright: '45x45', connection: 'cleats', doors: false, sidePanel: 'closed', backWall: true, underside: 'plinth' }, b, {
       loadPerM: BOOKS, loadName: 'books (30 kg/m)', recess: p.cupboards ? 21 : 0, levels: () => [...low, ...above], anchors: k + 1,
+      // halfway, just under the underside of a book shelf and its battens
+      backFirst: () => { const z = above[Math.floor((n - 2) / 2)]; return z - 43 - 40; },
       fronts: (c) => { if (p.cupboards) cupboards(c, zc, low); },
       finish: (c) => {
         solidStrengthAndInfo({ ...c, hr });
@@ -126,7 +128,11 @@ function texts(c, p, { hr, n }) {
   b.infoLine('Books', `${n} rows of ${Math.round(hr)} mm high, ${((n * k * cw) / 1000).toFixed(1)} m of shelf: ± ${Math.round((n * k * cw) / 28 / 10) * 10} books, ± ${Math.round((n * k * cw * BOOKS) / 100) * 10} kg`);
   b.message('info', `Full it weighs about ${Math.round((n * k * cw * BOOKS) / 1000 + 1) * 100} kg on ${((p.width * p.depth) / 1e6).toFixed(1)} m²: on a timber floor put it across the joists or along a bearing wall.`);
   if (p.cupboards && p.ladder) b.message('info', 'Roll the ladder to another bay before you open a cupboard door.');
-  b.step('Build it standing against the wall when the ceiling is lower than the diagonal of the side: a finished wall of shelves cannot be tilted up. Level the plinth first with thin slips.');
+  // the carcass alone, as it is stood up: everything but shelves, doors and ladder
+  const own = b.parts.filter((q) => !/^(Shelf|Door|Ladder|Cupboard|Rail cleat)/.test(q.name) && !(q.name === 'Support batten' && q._bb?.[2]?.[1] < c.zTop - 50)).reduce((t, q) => t + volume(q) * 1e-9 * b.cat.density(q.group), 0);
+  const up = Math.hypot(p.height, c.yTa - (c.yv - c.ov)), people = Math.max(2, Math.ceil(own / 2 / 25));
+  b.infoLine('Standing it up', `the empty carcass weighs ± ${Math.round(own)} kg: ${people} people tilt it up; needs ${Math.ceil(up / 10) * 10} mm of room height`);
+  b.step(`Build the carcass lying down in the room, close to its wall, and stand it up with ${people} people before the shelves, doors and ladder go in: it turns on its lower edge and needs ${Math.ceil(up / 10) * 10} mm of height. Push it against the wall, level the plinth with thin slips and screw it to the wall at once.`);
   if (p.cupboards) b.step('Screw a corner cleat behind every cupboard rail, glue the rail against the front of the shelf and screw it on from below. Hang the doors under it.');
   if (!p.ladder) return;
   b.step('Ladder: clamp the two stiles together and mark the treads on both at once. Rout or saw the grooves 10 mm deep at the angle of the ladder, glue the treads in, drill, screw and plug the holes.');

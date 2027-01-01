@@ -2,6 +2,7 @@
 // presses on, a membrane over it all, a boarded front with a door and two vent pipes. Preliminary design.
 import { axes, distribution } from '../../blocks/basis.js';
 import { framedDoor } from '../../blocks/door.js';
+import { doorTrim } from '../../blocks/doorTrim.js';
 import { number, snowParameter } from '../../blocks/parameters.js';
 import { reportPreliminary } from '../../blocks/permit.js';
 import { roundShape } from '../../blocks/roundShape.js';
@@ -113,11 +114,14 @@ function roof(k) {
 
 function door(k) {
   const { b, yo, door: D } = k, A = axes(b, { o: [0, -yo - B, 0] }), u0 = D.u0 - 25, u1 = D.u1 + 25, z0 = F + 55, z1 = D.z1 + 30;
+  b.begin('Trim beside the opening', 'as thick as the door, screwed on from the front');
+  for (const [a, c] of [[u0 - 98, u0 - 3], [u1 + 3, u1 + 98]]) doorTrim(A, { u0: a, u1: c, z0, z1, wall: B });
+  b.end();
   b.begin('Door', 'overlay door with the frame on the inside, opens outwards');
-  framedDoor(A, { u0, u1, z0, z1, v: 0, size: '22x95', boards: distribution(u0, u1, 95, 2, 'equal').map((q) => [q.a0, q.a1]), casing: 'inside', casingU: [D.u0 + 6, D.u1 - 6], casingZ: [z0 + 10, D.z1 - 8], hingeExplanation: 'on the rails; short leaf on the planks beside the door' });
+  framedDoor(A, { u0, u1, z0, z1, v: 0, size: '22x95', boards: distribution(u0, u1, 95, 2, 'equal').map((q) => [q.a0, q.a1]), casing: 'inside', casingU: [D.u0 + 6, D.u1 - 6], casingZ: [z0 + 10, D.z1 - 8], hingeExplanation: 'on the rails; short leaf on the trim beside the door' });
   b.hardware({ id: 'pullHandle', pos: A.p(u1 - 60, -22, 1050), n: A.d(0, -1, 0), as: A.d(0, 0, 1), size: [150, 30, 30], label: 'door handle' });
   b.hardware({ id: 'pullHandle', pos: A.p(D.u1 - 60, 22, 1050), n: A.d(0, 1, 0), as: A.d(0, 0, 1), size: [150, 30, 30], label: 'door handle (inside)' });
-  b.hardware({ id: 'hasp', pos: A.p(u1 - 10, -22, 1200), n: A.d(0, -1, 0), as: A.d(1, 0, 0), size: [110, 35, 4], label: 'hasp', explanation: 'closes from outside; never lock it with someone in it' });
+  b.hardware({ id: 'hasp', pos: A.p(u1 - 14, -22, 1200), n: A.d(0, -1, 0), as: A.d(1, 0, 0), size: [110, 35, 4], label: 'hasp', explanation: 'closes from outside; never lock it with someone in it' });
   b.end();
   b.article('sealStrip', 1, 'round the door');
 }
@@ -145,6 +149,7 @@ function report({ b, p, xi, H, yo, xo, zT }) {
   reportPreliminary(b);
   b.message('info', 'Danger: collapse and a trench that caves in kill people. Dig with sloping sides, never stand between a vertical trench wall and the frame, and fill the soil in layers on both sides at the same time, by hand near the walls.');
   b.message('info', 'Only in ground that drains, above the highest groundwater; fill at least 500 mm of washed gravel against the walls, because clay presses twice as hard. Never drive or park on it, and no trees on it. Check the posts with a screwdriver every year: treated timber in soil lasts 20 to 30 years, not for ever.');
+  b.message('info', 'Mind your head and your feet: the door is low and has a high threshold that keeps water and cold out. Paint the edge of the header and the threshold in a light colour.');
   b.message('info', 'Climate: 2–6 °C and 90 % humidity. Leave the floor as gravel on soil and wet it when the air is dry. Open the slides on cold nights in autumn, close them in hard frost. Hang a second door or a thick curtain 600 mm behind the first.');
   b.message('info', 'Apples and pears give off ethylene, which makes potatoes sprout: store them apart. Carbon dioxide can collect at the floor: air the cellar before you go in for longer and keep the vents open.');
   b.size('front', [-xi, 0, 0], [xi, 0, 0], 'h', 'lower', 0);
@@ -156,5 +161,5 @@ function report({ b, p, xi, H, yo, xo, zT }) {
   b.step('Stand the frames every 400 mm on paving slabs, plumb them and shore them with planks until the walls are on.');
   b.step('Set the end posts and the door header, then screw the planks on outside: sides, rear, front and roof.');
   b.step('Lay the membrane in one piece, sleeves round the two pipes, then the drain sheet. Check that no screw point sticks out.');
-  b.step('Fill with drained gravel (16–32) against the walls and soil behind it, in layers of 200 mm on both sides in turn. Put the turf on last. Hang the door, fill the floor with gravel up to the struts and set shelves free from the walls.');
+  b.step('Fill with drained gravel (16–32) against the walls and soil behind it, in layers of 200 mm on both sides in turn. Put the turf on last. Screw the trim beside the door opening, hang the door, fill the floor with gravel up to the struts and set shelves free from the walls.');
 }

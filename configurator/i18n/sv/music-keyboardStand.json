@@ -1,7 +1,7 @@
 {"Height of the stand":"Stativets höjd",
 "under the top beam":"under den översta balken",
+"comfortable":"bekvämt",
 "Make two end frames":"Gör två gavelramar",
-"Corner steady":"Stödben",
 "with a knee brace":"med en snedsträva",
 "Room for the knees":"Plats för knäna",
 "A lower stand, or the stand against a wall.":"Ett lägre stativ, eller stativet mot en vägg.",
@@ -29,4 +29,7 @@
 "Steady wooden stand for a keyboard or digital piano of {0} to {1} keys, in place of a wobbly folding stand.":"Stadigt trästativ för ett keyboard eller digitalpiano med {0} till {1} tangenter, i stället för ett vingligt fällstativ.",
 "the top of the white keys comes at {0} to {1} mm: take off the height of the keyboard":"de vita tangenternas ovansida hamnar på {0} till {1} mm: dra av keyboardens höjd",
 "Weight of the keyboard":"Keyboardens vikt",
-"Width of the keyboard":"Keyboardens bredd"}
+"Width of the keyboard":"Keyboardens bredd",
+"high under the keyboard":"högt under keyboarden",
+"Make the stand higher.":"Gör stativet högre.",
+"under the keyboard, {0} mm is comfortable.":"under keyboarden, {0} mm är bekvämt."}

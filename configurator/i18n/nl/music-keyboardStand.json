@@ -1,7 +1,7 @@
 {"Height of the stand":"Hoogte van de standaard",
 "under the top beam":"onder de bovenste ligger",
+"comfortable":"comfortabel",
 "Make two end frames":"Maak twee zijframes",
-"Corner steady":"Hoeksteun",
 "with a knee brace":"met een schoor",
 "Room for the knees":"Ruimte voor de knieën",
 "A lower stand, or the stand against a wall.":"Een lagere standaard, of de standaard tegen een muur.",
@@ -29,4 +29,7 @@
 "Steady wooden stand for a keyboard or digital piano of {0} to {1} keys, in place of a wobbly folding stand.":"Stevig houten onderstel voor een keyboard of digitale piano van {0} tot {1} toetsen, in plaats van een wiebelig inklapstatief.",
 "the top of the white keys comes at {0} to {1} mm: take off the height of the keyboard":"de bovenkant van de witte toetsen komt op {0} tot {1} mm: trek de hoogte van het keyboard eraf",
 "Weight of the keyboard":"Gewicht van het keyboard",
-"Width of the keyboard":"Breedte van het keyboard"}
+"Width of the keyboard":"Breedte van het keyboard",
+"high under the keyboard":"hoog onder het keyboard",
+"Make the stand higher.":"Maak het onderstel hoger.",
+"under the keyboard, {0} mm is comfortable.":"onder het keyboard, {0} mm zit prettig."}

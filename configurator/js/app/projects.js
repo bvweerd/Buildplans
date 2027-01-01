@@ -3,6 +3,12 @@
 // each other's; for two tabs with the same one, save() refuses to write over settings this tab has not seen. No DOM.
 export const PLACE = 'buildplans.project.';
 export const MAX_NAME = 80;
+/** The last moment a date can hold. */
+const LAST = 8.64e15;
+/** @param {any} x */
+export const isTime = (x) => Number.isFinite(x) && x >= 0 && x <= LAST;
+/** "Bench" → "Bench (2)", also when the name is as long as it may be. @param {string} name @param {number} n */
+export function numbered(name, n) { const end = ` (${n})`; return name.replace(/ \(\d+\)$/, '').slice(0, MAX_NAME - end.length) + end; }
 
 /** @typedef {{ name: string, made: number, saved: number, link: string, tasks?: string }} Project   tasks: the list in Nextcloud where its shopping list is */
 
@@ -10,7 +16,7 @@ export const MAX_NAME = 80;
 function parse(text) {
   try {
     const r = JSON.parse(text ?? 'null');
-    return typeof r?.link === 'string' && r.link ? { name: String(r.name ?? ''), made: Number(r.made) || 0, saved: Number(r.saved) || 0, link: r.link, ...(typeof r.tasks === 'string' && r.tasks ? { tasks: r.tasks } : {}) } : null;
+    return typeof r?.link === 'string' && r.link ? { name: String(r.name ?? '').slice(0, MAX_NAME), made: isTime(r.made) ? r.made : 0, saved: isTime(r.saved) ? r.saved : 0, link: r.link, ...(typeof r.tasks === 'string' && r.tasks ? { tasks: r.tasks } : {}) } : null;
   } catch { return null; }
 }
 
@@ -71,7 +77,6 @@ export class Projects {
   freeName(name, id) {
     const used = new Set(this.list().filter((r) => r.id !== id).map((r) => r.name)), first = name.trim().slice(0, MAX_NAME);
     if (!used.has(first)) return first;
-    const base = first.replace(/ \(\d+\)$/, '');
-    for (let n = 2; ; n++) if (!used.has(`${base} (${n})`)) return `${base} (${n})`;
+    for (let n = 2; ; n++) if (!used.has(numbered(first, n))) return numbered(first, n);
   }
 }

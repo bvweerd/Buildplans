@@ -16,8 +16,11 @@ function bays(c, A, name) {
   }
 }
 
-/** All insulation and membranes; on and between the ties, or with `rafters` (wool thickness) between the rafters up to the ridge. */
-export function insulate(c, { floor = 0, rafters = 0 } = {}) {
+/**
+ * All insulation and membranes; on and between the ties, or with `rafters` (wool thickness) between the rafters up to the ridge.
+ * `carried`: the wool of the floor lies on boards on battens along the underside of the joists (nothing else is below it).
+ */
+export function insulate(c, { floor = 0, rafters = 0, carried = false } = {}) {
   const { b, L, D, ws, tF, zV, zTop, openings } = c;
   for (const [name, A] of [['front', c.YFront], ['rear', c.YBack], ['left', c.ALeft], ['right', c.ARight]]) bays(c, A, name);
   const every = Object.values(openings).flat(), holes = every.reduce((t, o) => t + ((o.u1 - o.u0) * (o.z1 - o.z0)) / 1e6, 0);
@@ -29,7 +32,11 @@ export function insulate(c, { floor = 0, rafters = 0 } = {}) {
     b.article('mineralWool195', m2(plan), 'ceiling, crosswise over the ties');
   }
   if (floor) b.article(`mineralWool${floor}`, m2(plan), 'floor, between the joists');
-  b.article('windBarrier', m2(wall * 1.1 + (floor ? plan * 1.1 : 0)), 'outside of the studs, under the battens, overlaps taped');
+  if (floor && carried) {
+    b.article('underfloorBoard', m2(plan), 'on the battens between the joists: carries the wool of the floor and keeps the wind out of it');
+    b.article('stopLath', Math.ceil((2 * plan) / (c.joistSpacing / 1000)), 'along the underside of the joists, on both sides: carries the boards under the wool');
+  }
+  b.article('windBarrier', m2(wall * 1.1 + (floor && !carried ? plan * 1.1 : 0)), 'outside of the studs, under the battens, overlaps taped');
   b.article('vapourBarrier', Math.ceil(((wall + (rafters ? slope + gables : plan)) * 1.15) / 67.5), 'warm side of walls and ceiling, overlaps taped, no holes');
   b.article('mouseMesh', Math.ceil(((L + D) * 2 * 0.1) / 1000), 'strip along the lower edge of the ventilated gap');
   const uW = mixed([ws], 0.15), uC = rafters ? mixed([rafters], 0.1) : mixed([145, 195], 0.06), uF = floor ? mixed([floor], 0.1) : null;

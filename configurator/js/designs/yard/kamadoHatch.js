@@ -61,7 +61,7 @@ function gravity(b, from, A) {
 
 /** Hinges, springs, locking stays, handle and hasps. Returns the forces. */
 function hatchHardware(b, A, { X, Xi, yf, zh, L }, { kg, cg }, hx, open) {
-  for (const x of hx) b.hardware({ id: 'teeHinge', pos: A.p(x, 0, -118), n: A.d(0, -1, 0), as: A.d(0, 0, 1), hingeAxis: [1, 0, 0], pin: [x, yf - GAP, zh], group: 'hatch', size: [220, 40, 3], label: 'T-hinge (hatch)', explanation: 'long leaf on the inside of the hatch, short leaf on the front beam above it: hidden and out of the rain' });
+  for (const x of hx) b.hardware({ id: 'teeHinge', pos: A.p(x, 0, -118), n: A.d(0, -1, 0), as: A.d(0, 0, 1), hingeAxis: [1, 0, 0], pin: [x, yf - GAP, zh], leaf: { dir: [0, 0, 1], n: [0, -1, 0] }, group: 'hatch', size: [220, 40, 3], label: 'T-hinge (hatch)', explanation: 'long leaf on the inside of the hatch, short leaf on the front beam above it: hidden and out of the rain' });
   const F = axes(b, { o: [0, yf - GAP, zh], v: [0, -1, 0] }), foot = [-(GAP + 45), -FOOT], ball = [-23, -STUD], sF = [-(GAP + 45), -STAY], sH = [-23, -STAY];
   const g = hatchSprings({ kg, cg, a: [-foot[0], foot[1]], l: [-ball[0], ball[1]], arm: L - 60, open: OPEN });
   for (const s of [-1, 1]) {

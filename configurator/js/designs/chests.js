@@ -25,7 +25,7 @@ export const woodChest = makeChest({ // #27 small / #84
 
 export const storageBench = makeChest({ // #16
   id: 'storageBench', name: 'Storage bench', sv: 'Förvaringsbänk', category: 'Garden furniture', outside: true, sitting: true,
-  description: 'Bench at seat height with a hinged lid: cushions and garden things underneath. Set against a wall with cushions on top as a backrest.',
+  description: 'Bench at seat height with a hinged lid: cushions and garden things underneath. Set against a wall, 20 mm free so the lid can turn, with cushions on top as a backrest.',
   std: { length: 1400, width: 450, height: 450, board: '28x120', handles: 'none' },
   range: { length: [800, 2000], width: [380, 550], height: [400, 480] },
 });

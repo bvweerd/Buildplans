@@ -2,6 +2,7 @@
 // bearers (no notches needed), which also keep the bottles apart. Top of boards.
 import { parseSize } from '../core/catalogue.js';
 import { finishParameter } from '../blocks/parameters.js';
+import { screwsAcross } from '../blocks/distribute.js';
 
 const BOTTLE = { d: 82, length: 300, kg: 1.5 };
 
@@ -39,24 +40,29 @@ export default {
     const Hp = z0 + (R - 1) * pitchZ + lw + lie.t + bag + BOTTLE.d / 2 + 25;   // room for the top bottle
     const Htot = Math.round(Hp);
 
-    // ---- front and rear frame: 2 posts + a rail per row (glue + screw); then the bearers on them ----
+    // ---- per row two rails with the bearers on them, made flat: between two rows a screwdriver does not fit ----
     const yV = -D / 2 + pw, yA = D / 2 - pw;            // inside of the posts
     const xs = Array.from({ length: k + 1 }, (_, i) => -Wi / 2 + lie.w / 2 + i * bay);
-    for (const sy of [-1, 1]) {
-      b.begin(sy < 0 ? 'Front frame' : 'Rear frame', `2 uprights + ${R} rails on the inside (glue + screw)`);
-      for (const sx of [1, -1]) {
-        const x0 = sx > 0 ? X - pt : -X, y0 = sy > 0 ? D / 2 - pw : -D / 2;
-        b.block({ name: 'Upright', section: p.upright, min: [x0, y0, 0], max: [x0 + pt, y0 + pw, Htot] });
-      }
-      for (let r = 0; r < R; r++) {
-        const zr = z0 + r * pitchZ;
-        if (sy < 0) b.block({ name: 'Front rail', section: p.slat, min: [-X, yV, zr], max: [X, yV + lt, zr + lw] });
-        else b.block({ name: 'Rear rail', section: p.slat, min: [-X, yA - lt, zr], max: [X, yA, zr + lw] });
-        for (const sx of [1, -1]) b.screw({ pos: [sx * (X - pt / 2), sy < 0 ? yV + lt : yA - lt, zr + lw / 2], dir: [0, sy, 0], through: lt, receive: pw, type: 'woodScrew', label: 'rail–upright (+ glue)' });
-        b.glue(2);
+    for (let r = 0; r < R; r++) {
+      const zr = z0 + r * pitchZ;
+      b.begin('Row', `2 rails with ${k + 1} bearers on them`);
+      b.block({ name: 'Front rail', section: p.slat, min: [-X, yV, zr], max: [X, yV + lt, zr + lw] });
+      b.block({ name: 'Rear rail', section: p.slat, min: [-X, yA - lt, zr], max: [X, yA, zr + lw] });
+      for (const x of xs) {
+        b.block({ name: 'Bearer', section: lie.size, min: [x - lie.w / 2, yV, zr + lw], max: [x + lie.w / 2, yA, zr + lw + lie.t], remark: 'round the front' });
+        for (const y of [yV + lt / 2, yA - lt / 2]) b.screw({ pos: [x, y, zr + lw + lie.t], dir: [0, 0, -1], through: lie.t, receive: lw, insertion: 20, type: 'woodScrew', label: 'bearer–rail (pre-drill)' });
       }
       b.end();
     }
+    // ---- the posts against the rows; the space between the rails is too short for a screwdriver, so from outside ----
+    const SINK = 8, kind = pw - SINK + 13 > 60 ? 'structuralScrew5' : 'woodScrew';
+    for (const sy of [-1, 1]) for (const sx of [1, -1]) {
+      const x0 = sx > 0 ? X - pt : -X, y0 = sy > 0 ? D / 2 - pw : -D / 2;
+      b.block({ name: 'Upright', section: p.upright, min: [x0, y0, 0], max: [x0 + pt, y0 + pw, Htot] });
+      for (let r = 0; r < R; r++) b.screw({ pos: [sx * (X - pt / 2), sy * (D / 2 - SINK), z0 + r * pitchZ + lw / 2], dir: [0, -sy, 0], through: pw - SINK, receive: lt, insertion: 13, type: kind, label: sy < 0 ? 'upright–rail (from the front, countersunk + wood plug, + glue)' : 'upright–rail (from behind, countersunk, + glue)' });
+      b.glue(R);
+    }
+    b.article('woodDowel', 2 * R, 'wood plugs Ø10 over the countersunk screws in the front uprights');
     // ---- side laths (stiffness in the depth); the top one flush with the top ----
     const zSide = [20, Htot - lw];
     if (Htot > 900) zSide.splice(1, 0, Math.round(Htot / 2 - lw / 2));
@@ -66,20 +72,12 @@ export default {
       for (const sy of [1, -1]) b.screw({ pos: [sx * (X + lt), sy * (D / 2 - pw / 2), z + lw / 2], dir: [-sx, 0, 0], through: lt, receive: pt, type: 'woodScrew', label: 'side batten–upright (+ glue)' });
       b.glue(2);
     }
-    // ---- bearers on the rails (after the side laths: the rack is square by then) ----
-    for (let r = 0; r < R; r++) {
-      const zr = z0 + r * pitchZ;
-      for (const x of xs) {
-        b.block({ name: 'Bearer', section: lie.size, min: [x - lie.w / 2, yV, zr + lw], max: [x + lie.w / 2, yA, zr + lw + lie.t], remark: 'round the front' });
-        for (const y of [yV + lt / 2, yA - lt / 2]) b.screw({ pos: [x, y, zr + lw + lie.t], dir: [0, 0, -1], through: lie.t, receive: lw, insertion: 20, type: 'woodScrew', label: 'bearer–rail (pre-drill)' });
-      }
-    }
     // ---- top of boards (across, 10 mm overhang all round) ----
     const Lt = 2 * (X + lt) + 20, Dt = D + 20, nb = Math.ceil((Dt + 3) / (95 + 3)), bw = Math.floor((Dt - (nb - 1) * 3) / nb);
     for (let i = 0; i < nb; i++) {
       const y0 = -Dt / 2 + i * (bw + 3);
       b.block({ name: 'Top board', visible: 'upper', section: '21x95', rip: bw < 94.5 ? bw : undefined, min: [-Lt / 2, y0, Htot], max: [Lt / 2, y0 + bw, Htot + 21] });
-      for (const sx of [1, -1]) b.screw({ fromRear: true, pos: [sx * (X + lt / 2), y0 + bw / 2, Htot + 21], dir: [0, 0, -1], through: 21, receive: lw, insertion: 25, type: 'woodScrew', label: 'top board–side batten' });
+      for (const sx of [1, -1]) for (const y of screwsAcross(y0, y0 + bw)) b.screw({ fromRear: true, pos: [sx * (X + lt / 2), y, Htot + 21], dir: [0, 0, -1], through: 21, receive: lw, insertion: 25, type: 'woodScrew', label: 'top board–side batten' });
     }
 
     // ---- strength and stability ----
@@ -103,9 +101,9 @@ export default {
     void width;
 
     b.step('Cut uprights, rails, bearers, side battens and top boards to length (cut-list). Round over the front of the bearers and sand everything before assembly.');
-    b.step(`Lay the two front uprights flat and screw the front rails onto them (glue + 1 screw per crossing, pre-drill Ø2.5). Spacer block of ${pitchZ - lw} mm between the rails. Do the same with the rear frame.`);
-    b.step('Join front and rear frame with the side battens on the outside. Check for square (measure diagonals).');
-    b.step(`For each row screw ${k + 1} bearers onto the rails, centre-to-centre ${bay} mm (a ${gap} mm block as a spacer between the bearers).`);
+    b.step(`Make every row flat on the bench: screw ${k + 1} bearers onto two rails, centre-to-centre ${bay} mm (a ${gap} mm block as a spacer between them, pre-drill Ø2.5). In the finished rack a screwdriver does not fit between the rows.`);
+    b.step(`Clamp the two front uprights against the rows, with a spacer block of ${pitchZ - lw} mm between the rails. Glue and screw them on from the front (1 screw per crossing, sunk ${SINK} mm) and glue a wood plug over every head. Do the same with the rear uprights, from behind.`);
+    b.step('Screw the side battens on the outside. Check for square (measure diagonals).');
     b.step('Screw the top boards on from below through the side battens (10 mm overhang all round), round over the edges and finish.');
   },
 };

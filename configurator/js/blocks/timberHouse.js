@@ -1,6 +1,6 @@
 // Timber-framed house on footings with a gable roof (garden house, sauna building): the parts of designs/gardenHouse.js.
-//   const c = houseLayout(p, b); foundation(c); walls(c); trusses(c); eavesBlocks(c); houseRoof(c); facadeCladding(c); frames(c);
-//   houseStrength(c); bracing is part of it; the design adds info, sizes and steps.
+//   const c = houseLayout(p, b); foundation(c); walls(c); bracing(c); trusses(c); eavesBlocks(c); houseRoof(c); facadeCladding(c);
+//   bargeboards(c); frames(c); houseStrength(c); the design adds info, sizes and steps.
 // p: length, depth, wallHeight, roofPitch, overhang, doorPlace, doorB, doorType, swing, windowsFront, windowsSide, windowB,
 // windowH, windowType, glass, snow, wind, finish (the parameters of the garden house).
 import { translated } from './moveTo.js';
@@ -9,16 +9,18 @@ import { buildWindow } from './window.js';
 import { rad, norm } from '../core/geo.js';
 import { WIND_QP } from './parameters.js';
 import { fits } from './beam.js';
+import { footings } from './footings.js';
 import { reportPermit } from './permit.js';
-import { CP, footingSide, GAMMA, GROUND, rafterLoad, snowShape } from '../core/loads.js';
+import { CP, GAMMA, GROUND, rafterLoad, snowShape } from '../core/loads.js';
 import { template } from '../language.js';
 import { G_ROOF } from './house/common.js';
+import { brace } from './house/racking.js';
 
 // the parts themselves: also for larger and insulated buildings (options in house/common.js)
 export { spacing } from './house/common.js';
 export { joistFloor as foundation } from './house/foundation.js';
 export { wall, walls } from './house/walls.js';
-export { eavesBlocks, roof as houseRoof, trusses } from './house/trusses.js';
+export { bargeboards, eavesBlocks, roof as houseRoof, STUD_ANCHORS, trusses } from './house/trusses.js';
 export { facadeCladding } from './house/facade.js';
 
 /** Sizes, roof geometry and the openings (door, windows in front and at the sides), adjusted when something does not fit. */
@@ -81,10 +83,10 @@ export function frames(c) {
 }
 
 /**
- * Wind bracing: crossed steel straps on the inside of the walls without an opening (rear and the side gables). Cladding with one
- * screw per stud and the studs themselves do not resist the wind.
+ * Wind bracing, before the roof goes on: crossed steel straps on the inside of the walls without an opening (rear and the side
+ * gables), plywood beside the window of a side wall. Cladding with one screw per stud and the studs themselves do not resist the wind.
  */
-function bracing(c) {
+export function bracing(c) {
   const { p, b, L, D, X, tP, ws, yw, zV, zTop, zRidge, sideHoles } = c;
   const nl = (v) => v.toFixed(1), qp = WIND_QP[p.wind] ?? 0.55, KAP = 8;   // capacity: kN tension per strap 40 × 2
   const z0 = zV + 25, z1 = zTop - 25, h = (z1 - z0) / 1000;
@@ -103,13 +105,14 @@ function bracing(c) {
   crossing('the back wall', [-xb + 20, yb], [xb - 20, yb], [0, -1, 0], F(D));
   const closed = [-1, 1].filter((s) => !sideHoles(s).length);
   for (const s of closed) crossing('each side wall', [s * xb, -yb + 20], [s * xb, yb - 20], [-s, 0, 0], F(L) / 2);
-  if (closed.length < 2) b.message('warning', template('Wind bracing: a side wall with a window has no room for crossed straps and must take {F} kN of wind. Put a 12 mm plywood or OSB sheet over the full wall height on both sides of the window, nailed every 100 mm along all edges.', { F: nl(F(L) / 2) }), 'wind.racking');
+  const yi = yb - 12;
+  brace(c, [-1, 1].filter((s) => !closed.includes(s)).map((s) => ({ name: s < 0 ? 'left' : 'right', A: s < 0 ? c.ALeft : c.ARight, u0: -yi, u1: yi, open: sideHoles(s), wide: L })));
   b.article('bracing', Math.ceil(m / 10), `${n} straps, ${nl(m)} m: crosswise on the inside of the closed walls`);
   b.article('anchorNail', 1, '± 10 ring-shank nails per strip end');
-  b.infoLine('Wind bracing', `crossed straps 40 × 2 on the back wall and ${closed.length === 2 ? 'both side walls' : closed.length ? 'one side wall' : 'no side wall'}; wind ${nl(F(L) / 2)} kN per side wall, ${nl(F(D))} kN lengthwise`);
+  b.infoLine('Wind bracing', `crossed straps 40 × 2 on the back wall and ${closed.length === 2 ? 'both side walls' : closed.length ? 'one side wall' : 'no side wall'}${closed.length < 2 ? ', plywood 12 mm beside the side windows' : ''}; wind ${nl(F(L) / 2)} kN per side wall, ${nl(F(D))} kN lengthwise`);
 }
 
-/** Strength of roof, floor and headers, permit, footings and wind bracing. */
+/** Strength of roof, floor and headers, permit and footings. */
 export function houseStrength(c) {
   const { p, b, L, D, Y, ca, ov, ts, spV, hV, hS, zRidge, dB, windowsFront, qRafter, tension, nBolt } = c;
   const nl = (v, n = 1) => v.toFixed(n);
@@ -123,7 +126,7 @@ export function houseStrength(c) {
   if (tension > c.holds) b.message('error', template('Thrust: the snow pushes the rafters apart with {tension} kN, {n} M10 carriage bolts per end of the tie hold {holds} kN. Choose a steeper roof or a less deep house.', { tension: nl(tension), n: nBolt, holds: nl(c.holds) }), 'strength.failure');
   // foundation: roof, floor (2 + 0.4 kN/m²) and walls (0.35 kN/m²) on the footings (all loads characteristic); a footing
   // between two others carries a whole field of the edge beam, those at the ends half
-  const nFooting = 2 * c.nP, load = (qRoof * (L * (D + 2 * ov))) / 1e6 + 2.4 * m2 + (0.35 * 2 * (L + D) * p.wallHeight) / 1e6, N = load / (2 * Math.max(2, c.nP - 1)), foot = footingSide(N);
-  b.infoLine('Footings', `${nFooting} pieces, ± ${nl(N)} kN per footing: base plate at least ${foot} × ${foot} mm (bearing capacity of the ground ${GROUND} kN/m²)`);
-  bracing(c);
+  const nFooting = 2 * c.nP, load = (qRoof * (L * (D + 2 * ov))) / 1e6 + 2.4 * m2 + (0.35 * 2 * (L + D) * p.wallHeight) / 1e6, N = load / (2 * Math.max(2, c.nP - 1)), { text: foot, cast } = footings(b, nFooting, { N, U: c.footLift });
+  c.footCast = cast;
+  b.infoLine('Footings', `${nFooting} pieces, ± ${nl(N)} kN per footing${c.footLift ? `, wind lifts up to ${nl(c.footLift)} kN` : ''}: ${foot} (bearing capacity of the ground ${GROUND} kN/m²)`);
 }

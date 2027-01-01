@@ -5,6 +5,9 @@ import { parseSize } from '../core/catalogue.js';
 import { LEG, legFrame, RAIL } from './legFrame.js';
 import { screwType } from './parameters.js';
 
+/** Text step for a glued top on bearers. */
+export const SLOTS = 'Drill the holes in the bearers Ø6: round in the middle, and as slots from front to rear (two holes side by side, cut out between them) where they are more than 100 mm from the middle. Screw the top on from below with a washer under every head in a slot: the glued top swells and shrinks several millimetres and must be able to slide.';
+
 const T = 28, END = RAIL + LEG;                            // shelf slat; end rail and leg
 
 /**
@@ -28,10 +31,19 @@ export function workTable(b, { X, Y, H, top = '45x95', topGroups = ['structural'
   if (shelf) slattedShelf({ b, A, X, Y, yi, outside }, shelf);
   const B = axes(b), ins = Math.min(t - 8, 30), rows = distribution(-Y - over, Y + over, w, gap, 'equal');
   b.begin(name, glued ? 'boards glued to one panel, screwed on from below through the bearers' : 'boards screwed on from below through the bearers');
+  // a wide glued panel moves across the grain: only the screws in the middle are tight, the others stand in slots
+  const moves = glued && 2 * Y > 400, long = 6 + 2 * Math.ceil(Y * 0.006);
+  const slot = (u, v) => {
+    B.hole([u, v - (long - 6) / 2, zt - 45], [0, 0, 1], { d: 6, L: 45, to: [u, v + (long - 6) / 2, zt - 45], label: `slot 6 × ${long}` });
+    b.article('washer5', 1, 'under the screw heads in the slots');
+  };
   for (const q of rows) {
     B.block(`${name} board`, top, [-X - overU, q.a0, zt], [X + overU, q.a1, H], { groups: topGroups, rip: q.rip, ripCuts: q.rip ? 1 : 0, visible: 'upper', ...(glued ? { glued: true } : {}), remark: 'round over the edges' });
     const lo = Math.max(q.a0 + 16, -yi + 12), hi = Math.min(q.a1 - 16, yi - 12);
-    for (const u of us) for (const [v, du] of hi - lo >= 20 ? [[lo, -12], [hi, 12]] : [[(lo + hi) / 2, -14], [(lo + hi) / 2, 14]]) if (hi > lo - 8) B.screw([u + du, v, zt - 45], [0, 0, 1], { through: 45, receive: t, insertion: ins, type: screwType(45 + ins, outside), label: 'top bearer–top board (from below)' });
+    for (const u of us) for (const [v, du] of hi - lo >= 20 ? [[lo, -12], [hi, 12]] : [[(lo + hi) / 2, -14], [(lo + hi) / 2, 14]]) if (hi > lo - 8) {
+      if (moves && Math.abs(v) > 100) slot(u + du, v);
+      B.screw([u + du, v, zt - 45], [0, 0, 1], { through: 45, receive: t, insertion: ins, type: screwType(45 + ins, outside), label: 'top bearer–top board (from below)' });
+    }
   }
   if (glued) b.glue(rows.length - 1);
   b.end();
@@ -48,10 +60,4 @@ export function slattedShelf({ b, A, X, Y, yi, outside = false }, zt) {
     for (const c of cleats) for (const u of [q.a0 + 16, q.a1 - 16]) c.lower(u, { receive: T, label: 'slat–cleat (from below)' });
   }
   b.end();
-}
-
-/** Castors with brake under the four legs; the frame then starts at z0 = CASTOR. */
-export const CASTOR = 129;
-export function legCastors(b, { u, v }) {
-  for (const x of [-1, 1]) for (const y of [-1, 1]) b.hardware({ id: 'castor100', pos: [x * u, y * v, CASTOR], n: [0, 0, -1], as: [1, 0, 0], size: [70, 70, 4], colour: '#8a8d91', label: 'swivel castor Ø100 with brake', explanation: 'under the leg, 4 screws 6 × 60 in pre-drilled holes' });
 }

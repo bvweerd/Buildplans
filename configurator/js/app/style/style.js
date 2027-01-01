@@ -49,8 +49,9 @@ const apart = (/** @type {string} */ a, /** @type {string} */ b) => { const [p, 
  */
 export function dress(design, params, style, cat, compute) {
   const now = { ...defaultParams(design), ...params }, out = { ...now };
-  const used = PARTS.filter((id) => style[id] && applies(design, id, now) && offered(design, id, cat).length);
-  for (const id of /** @type {const} */ (['pulls', 'finish'])) if (used.includes(id) && offered(design, id, cat).includes(style[id])) out[id] = style[id];
+  const used = PARTS.filter((id) => style[id] && applies(design, id, now)
+    && (id === 'leg' || id === 'apron' ? offered(design, id, cat).length : offered(design, id, cat).includes(style[id])));   // a size has a nearest one, a finish has not
+  for (const id of /** @type {const} */ (['pulls', 'finish'])) if (used.includes(id)) out[id] = style[id];
   const sizes = /** @type {('leg' | 'apron')[]} */ (used.filter((id) => id === 'leg' || id === 'apron'));
   if (!sizes.length) return { params: out, swaps: [], used };
   const had = new Set(faults(compute(now)));

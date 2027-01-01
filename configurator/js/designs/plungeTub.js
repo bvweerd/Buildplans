@@ -3,7 +3,8 @@
 import { axes, distribution } from '../blocks/basis.js';
 import { legFrame } from '../blocks/legFrame.js';
 import { finishParameter, fixMatParameter, number } from '../blocks/parameters.js';
-import { TUB, tubRim, tubSteps, tubWall } from '../blocks/tubSurround.js';
+import { evenLaths } from '../blocks/postBox.js';
+import { TUB, tubCorners, tubSteps, tubWall } from '../blocks/tubSurround.js';
 import { template } from '../language.js';
 
 const { S, R, BT, ST, OVER, GOING } = TUB;
@@ -34,8 +35,8 @@ export default {
     const t = p.tank === 'ibc' ? { ...IBC, tubHeight: p.cutHeight } : p;
     const Tx = t.tubLength / 2, Ty = t.tubWidth / 2, TH = t.tubHeight, Xi = Tx + ROOM, Yi = Ty + ROOM, Xo = Xi + S, Yo = Yi + S;
     const H = TH + UNDER + ST, hf = H - ST, xo = Xo + BT + OVER, yo = Yo + BT + OVER;
-    const k = { p, b, Tx, Ty, TH, Xi, Yi, Xo, Yo, xo, yo, H, hf, hw: hatchWidth(p.hatch === 'rear' ? Xo + BT : Yo), rim: RIM, xc: -xo + p.stepWidth / 2, floor: p.tank === 'ibc' ? PALLET + 10 : 10 };
-    walls(k); tubRim(k); tank(k); lid(k);
+    const k = { p, b, Tx, Ty, TH, Xi, Yi, Xo, Yo, xo, yo, H, hf, hw: hatchWidth(p.hatch === 'rear' ? Xo + BT : Yo), rim: RIM, riser: 215, xc: -xo + p.stepWidth / 2, floor: p.tank === 'ibc' ? PALLET + 10 : 10 };
+    walls(k); tank(k); lid(k);
     const n = tubSteps(k);
     if (p.withBench) bench(k);
     const litres = Math.round(((2 * Tx - 60) * (2 * Ty - 60) * (TH - k.floor - FREE)) / 1e6 / 10) * 10;
@@ -55,7 +56,7 @@ function hatchWidth(half) {
 
 /** Four framed walls with a hatch at the tap; insulation between the studs. */
 function walls(k) {
-  const { b, p, Xi, Yi, Xo, Yo, hf } = k;
+  const { b, p, Yi, Xo, Yo, hf } = k;
   const wall = (/** @type {any} */ A, /** @type {any} */ o) => {
     const studs = [...tubWall(k, A, o)].sort((x, y) => x - y);
     if (p.insulation) for (let i = 1; i < studs.length; i++) {
@@ -66,13 +67,13 @@ function walls(k) {
   };
   for (const s of [-1, 1]) {
     const rear = s > 0 && p.hatch === 'rear';
-    wall(axes(b, { o: [0, s * Yo, 0], u: [1, 0, 0], v: [0, s, 0] }), { u0: -Xo, u1: Xo, b0: -Xo - BT, b1: Xo + BT, hatch: rear, name: rear ? 'Long wall with hatch' : 'Long wall' });
+    wall(axes(b, { o: [0, s * Yo, 0], u: [1, 0, 0], v: [0, s, 0] }), { u0: -Xo, u1: Xo, b0: -Xo - BT, b1: Xo + BT, hatch: rear, ends: true, name: rear ? 'Long wall with hatch' : 'Long wall' });
   }
   for (const s of [-1, 1]) {
     const on = p.hatch === (s < 0 ? 'left' : 'right');
     wall(axes(b, { o: [s * Xo, 0, 0], u: [0, 1, 0], v: [s, 0, 0] }), { u0: -Yi, u1: Yi, b0: -Yo, b1: Yo, hatch: on, name: on ? 'Side wall with hatch' : 'Side wall' });
-    for (const e of [-1, 1]) for (const z of [R + 60, hf / 2, hf - R - 60]) for (const dx of [-9, 9]) b.screw({ pos: [s * (Xi + S / 2) + dx, e * Yo, z + dx], dir: [0, -e, 0], through: S, receive: 600, insertion: 55, type: 'structuralScrew5', label: 'corner: stud–stud (before the last boards)' });
   }
+  tubCorners(k);
   if (p.insulation) b.article('eps50', Math.ceil(((4 * (Xo + Yo) * (hf - 2 * R) + 4 * k.xo * k.yo) * 1.08) / 1e6), 'between the studs of the walls and under the lid, cut to a tight fit');
 }
 
@@ -98,7 +99,7 @@ function tank({ b, p, Tx, Ty, TH, floor }) {
  * Lid in two halves: boards from front to rear on three ledges. At the rear a tongue grips under the rim; at the front the
  * right half is locked, and its cover lath over the seam holds the left half down.
  */
-function lid({ b, p, xo, yo, H, hf }) {
+function lid({ b, p, Xo, xo, yo, H, hf }) {
   const xi = xo - RIM - 8, yi = yo - RIM - 8, xl = xo - RIM + 45, t = ST;             // xl: on 45 mm of the rim at the sides
   b.newUnit();
   for (const s of [-1, 1]) {
@@ -107,12 +108,13 @@ function lid({ b, p, xo, yo, H, hf }) {
     const ledges = [
       { name: 'Lid ledge', size: '45x45', v0: -yi, w: 45, h: 45 }, { name: 'Lid ledge', size: '45x45', v0: -22, w: 45, h: 45 }, { name: 'Rear lid ledge', size: '28x70', v0: yi - 70, w: 70, h: 28 }];
     for (const l of ledges) A.block(l.name, l.size, [14, l.v0, H - l.h], [xi, l.v0 + l.w, H]);
-    A.block('Lid tongue', '22x95', [60, yi + 28 - 95, H - 50], [xi - 40, yi + 28, H - 28], { remark: 'sticks out 20 mm under the rim; round over the top of that edge' });
     for (const q of distribution(2, xl, 120, 3, 'equal')) {
       A.block('Lid board', '28x120', [q.a0, -yo, H], [q.a1, yo, H + t], { rip: q.rip, ripCuts: 1, visible: 'upper', remark: 'round over the edges; planed side up' });
       const lo = Math.max(q.a0, 14) + 16, hi = Math.min(q.a1, xi) - 14;
       if (hi > lo + 15) for (const l of ledges) for (const u of [lo, hi]) A.screw([u, l.v0 + l.w / 2 + (u === lo ? -9 : 9), H - l.h], [0, 0, 1], { through: l.h, receive: t, insertion: 20, type: l.h > 30 ? 'structuralScrew5' : 'deckScrew', label: 'ledge–lid board (from below)' });
     }
+    // after the boards: it covers the screws of the rear ledge
+    A.block('Lid tongue', '22x95', [60, yi + 28 - 95, H - 50], [xi - 40, yi + 28, H - 28], { remark: 'sticks out 20 mm under the rim; round over the top of that edge' });
     for (const u of [90, (xi + 20) / 2, xi - 70]) A.screw([u, yi - 35 - 20, H - 50], [0, 0, 1], { through: 22, receive: 28, insertion: 24, type: 'deckScrew', label: 'tongue–rear lid ledge (from below)' });
     if (p.insulation) for (const [v0, v1] of [[-yi + 47, -24], [25, yi - 72]]) b.cladding({ name: 'Insulation', poly: [A.p(14, v0, H - 50), A.p(xi, v0, H - 50), A.p(xi, v1, H - 50), A.p(14, v1, H - 50)], n: [0, 0, 1], as: [1, 0, 0], t: 49, colour: '#eef1f2' });
     if (s > 0) {
@@ -123,9 +125,10 @@ function lid({ b, p, xo, yo, H, hf }) {
     b.end();
   }
   // lock: block under the rim so the hasp lies on timber all the way
-  const u = 190;
-  b.block({ name: 'Lock block', section: '22x95', min: [u - 60, -yo + 1, hf - 95], max: [u + 60, -yo + 1 + BT, hf], remark: 'screwed from inside, before the frame stands round the tank' });
-  for (const d of [-42, 42]) b.screw({ pos: [u + d, -yo + OVER + BT + S, hf - R / 2], dir: [0, -1, 0], through: S + BT, receive: BT, insertion: 15, type: 'structuralScrew5', label: 'top rail–lock block (from inside)' });
+  // in front of a seam between two wall boards, so each bolt goes through the middle of a board
+  const laths = evenLaths(-Xo - BT, Xo + BT, 95, 8), seam = laths.u.map((x) => x - laths.gap / 2).slice(1), u = seam.reduce((m, x) => (Math.abs(x - 190) < Math.abs(m - 190) ? x : m));
+  b.block({ name: 'Lock block', section: '22x95', min: [u - 90, -yo + 1, hf - 95], max: [u + 90, -yo + 1 + BT, hf], remark: 'bolted right through the wall, before it stands beside the tank' });
+  for (const d of [-1, 1].map((x) => (x * (95 + laths.gap)) / 2)) b.bolt({ pos: [u + d, -yo + 1, hf - 50], dir: [0, 1, 0], clamp: S + 2 * BT, d: 8, label: 'lock block–top rail (nut inside)' });
   b.hardware({ id: 'hasp', pos: [u, -yo, H - 22], n: [0, -1, 0], as: [0, 0, 1], size: [96, 35, 4], label: 'hasp of the lid', explanation: 'strap on the edge of the lid, staple on the lock block under the rim' });
   b.article('padlock', 1, 'always locked when nobody bathes; the key hangs where a child cannot reach it');
 }
@@ -181,11 +184,12 @@ function texts(k, n, litres) {
   b.size('upper', [-xo, 0, 0], [xo, 0, 0], 'h', 'lower', 0);
   if (p.withBench) b.size('front', [xo, 0, 0], [xo, 0, BENCH], 'v', 'right', 0);
   if (p.tank === 'ibc') b.step('Mark the height round the cage and saw the tubes with an angle grinder and the plastic with a jigsaw (goggles, gloves). File every edge and push the slit hose over it. Wash the tank twice and test the tap with water.');
-  b.step('Assemble the four wall frames flat: studs between the rails, 600 mm apart, and two studs beside the hatch. Screw the wall boards on from inside, then press the insulation between the studs.');
-  b.step('Put the four walls together beside the tank: first the corner screws, then the last boards, the lock block and the mitred rim from below. You cannot reach these screws any more when the tank is inside.');
-  b.step('Set the empty tank on the base, level, with its tap where the hatch comes. Lift the finished surround over it with three or four people.');
+  b.step('Set the empty tank on the base with two people, level, with its tap where the hatch comes.');
+  b.step('Assemble the four walls flat on the floor: studs on the bottom rail, 600 mm apart, the header on the two studs beside the hatch, then the top rail. Screw on the wall boards from inside, except the corner boards of the long walls.');
+  b.step('Screw the mitred rim board on each wall from below through the top rail; over the hatch through holes Ø12 in the header. Bolt the lock block on the front wall and press the insulation between the studs. Behind the walls there is no room for a drill once they stand round the tank.');
+  b.step('Stand the walls round the tank with two people: first the long ones, then slide the side walls between them until the mitres close. Screw the corners together from outside, and then the corner boards over these screws.');
   b.step('Assemble the hatch, set its lower ledge on the bottom rail and fix it with four screws with washers.');
-  b.step('Assemble the two halves of the lid upside down. Lay them on: first the tongue under the rim at the back, then the front down; the left half first, because the cover lath of the right half holds it. Fit the hasp and try whether you can lift either half when it is locked.');
+  b.step('Assemble the two halves of the lid upside down: boards, ledges, and the tongue last, over the screws of the rear ledge. Lay them on: first the tongue under the rim at the back, then the front down; the left half first, because the cover lath of the right half holds it. Fit the hasp and try whether you can lift either half when it is locked.');
   b.step('Assemble the steps: legs and bearers, risers and side boards from inside, then the treads from below. Bolt the handrail posts and screw the rail to them.');
   if (p.withBench) b.step('Bolt the rails of the bench to its legs, add the end rails and screw the seat boards on from below.');
 }

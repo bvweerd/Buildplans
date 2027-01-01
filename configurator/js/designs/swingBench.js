@@ -63,7 +63,8 @@ function strengthAndInfo(p, b, k) {
   const perChain = ((1600 + 400) * 2) / 4 / 10;
   b.infoLine('Load per chain', `± ${Math.round(perChain)} kg (2 people, dynamic ×2) – chain max 320 kg`);
   if (!p.withFrame) b.message('warning', `Hang from an existing beam: it must be able to carry ± ${Math.round(perChain * 4)} kg (dynamic). Two eye bolts M12 through the beam (not screwed into it), ${Math.round(2 * xKett)} mm apart.`);
-  if (p.withFrame) b.message('warning', 'Safety: anchor the posts (ground spikes or on footings), check chains and eye bolts every spring, and keep 2 m clear space in front of and behind the swing.');
+  if (p.withFrame) b.article('groundPeg', 4, 'one beside the foot of every post, driven in and screwed on');
+  if (p.withFrame) b.message('warning', 'Safety: anchor the posts (ground pegs or on footings), check chains and eye bolts every spring, and keep 2 m clear space in front of and behind the swing.');
 
   // ================= sizes =================
   if (p.withFrame) b.size('front', [-Xbalk, 0, Hb + 195], [Xbalk, 0, Hb + 195], 'h', 'upper', 0);
@@ -85,7 +86,7 @@ function strengthAndInfo(p, b, k) {
     b.step('Cut the posts: both ends parallel at the splay angle. Cut one, check it, and use it as a template. Also cut the ends of the cross rail and head rail at the same angle.');
     b.step('For each A-frame lay two posts on the ground, lay the cross rail and head rail on them (dimensions from the drawing) and drill Ø11 for the carriage bolts. Bolt the centre post on the inside against both rails.');
     b.step('Cut the bottom corners of the top beam ends at an angle and screw the two beam parts together (structural screws, staggered). Stand the A-frames up (with help!), lay the beam on them and fix it on each A-frame with 4 countersunk screws 8 mm from above (in head rail and post tops). Place the knee braces between centre post and beam and screw them through the knee brace into centre post and beam.');
-    b.step('Anchor the posts. Drill Ø13 through the top beam for the eye bolts, directly above the seat rails.');
+    b.step('Drive a ground peg in beside the foot of every post and screw it on. Drill Ø13 through the top beam for the eye bolts, directly above the seat rails.');
   }
   b.step('Build the bench: seat rails with back supports and arm posts (carriage bolts), long rails, then seat and back boards. Screw the armrests onto the arm posts and against the back supports.');
   b.step('Drill Ø13 vertically through the seat rails in front of the seat and horizontally through the back supports (± 110 mm above the seat) and Ø16 through the armrests where the chains pass through (position: see armrest part drawing). Eye bolts with washer and nut; chains in a V to a carabiner, one chain to the beam. Adjust seat height and angle with the chain length.');

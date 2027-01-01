@@ -33,9 +33,9 @@ export default {
     b.size('front', [-X, 0, 0], [-X, 0, H], 'v', 'left', 0);
     b.size('side', [0, -Y, 0], [0, Y, 0], 'h', 'lower', 0);
     b.step('Cut the legs and rails; drill the bolt holes in the long rails and legs together.');
-    b.step('Bolt the long rails to the legs, screw the end rails on and check the diagonals.');
+    b.step('Bolt the long rails to the legs, screw the end rails on and check the diagonals. Glue and screw the cross cleats on the end rails and on the two outer bearers now: later there is no room for the screwdriver.');
     b.step('Screw the bearers between the long rails with a pan as the gauge: 5 mm play in both directions.');
-    b.step('Glue and screw the corner cleats, tops flush, and screw the boards on from below.');
+    b.step('Glue and screw the cleats on the long rails, tops flush, and screw the boards on from below.');
     b.step('Oil the timber, let it dry, hang the pans and lay the cross bar over the front pan.');
   },
 };

@@ -95,7 +95,7 @@ does not protect it. `/galerij/` redirects to `/gallery/`.
   project a page shows: a reload keeps it, a link or another design leaves it. Own offcuts are not part of a project.
 - **Stock** (`app/stock/`): a list of bookings (in, out), each with an id of its own; the present stock is their sum, so bookings of
   two tabs or devices join in any order (`exportData`, `importData`, `onChange` in `store.js`). Undo is a booking too, with an id that
-  follows from the one it takes back. The text box for offcuts is the timber of the same stock. `items.js` is pure: `bookBuilt` takes off
+  follows from the one it takes back. The text box for offcuts is the timber of the same stock. It books only what somebody changes in it (`typing.js`). `items.js` is pure: `bookBuilt` takes off
   what a design used and puts its offcuts back, `toBuy` says what is still missing. The cutting plan gets `store.plan()`.
 - **Matching furniture** (`app/style/`): one style (legs, apron, handles, finish), kept as `style` in the storage. `style.js` is pure:
   `dress` puts it on a design through the settings that design already has, and takes the nearest leg or apron size when the one of the

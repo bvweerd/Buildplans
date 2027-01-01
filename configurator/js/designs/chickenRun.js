@@ -7,7 +7,7 @@
 // guide for room; welded mesh, a ground apron and latches a fox cannot lift are the usual advice against predators.
 import { axes } from '../blocks/basis.js';
 import { framedPanelDoor } from '../blocks/door.js';
-import { DEEP, eavesMesh, endWall, longWall, mesh, PH, roof, S, SLOPE, Z0 } from '../blocks/meshRun.js';
+import { DEEP, doorBatten, eavesMesh, endWall, longWall, mesh, PH, roof, S, SLOPE, Z0 } from '../blocks/meshRun.js';
 import { finishParameter, fixMatParameter, number, snowParameter, windParameter, WIND_QP } from '../blocks/parameters.js';
 import { studs } from '../blocks/smallWall.js';
 import { rad } from '../core/geo.js';
@@ -52,12 +52,15 @@ export default {
 function door(k) {
   const { b, L } = k;
   const A = axes(b, { o: [L + S, 0, 0], u: [0, 1, 0], v: [-1, 0, 0] });
-  const u0 = -DOOR / 2 - 30, u1 = DOOR / 2 + 30, z0 = Z0 + 5, z1 = Z0 + DOOR_TOP + 30;
+  const u0 = -DOOR / 2 - 15, u1 = DOOR / 2 + 15, z0 = Z0 + 5, z1 = Z0 + DOOR_TOP + 30;
+  b.begin('Battens beside the opening', 'beside the door, as thick as the door: for the hinges and the hasp');
+  for (const s of [-1, 1]) doorBatten(k, { x: L, out: 1, s, edge: s * u1, z1, half: DOOR / 2 });
+  b.end();
   b.begin('Door', 'braced frame with mesh on the outside, over the door studs, which are its stop');
   const { rails } = framedPanelDoor(A, { u0, u1, z0, z1, v: 0, size: '45x70' });
-  for (const [r0, r1] of rails) b.hardware({ id: 'teeHinge', pos: A.p(u0 + 150, 0, (r0 + r1) / 2), n: [1, 0, 0], as: [0, 1, 0], hingeAxis: [0, 0, 1], pin: A.p(u0, 0, (r0 + r1) / 2), size: [300, 40, 3], label: 'T-hinge', explanation: 'door: short leaf round the corner onto the door stud' });
-  b.hardware({ id: 'hasp', pos: A.p(u1 - 40, 0, 1100), n: [1, 0, 0], as: [0, 1, 0], size: [80, 40, 4], label: 'hasp', explanation: 'door closed with a carabiner' });
-  b.hardware({ id: 'towerBolt', pos: A.p(u1 - 40, S, 1100), n: [-1, 0, 0], as: [0, 1, 0], size: [70, 30, 8], label: 'sliding bolt', explanation: 'on the inside, so the door stays shut while you are in the run' });
+  for (const [r0, r1] of rails) b.hardware({ id: 'teeHinge', pos: A.p(u0 + 150, 0, (r0 + r1) / 2), n: [1, 0, 0], as: [0, 1, 0], hingeAxis: [0, 0, 1], pin: A.p(u0, 0, (r0 + r1) / 2), size: [300, 40, 3], label: 'T-hinge', explanation: 'door: short leaf on the batten beside it' });
+  b.hardware({ id: 'hasp', pos: A.p(u1 - 15, 0, 1100), n: [1, 0, 0], as: [0, 1, 0], size: [100, 40, 4], label: 'hasp', explanation: 'eye on the batten; door closed with a carabiner' });
+  b.hardware({ id: 'towerBolt', pos: A.p(DOOR / 2 - 40, S, 1100), n: [-1, 0, 0], as: [0, 1, 0], size: [70, 30, 8], label: 'sliding bolt', explanation: 'on the inside, into a hole Ø12 in the door stud: the door stays shut while you are in the run' });
   b.hardware({ id: 'pullHandle', pos: A.p(u1 - 35, 0, 1000), n: [1, 0, 0], as: [0, 0, 1], size: [150, 25, 4], label: 'handle' });
   b.article('carabiner', 1, 'through the eye of the hasp: a fox or a marten does not lift it');
   b.end();
@@ -121,7 +124,8 @@ function report(k) {
   if (each > 180) b.message('error', 'The wind lifts this roof more than the footings hold: choose a smaller run, a more sheltered place or a mesh roof.');
   // one footing Ø200 × 600 with the soil on it holds about 90 kg; more: a wider one with twice the concrete
   const wide = each > 90;
-  b.article('concreteFooting', (wide ? 4 : 2) * xs.length, wide ? 'two sets of concrete per stud: footings Ø300, top 50 mm above the ground' : 'under every stud of the long walls, top 50 mm above the ground');
+  if (wide) b.article('concreteBag', 4 * 2 * xs.length, 'holes Ø300 under the studs, no form tube; top 50 mm above the ground');
+  else b.article('concreteFooting', 2 * xs.length, 'under every stud of the long walls, top 50 mm above the ground');
   const area = (L * 2 * h) / 1e6, snow = Math.round((Number(p.snow) * 0.8 * m2 * 100) / 10) * 10;
   b.infoLine('Outside dimension (L × W × H)', `${x1 - k.x0} × ${Math.round(k.y1 - k.y0)} × ${Math.round(zr(k.y0) + k.hv + PH + 20)} mm (frames ${L} × ${2 * h} mm)`);
   b.infoLine('Run', template('{m2} m², {h} mm high at the low side', { m2: area.toFixed(1), h: p.height }));
@@ -142,6 +146,6 @@ function report(k) {
   b.step('Make the two long walls flat on the ground: rails, studs, halfway rails and braces. Screw a ground anchor with a bolt through its lowest hole to the outside of every stud, staple the mesh on and stand the walls over the holes on temporary struts.');
   b.step('Fit the two end walls between them, check for square and level, then fill the holes with concrete round the ground anchors and let it harden for a week.');
   b.step('Lay the rafters over the studs, the purlins across them, then the roof sheet or mesh.');
-  b.step('Staple the mesh on the end walls, lay the ground strip flat outside and pin it, hang the door and fit hasp, bolt and handle.');
+  b.step('Staple the mesh on the end walls, lay the ground strip flat outside and pin it. Screw the battens beside the door opening over the mesh, hang the door between them and fit hasp, bolt and handle.');
   if (p.passage) b.step('Build the passage, push it between the posts of the hen house to its mesh and screw it to the end studs of the run.');
 }

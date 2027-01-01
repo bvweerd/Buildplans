@@ -3,8 +3,10 @@
 import { bevelledSurface } from '../../blocks/basis.js';
 import { fits } from '../../blocks/beam.js';
 import { deck, deckLevels, joistLine } from '../../blocks/deck.js';
+import { footings } from '../../blocks/footings.js';
 import { finishParameter, number, snowParameter, WIND_QP, windParameter } from '../../blocks/parameters.js';
 import { reportPermit, reportPreliminary } from '../../blocks/permit.js';
+import { doorstepMessage } from '../../blocks/stairs.js';
 import { norm, rad } from '../../core/geo.js';
 import { driftShape, footingSide, uplift } from '../../core/loads.js';
 import { shopGrade } from '../../core/strength.js';
@@ -52,36 +54,50 @@ function calculate(p) {
   const qb = q * (D / 2 + OV), beamFor = (m) => sizes.find((h) => fits(h - 90 * tan, 90, (W - PW) / m, qb, 1.5, { grade: shopGrade(h, T, true) })), least = Math.ceil((W - PW) / 2200);
   const fields = [least, least + 1, least + 2].find(beamFor) ?? least + 2, HB = beamFor(fields), xP = Array.from({ length: fields + 1 }, (_, i) => -X + PW / 2 + (i * (W - PW)) / fields), field = xP[1] - xP[0];
   const onDeck = p.floor === 'deck', zF = onDeck ? p.floorHeight : 100, zb = zF + p.clearHeight, hv = (hS ?? 220) / C, yo = -D + 2.5, y1 = yo + 90;
-  const zU = (y) => zb + (HB ?? 220) + (y - y1) * tan, zR = (y) => zU(y) + hv;
-  return { b: null, p, n, W, X, D, C, S, tan, mu, snow, q, qb, seams, xs, s, half, twin, span, hS: hS ?? 220, HB: HB ?? 220, field, xP, onDeck, zF, zb, zP: onDeck ? 50 : 110, yo, y1, zU, zR, hv, ok: !!hS && !!HB };
+  const zU = (y) => zb + (HB ?? 220) + (y - y1) * tan, zR = (y) => zU(y) + hv, HL = [170, 195, 220].find((h) => h >= hv) ?? 220;
+  return { b: null, HL, zL: zR(-T) - HL, p, n, W, X, D, C, S, tan, mu, snow, q, qb, seams, xs, s, half, twin, span, hS: hS ?? 220, HB: HB ?? 220, field, xP, onDeck, zF, zb, zP: onDeck ? 50 : 110, yo, y1, zU, zR, hv, ok: !!hS && !!HB };
 }
 
 /** Timber floor between the posts, or the slab by others; posts on their bases. */
 function floor(k) {
-  const { b, p, X, D, onDeck, zF, zP, zb, xP } = k;
+  const { b, p, X, D, onDeck, zF, xP } = k;
   if (onDeck) {
     const x0 = -X + PW, x1 = X - PW, K = deckLevels(b, { H: zF, board: '28x120', joist: '45x145' }), xj = joistLine(x0, x1);
-    deck(b, { x0, x1, y0: -D + PW, y1: -50, H: zF, board: '28x120', gap: 5, K, xj, edgePairs: true });
-    k.xj = xj; k.K = K;
-    // sill rails between the posts: the glass stands on them
-    for (let i = 0; i + 1 < xP.length; i++) sill(k, [xP[i] + PW / 2, xP[i + 1] - PW / 2], null);
-    if (p.sides === 'glass') for (const s of [-1, 1]) sill(k, [-D + PW, -T], s);
+    deck(b, { x0, x1, y0: -D + PW, y1: -50, H: zF, board: '28x120', gap: 5, K, xj, edgePairs: true, beforeBoards: () => {
+      k.xj = xj; k.K = K;
+      posts(k);
+      // sill rails between the posts: the glass stands on them. Their screws are out of reach under the boards
+      for (let i = 0; i + 1 < xP.length; i++) sill(k, [xP[i] + PW / 2, xP[i + 1] - PW / 2], null);
+      if (p.sides === 'glass') for (const s of [-1, 1]) sill(k, [-D + PW, -T], s);
+    } });
   } else b.cladding({ name: 'Concrete slab (by others)', poly: [[-X - 20, -D - 20, 0], [X + 20, -D - 20, 0], [X + 20, 0, 0], [-X - 20, 0, 0]], n: [0, 0, 1], as: [1, 0, 0], t: zF, colour: '#a9a7a1', kg: 0 });
+  if (!onDeck) posts(k);
+}
+
+/** Posts on their bases and the studs on the facade that carry the ends of the ledger. */
+function posts(k) {
+  const { b, X, D, onDeck, zP, zb, xP, zL } = k;
   for (const x of xP) {
     b.block({ name: 'Post', section: '95x95', groups: ['pressureTreated'], min: [x - PW / 2, -D, zP], max: [x + PW / 2, -D + PW, zb], remark: 'straight under the front beam' });
     b.hardware({ id: 'postShoe96', pos: [x, -D + PW / 2, zP], n: [0, 0, -1], as: [1, 0, 0], size: [95, 95, 6], colour: '#555', label: 'post base', explanation: onDeck ? 'cast in the concrete footing, 50 mm above ground' : 'on the slab, anchored as the structural engineer says' });
     if (onDeck) b.cladding({ name: 'Concrete footing', poly: [[x - 125, -D - 78, 0], [x + 125, -D - 78, 0], [x + 125, -D + 172, 0], [x - 125, -D + 172, 0]], n: [0, 0, 1], as: [1, 0, 0], t: 44, colour: '#b9b6ae', kg: 0 });
   }
-  if (onDeck) b.article('concreteFooting', xP.length, 'footings under the posts, below the frost line');
+  for (const s of [-1, 1]) {
+    const x0 = Math.min(s * X, s * (X - PW));
+    b.block({ name: 'Wall stud', section: '45x95', groups: ['pressureTreated'], min: [x0, -T, zP], max: [x0 + PW, 0, zL], remark: 'against the house, carries the end of the ledger' });
+    for (let i = 0; i < 4; i++) b.hole({ pos: [x0 + PW / 2, -T, zP + 200 + (i * (zL - zP - 400)) / 3], dir: [0, 1, 0], d: 10, L: T, label: 'wall screw 10 × 140 with washer (in the studs of the house)' });
+  }
 }
 
 /** Double sill rail along the front (side null) or on side −1/1, on hidden brackets at the posts. */
 function sill(k, [a, e], side) {
   const { b, X, D, zF, K, xj } = k, z0 = zF - 145, P = (u, v, z) => (side ? [side * (X - 5 - v), u, z] : [u, -D + 5 + v, z]), box = (v0, v1) => { const q0 = P(a, v0, z0), q1 = P(e, v1, zF); return { min: q0.map((v, i) => Math.min(v, q1[i])), max: q0.map((v, i) => Math.max(v, q1[i])) }; };
   const inw = side ? [-side, 0, 0] : [0, 1, 0];
+  b.begin('Sill rails', 'two planks screwed together before they go between the posts');
   for (const v of [0, T]) b.block({ name: 'Sill rail', section: '45x145', groups: ['pressureTreated'], ...box(v, v + T), remark: 'double; the sliding glass stands on it' });
   const n = Math.max(2, Math.ceil((e - a) / 500) + 1);
   for (let i = 0; i < n; i++) for (const dz of [35, 110]) b.screw({ pos: P(a + 90 + (i * (e - a - 180)) / (n - 1), 90, z0 + dz), dir: inw.map((v) => -v), through: T, receive: T, insertion: 35, type: 'structuralScrew5', label: 'sill rail–sill rail' });
+  b.end();
   // through the rim or the outer joist of the floor into sill rail and posts, before the boards are laid
   const m = Math.max(2, Math.ceil((e - a) / 500) + 1), free = (u) => (side || !xj.some((x) => Math.abs(x - u) < 50) ? u : u + 80);
   const inner = side ? [] : [a - 47, e + 47].filter((u) => Math.abs(u) < X - PW - 20);
@@ -93,7 +109,7 @@ function sill(k, [a, e], side) {
 
 /** Front beam on the posts, ledger on the wall and the rafters between them. */
 function frame(k) {
-  const { b, p, X, D, tan, yo, y1, zb, HB, hv, zU, zR, xs, xP } = k, up = [0, 0, T * tan], KV = { groups: ['structural'] };
+  const { b, p, X, D, tan, yo, y1, zb, HB, HL, zL, zU, zR, xs, xP } = k, up = [0, 0, T * tan], KV = { groups: ['structural'] };
   b.begin('Front beam', 'two planks screwed together');
   for (const i of [0, 1]) {
     const y = yo + i * T, h = zU(y + T) - zb;
@@ -107,10 +123,10 @@ function frame(k) {
     b.screw({ pos: [x - 20, -D + PW, zb - 45], dir: [0, -0.5, 0.866], through: 52, receive: 145, insertion: 60, type: 'structuralScrew6', label: 'post–front beam (at an angle)' });
     b.screw({ pos: [x + 20, -D + PW, zb - 45], dir: [0, -0.5, 0.866], through: 52, receive: 145, insertion: 60, type: 'structuralScrew6', label: 'post–front beam (at an angle)' });
   }
-  const HL = [170, 195, 220].find((h) => h >= hv) ?? 220, zT = zR(-T), zL = zT - HL;
-  Object.assign(k, { HL, zL });
+  const zT = zR(-T);
   b.block({ name: 'Ledger', section: `45x${HL}`, ...KV, min: [-X, -T, zL], max: [X, 0, zT], remark: 'in the load-bearing studs of the house or in masonry, never only in the cladding' });
   const nH = Math.ceil((2 * X - 200) / 600) + 1;
+  b.article('ledgerScrew', 2 * nH + 8, 'ledger and wall studs to the studs of the house');
   for (let i = 0; i < nH; i++) for (const z of [45, HL - 45]) { let x = -X + 100 + (i * (2 * X - 200)) / (nH - 1); if (xs.some((r) => Math.abs(r - x) < 70)) x += x > 0 ? -90 : 90; b.hole({ pos: [x, -T, zL + z], dir: [0, 1, 0], d: 10, L: T, label: 'wall screw 10 × 140 with washer (in the studs of the house)' }); }
   const ends = xs.map((x) => rafter(k, x));
   // boards on edge between the rafters close the gap above the front beam
@@ -159,13 +175,11 @@ function roof(k) {
   b.article('dripFlashing', Math.ceil((2 * X + 40) / 100) / 10, 'flashing against the wall, upstand behind the cladding of the house');
 }
 
-/** Side walls: stud on the facade, head rail, multiwall triangle with a ventilation grille above it. */
+/** Side walls: head rail, multiwall triangle with a ventilation grille above it. */
 function sides(k) {
-  const { b, X, D, zP, zb, zR } = k, tri = [[-D - 2, zb - 25], [0, zb - 25], [0, zR(0) - 2], [-D - 2, zR(-D - 2) - 2]];
+  const { b, X, D, zb, zR } = k, tri = [[-D - 2, zb - 25], [0, zb - 25], [0, zR(0) - 2], [-D - 2, zR(-D - 2) - 2]];
   for (const s of [-1, 1]) {
-    const xo = s * X, xi = xo - s * PW, x0 = Math.min(xo, xi), face = (y, z) => [xo, y, z];
-    b.block({ name: 'Wall stud', section: '45x95', groups: ['pressureTreated'], min: [x0, -T, zP], max: [x0 + PW, 0, k.zL], remark: 'against the house, carries the end of the ledger' });
-    for (let i = 0; i < 4; i++) b.hole({ pos: [x0 + PW / 2, -T, zP + 200 + (i * (k.zL - zP - 400)) / 3], dir: [0, 1, 0], d: 10, L: T, label: 'wall screw 10 × 140 with washer (in the studs of the house)' });
+    const xo = s * X, face = (y, z) => [xo, y, z];
     // head rail, its outside flush with post and rafter
     const h0 = Math.min(xo, xo - s * T);
     b.block({ name: 'Side head rail', section: '45x95', groups: ['structural'], min: [h0, -D + PW, zb - PW], max: [h0 + T, -T, zb] });
@@ -205,8 +219,9 @@ function checks(k) {
   b.bending({ name: 'Rafter (snow)', L: span, t: hS, w: T, n: k.twin, P: 0.625 * q * s * span, ...own });
   b.bending({ name: 'Front beam (snow)', L: field, t: HB - 90 * tan, w: T, n: 2, P: 0.625 * qb * field, ...own });
   const N = (qb * field) / 1000, qp = WIND_QP[p.wind] ?? 0.55, U = uplift({ qp, cp: 1.3, area: ((field / 1000) * (D / 2 + OV)) / 1000, g: 0.25 });
+  const side = footingSide(N), foot = k.onDeck ? footings(b, xP.length, { N, U }).text : `a foot of at least ${side} × ${side} mm`;
   b.infoLine('Snow on the roof', `${k.snow.toFixed(1)} kN/m² (shape factor ${k.mu.toFixed(1)}: drift against the house${p.houseRoof === 'eaves' ? ' and snow sliding down' : ''})`);
-  b.infoLine('Footings of the posts', `${xP.length} pieces, ± ${N.toFixed(1)} kN down (base plate at least ${footingSide(N)} × ${footingSide(N)} mm) and ${U.toFixed(1)} kN up in a storm`);
+  b.infoLine('Footings of the posts', `${xP.length} pieces, ± ${N.toFixed(1)} kN down (${foot}) and ${U.toFixed(1)} kN up in a storm`);
   b.infoLine('Outside dimension (W × D)', `${Math.round(2 * X)} × ${D} mm (${((2 * X * D) / 1e6).toFixed(1)} m²)`);
   b.infoLine('Height at the wall', `${Math.round(k.zR(0) + 60)} mm above the ground, with the flashing`);
   b.infoLine('Rafters', `${k.twin > 1 ? '2 × ' : ''}45 × ${hS} c/c ${Math.round(s)} mm, front beam 2 × 45 × ${HB}`);
@@ -220,17 +235,20 @@ function texts(k) {
   b.message('info', 'Order the sliding glass as a system with toughened or laminated safety glass, after the frame stands and the openings are measured. The glass does not carry anything: leave the play that the supplier asks under the front beam.');
   b.message('info', 'Room under the eaves: the veranda has to fit under the eaves or against the wall below the windows upstairs; keep every escape window free. Fix the ledger in the load-bearing structure and lead its flashing in behind the cladding of the house, never only sealed on it.');
   b.message('info', 'Unheated room for spring to autumn: keep the door and wall of the house insulated and closed. Ventilate low and high (grilles at the wall, sliding glass ajar) against heat and condensation; do not cover the air intakes, vents or drains of the house.');
+  if (onDeck) doorstepMessage(b, k.zF);
   if (!onDeck) b.message('info', 'The concrete slab is only drawn for the shape and is not in the lists: a structural engineer sizes it for your ground, with a fall away from the house and frost protection.');
   b.message('info', 'Fire: a veranda closer than 8 m to the neighbour\'s building or 4.5 m to the boundary needs a check by the municipality. Electrics are work for a registered electrical installer.', 'permit.fire');
   if (onDeck) b.article('mouseMesh', Math.ceil(((2 * X + 2 * D) * 0.4) / 1000), 'under the floor, against mice');
   b.size('front', [-X, -D, 0], [X, -D, 0], 'h', 'lower', 0);
   b.size('front', [-X, -D, zP], [-X, -D, zb], 'v', 'left', 0);
   b.size('side', [0, -D, 0], [0, 0, 0], 'h', 'lower', 0);
-  b.step(onDeck ? 'Dig and cast the footings to frost-free depth, the post bases level. Build the timber floor between them, its top level with the sill rails.' : 'Let the engineer design the slab and have it cast, with a fall of 1:100 away from the house.');
-  b.step('Open the cladding of the house, find the studs and fix the ledger and the wall studs in them. Tuck the flashing in behind the cladding.');
-  b.step('Set the posts plumb in their bases and prop them; lift the front beam on and screw it to the posts. Check the diagonals.');
+  if (onDeck) b.step('Dig and cast the footings to frost-free depth, the post bases level. Build the frame of the floor: beams, joists and rim, no boards yet.');
+  else b.step('Let the engineer design the slab and have it cast, with a fall of 1:100 away from the house.');
+  b.step('Open the cladding of the house, find the studs and fix the two wall studs in them. Set the posts plumb in their bases and prop them.');
+  if (onDeck) b.step('Screw the sill rails together and set them between the posts, their top level with the floor to come. Screw them from inside the floor frame: under the boards you cannot reach these screws. Then lay the boards of the floor.');
+  b.step('Lift the front beam on the posts and screw it down, check the diagonals. Fix the ledger in the studs of the house and tuck the flashing in behind the cladding.');
   b.step('Lay the rafters from the ledger over the front beam: seams of the sheets exactly on the middle of a rafter. Brackets at both ends, the blocking between them on the front beam, then the crossed straps under the rafters, pulled tight.');
   b.step('Lay the sheets with the UV side up and the channels in the direction of the fall, tape on both ends, 3 mm of play per metre. Cover profiles on the seams, flashing at the wall.');
-  b.step('Side head rails, triangles of multiwall sheet with their grilles, and the sill rails. Paint the timber before the glass goes in.');
+  b.step('Side head rails, triangles of multiwall sheet with their grilles. Paint the timber before the glass goes in.');
   b.step('Measure the openings, order the sliding glass and let it be fitted to the supplier\'s instructions. Gutter and downpipe are not in the lists.');
 }

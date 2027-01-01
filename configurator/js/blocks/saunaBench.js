@@ -1,6 +1,6 @@
 // Sauna benches (bastulavar) on two levels against a wall at y = 0, sticking out to −y, on the floor z = 0: frames of studs, seat slats
 // screwed from below, optional backrest. Used by the loose sauna bench and, through translated(), by the sauna building.
-import { distributeBoards } from './distribute.js';
+import { distributeBoards, screwsAcross } from './distribute.js';
 
 /** p: length, heightUpper, depthUpper, lowerBench, heightLower, depthLower, back. frame: name of the frames. Returns the number of frames. */
 export function saunaBenches(b, p, frame = 'Rafter') {
@@ -42,7 +42,7 @@ export function saunaBenches(b, p, frame = 'Rafter') {
   const laths = (y0, y1, z, name, joistX) => {
     for (const q of distributeBoards(y0, y1, 90, 10)) {
       b.block({ name, visible: 'upper', section: lath, groups: ['saunaRoom'], rip: q.rip, ripCuts: 1, min: [-X, q.a0, z], max: [X, q.a1, z + tl], remark: 'round over edges and end grain' });
-      for (const x of joistX) b.screw({ pos: [x, (q.a0 + q.a1) / 2, z - 70], dir: [0, 0, 1], through: 70, receive: tl, insertion: 20, type: 'structuralScrew5', label: 'seat slat from below (no hot screw head)' });
+      for (const x of joistX) for (const y of screwsAcross(q.a0, q.a1)) b.screw({ pos: [x, Math.max(y, y0 + 47), z - 70], dir: [0, 0, 1], through: 70, receive: tl, insertion: 20, type: 'structuralScrew5', label: 'seat slat from below (no hot screw head)' });
     }
   };
   const joistX = xs.map((x, i) => (i === xs.length - 1 ? x - 22.5 : x + 67.5));
@@ -51,6 +51,7 @@ export function saunaBenches(b, p, frame = 'Rafter') {
   // back: two or more upright laths on the wall with horizontal back slats
   if (p.back) {
     const z0 = Hb + 80, z1 = Hb + 600;
+    b.begin('Back of the benches', 'slats screwed on from behind, before the back goes against the wall');
     for (const x0 of xs) {
       // the back rail stands on the rear leg (behind the seat slats) and goes against the wall
       b.block({ name: 'Back rail (on the wall)', section: '45x45', min: [x0, -45, zLb], max: [x0 + 45, 0, z1] });
@@ -60,8 +61,9 @@ export function saunaBenches(b, p, frame = 'Rafter') {
     }
     for (const q of distributeBoards(z0 + 40, z1, 90, 30)) {
       b.block({ name: 'Back slat', visible: 'front', section: lath, groups: ['saunaRoom'], rip: q.rip, ripCuts: 1, min: [-X, -45 - tl, q.a0], max: [X, -45, q.a1], remark: 'round the edges' });
-      for (const x0 of xs) b.screw({ pos: [x0 + 22.5, 0, (q.a0 + q.a1) / 2], dir: [0, -1, 0], through: 45, receive: tl, insertion: 18, type: 'structuralScrew5', label: 'back slat from behind (before mounting on the wall)' });
+      for (const x0 of xs) for (const zq of screwsAcross(q.a0, q.a1)) b.screw({ pos: [x0 + 22.5, 0, zq], dir: [0, -1, 0], through: 45, receive: tl, insertion: 18, type: 'structuralScrew5', label: 'back slat from behind (before mounting on the wall)' });
     }
+    b.end();
   }
   return n;
 }

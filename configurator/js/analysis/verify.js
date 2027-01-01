@@ -10,9 +10,11 @@
 //  8. a screw does not run partly through air; hinges of one leaf share one axis
 //  9. what opens has a handle; 10. hardware does not stick out of the furniture
 // 11. no board is fixed with a long screw through a high rail (use a corner cleat)
+// 14. the short leaf of a T-hinge lies flat on timber beside the door
 // 12. a weld joins two steel parts and every steel part has one; 13. nothing runs into a bolt
 
 import { dot, sub, add, mul, len, inside, bounds, lineDistance, protrusion, spaceIndex } from '../core/geo.js';
+import { shortLeaf } from '../core/hardwareShape.js';
 import { partsFrom, woodParts, otherShapes, isSteel } from '../core/model.js';
 import { template } from '../language.js';
 
@@ -264,6 +266,18 @@ function crossingsAndHardware(res, k) {
       });
       if (error) message('error', `Check: hinges (${l[0].label}, ${l.length}×, ${g}) are not on one hinge axis – same face and line needed (packer under the hinge that is off).`, 'verify.hingeAxis');
     }
+  }
+  // 14. a door that lies on its frame has nothing beside it at its own thickness: the short leaf then hangs in the air and the
+  // hinge has to be bent. Nine points of the leaf, 4 mm behind its face; more than half have to lie in timber
+  {
+    const off = new Map();
+    for (const e of res.model.hardwareItems ?? []) {
+      if (e.id !== 'teeHinge') continue;
+      const { dir, n, off: beside } = shortLeaf(e), a = e.hingeAxis, p = add(e.pin, mul(n, (e.leaf ? beside ?? 0 : dot(sub(e.pos, e.pin), n)) - 4));   // the pin of a lid hinge lies a knuckle outside the wall
+      const on = [12, 35, 58].flatMap((u) => [-30, 0, 30].map((v) => add(add(p, mul(dir, u)), mul(a, v)))).filter((q) => parts.some((d) => inside(d, q, 0.5)));
+      if (on.length < 5) off.set(e.group, (off.get(e.group) ?? 0) + 1);
+    }
+    for (const [group, n] of off) message('error', template('Check: the short leaf of {n} T-hinge(s) ({group}) does not lie on timber: put a trim or batten as thick as the door beside it.', { n, group }), 'verify.hingeLeaf');
   }
   // 9. what opens (door, lid, flap, drawer, window) has a handle, lever, knob or hand hole
   {

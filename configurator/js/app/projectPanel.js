@@ -54,10 +54,10 @@ export class ProjectPanel {
     this.title(); this.app.flush();
   }
 
-  /** Another tab or device changed projects. @param {boolean} [follow] what is on the screen follows when nothing was changed here */
-  refresh(follow = false) {
+  /** Another tab or device changed projects. What is on the screen follows when nothing was changed here; undo brings it back. */
+  refresh() {
     const r = this.open && this.projects.get(this.open.id);
-    if (follow && r && this.open.base !== undefined && r.link !== this.open.base && this.link() === this.open.shown && !this.same(r.link)) this.takeOver();
+    if (r && this.open.base !== undefined && r.link !== this.open.base && this.link() === this.open.shown && !this.same(r.link)) this.takeOver();
     this.keep(); this.title();
     if (this.dialog.open && !this.renaming) this.drawList();
   }

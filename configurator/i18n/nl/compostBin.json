@@ -25,7 +25,6 @@
 "slightly bevel the top at the front":"bovenkant voor iets afschuinen",
 "the end wall boards cover the ends":"de gavelplanken dekken de uiteinden",
 "the bottom stays open so worms and soil life can get in.":"de onderkant blijft open zodat wormen en bodemleven erbij kunnen.",
-"on a paving slab":"op een stoeptegel",
 "so rain runs off":"zodat regen eraf loopt",
 "a wheelbarrow fits from ± {0}":"een kruiwagen past vanaf ± {0}",
 "first at the back over the full length, then over each wall up to the front of the post.":"eerst achter over de hele lengte, dan over elke wand tot aan de voorkant van de paal.",
@@ -208,6 +207,7 @@
 "hay or straw":"hooi of stro",
 "on a concrete slab {0} × {1} × {2}":"op een betontegel {0} × {1} × {2}",
 "plywood {0} mm of {1} × {2} weighs ± {3} kg":"multiplex {0} mm van {1} × {2} weegt ± {3} kg",
+"Stand the rack level on paving or tiles and screw it to the wall.":"Zet het rek waterpas op bestrating of tegels en schroef het aan de muur.",
 "Scoop every day":"Schep elke dag",
 "With the lid open":"Met het deksel open",
 "Weight that folds":"Gewicht dat meeklapt",
@@ -215,4 +215,5 @@
 "from post to post":"van staander tot staander",
 "for a scoop":"voor een schep",
 "warmed":"verwarmd",
-"rail at the rear":"regel aan de achterkant"}
+"rail at the rear":"regel aan de achterkant",
+"lift it with two people, or scoop half of it out first.":"til hem met twee personen, of schep er eerst de helft uit."}

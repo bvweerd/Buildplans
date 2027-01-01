@@ -21,11 +21,12 @@ export default {
     const H = p.height, X = p.width / 2, c = Math.cos(LEAN), s = Math.sin(LEAN), L = H / c, v0 = T * Math.tan(LEAN), zTray = Math.round(0.45 * L);
     const top = T * c + 2, Y = top + L * s;                              // the inner faces nearly touch at the top
     const k = { p, b, H, X, L, v0, zTray, c, s, Y };
+    let second;
     for (const [i, d] of [-1, 1].entries()) {
       if (i) b.newUnit();
-      frame(k, axes(b, { o: [0, d * Y, 0], u: [1, 0, 0], v: [0, -d * s, c], w: [0, d * c, s] }), i ? 'Second frame' : 'First frame', i === 0 || p.back === 'blackboard');
+      second = frame(k, axes(b, { o: [0, d * Y, 0], u: [1, 0, 0], v: [0, -d * s, c], w: [0, d * c, s] }), i ? 'Second frame' : 'First frame', i === 0 || p.back === 'blackboard');
     }
-    for (const x of [-X + 80, X - 80]) b.hardware({ id: 'hinge75', pos: [x, 0, L * c - T * s + 1], n: [0, 0, 1], as: [1, 0, 0], hingeAxis: [1, 0, 0], size: [75, 40, 2], label: 'hinge 75', explanation: 'over the two top rails' });
+    for (const x of [-X + 80, X - 80]) b.hardware({ id: 'hinge75', leafId: second, pos: [x, 0, L * c - T * s + 1], n: [0, 0, 1], as: [1, 0, 0], hingeAxis: [1, 0, 0], size: [75, 40, 2], label: 'hinge 75', explanation: 'over the two top rails' });
     // the cords between the stiles
     const vc = 0.25 * L, yc = Y - vc * s - (T / 2) * c, zc = vc * c - (T / 2) * s;
     for (const e of [-1, 1]) b.chain([-1, 1].map((d) => [e * (X - W / 2), d * yc, zc]));
@@ -50,7 +51,7 @@ export default {
 /** One frame in sloping axes: v up along the slope, w square to the board and outwards. */
 function frame(k, A, name, black) {
   const { b, X, L, v0, zTray } = k, xi = X - W;
-  b.begin(name, 'stiles and rails with dowels, plywood screwed on, a tray with a lip');
+  const id = b.begin(name, 'stiles and rails with dowels, plywood screwed on, a tray with a lip');
   for (const e of [-1, 1]) A.part('Stile', '21x69', [[e * X, v0, -T], [e * xi, v0, -T], [e * xi, L, -T], [e * X, L, -T]], [0, 0, 1], [0, 1, 0], { remark: 'bevel the foot 14°' });
   for (const [nm, v] of /** @type {[string, number][]} */ ([['Lower rail', 120], ['Middle rail', zTray - W / 2 + T / 2], ['Top rail', L - W]])) {
     A.part(nm, '21x69', [[-xi, v, -T], [xi, v, -T], [xi, v + W, -T], [-xi, v + W, -T]], [0, 0, 1], [1, 0, 0], {});
@@ -68,4 +69,5 @@ function frame(k, A, name, black) {
   b.glue(2);
   if (!black) b.hardware({ id: 'paperClip', pos: A.p(0, L - 30, PT), n: A.d(0, 0, 1), as: [1, 0, 0], size: [200, 30, 12], label: 'paper clip', explanation: 'screwed at the top of the board' });
   b.end();
+  return id;
 }

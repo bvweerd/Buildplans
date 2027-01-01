@@ -48,8 +48,8 @@
 "screwed from inside through the side beam":"van binnenuit door de zijbalk vastgeschroefd",
 "adult on the edge":"volwassene op de rand",
 "sitting height to the underside of the top bunk":"zithoogte tot de onderkant van het bovenbed",
+"hand or foot {0} kg":"hand of voet {0} kg",
 "The upper bed is not for children under {0} years, and nobody may jump on it.":"Het bovenbed is niet voor kinderen onder {0} jaar, en er mag niet op gesprongen worden.",
-"Openings in the guard rail ≤ {0} mm":"Openingen in de valbeveiliging ≤ {0} mm",
 "check this after building.":"controleer dat na het bouwen.",
 "At {0} mm height at most {1} rungs fit (at least {2} mm between them): {3} used.":"Bij {0} mm hoogte passen maximaal {1} sporten (minstens {2} mm ertussen): {3} gebruikt.",
 "pre-drill Ø{0} in end grain – ledge–lid board (from below), rung–ramp, side panel–support (from outside)":"voorboren Ø{0} bij kopse kant – klamp–dekselplank (van onderaf), sport–loopplank, zijwand–drager (van buiten)",
@@ -63,4 +63,6 @@
 "Guide rung":"Geleidersport",
 "Stand the end frames up and join them with the side beams: screw these blocks into the uprights without glue, so that the bed comes apart again for a move.":"Zet de eindframes rechtop en verbind ze met de zijbalken: schroef deze klossen zonder lijm in de staanders, dan kan het bed bij een verhuizing weer uit elkaar.",
 "glue and screw the blocks into the uprights and the end panel boards from inside through the battens.":"lijm en schroef de klossen in de staanders en schroef de kopschotplanken van binnenuit door de latten vast.",
-"rail between the posts":"regel tussen de palen"}
+"rail between the posts":"regel tussen de palen",
+"screw {0} × {1} through the batten":"schroef {0} × {1} door de lat",
+"Openings in the guard rail between {0} and {1} mm: check this after building.":"Openingen in de valbeveiliging tussen {0} en {1} mm: controleer dit na de bouw."}

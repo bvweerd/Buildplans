@@ -88,7 +88,7 @@ function opening(b, za) {
   b.begin('Opening before the disc', 'four laths against the housing and four corner boards: no lump can pass beside the disc');
   for (const e of [-1, 1]) {
     A.block('Opening side lath', '21x43', [e * XI, y0, za + low - W], [e * (XI - W), y0 + T, za + top]);
-    for (const z of [low + 40, -60, 60, top - 60]) A.screw([e * (XI - W), y0 + T / 2, za + z], [e, 0, 0], { through: W, receive: T, insertion: 14, type: 'woodScrew', label: 'side lath–housing (from inside, + glue)' });
+    for (const z of [low + 40, -60, 60, top - 60]) A.screw([e * (XI - W), y0 + T / 2, za + z], [e, 0, 0], { through: W, receive: T, insertion: 17, type: 'structuralScrew5', label: 'side lath–housing (from inside, + glue)' });
   }
   for (const [name, z] of /** @type {[string, number][]} */ ([['Opening top lath', top - W], ['Opening lower lath', low - W]])) A.block(name, '21x43', [-XI + W, y0, za + z], [XI - W, y0 + T, za + z + W], { glued: true });
   const cut = 205 * Math.SQRT2;
@@ -111,7 +111,7 @@ function disc(b, p, za) {
     const a = (i * 2 * Math.PI) / 3 + Math.PI / 2, r = [Math.cos(a), 0, Math.sin(a)], t = [-r[2], 0, r[0]], at = (q, s, y) => [q * r[0] + s * t[0], y, za + q * r[2] + s * t[2]];
     b.cladding({ name: 'Knife slot', poly: [at(60, 0, YD - 0.5), at(195, 0, YD - 0.5), at(195, 28, YD - 0.5), at(60, 28, YD - 0.5)], n: [0, 1, 0], as: r, t: 0.4, colour: '#3a2c1c', kg: 0 });
     b.cladding({ name: 'Knife', poly: [at(55, 26, YD - 5), at(200, 26, YD - 5), at(200, 66, YD - 5), at(55, 66, YD - 5)], n: [0, 1, 0], as: r, t: 5, colour: STEEL, kg: 0.25 });
-    for (const q of [85, 170]) b.bolt({ pos: at(q, 52, YD), dir: [0, 1, 0], clamp: 36, d: 6, label: 'knife–disc (countersunk head, lock nut)' });
+    for (const q of [85, 170]) b.bolt({ pos: at(q, 52, YD), dir: [0, 1, 0], clamp: 36, d: 6, nut: 'nutLock', label: 'knife–disc (countersunk head, lock nut)' });
   }
   b.article('rootKnife', 3, `on the disc, proud by ${p.strip} mm`);
   b.hole({ pos: [0, YD, za], dir: [0, 1, 0], d: 25, L: 36, label: 'shaft Ø25' });

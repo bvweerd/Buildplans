@@ -76,7 +76,7 @@ function back(k) {
 function report(k) {
   const { b, W, D, H, n, rise, X, xi, z0, front } = k;
   // under the top ledge, the upright leg against the back panel: the long screw goes through both into the wall
-  for (const s of [-1, 1]) b.angleBracket({ c: [s * (xi - 90), D, z0 + (n - 1) * rise], nA: [0, 0, -1], nB: [0, -1, 0], id: 'bracket40', leg: 40, wide: 20, explanation: 'screw the rack to the wall (under the top ledge): children pull themselves up on it' });
+  for (const s of [-1, 1]) b.angleBracket({ c: [s * (xi - 90), D, z0 + (n - 1) * rise], nA: [0, 0, -1], nB: [0, -1, 0], baseB: 'wall', id: 'bracket40', leg: 40, wide: 20, explanation: 'screw the rack to the wall (under the top ledge): children pull themselves up on it' });
   // a child hanging on the lip of the top ledge pulls behind the front of the feet, so the rack stays put even without the anchor
   b.infoLine('Outside dimension (W × D × H)', `${W} × ${D + TB - front} × ${H} mm`);
   b.infoLine('Ledges', `${n}, floor of the ledge at ${Array.from({ length: n }, (_, i) => z0 + i * rise + BOARD).join(', ')} mm`);

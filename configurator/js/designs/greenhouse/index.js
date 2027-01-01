@@ -11,7 +11,7 @@ import { layout } from './layout.js';
 import { PB, SEAM, trussSpacing, greenhouseLength } from './sizes.js';
 import { longWalls, endWalls } from './walls.js';
 import { chooseWindows, trusses, awningWindows, sheathing, eavesRails, clampLaths } from './roof.js';
-import { structure, bracing, sizesAndInfo } from './finish.js';
+import { structure, windBracing, loadInfo, sizesAndInfo } from './finish.js';
 
 const MAT = {
   douglas: { label: 'Douglas fir (untreated)', groups: ['douglas'] },
@@ -19,7 +19,7 @@ const MAT = {
 };
 
 export const greenhouse = {
-  id: 'greenhouse', name: 'Greenhouse with roof vents', sv: 'Växthus med takluckor', category: 'Kitchen garden', outside: true,
+  id: 'greenhouse', name: 'Greenhouse with roof vents', sv: 'Växthus med takluckor', category: 'Kitchen garden', outside: true, stepKinds: 2,
   description: 'Gable-roof greenhouse with a timber frame 45 × 145 and polycarbonate sheet 16 mm: rafters with collar tie, ridge beam, cross ties and wind braces. Door in one or both end gables, opening windows in the roof with automatic opener or casement stay.',
   parameters: [
     { id: 'length', label: 'Length', group: 'Dimensions', type: 'number', unit: 'mm', min: greenhouseLength(2), max: greenhouseLength(9), step: PB + SEAM, defaultValue: greenhouseLength(9), hint: `in whole polycarbonate sheets of ${PB} wide (joint on a rafter): ${PB + SEAM} mm per sheet` },
@@ -48,12 +48,13 @@ export const greenhouse = {
     endWalls(c);
     chooseWindows(c);
     trusses(c);
+    eavesRails(c);
+    windBracing(c);
     awningWindows(c);
     sheathing(c);
-    eavesRails(c);
     clampLaths(c);
     structure(c);
-    bracing(c);
+    loadInfo(c);
     sizesAndInfo(c);
   },
 };

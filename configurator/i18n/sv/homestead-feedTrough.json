@@ -1,6 +1,7 @@
 {"because animals gnaw":"eftersom djuren gnager",
 "holes Ø{0} in the bottom":"hål Ø{0} i botten",
 "Bedding":"Strö",
+"Screw joists and rim joists together on the skids and lay the floor.":"Skruva ihop reglar och kantreglar på medarna och lägg golvet.",
 "Bolt the bar frame to the ends of the trough and round every edge the animals touch.":"Bulta fast spjälramen i trågets gavlar och runda alla kanter som djuren rör vid.",
 "Bolt the legs or skids under it.":"Bulta fast benen eller medarna under.",
 "Check every week for splinters and screw points.":"Kontrollera varje vecka att det inte finns stickor eller skruvspetsar.",
@@ -32,7 +33,13 @@
 "the head has to go in and out easily, the shoulders must not follow.":"huvudet ska gå lätt in och ut, bogarna får inte följa med.",
 "two uprights with rails":"två stolpar med reglar",
 "drill four holes Ø{0} before welding":"borra fyra hål Ø{0} före svetsningen",
+"Screw the bottom boards on the skids and build the walls on them, from the inside through the posts.":"Skruva bottenbrädorna på underreglarna och bygg väggarna på dem, inifrån genom stolparna.",
 "Skids":"Underreglar",
 "lambs":"lamm",
 "Horned animals":"Djur med horn",
-"kg on skids":"kg på medar"}
+"kg on skids":"kg på medar",
+"Fix the trough to a wall or to two posts with two long screws through the rear board.":"Skruva fast tråget i en vägg eller två stolpar med två långa skruvar genom den bakre brädan.",
+"rear board to a wall or post":"bakre brädan i en vägg eller stolpe",
+"Screw a cross beam under both ends from inside the trough, the legs on the cross beams and a rail between each pair of legs.":"Skruva inifrån tråget fast en tvärbalk under båda ändarna, benen i tvärbalkarna och en regel mellan varje benpar.",
+"Screw a cross beam under both ends, from inside the trough.":"Skruva fast en tvärbalk under båda ändarna, inifrån tråget.",
+"screw {0} × {1} into a wall or post":"skruv {0} × {1} i en vägg eller stolpe"}

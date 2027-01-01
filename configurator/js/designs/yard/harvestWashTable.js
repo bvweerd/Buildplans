@@ -32,6 +32,7 @@ export default {
     b.begin('Base', 'four legs, rails bolted outside the legs, end rails and the shelf rails');
     legFrame(A, { X, Y, top: H - T, rails: [{ name: 'Top', z: H - T - RH, h: RH }, { name: 'Shelf', z: SHELF, h: SH }], remark: 'treat the foot with end-grain preservative; stand it on a slab' });
     b.end();
+    b.article('pavingSlab300', 4, 'under the legs, level');
     top(k);
     shelf(k);
     if (p.tapPost) tapPost(k);

@@ -44,20 +44,20 @@ function frame({ b, A, X, Y, zs, zp }) {
 function deck(k) {
   const { b, A, X, Y, zs } = k, z = zs - ST, xi = X - PW, E = axes(b, { u: [0, 1, 0], v: [1, 0, 0] }), G = { groups: ['structural', 'pressureTreated'] };
   A.block('Middle beam', '45x120', [-X, -T / 2, z - 120], [X, T / 2, z], {});
-  for (const s of [-1, 1]) for (const d of [-1, 1]) cornerBlock(A, { name: 'Beam block', from: [s * X, d * T / 2, z - 115], to: [s * (X - T), d * (T / 2 + T), z - 5], targets: [{ dir: [s, 0, 0], thickness: T, label: 'block–end rail', dry: true }, { dir: [0, -d, 0], thickness: T, label: 'block–middle beam', dry: true }], extra: G });
+  for (const s of [-1, 1]) for (const d of [-1, 1]) cornerBlock(A, { name: 'Beam block', from: [s * X, d * T / 2, z - 115], to: [s * (X - T), d * (T / 2 + T), z - 5], targets: [{ dir: [s, 0, 0], thickness: T, label: 'block–end rail', dry: true }, { dir: [0, -d, 0], thickness: T, label: 'block–middle beam', dry: true, at: d > 0 ? [0.42, 0.86] : [0.28, 0.72] }], extra: G });
   const rows = distribution(-xi + 6, xi - 6, 120, 8, 'equal');
-  for (const q of rows) A.block('Slat', '28x120', [q.a0, -Y, z], [q.a1, Y, zs], { rip: q.rip, ripCuts: q.rip ? 1 : 0, visible: 'upper' });
   for (const d of [-1, 1]) {
     const c = cornerCleat(A, { name: 'Long cleat', u0: -xi + 2, u1: xi - 2, v: d * Y, side: -d, z, label: 'long cleat–rail (from inside)' });
     for (const q of rows) for (const f of [0.25, 0.75]) c.lower(q.a0 + f * (q.a1 - q.a0), { receive: ST, label: 'slat–long cleat (from below)' });
   }
   for (const s of [-1, 1]) {
-    A.block('End slat', '28x70', [s * X, -Y + PW + 3, z], [s * (X - PW), Y - PW - 3, zs], { visible: 'upper', groups: ['pressureTreated', 'batten'] });
     for (const d of [-1, 1]) {
       const u = [T / 2 + T + 4, Y - PW - 4].map((x) => d * x).sort((a, c) => a - c), c = cornerCleat(E, { name: 'End cleat', u0: u[0], u1: u[1], v: s * X, side: -s, z, label: 'end cleat–rail (from inside)' });
       for (const e of [u[0] + 45, (u[0] + u[1]) / 2, u[1] - 45]) c.lower(e, { receive: ST, label: 'end slat–end cleat (from below)' });
     }
   }
+  for (const q of rows) A.block('Slat', '28x120', [q.a0, -Y, z], [q.a1, Y, zs], { rip: q.rip, ripCuts: q.rip ? 1 : 0, visible: 'upper' });
+  for (const s of [-1, 1]) A.block('End slat', '28x70', [s * X, -Y + PW + 3, z], [s * (X - PW), Y - PW - 3, zs], { visible: 'upper', groups: ['pressureTreated', 'batten'] });
   k.n = rows.length + 2;
 }
 
@@ -85,7 +85,7 @@ function canopy({ p, b, A, X, Y, zp }) {
   const end = { type: 'structuralScrew5', insertion: 30 }, fastening = { a: 45, k: 45, spread: [-10, 10], post: { ...end, receive: PW, label: 'brace–post' }, beam: { ...end, receive: T, label: 'brace–plate (from below)' } };
   for (const s of [-1, 1]) for (const d of [-1, 1]) {
     knee(b, { name: 'Brace', size: '45x70', corner: A.p(s * (X - PW), d * (Y - PW / 2) - T / 2, zp), post: [0, 0, -1], beam: [-s, 0, 0], r: R, n: [0, 1, 0], fastening });
-    knee(b, { name: 'Brace', size: '45x70', corner: A.p(s * (X - PW / 2) - T / 2, d * yi, zp), post: [0, 0, -1], beam: [0, -d, 0], r: R, n: [1, 0, 0], fastening });
+    knee(b, { name: 'Brace', size: '45x70', corner: A.p(s * (X - PW / 2) - T / 2, d * yi, zp), post: [0, 0, -1], beam: [0, -d, 0], r: R, n: [1, 0, 0], fastening: { ...fastening, a: 57 } });
   }
   b.end();
   if (!p.cloth) return;
@@ -120,7 +120,7 @@ function finish({ p, b, X, Y, zs, n }) {
   b.step('Lay two posts and a long rail flat, square them and bolt them together. Do the same for the other long side.');
   b.step('Stand both sides up and bolt the end rails on. Measure the diagonals: they must be equal.');
   b.step('Screw the cleats inside the rails and hang the middle beam between its blocks, level with the cleats.');
-  b.step('Lay the slats with equal gaps and screw them on from below through the cleats. Fit the short end slats between the posts.');
+  b.step('With two people, tip the frame over on its rear posts. One holds every slat against the cleats with an 8 mm spacer, the other screws it on from below through the cleats. Fit the short end slats between the posts and set the frame upright again.');
   b.step('Screw the two back rails to the rear posts from behind.');
   b.step('With two people: screw the long plates on the posts, then the cross pieces between them, then the eight braces. Check with a level that the posts stand plumb before the last screws go in.');
   if (p.cloth) b.step('Lace the shade cloth over the plates with cord through the eyelets, tight enough that it does not flap.');

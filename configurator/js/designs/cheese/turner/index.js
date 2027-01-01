@@ -85,12 +85,12 @@ function texts(k) {
 function steps(b, p, { s, cooled, leaves }) {
   b.step('Build the stand: bolt the long rails outside the legs, screw the end rails on, check the diagonals and screw the floor boards on.');
   b.step('Make the two side walls flat on the floor. Screw the motor rail between its jacks first. The bearing rail stands on the jacks: no gap. Drill the shaft holes in both walls at the same height.');
-  b.step('Screw the bearings on the inside of the bearing rails and the two stop blocks on the drive side. Stand the walls on the floor, set the rear plates, studs, sill and header between them, and screw on the rear boards.');
-  if (cooled) b.step('Fit the foam between the studs and tape the joints, then the smooth lining with sealant in every corner. Saw the opening for the cooler between two studs.');
+  b.step('Screw the bearings on the inside of the bearing rails and the two stop blocks on the drive side. Stand the walls on the floor, set the rear plates, studs, sill and header between them, and screw on the rear boards. Screw on the roof boards from below, through the top plates, now that you can still reach them.');
+  if (cooled) b.step('Fit the foam between the studs and under the roof and tape the joints, then the smooth lining with sealant in every corner. Saw the opening for the cooler between two studs.');
   b.step('Build the rotor: the end frames as a mirrored pair with a loose plank as the gauge for the runners, then the long rails, then the battens from behind. Both hubs sit exactly on the axis: spin the rotor on two trestles before it goes in.');
   b.step('Lift the rotor in from the front with two people and push the stub shafts from outside through the bearings into the hubs; tighten the set screws on the key.');
   b.step('Turn it by hand: half a turn from stop to stop, 15 mm free all round, the pin flat against both blocks. Then slide the planks in.');
   b.step(leaves > 1 ? 'Make the two doors, hang them on their hinges, set the bolts of the left leaf and fit the seal, the latch and the safety switch.' : 'Make the door, hang it on its hinges and fit the seal, the latch and the safety switch.');
-  b.step('Screw on the roof boards from below. Fit motor, sprockets and chain (5 mm slack), then the control box, sensor, limit switches and the water tray.');
+  b.step('Fit motor, sprockets and chain (5 mm slack), then the control box, sensor, limit switches and the water tray.');
   b.step('Test without cheese: both end positions, the door switch and the emergency stop. Then test with cans of water of the weight of a cheese. Screw the chain cover on last.');
 }

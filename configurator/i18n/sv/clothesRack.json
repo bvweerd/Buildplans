@@ -1,7 +1,6 @@
 {"Fix the rod with screws":"Skruva fast stången",
 "carries the rod in the middle":"bär stången på mitten",
 "Screw the top rail between the uprights and the rod hanger against the middle of it, and screw the hanger from behind into the rod (pre-drill), so the rod does not sag.":"Skruva överregeln mellan stolparna och stånghållaren mot dess mitt, och skruva hållaren bakifrån i stången (förborra), så att stången inte böjer sig.",
-"Screw the long rails between the uprights and lay the bottom shelf on them.":"Skruva långreglarna mellan stolparna och lägg den nedre hyllan på dem.",
 "Screw each upright from below through the foot beam (structural screw {0} mm, pre-drill), with a dowel Ø{1} and glue in between, and screw the braces ({2}°) on the outside against upright and foot beam.":"Skruva varje stolpe underifrån genom fotbalken (konstruktionsskruv {0} mm, förborra), med en plugg Ø{1} och lim emellan, och skruva strävorna ({2}°) på utsidan mot stolpe och fotbalk.",
 "Free-standing clothes rack with a round rod and a bottom shelf for shoes or baskets.":"Fristående klädställ med rundstång och en nedre hylla för skor eller korgar.",
 "Cut foot beams, uprights, rod and (lower) rails to length.":"Kapa fotbalkar, stolpar, stång och (nedre) reglar till längd.",
@@ -12,4 +11,6 @@
 "push front/back {0} kg at the top":"tryck fram/bak {0} kg upptill",
 "between the two screws":"mellan de två skruvarna",
 "Foot too shallow for the lower board.":"Foten är för grund för den nedre brädan.",
-"rail between the posts":"regel mellan stolparna"}
+"rail between the posts":"regel mellan stolparna",
+"Screw the long rail between the uprights.":"Skruva långregeln mellan ståndarna.",
+"Lay the boards of the lower shelf on the foot beams, on both sides of the uprights, and screw them on.":"Lägg den nedre hyllans brädor på fotbalkarna, på båda sidor om ståndarna, och skruva fast dem."}

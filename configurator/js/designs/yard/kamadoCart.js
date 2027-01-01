@@ -1,5 +1,6 @@
 // Mobile outdoor kitchen with a kamado: the frame of blocks/kamadoUnit.js on two bolsters with big wheels, and one lid with gas
 // springs over everything (kamadoLid.js).
+import { freeHeight } from '../../blocks/basis.js';
 import { kamadoDoors, kamadoFrame, kamadoOf, kamadoParameters, kamadoStrength, kamadoTexts, kamadoWalls, lowestTop, showKamado, unitSizes } from '../../blocks/kamadoUnit.js';
 import { pushInfo } from '../../blocks/moving.js';
 import { finishParameter, fixMatParameter, number } from '../../blocks/parameters.js';
@@ -29,10 +30,9 @@ export default {
     const low = lowestTop(p, Z0 + 20);
     if (p.workHeight < low) { b.adjusted(`Height of the worktop ${p.workHeight} → ${low} mm: this kamado reaches ${kamadoOf(p).low} mm below the worktop, and its shelf has to stay above the wheels.`); p = { ...p, workHeight: low }; }
     const s = p.side === 'left' ? -1 : 1, open = p.lid === 'open';
-    const k = Object.assign(unitSizes(p, { sides: [{ s, W: p.cabinetWidth }], z0: Z0, zb: Z0, back: 115 }), { zFace: Z0 + BEAM, zWall: Z0 + 2, zLine: Z0 + 2 });
+    const k = Object.assign(unitSizes(p, { sides: [{ s, W: p.cabinetWidth }], z0: Z0, zb: Z0, back: 115 }), { zFace: Z0 + BEAM, zWall: Z0 + 2, zLine: Z0 + 2, onBolster: true });
     base(b, k, s);
-    kamadoFrame(b, k, { shelves: p.shelves });
-    hingeBeam(b, k);
+    kamadoFrame(b, k, { shelves: p.shelves, walls: true, rearBeam: () => hingeBeam(b, k) });
     kamadoWalls(b, k, { closedBack: true });
     const q = lidSizes(k), A = lidAxes(b, q, open);
     fixedBack(b, k, q);
@@ -95,7 +95,7 @@ function hingeBeam(b, k) {
   const { yi, H, ends } = k, [x0, x1] = [-ends[0].post, ends[1].post], z = H - 34 - S;
   b.block({ name: 'Hinge beam', section: '45x70', min: [x0, yi + S, z], max: [x1, yi + S + 70, H - 34], remark: 'flat against the rear rail, flush with the edge of the worktop; the back studs go on it' });
   const n = Math.ceil((x1 - x0 - 200) / 300);
-  for (let i = 0; i <= n; i++) for (const d of [-14, 14]) b.screw({ pos: [x0 + 100 + (i * (x1 - x0 - 200)) / n + d, yi, z + 22], dir: [0, 1, 0], through: S, receive: 70, insertion: 45, type: 'structuralScrew5', label: 'rear rail–hinge beam (from inside)' });
+  for (let i = 0; i <= n; i++) for (const d of [-14, 14]) b.screw({ pos: [freeHeight(b, (x) => [x, yi, z + 22], [0, 1, 0], x0 + 100 + (i * (x1 - x0 - 200)) / n + d), yi, z + 22], dir: [0, 1, 0], through: S, receive: 70, insertion: 45, type: 'structuralScrew5', label: 'rear rail–hinge beam (from inside)' });
 }
 
 /** Tipping backwards with the lid open, and the stays. Own weights: the kamado as light as it is sold, or not placed yet. */
@@ -134,8 +134,8 @@ function texts(b, p, k, q, { body, g, w, cart, open }) {
   sizes(b, k, q, open);
   b.step('Measure your own kamado, with its hinge and handle, and change the settings when it differs. Buy the gas springs last, when you have weighed the lid.');
   b.step('Screw the bolsters under the base beams and bolt the wheels on: the fixed ones under the kamado, the swivel wheels with brakes at the other end.');
-  b.step('Assemble the posts with their rails, bolt the shelf rails, stand the pairs on the bolsters between the beams, and screw the long rails and the hinge beam on. Then the back studs with their packing blocks and the low fixed back.');
-  b.step('Lay the shelf, the worktop, then the face stiles, walls and doors. Screw the worktop from below, before the face stiles go under the front rail.');
+  b.step('Make the two end walls flat: two posts with the boards on, screwed from inside. Then the other pair of posts and the cross rails; fix the shelf rails with bolts (coach screws in an end wall). Stand all pairs on the bolsters between the beams and screw on the long rails and, from inside, the hinge beam. The ledges for the plate come after it.');
+  b.step('Lay the shelves (the bottom shelf from above, it lies on the bolster) and the worktop, screwed from below, before the face stiles go under the front rail. Then the face stiles, the back boards, and the low fixed back: first the packing blocks on the base beam, then the back studs. The doors last.');
   b.step('Cut the round hole in the two halves of the fibre cement plate with a jigsaw and a hard-metal blade, outdoors, with a P3 dust mask.');
   b.step('Assemble the lid on the worktop: frames, walls from inside, roof boards, EPDM and drip edges, and the heat shield on washers.');
   b.step(`Hang the lid on its hinges while it is shut. Open it with two people, prop it, fit the locking stays, and only then the gas springs. Bring it down slowly the first time and check that the springs keep some stroke (${Math.round(g.short)} mm shut, at least 318).`);

@@ -1,12 +1,10 @@
 // Wardrobe: the solid carcass of the cabinet family with bays for hanging clothes (rod under a hat shelf) and bays with shelves,
-// behind tall ledged and braced doors.
-import { buildSolid } from './cabinet.js';
-import { cornerBlock, panel } from '../blocks/basis.js';
-import { brace } from '../blocks/brace.js';
+// behind tall doors of glued boards on concealed hinges.
+import { backRail, buildSolid, DOOR_STEP, solidDoors, solidSteps } from './cabinet.js';
 import { finishParameter, number, sizeChoice } from '../blocks/parameters.js';
-import { handleParameter, pull } from '../blocks/pull.js';
+import { handleParameter } from '../blocks/pull.js';
 
-const RECESS = 25;                                          // shelves behind the ledges and braces of the doors (21)
+const RECESS = 25;                                          // shelves behind the ledges of the doors (21)
 const HAT = 300;                                            // clear height above the hat shelf
 const ROD = 33, ROD_DROP = 60;                              // rod; its middle under the batten under the shelf
 const MAX_BAY = 700, MIN_BAY = 350;                         // rod and shelves carry up to 700; narrower doors make no sense
@@ -14,7 +12,7 @@ const CLOTHES = 0.35;                                       // N/mm: 35 kg of cl
 
 export default {
   id: 'wardrobe', name: 'Wardrobe with doors', sv: 'Garderob med dörrar', category: 'Bedroom & kids\' room', outside: false,
-  description: 'Free-standing solid wardrobe: bays for hanging clothes with a hat shelf, and bays with shelves, behind ledged doors with braces.',
+  description: 'Free-standing solid wardrobe: bays for hanging clothes with a hat shelf, and bays with shelves, behind solid board doors on concealed hinges.',
   parameters: [
     number('width', 'Width', 600, 2400, 1200),
     number('height', 'Height', 1700, 2400, 2100, { hint: 'leave ± 100 mm below the ceiling to stand it up' }),
@@ -46,7 +44,7 @@ export default {
         return Array.from({ length: n }, (_, i) => c.zbot + c.tp + (i + 1) * h + i * c.tp);
       },
       contents: (c) => { for (let j = 0; j < hanging; j++) clothesRail(c, j); },
-      fronts: braceDoors,
+      fronts: (c) => { c.longPulls = true; c.pairs = false; solidDoors(c); },
       finish: (c) => finishWardrobe(p, c, hanging),
     });
   },
@@ -67,32 +65,7 @@ function clothesRail(c, j) {
   b.glue(1);
   b.end();
   // the back boards need a rail halfway the tall bay
-  const zm = (zbot + tp + zs) / 2;
-  A.block('Back rail', '21x69', [a, ya - 21, zm - 34.5], [e, ya, zm + 34.5]);
-  for (const [x, s, t] of /** @type {[number, number, number][]} */ ([[a, -1, 45], [e - 43, 1, 45]]))
-    cornerBlock(A, { from: [x, ya - 42, zm - 34.5], to: [x + 43, ya - 21, zm + 34.5], size: '21x43', targets: [{ dir: [s, 0, 0], thickness: t, label: 'back rail–upright' }, { dir: [0, 1, 0], thickness: 21, label: 'block–back rail' }] });
-}
-
-/** Tall ledged doors: three ledges with a hinge each and a brace between each pair, rising from the hinge side. */
-function braceDoors(c) {
-  const { b, A, X, k, tD, tp, cw, zbot, zTop, xL, yv } = c;
-  const zd0 = zbot, zd1 = zTop - 3;
-  c.doorWidth = 0;
-  for (let j = 0; j < k; j++) {
-    const xa = (j === 0 ? -X : xL(j) - tD / 2) + 1.5, xb = (j === k - 1 ? X : xL(j) + cw + tD / 2) - 1.5, left = j % 2 === 0;
-    const ka = xL(j) + 3, kb = xL(j) + cw - 3;
-    const asm = b.begin(`Door ${Math.round(xb - xa)} × ${Math.round(zd1 - zd0)}`, 'vertical boards on three ledges with braces, screwed from inside');
-    const lo = zbot + tp + 20, hi = zTop - 55 - 69, zs = [lo, (lo + hi) / 2, hi];
-    for (const z of zs) A.block('Door ledge', '21x69', [ka, yv, z], [kb, yv + 21, z + 69], { remark: 'inside of the door, clear of the shelves' });
-    const Ab = A.sub({ o: [0, yv, 0] });
-    for (const i of [0, 1]) brace(Ab, { name: 'Door brace', size: '21x69', u0: left ? ka : kb, v0: zs[i] + 69, u1: left ? kb : ka, v1: zs[i + 1] });
-    panel(A.sub({ o: [0, yv, 0], u: [1, 0, 0], v: [0, -1, 0] }), { name: 'Door board', size: '21x95', s: [zd0, zd1], r: [xa, xb], surface: 0, side: 1, direction: 'standing', distribution: 'equal', gap: 2, label: 'ledge–door board', filter: /Door (ledge|brace)/, extra: { remark: 'lightly chamfer the edges (V-groove)' }, visible: 'front' });
-    pull(b, { pos: A.p(left ? xb - 45 : xa + 45, yv - 21, 1050), n: A.d(0, -1, 0), as: [0, 0, 1], long: true });
-    b.end();
-    for (const z of zs) b.hardware({ id: 'hinge75', leafId: asm, group: `door ${j + 1}`, pos: A.p(left ? xa + 20 : xb - 20, yv, z + 34.5), n: A.d(0, 1, 0), as: [0, 0, 1], size: [75, 35, 2], label: 'hinge 75', explanation: `door ${j + 1}: hinge ${left ? 'left' : 'right'}` });
-    c.doorWidth = Math.max(c.doorWidth, xb - xa);
-  }
-  b.message('info', 'Ledged doors: the ledges keep the boards straight and sit inside the bay. A magnetic catch at the top keeps the door closed.');
+  backRail(c, j, (zbot + tp + zs) / 2);
 }
 
 /** Strength, tipping, wall anchors, sizes, info and steps. */
@@ -116,12 +89,11 @@ function finishWardrobe(p, c, hanging) {
 
   b.step('Cut uprights, rails, battens and boards to length (cut-list). Rip to width where needed, sand everything before assembly (P120 → P180) and lightly round over visible edges.');
   if (p.glued) b.step('Glue the bottom, shelves and top each into a panel (rip the edges straight), let dry 24 hours and sand flat.');
-  b.step('Carcass: set the bottom rails (front/back) with corner blocks between the corner uprights, and the cross rails under the bottom with corner blocks against the bottom rails.');
-  b.step('Lay the bottom on the rails and screw it on from below.' + (k > 1 ? ' Set the partitions (glued boards) on the bottom; screw them on from below through cross rail and bottom and at the top with corner cleats under the top.' : ''));
-  b.step(`Screw the support battens (+ glue) ${RECESS + 8} mm behind the front and lay the shelves on them; screw them on from below. The shelves stay ${RECESS} mm behind the front, so the ledges and braces of the doors fit in front of them.`);
-  if (hanging) b.step('Clothes rail: screw the rod between its two battens (pre-drill the end grain, with glue), push it up against the battens of the hat shelf and screw the battens to upright and divider.');
-  b.step('Back panel: fix vertical boards (3 mm gap) from behind onto the back rails and uprights; check first that the diagonals are equal. Then fix the sides from inside, and the top from below.');
-  b.step('Doors: lay the boards face down with 2 mm spacers, screw on the three ledges and then the braces, which rise from the hinge side. Hang each door on three hinges.');
+  solidSteps(c, { between: () => {
+    b.step(`The shelves and their battens stay ${RECESS} mm behind the front, so the ledges of the doors fit in front of them.`);
+    if (hanging) b.step('Clothes rail: screw the rod between its two battens (pre-drill the end grain, with glue), push it up against the battens of the hat shelf and screw the battens to upright and divider.');
+  } });
+  b.step(DOOR_STEP);
   if (p.underside === 'plinth') b.step('Fit the plinth between the uprights (front and sides, 10 mm back), with corner blocks on the inside.');
   b.step('Put the wardrobe in its place and screw the two angle brackets under the top to the wall.');
 }

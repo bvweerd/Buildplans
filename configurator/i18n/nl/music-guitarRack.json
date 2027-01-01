@@ -1,4 +1,5 @@
 {"a stretcher":"een brancard",
+"Glue the footrest and rear stretcher together with the aprons between the side frames":"Lijm de voetsteun en de achterste regel samen met de bovenregels tussen de zijframes",
 "rear stretcher":"achterste tussenregel",
 "Rear stretcher":"Achterste tussenregel",
 "side stretcher":"zijtussenregel",
@@ -19,7 +20,6 @@
 "Cut the four rails to the same length.":"Zaag de vier regels op dezelfde lengte.",
 "Drill the dowel holes in the ends of the rails, transfer them to the sides with centre points and drill those {0} mm deep: use a depth stop.":"Boor de deuvelgaten in de koppen van de regels, neem ze met centreerpunten over op de zijkanten en boor die {0} mm diep: gebruik een diepteaanslag.",
 "Glue the foam along the body rails and slide the foam tubes over the pegs.":"Lijm het schuim op de regels onder de gitaren en schuif de schuimbuizen over de pennen.",
-"Glue the rails between the sides, clamp, and check that the rack stands flat and square.":"Lijm de regels tussen de zijkanten, klem ze en controleer of het rek vlak en haaks staat.",
 "guitars":"gitaren",
 "guitars of {0} kg":"gitaren van {0} kg",
 "Guitars with a nitrocellulose lacquer":"Gitaren met nitrolak",
@@ -39,4 +39,6 @@
 "Guitars":"Gitaren",
 "Show guitars":"Gitaren tonen",
 "guitar pulled forward at the peg":"gitaar die bij de pen naar voren wordt getrokken",
-"More guitars make the rack steadier; stand it against a wall.":"Meer gitaren maken het rek stabieler; zet het tegen een muur."}
+"More guitars make the rack steadier; stand it against a wall.":"Meer gitaren maken het rek stabieler; zet het tegen een muur.",
+"Lay one side flat and glue all four rails upright in it.":"Leg één zijkant plat en lijm alle vier de regels er rechtop in.",
+"Lay the other side on all the dowels at once, clamp, and check that the rack stands flat and square.":"Leg de andere zijkant op alle deuvels tegelijk, klem het geheel en controleer of het rek vlak en haaks staat."}

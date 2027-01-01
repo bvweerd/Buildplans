@@ -74,7 +74,8 @@ function walls(k) {
     // king post on the top rail, under the ridge beam
     k.zr0 = zT(S / 2) - 145;
     A.block('King post', '45x45', [-S / 2, 0, Zt], [S / 2, S, k.zr0], KV);
-    for (const dv of [-10, 10]) A.screw([dv, S / 2, Zt - S], [0, 0, 1], { through: S, receive: 200, insertion: 50, type: 'structuralScrew5', label: 'top rail–king post (from below)' });
+    // slantwise from both sides: under the rail stands a stud, on the post lies the ridge beam
+    for (const e of [-1, 1]) for (const v of [14, 31]) A.screw([e * S / 2, v, Zt + 30], [-e * Math.SQRT1_2, 0, -Math.SQRT1_2], { through: 30 * Math.SQRT2, receive: 60, insertion: 32, type: 'structuralScrew5', label: 'king post–top rail (slantwise)' });
     b.end();
   }
 }
@@ -158,7 +159,7 @@ function eavesMesh(k) {
     const a = xs[i] + S, c = xs[i + 1];
     b.cladding({ name: 'Insect mesh', poly: [[a, s * Y, zl - 15], [c, s * Y, zl - 15], [c, s * Y, zs + slit - 1], [a, s * Y, zs + slit - 1]], n: [0, s, 0], as: [1, 0, 0], t: 1, colour: '#8b8f92', kg: 0 });
     b.block({ name: 'Mesh lath', section: '21x33', groups: ['planed'], min: [a + 1, s > 0 ? Y : -Y - 21, zl - LH], max: [c - 1, s > 0 ? Y + 21 : -Y, zl], remark: 'over the staples and the cut edges of the mesh; round the edges' });
-    for (const x of [a + 40, (a + c) / 2, c - 40]) b.screw({ pos: [x, s * (Y + 21), zl - LH / 2], dir: [0, -s, 0], through: 21, receive: S, insertion: 25, type: 'woodScrew', label: 'mesh lath–blocking' });
+    for (const x of [a + 40, (a + c) / 2, c - 40]) b.screw({ pos: [x, s * (Y + 21), zl - 22], dir: [0, -s * 0.9, 0.436], through: 21 / 0.9, receive: S, insertion: 25, type: 'woodScrew', label: 'mesh lath–blocking (slantwise from below, under the eaves)' });
     run += c - a;
   }
   b.article('insectMesh', Math.ceil((run * 2 * (slit + drop + LH)) / 1e5) / 10, `aluminium, folded double over the slit of ${Math.round(slit)} mm above the blocking`);
@@ -177,7 +178,7 @@ function report(k) {
   // the two footings on the lifting side (± 60 kg each) work at twice the lever arm
   b.tilt({ name: 'wind on the long side (garden)', P: F, armLoad: hR * 0.52, armWeight: Y, extraKg: Math.round(m2 * 11) + 2 * 2 * 60, advice: 'Heavier footings or a deeper house.' });
   for (const s of [1, -1]) for (const e of [1, -1]) b.hardware({ id: 'postIron', pos: [s * (X - 45), e * (Y - 90), 80], n: [-s, 0, 0], as: [0, 0, 1], size: [160, 40, 8], colour: '#555', label: 'ground anchor', explanation: 'on the inside of the outer skids and the joist above, 4 anchor screws each; 340 mm in the concrete' });
-  b.article('anchorBolt', 1, 'the ground anchors on skid and joist');
+  b.anchorScrews(16);
   b.article('concreteFooting', 4, 'one under each corner, with the ground anchor cast in');
   reportPermit(b, { m2: (4 * (X + TB) * (Y + TB)) / 1e6, ridge: hR });
   b.infoLine('Outside dimension (W × D × H)', `${Math.round(2 * (X + TB + over))} × ${Math.round(2 * yE)} × ${Math.round(hR)} mm`);

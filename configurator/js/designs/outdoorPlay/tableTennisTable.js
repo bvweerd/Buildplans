@@ -152,6 +152,7 @@ function texts(b, p, { L, W, H, seam }) {
   b.step('Drill the bolt holes in the legs and long rails together, bolt the two leg pairs of a half and screw the cross rails and the low cross rails between them. Check the diagonals.');
   b.step('Glue and screw the corner cleats against the cross rails, flush with the top. Lay a long straight edge over the rails and plane down what sticks out: the top becomes as flat as the frame.');
   b.step(seam ? 'Have the two sheets sawn in the shop: one large piece from each, and two net strips from each offcut. Sand the edges, seal them, and screw the pieces on from below.' : 'Have the sheet sawn in two halves in the shop, sand the edges, seal them, and screw them on from below.');
+  b.step('Screw two wheels behind the outer legs of each half, 5 mm clear of the floor.');
   b.step('Stand the halves against each other, clamp the net rails together with the tops flush, drill the four holes through both and bolt them.');
   b.step('Sand the film lightly, prime it and paint it dark green or blue and matt. Put on the lines when the paint is hard, after about a week.');
   b.step(p.net === 'timber' ? 'Screw the net bearer under both net rails and bolt the net board between the laths.' : 'Clamp the net on both sides exactly above the joint and check the height: 152.5 mm.');

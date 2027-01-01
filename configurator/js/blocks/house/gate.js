@@ -33,6 +33,7 @@ export function doubleGate(c, A, o) {
     b.begin(`Gate door ${side < 0 ? 'left' : 'right'} ${Math.round(u1 - u0)} × ${Math.round(z1 - z0)}`, 'boards with a frame and braces, screwed from the inside');
     const boards = distribution(u0, u1, 95, 2, 'equal').map((q) => [q.a0, q.a1]);
     const { yF, zK } = framedDoor(A, { u0, u1, z0, z1, v: vb, size: '22x95', boards, boardName: 'Gate board', hingeLeft: side < 0, hingeExplanation: 'on the three rails of each leaf; short leaf on the gate casing, carriage bolts through leaf and frame' });
+    for (const z of zK) b.bolt({ pos: A.p(side < 0 ? u0 + 47 : u1 - 47, yF, z + 47), dir: A.d(0, 1, 0), clamp: 44, d: 8, label: 'hinge–gate leaf (nut inside)' });
     const lock = side < 0 ? u1 - 47 : u0 + 47;
     if (side < 0) {
       // closing batten on the back of the passive leaf

@@ -17,6 +17,16 @@ export function balance(b, { parts = everyShapes(b), extra = /** @type {{kg: num
 /** What somebody lifts (kg) at the grip of a thing that turns about its axle; along: 0 = x, 1 = y; axle and grip: places along it. */
 export const liftAtGrip = (m, { along = 0, axle, grip }) => (m.kg * Math.abs(m.at[along] - axle)) / Math.abs(grip - axle);
 
+/**
+ * A machine on feet whose wheels hang `gap` above the ground, `back` behind the edge of its rear feet, is wound up at the other
+ * end by a jockey wheel `reach` in front of that edge. It turns about the edge until the wheels stand, then about the axle.
+ * Returns how far the front goes up before the wheels carry (touch) and how high the rear feet are after `wind` mm (free).
+ */
+export function windUp({ gap, back, reach, wind }) {
+  const touch = (gap * reach) / back, turned = (wind - touch) / (reach + back);
+  return { touch, free: turned * back };
+}
+
 /** The smallest number of people for this lift. */
 const hands = (/** @type {number} */ kg) => (Math.round(kg) <= ONE ? 'one person' : Math.round(kg) <= TWO ? 'two people' : `${Math.ceil(kg / ONE)} people`);
 

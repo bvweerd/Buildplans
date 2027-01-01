@@ -2,7 +2,8 @@
 // shelf of boards beside it.
 import { axes, distribution } from '../../../blocks/basis.js';
 import { LEG, legFrame, RAIL } from '../../../blocks/legFrame.js';
-import { CASTOR, legCastors, slattedShelf } from '../../../blocks/workTable.js';
+import { castorBolsters, ON_BOLSTERS } from '../../../blocks/castor.js';
+import { slattedShelf } from '../../../blocks/workTable.js';
 import { boxShape, roundShape } from '../../../blocks/roundShape.js';
 
 const SLAB = 400, JOINT = 3, T = 50, OVER = 20, BOARD = 45, FREE = 100, DEPTH = 2 * SLAB + JOINT;
@@ -10,7 +11,7 @@ const CONCRETE = '#b9b8b3', OVEN = '#4a4d50', G = { groups: ['pressureTreated'] 
 
 export function portableStand(p, b) {
   const n = Math.ceil((p.ovenWidth + 2 * FREE) / (SLAB + JOINT)), field = n * SLAB + (n - 1) * JOINT, side = p.shelfWidth + 10, both = p.sides === 'both';
-  const W = field + side * (both ? 2 : 1), X = W / 2 - OVER, Y = DEPTH / 2 - OVER, yi = Y - RAIL, z0 = p.base === 'castors' ? CASTOR : 0, zt = p.height - T, h = zt - z0;
+  const W = field + side * (both ? 2 : 1), X = W / 2 - OVER, Y = DEPTH / 2 - OVER, yi = Y - RAIL, z0 = p.base === 'castors' ? ON_BOLSTERS : 0, zt = p.height - T, h = zt - z0;
   const f0 = -W / 2 + (both ? side : 0), A = axes(b, { o: [0, 0, z0] });
   b.begin('Base', 'four legs, long rails bolted outside them, flat bearers under the slabs and the shelf');
   legFrame(A, { X, Y, top: h, rails: [{ name: 'Top', z: h - 95, h: 95 }, { name: 'Low', z: 200, h: 70 }], remark: 'treat the sawn ends with wood preservative' });
@@ -24,7 +25,7 @@ export function portableStand(p, b) {
   }
   b.end();
   slattedShelf({ b, A, X, Y, yi, outside: true }, 270);
-  if (z0) legCastors(b, { u: X - RAIL - LEG / 2, v: yi - LEG / 2 });
+  if (z0) castorBolsters(b, { X, Y, ...G, u: X - RAIL - LEG / 2, v: yi - LEG / 2 });
   for (const q of bays) sideShelf(b, q, { yi, zt });
   for (let i = 0; i < n; i++) for (const s of [0, 1]) {
     const x = f0 + i * (SLAB + JOINT), y = -DEPTH / 2 + s * (SLAB + JOINT);

@@ -1,7 +1,7 @@
 // Low retaining wall of treated timber: posts in concrete in front, boards on edge behind them so the soil presses them against the
 // posts, a drain behind it and a capping board you can sit on.
 import { distribution } from '../../blocks/basis.js';
-import { groundPost } from '../../blocks/groundPost.js';
+import { groundPost, postConcrete } from '../../blocks/groundPost.js';
 import { finishParameter, fixMatParameter, number } from '../../blocks/parameters.js';
 import { roundShape } from '../../blocks/roundShape.js';
 import { bendingStrength } from '../../core/strength.js';
@@ -30,7 +30,7 @@ export default {
     while ((p.length - P) / (n - 1) > 1200 || 1.35 * moment(h, (p.length - P) / (n - 1) / 1000) * 1e6 > 0.95 * fm * W) n++;
     const pitch = (p.length - P) / (n - 1), a = pitch / 1000, dg = Math.ceil((1.3 * H + 250) / 50) * 50, xs = Array.from({ length: n }, (_, i) => -X + P / 2 + i * pitch);
     for (const x of xs) groundPost(b, { x, y0: -yb, top: H, dg, r: 150, name: 'Post', remark: `${dg} mm in the ground; leave the sawn end up` });
-    b.article('concreteFooting', 2 * n, `per post a hole Ø300, ${dg} mm deep: about two sets of concrete, no tube`);
+    postConcrete(b, n, { dg, r: 150 });
     // the boards: whole lengths of 4.8 m at most, joints on a post, staggered from row to row
     const rows = distribution(-60, H, 145, 0, 'full');
     b.begin('Wall', 'boards on edge behind the posts, the joints on a post and staggered');
@@ -60,6 +60,7 @@ export default {
     roundShape(b, 'Drain pipe', [-X, yb + T + 130, -60], 0, 50, 2 * X, '#8b8478', { seeThrough: 0.5 });
     b.article('drainPipe', Math.ceil(p.length / 1000), 'behind the foot of the wall, in gravel, with an outlet at the low end');
     b.article('crushedRock', Math.ceil((p.length / 1000) * 0.3 * (h + 0.15) * 1.8 * 10) / 10, 'a strip of 300 mm of drainage gravel behind the wall, wrapped in geotextile');
+    b.article('geotextile', Math.ceil((p.length / 1000) * (2 * 0.3 + 2 * (h + 0.15) + 0.2)), 'round the drainage gravel');
     const m = moment(h, a), low = KA * (GAMMA * (h - 0.07) + Q);                     // kNm; kN/m² on the lowest board
     b.bending({ name: 'Post (soil and 500 kg/m² behind the wall)', L: H / 3, t: P, w: P, P: Math.round((m * 1e6) / (H / 3)), kind: 'cantilever', duration: 'permanent', consequence: 'high' });
     b.bending({ name: 'Lowest wall board between the posts', L: pitch - P, t: T, w: 145, P: Math.round(0.5 * low * 145 * (pitch - P) / 1000), duration: 'permanent', consequence: 'high' });

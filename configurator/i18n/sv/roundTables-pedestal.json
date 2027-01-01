@@ -2,9 +2,8 @@
 "Chairs fit all round, and only four small feet touch the ground.":"Stolar får plats runt om och bara fyra små fötter rör marken.",
 "Clamp the four posts in the corners of the crosses, check that they stand plumb, drill the bolt holes through post, beam and post, and tighten the bolts.":"Tvinga fast de fyra stolparna i korsens hörn, kontrollera att de står i lod, borra bulthålen genom stolpe, balk och stolpe och dra åt bultarna.",
 "Do not sit or stand on the edge":"Sitt eller stå inte på kanten",
-"Glue the boards for the top, flatten the panel and screw it on from below through the slotted holes.":"Limma brädorna till skivan, plana panelen och skruva fast den underifrån genom de avlånga hålen.",
+"Glue the boards for the top and flatten the panel.":"Limma brädorna till skivan och plana panelen.",
 "Glue the half laps square and glue and screw the blocks under the ends of the foot.":"Limma halvt-i-halvt-fogarna i vinkel och limma och skruva klossarna under fotens ändar.",
-"Lay the boards upside down on the floor with spacers, put the frame on them and screw the bearers on from below.":"Lägg brädorna upp och ner på golvet med distanser emellan, ställ stativet på dem och skruva fast bärreglarna underifrån.",
 "Let the wood get used to the room for two weeks before you glue the top, and keep the table away from a radiator.":"Låt virket vänja sig vid rummet i två veckor innan du limmar skivan, och ställ inte bordet vid ett element.",
 "Posts of the column":"Pelarens stolpar",
 "Round over both edges and sand.":"Runda båda kanterna och slipa.",
@@ -15,7 +14,6 @@
 "Screw the two bearers on the upper cross.":"Skruva fast de två bärreglarna på det övre korset.",
 "Take three passes with the router.":"Fräs i tre omgångar.",
 "The two beams have their bolts at different heights, so they miss each other.":"De två balkarna har sina bultar på olika höjd, så att de går fria från varandra.",
-"a router or jigsaw on a lath that turns on a screw in the middle of the underside.":"en handöverfräs eller sticksåg på en ribba som vrider sig runt en skruv mitt på undersidan.",
 "a table on one column can tip over then.":"ett bord på en pelare kan då tippa.",
 "a thick glued top, a column of four posts and no legs in the way, so there is always room for one more chair.":"en tjock limmad skiva, en pelare av fyra stolpar och inga ben i vägen, så det finns alltid plats för en stol till.",
 "buy it to the length in the list and saw the curve afterwards":"köp den i listans längd och såga rundningen efteråt",
@@ -42,4 +40,8 @@
 "Roof chord":"Takunderram",
 "round over the lower edge {0} mm":"runda av underkanten {0} mm",
 "two beams on edge":"två balkar på högkant",
-"plate with {0} screws {1} × {2} under the bearer":"platta med {0} skruvar {1} × {2} under bärregeln"}
+"plate with {0} screws {1} × {2} under the bearer":"platta med {0} skruvar {1} × {2} under bärregeln",
+"Lay the boards upside down on the floor with spacers and screw two laths across them for the time being.":"Lägg brädorna upp och ner på golvet med distanser och skruva tills vidare fast två ribbor tvärs över dem.",
+"Lay the boards upside down on the floor, put the frame on them, screw the bearers on from below and take the two laths off.":"Lägg brädorna upp och ner på golvet, ställ ramen på dem, skruva fast bärlisterna underifrån och ta bort de två ribborna.",
+"Lay the top upside down, put the frame on it and screw it on from below through the slotted holes.":"Lägg skivan upp och ner, ställ ramen på den och skruva fast den underifrån genom de avlånga hålen.",
+"Saw the circle now, while the middle of the underside is still free: a router or jigsaw on a lath that turns on a screw in that middle.":"Såga cirkeln nu, medan mitten av undersidan fortfarande är fri: en handöverfräs eller sticksåg på en ribba som vrider sig runt en skruv i den mitten."}

@@ -77,10 +77,9 @@ export default {
     const k = { B, H, Hc, Hs, L, Lc, a, d, frameInfo, frames, gap, gapSeat, middle, n, railX, supBottomZ, supMid, supTop, tb, tf, glued, wb, wf, xf, xs, yF, yT, yc, yi, yo };
     aFrames(p, b, k);
     Object.assign(k, longBeam(p, b, k));
-    Object.assign(k, topAndSeatings(p, b, k));
-    const bracesOut = braces(p, b, k);
+    const bracesOut = braces(p, b, k);              // before the top: after it nobody reaches the long beam
     if (!bracesOut) return;
-    Object.assign(k, bracesOut);
+    Object.assign(k, bracesOut, topAndSeatings(p, b, k));
     strengthAndInfo(p, b, k);
   },
 };
@@ -156,8 +155,9 @@ function topAndSeatings(p, b, k) {
     for (const { u0, u1, hb } of battens) {
       const lo = Math.max(a0 + 8, u0 + 10), hi = Math.min(a1 - 8, u1 - 10);
       if (hi < lo) continue;
-      const w2 = a1 - a0, ys = [a0 + 0.27 * w2, a0 + 0.73 * w2].map((y) => Math.min(hi, Math.max(lo, y)));
-      for (const y of Math.abs(ys[1] - ys[0]) >= 16 ? ys : [(lo + hi) / 2]) hb.lower(y, { receive: tp, label });
+      const w2 = a1 - a0, near = [a0 + 0.27 * w2, a0 + 0.73 * w2].map((y) => Math.min(hi, Math.max(lo, y)));
+      const ys = near[1] - near[0] >= 16 || hi - lo < 30 ? near : [lo, hi];      // cleat under one half of the board: as far apart as it allows
+      for (const y of ys[1] - ys[0] >= 16 ? ys : [(lo + hi) / 2]) hb.lower(y, { receive: tp, label });
     }
   };
 

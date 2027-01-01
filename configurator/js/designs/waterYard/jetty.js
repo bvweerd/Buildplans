@@ -46,16 +46,15 @@ function shoreSill(b, p, k) {
   b.block({ name: 'Shore sill', section: '95x95', min: [0, -W / 2 - 50, z0], max: [P, W / 2 + 50, zs] });
   b.end();
   for (const y of [-W / 2 + 120, W / 2 - 120]) {
-    const poly = Array.from({ length: 16 }, (_, i) => [P / 2 + 100 * Math.cos((i * Math.PI) / 8), y + 100 * Math.sin((i * Math.PI) / 8), p.depth - 250]);
+    const poly = Array.from({ length: 16 }, (_, i) => [P / 2 + 150 * Math.cos((i * Math.PI) / 8), y + 150 * Math.sin((i * Math.PI) / 8), p.depth - 250]);
     b.cladding({ name: 'Concrete footing', poly, n: [0, 0, 1], as: [1, 0, 0], t: z0 - p.depth + 250, colour: '#b9b6ae' });
     for (const [x, d] of /** @type {[number, number][]} */ ([[0, -1], [P, 1]])) {
-      b.hardware({ id: 'footingAnchor65', pos: [x, y, z0 + 45], n: [d, 0, 0], as: [0, 0, 1], size: [90, 65, 2.5], label: 'anchor sill on footing', explanation: 'both sides of the sill: 4 anchor screws 5 × 35, 1 concrete screw 10 × 80 in the footing' });
+      b.hardware({ id: 'footingAnchor65', pos: [x, y, z0 + 45], n: [d, 0, 0], as: [0, 0, 1], size: [90, 65, 2.5], label: 'anchor sill on footing', explanation: 'both sides of the sill: 6 anchor screws 5 × 35, 1 concrete screw 10 × 80 in the footing' });
       b.hole({ pos: [x, y, z0 + 45], dir: [-d, 0, 0], d: 5, L: 30, label: 'anchor screws 5 × 35' });
       b.article('concreteScrew', 1, 'angle anchors of the shore sill');
     }
   }
-  b.article('concreteFooting', 2, 'footings for the shore sill, on firm ground above the water');
-  b.article('anchorBolt', 1, 'anchor screws for the angle anchors and brackets');
+  b.article('concreteFooting300', 2, 'footings for the shore sill, on firm ground above the water');
 }
 
 /** Cross brace on the outer face of the legs, under the beam plank; only where the trestle is high enough. */
@@ -88,7 +87,6 @@ function trestle(b, p, k, i) {
   const braced = brace(b, k, xc, zFoot);
   b.end();
   for (const s of [-1, 1]) b.cladding({ name: 'Ballast stones', poly: [[xc - 95, s * sole / 2, zFoot], [xc + 95, s * sole / 2, zFoot], [xc + 95, s * (sole / 2 - 180), zFoot], [xc - 95, s * (sole / 2 - 180), zFoot]], n: [0, 0, 1], as: [1, 0, 0], t: 110, colour: '#83827c', kg: 0 });
-  b.article('anchorBolt', 1, 'anchor screws for the angle anchors and brackets');
   return { hl, braced, parts: b.parts.slice(first), zb };
 }
 
@@ -124,6 +122,7 @@ function seats(b, k) {
 /** Bathing ladder, bought, on the outer end. */
 function ladder(b, p, k) {
   const { L, H } = k, zLow = Math.max(60, p.depth - 600);
+  b.begin('Bathing ladder', 'bought; on the outer end, after the jetty stands');
   b.hardware({ id: 'bathingLadder', pos: [L - 60, 0, H], n: [0, 0, 1], as: [0, 1, 0], size: [460, 100, 6], colour: '#c9cdd1', label: 'bathing ladder', explanation: 'screwed or bolted on the deck boards over the end blocking', shape: false });
   const rod = (name, min, max) => b.cladding({ name, poly: [[min[0], min[1], min[2]], [max[0], min[1], min[2]], [max[0], max[1], min[2]], [min[0], max[1], min[2]]], n: [0, 0, 1], as: [1, 0, 0], t: max[2] - min[2], colour: '#c9cdd1', kg: 0.5 });
   for (const s of [-1, 1]) {
@@ -132,6 +131,7 @@ function ladder(b, p, k) {
     rod('Ladder handrail foot', [L - 110, s * 200 - 18, H], [L - 80, s * 200 + 18, H + 620]);
   }
   for (let z = H - 250; z >= zLow; z -= 250) rod('Ladder step', [L + 5, -182, z], [L + 85, 182, z + 30]);
+  b.end();
   return zLow;
 }
 

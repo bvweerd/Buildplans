@@ -4,6 +4,7 @@
 //  - doors of glued boards with two ledges inside; the mirror is glued on the front; concealed hinges; grip hole at the lower edge.
 import { axes, distribution, fasten, panel } from '../blocks/basis.js';
 import { dowelJoint } from '../blocks/dowel.js';
+import { orderHouseFixings } from '../blocks/houseFixings.js';
 import { finishParameter, number } from '../blocks/parameters.js';
 
 const T = 21, D = 118, TB = 15, MIRROR = 4, KG_SHELF = 5;     // depth of the carcass = one board 21 × 118
@@ -34,11 +35,12 @@ export default {
 function carcass(c) {
   const { b, A, H, X, xi, yB, yF } = c, ys = [yF + 20, (yF + yB) / 2, yB - 20];
   b.begin('Carcass', 'sides, top and bottom with 3 dowels and glue per corner; two wall rails against the back');
-  for (const s of [-1, 1]) A.block('Side panel', '21x118', [s > 0 ? xi : -X, yF, 0], [s > 0 ? X : -xi, yB, H], { visible: 'front', remark: 'drill the holes for the shelf supports first' });
   for (const [name, z] of /** @type {[string, number][]} */ ([['Bottom', 0], ['Top', H - T]])) {
     A.block(name, '21x118', [-xi, yF, z], [xi, yB, z + T]);
     for (const s of [-1, 1]) dowelJoint(b, { at: ys.map((y) => [s * xi, y, z + T / 2]), dir: [s, 0, 0], L: 40, into: 14, seam: [[s * xi, yF + 3, z + T / 2], [s * xi, yB - 3, z + T / 2]], label: 'top/bottom–side' });
   }
+  // the sides after top and bottom: each goes onto all its dowels at once
+  for (const s of [-1, 1]) A.block('Side panel', '21x118', [s > 0 ? xi : -X, yF, 0], [s > 0 ? X : -xi, yB, H], { visible: 'front', remark: 'drill the holes for the shelf supports first' });
   for (const z of [T, H - T - 69]) A.block('Wall rail', '21x69', [-xi, yB - T, z], [xi, yB, z + 69], { remark: 'glued against the back; carries the cabinet on the wall' });
   b.end();
   b.begin('Back panel', 'upright boards 15 × 95, screwed on from behind');
@@ -47,6 +49,7 @@ function carcass(c) {
   // wall screws through the rails: two per rail, two more when the cabinet is wide
   c.xw = X > 350 ? [-(xi - 60), 0, xi - 60] : [-(xi - 60), xi - 60];
   for (const z of [T + 34.5, H - T - 34.5]) for (const x of c.xw) A.hole([x, yB - T, z], [0, 1, 0], { d: 6, L: T + TB, label: 'wall: screw 6 × 80 in a stud, nogging or plug, with sealant in the hole' });
+  orderHouseFixings(b);
 }
 
 /** Loose shelves on shelf supports. */
@@ -84,6 +87,7 @@ function doors(c) {
     b.end();
     // concealed hinge: arm on the side panel, cup in the door
     const xs = left ? -xi : xi;
+    for (const z of [T + 115, H - T - 115]) b.hole({ pos: [left ? xa + 22.5 : xb - 22.5, y1, z], dir: [0, -1, 0], d: 35, L: 13, label: 'cup hole Ø35 × 13 (hinge)' });
     for (const z of [T + 115, H - T - 115]) b.hardware({ id: 'cupHinge', leafId: id, pos: [xs, yF + 37, z], n: [left ? 1 : -1, 0, 0], as: [0, 1, 0], hingeAxis: [0, 0, 1], pin: [left ? xa : xb, y1, 0], size: [50, 40, 12], label: 'hinge CLIP top BLUMOTION', explanation: `door ${j + 1}: mounting plate on the side panel, 37 mm from the front` });
     c.door.push({ w, h });
   }
@@ -104,7 +108,7 @@ function finish(c) {
   b.infoLine('Shelves', `${p.shelves}, ${Math.round(hr)} mm apart, 95 mm deep; at most ${KG_SHELF} kg each`);
   b.infoLine('Wall screws', `${2 * xw.length}: through both wall rails`);
   b.step('Cut the boards to length (cut list). Drill the holes Ø5 for the shelf supports in both sides with a strip of hardboard as a template, and the dowel holes Ø8 (15 mm deep in the sides, 27 mm in the end grain).');
-  b.step('Glue top and bottom between the sides, clamp and check the diagonals. Glue the wall rails against the back under the top and on the bottom.');
+  b.step('Glue top and bottom with their dowels to one side, press the other side onto both, clamp and check the diagonals. Glue the wall rails against the back under the top and on the bottom.');
   b.step('Screw the back boards on from behind (2 mm gap).');
   b.step('Glue the door boards into panels and sand them flat. Screw the ledges on from inside through slotted holes. Drill the grip hole Ø25 and the hinge cups Ø35, 12 mm deep.');
   b.step('Varnish everything at least three times, all sides. Glue the mirrors on with mirror adhesive (ordinary glue eats the silver layer) and support them until it is dry.');

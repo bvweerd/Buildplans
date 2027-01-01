@@ -1,9 +1,10 @@
 {"branches":"grenar",
-"on geotextile":"på geotextil",
 "both sides of every corner":"båda sidor om varje hörn",
+"bend reinforcing steel or wire Ø{0} into a ring (Ø ± {1}), wrap with birch branches and flowers.":"böj armeringsjärn eller ståltråd Ø{0} till en ring (Ø ± {1}), linda med björkris och blommor.",
 "a box of {0} screws {1} × {2} weighs {3} kg":"en ask med {0} skruvar {1} × {2} väger {3} kg",
 "round the corner posts":"runt hörnstolparna",
 "It weighs {0} kg":"Det väger {0} kg",
+"Build it standing against the wall when the ceiling is lower than the diagonal of the side: a finished wall of shelves cannot be tilted up.":"Bygg hyllan stående mot väggen när taket är lägre än sidans diagonal: en färdig hyllvägg går inte att resa upp.",
 "from wall to wall":"från vägg till vägg",
 "boards round posts in the corners":"brädor runt stolpar i hörnen",
 "Close the parasol when nobody sits under it and as soon as leaves and small branches move":"Fäll ihop parasollet när ingen sitter under det och så snart löv och små grenar rör sig",
@@ -26,7 +27,6 @@
 "Try the pole of your parasol in it before you screw it shut, and oil the inside.":"Prova parasollets stång i den innan du skruvar ihop den, och olja insidan.",
 "two boards and two laths":"två brädor och två lister",
 "two wide boards with two laths between them.":"två breda brädor med två lister emellan.",
-"wrapped in geotextile":"inlindat i fiberduk",
 "Depth of the soil box":"Jordlådans djup",
 "Diameter of the parasol":"Parasollets diameter",
 "Heavy planter for the terrace with a sleeve for the pole of a parasol in the middle: flowers at the foot, and no concrete slab to trip over.":"Tung blomlåda för terrassen med en hylsa för parasollets stång i mitten: blommor vid foten och ingen betongplatta att snubbla på.",
@@ -35,4 +35,5 @@
 "Cut the rim boards with mitres of {0}° and screw them on from below through the blocks.":"Kapa kantbrädorna med gering {0}° och skruva fast dem underifrån genom klossarna.",
 "four boards flat on the walls":"fyra brädor platt på väggarna",
 "Screw a block beside every corner post.":"Skruva en kloss bredvid varje hörnstolpe.",
-"screwed on from below through the corner blocks":"fastskruvade underifrån genom hörnklossarna"}
+"screwed on from below through the corner blocks":"fastskruvade underifrån genom hörnklossarna",
+"so the soil stays in and the boards dry":"så att jorden stannar kvar och brädorna hålls torra"}

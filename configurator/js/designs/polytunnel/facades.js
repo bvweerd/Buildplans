@@ -185,23 +185,26 @@ function facadeFrame(b, k, { g, xg, xm }) {
       const target = new Set(['arch', 'purlin']), studs = new Set(['facadeStud']), wood = new Set([...target, ...studs]);
       const pad = (pos, q, n) => [...Array(n)].map((_, k) => pos.map((v, i) => v + q[i] * (3 + k * 2)));
       const at = (pt, roll, tol) => idx.candidates(pt, tol).some((x) => roll.has(x.role) && inside(x, pt, tol));
-      const fits = (p0, q, n) => { const pts = pad(p0, q, n); return at(pts[pts.length - 1], target, -2) && at(pts[1], studs, -2) && pts.every((pt) => at(pt, wood, 0.6)); };
-      let pos = [xm, yy, zt - 40], dir = norm([0, d * 0.45, 0.89]), n = 38;
+      let pos = [xm, yy, zt - 40], dir = norm([0, d * 0.45, 0.89]), n = 38, deep = false;
+      const fits = (p0, q, n) => { const pts = pad(p0, q, n); return (!deep || at(pts[pts.length - 11], target, 0)) && at(pts[pts.length - 1], target, -2) && at(pts[1], studs, -2) && pts.every((pt) => at(pt, wood, 0.6)); };
+      // first a place where at least 20 mm of the screw is in arch or purlin
       const seeks = () => {
-        for (const nn of [38, 28, 48]) {
+        for (const nn of deep ? [38, 43, 48] : [38, 28, 48]) {
           for (const dz of [40, 32, 50, 25, 60, 18]) for (const [a, c] of [[0.45, 0.89], [0.7, 0.71], [0.6, 0.8], [0.8, 0.6], [0.3, 0.95], [0.1, 0.99]]) {
             const p0 = [xm, yy, zt - dz], q = norm([0, d * a, c]);
-            if (fits(p0, q, nn)) { pos = p0; dir = q; n = nn; return; }
+            if (fits(p0, q, nn)) { pos = p0; dir = q; n = nn; return true; }
           }
           // no room from the side face (partly under a purlin, steep foot): at an angle from the inside of the stud
           for (const dy of [15, 8, 25, 4]) for (const dz of [40, 30, 50, 60, 20, 10]) for (const [a, c] of [[0.5, 0.87], [0.35, 0.94], [0.65, 0.76]]) {
             const p0 = [g.nx < 0 ? xg + BX : xg, yy + d * dy, zt - dz], q = norm([g.nx < 0 ? -a : a, 0, c]);
-            if (fits(p0, q, nn)) { pos = p0; dir = q; n = nn; return; }
+            if (fits(p0, q, nn)) { pos = p0; dir = q; n = nn; return true; }
           }
         }
+        return false;
       };
-      seeks();
-      b.screw({ pos, dir, through: n === 48 ? 60 : n === 38 ? 46 : 36, receive: n === 48 ? 45 : n === 38 ? 45 : 30, insertion: n === 48 ? 40 : n === 38 ? 35 : 22, type: 'structuralScrew5', label: lowerPurlin ? 'stud–purlin (angled)' : 'stud–arch (angled)' });
+      deep = true;
+      if (!seeks()) { deep = false; seeks(); }
+      b.screw({ pos, dir, through: n === 48 ? 60 : n >= 38 ? 46 : 36, receive: n === 43 ? 50 : n >= 38 ? 45 : 30, insertion: n === 48 ? 40 : n === 43 ? 44 : n === 38 ? 34 : 22, type: 'structuralScrew5', label: lowerPurlin ? 'stud–purlin (angled)' : 'stud–arch (angled)' });
     }
   };
   for (const y of fixed) stud(y, 70, Math.abs(y - (dl - 70)) < 0.5 || Math.abs(y - dr) < 0.5 ? 'Door post' : 'Gable stud next to the door');
@@ -236,7 +239,8 @@ function facadeFrame(b, k, { g, xg, xm }) {
 function facadeDoorAndHatch(b, k, { g, xg, xm, xOutside }, { film, clampStrip }) {
   const { jaw, doorTop, dl, dr, hatch, ym, z0d, z1d, zK0, zLow } = k;
   if (hatch) {
-    const ua = dl + 2, ub = dr - 2, za = zLow + 70 + 3, zb = zK0 - 1, xIn = xOutside - g.nx * BX;
+    const ua = dl + 2, ub = dr - 2, zb = zK0 - 1, deep = BX + (film ? 0 : jaw.t + 1), za = zLow + 70 + Math.max(3, Math.ceil(deep ** 2 / (2 * (zK0 - zLow - 74))) + 1),   // the inner lower corner swings down first
+       xIn = xOutside - g.nx * BX;
     b.begin(`Gable hatch (flap window) ${ub - ua} × ${zb - za}`, `frame 45 × 45 glued and screwed, ${jaw.wording} on the inside, hinges at the top on the head rail, stay at the bottom`);
     for (const [a, c] of [[ua, ua + 45], [ub - 45, ub]]) b.block({ name: 'Hatch stile', section: '45x45', min: [xg, a, za], max: [xg + BX, c, zb] });
     for (const [name, z0] of [['Lower hatch rail', za], ['Upper hatch rail', zb - 45]]) {
@@ -246,10 +250,10 @@ function facadeDoorAndHatch(b, k, { g, xg, xm, xOutside }, { film, clampStrip })
     }
     b.glueSeamLine([xm, ua + 45, za], [xm, ua + 45, zb]); b.glueSeamLine([xm, ub - 45, za], [xm, ub - 45, zb]);
     b.cladding({ name: `${jaw.name} hatch`, poly: [[xIn, ua, za], [xIn, ub, za], [xIn, ub, zb], [xIn, ua, zb]], n: [-g.nx, 0, 0], as: [0, 1, 0], t: jaw.t, colour: jaw.colour, seeThrough: jaw.seeThrough, kg: ((ub - ua) * (zb - za) * (jaw.kgM2 ?? 1)) / 1e6 });
-    if (film) {                                      // film inside on the frame 45 × 45: clamping lath over the full width of the laths
+    if (film) {                                      // film inside on the frame 45 × 45: clamping laths, 8 mm up at the bottom to turn free
       const x1 = xIn - g.nx * 1;
-      for (const [a, c] of [[ua, ua + 45], [ub - 45, ub]]) clampStrip('Hatch clamping batten', x1, -g.nx, a, c, za, zb);
-      for (const [a, c] of [[za, za + 45], [zb - 45, zb]]) clampStrip('Hatch clamping batten', x1, -g.nx, ua + 45, ub - 45, a, c);
+      for (const [a, c] of [[ua, ua + 45], [ub - 45, ub]]) clampStrip('Hatch clamping batten', x1, -g.nx, a, c, za + 8, zb);
+      for (const [a, c] of [[za + 8, za + 53], [zb - 45, zb]]) clampStrip('Hatch clamping batten', x1, -g.nx, ua + 45, ub - 45, a, c);
     }
     for (const y of [ua + 110, ub - 110]) b.hardware({ id: 'windowHinge', count: 0.5, pos: [xOutside, y, zb + 1], n: [g.nx, 0, 0], as: [0, 0, 1], hingeAxis: [0, 1, 0], pin: [xOutside, y, zb + 1], size: [90, 30, 2], label: 'hatch hinge', explanation: '1 pair; outdoor, leaf on the hatch rail and the head rail' });
     b.hardware({ id: 'cabinHook', pos: [xIn, ym, za], n: [-g.nx, 0, 0], as: [0, 0, 1], size: [140, 20, 4], label: 'hatch stay (casement stay)', explanation: 'inside, hook on the hatch rail, eye on the head jamb' });

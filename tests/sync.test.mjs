@@ -7,7 +7,8 @@ import { emptyDoc, readFile, writeFile, FileError } from '../configurator/js/app
 import { merge } from '../configurator/js/app/sync/merge.js';
 import { LocalCopy, memoryIn } from '../configurator/js/app/sync/local.js';
 import { Server, NextcloudFile } from '../configurator/js/app/sync/nextcloud.js';
-import { Sync } from '../configurator/js/app/sync/sync.js';
+import { Sync, SourceError } from '../configurator/js/app/sync/sync.js';
+import { cleanBooking } from '../configurator/js/app/stock/items.js';
 import { startWebdav } from './webdav.mjs';
 
 const p = (name, length, saved = 1) => ({ name, made: 1, saved, link: `#stool?v=2&height=${length}` });
@@ -132,4 +133,136 @@ test('a full browser is said, and nothing in the file is lost', withServer(async
   const a = make(), b = make(); a.projects.add('A', '#stool?h=1'); await a.sync.run();
   b.store.full = true; await b.sync.run(); assert.equal(b.sync.status, 'room');
   b.store.full = false; await b.sync.run(); assert.deepEqual(b.list(), ['A 1']); assert.equal(Object.keys(readFile(dav.files.get(FILE)).projects).length, 1);
+}));
+
+// ---------- what went wrong once ----------
+test('an answer that breaks off is no connection, and the next time goes on', withServer(async (dav, make) => {
+  const a = make(); a.projects.add('A', '#stool?h=1'); await a.sync.run();
+  const other = readFile(dav.files.get(FILE)); other.projects.x = p('X', 9); dav.files.set(FILE, writeFile(other));
+  dav.set.cut = 'GET'; await a.sync.run(); assert.equal(a.sync.status, 'offline'); assert.ok(a.sync.timer, 'tried again by itself');
+  dav.set.cut = ''; await a.sync.run(); assert.equal(a.sync.status, 'saved'); assert.deepEqual(a.list(), ['A 1', 'X 9']);
+}));
+test('a mistake of our own stops neither the saving nor what comes after it', withServer(async (dav, make) => {
+  const a = make(), { local } = a.sync, log = console.error; console.error = () => {};
+  try {
+    const other = make(); other.projects.add('X', '#stool?h=9'); await other.sync.run();
+    /** @type {any} */ (local).changed = () => { throw new Error('drawing'); };
+    await a.sync.run(); assert.notEqual(a.sync.status, 'saved'); assert.equal(/** @type {any} */ (local).applying, false); assert.ok(a.sync.timer);
+    /** @type {any} */ (local).changed = () => {}; await a.sync.run(); assert.equal(a.sync.status, 'saved');
+  } finally { console.error = log; }
+}));
+test('a project that left the tasks on one device leaves them on the other', () => {
+  const on = doc({ a: { ...p('A', 1), tasks: 'x' } }), off = doc({ a: p('A', 1) });
+  assert.equal(merge(on, on, off).projects.a.tasks, undefined); assert.equal(merge(on, off, on).projects.a.tasks, undefined);
+  assert.equal(merge(off, off, on).projects.a.tasks, 'x'); assert.equal(merge(emptyDoc(), off, on).projects.a.tasks, 'x');
+  const both = merge(off, doc({ a: p('A', 2) }), doc({ a: { ...p('A', 3), tasks: 'x' } }));
+  assert.equal(both.projects.a.tasks, 'x', 'also when the settings were changed on both sides');
+});
+test('written, but the answer got lost: nothing double, and deleted stays deleted', withServer(async (dav, make) => {
+  const a = make(), id = a.projects.add('A', '#stool?h=1') ?? ''; await a.sync.run();
+  const set = (h) => a.projects.put(id, { ...p('A', h), link: `#stool?h=${h}` });
+  set(2); dav.set.lost = 1; await a.sync.run(); assert.equal(a.sync.status, 'offline');
+  set(3); dav.set.lost = 1; await a.sync.run(); set(4); await a.sync.run(); assert.deepEqual(a.list(), ['A 4']);
+  const q = a.projects.add('Q', '#stool?h=7') ?? ''; dav.set.lost = 1; await a.sync.run(); a.projects.remove(q); await a.sync.run();
+  assert.deepEqual(a.list(), ['A 4']); assert.deepEqual(names(readFile(dav.files.get(FILE))), ['A 4']);
+  set(5); a.sync.soon(); a.sync.last(); await new Promise((ok) => setTimeout(ok, 200)); set(6); await a.sync.run(); assert.deepEqual(a.list(), ['A 6'], 'closed, and gone on working');
+}));
+test('no room to remember what was in common: it is said, and no copies come of it', withServer(async (dav, make) => {
+  const a = make(), id = a.projects.add('A', '#stool?h=1') ?? ''; await a.sync.run();
+  const set = a.store.setItem; a.store.setItem = function (k, v) { if (k === 'buildplans.sync') throw new Error('full'); set.call(this, k, v); };
+  for (const h of [2, 3, 4]) { a.projects.put(id, { ...p('A', h), link: `#stool?h=${h}` }); await a.sync.run(); assert.equal(a.sync.status, 'room'); }
+  assert.deepEqual(a.list(), ['A 4']); assert.deepEqual(names(readFile(dav.files.get(FILE))), ['A 4']);
+  assert.equal(a.store.getItem('buildplans.sync'), null, 'nothing old is left to compare with');
+}));
+test('long names: a number fits in, and the file comes to rest', withServer(async (dav, make) => {
+  const a = make(), long = 'x'.repeat(80); for (const h of [1, 2, 3]) a.projects.add(long, `#stool?h=${h}`);
+  a.store.setItem('buildplans.project.old', JSON.stringify({ name: `${long} (2)`, made: -1, saved: 1e300, link: '#stool?h=4' }));   // of an older version
+  assert.ok(a.projects.list().every((x) => x.name.length <= 80)); assert.equal(new Set(a.projects.list().filter((x) => x.id !== 'old').map((x) => x.name)).size, 3);
+  await a.sync.run(); dav.seen.length = 0; for (let i = 0; i < 3; i++) await a.sync.run(); assert.deepEqual(dav.seen.filter((x) => x.startsWith('PUT')), []);
+  const out = merge(emptyDoc(), doc({ a: p(long, 1) }), doc({ a: p(long, 2) })); assert.ok(Object.values(out.projects).every((x) => x.name.length <= 80));
+  assert.equal(new Set(Object.values(out.projects).map((x) => x.name)).size, 2);
+}));
+test('reading and writing again gives the same file', () => {
+  const item = { kind: 'hardware', note: `${'a'.repeat(119)} b`, count: 1.00049, price: 0.0001, unit: 'pcs' }, odd = { id: 'b', at: 1e300, what: 'add', name: 'n', in: [item, { ...item, note: ' c ', price: Infinity }], out: [] };
+  let text = writeFile(doc({ b: { ...p('B', 1), tasks: 'x' }, a: p('A', 2) }, { z: 3 }, [odd])); text = writeFile(readFile(text)); assert.equal(writeFile(readFile(text)), text);
+  const once = cleanBooking(odd); assert.deepEqual(cleanBooking(JSON.parse(JSON.stringify(once))), once); assert.ok(!Number.isNaN(new Date(once?.at ?? NaN).getTime()));
+});
+test('names of our own language and impossible times do not get in', () => {
+  const text = (x) => JSON.stringify({ app: 'buildplans', version: 1, projects: {}, gone: {}, ...x });
+  for (const s of [text({ projects: { constructor: p('A', 1) } }), text({ gone: { valueOf: 1 } }), text({ projects: { a: { ...p('A', 1), saved: 1e300 } } }), text({ gone: { a: 1e300 } })]) assert.throws(() => readFile(s), FileError, s);
+  const store = fakeStorage({ 'buildplans.project.constructor': JSON.stringify(p('A', 1)), 'buildplans.project.b': JSON.stringify({ ...p('B', 1), link: 'x' }) });
+  const local = new LocalCopy(new Projects(store), null), now = local.read(); assert.doesNotThrow(() => readFile(writeFile(now)));
+  local.apply(merge(emptyDoc(), now, emptyDoc()), now); assert.equal(new Projects(store).list().length, 2, 'what the file cannot hold stays here');
+});
+test('somebody else logged in: not “the file is gone”', withServer(async (dav, make) => {
+  const a = make(); a.projects.add('A', '#stool?h=1'); await a.sync.run(); dav.set.uid = 'bo'; dav.seen.length = 0;
+  await a.sync.run(); assert.equal(a.sync.status, 'login'); assert.deepEqual(dav.seen, ['GET buildplans.json'], 'nothing is tried in the name of somebody else');
+  dav.set.uid = 'anna'; await a.sync.run(); assert.equal(a.sync.status, 'saved');
+}));
+test('a third version of the same project gets a place too', () => {
+  const first = merge(doc({ a: p('A', 1) }), doc({ a: p('A', 2) }), doc({ a: p('A', 3) })), copy = Object.keys(first.projects).find((k) => k !== 'a') ?? '';
+  first.projects[copy] = p('A (2)', 9); const mine = structuredClone(first), theirs = structuredClone(first); mine.projects.a = p('A', 6); theirs.projects.a = p('A', 3);
+  const out = merge(first, mine, theirs); assert.deepEqual(Object.values(out.projects).map((x) => x.link.split('=').pop()).sort(), ['3', '6', '9']);
+  assert.equal(writeFile(merge(first, mine, out)), writeFile(out), 'and only once');
+});
+
+// ---------- our own text with news of others in it, and the answer got lost ----------
+/** Devices with one file in memory; device.mode: what happens to the next answer. */
+function trio(n, clock = () => 1) {
+  const file = { text: /** @type {string | null} */ (null), rev: 0 }, now = () => (file.text === null ? null : String(file.rev));
+  return { file, devices: Array.from({ length: n }, () => {
+    const s = fakeStorage(), projects = new Projects(s, clock), stock = fakeStock(), d = { projects, stock, mode: 'ok', sync: /** @type {any} */ (null), list: () => projects.list().map((x) => `${x.name} ${x.link}`).sort() };
+    d.sync = new Sync({ local: new LocalCopy(projects, stock), memory: memoryIn(s), show() {}, source: {
+      read: async (rev) => { if (d.mode === 'off') throw new SourceError('offline'); return file.text === null ? null : rev === now() ? { rev } : { rev: now() ?? '', text: file.text }; },
+      write: async (text, rev) => { if (now() !== rev) return false; file.text = text; file.rev++; if (d.mode === 'lost') throw new SourceError('offline'); return now() ?? ''; } } });
+    d.sync.soon = () => {}; return d;
+  }) };
+}
+test('the answer got lost of a text with news of another device: that news stays', async () => {
+  const { file, devices: [a, b] } = trio(2), id = a.projects.add('Shared', '#b&l=1') ?? '', gone = a.projects.add('Old', '#o') ?? '';
+  for (const d of [a, b]) await d.sync.once();
+  b.projects.save(id, '#b&l=2', '#b&l=1'); b.projects.add('New', '#t'); b.projects.remove(gone); b.stock.add('s'); await b.sync.once();
+  a.projects.add('Mine', '#a'); a.mode = 'lost'; await a.sync.once(); a.mode = 'ok'; await a.sync.once(); await b.sync.once();
+  for (const d of [a, b]) { assert.deepEqual(d.list(), ['Mine #a', 'New #t', 'Shared #b&l=2']); assert.deepEqual(d.stock.ids(), ['s']); }
+  assert.deepEqual(Object.keys(readFile(file.text ?? '').gone), [gone]);
+});
+test('three devices, lost answers, in any order: no version disappears, all end the same, nothing twice', async () => {
+  for (let run = 1; run <= 300; run++) {
+    let seed = run * 7919, clock = 1e12, v = 0; const rnd = () => (seed = (seed * 48271) % 2147483647) / 2147483647, pick = (l) => l[Math.floor(rnd() * l.length)];
+    const { devices } = trio(3, () => ++clock), parent = new Map(), gone = [];
+    for (let k = 0; k < 25; k++) {
+      const d = pick(devices), p = pick(d.projects.list()), r = rnd(), link = `#d&v=${++v}`;
+      if (rnd() < 0.45) { d.mode = pick(['ok', 'ok', 'off', 'lost', 'lost']); await d.sync.once(); d.mode = 'ok'; }
+      else if (!p || r < 0.3) { d.projects.add('P', link); parent.set(link, null); } else if (r < 0.85) { d.projects.save(p.id, link, p.link); parent.set(link, p.link); } else { d.projects.remove(p.id); gone.push(p.link); }
+    }
+    for (let k = 0; k < 4; k++) for (const d of devices) await d.sync.once();
+    const [links, ...others] = devices.map((d) => d.projects.list().map((p) => p.link).sort()), covered = new Set();
+    for (let x of [...links, ...gone]) while (x) { covered.add(x); x = parent.get(x); }
+    assert.deepEqual([...parent.keys()].filter((x) => !covered.has(x)), [], `run ${run}: lost`); for (const o of others) assert.deepEqual(o, links, `run ${run}`);
+    assert.equal(new Set(links).size, links.length, `run ${run}: twice the same`);
+  }
+});
+
+// ---------- closing ----------
+test('closing: a small file still goes out; a large one is asked about, as long as it is not saved', withServer(async (dav, make) => {
+  const a = make(), good = globalThis.fetch, sent = []; a.projects.add('A', '#stool?h=1'); await a.sync.run();
+  const wait = () => a.sync.soon();
+  globalThis.fetch = (url, o) => { if (o?.method === 'PUT') sent.push(!!o.keepalive); return good(url, { ...o, keepalive: false }); };
+  try {
+    a.projects.add('B', '#stool?h=2'); wait(); assert.ok(!a.sync.asks(), 'small'); a.sync.last(); assert.deepEqual(sent, [true]); await new Promise((ok) => setTimeout(ok, 100)); await a.sync.run();
+    a.projects.add('É', `#stool?h=3&x=${'é'.repeat(15000)}`); a.projects.add('F', `#stool?h=4&x=${'é'.repeat(16000)}`); wait(); assert.ok(a.sync.asks(), 'more than 64 kB');
+    sent.length = 0; const run = a.sync.run(); assert.ok(a.sync.asks(), 'on its way, without an answer'); a.sync.last(); await run; assert.ok(!sent.includes(true), 'never with a promise that the browser breaks');
+    assert.ok(!a.sync.asks(), 'saved: no question'); wait(); assert.ok(!a.sync.asks(), 'nothing changed: no question');
+    a.projects.add('G', '#stool?h=5'); a.sync.show('offline'); assert.ok(!a.sync.asks(), 'waiting does not help: it stays in this browser');
+  } finally { globalThis.fetch = good; }
+}));
+test('the page leaves the screen: what waits is saved at once', withServer(async (dav, make) => {
+  const a = make(); a.projects.add('A', '#stool?h=1'); await a.sync.run();
+  const g = /** @type {any} */ (globalThis), old = [g.document, g.window]; g.document = Object.assign(new EventTarget(), { hidden: false }); g.window = new EventTarget();
+  try {
+    a.sync.watch(); a.projects.add('B', '#stool?h=2'); a.sync.soon(60000); g.document.hidden = true; g.document.dispatchEvent(new Event('visibilitychange'));
+    await a.sync.chain; assert.equal(Object.keys(readFile(dav.files.get(FILE)).projects).length, 2);
+    dav.seen.length = 0; g.document.dispatchEvent(new Event('visibilitychange')); await a.sync.chain; assert.deepEqual(dav.seen, [], 'nothing waits: nothing asked');
+    a.sync.stop();
+  } finally { [g.document, g.window] = old; }
 }));

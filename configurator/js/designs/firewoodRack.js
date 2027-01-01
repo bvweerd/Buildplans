@@ -54,7 +54,7 @@ const compartments = (k) => k.floors.map((/** @type {number} */ z, /** @type {nu
 
 function side(k, s) {
   const { b, A, X, xi, Y, yi, hp, top, floors } = k, c = s * (X - P / 2);
-  b.begin('Side frame', 'two posts with rails and bars between them, dowels and glue');
+  b.begin('Side frame', 'two posts with rails and bars between them, dowels and glue', { together: true });
   for (const e of [-1, 1]) A.block('Post', '45x45', [s * xi, e * yi, 0], [s * X, e * Y, hp]);
   for (const z of floors) rail(k, 'Side rail', '45x70', 'y', c, z - RAIL.w + k.t, yi);
   rail(k, 'Side apron', '21x69', 'y', c, top, yi);
@@ -64,12 +64,14 @@ function side(k, s) {
 
 /** Front and rear: bearing rails under the floors, aprons under the top, bars at the rear. */
 function long(k) {
-  const { xi, Y, top, floors } = k, c = Y - P / 2;
+  const { b, xi, Y, top, floors } = k, c = Y - P / 2;
+  b.begin('Long rails', 'rails, aprons and bars between the two side frames, dowelled and glued in one go', { together: true });
   for (const e of [-1, 1]) {
     for (const z of floors) rail(k, 'Long rail', '45x70', 'x', e * c, z - RAIL.w, xi);
     rail(k, e < 0 ? 'Front apron' : 'Rear apron', '21x69', 'x', e * c, top, xi);
   }
   for (const [z0, z1] of compartments(k)) for (const z of bars(z0, z1)) rail(k, 'Rear bar', '21x43', 'x', c, z, xi, { remark: 'round the edges' });
+  b.end();
 }
 
 /** Floor: boards from front to rear on the long rails, 5 mm apart, screwed on from below. */
@@ -87,14 +89,16 @@ function floor(k, z, i) {
 /** Top: boards glued to one panel, screwed on from below through corner cleats against the aprons. */
 function topBoard(k) {
   const { b, A, X, Y, xi, hp } = k, x1 = X + OV, y1 = Y + OV;
+  const boards = distribution(-y1, y1, 95, 0, 'equal'), n = Math.max(2, Math.ceil((2 * xi) / 400));
+  const faces = [-1, 1].map((e) => {
+    const face = Y - P / 2 - APRON.t / 2;
+    return { e, face, cleat: cornerCleat(A, { u0: -xi + 5, u1: xi - 5, v: e * face, side: -e, z: hp, outside: false, receive: APRON.t, label: 'corner cleat–apron (+ glue)' }) };
+  });
   b.begin('Top', 'boards glued to one panel, screwed on from below through corner cleats');
   layer(A, { name: 'Top', visible: 'upper', size: '21x95', s: [-x1, x1], r: [-y1, y1], surface: hp, glued: true, distribution: 'equal', fastening: '', label: 'top', extra: { remark: 'round the edges' } });
   b.glue(4);
   b.end();
-  const boards = distribution(-y1, y1, 95, 0, 'equal'), n = Math.max(2, Math.ceil((2 * xi) / 400));
-  for (const e of [-1, 1]) {
-    const face = Y - P / 2 - APRON.t / 2;
-    const cleat = cornerCleat(A, { u0: -xi + 5, u1: xi - 5, v: e * face, side: -e, z: hp, outside: false, receive: APRON.t, label: 'corner cleat–apron (+ glue)' });
+  for (const { e, face, cleat } of faces) {
     const mid = e * (face - cleat.b / 2), near = boards.reduce((m, q) => { const c = Math.min(q.a1 - 12, Math.max(q.a0 + 12, mid)); return Math.abs(c - mid) < Math.abs(m - mid) ? c : m; }, Infinity);
     for (let i = 0; i < n; i++) cleat.lower(-xi + 40 + (i * (2 * xi - 80)) / (n - 1), { receive: TOP, label: 'corner cleat–top (from below)', dv: Math.max(-5, Math.min(5, near - mid)) });
   }
@@ -113,7 +117,7 @@ function finish(k) {
   b.infoLine('Firewood', `± ${Math.round(litres / 5) * 5} litres of split wood`);
   b.step('Cut posts, rails, bars and boards to length. Mark the heights on all four posts together, clamped side by side.');
   b.step('Drill the dowel holes with a dowel jig, two in every rail end, Ø10 in the rails of 45 × 70 and Ø8 in the others. Dry-fit everything once.');
-  b.step('Glue the two side frames, posts with rails and bars, and check the diagonals. Let them dry, then glue the long rails, aprons and rear bars between them.');
+  b.step('Glue the two side frames, posts with rails and bars, and check the diagonals. Let them dry, then glue the long rails, aprons and rear bars between them in one go.');
   b.step('Lay the floor boards on the long rails with 5 mm between them and screw them on from below.');
   b.step('Glue the top from boards and sand it. Glue and screw the corner cleats to the aprons, flush at the top, and screw the top on from below.');
   if (H > 1000) b.step('Anchor the shelving to the wall.');

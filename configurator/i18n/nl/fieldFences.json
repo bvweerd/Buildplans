@@ -80,7 +80,6 @@
 "Hang both leaves, adjust them in line, fix the stop lath and the drop bolt with its tube in the ground, and then the latch.":"Hang beide vleugels af, stel ze op één lijn, bevestig de aanslaglat en de grondgrendel met zijn buis in de grond en daarna de klink.",
 "Hang it with the lock side {0} mm high, adjust it with the hook bolts, and let the closed leaf rest on its block.":"Hang hem met de slotkant {0} mm hoger, stel hem af met de duimbouten en laat de gesloten vleugel op zijn klos rusten.",
 "Hang the leaf, screw the stop lath and the rest block to the lock post and fix the latch.":"Hang de vleugel af, schroef de aanslaglat en de steunklos aan de slotpaal en bevestig de klink.",
-"hinge and lock post":"scharnier- en slotpaal",
 "In every bay the brace runs from the bottom at the hinge side to the top at the lock side, so it is pressed":"In elk vak loopt de schoor van onder aan de scharnierkant naar boven aan de slotkant, dus hij staat onder druk",
 "Keep {0} mm clear of the ground for snow and gravel, and the swing level or falling away from the hinge post.":"Houd {0} mm vrij van de grond voor sneeuw en grind, en laat de draairuimte vlak zijn of aflopen vanaf de scharnierpaal.",
 "low fence (staket) usually needs no building permit":"laag hek (staket) is meestal geen bouwvergunning nodig",
@@ -115,6 +114,8 @@
 "Go below the frost line in clay or silt (Värmland ± {0} m), and keep {1} mm clear of the ground for snow.":"Ga in klei of leem tot onder de vorstgrens (Värmland ± {0} m) en houd {1} mm vrij van de grond voor sneeuw.",
 "Set the posts plumb in concrete, exactly {0} mm apart.":"Zet de palen loodrecht in beton, precies {0} mm uit elkaar.",
 "on the outside of the posts":"aan de buitenkant van de staanders",
-"deep and {0} mm high":"diep en {0} mm hoog",
 "Check that both diagonals are equal.":"Controleer of beide diagonalen gelijk zijn.",
-"Dig a hole Ø{0} and {1} mm deep, with {2} mm of gravel at the bottom.":"Graaf een gat Ø{0} en {1} mm diep, met {2} mm grind op de bodem."}
+"Dig a hole Ø{0} and {1} mm deep, with {2} mm of gravel at the bottom.":"Graaf een gat Ø{0} en {1} mm diep, met {2} mm grind op de bodem.",
+"one through the long blade of every hinge":"één door het lange blad van elk scharnier",
+"one through the long blade of every hinge and the rail":"één door het lange blad van elk scharnier en de regel",
+"Let it harden for a week.":"Laat het een week uitharden."}

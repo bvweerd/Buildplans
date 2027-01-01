@@ -159,6 +159,7 @@ export const footbridge = {
     if (p.mesh) gripMesh(b, { x0: -end, x1: end, y0: -Y + (p.railing === 'none' ? 70 : T), y1: Y - (p.railing === 'both' ? T : 70), z: top });
     b.article('reinforcement10', Math.ceil((n === 2 ? 2 : 4) / 7), 'pins of 800 mm through the sleepers, so high water does not carry the bridge away');
     b.article('crushedRock', 0.3, '150 mm under both sleepers, on geotextile');
+    b.article('geotextile', Math.ceil((2 * 0.7 * (W + 400)) / 1000), 'under the gravel of both sleepers');
     const Q = LOAD * (n === 2 ? W / 2 : s) * L;
     b.bending({ name: 'Lengthwise beam (500 kg/m² on the bridge)', L, t: H1, w: T, P: 0.625 * Q, consequence: 'high' });
     b.bending({ name: 'Deck board (person of 100 kg on one board)', L: s, t: 28, w: BOARD, P: 1000 });
@@ -247,8 +248,8 @@ function bridgeSummary(b, { p, X, Y, top, z, xs, posts }) {
   if (posts) b.size('side', [0, Y, top], [0, Y, top + 1100], 'v', 'right', 0);
   b.step(`Mark both sleepers ${Math.round(2 * xs)} mm apart (centre to centre), dig out 200 mm, lay geotextile and 150 mm of packed gravel. Set the sleepers level with each other, also across.`);
   b.step('Drill the sleepers and drive the pins of reinforcing bar 700 mm into the ground, bent over at the top.');
-  b.step('Screw the beams together with the end boards on flat ground, crown upwards, with the noggings between them. Two people can lift or slide the frame over the ditch.');
-  b.step('Set the frame on the sleepers with a strip of roofing felt between them and fix every beam with an angle bracket.');
+  b.step('Carry the beams over the ditch one by one with two people (about 15 kg each), lay them on the sleepers with a strip of roofing felt between, crown upwards, and screw the end boards and the noggings to them there. Put planks across to stand on.');
+  b.step('Check the diagonals and fix every beam to the sleepers with an angle bracket.');
   b.step(`Screw the deck boards on from one end with 8 mm between them; their ends lie flush with the outer beam.`);
   if (posts) b.step('Bolt the railing posts to the outer beams with two carriage bolts each.');
   b.step(posts ? 'Screw the rails to the posts and the balusters to the rails, then fix the cap from below. Lay the mesh and fill the path with gravel up to the end boards.' : 'Screw the kerbs on, lay the mesh and fill the path with gravel up to the end boards.');

@@ -95,7 +95,7 @@ function box(k, z0) {
     for (const e of [-1, 1]) for (const z of [25, 80, 135, 190]) b.screw({ pos: [e * X, s * (i + W / 2), z0 + z], dir: [-e, 0, 0], through: W, receive: 300, insertion: 45, type: 'deckScrew', label: 'box side–box end (+ glue)' });
     b.glue(2);
     b.block({ name: 'Hand grip', section: '21x43', ...PINE, glued: true, min: [s > 0 ? X : -X - 21, -130, z0 + 130], max: [s > 0 ? X + 21 : -X, 130, z0 + 173], chamfer: undefined, remark: 'bevel the top edge outwards, so rain runs off' });
-    for (const y of [-105, -35, 35, 105]) b.screw({ pos: [s * i, y, z0 + 151 + (y > 0 ? 9 : -9)], dir: [-0 + s, 0, 0], through: W, receive: 21, insertion: 14, type: 'woodScrew', label: 'box side–hand grip, from inside (+ glue)' });
+    for (const y of [-105, -35, 35, 105]) b.screw({ pos: [s * i, y, z0 + 151 + (y > 0 ? 9 : -9)], dir: [-0 + s, 0, 0], through: W, receive: 21, insertion: 17, type: 'woodScrew', label: 'box side–hand grip, from inside (+ glue)' });
     b.glue(1);
   }
   frames(k, z0);
@@ -162,7 +162,7 @@ function report(k) {
   const { b, p, zs, zf, zt, x1 } = k, i = IN / 2, frames10 = LN.count * p.boxes;
   b.article('hiveFrame', frames10, 'low normal (LN) 366 × 222 with spacers (Hoffman, 35 mm), wired, with foundation');
   b.article('hiveStrap', 1, 'round stand and hive: holds it together when it is pushed');
-  b.article('groundPeg', 2, 'one on each side, screwed to the stand rail: a storm tips an empty hive over');
+  b.anchorScrews(8); b.article('groundPeg', 2, 'one on each side, screwed to the stand rail: a storm tips an empty hive over');
   b.bending({ name: 'Stand rail (five full boxes)', L: 330, t: 95, w: S, P: 1000 });
   b.infoLine('Outside dimension (W × D × H)', `${Math.round(2 * x1)} × ${Math.round(k.yr - k.y0)} × ${Math.round(k.zTop)} mm`);
   b.infoLine('Frame', `low normal (LN) ${LN.L} × ${LN.H} mm, top bar ${LN.bar} mm, ${LN.count} per box, ${LN.pitch} mm centre to centre`);
@@ -182,8 +182,8 @@ function report(k) {
   b.size('side', [0, k.yr, zt - 25], [0, k.yr, k.zTop], 'v', 'right', 0);
   b.step('Rip the wall boards from 28 × 145: both edges off, two of the same width for each wall. Glue them edge to edge under clamps on a flat table and plane them flat.');
   b.step('Cut all sides and all ends in one go against a stop. Glue the rest strip on the outer half of the top edge of each end, flush with its outside.');
-  b.step('Glue and screw the ends between the sides: equal diagonals and flat on the table, so the boxes stack without a gap. Hang a frame in it: 7 mm on both sides.');
-  b.step('Make the floor: sides on the front and rear piece, ledges flush with the front piece, mesh on top. Slide the insert in from the rear; it lies on the rails of the stand.');
+  b.step('Glue and screw the ends between the sides: equal diagonals and flat on the table, so the boxes stack without a gap. Glue the hand grips on and screw them from inside. Hang a frame in it: 7 mm on both sides.');
+  b.step('Make the floor: sides on the front and rear piece, ledges flush with the front piece, mesh on top. Screw the landing board on from inside, if you make one. Slide the insert in from the rear; it lies on the rails of the stand.');
   b.step('Screw the boards of the inner cover on the two ledges and lay the insulation between them.');
   b.step('Saw the slope on the bearers and rim sides, screw them together, close the front and rear and screw the roof boards on. Fold the roofing felt over the edges like a parcel.');
   b.step('Set the stand level on paving slabs, the entrance to the south-east and out of the wind. Stack floor, boxes, cover and roof and pull the strap tight. Drive the pegs in and screw them to the stand.');

@@ -1,6 +1,6 @@
 // Chest of drawers: the solid carcass of the cabinet family (cabinet.js) with drawers on ball-bearing runners (blocks/drawer.js).
-import { buildSolid } from './cabinet.js';
-import { drawer, runnerLength, FRONT_MIN } from '../blocks/drawer.js';
+import { buildSolid, solidSteps } from './cabinet.js';
+import { drawer, runnerHeight, runnerLength, FRONT_MIN } from '../blocks/drawer.js';
 import { finishParameter, number, sizeChoice } from '../blocks/parameters.js';
 import { handleParameter } from '../blocks/pull.js';
 
@@ -20,20 +20,21 @@ export function drawersInBays(c, { n, graduated, frontSize }) {
   for (let j = 0; j < k; j++) {
     const a = xL(j), e = a + cw;
     const x0 = (j === 0 ? -X : a - tD / 2) + SEAM / 2, x1 = (j === k - 1 ? X : e + tD / 2) - SEAM / 2;
-    let z = za;
-    for (const h of hs) {
-      const d = drawer(A, { u0: a + 21, u1: e - 21, y0: yv, NL, front: { x0, x1, z0: z, z1: z + h }, low: zbot + tp + 6, high: k > 1 ? zTop - 50 : zTop - 5, frontSize });
-      out.push({ ...d, h });
-      z += h + SEAM;
+    const low = zbot + tp + 6, fronts = hs.map((h, i) => ({ h, z: za + hs.slice(0, i).reduce((t, q) => t + q + SEAM, 0) }));
+    // the bearers first, while the bay is empty: beside a drawer there is no room for a drill
+    for (const { z } of fronts) {
+      const zR = runnerHeight(z, low);
       b.begin('Runner bearer', 'pine 21 × 69 from front to back, carries one runner');
       for (const [xb, s, onPost] of /** @type {[number, number, boolean][]} */ ([[a, -1, j === 0], [e - 21, 1, j === k - 1]])) {
-        A.block('Runner bearer', '21x69', [xb, yv + 2, d.zRunner - 34.5], [xb + 21, yA, d.zRunner + 34.5], { remark: 'draw the centre line of the runner on it' });
+        A.block('Runner bearer', '21x69', [xb, yv + 2, zR - 34.5], [xb + 21, yA, zR + 34.5], { remark: 'draw the centre line of the runner on it' });
+        // glue only on an upright; across the grain of a partition it would tear when the partition moves
         for (const y of onPost ? [yv + pd / 2, (ya - pd + yA) / 2] : [yv + 50, (yv + yA) / 2, yA - 50]) for (const dz of [-18, 18])
-          A.screw([s > 0 ? xb : xb + 21, y, d.zRunner + dz], [s, 0, 0], { through: 21, receive: 45, insertion: 25, type: 'woodScrew', label: onPost ? 'runner bearer–upright (+ glue)' : 'runner bearer–divider (+ glue)' });
-        b.glue(1);
+          A.screw([s > 0 ? xb : xb + 21, y, zR + dz], [s, 0, 0], { through: 21, receive: 45, insertion: 25, type: 'woodScrew', label: onPost ? 'runner bearer–upright (+ glue)' : 'runner bearer–divider (no glue: the partition moves)' });
+        if (onPost) b.glue(1);
       }
       b.end();
     }
+    for (const { z, h } of fronts) out.push({ ...drawer(A, { u0: a + 21, u1: e - 21, y0: yv, NL, front: { x0, x1, z0: z, z1: z + h }, low, high: k > 1 ? zTop - 50 : zTop - 5, frontSize }), h });
   }
   return { list: out, NL, heights: hs };
 }
@@ -48,18 +49,20 @@ export function drawersThatFit(b, asked, zbot, zTop) {
 /** Lower edge of the fronts and underside of the top, as solidLayout (cabinet.js) makes them. */
 const frontEdges = (p, tp) => ({ zbot: (p.underside === 'legs' ? Math.max(60, p.legHeight) : p.underside === 'plinth' ? 70 : 0) + 69, zTop: p.height - tp });
 
-/** Chest of drawers on the solid carcass; `finish(c, drawers)` closes it (sizes, info, steps); origin: its middle on the floor. */
-export function buildDrawerCabinet(p, b, finish, origin = [0, 0, 0]) {
+/** Chest of drawers on the solid carcass; `finish(c, drawers)` closes it (sizes, info, steps); origin: its middle on the floor; onTop(c): what is screwed on the top from the empty bays. */
+export function buildDrawerCabinet(p, b, finish, origin = [0, 0, 0], onTop = null) {
   const { zbot, zTop } = frontEdges(p, 21);
   const n = drawersThatFit(b, p.drawers, zbot, zTop);
   let made;
   buildSolid({ ...p, shelf: '21x118', upright: '45x45', rows: 1, doors: true, backWall: true, sidePanel: 'closed', glued: true, connection: 'cleats' }, b, {
-    contents: (c) => { made = drawersInBays(c, { n, graduated: p.graduated, frontSize: p.frontSize }); },
+    contents: (c) => { onTop?.(c); made = drawersInBays(c, { n, graduated: p.graduated, frontSize: p.frontSize }); },
     origin,
     fronts: () => {},
     finish: (c) => finish(c, made),
   });
 }
+
+export const BEARER_STEP = 'Screw the runner bearers level and square to the front, 2 mm behind the front of the uprights: with glue on the uprights, without glue on a partition (rear holes slotted). Use one spacer board per height, so left and right are the same.';
 
 /** Widest bay: above it the drawer bottom and the front sag. */
 const MAX_BAY = 900, MIN_BAY = 300;
@@ -115,10 +118,7 @@ function finishChest(p, c, d) {
   b.infoLine('Fronts', `${d.heights.map((h) => Math.round(h)).reverse().join(' / ')} mm (from the top)`);
 
   b.step('Cut uprights, rails, bearers and boards to length (cut-list). Glue top, bottom, partition and drawer fronts from boards: rip the edges straight, clamp, let dry 24 hours and sand flat.');
-  b.step('Carcass: set the bottom rails (front/back) with corner blocks between the corner uprights, and the cross rails under the bottom with corner blocks against the bottom rails.');
-  b.step('Lay the bottom on the rails and screw it on from below.' + (k > 1 ? ' Set the partitions (glued boards) on the bottom; screw them on from below through cross rail and bottom and at the top with corner cleats under the top.' : ''));
-  b.step('Glue and screw the runner bearers level and square to the front, 2 mm behind the front of the uprights: use one spacer board per height, so left and right are the same.');
-  b.step('Back panel: fix vertical boards (3 mm gap) from behind onto the back rails and uprights; check first that the diagonals are equal. Then fix the sides from inside, and the top from below.');
+  solidSteps(c, { shelves: false, between: () => b.step(BEARER_STEP) });
   b.step(`Drawer boxes: mill the groove 9 × 7 for the bottom, 12 mm above the lower edge. Glue and screw the sides onto inner front and back, with the bottom in the groove. Each box is ${2 * 13} mm narrower than the space between the bearers (${Math.round(cw - 42)} mm): measure your own cabinet before you cut.`);
   b.step(`Screw the runners (${d.NL} mm) onto bearers and drawer sides and hang the drawers. Put the fronts in place with ${SEAM} mm spacers (double-sided tape), and screw them on from inside the drawer.`);
   b.step('Put the chest in its place, push the back against the wall and screw the two angle brackets under the top to the wall.');

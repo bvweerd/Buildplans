@@ -20,13 +20,14 @@ export default {
   groups: () => ['planed'],
   fixMat: () => 'galvanised',
   build(p, b) {
-    const H = p.height, foot = [Math.max(p.plateW + 100, 0.56 * H), Math.max(p.plateD + 60, 0.55 * H)].map((x) => Math.ceil(x / 10) * 10);
+    const H = p.height, foot = [Math.max(300, p.plateW + 100, 0.56 * H), Math.max(p.plateD + 60, 0.55 * H)].map((x) => Math.ceil(x / 10) * 10);
     const sand = ((2 * X - 2 * T) * (2 * Y - 2 * T) * (H - 2 * PT - 30) * 1.6) / 1e6;
     for (const [i, s] of [-1, 1].entries()) {
       if (i) b.newUnit();
       stand(p, b, axes(b, { o: [s * (foot[0] / 2 + 150), 0, 0] }), foot, s);
     }
     b.tilt({ name: 'bump of 2 kg against the top of a speaker (both stands together)', P: 40, armLoad: H + 300, armWeight: foot[0] / 2, extraKg: 2 * (sand + p.kg), advice: 'Lower stands, or a lighter speaker.' });
+    b.article('filterSand', Math.ceil((2 * sand) / 20), 'dry, in the two columns');
     b.article('feltPads', 1, 'under the feet and under the speakers');
     b.message('info', `Fill each column with ± ${Math.round(sand)} kg of dry sand before the top plate goes on. Dry it in the oven first and run a bead of glue along the seams inside: fine sand finds every gap.`);
     b.message('info', 'Stick the speaker to the plate with four lumps of poster putty. With small children or a dog in the house, tie the speaker to the wall as well.');
@@ -46,12 +47,12 @@ export default {
 function stand(p, b, A, foot, s) {
   const H = p.height, z0 = PT, z1 = H - PT;
   const plate = (name, w, d, z, remark) => sheetPart(b, { name, kind: 'birchPlywood', thickness: PT, poly: [[-w, -d], [w, -d], [w, d], [-w, d]].map(([u, v]) => A.p(u / 2, v / 2, z)), n: [0, 0, 1], as: [0, 1, 0], remark, visible: 'upper' });
-  b.begin('Speaker stand', 'four boards glued to a column, a foot plate and a top plate');
-  plate('Foot plate', foot[0], foot[1], 0, 'round over the edges and corners');
+  b.begin('Speaker stand', 'four boards glued to a column, then the foot plate from below, and the top plate after the sand', { perKind: true });
   for (const d of [-1, 1]) {
     A.block(d < 0 ? 'Front board' : 'Back board', '21x118', [-X, d * Y, z0], [X, d * (Y - T), z1], { visible: 'front' });
     A.block('Side board', '21x95', [d * X, -Y + T, z0], [d * (X - T), Y - T, z1], { visible: 'front' });
   }
+  plate('Foot plate', foot[0], foot[1], 0, 'round over the edges and corners');
   const n = Math.max(3, Math.round((z1 - z0) / 180)), zs = Array.from({ length: n }, (_, i) => z0 + 70 + (i * (z1 - z0 - 140)) / (n - 1));
   for (const d of [-1, 1]) for (const e of [-1, 1]) {
     const u = e * (X - T / 2), v = d * (Y - T);

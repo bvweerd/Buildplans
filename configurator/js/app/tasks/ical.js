@@ -6,9 +6,11 @@ import { print } from '../sync/merge.js';
 /** @typedef {{ key: string, buy: string, facts: string, title: string, text: string, done: boolean }} Job @typedef {Map<string, { text: string, etag: string }>} There */
 
 const OURS = ['SUMMARY', 'DESCRIPTION', 'DTSTAMP', 'LAST-MODIFIED', 'STATUS', 'PERCENT-COMPLETE', 'COMPLETED', 'X-BUILDPLANS', 'X-BUILDPLANS-PROJECT'];
-export const prefix = (/** @type {string} */ project) => `buildplans-${project}-`;
+const prefix = (/** @type {string} */ project) => `buildplans-${project}-`;
 /** The same line of the same project has the same name on every device. @param {string} project @param {string} key */
 export const fileOf = (project, key) => `${prefix(project)}${print(key)}.ics`;
+/** Is this the task of a line of this project? The id of a copy starts with that of the first one: “p1” and “p1-x”. @param {string} project @param {string} file */
+export const isOurs = (project, file) => file.startsWith(prefix(project)) && /^[a-z0-9]+\.ics$/.test(file.slice(prefix(project).length));
 
 const esc = (s) => s.replace(/\\/g, '\\\\').replace(/\r?\n/g, '\\n').replace(/([,;])/g, '\\$1');
 const plain = (s) => s.replace(/\\([\\,;nN])/g, (_, c) => (c === 'n' || c === 'N' ? '\n' : c));
@@ -55,6 +57,16 @@ export function writeTask(job, project, uid, n, old = null, now = new Date()) {
   return [...out, ''].map(fold).join('\r\n');
 }
 
+/** Which of our tasks are done in the list. @param {string} project @param {There} there */
+export const doneIn = (project, there) => [...there].filter(([file, { text }]) => isOurs(project, file) && readTask(text)?.done).map(([file]) => file);
+/** Which tasks were done when this device looked last. Of what it wrote then, no answer may have come: a task that says what was written is as
+ * this device left it, so nobody else changed it. @param {{ done: string[], sent?: Record<string, boolean> } | undefined} last @param {There} there */
+export function knownDone(last, there) {
+  const known = new Set(last?.done ?? []);
+  for (const [file, done] of Object.entries(last?.sent ?? {})) { const now = there.get(file); if (now && !!readTask(now.text)?.done === done) { if (done) known.add(file); else known.delete(file); } }
+  return [...known];
+}
+
 /**
  * What has to be done to bring the tasks and the list of a project together.
  * @param {string} project id @param {string} name @param {There} there our objects in the calendar, by file name @param {Job[]} jobs @param {string[]} known files of the tasks that were done when this device looked last
@@ -76,7 +88,10 @@ export function compareTasks(project, name, there, jobs, known = []) {
     if (is && is.sum === sumOf(job, name) && is.done === job.done && is.buy === job.buy) continue;
     put.push({ name: file, text: writeTask(job, name, file.slice(0, -4), n + 1, is ? old.text : null), etag: old?.etag ?? null });
   }
-  // not on the list any more: what is still open goes; what was bought stays as it is
-  for (const [file, { text, etag }] of there) if (file.startsWith(prefix(project)) && !wanted.has(file) && !readTask(text)?.done) remove.push({ name: file, etag });
+  // not on the list any more: what is still open goes; what was bought stays as it is, and is no new tick when the line comes back
+  for (const [file, { text, etag }] of there) {
+    if (!isOurs(project, file) || wanted.has(file)) continue;
+    if (readTask(text)?.done) done.push(file); else remove.push({ name: file, etag });
+  }
   return { ticks, done, put, remove };
 }

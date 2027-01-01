@@ -1,3 +1,4 @@
+import { footings } from '../../blocks/footings.js';
 import { kskr } from '../../blocks/beam.js';
 import { knee } from '../../blocks/brace.js';
 import { parseSize } from '../../core/catalogue.js';
@@ -146,7 +147,7 @@ export function supportRows(b, p, k) {
       b.end();
       supportInfo = { inFacade, k, hL, LIE, n: xP.length, Lmax, zTop, Pd, rPost, nBolt, reach };
     }
-    b.article('concreteFooting', 2 * xP.length, `${2 * xP.length} footings ø200 under the posts of the support rows, to below frost depth; cast in post base with anchor rod`);
+    footings(b, 2 * xP.length, { N: supportInfo.rPost / 1400 });
     b.bending({ name: `Support row joist 2 × ${LIE.replace('x', ' × ')}`, L: Lmax, t: hL, w: 45, n: 2, P: (q * Lmax) / 2 / 1.5, fmd: fmdL, consequence: 'high' });
   }
   return { supportFacade, supportInfo };

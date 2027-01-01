@@ -1,5 +1,6 @@
 {"Height of top of slats":"Höjd ovansida ribbor",
 "boards screwed from inside":"brädor skruvade inifrån",
+"walls from {0} piece":"väggar av {0} stycke",
 "Inside height {0} mm":"Invändig höjd {0} mm",
 "inside height {0}–{1} mm":"invändig höjd {0}–{1} mm",
 "A bed of {0} cm or wider has legs under the middle: there the drawer can be at most {1} mm deep.":"En säng på {0} cm eller bredare har ben under mitten: där får lådan vara högst {1} mm djup.",
@@ -14,7 +15,6 @@
 "Measure the clear height under your bed at several places before you cut: floors are rarely level.":"Mät den fria höjden under sängen på flera ställen innan du kapar: golv är sällan plana.",
 "Only {0} mm under the bed":"Bara {0} mm under sängen",
 "Raise the slats of the bed or use flat boxes.":"Höj sängens ribbor eller använd platta lådor.",
-"Screw the cleats flat inside the walls, flush with each other, and screw the walls together through the four corner posts, all from inside.":"Skruva listerna plant på väggarnas insida, i jämnhöjd, och skruva ihop väggarna genom de fyra hörnstolparna, allt inifrån.",
 "Shallow drawer on low castors for under the bed, with a grip hole and an optional loose lid against dust.":"Grund låda på låga hjul för under sängen, med grepphål och ett löst lock mot damm som tillval.",
 "The bed frame with slatted base of this site":"Sängstommen med ribbotten från den här sidan",
 "The height follows from the bed.":"Höjden följer av sängen.",
@@ -30,4 +30,8 @@
 "the same figure as in the settings of the bed":"samma värde som i sängens inställningar",
 "a wheelchair needs {0}–{1} mm between the legs":"en rullstol behöver {0}–{1} mm mellan benen",
 "from wall to wall":"från vägg till vägg",
-"high and {0} mm high":"hög och {0} mm hög"}
+"high and {0} mm high":"hög och {0} mm hög",
+"Screw the cleats flat inside the four walls, flush with each other.":"Skruva listerna plant på insidan av de fyra väggarna, jäms med varandra.",
+"Screw the four castors under the end cleats.":"Skruva de fyra länkhjulen under ändlisterna.",
+"Stand the walls up, lay the bottom on the cleats (check for square) and screw and glue it from above: it holds the walls together.":"Ställ upp väggarna, lägg botten på listerna (kontrollera vinkeln) och skruva och limma den uppifrån: den håller ihop väggarna.",
+"Then glue the four corner posts in the corners on top of the bottom and screw them to the walls from inside: with the posts in, the bottom no longer fits.":"Limma sedan de fyra hörnstolparna i hörnen ovanpå botten och skruva dem i väggarna inifrån: med stolparna på plats går botten inte längre i."}

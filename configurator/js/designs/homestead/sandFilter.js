@@ -1,6 +1,6 @@
 // Slow sand filter for rainwater: food drums with gravel and sand on a heavy stand. The outlet rises to above the sand, so the sand
 // never runs dry and the living layer on top of it, which does the cleaning, stays alive.
-import { BH, BT, DT, barrelStand, legLoad } from '../../blocks/barrelStand.js';
+import { BH, BT, DT, barrelStand, legLoad, legSlabs } from '../../blocks/barrelStand.js';
 import { WOOD_OUTSIDE, finishParameter, fixMatParameter, number, speciesParameter } from '../../blocks/parameters.js';
 import { roundShape } from '../../blocks/roundShape.js';
 
@@ -36,6 +36,7 @@ export default {
     b.bending({ name: 'Beam (half a full filter)', L: field, t: BH, w: BT, P: ((0.625 * kg * 9.81) / 2) * Math.min(1, field / (2 * R)), duration: 'permanent' });
     b.tilt({ name: 'a push of 30 kg against the rim of a filter', P: 300, armLoad: H + HD, armWeight: D / 2 - BT, extraKg: n * kg });
     const { perLeg, slab } = legLoad(n * kg, nP);
+    legSlabs(b, { slab, nP });
     b.infoLine('Clean water', `± ${Math.round(litres / 24)} litres per hour, ± ${Math.round(litres / 10) * 10} litres per day`);
     b.infoLine('Layers from the bottom', `${COARSE} mm gravel 8–16, ${FINE} mm gravel 2–6, ${p.sand} mm sand, always ${REST} mm water on it`);
     b.infoLine('Weight', `± ${Math.round(kg)} kg per filter, ± ${Math.round(perLeg)} kg per leg on a slab of ${slab} × ${slab} mm`);

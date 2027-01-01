@@ -56,7 +56,7 @@ export function shellWalls(k, { front: D, rear: H }) {
     b.begin('Side wall', 'studs between the bottom rail and a sloping top rail');
     const A = axes(b, { o: [s * X, 0, 0], u: [0, 1, 0], v: [-s, 0, 0] });
     A.block('Bottom rail', '45x45', [-yi, 0, zF], [yi, S, zF + S], KV);
-    for (const f of [0.06, 0.5, 0.94]) A.screw([-yi + f * 2 * yi, S / 2, zF + S], [0, 0, -1], { through: S, receive: under, insertion: Math.min(70, under - 8), type: 'structuralScrew5', label: 'bottom rail–floor' });
+    for (const f of [0.1, 0.4, 0.9]) A.screw([-yi + f * 2 * yi, S / 2, zF + S], [0, 0, -1], { through: S, receive: under, insertion: Math.min(70, under - 8), type: 'structuralScrew5', label: 'bottom rail–floor' });
     A.part('Sloping top rail', '45x45', [[-yi, 0, zu(-yi)], [yi, 0, zu(yi)], [yi, 0, zR(yi)], [-yi, 0, zR(-yi)]], [0, 1, 0], [0, 0, 0].map((_, i) => [1, 0, -ta][i]), { ...KV, angleA: k.pitch, angleB: k.pitch, remark: 'both ends plumb' });
     const at = [-yi, -S / 2, yi - S];
     for (const u of at) {
@@ -80,11 +80,11 @@ export function shellWalls(k, { front: D, rear: H }) {
 
 /** Lean-to roof on the walls, with blocking and insect mesh between the rafters; k.R = the result of leanRoof. */
 export function shellRoof(k, { front = 280, rear = 120 } = {}) {
-  const { b, X, Y, ca, zR, xs, hS, ZF, ZR } = k, W = Y + TB, hv = hS / ca;
+  const { b, X, Y, ca, zR, xs, hS, ZF, ZR } = k, W = Y + TB, hv = hS / ca, cb = Math.max(0, Math.ceil(hv + 24 - 120)), thr = hv - cb, sunk = cb ? ` (head ${cb} mm countersunk)` : '';      // screw 6 × 120: the head sunk as far as 24 mm of bite needs
   k.R = leanRoof(b, { xs, X: X + TB, tc: TB, hS, y0: -W - front, y1: W + rear, Y: W, zR, pitch: k.pitch, cover: 'capSheet', fascia: '22x120' });
-  for (const x of xs) for (const s of [-1, 1]) for (const e of [-9, 9]) { const y = s * (Y - S / 2) + e; b.screw({ pos: [x + S / 2 + e, y, zR(y) + hv], dir: [0, 0, -1], through: hv, receive: S, insertion: 38, type: 'structuralScrew6', label: 'rafter–top rail (from above)' }); }
+  for (const x of xs) for (const s of [-1, 1]) for (const e of [-9, 9]) { const y = s * (Y - S / 2) + e; b.screw({ pos: [x + S / 2 + e, y, zR(y) + thr], dir: [0, 0, -1], through: thr, receive: S, insertion: 24, type: 'structuralScrew6', label: `rafter–top rail (from above)${sunk}` }); }
   // end rafters also on the sloping rails of the side walls
-  for (const x of [xs[0], xs.at(-1)]) for (const f of [-0.5, 0.5]) { const y = f * Y; b.screw({ pos: [x + S / 2, y, zR(y) + hv], dir: [0, 0, -1], through: hv, receive: S / ca, insertion: 38, type: 'structuralScrew6', label: 'end rafter–sloping top rail (from above)' }); }
+  for (const x of [xs[0], xs.at(-1)]) for (const f of [-0.5, 0.5]) { const y = f * Y; b.screw({ pos: [x + S / 2, y, zR(y) + thr], dir: [0, 0, -1], through: thr, receive: S / ca, insertion: 24, type: 'structuralScrew6', label: `end rafter–sloping top rail (from above)${sunk}` }); }
   for (let i = 0; i + 1 < xs.length; i++) for (const [s, z] of [[-1, ZF], [1, ZR]]) eavesBlocking(b, { xs: xs.slice(i, i + 2), ya: s * (Y - S / 2) - S / 2, s, zt: z + 70 - S * k.ta, zR, hv, bev: S * k.ta, ...KV });
   b.article('insectMesh', Math.ceil(4 * X * 0.15 / 1e2) / 10, 'over the slits under the roof at the front and rear');
 }
@@ -100,8 +100,8 @@ export function shellGables(k) {
 }
 
 /** Boarded leaf on the casing of opening o (as inBoards gives it), hinged on the left; ends inside the assembly: add the furniture and b.end(). */
-export function shellDoor(b, A, o, note, name, text) {
-  const u0 = o.u0 + 4, u1 = o.u1 - 5, z0 = o.z0 + 10, z1 = o.z1 - 6;
+export function shellDoor(b, A, o, note, name, text, { side = 5, below = 10 } = {}) {
+  const u0 = o.u0 + 4, u1 = o.u1 - side, z0 = o.z0 + below, z1 = o.z1 - 6;
   b.begin(name, note);
   const { yF } = framedDoor(A, { u0, u1, z0, z1, v: 0, size: '20x95', boards: distribution(u0, u1, 95, 2, 'equal').map((q) => [q.a0, q.a1]), hingeExplanation: text });
   return { u0, u1, z0, z1, yF };

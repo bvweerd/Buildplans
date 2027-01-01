@@ -1,4 +1,5 @@
 // Wall rack for long timber: uprights that stand on the floor and are held by the wall, each with sloping arms bolted beside them.
+import { orderHouseFixings } from '../../blocks/houseFixings.js';
 import { finishParameter, number } from '../../blocks/parameters.js';
 import { WALLS, wallParameter } from '../../blocks/wallHanging.js';
 
@@ -24,6 +25,7 @@ export default {
     const rise = (H - low - 130) / (levels - 1), zs = Array.from({ length: levels }, (_, i) => low + i * rise), xs = Array.from({ length: p.uprights }, (_, i) => (i - (p.uprights - 1) / 2) * pitch);
     const rows = [...new Set([130, H / 2, H - 45].map(Math.round))].map((z) => clear(z, zs));
     for (const x of xs) upright(b, { x, H, zs, rows, reach: p.reach });
+    orderHouseFixings(b);
     strength(b, p, { levels, H });
     const X = xs[xs.length - 1], out = W + p.reach;
     b.infoLine('Outside dimension (W × D × H)', `${2 * X + 2 * T} × ${Math.round(out * Math.cos(SLOPE))} × ${H} mm`);
@@ -56,7 +58,7 @@ function upright(b, { x, H, zs, rows, reach }) {
     b.part({ name: 'Arm', section: '45x95', poly: [at(0, 0), at(L - 40, 0), at(L, 40), at(L, W), at(0, W)], n: [1, 0, 0], as: [0, -c, s], length: L, remark: 'rises 4° to the front; lower corner bevelled 40 mm' });
     for (const [l, h] of [[41, 70], [67, 25]]) { const q = at(l, h); b.bolt({ pos: [x0 + 2 * T, q[1], q[2]], dir: [-1, 0, 0], clamp: 2 * T, d: 10, label: 'arm–upright' }); }
   }
-  for (const z of rows) b.hole({ pos: [x, -W, z], dir: [0, 1, 0], d: 8, L: W, label: 'wall screw 8 × 160 (counterbored)' });
+  for (const z of rows) b.hole({ pos: [x, -W, z], dir: [0, 1, 0], d: 8, L: W, label: 'wall screw 8 × 100 (counterbored 45 mm deep)' });
   b.end();
 }
 

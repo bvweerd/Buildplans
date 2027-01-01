@@ -4,7 +4,8 @@ import assert from 'node:assert/strict';
 import { designs, cat } from '../tools/lib.mjs';
 import { calculate, defaultParams } from '../configurator/js/calculate.js';
 import { shoppingLines } from '../configurator/js/app/tasks/shopping.js';
-import { compareTasks, fileOf, readTask, writeTask } from '../configurator/js/app/tasks/ical.js';
+import { compareTasks, doneIn, knownDone, fileOf, isOurs, readTask, writeTask } from '../configurator/js/app/tasks/ical.js';
+import { again, bookBought, standing } from '../configurator/js/app/tasks/bought.js';
 import { toBuy } from '../configurator/js/app/stock/items.js';
 import { StockStore } from '../configurator/js/app/stock/store.js';
 import { setLanguage } from '../configurator/js/language.js';
@@ -81,4 +82,34 @@ test('what somebody added stays; only our own open tasks go', () => {
   there.set('something-else.ics', { text: mine, etag: 'x' }); there.set(fileOf('p2', job.key), { text: mine, etag: 'y' });
   assert.deepEqual(compareTasks('p1', 'Bench', there, []).remove.map((x) => x.name), [file]);
   there.set(file, { text: tick(mine), etag: 'z' }); assert.deepEqual(compareTasks('p1', 'Bench', there, []).remove, [], 'bought stays');
+});
+test('a copy of a project keeps its tasks when the first one is cleaned up', () => {
+  const copy = fileOf('p1-xyz', job.key), there = new Map([[copy, { text: writeTask(job, 'Copy', 'u', 1), etag: '1' }], ...sent()]);
+  assert.deepEqual(compareTasks('p1', 'Bench', there, []).remove.map((x) => x.name), [file]); assert.deepEqual(compareTasks('p1-xyz', 'Copy', there, []).remove.map((x) => x.name), [copy]);
+  assert.ok(isOurs('p1', file)); assert.ok(!isOurs('p1', copy)); assert.ok(isOurs('p1-xyz', copy));
+});
+test('bought, booked, and later needed again: an open task, no tick', () => {
+  const there = sent({ ...job, done: true }), gone = compareTasks('p1', 'Bench', there, [], [file]);
+  assert.deepEqual([gone.remove, gone.done], [[], [file]]);
+  const again = compareTasks('p1', 'Bench', there, [job], gone.done); assert.deepEqual(again.ticks, {}); assert.equal(readTask(again.put[0].text).done, false);
+});
+test('bought, made, and bought again for another one: the second purchase counts too', () => {
+  const stock = store(), line = { ...job, item: { kind: 'timber', size: '45x95', length: 3600, count: 4, unit: 'pcs' }, name: 'x' }, count = () => stock.items[0]?.count ?? 0;
+  bookBought(stock, 'p1', 'Bench', [line]); assert.equal(count(), 4); assert.equal(standing(stock, 'p1'), undefined);
+  const other = store(); bookBought(other, 'p1', 'Bench', [line]); stock.importData(other.exportData()); assert.equal(count(), 4, 'the same purchase, booked on two devices');
+  const made = stock.book('built', { out: stock.items }, { key: 'project:p1' }); assert.equal(standing(stock, 'p1').id, made); assert.equal(count(), 0);
+  other.importData(stock.exportData()); again(stock, 'p1'); again(other, 'p1'); assert.equal(standing(stock, 'p1'), undefined);
+  for (const s of [stock, other]) bookBought(s, 'p1', 'Bench', [line]);
+  stock.importData(other.exportData()); assert.equal(count(), 4, 'the second purchase, once'); assert.equal(standing(stock, 'p1'), undefined);
+  stock.undo(stock.bookings.findLast((b) => b.what === 'add').id); assert.equal(count(), 0); bookBought(stock, 'p1', 'Bench', [line]); assert.equal(count(), 4, 'undone, and booked again');
+});
+test('the answer got lost of a tick that was written: another change here afterwards stays', () => {
+  let there = sent(); const first = compareTasks('p1', 'Bench', there, [{ ...job, done: true }]), last = { done: doneIn('p1', there), sent: { [file]: true } };
+  const look = (done) => compareTasks('p1', 'Bench', there, [{ ...job, done }], knownDone(last, there));
+  assert.deepEqual(look(false).ticks, {}, 'not written at all: nothing came from there');
+  there = keep(there, first);   // written, no answer, and the tick was taken away here
+  const c = look(false); assert.deepEqual(c.ticks, {}); assert.equal(readTask(c.put[0].text).done, false);
+  there = sent({ ...job, done: true }); last.sent = { [file]: false }; last.done = doneIn('p1', there); there = sent();   // the other way around
+  assert.deepEqual(look(true).ticks, {}); assert.ok(readTask(look(true).put[0].text).done);
+  there.set(file, { text: tick(there.get(file).text), etag: '9' }); assert.deepEqual(compareTasks('p1', 'Bench', there, [job], knownDone({ done: [], sent: { [file]: false } }, there)).ticks, { 'timber|a': { buy: '4 ×' } }, 'somebody else ticked it: that comes in');
 });

@@ -111,7 +111,7 @@ function bottom({ b, A, yR, yF, posts, n }) {
   for (const x of posts) {
     const y0 = yF + PD + 1, y1 = yR - PD - 1, m = Math.max(2, Math.ceil((y1 - y0) / 250) + 1);
     A.block('Bottom strip', '21x69', [x - P / 2, y0, SILL], [x + P / 2, y1, SILL + T], { rip: P, ripCuts: 1, visible: 'upper' });
-    for (let i = 0; i < m; i++) A.screw([x + (i % 2 ? 9 : -9), y0 + 25 + (i * (y1 - y0 - 50)) / (m - 1), 0], [0, 0, 1], { through: SILL, receive: T, insertion: 15, type: 'woodScrew', label: 'sill tie–bottom strip (from below)' });
+    for (let i = 0; i < m; i++) A.screw([x + (i % 2 ? 9 : -9), y0 + 42 + (i * (y1 - y0 - 84)) / (m - 1), 0], [0, 0, 1], { through: SILL, receive: T, insertion: 15, type: 'woodScrew', label: 'sill tie–bottom strip (from below)' });
   }
   b.end();
 }
@@ -149,7 +149,7 @@ function doors(k) {
     else if (i < n / 2) list.push([x0 - OVER, n > 1 ? posts[i + 1] - 1.5 : x1 + OVER, 'left', [x0 + 4, x1 - 4], x0]);
     else list.push([posts[i] + 1.5, x1 + OVER, 'right', [x0 + 4, x1 - 4], x1]);
   }
-  for (const [xa, xb, side, xIn, xh] of /** @type {[number, number, string, number[], number][]} */ (list)) pineDoor({ b, A, yF, xi: side === 'left' ? -xh : xh }, { xa, xb, za, zb, side, zLedges: [za + 0.16 * h, zb - 0.16 * h - 43], xIn, zHandle: zb - 150, size: p.board, group: `door at ${Math.round(xa)}` });
+  for (const [xa, xb, side, xIn, xh] of /** @type {[number, number, string, number[], number][]} */ (list)) pineDoor({ b, A, yF, xi: side === 'left' ? -xh : xh }, { xa, xb, za, zb, side, zLedges: [za + 0.16 * h, zb - 0.16 * h - 43], xIn, zHandle: zb - 150, size: p.board, plateOn: 'post', group: `door at ${Math.round(xa)}` });
   return Math.max(...list.map(([xa, xb]) => xb - xa));
 }
 
@@ -194,6 +194,6 @@ function finish(k, kg, door) {
   b.step('Glue the side panels, the doors and the top from boards; let them dry overnight and sand them flat.');
   b.step('Screw the sides on from inside, with slotted holes at the back so the wood can move. Screw the corner cleats to the rails, flush with the top.');
   b.step('Saw the slots for the hoses in the top, varnish all parts and screw the top on from below through the cleats.');
-  b.step('Hang the doors. Put the cabinet in place, level it and screw it to the wall with the two brackets under the top.');
+  b.step('Hang the doors. Put the cabinet in place, level it and screw it to the wall with the two brackets on the top, behind the place of the tank.');
   b.step('Lay the foam mat, put the tank on it with its walls above the rails, and lead hoses and cables down through the slots.');
 }

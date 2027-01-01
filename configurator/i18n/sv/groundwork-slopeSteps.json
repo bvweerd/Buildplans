@@ -1,8 +1,8 @@
 {"Risers":"Sättsteg",
 "Width of the steps":"Trappstegens bredd",
+"Mark out the slots ({0} mm, centre to centre {1} mm) and screw the cheeks from below through the lower rails.":"Märk av spåren ({0} mm, centrumavstånd {1} mm) och skruva fast sidostyckena underifrån genom de nedre reglarna.",
 "drive it {0} mm into the ground":"slå ner den {0} mm i marken",
 "Cheek":"Sidostycke",
-"on geotextile":"på geotextil",
 "cheek":"sidostycke",
 "Dust box cheek":"Dammlådans sida",
 "seat cheek":"sitskind",
@@ -34,7 +34,6 @@
 "Start at the bottom.":"Börja nerifrån.",
 "two cheeks and a back board":"två vanger och en bakbräda",
 "With more than three steps a handrail on one side helps in the dark and when it freezes.":"Vid fler än tre steg hjälper en ledstång på ena sidan i mörker och vid halka.",
-"wrapped in geotextile":"inlindat i fiberduk",
 "Height from bottom to top":"Höjd från botten till toppen",
 "In a garden {0} mm or more walks better":"I en trädgård är {0} mm eller mer skönare att gå på",
 "Length of the slope":"Släntens längd",
@@ -45,4 +44,5 @@
 "risers of {0} mm and treads of {1} mm.":"steghöjder på {0} mm och stegdjup på {1} mm.",
 "Steps of treated boards filled with gravel, each frame standing on the one below.":"Steg av impregnerade brädor fyllda med grus, där varje ram står på den under.",
 "too steep to walk down safely.":"för brant att gå ner säkert.",
-"cheeks":"kinder"}
+"cheeks":"kinder",
+"under the gravel of every frame":"under gruset i varje ram"}

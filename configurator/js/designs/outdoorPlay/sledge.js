@@ -52,7 +52,9 @@ const evenly = (a, c, n) => Array.from({ length: n }, (_, i) => a + (i * (c - a)
 
 function childSledge(p, b) {
   const L = p.length, t = 28, Y = p.width / 2 - 10, yi = Y - t, A = axes(b), sx = L - 130, n = L > 1000 ? 4 : 3, xs = evenly(45, sx - 45, n);
-  b.begin('Base', 'two runners with the crosspieces between them, on a glued corner block at every joint');
+  /** The corner blocks, after the seat: they lie under the screws of the outer slats. @type {(() => void)[]} */
+  const blocks = [];
+  b.begin('Base', 'two runners with the crosspieces between them');
   runners(b, { L, a: 260, t, section: '28x145', Y, strip: 25 });
   const z1 = ZT - 45;
   for (const x of xs) {
@@ -60,7 +62,7 @@ function childSledge(p, b) {
     for (const s of [-1, 1]) for (const d of [-18, 18]) {
       A.screw([x + d, s * Y, z1 + 22], [0, -s, 0], { through: t, receive: 2 * yi, insertion: 60, type: 'structuralScrew5', label: 'runner–crosspiece' });
     }
-    for (const s of [-1, 1]) cornerBlock(A, { size: '28x45', extra: { groups: ['batten'] }, from: [x - 35, s * yi, z1 - 45], to: [x + 35, s * (yi - 28), z1], targets: [{ dir: [0, s, 0], thickness: t, label: 'runner' }, { dir: [0, 0, 1], thickness: 45, label: 'crosspiece' }] });
+    blocks.push(() => { for (const s of [-1, 1]) cornerBlock(A, { size: '28x45', extra: { groups: ['batten'] }, from: [x - 35, s * yi, z1 - 45], to: [x + 35, s * (yi - 28), z1], targets: [{ dir: [0, s, 0], thickness: t, label: 'runner' }, { dir: [0, 0, 1], thickness: 45, label: 'crosspiece' }] }); });
   }
   // slots between the crosspieces: grips for the hands, and less weight
   for (let i = 1; i < n; i++) for (const s of [-1, 1]) {
@@ -71,16 +73,19 @@ function childSledge(p, b) {
   for (const s of [-1, 1]) for (const d of [-9, 9]) A.screw([L - 72.5 + d, s * Y, 120.5 + d], [0, -s, 0], { through: t, receive: 2 * yi, insertion: 60, type: 'structuralScrew5', label: 'runner–front bar' });
   b.end();
   b.begin('Seat', 'slats from front to rear, screwed from below through the crosspieces');
-  const slats = layer(A, { name: 'Seat slat', size: '21x69', s: [-20, sx], r: [-p.width / 2, p.width / 2], surface: ZT, distribution: 'equal', gap: 14, fastening: '', label: '', visible: 'upper', extra: { remark: 'round over all edges; the outer slats are the grips' } });
+  const slats = layer(A, { name: 'Seat slat', size: '21x69', s: [-20, sx], r: [-p.width / 2, p.width / 2], surface: ZT, distribution: 'equal', gap: 7, fastening: '', label: '', visible: 'upper', extra: { remark: 'round over all edges; 7 mm apart, so no finger fits between them' } });
   // two screws side by side per crossing; the outer slats half over the runner: in what lies on the crosspiece
   for (const q of slats.distribution) {
     const y = (Math.max(q.a0, -yi) + Math.min(q.a1, yi)) / 2;
     for (const x of xs) for (const d of [-16, 16]) A.screw([x + d, y, z1], [0, 0, 1], { through: 45, receive: 21, insertion: 15, type: 'structuralScrew5', label: 'crosspiece–seat slat (from below)' });
   }
   b.end();
+  b.begin('Corner blocks', 'one under every joint, glued and screwed when the seat is on');
+  for (const f of blocks) f();
+  b.end();
   rope(b, L, Y, t);
-  const m = Math.max(2, Math.ceil((p.width + 14) / 83));
-  b.bending({ name: 'Seat slats (80 kg)', L: xs[1] - xs[0], t: 21, w: 69, n: Math.min(m, 3), P: 800 });
+  const m = slats.distribution.length, { a0, a1 } = slats.distribution[0];
+  b.bending({ name: 'Seat slats (80 kg)', L: xs[1] - xs[0], t: 21, w: Math.floor(a1 - a0), n: Math.min(m, 3), P: 800 });
   b.bending({ name: 'Crosspiece (80 kg)', L: 2 * yi, t: 45, w: 70, P: 800 });
   b.bending({ name: 'Runners over a bump (100 kg)', L: L - 260, t: H, w: t, n: 2, P: 1000 });
   b.infoLine('Outside dimension (L × W × H)', `${L + 20} × ${p.width} × ${ZT + 21} mm`);
@@ -91,8 +96,8 @@ function childSledge(p, b) {
   sizes(b, L, p.width, ZT + 21);
   b.size('side', [0, -Y, 0], [0, Y, 0], 'h', 'lower', 0);
   steps(b);
-  b.step('Saw out the slots. Screw the crosspieces between the runners, tops flush, and glue and screw a corner block under every joint. Check the diagonals before the glue sets.');
-  b.step('Screw the front bar between the noses and the seat slats on the crosspieces, from below.');
+  b.step('Saw out the slots. Screw the crosspieces between the runners, tops flush, and the front bar between the noses. Check the diagonals.');
+  b.step('Lay the base upside down on the seat slats and screw them on from below through the crosspieces. Then glue and screw a corner block under every joint.');
   last(b);
 }
 

@@ -6,6 +6,7 @@
 "screwed onto the legs":"op de poten geschroefd",
 "eye and ear protection":"oog- en gehoorbescherming",
 "trimmer":"raveelregel",
+"rails on the inside":"regels aan de binnenkant",
 "cheek":"wang",
 "set the trimmers between the rafters, the fixed head rail above them, and make the window frame {0} × {1} with polycarbonate sheet.":"zet de raveelregels tussen de spanten, de vaste kopregel erboven, en maak het raamkader {0} × {1} met kanaalplaat.",
 "between the trimmers":"tussen de trimmers",
@@ -30,7 +31,6 @@
 "Feed from right to left, against the rotation, and never between the bit and the fence.":"Voer van rechts naar links aan, tegen de draairichting in, en nooit tussen de frees en de aanslag.",
 "from below through the slot":"van onderen door de sleuf",
 "glue and screw base":"lijm en schroef de grondplaat",
-"Glue and screw the corner cleats against the inside of the top rails.":"Lijm en schroef de hoeklatten tegen de binnenkant van de bovenregels.",
 "in a rebate in the table top":"in een sponning in het tafelblad",
 "Join them with the long rails on the outside":"Verbind ze met de lange regels aan de buitenkant",
 "kg between the rails":"kg tussen de regels",
@@ -77,4 +77,11 @@
 "square to the table":"haaks op de tafel",
 "rails on the outside":"regels aan de buitenkant",
 "cheek below":"wang eronder",
-"with the top rail":"met de bovenregel"}
+"with the top rail":"met de bovenregel",
+"hatch trimmer":"luikraveling",
+"Hatch trimmer":"Luikraveling",
+"moves {0} mm to the front and {1} mm to the rear":"schuift {0} mm naar voren en {1} mm naar achteren",
+"Screw the two trimmers between the cross rails on the bench, then set this grid between the long rails and screw it on from outside: it carries the edge of the plate, so set it exactly flush.":"Schroef de twee raveelregels op de werkbank tussen de dwarsregels, zet dit raster tussen de lange regels en schroef het van buitenaf vast: het draagt de rand van de plaat, dus zet het precies gelijk.",
+"two cross rails with two trimmers between them: made on the bench, there is no room for the screwdriver between the rails":"twee dwarsregels met twee raveelregels ertussen: op de werkbank gemaakt, want tussen de regels is geen plaats voor de schroefmachine",
+"Glue and screw the corner cleats against the inside of the long top rails, in three pieces each: the cross rails come between them.":"Lijm en schroef de hoeklatten tegen de binnenkant van de lange bovenregels, elk in drie stukken: de dwarsregels komen ertussen.",
+"Glue and screw the last two corner cleats against the short top rails.":"Lijm en schroef de laatste twee hoeklatten tegen de korte bovenregels."}

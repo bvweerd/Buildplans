@@ -85,7 +85,7 @@ function floorAndSides(k) {
     const [l0, l1] = y(yi - 28, yi);
     for (const [x0] of /** @type {[number][]} */ ([[-X], [-X + 69], [X - 45], [X - 114]])) {
       b.block({ name: 'Groove lath', section: '28x45', min: [x0, l0, top], max: [x0 + 45, l1, top + SIDE] });
-      for (const z of [top + 30, top + SIDE - 30]) b.screw({ pos: [x0 + 22.5, s * (yi - 28), z], dir: [0, s, 0], through: 28, receive: 22, insertion: 16, type: 'deckScrew', label: 'groove lath–side board' });
+      for (const z of [top + 24, top + 71, top + SIDE - 71, top + SIDE - 24]) b.screw({ pos: [x0 + 22.5, s * (yi - 28), z], dir: [0, s, 0], through: 28, receive: 22, insertion: 16, type: 'deckScrew', label: 'groove lath–side board' });
     }
   }
   b.end();

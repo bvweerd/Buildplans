@@ -2,7 +2,6 @@
 "Pairs of skis per side":"Par skidor per sida",
 "Space between the pegs":"Utrymme mellan pinnarna",
 "Screw the pegs from the other side through the top rail (glue + {0} screws), the capping board from below.":"Skruva pinnarna från andra sidan genom överregeln (lim + {0} skruvar), täckbrädan underifrån.",
-"Tail battens from below through the foot beams, upstand from below through the tail batten.":"Baklister underifrån genom fotbalkarna, uppstående kant underifrån genom baklisten.",
 "Poles can hang between the pegs too.":"Stavarna kan också hänga mellan pinnarna.",
 "For the terrace, the carport or the garage.":"För altanen, carporten eller garaget.",
 "Free-standing rack for skis and poles":"Fristående ställ för skidor och stavar",
@@ -18,8 +17,12 @@
 "skis lean against it":"skidorna lutar mot den",
 "skis of {0}–{1} m":"skidor på {0}–{1} m",
 "upright and two knee braces":"stolpe och två snedsträvor",
-"from the other side,":"från andra sidan,",
 "chamfer the foot beams at the top of the end, chamfer the pegs at the front.":"fasa fotbalkarna upptill vid änden, fasa pinnarna framtill.",
 "outer lath and inner lath {0} × {1} bent over the jig, blocks {2} × {3} between them by the block pattern (long where the shear force is high); seams on a long block, staggered; two halves, cut square at the ridge":"ytterribba och innerribba {0} × {1} böjda över mallen, klossar {2} × {3} emellan enligt klosschemat (långa där tvärkraften är stor); skarvar på en lång kloss, förskjutna; två halvor, kapad vinkelrätt vid nocken",
 "outer lath and inner lath {0} × {1} × {2} glued bent over the jig, blocks {3} × {4} between them by the block pattern (long where the shear force is high); seams on a long block, staggered; two halves, cut square at the ridge":"ytterribba och innerribba {0} × {1} × {2} limmade, böjda över mallen, klossar {3} × {4} emellan enligt klosschemat (långa där tvärkraften är stor); skarvar på en lång kloss, förskjutna; två halvor, kapad vinkelrätt vid nocken",
-"length of the foot":"fotens längd"}
+"length of the foot":"fotens längd",
+"before the batten goes on the foot beams":"innan listen sätts på fotbalkarna",
+"foot beam and top rail":"fotbalk och överregel",
+"Screw the upstands from below to the tail battens, then the tail battens from above to the foot beams.":"Skruva de uppstående kanterna underifrån i baklisterna, sedan baklisterna uppifrån i fotbalkarna.",
+"Tail batten with upstand":"Baklist med uppstående kant",
+"upstand screwed on from below":"uppstående kant fastskruvad underifrån"}

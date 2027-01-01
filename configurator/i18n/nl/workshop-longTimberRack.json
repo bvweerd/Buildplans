@@ -31,4 +31,6 @@
 "with {0} kg at {1} mm each bolt gets {2} N, more than the ± {3} N an M{4} holds in this timber.":"met {0} kg op {1} mm krijgt elke bout {2} N, meer dan de ± {3} N die een M{4} in dit hout houdt.",
 "bolts M{0} with large washers":"bouten M{0} met grote ringen",
 "arms bolted beside them":"armen ernaast gebout",
-"open at the front":"open aan de voorkant"}
+"open at the front":"open aan de voorkant",
+"counterbored {0} mm deep":"{0} mm diep verzonken",
+"in the counterbored holes":"in de verzonken gaten"}

@@ -38,7 +38,8 @@ export function rearBrace(A, { u0, u1, v0, v1, surface, posts, depth }) {
   const size = '22x95', { t, centre } = brace(A, { name: 'Rear brace', size, u0, v0, u1, v1, surface });
   for (const [i, u] of posts.entries()) {
     const zs = i === 0 ? [v0 + 14, v0 + 40] : i === posts.length - 1 ? [v1 - 14, v1 - 40] : [centre(u) - 22, centre(u) + 22];
-    for (const z of zs) A.screw([u, surface + t, z], [0, -1, 0], { through: t, receive: depth, insertion: 28, type: 'woodScrew', label: 'rear brace–post (from behind)' });
+    // the lowest one beside the middle of the post, where a dowel in its foot stands
+    for (const z of zs) A.screw([z === v0 + 14 ? u + 12 : u, surface + t, z], [0, -1, 0], { through: t, receive: depth, insertion: 28, type: 'woodScrew', label: 'rear brace–post (from behind)' });
   }
 }
 

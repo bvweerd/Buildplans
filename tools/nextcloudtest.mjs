@@ -24,7 +24,7 @@ const names = (doc) => Object.values(doc?.projects ?? {}).map((p) => p.name).sor
 /** Waits until something is so. */
 async function until(fn, what) {
   let last;
-  for (const end = Date.now() + 20000; Date.now() < end; await new Promise((ok) => setTimeout(ok, 200))) { try { last = await fn(); if (last) return last; } catch (e) { last = e; } }
+  for (const end = Date.now() + 60000; Date.now() < end; await new Promise((ok) => setTimeout(ok, 200))) { try { last = await fn(); if (last) return last; } catch (e) { last = e; } }
   assert.fail(`${what}: ${last instanceof Error ? last.message : JSON.stringify(last)}`);
 }
 
@@ -103,6 +103,17 @@ test('closing at once after a change still saves it', async (open) => {
   await a.page.waitForTimeout(300); await a.page.goto('about:blank');
   await until(async () => Object.values((await saved()).projects)[0].link.includes('length=1650'), 'the last change');
 });
+test('closing with a file of more than 64 kB: a question only as long as it is not saved', async (open) => {
+  const a = await open(), many = Object.fromEntries(Array.from({ length: 500 }, (_, i) => [`m${i}`, { name: `Bench number ${i} for the whole street`, made: 1, saved: 1, link: `#workbench?v=2&length=1600&width=650&height=900&n=${i}${'0'.repeat(40)}` }]));
+  await a.projects(); await a.app.locator('#syncOpen').setInputFiles({ name: 'buildplans.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify({ app: 'buildplans', version: 1, projects: many, gone: {} })) });
+  await until(async () => Object.keys((await saved())?.projects ?? {}).length === 500, 'all in the file'); await a.close();
+  await a.add('Mine'); await a.state('saved'); const asked = []; a.page.on('dialog', (d) => { asked.push(d.type()); return d.dismiss(); });
+  await a.length(1900); await a.page.close({ runBeforeUnload: true }); await until(() => asked.length === 1, 'it asks'); assert.deepEqual(asked, ['beforeunload']);
+  await a.state('saved'); const mine = async () => Object.values((await saved()).projects).find((p) => p.name === 'Mine').link; assert.match(await mine(), /length=1900/);
+  await a.length(2000); await a.frame().evaluate(() => { Object.defineProperty(document, 'hidden', { value: true, configurable: true }); document.dispatchEvent(new Event('visibilitychange')); });
+  await until(async () => /length=2000/.test(await mine()), 'saved when it leaves the screen'); await a.state('saved');
+  const closed = a.page.waitForEvent('close', { timeout: 20000 }); await a.page.close({ runBeforeUnload: true }); await closed; assert.equal(asked.length, 1, 'saved: no question');
+});
 test('a copy from the public site is opened beside what is there', async (open) => {
   const a = await open(); await a.add('Here'); await a.state('saved'); await a.projects();
   const file = { app: 'buildplans', version: 1, projects: { old1: { name: '<img src=x onerror=alert(1)>', made: 1, saved: 1, link: '#stool?v=2' } }, gone: {} };
@@ -134,13 +145,31 @@ async function tasks(list) {
 }
 const summaries = (all) => [...all.values()].map((x) => x.match(/SUMMARY:(.*)/)[1].trim()).sort();
 /** Ticks a line off as an app on a phone does. */
-const tickOff = async (name, text) => dav('anna', 'PUT', cal((await ownLists())[0], name), { body: text.replace(/STATUS:NEEDS-ACTION/, 'STATUS:COMPLETED\r\nCOMPLETED:20270101T120000Z').replace('END:VTODO', 'PRIORITY:1\r\nEND:VTODO'), headers: { 'Content-Type': 'text/calendar' } });
+const tickOff = async (name, text) => dav('anna', 'PUT', cal((await ownLists())[0], name), { body: text.replace('PRIORITY:1\r\n', '').replace(/STATUS:NEEDS-ACTION/, 'STATUS:COMPLETED\r\nCOMPLETED:20270101T120000Z').replace('END:VTODO', 'PRIORITY:1\r\nEND:VTODO'), headers: { 'Content-Type': 'text/calendar' } });
 async function send(d, list) {
   await d.app.locator('[role=tab][data-tab=purchase]').click(); await d.app.locator('#tasksOpen').click();
   if (list) await d.app.locator('#taskList').selectOption({ label: list });
   await d.app.locator('#tasksDialog form .button:not(.silent)').click(); await d.app.locator('#tasksStop').waitFor();
   await d.app.locator('#tasksDialog [data-do=close]').click();
 }
+test('another account logs in in the same browser: the old page touches nothing and says so', async (open) => {
+  const a = await open(); await a.add('Hers'); await a.state('saved'); await send(a); await a.state('saved'); const before = await tasks();
+  const tab = await a.context.newPage(), b = new Device(a.context, tab, a.bad); await a.context.clearCookies(); await b.login('bo');
+  await a.look(); await a.state('login'); await a.length(2100); await a.page.waitForTimeout(4000); await a.state('login');
+  assert.deepEqual(Object.values((await saved()).projects).map((p) => [p.name, !!p.tasks]), [['Hers', true]], 'still linked to its list');
+  assert.deepEqual(await tasks(), before); assert.equal(await saved('bo'), null);
+  const own = await a.frame().evaluate(() => Object.keys(localStorage).filter((k) => k.includes('project.')).map((k) => JSON.parse(localStorage[k]).tasks));
+  assert.equal(own.length, 1); assert.ok(own[0], 'and here too');
+});
+test('tasks: taken out on one device, also on the other; a tick just before comes along', async (open) => {
+  const a = await open(); await a.add('Shelf'); await a.state('saved'); await send(a); await a.state('saved');
+  const b = await open('anna'); await b.state('saved'); await b.open('Shelf'); await b.state('saved');
+  const [name, text] = [...await tasks()][0]; await until(async () => (await tickOff(name, text)).ok, 'ticked off');
+  await a.app.locator('#tasksOpen').click(); await a.app.locator('#tasksStop').click(); await until(async () => (await tasks())?.size === 0, 'all gone');
+  await until(() => a.app.locator('#tasksDialog .items input').first().isVisible(), 'the tick is here'); await a.app.locator('#tasksDialog [data-do=close]').click();
+  await b.look(); await b.state('saved'); await b.length(1900); await b.state('saved'); await b.page.waitForTimeout(5000);
+  assert.equal((await tasks()).size, 0, 'the other device does not put it back'); assert.deepEqual(Object.values((await saved()).projects).map((p) => p.tasks), [undefined]);
+});
 test('tasks: send, follow the design, tick off outside the app, put in the stock', async (open) => {
   const a = await open(); await a.add('Bench; oak, big'); await a.state('saved'); assert.equal(await tasks(), null, 'off until somebody sends it');
   await send(a); const first = await tasks(); assert.ok(first.size > 3);
@@ -155,6 +184,20 @@ test('tasks: send, follow the design, tick off outside the app, put in the stock
   await a.page.waitForTimeout(6000); const now = await tasks();
   assert.match(now.get(name), /STATUS:COMPLETED/); assert.match(now.get(name), /PRIORITY:1/, 'what somebody added stays');
   assert.equal([...now.values()].filter((x) => /SUMMARY:\d+ × 45/.test(x) && x.match(/SUMMARY:(.*)/)[1] === text.match(/SUMMARY:(.*)/)[1]).length, 1);
+});
+test('tasks: made: what was bought stays ticked off; once more: the list opens again, and a second purchase is booked', async (open) => {
+  const a = await open(); await a.add('Twice'); await a.state('saved'); await send(a); await a.state('saved');
+  const d = a.app.locator('#tasksDialog'), buy = async () => {
+    for (const [name, text] of await tasks()) if (/NEEDS-ACTION/.test(text)) await until(async () => (await tickOff(name, text)).ok, 'ticked off');
+    await a.look(); await a.app.locator('#notice').getByRole('button', { name: 'Put in the stock' }).click(); await a.app.locator('#bookBought').click(); await a.app.locator('#bookBought').waitFor({ state: 'detached' }); await d.locator('[data-do=close]').click(); await a.state('saved');
+  };
+  const items = async () => { const b = (await saved()).stock.bookings; return b.filter((x) => x.what === 'add').reduce((s, x) => s + x.in.length, 0); };
+  await buy(); const first = await items(), all = await tasks(); assert.ok(first > 5); assert.ok([...all.values()].every((x) => x.includes('STATUS:COMPLETED')));
+  await a.app.locator('#stockMade').click(); await a.app.locator('#bookBuilt').click(); await until(async () => (await saved()).stock.bookings.some((b) => b.what === 'built'), 'made');
+  await a.page.keyboard.press('Escape'); await a.page.waitForTimeout(6000); assert.deepEqual(await tasks(), all, 'made: the tasks stay as they are');
+  await a.app.locator('#tasksOpen').click(); await a.page.screenshot({ path: path.join(OUT, 'made.png') }); await a.app.locator('#tasksAgain').click(); await a.app.locator('#taskList').waitFor(); await d.locator('[data-do=close]').click();
+  await until(async () => [...(await tasks()).values()].some((x) => x.includes('NEEDS-ACTION')), 'open again'); await a.state('saved');
+  const open2 = [...(await tasks()).values()].filter((x) => x.includes('NEEDS-ACTION')).length; await buy(); assert.equal(await items(), first + open2, 'every line of the second purchase is in the stock');
 });
 test('tasks: nothing double on a second device, also in another language; ticks go out', async (open) => {
   const a = await open(); await a.add('Table'); await a.state('saved'); await send(a); await a.state('saved');

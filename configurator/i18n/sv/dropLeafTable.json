@@ -1,5 +1,4 @@
 {"cat of {0} kg on the edge":"katt på {0} kg på kanten",
-"Build the two gates flat on the bench.":"Bygg de två slagbenen plant på arbetsbänken.",
 "Cut it with a matching pair of router bits (rule joint set), and try it on a scrap piece first.":"Fräs den med ett matchande par frässtål (klaffprofilsats) och prova först på en spillbit.",
 "Dowel and glue, check the diagonals.":"Pluggla och limma, kontrollera diagonalerna.",
 "Drill the pivot holes exactly plumb above each other, in the block and under the top.":"Borra tapphålen exakt lodrätt över varandra, i klossen och under skivan.",
@@ -42,4 +41,7 @@
 "with one and {0} × {1} mm with both up":"med en och {0} × {1} mm med båda uppe",
 "with the leaves down":"med nedfällda klaffar",
 "heads {0} mm out":"skallarna {0} mm ut",
-"with dowels and glue":"med pluggar och lim"}
+"with dowels and glue":"med pluggar och lim",
+"from below through the corner cleats":"underifrån genom hörnläkten",
+"both rails first, then press the stile and the leg onto their dowels and clamp.":"först båda reglarna, tryck sedan fast stolpen och benet på sina pluggar och spänn.",
+"Build the two gates flat on the bench":"Bygg de två grindramarna liggande på bänken"}

@@ -38,7 +38,8 @@ export default {
       const lo = Math.max(q.a0 + 14, -X + 38), hi = Math.min(q.a1 - 14, X - 38);   // clear of the bevel of the bearer
       for (const s of [1, -1]) for (const x0 of [lo, hi]) {
         const x = x0 + clearOfBolts(b, (k) => [x0 + k, s * (P / 2 + 22.5), zt - 70], [0, 0, 1], 80);
-        b.screw({ pos: [x, s * (P / 2 + 22.5), zt - 70], dir: [0, 0, 1], through: 70, receive: T, insertion: 14, type: 'structuralScrew5', label: 'bearer–tray board (from below)' });
+        b.screw({ pos: [x, s * (P / 2 + 22.5), zt - 62], dir: [0, 0, 1], through: 62, receive: T, insertion: 18, type: 'structuralScrew5', label: 'bearer–tray board (from below)' });
+        b.hole({ pos: [x, s * (P / 2 + 22.5), zt - 70], dir: [0, 0, 1], d: 12, L: 8, label: 'counterbore Ø12 × 8 for the screw head' });
       }
     }
     // edge all round: 22 × 95 ripped to 60, top 38 above the tray
@@ -95,8 +96,8 @@ export default {
     b.size('side', [0, -Y - T, zt], [0, Y + T, zt], 'h', 'lower', 0);
     b.size('side', [0, -H, zr + 60], [0, H, zr + 60], 'h', 'upper', 0);
     b.step(p.foot === 'cross' ? 'Make the cross foot: every arm lies against one side of the post and against the end of the next arm. Screw them round the post one after the other.' : 'Dig a hole for the footing, set the form tube, fill it with concrete and place the post base plumb in it. Let it harden before you mount the post.');
-    b.step('Saw the bevels on the bearers and bolt them on both sides of the post, flush with its top. Screw the tray boards on them with 6 mm gaps.');
-    b.step('Rip the tray edges to 60 mm. Screw the corner posts on from below, then the edges round tray and posts.');
+    b.step('Saw the bevels on the bearers and bolt them on both sides of the post, flush with its top. Drill the counterbores under them and screw the tray boards on from below with 6 mm gaps.');
+    b.step('Rip the tray edges to 60 mm. Screw the edges round the tray, stand the corner posts in the corners and screw them on from below and through the edges.');
     b.step('Saw both gables from one board each, screw them to the posts and fix the hanging beam between them.');
     b.step('Screw on the roof boards from the eaves up; at the ridge one half runs over the other. Fold the roofing felt over the ridge and all edges and nail it. Turn in the eye screws and hang up the tubes.');
   },

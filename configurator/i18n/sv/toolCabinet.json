@@ -11,7 +11,6 @@
 "Depth of the cabinet":"Skåpets djup",
 "Depth of the doors":"Dörrarnas djup",
 "dowel and glue the frames, glue and screw the corner cleats in top and bottom.":"dymla och limma ramarna, limma och skruva hörnlisterna upptill och nedtill.",
-"drill the dowel holes with a jig, glue sides, top and bottom and check the diagonals.":"borra dymlingshålen med en mall, limma sidor, topp och botten och kontrollera diagonalerna.",
 "drill the other screw holes {0} mm wider, so the panel can shrink and swell.":"borra de andra skruvhålen {0} mm större, så att panelen kan krympa och svälla.",
 "drills":"borrmaskiner",
 "Glue the panel along the hinge stile only":"Limma panelen bara längs gångjärnssidan",
@@ -48,6 +47,9 @@
 "wide face to the wall":"breda sidan mot väggen",
 "wide with the doors open":"bred med dörrarna öppna",
 "Drill the dowel holes with a jig":"Borra plugghålen med en mall",
+"Drill the dowel holes with a jig.":"Borra plugghålen med en mall.",
 "Clear height per shelf":"Fri höjd per hyllplan",
 "Places for drills":"Platser för skruvdragare",
-"chamfer the edges {0} mm":"fasa kanterna {0} mm"}
+"chamfer the edges {0} mm":"fasa kanterna {0} mm",
+"box of planed pine":"låda av hyvlad furu",
+"Glue top and bottom upright in one side, put the other side on their dowels and check the diagonals.":"Limma topp och botten stående i den ena sidan, sätt den andra sidan på deras pluggar och kontrollera diagonalerna."}

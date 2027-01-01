@@ -38,6 +38,7 @@ groups:
       - {size: 8x50,  certainty: medium, grade: S235, lengths: [1000, 2000, 3000], price_per_m: 95}
       - {size: 5x100, certainty: medium, grade: S235, lengths: [1000, 2000, 3000], price_per_m: 130}
       - {size: 10x100, certainty: medium, grade: S235, lengths: [1000, 2000, 3000], price_per_m: 230}
+      - {size: 10x130, certainty: medium, grade: S235, lengths: [1000, 2000, 3000], price_per_m: 300}
       - {size: 10x50, certainty: medium, grade: S235, lengths: [1000, 2000, 3000], price_per_m: 120}
       - {size: 16x25, certainty: medium, grade: S235, lengths: [1000, 2000, 3000], price_per_m: 95}
 

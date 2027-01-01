@@ -8,7 +8,6 @@
 "two boards glued to one":"två brädor limmade till en",
 "at the foot end":"vid fotänden",
 "one on each side":"en på varje sida",
-"thinner wood":"tunnare virke",
 "short side {0} × {1} mm":"kortsida {0} × {1} mm",
 "rails between the posts":"reglar mellan stolparna",
 "plumb and {0}° in plan":"lodrätt och {0}° sett ovanifrån",
@@ -66,7 +65,6 @@
 "pull the bed down by both handles, fold the leg out before it reaches the floor, bolt the leg.":"dra ned sängen i båda handtagen, fäll ut benet innan den når golvet och regla benet.",
 "round over the upper edge":"runda överkanten",
 "round the mattress and through the slats":"runt madrassen och genom ribborna",
-"Screw head board, foot board and slats on.":"Skruva på huvudgavel, fotbräda och ribbor.",
 "Screw on the two leg bolts and the felt pads.":"Sätt på de två benreglarna och filttassarna.",
 "Screw the rails between the posts, lying on the floor, then the side panels on from inside.":"Skruva reglarna mellan stolparna, liggande på golvet, och sedan sidopanelerna inifrån.",
 "Screw the spring bolts on the front and the keepers on the posts.":"Skruva fast fjäderreglarna på fronten och slutblecken på stolparna.",
@@ -105,6 +103,11 @@
 "Wall bed in solid pine that folds up into a slim cabinet with a closed panelled front, lengthwise or sideways, on a bought fitting with gas springs.":"Väggsäng i massiv furu som fälls upp i ett smalt skåp med sluten panelfront, på längden eller i sidled, med köpt beslag med gasfjädrar.",
 "short side {0} mm":"kortsida {0} mm",
 "Pull on the wall":"Dragkraft i väggen",
+"Screw the slats on from below, sanded first.":"Slipa ribborna först och skruva fast dem underifrån.",
+"from below through the corner cleats":"underifrån genom hörnläkten",
+"two battens on edge with a front board dowelled and glued on":"två reglar på högkant med en frontbräda dymlad och limmad på",
 "two boards glued to one panel":"två brädor limmade till en skiva",
 "mattress in {0} halves of {1} × {2} × {3} mm":"madrass i {0} halvor på {1} × {2} × {3} mm",
-"top of the frame":"ramens ovansida"}
+"top of the frame":"ramens ovansida",
+"Screw the head board and the foot board on, then the slats.":"Skruva på huvudgaveln och fotbrädan, sedan ribborna.",
+"Screw the slats on from below, sanded first, and work from the top shelf down: between two shelves there is no room for the screwdriver.":"Skruva fast ribborna underifrån, slipade i förväg, och arbeta från översta hyllan och nedåt: mellan två hyllor finns ingen plats för skruvdragaren."}

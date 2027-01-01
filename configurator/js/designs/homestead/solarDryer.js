@@ -2,7 +2,7 @@
 // through the vents at the top. The food itself stays out of the sun, so it keeps its colour and vitamins.
 import { axes, bevelledSurface, distribution } from '../../blocks/basis.js';
 import { finishParameter, number } from '../../blocks/parameters.js';
-import { cabinetBase, cabinetFront, cabinetGeometry, cabinetRoof, cabinetRunners, cabinetVents, clearOfRails } from '../../blocks/yardCabinet.js';
+import { cabinetBase, cabinetFront, cabinetGeometry, cabinetRoof, cabinetRunners, clearOfRails } from '../../blocks/yardCabinet.js';
 
 const P = 45, T = 22, SH = 145, SLOPE = Math.PI / 6;        // collector: sides 22 × 145 at 30°
 
@@ -22,12 +22,11 @@ export default {
     const floor = Math.round((p.collector * Math.sin(SLOPE) + 60) / 10) * 10;
     const k = { b, p, ...cabinetGeometry({ width: p.width, depth: p.depth, height: p.height, floor }) }, { X, yv, ya, zT, DECK } = k, zTop = DECK + p.height;
     const zo = DECK - 4, zr = Math.round(zo + SH / Math.cos(SLOPE)) + 6;     // opening in the rear wall for the collector
-    cabinetBase(k, { sides: [Math.round((DECK + zTop) / 2)], rear: [zr], rearFrom: zr, legs: 150 });
+    cabinetBase(k, { sides: [Math.round((DECK + zTop) / 2)], rear: [zr], rearFrom: zr, legs: 150, vents: [zTop - 70] });
     cabinetFront(k, { lock: false });
     const zs = clearOfRails(trayHeights(k, zr), [zr]);
-    const R = cabinetRunners(k, zs, { name: 'Tray runner' });
+    const R = cabinetRunners(k, zs, { name: 'Tray runner', slide: true, rails: [zr] });
     trays(k, R, zs);
-    cabinetVents(k, [zTop - 70]);
     cabinetRoof(k);
     const C = collector(k, zo);
     const m2 = ((2 * X - 2 * T) * p.collector) / 1e6, kg = zs.length * (2 * R.x * (ya - yv) / 1e6) * 4;
@@ -45,9 +44,9 @@ export default {
     b.size('side', [0, yv - 44, 0], [0, yv - 44, floor], 'v', 'left', 0);
     b.text('side', [0, ya + 300, zo - 150], '30°');
     b.step('Cut the posts and the rails; saw the tops of the posts and the sloping side rails at 8°. Make two side frames and join them with the front and rear rails.');
-    b.step('Screw the boards on from inside. The rear boards start above the opening for the collector.');
-    b.step('Glue up the door stiles and the head board in two layers and screw them on from inside. Make the door and hang it.');
-    b.step('Screw the tray runners on the posts and make the trays: laths with stainless mesh between two layers.');
+    b.step('Screw the boards on from inside; saw the vent holes in the sides and screw the grilles on. The rear boards start above the opening for the collector.');
+    b.step('Glue up the door stiles and the head board in two layers, the front layer 20 mm back from the opening: the door frame closes against the back one. Screw them on from inside. Make the door and hang it.');
+    b.step('Screw the packing laths and the tray runners on the posts: between the laths the room is as wide as the door opening. Make the trays 12 mm narrower: laths with stainless mesh between two layers.');
     b.step('Make the collector flat on trestles: boards under the two sides, mesh at the lower end, black paint, and the polycarbonate sheet last.');
     b.step('Screw the collector to the rear posts through the two blocks and stand its lower end on the two feet. Close the joint with a strip of draught excluder.');
   },
@@ -59,9 +58,9 @@ function trayHeights({ b, p, DECK }, zr) {
   return Array.from({ length: n }, (_, i) => z0 + (i * (z1 - z0)) / Math.max(1, n - 1));
 }
 
-/** Mesh trays: a flat frame of laths, lifted by the front edge. */
+/** Mesh trays: a flat frame of laths, 6 mm narrower at each side than the door opening they come through. */
 function trays({ b }, R, zs) {
-  const y0 = R.y0 + 6, y1 = R.y1 - 6, x = R.x + 20, w = 43, t = 21;
+  const y0 = R.y0 + 6, y1 = R.y1 - 6, x = R.x + 22, w = 43, t = 21;
   for (const z of zs) {
     b.newUnit();
     b.begin('Tray', 'flat frame of laths with half-lapped corners and stainless mesh under it');
@@ -95,7 +94,7 @@ function collector({ b, p, X, ya }, zo) {
     // foot at the lower end
     const yf = Q(L - 120, 0)[1], zt = Q(L - 60, 0, 60)[2], xf = e * X;
     B.block('Collector foot', '45x45', [xf, yf, 0], [xf + e * 45, yf + 45, zt], { remark: 'treat the foot with end-grain preservative' });
-    for (const dz of [-14, -44]) B.screw([xf + e * 45, yf + 22, zt + dz], [-e, 0, 0], { through: 45, receive: T, insertion: 15, type: 'structuralScrew5', label: 'foot–collector side' });
+    for (const dz of [-12, -32]) B.screw([xf + e * 45, yf + 22, zt + dz], [-e, 0, 0], { through: 45, receive: T, insertion: 15, type: 'structuralScrew5', label: 'foot–collector side' });
   }
   for (const q of distribution(20, L, 95, 0, 'equal')) {
     b.part({ name: 'Collector board', section: '20x95', groups: ['panel'], works: true, rip: q.rip, ripCuts: q.rip ? 1 : 0, poly: [Q(q.a0, -X, -TB), Q(q.a0, X, -TB), Q(q.a1, X, -TB), Q(q.a1, -X, -TB)], n, as: [1, 0, 0], length: 2 * X, remark: 'tongue and groove; matt black inside' });

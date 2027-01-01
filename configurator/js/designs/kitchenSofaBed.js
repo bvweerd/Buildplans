@@ -9,7 +9,7 @@ import { axes, cornerBlock } from '../blocks/basis.js';
 import { BACK, CAP, armBox, backPlane, backRails, slopingBack } from '../blocks/armBox.js';
 import { finishParameter, number } from '../blocks/parameters.js';
 
-const T = 21, S = 45, PAD = 100, PLAY = 2;                   // S: section of slats, beams and legs; PAD: thickness of the foam
+const T = 21, S = 45, PAD = 100, PLAY = 2, LIP = 25;         // S: section of slats, beams and legs; PAD: thickness of the foam
 
 export default {
   id: 'kitchenSofaBed', name: 'Pull-out kitchen bench (kökssoffa)', sv: 'Kökssoffa, utdragbar', category: 'Kitchen & dining', outside: false,
@@ -87,30 +87,36 @@ export function slats(c) {
   c.fixed = n - c.loose.length;
 }
 
-/** Pull-out part: front board and beam on three legs with castors, loose slats, batten at the rear. c.low: a beam of 45 × 120 straight on the castors, without legs. */
+/**
+ * Pull-out part: front board and beam on three legs with castors, loose slats, batten at the rear.
+ * c.low: a beam of 45 × 120 straight on the castors, without legs, and a front board that stands LIP mm above the slats to hold the mattress.
+ */
 export function pullOut(c) {
   const { b, A, xi, yF, rb, zb, zt, off, loose, low } = c, hb = low ? 120 : 95, y0 = yF + T - off, x = xi - 5, xf = xi + S - 3, yS = rb + S - off, yb = rb - PLAY - 43 - off;
   b.begin('Pull-out part', low ? 'front board and beam on castors; loose slats joined by a batten at the rear' : 'front board and beam on three legs with castors; loose slats joined by a batten at the rear');
   A.block('Pull-out beam', `45x${hb}`, [-x, y0, zb - hb], [x, y0 + S, zb]);
-  for (const [z, rows] of /** @type {[number, number[]][]} */ ([[zt - 69, [zt - 57]], [zt - 138, [zt - 84, zt - 122]]])) {
-    A.block('Front board', '21x69', [-xf, y0 - T, z], [xf, y0, z + 69], { visible: 'front', glued: true, remark: 'two boards glued to one; round over the edges. You pull at its lower edge' });
+  const top = low ? [zt + LIP - 95, 95] : [zt - 69, 69];
+  for (const [z, w, rows] of /** @type {[number, number, number[]][]} */ ([[top[0], top[1], [zt - 57]], [top[0] - 69, 69, [zt - 84, zt - 122]]])) {
+    A.block('Front board', `21x${w}`, [-xf, y0 - T, z], [xf, y0, z + w], { visible: 'front', glued: true, remark: 'two boards glued to one; round over the edges. You pull at its lower edge' });
     for (const r of rows) for (let i = 0; i < 6; i++) A.screw([-x + 70 + (i * (2 * x - 140)) / 5, y0 + S, r], [0, -1, 0], { through: S, receive: T, insertion: 15, type: 'structuralScrew5', label: 'pull-out beam–front board (from behind)' });
   }
   b.glue(3);
-  for (const xl of [-x + 40, -S / 2, x - 40 - S]) {
+  // the middle castor stands beside the middle leg of the front beam, so its wheel can turn round (± 50 mm) when the part is pushed in
+  for (const [i, xl] of [-x + 40, (low ? 130 : 95) - S / 2, x - 40 - S].entries()) {
     if (!low) A.block('Pull-out leg', '45x45', [xl, y0, 75], [xl + S, y0 + S, zb - 95]);
-    for (const s of low ? [] : xl < -S ? [1] : xl > S ? [-1] : [-1, 1]) {
+    for (const s of low ? [] : [[1], [-1, 1], [-1]][i]) {
       const xa = s > 0 ? xl + S : xl;
       cornerBlock(A, { from: [xa, y0, zb - 95 - 60], to: [xa + s * S, y0 + S, zb - 95], targets: [{ dir: [-s, 0, 0], thickness: S, label: 'block–pull-out leg' }, { dir: [0, 0, 1], thickness: 95, label: 'block–pull-out beam' }] });
     }
     b.hardware({ id: 'castor', pos: [xl + S / 2, y0 + S / 2, 75], n: [0, 0, -1], as: [1, 0, 0], size: [41, 41, 6], colour: '#2b2b2b', label: 'swivel castor Ø50', explanation: low ? 'with brake; plate with 4 screws under the beam' : 'with brake; plate with 4 screws under the leg' });
   }
-  A.block('Slat batten', '21x43', [-(xi - S - 5), yb, zb - T], [xi - S - 5, yb + 43, zb], { remark: 'under the loose slats; stops against the front beam' });
   for (const a of loose) {
     A.block('Loose slat', '45x45', [a, y0, zb], [a + S, yS, zt], { remark: 'straight pieces; round over the top edges, wax the underside' });
     A.screw([a + S / 2, y0 + S / 2, zt], [0, 0, -1], { through: S, receive: 95, insertion: 35, type: 'structuralScrew5', label: 'loose slat–pull-out beam (under the mattress, + glue)' });
     for (const d of [-9, 9]) A.screw([a + S / 2 + d, yb + 21.5 + d, zb - T], [0, 0, 1], { through: T, receive: S, insertion: 30, type: 'woodScrew', label: 'slat batten–loose slat (from below, + glue)' });
   }
+  // last: it is screwed on from below when the part is in its place
+  A.block('Slat batten', '21x43', [-(xi - S - 5), yb, zb - T], [xi - S - 5, yb + 43, zb], { remark: 'under the loose slats; stops against the front beam' });
   b.glue(4);
   b.end();
 }
@@ -131,7 +137,7 @@ export function checks(c, seat, pads) {
   const { p, b, L, W, xi, yF, yR, fb, zb, zt, zArm, V, run, off, free, fixed, loose } = c, X = xi + CAP, r = Math.round, top = V.top + T * V.cb, gap = 2 * free + S;
   b.bending({ name: 'Slat of the pulled-out part (person of 100 kg on 3 slats)', L: fb - (yF + T + S - run), t: S, w: S, n: 3, P: 1000, duration: 'medium' });
   b.bending({ name: 'Front beam (half of two people, both halves of the bed lie on it)', L: xi, t: 95, w: S, P: 1000 * 0.625 * 2, duration: 'medium' });
-  b.bending({ name: 'Pull-out beam (someone sits on the edge of the bed)', L: xi - 80, t: 95, w: S, P: 1000 });
+  b.bending({ name: 'Pull-out beam (someone sits on the edge of the bed)', L: xi + 30, t: c.low ? 120 : 95, w: S, P: 1000 });
   b.bending({ name: 'Back rails (3 × leaning with 30 kg)', L: 2 * xi, t: 45, w: 70, n: backRails(xi), P: 570 });
   b.tilt({ name: 'leaning back hard (25 kg against the top of the back, with a person of 80 kg)', P: 250, armLoad: V.top, armWeight: yR - (yF + W / 2), extraKg: 80, advice: 'Lower back or a wider bed.' });
   b.message('info', 'Set the brakes of the castors before you sit or lie down on the pulled-out part. Keep fingers away from between the slats while you push it in, and let children do it only with an adult.');

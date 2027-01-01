@@ -6,7 +6,9 @@ import { uLayers, nlU } from '../blocks/insulation.js';
 import { translated } from '../blocks/moveTo.js';
 import { finishParameter, snowParameter, windParameter } from '../blocks/parameters.js';
 import { saunaBenches } from '../blocks/saunaBench.js';
-import { eavesBlocks, facadeCladding, foundation, frames, houseLayout, houseRoof, houseStrength, spacing, trusses, wall, walls } from '../blocks/timberHouse.js';
+import { doorstepMessage } from '../blocks/stairs.js';
+import { bargeboards, bracing, eavesBlocks, facadeCladding, foundation, frames, houseLayout, houseRoof, houseStrength, spacing, trusses, wall, walls, STUD_ANCHORS } from '../blocks/timberHouse.js';
+import { footingStep } from '../blocks/footings.js';
 import { rad } from '../core/geo.js';
 
 const S = 45, BT = 28, PT = 12, PAN = '12x85', IN = BT + PT, DU = 600, DL = 450;     // batten, panel, lining, depth of the benches
@@ -39,8 +41,10 @@ export default {
   fixMat: () => 'hotDipGalvanised',
   build(p, b) {
     const c = house(p, b), k = room(c);
-    foundation(c); walls(c); partition(k); trusses(c); tieToPartition(k); eavesBlocks(c); houseRoof(c); facadeCladding(c); frames(c);
-    ceiling(k); lining(k); saunaDoor(k); benches(k); heater(k); vents(k);
+    foundation(c); walls(c); bracing(c); partition(k); trusses(c); tieToPartition(k); eavesBlocks(c); houseRoof(c); facadeCladding(c); bargeboards(c); frames(c);
+    // in and around the hot room: heat and steam, so stainless
+    b.fixMat = 'stainless_a2'; ceiling(k); lining(k); saunaDoor(k); benches(k); b.fixMat = 'hotDipGalvanised';
+    heater(k); vents(k);
     houseStrength(c); goods(k); info(k);
   },
 };
@@ -112,7 +116,7 @@ function lining(k) {
     for (const u of at) batten(u, z0);
     if (open) {
       for (const u of [open.u0 - S, open.u1]) batten(u, z0, zd + c.hOv(open.u1 - open.u0));
-      W.block('Batten over the door', '28x70', [open.u0, 0, zd], [open.u1, BT, zd + 70], { groups: ['batten'] });
+      W.block('Wall batten', '28x70', [open.u0, 0, zd], [open.u1, BT, zd + 70], { groups: ['batten'], remark: 'over the door' });
       for (const f of [0.1, 0.37, 0.63, 0.9]) for (const dz of [20, 50]) W.screw([open.u0 + f * (open.u1 - open.u0) + dz / 3, BT, zd + dz], [0, -1, 0], { through: BT, receive: 90, insertion: 40, type: 'structuralScrew5', label: 'batten–header over the door' });
     }
     boards(W, { u0: ends[0], u1: ends[1], v: BT, z0, z1: zTop - IN - 1, at: [...at, ...(open ? [open.u0 - S, open.u1] : [])], open, zd, receive: 39 });
@@ -225,7 +229,8 @@ function info(k) {
   b.message('warning', 'Heater: the manual of the heater you buy decides the distances to wood, the guard rail and the size of the room. The red zone is an example; keep benches, panel and door outside the zone of your own heater.');
   if (wood) b.message('warning', 'Wood stove and flue (rökkanal): not designed here. A new fireplace needs a notification (anmälan) to the building committee and a start clearance (startbesked) before you begin. Let the chimney sweep (sotare) advise on stove, flue, distance to rafters and roof, and the plate under and in front of the stove; have it inspected before the first fire.');
   else b.message('warning', 'Electric heater: a fixed connection, only by a registered electrician, with the switch and the cable the manual asks for. The sensor goes where the manual says.');
-  b.message('info', 'Safety: both doors open outwards without a lock, so you can always push your way out. Never dry laundry above the heater, keep a smoke alarm in the changing room and a fire extinguisher at the door.');
+  doorstepMessage(b, zV);
+  b.message('info', 'Safety: both doors open outwards. The sauna door has no lock; fit a thumb turn on the inside of the outside door and never lock it while the sauna is in use, so you can always push your way out. Never dry laundry above the heater, keep a smoke alarm in the changing room and a fire extinguisher at the door.');
   b.message('info', 'Ventilation: air in low at the heater, air out under the upper bench. Leave both open for an hour after the sauna, with the door ajar, so panel and benches dry.');
   b.message('info', 'Floor: water runs through the 4 mm gaps between the boards to gravel under the building; use buckets, no shower. The sauna needs no floor drain this way; with a shower you do need one and a permit for the waste water.');
   b.message('info', 'The changing room is dry and windproof but unheated. To use it in winter, insulate and line it in the same way.');
@@ -234,21 +239,21 @@ function info(k) {
   b.size('side', [0, -Y, 0], [0, Y, 0], 'h', 'lower', 0);
   b.size('side', [0, -Y, 0], [0, -Y, zTop], 'v', 'left', 0);
   b.size('upper', [xIn[0], 0, 0], [xIn[1], 0, 0], 'h', 'lower', 1);
-  steps(b, wood);
+  steps(b, p, c, wood);
 }
 
-function steps(b, wood) {
-  b.step('Remove the topsoil and lay 150 mm of gravel. Dig the footings to frost-free depth, cast them on base plates and lay the edge beams level on them with angle brackets.');
+function steps(b, p, c, wood) {
+  b.step('Remove the topsoil and lay 150 mm of gravel. Footings: dig the holes to frost-free depth, ' + footingStep(c) + ' Lay the edge beams level on them and fix them with angle brackets and concrete screws.');
   b.step('Joists between the edge beams, check the diagonals, then the floor boards with 4 mm gaps.');
-  b.step('Make the outside walls flat on the floor, with the extra studs in the corners of the sauna room. Raise, plumb and screw them together. Nail the bracing straps crosswise on the inside.');
-  b.step('Raise the partition, then the trusses; the partition hangs on the tie beside its rafter.');
+  b.step('Make the outside walls flat on the floor, with the extra studs in the corners of the sauna room. Raise, plumb and screw them together. Nail the bracing straps crosswise on the inside of the closed walls' + (p.windowsSide === 'none' ? '.' : ' and screw the bracing sheets beside the window.'));
+  b.step('Raise the partition, then the trusses; the partition hangs on the tie beside its rafter. Put a storm anchor at both ends of every truss.' + (c.studAnchors ? ' ' + STUD_ANCHORS : ''));
   b.step('Close the eaves: a block between every two trusses on the top rail, insect mesh over the gap above it. The roof needs that gap for ventilation, so keep the insulation clear of it.');
-  b.step('Roof boarding, underlay, drip edge and shingles, fascias and bargeboards.');
-  b.step('Nail the 25 × 25 battens and staple the wind barrier in the bays of the sauna room, then the horizontal cladding and corner boards outside. Set the outside door and the window.');
+  b.step('Roof boarding, underlay, drip edge and shingles, then the fascias.');
+  b.step('Nail the 25 × 25 battens and staple the wind barrier in the bays of the sauna room, then the horizontal cladding and corner boards outside. Last the bargeboards on the gables, over the top boards and pushed up behind the drip edge. Set the outside door and the window.');
   b.step(wood ? 'Have the sweep and the installer look at the place of stove and flue before you insulate.' : 'Let the electrician lay the cable in its pipe before you insulate.');
   b.step('Press the mineral wool between studs and ties. Cover walls and ceiling with foil, shiny side to the room, 100 mm overlap; tape every seam, pipe and screw.');
   b.step('Battens over the foil: walls first, then the ceiling battens on top of them. Panel on the ceiling, then on the walls from the bottom up, 15 mm clear of the floor. Fix it hidden through the tongue.');
   b.step('Set the glass door in the partition, opening into the changing room. Fit reveals and casings, valves and grilles.');
-  b.step('Make the bench frames outside the room, set them against the wall and screw them through the panel into the studs. Seat slats from below, back slats from behind.');
+  b.step('Make the bench frames outside the room, set them against the wall and screw them through the panel into the studs. Make the backrest flat, set it on the frames and fix it with its brackets, then the seat slats from below.');
   b.step('Paint or oil the outside. Leave the panel untreated or use sauna oil. Heat the empty sauna once with the valves open before you use it.');
 }

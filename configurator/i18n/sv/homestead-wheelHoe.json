@@ -4,6 +4,7 @@
 "between the two beams":"mellan de två balkarna",
 "crossbar":"tvärhandtag",
 "Crossbar":"Tvärhandtag",
+"Drill the bush holes through both beams at once, screw the rear cross piece between them and bolt on handles, struts and crossbar.":"Borra bussningshålen genom båda balkarna samtidigt, skruva den bakre tvärregeln mellan dem och bulta fast handtag, stöttor och tvärhandtag.",
 "hole Ø{0} at {1} mm from the front end":"hål Ø{0} {1} mm från framänden",
 "round to a comfortable grip":"runda till ett bekvämt grepp",
 "two handles and struts":"två handtag och stöttor",
@@ -46,4 +47,5 @@
 "crosspiece":"tvärslå",
 "Crosspiece":"Tvärslå",
 "Threads per cm":"Trådar per cm",
-"high and {0} mm high":"hög och {0} mm hög"}
+"high and {0} mm high":"hög och {0} mm hög",
+"shank of {0} mm":"skaft på {0} mm"}

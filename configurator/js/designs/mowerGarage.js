@@ -49,6 +49,7 @@ export default {
     const opening = zF(yv + 45) - 45;
     if (p.mower === 'own' && m.h < 330) b.message('warning', `Inside height ${m.h} mm: a mower is up to 310 mm high and lifts a little when it drives in. Measure yours.`);
     b.message('info', 'Keep 3 m free in front of the charging station and 1.5 m on both sides of its centre (Husqvarna). A mower on satellite signal (EPOS, RTK) also needs an open sky in front of it.');
+    b.article('groundPeg', 4, 'one beside every post, driven in and screwed on');
     b.message('info', 'There is no floor: the station stands on the lawn or on slabs with its own pegs, and the cable goes out under the rear wall. Fix the posts with a ground peg each, so wind and mower do not move the garage. No sitting or standing on the roof.');
     b.size('front', [-X - 22, 0, 0], [X + 22, 0, 0], 'h', 'lower', 0);
     b.size('front', [-X + 45, 0, 0], [X - 45, 0, 0], 'h', 'lower', 1);

@@ -1,6 +1,6 @@
 // The lists of tasks of the user in Nextcloud, through CalDAV. Any app that reads CalDAV sees them, also on a phone.
 import { SourceError } from '../sync/sync.js';
-import { prefix } from './ical.js';
+import { isOurs } from './ical.js';
 
 const NS = 'xmlns:d="DAV:" xmlns:c="urn:ietf:params:xml:ns:caldav" xmlns:cs="http://calendarserver.org/ns/"', OWN = 'buildplans';
 export const OWN_NAME = 'Buildplans';
@@ -24,7 +24,7 @@ export class TaskLists {
 
   async ask(method, path, body, depth) {
     const r = await patient(() => this.server.call(method, path, { body: `<?xml version="1.0"?>${body}`, headers: { Depth: depth, ...TYPE } }));
-    return [...new DOMParser().parseFromString(await r.text(), 'text/xml').getElementsByTagNameNS('DAV:', 'response')].map((el) => ({ el, name: last(el.getElementsByTagNameNS('DAV:', 'href')[0]?.textContent ?? ''),
+    return [...new DOMParser().parseFromString(r.text, 'text/xml').getElementsByTagNameNS('DAV:', 'response')].map((el) => ({ el, name: last(el.getElementsByTagNameNS('DAV:', 'href')[0]?.textContent ?? ''),
       get: (/** @type {string} */ n) => el.getElementsByTagNameNS('*', n)[0]?.textContent ?? '', has: (/** @type {string} */ n) => el.getElementsByTagNameNS('*', n).length > 0 }));
   }
 
@@ -55,7 +55,7 @@ export class TaskLists {
 
   /** Our tasks of a project. @param {string} id @param {string} project @returns {Promise<import('./ical.js').There>} */
   async tasks(id, project) {
-    const names = (await this.ask('PROPFIND', this.path(id), `<d:propfind ${NS}><d:prop><d:getetag/></d:prop></d:propfind>`, '1')).map((r) => r.name).filter((n) => n.startsWith(prefix(project)));
+    const names = (await this.ask('PROPFIND', this.path(id), `<d:propfind ${NS}><d:prop><d:getetag/></d:prop></d:propfind>`, '1')).map((r) => r.name).filter((n) => isOurs(project, n));
     const out = new Map();
     for (let i = 0; i < names.length; i += 100) {
       const body = `<c:calendar-multiget ${NS}><d:prop><d:getetag/><c:calendar-data/></d:prop>${names.slice(i, i + 100).map((n) => `<d:href>${xml(this.path(id, n))}</d:href>`).join('')}</c:calendar-multiget>`;

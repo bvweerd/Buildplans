@@ -40,14 +40,14 @@ export default {
     b.message('info', 'Scotch tension: a cord with a spring over the bobbin brakes it, so the flyer winds the yarn on. Turn the peg only so far that the yarn is just pulled in.');
     b.message('info', 'Keep long hair, sleeves and small children away from the flyer: its hooks turn fast. Take the drive band off when you put the wheel away.');
     b.message('info', 'The wheel has to run true and balanced: turn it by hand, mark the side that always sinks and drill a few shallow holes in the rear of the rim there.');
-    steps(b);
+    steps(b, p);
     b.size('front', [-240, 0, 0], [240, 0, 0], 'h', 'lower', 0);
     b.size('front', [-240, 0, 0], [-240, 0, zo], 'v', 'left', 0);
     b.size('side', [0, YF, 0], [0, YR, 0], 'h', 'lower', 0);
   },
 };
 
-function steps(b) {
+function steps(b, p) {
   b.step('Saw sixteen segments with 22.5° on both ends. Glue eight to a ring on a flat board with paper under it, and the second ring on top with the joints shifted by half a segment.');
   b.step('Glue and screw the spoke boards and the hub block on the ring. Drill the centre hole, put the router on a trammel on that hole and rout the outside round; then a V-groove of 4 mm deep in the edge for the drive band.');
   b.step('Glue the post from three layers: the middle one is shorter, so a slot stays open at the top for the flyer beam. Drill the axle hole square to the post on a drill press and press in the two bearings.');
@@ -55,6 +55,7 @@ function steps(b) {
   b.step('Clamp the wheel between washers and two lock nuts on the axle and slide it through the bearings. It has to turn for a minute after one push.');
   b.step('Hang the treadle on its rod, tie the connecting rod to it with leather or cord and put its bearing on the crank pin.');
   b.step('Bolt the flyer beam in the slot, screw the front maiden on and fit the flyer, the drive band and the brake cord.');
+  if (p.niddy) b.step('Skein winder: hollow the ends of the two arms, round the grip and glue and screw an arm on each end, at right angles to each other.');
 }
 
 /** Post of three layers, two runners, two half-lapped feet and the beam that carries the flyer. */
@@ -96,7 +97,7 @@ function driveWheel(b, A, { R, za }) {
   for (const [dx, dz] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) for (const e of [-1, 1]) {
     const w = e * 20;
     A.screw([dx * 55 + dz * w, 3 * T, za + dz * 55 + dx * w], [0, -1, 0], { through: T, receive: 45, insertion: 29, type: 'woodScrew', label: 'spoke board–hub block (from behind, + glue)' });
-    A.screw([dx * (R - 32) + dz * w, 3 * T, za + dz * (R - 32) + dx * w], [0, -1, 0], { through: T, receive: 2 * T, insertion: 24, type: 'woodScrew', label: 'spoke board–rim (from behind, + glue)' });
+    A.screw([dx * (R - 32) + dz * w, 3 * T, za + dz * (R - 32) + dx * w], [0, -1, 0], { through: T, receive: 2 * T, insertion: 29, type: 'woodScrew', label: 'spoke board–rim (from behind, + glue)' });
   }
   b.glue(6);
   A.hole([0, 3 * T, za], [0, -1, 0], { d: 12, L: 66, label: 'axle hole Ø12' });
@@ -157,8 +158,7 @@ function flyer(b, A, { R, za, zb, zo }) {
   for (const dy of [-11, 11]) A.screw([dy / 2, -57.5 + dy, zb - BEAM], [0, 0, 1], { through: BEAM, receive: 45, insertion: 30, type: 'structuralScrew5', label: 'flyer beam–front maiden (from below, + glue)' });
   b.glue(1);
   maiden('Rear maiden', yr, 1, 10);
-  b.bolt({ pos: [0, yr + T + 22.5, zb + 45], dir: [0, 0, -1], clamp: BEAM + 45, d: 8, label: 'rear maiden, slides and turns: wing nut below, slot 9 × 58 in the beam' });
-  b.article('wingNut8', 1, 'under the rear maiden');
+  b.bolt({ pos: [0, yr + T + 22.5, zb + 45], dir: [0, 0, -1], clamp: BEAM + 45, d: 8, label: 'rear maiden, slides and turns: wing nut below, slot 9 × 58 in the beam', nut: 'nutWing' });
   // the bought flyer
   b.article('flyerKit', 1, 'between the maidens');
   b.article('spinningSet', 1, 'drive band over the wheel and the flyer, brake cord with spring over the bobbin');

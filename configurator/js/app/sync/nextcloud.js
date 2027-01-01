@@ -4,6 +4,8 @@ import { SourceError } from './sync.js';
 import { FILE_NAME } from './file.js';
 
 const FOLDER = 'Buildplans', TIMEOUT = 60000;
+/** A browser sends at most 64 kB on behalf of a page that closes. */
+const CLOSING = 60000;
 /** Where the file is, as a person reads it in Files. */
 export const PLACE = `${FOLDER}/${FILE_NAME}`;
 
@@ -12,15 +14,19 @@ export class Server {
   constructor(host) { this.host = host; this.token = ''; }
 
   /**
-   * One request. A session that was renewed in another tab has another token: that is fetched once.
+   * One request, with the whole answer: a connection that breaks off halfway is no connection. A session that was renewed in another
+   * tab has another token: that is fetched once. Nextcloud says whose session it is: of somebody else, “not found” would mean nothing.
    * @param {string} method @param {string} path
    * @param {{ headers?: Record<string, string>, body?: string, fine?: number[], last?: boolean }} [options] fine: answers that are no error
+   * @returns {Promise<{ ok: boolean, status: number, headers: Headers, text: string }>}
    */
   async call(method, path, { headers = {}, body, fine = [], last = false } = {}) {
     const send = () => fetch(path, { method, body, cache: 'no-store', keepalive: last, signal: last ? undefined : AbortSignal.timeout(TIMEOUT),
-      headers: { requesttoken: this.token || (this.host.page?.token() ?? ''), 'X-Requested-With': 'XMLHttpRequest', ...headers } }).catch(() => { throw new SourceError('offline'); });
+      headers: { requesttoken: this.token || (this.host.page?.token() ?? ''), 'X-Requested-With': 'XMLHttpRequest', ...headers } }).then(async (r) => ({ ok: r.ok, status: r.status, headers: r.headers, text: await r.text() })).catch(() => { throw new SourceError('offline'); });
     let r = await send();
     if (r.status === 401 && !last && await this.renew()) r = await send();
+    const who = r.headers.get('X-User-Id');
+    if (who !== null && who !== this.host.uid && inUtf8(who) !== this.host.uid) throw new SourceError('login');
     if (r.ok || fine.includes(r.status)) return r;
     throw Object.assign(new SourceError(r.status === 401 ? 'login' : r.status === 507 ? 'full' : r.status >= 500 || r.status === 423 || r.status === 429 ? 'busy' : 'refused'), { status: r.status });
   }
@@ -36,8 +42,11 @@ export class Server {
   }
 }
 
+/** The text of a header in which a server put UTF-8: a browser gives its bytes. @param {string} s */
+const inUtf8 = (s) => new TextDecoder().decode(Uint8Array.from(s, (c) => c.charCodeAt(0)));
+
 /** Version of a file in an answer. OC-ETag: a web server that packs the answer changes ETag. */
-const revOf = (/** @type {Response} */ r) => r.headers.get('OC-ETag') ?? r.headers.get('ETag') ?? '';
+const revOf = (/** @type {{ headers: Headers }} */ r) => r.headers.get('OC-ETag') ?? r.headers.get('ETag') ?? '';
 
 /** @implements {Source} @typedef {import('./sync.js').Source} Source */
 export class NextcloudFile {
@@ -52,13 +61,16 @@ export class NextcloudFile {
   async read(rev) {
     const r = await this.server.call('GET', this.path, { headers: rev ? { 'If-None-Match': rev } : {}, fine: [304, 404] });
     if (r.status === 404) return null;
-    return r.status === 304 ? { rev: rev ?? '' } : { rev: revOf(r), text: await r.text() };
+    return r.status === 304 ? { rev: rev ?? '' } : { rev: revOf(r), text: r.text };
   }
+
+  /** Can this still go out while the page closes? @param {string} text */
+  closes(text) { return new TextEncoder().encode(text).length <= CLOSING; }
 
   /** @param {string} text @param {string | null} rev @param {boolean} [last] @returns {Promise<string | false>} */
   async write(text, rev, last) {
     if (!rev) await this.server.call('MKCOL', this.folder, { fine: [405] });   // 405: it is there already
-    const r = await this.server.call('PUT', this.path, { body: text, last, headers: { 'Content-Type': 'application/json', ...(rev ? { 'If-Match': rev } : { 'If-None-Match': '*' }) }, fine: [412] });
+    const r = await this.server.call('PUT', this.path, { body: text, last: last && this.closes(text), headers: { 'Content-Type': 'application/json', ...(rev ? { 'If-Match': rev } : { 'If-None-Match': '*' }) }, fine: [412] });
     return r.status === 412 ? false : revOf(r);
   }
 }

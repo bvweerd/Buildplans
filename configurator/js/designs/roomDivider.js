@@ -73,6 +73,7 @@ function build(p, b) {
   b.step('Panel: glue all rails (front and back) with their dowels to one stile. Slide the slats between the rails from the open side, with glue on both faces, and set them with spacers. Then glue on the second stile and clamp; check that the diagonals are equal.');
   b.step('Glue the cap with a dowel on each stile. Round over all edges.');
   b.step('Lay two panels flat on each other and screw three hinges to the stiles. Turn the pile over for the next joint: the hinges sit alternately on one side and on the other.');
+  b.article('feltPads', 1, 'under the stiles');
   b.step('Finish according to the finishing list, stick felt under the stiles and set the screen up in a zigzag.');
 }
 

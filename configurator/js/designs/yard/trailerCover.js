@@ -64,7 +64,7 @@ function layout(b, p) {
 }
 
 /** Wing nuts on the bolts that come loose every time. */
-const hand = (b, o) => { b.bolt({ d: 8, ...o }); b.article('wingNut8', 1, 'on the carriage bolts between the panels'); };
+const hand = (b, o) => b.bolt({ d: 8, nut: 'nutWing', ...o });
 
 /** Post against the side of the box. */
 function post({ b, Y }, s, name, section, x, z, extra = {}) {

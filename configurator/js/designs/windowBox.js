@@ -33,8 +33,9 @@ export default {
     // two brackets at a quarter of the ends, more when the box is long
     const n = Math.max(2, Math.ceil(p.length / 700)), e = Math.max(90, p.length / (2 * n));
     const xs = Array.from({ length: n }, (_, i) => -X + e + (i * (2 * X - 2 * e)) / (n - 1));
-    box(k); rim(k);
+    box(k);
     if (wall) brackets(k, xs); else runners(k, xs);
+    rim(k);                                                 // last: you screw the box to the brackets from inside, and the liner goes under it
     const q = (k.kg * 9.81) / p.length, span = Math.max(300, xs[1] - xs[0]);
     b.bending({ name: 'Long sides of the box (wet soil)', L: span, t: w, w: t, n: 2, P: 0.625 * q * span, duration: 'long' });
     b.infoLine('Outside dimension (L × D × H)', `${p.length + 2 * (LT + OV)} × ${p.depth + 2 * OV} × ${h + LT} mm`);
@@ -123,6 +124,7 @@ function brackets(k, xs) {
     knee(b, { name: 'Bracket brace', size: '45x70', corner: [x - 22.5, -AIR, zb - 70], post: [0, 0, -1], beam: [0, -1, 0], r, n: [1, 0, 0], remark: 'both ends 45°, against upright and arm',
       fastening: { a: 58, k: 40, spread: [-10, 10], post: { receive: 45, insertion: 32, type: 'structuralScrew5', label: 'bracket brace–upright' }, beam: { receive: 70, insertion: 35, type: 'structuralScrew5', label: 'bracket brace–arm' } } });
     for (const z of [28, zb + 40, zT - 50]) b.hole({ pos: [x, -AIR, z], dir: [0, 1, 0], d: 9, L: AIR, label: 'wall screw 8 × 120 with washer (in a stud or masonry)' });
+    b.article('wallScrew120', 3, 'three per bracket; in a stud of the house without the plug');
     b.end();
     for (const y of [yf + t + 22, yb - t - 22]) for (const dx of [-11, 11]) b.screw({ pos: [x + dx, y, zb - 70], dir: [0, 0, 1], through: 70, receive: LT, insertion: 20, type: 'structuralScrew5', label: 'arm–bottom lath (from below)' });
     for (const [i, f] of [0.6, 0.85, 1.25, 1.55].entries()) b.screw({ pos: [x + (i % 2 ? 10 : -10), yb - t, zb + f * w], dir: [0, 1, 0], through: t, receive: AIR, insertion: 32, type: 'deckScrew', label: 'rear board–upright (from inside)' });

@@ -12,7 +12,6 @@
 "at least {0} × {1} mm at the top":"minst {0} × {1} mm upptill",
 "Measure your own animals":"Mät dina egna djur",
 "Opening between the bars":"Öppning mellan spjälorna",
-"closed by the turning bar and a pin":"stängs med den rörliga regeln och en sprint",
 "dairy goat":"mjölkget",
 "dwarf goat":"dvärgget",
 "goat":"get",
@@ -94,4 +93,6 @@
 "Screw the entrance boards to the first stiles, make the hurdles and couple them at the corners.":"Skruva fast ingångsbrädorna på de första stolparna, gör fårgrindarna och koppla ihop dem i hörnen.",
 "The hurdle at the back is the entrance.":"Grinden längst bak är ingången.",
 "screwed from the outside":"skruvade utifrån",
-"the box plus {0} mm on both sides":"boxen plus {0} mm på båda sidor"}
+"the box plus {0} mm on both sides":"boxen plus {0} mm på båda sidor",
+"hole Ø{0} for the pin":"hål Ø{0} för sprinten",
+"with the turning bar open":"med den vridbara bommen öppen"}

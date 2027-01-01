@@ -73,6 +73,7 @@
 "between the trimmers":"tussen de trimmers",
 "Snow on the roof":"Sneeuw op het dak",
 "on the front rail":"op de voorste regel",
+"Screw in the cross rails and the trimmers: they carry the edge of the plate, so set them exactly flush.":"Schroef de dwarsregels en de ravelingen erin: ze dragen de rand van de plaat, dus zet ze precies gelijk.",
 "Trimmer":"Raveling",
 "{0} × {1} mm (inside ± {2} × {3}), walls clad single":"{0} × {1} mm (binnen ± {2} × {3}), wanden enkel bekleed",
 "{0} × {1} mm (inside ± {2} × {3}), walls clad double":"{0} × {1} mm (binnen ± {2} × {3}), wanden dubbel bekleed",
@@ -88,7 +89,6 @@
 "about {0} kN per metre":"ongeveer {0} kN per meter",
 "against the house wall":"tegen de huismuur",
 "angle anchor on the inside of stud and sole plate: {0} anchor screws {1} × {2} in the wood, {3} concrete screw {4} × {5} in the footing":"hoekanker aan de binnenkant van stijl en onderregel: {0} ankerschroeven {1} × {2} in het hout, {3} betonschroef {4} × {5} in de poer",
-"base at least {0} mm square on firm ground":"onderkant minstens {0} mm in het vierkant op vaste grond",
 "between the rafters on the front rail":"tussen de daksporen op de voorste bovenregel",
 "birdsmouth {0} mm on the front rail":"vogelbek {0} mm op de voorste bovenregel",
 "birdsmouth on the front rail":"vogelbek op de voorste bovenregel",
@@ -108,7 +108,6 @@
 "fix the ledger in load-bearing studs or in masonry":"bevestig de muurbalk in dragende stijlen of in metselwerk",
 "flashing over the joint with the house":"slabbe over de naad met het huis",
 "flat sole plate and upright studs {0} × {1}":"platte onderregel en staande stijlen {0} × {1}",
-"footings ø{0} under the front studs and the end walls":"poeren ø{0} onder de voorste stijlen en de kopwanden",
 "Front stud for wind":"Voorste stijl bij wind",
 "Greenhouse against the house wall with a timber frame and {0} mm polycarbonate multiwall sheet: ledger on the wall, low front wall, a door in one end and opening windows high in the roof.":"Kas tegen de huismuur met een houten frame en {0} mm polycarbonaat kanaalplaat: een muurbalk, een lage voorwand, een deur in een kopwand en klepramen hoog in het dak.",
 "hang it with three hinges and fit the handle and hasp.":"hang hem aan drie scharnieren en monteer greep en overslag.",
@@ -144,4 +143,7 @@
 "windows do not fit between the end bays":"ramen passen niet tussen de eindvakken",
 "Without roof windows a greenhouse against a sunny wall gets very hot: keep the door open in summer.":"Zonder dakramen wordt een kas tegen een zonnige muur erg heet: houd in de zomer de deur open.",
 "wide hole for the screw head":"wijd gat voor de schroefkop",
-"into the top rail":"in de bovenregel"}
+"into the top rail":"in de bovenregel",
+"counterbore Ø{0} × {1} for the screw head":"verzonken gat Ø{0} × {1} voor de schroefkop",
+"hatch trimmer":"luikraveling",
+"Hatch trimmer":"Luikraveling"}

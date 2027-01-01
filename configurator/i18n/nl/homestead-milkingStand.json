@@ -8,7 +8,6 @@
 "Bolt the two arms beside the uprights and screw the shelf boards on.":"Bout de twee armen naast de staanders en schroef de plankdelen vast.",
 "Close the turning bar and drill the hole for the pin through both upper rails and the bar at once.":"Sluit de draaiende lat en boor het gat voor de pen in één keer door beide bovenregels en de lat.",
 "Horned animals need a wider gate opening above the neck: leave the turning bar fully open when the head goes through.":"Dieren met hoorns hebben boven de nek een wijdere opening nodig: laat de draaiende lat helemaal open als de kop erdoor gaat.",
-"Lay the two uprights on two rails, put the neck bars between them and screw the other two rails on.":"Leg de twee staanders op twee regels, zet de halslatten ertussen en schroef de andere twee regels vast.",
 "Let the animal walk on and eat a few days before you close the gate.":"Laat het dier een paar dagen oplopen en eten voordat je het hek sluit.",
 "Measure the neck of your own animal just behind the ears: the bars must stop the head, not touch the throat.":"Meet de nek van je eigen dier vlak achter de oren: de latten moeten de kop tegenhouden en de keel niet raken.",
 "Never leave an animal alone in the gate.":"Laat een dier nooit alleen in het hek staan.",
@@ -23,7 +22,6 @@
 "Stand the stand against a wall on the side where you do not milk.":"Zet de stand tegen een muur aan de kant waar je niet melkt.",
 "a rubber mat gives more grip but keeps the wood wet.":"een rubbermat geeft meer grip maar houdt het hout nat.",
 "an old or heavily pregnant animal needs it lower":"een oud of hoogdrachtig dier heeft het lager nodig",
-"closed by the turning bar and a pin":"gesloten met de draaiende lat en een pen",
 "dairy goat":"melkgeit",
 "dwarf goat":"dwerggeit",
 "four legs in a ring of rails under the deck":"vier poten in een ring van regels onder het dek",
@@ -41,4 +39,7 @@
 "{0}–{1} mm to milk from a stool":"{0}–{1} mm om vanaf een kruk te melken",
 "Hooves":"Hoeven",
 "Horned animals":"Dieren met hoorns",
-"the box plus {0} mm on both sides":"de box plus {0} mm aan beide kanten"}
+"the box plus {0} mm on both sides":"de box plus {0} mm aan beide kanten",
+"hole Ø{0} for the pin":"gat Ø{0} voor de pen",
+"with the turning bar open":"met de draaiende stang open",
+"Lay the two uprights on two rails, put the neck bars between them, the fixed one against its upright, and screw the other two rails on.":"Leg de twee staanders op twee regels, leg de halsstangen ertussen, de vaste tegen zijn staander, en schroef de andere twee regels erop."}

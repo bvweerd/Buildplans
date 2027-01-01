@@ -2,12 +2,12 @@
 // Sizes after EN 71-8 (activity toys for home use), read in the 2011 edition: barrier ≥ 600 mm from a platform of 1 m (4.2.1), rungs
 // ≤ 310 mm apart and 16–45 mm thick, ladder 55–90° and ≥ 240 mm wide (4.2.2), openings < 89 or > 230 mm (4.3.1), nothing to stand
 // on above 2500 mm. Each side is drawn in its own axes: u along it, v outwards with v = 0 the outside of the rim, z up.
-import { axes } from '../blocks/basis.js';
+import { axes, slantedScrew } from '../blocks/basis.js';
 import { fits } from '../blocks/beam.js';
 import { barrierBoards, ladder, LADDER, stringers, uprights } from '../blocks/playPlatform.js';
 import { distributeBoards } from '../blocks/distribute.js';
 import { gableRoof } from '../blocks/gableRoof.js';
-import { groundPost } from '../blocks/groundPost.js';
+import { groundPost, postConcrete } from '../blocks/groundPost.js';
 import { finishParameter, fixMatParameter, number, snowParameter, WIND_QP, windParameter } from '../blocks/parameters.js';
 import { moveClear } from '../blocks/railing.js';
 import { roofArticles } from '../blocks/roof.js';
@@ -16,7 +16,7 @@ import { CP, uplift } from '../core/loads.js';
 import { bendingStrength, shopGrade } from '../core/strength.js';
 
 const PW = 95, S = 45, RH = 145, DT = 28, JW = 70, RAIL = 70, DG = 800, PITCH = 35, HEAD = 1650, RR = 95, OVER = 130;
-/** Clear width of the openings: slide (± 490 wide), ladder, climbing wall. */
+/** Clear width of the openings: slide (± 490 wide), ladder, climbing wall. Wider than 500: the barrier rail runs on across it. */
 const OPEN = { slide: 520, ladder: LADDER, wall: 700 };
 
 export default {
@@ -54,7 +54,7 @@ export default {
 /** Posts, rims bolted against their inner faces, joists and the deck. */
 function platform(k) {
   const { p, b, X, Y, Hp, cx, cy, zr, zB, zO, xj, sides } = k, top = p.roof ? zO : zB + 60;
-  for (const sx of [-1, 1]) for (const sy of [-1, 1]) groundPost(b, { x: sx * (X - PW / 2), y0: sy < 0 ? -Y : Y - PW, top, dg: DG, name: 'Post', chamfer: p.roof ? undefined : [{ direction: [sx, 0, 1], size: 15 }, { direction: [0, sy, 1], size: 15 }], remark: `${DG} mm in the ground${p.roof ? '' : '; top bevelled'}` });
+  for (const sx of [-1, 1]) for (const sy of [-1, 1]) groundPost(b, { x: sx * (X - PW / 2), y0: sy < 0 ? -Y : Y - PW, top, dg: DG, r: 150, name: 'Post', chamfer: p.roof ? undefined : [{ direction: [sx, 0, 1], size: 15 }, { direction: [0, sy, 1], size: 15 }], remark: `${DG} mm in the ground${p.roof ? '' : '; top bevelled'}` });
   b.begin('Platform', 'rims and joists, boards on top');
   for (const { A, c, long } of Object.values(sides)) A.block(long ? 'Rim' : 'Side joist', `45x${RH}`, [long ? -c - PW : S - c, -S, zr], [long ? c + PW : c - S, 0, zr + RH]);
   for (const x of xj.slice(1, -1)) b.block({ name: 'Joist', section: `45x${RH}`, min: [x - S / 2, S - cy, zr], max: [x + S / 2, cy - S, zr + RH] });
@@ -71,13 +71,14 @@ function platform(k) {
 
 /** Barrier of one side: rail, upright boards from the rim to the rail, and two grab posts beside an opening. */
 function barrier(k, { A, c, long, open }) {
-  const { b, zr, zB, Hp, xj, sides } = k, end = long ? c + PW : c - S, w = open ? OPEN[open] : 0, through = open === null || open === 'slide';
+  const { b, zr, zB, Hp, xj, sides } = k, end = long ? c + PW : c - S, w = open ? OPEN[open] : 0, through = open !== 'ladder';
   const zTop = through ? zB : Hp + 950, zLow = open === 'ladder' ? Hp - 330 : zr - 30, taken = long ? xj : [];
   b.begin({ slide: 'Barrier at the slide', ladder: 'Barrier at the ladder', wall: 'Barrier at the climbing wall' }[open ?? ''] ?? 'Closed barrier', 'rail inside, upright boards outside, screwed from inside');
   const runs = through ? [[-end, end]] : [[-end, -w / 2], [w / 2, end]];
   for (const [a, e] of runs) A.block('Barrier rail', '45x70', [a, -S, zB - RAIL], [e, 0, zB], { remark: 'round over the edges' });
   if (long) for (const s of [-1, 1]) for (const [e, z] of [[18, 20], [47, 50], [76, 20]]) A.screw([s * (c + e), -S, zB - RAIL + z], [0, 1, 0], { through: S, receive: PW, insertion: 45, type: 'structuralScrew5', label: 'barrier rail–post (from inside)' });
-  else for (const { A: F, s } of [{ A: sides.front.A, s: -1 }, { A: sides.rear.A, s: 1 }]) for (const z of [18, 52]) { const x = A.p(0, -S / 2, 0)[0]; F.screw([x + (z > 30 ? 8 : -8), 0, zB - RAIL + z], [0, -1, 0], { through: S, receive: 500, insertion: 75, type: 'structuralScrew6', label: 'barrier rail–side rail' }); void s; }
+  // the barrier boards of front and rear lie over the other side of this joint
+  else for (const e of [-1, 1]) for (const z of [18, 52]) slantedScrew(A, [e * end, -S, zB - RAIL + z], e, 1, 'barrier rail–side rail');
   const jambs = open ? [-1, 1].map((s) => (s * (w + JW)) / 2) : [0], ce = long ? c : c - S;     // a closed side: one post in the middle
   for (const u of jambs) {
     A.block(open ? 'Grab post' : 'Barrier post', '45x70', [u - JW / 2, 0, zLow], [u + JW / 2, S, zTop], { chamfer: through ? undefined : { direction: A.d(0, 1, 1), size: 15 }, remark: 'round over all edges' });
@@ -171,7 +172,7 @@ function report({ b, p, X, Hp, cx, cy, xj }) {
   b.bending({ name: 'Rung (adult of 100 kg)', L: OPEN.ladder - 2 * S, t: S, w: S, P: 1000 });
   b.bending({ name: 'Posts (four children swaying, 500 N each)', L: Hp, t: PW, w: PW, n: 4, P: 2000, kind: 'cantilever', duration: 'instantaneous', consequence: 'high' });
   b.tilt({ name: 'four children pushing to one side (500 N each)', P: 2000, armLoad: Hp, armWeight: X, extraKg: 4 * 150, advice: 'Deeper footings or a wider tower.' });
-  b.article('concreteFooting', 8, `4 posts, ${DG} mm deep, two sets per hole; top of the concrete 200 mm below the lawn, rounded off`);
+  postConcrete(b, 4, { dg: DG, r: 150 });
   b.article('pavingSlab', p.wall ? 4 : 2, 'under the feet of ladder and climbing wall, 300 mm below the bark or sand');
 }
 
@@ -181,6 +182,7 @@ function texts(k) {
   b.infoLine('With slide and ladder', `${long} mm deep`);
   b.infoLine('Platform', `${2 * X - 2 * PW} × ${2 * cy} mm at ${Hp} mm, barrier ${p.barrier} mm (at least 600)`);
   b.infoLine('Openings in the barrier', `${Math.round(k.gap)} mm between the boards (less than 89); at the slide, ladder and climbing wall more than 230 mm`);
+  b.infoLine('Rail across the opening', `at the slide${p.wall ? ' and the climbing wall' : ''}: ${p.barrier - RAIL} mm clear under it, so nobody runs out; the ladder opening is ${OPEN.ladder} mm wide`);
   b.infoLine('Ladder', `${k.nR} rungs, ${Math.round(k.rung)} mm apart (at most 310), ${Math.round(k.rung - S)} mm clear (more than 230)`);
   if (p.wall) b.infoLine('Climbing wall', `${OPEN.wall} mm wide at 68°, ${k.holds} holds`);
   b.message('info', 'Space: keep 2 m free on every side, also beyond the end of the slide and round the climbing wall: no fence, wall, tree, washing line or other toy.');

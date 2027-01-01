@@ -29,6 +29,7 @@ export class StockPanel {
     if (!dialog.dataset.ready) {
       dialog.dataset.ready = 'yes';
       dialog.addEventListener('click', (e) => { const b = /** @type {HTMLElement} */ (e.target).closest('[data-do]'); if (b) this.act(/** @type {HTMLElement} */ (b).dataset); });
+      dialog.addEventListener('input', (e) => { if (/** @type {any} */ (e.target).name === 'name') this.countField(); });
       dialog.addEventListener('change', (e) => this.changed(/** @type {any} */ (e.target)));
       dialog.addEventListener('submit', (e) => { e.preventDefault(); this.add(/** @type {HTMLFormElement} */ (e.target)); });
       dialog.addEventListener('close', () => app.notice.draw());
@@ -73,13 +74,27 @@ export class StockPanel {
       finish: () => choose('id', t('Finish'), [...Object.entries(finishes).filter(([id]) => id !== 'none').map(([id, a]) => [id, t(a.name)]), ['sandpaper', t(sandpaper.name)]]),
     }[k]();
     f.innerHTML = `<label>${t('Kind')}<select name="kind">${kinds().map(([id, name]) => `<option value="${id}"${id === k ? ' selected' : ''}>${name}</option>`).join('')}</select></label>${own}
-      ${field('count', k === 'finish' ? t('Litres or pieces') : t('Number'), `type="number" min="${k === 'finish' ? 0.05 : 1}" step="${k === 'finish' ? 0.05 : 1}" value="1"`)}<button class="button">${t('Add to the stock')}</button>`;
+      <label><span></span><input name="count" required type="number" value="1"></label><button class="button">${t('Add to the stock')}</button>`;
+    this.countField();
+  }
+
+  /** The article typed in the form, when the catalogue knows it. @param {string} name */
+  known(name) { return this.articles.find((a) => a.name.toLowerCase() === name.trim().toLowerCase()); }
+
+  /** Glue and oil go in litres, everything else in pieces. */
+  countField() {
+    const f = /** @type {HTMLFormElement} */ (this.body.querySelector('.stockForm')), value = (name) => /** @type {any} */ (f.elements.namedItem(name))?.value ?? '', input = /** @type {HTMLInputElement} */ (f.elements.namedItem('count'));
+    const item = this.adding === 'hardware' ? this.known(value('name'))?.item : null, litres = item?.unit === 'l' || (this.adding === 'finish' && value('id') !== 'sandpaper');
+    if (litres === (input.step === '0.05') && input.step) return;
+    input.previousElementSibling.textContent = litres ? t('Litres') : t('Number');
+    input.min = input.step = litres ? '0.05' : '1';
+    input.value = String(item && litres ? this.app.cat().fix.other[item.id].content_ml / 1000 : 1);   // one bottle
   }
 
   /** @param {HTMLFormElement} f */
   add(f) {
     const v = /** @type {any} */ (Object.fromEntries(new FormData(f))), { store, notice } = this.app;
-    const known = v.kind === 'hardware' && this.articles.find((a) => a.name.toLowerCase() === v.name.trim().toLowerCase());
+    const known = v.kind === 'hardware' && this.known(v.name);
     const item = clean({ ...v, unit: v.id === 'sandpaper' ? 'pcs' : undefined, ...(v.kind === 'hardware' ? known ? known.item : { note: v.name } : {}) });
     if (!item) { notice.show('done', t('This is not complete: a section looks like 45x95, and every size is in mm.'), [], true); return; }
     this.tell(t('Added: {what}', { what: title(item, this.app.cat()) }), store.book('add', { in: [item] }));
@@ -103,6 +118,7 @@ export class StockPanel {
   /** @param {any} el */
   changed(el) {
     if (el.name === 'kind') { this.adding = el.value; this.form(); /** @type {any} */ (this.body.querySelector('.stockForm select')).focus(); } else if (el.type === 'file') this.read(el);
+    else if (el.name === 'name' || el.name === 'id') this.countField();
     else if (el.dataset.n) {
       const i = this.items[el.dataset.n], n = Number(el.value);
       if (!(n >= 0) || el.value === '') { el.value = i.count; return; }

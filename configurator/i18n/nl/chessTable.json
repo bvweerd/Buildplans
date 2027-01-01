@@ -21,7 +21,6 @@
 "Glue and screw the base and the ties between the side panels (clamps, right angle), slide the back with glue in the groove and check the diagonals. Let it dry overnight.":"Lijm en schroef de bodem en de binders tussen de zijwanden (lijmklemmen, haakse hoek), schuif de achterwand met lijm in de groef en controleer de diagonalen. Laat een nacht drogen.",
 "Glue and dowel the base and the ties between the side panels (clamps, right angle), slide the back with glue in the groove and check the diagonals. Let it dry overnight.":"Lijm en deuvel de bodem en de binders tussen de zijwanden (lijmklemmen, haakse hoek), schuif de achterwand met lijm in de groef en controleer de diagonalen. Laat een nacht drogen.",
 "pre-drill Ø{0} in end grain – bottom rail–floor/joist, king stud–header, jack stud–sill rail, corner: side panel–front/back wall, top rail–gable rail (from below), outer frame–head (top of frame) (outside, against the wall) + glue, outer frame–frame sill (outside, against the wall) + glue":"voorboren Ø{0} bij kopse kant – onderregel–vloer/balk, hoofdstijl–overligger, kreupelstijl–borstweringsregel, hoek: zijwand–voor/achterwand, bovenregel–gevelregel (van onderaf), karm–bovendorpel (buitenkant, tegen de muur) + lijm, karm–onderdorpel (buitenkant, tegen de muur) + lijm",
-"Hang it with {0} mm play all round.":"Hang hem af met {0} mm speling rondom.",
 "leaning on the edge":"leunen op de rand",
 "King":"Koning",
 "centre {0} mm below the top edge":"middelpunt {0} mm onder de bovenrand",
@@ -33,7 +32,6 @@
 "beside it for captured pieces":"ernaast voor geslagen stukken",
 "Chessboard":"Schaakbord",
 "Clamp the mitres with a band clamp.":"Klem de verstekken met een spanband.",
-"Cut it to size with {0} mm play all round.":"Zaag het op maat met rondom {0} mm speling.",
 "Cut the four rim boards to fit with mitred corners, check them dry and glue them onto legs and aprons with dowels, not onto the field.":"Zaag de vier randplanken passend in verstek, pas ze droog en lijm ze met deuvels op poten en zargen, niet op het speelveld.",
 "Cut the lines {0} mm deep with a sharp knife along a steel ruler, mask the light squares and stain the dark ones and the border: the cuts stop the stain.":"Snijd de lijnen {0} mm diep in met een scherp mes langs een stalen liniaal, plak de lichte velden af en beits de donkere en de rand: de sneden houden de beits tegen.",
 "dowelled onto legs and aprons":"met deuvels op poten en zargen",
@@ -48,7 +46,6 @@
 "Glue the field from boards, let it dry overnight and sand it flat to {0} grit.":"Lijm het speelveld uit planken, laat het een nacht drogen en schuur het vlak tot korrel {0}.",
 "Glue the two halves of the cover, drill the finger holes and cut them to fit the recess with {0}–{1} mm play.":"Lijm de twee helften van het deksel, boor de vingergaten en zaag ze passend in de verdieping met {0}–{1} mm speling.",
 "Glue two sides first":"Lijm eerst twee zijden",
-"Lay the field on the cleats and screw it on from below with two screws in the middle of the left and the right side only.":"Leg het speelveld op de draaglatten en zet het van onderen vast met twee schroeven, alleen in het midden van de linker- en de rechterkant.",
 "Let it dry and varnish it three times.":"Laat het drogen en lak het drie keer.",
 "Let it dry overnight":"Laat het een nacht drogen",
 "loose between cleats and rim":"los tussen draaglatten en rand",
@@ -70,4 +67,8 @@
 "Squares of the chessboard":"Velden van het schaakbord",
 "to sit at on a chair":"om op een stoel aan te zitten",
 "With a loose cover it is an ordinary table again.":"Met een los deksel is het weer een gewone tafel.",
-"Drill the dowel holes Ø{0} with a dowel jig: {1} mm deep in the faces, {2} mm in the ends.":"Boor de deuvelgaten Ø{0} met een deuvelmal: {1} mm diep in de vlakken, {2} mm in de koppen."}
+"Drill the dowel holes Ø{0} with a dowel jig: {1} mm deep in the faces, {2} mm in the ends.":"Boor de deuvelgaten Ø{0} met een deuvelmal: {1} mm diep in de vlakken, {2} mm in de koppen.",
+"Cut it to size":"Zaag het op maat",
+"Lay the field on the cleats, drill first and screw it on from below with two screws in the middle of the left and the right side only.":"Leg het speelveld op de draaglatten, boor voor en zet het van onderen vast met twee schroeven, alleen in het midden van de linker- en de rechterkant.",
+"Only {n} mm under the apron: most adults need {min} mm for their knees. Choose a higher table.":"Maar {n} mm onder de zarg: de meeste volwassenen hebben {min} mm nodig voor hun knieën. Kies een hogere tafel.",
+"play between the field and the legs all round.":"speling tussen het speelveld en de poten rondom."}

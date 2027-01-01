@@ -310,9 +310,10 @@ async function start() {
   new StockDesk(t, { plan, flush: update, choose, notice, made });
   new StylePanel(t, { change: settings, storage, projects, notice });
   coupleTabs(); coupleUndo();
-  window.addEventListener('pagehide', flushLink);
+  for (const what of ['pagehide', 'beforeunload']) window.addEventListener(what, flushLink);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) flushLink(); });
   const sync = new SyncPanel({ panel: projects, stock: t.stock, notice });   // after flushLink: the last change goes along
-  if (server) tasks = new TaskPanel(t, { server, panel: projects, checklist, notice });
+  if (server) tasks = new TaskPanel(t, { server, file: sync, panel: projects, checklist, notice });
   $('#status').addEventListener('click', toChecks);
   completeTexts(textsComplete);
   show(first, readParams(first, h.query), openProject());
@@ -322,7 +323,7 @@ async function start() {
   coupleViewer();
   coupleDownloads(t, { makeDrawings: showDrawings });
   couplePrint();
-  sync.begin(); tasks?.begin();
+  sync.begin();
 }
 
 start();

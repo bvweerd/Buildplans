@@ -22,8 +22,8 @@ export default {
     legs(k);
     tier(k, H, 'Top');
     if (two) tier(k, LOWER, 'Lower');
-    // racking: a diagonal at the back between the lower ties or shelf and the top rail
-    const v0 = two ? LOWER : 195, v1 = H - RH;
+    // racking: a diagonal at the back between the lower ties or shelf and the top rail; over the end piece of the shelf, which hides the screws
+    const v0 = two ? LOWER + 28 : 195, v1 = H - RH;
     if (v1 - v0 >= 180) diagonal(k, v0, v1);
     checks(k);
   },
@@ -101,5 +101,5 @@ function checks({ b, p, X, Y, H, two, yi, legX, bays }) {
   b.step('Bolt the long rails inside the legs, first the top ones, on a flat floor; check the diagonals and stand the bench up.');
   b.step('Glue and screw the cleats inside the rails, 48 mm below their top edge.');
   b.step('Lay the slats on the cleats with 12 mm gaps and screw them from below; the two end pieces close the raised edge.');
-  if (H - RH - (two ? LOWER : 195) >= 180) b.step('Screw the diagonal on the back of the rear legs.');
+  if (H - RH - (two ? LOWER : 195) >= 180) b.step('Screw the diagonal on the inner face of the rear legs, from the front.');
 }

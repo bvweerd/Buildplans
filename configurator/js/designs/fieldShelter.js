@@ -2,6 +2,7 @@
 // outside and thick kick boards inside. Everything an animal can gnaw is untreated spruce.
 // Areas: SJVFS 2019:21 (sheep, as in the reprint SJVFS 2023:34) chapter 4 table 2 and SJVFS 2019:22 (goats, SJVFS 2023:35)
 // table 1; three walls with the open long side to the south: general advice to chapter 6 section 7 (jordbruksverket.se, read 2026-12-26).
+import { footings } from '../blocks/footings.js';
 import { axes } from '../blocks/basis.js';
 import { distributeBoards } from '../blocks/distribute.js';
 import { finishParameter, number, snowParameter, WIND_QP, windParameter } from '../blocks/parameters.js';
@@ -9,7 +10,7 @@ import { reportPermit } from '../blocks/permit.js';
 import { BT, FRONT, PW, shelterFrame, shelterRafters, shelterRoof, SIDE, T } from '../blocks/shelterFrame.js';
 import { CLAD, HB2, LOW, shelterSizes, STUD, wallBoards, wallFrame } from '../blocks/shelterWalls.js';
 import { studs } from '../blocks/smallWall.js';
-import { ballast, CP, footingSide, uplift } from '../core/loads.js';
+import { ballast, CP, uplift } from '../core/loads.js';
 
 /** Smallest area per animal (m²): only to lie down, and with hay or silage fed inside. */
 export const ANIMALS = {
@@ -85,8 +86,10 @@ function report(c) {
   const area = ((2 * X - 2 * PW - 2 * KICK) * (D - PW - KICK)) / 1e6, each = p.feed ? a.feed : a.lie, room = Math.floor(area / each + 1e-6);
   if (room < p.count) b.message('error', `Too small: ${p.count} animals need ${(p.count * each).toFixed(1)} m² and the shelter has ${area.toFixed(1)} m². Make it longer or deeper, or keep fewer animals.`);
   const share = (((2 * X + 2 * SIDE) / fields) * (D / 2 + FRONT)) / 1e6 / (fields === 1 ? 2 : 1), up = uplift({ qp: WIND_QP[p.wind], cp: CP.canopy, area: share, g: 0.25 });
-  const N = (c.load * 2 * X) / 1000 / (fields === 1 ? 2 : fields), side = footingSide(N);
-  b.article('concreteFooting', xf.length + xr.length, `one per post, below the frost line; bottom at least ${side} × ${side} mm`);
+  const N = (c.load * 2 * X) / 1000 / (fields === 1 ? 2 : fields);
+  const rear = Math.max(2, xr.length - 1) / Math.max(2, fields), foot = footings(b, xf.length, { N, U: up }).text;
+  footings(b, xr.length, { N: N / rear, U: up / rear });
+  b.infoLine('Footing per post', `${foot} (bearing capacity of the ground 100 kN/m²)`);
   const Lk = Math.max(...studs(PW, D - PW, STUD).map((u, i, l) => (i ? u - l[i - 1] : 0)));
   b.bending({ name: 'Kick board (two sheep push, 100 kg)', L: Lk, t: KICK, w: 120, P: 1000 });
   b.infoLine('Outside dimension (L × D × H)', `${2 * X + 2 * SIDE} × ${Math.round(y1 - y0)} × ${Math.round(top)} mm (floor plan ${2 * X} × ${D} mm)`);
@@ -109,8 +112,8 @@ function report(c) {
   b.text('side', [0, D / 2, zU(D / 2) + hv + 120], `${p.pitch}°`);
   b.step('Mark out the footings (equal diagonals), dig them to below the frost line and pour them with the post bases in the wet concrete, all at one level.');
   b.step('Screw the beam planks together. Set the posts plumb with temporary braces, lay the beams on top and fix them with the angle brackets, then the knee braces at the front.');
-  b.step('Saw the wedges to the roof pitch. Set every rafter on its wedges, fix it with a bracket on one side and two screws at an angle on the other; then the closing boards above the rear beam.');
-  b.step('Screw the sills between the posts and set the studs on them, up to the rafter or the beam.');
+  b.step('Wall frames: lay each sill on trestles and screw its studs on from below. Set the frame between the posts as one piece, screw the sill to the posts and the studs of the rear wall to the beam.');
+  b.step('Saw the wedges to the roof pitch. Set every rafter on its wedges, fix it with a bracket on one side and two screws at an angle on the other; then the closing boards above the rear beam. Screw the tops of the studs in the sides to the rafter above them.');
   b.step('Screw the råspont on the rafters from the low side, nail the drip edges on and lay the roofing felt over them.');
   b.step('Screw the wall boards on from the bottom up, tongue up: first the rear, then the sides over its ends. One screw per stud, 25 mm above the lower edge.');
   b.step('Screw the kick boards on the inside, first the sides, then the rear between them. Countersink every screw and round the edges.');

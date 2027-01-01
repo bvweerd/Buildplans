@@ -87,6 +87,7 @@ export default {
     carryInfo(b);
     b.infoLine('Free space around the unit', `${p.side} mm beside, ${p.rear} mm behind, ${ROOM_ABOVE} mm above`);
     b.infoLine('Open part of the side walls', `${Math.round((100 * gapSide) / (gapSide + 45))} % (gap ${gapSide.toFixed(0)} mm)`);
+    b.article('pavingSlab', 4, 'one under every corner post, level');
     b.step('Cut posts, rails and slats. The tops of the posts and side slats and the ends of the sloping rails are cut at 8°.');
     b.step('Make the two side frames flat on the floor: front and rear post with the rails between them, screwed through the posts.');
     b.step('Join the side frames with the front rails and the rear top rail, and screw the rafters between the top rails. The rear stays open below, so the cover slides over the unit.');

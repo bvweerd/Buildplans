@@ -2,6 +2,7 @@
 // frame with tongue-and-groove boards, a soft strip in the gap, floor guide and end stops. The rail set is 2 m long, for a
 // leaf of 20–40 mm and at most 100 kg (Habo Retro at Hornbach and Bauhaus, read 2026-12-26).
 import { axes } from '../blocks/basis.js';
+import { orderHouseFixings } from './houseParts/fixings.js';
 import { boardedLeaf } from '../blocks/boarded.js';
 import { masonry } from '../blocks/window.js';
 import { finishParameter, number } from '../blocks/parameters.js';
@@ -27,7 +28,7 @@ export default {
     const A = axes(b, { u: [s, 0, 0] }), leaf = W + 2 * OVER, c = { p, b, A, W, H, leaf, zh: H + 10, z1: H + 45, front: -PT - GAP - 33 };
     const free = RAIL - W - LEG + 150;                         // wall beside the doorway on the parking side
     masonry(b, { D: 100, opening: [W, 0, H], sides: s > 0 ? [350, free] : [free, 350] });
-    portal(c); door(c); info(c);
+    portal(c); door(c); orderHouseFixings(b); info(c);
   },
 };
 
@@ -69,7 +70,7 @@ function rail(c) {
   b.hardware({ id: 'barnRail', pos: A.p(u0 + RAIL / 2, vr, zr), n: A.d(0, -1, 0), as: A.d(1, 0, 0), size: [RAIL - 20, 40, 6], label: 'sliding rail', explanation: 'on spacers on the header against the wall, exactly level; 5 lag screws 8 × 60' });
   for (const x of [120, 535, 990, 1445, 1880]) {
     b.cladding({ name: 'Rail spacer', poly: [[-10, -10], [10, -10], [10, 10], [-10, 10]].map(([a, z]) => A.p(u0 + x + a, vr, zr + z)), n: A.d(0, 1, 0), as: A.d(1, 0, 0), t: -PT - vr, colour: '#2b2b2b', kg: 0 });
-    b.hole({ pos: A.p(u0 + x, -PT, zr), dir: A.d(0, 1, 0), d: 6, L: PT - 3, label: 'lag screw 8 × 60 of the rail (pre-drill Ø6)' });
+    b.hole({ pos: A.p(u0 + x, -PT, zr), dir: A.d(0, 1, 0), d: 6, L: PT - 3, label: 'lag screw of the rail set, 8 × 60 (pre-drill Ø6)' });
   }
   for (const u of [u0 + 25, u0 + RAIL - 25]) b.hardware({ id: 'railStop', pos: A.p(u, vr - 6, zr + 12), n: A.d(0, -1, 0), as: [0, 0, 1], size: [50, 30, 18], label: 'end stop', explanation: 'on the rail against the wall: the door stops 5 mm before the end' });
   b.hardware({ id: 'floorGuide', pos: A.p(W / 2 + LEG / 2, -PT, 14), n: A.d(0, -1, 0), as: A.d(1, 0, 0), size: [50, 28, 52], label: 'floor guide', explanation: 'on the floor beside the doorway against the wall: the leaf runs through it, open and closed' });

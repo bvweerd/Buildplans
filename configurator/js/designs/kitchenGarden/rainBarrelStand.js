@@ -1,5 +1,5 @@
 // Stand for one to three rain barrels: decking on two beams that are bolted to heavy legs. A full barrel weighs as much as four people.
-import { BH, BT, DT, barrelStand, legLoad } from '../../blocks/barrelStand.js';
+import { BH, BT, DT, barrelStand, legLoad, legSlabs } from '../../blocks/barrelStand.js';
 import { WOOD_OUTSIDE, finishParameter, fixMatParameter, number, speciesParameter } from '../../blocks/parameters.js';
 
 // largest width, height and content (Hornbach 2026-12-26: Greenline 200 l 680 × 680 × 900, Garantia Ibiza 300 l 790 × 790 × 940; round
@@ -34,9 +34,12 @@ export default {
     b.bending({ name: 'Beam (half a full barrel)', L: field, t: BH, w: BT, n: 1, P: ((0.625 * N) / 2) * Math.min(1, field / x.d), duration: 'long' });
     b.tilt({ name: 'a push of 30 kg against the rim of a full barrel', P: 300, armLoad: H + x.h, armWeight: D / 2 - IN - BT, extraKg: p.count * kg });
     const { perLeg, slab } = legLoad(p.count * kg, nP);
+    legSlabs(b, { slab, nP });
     b.infoLine('Weight of a full barrel', `± ${kg} kg`);
     b.infoLine('Load per leg', `± ${Math.round(perLeg)} kg, on a slab of ${slab} × ${slab} mm`);
     b.message('info', `Water weighs 1 kg per litre: ${p.count > 1 ? `${p.count} full barrels weigh` : 'a full barrel weighs'} ± ${p.count * kg} kg. Take away the topsoil, lay 100 mm of compacted gravel and put a concrete slab under every leg, level in both directions. A stand that sinks on one side tips over.`);
+    b.article('hiveStrap', p.count, 'round every barrel, against the wall');
+    b.article('eyeScrew', 2 * p.count, 'in the wall on both sides of a barrel, for the strap');
     b.message('info', 'Tie the barrel to the wall with a strap: an empty barrel blows away, and children climb on it. Keep the lid closed and locked when children play in the garden.');
     b.message('info', 'Lead the overflow away from the house wall. Empty the barrels before the frost and turn them over: ice bursts them.');
     b.size('front', [-X, 0, 0], [X, 0, 0], 'h', 'lower', 0);

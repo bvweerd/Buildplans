@@ -1,9 +1,14 @@
 // Roof of the timber-framed buildings: trusses (two rafters + tie), gable rails, råspont with shingles, fascia and bargeboards.
 import { bevelledSurface, clip, distribution } from '../basis.js';
 import { bargeboard, dripEdge, roofArticles, roofBoarding, roofCovering, tailCut } from '../roof.js';
-import { norm } from '../../core/geo.js';
-import { boltsM10, tieForce } from '../../core/loads.js';
-import { besideJoint, lengths, RIDGE, spacing } from './common.js';
+import { inside, norm } from '../../core/geo.js';
+import { boltsM10, BRACKET, CP, GAMMA, STUD_END, TIE_SCREWS, tieForce, uplift } from '../../core/loads.js';
+import { template } from '../../language.js';
+import { WIND_QP } from '../parameters.js';
+import { besideJoint, G_ROOF, lengths, RIDGE, spacing } from './common.js';
+
+/** Building step when the wind asks for brackets on the studs (c.studAnchors). */
+export const STUD_ANCHORS = 'Below every truss, screw the angle brackets in the corner of stud and rail as well, before the walls are closed.';
 
 /** Fascia: thickness and height. */
 const FASCIA = [22, 145];
@@ -52,6 +57,51 @@ export function eavesBlocks(c) {
   b.article('insectMesh', Math.ceil((run * (room - h + 40)) / 1e5) / 10, `over the gap of ${Math.round(room - h)} mm above the eaves blocking, stapled on`);
 }
 
+/**
+ * Storm anchors: a bracket at both ends of every tie, on its free side and on the top rail, inside the eaves blocking; into a double
+ * top rail the screws from above hold more. The next link are the studs: where the wind lifts more than their screws in end grain
+ * hold, brackets on the stud under every truss. `anchors`: [x of the face of the tie, its direction].
+ */
+function stormAnchors(c, anchors) {
+  const { p, b, Y, ov, yw, zTop, twin, xSp, nTop = 1 } = c, field = (xSp[1] - xSp[0]) / 1000, qp = WIND_QP[p.wind] ?? 0.55;
+  // kN per end of a truss: suction on the roof, and under the overhang pressure from below as well
+  const lift = (cp, run) => uplift({ qp, cp, area: (field * run) / 1000, g: G_ROOF }), U = lift(CP.roof, Y) + lift(CP.canopy, ov);
+  const onRail = Math.max(BRACKET, nTop > 1 ? TIE_SCREWS : 0) * (twin ? 2 : 1);
+  b.begin('Storm anchors', 'angle brackets: every truss on the top rails, front and rear');
+  for (const [x, d] of anchors) for (const s of [-1, 1]) b.angleBracket({ c: [x, s * (yw - 70), zTop], nA: [0, 0, 1], nB: [d, 0, 0], explanation: 'storm anchor: truss on the top rail; anchor screws 5 × 35 in every hole' });
+  const n = U > STUD_END ? Math.ceil(U / BRACKET) : 0, onStud = n ? n * BRACKET : STUD_END, foot = GAMMA.gFav * 0.35 * (p.wallHeight / 1000) * field;   // weight of the wall on the foot of a stud
+  const loose = n ? studBrackets(c, n, U - foot > STUD_END) : 0;
+  c.studAnchors = n;
+  b.end();
+  const holds = Math.min(onRail, onStud);
+  b.infoLine('Storm anchors', `wind lifts each end of a truss with up to ${U.toFixed(1)} kN; truss on top rail holds ${onRail.toFixed(1)} kN, top rail on stud ${onStud.toFixed(1)} kN${n ? ' with angle brackets' : ''}`);
+  if (loose) b.message('warning', template('Uplift: {n} truss ends stand over a wide opening, without a stud to anchor to; the wind lifts each with {U} kN. Let a structural engineer design the anchors at the ends of the header.', { n: loose, U: U.toFixed(1) }), 'wind.uplift');
+  if (U > holds) b.message('warning', template('Uplift: the wind lifts each end of a truss with {U} kN, its storm anchor holds {holds} kN. Let a structural engineer choose stronger anchors from the truss down to the floor.', { U: U.toFixed(1), holds: holds.toFixed(1) }), 'wind.uplift');
+}
+
+/** n brackets under the top rail on the stud below every truss, and at its foot too (`low`, and always over a header).
+ * Returns the number of truss ends that have no such stud: over a wide opening. The end trusses carry half and count on their screws. */
+function studBrackets(c, n, low) {
+  const { b, ts, ws, zV, zTop, nTop = 1, xSp, members } = c, zb = zTop - nTop * ts;
+  let loose = 0;
+  for (const [name, A] of [['front', c.YFront], ['rear', c.YBack]]) for (const x of xSp) {
+    const studs = members.get(name).filter((m) => !m.h && Math.abs(m.z1 - zb) < 1 && m.z1 - m.z0 > 80), m = studs.sort((q, o) => Math.abs(q.u0 - x) - Math.abs(o.u0 - x))[0];
+    const inner = x !== xSp[0] && x !== xSp.at(-1);
+    if (!m || Math.abs(m.u0 - x) > 320) { if (inner) loose++; continue; }
+    const at = (z, dz) => {
+      const open = [[m.u1, 1], [m.u0, -1]].filter(([u, d]) => Math.abs(u + d * 70) < c.X && [8, 40, 68].every((k) => !b.parts.some((q) => inside(q, A.p(u + d * k, ws / 2, z + dz * 30), 0.5))));
+      // room for a bracket on one side only: two, one behind the other
+      const spots = open.length >= n ? open.slice(0, n).map((q) => [...q, ws / 2]) : open.length ? [26, ws - 26].slice(0, n).map((v) => [...open[0], v]) : [];
+      if (inner && dz < 0 && spots.length < n) loose++;
+      for (const [u, d, v] of spots) { b.angleBracket({ c: A.p(u, v, z), nA: [0, 0, dz], nB: A.d(d, 0, 0), explanation: 'storm anchor: stud on the rail or header; anchor screws 5 × 35 in every hole' }); }
+    };
+    at(zb, -1);
+    const cripple = m.z0 > zV + 2 * ts;
+    if (m.z1 - m.z0 > 160 && (low || cripple)) at(m.z0, 1);
+  }
+  return loose;
+}
+
 /** Trusses (two rafters + tie, nail plate on the ridge) and gable rails under the end trusses. */
 export function trusses(c) {
   const { p, b, X, Y, ta, ca, sa, ov, tF, ts, ws, yw, zTop, nTop = 1, hS, zU, zR, zRidge, KV } = c;
@@ -62,9 +112,11 @@ export function trusses(c) {
   const nBolt = c.bolts ?? (tension > holds(2) && 290 * ta < 85 ? 3 : 2);
   // still too much: a tie on both sides of the rafters (the end trusses carry half the load and keep one)
   const twin = !!c.twinTies && tension > holds(nBolt);
-  Object.assign(c, { tension, nBolt, twin, holds: holds(nBolt) * (twin ? 2 : 1) });
+  Object.assign(c, { xSp, tension, nBolt, twin, holds: holds(nBolt) * (twin ? 2 : 1) });
   const yE = Y + ov;                                           // end of the rafter (plumb cut)
   c.yE = yE; c.trussX = [];
+  // the longest 8 mm screw that stays inside a single top rail bites 15 mm: there the head goes 25 mm into the tie
+  const sink = nTop > 1 ? 0 : 25, anchors = [];
   const low = tail(c);
   for (const [i, xs] of xSp.entries()) {
     const end = i === 0 ? -1 : i === xSp.length - 1 ? 1 : 0;
@@ -76,15 +128,17 @@ export function trusses(c) {
     }
     const ties = twin && !end ? [xb, xs - ts] : [xb];
     c.trussX.push([Math.min(xs, ...ties), Math.max(xs, ...ties) + ts]);
+    for (const x of ties) anchors.push([x > xs ? x + ts : x, x > xs ? 1 : -1]);
     for (const x of ties) b.block({ name: 'Tie beam', section: '45x145', ...KV, min: [x, -yw, zTop], max: [x + ts, yw, zTop + 145] });
     if (c.hanger && !end) hanger(c, xs, xb);
     for (const s of [-1, 1]) {
       for (const dy of [80, dy2, 2 * dy2 - 80].slice(0, nBolt)) { const y = s * (yw - dy), zc = Math.min(zTop + 110, (zU(y) + zTop + 145) / 2 + 15); b.bolt({ pos: [end === 1 || ties.length > 1 ? xs - ts : xs, y, Math.max(zc, zU(y) + 30)], dir: [1, 0, 0], clamp: 45 + 45 * ties.length, d: 10, label: 'rafter–tie beam (carriage bolt)' }); }
-      for (const x of ties) for (const dx of [12, 33]) b.screw({ pos: [x + dx, s * (yw - Math.min(ws / 2, 60)), zTop + 145], dir: [0, 0, -1], through: 145, receive: 45, insertion: 40, type: 'structuralScrew8', label: 'tie beam–top rail' });
+      for (const x of ties) for (const dx of [12, 33]) b.screw({ pos: [x + dx, s * (yw - Math.min(ws / 2, 60)), zTop + 145 - sink], dir: [0, 0, -1], through: 145 - sink, receive: nTop * ts, insertion: sink ? 40 : 50, type: 'structuralScrew8', label: sink ? `tie beam–top rail (head ${sink} mm countersunk)` : 'tie beam–top rail' });
     }
     for (const sxp of [-1, 1]) b.hardware({ id: 'nailPlate', pos: [sxp < 0 ? xs : xs + ts, 0, (zU(0) + zR(0)) / 2], n: [sxp, 0, 0], as: [0, 1, 0], size: [160, 100, 1.5], label: 'nail plate (ridge)', explanation: 'rafters at the ridge, on both sides' });
     b.end();
   }
+  stormAnchors(c, anchors);
   // gable rails under the end trusses (between the wall studs), for the cladding
   const facadeMembers = { left: [], right: [] };
   for (const [sx, xs, nm] of [[-1, xSp[0], 'left'], [1, xSp[xSp.length - 1], 'right']]) {
@@ -97,18 +151,19 @@ export function trusses(c) {
       poly = clip(poly, [ta, 1], zTop + yw * ta); poly = clip(poly, [-ta, 1], zTop + yw * ta);   // z ≤ zU(y)
       b.part({ name: 'Gable rail', section: `45x${ws}`, ...KV, poly: poly.map(([y, z]) => [xs + (sx < 0 ? 0 : ts), y, z]).map((q) => [sx < 0 ? xs : xs, q[1], q[2]]), n: [1, 0, 0], as: [0, 0, 1], length: Math.max(...poly.map((q) => q[1])) - zTop, remark: 'top angled under the rafter' });
       facadeMembers[nm].push({ u0: y0, u1: y1, z0: zTop, z1: Math.max(...poly.map((q) => q[1])) });
+      // at an angle from outside, before the cladding: from below a second top rail or a header covers the heads.
       // beside the joint between side wall and front or rear wall: both screws in one of the two rails
       const joint = nTop > 1 && Math.abs(Math.abs(yc) - (yw - ws)) < 26, off = Math.sign(yc) * (Math.abs(yc) < yw - ws ? -8 : 8);
-      for (const dy of [-12, 12]) b.screw({ pos: [xs + 22.5 + (joint ? dy : 0), yc + (joint ? off : dy), zTop - ts], dir: [0, 0, 1], through: ts, receive: 300, insertion: 60, type: 'structuralScrew6', label: 'top rail–gable rail (from below)' });
+      for (const i of [0, 1]) b.screw({ pos: [xs + (sx < 0 ? 0 : ts), yc + (joint ? off : i ? 12 : -12), zTop + (joint ? 30 + 25 * i : 35)], dir: [-sx * 0.5, 0, -0.866], through: joint && i ? 63.5 : 40, receive: nTop * ts, insertion: 45, type: 'structuralScrew5', label: 'gable rail–top rail (at an angle, from outside)' });
       b.screw({ pos: [xs + 22.5, yc, zR(yc)], dir: [0, 0, -1], through: hS / ca, receive: 200, insertion: 60, type: 'structuralScrew8', label: 'rafter–gable rail (from above)' });
     }
   }
-  Object.assign(c, { xSp, facadeMembers });
+  Object.assign(c, { facadeMembers });
 }
 
-/** Roof: råspont, underlay + shingles, drip edge, fascia; bargeboards with packing rail on the side gables. */
+/** Roof: råspont, underlay + shingles, drip edge, fascia. The bargeboards come after the cladding of the gables. */
 export function roof(c) {
-  const { p, b, X, Y, ca, sa, tP, gap = 0, tF, hS, zU, zR, xSp, yE, PANEL } = c;
+  const { b, X, ca, sa, hS, zR, xSp, yE, PANEL } = c;
   const xD0 = -X - 30, xD1 = X + 30, Lsl = (yE + (c.eaves ? FASCIA[0] + 10 : 0)) / ca, xM = xSp.map((x) => x + 22.5);           // råspont along x; slope length ridge → end
   // `eaves`: the boarding and drip edge lap over the fascia, whole boards from the eaves up
   const rows = distribution(0, Lsl, 95, 0, 'full').map((q) => (c.eaves ? { ...q, a0: Lsl - q.a1, a1: Lsl - q.a0 } : q));
@@ -128,8 +183,14 @@ export function roof(c) {
   }
   const m2roof = (2 * Lsl * (xD1 - xD0)) / 1e6;
   roofArticles(b, c.covering ?? 'shingles', m2roof, xD1 - xD0);
-  // bargeboards on the side gables, under the råspont overhang: over the gable cladding, and in the overhang a packing rail between
-  // bargeboard and end rafter
+}
+
+/**
+ * Bargeboards on the side gables, under the råspont overhang: over the gable cladding (so after facadeCladding), and in the overhang a
+ * packing rail between bargeboard and end rafter.
+ */
+export function bargeboards(c) {
+  const { p, b, X, Y, ca, sa, tP, gap = 0, zR, yE, PANEL } = c;
   for (const sx of [-1, 1]) for (const s of [-1, 1]) {
     const yA = s * (yE + 22), zt = (y) => zR(y);
     bargeboard(b, { x: sx < 0 ? -X - 22 : X, y0: 0, y1: yA, zTop: zt, h: 145 / ca, section: '22x145', extra: PANEL, length: (yE + 22) / ca, angleA: 90 - p.roofPitch, angleB: 90 - p.roofPitch, remark: 'mitred at the ridge with the other bargeboard; bottom plumb, flush with the fascia' });

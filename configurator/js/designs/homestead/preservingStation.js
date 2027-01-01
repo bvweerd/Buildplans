@@ -85,6 +85,7 @@ function heatBay(b, A, { zb }) {
     boxShape(b, 'Concrete slab', a, [a[0] + 398, a[1] + 398, zb + SLAB], '#a9a7a2', { kg: 17.5 });
   }
   b.article('pavingSlab', 4, 'loose on the heat bay');
+  b.article('pavingSlab300', 8, 'under the legs of the worktop and of the heat bay, level on 50 mm of sand');
 }
 
 /** Aluminium sheet on the end of the worktop, clear of the wood, against the heat of the burner. */
@@ -97,7 +98,8 @@ function shield(b, A, { X, zt, H, zb }) {
   }
   b.end();
   b.cladding({ name: 'Heat shield', poly: [[-X - 10, -yo, z0 + 5], [-X - 10, yo, z0 + 5], [-X - 10, yo, H], [-X - 10, -yo, H]], n: [-1, 0, 0], as: [0, 1, 0], t: 1, colour: '#cfd3d6', kg: 0.7 });
-  b.article('aluSheet1', 0.3, `heat shield ${2 * yo} × ${Math.round(H - z0 - 5)} mm, six screws with 10 mm of washers behind it`);
+  b.article('aluSheet1', 0.3, `heat shield ${2 * yo} × ${Math.round(H - z0 - 5)} mm`);
+  b.article('standoffScrew', 6, 'heat shield on the two fillers, with 10 mm of air behind the sheet');
 }
 
 /** Two uprights behind the worktop, arms bolted beside them, a board per shelf and a rail with hooks under the lowest one. */

@@ -1,7 +1,7 @@
 // Narrow lockable cabinet against a wall for long garden tools: posts and rails with upright boards, a roof that drips off at
 // the front, one or two Z-doors with a hasp, a rail with hooks and a lath that keeps the handle ends in place. It stands
 // on its posts and is fixed to the wall: full of tools and with a door open it tips over without that.
-import { equalBoards } from '../../blocks/distribute.js';
+import { equalBoards, screwsAcross } from '../../blocks/distribute.js';
 import { WOOD_OUTSIDE_PANEL, finishParameter, fixMatParameter, number, speciesParameter } from '../../blocks/parameters.js';
 import { cabinetBase, cabinetFront, cabinetGeometry, cabinetRoof } from '../../blocks/yardCabinet.js';
 
@@ -36,7 +36,7 @@ function inside({ b, X, ya }) {
   for (let i = 0; i < n; i++) b.hardware({ id: 'toolHook', pos: [-X + 60 + (i * (2 * X - 120)) / (n - 1), y - T, z + 47], n: [0, -1, 0], as: [0, 0, 1], size: [80, 20, 25], label: 'tool hook' });
   const yl = ya - 190;
   b.block({ name: 'Tool stop lath', section: '28x45', min: [-X + P, yl, DECK], max: [X - P, yl + 45, DECK + 28], remark: 'the handle ends stand behind it' });
-  for (const [a] of equalBoards(-X + P, X - P, 95, 3)) b.screw({ pos: [a + 30, yl + 22, DECK + 28], dir: [0, 0, -1], through: 28, receive: T, insertion: 17, type: 'deckScrew', label: 'tool stop lath–floor board' });
+  for (const [a, c] of equalBoards(-X + P, X - P, 95, 3)) for (const x of screwsAcross(a, c)) b.screw({ pos: [x, yl + 22, DECK + 28], dir: [0, 0, -1], through: 28, receive: T, insertion: 17, type: 'deckScrew', label: 'tool stop lath–floor board' });
   b.end();
 }
 
@@ -63,10 +63,9 @@ function texts({ b, p, X, yv, ya, zT }) {
   b.infoLine('Door opening', `${Math.round(2 * X - 146)} × ${p.height} mm`);
   b.infoLine('Inside depth', `${Math.round(ya - yv)} mm`);
   b.step('Cut the posts and the rails; saw the tops of the posts and the sloping side rails at 8°.');
-  b.step('Make two side frames and join them with the front and rear rails. Set the frame level and check the diagonals.');
-  b.step('Screw the boards on the sides and the rear from inside, then lay the floor boards.');
-  b.step('Glue up the two door stiles and the head board in two layers and screw them on from inside.');
+  b.step('Make two side frames and join them with the front and rear rails. Set the frame on its slabs where it will stand, 42 mm from the wall, level it and check the diagonals: finished the cabinet is too heavy to move.');
+  b.step('Screw the boards on the sides and the rear from inside; slide the rear boards in from the side, they leave 20 mm of air to the wall. Fix both brackets to the wall and lay the floor boards.');
+  b.step('Glue up the two door stiles and the head board in two layers, the front layer 20 mm back from the opening: the door frame closes against the back one. Screw them on from inside.');
   b.step('Make the door on a flat floor, frame and braces on the boards; each brace runs from low on the hinge side to high on the lock side. Hang it with 3 mm play all round.');
   b.step('Screw on the tool rail with its hooks, the lath on the floor and the roof boards; cover with EPDM and the drip edge.');
-  b.step('Stand the cabinet on its slabs against the wall, level it and fix both brackets to the wall.');
 }

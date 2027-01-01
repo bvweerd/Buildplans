@@ -40,10 +40,11 @@ export class SyncPanel {
   /** @param {{ panel: import('../projectPanel.js').ProjectPanel, stock: import('./local.js').Stock | null, notice: import('../notice.js').Notice }} app */
   constructor({ panel, stock, notice }) {
     this.panel = panel; this.notice = notice;
-    this.local = new LocalCopy(panel.projects, stock, () => panel.refresh(true));
+    this.local = new LocalCopy(panel.projects, stock, () => panel.refresh());
     this.memory = memoryIn(browserStorage());
     /** @type {Sync | null} */ this.sync = null;
     this.file = '';
+    /** projects and file are the same now @type {() => void} */ this.onSaved = () => {};
     /** @type {DiskFile | null} */ this.disk = null;
     this.el = $('#sync');
     this.el.addEventListener('click', (e) => { const b = e.target.closest('[data-sync]'); if (b) this.act(b.dataset.sync); });
@@ -52,6 +53,10 @@ export class SyncPanel {
     panel.projects.changed = () => this.changed();
     stock?.onChange((how) => { if (how !== 'other') this.changed(); });
     window.addEventListener('pagehide', () => this.sync?.last());
+    window.addEventListener('beforeunload', (e) => {
+      if (!this.sync?.asks()) return;
+      e.preventDefault(); this.sync.run(); $('#cloud span').textContent = t('Not saved yet');
+    });
     this.draw();
   }
 
@@ -79,6 +84,7 @@ export class SyncPanel {
     cloud.querySelector('span').textContent = { saved: t('Saved'), saving: t('Saving…') }[status] ?? t('Not saved yet');
     if (PROBLEMS.includes(status)) this.notice.show('sync', text, this.actions(status), true); else this.notice.hide('sync');
     this.draw();
+    if (status === 'saved') this.onSaved();
   }
   actions(status) {
     if (status === 'login') return [{ label: t('Log in'), run: () => window.open(host?.files, '_blank', 'noopener') }];

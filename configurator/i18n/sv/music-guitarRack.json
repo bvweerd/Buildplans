@@ -1,4 +1,5 @@
 {"a stretcher":"en bår",
+"Glue the footrest and rear stretcher together with the aprons between the side frames":"Limma fotstödet och bakre tvärslån tillsammans med sargerna mellan sidoramarna",
 "rear stretcher":"bakre tvärslå",
 "Rear stretcher":"Bakre tvärslå",
 "side stretcher":"sidotvärslå",
@@ -19,7 +20,6 @@
 "Cut the four rails to the same length.":"Kapa de fyra reglarna lika långa.",
 "Drill the dowel holes in the ends of the rails, transfer them to the sides with centre points and drill those {0} mm deep: use a depth stop.":"Borra plugghålen i reglarnas ändar, för över dem till sidorna med centrumpunkter och borra där {0} mm djupt: använd djupstopp.",
 "Glue the foam along the body rails and slide the foam tubes over the pegs.":"Limma skummet på reglarna under gitarrerna och trä skumrören över pinnarna.",
-"Glue the rails between the sides, clamp, and check that the rack stands flat and square.":"Limma reglarna mellan sidorna, spänn med tvingar och kontrollera att stället står plant och vinkelrätt.",
 "guitars":"gitarrer",
 "guitars of {0} kg":"gitarrer på {0} kg",
 "Guitars with a nitrocellulose lacquer":"Gitarrer med nitrocellulosalack",
@@ -39,4 +39,6 @@
 "Guitars":"Gitarrer",
 "Show guitars":"Visa gitarrer",
 "guitar pulled forward at the peg":"gitarr som dras framåt vid pinnen",
-"More guitars make the rack steadier; stand it against a wall.":"Fler gitarrer gör stället stadigare; ställ det mot en vägg."}
+"More guitars make the rack steadier; stand it against a wall.":"Fler gitarrer gör stället stadigare; ställ det mot en vägg.",
+"Lay one side flat and glue all four rails upright in it.":"Lägg ena sidan plant och limma alla fyra reglarna upprätt i den.",
+"Lay the other side on all the dowels at once, clamp, and check that the rack stands flat and square.":"Lägg den andra sidan på alla pluggar samtidigt, spänn ihop och kontrollera att stället står plant och vinkelrätt."}

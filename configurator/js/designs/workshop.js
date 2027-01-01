@@ -31,7 +31,8 @@ export const sawhorse = { // #29 / #83
       b.end();
     }
     b.block({ name: 'Beam', section: beam, chamfer: { direction: [0, 0, -1], size: 25 },  min: [-L / 2, -22.5, Hk], max: [L / 2, 22.5, H] });
-    for (const s of [1, -1]) for (const dy of [0]) b.screw({ pos: [s * (xf - 67.5), dy, H], dir: [0, 0, -1], through: 95, receive: 95, insertion: 45, type: 'structuralScrew6', label: 'beam–end rail' });
+    for (const s of [1, -1]) for (const dy of [-10, 10]) b.screw({ pos: [s * (xf - 67.5) + dy, dy, H], dir: [0, 0, -1], through: 95, receive: 95, insertion: 45, type: 'structuralScrew6', label: 'beam–end rail' });
+    b.glue(8);
     b.bending({ name: 'Beam (100 kg in the middle)', L: 2 * (xf - 67.5), t: 95, w: 45, n: 1, P: 1000 });
     b.size('front', [-L / 2, 0, H], [L / 2, 0, H], 'h', 'upper', 0);
     b.size('front', [-L / 2, 0, 0], [-L / 2, 0, H], 'v', 'left', 0);
@@ -41,7 +42,7 @@ export const sawhorse = { // #29 / #83
     if (p.count > 1) b.infoLine('Note', 'buy everything ×2 for 2 sawhorses');
     b.step('Cut the legs with both ends parallel at the splay angle (cut one, use that as a template).');
     b.step('Make an A-frame for each side: 2 legs + end rail + cross rail (glue + 2 screws per crossing).');
-    b.step('Set the beam on the head rails and screw it on from above (structural screw 6×140, countersunk so the saw does not hit it).');
+    b.step('Set the beam on the head rails and screw it on from above (two structural screws 6×140 per end, countersunk so the saw does not hit it).');
   },
 };
 
@@ -63,7 +64,7 @@ export const mitreSawTable = { // #81
     for (const x0 of legsX) for (const s of [-1, 1]) b.block({ name: 'Leg', section: leg, min: [x0, s > 0 ? yl - 70 : -yl, 0], max: [x0 + 45, s > 0 ? yl : 70 - yl, up] });
     // boards from below through a corner cleat against the cross rail: no long screws through the rail
     const C = axes(b, { u: [0, 1, 0], v: [1, 0, 0] });
-    const cleat = (/** @type {number} */ v, /** @type {number} */ side, /** @type {number} */ z, /** @type {number} */ half) => cornerCleat(C, { u0: -half, u1: half, v, side, z, outside: false, receive: 45 });
+    const cleat = (/** @type {number} */ v, /** @type {number} */ side, /** @type {number} */ z, /** @type {number} */ half, name = 'Corner cleat') => cornerCleat(C, { name, u0: -half, u1: half, v, side, z, outside: false, receive: 45 });
     const fix = (cl, y0, y1, half, label) => { for (const f of y1 - y0 >= 70 ? [0.25, 0.75] : [0.5]) cl.lower(Math.min(Math.max(y0 + f * (y1 - y0), 12 - half), half - 12), { receive: tb, label }); };
     /** Cross rails beside the legs, on the side of the wing (e: which way), with a carriage bolt per leg. */
     const cleats = { top: /** @type {any[]} */ ([]), low: /** @type {any[]} */ ([]), bay: /** @type {any[]} */ ([]) };
@@ -79,8 +80,8 @@ export const mitreSawTable = { // #81
       if (i === 1 || i === 2) {
         const xb = e > 0 ? x0 - 45 : x0 + 45, z = zp - tb - 95;
         b.block({ name: 'Saw bay cross rail', section: reg, min: [xb, yv, z], max: [xb + 45, ya, z + 95] });
-        for (const s of [-1, 1]) for (const d of [-1, 1]) b.screw({ pos: [e > 0 ? xb : xb + 45, s * (yl - 35) + d * 22, z + 47.5 + d * 24], dir: [e, 0, 0], through: 45, receive: 45, insertion: 35, type: 'structuralScrew5', label: 'saw bay cross rail–leg' });
-        cleats.bay.push(cleat(e > 0 ? xb : xb + 45, -e, zp - tb, D / 2 - 5));
+        for (const s of [-1, 1]) for (const d of [-1, 1]) b.screw({ pos: [e > 0 ? xb : xb + 45, s * (yl - 35) + d * 22, z + 35 + d * 16], dir: [e, 0, 0], through: 45, receive: 45, insertion: 35, type: 'structuralScrew5', label: 'saw bay cross rail–leg' });
+        cleats.bay.push(cleat(e > 0 ? xb : xb + 45, -e, zp - tb, D / 2 - 5, 'Platform corner cleat'));
       }
     }
     // long rails front and rear on the outside of the legs

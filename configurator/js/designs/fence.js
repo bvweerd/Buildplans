@@ -1,9 +1,10 @@
 // Fence / privacy screen and garden gate: posts 95 × 95 set in concrete footings in the ground (a post base on top of a footing
 // cannot carry the wind). The design picks the distance between the posts from height, wind and closedness of the screen.
 import { axes } from '../blocks/basis.js';
+import { orderHouseFixings } from './houseParts/fixings.js';
 import { fits } from '../blocks/beam.js';
 import { framedDoor } from '../blocks/door.js';
-import { digIn, groundPost, stopLath, windLoad } from '../blocks/groundPost.js';
+import { digIn, groundPost, postConcrete, stopLath, windLoad } from '../blocks/groundPost.js';
 import { finishParameter, fixMatParameter, number, sizeChoice, windParameter } from '../blocks/parameters.js';
 import { parseSize } from '../core/catalogue.js';
 import { bendingStrength, GAMMA_D } from '../core/strength.js';
@@ -137,7 +138,7 @@ export const fence = {
     const xp = Array.from({ length: n + 1 }, (_, i) => -X + PW / 2 + i * bay);
     for (const x of xp) groundPost(b, { x, y0: 0, dg, name: 'Post', top: level ? top : picket ? H - 60 : top - 10, chamfer: level ? undefined : { direction: [0, 1, 1], size: 40 }, remark: `${dg} mm in the ground${level ? '' : '; top bevelled, so water runs off'}` });
     const r = level ? levelSlats(b, { p, X, top, xp }) : uprightBoards(b, { p, X, top, xp, closed: !picket });
-    b.article('concreteFooting', xp.length, `one per post, ${dg} mm deep on 100 mm of gravel`);
+    postConcrete(b, xp.length, { dg });
     b.bending({ name: 'Post (wind on the fence)', L: H / 2, t: PW, w: PW, P: q * bay * H, kind: 'cantilever', duration: 'instantaneous' });
     if (level) b.bending({ name: 'Slat (wind)', L: bay, t: parseSize(p.board).t, w, P: 0.625 * q * (w + r.gap) * bay, duration: 'instantaneous' });
     else b.bending({ name: 'Rail (wind)', L: bay, t: RT, w: RW, P: (0.625 * q * bay * H * 1.1) / r.rows, duration: 'instantaneous' });
@@ -196,7 +197,7 @@ export const gardenGate = {
       b.begin(two ? `Gate leaf (door, ${active ? 'with the latch' : 'with the drop bolt'})` : 'Gate leaf (door)', 'frame with braces, boards screwed from behind');
       const pl = evenly(xa, xb, w, p.style === 'closed' ? 6 : 45);
       const boards = p.style === 'closed' && pl.g < 3 ? closedBoards(xa, xb, w) : pl.xs.map((x) => [x, x + w]);
-      const { zK, ks } = framedDoor(A, { u0: xa, u1: xb, z0, z1, v: yv, size: p.board, boards, boardName: 'Gate board', casing: 'outside', ks: w, hingeLeft: left, hingeExplanation: 'on the rails, with a carriage bolt M8 through leaf, rail and board' });
+      const { zK, ks } = framedDoor(A, { u0: xa, u1: xb, z0, z1, v: yv, size: p.board, boards, boardName: 'Gate board', casing: 'outside', ks: w, hingeLeft: left, hingeExplanation: 'on the rails, with a carriage bolt M6 through blade, rail and board' });
       mass = boards.length * w * (z1 - z0) * t * 0.48e-6 + 2.6 * (z1 - z0 + lw) * w * t * 0.48e-6;
       if (active) {
         b.hardware({ id: 'gateLatch', pos: [lock + d * 20, yF, zK.at(-1) + ks / 2], n: [0, -1, 0], as: [1, 0, 0], size: [120, 40, 5], label: 'gate latch (handle)', explanation: two ? 'keeper on the other leaf' : 'keeper on the post' });
@@ -214,9 +215,11 @@ export const gardenGate = {
       for (const z of zK) for (const dz of [-25, 25]) b.hole({ pos: [xp, yF, z + ks / 2 + dz], dir: [0, 1, 0], d: 9, L: PW, label: 'carriage bolt M8 × 110 through the hinge and the post' });
     }
     if (!two) stopLath(b, { x: p.hingeSide === 'left' ? X : -X, s: p.hingeSide === 'left' ? -1 : 1, y0: yv + 2, z0, z1 });
+    orderHouseFixings(b);
+    b.article('hingeBolt6', b.hardwareItems.filter((e) => e.id === 'teeHinge').length, 'one through the long blade of every hinge, the rail and a board');
     const arm = lw * 1.5 * 400 + mass * 9.81 * lw * 0.5;
     b.bending({ name: 'Gate post (leaf with a load of 40 kg at its end)', L: H, t: PW, w: PW, P: arm / 1.5 / H, kind: 'cantilever', duration: 'short' });
-    b.article('concreteFooting', 2, `one per gate post, ${dg} mm deep on 100 mm of gravel`);
+    postConcrete(b, 2, { dg });
     b.infoLine('Leaf', `${two ? '2 × ' : ''}${Math.round(lw)} × ${z1 - z0} mm, approx. ${Math.round(mass)} kg`);
     b.infoLine('Outside dimension', `${p.width + 2 * PW} × ${H} mm`);
     b.message('info', 'The gate opens towards the hinge side (outwards). Gate posts carry more than fence posts: set them deeper, let the concrete harden for a week before the leaf hangs on them, and keep 60 mm clear of the ground for snow. On a drive the gate may not open over the road.');

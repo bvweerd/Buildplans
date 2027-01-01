@@ -61,9 +61,7 @@ function arch({ b, p }, at, z, dir, label) {
 function carcass(k) {
   const { b, p, H, X, xi, yF, yB, bays, walls, z0, front } = k, r = p.opening / 2, back = yB - 60 - r;
   b.begin('Carcass', 'glued side panels, bottom, partitions and wall rails with dowels, and a plinth');
-  sidePanels(k);
-  fixedBoard(k, { name: 'Bottom', z: PLINTH, extra: { visible: 'upper' } });
-  plinthBoard(k);
+  // partitions with their rails first, then the bottom, and the sides last: so every dowel goes in from one side
   for (const x of walls) {
     glued(b, { name: 'Partition', min: [x - T / 2, yF, z0], max: [x + T / 2, yB, H], along: 'z', extra: { visible: 'front' } });
     const ys = [0.12, 0.5, 0.88].map((f) => yF + f * (yB - yF));
@@ -72,6 +70,9 @@ function carcass(k) {
     arch(k, (/** @type {number} */ z) => [x - T / 2, back, z], z0 + SILL, [1, 0, 0], 'inner arch');
   }
   for (const q of bays) wallRail(k, { x0: q.x0, x1: q.x1, z: H - 69 });
+  fixedBoard(k, { name: 'Bottom', z: PLINTH, extra: { visible: 'upper' } });
+  plinthBoard(k);
+  sidePanels(k);
   if (!front) {
     const s = bays[0].kind === 'entry' ? -1 : 1;
     arch(k, (/** @type {number} */ z) => [s * X, yF + 60 + r, z], z0 + STEP, [-s, 0, 0], 'cat door');
@@ -156,7 +157,7 @@ function finish(k, kg, door) {
   b.size('side', [0, 0, 0], [0, 0, z0 + STEP], 'v', 'right', 0);
   b.step('Glue the sides, bottom, partition, top and doors from boards; let them dry overnight, sand flat and cut to size.');
   b.step('Draw the arches with a compass: two half circles with a straight piece between. Drill a starting hole, saw them out with a jigsaw and round both edges, so no fur or paw catches.');
-  b.step('Drill the ventilation holes and the dowel holes. Glue the bottom, partition, wall rails and plinth between the sides; clamp and check the diagonals.');
+  b.step('Drill the ventilation holes and the dowel holes. Glue the wall rails to the partition and the partition on the bottom, the plinth under it and the sides on last; clamp and check the diagonals.');
   b.step('Screw the back boards on from behind and glue the top on with dowels.');
   b.step('Varnish everything three times, also the edges of the arches: urine must not reach bare wood.');
   if (p.lining) b.step('Cut the lining, glue it on the bottom and up the walls, and seal all corners with sanitary silicone.');

@@ -1,5 +1,6 @@
 // Cupboard under an existing staircase: pull-out units on castors under the low part and a fixed cupboard with doors under the high
 // part. One front of upright boards closes the whole triangle; every top is sawn along the stairs. Nothing hangs on the stairs.
+import { orderHouseFixings } from './fixings.js';
 import { rad } from '../../core/geo.js';
 import { axes, cornerCleat, distribution, layer, panel, pocket } from '../../blocks/basis.js';
 import { boxBoards } from '../../blocks/boardBox.js';
@@ -31,9 +32,11 @@ export default {
   fixMat: () => 'galvanised',
   build(p, b) {
     const c = layout(p, b);
+    // the cupboard first: the boards of its partition are screwed on from the side where the units roll in later
+    if (c.doors) cupboard(c);
     filler(c);
     for (const [i, q] of c.carts.entries()) cart(c, q, i);
-    if (c.doors) cupboard(c);
+    orderHouseFixings(b);
     info(c);
   },
 };
@@ -70,6 +73,7 @@ function front(c, { name, u0, u1, r0, r1, levels, visible = 'front' }) {
 
 /** Fixed front in the lowest corner, on a batten that is screwed to the floor. */
 function filler({ b, A, tan, top, uLow, p }) {
+  b.newUnit();
   b.begin('Front in the low corner', 'boards on a batten on the floor and a lath along the stairs; fixed');
   const u0 = 47 / tan, u1 = uLow - GAP / 2, a = 72 / tan, boards = distribution(u0, u1, 118, 0, 'equal'), l0 = 190 / tan;
   A.block('Floor batten', '45x45', [a, 0, 0], [u1 - 10, P, P], { remark: 'screwed to the floor behind the front' });
@@ -163,20 +167,23 @@ function sideRails({ p, b, A }, { r0, r1, y0, y1, z0, pu, zb, t, levels, low }) 
 /** Fixed cupboard under the high part: frames, floor, shelves or coat rail, and overlay doors. */
 function cupboard(c) {
   const { p, b, A, D, doors, bw, x, top, tan, cos } = c, ZB = 70, ZF = ZB + R, y1 = D, clearTop = 28;
-  b.begin('Frames of the cupboard', 'two posts with cross rails, one beside every door');
-  const tops = [];
+  b.begin('Frames of the cupboard', 'front posts on cross rails, joined by rails along the front');
+  const tops = [], rearPosts = [];
   for (let j = 0; j <= doors; j++) {
     const u = x(j), s = (q) => top(q) - clearTop + 20, zc = s(u) - F - 5; tops.push(zc);
     A.block('Front post', '45x70', [u, 0, 0], [u + P, F, s(u)]);
-    A.block('Rear post', '45x45', [u, y1 - P, ZF], [u + P, y1, s(u)], { remark: 'stands on the floorboards' });
     A.block('Cross rail', '45x70', [u, F, 0], [u + P, y1, ZB], { remark: 'on the floor; pack out where it is not level' });
-    A.block('Upper cross rail', '45x70', [u, F, zc], [u + P, y1 - P, zc + F]);
     for (const z of [20, 50]) b.screw({ pos: A.p(u + P / 2, F + 25, z), dir: A.d(0, -1, 0), through: 25, receive: 60, insertion: 38, type: 'skewScrew', label: 'cross rail–front post (pocket hole out of sight, + glue)' });
-    pocket(A, { pos: [u + P, F + 25, zc + F / 2], dir: [0, -1, 0], label: 'upper cross rail–front post', receiveThickness: F });
-    pocket(A, { pos: [u + P, y1 - P - 25, zc + F / 2], dir: [0, 1, 0], label: 'upper cross rail–rear post', receiveThickness: P });
-    for (const du of [13, 32]) A.screw([u + du, y1 - P / 2, 0], [0, 0, 1], { through: ZF, receive: 400, insertion: 48, type: 'structuralScrew6', label: 'cross rail–rear post (from below, through the floorboard)' });
+    // after the floor: the rear post stands on the boards, so nothing has to come from below
+    rearPosts.push(() => {
+      A.block('Rear post', '45x45', [u, y1 - P, ZF], [u + P, y1, s(u)], { remark: 'stands on the floorboards, above the cross rail' });
+      A.block('Upper cross rail', '45x70', [u, F, zc], [u + P, y1 - P, zc + F]);
+      pocket(A, { pos: [u + P, F + 25, zc + F / 2], dir: [0, -1, 0], label: 'upper cross rail–front post', through: 25, receiveThickness: F });
+      pocket(A, { pos: [u + P, y1 - P - 25, zc + F / 2], dir: [0, 1, 0], label: 'upper cross rail–rear post', through: 25, receiveThickness: P });
+      for (const du of [11, 34]) b.screw({ pos: A.p(u + du, y1 - P / 2, ZF + 25), dir: [0, 0, -1], through: 25, receive: R + ZB, insertion: 38, type: 'skewScrew', label: 'rear post–floorboard and cross rail (pocket hole)' });
+      A.hole([u + P / 2, y1 - P, s(u) - 150], [0, 1, 0], { d: 8, L: P, label: 'frame screw 7.5 × 100 through the rear post into the wall, packed out' });
+    });
     for (const v of [F + 80, y1 - 160]) A.hole([u + P / 2, v, ZB], [0, 0, -1], { d: 6, L: ZB, label: 'structural screw 6 × 120 into the floor (look for pipes first)' });
-    A.hole([u + P / 2, y1 - P, s(u) - 150], [0, 1, 0], { d: 8, L: P, label: 'frame screw 7.5 × 100 through the rear post into the wall, packed out' });
     b.glue(2);
   }
   for (let j = 0; j < doors; j++) {
@@ -185,8 +192,8 @@ function cupboard(c) {
     A.part('Head rail', '45x70', [[a, s(a) - h], [e, s(e) - h], [e, s(e)], [a, s(a)]].map(([u, z]) => [u, 25, z]), [0, 1, 0], [1, 0, tan], { angleA: p.pitch, angleB: p.pitch, remark: 'along the stairs, behind the top of the door' });
     A.block('Floor strip', '22x95', [a, 25, ZB], [e, F, ZF], { ...ROUGH, rip: P, ripCuts: 1 });
     for (const [q, k] of [[a, 1], [e, -1]]) {
-      pocket(A, { pos: [q + k * 25, F, 35], dir: [-k, 0, 0], label: 'bottom front rail–post' });
-      pocket(A, { pos: [q + k * 25, F, s(q + k * 25) - h / 2], dir: [-k, 0, 0], label: 'head rail–post' });
+      pocket(A, { pos: [q + k * 25, F, 35 + k * 4], dir: [-k, 0, 0], label: 'bottom front rail–post', through: 25 });
+      pocket(A, { pos: [q + k * 25, F, s(q + k * 25) - h / 2], dir: [-k, 0, 0], label: 'head rail–post', through: 25 });
     }
     const n = Math.max(2, Math.ceil(bw / 300));
     for (let i = 0; i < n; i++) A.screw([a + 40 + (i * (bw - 80)) / (n - 1), 47, ZF], [0, 0, -1], { through: R, receive: F, insertion: 30, type: 'woodScrew', label: 'floor strip–bottom front rail' });
@@ -196,25 +203,31 @@ function cupboard(c) {
   b.begin('Floor of the cupboard', 'boards on the cross rails');
   layer(A, { name: 'Floorboard', size: '22x120', s: [x(0), x(doors) + P], r: [F + 2, y1], surface: ZB, gap: 2, filter: /^cross rail/i, fastening: 'outside', label: 'floorboard–cross rail (inside the cupboard)', extra: ROUGH });
   b.end();
+  b.begin('Rear posts of the cupboard', 'on the floor, with a cross rail at the top to every front post');
+  for (const put of rearPosts) put();
+  b.end();
   sides(c, tops[0]);
   for (let j = 0; j < doors; j++) { inside(c, j, tops[j], ZF); door(c, j); }
 }
 
 /** Boards between the cupboard and the pull-out units, a strip beside the last door and, when it stands free, a closed end. */
-function sides({ p, b, A, D, x, doors, top }, zc) {
+function sides({ p, b, A, D, x, doors, top, tan, cos }, zc) {
   b.begin('Partition', 'tongue-and-groove boards against the pull-out units');
   const E = axes(b, { o: A.p(x(0), 0, 0), u: [0, 0, 1], v: A.d(-1, 0, 0), w: A.d(0, 1, 0) });
   tongueBoards(E, { name: 'Partition board', size: '12x85', u: [2, zc + F], s: [R + 4, D], v: 0, supports: [F / 2 + 8, D - P / 2], depth: P, L: 40, visible: undefined, edgeLabel: 'inside the cupboard' });
   b.end();
   const xe = x(doors), o = p.openEnd ? T : 0;
-  b.begin('High end', p.openEnd ? 'end boards screwed from the inside, and a strip beside the door' : 'a strip beside the last door');
+  b.begin('High end', p.openEnd ? 'end boards screwed from the inside (+ glue), and a strip beside the door' : 'a strip beside the last door');
   if (p.openEnd) {
     const G = axes(b, { o: A.p(xe + P, 0, 0), u: A.d(0, 1, 0), v: A.d(1, 0, 0) });
+    // beside the bottom front rail and the head rail no drill fits: a nail from outside there
+    const low = top(xe) - 65 - F / cos - 75 * tan, screw = G.screw;
+    G.screw = (at, ...rest) => (at[0] < F && (at[2] < 75 || at[2] > low) ? b.hole({ pos: G.p(at[0], T, at[2]), dir: G.d(0, -1, 0), d: 1.6, L: T + 22, label: 'finishing nail, punched in, beside the rails of the cupboard' }) : screw(at, ...rest));
     panel(G, { name: 'End board', size: '21x118', s: [0, D], r: [LOW, top(xe + P) - 5], surface: 0, side: 1, gap: 0, distribution: 'equal', visible: 'front', filter: /post/i, extra: { groups: ['planed'] } });
   }
   const u0 = xe + LEDGE + GAP, u1 = xe + P + o, zs = top(xe);
   A.block('End strip', p.openEnd ? '21x69' : '21x43', [u0, -T, LOW], [u1, 0, zs - 5], { rip: u1 - u0, ripCuts: 1, visible: 'front', remark: p.openEnd ? 'covers the end grain of the end boards' : 'scribe to the wall' });
-  for (const z of [80, zs * 0.35, zs * 0.65, zs - 160]) A.screw([xe + 34, F, z], [0, -1, 0], { through: F, receive: T, insertion: 14, type: 'structuralScrew5', label: 'front post–end strip (from behind, + glue)' });
+  for (const z of [135, zs * 0.35, zs * 0.65, zs - 160]) A.screw([xe + 34, F, z], [0, -1, 0], { through: F, receive: T, insertion: 14, type: 'structuralScrew5', label: 'front post–end strip (from behind, + glue)' });
   b.glue(1);
   b.end();
 }
@@ -250,10 +263,11 @@ function door(c, j) {
   const asm = b.begin(`Door ${j + 1}`, 'boards on rails with a brace; hinged at the tall side');
   b.newUnit();
   const mid = (75 + top(a)) / 2, levels = top(a) > 800 ? [[100, 100 + RW], [mid, mid + RW]] : [[100, 100 + RW]];
-  const f = front(c, { name: 'Door', u0: f0, u1: f1, r0, r1, levels });
+  const f = front(c, { name: 'Door', u0: f0, u1: f1, r0, r1, levels }), feet = [];
   for (const [z0, z1] of levels.length > 1 ? [[100 + RW, mid], [mid + RW, f.slope(r0)[0]]] : [[100 + RW, f.slope(r0)[0]]]) {
     if (z1 - z0 < 150) continue;
     const B = brace(A, { name: 'Door brace', size: '22x95', u0: r1, v0: z0, u1: r0, v1: z1, surface: 0, extra: ROUGH });
+    feet.push({ z0, centre: B.centre, half: 47.5 * Math.hypot(1, (z1 - z0) / (r1 - r0)) });
     const ok = (u) => u > r0 + 20 && u < r1 - 20 && B.centre(u) > z0 + 12 && B.centre(u) < z1 - 12;
     for (const q of distribution(f0, f1, 118, 0, 'equal')) {
       // two per board, moved towards the middle of the door where the brace ends
@@ -261,7 +275,9 @@ function door(c, j) {
       if (at) for (const u of [at - 11, at + 11]) A.screw([u, R, B.centre(u)], [0, -1, 0], { through: R, receive: T, insertion: 13, type: 'woodScrew', label: 'brace–door board (from behind)' });
     }
   }
-  const zs = [165 + RW, ...(top(e) > 1500 ? [mid + RW + 60] : []), f.slope(e)[0] - 60];
+  // the cup Ø35 needs the bare door board: 30 mm clear above the foot of the brace beside it
+  const above = (z) => { const q = feet.find((x) => x.z0 === z); return q ? q.centre(r1 - 35) + q.half + 30 : z + 60; };
+  const zs = [above(100 + RW), ...(top(e) > 1500 ? [above(mid + RW)] : []), f.slope(e)[0] - 60];
   for (const z of zs) b.hardware({ id: 'cupHinge', leafId: asm, group: `door ${j + 1}`, pos: A.p(e, 37, z), n: A.d(-1, 0, 0), as: A.d(0, 1, 0), hingeAxis: [0, 0, 1], pin: A.p(f1, -T, 0), size: [50, 40, 12], label: 'hinge CLIP top BLUMOTION', explanation: 'mounting plate on the post, 37 mm from the front; cup Ø35 in the door board' });
   pull(b, { pos: A.p(f0 + 50, -T, Math.min(1050, top(f0) - 200)), n: A.d(0, -1, 0), as: [0, 0, 1] });
   b.end();
@@ -284,8 +300,8 @@ function info(c) {
   b.step('Measure the pitch and the height under the stairs, make the cardboard template and try it over the whole length.');
   b.step('Lay all front boards side by side on the floor in the order of the drawing, draw the slope across them and number them: the grain then runs on from unit to door. Saw the tops.');
   b.step('Screw the boards of each front on their rails from behind, lying flat. Leave 4 mm between two fronts.');
-  b.step('Build the pull-out units: posts on the castor beams from below, side rails, rear rails, then the shelves. Screw the front on last, through the posts from inside, so you can still shift it.');
-  if (doors) b.step('Glue and screw the frames of the cupboard, stand them in place, pack them level and join them with the front rails and head rails. Lay the floor, stand the rear posts on it and screw the frames to the floor and the wall. Put in the partition and the shelves.');
+  if (doors) b.step('Glue and screw the front posts on their cross rails, stand them in place, pack them level, join them with the front rails and head rails and screw the cross rails to the floor. Lay the floorboards, stand the rear posts on them above the cross rails, screw them down through pocket holes from the inside and to the wall, and fit the upper cross rails. Put in the partition and the shelves.');
   if (doors) b.step('Drill the hinge cups Ø35, 13 mm deep, hang the doors and set them with the hinge screws.');
+  b.step('Build the pull-out units: posts on the castor beams from below, side rails, rear rails, then the shelves. Screw the front on last, through the posts from inside, so you can still shift it.');
   b.step('Screw the batten of the low corner to the floor, roll the units in and check that all gaps are equal. Then paint.');
 }

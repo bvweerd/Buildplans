@@ -101,8 +101,10 @@ function buildLadder(p, b, preset) {
       let y0 = yV(z);
       for (const wE of widths) {
         b.block({ name: 'Shelf', visible: 'upper', section: p.board, min: [-xi, y0, z], max: [xi, y0 + wE, z + tp], rip: Math.abs(wE - wp) > 0.01 ? wE : undefined, ripCuts: 1 });
-        const ys = Math.min(ya1 - 8, Math.max(ya0 + 8, y0 + wE / 2));
-        if (ys > y0 + 5 && ys < y0 + wE - 5) for (const s of [1, -1]) b.screw({ fromRear: true, pos: [s * (xi - tk / 2), ys, z + tp], dir: [0, 0, -1], through: tp, receive: wk, type: outside ? 'deckScrew' : 'woodScrew', label: 'shelf–small block' });
+        // a wide board gets two screws, clear of the screws from the block into the stile
+        const lo = Math.max(ya0 + 8, y0 + 6), hi = Math.min(ya1 - 8, y0 + wE - 6), clear = (/** @type {number} */ y) => { const e = [-1, 1].find((q) => Math.abs(y - yStile - q * dyS) < 9); return e === undefined ? y : yStile + e * (dyS - 12); };
+        const at = wE >= 70 && hi - lo > 40 ? [clear(Math.max(lo, y0 + 0.24 * wE)), clear(Math.min(hi, y0 + 0.76 * wE))] : [Math.min(hi, Math.max(lo, y0 + wE / 2))];
+        if (hi > lo) for (const ys of at) for (const s of [1, -1]) b.screw({ fromRear: true, pos: [s * (xi - tk / 2), ys, z + tp], dir: [0, 0, -1], through: tp, receive: wk, type: outside ? 'deckScrew' : 'woodScrew', label: 'shelf–small block' });
         else b.message('warning', 'A shelf lies in front of/behind the cleat: glue it or put an extra lath under it.');
         y0 += wE + gap;
       }

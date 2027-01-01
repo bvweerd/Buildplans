@@ -4,12 +4,9 @@
 "bark or sand":"boomschors of zand",
 "drill a hole Ø{0} in the middle":"boor een gat Ø{0} in het midden",
 "bars of {0} mm":"staven van {0} mm",
-"also for adults":"ook voor volwassenen",
 "edges filed smooth":"randen glad gevijld",
-"for adults":"voor volwassenen",
 "Put on the rafters, the boarding and the felt, and lay the bark or sand.":"Breng de daksporen, het dakbeschot en het dakleer aan en leg de schors of het zand.",
 "Put on the rafters, the boarding and the felt, then hang the door, and lay the bark or sand.":"Breng de daksporen, het dakbeschot en het dakleer aan, hang daarna de deur af en leg de schors of het zand.",
-"about two sets of concrete":"ongeveer twee sets beton",
 "adult of {0} kg swinging":"volwassene van {0} kg die zwaait",
 "caps in the ends of the tubes":"doppen in de uiteinden van de buizen",
 "Clamp the posts that share a bar together and drill the hole Ø{0} through both, square, with a drilling guide.":"Klem de palen die een stang delen op elkaar en boor het gat Ø{0} door beide, haaks, met een boorgeleider.",
@@ -25,7 +22,6 @@
 "in front, behind and beside it, without edging, stones or other equipment.":"voor, achter en naast, zonder randen, stenen of andere toestellen.",
 "Level the bars, prop the posts plumb and fill up with concrete.":"Stel de stangen waterpas, schoor de palen te lood en vul met beton.",
 "Ø{0} and {1} mm deep, with {2} mm of gravel.":"Ø{0} en {1} mm diep, met {2} mm grind.",
-"per post a hole Ø{0}":"per paal een gat Ø{0}",
 "Pull-up bar Ø{0}":"Rekstok Ø{0}",
 "Put the bars through the posts first, then stand the whole frame in the holes.":"Steek eerst de stangen door de palen en zet dan het hele frame in de gaten.",
 "Round over every edge and oil the holes.":"Rond elke rand af en olie de gaten.",
@@ -43,4 +39,6 @@
 "two at different heights":"twee op verschillende hoogte",
 "your reach with stretched arms plus {0} mm":"je reikhoogte met gestrekte armen plus {0} mm",
 "hole Ø{0} through the front of the post into the bar, for the locking screw":"gat Ø{0} door de voorkant van de paal tot in de stang, voor de borgschroef",
-"{0} × {1}, one per post through the hole Ø{2} in the bar: locks the bar":"{0} × {1}, één per paal door het gat Ø{2} in de stang: borgt de stang"}
+"{0} × {1}, one per post through the hole Ø{2} in the bar: locks the bar":"{0} × {1}, één per paal door het gat Ø{2} in de stang: borgt de stang",
+"Posts with the bars":"Palen met de stangen",
+"the bars go through the posts before the whole frame stands in the holes":"de stangen gaan door de palen voordat het hele frame in de gaten staat"}

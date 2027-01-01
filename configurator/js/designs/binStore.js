@@ -1,6 +1,6 @@
 // Bin store (soptunnegömma): slatted walls, framed doors and hinged lids for 1–3 bins.
 import { norm, rad } from '../core/geo.js';
-import { axes, bevelledSurface } from '../blocks/basis.js';
+import { axes, bevelledSurface, componentAt, freeHeight } from '../blocks/basis.js';
 import { WOOD_OUTSIDE_DECKING_BOARDS, finishParameter, fixMatParameter, number, speciesParameter, snowParameter } from '../blocks/parameters.js';
 import { gripHole } from '../blocks/lid.js';
 import { framedDoor } from '../blocks/door.js';
@@ -27,7 +27,8 @@ export const binStore = { // #26
   groups: (p) => WOOD_OUTSIDE_DECKING_BOARDS[p.material].groups,
   build(p, b) {
     const bin = p.type === 'own' ? { b: p.ownB, d: p.ownD, h: p.ownH } : BINS[p.type] ?? BINS['240'], n = p.bins;
-    const bay = bin.b + 200, D = bin.d + 120, Hf = bin.h + 150, slope = rad(6);
+    const bay = bin.b + 200, D = bin.d + 120, slope = rad(6);
+    const Hf = bin.h + 200;                              // the bin rolls in under the front sill, 35 mm free
     const B = n * bay + 45, X = B / 2, yv = -D / 2, ya = D / 2;
     const zT = (y) => Hf + (y - yv) * Math.tan(slope);   // top of the side rails (rising to the rear)
     const zB = (y) => zT(y) - 70 / Math.cos(slope);
@@ -42,7 +43,6 @@ export const binStore = { // #26
       for (const [y, d] of [[yv + 70, 1], [ya - 70, -1]]) for (const [z, e] of [[150, -1], [220, 1]]) b.angleBracket({ c: [x0 + 22.5, y, z], nA: [0, 0, e], nB: [0, d, 0], explanation: 'bottom side rail between the posts: one above and one below at each end' });
       for (const y of [yv + 110, ya - 110]) b.hole({ pos: [x0 + 22.5, y, 220], dir: [0, 0, -1], d: 5, L: 30, label: 'anchor screws 5 × 35' });
     }
-    b.article('anchorBolt', 1, 'anchor screws for the angle brackets');
     // front sill per bay (the doors close against it)
     for (let k = 0; k < n; k++) {
       const a = xf[k] + 45, c = xf[k + 1];
@@ -56,14 +56,17 @@ export const binStore = { // #26
     for (const [z0, z1] of rearLaths) {
       b.block({ name: 'Rear batten', section: lath, min: [-X, ya, z0], max: [X, ya + 22, z1], rip: ripSize(z1 - z0, 95), ripCuts: 1 });
       // top slat: into the side rail (the rear post stops below it), there two screws one above the other
-      const zm = (z0 + z1) / 2, zs = zm > zB(ya - 70) && z1 - z0 >= 70 ? [zm + 19, zm - 19] : [zm];
-      for (const x0 of xf) for (const z of zs) b.screw({ fromRear: true, pos: [x0 + 22.5, ya + 22, z], dir: [0, -1, 0], through: 22, receive: 70, insertion: 30, type: 'deckScrew', label: z0 >= zB(ya) - 10 ? 'slat–side rail' : 'slat–post' });
+      const zm = (z0 + z1) / 2, zs = z1 - z0 >= 70 ? [zm + 19, zm - 19] : [zm];
+      for (const x0 of xf) for (const zm of zs) { const z = freeHeight(b, (h) => [x0 + 22.5, ya - 5, h], [0, 1, 0], zm, { on: (h) => h > z0 + 14 && h < z1 - 14 }); b.screw({ fromRear: true, pos: [x0 + 22.5, ya + 22, z], dir: [0, -1, 0], through: 22, receive: 70, insertion: 30, type: 'deckScrew', label: z0 >= zB(ya) - 10 ? 'slat–side rail' : 'slat–post' }); }
     }
     for (const s of [1, -1]) {
       const xl = s > 0 ? X : -X - 22;
       for (const [z0, z1] of sideLaths) {
         b.block({ name: 'Side batten', section: lath, min: [xl, yv, z0], max: [xl + 22, ya + 22, z1], rip: ripSize(z1 - z0, 95), ripCuts: 1 });
-        for (const y of [yv + 35, ya - 35]) b.screw({ fromRear: true, pair: true, pos: [s * (X + 22), y, (z0 + z1) / 2], dir: [-s, 0, 0], through: 22, receive: 45, insertion: 16, type: 'deckScrew', label: 'side batten–post (from inside)' });
+        const zm = (z0 + z1) / 2, screw = (o) => b.screw({ fromRear: true, dir: [-s, 0, 0], through: 22, receive: 45, insertion: 16, type: 'deckScrew', label: 'side batten–post (from inside)', ...o });
+        // where the front sill covers half of the post: beside it
+        const sill = [-20, 20].some((d) => componentAt(b, [s * (X - 50), yv + 22, zm + d]));
+        for (const y of [yv + 35, ya - 35]) if (y < 0 && sill) for (const z of [z0 + 16, Math.min(z1 - 16, zB(yv) - 14)]) screw({ pos: [s * (X + 22), yv + 57, z] }); else screw({ pair: true, pos: [s * (X + 22), y, zm] });
       }
       // sloping strip: sawn at an angle from a board 22 × 145, against the side rail
       const y1 = ya + 22, hRear = zT(y1) - zW;
@@ -87,6 +90,14 @@ export const binStore = { // #26
         for (const z of [200, zB(yv) - 180]) b.screw({ pos: [a0 + 12, yv + 22, z], dir: [0, -1, 0], through: 22, receive: 22, insertion: 13, type: 'woodScrew', label: 'door stop–door stop stile (from inside)' });
       }
     });
+    // fixed rear bar on top over the full width: the lids hinge on it
+    {
+      const ca = Math.cos(slope), sa = Math.sin(slope), d = [0, ca, sa], nn = [0, -sa, ca];
+      const ys0 = yv - 40, Ls = (ya + 22 - ys0) / ca, P0 = [0, ys0, zT(ys0)];
+      const Q = bevelledSurface(P0, d, nn);
+      b.part({ name: 'Rear trim (fixed)', section: lath, poly: [Q(Ls - 95, -X - 22), Q(Ls - 95, X + 22), Q(Ls, X + 22), Q(Ls, -X - 22)], n: nn, as: [1, 0, 0], length: B + 44, remark: 'fixed to the side rails; the lids hinge against this' });
+      for (const x0 of xf) for (const dx of [12, 33]) b.screw({ pos: Q(Ls - 47.5, x0 + dx, 22), dir: nn.map((v) => -v), through: 22, receive: 70, insertion: 40, type: 'deckScrew', label: 'rear trim–side rail' });
+    }
     // per bay: door (vertical slats with frame) and hinged lid
     for (let k = 0; k < n; k++) {
       b.begin('Door', 'slats with a frame (stiles, rails, brace) on the outside');
@@ -118,14 +129,6 @@ export const binStore = { // #26
       for (const x of [dx0 + 80, dx1 - 80]) b.hardware({ id: 'teeHinge', pos: Q(LsD - 100, x, 22), n: nn, as: d.map((v) => -v), hingeAxis: [1, 0, 0], pin: Q(LsD + 1.5, x, 22), size: [200, 40, 3], label: 'T-hinge', explanation: 'long leaf on the lid, short leaf on the fixed rear strip' });
       b.end();
     }
-    // fixed rear bar on top over the full width: the lids hinge on it
-    {
-      const ca = Math.cos(slope), sa = Math.sin(slope), d = [0, ca, sa], nn = [0, -sa, ca];
-      const ys0 = yv - 40, Ls = (ya + 22 - ys0) / ca, P0 = [0, ys0, zT(ys0)];
-      const Q = bevelledSurface(P0, d, nn);
-      b.part({ name: 'Rear trim (fixed)', section: lath, poly: [Q(Ls - 95, -X - 22), Q(Ls - 95, X + 22), Q(Ls, X + 22), Q(Ls, -X - 22)], n: nn, as: [1, 0, 0], length: B + 44, remark: 'fixed to the side rails; the lids hinge against this' });
-      for (const x0 of xf) for (const dx of [12, 33]) b.screw({ pos: Q(Ls - 47.5, x0 + dx, 22), dir: nn.map((v) => -v), through: 22, receive: 70, insertion: 40, type: 'deckScrew', label: 'rear trim–side rail' });
-    }
     b.message('info', `Bins of ${bin.b} × ${bin.d} × ${bin.h} mm fit with ± 70 mm clearance at the sides. Put the posts on paving slabs; ground pins can anchor it against wind. A lid chain or stop keeps the lid from falling over backwards.`);
     b.bending({ name: 'Lid board (snow)', L: bay, t: 22, w: 95, n: 1, P: 0.625 * +p.snow * 1e-3 * 95 * bay * 1.5, duration: 'medium' });
     b.size('front', [-X - 22, 0, 0], [X + 22, 0, 0], 'h', 'lower', 0);
@@ -133,10 +136,11 @@ export const binStore = { // #26
     b.size('side', [0, yv - 44, 0], [0, ya + 22, 0], 'h', 'lower', 0);
     b.infoLine('Outside dimension', `${Math.round(B + 44)} × ${Math.round(D + 66)} × ${Math.round(zT(ya + 22) + 22)} mm`);
     b.infoLine('Bays', `${n} × ${bay - 45} mm wide, ${D - 70} mm deep`);
+    b.article('pavingSlab', 2 * xf.length, 'one under every post, level on gravel');
     b.step('Cut posts, side rails (the top ones with both ends square at 6°), front sills and slats.');
     b.step('Make a frame for each divider: front and rear post with the lower side rail on angle brackets; stand the frames upright on slabs and join them with the front sills.');
-    b.step('Lay the top side rails on the posts (angle brackets) and screw on the back and side slats with a 10 mm gap.');
-    b.step('Make a door (slats on Z-ledges) and a lid for each bay (slats across two ledges); hang them with T-hinges.');
+    b.step('Lay the top side rails on the posts (angle brackets) and screw on the back and side slats with a 10 mm gap, from inside. Screw the fixed rear trim on the side rails.');
+    b.step('Glue the door stop stiles in two layers, screw them on the front posts and the door stops behind them from inside. Make a door for each bay (slats with a frame and a brace) and a lid (slats across two ledges). Hang the doors on the stop stiles and the lids on the rear trim with T-hinges.');
   },
 };
 

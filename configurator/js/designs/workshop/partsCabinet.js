@@ -25,12 +25,18 @@ export default {
     const fh = Number(p.front), step = fh + 3, cw = p.drawerWidth, pitch = cw + T, W = p.columns * pitch + T, H = 2 * T + p.rows * step + 2;
     const c = pineFrame(b, W, H, D), cells = Array.from({ length: p.columns }, (_, i) => -W / 2 + T + i * pitch);
     const k = { p, b, c, fh, step, cw, cells, H };
-    b.begin('Carcass', 'sides, partitions, top and bottom with dowels; runner laths screwed on');
-    sidePanels(c);
     fixedBoard(c, { name: 'Bottom', z: 0 });
-    fixedBoard(c, { name: 'Top', z: H - T, extra: { visible: 'upper' } });
     partitions(k);
+    b.begin('Top with wall rail', 'pieces of rail with dowels under the top, between the partitions');
+    fixedBoard(c, { name: 'Top', z: H - T, extra: { visible: 'upper' } });
+    for (const x of cells) wallRail(c, { x0: x, x1: x + cw, z: H - T - 69, hung: true });
     b.end();
+    for (const s of [-1, 1]) {
+      b.begin('Side with runners', 'laths screwed on while it lies flat');
+      sidePanels(c, 0, [s]);
+      runners(k, s < 0 ? cells[0] : cells[cells.length - 1], s < 0 ? 0 : 1);
+      b.end();
+    }
     backBoards(c, 0);
     b.begin('Drawer', 'sides dowelled to the front, bottom of plywood glued and screwed on from below', { perKind: true });
     for (const x of cells) for (let i = 0; i < p.rows; i++) drawer(k, x, T + i * step);
@@ -39,20 +45,27 @@ export default {
   },
 };
 
-/** Partitions with laths on both sides; at the top of every column a piece of the wall rail. */
-function partitions({ p, b, c, step, cw, cells, H }) {
-  for (const x of cells.slice(1)) {
+/** Partitions, each with its laths on both sides: screwed on while it lies flat, a cell is too narrow for a screwdriver. */
+function partitions(k) {
+  const { b, c, cells, H } = k;
+  for (const [i, x] of cells.slice(1).entries()) {
+    b.begin('Partition with runners', 'laths screwed on both sides while it lies flat');
     glued(b, { name: 'Partition', min: [x - T, c.yF, T], max: [x, c.yB, H - T], along: 'z' });
     for (const [z, d] of [[T, -1], [H - T, 1]]) dowelJoint(b, { at: [0.12, 0.37, 0.63, 0.88].map((f) => [x - T / 2, c.yF + f * (c.yB - c.yF), z]), dir: [0, 0, d], L: 40, into: 13, seam: [[x - T / 2, c.yF + 5, z], [x - T / 2, c.yB - 5, z]], label: 'partition–top/bottom' });
+    runners(k, cells[i], 1);
+    runners(k, x, 0);
+    b.end();
   }
-  for (const x of cells) {
-    wallRail(c, { x0: x, x1: x + cw, z: H - T - 69 });
-    for (let i = 0; i < p.rows; i++) for (const s of [0, 1]) {
-      const z = T + i * step, xa = s ? x + cw - RUN.w : x, y1 = c.yB - T - 2;
-      b.block({ name: 'Runner lath', section: '15x27', min: [xa, c.yF + 2, z], max: [xa + RUN.w, y1, z + RUN.h], remark: 'wax the top' });
-      for (const y of [c.yF + 35 + s * 14, y1 - 45 + s * 14]) b.screw({ pos: [s ? x + cw - RUN.w : x + RUN.w, y, z + RUN.h / 2], dir: [s ? 1 : -1, 0, 0], through: RUN.w, receive: T, insertion: 14, type: 'woodScrew', label: 'runner lath–side (+ glue)' });
-      b.glue(1);
-    }
+}
+
+/** Runner laths on the left (s = 0) or the right (1) side of the cell from x. */
+function runners({ p, b, c, step, cw }, x, s) {
+  const xa = s ? x + cw - RUN.w : x, y1 = c.yB - T - 2;
+  for (let i = 0; i < p.rows; i++) {
+    const z = T + i * step;
+    b.block({ name: 'Runner lath', section: '15x27', min: [xa, c.yF + 2, z], max: [xa + RUN.w, y1, z + RUN.h], remark: 'wax the top' });
+    for (const y of [c.yF + 35 + s * 14, y1 - 45 + s * 14]) b.screw({ pos: [s ? x + cw - RUN.w : x + RUN.w, y, z + RUN.h / 2], dir: [s ? 1 : -1, 0, 0], through: RUN.w, receive: T, insertion: 14, type: 'woodScrew', label: 'runner lath–side (+ glue)' });
+    b.glue(1);
   }
 }
 
@@ -94,7 +107,7 @@ function finish({ p, b, c, cells, cw, H, fh }) {
   b.size('side', [0, -D - T, H], [0, 0, H], 'h', 'upper', 0);
   b.step('Glue the sides, partitions, top and bottom, and saw them exactly square.');
   b.step('Screw the runner laths on the sides and partitions while they lie flat, all against the same marking stick.');
-  b.step('Glue the carcass with the pieces of wall rail and dowels, check the diagonals and screw the back boards on.');
+  b.step('Glue the pieces of wall rail with dowels under the top. Glue the partitions between bottom and top, then push both sides on the dowels. Check the diagonals and screw the back boards on.');
   b.step('Saw the drawer parts in series. Dowel the sides to the fronts, screw the back between them and the bottom under them.');
   b.step('Fit each drawer with 1 mm play on each side, wax the laths and the bottoms and screw on the knobs.');
   b.step('Hang the cabinet empty: screw it to the wall through the wall rail, then slide the drawers in.');

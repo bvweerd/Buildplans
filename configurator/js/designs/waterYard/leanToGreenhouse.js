@@ -4,12 +4,13 @@
 // sizes, windows, door). The house roof above matters: snow that drifts or slides onto the glass is in the load (EN 1991-1-3
 // 5.3.6, simplified).
 // Axes: x = along the wall (0 … L), y = out from the front (0) to the house wall (B), z up.
+import { footings } from '../../blocks/footings.js';
 import { knee } from '../../blocks/brace.js';
 import { fits } from '../../blocks/beam.js';
 import { greenhouseDoor } from '../../blocks/door.js';
 import { finishParameter, fixMatParameter, number, snowParameter, speciesParameter, windParameter, WIND_QP } from '../../blocks/parameters.js';
 import { reportPermit } from '../../blocks/permit.js';
-import { CP, driftShape, footingSide, snowShape, uplift } from '../../core/loads.js';
+import { CP, driftShape, snowShape, uplift } from '../../core/loads.js';
 import { bendingStrength } from '../../core/strength.js';
 import { rad } from '../../core/geo.js';
 import { awningWindows } from '../greenhouse/roof.js';
@@ -219,8 +220,8 @@ function battens(c, r) {
 }
 
 /** Footings and angle anchors under the front studs, the door studs and the end walls. */
-function footings(c, ends) {
-  const { b, L, B, xs, dl, dr } = c;
+function foundation(c, ends) {
+  const { b, L, B, xs, dl, dr, sD, qp } = c;
   const spots = [];
   for (const x of xs) spots.push({ pos: [x + 22.5, SW, T], n: [0, 1, 0], at: [x + 22.5, SW / 2 + 50] });
   for (const w of ends) {
@@ -240,9 +241,11 @@ function footings(c, ends) {
     const poly = Array.from({ length: 8 }, (_, q) => [s.at[0] + 100 * Math.cos((q + 0.5) * Math.PI / 4), s.at[1] + 100 * Math.sin((q + 0.5) * Math.PI / 4), 0]);
     b.cladding({ name: 'Concrete footing (top, rest in the ground)', poly, n: [0, 0, -1], as: [1, 0, 0], t: 100, colour: '#a7a9ab', kg: 0 });
   }
-  b.article('concreteFooting', spots.length, `${spots.length} footings ø200 under the front studs and the end walls, to below frost depth`);
+  // the front studs carry half of the roof; the ledger on the house holds the other half
+  const m2 = (L * B) / 2e6, n = xs.length, foot = footings(b, n, { N: ((sD + 0.15) * m2) / n + 0.5, U: uplift({ qp, cp: CP.roof, area: m2, g: 0.15 }) / n });
+  footings(b, spots.length - n, { N: 1 });
+  c.foot = foot.text;
   b.article('concreteScrew', spots.length, 'one per angle anchor in the footing (pre-drill hole Ø8)');
-  b.article('anchorBolt', Math.ceil((4 * spots.length) / 100), `${4 * spots.length} pieces: 4 per angle anchor`);
   return spots.length;
 }
 
@@ -263,7 +266,7 @@ function report(c, r, l, nFooting, m2) {
   b.infoLine('Ledger on the wall', `${l.count} screws 10 × 140, every ${l.step} mm: about ${l.perM.toFixed(1)} kN per metre`);
   b.infoLine('Door', `${p.doorWidth} × ${Math.round(z1 - 55)} mm in the ${c.doorEnd ? 'right' : 'left'} end wall`);
   b.infoLine('Opening windows', r.count ? `${r.count} × ${Math.round(spacing - 4)} × ${r.Lv} mm (${windowM2.toFixed(1)} m² = ${Math.round((windowM2 / floor) * 100)} % of the floor), ${p.opener === 'automatic' ? 'automatic openers' : 'casement stays'}` : 'none');
-  b.infoLine('Footings', `${nFooting} footings ø200, base at least ${footingSide((sD * floor) / 2 / Math.max(2, c.xs.length))} mm square on firm ground; wind lifts ${up.toFixed(1)} kN`);
+  b.infoLine('Footings', `${nFooting} footings ø200, under the front studs ${c.foot} on firm ground; wind lifts ${up.toFixed(1)} kN`);
   if (r.count && windowM2 / floor < 0.1) b.message('info', `Ventilation: the opening windows together are ${Math.round((windowM2 / floor) * 100)} % of the floor area. For a cool greenhouse in summer ± 15–20 % is common (windows + doors open).`);
   if (!r.count) b.message('info', 'Without roof windows a greenhouse against a sunny wall gets very hot: keep the door open in summer.');
   if (p.houseRoof === 'guard') b.message('info', 'Snow sliding from the house roof breaks a roof of multiwall sheet: snow guards (snörasskydd) on the house roof over the whole length of the greenhouse, fixed in its rafters or battens, are part of this design.', 'snow.slide');
@@ -316,7 +319,7 @@ export default {
     greenhouseDoor(b, { xOutside: c.doorEnd ? c.L : 0, nx: c.doorEnd ? 1 : -1, dl: c.dl, doorTop: p.doorWidth, z0: 55, z1: c.z1, name: 'Greenhouse door', cladding: { name: 'Multiwall sheet door', wording: 'polycarbonate sheet 16 mm', t: SHEET, colour: '#d9ecf2', seeThrough: 0.35 } });
     const m2 = sheets(c, r);
     battens(c, r);
-    const nFooting = footings(c, ends);
+    const nFooting = foundation(c, ends);
     strength(c);
     report(c, r, l, nFooting, m2);
   },

@@ -17,7 +17,7 @@ const WHAT = ['text', 'add', 'receipt', 'edit', 'built', 'undo', 'import'];
 /** Sheets and boards narrower or shorter than this are not worth keeping (mm). */
 const SHEET_REST = 200;
 const round = (x) => Math.round(x * 1000) / 1000;
-const text = (x) => (x == null || String(x).trim() === '' ? undefined : String(x).trim().slice(0, 120));
+const text = (x) => (x == null || String(x).trim() === '' ? undefined : String(x).trim().slice(0, 120).trim());
 const size = (x) => { const n = Math.round(Number(x)); return n > 0 && n < 100000 ? n : undefined; };
 
 /** The same thing, whatever the count and the price. @param {Item} i */
@@ -28,7 +28,7 @@ export function clean(x) {
   const count = round(Number(x?.count));
   if (!x || !KINDS.includes(x.kind) || !(count > 0) || count > 1e6) return null;
   const item = { kind: x.kind, id: text(x.id), size: text(x.size)?.toLowerCase().replaceAll('×', 'x').replaceAll(' ', ''), group: text(x.group), length: size(x.length), width: size(x.width),
-    count, price: Number(x.price) > 0 ? round(Number(x.price)) : undefined, unit: UNITS.includes(x.unit) ? x.unit : x.kind === 'finish' ? 'l' : 'pcs', note: text(x.note) };
+    count, price: round(Number(x.price)) > 0 && Number.isFinite(Number(x.price)) ? round(Number(x.price)) : undefined, unit: UNITS.includes(x.unit) ? x.unit : x.kind === 'finish' ? 'l' : 'pcs', note: text(x.note) };
   if (item.kind === 'timber' && (!/^\d+(x\d+)*(\.\d+)?$/.test(item.size ?? '') || !item.length)) return null;
   if (item.kind === 'sheet') {
     item.id ??= item.group; item.group = undefined;
@@ -82,9 +82,29 @@ export function take(stock, need) {
   return { stock: left, taken: add([], taken), short: add([], short) };
 }
 
+/** Takes items back out of the stock: only the very same things, nothing that merely goes for them. @param {Item[]} stock @param {Item[]} items
+ * @returns {{ taken: Item[], short: Item[] }} */
+export function takeSame(stock, items) {
+  const there = new Map(stock.map((i) => [keyOf(i), i.count])), taken = [], short = [];
+  for (const i of add([], items)) {
+    const n = Math.min(i.count, there.get(keyOf(i)) ?? 0);
+    if (n > 0) taken.push(part(i, n));
+    if (n < i.count) short.push(part(i, i.count - n));
+  }
+  return { taken, short };
+}
+
 // ---------- what a design uses ----------
+/** What is left of a sheet when a corner of x × y is used: two pieces, cut so that the largest one is as large as possible.
+ * @param {{ width: number, length: number }} sheet @returns {number[][]} */
+function around({ width, length }, x, y) {
+  const long = [[width - x, length], [x, length - y]], across = [[width, length - y], [width - x, y]], largest = (list) => Math.max(...list.map(([a, b]) => a * b));
+  return largest(long) >= largest(across) ? long : across;
+}
+
+
 /** Boards and sheets of the cutting plan: from the stock, bought for it, and what is left of them. */
-function materialOf(plan) {
+function materialOf({ cutPlan: plan, cat }) {
   const need = [], bought = [], back = [];
   for (const s of plan.sections) for (const p of s.boards) {
     const group = p.stock ? p.ownGroup : s.group, board = { kind: 'timber', size: s.section, group, length: p.length, count: 1 };
@@ -95,7 +115,11 @@ function materialOf(plan) {
     const sheet = { kind: 'sheet', id: p.kind, size: p.thickness };
     for (const o of p.own ?? []) need.push({ ...sheet, ...o, count: 1 });
     if (p.count) bought.push({ ...sheet, width: p.format.b, length: p.format.l, count: p.count });
-    const { b, l } = p.format, rest = p.sheetsLayout ? p.sheetsLayout.map((x) => [b - x.used, l]) : p.strips.map((x) => [b, l - x.used]);
+    const { b, l } = p.format, uses = p.sheetsLayout ? p.sheetsLayout.map((x) => [x.used, l]) : p.strips.map((x) => [b, x.used]);
+    const rest = uses.flatMap(([x, y], n) => {   // your own sheet can be larger than the format of the shop: what is beyond it stays too
+      const s = p.own?.[n] ?? { width: b, length: l }, width = Math.min(s.width, s.length), length = Math.max(s.width, s.length), kerf = cat.sawCut;
+      return around({ width, length }, x === b && width > b ? b + kerf : x, y === l && length > l ? l + kerf : y);
+    });
     for (const [width, length] of rest) if (Math.min(width, length) >= SHEET_REST) back.push({ ...sheet, width: Math.floor(width), length: Math.floor(length), count: 1 });
   }
   return { need: cleanAll(need), bought: cleanAll(bought), back: cleanAll(back) };
@@ -107,10 +131,11 @@ function fasteningOf({ model, design, cat }) {
   for (const f of model.fastening) {
     if (f.kind !== 'bolt') { put({ id: f.type, length: f.L, group: f.mat }); continue; }
     put({ id: 'carriageBolt', size: `M${f.d}`, length: f.L, group: f.mat });
-    for (const id of ['washer', 'nutHex']) put({ id, size: `M${f.d}`, group: f.mat });
+    put({ id: 'washer', size: `M${f.d}`, group: f.mat });
+    if (f.nut !== false) put({ id: f.nut ?? 'nutHex', size: `M${f.d}`, group: f.mat, count: f.nuts ?? 1 });
   }
   for (const o of model.other) put(o.id ? { id: o.id, count: o.count } : { note: o.name, count: o.count });
-  const id = design.outside === false ? 'glueLine_inside' : 'glueLine_outside';   // as makeFasteningList() does
+  const id = model.glueName ?? (!model.wetGlue && (design.wetGlue ?? design.outside) === false ? 'glueLine_inside' : 'glueLine_outside');   // as makeFasteningList() does
   if (model.glueLine > 0) put({ id, count: model.glueLine * cat.fix.other[id].ml_per_connection / 1000, unit: 'l' });
   return cleanAll(out);
 }
@@ -134,8 +159,8 @@ export const suppliesOf = (res) => add([], [...fasteningOf(res), ...finishOf(res
  * @returns {{ stock: Item[], out: Item[], back: Item[], short: Item[] }}
  */
 export function bookBuilt(stock, res) {
-  const { need, bought, back } = materialOf(res.cutPlan), r = take(stock, [...need, ...suppliesOf(res)]);
-  return { stock: add(r.stock, back), out: r.taken, back: add([], back), short: add(bought, r.short) };
+  const { need, bought, back } = materialOf(res), r = take(stock, [...need, ...suppliesOf(res)]);
+  return { stock: add(r.stock, back), out: r.taken, back: add([], back), short: add([], [...bought, ...r.short]) };
 }
 
 /** Pack sizes in the shop, in the unit of the item (pieces or litres); [] when the catalogue does not know. @param {Item} i @param {any} cat */
@@ -160,7 +185,7 @@ function packsOf(i, cat) {
  *   packs: buy `packs` packs of `pack` (pieces or litres; for screws with 10% spare)
  */
 export function toBuy(res, stock) {
-  const { bought } = materialOf(res.cutPlan), { short } = take(stock, suppliesOf(res));
+  const { bought } = materialOf(res), { short } = take(stock, suppliesOf(res));
   return [...add([], bought), ...short.map((i) => {
     const sizes = packsOf(i, res.cat).sort((a, b) => a - b), want = Object.hasOwn(res.cat.fix.screws, i.id ?? '') ? Math.ceil(i.count * 1.1) : i.count;
     if (!sizes.length) return i;
@@ -174,7 +199,7 @@ export function toBuy(res, stock) {
 export function cleanBooking(b) {
   if (!b || typeof b.id !== 'string' || !b.id || b.id.length > 80 || !WHAT.includes(b.what)) return null;
   const { id, what } = b, extra = Object.fromEntries(['of', 'key', 'name'].flatMap((k) => (typeof b[k] === 'string' ? [[k, b[k].slice(0, 2000)]] : [])));
-  return { id, at: Number(b.at) || 0, what, in: cleanAll(b.in), out: cleanAll(b.out), ...extra };
+  return { id, at: Number(b.at) > 0 && Number(b.at) <= 8.64e15 ? Number(b.at) : 0, what, in: cleanAll(b.in), out: cleanAll(b.out), ...extra };
 }
 
 /** Joins two lists of bookings: everything once, of two versions the one changed last. The order does not matter.
@@ -198,12 +223,6 @@ export function balance(bookings) {
   }
   const all = [...sums.values()].map(({ item: { price: _, ...item }, count, price }) => ({ ...item, count: round(count), ...(round(price) > 0 ? { price: round(price) } : {}) }));
   return { items: all.filter((i) => i.count > 0), over: all.filter((i) => i.count < 0).map((i) => ({ ...i, count: -i.count })) };
-}
-
-/** What changed between two stocks. @param {Item[]} from @param {Item[]} to @returns {{ in: Item[], out: Item[] }} */
-export function difference(from, to) {
-  const more = (a, b) => { const has = new Map(b.map((i) => [keyOf(i), i.count])); return a.flatMap((i) => { const n = round(i.count - (has.get(keyOf(i)) ?? 0)); return n > 0 ? [part(i, n)] : []; }); };
-  return { in: more(to, from), out: more(from, to) };
 }
 
 // ---------- the text box: timber as "45x95 1200, 800" ----------
@@ -230,11 +249,12 @@ export function textOf(stock, before = '') {
   return out.join('\n');
 }
 
-/** The stock after the text was changed: wood and price of what is still there stay known. @param {Item[]} stock @param {string} typed */
-export function fromText(stock, typed) {
-  const wanted = add([], cleanAll(parseStock(typed).map((p) => ({ kind: 'timber', size: p.size, length: p.length, count: 1 })))), inText = (i) => i.kind === 'timber' && /^\d+x/.test(i.size ?? '');
-  const { taken, short } = take(stock.filter(inText), wanted);
-  return add(stock.filter((i) => !inText(i)), [...taken, ...short]);
+/** What somebody changed in the text: only that goes in or out, whatever else came into the stock meanwhile. What goes out is a board
+ * of that size in stock, of any wood. @param {Item[]} stock @param {string} before the text as it was @param {string} typed
+ * @returns {{ in: Item[], out: Item[] }} */
+export function retype(stock, before, typed) {
+  const [from, to] = [before, typed].map((x) => add([], cleanAll(parseStock(x).map((p) => ({ kind: 'timber', size: p.size, length: p.length, count: 1 })))));
+  return { in: takeSame(from, to).short, out: take(stock, takeSame(to, from).short).taken };
 }
 
 /** For the cutting plan: every board by itself, and the sheets. @param {Item[]} stock

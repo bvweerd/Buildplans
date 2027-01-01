@@ -2,6 +2,7 @@
 "Dig the sandpit {0}–{1} cm in, lay weed fabric and set the box level.":"Graaf de bak {0}–{1} cm in, leg worteldoek en zet de bak waterpas.",
 "The lid is a cover, not a play floor: do not stand or jump on it.":"Het deksel is een afdekking, geen speelvloer: niet op staan of springen.",
 "Lay weed fabric under the sand":"Leg worteldoek (markduk) onder het zand",
+"Lay weed fabric on the bottom.":"Leg worteldoek op de bodem.",
 "Glue and screw a corner trim {0} × {1} on the short wall at every corner, flush with the long wall, from inside through the corner post: no end grain and no screw heads on the outside.":"Lijm en schroef op elke hoek een hoeklat {0} × {1} op de korte wand, gelijk met de lange wand, van binnenuit door de hoekpaal: geen kopse kanten en geen schroefkoppen aan de buitenkant.",
 "Screw the long wall boards on from inside through the corner posts, then the short walls between them":"Schroef de lange wandplanken van binnenuit door de hoekpalen vast, daarna de korte wanden ertussen",
 "Screw the seat rim onto walls and posts (fit the mitres first), round over all edges and sand splinter-free.":"Schroef de zitrand op wanden en palen (verstekken eerst passen), rond alle randen af en schuur splintervrij.",
@@ -14,6 +15,7 @@
 "keeps cats and leaves out":"houdt katten en bladeren buiten",
 "child of {0} kg sitting on it":"kind van {0} kg zit erop",
 "someone of {0} kg sitting on it":"iemand van {0} kg die erop zit",
+"boards on two ledges":"planken op twee klampen",
 "boards on two ledges (ledges inside the seat rim), screwed from below through the ledges: no screw heads on top.":"planken op twee klampen (klampen binnen de zitrand), van onderaf door de klampen geschroefd: geen schroefkoppen bovenop.",
 "screws per board per post":"schroeven per plank per paal",
 "boards screwed from below":"planken van onderaf geschroefd",
@@ -23,4 +25,9 @@
 "cut a test corner":"zaag een proefhoek",
 "Lay weed membrane (markduk) under the sand: weeds stay away and water runs off. Fill with play sand (± {0} litres).":"Leg worteldoek (markduk) onder het zand: onkruid blijft weg en water loopt weg. Vul met speelzand (± {0} liter).",
 "a person of {0} kg sitting on it":"een persoon van {0} kg die erop zit",
-"Glue and screw the corner cleats inside along the top of the walls and screw the seat rim on from below through them (fit the mitres first), round over all edges and sand splinter-free.":"Lijm en schroef de hoekbalkjes binnenin langs de bovenkant van de wanden en schroef de zitrand er van onderaf door vast (verstekken eerst passen), rond alle randen af en schuur splintervrij."}
+"Glue and screw the corner cleats inside along the top of the walls and screw the seat rim on from below through them (fit the mitres first), round over all edges and sand splinter-free.":"Lijm en schroef de hoekbalkjes binnenin langs de bovenkant van de wanden en schroef de zitrand er van onderaf door vast (verstekken eerst passen), rond alle randen af en schuur splintervrij.",
+"Dig a bed {0}–{1} cm deep and lay the weed fabric.":"Graaf een bed van {0}–{1} cm diep en leg het worteldoek.",
+"Glue and screw the corner cleats inside along the top of the walls.":"Lijm en schroef de hoekbalkjes aan de binnenkant langs de bovenrand van de wanden.",
+"Lay the seat rim upside down on a flat floor (fit the mitres first), set the box upside down on it and screw the rim on through the cleats.":"Leg de zitrand ondersteboven op een vlakke vloer (pas eerst de verstekken), zet de bak er ondersteboven op en schroef de rand vast door de balkjes.",
+"Round over all edges and sand splinter-free.":"Rond alle randen af en schuur splintervrij.",
+"Turn the box over with {0} people (± {1} kg) and set it level.":"Keer de bak om met {0} personen (± {1} kg) en zet hem waterpas."}

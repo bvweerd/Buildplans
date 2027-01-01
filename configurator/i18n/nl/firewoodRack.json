@@ -16,7 +16,6 @@
 "Glue the two side frames, posts with rails and bars, and check the diagonals.":"Lijm de twee zijframes, stijlen met regels en spijlen, en controleer de diagonalen.",
 "Keep the distance to the stove that its manual gives for timber":"Houd de afstand tot de kachel aan die de handleiding voor hout geeft",
 "Lay the floor boards on the long rails with {0} mm between them and screw them on from below.":"Leg de vloerplanken met {0} mm ertussen op de lange regels en schroef ze van onderaf vast.",
-"Let them dry, then glue the long rails, aprons and rear bars between them.":"Laat ze drogen en lijm dan de lange regels, zarges en achterspijlen ertussen.",
 "litres of split wood":"liter gekloofd hout",
 "Mark the heights on all four posts together, clamped side by side.":"Teken de hoogtes op alle vier de stijlen tegelijk af, naast elkaar geklemd.",
 "screwed on from below through corner cleats":"van onderaf vastgeschroefd door hoekbalkjes",
@@ -27,4 +26,7 @@
 "otherwise hardly any firewood fits above it.":"anders past er nauwelijks brandhout boven.",
 "Too low for a shelf in the middle":"Te laag voor een plank in het midden",
 "Bottom shelf lowered to {0} mm: otherwise hardly any firewood fits above it.":"Onderste plank verlaagd tot {0} mm: anders past er nauwelijks brandhout boven.",
-"Too low for a shelf in the middle: left out.":"Te laag voor een plank in het midden: weggelaten."}
+"Too low for a shelf in the middle: left out.":"Te laag voor een plank in het midden: weggelaten.",
+"aprons and bars between the two side frames":"regels en stangen tussen de twee zijframes",
+"dowelled and glued in one go":"gedeuveld en in één keer gelijmd",
+"Let them dry, then glue the long rails, aprons and rear bars between them in one go.":"Laat ze drogen en lijm dan de lange regels, schorten en achterstangen er in één keer tussen."}

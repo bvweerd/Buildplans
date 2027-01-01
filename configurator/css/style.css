@@ -210,6 +210,8 @@ ol.steps li { margin: 0 0 10px; padding-left: 4px; }
 
 /* ---------- my stock ---------- */
 .actions { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+p.tooShort { color: var(--warning); font-size: 12.5px; margin: 4px 0; }
+p.tooShort:empty { display: none; }
 dialog.stock .button { min-height: 40px; }
 dialog.stock h3 { margin: 14px 0 6px; font-size: 14px; }
 dialog.stock > .body > p { margin: 10px 0; }

@@ -27,8 +27,8 @@ export default {
     for (const [i, x] of k.frames.entries()) legFrame(b, k, x, i);
     walls(b, A, k);
     slats(b, k);
-    rim(b, A, k);
     liner(b, k);
+    rim(b, A, k);
     checks(b, k);
   },
 };
@@ -61,8 +61,9 @@ function legFrame(b, k, x, i) {
       b.part({ name: 'Sloping bearer', section: '45x95', poly: [[2, 0], [D - e, 0], [D - e, BEAR / Math.cos(angle)], [2, BEAR / Math.cos(angle)]].map(([r, d]) => [x0, Y(m, r), under(r) - d]), n: [1, 0, 0], as: [0, -m * Math.cos(angle), -Math.sin(angle)], length: (D - 3) / Math.cos(angle) + BEAR * Math.sin(angle), angleA: (angle * 180) / Math.PI, angleB: (angle * 180) / Math.PI, remark: k.drop ? 'ends cut plumb' : undefined });
     }
     // two bolts per leg, one above the other: 4·d to the loaded top edge, 3·d to the lower edge
-    const s = at[0], head = x + s * (LEG / 2 + 45);
-    for (const [r, dz] of [[37, 36], [37, 69], ...(two ? [[D - 36, 44], [D - 50, 71]] : [[D - 38, 36], [D - 38, 69]])]) b.bolt({ pos: [head, Y(m, r), under(r) - dz], dir: [-s, 0, 0], clamp: LEG + 45 * at.length, d: 8, label: 'bearer–leg' });
+    // end frame: head let into the outside of the leg, because the end boards lie over it
+    const s = at[0], head = end ? [x - s * (LEG / 2 - 6), s] : [x + s * (LEG / 2 + 45), -s];
+    for (const [r, dz] of [[37, 36], [37, 69], ...(two ? [[D - 36, 44], [D - 50, 71]] : [[D - 38, 36], [D - 38, 69]])]) b.bolt({ pos: [head[0], Y(m, r), under(r) - dz], dir: [head[1], 0, 0], clamp: LEG + 45 * at.length - (end ? 6 : 0), d: 8, label: end ? 'leg–bearer (head let in flush)' : 'bearer–leg' });
   }
   const [ya, yb] = two ? [Y(-1, 0), Y(1, 0)] : [Y(-1, 0), Y(-1, D)], s = at[0];
   b.block({ name: 'Rail near the ground', section: '45x70', min: [s > 0 ? x + LEG / 2 : x - LEG / 2 - 45, ya, 80], max: [s > 0 ? x + LEG / 2 + 45 : x - LEG / 2, yb, 150], chamfer: [{ direction: [0, -1, 1], size: 20 }, { direction: [0, 1, 1], size: 20 }] });
@@ -91,8 +92,6 @@ function walls(b, A, k) {
     else b.screw({ pos: [x + dx, y - LW, z], dir: [0, 1, 0], through: LW, receive: T, insertion: 20, type: 'structuralScrew5', label: 'leg–stretcher (from inside)' });
   }
   b.end();
-  
-
 }
 
 /** Lowest end board: its underside runs parallel to the sloping bottom. */
@@ -100,17 +99,19 @@ function taperedEnd(b, k, e) {
   const { X, D, zc, two, Y, drop } = k, x = e > 0 ? X : -X - T, low = (r) => zc - W - UNDER - (drop * r) / D;
   const pts = two ? [[Y(-1, 0), zc - W], [Y(1, 0), zc - W], [Y(1, 0), low(0)], [0, low(D)], [Y(-1, 0), low(0)]] : [[Y(-1, 0), zc - W], [Y(-1, D), zc - W], [Y(-1, D), low(D)], [Y(-1, 0), low(0)]];
   b.part({ name: 'Lower end board', visible: 'front', section: '28x145', poly: pts.map(([y, z]) => [x, y, z]), n: [1, 0, 0], as: [0, 1, 0], length: Math.abs(Y(-1, 0) - Y(1, two ? 0 : 0)), remark: 'underside cut parallel to the bottom' });
-  const spots = two ? [[Y(-1, 25), 28], [Y(-1, 50), 28], [-40, 40], [40, 40], [-20, 110], [20, 110], [Y(1, 25), 28], [Y(1, 50), 28]] : [[Y(-1, 25), 28], [Y(-1, 50), 28], [Y(-1, D - 35), 35], [Y(-1, D - 35), 100]];
-  for (const [y, d] of spots) b.screw({ pos: [e * (X - LEG), y, zc - W - d], dir: [e, 0, 0], through: LEG, receive: T, insertion: 20, type: 'structuralScrew5', label: 'leg–lower end board (from inside)' });
+  const spots = two ? [[Y(-1, 25), 28], [Y(-1, 50), 28], [-40, 40], [40, 40], [-20, 72], [20, 72], [Y(1, 25), 28], [Y(1, 50), 28]] : [[Y(-1, 25), 28], [Y(-1, 50), 28], [Y(-1, D - 35), 35], [Y(-1, D - 35), 72]];
+  // in front the bearer, already bolted on, runs beside the leg: the screw goes through both; at the deep side it stays above the bearer
+  for (const [y, d] of spots) { const own = d === 28 ? 45 : 0; b.screw({ pos: [e * (X - LEG - own), y, zc - W - d], dir: [e, 0, 0], through: LEG + own, receive: T, insertion: 20, type: 'structuralScrew5', label: own ? 'bearer + leg–lower end board (from inside)' : 'leg–lower end board (from inside)' }); }
 }
 
 /** Trims over the end grain of the long boards, down to the underside of the end wall. */
 function trims(b, k, e) {
-  const { X, zc, two, seated, yf } = k, shallow = zc - (seated ? W + UNDER : 2 * W);
+  const { X, D, zc, two, seated, yf } = k, shallow = zc - (seated ? W + UNDER : 2 * W);
   for (const s of [-1, 1]) {
     const z0 = s < 0 || two ? shallow : zc - 2 * W, y = s * (yf + T);
     b.block({ name: 'Corner trim', section: '28x45', groups: ['pressureTreated', 'batten'], visible: 'front', min: [e > 0 ? X + T : -X - 2 * T, Math.min(y, y - s * 45), z0], max: [e > 0 ? X + 2 * T : -X - T, Math.max(y, y - s * 45), zc], remark: 'glue and screw; covers the end grain of the long boards' });
-    for (const z of [z0 + 25, (z0 + zc) / 2, zc - 40]) b.screw({ pos: [e * (X - LEG), s * (yf - 9), z], dir: [e, 0, 0], through: LEG + T, receive: T, insertion: 17, type: 'structuralScrew5', label: 'leg–corner trim (from inside, + glue)' });
+    const low = Math.max(z0 + 25, k.under(s < 0 || two ? 9 : D - 9) + 15);      // above the bearer, which is already there
+    for (const z of [low, (low + zc - 40) / 2, zc - 40]) b.screw({ pos: [e * (X - LEG), s * (yf - 9), z], dir: [e, 0, 0], through: LEG + T, receive: T, insertion: 17, type: 'structuralScrew5', label: 'leg–corner trim (from inside, + glue)' });
   }
   b.glue(2);
 }
@@ -145,11 +146,7 @@ function slats(b, k) {
 function rim(b, A, k) {
   const { X, D, zc, yf, frames, two } = k, ov = 20, Xo = X + 2 * T + ov, Yo = yf + T + ov, wr = 120, Xi = Xo - wr, Yi = Yo - wr;
   b.begin('Capping rim', 'mitred boards, screwed from below through cleats inside the walls');
-  const board = (name, pts, as, length) => b.part({ name, visible: 'upper', section: '28x120', poly: pts.map(([x, y]) => [x, y, zc]), n: [0, 0, 1], as, length, angleA: 45, angleB: 45, remark: 'mitre 45°, round over the edges' });
-  for (const s of [-1, 1]) {
-    board('Long capping board', [[-Xo, s * Yo], [Xo, s * Yo], [Xi, s * Yi], [-Xi, s * Yi]], [1, 0, 0], 2 * Xo);
-    board('Short capping board', [[s * Xo, -Yo], [s * Xo, Yo], [s * Xi, Yi], [s * Xi, -Yi]], [0, 1, 0], 2 * Yo);
-  }
+  const capping = (name, pts, as, length) => b.part({ name, visible: 'upper', section: '28x120', poly: pts.map(([x, y]) => [x, y, zc]), n: [0, 0, 1], as, length, angleA: 45, angleB: 45, remark: 'mitre 45°, round over the edges' });
   const cleat = (/** @type {any} */ F, u0, u1, v, side) => {
     const c = cornerCleat(F, { name: 'Rim cleat', u0, u1, v, side, z: zc, receive: T, label: 'rim cleat–wall (+ glue)', remark: 'over the liner, top flush with the wall; glue and screw' });
     const n = Math.max(2, Math.round((u1 - u0) / 300) + 1);
@@ -158,6 +155,10 @@ function rim(b, A, k) {
   for (const s of [-1, 1]) for (let i = 0; i + 1 < frames.length; i++) cleat(A, frames[i] + LEG / 2 + 5, frames[i + 1] - LEG / 2 - 5, s * yf, -s);
   const E = axes(b, { u: [0, 1, 0], v: [1, 0, 0] }), spans = two ? [[-yf + LW + 5, -MID / 2 - 5], [MID / 2 + 5, yf - LW - 5]] : [[-yf + LW + 5, -yf + D - LW - 5]];
   for (const e of [-1, 1]) for (const [u0, u1] of spans) cleat(E, u0, u1, e * X, -e);
+  for (const s of [-1, 1]) {
+    capping('Long capping board', [[-Xo, s * Yo], [Xo, s * Yo], [Xi, s * Yi], [-Xi, s * Yi]], [1, 0, 0], 2 * Xo);
+    capping('Short capping board', [[s * Xo, -Yo], [s * Xo, Yo], [s * Xi, Yi], [s * Xi, -Yi]], [0, 1, 0], 2 * Yo);
+  }
   b.glue(4);
   b.end();
 }
@@ -197,6 +198,7 @@ function checks(b, k) {
     if (zc - hf < 670) b.message('info', 'Less than 670 mm of knee room: measure the height of your knees and armrests in the chair first. A higher rim gives more room.');
     b.message('info', 'Keep a level, firm strip of at least 1500 mm in front of the bed to turn a wheelchair, and 1200 mm along the other sides.');
   }
+  b.article('pavingSlab300', frames.length * (two ? 3 : 2), 'under every leg, level');
   b.message('info', 'A bed full of wet soil is heavy: stand every leg on a paving slab of 300 × 300 mm on firm ground, level in both directions.');
   b.message('info', 'Shallow soil dries out quickly: use light potting soil, not garden soil, and water often or lay a drip hose. Lettuce, herbs, radishes and strawberries grow in front; carrots, beans and tomatoes need the deep part.');
   if (!two) b.message('info', 'Stands against a wall or fence: leave 50 mm of air behind it.');
@@ -206,7 +208,7 @@ function checks(b, k) {
   b.size('front', [-X, 0, 0], [-X, 0, zc - hf], 'v', 'left', 0);
   b.size('side', [0, -yf - T - 20, 0], [0, yf + T + 20, 0], 'h', 'lower', 0);
   b.size('side', [0, -yf, 0], [0, -yf, zc - hf], 'v', 'left', 0);
-  b.step('Make the leg frames flat on the floor: lay the legs side by side on a pattern of the first frame, so the bearers all have the same slope. Bolt the bearers and screw the ground rail on.');
+  b.step('Make the leg frames flat on the floor: lay the legs side by side on a pattern of the first frame, so the bearers all have the same slope. Bolt the bearers and screw the ground rail on. At the end frames let the bolt heads into the outside of the legs: the end boards lie over them.');
   b.step('Stand the frames up, screw the long boards on from the inside and check the diagonals. Then the end boards, the corner trims and the stretcher.');
   b.step('Screw the bottom slats on the bearers: the short ones between the legs, the long ones over the whole length.');
   b.step('Lay the EPDM in one piece in the tray, fold the corners flat (do not cut) and nail it on top of the walls every 150 mm. Punch the drain holes only along the lowest line, in the gap between two slats.');

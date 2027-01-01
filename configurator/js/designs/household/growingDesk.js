@@ -8,6 +8,7 @@ const S = 45, W = 70, TOP = 21, OV = 20;                    // posts and legs 45
 const LOW = 520, STEP = 40, ROWS = 10, APART = 3;           // lowest top, pitch of the holes, holes per post, holes between the two bolts
 const Z0 = 70, POST = 480, FREE = 30, APRON = 69;           // lowest hole, height of the posts, leg above the floor when lowest
 const UPPER = 325;                                          // upper rails: under the aprons of the lowest top
+const END = 10;                                             // cleats this much shorter: their screws clear of the dowels in the aprons
 // table heights of EN 1729-1 and the body length they are for
 const SIZES = [[530, 108, 121], [590, 119, 142], [640, 133, 159], [710, 146, 176], [760, 159, 188]];
 
@@ -34,11 +35,11 @@ function fixedFrame(k) {
   for (const s of [-1, 1]) {
     const x = s < 0 ? -X : xi;
     b.begin('Side', 'two posts with a rail above and below, dowels and glue', { perKind: true });
-    for (const y of [-Y, Y - W]) A.block('Post', '45x70', [x, y, 0], [x + S, y + W, POST], { remark: `${ROWS} holes Ø9 every ${STEP} mm, the lowest at ${Z0} mm; round the edges` });
     for (const [name, z] of /** @type {[string, number][]} */ ([['Bottom side rail', FREE + 30], ['Top side rail', UPPER]])) dowelRail(A, { name, size: '45x95', from: [x, -Y + W, z], to: [x + S, Y - W, z + 95], along: 'v', L: 60, label: 'side rail–post', extra: { visible: 'front' } });
+    for (const y of [-Y, Y - W]) A.block('Post', '45x70', [x, y, 0], [x + S, y + W, POST], { remark: `${ROWS} holes Ø9 every ${STEP} mm, the lowest at ${Z0} mm; round the edges` });
     b.end();
   }
-  const y = Y - W - 40;
+  const y = Y - W - 60;   // clear of the dowels of the side rails
   b.begin('Stretchers', 'between the sides, in front of the rear legs', { perKind: true });
   for (const z of [FREE + 30, UPPER]) dowelRail(A, { name: 'Stretcher', size: '21x95', from: [-xi, y, z], to: [xi, y + 21, z + 95], label: 'stretcher–side rail' });
   b.end();
@@ -47,36 +48,35 @@ function fixedFrame(k) {
 /** Four legs inside the posts with aprons between them; the top lies on it. */
 function slidingFrame(k) {
   const { A, b, X, Y, zt, i } = k, xa = X - S, xi = xa - S, z0 = FREE + i * STEP, za = zt - APRON;
-  b.begin('Sliding frame', 'four legs with aprons between them, dowels and glue; slides between the posts');
+  b.begin('Sliding frame with top', 'four legs with aprons between them, dowels and glue, and the top; slides between the posts', { apart: true });
   for (const s of [-1, 1]) {
     const x = s < 0 ? -xa : xi;
-    for (const y of [-Y, Y - W]) A.block('Sliding leg', '45x70', [x, y, z0], [x + S, y + W, zt], { remark: `holes Ø9 at ${Z0 - FREE} and ${Z0 - FREE + APART * STEP} mm from the lower end` });
     dowelRail(A, { name: 'Side apron', size: '21x69', from: [x + 12, -Y + W, za], to: [x + 33, Y - W, zt], along: 'v', label: 'apron–sliding leg' });
+    for (const y of [-Y, Y - W]) A.block('Sliding leg', '45x70', [x, y, z0], [x + S, y + W, zt], { remark: `holes Ø9 at ${Z0 - FREE} and ${Z0 - FREE + APART * STEP} mm from the lower end` });
   }
   k.cleats = [];
   for (const s of [-1, 1]) {
     const y = s < 0 ? -Y + 25 : Y - 46, side = -s;
     dowelRail(A, { name: 'Long apron', size: '21x69', from: [-xi, y, za], to: [xi, y + 21, zt], label: 'apron–sliding leg', extra: { visible: 'front' } });
-    k.cleats.push(cornerCleat(A, { u0: -xi, u1: xi, v: s < 0 ? y + 21 : y, side, z: zt, outside: false, receive: 21, label: 'corner cleat–apron (+ glue)' }));
+    k.cleats.push(cornerCleat(A, { u0: -xi + END, u1: xi - END, v: s < 0 ? y + 21 : y, side, z: zt, outside: false, receive: 21, label: 'corner cleat–apron (+ glue)' }));
   }
   const E = A.sub({ u: [0, 1, 0], v: [1, 0, 0] });
-  k.ends = [-1, 1].map((s) => cornerCleat(E, { u0: -Y + W, u1: Y - W, v: s * (xi + 12), side: -s, z: zt, outside: false, receive: 21, label: 'corner cleat–apron (+ glue)' }));
-  b.end();
+  k.ends = [-1, 1].map((s) => cornerCleat(E, { u0: -Y + W + END, u1: Y - W - END, v: s * (xi + 12), side: -s, z: zt, outside: false, receive: 21, label: 'corner cleat–apron (+ glue)' }));
 }
 
-/** Glued top, screwed on from below through the cleats. */
+/** Glued top, screwed on from below: the front edge fixed, at the ends and the rear through slots, so the wood can move. */
 function top(k) {
   const { p, b, A, X, Y, zt, H } = k, x = p.width / 2, y = p.depth / 2, xi = X - 2 * S;
-  b.begin('Table top', 'boards glued to one panel, screwed on from below');
-  const boards = distribution(-y, y, 118, 0, 'equal');
+  const boards = distribution(-y, y, 118, 0, 'equal'); let slots = 0;
   for (const q of boards) {
     A.block('Top board', '21x118', [-x, q.a0, zt], [x, q.a1, H], { visible: 'upper', glued: true, rip: q.rip, ripCuts: q.rip ? 1 : 0, remark: 'glued; round the corners (r 20) and all edges' });
-    const lo = Math.max(q.a0, -Y + W) + 14, hi = Math.min(q.a1, Y - W) - 14;
-    if (hi >= lo) for (const c of k.ends) for (const v of hi - lo > 30 ? [lo, hi] : [(lo + hi) / 2]) c.lower(v, { receive: TOP, label: 'corner cleat–top (from below)' });
+    const lo = Math.max(q.a0, -Y + W + END) + 14, hi = Math.min(q.a1, Y - W - END) - 14;
+    if (hi >= lo) for (const c of k.ends) for (const v of hi - lo > 30 ? [lo, hi] : [(lo + hi) / 2]) { c.lower(v, { receive: TOP, label: 'corner cleat–top (from below, washer in a slot)' }); slots++; }
   }
   b.glue(2 * (boards.length - 1));
   const n = Math.max(3, Math.ceil((2 * xi) / 300));
-  for (const c of k.cleats) for (let i = 0; i < n; i++) c.lower(-xi + 50 + (i * (2 * xi - 100)) / (n - 1), { receive: TOP, label: 'corner cleat–top (from below)' });
+  for (const [j, c] of k.cleats.entries()) for (let i = 0; i < n; i++) c.lower(-xi + 50 + (i * (2 * xi - 100)) / (n - 1), { receive: TOP, label: j ? 'corner cleat–top (from below, washer in a slot)' : 'corner cleat–top (from below)' });
+  b.article('washer5', slots + n, 'under the screws in the slots of the corner cleats');
   b.end();
 }
 
@@ -113,6 +113,7 @@ function finish(k) {
   b.step(`Drill the sliding legs with the same template: only the holes at ${Z0 - FREE} and ${Z0 - FREE + APART * STEP} mm from the lower end.`);
   b.step('Drill the dowel holes. Glue the two sides, then put the stretchers between them; check that the diagonals are equal.');
   b.step('Glue the sliding frame: legs with side aprons first, then the long aprons. Glue and screw the corner cleats to the aprons, flush with the top edge.');
-  b.step('Glue the top from boards, sand it flat, round the corners and screw it on from below through the corner cleats.');
+  b.step('Glue the top from boards, sand it flat and round the corners. Do not glue it to the frame.');
+  b.step(`The top grows and shrinks ± ${Math.round(k.p.depth * 0.005)} mm in depth with the seasons. Make slots of 6 × 12 mm, long side from front to rear, in the corner cleats at both ends and at the rear; round holes at the front. Screw the top on from below, with a washer in the middle of every slot, just so tight that it can slide.`);
   b.step('Oil or varnish everything. Lower the sliding frame between the posts, put the bolts in from the outside at the height you want and tighten them. Rub candle wax on the sliding faces.');
 }

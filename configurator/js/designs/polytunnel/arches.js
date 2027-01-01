@@ -105,24 +105,29 @@ export function ridge(b, p, k) {
       }
       b.end();
     }
-    // upright ridge purlin 45 × 70 under the ridge: top against the inner laths, screwed from below into the ridge block
-    const zN = Math.min(V.zInside(ym - 22.5), V.zInside(ym + 22.5)) - 1;
-    const pieces = parts(0, L, cs.slice(1, -1), 500);
-    for (const [a, c] of pieces) b.block({ name: 'Ridge purlin', role: 'purlin', section: RG, min: [a, ym - 22.5, zN - 70], max: [c, ym + 22.5, zN], remark: `upright under the ridge${pieces.length > 1 ? '; joint on the centre of an arch' : ''}` });
-    for (const xc of cs) {
-      const seam = pieces.some(([a, c]) => Math.abs(a - xc) < 1 || Math.abs(c - xc) < 1);
-      for (const dx of seam ? [-11.5, 11.5] : [0]) for (const dy of [-11, 11]) {
-        const z0 = zN - 70, insertion = Math.min(t + 30, 2 * t + hk - 6);
-        b.screw({ pos: [xc + dx, ym + dy, z0], dir: [0, 0, 1], through: 70, receive: t + hk, insertion, type: kskr(70 + insertion), label: 'ridge purlin–inner lath–small block' });
-      }
-    }
     // ridge force (design value): axial and shear force in the ridge to the cleats; shear strength per bolt per shear plane (indicative,
     // EN 1995 8.5): M8 ± 2.2 kN, M10 ± 3.0 kN
     const cap = 2 * 2 * (dB === 10 ? 3000 : 2200);
     if (check.ridgeF > cap) b.message('error', `Ridge: the ridge force ${kN(check.ridgeF / 1000)} kN (design value) is more than 2 bolts M${dB} per arch part hold (± ${kN(cap / 1000)} kN). Put the arches closer together.`, 'strength.failure');
-    ridgeInfo = { LEDGE, dB, F: check.ridgeF, cap, zN };
+    ridgeInfo = { LEDGE, dB, F: check.ridgeF, cap, zN: Math.min(V.zInside(ym - 22.5), V.zInside(ym + 22.5)) - 1 };
   }
   return { ridgeInfo };
+}
+
+// Upright ridge purlin 45 × 70 under the ridge: top against the inner laths, screwed from below into the ridge block
+export function ridgePurlin(b, p, k) {
+  const { L, cs, hk, ridgeInfo, t, ym } = k;
+  if (!ridgeInfo) return;
+  const zN = ridgeInfo.zN;
+  const pieces = parts(0, L, cs.slice(1, -1), 500);
+  for (const [a, c] of pieces) b.block({ name: 'Ridge purlin', role: 'purlin', section: RG, min: [a, ym - 22.5, zN - 70], max: [c, ym + 22.5, zN], remark: `upright under the ridge${pieces.length > 1 ? '; joint on the centre of an arch' : ''}` });
+  for (const xc of cs) {
+    const seam = pieces.some(([a, c]) => Math.abs(a - xc) < 1 || Math.abs(c - xc) < 1);
+    for (const dx of seam ? [-11.5, 11.5] : [0]) for (const dy of [-11, 11]) {
+      const z0 = zN - 70, insertion = Math.min(t + 30, 2 * t + hk - 6);
+      b.screw({ pos: [xc + dx, ym + dy, z0], dir: [0, 0, 1], through: 70, receive: t + hk, insertion, type: kskr(70 + insertion), label: 'ridge purlin–inner lath–small block' });
+    }
+  }
 }
 
 // y range of the purlins in the plane of the end wall (studs below or beside them). (zUnder(y): underside of the purlin – a steep purlin

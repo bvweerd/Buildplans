@@ -4,6 +4,7 @@
 // most 50 mm above the nosings. Going, rise, width and railing height have no fixed figure; the older BBR advised a going of
 // at least 250 mm, and 2 × rise + going 600–650 mm walks comfortably.
 import { deg } from '../core/geo.js';
+import { orderHouseFixings } from './houseParts/fixings.js';
 import { axes, cornerCleat } from '../blocks/basis.js';
 import { stairRailing } from '../blocks/railing.js';
 import { finishParameter, number } from '../blocks/parameters.js';
@@ -85,6 +86,7 @@ export const staircase = {
     staircaseTop(c);
     b.end();
     staircaseRails(c, open);
+    orderHouseFixings(b);
     staircaseStrength(c, open);
     staircaseInfo(c, open);
   },
@@ -184,8 +186,10 @@ function staircaseInfo({ p, b, A, S, W }, open) {
   const { n, r, g, k, run, end, H } = S, T0 = p.floorThickness;
   // headroom: the line over the nosings + 2000 reaches the ceiling at uH: there the opening has to begin
   const uH = Math.max(-300, Math.min(run - 600, (H - T0 - 2000 - r) / k)), hole = end - uH;
-  const slab = (u0, u1) => b.cladding({ name: 'Upper floor (for orientation)', poly: [[u0, -150, H - T0], [u1, -150, H - T0], [u1, W + 150, H - T0], [u0, W + 150, H - T0]].map((q) => A.p(...q)), n: [0, 0, 1], as: [1, 0, 0], t: T0, colour: '#cfcfcf', kg: 0, seeThrough: 0.55 });
-  slab(end, end + 500); slab(uH - 400, uH);
+  // the railing stands outside the stringer, and its last post goes up through the opening
+  const side = [open.right, open.left].map((x) => 10 + (x ? 95 : 0)), wide = W + side[0] + side[1];
+  const slab = (u0, u1, v0 = -250, v1 = W + 250) => b.cladding({ name: 'Upper floor (for orientation)', poly: [[u0, v0, H - T0], [u1, v0, H - T0], [u1, v1, H - T0], [u0, v1, H - T0]].map((q) => A.p(...q)), n: [0, 0, 1], as: [1, 0, 0], t: T0, colour: '#cfcfcf', kg: 0, seeThrough: 0.55 });
+  slab(end, end + 500); slab(uH - 400, uH); slab(uH, end, -250, -side[0]); slab(uH, end, W + side[1], W + 250);
   b.size('front', A.p(0, 0, 0), A.p(end, 0, 0), 'h', 'lower', 0);
   b.size('front', A.p(uH, 0, H), A.p(end, 0, H), 'h', 'upper', 0);
   b.size('front', A.p(end, 0, 0), A.p(end, 0, H), 'v', 'right', 0);
@@ -195,7 +199,7 @@ function staircaseInfo({ p, b, A, S, W }, open) {
   b.infoLine('Steps', `${n} × ${r.toFixed(0)} mm rise, ${g} mm going (2 × rise + going = ${Math.round(2 * r + g)} mm)`);
   b.infoLine('Slope', `${deg(Math.atan(k)).toFixed(0)}°`);
   b.infoLine('Length on the floor', `${Math.round(end)} mm`);
-  b.infoLine('Opening in the upper floor', `at least ${Math.ceil(hole / 10) * 10} × ${W + 20} mm for 2.00 m headroom`);
+  b.infoLine('Opening in the upper floor', `at least ${Math.ceil(hole / 10) * 10} × ${wide} mm for 2.00 m headroom${open.left || open.right ? ' and for the railing beside the stairs' : ''}`);
   if (W < 800) b.message('warning', 'Narrower than 800 mm: fine as an extra stair, but tight for the only stair to bedrooms (furniture, a stretcher).');
   b.message('warning', 'The opening in the upper floor cuts through its joists: that is the bearing structure of the house. Have a structural engineer design the trimmers, and ask the municipality whether you have to notify the change.');
   b.message('info', 'Stairs in Sweden (BFS 2024:9): openings between treads at most 100 mm and at least 2.00 m clear height above the nosings; there are no fixed figures for rise and going. Handrails on both sides; one is enough where two are not needed.');
@@ -204,7 +208,7 @@ function staircaseInfo({ p, b, A, S, W }, open) {
   b.step('Glue the treads from two boards, plane or sand them flat and round over the front edge.');
   b.step(p.connection === 'housed' ? 'Dry-fit everything. Glue the treads into the first stringer, set the second one on, clamp with straps and drive the pocket-hole screws from below.' : 'Lay the stringers on edge, glue the treads on the cleats and screw them from below.');
   b.step(p.risers === 'closed' ? 'Turn the stairs over: glue the risers in, screw them through the tread below, and fix the corner cleats under the front of every tread.' : 'Screw the safety laths under the treads and fit the top bearer.');
-  b.step('Carry the stairs in with two or three people, level the treads and screw the top bearer to the trimmer. Fix the brackets at the foot and top, and the stringer along the wall in the studs.');
+  b.step('Glue the stairs together in the room where they will stand: finished they weigh ± 130 kg. Set them up with four people and a strap or hoist from the upper floor, level the treads and screw the top bearer to the trimmer. Fix the brackets at the foot and top, and the stringer along the wall in the studs.');
   b.step(`Fit the ${open.left || open.right ? 'railing: posts first, then the rails, then the balusters' : 'handrails'}. Lacquer the treads with a hard-wearing, non-slip floor lacquer.`);
 }
 
@@ -231,6 +235,7 @@ export const loftStairs = {
     loftStringers(c); loftTreads(c);
     b.end();
     loftHandrails(c);
+    orderHouseFixings(b);
     loftInfo(c);
   },
 };

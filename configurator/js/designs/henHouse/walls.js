@@ -1,9 +1,10 @@
 // Hen house – night house: walls of lying boards on the inside of the posts (front and rear wall over the posts, side walls between
 // them on corner blocks), a strip of mesh at the top of front and rear wall for ventilation, the door at the rear for cleaning
 // and collecting eggs, nests against the right wall and perches on supports.
-import { distributeBoards } from '../../blocks/distribute.js';
+import { distributeBoards, screwsAcross } from '../../blocks/distribute.js';
 import { axes } from '../../blocks/basis.js';
 import { framedDoor } from '../../blocks/door.js';
+import { doorTrim } from '../../blocks/doorTrim.js';
 import { clip } from '../../core/geo.js';
 import { mesh } from './substructure.js';
 
@@ -38,7 +39,7 @@ export function walls(c) {
       const zm = (r.a0 + r.a1) / 2;
       b.block({ name: sy < 0 ? 'Front wall board' : 'Back wall board', section: '28x120', rip: r.rip, ripCuts: 1, min: [xa, yw, r.a0], max: [xc, yw + tw, r.a1], remark: 'to the outside of the posts' });
       for (const k of c.corners.filter((q) => q.sy === sy && q.cx > xa && q.cx < xc)) b.screw({ pair: true, pos: [k.cx, yBin, zm], dir: [0, sy, 0], through: tw, receive: P, insertion: 40, type: 'structuralScrew5', label: 'wall board–post (from inside)' });
-      for (const k of cleats.filter((q) => q.sy === sy && q.x0 > xa && q.x0 + 45 < xc)) b.screw({ pos: [k.x0 + 22.5, sy < 0 ? k.y0 + 45 : k.y0, zm], dir: [0, sy, 0], through: 45, receive: tw, insertion: 20, type: 'structuralScrew5', label: 'corner block–wall board (from inside)' });
+      for (const k of cleats.filter((q) => q.sy === sy && q.x0 > xa && q.x0 + 45 < xc)) for (const z of screwsAcross(r.a0, r.a1)) b.screw({ pos: [k.x0 + 22.5, sy < 0 ? k.y0 + 45 : k.y0, z], dir: [0, sy, 0], through: 45, receive: tw, insertion: 20, type: 'structuralScrew5', label: 'corner block–wall board (from inside)' });
     }
   }
   for (const sx of [-1, 1]) {
@@ -52,7 +53,7 @@ export function walls(c) {
   // door studs next to the door, behind the wall boards (for the hinges and the hasp)
   for (const x0 of [xd0 - 45, xd1]) {
     b.block({ name: 'Wall door post', section: '45x70', min: [x0, yB - tw - 70, zv], max: [x0 + 45, yB - tw, He], remark: 'the wall boards and the hinges are fixed to it' });
-    for (const r of rowsVA) b.screw({ pos: [x0 + 22.5, yB - tw - 70, (r.a0 + r.a1) / 2], dir: [0, 1, 0], through: 70, receive: tw, insertion: 20, type: 'structuralScrew5', label: 'door stile–wall board (from inside)' });
+    for (const r of rowsVA) for (const z of screwsAcross(r.a0, r.a1)) b.screw({ pos: [x0 + 22.5, yB - tw - 70, z], dir: [0, 1, 0], through: 70, receive: tw, insertion: 20, type: 'structuralScrew5', label: 'door stile–wall board (from inside)' });
   }
   b.end();
   // ventilation mesh at the top of front and rear wall (outside), at the rear across above the door
@@ -71,9 +72,12 @@ export function backDoor(c) {
   const { b, h, P, zv, He } = c, { xd0, xd1 } = c.door, yB = h - P;
   const A = axes(b, { o: [0, yB, 0], u: [1, 0, 0], v: [0, -1, 0] });
   const z0 = zv + 10, z1 = He - c.vent - 10, u0 = xd0 - OVERLAY, u1 = xd1 + OVERLAY;
+  b.begin('Trim beside the opening', 'as thick as the door, screwed from inside');
+  for (const [a, e] of [[u0 - 98, u0 - 3], [u1 + 3, u1 + 98]]) doorTrim(A, { u0: a, u1: e, z0, z1, wall: c.tw, heights: Array.from({ length: 5 }, (_, i) => z0 + 50 + (i * (z1 - z0 - 100)) / 4) });
+  b.end();
   b.begin('Door', 'overlay door with the frame on the inside (in the opening), T-hinges left, hasp right');
   const boards = distributeBoards(u0, u1, 95, 2, 40).map((r) => /** @type {[number, number]} */ ([r.a0, r.a1]));
-  framedDoor(A, { u0, u1, z0, z1, v: 0, size: '22x95', boards, casing: 'inside', casingU: [xd0 + 3, xd1 - 3], casingZ: [z0 + 10, z1 - 10], hingeLeft: true, hingeExplanation: 'on the rails; short leaf on the wall board with the door post behind' });
+  framedDoor(A, { u0, u1, z0, z1, v: 0, size: '22x95', boards, casing: 'inside', casingU: [xd0 + 3, xd1 - 3], casingZ: [z0 + 10, z1 - 10], hingeLeft: true, hingeExplanation: 'on the rails; short leaf on the trim beside the door' });
   b.hardware({ id: 'hasp', pos: [u1 - 20, yB + 22, (z0 + z1) / 2], n: [0, 1, 0], as: [1, 0, 0], size: [120, 40, 4], label: 'hasp', explanation: 'with a padlock or snap hook (marten, fox)' });
   b.end();
 }

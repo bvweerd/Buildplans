@@ -29,8 +29,9 @@ export default {
     const X = W / 2, Y = D / 2, xi = X - t, yi = Y - t, z0 = treadle ? 95 : 320, A = axes(b);
     const H = Math.ceil((kg / RHO * 1e6 / (4 * xi * yi - 4 * P * P) + yi + AIR) / 10) * 10, rows = distribution(z0, z0 + H, w, 0, 'equal');
     const k = { kg, X, Y, xi, yi, t, z0, H, top: z0 + H, rows, ct: rows[1].a1, size: p.board, treadle, lip: rows[1].a1 - APRON };
-    walls(b, A, k);
+    const rear = walls(b, A, k);
     slopingFloor(b, A, k);
+    rear();
     mouth(b, A, k);
     if (treadle) treadleGear(b, A, k); else { scoopLid(b, A, k); wallBrackets(b, k); }
     liftLid(A, { X, Y, xi, yi, z: k.top, size: p.board, over: 20, name: 'Filling lid' });
@@ -46,7 +47,9 @@ export default {
 };
 
 function texts(b, k) {
-  b.step('Screw the bin together, lay in the sloping floor and line it with one sheet of steel that runs on over the bottom of the mouth. Break the sharp edges with a file.');
+  b.step(k.treadle ? 'Screw the sides and the front on the four posts from inside. Leave the rear open.' : 'Screw the sides, the front and the leg boards on the four posts from inside. Leave the rear open and nail the steel collars round the legs.');
+  b.step('Make the sloping floor from behind: screw the cleats to the sides, the boards on their ledges and the floor on the cleats. Line it with one sheet of steel that runs on over the bottom of the mouth, its sharp edges broken with a file, and screw the rear boards on.');
+  b.step('Screw the bottom of the mouth on from below, then the lip and the fixed strip. Make the two lids: the one of the mouth turns on the fixed strip, the filling lid lies loose on the bin.');
   b.step('Nail the steel strips over every edge a rat can get its teeth on: the lip, the cheeks, the lid and the lower edge of the front wall.');
   b.message('info', 'Rats gnaw at edges, not at flat faces: the steel strips and the sheet on the floor belong to the design. Leave no gap wider than 6 mm, a young mouse gets through it.');
   b.message('info', 'Put the silo under a roof and off wet ground. Damp or mouldy feed makes hens ill: empty the silo completely before you fill it again and brush the corners clean.');
@@ -56,10 +59,13 @@ function texts(b, k) {
   b.message('info', 'Screw the feeder to a post or a wall, so a rush of hens does not tip it, and stand it on a level slab: the treadle stops on the ground.');
 }
 
-/** Boards on four posts inside the corners; the two lowest side boards run on to the front and are the cheeks of the mouth. */
+/**
+ * Boards on four posts inside the corners; the two lowest side boards run on to the front and are the cheeks of the mouth. Returns what closes
+ * the rear: that comes after the sloping floor, which nobody could screw at the bottom of a closed bin.
+ */
 function walls(b, A, { X, Y, xi, yi, t, z0, top, rows, size, treadle }) {
   const drive = (pos, dir, label) => A.screw(pos, dir, { through: P, receive: t, insertion: 15, type: 'structuralScrew5', label });
-  b.begin('Bin', 'boards screwed from the inside through the corner posts, which are the legs too');
+  b.begin('Bin', 'boards screwed from the inside through the corner posts, which are the legs too; the rear stays open for the sloping floor');
   for (const e of [-1, 1]) for (const d of [-1, 1]) A.block('Leg post', '45x45', [e * xi, d * yi, 0], [e * (xi - P), d * (yi - P), top - 50], { remark: 'treat the foot with end-grain preservative' });
   const heights = (/** @type {{ a0: number, a1: number }} */ q, f) => [0.5 - f, 0.5 + f].map((g) => Math.min(q.a0 + g * (q.a1 - q.a0), top - 64));
   const side = (q, e, v0, extra) => {
@@ -73,8 +79,6 @@ function walls(b, A, { X, Y, xi, yi, t, z0, top, rows, size, treadle }) {
   for (const [i, q] of rows.entries()) {
     for (const e of [-1, 1]) side(q, e, i < 2 ? -Y - TR : -yi, false);
     if (i >= 1) long(q, -1, 'Front board', i === 1 ? xi : X);   // the lowest one lies between the cheeks
-    // below the sloping floor the rear stays open: nothing can nest there
-    if (q.a1 > z0 + 2 * yi - 60) long(q, 1, 'Rear board');
   }
   if (!treadle) {
     const q = { a0: 60, a1: 60 + parseSize(size).w };
@@ -87,6 +91,15 @@ function walls(b, A, { X, Y, xi, yi, t, z0, top, rows, size, treadle }) {
     b.article('zincSheet', 0.2, 'four smooth collars round the legs: rats cannot climb on');
   }
   b.end();
+  return () => {
+    b.begin('Rear wall', 'boards screwed on the posts from behind, after the sloping floor');
+    // below the sloping floor it stays open: nothing can nest there
+    for (const q of rows) if (q.a1 > z0 + 2 * yi - 60) {
+      A.block('Rear board', size, [-X, Y, q.a0], [X, yi, q.a1], { rip: q.rip, ripCuts: q.rip ? 1 : 0 });
+      for (const e of [-1, 1]) for (const z of heights(q, 0.32)) A.screw([e * (xi - P / 2 + 8), Y, z], [0, -1, 0], { through: t, receive: P, insertion: 33, type: 'deckScrew', label: 'rear board–leg post (from behind)' });
+    }
+    b.end();
+  };
 }
 
 /** Floor at 45° from the rear wall to the mouth: boards on two ledges, resting on cleats along the sides, lined with sheet. */
@@ -101,12 +114,12 @@ function slopingFloor(b, A, { xi, yi, t, z0, size }) {
   }
   for (const e of [-1, 1]) {
     const x = e * (xi - P - 40);
-    V.down('Floor ledge', '21x43', [x - 21.5, x + 21.5], [6, s3 - 22], -t - n);
     // cleats along the side walls between the posts
     const c0 = s1 + 75, c1 = s2 + t - 3;
     V.edge('Floor cleat', '21x43', e > 0 ? xi - n : -xi, [c0, c1], [-t - 43, -t], { angleA: 45, angleB: 45 });
     const m = Math.max(2, Math.ceil((c1 - c0) / 120));
     for (let i = 0; i <= m; i++) V.screw(e * (xi - n), c0 + 12 + (i * (c1 - c0 - 90)) / m, -t - (i % 2 ? 30 : 15), [e, 0, 0], { through: n, receive: t, insertion: 15, type: 'woodScrew', label: 'floor cleat–side (from inside, + glue)' });
+    V.down('Floor ledge', '21x43', [x - 21.5, x + 21.5], [6, s3 - 22], -t - n);
     for (const q of rows.slice(1, -1)) {
       const lo = Math.max(q.a0 + 16, c0 - t + 8), hi = Math.min(q.a1 - 16, c1 - 62);
       for (const m of hi - lo > 24 ? [lo, hi] : hi > lo ? [(lo + hi) / 2] : []) V.screw(e * (xi - n / 2), m, 0, V.n.map((c) => -c), { through: t, receive: 43, insertion: 33, type: 'deckScrew', label: 'floor–cleat (under the sheet)' });
@@ -151,6 +164,7 @@ const lidBoards = (/** @type {number} */ Y) => distribution(-Y - TR - 30, -Y - S
 function wallBrackets(b, { X, Y, rows }) {
   const q = rows[rows.length - 2], z = (q.a0 + q.a1) / 2;
   for (const e of [-1, 1]) b.hardware({ id: 'bracket70', pos: [e * X, Y - 35, z], n: [e, 0, 0], as: [0, 1, 0], size: [70, 40, 3], label: 'angle bracket 70', explanation: 'from the side of the silo to the wall behind it' });
+  b.article('wallScrew5', 4, 'two in the wall leg of every bracket');
 }
 
 /** Front board under the lid, on a lath in the corner; it closes on the lip and swings forward and up with the lid. */
@@ -171,7 +185,7 @@ function scoopLid(b, A, k) {
   const { X, Y, xi, t, ct, lip } = k;
   const q = lidBoards(Y), v1 = -Y - STRIP - 6, L = xi - 30;
   b.newUnit();
-  b.begin('Mouth lid', 'boards on two ledges, hinged on the fixed strip');
+  const leafId = b.begin('Mouth lid', 'boards on two ledges, hinged on the fixed strip');
   for (const r of q) {
     A.block('Mouth lid board', '21x118', [-X, r.a0, ct], [X, r.a1, ct + 21], { rip: r.rip, ripCuts: r.rip ? 1 : 0, groups: ['planed'], visible: 'upper' });
     for (const e of [-1, 1]) for (const f of r.a1 - r.a0 < 90 ? [0.35, 0.8] : [0.3, 0.8]) A.screw([e * (L - 21.5) + (f < 0.5 ? -8 : 8), Math.max(r.a0 + f * (r.a1 - r.a0), -Y - TR + 40), ct - 21], [0, 0, 1], { through: 21, receive: 21, insertion: 14, type: 'woodScrew', label: 'ledge–mouth lid (from below, + glue)' });
@@ -181,7 +195,7 @@ function scoopLid(b, A, k) {
   apron(b, A, k);
   b.hardware({ id: 'pullHandle', pos: [0, -Y - TR - t, (ct + lip) / 2], n: [0, -1, 0], as: [1, 0, 0], size: [150, 30, 30], label: 'lid handle' });
   b.end();
-  for (const e of [-1, 1]) hinge(b, { pos: [e * (X - 80), v1 + 3, ct + 21], n: [0, 0, 1], as: [1, 0, 0], hingeAxis: [1, 0, 0], group: 'mouth', explanation: 'mouth lid on the fixed strip, across the joint' });
+  for (const e of [-1, 1]) hinge(b, { pos: [e * (X - 80), v1 + 3, ct + 21], n: [0, 0, 1], as: [1, 0, 0], hingeAxis: [1, 0, 0], group: 'mouth', leafId, explanation: 'mouth lid on the fixed strip, across the joint' });
 }
 
 /** Lid on two arms that turn on the front posts; a link pulls their tails down when a hen stands on the treadle. */
@@ -211,8 +225,8 @@ function treadleGear(b, A, k) {
   for (const e of [-1, 1]) {
     A.block('Axle block', '45x45', [e * xi, vp - 35, z0], [e * (xi - P), Math.min(vp + 115, yi - P), z0 + P], { remark: 'inside the side wall, behind the treadle axle' });
     for (const [dv, dz] of [[30, 14], [50, 31], [70, 14]]) A.screw([e * (xi - P), vp + dv, z0 + dz], [e, 0, 0], { through: P, receive: t, insertion: 15, type: 'structuralScrew5', label: 'axle block–side (from inside)' });
-    b.bolt({ pos: [e * xo, va, zl], dir: [-e, 0, 0], clamp: ARM.t + t + P, d: 8, label: 'axle of the lid: lock nut, washers between, turns freely' });
-    b.bolt({ pos: [e * xo, vp, zt], dir: [-e, 0, 0], clamp: ARM.t + t + P, d: 8, label: 'axle of the treadle: lock nut, washers between, turns freely' });
+    b.bolt({ pos: [e * xo, va, zl], dir: [-e, 0, 0], clamp: ARM.t + t + P, d: 8, nut: 'nutLock', label: 'axle of the lid: lock nut, washers between, turns freely' });
+    b.bolt({ pos: [e * xo, vp, zt], dir: [-e, 0, 0], clamp: ARM.t + t + P, d: 8, nut: 'nutLock', label: 'axle of the treadle: lock nut, washers between, turns freely' });
     for (const z of [zl, zt]) A.hole([e * xo, va + TAIL, z], [-e, 0, 0], { d: 6, L: ARM.t, label: 'link, bolt M6' });
     b.hardware({ id: 'treadleLink', pos: [e * xo, va + TAIL, (zl + zt) / 2], n: [e, 0, 0], as: [0, 0, 1], size: [zl - zt + 20, 20, 3], colour: ZINC, label: 'link', explanation: 'steel strip with a bolt M6 in the lid arm and in the treadle arm' });
   }

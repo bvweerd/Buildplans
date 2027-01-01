@@ -1,5 +1,6 @@
 // Surround for a bought tub or tank (hot tub, plunge tub): framed walls with upright boards, a hatch, a mitred rim on top, and
-// loose steps with a handrail in front of it.
+// loose steps with a handrail in front of it. The tub stands there first and leaves no room for a drill behind the walls: every
+// wall is finished flat on the floor, rim included, and what joins them goes in from outside (tubCorners).
 // k: b, p (stepWidth, handrail), Xo/Yo (outside of the frame), H (top of the rim), hf (top of the frame), hw (width of the hatch),
 // xc (centre of the steps), rim (width of the rim boards).
 import { axes, panel } from './basis.js';
@@ -10,11 +11,14 @@ import { norm } from '../core/geo.js';
 export const TUB = { S: 45, R: 70, BT: 22, ST: 28, OVER: 23, GOING: 295 };
 const { S, R, BT, ST, OVER, GOING } = TUB, SHELF = 120;
 
-/** One wall in axes A: u along it (its frame runs from u0 to u1), v outwards (0 = outside of the frame), z up. Returns the left sides of the studs. */
-export function tubWall(k, A, { u0, u1, b0, b1, hatch, name }) {
+/**
+ * One wall in axes A: u along it (its frame runs from u0 to u1), v outwards (0 = outside of the frame), z up. ends: leave the
+ * outer boards off, they cover the corner screws (tubCorners). Returns the left sides of the studs.
+ */
+export function tubWall(k, A, { u0, u1, b0, b1, hatch, name, ends = false }) {
   const { b, hf, hw } = k, h = hatch ? hw / 2 : 0;
-  b.begin(name, 'two rails with studs between them; boards screwed from inside');
-  for (const [n, z] of /** @type {[string, number][]} */ ([['Bottom rail', 0], ['Top rail', hf - R]])) A.block(n, '45x70', [u0, -S, z], [u1, 0, z + R], { remark: z ? undefined : 'on a strip of roofing felt on the slab' });
+  b.begin(name, 'two rails with studs between them; boards and rim screwed from inside while it lies flat', { perKind: true });
+  A.block('Bottom rail', '45x70', [u0, -S, 0], [u1, 0, R], { remark: 'on a strip of roofing felt on the slab' });
   const run = (a, c) => { const n = Math.max(1, Math.ceil((c - a - R) / 600)); return Array.from({ length: n + 1 }, (_, i) => a + (i * (c - a - R)) / n); };
   const studs = hatch ? [...run(u0, -h), ...run(h, u1)] : run(u0, u1);
   for (const u of studs) {
@@ -27,16 +31,19 @@ export function tubWall(k, A, { u0, u1, b0, b1, hatch, name }) {
     const m = Math.ceil((hw - 100) / 250);
     for (let i = 0; i <= m; i++) A.screw([-h + 50 + (i * (hw - 100)) / m, -S / 2 + (i % 2 ? 8 : -8), hf - 2 * R], [0, 0, 1], { through: R, receive: R, insertion: 50, type: 'structuralScrew5', label: 'header–top rail (from below)' });
   }
+  A.block('Top rail', '45x70', [u0, -S, hf - R], [u1, 0, hf]);
   const boards = (a, c, z0, z1, part, support) => {
     for (const u of evenLaths(a, c, 95, 8).u) {
+      if (ends && (u < b0 + 1 || u > b1 - 96)) continue;
       A.block(part, '22x95', [u, 0, z0], [u + 95, BT, z1], { visible: part === 'Hatch board' ? undefined : 'front' });
       const [s0, s1] = part === 'Hatch board' ? [-h + 6, h - 6] : [u0, u1], lo = Math.max(u + 22, s0 + 14), hi = Math.min(u + 73, s1 - 14);
       for (const z of support) for (const e of [Math.min(lo, hi - 20), Math.max(hi, lo + 20)]) A.screw([e, z.v, z.z], [0, 1, 0], { through: -z.v, receive: BT, insertion: 15, type: z.v < -30 ? 'structuralScrew5' : 'deckScrew', label: `${part === 'Hatch board' ? 'hatch ledge' : 'rail'}–${part.toLowerCase()} (from inside)` });
     }
   };
   const rails = [{ v: -S, z: R / 2 }, { v: -S, z: hf - R / 2 }], z0 = 20, z1 = hf - 4;
-  if (!hatch) { boards(b0, b1, z0, z1, 'Wall board', rails); b.end(); return studs; }
+  if (!hatch) { boards(b0, b1, z0, z1, 'Wall board', rails); rimBoard(k, A, { u1, studs, ends }); b.end(); return studs; }
   boards(b0, -h - 26, z0, z1, 'Wall board', rails); boards(h + 26, b1, z0, z1, 'Wall board', rails);
+  rimBoard(k, A, { u1, studs, h, ends });
   b.end();
   // hatch: boards on two ledges that fit between the studs; the lower ledge stands on the bottom rail
   b.begin('Hatch', 'boards on two ledges, held by four screws with washers');
@@ -50,21 +57,40 @@ export function tubWall(k, A, { u0, u1, b0, b1, hatch, name }) {
   return studs;
 }
 
-/** Mitred rim, screwed from below through the top rails; rim: width of its boards. */
-export function tubRim({ b, Xo, Yo, hf, rim = SHELF }) {
-  const xo = Xo + BT + OVER, yo = Yo + BT + OVER, xi = xo - rim, yi = yo - rim;
-  b.begin('Rim', 'mitred boards, screwed from below');
-  const cap = (pts, as, L) => b.part({ name: 'Rim board', section: `28x${rim}`, visible: 'upper', poly: pts.map(([x, y]) => [x, y, hf]), n: [0, 0, 1], as, length: L, angleA: 45, angleB: 45, remark: 'mitre 45°, round over the edges; planed side up' });
-  cap([[-xo, -yo], [xo, -yo], [xi, -yi], [-xi, -yi]], [1, 0, 0], 2 * xo); cap([[-xi, yi], [xi, yi], [xo, yo], [-xo, yo]], [1, 0, 0], 2 * xo);
-  cap([[-xo, -yo], [-xi, -yi], [-xi, yi], [-xo, yo]], [0, 1, 0], 2 * yo); cap([[xo, -yo], [xo, yo], [xi, yi], [xi, -yi]], [0, 1, 0], 2 * yo);
-  b.end();
-  const row = (L, at) => { const n = Math.ceil((2 * L - 220) / 400); for (let i = 0; i <= n; i++) for (const e of [-1, 1]) { const [pos] = [at(-L + 110 + (i * (2 * L - 220)) / n + e * 14, e * 9)]; b.screw({ pos, dir: [0, 0, 1], through: R, receive: ST, insertion: 20, type: 'structuralScrew5', label: 'top rail–rim (from below)' }); } };
-  for (const s of [-1, 1]) { row(Xo, (u, e) => [u, s * (Yo - S / 2) + e, hf - R]); row(Yo - S, (u, e) => [s * (Xo - S / 2) + e, u, hf - R]); }
+/** Mitred rim board of one wall, screwed from below through the top rail; over the hatch through holes in the header. */
+function rimBoard({ rim = SHELF, hf }, A, { u1, studs, h = 0, ends }) {
+  const b = A.b, v1 = BT + OVER, v0 = v1 - rim, uo = (ends ? u1 : u1 + S) + v1, ui = uo - rim, L = u1;
+  A.part('Rim board', `28x${rim}`, [[-uo, v1, hf], [uo, v1, hf], [ui, v0, hf], [-ui, v0, hf]], [0, 0, 1], [1, 0, 0], { visible: 'upper', length: 2 * uo, angleA: 45, angleB: 45, remark: 'mitre 45°, round over the edges; planed side up' });
+  const n = Math.ceil((2 * L - 220) / 400), clear = (/** @type {number} */ u) => studs.every((a) => u - 14 > a + R + 12 || u + 14 < a - 12);
+  for (let i = 0; i <= n; i++) {
+    const at = -L + 110 + (i * (2 * L - 220)) / n, u = [0, 30, -30, 50, -50, 70, -70].map((d) => at + d).find((x) => Math.abs(x) < L - 90 && clear(x)) ?? at;
+    for (const e of [-1, 1]) {
+      const under = h > 0 && Math.abs(u) < h + R + 12;
+      if (under) b.hole({ pos: A.p(u + e * 14, -S / 2 + e * 9, hf - 2 * R), dir: [0, 0, 1], d: 12, L: R, label: 'hole Ø12 through the header for a screw of the rim' });
+      A.screw([u + e * 14, -S / 2 + e * 9, hf - R], [0, 0, 1], { through: R, receive: ST, insertion: 20, type: 'structuralScrew5', label: under ? 'top rail–rim (from below, through a hole in the header)' : 'top rail–rim (from below)' });
+    }
+  }
+}
+
+/** Joins the walls round the tub, all from outside: the corner screws, then the boards that cover them (long walls made with `ends`). */
+export function tubCorners({ b, Xo, Yo, Xi, hf }) {
+  for (const s of [-1, 1]) for (const e of [-1, 1]) for (const z of [R + 60, hf / 2, hf - R - 60]) for (const dx of [-9, 9]) b.screw({ pos: [s * (Xi + S / 2) + dx, e * Yo, z + dx], dir: [0, -e, 0], through: S, receive: 600, insertion: 55, type: 'structuralScrew5', label: 'corner: stud–stud (under the corner boards)' });
+  for (const e of [-1, 1]) for (const s of [-1, 1]) {
+    const A = axes(b, { o: [0, e * Yo, 0], v: [0, e, 0] }), u = s * (Xo + BT - 47.5);
+    A.block('Corner board', '22x95', [u - 47.5, 0, 20], [u + 47.5, BT, hf - 4], { remark: 'on last, over the corner screws; it comes off to take the walls apart' });
+    for (const z of [R / 2, hf - R / 2]) for (const du of [14, 55]) A.screw([s * (Xo - du), BT, z], [0, -1, 0], { through: BT, receive: S, insertion: 33, type: 'deckScrew', label: 'corner board–rail (from outside, heads in line)' });
+  }
+}
+
+/** Number of steps below the rim: risers of at most `riser`, unless they then get lower than 185 (the handrail needs a leg to hold on to). */
+function stepsTo(/** @type {number} */ H, riser = 250) {
+  const m = Math.ceil(H / riser);
+  return Math.max(2, (H / m < 185 ? m - 1 : m) - 1);
 }
 
 /** Loose steps against the front: frames of legs and bearers, closed risers and sides, treads of two boards screwed from below. */
 export function tubSteps(k) {
-  const { b, p, Yo, H, xc = 0 } = k, W = p.stepWidth / 2, n = Math.max(2, Math.ceil(H / 250) - 1), r = H / (n + 1), y1 = -Yo - BT - OVER - 6, y0 = y1 - n * GOING;
+  const { b, p, Yo, H, xc = 0 } = k, W = p.stepWidth / 2, n = stepsTo(H, k.riser), r = H / (n + 1), y1 = -Yo - BT - OVER - 6, y0 = y1 - n * GOING;
   const xs = (p.stepWidth > 700 ? [-W + BT, -S / 2, W - BT - S] : [-W + BT, W - BT - S]).map((x) => x + xc), front = (/** @type {number} */ j) => y0 + j * GOING + 25;      // face of the riser of step j (the tread sticks out 25)
   b.newUnit();
   b.begin('Steps', 'loose: you can move them away from the hatch or for cleaning');
@@ -98,7 +124,8 @@ export function tubSteps(k) {
     const z = (j + 1) * r - ST, yt = y0 + j * GOING;
     for (const e of [0, 150]) {
       b.block({ name: 'Step tread', section: '28x145', visible: 'upper', min: [xc - W, yt + e, z], max: [xc + W, yt + e + 145, z + ST], remark: 'round over the front edge (r 5); a strip of grit tape along it' });
-      for (const x of xs) for (const [dx, v] of [[-9, Math.max(yt + e + 28, front(j) + BT + 12)], [9, Math.min(yt + e + 117, (j + 1 < n ? front(j + 1) + BT : y1 - R) - 14)]]) b.screw({ pos: [x + S / 2 + dx, v, z - R], dir: [0, 0, 1], through: R, receive: ST, insertion: 20, type: 'structuralScrew5', label: 'step bearer–tread (from below)' });
+      // the leg stands under the front of the bearer: the screws of the front board come behind it
+      for (const x of xs) for (const [dx, v] of e ? [[0, yt + 178], [0, Math.min(yt + 267, (j + 1 < n ? front(j + 1) + BT : y1 - R) - 14)]] : [[-9, yt + 130], [9, yt + 130]]) b.screw({ pos: [x + S / 2 + dx, v, z - R], dir: [0, 0, 1], through: R, receive: ST, insertion: 20, type: 'structuralScrew5', label: 'step bearer–tread (from below)' });
     }
   }
   b.end();
@@ -115,5 +142,9 @@ function handrail({ b, xc = 0 }, { W: half, n, r, y1, front }) {
   b.part({ name: 'Handrail', section: '45x70', poly: [[W - S, e0, top(e0) - h], [W - S, e1, top(e1) - h], [W - S, e1, top(e1)], [W - S, e0, top(e0)]], n: [1, 0, 0], as: norm([0, 1, k]), remark: 'round over the top (r 15) and both ends' });
   for (const y of [ya, yb]) for (const [dy, dz] of [[24, -h * 0.65], [68, -h * 0.4]]) b.screw({ pos: [W - S, y + dy, top(y + dy) + dz], dir: [1, 0, 0], through: S, receive: S, insertion: 35, type: 'structuralScrew5', label: 'handrail–post (from inside)' });
   b.end();
-  for (const [y, zs] of /** @type {[number, number[]][]} */ ([[ya + BT + 47, [46, r - ST - 44]], [y1 - R / 2, [150, n * r - ST - 100]]])) for (const z of zs) b.bolt({ pos: [W + S, y, z], dir: [-1, 0, 0], clamp: 2 * S + BT, d: 10, label: 'handrail post–side board–leg' });
+  // the lower bolt in the leg of the first step, the upper one in its bearer; clear of the screws of the risers that cross them
+  const leg = r - ST - R, risers = b.fastening.filter((/** @type {any} */ f) => f.label?.startsWith('step leg–riser board')).map((/** @type {any} */ f) => f.pos[2]);
+  const clear = (/** @type {number} */ z, /** @type {number} */ lo, /** @type {number} */ hi) => Array.from({ length: 41 }, (_, i) => z + (i % 2 ? -1 : 1) * Math.ceil(i / 2)).find((q) => q >= lo && q <= hi && risers.every((/** @type {number} */ s) => Math.abs(s - q) > 18)) ?? z;
+  const low = clear(46, 45, leg - 40), high = clear(r - ST - 44, leg + 17, r - ST - 43);
+  for (const [y, zs] of /** @type {[number, number[]][]} */ ([[ya + BT + 47, [low, high]], [y1 - R / 2, [150, n * r - ST - 100]]])) for (const z of zs) b.bolt({ pos: [W + S, y, z], dir: [-1, 0, 0], clamp: 2 * S + BT, d: 10, label: 'handrail post–side board–leg' });
 }

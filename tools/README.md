@@ -21,7 +21,10 @@ see [CLAUDE.md](../CLAUDE.md). Browser tools and texts run in English; `UI_LANG=
 | `node tools/review.mjs sideboard --variant "columns=4"` | sweep, images and UI test of one design → `tools/out/` |
 | `node tools/images.mjs sideboard ["columns=4"]` | only its images (3D from 4 sides, drawings) and UI test |
 | `node tools/closeup.mjs id …` · `node tools/manual.mjs id ["a=1"]` | close-ups · manual pages as PNG |
-| `node tools/visible.mjs` · `node tools/longscrews.mjs` · `node tools/clashes.mjs [<id> …]` · `node tools/corrections.mjs` | screw heads outside · screws through a high rail · screws and bolts that run into a bolt · designs that lean on the corrections (all should be 0; at the defaults `tests/corrections.test.mjs` keeps it so) |
+| `node tools/reach.mjs [<id> …]` · `node tools/dowels.mjs [<id> …]` | screws whose head lies behind a part of an earlier step of the picture manual (`tests/reach.test.mjs`) · screws that run into a dowel (`tests/furniture.test.mjs`) |
+| `node tools/crossings.mjs [<id> …] [--variants]` | screws that run into each other and found no free place (`tests/crossings.test.mjs`); `analysis/spread.js` moves the others a few mm aside after building |
+| `node tools/visible.mjs` · `node tools/longscrews.mjs` · `node tools/clashes.mjs [<id> …]` · `node tools/shortbites.mjs [<id> …]` · `node tools/corrections.mjs` | screw heads outside · screws through a high rail · screws and bolts that run into a bolt · screws that hold too little in the part behind (`tests/screwBite.test.mjs`) · designs that lean on the corrections (all should be 0; at the defaults `tests/corrections.test.mjs` keeps it so) |
+| `node tools/swing.mjs [<id> …] [--variant "a=1&b=2"] [--all]` | turns every door, window, lid and hatch about its hinge axis and reports what it runs into (`tests/swing.test.mjs`) |
 | `npm run gallery [-- id …]` | gallery images and page (`--page`: page only) |
 | `npm run pages [-- --check]` | the pages for search engines (`index.html`, `en/`, `nl/`, `sv/`, `sitemap.xml`); also after a change to one of their designs, a price or a translation |
 | `npm run vendor [-- --check]` | copy the browser libraries from `node_modules` and set the import map hash |

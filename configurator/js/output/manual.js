@@ -46,6 +46,16 @@ function hardwareLine({ n, pair }, label, per) {
   return per > 1 ? (each ? vt('{what} (each)', { what: text }) : vt('{what} (total)', { what: text })) : text;
 }
 
+/** An assembly without wood (a bought ladder): a step of its own, after the last part made before it. */
+function woodless(steps, perGroup, groupFrom, idx) {
+  for (const [g, list] of perGroup) {
+    if (steps.some((s) => s.kind === 'group' && s.parts.some((d) => groupFrom(d) === g))) continue;
+    const before = (s) => s.parts.some((d) => idx.get(d) < g.start), k = steps.findLastIndex(before);
+    if (k < 0) continue;
+    steps.splice(k + 1, 0, { kind: 'hardware', name: mark([vt('{what}: fit {list}', { what: vt(basis(g.name)), list: [...new Set(list.filter((d) => !d.hardware.shape).map((d) => vt(d.hardware.label)))].join(', ') }).slice(0, 160)])[0], parts: steps.slice(0, k + 1).flatMap((s) => (s.kind === 'hardware' || s.kind === 'place' ? [] : s.parts)), hardware: list, count: 1, names: new Set() });
+  }
+}
+
 export function makeSteps(res) {
   const m = res.model, parts = woodParts(m);
   // top-level assemblies, with their range in the order they were made (first to last shape)
@@ -104,8 +114,11 @@ export function makeSteps(res) {
     // an assembly that is made first (e.g. a glued top: let the glue dry) but goes on top: keep it apart and place it at the end
     const zMin = Math.min(...steps[0].parts.flatMap((d) => [...d.lower, ...d.upper].map((p) => p[2])));
     const rest = steps.slice(1).flatMap((x) => x.parts);
-    if (rest.length && rest.every((d) => d.middle[2] < zMin)) { steps[0].separate = true; steps.push({ kind: 'place', name: `${steps[0].name} places`, parts: steps[0].parts, names: new Set() }); }
+    if (rest.length && !steps[0].group.apart && rest.every((d) => d.middle[2] < zMin)) { steps[0].separate = true; steps.push({ kind: 'place', name: `${steps[0].name} places`, parts: steps[0].parts, names: new Set() }); }
   }
+  // an assembly made apart by choice: built on its own, placed when everything else stands (the bolts come then)
+  const apart = steps.filter((s) => s.group?.apart);
+  if (apart.length) { for (const s of apart) s.separate = true; steps.push({ kind: 'place', name: `${apart[0].name} places`, parts: apart.flatMap((s) => s.parts), names: new Set() }); }
   // too many steps: merge the smallest pair of adjacent loose steps, at most `design.stepKinds` kinds of parts together
   while (steps.length > MAX_STEPS) {
     let best = -1, bestN = Infinity;
@@ -124,10 +137,13 @@ export function makeSteps(res) {
   // assembly with several kinds of parts: sub-steps per kind (boards → ledges → braces)
   for (let k = 0; k < steps.length; k++) {
     const g = steps[k];
-    if (g.kind !== 'group' || g.separate) continue;
-    const names = [...new Set(g.parts.map((d) => basis(d.name)))];
-    if (names.length < 2 || (names.length > 5 && !g.group.perKind)) continue;
-    const sub = names.map((nm, i) => ({ ...g, name: `${basis(g.name)}: ${nm.toLowerCase()}`, parts: g.parts.filter((d) => basis(d.name) === nm), insideGroup: g.parts.filter((d) => names.indexOf(basis(d.name)) < i), part: i + 1, nParts: names.length }));
+    if (g.kind !== 'group' || (g.separate && !g.group.apart)) continue;
+    const names = [...new Set(g.parts.map((d) => basis(d.name)))], go = g.group.together;
+    if (go === true || names.length < 2 || (names.length > 5 && !g.group.perKind && !go)) continue;
+    // what has to be glued in one go is one sub-step, where its first kind stands
+    const at = new Map(names.map((nm) => [nm, go?.includes(nm) ? names.find((q) => go.includes(q)) : nm])), lead = names.filter((nm) => at.get(nm) === nm);
+    const turn = (d) => lead.indexOf(at.get(basis(d.name)));
+    const sub = lead.map((nm, i) => ({ ...g, name: `${basis(g.name)}: ${names.filter((q) => at.get(q) === nm).map((q) => q.toLowerCase()).join(' + ')}`, parts: g.parts.filter((d) => turn(d) === i), insideGroup: g.parts.filter((d) => turn(d) < i), part: i + 1, nParts: lead.length }));
     steps.splice(k, 1, ...sub);
     k += sub.length - 1;
   }
@@ -160,6 +176,7 @@ export function makeSteps(res) {
     const what = vt(basis(g.name).replace(/:.*$/, '')), list = kinds.map((x) => vt(x)).join(', ');
     steps.splice(k + 1, 0, { kind: 'hardware', name: mark([(sch ? vt('Hang {what}: {list}', { what, list }) : vt('{what}: fit {list}', { what, list })).slice(0, 160)])[0], parts: every, hardware: bsl, count: g.count, names: new Set() });
   }
+  woodless(steps, perGroup, groupFrom, idx);
   const stepFrom = new Map();
   steps.forEach((s, k) => { if (s.kind !== 'place' && s.kind !== 'hardware') s.parts.forEach((d) => stepFrom.set(d, k)); });
   // give each fastening to the step of the last placed part it goes through
@@ -173,11 +190,11 @@ export function makeSteps(res) {
     const sl = key(b);
     if (!sl || !b.pos || !b.dir) continue;
     const L = b.L ?? b.clamp ?? 0;
-    let k = -1, separate = false;
-    for (let t = 1; t < L; t += 4) { const p = add(b.pos, mul(b.dir, t)); for (const d of near.candidates(p)) if (stepFrom.has(d) && inside(d, p)) { const sk = stepFrom.get(d); k = Math.max(k, sk); if (steps[sk].separate) separate = true; } }
+    let k = -1, separate = false, rest = false;
+    for (let t = 1; t < L; t += 4) { const p = add(b.pos, mul(b.dir, t)); for (const d of near.candidates(p)) if (stepFrom.has(d) && inside(d, p)) { const sk = stepFrom.get(d); k = Math.max(k, sk); if (steps[sk].separate) separate = true; else rest = true; } }
     if (k < 0) continue;
     // if it connects the separately made assembly with the rest, it belongs to placing it
-    if (separate && k !== steps.findIndex((x) => x.separate)) k = steps.findIndex((x) => x.kind === 'place');
+    if (separate && rest) k = steps.findIndex((x) => x.kind === 'place');
     const s = steps[k], e = s.fix.get(sl.k) ?? { ...sl, n: 0 };
     e.n++; s.fix.set(sl.k, e); s.items.push({ ...sl, pos: b.pos, dir: b.dir, Lw: L });
     if (/glue/i.test(b.label ?? '')) s.glueLine = true;
@@ -429,7 +446,7 @@ export function makeManual(res, options) {
         const parts = vb([...(s.insideGroup ?? []), ...s.parts]), sParts = vb(s.parts), insideG = vb(s.insideGroup ?? []);
         const hit = (e) => parts.some((d) => inside(d, add(e.pos, mul(e.dir, 3)), 0.5));
         const rep2 = s.items.find((e) => e.kind === 'bolt' && hit(e)) ?? s.items.find(hit);
-        const small = !s.deferred && (!s.part || s.part === s.nParts) && placed.length;
+        const small = !s.deferred && !s.separate && (!s.part || s.part === s.nParts) && placed.length;
         o += iso(parts, sParts, { x: x + 2, y: y + 18, w: cw - 4, h: chh - (small ? 48 : 18) - lowerPart }, {
           na: (map) => (insideG.length ? arrows(map, insideG, sParts, [x, y, cw, chh]) : '') + weldLines(map, s.example ? { welds: s.welds?.filter((w) => parts.some((d) => inside(d, mul(add(w.p1, w.p2), 0.5), 1.5))) } : s) + (rep2 ? detailCircle(parts, rep2, map, { cx: x + cw - 18, cy: y + 33, freshId }) : ''),
         });

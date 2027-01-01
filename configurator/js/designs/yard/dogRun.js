@@ -9,7 +9,7 @@ import { distributeBoards } from '../../blocks/distribute.js';
 import { dogHut } from '../../blocks/dogHut.js';
 import { DOG_SIZES } from '../../blocks/dogSizes.js';
 import { framedPanelDoor } from '../../blocks/door.js';
-import { DEEP, eavesMesh, endWall, longWall, mesh, PH, rafter, roof, S, SLOPE, Z0 } from '../../blocks/meshRun.js';
+import { DEEP, doorBatten, eavesMesh, endWall, longWall, mesh, PH, rafter, roof, S, SLOPE, Z0 } from '../../blocks/meshRun.js';
 import { translated } from '../../blocks/moveTo.js';
 import { finishParameter, fixMatParameter, number, snowParameter, windParameter, WIND_QP } from '../../blocks/parameters.js';
 import { reportPermit } from '../../blocks/permit.js';
@@ -87,10 +87,13 @@ function ties(k) {
 /** Door on the inside of its studs: a dog that jumps against it pushes it shut. */
 function door(k) {
   const { b, L } = k, A = axes(b, { o: [L - DEEP, 0, 0], u: [0, 1, 0], v: [-1, 0, 0] }), x = L - DEEP;
-  const u0 = -DOOR / 2 - 30, u1 = DOOR / 2 + 30, z0 = Z0 + 5, z1 = Z0 + DOOR_TOP + 30;
+  const u0 = -DOOR / 2 - 15, u1 = DOOR / 2 + 30, z0 = Z0 + 5, z1 = Z0 + DOOR_TOP + 30;
+  b.begin('Batten beside the opening', 'beside the door, as thick as the door: for the hinges');
+  doorBatten(k, { x, out: -1, s: -1, edge: u0, z1, half: DOOR / 2 });
+  b.end();
   b.begin('Door', 'braced frame with mesh on the inside; it opens inwards and shuts against the door studs');
   const { rails } = framedPanelDoor(A, { u0, u1, z0, z1, v: 0, size: '45x70' });
-  for (const [r0, r1] of rails) b.hardware({ id: 'teeHinge', pos: A.p(u0 + 150, S, (r0 + r1) / 2), n: [-1, 0, 0], as: [0, 1, 0], hingeAxis: [0, 0, 1], pin: A.p(u0, S, (r0 + r1) / 2), size: [300, 40, 3], label: 'T-hinge', explanation: 'door: short leaf round the corner onto the door stud' });
+  for (const [r0, r1] of rails) b.hardware({ id: 'teeHinge', pos: A.p(u0 + 150, S, (r0 + r1) / 2), n: [-1, 0, 0], as: [0, 1, 0], hingeAxis: [0, 0, 1], pin: A.p(u0, S, (r0 + r1) / 2), size: [300, 40, 3], label: 'T-hinge', explanation: 'door: short leaf on the batten beside it' });
   const zm = (rails[1][0] + rails[1][1]) / 2;
   b.hardware({ id: 'towerBolt', pos: [x, DOOR / 2 - 45, zm], n: [1, 0, 0], as: [0, 1, 0], size: [70, 30, 8], label: 'sliding bolt', explanation: 'on the outside of the middle rail; it slides into a hole Ø12 in the door stud' });
   b.hardware({ id: 'pullHandle', pos: [x, DOOR / 2 - 20, zm + 190], n: [1, 0, 0], as: [0, 0, 1], size: [150, 25, 4], label: 'handle', explanation: 'outside, to pull the door shut' });
@@ -190,7 +193,9 @@ function report(k) {
   b.bending({ name: 'Stud (dog of 60 kg jumps against the mesh)', L: p.height - 2 * S, t: DEEP, w: S, P: 550 });
   const up = Math.max(0, WIND_QP[p.wind] * 1.3 * m2 * 1.5 - 0.9 * 1.2), each = Math.round((up * 100) / (2 * xsRoof.length)), wide = each > 90;
   if (each > 180) b.message('error', 'The wind lifts this roof more than the footings hold: choose a narrower run or a more sheltered place.');
-  b.article('concreteFooting', (wide ? 4 : 2) * xsRoof.length + 2 * k.xsTie.length, wide ? 'two sets of concrete per stud under the roof, one under the studs with a cross tie; top 50 mm above the ground' : 'under the studs that carry the roof or a cross tie, top 50 mm above the ground');
+  if (wide) b.article('concreteBag', 4 * 2 * xsRoof.length, 'holes Ø300 under the studs, no form tube; top 50 mm above the ground');
+  const tubes = (wide ? 0 : 2 * xsRoof.length) + 2 * k.xsTie.length;
+  if (tubes) b.article('concreteFooting', tubes, wide ? 'under the studs with a cross tie, top 50 mm above the ground' : 'under the studs that carry the roof or a cross tie, top 50 mm above the ground');
   const area = ((L - 2 * DEEP) * (W - 2 * DEEP)) / 1e6;
   b.infoLine('Outside dimension (L × W × H)', `${k.x1 > L ? k.x1 - k.x0 : L - k.x0} × ${Math.round(k.y1 - k.y0)} × ${Math.round(zr(k.y0) + k.hv + PH + 20)} mm (frames ${L} × ${W} mm)`);
   b.infoLine('Area inside the mesh', template('{m2} m²; the rules ask {need} m² for {n} of this height (house and look-out count)', { m2: area.toFixed(1), need, n: n === 1 ? '1 dog' : '2 dogs' }));
@@ -229,8 +234,8 @@ function sizes(k) {
   b.step('Make the two long walls flat on the ground: rails, studs, halfway rails and braces. Screw the ground anchors with a bolt through the lowest hole to the studs and stand the walls over the holes on temporary struts.');
   b.step('Fit the two end walls between them, check for square and level, fill the holes with concrete round the ground anchors and let it harden for a week.');
   b.step('Lay the rafters and cross ties over the studs, then the purlins and the roof sheet.');
-  b.step('Build the dog house: floor, walls, inner wall, then the roof that lifts off. Set it level on slabs under the roof, before the door end is closed.');
+  b.step('Build the dog house: floor, walls, inner wall, then the roof that lifts off. Build it in its place under the run roof, level on slabs: whole it does not go through the door.');
   b.step('Lay the joists of the timber floor on slabs, screw the boards on and build the look-out on it.');
   b.step('Staple the mesh on the inside of the frames, overlap the rolls by one mesh and close the strips under the roof. Fold no sharp ends inwards.');
-  b.step('Hang the door on the inside of its studs, drill the hole for the bolt and fit both handles. Lay the strip against digging and fill the run with gravel up to the bottom rail.');
+  b.step('Screw the batten for the hinges beside the door opening, over the mesh. Hang the door on the inside of its studs, drill the hole for the bolt and fit both handles. Lay the strip against digging and fill the run with gravel up to the bottom rail.');
 }

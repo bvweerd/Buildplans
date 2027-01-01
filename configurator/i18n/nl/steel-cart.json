@@ -1,5 +1,4 @@
 {"round the top corners":"bovenhoeken afronden",
-"screwed from below through the rails":"van onderaf door de binders geschroefd",
 "Collar upstand (zinc)":"Opstand kraag (zink)",
 "zinc":"zink",
 "about the height of your hand with the arm hanging":"ongeveer de hoogte van je hand met hangende arm",
@@ -29,7 +28,6 @@
 "Grind the mill scale, oil and any paint off to bare metal for {0} mm beside every weld.":"Slijp walshuid, olie en verf naast elke las over {0} mm weg tot op het blanke metaal.",
 "Grind, degrease, prime and paint with two coats of metal paint.":"Slijp, ontvet, grond en verf met twee lagen metaallak.",
 "hole Ø{0} for the floor anchor":"gat Ø{0} voor het vloeranker",
-"hole Ø{0} for the wall screw":"gat Ø{0} voor de muurschroef",
 "hole Ø{0} in the lower wall":"gat Ø{0} in de onderwand",
 "in the open ends of the tubes":"in de open uiteinden van de kokers",
 "It rusts brown":"Het roest bruin",
@@ -48,7 +46,6 @@
 "the box holds {0} litres":"de bak bevat {0} liter",
 "The timber comes on only after welding and painting.":"Het hout gaat er pas op na het lassen en verven.",
 "two arms with the grip between them":"twee armen met de greep ertussen",
-"under the screw heads in the slots":"onder de schroefkoppen in de sleufgaten",
 "washer under the head":"ring onder de kop",
 "Weld on the legs, the uprights and the handle.":"Las de poten, de staanders en de handgreep eraan.",
 "Weld outdoors or with good ventilation, away from timber, sawdust and solvents, with a mask, gloves and cotton clothes.":"Las buiten of met goede ventilatie, uit de buurt van hout, zaagsel en oplosmiddelen, met een laskap, handschoenen en katoenen kleding.",
@@ -66,4 +63,5 @@
 "to practise":"om te oefenen",
 "holes Ø{0} at {1} and {2} mm from the lower end":"gaten Ø{0} op {1} en {2} mm van de onderkant",
 "Moving it with full load":"Verplaatsen met volle lading",
-"under the long rails":"onder de langsregels"}
+"under the long rails":"onder de langsregels",
+"under the long rails, {0} mm is comfortable.":"onder de langsregels, {0} mm zit prettig."}

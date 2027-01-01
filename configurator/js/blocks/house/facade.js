@@ -1,5 +1,6 @@
 // Outside of the timber-framed buildings: battens (ventilated gap), horizontal ytterpanel and corner boards.
 import { clip, distribution, partsAlong } from '../basis.js';
+import { inside } from '../../core/geo.js';
 import { lengths, RIDGE } from './common.js';
 
 /**
@@ -56,7 +57,9 @@ function clothe(c, A, u0, u1, open, { facade = null, supports = [] } = {}) {
       for (const dz of [...aside, 0, 10, -10, 18, -18]) { runs = search(zc + dz); zz = zc + dz; if (runs.length) break; }
       for (const r of runs) {
         const n = Math.max(1, Math.round((r.u1 - r.u0) / 400));
-        for (let i = 0; i < n; i++) A.screw([r.u0 + ((i + 0.5) * (r.u1 - r.u0)) / n, -tF, zz], [0, 1, 0], { through: tP, receive: 40, insertion: 30, type: 'deckScrew', label: 'cladding board–rail (countersunk)' });
+        // under the eaves a rafter tail can hang in the way of the drill: then just beside it
+        const open = (u) => !b.parts.some((d) => d.name === 'Roof rafter' && inside(d, A.p(u, -tF - 70, zz), 5)), beside = (u) => [u, u - 40, u + 40].find((x) => x > r.u0 && x < r.u1 && open(x)) ?? u;
+        for (let i = 0; i < n; i++) A.screw([beside(r.u0 + ((i + 0.5) * (r.u1 - r.u0)) / n), -tF, zz], [0, 1, 0], { through: tP, receive: 40, insertion: 30, type: 'deckScrew', label: 'cladding board–rail (countersunk)' });
       }
     }
   }

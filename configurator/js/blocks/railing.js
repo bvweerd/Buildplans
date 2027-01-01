@@ -27,12 +27,20 @@ function balusters(a, c, bw = BW) {
  * u: extent of the rails; posts: centres; capping: { u: [a, c] on the line v = 0, mitre: [at a, at c] }
  * bolts: heights of the two bolts through post and rim; foot: underside of the posts.
  */
-export function straightRailing(A, { z, h, u: [ua, uc], posts, capping, bolts, foot }) {
-  const b = A.b, zT = z + h - 45, rails = [[z + 45, 'Bottom railing rail'], [zT - RH, 'Top railing rail']];
+export function straightRailing(A, o) { railingPosts(A, o); railingFilling(A, o); }
+
+/** Only the posts: on a deck they go on before the boards, while the nuts inside the rim can still be reached. */
+function railingPosts(A, { z, h, posts, bolts, foot }) {
+  const b = A.b, zT = z + h - 45;
   for (const c of posts) {
     A.block('Railing post', '95x95', [c - PW / 2, 0, foot], [c + PW / 2, PW, zT], { remark: 'underside bevelled outwards (drip edge)' });
     for (const zb of bolts) b.bolt({ pos: A.p(c, PW, zb), dir: A.d(0, -1, 0), clamp: PW + RT, d: 12, label: 'railing post–rim (large washer inside)' });
   }
+}
+
+/** Rails, balusters and capping board on posts that stand. */
+function railingFilling(A, { z, h, u: [ua, uc], posts, capping }) {
+  const b = A.b, zT = z + h - 45, rails = [[z + 45, 'Bottom railing rail'], [zT - RH, 'Top railing rail']];
   const upright = [];
   for (const [z0, name] of rails) {
     A.block(name, '45x70', [ua, -RT, z0], [uc, 0, z0 + RH]);
@@ -45,7 +53,7 @@ export function straightRailing(A, { z, h, u: [ua, uc], posts, capping, bolts, f
   for (let i = 0; i < faces.length; i += 2) for (const x of balusters(faces[i], faces[i + 1])) {
     A.block('Baluster', '28x45', [x, 0, z + 30], [x + BW, BT, zT]);
     upright.push(x + BW / 2);
-    for (const [z0] of rails) for (const d of [-1, 1]) b.screw({ pos: A.p(x + BW / 2 + d * 7, -RT, z0 + RH / 2 + d * 14), dir: A.d(0, 1, 0), through: RT, receive: BT, insertion: 15, type: 'structuralScrew5', label: 'railing rail–baluster (from inside)' });
+    for (const [z0] of rails) for (const d of [-1, 1]) b.screw({ pos: A.p(x + BW / 2 + d * 7, -RT + 5, z0 + RH / 2 + d * 14), dir: A.d(0, 1, 0), through: RT - 5, receive: BT, insertion: 20, type: 'structuralScrew5', label: 'railing rail–baluster (from inside, head 5 mm deep)' });
   }
   // capping board, mitred at a corner; screwed from below through the top rail
   const { u: [ca, cc], mitre: [ma, mc] } = capping;
@@ -101,7 +109,9 @@ export function stairRailing(A, S, { v, side, h, top, baluster = '28x45', cleat 
   const faces = [...posts.flatMap((c) => [c - PW / 2, c + PW / 2]), top.u];
   for (let j = 1; j + 1 < faces.length; j += 2) for (const u of balusters(faces[j], faces[j + 1], BW)) {
     slab('Stair baluster', baluster, u, u + BW, (x) => nose(x) + 25, (x) => nose(x) + h - 35, 0, BT, [0, 0, 1], { angleA: phi, angleB: phi, remark: 'ends sawn along the slope; 35 mm below the top of the handrail, so a hand fits round it' });
-    for (const [zf] of zs) for (const d of [-1, 1]) b.screw({ pos: A.p(u + BW / 2 + d * (indoors ? 8 : 7), V(-RT), zf(u + BW / 2) + high / 2 - (zf === zs[1][0] ? 10 : 0) + d * 14), dir: A.d(0, side, 0), through: RT, receive: BT, insertion: 15, type: 'structuralScrew5', label: 'stair rail–baluster (from inside)' });
+    // thin balusters indoors: glue does the work, outdoors the head goes 5 mm deep for 20 mm of hold
+    const deep = indoors ? 0 : 5;
+    for (const [zf] of zs) for (const d of [-1, 1]) b.screw({ pos: A.p(u + BW / 2 + d * (indoors ? 8 : 7), V(-RT + deep), zf(u + BW / 2) + high / 2 - (zf === zs[1][0] ? 10 : 0) + d * 14), dir: A.d(0, side, 0), through: RT - deep, receive: BT, insertion: 15 + deep, type: 'structuralScrew5', label: indoors ? 'stair rail–baluster (from inside, + glue)' : 'stair rail–baluster (from inside, head 5 mm deep)' });
   }
 }
 
@@ -109,18 +119,18 @@ export function stairRailing(A, S, { v, side, h, top, baluster = '28x45', cleat 
  * Railing round a deck x0 … x1, y0 (front) … y1 (rear, open: the house), top at H, with an opening in the front for a stair.
  * opening: [xa, xb] (outside of the stringers) or null; sides: { left, right, front }; joists: x of the joists, taken: more x the
  * bolts have to clear; axesOf(o, u, v) makes axes. Returns per side of the opening the end for stairRailing: { u beyond the
- * rim, post beyond the rim }.
+ * rim, post beyond the rim }, the noggings beside the posts, and posts() and filling(), to call before and after the boards.
  */
 export function deckRailing(b, axesOf, { x0, x1, y0, y1, H, h, zj, jh, opening = null, sides, joists }) {
   const bolts = [zj + 40, zj + jh - 40], foot = zj - 35, z = H;
   const flush = opening ? [opening[0] < x0 + 1, opening[1] > x1 - 1] : [false, false];
   const front = sides.front ? (opening ? [[x0, opening[0], !flush[0], 0], [opening[1], x1, !flush[1], 1]].filter((s) => s[2]) : [[x0, x1, true, 2]]) : [];
-  const F = axesOf([0, y0, 0], [1, 0, 0], [0, -1, 0]);
+  const F = axesOf([0, y0, 0], [1, 0, 0], [0, -1, 0]), runs = [], corners = [];
   for (const [a, c, , kind] of front) {
     const atLeft = kind !== 1 && sides.left, atRight = kind !== 0 && sides.right;            // ends in a corner of the deck
     const pa = kind === 1 ? a + PW / 2 : a + 75, pc = kind === 0 ? c - PW / 2 : c - 75;
     const posts = spread(pa, pc, FIELD - 60).map((x, i, l) => (i === 0 || i === l.length - 1 ? x : moveClear(x, joists, 38)));
-    straightRailing(F, { z, h, u: [a, c], posts, bolts, foot, capping: { u: [a, c], mitre: [atLeft, atRight] } });
+    runs.push([F, { z, h, u: [a, c], posts, bolts, foot, capping: { u: [a, c], mitre: [atLeft, atRight] } }]);
   }
   const noggings = [];
   for (const s of [-1, 1]) {
@@ -129,13 +139,13 @@ export function deckRailing(b, axesOf, { x0, x1, y0, y1, H, h, zj, jh, opening =
     const S = axesOf([x, 0, 0], [0, 1, 0], [s, 0, 0]);
     const posts = spread(y0 + 105, y1 - 105, FIELD);
     const ua = hasFront ? y0 + RT : y0 + 105;
-    straightRailing(S, { z, h, u: [ua, y1], posts, bolts, foot, capping: { u: [hasFront ? y0 : y0 + 105 - PW / 2, y1], mitre: [hasFront, false] } });
-    if (hasFront) for (const [z0] of [[z + 45], [z + h - 45 - RH]]) for (const dz of [-18, 18]) b.screw({ pos: [x - s * RT / 2, y0, z0 + RH / 2 + dz], dir: [0, 1, 0], through: RT, receive: 300, insertion: 55, type: 'structuralScrew5', label: 'corner of the railing rails' });
+    runs.push([S, { z, h, u: [ua, y1], posts, bolts, foot, capping: { u: [hasFront ? y0 : y0 + 105 - PW / 2, y1], mitre: [hasFront, false] } }]);
+    if (hasFront) corners.push(() => { for (const [z0] of [[z + 45], [z + h - 45 - RH]]) for (const dz of [-18, 18]) b.screw({ pos: [x - s * RT / 2, y0, z0 + RH / 2 + dz], dir: [0, 1, 0], through: RT, receive: 300, insertion: 55, type: 'structuralScrew5', label: 'corner of the railing rails' }); });
     noggings.push(...posts.map((y, i) => ({ side: s, y: i === posts.length - 1 ? y - 30 - RT : y + 30 })));
   }
   b.bending({ name: 'Railing post (50 kg per metre on the top rail)', L: h + H - zj - jh + 40, t: PW, w: PW, P: 0.5 * FIELD, kind: 'cantilever', consequence: 'high' });
   b.bending({ name: 'Top railing rail (100 kg leaning on it)', L: FIELD, t: RH, w: RT, n: 1, P: 1000, consequence: 'low' });
-  return { flush, noggings };
+  return { flush, noggings, posts: () => runs.forEach(([A, o]) => railingPosts(A, o)), filling: () => { runs.forEach(([A, o]) => railingFilling(A, o)); corners.forEach((f) => f()); } };
 }
 
 /** Rules for the railing, for the messages. */

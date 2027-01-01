@@ -26,7 +26,7 @@ function bottomRail(c, A, { u0, u1, open, regPos, ld }) {
 function opening(c, A, o, { regPos, ld, stud, zb0 }) {
   const { ts, ws, zV, hOv, KV, slab } = c, zs1 = zV + ts, mid = ws / 2;
   const jacks = o.jacks ?? 1, plies = o.plies ?? 2, hO = o.hO ?? hOv(o.u1 - o.u0), zLow0 = zV + o.z0, zLow1 = zV + o.z1, zh1 = zLow1 + hO;
-  const floor = o.kind !== 'window' && !slab && !o.hO, foot = floor ? { lowerThrough: 28, lowerName: 'floor' } : {}, k = jacks * ts;
+  const floor = o.kind !== 'window' && !slab && !o.hO, foot = floor ? { lowerName: 'floor' } : {}, k = jacks * ts;
   // full studs and cripple studs (up to the lintel)
   for (const sd of [-1, 1]) {
     const edge = sd < 0 ? o.u0 : o.u1, at = (i) => (sd < 0 ? edge - (i + 1) * ts : edge + i * ts), su = at(jacks);
@@ -86,7 +86,9 @@ export function wall(c, name, A, u0, u1, open) {
     A.block(name2, size, [su, 0, za], [su + ts, ws, zc], KV);
     ld.push({ u0: su, u1: su + ts, z0: za, z1: zc });
     const at = (dv, run) => [run ? besideJoint(su + 22.5, run) : su + 22.5, opts.vs ? opts.vs[dv < 0 ? 0 : 1] : mid + dv];
-    if (opts.lower !== false) for (const dv of [-25, 25]) A.screw([...at(dv), za - (opts.lowerThrough ?? ts)], [0, 0, 1], { through: opts.lowerThrough ?? ts, receive: zc - za, insertion: 60, type: kskr((opts.lowerThrough ?? ts) + 60), label: `${name2.toLowerCase()}–${opts.lowerName ?? 'bottom rail'} (from below)` });
+    // beside a door the stud stands on the floor boards: at an angle from inside and outside, nobody gets under them any more
+    if (opts.lowerName === 'floor') for (const [v, d] of [[0, 1], [ws, -1]]) A.screw([su + 22.5, v, za + 28], [0, d * 0.342, -0.94], { through: 30, receive: 29, insertion: 20, type: 'structuralScrew5', label: `${name2.toLowerCase()}–floor (at an angle)` });
+    else if (opts.lower !== false) for (const dv of [-25, 25]) A.screw([...at(dv), za - (opts.lowerThrough ?? ts)], [0, 0, 1], { through: opts.lowerThrough ?? ts, receive: zc - za, insertion: 60, type: kskr((opts.lowerThrough ?? ts) + 60), label: `${name2.toLowerCase()}–${opts.lowerName ?? 'bottom rail'} (from below)` });
     if (opts.upper !== false) {
       const joint = !opts.upperName && lower.length > 1 && Math.abs(su + 22.5 - lower[0][1]) < 1;
       for (const run of joint ? lower : [null]) for (const dv of [-25, 25]) A.screw([...at(dv, run), zc + (opts.upperThrough ?? ts)], [0, 0, -1], { through: opts.upperThrough ?? ts, receive: zc - za + (opts.into ?? 0), insertion: 60, type: kskr((opts.upperThrough ?? ts) + 60), label: `${opts.upperName ?? 'top rail'}–${name2.toLowerCase()}` });

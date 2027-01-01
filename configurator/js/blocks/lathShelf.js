@@ -11,10 +11,12 @@ export const LATH_HIGH = 45;
  * v: [front, rear] of the lath; at: middles (v) of the posts; rip: real height when the lath is ripped; receive: depth of the posts;
  * pair(k): height of the screws k = −1 and 1 from the middle of the lath (default one diagonal).
  */
-export function postLath(A, { name = 'Shelf lath', size = '22x95', rip = undefined, u, s, z, v: [v0, v1], at, receive = 45, label = 'shelf lath–post (+ glue)', remark = 'front end bevelled', insertion = 20 }) {
+export function postLath(A, { name = 'Shelf lath', size = '22x95', rip = undefined, u, s, z, v: [v0, v1], at, receive = 45, label = 'shelf lath–post (+ glue)', remark = 'front end bevelled', insertion = 20, later = false }) {
   const { t, w } = parseSize(size), h = rip ?? w, x = s < 0 ? u : u - t;
   A.block(name, size, [x, v0, z - h], [x + t, v1, z], { chamfer: { direction: A.d(0, -1, -1), size: 20 }, remark, ...(rip ? { rip } : {}) });
-  for (const v of at) for (const k of [-1, 1]) A.screw([s < 0 ? u + t : u - t, v + k * 9, z - h / 2 + s * k * (h > 60 ? 20 : 9)], [s, 0, 0], { through: t, receive, insertion, type: 'woodScrew', label });
+  const fix = () => { for (const v of at) for (const k of [-1, 1]) A.screw([s < 0 ? u + t : u - t, v + k * 9, z - h / 2 + s * k * (h > 60 ? 20 : 9)], [s, 0, 0], { through: t, receive, insertion, type: 'woodScrew', label }); };
+  if (!later) fix();
+  return fix;
 }
 
 /**

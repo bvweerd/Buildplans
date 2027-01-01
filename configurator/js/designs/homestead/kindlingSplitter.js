@@ -20,8 +20,9 @@ export default {
   groups: (p) => [...WOOD_OUTSIDE[p.material].groups, 'planed'],
   build(p, b) {
     const G = Number(p.opening), h = G / 2, X = h + S, Y = Math.max(h + S, 130) + 70, A = axes(b);
-    frame(b, A, { G, h, X, Y, block: p.mount === 'block' });
+    frame(b, A, { G, h, X, Y });
     if (p.blade === 'axe') axeHead(b, A, h, X); else flatBlade(b, A, h);
+    if (p.mount === 'block') onBlock(b, { h, Y });
     let top = TOP;
     if (p.lid) {
       top = liftLid(A, { X, Y: X, xi: h, yi: h, z: TOP, over: 10, handle: false }).top;
@@ -47,7 +48,7 @@ export default {
   },
 };
 
-function frame(b, A, { G, h, X, Y, block }) {
+function frame(b, A, { G, h, X, Y }) {
   const SF = { through: S, insertion: 55, type: 'structuralScrew5' };
   b.begin('Frame', 'base board with two sides, tied at the top by the front and rear of the ring');
   A.block('Base board', `45x${G}`, [-h, -Y, 0], [h, Y, S], { chamfer: [{ direction: [0, 1, 0], size: 15 }, { direction: [0, -1, 0], size: 15 }] });
@@ -56,13 +57,17 @@ function frame(b, A, { G, h, X, Y, block }) {
     for (const v of [-0.7, 0, 0.7]) A.screw([e * X, v * h, 22], [-e, 0, 0], { ...SF, receive: G, label: 'side–base board' });
     A.block('Ring front or rear', '45x95', [-X, e * h, TOP - 95], [X, e * X, TOP], { chamfer: [{ direction: [1, 0, 0], size: 15 }, { direction: [-1, 0, 0], size: 15 }] });
     for (const d of [-1, 1]) for (const [du, dz] of [[-8, 22], [8, 48], [-8, 73]]) A.screw([d * (h + S / 2) + du, e * X, TOP - 95 + dz], [0, -e, 0], { ...SF, receive: G, label: 'ring–side' });
-    if (block) for (const d of [-1, 1]) {
-      const pos = [d * (h - 32), e * (Y - 35), S];
-      b.hole({ pos, dir: [0, 0, -1], d: 9, L: S, label: 'coach screw in the chopping block' });
-      b.hardware({ id: 'coachScrew120', pos, n: [0, 0, 1], as: [1, 0, 0], size: [24, 24, 8], label: 'coach screw 8 × 120', explanation: 'base board on the chopping block; drill 6 mm in the block first' });
-    }
   }
   b.end();
+}
+
+/** Last of all: the cheeks are screwed on from under the base board. */
+function onBlock(b, { h, Y }) {
+  for (const e of [-1, 1]) for (const d of [-1, 1]) {
+    const pos = [d * (h - 32), e * (Y - 35), S];
+    b.hole({ pos, dir: [0, 0, -1], d: 9, L: S, label: 'coach screw in the chopping block' });
+    b.hardware({ id: 'coachScrew120', pos, n: [0, 0, 1], as: [1, 0, 0], size: [24, 24, 8], label: 'coach screw 8 × 120', explanation: 'base board on the chopping block; drill 6 mm in the block first' });
+  }
 }
 
 /** Two cheeks on the base board hold the blade upright. */

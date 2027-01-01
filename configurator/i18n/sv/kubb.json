@@ -1,4 +1,5 @@
 {"King stud":"Huvudregel",
+"crown upwards":"kullrig sida uppåt",
 "king stud":"huvudregel",
 "king block":"nockkloss",
 "king posts":"kungsstolpar",
@@ -12,6 +13,7 @@
 "pre-drill Ø{0} in end grain – hip–king post (angled), door stile–door rail (+ glue)":"förborra Ø{0} vid ändträ – grat–kungsstolpe (snett), dörrstolpe–dörregel (+ lim)",
 "pre-drill Ø{0} in end grain – king stud–floor (from below), jack stud–floor (from below)":"förborra Ø{0} vid ändträ – huvudregel–golv (underifrån), bärregel–golv (underifrån)",
 "pre-drill Ø{0} in end grain – bottom rail–floor/joist, king stud–header, jack stud–sill rail, corner: side panel–front/back wall, top rail–gable rail (from below), outer frame–head (top of frame) (outside, against the wall) + glue, outer frame–frame sill (outside, against the wall) + glue":"förborra Ø{0} vid ändträ – underregel–golv/bjälke, huvudregel–avväxling, bärregel–bröstningsregel, hörn: sida–fram-/bakvägg, överregel–gavelregel (underifrån), karm–överstycke (utsida, mot väggen) + lim, karm–tröskel (utsida, mot väggen) + lim",
+"Screw the slats on from below, sanded first.":"Slipa ribborna först och skruva fast dem underifrån.",
 "1 king, 10 kubbs, 6 batons, {n} pegs":"1 kung, 10 kubbar, 6 kastpinnar, {n} markeringspinnar",
 "a simple set in a bag":"en enkel sats i en påse",
 "Baton":"Kastpinne",
@@ -67,4 +69,5 @@
 "the corners and the centre line":"hörnen och mittlinjen",
 "The Swedish lawn game with the championship sizes: a king with a sawn crown, ten kubbs, six batons and six pegs, with a crate to carry and keep them in.":"Det svenska trädgårdsspelet med VM-måtten: en kung med sågad krona, tio kubbar, sex kastpinnar och sex markeringspinnar, med en låda att bära och förvara dem i.",
 "eight-sided {0} × {1}":"åttkantig {0} × {1}",
-"chamfer the ends {0} mm all round":"fasa ändarna {0} mm runt om"}
+"chamfer the ends {0} mm all round":"fasa ändarna {0} mm runt om",
+"Screw the slats on from below, sanded first, and work from the top shelf down: between two shelves there is no room for the screwdriver.":"Skruva fast ribborna underifrån, slipade i förväg, och arbeta från översta hyllan och nedåt: mellan två hyllor finns ingen plats för skruvdragaren."}

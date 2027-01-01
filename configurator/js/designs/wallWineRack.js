@@ -1,6 +1,7 @@
 // Wall wine rack: upright beams 45 × 95 against the wall with holes for the bottle neck drilled at an angle. The bottle sticks up and out to the
 // front (label visible), like the usual "vinhållare för vägg". No loose parts: every upright hangs on the wall with 2 countersunk wall screws +
 // plugs, the holes filled with a wood plug.
+import { orderHouseFixings } from '../blocks/houseFixings.js';
 import { parseSize } from '../core/catalogue.js';
 import { finishParameter } from '../blocks/parameters.js';
 
@@ -58,6 +59,7 @@ export default {
       // hanging: 2 countersunk wall screws between the holes (top and bottom), hole filled with a wood plug
       for (const z of [z0 + end / 2, z0 + L - end / 2]) b.hole({ pos: [xc, -t, z], dir: [0, 1, 0], d: 10, L: t, label: 'wall: screw 6 × 80 + plug, Ø10 countersunk and filled with a wood plug' });
     }
+    orderHouseFixings(b);
     b.article('woodDowel', 2 * k, 'wood plug Ø10 over the countersunk wall screw (glue in, plane flush)');
 
     // ---- sizes and info ----

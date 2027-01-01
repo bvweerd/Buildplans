@@ -20,7 +20,7 @@ export const nestBox = { // #33
     const hole = p.kind === 'blames' ? 28 : p.kind === 'greatTit' ? 32 : 45;
     const D = p.kind === 'sparrow' ? 140 : 120;               // inside depth
     const Bi = w - 2 * t;                                     // inside width 101
-    const hf = p.kind === 'sparrow' ? 300 : 250;               // height of the front (top)
+    const hf = p.kind === 'sparrow' ? 310 : 285;               // height of the front (top): the hole at least 170 above the floor, out of reach of a cat's paw
     const a = rad(p.roofPitch), tan = Math.tan(a), ct = Math.cos(a), st = Math.sin(a);
     const yF = -D / 2 - t, yB = D / 2 + t;
     // underside of the roof: rests on the top of the front and rises to the rear
@@ -29,9 +29,9 @@ export const nestBox = { // #33
     b.part({ name: 'Front', section: board, poly: [[-w / 2, yF, 0], [w / 2, yF, 0], [w / 2, yF, hf], [-w / 2, yF, hf]], n: [0, 1, 0], as: [0, 0, 1], length: hf, remark: `entrance hole ø${hole} at ${hf - 70} mm (centre); roughen the inside below the hole` });
     b.part({ name: 'Rear side', section: board, poly: [[-w / 2, D / 2, 0], [w / 2, D / 2, 0], [w / 2, D / 2, r(D / 2)], [-w / 2, D / 2, r(D / 2)]], n: [0, 1, 0], as: [0, 0, 1], length: r(D / 2), remark: 'top angled under the roof pitch' });
     for (const s of [1, -1]) {
-      const x0 = s > 0 ? Bi / 2 : -Bi / 2 - t;
-      const poly = [[x0, -D / 2, 0], [x0, D / 2, 0], [x0, D / 2, r(D / 2)], [x0, -D / 2, r(-D / 2)]];
-      b.part({ name: s > 0 ? 'Side' : 'Side (opens, cleaning)', section: board, poly, n: [1, 0, 0], as: [0, 0, 1], length: r(D / 2), angleA: p.roofPitch, angleB: 0, remark: s > 0 ? 'top angled under the roof pitch' : 'pivots on 2 nails at the top, at the bottom two locking screws front and back', rip: D, ripCuts: 1 });
+      const x0 = s > 0 ? Bi / 2 : -Bi / 2 - t, g = s > 0 ? 0 : 1;              // the side that opens has 1 mm of play all round
+      const poly = [[x0, -D / 2 + g, 0], [x0, D / 2 - g, 0], [x0, D / 2 - g, r(D / 2 - g) - 2 * g], [x0, -D / 2 + g, r(-D / 2 + g) - 2 * g]];
+      b.part({ name: s > 0 ? 'Side' : 'Side (opens, cleaning)', section: board, poly, n: [1, 0, 0], as: [0, 0, 1], length: r(D / 2), angleA: p.roofPitch, angleB: 0, remark: s > 0 ? 'top angled under the roof pitch' : 'pivots on 2 nails at the top, at the bottom two locking screws front and back', rip: D - 2 * g, ripCuts: 1 });
       // two locking screws at the bottom of the hinged side (rule: two per crossing), one hinge nail at the top to pivot on
       for (const [y, d] of [[yF, 1], [yB, -1]]) for (const z of s > 0 ? [40, r(-D / 2) - 40] : [40, 75, r(-D / 2) - 40]) {
         // hinged side: pivots at the top, at the bottom a locking screw you take out to open it
@@ -52,6 +52,8 @@ export const nestBox = { // #33
     // roofing felt folded 15 mm over the end grain all round (works as a drip edge)
     dripEdge(b, Q, { s0: -5, s1: Ls, x0: -xd - 5, x1: xd + 5, hTop: t + 2, flap: 17, edges: ['begin', 'end', 'left', 'right'], dir: d, article: false, label: 'Roofing felt (folded edge)' });
     for (const x of [-w / 2 + t / 2, -w / 4, w / 4, w / 2 - t / 2]) for (const y of [yF + t / 2, D / 2 + t / 2]) b.screw({ pos: Q((y - ya) / ct, x, t), dir: [0, st, -ct], through: t, receive: 40, insertion: 20, type: 'woodScrew', label: 'roof–front/back' });
+    b.article('roofingFeltStrip', 1, 'over the roof, folded round the edges; a left-over piece is enough');
+    b.article('roofingNail', 1, 'along the folded edge of the roofing felt');
     // entrance hole (visible in 3D) and hanging lath at the rear
     const zg = hf - 70;
     b.hole({ pos: [0, yF, zg], dir: [0, 1, 0], d: hole, L: t, label: `entrance hole Ø${hole} (hole saw)` });
@@ -68,7 +70,7 @@ export const nestBox = { // #33
     b.step('Cut front and back, sides (top angled), bottom and roof boards from untreated boards.');
     b.step(`Drill the entrance hole ø${hole} with a hole saw; roughen the inside below the hole so the young can climb out.`);
     b.step('Screw the front and back onto the fixed side and the bottom (5 mm higher, drainage holes). Fix the other side with 2 nails at the top so it can pivot; at the bottom front and back two locking screws, which you unscrew to clean the box.');
-    b.step('Screw the roof boards on and lay a strip of roofing felt over them (cover the joint, fold over and staple). Screw the hanging batten onto the back.');
+    b.step('Screw the roof boards on and lay a strip of roofing felt over them (cover the joint, fold it over and nail it down). Screw the hanging batten onto the back.');
   },
 };
 
@@ -83,7 +85,7 @@ export const insectHotel = { // #34
     speciesParameter(WOOD_OUTSIDE_PANEL), fixMatParameter('hotDipGalvanised'),
     finishParameter('none'),
   ],
-  groups: (p) => WOOD_OUTSIDE_PANEL[p.material].groups,
+  groups: (p) => [...new Set([...WOOD_OUTSIDE_PANEL[p.material].groups, 'structural'])],
   build(p, b) {
     const W = p.width, Hf = p.height, t = 22, D = 145, pl = '22x145', rear = '22x95';
     const slope = rad(15), tg = Math.tan(slope), cs = Math.cos(slope), sn = Math.sin(slope);
@@ -118,8 +120,16 @@ export const insectHotel = { // #34
       b.block({ name: 'Back panel board', section: rear, rip: bA < 94.99 ? bA : undefined, ripCuts: 1, min: [x0, ya, 0], max: [x0 + bA, ya + t, zTop(ya + t)], remark: 'top 15° angled' });
       for (const z of zs) for (const xs of bA >= 50 ? [x0 + bA / 2 - 12, x0 + bA / 2 + 12] : [x0 + bA / 2]) b.screw({ pos: [xs, ya + t, z + t / 2], dir: [0, -1, 0], through: t, receive: 100, insertion: 25, type: 'deckScrew', label: 'back panel–bottom' });
     }
+    // two battens hold the box clear of the wall, so the roof can drip off behind it; the wall screws go through back and batten
+    for (const s of [-1, 1]) {
+      const xc = s * (W / 2 - bA / 2 - 32), yb = ya + t;
+      b.block({ name: 'Hanging batten', section: '45x45', min: [xc - 22.5, yb, 0], max: [xc + 22.5, yb + 45, zTop(yb + 45) - 1], remark: 'top 15° angled' });
+      for (const z of zs) b.screw({ pos: [xc, yb + 45, z + t / 2], dir: [0, -1, 0], through: 45 + t, receive: D, insertion: 33, type: 'structuralScrew5', label: 'hanging batten–intermediate bottom' });
+      b.hole({ pos: [xc, ya, zs[R - 1] + t + hr - 35], dir: [0, 1, 0], d: 7, L: t + 45, label: 'hole Ø7 for the wall screw, from inside the top bay' });
+    }
+    b.article('houseScrew6', 2, 'through the back and the battens into the wall or post: 6 × 120');
     // roof: boards in the sloping plane, 60 mm overhang in front and at the sides, 30 mm at the rear
-    const ov = 60, yA = yv - ov * cs, yB = ya + t + 30;
+    const ov = 60, yA = yv - ov * cs, yB = ya + t + 42;
     const d = [0, cs, -sn];                                  // along the slope (to the rear, down)
     const nrm = [0, sn, cs];                                 // normal upwards
     const P0 = [0, yA, zTop(yA)];
@@ -138,17 +148,18 @@ export const insectHotel = { // #34
     { const Qh = bevelledSurface(P0, d, nrm);
       roofCovering(b, Qh, { kind: 'roofingFelt', s0: -5, s1: Ls + 5, x0: -W / 2 - ov - 5, x1: W / 2 + ov + 5, h: t, n: nrm });
       dripEdge(b, Qh, { s0: -5, s1: Ls + 5, x0: -W / 2 - ov - 5, x1: W / 2 + ov + 5, hTop: t + 2, flap: 17, edges: ['begin', 'end', 'left', 'right'], dir: d, article: false, label: 'Roofing felt (folded edge)' });
-      b.article('roofingNail', 1, 'staple/nail roofing felt at the ends'); }
+      b.article('roofingFeltStrip', 1, 'over the roof, folded round the edges; a left-over piece is enough');
+      b.article('roofingNail', 1, 'along the folded edge of the roofing felt'); }
     b.message('info', 'Filling: hollow stems (bamboo, reed) of 10–20 cm, blocks of hardwood with holes Ø 3–9 mm (8–10 cm deep, do not drill through), pine cones and straw. Hang it at 1–2 m height, open side facing south/south-east, out of the wind.');
     b.size('front', [-W / 2 - ov, 0, Hf + 40], [W / 2 + ov, 0, Hf + 40], 'h', 'upper', 0);
     b.size('front', [-W / 2, 0, 0], [-W / 2, 0, Hf], 'v', 'left', 0);
-    b.size('side', [0, yv, 0], [0, ya + t, 0], 'h', 'lower', 0);
-    b.infoLine('Outside dimension', `${W + 2 * ov} × ${Math.round(yB - yA)} × ${Math.round(Hf + 40)} mm`);
+    b.size('side', [0, yv, 0], [0, ya + t + 45, 0], 'h', 'lower', 0);
+    b.infoLine('Outside dimension', `${W + 2 * ov} × ${Math.round(ya + t + 45 - yA)} × ${Math.round(Hf + 40)} mm`);
     b.infoLine('Bays', `${R} rows, ${Math.round(hr)} mm high, ${D} mm deep`);
     b.step('Cut side walls (top 15° angled), bottoms, dividers, back wall and roof boards.');
-    b.step('Screw the bottoms between the side walls (from outside, pre-drill), then the dividers and the back wall.');
+    b.step('Screw the bottoms between the side walls (from outside, pre-drill), then the dividers and the back wall. Screw the two hanging battens on behind it.');
     b.step('Screw the roof onto the side walls; round over the overhangs. Lay a piece of roofing felt over it, fold it round the ends and nail it down.');
-    b.step('Fill the compartments and hang the hotel on a wall or post (2 screws through the back wall).');
+    b.step('Hang the hotel on a wall or post with two long screws from inside the top bay, through the back wall and the battens. Then fill the compartments.');
   },
 };
 

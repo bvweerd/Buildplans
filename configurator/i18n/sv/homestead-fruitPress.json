@@ -1,6 +1,5 @@
 {"layers of {0} and {1} boards":"lager av {0} och {1} brädor",
 "per beam {0} screws":"per balk {0} skruvar",
-"two legs crossed":"två ben i kors",
 "stronger":"starkare",
 "Bolt a foot to the outside of each post and stand the frame up.":"Skruva en fot med bult på utsidan av varje stolpe och res ramen.",
 "Bolt with large washers.":"Bulta med stora brickor.",
@@ -33,7 +32,6 @@
 "pulling on the jack lever":"drar i domkraftens spak",
 "pulp in cloths between slatted racks, pressed by a bottle jack in a heavy bolted frame. ± {0} % of the weight of the fruit comes out as juice.":"mos i dukar mellan spjälgaller, pressat av en flaskdomkraft i en kraftig bultad ram. ± {0} % av fruktens vikt blir must.",
 "put a plate under the jack, or fill it with food-grade oil.":"lägg en tallrik under domkraften eller fyll den med livsmedelsgodkänd olja.",
-"rack laths crossed":"korsade gallerribbor",
 "slow pressing gives the clearest juice.":"långsam pressning ger klarast must.",
 "so the cloth does not tear":"så att duken inte går sönder",
 "spreads the force of the jack over both beams":"fördelar domkraftens kraft på båda balkarna",
@@ -48,4 +46,7 @@
 "a stack of {0} mm thick":"en trave på {0} mm",
 "bolts M{0} with large washers":"bultar M{0} med stora brickor",
 "on the outside of the posts":"på utsidan av stolparna",
-"rinse before use":"skölj före användning"}
+"rinse before use":"skölj före användning",
+"goes under the jack when the stack has sunk":"läggs under domkraften när stapeln har sjunkit",
+"Saw the four packing blocks.":"Såga de fyra distansklossarna.",
+"The stack sinks about half its height, more than the jack reaches: let the jack down, lay two blocks side by side on the press board, two more across them if needed, and pump on.":"Stapeln sjunker ungefär halva sin höjd, mer än domkraften når: släpp ner domkraften, lägg två klossar bredvid varandra på pressbrädan, två till tvärs över dem vid behov, och pumpa vidare."}

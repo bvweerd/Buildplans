@@ -24,7 +24,7 @@ export default {
     cabinetFront(k, { lock: false });
     const z1 = zTop - 60, z0 = DECK + 330, n = Math.min(p.levels, Math.floor((z1 - z0) / 160) + 1), zs = clearOfRails(Array.from({ length: n }, (_, i) => z1 - (i * (z1 - z0)) / Math.max(1, n - 1)), [mid]);
     if (n < p.levels) b.adjusted('Fewer levels: at least 160 mm between them, and 330 mm free above the smoke source.');
-    const R = cabinetRunners(k, zs);
+    const R = cabinetRunners(k, zs, { slide: true, rails: [mid] });
     rods(k, R, zs);
     cabinetVents(k, [DECK + 90, zTop - 70]);
     cabinetRoof(k);
@@ -43,8 +43,8 @@ export default {
     b.size('side', [0, yv - 44, 0], [0, ya + 22, 0], 'h', 'lower', 0);
     b.step('Cut the posts and the rails; saw the tops of the posts and the sloping side rails at 8°. Make two side frames and join them with the front and rear rails.');
     b.step('Screw the boards on from inside and lay the floor boards with the steel tray on them.');
-    b.step('Glue up the door stiles and the head board in two layers and screw them on from inside. Make the door flat on the floor and hang it.');
-    b.step('Screw the runners on level, both sides at the same height, and lay the rods on them.');
+    b.step('Glue up the door stiles and the head board in two layers, the front layer 20 mm back from the opening: the door frame closes against the back one. Screw them on from inside. Make the door flat on the floor and hang it.');
+    b.step('Screw the packing laths on the posts, so that the grate goes through the door opening. Screw the runners on level, both sides at the same height, and lay the rods on them.');
     b.step('Screw on the roof boards, cover them with EPDM and fit the drip edge. Saw the vent holes and screw the grilles on.');
     b.step('Smoke the empty cabinet and look where smoke leaks out: close those joints with a lath.');
   },
@@ -60,7 +60,7 @@ function rods({ b }, R, zs) {
   if (zs.length > 1) {
     const z = zs[zs.length - 1];
     boxShape(b, 'Steel grate', [-R.x - 20, R.y0 + 50, z], [R.x + 20, R.y1 - 50, z + 6], '#9a9ea3', { seeThrough: 0.5 });
-    b.article('smokeGrate', 1, 'on the lowest runners, cut to size');
+    b.article('smokeGrate', 1, `on the lowest runners: at least ${Math.ceil((2 * R.x + 30) / 10) * 10} mm wide, between the runners is ${Math.round(2 * R.x)} mm, and ± ${Math.round((R.y1 - R.y0 - 100) / 10) * 10} mm deep`);
   }
 }
 

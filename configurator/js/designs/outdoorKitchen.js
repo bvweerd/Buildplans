@@ -3,8 +3,9 @@
 import { axes, bevelledSurface, distribution, panel } from '../blocks/basis.js';
 import { fits } from '../blocks/beam.js';
 import { knee } from '../blocks/brace.js';
+import { cementBoard } from '../blocks/cementBoard.js';
 import { framedDoor } from '../blocks/door.js';
-import { digIn, groundPost, windLoad } from '../blocks/groundPost.js';
+import { digIn, groundPost, postConcrete, windLoad } from '../blocks/groundPost.js';
 import { finishParameter, fixMatParameter, number, snowParameter, WIND_QP, windParameter } from '../blocks/parameters.js';
 import { reportPermit } from '../blocks/permit.js';
 import { smallRoof } from '../blocks/postBox.js';
@@ -63,7 +64,9 @@ function layout(p, b, bay) {
   const y0F = -Y + PW - 2 * S, y0R = Y - PW, zR = (y) => p.clearHeight + hb - (y - y0F) * tan, zbR = zR(y0R) - hb;
   // rear overhang of about 150 mm, so the last board of the roof is not a narrow strip
   const cosP = Math.cos(rad(PITCH)), rest = ((2 * Y + FRONT + 150 + 2 * FT) / cosP) % 95, REAR = 150 + (rest < 70 ? (70 - rest) * cosP : 0);
-  return { REAR, p, b, X, Y, tan, xd, bay, q, qb, field: third ? Math.max(xd + X, X - xd) - 2 * KNEE : field, hb, third, nR, s, xr, hr, y0F, y0R, zR, zbF: p.clearHeight, zbR, ys: Y - PW - ST, dg: digIn(p.clearHeight), sk, rear, high, share: share() };
+  // a wider hole where the wind under the roof pulls harder on the posts
+  const roof = ((2 * X + 2 * SIDE + 60) * (2 * Y + FRONT + REAR + 2 * FT)) / 1e6, pull = uplift({ qp: WIND_QP[p.wind], cp: CP.canopy, area: roof, g: 0.35 }) / (rear.length + (third ? 3 : 2));
+  return { hole: pull > 1.3 ? 150 : 125, REAR, p, b, X, Y, tan, xd, bay, q, qb, field: third ? Math.max(xd + X, X - xd) - 2 * KNEE : field, hb, third, nR, s, xr, hr, y0F, y0R, zR, zbF: p.clearHeight, zbR, ys: Y - PW - ST, dg: digIn(p.clearHeight), sk, rear, high, share: share() };
 }
 
 /** Posts, double beams with splice boards and knee braces, and the screens between the rear posts. */
@@ -79,7 +82,7 @@ function frame(k) {
     for (let i = 0; i <= n; i++) for (const z of [32, hb - 42]) b.screw({ pos: [-X - SIDE + 80 + (i * (2 * X + 2 * SIDE - 160)) / n, side > 0 ? y0 : y0 + 2 * S, zb + z], dir: [0, side, 0], through: S, receive: S, insertion: 35, type: 'structuralScrew5', label: 'beam plank–beam plank' });
     b.end();
     for (const x of xs) {
-      groundPost(b, { x, y0: yp, top: zb, dg, name: 'Post', remark: `${dg} mm in the ground; sawn level under the beam` });
+      groundPost(b, { x, y0: yp, top: zb, dg, r: k.hole, name: 'Post', remark: `${dg} mm in the ground; sawn level under the beam` });
       // splice board on the inside, where post and beam lie flush: holds the beam down in the wind
       const yi = side > 0 ? yp + PW : yp, ya = side > 0 ? yi : yi - S, face = side > 0 ? ya + S : ya;
       b.block({ name: 'Splice board', section: '45x95', min: [x - PW / 2, ya, zb - 230], max: [x + PW / 2, ya + S, zb + hb - 25], chamfer: { direction: [0, 0, -1], size: 20 }, remark: 'joins beam and post' });
@@ -174,7 +177,7 @@ function grillBay(k) {
   for (let i = 0; i <= n; i++) {
     const x = x0 + (i * (X - 45 - x0)) / n;
     b.block({ name: 'Spacer lath', section: '28x45', ...G, min: [x, ys - L, 80], max: [x + 45, ys, high], remark: 'keeps 28 mm of air behind the board' });
-    for (const [j, z] of rows.entries()) if (j % 3 === 0 || j === rows.length - 1) b.screw({ pos: [x + 22.5, ys - L, z], dir: [0, 1, 0], through: L, receive: ST, insertion: 14, type: 'deckScrew', label: 'spacer lath–screen' });
+    for (const [j, z] of rows.entries()) if (j % 3 === 0 || j === rows.length - 1) for (const dz of [-24, 24]) b.screw({ pos: [x + 22.5, ys - L, z + dz], dir: [0, 1, 0], through: L, receive: ST, insertion: 14, type: 'deckScrew', label: 'spacer lath–screen' });
   }
   const nb = distribution(y0, ys, 95, 5, 'equal');                                    // end boards: a lath in the middle of a board
   for (const y of [nb[0], nb[Math.floor(nb.length / 2) - 1], nb.at(-2)].map((q) => (q.a0 + q.a1) / 2 - 22.5)) {
@@ -184,7 +187,7 @@ function grillBay(k) {
   const yw = ys - L - t;
   b.cladding({ name: 'Fibre cement board', poly: [[xd + L, yw, 60], [X, yw, 60], [X, yw, high], [xd + L, yw, high]], n: [0, 1, 0], as: [1, 0, 0], kg: ((X - xd) * high * t * 1.6) / 1e6, ...C });
   b.cladding({ name: 'Fibre cement board', poly: [[xd + L, y0, 60], [xd + L, yw, 60], [xd + L, yw, zT], [xd + L, y0, zT]], n: [1, 0, 0], as: [0, 1, 0], kg: (DEEP * zT * t * 1.6) / 1e6, ...C });
-  b.article('cementBoard', Math.ceil((((X - xd) * high + DEEP * zT) / 1e6) * 11) / 10, 'non-combustible lining of the grill bay on spacer laths; screws with 5 mm oversize holes');
+  cementBoard(b, Math.ceil((((X - xd) * high + DEEP * zT) / 1e6) * 11) / 10, 'non-combustible lining of the grill bay on spacer laths; screws with 5 mm oversize holes');
   // the grill itself (bought): a stand-in for the sizes
   const xg = xd + k.bay / 2, w = p.grillWidth / 2, yg = yw - 150, box = (x1, d, z0, z1, colour, y = yg) => b.cladding({ name: 'Grill (bought)', poly: [[xg - x1, y - d, z0], [xg + x1, y - d, z0], [xg + x1, y, z0], [xg - x1, y, z0]], n: [0, 0, 1], as: [1, 0, 0], t: z1 - z0, colour });
   box(w * 0.62, 520, 90, 800, '#3a3d40'); box(w, 520, 830, 870, '#6d7276'); box(w * 0.62, 520, 870, 1130, '#26282a');
@@ -201,7 +204,7 @@ function strength(k) {
   b.bending({ name: 'Posts (wind on the screen)', L: high / 2, t: PW, w: PW, P: wind * k.share * high, kind: 'cantilever', duration: 'instantaneous', consequence: 'high' });
   const U = uplift({ qp: WIND_QP[p.wind], cp: CP.canopy, area: k.m2, g: 0.35 }) / n;
   b.infoLine('Snow and wind', `${(q * 1000).toFixed(1)} kN/m² on the roof; the storm lifts each post with up to ${U.toFixed(1)} kN: the footing with the earth round it has to weigh ${ballast(U)} kg`);
-  b.article('concreteFooting', n * (U > 1.3 ? 2 : 1), `${n} posts, ${k.dg} mm deep on 100 mm of gravel${U > 1.3 ? '; two sets per hole, because of the wind under the roof' : ''}`);
+  postConcrete(b, n, { dg: k.dg, r: k.hole });
   b.infoLine('Beams and rafters', `2 × 45 × ${hb} mm and 45 × ${hr} mm, c/c ${Math.round(s)} mm (chosen for the snow)`);
 }
 

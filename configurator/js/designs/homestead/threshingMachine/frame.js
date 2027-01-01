@@ -21,9 +21,10 @@ export function frame(k) {
     for (const d of [-1, 1]) for (const dz of [-40, 40]) b.bolt({ pos: [e * s.XF, d * (YI - 42), s.za + dz], dir: [-e, 0, 0], clamp: RAIL + LEG, d: 10, label: 'bearing rail–leg' });
     A.hole([e * s.XF, 0, s.za], [-e, 0, 0], { d: 28, L: RAIL, label: 'shaft hole Ø28' });
     // the left end stays open below: there the grain box slides out
-    for (const [name, z] of e > 0 ? [['End rail', s.midRail], ['Low end rail', LOW]] : [['End rail', s.midRail]]) {
+    for (const [name, z] of e > 0 ? [['End rail', s.endRail], ['Low end rail', LOW]] : [['End rail', s.midRail]]) {
       A.block(name, '45x95', [e * (s.XF - RAIL), -YI, z], [e * s.XF, YI, z + H]);
-      for (const d of [-1, 1]) for (const dz of [36, 60]) A.screw([e * s.XF, d * s.legY + (dz > 40 ? 14 : -14), z + dz], [-e, 0, 0], { through: RAIL, receive: LEG, insertion: 50, type: 'structuralScrew5', label: 'end rail–leg' });
+      const up = z === s.endRail ? s.midRail - s.endRail : 0;            // clear of the bolts of the long rails
+      for (const d of [-1, 1]) for (const dz of [36, 60]) A.screw([e * s.XF, d * s.legY + (dz > 40 ? 14 : -14), z + up + dz], [-e, 0, 0], { through: RAIL, receive: LEG, insertion: 50, type: 'structuralScrew5', label: 'end rail–leg' });
     }
   }
   bearings(k);

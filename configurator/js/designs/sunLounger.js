@@ -3,25 +3,27 @@
 //    and end beam: no screw head outside)
 //  - fixed part: slats 22x95 on slat rails 45x45 (from below through the slat rail)
 //  - back part: two back rails 45x70 with slats, hinging on a carriage bolt through side beam + packer
-//  - prop: two arms 45x45 with a cross rail, hinging on the side beam; the cross rail drops behind a notch block under the back rails
-//    (positions 20°, 40°, 60°); flat: the prop lies on the ground
+//  - prop: two arms 45x45 with a cross rail, hinging on the side beam; the cross rail drops behind a batten under the back rails
+//    (positions 30°, 50°, 70°); flat: the prop lies on the ground
 import { parseSize } from '../core/catalogue.js';
 import { distribution } from '../blocks/basis.js';
 import { rad } from '../core/geo.js';
 import { carryInfo } from '../blocks/moving.js';
 import { WOOD_OUTSIDE, finishParameter, fixMatParameter, speciesParameter } from '../blocks/parameters.js';
 
-const STANDS = [20, 40, 60];
+// name of the position in a link → its angle. Not lower than 30°: the flatter the back, the harder the prop pushes along it
+const STANDS = { 20: 30, 40: 50, 60: 70 };
+const END = 75, SHEAR = 1060, PULL = 38.8;                   // where someone sits: from the top end; screw 6 mm in C24 outdoors, for a short time: sideways N, withdrawal N per mm
 
 export default {
   id: 'sunLounger', name: 'Sun lounger with adjustable back', sv: 'Solsäng', category: 'Garden furniture', outside: true,
-  description: 'Garden lounger with a slatted base and a back you can set in three positions (20°, 40°, 60°) or flat. The support bracket drops behind notch blocks under the back.',
+  description: 'Garden lounger with a slatted base and a back you can set in three positions (30°, 50°, 70°) or flat. The support bracket drops behind battens under the back.',
   parameters: [
     { id: 'length', label: 'Length', group: 'Dimensions', type: 'number', unit: 'mm', min: 1800, max: 2100, step: 10, defaultValue: 1950 },
     { id: 'width', label: 'Width', group: 'Dimensions', type: 'number', unit: 'mm', min: 600, max: 800, step: 10, defaultValue: 680 },
     { id: 'height', label: 'Lying surface height', group: 'Dimensions', type: 'number', unit: 'mm', min: 280, max: 450, step: 10, defaultValue: 340, hint: 'with cushion ± 8 cm higher' },
     { id: 'backLength', label: 'Back section length', group: 'Dimensions', type: 'number', unit: 'mm', min: 650, max: 800, step: 10, defaultValue: 700 },
-    { id: 'backPosition', label: 'Back position', group: 'Dimensions', type: 'choice', defaultValue: '40', options: [{ value: '0', label: 'flat' }, ...STANDS.map((a) => ({ value: String(a), label: `${a}°` }))] },
+    { id: 'backPosition', label: 'Back position', group: 'Dimensions', type: 'choice', defaultValue: '40', options: [{ value: '0', label: 'flat' }, ...Object.entries(STANDS).map(([value, a]) => ({ value, label: `${a}°` }))] },
     speciesParameter(WOOD_OUTSIDE),
     fixMatParameter('stainless_a2'),
     finishParameter('woodOil'),
@@ -38,7 +40,9 @@ export default {
     const qx = -0.357 * Lr, qz = -50, lA = 0.5 * Lr;     // pivot of the prop from the hinge, arm length
     const Q = [xh + qx, zh + qz];
     // flat: prop folded to the foot end, cross rail on the ground
-    const sinP = Math.min(1, (Q[1] - 22.5) / lA), Cplat = [Q[0] + lA * Math.sqrt(1 - sinP * sinP), 22.5];
+    let zC = 22.5, sinP = 0;                             // the lower corner of the sloping arms stays 3 mm above the ground
+    for (let i = 0; i < 8; i++) { sinP = Math.min(1, (Q[1] - zC) / lA); zC = 3 + 22.5 * (sinP + Math.sqrt(1 - sinP * sinP)); }
+    const Cplat = [Q[0] + lA * Math.sqrt(1 - sinP * sinP), zC];
     const xM = Math.max(xh + 150, Cplat[0] + 22.5 + 15), xV = L / 2 - 45;   // middle leg, inside of the foot end
 
     // ---- frame ----
@@ -62,24 +66,31 @@ export default {
 
     // ---- fixed part ----
     const xl0 = xh + 80;                                  // clear of the turning back
-    for (const s of [1, -1]) {
-      const y0 = s > 0 ? Yi - 45 : -Yi;
-      b.block({ name: 'Slat rail', section: '45x45', min: [xl0, y0, zL - tl - 45], max: [xV, y0 + 45, zL - tl] });
-      const n = Math.max(3, Math.round((xV - xl0) / 350));
-      for (let i = 0; i < n; i++) b.screw({ pos: [xl0 + 40 + (i * (xV - xl0 - 80)) / (n - 1), s * (Yi - 45), zL - tl - 22.5], dir: [0, s, 0], through: 45, receive: 45, insertion: 35, type: 'structuralScrew5', label: 'slat rail–side beam (from inside + glue)' });
-    }
+    b.begin('Slatted base', 'slats on two rails, screwed from below before it goes over the legs');
+    for (const s of [1, -1]) b.block({ name: 'Slat rail', section: '45x45', min: [xl0, s > 0 ? Yi - 45 : -Yi, zL - tl - 45], max: [xV, s > 0 ? Yi : 45 - Yi, zL - tl] });
     const fixed = distribution(xl0, xV, wl, 20, 'equal');
     for (const q of fixed) {
       b.block({ name: 'Slat', section: lath, rip: q.rip, ripCuts: q.rip ? 1 : 0, min: [q.a0, -Yi, zL - tl], max: [q.a1, Yi, zL] });
-      for (const s of [1, -1]) b.screw({ fromRear: true, pair: true, pos: [(q.a0 + q.a1) / 2, s * (Yi - 22.5), zL], dir: [0, 0, -1], through: tl, receive: 45, type: 'deckScrew', label: 'slat–slat rail (from below)' });
+      for (const s of [1, -1]) b.screw({ pair: true, pos: [(q.a0 + q.a1) / 2, s * (Yi - 22.5), zL - tl - 45], dir: [0, 0, 1], through: 45, receive: tl, insertion: tl > 30 ? 25 : 15, type: 'structuralScrew5', label: 'slat rail–slat (from below)' });
+    }
+    b.end();
+    const n = Math.max(3, Math.round((xV - xl0) / 350));
+    for (const s of [1, -1]) for (let i = 0; i < n; i++) b.screw({ pos: [xl0 + 40 + (i * (xV - xl0 - 80)) / (n - 1), s * (Yi - 45), zL - tl - 22.5], dir: [0, s, 0], through: 45, receive: 45, insertion: 35, type: 'structuralScrew5', label: 'slat rail–side beam (from inside + glue)' });
+
+    const yR = Yi - 45;                                   // inside of the packer / outside of the back rail
+    // hinge: packing block against the side beam, before the back section covers its screws
+    for (const s of [1, -1]) {
+      const y0 = s > 0 ? yR : -Yi;
+      b.block({ name: 'Hinge packing block', section: '45x70', min: [xh - 50, y0, zh - 35], max: [xh + 50, y0 + 45, zh + 35] });
+      for (const dx of [-30, 30]) b.screw({ pos: [xh + dx, s * yR, zh], dir: [0, s, 0], through: 45, receive: 45, insertion: 35, type: 'structuralScrew5', label: 'packing block–side beam (+ glue)' });
+      b.glue(1);
     }
 
     // ---- back part ----
-    const al = rad(+p.backPosition);
+    const angle = STANDS[p.backPosition] ?? 0, al = rad(angle);
     const u = [-Math.cos(al), 0, Math.sin(al)], nn = [Math.sin(al), 0, Math.cos(al)];
     const W = (a, n2, y) => [xh + a * u[0] + n2 * nn[0], y, zh + a * u[2] + n2 * nn[2]];
-    const yR = Yi - 45;                                   // inside of the packer / outside of the back rail
-    b.begin('Back section', 'two back rails with slats; hinges on carriage bolts, notch blocks for the positions');
+    b.begin('Back section', 'two back rails with slats; hinges on carriage bolts, battens for the positions');
     for (const s of [1, -1]) {
       const y0 = s > 0 ? yR - 45 : -yR;
       // round end around the hinge bolt (R 35): turns freely and has no sharp corner; centre 10 mm behind the bolt: 45 mm of timber behind the
@@ -94,7 +105,7 @@ export default {
       const am = (q.a0 + q.a1) / 2, da = (q.a1 - q.a0) >= 60 ? [-14, 14] : [0];
       for (const s of [1, -1]) for (const d of da) b.screw({ pos: W(Math.max(am + d, 4), -35, s * (yR - 22.5)), dir: nn, through: 70, receive: tl, insertion: tl - 6, type: 'structuralScrew5', label: 'back rail–slat (from below)' });
     }
-    // notch blocks under the back rails: the cross rail of the prop drops behind them
+    // battens across both back rails: the cross rail of the prop drops behind them
     const aFrom = (deg) => {
       const r = rad(deg), uu = [-Math.cos(r), Math.sin(r)], n2 = [Math.sin(r), Math.cos(r)];
       const C = (a) => [xh + a * uu[0] - 57.5 * n2[0], zh + a * uu[1] - 57.5 * n2[1]];
@@ -102,31 +113,35 @@ export default {
       for (let i = 0; i < 50; i++) { const m = (lo + hi) / 2; const c = C(m); if (Math.hypot(c[0] - Q[0], c[1] - Q[1]) < lA) lo = m; else hi = m; }
       return lo;
     };
-    for (const st of STANDS) {
-      const a = aFrom(st);
-      if (a + 22.5 + 1 + 21 > Lr) { b.message('error', `Back part too short for position ${st}°.`); continue; }
-      for (const s of [1, -1]) {
-        const y0 = s > 0 ? yR - 44 : -yR + 1;
-        b.part({ name: 'Notch block', section: p.material === 'treated' ? '28x45' : '21x43', groups: p.material === 'treated' ? ['pressureTreated'] : ['planed'], poly: [W(a + 23.5, -35, y0), W(a + 23.5, -35, y0 + 43), W(a + 23.5, -75, y0 + 43), W(a + 23.5, -75, y0)], n: u, as: nn, length: 40, remark: `position ${st}°` });
-        b.screw({ pos: W(a + 34, -75, s * (yR - 22.5)), dir: nn, through: 40, receive: 70, insertion: 30, type: 'structuralScrew5', label: 'notch block–back rail (+ glue)' });
-      }
-      b.glue(2);
+    /** The prop (from Q to the cross rail) holds someone of 100 kg on the top end: its push along one back rail, and how far that loads the screws (with 1.5, no glue). */
+    const batten = (st, a, t, rows) => {
+      const r = rad(st), uu = [-Math.cos(r), Math.sin(r)], C = [a * uu[0] - 57.5 * Math.sin(r), a * uu[1] - 57.5 * Math.cos(r)];
+      const d = [C[0] - qx, C[1] - qz], l = Math.hypot(...d), lever = Math.abs(C[0] * d[1] - C[1] * d[0]) / l;
+      const N = (((1000 * (Lr - END) * Math.cos(r)) / lever) * (d[0] * uu[0] + d[1] * uu[1])) / l / 2;
+      // sideways on all screws; the batten tilts over its far edge (the push lands halfway its height), which the first row holds
+      const side = (1.5 * N) / (2 * rows.length * SHEAR), pull = (1.5 * N * 22.5) / (t - 11 - 3) / (2 * 55 * PULL);
+      return { st, N, use: Math.sqrt(side ** 2 + pull ** 2) };
+    };
+    const at = Object.values(STANDS).map((st) => [st, aFrom(st)]).sort((q, r) => r[1] - q[1]), push = [];
+    for (const [i, [st, a]] of at.entries()) {
+      // up to the slot of the next position, with 8 mm to drop in; the last one stays clear of the head legs when the back lies flat
+      const a0 = a + 23.5, t = Math.min(45, Math.floor((i ? at[i - 1][1] - 22.5 - 8 : Lr - 82) - a0));
+      if (t < 25) { b.message('error', `Back part too short for position ${st}°.`); continue; }
+      const P = (da, n2, y) => W(a0 + da, -35 - n2, y);
+      b.part({ name: 'Position batten', section: '45x45', rip: t < 45 ? t : undefined, ripCuts: t < 45 ? 1 : 0, poly: [P(0, 0, 1 - yR), P(t, 0, 1 - yR), P(t, 0, yR - 1), P(0, 0, yR - 1)], n: nn.map((v) => -v), as: [0, 1, 0], length: 2 * yR - 2, remark: `position ${st}°` });
+      const rows = t >= 40 ? [11, t - 11] : [11];
+      for (const s of [1, -1]) for (const da of rows) for (const dy of [-11, 11]) b.screw({ pos: P(da, 45, s * (yR - 22.5) + dy), dir: nn, through: 45, receive: 70, insertion: 55, type: 'structuralScrew6', label: 'position batten–back rail (+ glue)' });
+      push.push(batten(st, a, t, rows));
     }
+    b.glue(6);
     b.end();
-    // hinge: packer against the side beam, carriage bolt through side beam + packer + back rail
-    for (const s of [1, -1]) {
-      const y0 = s > 0 ? yR : -Yi;
-      b.block({ name: 'Hinge packing block', section: '45x70', min: [xh - 50, y0, zh - 35], max: [xh + 50, y0 + 45, zh + 35] });
-      for (const dx of [-30, 30]) b.screw({ pos: [xh + dx, s * yR, zh], dir: [0, s, 0], through: 45, receive: 45, insertion: 35, type: 'structuralScrew5', label: 'packing block–side beam (+ glue)' });
-      b.glue(1);
-      b.bolt({ pos: [xh, s * Yo, zh], dir: [0, -s, 0], clamp: 135, d: 10, label: 'back hinge (carriage bolt, washer between packing block and back rail)' });
-    }
+    for (const s of [1, -1]) b.bolt({ pos: [xh, s * Yo, zh], dir: [0, -s, 0], clamp: 135, d: 10, label: 'back hinge (carriage bolt, washer between packing block and back rail)' });
 
     // ---- prop ----
     b.begin('Support bracket', 'two arms 45 × 45 and a cross rail; pivots on carriage bolts through the side beams');
     let C, rich;
-    if (+p.backPosition > 0) {
-      const a = aFrom(+p.backPosition);
+    if (angle > 0) {
+      const a = aFrom(angle);
       const c = W(a, -57.5, 0);
       C = [c[0], c[2]];
       rich = [u, nn];
@@ -156,21 +171,31 @@ export default {
     b.bending({ name: 'Side beam between centre leg and foot end', L: xV - 70 - xM - 70, t: 145, w: 45, n: 2, P: 1200 });
     b.bending({ name: 'Back rail (leaning)', L: Lr * 0.6, t: 70, w: 45, n: 2, P: 600 });
 
-    // ---- sizes ----
-    b.size('front', [-L / 2, 0, zL], [L / 2, 0, zL], 'h', 'upper', 0);
-    b.size('front', [L / 2, 0, 0], [L / 2, 0, zL], 'v', 'right', 0);
-    b.size('front', [xK, 0, 0], [xh, 0, 0], 'h', 'lower', 0);
-    b.size('side', [0, -Yo, zL], [0, Yo, zL], 'h', 'upper', 0);
-    b.infoLine('Outside dimension (L × W)', `${L} × ${2 * Yo} mm, lying surface at ${zL} mm`);
-    carryInfo(b);
-    b.infoLine('Back', `${Lr} mm, positions flat / ${STANDS.join('° / ')}° (now ${+p.backPosition ? p.backPosition + '°' : 'flat'})`);
-    b.infoLine('Cushion', `± ${L - 60} × ${2 * Yi} mm, 2-part (bend at the hinge, ${Math.round(xh - xK)} mm from the head end)`);
+    const worst = push.reduce((m, q) => (q.use > m.use ? q : m), { use: 0, N: 0, st: 0 });
+    b.infoLine('Battens for the positions', `someone of 100 kg on the top end pushes with ${Math.round(worst.N / 10) * 10} N along each back rail (${worst.st}°); the screws are loaded to ${Math.round(100 * worst.use)} %`);
+    if (worst.use > 1) b.message('error', `The screws of the batten for ${worst.st}° are loaded to ${Math.round(100 * worst.use)} % when someone sits on the top end.`, 'strength.batten');
 
-    b.step('Cut all parts (cut-list). Chamfer the bottom corners of the side beams and round over all edges (R5).');
-    b.step('Frame: screw the legs from inside against the side beams and end beams (2 screws per face, pre-drill). Measure the diagonals.');
-    b.step('Screw the slat rails from inside against the side beams and the slats from below through the slat rails (gap ± 20 mm).');
-    b.step('Back section: screw the slats from below through the back rails and glue + screw the notch blocks under the back rails (dimensions from the drawing: one block per position).');
-    b.step('Glue and screw the packing blocks against the side beams, drill Ø11 through side beam, packing block and back rail and fix the back section with carriage bolts (washer in between).');
-    b.step('Support bracket: glue and screw the cross rail between the arms, drill Ø11 and fix the arms to the side beams with carriage bolts. Back up, cross rail behind the desired notch block.');
+    report(b, { L, Yo, Yi, zL, xK, xh, Lr, angle });
   },
 };
+
+/** Dimensions, information and building steps. */
+function report(b, { L, Yo, Yi, zL, xK, xh, Lr, angle }) {
+  // ---- sizes ----
+  b.size('front', [-L / 2, 0, zL], [L / 2, 0, zL], 'h', 'upper', 0);
+  b.size('front', [L / 2, 0, 0], [L / 2, 0, zL], 'v', 'right', 0);
+  b.size('front', [xK, 0, 0], [xh, 0, 0], 'h', 'lower', 0);
+  b.size('side', [0, -Yo, zL], [0, Yo, zL], 'h', 'upper', 0);
+  b.infoLine('Outside dimension (L × W)', `${L} × ${2 * Yo} mm, lying surface at ${zL} mm`);
+  carryInfo(b);
+  b.infoLine('Back', `${Lr} mm, positions flat / ${Object.values(STANDS).join('° / ')}° (now ${angle ? angle + '°' : 'flat'})`);
+  b.infoLine('Cushion', `± ${L - 60} × ${2 * Yi} mm, 2-part (bend at the hinge, ${Math.round(xh - xK)} mm from the head end)`);
+
+  b.step('Cut all parts (cut-list). Chamfer the bottom corners of the side beams and round over all edges (R5).');
+  b.step('Frame: screw the legs from inside against the side beams and end beams (2 screws per face, pre-drill). Measure the diagonals.');
+  b.step('Screw the slats on the two slat rails from below (gap ± 20 mm). Set this slatted base between the side beams, on the legs, and screw the rails from inside against the side beams.');
+  b.step('Glue and screw the packing blocks for the hinge against the side beams, while you can still reach them.');
+  b.step('Back section: screw the slats from below through the back rails and glue + screw the three battens across the back rails (dimensions from the drawing: one batten per position). Pre-drill them.');
+  b.step('Drill Ø11 through side beam, packing block and back rail and fix the back section with carriage bolts (washer in between).');
+  b.step('Support bracket: glue and screw the cross rail between the arms, drill Ø11 and fix the arms to the side beams with carriage bolts. Back up, cross rail behind the batten of the position you want.');
+}

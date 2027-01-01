@@ -103,13 +103,18 @@ const springStud = (zU) => [115, Math.min(168, zU(115) - 25)];
 /** Low fixed back on the worktop, on studs that run down to the base beam: the lid hinges on their top. */
 export function fixedBack(b, k, q) {
   const { yi, H, yR } = k, { yH, zH, u0, u1, mid } = q, z0 = k.z0, xs = [u0 + 102, ...mid.map((x) => x - 12), u1 - 172];
+  b.begin('Packing blocks', 'on the base beam, before the back studs cover their screws');
+  for (const x of xs) {
+    b.block({ name: 'Packing block', section: '45x70', min: [x + 12, yi + S, z0], max: [x + 57, yR, z0 + 95], remark: 'between base beam and stud' });
+    for (const dz of [20, 72]) b.screw({ pos: [x + 24, yR, z0 + dz + 6], dir: [0, -1, 0], through: 70, receive: S, insertion: 30, type: 'structuralScrew6', label: 'packing block–base beam' });
+  }
+  b.end();
   b.begin('Fixed back', 'studs behind the worktop, down to the base beam, with boards screwed from behind');
   for (const x of xs) {
     b.block({ name: 'Back stud', section: '45x70', min: [x, yR, z0], max: [x + 70, yH, zH - 5], remark: 'carries a hinge of the lid' });
-    b.block({ name: 'Packing block', section: '45x70', min: [x + 12, yi + S, z0], max: [x + 57, yR, z0 + 95], remark: 'between base beam and stud' });
-    const screw = (y, dx, z, t, label) => b.screw({ pos: [x + dx, y, z], dir: [0, -1, 0], through: t, receive: t > 50 ? S : 70, insertion: t > 50 ? 30 : 55, type: 'structuralScrew6', label });
-    for (const dz of [20, 72]) { screw(yR, 24, z0 + dz + 6, 70, 'packing block–base beam'); screw(yH, 44, z0 + dz, S, 'back stud–packing block'); }
-    for (const dx of [20, 50]) screw(yH, dx, H - 34 - 22, S, 'back stud–hinge beam');
+    const screw = (dx, z, label) => b.screw({ pos: [x + dx, yH, z], dir: [0, -1, 0], through: S, receive: 70, insertion: 55, type: 'structuralScrew6', label });
+    for (const dz of [20, 72]) screw(44, z0 + dz, 'back stud–packing block');
+    for (const dx of [20, 50]) screw(dx, H - 34 - 22, 'back stud–hinge beam');
   }
   panel(axes(b, { o: [0, yR, 0], v: [0, -1, 0] }), { name: 'Back board (fixed back)', size: '22x120', s: k.xe, r: [H + 1, zH - 5], surface: 0, side: 1, gap: 0, distribution: 'equal', outside: true, filter: /^Back stud$/, visible: 'front', extra: { groups: ['panel'] }, label: 'back stud–board' });
   b.end();
@@ -121,7 +126,7 @@ export function fixedBack(b, k, q) {
 /** Hinges, handles, gas springs and the stays that lock the open lid. Returns what gasSprings() worked out. */
 export function lidHardware(b, k, q, A, body, open) {
   const { D, u0, u1, mid, vF, zU, yH, zH } = q, F = axes(b, { o: [0, yH, zH], v: [0, -1, 0] });
-  for (const x of [u0 + 137, ...mid.map((x) => x + S / 2), u1 - 137]) b.hardware({ id: 'teeHinge', pos: A.p(x, 0, 118), n: A.d(0, -1, 0), as: A.d(0, 0, 1), hingeAxis: [1, 0, 0], pin: [x, yH, zH], group: 'lid', size: [220, 40, 3], label: 'T-hinge (lid)', explanation: 'long leaf on the rear wall and through it into the upright, short leaf on the back stud' });
+  for (const x of [u0 + 137, ...mid.map((x) => x + S / 2), u1 - 137]) b.hardware({ id: 'teeHinge', pos: A.p(x, 0, 118), n: A.d(0, -1, 0), as: A.d(0, 0, 1), hingeAxis: [1, 0, 0], pin: [x, yH, zH], leaf: { dir: [0, 0, -1], n: [0, 1, 0] }, group: 'lid', size: [220, 40, 3], label: 'T-hinge (lid)', explanation: 'long leaf on the rear wall and through it into the upright, short leaf on the back stud' });
   // block on the worktop at both ends: fixed ball stud in front, foot of the stay behind it
   const wA = 22 - UPS, a = [320, wA], l = springStud(zU), sA = [255, wA], sL = [352, 20];
   const g = gasSprings({ ...body, a, l, arm: D });

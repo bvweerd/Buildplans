@@ -7,6 +7,9 @@
 /** Number in mm (slider), by default in the group Dimensions with step 10. @returns {import('../types').ParameterDef} */
 export const number = (id, label, min, max, defaultValue, extra = {}) => ({ id, label, group: 'Dimensions', type: 'number', unit: 'mm', min, max, step: 10, defaultValue, ...extra });
 
+/** Free height under the apron of a table that adults sit at on a chair. */
+export const KNEE = 600;
+
 /** Choice of sections ('22x95' → label '22 × 95 mm'), by default in the group Material. */
 export const sizeChoice = (/** @type {string} */ id, /** @type {string} */ label, /** @type {string} */ defaultValue, /** @type {string[]} */ options, group = 'Material') =>
   ({ id, label, group, type: 'choice', defaultValue, options: options.map((m) => ({ value: m, label: m.replace('x', ' × ') + ' mm' })) });

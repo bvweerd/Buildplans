@@ -4,7 +4,7 @@ import { axes } from '../../blocks/basis.js';
 import { finishParameter, number } from '../../blocks/parameters.js';
 import { ownWeight, wallCheck, wallParameter, wallPositions } from '../../blocks/wallHanging.js';
 
-const T = 45, D = 145, BAR = 45, LOW = 150;
+const T = 45, D = 145, BAR = 45, LOW = 105, PITCH = 130;   // less than 89 mm clear between the bars and under the lowest one: no child slips through up to the head
 
 export default {
   id: 'wallBars', name: 'Wall bars for gymnastics', sv: 'Ribbstol', category: 'Play', outside: false,
@@ -21,7 +21,7 @@ export default {
     b.begin('Uprights', 'two uprights on edge; the bars are screwed through them');
     for (const s of [-1, 1]) A.block('Upright', '45x145', [s * X, -D, 0], [s * xi, 0, H], { remark: 'round over the front edges; notch the foot for the skirting board' });
     b.end();
-    const n = Math.round((H - LOW - 60) / 150) + 1, pitch = (H - 60 - LOW) / (n - 1);
+    const n = Math.ceil((H - LOW - 60) / PITCH) + 1, pitch = (H - 60 - LOW) / (n - 1);
     b.begin('Bars', 'rounded bars between the uprights, two screws in each end, glued');
     for (let i = 0; i < n; i++) {
       const z = LOW + i * pitch;
@@ -37,13 +37,13 @@ export default {
     }
     const { xs, short } = wallPositions(2 * xi, p.wall);
     for (const z of rails) for (const x of xs) b.hole({ pos: [x, -T, z + 47], dir: [0, 1, 0], d: 7, L: T, label: p.wall === 'studs' ? 'wall: screw 6 × 120 in a stud' : 'wall: screw 7 × 120 in a plug 10 × 60' });
-    b.article('houseScrew6', rails.length * xs.length, 'rails to the wall');
+    b.article('woodDowel', 4 * n + 4 * rails.length, 'plugs over the sunk screws in the uprights, sawn off flush');
     // two hands or two feet 300 mm apart: the same moment as a load P·(1 − 300/L) in the middle
     const L = 2 * xi;
     b.bending({ name: 'Bar (adult of 100 kg, hands or feet 300 mm apart)', L, t: BAR, w: T, P: Math.round(1000 * (1 - 300 / L)) });
     wallCheck(b, { kg: 130 + ownWeight(b), e: D, h: H - 90, top: xs.length, all: rails.length * xs.length, wall: p.wall, short });
     b.infoLine('Outside dimension (W × D × H)', `${p.width} × ${D} × ${H} mm`);
-    b.infoLine('Bars', `${n}, ${Math.round(pitch)} mm centre to centre, ${D - 8 - T} mm clear of the wall`);
+    b.infoLine('Bars', `${n}, ${Math.round(pitch)} mm centre to centre, ${Math.round(pitch - BAR)} mm clear between them, ${D - 8 - T} mm clear of the wall`);
     b.message('warning', 'For use under supervision: lay a mat of at least 80 mm in front of it, 2 m deep, and keep furniture and window panes 1.5 m away.');
     b.message('info', 'Pull hard on every bar before the first use and every half year after that. A bar that creaks or turns gets new screws, or is replaced.');
     b.size('front', [-X, 0, 0], [X, 0, 0], 'h', 'lower', 0);

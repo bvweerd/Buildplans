@@ -44,12 +44,13 @@ export const steelCart = {
     for (const s of [-1, 1]) bar(b, { name: 'Handle arm', section: '30x30x1.5', p: [X, s * hy, zm], q: [X + run, s * hy, z1], n: [0, 1, 0], cutP: [1, 0, 0], weld: 'p', label: 'handle arm–frame' });
     bar(b, { name: 'Grip', section: '30x30x1.5', p: [X + run - 15 * U[0], -hy + 15, z1 - 15 * U[2]], q: [X + run - 15 * U[0], hy - 15, z1 - 15 * U[2]], n: [-U[2], 0, U[0]], weld: 'pq', label: 'grip–arm', remark: 'slide a rubber grip or old hose over it' });
     b.end();
-    // floor boards along the cart, screwed from below through the rails
+    // floor boards along the cart, screwed from below through the upper wall of the rails
+    const wall = tubeSize(p.tube).s;
     const n = Math.ceil((2 * Y + 4) / 124 - 1e-6), w = (2 * Y - (n - 1) * 4) / n;
     for (let i = 0; i < n; i++) {
       const y = -Y + i * (w + 4), yy = [y + 0.22 * w, y + 0.78 * w];
       b.block({ name: 'Floor board', section: '28x120', min: [-X, y, zf], max: [X, y + w, zf + t], ...(w < 119.9 ? { rip: w } : {}) });
-      for (const x of cross) for (const v of yy) b.screw({ pos: [x, v, Z0], dir: [0, 0, 1], through: T, receive: t, insertion: 21, type: 'structuralScrew5', label: 'rail–floor board (from below, hole Ø12 in the lower wall)' });
+      for (const x of cross) for (const v of yy) b.screw({ pos: [x, v, zf - wall], dir: [0, 0, 1], through: wall, receive: t, insertion: 22, type: 'facadeScrew', label: 'rail–floor board (from below, hole Ø12 in the lower wall)' });
     }
     // sides on the floor, inside flat uprights welded to the outside of the frame
     const rows = Math.round(p.sides / 120), ups = evenly(-X + 90, X - 90, 560), ends = evenly(-Y + 90, Y - 90, 560), zb = zf + t, F = 5;

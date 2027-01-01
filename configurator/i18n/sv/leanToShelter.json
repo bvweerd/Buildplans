@@ -15,7 +15,6 @@
 "ask the rescue service about your place":"fråga räddningstjänsten om din plats",
 "bearers bolted to the posts":"bärbalkar bultade i stolparna",
 "Bolt the floor bearers to the posts and set their legs under them.":"Bulta golvets bärbalkar i stolparna och ställ benen under dem.",
-"bottom at least {0} × {1} mm":"botten minst {0} × {1} mm",
 "bottom rails and two braces between the rear posts":"nedre reglar och två strävor mellan de bakre stolparna",
 "Calculated for snow and for wind under the roof.":"Beräknad för snö och för vind under taket.",
 "choose a higher front or less depth.":"välj en högre framsida eller mindre djup.",
@@ -80,6 +79,7 @@
 "You need the landowner's permission.":"Du behöver markägarens tillstånd.",
 "on top of the posts":"ovanpå stolparna",
 "two planks on edge":"två plankor på högkant",
+"Uplift: the wind blows in at the open front and lifts the roof with up to {U} kN per post. Post bases, brackets and base plates on the footings hold it down: fill the holes with the base plate at the bottom and ram the soil on it in layers. A loose tube of concrete is too light ({kg} kg needed).":"Lyftkraft: vinden blåser in i den öppna fronten och lyfter taket med upp till {U} kN per stolpe. Stolpskor, beslag och grundplattor under plintarna håller emot: fyll igen hålen med grundplattan i botten och packa jorden på den i lager. Ett löst betongrör är för lätt ({kg} kg behövs).",
 "walls double clad":"väggar dubbelklädda",
 "walls single clad":"väggar enkelklädda",
 "wind under the roof {0} kN up":"vind under taket {0} kN uppåt",
@@ -90,4 +90,6 @@
 "It weighs {0} kg":"Det väger {0} kg",
 "up to {0} mm thick and {1} mm long":"upp till {0} mm tjock och {1} mm lång",
 "Front of the opening":"Öppningens framsida",
-"about {0} mm per person":"ungefär {0} mm per person"}
+"about {0} mm per person":"ungefär {0} mm per person",
+"wind blows in at the front and lifts the roof: {0} kN on a front post, so its footing with the soil on it weighs at least {1} kg: a foot of at least {2} × {3} mm, cast in one with the tube":"vinden blåser in framtill och lyfter taket: {0} kN på en främre stolpe, så plinten med jorden ovanpå väger minst {1} kg: en fot på minst {2} × {3} mm, gjuten i ett med röret",
+"Lay the joists on the bearers, screw the floor boards on with {0} mm between them and close the front with the seat board; cover the floor until the roof is on.":"Lägg golvbjälkarna på bärreglarna, skruva golvbrädorna med {0} mm mellanrum och stäng framsidan med sittbrädan; täck golvet tills taket ligger på."}

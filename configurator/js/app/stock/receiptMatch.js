@@ -34,6 +34,10 @@ export function matchHardware(p, item, cat, t) {
   found.sort((a, b) => b.s - a.s);
   const best = found.slice(0, 4).map((x) => ({ ...rest, id: x.id }));
   if (!best.length) return { items: [], candidates: [item], why: Array.of('unknown') };
-  const clear = found[0].s >= 0.85 && found[0].s - (found[1]?.s ?? 0) >= 0.1;
+  // sure: the whole name is there, not only the start of a word, and no size that this article does not have
+  const h = cat.fix.hardware[found[0].id], whole = [h.name_sv, h.name, t(h.name)].filter(Boolean);
+  const exact = whole.some((n) => { const first = words(n.split(/,| – | \(/)[0]).words; return first.length > 0 && first.every((w) => receipt.words.includes(w)); });
+  const sizes = new Set(whole.flatMap((n) => words(n).numbers)), fits = (p.match(/\d+(?:[.,]\d+)?(?=\s?(?:mm|cm|m|kg|x)\b|x)|(?<=x\s?)\d+/g) ?? []).every((n) => sizes.has(n));
+  const clear = found[0].s >= 0.85 && found[0].s - (found[1]?.s ?? 0) >= 0.1 && exact && fits;
   return { items: [best[0]], candidates: [...best.slice(1), item], why: clear ? [] : Array.of('match') };
 }

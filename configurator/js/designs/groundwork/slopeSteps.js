@@ -48,6 +48,7 @@ export default {
       b.cladding({ name: 'Gravel', poly: [[-X + T, y0 + T, z0], [X - T, y0 + T, z0], [X - T, yi, z0], [-X + T, yi, z0]], n: [0, 0, 1], as: [1, 0, 0], t: R - 6, colour: '#a8a196', kg: 0 });
       stone += ((p.width - 2 * T) * (tread + LAP) * (R + 50)) / 1e9;
     }
+    b.article('geotextile', Math.ceil((n * (tread + LAP) * 2 * X) / 1e6), 'under the gravel of every frame');
     b.article('crushedRock', Math.ceil(stone * 1.8 * 10) / 10, 'bed of 50 mm under every frame and the filling; fine gravel 0–16 packs firm to walk on');
     b.bending({ name: 'Riser (adult of 100 kg stepping on its edge)', L: p.width - 2 * T, t: R, w: T, P: 1000 });
     b.infoLine('Steps', `${n}, riser ${Math.round(R)} mm, tread ${Math.round(tread)} mm (2 × riser + tread = ${Math.round(2 * R + tread)} mm)`);

@@ -6,6 +6,7 @@ import { finishParameter, fixMatParameter, number } from '../../blocks/parameter
 import { orderHouseFixings } from './fixings.js';
 
 const LAP = 10, PLAY = 2.5;                                 // leaf over the edge of the opening; gap round the leaf
+const GROOVE = { b: 4, h: 6, edge: 8 };                     // groove for the mesh: width, depth, distance from the inner edge
 
 const common = () => [fixMatParameter('stainless_a2'), finishParameter('paint')];
 
@@ -63,11 +64,11 @@ const screenDoor = {
 function outerFrame(k, screw, sill) {
   const { b, A, t, J, size, X, z0, z1 } = k, xi = X + PLAY, xo = xi + J, zt = z1 + PLAY, zb = sill ? z0 - PLAY - J : 0;
   b.begin('Outer frame', 'flat frame with dowelled corners, screwed on the frame of the house round the opening');
-  for (const s of [-1, 1]) A.block('Jamb', size, [Math.min(s * xi, s * xo), -t, zb], [Math.max(s * xi, s * xo), 0, zt + J], { visible: 'front' });
   for (const [name, z] of /** @type {[string, number][]} */ ([['Head', zt], ...(sill ? [['Sill rail', zb]] : [])])) {
     dowelRail(A, { name, size, from: [-xi, -t, z], to: [xi, 0, z + J], label: 'corner of the outer frame', d: t > 30 ? 10 : 8, extra: { visible: 'front' } });
     for (let i = 0, n = Math.max(2, Math.ceil((2 * xi - 200) / 350) + 1); i < n; i++) hole(k, -xi + 100 + (i * (2 * xi - 200)) / (n - 1), z + J / 2, screw);
   }
+  for (const s of [-1, 1]) A.block('Jamb', size, [Math.min(s * xi, s * xo), -t, zb], [Math.max(s * xi, s * xo), 0, zt + J], { visible: 'front' });
   const a = zb + 80, e = zt - 40;
   for (const s of [-1, 1]) for (let i = 0, n = Math.max(2, Math.ceil((e - a) / 350) + 1); i < n; i++) hole(k, s * (xi + J / 2), a + (i * (e - a)) / (n - 1), screw);
   b.end();
@@ -79,10 +80,12 @@ const hole = ({ b, t }, x, z, L) => b.hole({ pos: [x, -t, z], dir: [0, 1, 0], d:
 /** Leaf: stiles, rails, mesh in a groove and for the door a closed panel below. */
 function leaf(k, { name, mid, d, L, bottom = 0, loose = false }) {
   const { b, A, t, J, size, X, z0, z1 } = k, xi = X - J, zs = [z0, ...mid, z1 - J], x = loose ? { loose: true } : {};
+  // dowels halfway between the bottom of the groove and the front: as much wood on both sides
+  const shift = -GROOVE.h / 2;
   b.newUnit();
   b.begin(`${name} leaf`, 'stiles and rails with dowels, mesh in a groove at the rear');
-  for (const s of [-1, 1]) A.block('Stile', size, [Math.min(s * X, s * xi), -t, z0], [Math.max(s * X, s * xi), 0, z1], { visible: 'front', remark: 'groove 4 × 6 mm in the rear, 8 mm from the inner edge; round the outer edges', ...x });
-  for (const [i, z] of zs.entries()) dowelRail(A, { name: i === 0 ? 'Bottom rail' : i === zs.length - 1 ? 'Top rail' : 'Middle rail', size, from: [-xi, -t, z], to: [xi, 0, z + J], d, L, label: 'rail–stile', extra: { visible: 'front', ...x } });
+  for (const [i, z] of zs.entries()) dowelRail(A, { name: i === 0 ? 'Bottom rail' : i === zs.length - 1 ? 'Top rail' : 'Middle rail', size, from: [-xi, -t, z], to: [xi, 0, z + J], d, L, shift, label: 'rail–stile', extra: { visible: 'front', ...x } });
+  for (const s of [-1, 1]) A.block('Stile', size, [Math.min(s * X, s * xi), -t, z0], [Math.max(s * X, s * xi), 0, z1], { visible: 'front', remark: 'groove 4 × 6 mm in the rear after gluing; round the outer edges', ...x });
   if (bottom) kickPanel(k, bottom, xi);
   // the mesh runs over the middle rails; on a door it starts at the panel
   const a = bottom ? bottom : z0 + J, w = 2 * xi, h = z1 - J - a;
@@ -127,8 +130,8 @@ function info(k, kind) {
   b.infoLine(kind === 'door' ? 'Door leaf' : 'Screen leaf', `${Math.round(2 * X)} × ${Math.round(z1 - z0)} mm, ${LAP} mm over the edge of the opening of ${p.width} × ${p.height} mm`);
   b.message('info', 'Mesh of 1.2 to 1.4 mm stops mosquitoes and wasps; biting midges (knott) need a finer one of 0.6 mm, which lets less air through. With cats, buy strong pet mesh.');
   b.step(`Check the opening: ${p.width} × ${p.height} mm, and both diagonals. Cut stiles and rails to length (cut-list).`);
-  b.step('Mill the groove of 4 × 6 mm in the rear of the leaf parts before assembly (router or table saw), 8 mm from the inner edge. Stop it in the stiles where the rails meet them.');
-  b.step('Drill two dowel holes in every rail end and in the stiles. Glue outer frame and leaf on a flat table and check the diagonals: a skewed leaf jams.');
+  b.step(`Drill two dowel holes in every rail end and in the stiles: in the leaf with their middle ${(t - GROOVE.h) / 2} mm from the front, clear of the groove that comes in the rear. Glue outer frame and leaf on a flat table and check the diagonals: a skewed leaf jams.`);
+  b.step(`Mill the groove of ${GROOVE.b} × ${GROOVE.h} mm in the rear of the glued leaf with a router, ${GROOVE.edge} mm from the inner edge, all round without a break, so the cord runs on through the corners. Guide the router along the outer edge: ${k.J - GROOVE.edge - GROOVE.b} mm to the groove${kind === 'door' ? '; on the rail above the panel along a clamped batten' : ''}.`);
   if (kind === 'door') b.step('Glue and screw the lower panel on from behind: it holds the door square.');
   b.step(`Paint everything before the mesh goes in. Lay the mesh (${mesh[0]} × ${mesh[1]} mm) over the rear and press the rubber cord into the groove with a spline roller, first a long side, then the opposite one. Do not pull hard, or the stiles bend inwards. Cut off what sticks out.`);
   b.step('Screw the outer frame on the frame of the house, level and with equal overlap. Pre-drill; fill the screw heads and touch up the paint.');

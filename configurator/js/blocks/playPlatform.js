@@ -5,8 +5,8 @@ import { norm, rad } from '../core/geo.js';
 import { moveClear } from './railing.js';
 
 const S = 45, JW = 70, RAIL = 70, BT = 22;
-/** Clear width of the ladder opening. */
-export const LADDER = 520;
+/** Clear width of the ladder opening: at most 500 without a rail across it (EN 1176-1). */
+export const LADDER = 500;
 
 /** Upright boards over a … e, at most 86 mm between them: [[start, width], …]; one board alone in the middle. */
 export function uprights(a, e) {
@@ -37,9 +37,20 @@ export function stringers(k, { A, w, beta, us, name }) {
   return { vi, vo };
 }
 
+/** Distance between the rungs: below 280 a head fits in between and sticks (89–230 mm clear), above 310 the step is too high. */
+const PITCH = [280, 310];
+/** Parts the ladder of height Hp is divided into (one more than its rungs). */
+const parts = (Hp) => Math.max(1, Math.round(Hp / 298));
+
+/** Platform height (whole cm) nearest to the asked one that gives a safe distance between the rungs; of two equally near ones the lower. */
+export function ladderHeight(asked) {
+  const safe = (H) => { const r = H / parts(H); return r >= PITCH[0] && r <= PITCH[1]; };
+  for (let d = 0; ; d += 10) for (const H of [asked - d, asked + d]) if (safe(H)) return H;
+}
+
 /** Ladder of 75° between two grab posts 45 × 70 round u = 0; k: b, Hp (deck), zr (underside of the rim). Sets k.rung, k.nR and k.foot. */
 export function ladder(k, A) {
-  const { b, Hp } = k, w = LADDER, n = Math.ceil(Hp / 300), us = [-1, 1].map((s) => s * (w / 2 - S / 2));
+  const { b, Hp } = k, w = LADDER, n = parts(Hp), us = [-1, 1].map((s) => s * (w / 2 - S / 2));
   b.begin('Ladder', 'two stringers with rungs between them');
   const { vi } = stringers(k, { A, w, beta: 75, us, name: 'Ladder stringer' });
   for (let i = 1; i < n; i++) {

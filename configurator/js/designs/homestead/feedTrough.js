@@ -22,6 +22,7 @@ export default {
     const a = KINDS[p.animal] ?? KINDS.goat, X = (p.places * a.place + 120) / 2, Y = p.depth / 2, A = axes(b), H = 240, z0 = a.legs + 45;
     b.begin('Trough', 'boards screwed from the inside through the posts, bottom from below');
     const B = boardBox(A, { X, Y, z0, H, size: '28x120', mid: X > 700 ? 1 : 0, outside: true, name: 'Trough', extra: { groups: WOOD_OUTSIDE[p.material].groups } });
+    for (const s of [-1, 1]) b.hole({ pos: [s * X * 0.5, B.yi, B.top - 60], dir: [0, 1, 0], d: 6, L: T, label: 'screw 6 × 100 into a wall or post' });
     b.end();
     legs(b, A, { X, Y, z0, B });
     const top = bars(b, A, { p, a, X, B });
@@ -37,7 +38,9 @@ export default {
     b.size('front', [-X, 0, 0], [-X, 0, top], 'v', 'left', 0);
     b.size('side', [0, -Y, 0], [0, Y, 0], 'h', 'lower', 0);
     b.step('Screw the long boards of the trough on their posts from the inside, then the ends and the bottom.');
-    b.step('Bolt the legs or skids under it.');
+    b.step(a.legs ? 'Screw a cross beam under both ends from inside the trough, the legs on the cross beams and a rail between each pair of legs.' : 'Screw a cross beam under both ends, from inside the trough.');
+    b.step('Fix the trough to a wall or to two posts with two long screws through the rear board.');
+    b.article('houseScrew6', 2, 'rear board to a wall or post: 6 × 100');
     b.step('Lay the two bar rails side by side, mark the bars on both at once and screw the bars on.');
     b.step('Bolt the bar frame to the ends of the trough and round every edge the animals touch.');
   },

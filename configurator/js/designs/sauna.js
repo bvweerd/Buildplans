@@ -22,7 +22,7 @@ export const saunaBench = { // #86
     const L = p.length, X = L / 2, tl = 28;
     const Hb = p.heightUpper, Db = p.depthUpper, Ho = p.heightLower, Do = p.depthLower, lower = p.lowerBench;
     if (lower && Hb - Ho < 350) { b.message('warning', 'Less than 35 cm height difference between the benches: you sit with your knees high.'); }
-    const n = saunaBenches(b, p);
+    const n = saunaBenches(b, p, 'Bench frame');
     b.bending({ name: 'Seat slat (person 100 kg on 2 slats)', L: (L - 85) / (n - 1), t: tl, w: 90, n: 2, P: 1000, consequence: 'high' });
     b.bending({ name: 'Upper joist (person 100 kg)', L: Db - 110, t: 70, w: 45, n: 1, P: 1000, consequence: 'high' });
     b.message('warning', 'Fire: keep the safety distances around the sauna heater that the manufacturer prescribes, also to benches, backrests and the guard.');
@@ -35,8 +35,8 @@ export const saunaBench = { // #86
     b.step('Cut studwork (frames) and seat slats. Round over all edges and end grain of the slats and sand smooth (K120).');
     b.step('Make the frames: the upper joist beside the tops of the rear leg and the front leg with a carriage bolt and two screws each, the low frame rail on the same side; the lower-bench joist goes beside the front leg and its own short leg.');
     b.step('Set the frames every max. 60 cm against the wall, level, and fix them at the top with an angle bracket.');
+    if (p.back) b.step('Screw the back slats from behind onto the back rails, flat on the floor. Set this panel on the frames and fix it with the brackets, at the foot and to the wall at the top.');
     b.step('Screw the seat slats from below through the joists (stainless), 10 mm gap, 10 mm clear of the wall.');
-    if (p.back) b.step('Screw the back slats from behind onto the back rails and fix the whole to the wall.');
   },
 };
 

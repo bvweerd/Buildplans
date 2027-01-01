@@ -34,18 +34,19 @@ export function smallFrame(A, { u0, u1, z0, z1, at, openings = [], headerH = 70,
   else A.block('Top rail', '45x45', [u0, 0, z1 - S], [u1, S, z1], G);
   const free = (u) => openings.every((o) => u + S <= o.u0 - S - 30 || u >= o.u1 + S + 30);
   const main = [...at.filter(free), ...openings.flatMap((o) => [o.u0 - S, o.u1])].sort((x, y) => x - y);
-  for (const u of main) {
-    A.block('Stud', '45x45', [u, 0, z0 + S], [u + S, S, z1 - S], G);
-    up(u, z0, 1, 'bottom rail–stud (from below)'); up(u, z1 - Math.abs(bevel) / 2, -1, 'top rail–stud (from above)');
-  }
   const cross = (name, size, p, q, za, zb) => {
     A.block(name, size, [p, 0, za], [q, S, zb], G);
     for (const [u, d] of [[p - S, 1], [q + S, -1]]) for (const dz of [-10, 10]) A.screw([u, S / 2 + dz / 2, (za + zb) / 2 + dz], [d, 0, 0], { through: S, receive: q - p, insertion: 50, type: 'structuralScrew5', label: `stud–${name.toLowerCase()}` });
   };
-  for (const o of openings) {
-    cross('Header', `45x${headerH}`, o.u0, o.u1, o.z1, o.z1 + headerH);
-    if (!o.door) cross('Sill rail', '45x45', o.u0, o.u1, o.z0 - S, o.z0);
+  const around = (o) => { cross('Header', `45x${headerH}`, o.u0, o.u1, o.z1, o.z1 + headerH); if (!o.door) cross('Sill rail', '45x45', o.u0, o.u1, o.z0 - S, o.z0); };
+  // a stud close beside the opening leaves no room for a drill: header and sill rail then go between their studs first
+  const tight = openings.some((o) => main.some((u) => (u < o.u0 - S - 1 && o.u0 - 2 * S - u < 100) || (u > o.u1 + 1 && u - o.u1 - S < 100)));
+  if (tight) openings.forEach(around);
+  for (const u of main) {
+    A.block('Stud', '45x45', [u, 0, z0 + S], [u + S, S, z1 - S], G);
+    up(u, z0, 1, 'bottom rail–stud (from below)'); up(u, z1 - Math.abs(bevel) / 2, -1, 'top rail–stud (from above)');
   }
+  if (!tight) openings.forEach(around);
   // nogging rails halfway, so the upright boards are held every ≤ 700 mm
   const nZ = Math.ceil((z1 - z0) / 750);
   for (let k = 1; k < nZ; k++) {
@@ -60,13 +61,65 @@ export function smallFrame(A, { u0, u1, z0, z1, at, openings = [], headerH = 70,
   return { main };
 }
 
+/** Is there room for the head and a short drill behind a wall board at (u, far, s)? Looks at the parts that already stand. */
+const reachable = (A, d, u, s, far, from) => [3, 25, 70].every((k) => { const q = A.p(u, far + k, s); return !A.b.parts.some((x, i) => i >= from && x !== d && inside(x, q, -0.5)); });
+
+/**
+ * The screws of one upright board, from the inside: each as near to the asked place as a drill reaches. Where a post or stud closes the
+ * back of the timber: none when another screw holds the board at about that height, or a
+ * timber beside it holds it above and below; otherwise one at an angle from beside the post.
+ */
+function driveFromInside(A, { wanted, r, t, zAt, from }) {
+  const before = A.b.fastening.length;
+  const ins = t - 6, placed = [], closed = [], offsets = Array.from({ length: 20 }, (_, i) => 6 * i);
+  for (const w of wanted) {
+    const { s, u, d, back } = w, sloping = SLOPING.test(d.name), sAt = (x) => (sloping ? s + zAt(x) - zAt(u) : s);
+    // through a stud or rail of 45 no length ends 6 mm below the face: the head goes 4 mm into the timber
+    const sink = back === S && ins === 14 ? 4 : 0, far = back - sink;
+    const free = (x, z) => x >= r.a0 + 12 && x <= r.a1 - 12 && inside(d, A.p(x, 15, z), -8) && !placed.some((q) => q.d === d && Math.hypot(q.s - z, q.u - x) < 20);
+    const at = [0, -22, 22].flatMap((h) => [...offsets.flatMap((k) => (k ? [u - k, u + k] : [u])), ...wanted.filter((q) => q.d === d).map((q) => q.u)].map((x) => [x, sAt(x) + h])).find(([x, z]) => (x === u && z === s || free(x, z)) && reachable(A, d, x, z, far, from));
+    if (!at) { closed.push({ ...w, sink, far }); continue; }
+    placed.push({ d, u: at[0], s: at[1] });
+    straight(at[0], at[1], far, sink);
+  }
+  for (const w of closed) {
+    const beside = placed.filter((q) => q.d !== w.d && !q.closed);
+    if (placed.some((q) => Math.abs(q.s - w.s) < 150) || beside.some((q) => q.s < w.s && beside.some((o) => o.d === q.d && o.s > w.s))) continue;
+    placed.push({ ...w, closed: true });
+    // no drill gets there from inside at all: from outside
+    if (!slanting(w)) A.screw([w.u, -t, w.s], [0, 1, 0], { through: t, receive: w.back, insertion: Math.min(30, w.back - 5), type: 'deckScrew', label: 'narrow wall board (from outside)' });
+  }
+  // a timber where only one of its screws found room: leave that one out too, when enough others hold the board
+  for (const d of new Set(closed.map((w) => w.d))) {
+    const own = A.b.fastening.filter((f, k) => k >= before && inside(d, f.pos.map((v, m) => v + 3 * f.dir[m]), 0.3));
+    if (own.length === 1 && A.b.fastening.length > before + 4) A.b.removeScrew(own[0]);
+  }
+  function straight(u, s, far, sink) {
+    A.screw([u, far, s + clearOfBolts(A.b, (k) => A.p(u, far, s + k), A.d(0, -1, 0), far + ins)], [0, -1, 0], { through: far, receive: t, insertion: ins, type: screwType(far + ins, true), label: `wall board (from inside${sink ? `; head ${sink} mm countersunk` : ''})` });
+  }
+  function slanting({ d, s, back }) {
+    for (const k of offsets) for (const side of [-1, 1]) {
+      const edge = side < 0 ? r.a0 : r.a1, u = edge + side * k, run = k + 14, c = back / Math.hypot(back, run);
+      if (run > 1.15 * back || !inside(d, A.p(u, back - 2, s), -0.5) || !reachable(A, d, u, s, back, from)) continue;
+      const dir = [(-side * run) / back * c, -c, 0], clear = [3, 25, 70, 120].every((q) => !A.b.parts.some((x) => inside(x, A.p(u - dir[0] * q, back + c * q, s), 1)));
+      if (!clear) continue;
+      const most = (back + ins) / c, L = [...A.b.cat.fix.screws.structuralScrew5.lengths].reverse().find((l) => l <= most) ?? 0, sink = Math.ceil(Math.min(most, back / c + 16) - L), h = Math.max(0, sink);
+      A.screw([u + dir[0] * h, back + dir[1] * h, s], dir, { through: back / c - h, receive: t / c, insertion: L - back / c + h, type: 'structuralScrew5', label: 'wall board (from inside, at an angle beside the post)' });
+      return true;
+    }
+    return false;
+  }
+}
+
 /**
  * Upright boards on the frame, from v = −t to 0: whole boards per stretch (left of an opening, above and below it, right of it),
  * the last one ripped. top(u): height of the upper end, straight between the `breaks` (e.g. the ridge); the boards end under the
- * slope, `under` = vertical height of the sloping timber behind them (rafter, rail). Screwed from the inside into every rail they cross.
+ * slope, `under` = vertical height of the sloping timber behind them (rafter, rail). Screwed from the inside into every rail they cross,
+ * beside a post or stud that stands behind the rail. notInto: name of a timber whose back is closed (no screw there).
+ * from: index in b.parts of the first part of a wall that gets its boards flat on the ground: what stands before it is not in the way.
  */
-export function uprightBoards(A, { name = 'Wall board', size, u0, u1, z0, top, breaks = [], openings = [], under = 0, groups = ['panel'], boardsMeet = false }) {
-  const other = boardsMeet ? `|${name}$` : '';                             // at a corner: no screws into the boards of the next wall
+export function uprightBoards(A, { name = 'Wall board', size, u0, u1, z0, top, breaks = [], openings = [], under = 0, groups = ['panel'], boardsMeet = false, notInto = '', from = 0 }) {
+  const other = (boardsMeet ? `|${name}$` : '') + (notInto ? `|${notInto}$` : '');                             // at a corner: no screws into the boards of the next wall
   const { t, w } = parseSize(size), parts = [];
   const cuts = [...new Set([u0, u1, ...breaks, ...openings.flatMap((o) => [o.u0, o.u1])])].filter((u) => u >= u0 && u <= u1).sort((x, y) => x - y);
   for (let i = 0; i + 1 < cuts.length; i++) {
@@ -80,10 +133,7 @@ export function uprightBoards(A, { name = 'Wall board', size, u0, u1, z0, top, b
         const part = A.part(name, size, [[r.a0, -t, za], [r.a1, -t, za], [r.a1, -t, zr], [r.a0, -t, zl]], [0, 1, 0], [0, 0, 1], { groups, works: true, rip: r.rip, ripCuts: r.rip ? 1 : 0, length: Math.max(zl, zr) - za, angleB: corner, remark: slope ? 'tongue and groove; top cut under the roof slope' : 'tongue and groove' });
         parts.push(part);
         const zAt = (u) => zl + ((u - r.a0) / (r.a1 - r.a0)) * (zr - zl);
-        const screw = (s, u, d) => {
-          const [, far] = A.extent(d, 'v'), ins = t - 6;
-          if (far >= 10 && far <= 80) A.screw([u, far, s + clearOfBolts(A.b, (k) => A.p(u, far, s + k), A.d(0, -1, 0), far + ins)], [0, -1, 0], { through: far, receive: t, insertion: ins, type: screwType(far + ins, true), label: 'wall board (from inside)' });
-        };
+        const wanted = [], screw = (s, u, d) => { const [, back] = A.extent(d, 'v'); if (back >= 10 && back <= 80) wanted.push({ s, u, d, back }); };
         // sloping timber: one screw at each edge of the board, in the middle of the timber (the slope differs per edge)
         if (under) {
           const hits = (r.a1 - r.a0 >= 45 ? [r.a0 + 13, r.a1 - 13] : [(r.a0 + r.a1) / 2]).map((u) => ({ u, s: zAt(u) - under / 2 }))
@@ -93,6 +143,7 @@ export function uprightBoards(A, { name = 'Wall board', size, u0, u1, z0, top, b
         fasten(A.b, { filter: under ? new RegExp(`^(?!Roof rafter$|Sloping top rail$|(Floor|Deck) board$${other})`) : new RegExp(`^(?!(Floor|Deck) board$${other})`),   // edge of a floor or deck board: too far to screw through
           r0: r.a0, r1: r.a1, s0: za, s1: Math.max(zl, zr), rear: (s, u) => A.p(u, 6, s), rOf: A.uOf, except: parts,
           place: (s, u, d) => { for (const e of r.a1 - r.a0 < 70 && inside(d, A.p(u, 6, s - 19)) && inside(d, A.p(u, 6, s + 19)) ? [-11, 11] : [0]) screw(s + e, u, d); } });
+        driveFromInside(A, { wanted, r, t, zAt, from });
       }
     }
   }

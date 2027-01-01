@@ -41,8 +41,6 @@
 "Saw both gables from one board each, screw them to the posts and fix the hanging beam between them.":"Zaag beide gevels uit één plank per stuk, schroef ze aan de stijlen en zet de ophangbalk ertussen vast.",
 "Saw the bevels on the bearers and bolt them on both sides of the post, flush with its top.":"Zaag de schuine kanten aan de dragers en bout ze aan weerszijden van de paal, gelijk met de bovenkant.",
 "Screw on the roof boards from the eaves up":"Schroef de dakplanken vast vanaf de dakvoet omhoog",
-"Screw the corner posts on from below, then the edges round tray and posts.":"Schroef de hoekstijlen van onderen vast en daarna de randen rond bak en stijlen.",
-"Screw the tray boards on them with {0} mm gaps.":"Schroef de bakplanken erop met naden van {0} mm.",
 "Screw them round the post one after the other.":"Schroef ze een voor een rond de paal vast.",
 "seed can be brushed out":"zaad is eruit te borstelen",
 "Sick or dead birds":"Zieke of dode vogels",
@@ -59,4 +57,7 @@
 "from November to April":"van november tot april",
 "Stone holders":"Steenhouders",
 "sloping {0}° on both sides":"aan beide kanten {0}° schuin",
-"Length of the slope":"Lengte van het talud"}
+"Length of the slope":"Lengte van het talud",
+"counterbore Ø{0} × {1} for the screw head":"verzonken gat Ø{0} × {1} voor de schroefkop",
+"Drill the counterbores under them and screw the tray boards on from below with {0} mm gaps.":"Boor de verzonken gaten eronder en schroef de planken van het voerblad van onderaf vast met {0} mm tussenruimte.",
+"Screw the edges round the tray, stand the corner posts in the corners and screw them on from below and through the edges.":"Schroef de randen rond het voerblad, zet de hoekstijlen in de hoeken en schroef ze van onderaf en door de randen vast."}

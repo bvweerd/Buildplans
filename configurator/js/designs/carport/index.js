@@ -48,15 +48,15 @@ export const carport = {
     const c = layout(p, b);
     foundation(c);
     ringBeams(c);
+    wallLayout(c);
+    knees(c);
     joistLayer(c);
     roofFaces(c);
     roofOutline(c);
     fasciaBoardAndTrimMoulding(c);
     roofTrim(c);
     birdMeshes(c);
-    wallLayout(c);
     buildWalls(c);
-    knees(c);
     strength(c);
     postForce(c);
     finish(c);

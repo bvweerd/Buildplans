@@ -121,18 +121,17 @@ function workSurface(c) {
 function swingFrame(c) {
   const { b, zu, xp, top } = c, zp = zu + W / 2, r = W / 2, zj = top(xp + 35) + WORK + 35, zf = 110, z0 = 50;   // foot bar low: more leverage on the jaw
   Object.assign(c, { zj, zp, zf });
-  b.begin('Swing frame', 'two arms with a jaw at the top and a foot bar at the bottom; turns on the pivot bolt');
+  // arms on the pivot first: as a closed frame it cannot pass over the beam, the work surface and the legs
   const arc = Array.from({ length: 9 }, (_, i) => [xp + r * Math.cos((i * Math.PI) / 8), zj + 50 + r * Math.sin((i * Math.PI) / 8)]);
   for (const y of [-ARM, OUT]) {
     b.part({ name: 'Swing arm', section: '45x95', poly: [[xp - r, z0], [xp + r, z0], ...arc].map(([x, z]) => [x, y, z]), n: [0, 1, 0], as: [0, 0, 1], length: zj + 50 + r - z0, remark: `round top R ${Math.round(r)}; holes Ø13 for pivot and jaw` });
     b.hole({ pos: [xp, y, zj + 50], dir: [0, 1, 0], d: 13, L: T, label: 'spare hole Ø13: jaw higher for thick work' });
   }
+  b.bolt({ pos: [xp, -ARM, zp], dir: [0, 1, 0], clamp: 2 * ARM, d: 12, label: 'pivot (washer between arm and beam, lock nut, not tight)', nut: 'nutLock' });
   b.block({ name: 'Jaw', section: '70x70', min: [xp - 35, -OUT, zj - 35], max: [xp + 35, OUT, zj + 35], remark: 'turns on its bolt: one edge sharp, one with a V-groove for round work, one with leather' });
   b.bolt({ pos: [xp, -ARM, zj], dir: [0, 1, 0], clamp: 2 * ARM, d: 12, label: 'arms–jaw' });
   b.block({ name: 'Foot bar', section: '45x95', min: [xp + r, -240, zf - r], max: [xp + r + T, 240, zf + r], chamfer: [{ direction: [0, 1, 0], size: 20 }, { direction: [0, -1, 0], size: 20 }], remark: 'screw a strip of grip tape on it' });
   for (const s of [-1, 1]) b.bolt({ pos: [xp - r, s * (OUT + IN), zf], dir: [1, 0, 0], clamp: W + T, d: 10, label: 'arm–foot bar' });
-  b.end();
-  b.bolt({ pos: [xp, -ARM, zp], dir: [0, 1, 0], clamp: 2 * ARM, d: 12, label: 'pivot (washer between arm and beam, lock nut, not tight)' });
 }
 
 /** Seat of two boards on cheeks beside the beam, bolted through it. */
@@ -150,7 +149,7 @@ function seat(c) {
     for (const dx of [-110, -35, 35, 110]) k.lower(x + dx, { receive: T, label: 'seat–corner cleat (from below)' });
   }
   b.end();
-  for (const s of [-1, 1]) b.bolt({ pos: [x + s * 90, -ARM, zu + W / 2], dir: [0, 1, 0], clamp: 2 * ARM, d: 10, label: 'seat cheeks–beam (wing nut)' });
+  for (const s of [-1, 1]) b.bolt({ pos: [x + s * 90, -ARM, zu + W / 2], dir: [0, 1, 0], clamp: 2 * ARM, d: 10, label: 'seat cheeks–beam (wing nut)', nut: 'nutWing' });
   c.zs = z + T;
 }
 
@@ -182,6 +181,6 @@ function finishHorse(c) {
   b.step('Drill the holes for pivot and seat square through the beam, in a drill stand or with a guide: Ø13 for the pivot, Ø11 for the seat.');
   b.step(p.legs === '3' ? 'Make the rear leg frame and screw it under the beam. Bolt the front leg in its slot. Fit the two knee braces.' : 'Make two leg frames with the template of the first leg and screw them under the beam. Fit the two knee braces.');
   b.step('Work surface: plane the tops of post and bearers to the slope, bolt the post in the slot, screw on the bearers and then the board. Plug the two screw heads.');
-  b.step('Swing frame: round the tops of the arms, drill both arms clamped together, and bolt on the jaw and the foot bar. Hang it on the pivot bolt with a washer on each side; it has to swing freely.');
+  b.step('Swing frame: round the tops of the arms, and drill both arms clamped together. Hang the two arms on the pivot bolt first, with a washer on each side of the beam, then bolt the jaw and the foot bar between and in front of them: a closed frame does not go over the beam. It has to swing freely.');
   b.step('Seat: glue the two boards, glue and screw the cleats to the cheeks and the seat from below. Bolt it on, sit on it and find your own hole.');
 }

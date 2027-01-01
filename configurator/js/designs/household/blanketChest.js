@@ -2,7 +2,7 @@
 // hangs on a fixed strip at the rear, so it opens in front of the mattress, and two soft-close stays hold it.
 import { axes, cornerCleat, distribution } from '../../blocks/basis.js';
 import { dowelRail } from '../../blocks/dowelRail.js';
-import { gripHole, hinge, lid } from '../../blocks/lid.js';
+import { gripHole, jointHinge, lid } from '../../blocks/lid.js';
 import { finishParameter, number } from '../../blocks/parameters.js';
 
 const P = 45, R = 21, BACK = 6, B = 12, T = 21;             // posts, rails (6 mm back from the posts), boards behind them, lid
@@ -29,25 +29,32 @@ export default {
   },
 };
 
-/** Posts, and on each side a rail above and below with boards screwed on from inside. */
+/** Four frames with boards screwed on from inside: the long ones flat on the table, then the short rails between them. */
 function body(k) {
-  const { b, A, X, Y, zl, at } = k;
-  b.begin('Chest body', 'posts and rails with dowels, tongue-and-groove boards screwed on from inside');
-  for (const x of [-X, X - P]) for (const y of [-Y, Y - P]) A.block('Post', '45x45', [x, y, 0], [x + P, y + P, zl], { remark: 'round the edges lightly' });
-  // four faces: u along the face, v from the outside inwards
-  const faces = [
-    { F: A.sub({ o: [0, -Y, 0] }), half: X - P, stiles: at, name: 'Long' }, { F: A.sub({ o: [0, Y, 0], v: [0, -1, 0] }), half: X - P, stiles: at, name: 'Long' },
-    { F: A.sub({ o: [-X, 0, 0], u: [0, 1, 0], v: [1, 0, 0] }), half: Y - P, stiles: [], name: 'Short' }, { F: A.sub({ o: [X, 0, 0], u: [0, 1, 0], v: [-1, 0, 0] }), half: Y - P, stiles: [], name: 'Short' },
-  ];
-  for (const { F, half, stiles, name } of faces) {
-    const rows = [[FOOT, LOW, '21x95'], [zl - UP, UP, '21x69']], v0 = BACK, v1 = BACK + R;
-    for (const [z, h, size] of /** @type {[number, number, string][]} */ (rows)) dowelRail(F, { name: `${name} ${h === LOW ? 'bottom' : 'top'} rail`, size, from: [-half, v0, z], to: [half, v1, z + h], label: 'rail–post', extra: { visible: 'front' } });
-    for (const u of stiles) dowelRail(F, { name: 'Stile', size: '21x69', from: [u - 34.5, v0, FOOT + LOW], to: [u + 34.5, v1, zl - UP], along: 'z', label: 'stile–rail', extra: { visible: 'front' } });
+  const { A, X, Y, zl, at, b } = k, rows = /** @type {[number, number, string][]} */ ([[FOOT, LOW, '21x95'], [zl - UP, UP, '21x69']]), v0 = BACK, v1 = BACK + R;
+  // one face: u along it, v from the outside inwards
+  const rail = (F, half, name, [z, h, size]) => dowelRail(F, { name, size, from: [-half, v0, z], to: [half, v1, z + h], label: 'rail–post', edge: h === LOW ? 30 : 0, extra: { visible: 'front' } });
+  const boards = (F, half, name) => {
     for (const q of distribution(-half, half, 85, 0, 'equal')) {
-      F.block(`${name} panel board`, '12x85', [q.a0, v1, FOOT], [q.a1, v1 + B, zl], { groups: ['tongueGroove'], rip: q.rip, ripCuts: q.rip ? 1 : 0, remark: 'the good side out; do not glue the tongues' });
-      for (const [z, h] of rows) for (const e of [-1, 1]) F.screw([(q.a0 + q.a1) / 2 + e * ((q.a1 - q.a0) / 2 - 14), v1 + B, +z + +h * (h === LOW ? 0.2 : 0.5) + e * 8], [0, -1, 0], { through: B, receive: R, insertion: 13, type: 'woodScrew', label: 'panel board–rail (from inside)' });
+      F.block(name, '12x85', [q.a0, v1, FOOT], [q.a1, v1 + B, zl], { groups: ['tongueGroove'], rip: q.rip, ripCuts: q.rip ? 1 : 0, remark: 'the good side out; do not glue the tongues' });
+      for (const [z, h] of rows) for (const e of [-1, 1]) F.screw([(q.a0 + q.a1) / 2 + e * ((q.a1 - q.a0) / 2 - 14), v1 + B, h === LOW ? z + 16 + e * 5 : z + h / 2 + e * 8], [0, -1, 0], { through: B, receive: R, insertion: 13, type: 'woodScrew', label: 'panel board–rail (from inside)' });
     }
+  };
+  // in the order of the glue-up: stiles between the rails, the posts pushed on from both ends
+  for (const s of [-1, 1]) {
+    const F = A.sub({ o: [0, s * Y, 0], v: [0, -s, 0] }), half = X - P;
+    b.begin('Long frame', 'two posts with rails and stiles, dowels and glue; then the tongue-and-groove boards, screwed on from inside');
+    rail(F, half, 'Long bottom rail', rows[0]);
+    for (const u of at) dowelRail(F, { name: 'Stile', size: '21x69', from: [u - 34.5, v0, FOOT + LOW], to: [u + 34.5, v1, zl - UP], along: 'z', label: 'stile–rail', extra: { visible: 'front' } });
+    rail(F, half, 'Long top rail', rows[1]);
+    for (const x of [-X, X - P]) A.block('Post', '45x45', [x, s < 0 ? -Y : Y - P, 0], [x + P, s < 0 ? P - Y : Y, zl], { remark: 'round the edges lightly' });
+    boards(F, half, 'Long panel board');
+    b.end();
   }
+  b.begin('Ends', 'short rails between the front and the rear frame, all at once, then the boards');
+  const ends = [-1, 1].map((s) => A.sub({ o: [s * X, 0, 0], u: [0, 1, 0], v: [-s, 0, 0] }));
+  for (const F of ends) { rail(F, Y - P, 'Short rail (bottom)', rows[0]); rail(F, Y - P, 'Short rail (top)', rows[1]); }
+  for (const F of ends) boards(F, Y - P, 'Short panel board');
   b.end();
 }
 
@@ -79,14 +86,18 @@ function bearers(k) {
   }
 }
 
-/** Fixed strip at the rear with the lid hinged to it from below, grip hole and stays. */
+/** Fixed strip at the rear with the lid hinged to it, grip hole and stays. */
 function top(k) {
   const { b, A, X, Y, H = k.p.height, zl, at } = k, yh = Y - STRIP, xi = X - P, x = X + OV;
   b.begin('Rear strip', 'fixed strip at the rear, the lid hangs on it');
-  A.block('Rear strip', '21x95', [-x, yh, zl], [x, Y, H], { visible: 'upper', remark: 'round the edges' });
-  const edges = [-xi, ...at.flatMap((u) => [u - P / 2, u + P / 2]), xi];
+  const edges = [-xi, ...at.flatMap((u) => [u - P / 2, u + P / 2]), xi], cleats = [];
   for (let i = 0; i < edges.length; i += 2) {
-    const a = edges[i], e = edges[i + 1], c = cornerCleat(A, { u0: a, u1: e, v: Y - IN, side: -1, z: zl, outside: false, receive: B + R, label: 'corner cleat–top rail (+ glue)' }), n = Math.max(3, Math.ceil((e - a) / 250));
+    const a = edges[i] + (i ? 0 : 8), e = edges[i + 1] - (i + 2 < edges.length ? 0 : 8);   // screws clear of the dowels in the rail
+    cleats.push([a, e, cornerCleat(A, { u0: a, u1: e, v: Y - IN, side: -1, z: zl, outside: false, receive: B + R, label: 'corner cleat–top rail (+ glue)' })]);
+  }
+  A.block('Rear strip', '21x95', [-x, yh, zl], [x, Y, H], { visible: 'upper', remark: 'round the edges' });
+  for (const [a, e, c] of cleats) {
+    const n = Math.max(3, Math.ceil((e - a) / 250));
     for (let j = 0; j < n; j++) c.lower(a + 30 + (j * (e - a - 60)) / (n - 1), { receive: T, label: 'corner cleat–rear strip (from below)' });
   }
   b.end();
@@ -95,7 +106,7 @@ function top(k) {
   const ledges = []; for (let i = 0; i < bays.length; i += 2) ledges.push(Math.max(bays[i], -xi) + 20, Math.min(bays[i + 1], xi) - 20 - 69);
   lid(A, { size: '21x118', s: [-x, x], boards, surface: zl, ledges, ledgeSize: '21x69', flat: true, kv: [-Y + IN + 8, yh - 26] });
   for (const u of at.length ? bays.slice(0, -1).filter((_, i) => i % 2 === 0).map((a, i) => (a + bays[2 * i + 1]) / 2) : [0]) gripHole(A, { pos: [u, (boards[0].a0 + boards[0].a1) / 2 + 16, H], L: T });
-  for (let i = 0; i < ledges.length; i += 2) for (const u of [ledges[i] + 69 + 60, ledges[i + 1] - 60]) hinge(b, { pos: [u, yh - 0.5, zl], n: [0, 0, -1], as: [1, 0, 0], hingeAxis: [1, 0, 0], explanation: 'lid on the rear strip (underside)' });
+  for (let i = 0; i < ledges.length; i += 2) for (const u of [ledges[i] + 69 + 60, ledges[i + 1] - 60]) jointHinge(b, { pos: [u, yh - 0.5, H], out: [0, 1, 0], as: [1, 0, 0], explanation: 'let into the joint between rear strip and lid, knuckle on top' });
   b.end();
   for (const s of [-1, 1]) b.hardware({ id: 'lidStay', count: s < 0 ? 1 : 0, pos: [s * (X - IN), yh - 110, zl - 35], n: [-s, 0, 0], as: [0, 1, 0], size: [140, 30, 12], label: 'lid stay (soft close)', explanation: 'on both ends: holds the lid at ± 90° and lets it close slowly' });
   k.bay = (2 * X - P) / k.n;
@@ -118,10 +129,11 @@ function finish(k) {
   b.message('info', 'Set the stays so the lid stops just past upright. Too light a stay lets the lid fall, too strong a one opens it by itself: weigh the lid first.');
   b.message('info', 'Put blankets away clean and dry. Raw or waxed wood inside; linseed oil smells for months in a closed chest.');
   b.step('Cut posts, rails, stiles, boards and lid to length (cut-list). Sand everything before assembly.');
-  b.step('Drill two dowel holes Ø8 in every end of the rails and stiles and in the posts. Glue the two long frames first, then set the short rails between them; check the diagonals.');
-  b.step('Screw the tongue-and-groove boards to the rails from inside, without glue in the tongues, so the wood can move.');
+  b.step('Drill two dowel holes Ø8 in every end of the rails and stiles and in the posts. Glue the front and the rear frame flat on the table and check the diagonals. When they are dry, screw the tongue-and-groove boards on from inside, without glue in the tongues, so the wood can move.');
+  b.step('Glue the four short rails between the two frames at once, check the diagonals again and screw their boards on from inside.');
   b.step('Glue and screw the corner cleats for the bottom to the rails, lay the plywood on them and screw it on from below.');
   if (k.at.length) b.step('Set the short posts behind the stiles, screw them on from inside and screw the bearer on top of them.');
   b.step('Glue and screw the corner cleat to the rear top rail and screw the rear strip on from below.');
-  b.step('Screw the lid together on its ledges, hang it on the rear strip with 1 mm play and fit both stays. Try them with the lid half open before the first blanket goes in.');
+  b.step('Screw the lid together on its ledges. Let the hinges into the joint, one leaf in the edge of the rear strip and one in the edge of the lid, with the knuckle just above the top: only then does the lid open all the way. Leave 1 mm between the boards.');
+  b.step('Fit both stays. Try them with the lid half open before the first blanket goes in.');
 }

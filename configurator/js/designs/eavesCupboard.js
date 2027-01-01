@@ -4,6 +4,7 @@
 import { rad } from '../core/geo.js';
 import { axes, distribution, layer } from '../blocks/basis.js';
 import { boardedLeaf, tongueBoards } from '../blocks/boarded.js';
+import { orderHouseFixings } from '../blocks/houseFixings.js';
 import { finishParameter, number } from '../blocks/parameters.js';
 import { handleParameter, pull } from '../blocks/pull.js';
 
@@ -26,15 +27,16 @@ export default {
   fixMat: () => 'galvanised',
   build(p, b) {
     const c = cupboardLayout(p, b);
-    b.begin('Frames', 'one per side of a door: posts, cross rail and a rail along the roof');
+    b.begin('Frames', 'one per side of a door: front post and cross rail');
     for (let j = 0; j <= c.n; j++) frame(c, j);
     b.end();
-    front(c); floorAndBack(c);
+    front(c); floorAndBack(c); roofRails(c);
     for (const s of [-1, 1]) endPanel(c, s);
     shelves(c);
     for (let j = 0; j < c.n; j++) door(c, j);
     casing(c);
     info(c);
+    orderHouseFixings(b);
   },
 };
 
@@ -50,23 +52,37 @@ function cupboardLayout(p, b) {
   const bw = (W - (n + 1) * P) / n, zt = (v) => H - CLEAR - v * tan;
   return { p, b, A: axes(b, { o: [-W / 2, -D / 2, 0] }), W, H, D, tan, n, bw, zt, x: (j) => j * (bw + P), hb: zt(F) - P, vR: D - BACK - P };
 }
+/** Part of a frame seen from the side: pts = [v, z]. */
+const sidePart = ({ p, b, A }, u) => (name, pts, as, extra = {}) => A.part(name, extra.size ?? '45x45', pts.map(([v, z]) => [u, v, z]), [1, 0, 0], as, { angleB: p.pitch, ...extra, size: undefined });
 const pocket = (b, pos, dir, label) => b.screw({ pos, dir, through: 25, receive: P, insertion: 38, type: 'skewScrew', label: `${label} (pocket hole out of sight, + glue)` });
 
-function frame({ p, b, A, D, tan, zt, x, vR }, j) {
-  const u = x(j), side = (name, pts, as, extra) => A.part(name, extra?.size ?? '45x45', pts.map(([v, z]) => [u, v, z]), [1, 0, 0], as, { angleB: p.pitch, ...extra, size: undefined });
-  side('Front post', [[0, 0], [F, 0], [F, zt(F)], [0, zt(0)]], [0, 0, 1], { size: '45x70', remark: `top sawn at ${p.pitch}°, along the roof` });
-  side('Rear post', [[vR, ZF], [vR + P, ZF], [vR + P, zt(vR + P)], [vR, zt(vR)]], [0, 0, 1], { remark: `top sawn at ${p.pitch}°, stands on the floorboards` });
+function frame(c, j) {
+  const { p, b, A, D, zt, x } = c, u = x(j);
+  sidePart(c, u)('Front post', [[0, 0], [F, 0], [F, zt(F)], [0, zt(0)]], [0, 0, 1], { size: '45x70', remark: `top sawn at ${p.pitch}°, along the roof` });
   A.block('Cross rail', '45x70', [u, F, 0], [u + P, D - BACK, ZB], { remark: 'on the floor; pack out where it is not level' });
   for (const z of [20, 50]) pocket(b, A.p(u + P / 2, F + 25, z), A.d(0, -1, 0), 'cross rail–front post');
-  for (const du of [13, 32]) b.screw({ pos: A.p(u + du, vR + P / 2, 0), dir: [0, 0, 1], through: ZF, receive: 400, insertion: 49, type: 'structuralScrew6', label: 'cross rail–rear post (from below, through the floorboard)' });
   for (const v of [F + 60, D - 140]) b.hole({ pos: A.p(u + P / 2, v, ZB), dir: [0, 0, -1], d: 6, L: ZB, label: 'structural screw 6 × 120 into the floor (look for pipes first)' });
-  const h = P / Math.cos(rad(p.pitch)), co = Math.cos(rad(p.pitch)), si = Math.sin(rad(p.pitch));
-  side('Roof rail', [[F, zt(F) - h], [vR, zt(vR) - h], [vR, zt(vR)], [F, zt(F)]], [0, 1, -tan], { angleA: p.pitch, remark: 'along the roof, between the posts; not fixed to the lining' });
-  for (const du of [13, 32]) {
-    pocket(b, A.p(u + du, F + 20, zt(F + 20) - h / 2), A.d(0, -co, si), 'roof rail–front post');
-    pocket(b, A.p(u + du, vR - 20, zt(vR - 20) - h / 2), A.d(0, co, -si), 'roof rail–rear post');
+  b.glue(1);
+}
+
+/**
+ * The back stands on the floorboards, so it comes after the floor; only then is there something to fix the roof rails to. All
+ * screws go in from inside the cupboard: behind it is the eaves, and below the floor.
+ */
+function roofRails(c) {
+  const { p, b, n, A, tan, zt, x, vR } = c, h = P / Math.cos(rad(p.pitch)), co = Math.cos(rad(p.pitch)), si = Math.sin(rad(p.pitch));
+  b.begin('Roof rails', 'between the posts, along the roof, when the back stands; the rear posts are screwed down too');
+  for (let j = 0; j <= n; j++) {
+    const u = x(j);
+    sidePart(c, u)('Roof rail', [[F, zt(F) - h], [vR, zt(vR) - h], [vR, zt(vR)], [F, zt(F)]], [0, 1, -tan], { angleA: p.pitch, remark: 'along the roof, between the posts; not fixed to the lining' });
+    for (const du of [13, 32]) {
+      pocket(b, A.p(u + du, vR + P / 2, ZF + 25), [0, 0, -1], 'rear post–floorboard and cross rail');
+      pocket(b, A.p(u + du, F + 20, zt(F + 20) - h / 2), A.d(0, -co, si), 'roof rail–front post');
+      pocket(b, A.p(u + du, vR - 20, zt(vR - 20) - h / 2), A.d(0, co, -si), 'roof rail–rear post');
+    }
+    b.glue(2);
   }
-  b.glue(3);
+  b.end();
 }
 
 /** Bottom rail and head rail between the front posts, with the stop for the doors. */
@@ -92,11 +108,13 @@ function front({ b, A, n, bw, x, hb }) {
 }
 
 /** Floorboards on the cross rails, along the front; back boards on the rear posts, screwed from the eaves side. */
-function floorAndBack({ b, A, W, D, n, x, zt }) {
+function floorAndBack(c) {
+  const { p, b, A, W, D, n, x, zt, vR } = c;
   b.begin('Floor', 'boards along the front, on the cross rails');
   layer(A, { name: 'Floorboard', size: '21x118', s: [0, W], r: [F + 2, D - BACK], surface: ZB, gap: 2, filter: /cross rail/i, fastening: 'outside', label: 'floorboard–cross rail (inside the cupboard)' });
   b.end();
-  b.begin('Back', 'tongue-and-groove boards, screwed to the rear posts before you raise them');
+  b.begin('Back', 'rear posts with tongue-and-groove boards, screwed on flat on the floor before you raise them');
+  for (let j = 0; j <= n; j++) sidePart(c, x(j))('Rear post', [[vR, ZF], [vR + P, ZF], [vR + P, zt(vR + P)], [vR, zt(vR)]], [0, 0, 1], { remark: `top sawn at ${p.pitch}°, stands on the floorboards` });
   const B = axes(b, { o: A.p(0, D - BACK, 0), u: [0, 0, 1], v: A.d(0, 1, 0), w: [1, 0, 0] });
   tongueBoards(B, { name: 'Back board', size: '12x85', u: [ZB, zt(D) - 3], s: [0, W], v: 0, supports: Array.from({ length: n + 1 }, (_, j) => x(j) + P / 2), depth: P, L: 40, visible: undefined, edge: 34, edgeLabel: 'at the back', remark: 'smooth side to the room, groove down' });
   b.end();
@@ -187,8 +205,9 @@ function info({ p, b, A, W, H, D, tan, bw, hb }) {
   b.message('info', 'The roof is not touched: 10 mm of air between the timber and the lining. Do not screw into the roof lining, because behind it are the vapour barrier and the insulation, and never fill the ventilated gap above the insulation.');
   b.message('info', 'An open eaves space behind the lining is cold: put the cupboard only where floor, back and roof are insulated and airtight. Keep a hatch free when you need to reach pipes or cables behind it.');
   b.step(`Measure the height where the doors come and the roof pitch at both ends: old roofs are seldom straight. Make a cardboard template of the slope (${p.pitch}° here) and saw all frames from it.`);
-  b.step('Screw the back boards to the rear posts flat on the floor. Glue and screw the front posts, cross rails and roof rails into frames.');
-  b.step('Stand the frames in place, join them with the front rails and head rails, pack the cross rails level and screw them to the floor. Lay the floorboards and raise the back.');
+  b.step('Glue and screw the front posts to the cross rails. Drill the pocket holes in the rear posts and the roof rails now; then screw the back boards to the rear posts, flat on the floor.');
+  b.step('Stand the frames in place, join them with the front rails and head rails, pack the cross rails level and screw them to the floor. Lay the floorboards.');
+  b.step('Stand the back on the floorboards, slide it into the eaves and screw the rear posts down from inside. Then put the roof rails between the front and rear posts, with glue and pocket screws.');
   b.step('Nail the end panels inside the outer frames, screw on the shelf cleats and lay the shelves.');
   b.step('Glue and screw the doors flat on a table. Hang them with 2 mm of play all round on hinges, fit the handles and set the catches.');
   b.step('Scribe the casing to the roof and the walls and nail it on. Fill, sand and paint.');

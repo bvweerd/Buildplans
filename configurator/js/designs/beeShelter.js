@@ -1,11 +1,12 @@
 // Bee shelter (bipaviljong): an open roof over a row of hives. The bees fly out through the open front; the beekeeper stands dry behind
 // the hives, with the rear and one end closed. The hives stand on one long rail stand that is bolted to the front posts.
+import { footings } from '../blocks/footings.js';
 import { axes, cornerBlock } from '../blocks/basis.js';
 import { finishParameter, number, snowParameter, WIND_QP, windParameter } from '../blocks/parameters.js';
 import { reportPermit } from '../blocks/permit.js';
 import { BT, FRONT, PW, shelterFrame, shelterRafters, shelterRoof, SIDE, spread, T } from '../blocks/shelterFrame.js';
 import { CLAD, HB2, shelterSizes, wallBoards, wallFrame } from '../blocks/shelterWalls.js';
-import { ballast, CP, footingSide, uplift } from '../core/loads.js';
+import { ballast, CP, uplift } from '../core/loads.js';
 
 const FRAME = { groups: ['structural'] }, HIVE = 500, FULL = 1000, RAIL = 95;   // room for one hive front to back; a full hive in N
 const HF = PW + 10, R1 = PW, R2 = HF + 436 - 30 - 45;                         // front of the hives; front and rear rail (a low normal hive is 436 deep)
@@ -75,8 +76,10 @@ function hiveStand(c) {
 function report(c) {
   const { b, p, X, D, hF, hv, zU, zR, xf, xr, y0, y1, m2, fields } = c, top = zU(y0) + hv + BT;
   const share = (((2 * X + 2 * SIDE) / fields) * (D / 2 + FRONT)) / 1e6 / (fields === 1 ? 2 : 1), up = uplift({ qp: WIND_QP[p.wind], cp: CP.canopy, area: share, g: 0.25 });
-  const N = (c.load * 2 * X) / 1000 / (fields === 1 ? 2 : fields), side = footingSide(N);
-  b.article('concreteFooting', xf.length + xr.length, `one per post, below the frost line; bottom at least ${side} × ${side} mm`);
+  const N = (c.load * 2 * X) / 1000 / (fields === 1 ? 2 : fields);
+  const rear = Math.max(2, xr.length - 1) / Math.max(2, fields), foot = footings(b, xf.length, { N, U: up }).text;
+  footings(b, xr.length, { N: N / rear, U: up / rear });
+  b.infoLine('Footing per post', `${foot} (bearing capacity of the ground 100 kN/m²)`);
   b.infoLine('Outside dimension (L × D × H)', `${2 * X + 2 * SIDE} × ${Math.round(y1 - y0)} × ${Math.round(top)} mm (floor plan ${2 * X} × ${D} mm)`);
   b.infoLine('Hives', `${p.hives} places of ${Math.round((2 * X - 2 * PW) / p.hives)} mm, stand ${p.stand} mm high; for hives up to 500 × 500 mm`);
   b.infoLine('Clear height', `${hF} mm at the front, ${Math.round(zR - HB2)} mm at the rear`);
@@ -97,8 +100,8 @@ function report(c) {
   b.text('side', [0, D / 2, zU(D / 2) + hv + 120], `${p.pitch}°`);
   b.step('Mark out the footings (equal diagonals), dig them to below the frost line and pour them with the post bases in the wet concrete, all at one level.');
   b.step('Screw the beam planks together. Set the posts plumb with temporary braces, lay the beams on top and fix them with the angle brackets, then the knee braces at the front.');
-  b.step('Saw the wedges to the roof pitch. Set every rafter on its wedges, fix it with a bracket on one side and two screws at an angle on the other; then the closing boards above the rear beam.');
-  b.step('Screw the sills between the posts and set the studs on them, up to the rafter or the beam.');
+  b.step('Wall frames: lay each sill on trestles and screw its studs on from below. Set the frame between the posts as one piece, screw the sill to the posts and the studs of the rear wall to the beam.');
+  b.step('Saw the wedges to the roof pitch. Set every rafter on its wedges, fix it with a bracket on one side and two screws at an angle on the other; then the closing boards above the rear beam. Screw the tops of the studs in the sides to the rafter above them.');
   b.step('Screw the råspont on the rafters from the low side, nail the drip edges on and lay the roofing felt over them.');
   b.step('Screw the wall boards on from the bottom up, tongue up: first the rear, then the end over its ends. One screw per stud, 25 mm above the lower edge.');
   b.step('Bolt the trestles together, set them on level paving slabs on compacted gravel, screw the two rails on through the blocks and bolt the front rail to the front posts.');

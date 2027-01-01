@@ -5,6 +5,7 @@
 // EN 1995-1-1 (NA.2.7.2, k_dist). Prices and sizes of the boards: Hornbach and Bygghemma, read 2026-12-26.
 import { bendingStrength, elasticity } from '../core/strength.js';
 import { axes } from '../blocks/basis.js';
+import { orderHouseFixings } from './houseParts/fixings.js';
 import { tongueBoards } from '../blocks/boarded.js';
 import { finishParameter, number } from '../blocks/parameters.js';
 
@@ -50,6 +51,7 @@ export default {
     floorboards(c);
     b.end();
     if (p.skirting) skirting(c);
+    orderHouseFixings(b);
     info(c);
   },
 };

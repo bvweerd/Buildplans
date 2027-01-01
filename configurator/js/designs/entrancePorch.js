@@ -6,15 +6,16 @@ import { fits, kskr } from '../blocks/beam.js';
 import { knee } from '../blocks/brace.js';
 import { hangStairs } from '../blocks/deck.js';
 import { distributeBoards } from '../blocks/distribute.js';
+import { footings } from '../blocks/footings.js';
 import { gableRoof } from '../blocks/gableRoof.js';
 import { translated } from '../blocks/moveTo.js';
-import { finishParameter, number, screwType, snowParameter } from '../blocks/parameters.js';
+import { finishParameter, number, screwType, snowParameter, WIND_QP } from '../blocks/parameters.js';
 import { reportPermit } from '../blocks/permit.js';
 import { roofArticles } from '../blocks/roof.js';
 import { studs, uprightBoards } from '../blocks/smallWall.js';
 import { stairMessages, stairs, stairSizes, treadParameter } from '../blocks/stairs.js';
 import { norm, rad } from '../core/geo.js';
-import { driftShape, footingSide } from '../core/loads.js';
+import { CP, driftShape, uplift } from '../core/loads.js';
 
 const PW = 95, S = 45, TB = 20, OV = 250, OVF = 260, GAP = 20, YR = -GAP - S, JH = 145, BH = 195, SEAT = 440, SEAT_V = 399, WALL = 850, TREATED = { groups: ['pressureTreated'] }, KV = { groups: ['structural'] };
 /** Floor load: 3.5 kN/m² as on a balcony + own weight (N/mm²). */
@@ -38,7 +39,7 @@ export default {
   fixMat: () => 'hotDipGalvanised',
   build(p, b) {
     const k = layout(p, b);
-    frames(k); floor(k); roofFrame(k); gable(k); roof(k); sides(k); steps(k); report(k);
+    frames(k); floorFrame(k); steps(k); floorBoards(k); roofFrame(k); gable(k); roof(k); sides(k); report(k);
   },
 };
 
@@ -57,7 +58,7 @@ function layout(p, b) {
   const HSB = high.find((h) => fits(h - S * ta, S, D - 90, q * (xb / 2 + OV))) ?? 220;
   const zp = H + p.clearHeight, z1 = zp + HB, zs = z1 + HSB - S * ta;       // top of posts, of the beams, of the side beam (outer edge)
   const zU = (x) => zs + (xo - Math.abs(x)) * ta, zT = (x) => zU(x) + RH / ca;
-  return { b, p, W, X, D, H, ta, ca, sa, mu, q, xb, xo, sp, RH, HR, HB, HSB, Pr, zp, z1, zs, zU, zT, yf: -D, ys: studs(-D, -GAP, 600), xi: X - PW };
+  return { b, p, W, X, D, H, ta, ca, sa, mu, q, xb, xo, sp, RH, HR, HB, HSB, Pr, zp, z1, zs, zU, zT, yf: -D, ys: studs(-D, -GAP, 600), xi: X - PW, xj: studs(-X + PW + 3, X - PW - 3, 600).map((x) => x + S / 2) };
 }
 
 /** Two equal frames: posts on their own footings, a double beam; knee braces in the front one. */
@@ -66,7 +67,7 @@ function frames(k) {
   k.zr = zr;
   for (const [name, y0] of /** @type {[string, number][]} */ ([['Front frame', -D], ['Rear frame', YR - PW]])) {
     const front = y0 === -D, yb = front ? y0 : y0 + PW - 90;
-    b.begin(name, front ? 'two posts, double beam and knee braces' : 'like the front frame, without knee braces; against the house');
+    b.begin(name, front ? 'two posts, double beam and knee braces' : 'like the front frame, without knee braces; with the ledger and the floor beam that are screwed to the house');
     for (const x of [-xb, xb]) {
       b.block({ name: 'Porch post', section: '95x95', ...TREATED, min: [x - PW / 2, y0, 0], max: [x + PW / 2, y0 + PW, zp], remark: 'plane or round the edges; foot free of the ground on a post base' });
       b.hardware({ id: 'postShoe96', pos: [x, y0 + PW / 2, 0], n: [0, 0, -1], as: [1, 0, 0], size: [95, 95, 6], colour: '#555', label: 'post base', explanation: 'cast in the concrete footing, 50 mm above ground' });
@@ -79,21 +80,42 @@ function frames(k) {
       b.angleBracket({ c: [x + (s * PW) / 2, yb + S, zp], nA: [s, 0, 0], nB: [0, 0, -1], explanation: 'post to beam, on the inside; anchor screws 5 × 35' });
       for (const d of [-22, 22]) b.screw({ pos: [x + d, front ? y0 + PW : y0, zp - 50], dir: [0, -r * 0.5, 0.866], through: 58, receive: 90, insertion: 50, type: 'structuralScrew6', label: 'post–beam (at a slant)' });
     }
+    if (!front) toHouse(k);
     if (front) for (const s of [-1, 1]) knee(b, { size: '45x95', corner: [s * (xb - PW / 2), y0 + 25, zp], post: [0, 0, -1], beam: [-s, 0, 0], r: 330, n: [0, 1, 0], remark: 'both ends 45°; saw the free edge to a curve if you like',
       fastening: { a: 55, k: 45, spread: pair, post: { receive: PW, insertion: 55, type: 'structuralScrew5', label: 'knee brace–post' }, beam: { receive: HB, insertion: 55, type: 'structuralScrew5', label: 'knee brace–front beam' } } });
     b.end();
   }
 }
 
-/** Floor: bearers bolted to the posts, joists between them, boards along the house. */
-function floor(k) {
-  const { b, X, D, H, xi } = k, tb = 28, zb = H - tb - BH, zj = H - tb - JH, xe = xi - 3;
-  b.begin('Floor frame', 'bearers bolted to the posts, joists between them');
-  for (const [name, y0, face, d] of /** @type {[string, number, number, number][]} */ ([['Front floor beam', -D - S, -D - S, 1], ['Rear floor beam', YR, YR, -1]])) {
-    b.block({ name, section: `45x${BH}`, ...TREATED, min: [-X, y0, zb], max: [X, y0 + S, zb + BH], remark: d > 0 ? 'against the front of the posts: the edge of the floor' : 'behind the posts, 20 mm clear of the facade' });
-    for (const x of [-k.xb, k.xb]) for (const [dx, dz] of [[-5, 55], [5, BH - 50]]) b.bolt({ pos: [x + dx, d > 0 ? face : YR + S, zb + dz], dir: [0, d, 0], clamp: S + PW, d: 10, label: 'bearer–post' });
-  }
-  const xj = studs(-xe, xe, 600).map((x) => x + S / 2);
+/**
+ * What fixes the porch to the house is made with the rear frame while that lies flat: afterwards the facade is 20 mm behind it. The
+ * raised frame is screwed to the studs of the house from the front, through rear beam and ledger and through the floor beam.
+ */
+function toHouse(k) {
+  const { b, X, W, zp, HB, z1 } = k;
+  b.block({ name: 'Wall ledger', section: `45x${HB}`, ...KV, min: [-X, YR, zp], max: [X, YR + S, z1], remark: 'fills the space between rear beam and facade; on 20 mm spacers, so the cladding dries' });
+  for (const x of [-0.42, -0.14, 0.14, 0.42]) for (const dz of [-25, 25]) b.screw({ pos: [x * W, YR - 90, zp + HB / 2 + dz], dir: [0, 1, 0], through: 90, receive: S, insertion: 35, type: 'structuralScrew6', label: 'rear beam–wall ledger' });
+  for (const x of [-0.45, -0.22, 0.22, 0.45]) b.hole({ pos: [x * W, YR - 90, zp + HB / 2], dir: [0, 1, 0], d: 10, L: 90 + S, label: 'wall screw 10 × 240 with washer and 20 mm spacer (in the studs of the house)' });
+  floorBeam(k, 'Rear floor beam', YR, -1);
+  const zb = k.H - 28 - BH, at = k.xj.slice(1).map((x, i) => (x + k.xj[i]) / 2);          // between the joists
+  for (const x of at) b.hole({ pos: [x, YR, zb + BH / 2], dir: [0, 1, 0], d: 10, L: S, label: 'wall screw 10 × 140 with washer and 20 mm spacer (in the studs of the house)' });
+  b.article('ledgerScrew240', 4, 'through rear beam and ledger into the studs of the house');
+  b.article('ledgerScrew', at.length, 'through the rear floor beam into the studs or the sill of the house');
+  b.article('wallSpacer20', 4 + at.length, 'behind ledger and rear floor beam, one at every wall screw');
+}
+
+/** Floor beam along the front (d = 1) or the house (d = −1), bolted to the posts. */
+function floorBeam(k, name, y0, d) {
+  const { b, X, H } = k, zb = H - 28 - BH;
+  b.block({ name, section: `45x${BH}`, ...TREATED, min: [-X, y0, zb], max: [X, y0 + S, zb + BH], remark: d > 0 ? 'against the front of the posts: the edge of the floor' : 'behind the posts, 20 mm clear of the facade' });
+  for (const x of [-k.xb, k.xb]) for (const [dx, dz] of [[-5, 55], [5, BH - 50]]) b.bolt({ pos: [x + dx, d > 0 ? y0 : YR + S, zb + dz], dir: [0, d, 0], clamp: S + PW, d: 10, label: 'bearer–post' });
+}
+
+/** Floor: bearers bolted to the posts, joists between them. */
+function floorFrame(k) {
+  const { b, D, H, xi, xj } = k, tb = 28, zb = H - tb - BH, zj = H - tb - JH, xe = xi - 3;
+  b.begin('Floor frame', 'front bearer bolted to the posts, joists between the bearers');
+  floorBeam(k, 'Front floor beam', -D - S, 1);
   for (const x of xj) {
     b.block({ name: 'Joist', section: `45x${JH}`, ...TREATED, min: [x - S / 2, -D, zj], max: [x + S / 2, YR, zj + JH] });
     const s = x > 0 ? -1 : 1;
@@ -103,6 +125,12 @@ function floor(k) {
     }
   }
   b.end();
+  Object.assign(k, { zb, zj, xe });
+}
+
+/** Boards along the house, after the stairs: their screws are driven from behind the front floor beam. */
+function floorBoards(k) {
+  const { b, D, H, xj, xe } = k, tb = 28;
   b.begin('Floor boards', 'boards along the house, 5 mm apart, 2 deck screws per joist');
   for (const r of distributeBoards(-D - S, -GAP, 120, 5, 60)) {
     const w = r.a1 - r.a0, e = Math.min(30, w / 4);
@@ -112,16 +140,12 @@ function floor(k) {
     for (const x of xj) for (const [dx, y] of at) b.screw({ pos: [x + dx, y, H], dir: [0, 0, -1], through: tb, receive: JH, insertion: 27, type: 'deckScrew', label: 'floor board–joist' });
   }
   b.end();
-  Object.assign(k, { zb, zj, xj, xe });
 }
 
-/** Side beams on front and rear beam, ridge beam on the king posts, rafters, and the ledger against the facade. */
+/** Side beams on front and rear beam, ridge beam on the king posts, and rafters. */
 function roofFrame(k) {
   const { b, p, X, D, ta, ca, sa, xb, xo, RH, HR, HSB, zp, HB, z1, zs, zU, zT, zr, ys } = k, xE = X + OV;
   b.begin('Roof frame', 'side beams, king posts, ridge beam and rafters');
-  b.block({ name: 'Wall ledger', section: `45x${HB}`, ...KV, min: [-X, YR, zp], max: [X, YR + S, z1], remark: 'fills the space between rear beam and facade; on 20 mm spacers, so the cladding dries' });
-  for (const x of [-0.42, -0.14, 0.14, 0.42]) for (const dz of [-25, 25]) b.screw({ pos: [x * k.W, YR - 90, zp + HB / 2 + dz], dir: [0, 1, 0], through: 90, receive: S, insertion: 35, type: 'structuralScrew6', label: 'rear beam–wall ledger' });
-  for (const x of [-0.45, -0.22, 0.22, 0.45]) b.hole({ pos: [x * k.W, YR, zp + HB / 2], dir: [0, 1, 0], d: 10, L: S, label: 'wall screw 10 × 160 with washer and 20 mm spacer (in the studs of the house)' });
   // side beams: top ripped along the roof
   const drop = -S * ta;
   for (const s of [-1, 1]) {
@@ -157,7 +181,7 @@ function gable(k) {
     A.block('Gable rail', '45x45', [a, 0, z1], [c, S, z1 + S], KV);
     for (const f of [0.08, 0.5, 0.92]) A.screw([a + f * (c - a), S / 2, z1 + S], [0, 0, -1], { through: S, receive: 145, insertion: 50, type: 'structuralScrew5', label: 'gable rail–front beam' });
   }
-  uprightBoards(A, { name: 'Gable board', size: '20x120', u0: -xo, u1: xo, z0: z1 - 25, top: (x) => zT(x) - 2, breaks: [0], under: RH / ca });
+  uprightBoards(A, { name: 'Gable board', size: '20x120', u0: -xo, u1: xo, z0: z1 - 25, top: (x) => zT(x) - 2, breaks: [0], under: RH / ca, notInto: 'Front beam' });
   b.end();
 }
 
@@ -196,33 +220,35 @@ function sides(k) {
   const ya = -D + PW, yc = YR - PW, zS = H + SEAT, zT = H + WALL, zlo = H - 190, zm = zS - 28 - 70;
   for (const s of [-1, 1]) {
     const A = axes(b, { o: [s * (X - TB), 0, 0], u: [0, 1, 0], v: [-s, 0, 0] });
-    b.begin('Low side wall', 'frame between the posts, boards screwed from the inside, capping board');
+    const from = b.parts.length, zs = [H + 60, zm - 50, zm + 120, zT - 165];   // screws into the posts: above the floor, clear of the ends of the rails
+    b.begin('Low side wall', 'made flat with its boards, then set between the posts; capping board last');
     for (const u of [ya, yc - S]) {
       A.block('Side stile', '45x45', [u, 0, zlo + 25], [u + S, S, zT - 45], KV);
       const e = u === ya;
-      for (const f of [0.06, 0.3, 0.62, 0.94]) A.screw([e ? u + S : u, S / 2 + (f > 0.5 ? 6 : -6), zlo + 25 + f * (zT - 70 - zlo)], [e ? -1 : 1, 0, 0], { through: S, receive: PW, insertion: 50, type: 'structuralScrew5', label: 'side stile–post' });
+      for (const [i, z] of zs.entries()) A.screw([e ? u + S : u, S / 2 + (i > 1 ? 6 : -6), z], [e ? -1 : 1, 0, 0], { through: S, receive: PW, insertion: 50, type: 'structuralScrew5', label: 'side stile–post' });
     }
     for (const [name, z] of /** @type {[string, number][]} */ ([['Lower side rail', H - 28 - 110], ['Middle side rail', zm], ['Upper side rail', zT - 45 - 70]])) {
       A.block(name, '45x70', [ya + S, 0, z], [yc - S, S, z + 70], KV);
       for (const [u, d] of [[ya, 1], [yc, -1]]) for (const dz of [-15, 15]) A.screw([u, S / 2 + dz / 2, z + 35 + dz], [d, 0, 0], { through: S, receive: 400, insertion: 60, type: 'structuralScrew5', label: 'side stile–rail (before the frame goes between the posts)' });
     }
-    uprightBoards(A, { name: 'Side board', size: '20x120', u0: ya, u1: yc, z0: zlo, top: () => zT - 45 });
+    // the bearers of the bench, while the middle rail can be reached from outside
+    const vi = SEAT_V, us = bench ? [ya + S + 40, (ya + yc - S) / 2, yc - S - 85] : [];
+    for (const u of us) {
+      A.block('Bench bearer', '45x70', [u, S, zm], [u + S, vi, zm + 70], TREATED);
+      for (const d of [-14, 14]) A.screw([u + S / 2 + d / 2, 0, zm + 35 + d], [0, 1, 0], { through: S, receive: 280, insertion: 55, type: 'structuralScrew5', label: 'middle side rail–bench bearer (before the boards)' });
+    }
+    uprightBoards(A, { name: 'Side board', size: '20x120', u0: ya, u1: yc, z0: zlo, top: () => zT - 45, from });
     // capping board, screwed from below through the upper rail
     A.block('Capping board', '45x145', [ya, -TB - 27, zT - 45], [yc, 98, zT], { ...KV, visible: 'upper', remark: 'round the edges; between the posts' });
     const n = Math.max(3, Math.ceil((yc - ya - 200) / 400) + 1);
     for (let i = 0; i < n; i++) for (const d of pair) A.screw([ya + 110 + (i * (yc - ya - 220)) / (n - 1) + d * 1.5, S / 2 + d, zT - 115], [0, 0, 1], { through: 70, receive: 45, insertion: 30, type: 'structuralScrew5', label: 'upper side rail–capping board (from below)' });
     b.end();
     if (!bench) continue;
-    // bench: bearers from the middle rail to a leg, boards along the wall, screwed from below
-    b.begin('Bench', 'three bearers with a leg, seat boards screwed from below');
-    const vi = SEAT_V, us = [ya + S + 40, (ya + yc - S) / 2, yc - S - 85];
+    // bench: a leg under every bearer, boards along the wall, screwed from below
+    b.begin('Bench', 'a leg under every bearer, seat boards screwed from below');
     for (const u of us) {
-      A.block('Bench bearer', '45x70', [u, S, zm], [u + S, vi, zm + 70], TREATED);
       A.block('Bench leg', '45x70', [u, vi - 70, H], [u + S, vi, zm], TREATED);
-      for (const d of [-14, 14]) {
-        A.screw([u + S / 2 + d / 2, 0, zm + 35 + d], [0, 1, 0], { through: S, receive: 280, insertion: 55, type: 'structuralScrew5', label: 'middle side rail–bench bearer (before the boards)' });
-        A.screw([u + S / 2 + d / 2, vi - 35 + d, zm + 70], [0, 0, -1], { through: 70, receive: 300, insertion: 50, type: 'structuralScrew5', label: 'bench bearer–leg (from above, under the seat)' });
-      }
+      for (const d of [-14, 14]) A.screw([u + S / 2 + d / 2, vi - 35 + d, zm + 70], [0, 0, -1], { through: 70, receive: 300, insertion: 50, type: 'structuralScrew5', label: 'bench bearer–leg (from above, under the seat)' });
       A.b.angleBracket({ c: A.p(u + S / 2, vi - 70, H), nA: [0, 0, 1], nB: A.d(0, -1, 0), id: 'bracket40', leg: 40, wide: 20, explanation: 'bench leg on the floor, at the back' });
     }
     layer(A, { name: 'Bench seat board', size: '28x120', s: [ya + 2, yc - 2], r: [S + 2, vi + 18], surface: zS - 28, gap: 5, label: 'bench bearer–seat board', outside: true, visible: 'upper', filter: /^Bench bearer$/, extra: { groups: ['deckingBoards'], remark: 'round the edges, sand smooth' } });
@@ -250,10 +276,9 @@ function report(k) {
   b.bending({ name: 'Joist (350 kg/m² on the floor)', L: D - 65, t: JH, w: S, P: 0.625 * Q_FLOOR * 600 * (D - 65), ...C, grade: undefined });
   b.bending({ name: 'Floor board (foot of 100 kg, over several joists)', L: k.xj[1] - k.xj[0] - S, t: 28, w: 120, P: 800 });
   if (k.bench) b.bending({ name: 'Bench seat (person of 100 kg on two boards)', L: (D - 65 - 2 * PW) / 2, t: 28, w: 120, n: 2, P: 1000 });
-  const N = (q * 1e3 * (2 * (X + OV)) * (D + OVF)) / 1e6 / 4 * 1.2 + (Q_FLOOR * 1e3 * W * D) / 4e6 + 1, side = Math.max(300, footingSide(N));
-  b.article('concreteFooting', 4, 'one under each post, below the frost line, on a base plate (size in the info)');
+  const N = (q * 1e3 * (2 * (X + OV)) * (D + OVF)) / 1e6 / 4 * 1.2 + (Q_FLOOR * 1e3 * W * D) / 4e6 + 1, U = uplift({ qp: WIND_QP.open, cp: CP.canopy, area: ((2 * (X + OV)) * (D + OVF)) / 4e6, g: 0.45 }), { text: foot } = footings(b, 4, { N, U });
   b.infoLine('Snow on the roof', `${(mu * +p.snow).toFixed(1)} kN/m² (shape factor ${mu.toFixed(1)}: drift against the house)`);
-  b.infoLine('Footing per post', `${N.toFixed(1)} kN: base plate at least ${side} × ${side} mm on firm ground (100 kN/m²)`);
+  b.infoLine('Footing per post', `${N.toFixed(1)} kN: ${foot}, on firm ground (100 kN/m²); wind under the roof ${U.toFixed(1)} kN up`);
   b.infoLine('Outside dimension (W × D)', `${W} × ${D + S} mm`);
   b.infoLine('Roof size', `${Math.round(2 * k.xE)} × ${D + OVF} mm`);
   b.infoLine('Stairs in front of the floor', `${stair.end} mm deep, ${stair.W} mm wide`);
@@ -264,6 +289,7 @@ function report(k) {
   b.message('info', 'Own footings below the frost line (Värmland ± 1 m), as deep as those of the house: otherwise frost lifts the porch and the flashing tears. House on a shallow slab: insulate the ground around the footings too.');
   b.message('info', 'Fix ledger and rear floor beam in the load-bearing studs or the sill of the house or in masonry, never only in the cladding, with 20 mm spacers behind them. The flashing goes behind the cladding above the roof. Snow that slides off the roof of the house is not included: fit snow guards (snörasskydd) above the entrance.');
   b.message('info', 'Escape and access: keep the floor at most 20–50 mm below the door sill, let water run away from the house and do not close the ventilation of the foundation. An electrician fits light and doorbell.');
+  b.message('info', 'Handrail: not drawn and not in the lists. Fix one you can grip to a front post and a post of its own at the foot of the stairs, 900 mm above the front of the treads.');
   reportPermit(b, { m2: ((2 * k.xE) * (D + OVF)) / 1e6, ridge: zMax, extension: true });
   b.size('front', [-X, 0, 0], [X, 0, 0], 'h', 'lower', 0);
   b.size('front', [-X, -D, 0], [-X, -D, H], 'v', 'left', 0);
@@ -271,13 +297,14 @@ function report(k) {
   b.size('front', [X, -D, 0], [X, -D, zMax], 'v', 'right', 0);
   b.size('side', [0, -D, 0], [0, 0, 0], 'h', 'lower', 0);
   b.size('side', [0, 0, 0], [0, 0, z1], 'v', 'right', 0);
-  b.step('Find the studs of the house and take the cladding off where the roof meets the facade. Mark out the four posts, dig to below the frost line, lay the base plates and cast the footings with the post bases.');
-  b.step('Screw the double beams together. Assemble the front and rear frame flat on the ground (posts, beam, knee braces), check the diagonals and raise them on the post bases; brace them plumb.');
-  b.step('Bolt the bearers to the posts. Screw ledger and rear floor beam to the house with spacers. Fit the joists between the bearers and lay the floor boards.');
+  b.step('Find the studs of the house and take the cladding off where the roof meets the facade. Mark out the four posts, dig to below the frost line and cast the footings, foot and tube in one, with the post bases.');
+  b.step('Screw the double beams together. Assemble the front and rear frame flat on the ground (posts, beam, knee braces); on the back of the rear frame come the ledger and, with its bolts, the rear floor beam: later you cannot reach them. Check the diagonals, raise the frames on the post bases and brace them plumb.');
+  b.step('Screw the rear frame to the studs of the house from the front, with a 20 mm spacer at every screw: long wall screws through beam and ledger, shorter ones through the floor beam. Bolt the front floor beam to the posts. Fit the joists between the bearers.');
+  b.step('Screw the stairs together on level slabs and hang them on the front floor beam, with the screws from behind, between the joists: under the floor boards you cannot reach them. Lay the treads from the bottom upwards, then the floor boards.');
   b.step('Lay the side beams (top ripped to the roof pitch) and the ridge beam. Saw one pair of rafters, try it, and use it as a template for the others.');
   b.step('Screw the gable boards on from the inside, before the roof boarding. Lay the råspont from the eaves up; at the ridge one side runs over the other.');
   b.step('Nail on underlay, drip edges and shingles. Fit the flashing along the facade: behind the cladding, over the shingles. Put the cladding back 50 mm above the roof.');
-  if (p.sides !== 'open') b.step('Build the side frames flat, screw them between the posts, then the boards from the inside and the capping board from below.');
-  if (k.bench) b.step('Fit the bench bearers through the middle rail before the boards, set the legs and screw the seat boards from below.');
-  b.step('Screw the stairs together on level slabs, hang them on the front floor beam and lay the treads from the bottom upwards. Prime the end grain and paint everything.');
+  if (p.sides !== 'open') b.step('Build the side frames flat' + (k.bench ? ', with the bearers of the bench on the middle rail: behind the boards you cannot reach their screws' : '') + '. Screw the boards on from the back while the frame still lies flat: under the floor you cannot reach the lower rail any more. Set the frames between the posts and screw them on, then the capping board from below.');
+  if (k.bench) b.step('Set the legs under the bearers of the bench and screw the seat boards from below.');
+  b.step('Prime the end grain and paint everything.');
 }

@@ -1,7 +1,7 @@
 // Drying frame (torkställning): two posts in concrete with double arms and a beam between their tops. The pull of the lines goes
 // through the beam from post to post, so it does not bend the posts.
 import { knee } from '../blocks/brace.js';
-import { digIn, groundPost } from '../blocks/groundPost.js';
+import { digIn, groundPost, postConcrete } from '../blocks/groundPost.js';
 import { finishParameter, fixMatParameter, number } from '../blocks/parameters.js';
 import { bendingStrength, GAMMA_D } from '../core/strength.js';
 
@@ -35,7 +35,7 @@ export default {
     }
     b.article('washingLine', Math.ceil((n * (p.length + 600)) / 20000), `${n} lines of ${(p.length / 1000).toFixed(1)} m with 0.6 m for the knots`);
     b.article('lineTightener', n, 'one per line, at the same end');
-    b.article('concreteFooting', 2, `one per post, ${dg} mm deep on 100 mm of gravel`);
+    postConcrete(b, 2, { dg });
     strength(b, { p, ys, W, r, AH, pull });
     b.infoLine('Arms', `2 × 45 × ${AH} mm on each post (chosen for the pull of the lines)`);
     b.infoLine('Outside dimension (L × W × H)', `${2 * xc + PW + 2 * AT} × ${p.width} × ${Math.round(top)} mm`);

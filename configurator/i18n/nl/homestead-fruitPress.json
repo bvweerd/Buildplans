@@ -1,6 +1,5 @@
 {"layers of {0} and {1} boards":"lagen van {0} en {1} planken",
 "per beam {0} screws":"per ligger {0} schroeven",
-"two legs crossed":"twee poten gekruist",
 "stronger":"sterker",
 "Bolt a foot to the outside of each post and stand the frame up.":"Bout een voet aan de buitenkant van elke staander en zet het frame rechtop.",
 "Bolt with large washers.":"Bout met grote ringen.",
@@ -33,7 +32,6 @@
 "pulling on the jack lever":"trekken aan de krikhendel",
 "pulp in cloths between slatted racks, pressed by a bottle jack in a heavy bolted frame. ± {0} % of the weight of the fruit comes out as juice.":"pulp in doeken tussen lattenroosters, geperst door een potkrik in een zwaar gebout frame. ± {0} % van het gewicht van het fruit komt eruit als sap.",
 "put a plate under the jack, or fill it with food-grade oil.":"leg een bord onder de krik of vul hem met voedselveilige olie.",
-"rack laths crossed":"gekruiste roosterlatten",
 "slow pressing gives the clearest juice.":"langzaam persen geeft het helderste sap.",
 "so the cloth does not tear":"zodat de doek niet scheurt",
 "spreads the force of the jack over both beams":"verdeelt de kracht van de krik over beide balken",
@@ -48,4 +46,7 @@
 "a stack of {0} mm thick":"een stapel van {0} mm dik",
 "bolts M{0} with large washers":"bouten M{0} met grote ringen",
 "on the outside of the posts":"aan de buitenkant van de staanders",
-"rinse before use":"spoelen voor gebruik"}
+"rinse before use":"spoelen voor gebruik",
+"goes under the jack when the stack has sunk":"gaat onder de krik als de stapel gezakt is",
+"Saw the four packing blocks.":"Zaag de vier vulklossen.",
+"The stack sinks about half its height, more than the jack reaches: let the jack down, lay two blocks side by side on the press board, two more across them if needed, and pump on.":"De stapel zakt ongeveer de helft van zijn hoogte, meer dan de krik haalt: laat de krik zakken, leg twee klossen naast elkaar op de persplaat, zo nodig nog twee er dwars op, en pomp verder."}

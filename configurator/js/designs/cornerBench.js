@@ -122,12 +122,12 @@ export const cornerLoungeBench = {
  * it. End and cross rails join with two screws 5 × 100 through the long rail (T-joint, no screw through a post).
  */
 function makeSeatFrame(p, b, k) {
-  const { AA, P, P70, R, REG, REG70, block, v0, v1, zr1 } = k;
+  const { AA, P, P70, R, REG, REG70, block, lying, v0, v1, zr1 } = k;
   const zL = zr1 - 42.5;                                  // height of the bolts long rail–post
   const zs70 = [zr1 - 52, zr1 - 18];
   const vA = [v0 + 45, v0 + 115], vV = [v1 - 70, v1];     // rear post inside the rear long rail, front post in the plane of the front
   const T = { through: 45, receive: 300, insertion: 55, type: 'structuralScrew5' };
-  const frame = (sw, name, u0, u1, { cross = /** @type {'auto' | number[]} */ ('auto'), vSupport = null, headOutside = false } = {}) => {
+  const frame = (sw, name, u0, u1, { cross = /** @type {'auto' | number[]} */ ('auto'), vSupport = null, headOutside = false, front = /** @type {number[] | null} */ (null) } = {}) => {
     const A = AA(sw);
     // under lids the front is 70 lower (the ledge height): the lid ledges run over the front long rail and front rail to the front,
     // so the front lid board is screwed to a ledge too; that long rail is 45 × 95, or 45 × 70 when it would otherwise land on
@@ -144,24 +144,10 @@ function makeSeatFrame(p, b, k) {
     // otherwise next to the cross rail
     const between = u1 - u0 > MID_POST ? betweenU.map((uc) => (vSupport !== null ? [uc - 35, uc + 35] : [uc + 22.5, uc + 92.5])) : [];
     const posts = [pS, ...between, pE].sort((x, y) => x[0] - y[0]);
-    for (const [a, c] of posts) for (const [va, vc] of [vA, vV]) block(sw, 'Leg', P70, [a, va, 0], [c, vc, zr1]);
-    // long rails over the full length, with a carriage bolt through every post (rear: head behind; front: head inside, nut
-    // countersunk in the post behind the front cladding)
+    // long rails over the full length, with a carriage bolt through every post (rear: head behind; front: head
+    // countersunk in the post behind the front cladding, nut inside)
     block(sw, 'Long rail', REG70, [u0, v0, zr1 - 70], [u1, v0 + 45, zr1]);
     block(sw, 'Long rail', hL === 95 ? REG : REG70, [u0, v1 - 115, zr1 - dz - hL], [u1, v1 - 70, zr1 - dz]);
-    for (const [a, c] of posts) {
-      const u = a === u0 ? a + 45 : c === u1 ? c - 45 : (a + c) / 2;   // ≥ 4·d from the end of the rail
-      b.bolt({ pos: P(sw, u, v0, zL), dir: R(sw, 0, 1, 0), clamp: 115, d: 10, label: 'long rail–post' });
-      b.bolt({ pos: P(sw, u, v1 - 115, zL - dz), dir: R(sw, 0, 1, 0), clamp: 115, d: 10, label: 'long rail–post (nut countersunk)' });
-    }
-    // front rail 45 × 70 flat between the front posts, against the front long rail: carries the front seat board and the top of the
-    // front cladding; screwed from behind through the long rail (overlap, no end grain)
-    for (let i = 0; i + 1 < posts.length; i++) {
-      const a = posts[i][1], c = posts[i + 1][0]; if (c - a < 30) continue;
-      block(sw, 'Front rail', REG70, [a, v1 - 70, zr1 - dz - 45], [c, v1, zr1 - dz], { remark: 'flat, between the front posts' });
-      const n = Math.max(2, Math.ceil((c - a) / 300) + 1);
-      for (let j = 0; j < n; j++) b.screw({ pos: P(sw, a + 30 + (j * (c - a - 60)) / (n - 1), v1 - 115, zr1 - dz - 22.5), dir: R(sw, 0, 1, 0), through: 45, receive: 70, insertion: 45, type: 'structuralScrew5', label: 'long rail–front rail (from behind)' });
-    }
     // end rails: at the rear with two screws through the rear long rail (T-joint), in front too (under lids it lies on the lowered
     // front and runs to the front cladding); two short screws into every post next to it
     for (const [[a, c], [pa]] of [[kS, pS], [kE, pE]]) {
@@ -176,6 +162,27 @@ function makeSeatFrame(p, b, k) {
     if (!dk) for (const uc of ucs) rail(A, { name: 'Cross rail', size: REG70, from: [uc - 22.5, dv0, zr1 - 70], to: [uc + 22.5, v1 - 115, zr1], along: 'v', ends: [[v1 - 70, -1], [vSupport !== null ? vSupport : v0, 1]], zs: zs70, ...T, label: 'rail–cross rail' });
     // a middle post stands against its cross rail: two screws, otherwise the short rear post can turn on its one bolt
     if (!dk) for (const [pa] of between) for (const v of [v0 + 60, v0 + 100]) b.screw({ pos: P(sw, pa - 45, v, zr1 - 18), dir: R(sw, 1, 0, 0), through: 45, receive: 70, insertion: 35, type: 'structuralScrew5', label: 'cross rail–post' });
+    // the rails are one frame by now. Front posts with the front cladding before that frame comes against them: the front long rail
+    // covers the screws of the cladding; its bolts go in from the front
+    for (const [va, vc] of [vV, vA]) {
+      for (const [a, c] of posts) block(sw, 'Leg', P70, [a, va, 0], [c, vc, zr1]);
+      if (front && va === vV[0]) lying(sw, 'Front cladding', front[0], front[1], v1, 1, 50, zr1, 'front board–post');
+    }
+    for (const [a, c] of posts) {
+      const u = a === u0 ? a + 45 : c === u1 ? c - 45 : (a + c) / 2;   // ≥ 4·d from the end of the rail
+      b.bolt({ pos: P(sw, u, v0, zL), dir: R(sw, 0, 1, 0), clamp: 115, d: 10, label: 'long rail–post' });
+      b.bolt({ pos: P(sw, u, v1, zL - dz), dir: R(sw, 0, -1, 0), clamp: 115, d: 10, label: 'long rail–post (head countersunk)' });
+    }
+    // front rail 45 × 70 flat between the front posts, against the front long rail: carries the front seat board and the top of the
+    // front cladding; screwed from behind through the long rail (overlap, no end grain); it covers the screws of the end and cross rails, so it comes after them
+    for (let i = 0; i + 1 < posts.length; i++) {
+      const a = posts[i][1], c = posts[i + 1][0]; if (c - a < 30) continue;
+      block(sw, 'Front rail', REG70, [a, v1 - 70, zr1 - dz - 45], [c, v1, zr1 - dz], { remark: 'flat, between the front posts' });
+      // the heads stay clear of the rails that meet the long rail from behind
+      const n = Math.max(2, Math.ceil((c - a) / 300) + 1), ends = [(kS[0] + kS[1]) / 2, (kE[0] + kE[1]) / 2, ...(dk ? [] : ucs)];
+      const clear = (/** @type {number} */ u) => { const q = ends.find((e) => Math.abs(e - u) < 34); if (q === undefined) return u; const d = u >= q ? 34 : -34; return q + d > a + 12 && q + d < c - 12 ? q + d : q - d; };
+      for (let j = 0; j < n; j++) b.screw({ pos: P(sw, clear(a + 30 + (j * (c - a - 60)) / (n - 1)), v1 - 115, zr1 - dz - 22.5), dir: R(sw, 0, 1, 0), through: 45, receive: 70, insertion: 45, type: 'structuralScrew5', label: 'long rail–front rail (from behind)' });
+    }
     if (vSupport !== null) {
       // continuous corner cleat behind the (high) support rail, flush at the top: the fixed rear seat board is screwed through it from
       // below, so no long screw through the support rail (fit it after the cross rails)
@@ -257,7 +264,7 @@ function makeSeating(p, b, k) {
 
 /** Makes the back wall: straight outer wall, sloping back panel, end panel and capping board. */
 function makeBackPanel(p, b, k) {
-  const { AA, HL, Hr, Hz, P, block, cA, ext, hTop, kap, lying, ovC, board, sA, screw, support, tA, tc, v0, vF, vTop, wP, zr1 } = k;
+  const { AA, HL, Hr, Hz, P, block, cA, cube, ext, hTop, kap, lying, ovC, board, sA, screw, support, tA, tc, v0, vF, vTop, wP, zr1 } = k;
   const backPanel = (sw, { uOutside0, uLath0, uStile0, uBack0, uEnd, uKap0, uKap1 }) => {
     b.begin(`Back panel ${sw ? 'B' : 'A'}`, `outer wall on corner battens, back panel on angled stiles (${p.backAngle ?? 12}°), capping board`);
     const uLast = uEnd - tc - 45;
@@ -321,15 +328,17 @@ function makeBackPanel(p, b, k) {
     }
     // capping board
     block(sw, 'Capping board', kap.size, [uKap0, -ovC, hTop], [uKap1, vTop + ovC, Hr], { visible: 'upper', rip: kap.rip, ripCuts: kap.rip ? 1 : 0, remark: 'round the edges, end angled' });
-    // capping board from below: a corner block next to every corner lath, into the lath and up into the capping board
+    // capping board from below (in the corner only when the other wall stands: it covers the screws of that one): a corner block next to every corner lath, into the lath and up into the capping board
+    const last = /** @type {(() => void)[]} */ ([]);
     for (const u of lath) {
       const toward = u + 90 <= uEnd - tc - 2 && !lath.some((x) => x > u && x < u + 95) ? 1 : -1;
       const ku = toward > 0 ? u + 45 : u - 45;
       if (ku < uKap0 + 5 || ku + 45 > uKap1 - 5) continue;
-      cornerBlock(AA(sw), { from: [ku, tc, hTop - 70], to: [ku + 45, tc + 45, hTop], size: '45x45', targets: [{ dir: [-toward, 0, 0], thickness: 45, label: 'block–corner batten' }, { dir: [0, 0, 1], thickness: kap.t, label: 'block–capping board' }] });
+      const put = () => cornerBlock(AA(sw), { from: [ku, tc, hTop - 70], to: [ku + 45, tc + 45, hTop], size: '45x45', targets: [{ dir: [-toward, 0, 0], thickness: 45, label: 'block–corner batten' }, { dir: [0, 0, 1], thickness: kap.t, label: 'block–capping board' }] });
+      if (!sw && !cube && u === lath[0]) last.push(put); else put();
     }
     b.end();
-    return { us, lath };
+    return { us, lath, last };
   };
   return { backPanel };
 }
@@ -348,7 +357,7 @@ function makeArmBox(p, b, k) {
     const insidePl = standing(sw, 'Inner arm cladding', tc, D - tc, u0 + tc, -1, 50, hA, 'inner arm board–corner cleat/rail');
     for (const [vv, dv, name] of /** @type {[number, number, string][]} */ ([[D - tc, 1, 'Front arm cladding'], [tc, -1, 'Rear arm cladding']])) {
       const pl = block(sw, name, board, [u0, dv > 0 ? vv : vv - tc, 50], [L - tc, dv > 0 ? vv + tc : vv, hA], { rip: wA - tc < wP - 0.01 ? wA - tc : undefined, ripCuts: 1 });
-      for (const uu of [ui, uo]) for (const z of [140, hA - 100]) { const farOff = dv > 0 ? vv - 45 : vv + 45; void pl; screw(sw, [uu + 22.5, farOff, z], [0, dv, 0], { through: 45, receive: tc, insertion: tc - 6, type: 'woodScrew', label: `${name.toLowerCase()}–corner cleat (from inside)` }); }
+      for (const uu of [ui, uo]) for (const z of [240, hA - 100]) { const farOff = dv > 0 ? vv - 45 : vv + 45; void pl; screw(sw, [uu + 22.5, farOff, z], [0, dv, 0], { through: 45, receive: tc, insertion: tc - 6, type: 'structuralScrew5', label: `${name.toLowerCase()}–corner cleat (from inside)` }); }
     }
     block(sw, 'Armrest', kapA.size, [u0, -10, hA], [L + 10, D + 15, Ha], { visible: 'upper', rip: kapA.rip, ripCuts: kapA.rip ? 1 : 0, chamfer: { direction: R(sw, 0, 1, 0), size: 15 }, remark: 'round over the top; front chamfered 15 mm' });
     for (const uu of [ui, uo]) for (const f of [0.15, 0.5, 0.85]) screw(sw, [uu + 22.5, tc + 45 + f * (D - 2 * tc - 90), hA - 45], [0, 0, 1], { through: 45, receive: kapA.t, insertion: Math.max(9, kapA.t - 6), type: 'structuralScrew5', label: 'arm rail–armrest (from below)' });
@@ -458,28 +467,14 @@ function flanksBuildUp(p, b, k) {
       ucs = Array.from({ length: n - 1 }, (_, i) => a + (i + 1) * (w + 5) - 2.5);
       lidSpans = [a, u1];
     }
-    const fr = frame(sw, `Seat frame ${sw ? 'B' : 'A'}`, fStart, u1, { cross: ucs, vSupport: seatStorage ? vSupport : null });
+    const fr = frame(sw, `Seat frame ${sw ? 'B' : 'A'}`, fStart, u1, { cross: ucs, vSupport: seatStorage ? vSupport : null, front: [cube ? D : sw ? D : D - tc, u1 + (arm ? 0 : tc)] });
     // seat frame to the corner (corner frame, divider or cube): through the first posts
     for (const [va, vc] of [[v0 + 45, v0 + 115], [v1 - 70, v1]]) couple(sw, fr.posts[0], va, vc);
-    // back wall
-    const uEnd = arm ? L - wA : L;
-    backPanel(sw, {
-      uOutside0: cube ? D : sw ? tc : 0,
-      uLath0: cube ? D : sw ? tc + 45 : tc,
-      uStile0: cube ? D : vF(zr1) + 10,
-      uBack0: cube ? D : sw ? (z) => vF(z) + 3 + tc * sA * tA : tc + 45,   // play so the sloping boards do not overlap in the corner
-      uEnd,
-      uKap0: cube ? D + ovC : sw ? vTop + ovC : -ovC,
-      uKap1: arm ? uEnd + 10 : L + ovC,
-    });
-    // front
-    b.begin(`Front ${sw ? 'B' : 'A'}`, 'horizontal boards, screwed from inside through the posts');
-    lying(sw, 'Front cladding', cube ? D : sw ? D : D - tc, u1 + (arm ? 0 : tc), v1, 1, 50, zr1, 'front board–post');
-    b.end();
-    // seat
+    // seat: before the back wall and the arms, so the frame can lie on its back
     const uZ0 = cube ? D : sw ? (cornerStorage ? vStrip + 3 : D) : vS;
     if (!seatStorage && !cornerStorage) fixedOnesSeat(sw, uZ0, u1);
     else {
+      if (seatStorage) { supportLaths(sw, fr.kS[1], fr.kE[0], vStrip); base(sw, fr); }
       // fixed rear board over the full length, the rest fixed or lids
       fixedOnesSeat(sw, uZ0, u1, [vPl[0]]);
       const parts = [];
@@ -491,12 +486,26 @@ function flanksBuildUp(p, b, k) {
         if (!dl.lid) { fixedOnesSeat(sw, dl.a, dl.c, vPl.slice(1)); continue; }
         if (dl.cornerBay) { lids(false, dl.a, dl.c, vStrip, vStrip + 5, cornerFrame.kE[0] - 5); continue; }
         lids(sw, dl.a, dl.c, vStrip, fr.kS[1] + 5, fr.kE[0] - 5, fr.ud.length + 1);
-        supportLaths(sw, fr.kS[1], fr.kE[0], vStrip);
-        base(sw, fr);
       }
     }
+  }
+  const later = /** @type {(() => void)[]} */ ([]);
+  for (const { sw, L } of flanks) {
+    // back wall
+    const uEnd = arm ? L - wA : L;
+    const { last } = backPanel(sw, {
+      uOutside0: cube ? D : sw ? tc : 0,
+      uLath0: cube ? D : sw ? tc + 45 : tc,
+      uStile0: cube ? D : vF(zr1) + 10,
+      uBack0: cube ? D : sw ? (z) => vF(z) + 3 + tc * sA * tA : tc + 45,   // play so the sloping boards do not overlap in the corner
+      uEnd,
+      uKap0: cube ? D + ovC : sw ? vTop + ovC : -ovC,
+      uKap1: arm ? uEnd + 10 : L + ovC,
+    });
+    later.push(...last);
     if (arm) armBox(sw, L);
   }
+  for (const put of later) put();
   if (!arm) for (const { sw, L } of flanks) {
     panel(AA(sw).sub({ u: [0, 1, 0], v: [1, 0, 0] }), { name: 'End cladding', size: board, s: [tc, v1], r: [50, Hz], surface: L - tc, side: 1, label: 'end board–post/corner batten', extra: { ripCuts: 1 } });
   }
@@ -539,11 +548,12 @@ function strengthAndInfo(p, b, k) {
   if (counter.lids) b.infoLine('Cushion storage', `${counter.lids} lid(s) with hand hole; bottom of slats with gaps (water drains away)`);
   b.message('info', 'Set the bench on tiles or rubber feet. All boards are screwed from inside through corner cleats, posts and rails: no screw heads on the outside. Bring the cushions inside or into the storage when it rains.');
   b.step('Cut posts, rails, corner cleats, angled back stiles (both ends horizontal) and boards; round over visible edges and sand.');
-  b.step('Make the seat frames: long rails over the full length, the posts next to them with a carriage bolt M10 (at the front and the end the nut countersunk: pre-drill Ø 30), end rails inside the end posts (carriage bolt through the rear post), cross rails every max. 60 cm with two screws 5 × 100 through the long rail' + (seatStorage || cornerStorage ? '; for the storage a support rail under the fixed rear board and support battens for the lids.' : '.'));
+  b.step('Make a rail frame per seat: long rails over the full length, end rails and cross rails (every max. 60 cm) between them with two screws 5 × 100 through the long rail' + (seatStorage || cornerStorage ? '; for the storage a support rail under the fixed rear board, support battens for the lids and a slatted bottom' : '') + '.');
+  b.step('Front of each seat frame: push the carriage bolts M10 through the front posts from the front, heads countersunk (pre-drill Ø 30), and screw the front boards on from inside through the posts (bottom board 5 cm clear of the ground). Set the rail frame against them, nuts inside, bolt on the rear posts and lay the flat front rail in from above.');
   if (cube) b.step('Build the storage cube: four corner cleats with rails, screw the walls from inside through the cleats, slats as the bottom, lid with two ledges and hinges at the back.');
-  b.step('Set the frames in an L, level, and bolt them together and to the corner through the posts.');
+  b.step('Seat: bolt the corner frame to the long side, lay the frames on their back and screw the seat boards on from below through the rails' + (counter.lids ? '; lids: boards on ledges, with two hinges on the fixed rear board.' : '.'));
+  b.step('Set both parts in an L, level, and bolt them together through the posts; you reach the bolts from the rear, which is still open.');
   b.step('Back wall: screw the rear boards from inside onto the corner battens. Make the back panel flat on the workbench: back boards from behind onto the angled stiles. Set the panel on the seat frame (screw from below) and skew-screw it into the corner battens; end panel on, capping board from below via blocks.');
   if (arm) b.step('Armrest boxes (full depth): corner cleats with rails, boards from inside; box with carriage bolts through the end post to the seat frame (nut inside the box), capping board on top.');
-  b.step('Screw the front cladding from inside through the posts (bottom board 5 cm clear of the ground).');
-  b.step('Screw the seat boards from below through the rails' + (counter.lids ? '; lids: boards on ledges, with two hinges on the fixed rear board.' : '.'));
+  if (!arm) b.step('Screw the end boards on from inside through the posts, with the bench tipped on its front.');
 }

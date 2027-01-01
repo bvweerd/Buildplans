@@ -2,6 +2,7 @@
 "arm and knee brace":"arm och knästräva",
 "load in the middle":"last i mitten",
 "Load on the top":"Last på skivan",
+"folds flat.":"fälls ihop platt.",
 "wall screw through the rail":"väggskruv genom regeln",
 "A longer bench can be deeper.":"En längre bänk kan vara djupare.",
 "Arm of a gate in front of the brace":"Grindens arm framför strävan",
@@ -10,7 +11,6 @@
 "Full workbench for a garage or shed where the car has to fit too: a thick top on two braced gates that turn against the wall, so only {0} cm of it sticks out when folded.":"Fullvärdig arbetsbänk för ett garage eller förråd där även bilen ska få plats: en tjock skiva på två strävade grindar som viks mot väggen, så att den bara sticker ut {0} cm hopfälld.",
 "Glue and screw the lath under the strip against the front of the rail, tops flush, and screw the strip on it from below.":"Limma och skruva listen under remsan mot regelns framsida, i nivå upptill, och skruva fast remsan underifrån.",
 "Glue the top boards, plane the panel flat and screw the two bearers and stops under it.":"Limma skivans brädor, hyvla skivan plan och skruva på de två bärreglarna och stoppen undertill.",
-"Hang them on the uprights with three hinges each.":"Häng dem på väggstolparna med tre gångjärn vardera.",
 "Lay the top against the strip, upside down on the gates if you work alone, and screw the hinges on the underside.":"Lägg skivan mot remsan, upp och ner på grindarna om du arbetar ensam, och skruva gångjärnen på undersidan.",
 "Let the top down slowly with both hands: it is heavy and can pinch your fingers at the hinges.":"Fäll ner skivan långsamt med båda händerna: den är tung och kan klämma fingrarna vid gångjärnen.",
 "Make the two gates":"Gör de två grindarna",
@@ -28,4 +28,8 @@
 "under the joint between the strip and the hinged top":"under skarven mellan remsan och den fällbara skivan",
 "wall screw through the upright":"väggskruv genom väggstolpen",
 "wax the top edge":"vaxa överkanten",
-"with a bearer and a stop per gate":"med en bärregel och ett stopp per grind"}
+"with a bearer and a stop per gate":"med en bärregel och ett stopp per grind",
+"Weight that folds":"Vikt som fälls",
+"Folds up":"Fälls upp",
+"Hang them on the uprights with three hinges each, on the inner faces, so they fold towards each other.":"Häng dem på stolparna med tre gångjärn var, på insidorna, så att de fälls mot varandra.",
+"uprights on the wall":"stolpar på väggen"}

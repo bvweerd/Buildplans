@@ -9,9 +9,9 @@ const T = 45, PW = 95, RW = 70, FH = 70, GAP = 80, BAG = 15, V = 10;   // posts;
 
 export default {
   id: 'cinemaScreen', name: 'Outdoor cinema screen', sv: 'Duk med ram för utomhusbio', category: 'Yard & outdoor living', outside: true,
-  description: 'Frame for a projection screen in the garden, 16:9: the screen hangs tight on elastic cord, and the frame comes apart into flat pieces with eight bolts.',
+  description: 'Frame for a projection screen in the garden, 16:9: the screen hangs tight on elastic cord, two steel cables keep the frame square, and it comes apart with eight bolts.',
   parameters: [
-    number('width', 'Width of the picture', 1800, 3200, 2400, { step: 50, hint: 'sit 1.5 to 2.5 times the width away' }), number('bottom', 'Underside of the picture', 600, 1100, 800),
+    number('width', 'Width of the picture', 1800, 2700, 2400, { step: 50, hint: 'sit 1.5 to 2.5 times the width away' }), number('bottom', 'Underside of the picture', 600, 1100, 800),
     { id: 'ground', label: 'It stands on', group: 'Layout', type: 'choice', defaultValue: 'grass', options: [{ value: 'grass', label: 'grass: sandbags and guy ropes' }, { value: 'terrace', label: 'a terrace: sandbags only' }] },
     speciesParameter(WOOD_OUTSIDE), fixMatParameter('hotDipGalvanised'), finishParameter('woodOil'),
   ],
@@ -24,9 +24,10 @@ export default {
     for (const s of [-1, 1]) side(k, s);
     for (const [i, z] of zr.entries()) {
       A.block(i ? 'Top rail' : 'Lower rail', '45x70', [-xp - T, PW / 2, z], [xp + T, PW / 2 + T, z + RW], {});
-      for (const s of [-1, 1]) for (const [du, dz] of [[12.5, 18], [12.5, 52]]) b.bolt({ pos: A.p(s * (xp + du), -PW / 2, z + dz), dir: [0, 1, 0], clamp: PW + T, d: 8, label: 'post–rail' });
+      for (const s of [-1, 1]) for (const [du, dz] of [[12.5, 18], [12.5, 52]]) b.bolt({ pos: A.p(s * (xp + du), -PW / 2, z + dz), dir: [0, 1, 0], clamp: PW + T, d: 8, nut: false, label: 'post–rail' });
     }
-    b.article('wingNut8', 8, 'on the bolts behind the rails, with a washer');
+    b.article('wingNut8', 4, 'behind the rails, on the other four bolts, with a washer');
+    cables(k);
     screen(k);
     const own = 0.5 * (2 * (H + 2 * Yf) * T * PW + 2 * (2 * xp) * T * RW) / 1e6;
     const need = (1.6 * F * arm) / 9.81 / (Yf - 120), bags = Math.max(4, 4 * Math.ceil((need - 0.8 * own) / BAG / 4));
@@ -46,9 +47,10 @@ export default {
     b.infoLine('Outside dimension (W × D × H)', `${2 * (xp + T)} × ${2 * Yf} × ${H} mm`);
     b.infoLine('Ballast', `${bags} sandbags of ${BAG} kg, ${bags / 2} on each foot`);
     b.step('Cut the posts, feet, rails and braces. Saw the braces at 45° on both ends and bevel the ends of the feet.');
+    b.step('Before the feet go on, lay both posts and both rails flat on the ground. Measure the diagonals, clamp them and drill the eight bolt holes through both. Mark the joints, so every rail comes back in the same place.');
     b.step('Make the two sides flat on the ground: screw the foot to the post from below, check the square and screw a brace on both sides.');
-    b.step('Lay the sides and the rails out on the ground, clamp them and drill the eight bolt holes through both. Mark the joints, so every rail comes back in the same place.');
-    b.step('Set it up with two people: bolt the lower rail on first, then the top rail from a stepladder. Lay the sandbags on the feet.');
+    b.step('Set it up with two people: bolt the lower rail on first, then the top rail from a stepladder, with an eye nut on the outer bolt in every corner. Lay the sandbags on the feet.');
+    b.step('Hook the two steel cables crosswise behind the rails in the eye nuts. Tighten the turnbuckles until both diagonals are the same and the frame no longer sways sideways.');
     if (p.ground === 'grass') b.step('Hammer the pegs in at an angle away from the frame, two in front and two behind, and tighten the guy ropes evenly until the posts stand plumb.');
     b.step('Hang the screen with elastic cord through the eyelets, round the rails and posts: first the corners, then the middle of each side.');
   },
@@ -64,6 +66,14 @@ function side({ b, A, xp, H, Yf, R }, s) {
   const end = { type: 'structuralScrew5', insertion: 35 };
   for (const d of [-1, 1]) knee(b, { name: 'Brace', size: '45x70', corner: A.p(x, d * PW / 2, FH), post: [0, 0, 1], beam: [0, d, 0], r: R, n: [1, 0, 0], fastening: { a: 45, k: 45, spread: [-10, 10], post: { ...end, receive: PW, label: 'brace–post' }, beam: { ...end, receive: FH, label: 'brace–foot (from above)' } } });
   b.end();
+}
+
+/** Two cables crosswise behind the rails, between eye nuts on the outermost bolts: two bolts close together in a corner do not keep a frame square. */
+function cables({ b, xp, zr }) {
+  const y = PW / 2 + T, zs = [zr[0] + 18, zr[1] + 52], x = xp + 12.5;
+  for (const s of [-1, 1]) for (const z of zs) b.hardware({ id: 'eyeNut8', pos: [s * x, y, z], n: [0, 1, 0], as: [0, 0, 1], size: [30, 20, 16], colour: '#9aa0a6', label: 'eye nut M8', explanation: 'in place of a wing nut, on the outermost bolt in every corner' });
+  for (const s of [-1, 1]) b.chain([[-s * x, y + 14, zs[0]], [s * x, y + 14, zs[1]]]);
+  b.article('crossCable', 2, 'crosswise behind the screen');
 }
 
 function screen({ b, W, Hs, z0, z1, xp, zr }) {

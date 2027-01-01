@@ -125,6 +125,8 @@ export default {
       for (const xk of [X - 45, -X, ...(X >= 600 ? [-22.5] : [])]) {
         part('Top ledge', '45x70', xk, xk + 45, [[Ty0 + 20, zT - tz - 70], [Ty0 + Bp - 20, zT - tz - 70], [Ty0 + Bp - 20, zT - tz], [Ty0 + 20, zT - tz]], [1, 0], Bp - 40, { visible: 'upper' });
       }
+      // sliding bolts under the seam in the middle: one half on its own tips as soon as somebody leans on its inner edge
+      if (side > 0) for (const sx of [1, -1]) b.hardware({ id: 'towerBolt', pos: W(sx * (X - 130), ...Q(Ty0 + Bp - 55, zT - tz)), n: dirW([0, Q(0, 0)[0] - Q(0, 1)[0], Q(0, 0)[1] - Q(0, 1)[1]]), as: dirW([0, Q(1, 0)[0] - Q(0, 0)[0], Q(1, 0)[1] - Q(0, 0)[1]]), size: [100, 30, 12], label: 'sliding bolt', explanation: 'under the top of bench A, into its keeper under bench B: joins the two halves of the table' });
       // folding arms on the outside, from pivot to ledge
       const { u, L } = armAs(0);
       const nrm = [-u[1], u[0]];
@@ -134,7 +136,7 @@ export default {
         // rounded ends (half circle R 47.5 around the pivot and around the last bolt hole): no sharp corners
         const R = 47.5, cB = L + 17, arch = (tc, a0) => Array.from({ length: 9 }, (_, i) => { const a = a0 + (i * Math.PI) / 8; return A2(tc + R * Math.cos(a), R * Math.sin(a)); });
         part('Folding arm', '45x95', xo, xo + 45, [...arch(cB, -Math.PI / 2), ...arch(0, Math.PI / 2)], u, L + 17 + 2 * R, { remark: 'both ends round (R 47.5, jigsaw + sanding); holes Ø11: pivot point in the centre of one end, 2 for the ledge' });
-        b.bolt({ pos: W(sx > 0 ? X + 45 : -X - 45, P[0], P[1]), dir: dirW([-sx, 0, 0]), clamp: 90, d: 10, label: 'pivot bolt (lock nut, 2 washers)' });
+        b.bolt({ pos: W(sx > 0 ? X + 45 : -X - 45, P[0], P[1]), dir: dirW([-sx, 0, 0]), clamp: 90, d: 10, nut: 'nutLock', label: 'pivot bolt (lock nut, 2 washers)' });
         for (const t of [L - 22, L + 22]) { const q = Q(...A2(t, 0)); b.bolt({ pos: W(sx > 0 ? X + 45 : -X - 45, ...q), dir: dirW([-sx, 0, 0]), clamp: 90, d: 10, label: 'folding arm–ledge' }); }
       }
       b.end();
@@ -144,7 +146,8 @@ export default {
     b.bending({ name: 'Top board (table, 50 kg in the middle)', L: X >= 600 ? X - 22.5 : 2 * X - 45, t: tz, w: wz, n: 1, P: 500 });
     b.bending({ name: 'Seat board (person 100 kg)', L: middleBearer ? Lz / 2 : Lz, t: tz, w: wz, n: 2, P: 1000 });
     b.bending({ name: 'Folding arm (leaning on the table edge)', L: 250, t: 95, w: 45, n: 1, P: 800, kind: 'cantilever' });
-    b.message('info', 'Folding over: lift the top at the table edge until the arm rests on the stop behind the seat (bench position), or back forward onto the stop on the front leg (table position). Do not trap fingers between arm and leg.');
+    b.message('warning', 'As a table: push the two sliding bolts under the top shut before anyone sits down or leans on it. One half on its own tips over at ± 12 kg on its inner edge.');
+    b.message('info', 'Folding over: open the sliding bolts and lift the top at the table edge until the arm rests on the stop behind the seat (bench position), or back forward onto the stop on the front leg (table position). Do not trap fingers between arm and leg.');
     b.size('side', [0, -Ds, 0], [0, 2 * middle + Ds, 0], 'h', 'lower', 0);
     b.size('side', [0, -Ds, 0], [0, -Ds, Hs], 'v', 'left', 0);
     b.size('front', [-X - 45, 0, 0], [X + 45, 0, 0], 'h', 'lower', 0);
@@ -155,6 +158,6 @@ export default {
     b.step('Cut all parts (cut-list). Folding arms: 2 holes for the ledge and the pivot hole exactly as in the drawing (use the first as a template).');
     b.step(`For each bench make two side frames (front leg, pivot post, rear leg, seat rail; carriage bolts) and join them with the long rails and corner blocks. Sink the nuts into the seat rails: the long rails lie against them.${middleBearer ? ' Screw a bearer between the long rails in the middle of each bench.' : ''} Screw the seat boards on from below.`);
     b.step('Table top: screw boards from below onto the ledges. Arm with 2 carriage bolts to the outer ledges.');
-    b.step('Hang the top on the pivot post with the pivot bolt (lock nut, washers on both sides of the arm). Screw the stop blocks so that the arm is horizontal in the table position and leans back 15° in the bench position.');
+    b.step('Hang the top on the pivot post with the pivot bolt (lock nut, washers on both sides of the arm). Screw the stop blocks so that the arm is horizontal in the table position and leans back 15° in the bench position. Put the two benches together as a table and screw the sliding bolts under one top and their keepers under the other.');
   },
 };

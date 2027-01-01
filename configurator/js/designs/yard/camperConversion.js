@@ -119,7 +119,7 @@ function frontModule(k) {
 function joinModules({ b, A, X, zp }) {
   const y = MOD, x = (X - P * 1.5) / 2 + P / 2;
   for (const s of [-1, 1]) for (const z of [6 + 47, zp - 97 + 47]) {
-    b.bolt({ pos: A.p(s * x, y, z), dir: [0, 1, 0], clamp: 2 * END, d: 8, label: 'rear module–front module (M8 with wing nut)' });
+    b.bolt({ pos: A.p(s * x, y, z), dir: [0, 1, 0], clamp: 2 * END, d: 8, nut: false, label: 'rear module–front module (M8 with wing nut)' });
     b.hardware({ id: 'wingNut8', pos: A.p(s * x, y + 2 * END, z), n: [0, 1, 0], as: [1, 0, 0], size: [32, 10, 12], label: 'wing nut M8', explanation: 'instead of the nut: undo by hand to take the modules apart' });
   }
 }

@@ -6,7 +6,7 @@ import { boardBox, boxBoards, liftLid } from '../../blocks/boardBox.js';
 import { finishParameter } from '../../blocks/parameters.js';
 import { boxShape, roundShape } from '../../blocks/roundShape.js';
 
-const PIR = 30, EGG = 52;                                  // insulation; room per egg
+const PIR = 30, EGG = 58, ROW = 64;                       // insulation; room for a lying egg (57 × 44) along the row, and per row with its lath
 
 export default {
   id: 'incubator', name: 'Incubator for hatching eggs', sv: 'Äggkläckare', category: 'Animals', outside: false,
@@ -19,7 +19,7 @@ export default {
   groups: () => ['planed', 'structural', 'panel'],
   fixMat: () => 'galvanised',
   build(p, b) {
-    const n = p.rows * p.perRow, T = parseSize(p.board).t, gridL = p.perRow * EGG + 40, gridW = p.rows * (EGG + 6) + 20;
+    const n = p.rows * p.perRow, T = parseSize(p.board).t, gridL = p.perRow * EGG + 40, gridW = p.rows * ROW + 15;
     // inside: the grid, beside it room for heater and fan; the posts stand in the insulation
     const X = (gridL + 130) / 2 + PIR + T, Y = Math.max(gridW / 2 + 15, 150) + PIR + T, H = 300, A = axes(b);
     b.begin('Box', 'boards screwed from the inside through the corner posts, bottom from below');
@@ -75,5 +75,5 @@ function grid(b, A, { p, B, gridL, gridW }) {
   }
   b.glue(2 * (p.rows + 1));
   b.end();
-  for (let i = 0; i < p.rows; i++) for (let j = 0; j < p.perRow; j++) roundShape(b, 'Egg', [u0 + t + 8 + j * EGG, w0 + t + (i + 0.5) * ((gridW - t) / p.rows) - t / 2, z + 21], 0, 20, 44, '#ead2b0');
+  for (let i = 0; i < p.rows; i++) for (let j = 0; j < p.perRow; j++) roundShape(b, 'Egg', [u0 + t + 8 + j * EGG, w0 + t + (i + 0.5) * ((gridW - t) / p.rows) - t / 2, z + 22], 0, 22, 56, '#ead2b0');
 }

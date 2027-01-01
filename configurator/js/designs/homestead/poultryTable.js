@@ -43,7 +43,8 @@ export default {
 function surface({ b, X, Y, H, u0, uR }, S) {
   for (const [a, c] of [[-X, u0 - 14], [uR + 14, X]]) boxShape(b, 'Washable top', [a, -Y, H], [c, Y, H + S.t], S.colour);
   const area = (X - uR + u0 + X) * 2 * Y / 1e6;
-  b.article(S.article, S.article === 'hdpeSheet' ? Math.ceil(area * 10) / 10 : Math.ceil((2 * X - uR + u0) / 1200), 'two pieces on the boards beside the pans, edges sealed with silicone; screwed from below');
+  b.article(S.article, S.article === 'hdpeSheet' ? Math.ceil(area * 10) / 10 : Math.ceil((2 * X - uR + u0) / 1200), 'two pieces on the boards beside the pans, edges sealed with silicone');
+  if (S.t >= 10) b.article('houseScrew5', Math.ceil(area / 0.04), 'white sheet on the boards, from below: 5 × 35');
   b.article('sanitarySealant', 1, 'round the edges of the top and along the splash back');
 }
 
@@ -65,6 +66,7 @@ function rear(k, S) {
   for (let i = 0; i < p.pans; i++) {
     const u = u0 + i * PITCH + (PITCH - RAIL) / 2, y = Y - RAIL - CONE.top - 4, zTop = zc + CR - 15;
     b.hardware({ id: 'killingCone', pos: [u, Y - RAIL, zTop - 25], n: [0, -1, 0], as: [1, 0, 0], size: [120, 40, 3], colour: '#b9c0c5', label: 'killing cone', explanation: 'two screws 6 × 40 through its back plate into the cone rail; lifts off to wash' });
+    for (const s of [-1, 1]) b.hole({ pos: [u + s * 48, Y - RAIL, zTop - 25], dir: [0, 1, 0], d: 4, L: 36, label: 'screw 6 × 40 of the killing cone' });
     cone(b, [u, y, zTop]);
   }
   if (p.hooks) {
@@ -74,6 +76,8 @@ function rear(k, S) {
   b.end();
   for (const u of us) for (const [z, dz] of [[200, [24, 24]], [zt - RH, [25, 55]]]) for (const [i, d] of /** @type {number[]} */ (dz).entries()) b.bolt({ pos: [u + (i ? 50 : 20), Y + UT, /** @type {number} */ (z) + d], dir: [0, -1, 0], clamp: UT + RAIL, d: 8, label: 'upright–long rail' });
   for (const u of us) b.hole({ pos: [u + UW / 2, Y, top - (p.hooks ? CR : 0) - 60 - (p.hooks ? 0 : CR)], dir: [0, 1, 0], d: 6, L: UT, label: 'screw 6 × 100 into the wall, so the frame cannot tip when you pull at a hook' });
+  b.article('houseScrew6', us.length, 'uprights to the wall (6 × 100)');
+  b.article('houseScrew6', 2 * p.pans, 'killing cones on their rail (6 × 40)');
   b.article('pvcLining', Math.ceil((2 * (ui + UW - u0) * (zc - H)) / 1e5) / 10, 'splash back on the uprights, screwed at the edges and sealed to the top');
   Object.assign(k, { top, zc });
 }
@@ -140,9 +144,9 @@ function report(k) {
   b.size('front', [-X, 0, 0], [-X, 0, zc], 'v', 'left', 1);
   b.size('side', [0, -Y, 0], [0, Y + UT, 0], 'h', 'lower', 0);
   b.size('side', [0, Y + UT, 0], [0, Y + UT, top], 'v', 'right', 0);
-  b.step('Cut the legs and rails; drill the bolt holes in the long rails and legs together. Bolt them, screw the end rails and bearers on and check the diagonals.');
-  b.step('Glue and screw the corner cleats, tops flush, and screw the boards on from below. Oil all timber on every side, the end grain twice.');
+  b.step('Cut the legs and rails; drill the bolt holes in the long rails and legs together. Bolt them, screw the end rails on and check the diagonals. Glue and screw the cross cleats on the end rails and on the two outer bearers now: later there is no room for the screwdriver. Screw the bearers between the long rails.');
+  b.step('Glue and screw the cleats on the long rails, tops flush, and screw the boards on from below. Oil all timber on every side, the end grain twice.');
   b.step('Bolt the uprights to the rear rails and screw the cone rail and the hook rail on from behind. Screw every upright to the wall.');
-  b.step('Lay the washable top on the boards and screw it on from below with short screws. Fix the splash back and seal every seam with silicone, so no water stays behind it.');
+  b.step('Lay the washable top on the boards: screw plastic on from below with short screws, glue steel down with silicone. Fix the splash back and seal every seam with silicone, so no water stays behind it.');
   b.step('Drill a hole of 45 mm in every closed pan, fit the waste valve and hang the pans in. Screw the cones on and hang the hooks.');
 }

@@ -18,23 +18,25 @@ export default {
   fixMat: () => 'galvanised',
   build(p, b) {
     const A = axes(b), X = p.length / 2, H = p.height, n = Math.ceil((p.length - N) / 1300), pitch = (p.length - N) / n, zh = H - HT, us = Array.from({ length: n + 1 }, (_, i) => -X + i * pitch);
-    for (const u of us) {
+    const newels = () => { for (const u of us) {
       A.block('Newel post', '95x95', [u, -N / 2, -DOWN], [u + N, N / 2, zh], { remark: 'stands against the trimmer joist of the opening; round over the edges (r 5)' });
-      for (const z of [-50, -140]) b.hole({ pos: [u + N / 2, -N / 2, z], dir: [0, 1, 0], d: 10, L: N, label: 'screw 10 × 180 into the joist, with a washer, sunk and plugged' });
-    }
-    b.article('newelScrew', 2 * (n + 1), 'two per newel, into solid timber of at least 90 mm');
+      for (const z of [-45, -95, -145]) b.hole({ pos: [u + N / 2, -N / 2, z], dir: [0, 1, 0], d: 10, L: N, label: 'screw 10 × 180 into the joist, with a washer, sunk and plugged' });
+    } };
+    b.article('newelScrew', 3 * (n + 1), 'three per newel, into solid timber of at least 90 mm');
     b.cladding({ name: 'Edge of the floor (yours)', poly: [[-X - 150, N / 2, -220], [X + 150, N / 2, -220], [X + 150, N / 2 + 260, -220], [-X - 150, N / 2 + 260, -220]], n: [0, 0, 1], as: [1, 0, 0], t: 220, colour: '#d8cdb8', kg: 0 });
     const w = pitch - N, { n: k, g } = barSpacing(w, 90), zr = zh - S;
     for (let i = 0; i < n; i++) {
       const u0 = us[i] + N, u1 = us[i + 1];
       b.begin(`Field ${i + 1}`, 'round bars glued into two rails, the rails dowelled between the newels');
-      for (const [name, z] of /** @type {[string, number][]} */ ([['Bottom rail', UNDER], ['Top rail', zr]])) {
-        A.block(name, '45x45', [u0, -S / 2, z], [u1, S / 2, z + S], { remark: `${k} holes Ø27, 22 mm deep; drill both rails clamped together` });
-        for (const [u, s] of [[u0, -1], [u1, 1]]) dowelJoint(b, { at: [z + 12, z + 33].map((q) => [u, 0, q]), dir: [s, 0, 0], d: 10, L: 60, into: 30, seam: [[u, 0, z + 3], [u, 0, z + S - 3]], label: 'rail–newel' });
-      }
+      // the order of gluing: bars into the bottom rail, top rail over them; the newels go on the ends of the finished fields
+      const rail = (name, z) => A.block(name, '45x45', [u0, -S / 2, z], [u1, S / 2, z + S], { remark: `${k} holes Ø27, 22 mm deep; drill both rails clamped together` });
+      rail('Bottom rail', UNDER);
       roundBars(A, { u0, n: k, g, zb: UNDER + S, zt: zr });
+      rail('Top rail', zr);
       b.end();
     }
+    newels();
+    for (let i = 0; i < n; i++) for (const z of [UNDER, zr]) for (const [u, s] of [[us[i] + N, -1], [us[i + 1], 1]]) dowelJoint(b, { at: [z + 12, z + 33].map((q) => [u, 0, q]), dir: [s, 0, 0], d: 10, L: 60, into: 30, seam: [[u, 0, z + 3], [u, 0, z + S - 3]], label: 'rail–newel' });
     handrail(b, A, { X, zh, us, zr });
     const FIELD = pitch / 1000;
     b.bending({ name: 'Newel (50 kg per metre pushing on the handrail)', L: H + 50, t: N, w: N, P: Math.round(500 * FIELD * (n > 1 ? 1 : 0.5)), kind: 'cantilever', consequence: 'high' });
@@ -48,8 +50,8 @@ export default {
     b.infoLine('Bars', `${n * k}, openings of ${Math.round(g)} mm`);
     b.step('Cut the newels, rails and bars. Clamp the rails of a field together and drill the holes Ø27, 22 mm deep, with a depth stop.');
     b.step('Round over all edges and sand everything. Glue the bars into both rails of each field and check the diagonals.');
-    b.step('Dowel and glue the fields between the newels, on the floor, as one piece of at most two fields; longer railings are joined in place.');
-    b.step('Stand the railing against the joist with two helpers, plumb, and screw each newel on with two screws. Glue plugs over the heads.');
+    b.step('Dowel and glue the newels on the ends of the fields, on the floor, as one piece of at most two fields; longer railings are joined in place.');
+    b.step('Stand the railing against the joist with two helpers, plumb, and screw each newel on with three screws. Glue plugs over the heads.');
     b.step('Screw the handrail on from below through the top rails, and round it over well. Lacquer it three times: hands make it dirty.');
   },
 };

@@ -1,10 +1,13 @@
 // What carries the splitting beam: legs, tray for the power unit, cradle and trays for the log, console, wheels and handles.
 import { cartAxle, cartWheels, WHEEL_R } from '../../../blocks/cartWheels.js';
+import { windUp } from '../../../blocks/moving.js';
 import { boxShape, roundShape } from '../../../blocks/roundShape.js';
 import { bar, evenly } from '../../../blocks/steelFrame.js';
 import { FT, SLED, T, TRAY, YL } from './sizes.js';
 
-const LEG = '50x50x3', ARM = '40x40x3', GAP = 15, LOW = 130, D = 20, REACH = 380;
+const LEG = '50x50x3', ARM = '40x40x3', GAP = 5, LOW = 130, D = 20, REACH = 380;
+/** Along the beam: how far a foot plate reaches behind the rear legs; the jockey wheel: how far it winds down once it stands on the ground. */
+const HEEL = 25, WIND = 200, UP = 10;
 
 function legs(b, s) {
   const y = YL - T / 2, top = s.zb - T;
@@ -13,7 +16,7 @@ function legs(b, s) {
     bar(b, { name: 'Cross tube', section: LEG, p: [x, -YL, top + T / 2], q: [x, YL, top + T / 2], n: [0, 0, 1] });
     for (const e of [-1, 1]) {
       bar(b, { name: 'Leg', section: LEG, p: [x, e * y, FT], q: [x, e * y, top], n: [1, 0, 0], weld: 'pq', label: 'leg–cross tube and foot plate' });
-      bar(b, { name: 'Foot plate', section: '10x100', p: [x - 50, e * y, FT - 5], q: [x + 50, e * y, FT - 5], n: [0, 0, 1], remark: 'round the corners' });
+      bar(b, { name: 'Foot plate', section: '10x100', p: [x - HEEL, e * y, FT - 5], q: [x - HEEL + 100, e * y, FT - 5], n: [0, 0, 1], remark: 'round the corners' });
     }
     bar(b, { name: 'Low cross tube', section: LEG, p: [x, -(y - T / 2), LOW], q: [x, y - T / 2, LOW], n: [0, 0, 1], weld: 'pq', label: 'low tube–leg' });
     b.end();
@@ -74,19 +77,22 @@ function console2(b, s, { arm, z }) {
   return { xc, top: top + 186 };
 }
 
-/** Jockey wheel of a trailer, clamped on the front cross tube beside the beam: wound down it carries that end, so nobody lifts it. */
+/**
+ * Jockey wheel of a trailer, clamped on the front cross tube beside the beam, on the side of the console where the weight is:
+ * wound down it carries that end, so nobody lifts it.
+ */
 function jockey(b, s) {
-  const x = s.front + T / 2 + 38, y = 135, z = s.zb - T / 2;
-  b.hardware({ id: 'jockeyWheel', pos: [s.front + T / 2, y, z], n: [1, 0, 0], as: [0, 1, 0], size: [100, 45, 10], label: 'clamp of the jockey wheel', explanation: 'bolted on the front cross tube; wind the wheel down to move, up to split' });
+  const x = s.front + T / 2 + 38, y = -135, z = s.zb - T / 2, wheel = 100 + UP;
+  b.hardware({ id: 'jockeyWheel', pos: [s.front + T / 2, y, z], n: [1, 0, 0], as: [0, 1, 0], size: [100, 45, 10], label: 'clamp of the jockey wheel', explanation: 'bolted on the front cross tube; the tube slides in the clamp, the crank winds ± 200 mm' });
   const tube = (/** @type {string} */ name, /** @type {number} */ r, /** @type {number} */ z0, /** @type {number} */ z1) => roundShape(b, name, [x, y, z0], 2, r, z1 - z0, '#b9bcc0');
-  tube('Jockey wheel tube', 24, 215, z + 35);
-  roundShape(b, 'Jockey wheel', [x, y - 30, 135], 1, 100, 60, '#26272a');
-  for (const d of [-1, 1]) boxShape(b, 'Jockey wheel fork', [x - 15, y + d * 35 - 2, 120], [x + 15, y + d * 35 + 2, 215], '#b9bcc0');
-  boxShape(b, 'Jockey wheel fork', [x - 24, y - 37, 213], [x + 24, y + 37, 219], '#b9bcc0');
+  tube('Jockey wheel tube', 24, wheel + 80, z + 35);
+  roundShape(b, 'Jockey wheel', [x, y - 30, wheel], 1, 100, 60, '#26272a');
+  for (const d of [-1, 1]) boxShape(b, 'Jockey wheel fork', [x - 15, y + d * 35 - 2, wheel - 15], [x + 15, y + d * 35 + 2, wheel + 80], '#b9bcc0');
+  boxShape(b, 'Jockey wheel fork', [x - 24, y - 37, wheel + 78], [x + 24, y + 37, wheel + 84], '#b9bcc0');
   boxShape(b, 'Crank of the jockey wheel', [x - 5, y - 5, z + 35], [x + 5, y + 90, z + 43], '#8d9095');
 }
 
-/** Wheels hang free at the heavy end, handles to steer with at the other. */
+/** Wheels hang free behind the rear legs, handles to steer with at the other. */
 function moving(b, s) {
   const za = WHEEL_R + GAP, yo = YL + 5, yw = YL + 10 + 60, zh = s.zb - T - 60;
   for (const e of [-1, 1]) {
@@ -100,7 +106,9 @@ function moving(b, s) {
   cartAxle(b, { xa: s.axle, z: za, d: D, half: yw + 60 });
   b.article('cartAxle20', 1, `cut to ${2 * yw + 140} mm`);
   jockey(b, s);
-  return { half: yw + 70, yw, zh, end: s.x1 + REACH, handle: s.x1 + REACH - 65 - s.front - T / 2, grip: s.x1 + REACH - 65 };
+  const up = windUp({ gap: GAP, back: s.rear - HEEL - s.axle, reach: s.front + T / 2 + 38 - s.rear + HEEL, wind: WIND });
+  if (up.free < 25) b.message('error', 'The jockey wheel winds too little: the rear feet stay on the ground. Move the axle further behind the legs.', 'moving.wind');
+  return { up, half: yw + 70, yw, zh, end: s.x1 + REACH, handle: s.x1 + REACH - 65 - s.front - T / 2, grip: s.x1 + REACH - 65 };
 }
 
 export function frame(k) {

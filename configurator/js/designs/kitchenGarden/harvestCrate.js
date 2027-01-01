@@ -4,7 +4,7 @@ import { BATTEN, crate, crateInfo, crateParameters, crateSize, crateStrength } f
 import { finishParameter, number } from '../../blocks/parameters.js';
 
 export default {
-  id: 'harvestCrate', name: 'Harvest crate (stackable)', sv: 'Skördelåda, stapelbar', category: 'Kitchen garden', outside: false,
+  id: 'harvestCrate', name: 'Harvest crate (stackable)', sv: 'Skördelåda, stapelbar', category: 'Kitchen garden', outside: false, wetGlue: true,
   description: 'Slatted crate for potatoes, apples and roots, with hand holes. Battens under the bottom drop into the crate below, and it slides into the produce rack.',
   parameters: [
     number('length', 'Length', 400, 600, 600, { hint: '600 × 400 is the common crate size' }), number('width', 'Width', 300, 400, 400),

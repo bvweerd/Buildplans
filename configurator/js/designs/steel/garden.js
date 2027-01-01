@@ -1,5 +1,5 @@
 // Welded things for the garden: firewood rack, rose arch, obelisk for climbers, planter in a steel frame, boot scraper, hay rack.
-import { footing } from '../../blocks/groundPost.js';
+import { footing, postConcrete } from '../../blocks/groundPost.js';
 import { finishParameter, number } from '../../blocks/parameters.js';
 import { FOOT, bar, beamOf, choice, evenly, feet, floorScrew, mitredFrame, paintParameter, tubeParameter, tubeSize, wallScrew, weldingDone } from '../../blocks/steelFrame.js';
 import { E_STEEL } from '../../core/steel.js';
@@ -27,7 +27,11 @@ export const weldedFirewoodRack = {
     const cross = evenly(-xi, xi, 700).slice(1, -1);
     for (const x of cross) bar(b, { name: 'Cross rail', section: p.tube, p: [x, -yi, zr], q: [x, yi, zr], n: [0, 0, 1], weld: 'pq', label: 'cross rail–bottom rail' });
     bar(b, { name: 'Rear rail', section: p.tube, p: [-xi, Y - T / 2, H - T / 2], q: [xi, Y - T / 2, H - T / 2], n: [0, 0, 1], weld: 'pq', label: 'rear rail–end frame' });
-    for (const x of [-xi + 120, xi - 120]) wallScrew(b, { pos: [x, yi, H - T / 2], dir: [0, 1, 0], through: T });
+    // a piece of tube behind the rear rail keeps the whole rack, and so the wood, off the wall
+    for (const x of [-xi + 120, xi - 120]) {
+      bar(b, { name: 'Wall spacer', section: p.tube, p: [x, Y, H - T / 2], q: [x, Y + AIRGAP, H - T / 2], n: [0, 0, 1], weld: 'p', label: 'wall spacer–rear rail' });
+      wallScrew(b, { pos: [x, yi, H - T / 2], dir: [0, 1, 0], through: T, id: 'wallScrew200', label: 'wall screw 6 × 200 through the spacer' });
+    }
     feet(b, [-X + T / 2, ...cross, X - T / 2].flatMap((x) => [[x, -Y + T / 2, FOOT], [x, Y - T / 2, FOOT]]), { size: T, outside: true });
     // stacked split wood: ± 450 kg/m³; a third of its weight pushes sideways at the bottom, nothing at the top
     const h = H - T, g = 450 * 9.81e-9, bay = xi * 2 / (cross.length + 1), push = 0.33 * g * h * h * p.depth / 2;
@@ -37,13 +41,15 @@ export const weldedFirewoodRack = {
     b.size('front', [-X, 0, H], [X, 0, H], 'h', 'upper', 0); b.size('front', [-X, 0, 0], [-X, 0, H], 'v', 'left', 0); b.size('side', [0, -Y, H], [0, Y, H], 'h', 'upper', 0);
     sizeLine(b, p.length, p.depth, H);
     b.infoLine('Firewood', `${((2 * xi) * h * p.depth * 1e-9).toFixed(2)} m³ stacked, ± ${Math.round(2 * xi * h * p.depth * 450e-9)} kg`);
-    b.message('info', 'Screw the rack to the wall through the rear rail: a high, narrow stack falls over. Leave 50 mm of air behind the wood; wood against a house wall draws damp and insects.');
+    b.message('info', 'Screw the rack to the wall through the rear rail: a high, narrow stack falls over. The two spacers keep 50 mm of air behind it; wood against a house wall draws damp and insects.');
     weldingDone(b, p, { outside: true, timber: false });
-    b.step('Weld the two end frames flat on the floor, then the bottom rails, the cross rails and the rear rail between them. Check that both end frames stand plumb and parallel.');
+    b.step('Weld the two end frames flat on the floor, then the bottom rails, the cross rails and the rear rail between them, and the two spacers behind the rear rail. Check that both end frames stand plumb and parallel.');
     paintStep(b);
-    b.step('Stand the rack level on paving or tiles and screw it to the wall. Stack the wood with the bark up.');
+    b.step('Stand the rack level on paving or tiles with its spacers against the wall, and screw it to the wall through them. Stack the wood with the bark up.');
   },
 };
+
+const AIRGAP = 50;                                             // between the wood and the wall
 
 // ---------- rose arch ----------
 /** @type {import('../../types').Design} */
@@ -70,7 +76,7 @@ export const steelRoseArch = {
       for (let k = 0; k < n; k++) { const f = (k + 0.5) / n; rung(a[0] + f * (c[0] - a[0]), a[1] + f * (c[1] - a[1]), [c[0] - a[0], 0, c[1] - a[1]]); }
     }
     for (const x of [-1, 1]) for (const y of [-1, 1]) footing(b, { x: x * (X - T / 2), y: y * (Y - T / 2), dg: DG + 20, r: 100 });
-    b.article('concreteFooting', 4, `one per leg, ${DG} mm deep on gravel; slope the top so water runs away from the steel`);
+    postConcrete(b, 4, { dg: DG + 20, r: 100, size: p.tube });
     // wind on a full-grown arch: 0.5 kN/m² on half its face, carried by four posts from the ground
     const F = 0.5e-3 * 0.5 * (2 * X * rise * 0.8 + 2 * T * 2 * zs), st = beamOf(b, p.tube);
     b.bending({ name: 'Post (wind on the overgrown arch)', L: H * 0.7, P: F, n: 4, kind: 'cantilever', ...st });
@@ -170,7 +176,7 @@ export const steelPlanter = {
     for (const s of [-1, 1]) {
       b.part({ name: 'Rim board, long', section: '28x120', poly: [[-Xo, s * Yo, zt], [Xo, s * Yo, zt], [Xo - ob, s * (Yo - ob), zt], [-Xo + ob, s * (Yo - ob), zt]], n: [0, 0, 1], as: [1, 0, 0], length: 2 * Xo, angleA: 45, angleB: 45, visible: 'upper' });
       b.part({ name: 'Rim board, short', section: '28x120', poly: [[s * Xo, -Yo, zt], [s * Xo, Yo, zt], [s * (Xo - ob), Yo - ob, zt], [s * (Xo - ob), -Yo + ob, zt]], n: [0, 0, 1], as: [0, 1, 0], length: 2 * Yo, angleA: 45, angleB: 45, visible: 'upper' });
-      const up = (x, y, name) => b.screw({ pos: [x, y, zt - T], dir: [0, 0, 1], through: T, receive: tr, insertion: 21, type: 'structuralScrew5', label: `top rail–${name} (from below, hole Ø12 in the lower wall)` });
+      const wall = tubeSize(p.tube).s, up = (x, y, name) => b.screw({ pos: [x, y, zt - wall], dir: [0, 0, 1], through: wall, receive: tr, insertion: 22, type: 'facadeScrew', label: `top rail–${name} (from below, hole Ø12 in the lower wall)` });
       for (const x of evenly(-xi + 15, xi - 15, 450)) up(x, s * (Y - T / 2), 'rim board, long');
       for (const y of [-yi + 15, yi - 15]) up(s * (X - T / 2), y, 'rim board, short');
     }
@@ -199,7 +205,7 @@ export const steelPlanter = {
     b.step('Weld the bottom frame with its bars and the top frame flat on the floor. Join them with the four posts, check square, and weld the wall bars in, their inside flush with the frame.');
     paintStep(b);
     b.step('Screw the bottom boards from below, then the wall boards through the bars from outside.');
-    b.step('Lay the liner in one piece with folded corners, nail it on top of the wall boards every 150 mm and cut it off. Screw the rim from below through the top rail.');
+    b.step('Lay the liner in one piece with folded corners, nail it on top of the wall boards every 150 mm and cut it off. Drill the drain holes Ø10 from above through the liner and the bottom boards. Screw the rim from below through the top rail.');
   },
 };
 
@@ -255,21 +261,26 @@ export const steelHayRack = {
       bar(b, { name: 'Arm', section: T < 40 ? '5x30' : '5x40', p: [x, -8, H - T / 2], q: [x, -D + T, H - T / 2], n: [1, 0, 0], weld: 'pq', a: 3, label: 'arm', sides: [0, 2] });
       for (const z of [T + 60, H + 22]) wallScrew(b, { pos: [x, -8, z], dir: [0, 1, 0], through: 8 });
     }
-    // ends: rods from the wall side of the arm to the front, so no hay falls out and no head gets in
-    for (const e of [-1, 1]) for (const f of [0.35, 0.7]) {
-      const z = T + (H - 2 * T) * f, U = [0, yt - yb, H - 2 * T], uz = U[2] / Math.hypot(U[1], U[2]), y = yb + ((yt - yb) * (z - T)) / (H - 2 * T), x = e * (X - 12);
-      bar(b, { name: 'End rod', section: '12x12', p: [x, 0, z], q: [x, y + 6 / uz, z], n: [1, 0, 0], cutQ: [0, U[2], -U[1]], weld: 'q', a: 2, label: 'end rod–rod' });
+    // ends: an upright strip at the wall and rods from it to the front, as close together as those in front: no muzzle, hoof or halter gets in
+    const rise = evenly(T - 6, H - T + 6, gap + 12).slice(1, -1);
+    for (const e of [-1, 1]) {
+      const x = e * (X - 15);
+      bar(b, { name: 'End strip', section: '5x30', p: [x, -2.5, T], q: [x, -2.5, rise[rise.length - 1] + 6], n: [0, 1, 0], weld: 'p', a: 2, label: 'end strip–bottom rail', sides: [0] });
+      for (const z of rise) {
+        const U = [0, yt - yb, H - 2 * T], uz = U[2] / Math.hypot(U[1], U[2]), y = yb + ((yt - yb) * (z - T)) / (H - 2 * T), xr = e * (X - 12);
+        bar(b, { name: 'End rod', section: '12x12', p: [xr, -5, z], q: [xr, y + 6 / uz, z], n: [1, 0, 0], cutQ: [0, U[2], -U[1]], weld: 'pq', a: 2, label: 'end rod–rod and strip' });
+      }
     }
     const st = beamOf(b, p.tube);
     b.bending({ name: 'Top rail (an animal of 80 kg leaning on it)', L: at[1] - at[0], P: 800, ...st });
     b.size('front', [-X, 0, H], [X, 0, H], 'h', 'upper', 0); b.size('front', [-X, 0, 0], [-X, 0, H], 'v', 'left', 0); b.size('side', [0, -D, H], [0, 0, H], 'h', 'upper', 0);
     sizeLine(b, p.length, D, H + 40);
-    b.infoLine('Gap between the rods', `${Math.round(rods[1] - rods[0] - 12)} mm`);
+    b.infoLine('Gap between the rods', `${Math.round(rods[1] - rods[0] - 12)} mm in front, ${Math.round(rise[1] - rise[0] - 12)} mm in the ends`);
     b.infoLine('Height on the wall', p.animal === 'horse' ? 'bottom at the height of the withers minus 300 mm, so no hoof gets in' : 'bottom at ± 500 mm for sheep and goats');
     b.message('info', 'No sharp ends and no gap that a hoof, head or halter can get stuck in. Never leave a head collar on at the rack.');
     weldingDone(b, p, { outside: true, timber: false });
     b.step('Lay the two rails parallel at the right distance, tack the outer rods, check both diagonals and weld the others in with a spacer.');
-    b.step('Weld the wall bars and their arms on it and the short rods in the ends. Close the ends of both rails with a small plate and grind everything round.');
+    b.step('Weld the wall bars and their arms on it, then the strip at both ends and the short rods between it and the front, with the same spacer. Close the ends of both rails with a small plate and grind everything round.');
     paintStep(b);
     b.step('Screw the rack to the studs or a masonry wall with a screw in every hole; hang on it with your full weight before the animals do.');
   },

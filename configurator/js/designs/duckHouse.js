@@ -49,7 +49,7 @@ function walls(k) {
   k.open = { u0: -bird.door / 2, u1: bird.door / 2, z0: zF, z1: zF + bird.doorH, door: true };
   const w = Math.min(800, 2 * X - 300);
   k.rear = { u0: -w / 2, u1: w / 2, z0: zF, z1: zF + bird.height - 95, door: true };
-  hutWalls(k, { frontOpenings: [k.open], rearOpenings: [k.rear], vent: VENT, rearExplanation: 'frame 45 × 45 with the cleaning door opening, boards screwed from the inside' });
+  hutWalls(k, { frontOpenings: [k.open], rearOpenings: [k.rear], vent: VENT, rearExplanation: 'frame 45 × 45 with the cleaning door opening' });
   // aviary mesh on the frame, behind the top of the front boards
   const za = zr(-Y) - VENT - 30, zc = zr(-Y + S) - 8;
   b.cladding({ name: 'Ventilation mesh', poly: [[-X, -Y - 1, za], [X, -Y - 1, za], [X, -Y - 1, zc], [-X, -Y - 1, zc]], n: [0, -1, 0], as: [1, 0, 0], t: 1, colour: '#8c9196', kg: 0.3, seeThrough: 0.6, mesh: true });
@@ -116,5 +116,5 @@ function report(k) {
   b.step('Build the frames of the front and rear wall flat, stand them on the floor and connect them with the bottom rails and sloping top rails of the two ends.');
   b.step('Screw the boards on from the inside, sawing the door openings first. Staple the ventilation mesh to the front frame before the last rail is covered.');
   b.step('Screw the roof boards to the top rails, the edge laths under the overhangs, then the roofing felt and drip edges.');
-  b.step('Screw the rungs on the ramp door and hang it on the two hinges at the bottom. Build the cleaning door and hang it in the rear. Fit the hasps and handles.');
+  b.step('Screw the trim as thick as the doors on: a board under the ramp opening, boards beside both openings. Screw the rungs on the ramp door and hang it on the two hinges at the bottom. Build the cleaning door and hang it in the rear. Fit the hasps and handles.');
 }

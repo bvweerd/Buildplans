@@ -2,9 +2,9 @@
 // stands over the middle of the wheelbase.
 import { axes, distribution, layer } from '../../blocks/basis.js';
 import { knee } from '../../blocks/brace.js';
+import { CASTOR, castor100 } from '../../blocks/castor.js';
 import { finishParameter, number } from '../../blocks/parameters.js';
 import { ownWeight } from '../../blocks/wallHanging.js';
-import { CASTOR } from '../../blocks/workTable.js';
 
 const T = 45, B = 145, Z1 = CASTOR + T, Z2 = Z1 + 70, KNEE = 230, FOOT = 95;   // base boards flat; top of the cross rails; brace; foot lath
 
@@ -22,9 +22,12 @@ export default {
   build(p, b) {
     const X = p.length / 2, Y = p.width / 2, H = p.height, yq = Y - 5 - KNEE, yf = yq - 95, ys = yf - 22;   // rear and front of the posts; face of the supports
     const xs = [-X, -T, X - 2 * T], c = { p, b, A: axes(b), X, Y, H, yq, yf, ys, xs };
+    deck(c);                 // first: its screws go up through the cross rails, where the base boards come after
     base(c);
     frame(c);
-    deck(c);
+    b.begin('Castors', 'under the ends of the base boards');
+    for (const e of [-1, 1]) for (const s of [-1, 1]) castor100(b, e * (X - 130), s * (Y - B / 2), { under: 'under the base board' });
+    b.end();
     const room = ys - FOOT - (-Y + T), thick = Math.min(150, room - 40), yc = ys - FOOT - thick / 2;
     // the stack stands against the foot lath and leans on the highest support board
     const lean = FOOT / (H - 10 - Z2 - 22), up = H + 100 - Z2 - 22, at = (y, h) => [-X - 150, y + h * lean, Z2 + 22 + h], y1 = ys - FOOT;
@@ -33,7 +36,7 @@ export default {
     b.tilt({ name: 'pushed sideways over a threshold, loaded', P: 0.1 * 9.81 * kg, armLoad: zc, armWeight: line - Math.abs(yc), kg, advice: 'Make the cart wider.' });
     b.tilt({ name: 'empty, somebody leans on the frame', P: 60, armLoad: H, armWeight: line, kg: own, advice: 'Make the cart wider.' });
     b.bending({ name: 'Cross rails under the sheets', L: p.width - B, t: 70, w: T, n: 2, P: p.load * 9.81, duration: 'long' });
-    b.bending({ name: 'Base boards between the castors', L: 2 * X - 200, t: T, w: B, n: 2, P: p.load * 9.81 * 0.5, duration: 'long' });
+    b.bending({ name: 'Base boards between the castors', L: 2 * X - 260, t: T, w: B, n: 2, P: p.load * 9.81 * 0.5, duration: 'long' });
     b.bending({ name: 'Posts above the brace', L: H - Z1 - KNEE, t: 95, w: T, n: 2, P: 0.1 * 9.81 * p.load + 200, kind: 'cantilever' });
     b.infoLine('Outside dimension (W × D × H)', `${p.length} × ${p.width} × ${H} mm`);
     b.infoLine('Room for', `a stack of ${Math.round(room)} mm thick, sheets on edge ${Math.round(Z2 + 22)} mm above the floor`);
@@ -44,24 +47,23 @@ export default {
     b.size('front', [-X, 0, 0], [-X, 0, H], 'v', 'left', 0);
     b.size('side', [0, -Y, 0], [0, Y, 0], 'h', 'lower', 0);
     b.size('side', [0, -Y + T, Z2 + 22], [0, ys - FOOT, Z2 + 22], 'h', 'upper', 0);
-    b.step('Screw the three cross rails on the two base boards from below; check the diagonals.');
-    b.step('Bolt the posts beside the cross rails and fit the knee braces behind them, bearing on the rear base board.');
-    b.step('Screw the support boards across the posts, screws countersunk, and the deck boards on the cross rails from below.');
+    b.step('Lay the deck boards face down with their gaps, set the three cross rails across them and screw them on from below; the heads go 6 mm deep into the rails. Check the diagonals.');
     b.step('Screw the foot lath and the front stop on the deck from below: the foot lath makes the sheets lean back by themselves.');
-    b.step('Turn the cart on its back and bolt the castors under the ends of the base boards.');
+    b.step('Only now screw the two base boards under the cross rails: they cover the screws of the deck.');
+    b.step('Bolt the posts beside the cross rails and fit the knee braces behind them, bearing on the rear base board.');
+    b.step('Screw the support boards across the posts, screws countersunk.');
+    b.step('Turn the cart on its back and screw the castors under the ends of the base boards.');
   },
 };
 
-/** Two flat boards along the length with the castors, three cross rails on them. */
+/** Two flat boards along the length, screwed under the cross rails. */
 function base({ b, X, Y, xs }) {
-  b.begin('Base', 'flat boards along the length, cross rails screwed on from below');
+  b.begin('Base', 'flat boards along the length, screwed under the cross rails');
   for (const s of [-1, 1]) {
     const y0 = s < 0 ? -Y : Y - B;
     b.block({ name: 'Base board', section: '45x145', min: [-X, y0, CASTOR], max: [X, y0 + B, Z1] });
     for (const x of xs) for (const dy of [35, B - 35]) b.screw({ pos: [x + T / 2, y0 + dy, CASTOR], dir: [0, 0, 1], through: T, receive: 70, insertion: 55, type: 'structuralScrew6', label: 'base board–cross rail (from below)' });
-    for (const e of [-1, 1]) b.hardware({ id: 'castor100', pos: [e * (X - 110), y0 + B / 2, CASTOR], n: [0, 0, -1], as: [1, 0, 0], size: [105, 85, 4], colour: '#8a8d91', label: 'swivel castor Ø100 with brake', explanation: 'under the base board, 4 screws 6 × 40' });
   }
-  for (const x of xs) b.block({ name: 'Cross rail', section: '45x70', min: [x, -Y, Z1], max: [x + T, Y, Z2] });
   b.end();
 }
 
@@ -84,9 +86,10 @@ function frame({ b, X, H, yq, yf, xs }) {
   b.end();
 }
 
-/** Deck, a foot lath that keeps the first sheet off the frame at the bottom, and a stop at the front. */
+/** Three cross rails with the deck, a foot lath that keeps the first sheet off the frame at the bottom, and a stop at the front. */
 function deck({ b, A, X, Y, yf, ys, xs }) {
-  b.begin('Deck', 'boards on the cross rails, foot lath and front stop screwed on from below');
+  b.begin('Deck', 'boards on three cross rails, foot lath and front stop, all screwed on from below');
+  for (const x of xs) b.block({ name: 'Cross rail', section: '45x70', min: [x, -Y, Z1], max: [x + T, Y, Z2] });
   layer(A, { name: 'Deck board', size: '22x95', s: [-X, X], r: [-Y, yf], surface: Z2, gap: 4, distribution: 'equal', filter: /Cross rail/, visible: 'upper', label: 'deck board–cross rail' });
   const seams = distribution(-Y, yf, 95, 4, 'equal').map((q) => q.a1 + 2), clear = (y) => { const q = seams.find((v) => Math.abs(v - y) < 14); return q === undefined ? y : q + (y >= q ? 14 : -14); };
   const laths = [['Foot lath', '45x95', ys - FOOT, ys], ['Front stop', '45x45', -Y, -Y + T]];

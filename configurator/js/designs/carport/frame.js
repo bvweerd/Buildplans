@@ -9,7 +9,6 @@ export function foundation(c) {
     b.block({ name: 'Upright', section: '150x150', min: [x0, y0, 0], max: [x0 + P, y0 + P, hP], chamfer: { direction: [0, 0, -1], size: 5 }, remark: 'foot clear of the ground on a post base; seal the end grain at the bottom' });
     b.hardware({ id: 'postShoe', pos: [x0 + 75, y0 + 75, 0], n: [0, 0, -1], as: [1, 0, 0], size: [150, 150, 5], label: 'post base', explanation: 'post on the concrete footing' });
   }
-  b.article('concreteFooting', posts.size, `${posts.size} footings to below the frost line, with base plate and weight as in the info (Footing per post), cast in the post base with its anchor rod`);
 }
 
 /** Ring beams front/rear, end beams (also the storage divider) and the beams of the wing. */

@@ -25,6 +25,7 @@ export function bearings({ b, s }) {
 }
 export function motor({ b, s, p }) {
   b.hardware({ id: { single: 'motor15single', power: 'motor15used', inverterUsed: 'motor15used' }[p.drive] ?? 'motor15three', pos: [s.XF + FACE + 130, 0, MOTOR_BASE], n: [0, 0, 1], as: [1, 0, 0], size: [160, 180, 12], label: 'motor 1.5 kW', explanation: 'bolted with 4 × M8 in slots of 40 mm to tension the belt', colour: '#3f5a73' });
+  b.article('motorBolt80', 4, 'motor to the base board, in slots of 40 mm');
 }
 /** Inverter and fan controller on the front wall, away from chaff and straw. */
 export function controls({ b, s, p }) {
@@ -53,7 +54,7 @@ export function drive(k) {
 
 /** Box over belt and pulleys, open below: it lifts off upwards once its screws are out. */
 function guard({ b, A, s }) {
-  const x0 = s.XF, x1 = x0 + DEEP, z0 = MOTOR_BASE, z1 = s.za + 110, cleats = [[s.midRail + 3, s.midRail + 92], [s.za - 70, s.za + 70]];
+  const x0 = s.XF, x1 = x0 + DEEP, z0 = MOTOR_BASE, z1 = s.za + 110, cleats = [[s.endRail + 3, s.endRail + 92], [s.za - 70, s.za + 70]];
   b.begin('Belt guard', 'closed box over belt and pulleys; four cleats hold it to the rails, only a tool takes it off');
   for (const d of [-1, 1]) {
     for (const [a, c] of cleats) {

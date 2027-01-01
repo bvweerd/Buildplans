@@ -109,7 +109,7 @@ export function hideScrews(model) {
   const groups = new Map();
   const parts = upToDate(), idx = spaceIndex(parts);         // the model changes only after this loop
   for (const f of model.fastening) {
-    if (f.kind !== 'screw' || f.type === 'skewScrew' || f.hidden) continue;
+    if (f.kind !== 'screw' || f.type === 'skewScrew' || f.hidden || /wood plug/.test(f.label ?? '')) continue;   // a plug covers the head
     const head = idx.at(add(f.pos, mul(f.dir, 1)));
     if (!head || head.kind !== 'beam' || !head.visible) continue;
     const headFront = mul(f.dir, -1);

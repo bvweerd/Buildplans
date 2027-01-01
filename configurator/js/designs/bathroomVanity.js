@@ -1,5 +1,5 @@
 // Bathroom vanity: cabinet on legs with doors and a glued top for a countertop washbasin; holes for tap, waste and supply pipes.
-import { buildSolid } from './cabinet.js';
+import { buildSolid, DOOR_STEP, solidSteps } from './cabinet.js';
 import { finishParameter, number } from '../blocks/parameters.js';
 
 const TRAP = 280;                                           // height for the trap under the top
@@ -70,11 +70,9 @@ function finishVanity(p, c, shelf) {
   b.infoLine('Holes', `waste Ø45 at ${Math.round(yTa - yb)} mm from the wall; check the template of your basin before you drill`);
 
   b.step('Glue the bottom, shelves and top each into a panel (rip the edges straight), let dry 24 hours and sand flat.');
-  b.step('Carcass: set the bottom rails (front/back) with corner blocks between the corner uprights, and the cross rails under the bottom with corner blocks against the bottom rails.');
-  b.step(`Lay the bottom on the rails and screw it on from below.${shelf ? ' Screw the support battens (+ glue) and fix the shelf from below; it stays below the trap.' : ''}`);
-  b.step('Back panel: fix vertical boards (3 mm gap) from behind onto the back rails and uprights; check first that the diagonals are equal. Then fix the sides from inside, and the top from below.');
+  solidSteps(c, { shelves: shelf, laid: 'Screw the support battens of the shelf on (+ glue) and slide the shelf in. It lies loose: a screwdriver does not fit under it, and you can take it out when the trap leaks.' });
   b.step('Mark the pipes on the back panel and saw the holes with a hole saw; move them when your pipes come out of the wall somewhere else.');
-  b.step('Doors: screw the boards from inside onto the ledges, hinges on the upright or divider.');
+  b.step(DOOR_STEP);
   b.step('Drill the holes in the top with the template of the basin. Varnish everything at least three times, also inside the holes and the end grain of the legs.');
   b.step('Fix the cabinet to the wall, set the basin in sanitary sealant and let a plumber connect waste and tap.');
 }

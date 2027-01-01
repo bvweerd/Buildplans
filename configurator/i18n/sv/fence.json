@@ -42,7 +42,6 @@
 "made as a single gate.":"utförs som enkelgrind.",
 "On a drive the gate may not open over the road.":"Vid en infart får grinden inte öppnas ut över vägen.",
 "One leaf of {0} mm hangs too heavily on its post (at most {1} mm): made as a double gate.":"Ett blad på {0} mm blir för tungt för stolpen (högst {1} mm): utförs som dubbelgrind.",
-"one per gate post":"en per grindstolpe",
 "Screw the stop lath behind the seam, fix the drop bolt with its tube in the ground, and the latch.":"Skruva anslagslisten bakom skarven, montera spanjoletten med sitt rör i marken, och klinkan.",
 "Screw the stop lath to the lock post, so the closed leaf rests against it, and fix the latch.":"Skruva anslagslisten på låsstolpen så att det stängda bladet vilar mot den, och montera klinkan.",
 "Set the leaf between the posts on blocks of {0} mm, screw the T-hinges to the rails and bolt them through the posts.":"Ställ bladet mellan stolparna på {0} mm klossar, skruva T-gångjärnen på reglarna och bulta dem genom stolparna.",
@@ -74,4 +73,7 @@
 "for ever":"för alltid",
 "Dig a hole Ø{0} and {1} mm deep, with {2} mm of gravel at the bottom.":"Gräv ett hål Ø{0} och {1} mm djupt, med {2} mm grus i botten.",
 "Ø{0} and {1} mm deep, with {2} mm of gravel.":"Ø{0} och {1} mm djupa, med {2} mm grus.",
-"Screw the capping rail on top.":"Skruva täckregeln ovanpå."}
+"Screw the capping rail on top.":"Skruva täckregeln ovanpå.",
+"one through the long blade of every hinge":"en genom det långa bladet på varje gångjärn",
+"the rail and a board":"regeln och en bräda",
+"with a carriage bolt M{0} through blade":"med en vagnsbult M{0} genom bladet"}

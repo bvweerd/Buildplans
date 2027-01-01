@@ -20,6 +20,8 @@ const PIECES = new Set([
   'Choose narrower doors (more columns or bays), put the hinges further apart or use heavier hinges.',
   'Greenhouse film over the sill plate', 'Greenhouse film along the sill plate', 'Clamp profile sill plate',
   'Narrow between the benches', 'check that the front door opens all the way, or choose low walls without benches.',
+  'a foot of at least {0} × {1} mm', 'cast in one with the tube',
+  'a foot of at least {0} × {1} mm, cast in one with the tube (bearing capacity of the ground {2} kN/m²), concrete with the soil on it together at least {3} kg',
   'records', 'high with the cushion', 'a push of {0} kg against the rim of a full barrel', 'in a hole Ø{0}',
   'corner posts with {0} short side boards', 'upper {0} deep at {1} mm, lower {2} deep at {3} mm, {4} trusses',
 ]);

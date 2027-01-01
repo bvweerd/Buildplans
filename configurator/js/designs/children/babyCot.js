@@ -59,7 +59,7 @@ function endPanel(k, s) {
   const { b, X, Y, zr, H, under, levels } = k, h = S / 2;
   const A = axes(b, { o: [s * (X + h), 0, 0], u: [0, 1, 0], v: [s, 0, 0] }), u1 = Y + S, u0 = u1 - STILE;
   b.newUnit();
-  b.begin('End panel', 'two stiles on the floor, two rails with glued-in bars between them');
+  b.begin('End panel', 'two stiles on the floor, two rails with glued-in bars between them', { together: true });
   for (const d of [-1, 1]) A.block('End stile', '45x95', [d * u0, -h, 0], [d * u1, h, H], { remark: EDGE });
   k.end = railsAndBars(k, A, -u0, u0);
   for (const d of [-1, 1]) for (const [z0, z1] of [[under, zr], [H - S, H]]) dowelJoint(b, { at: [z0 + 12, z1 - 12].map((z) => A.p(d * u0, 0, z)), dir: A.d(d, 0, 0), d: 10, L: 60, into: 30, seam: [A.p(d * u0, 0, z0 + 3), A.p(d * u0, 0, z1 - 3)], label: 'rail–stile' });
@@ -72,7 +72,7 @@ function endPanel(k, s) {
 function sidePanel(k, s) {
   const { b, X, Y, zr, H, under } = k, h = S / 2, A = axes(b, { o: [0, s * (Y + h), 0], u: [1, 0, 0], v: [0, s, 0] });
   b.newUnit();
-  b.begin('Side panel', 'two rails with glued-in bars; bolted between the end panels');
+  b.begin('Side panel', 'two rails with glued-in bars; bolted between the end panels', { together: true });
   k.side = railsAndBars(k, A, -X, X);
   b.end();
   for (const d of [-1, 1]) for (const [z0, z1] of [[under, zr], [H - S, H]]) {

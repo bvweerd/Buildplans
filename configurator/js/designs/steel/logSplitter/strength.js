@@ -37,6 +37,7 @@ export function strength(k) {
 
   const mv = k.moving, all = balance(b, { extra: [{ kg: 15, at: [s.rear + 255, 0, 250] }] }), m = all.kg, lift = liftAtGrip(all, { axle: s.axle, grip: mv.grip }), tube = beamOf(b, '40x40x3');
   b.bending({ name: 'Steel axle Ø20 (moving over a bump)', L: mv.yw - 40 - YL - 5, t: 20, w: 20, round: true, P: (((m - lift) * 9.81) / 2) * 1.5, kind: 'cantilever', E: E_STEEL, fmd: FY.S235, limit: 50 });
+  b.bending({ name: 'Axle plate (moving over a bump)', L: s.rear - T / 2 - s.axle, t: 100, w: 10, P: (((m - lift) * 9.81) / 2) * 1.5, kind: 'cantilever', E: E_STEEL, fmd: FY.S235 });
   b.bending({ name: 'Handle', L: mv.handle, P: ((lift * 9.81) / 2) * 1.5, kind: 'cantilever', ...tube });
   b.bending({ name: 'Arm of the cradle (half a log of 40 kg dropped on it)', L: 290, P: 1200, kind: 'cantilever', ...tube });
   b.bending({ name: 'Long low tube (power unit)', L: s.front - s.rear - T, P: 600, ...beamOf(b, '50x50x3') });

@@ -4,6 +4,7 @@
 import { axes, cornerBlock } from './basis.js';
 import { cushionRow } from './cushions.js';
 import { norm, rad } from '../core/geo.js';
+import { screwsAcross } from './distribute.js';
 
 /** Hanging bench: arm posts, seat rails, back supports, long rails, seat and back boards. */
 export function hangingBench(p, b, k) {
@@ -41,7 +42,7 @@ export function hangingBench(p, b, k) {
     b.block({ name: 'Armrest', visible: 'upper', section: arm, chamfer: { direction: [0, -1, 0], size: 20 }, min: [xl, yR0 - 10, zArm], max: [xl + 95, yL1, zArm + 45] });
     // armrest on the arm post: corner block under the armrest, against the inside of the arm post
     { const xk = s > 0 ? X - 45 : -X; cornerBlock(axes(b), { from: [xk, yV + 10, zArm - 70], to: [xk + 45, yV + 55, zArm], size: '45x45', targets: [{ dir: [s, 0, 0], thickness: 45, label: 'block–arm post' }, { dir: [0, 0, 1], thickness: 45, label: 'block–armrest' }] }); }
-    b.screw({ pair: true, fromRear: true, pos: [s * (X + 50), frontFace(zArm + 22.5) + wh / 2, zArm + 22.5], dir: [-s, 0, 0], through: 95, receive: 45, insertion: 35, type: 'structuralScrew6', label: 'armrest–back support' });
+    b.screw({ pair: true, pos: [s * (X - 90), frontFace(zArm + 22.5) + wh / 2, zArm + 22.5], dir: [s, 0, 0], through: 45, receive: 95, insertion: 35, type: 'structuralScrew5', label: 'back support–armrest (from inside)' });
   }
   // long rails under the seat (between the seat rails)
   const xi = X - 45;
@@ -74,8 +75,7 @@ export function hangingBench(p, b, k) {
     const P = (s2, x) => [x, frontFace(Hs) + s2 * dR[1] + nV[1] * tz, Hs + s2 * dR[2] + nV[2] * tz];
     b.part({ name: 'Back board', visible: 'front', section: p.board, poly: [P(sa, -xi), P(sa, xi), P(se, xi), P(se, -xi)], n: [0, -nV[1], -nV[2]], as: [1, 0, 0], length: 2 * xi });
     for (const s of [1, -1]) {
-      const sm = (sa + se) / 2;
-      b.screw({ fromRear: true, pos: [s * (X - 67.5), frontFace(Hs) + sm * dR[1] + nV[1] * tz, Hs + sm * dR[2] + nV[2] * tz], dir: [0, -nV[1], -nV[2]], through: tz, receive: 95, type: tz <= 28 ? 'deckScrew' : 'structuralScrew5', label: 'back board–back support' });
+      for (const sm of screwsAcross(Math.min(sa, se), Math.max(sa, se))) b.screw({ fromRear: true, pos: [s * (X - 67.5), frontFace(Hs) + sm * dR[1] + nV[1] * tz, Hs + sm * dR[2] + nV[2] * tz], dir: [0, -nV[1], -nV[2]], through: tz, receive: 95, type: tz <= 28 ? 'deckScrew' : 'structuralScrew5', label: 'back board–back support' });
     }
   }
   if (p.cushions && p.cushions !== 'none') cushionRow(b, { mark: p.cushions, length: 2 * xi, depth: frontFace(Hs) - tz - yV - 140, as: [1, 0, 0],
@@ -101,15 +101,16 @@ export function suspension(p, b, k) {
     const x = s * xKett;
     const front = [x, yFrontEye, zRt], rear = [x, yRearEye, zRearEye], node = [x, yNode, zNode], hook = [x, 0, Hb];
     b.chain([front, node, rear]);
-    if (p.withFrame) b.hardware({ id: 'liftingEye', pos: hook, n: [0, 0, -1], as: [1, 0, 0], size: [40, 40, 3], label: 'eye bolt M12 (top beam)', explanation: 'through the top beam, washer + nut', ...k.hook });
+    if (p.withFrame) b.hardware({ id: 'eyeBolt240', pos: hook, n: [0, 0, -1], as: [1, 0, 0], size: [40, 40, 3], label: 'eye bolt M12 (top beam)', explanation: 'through the top beam, washer + nut', ...k.hook });
+    else b.article('eyeBolt240', 1, 'through the existing beam: length = height of the beam + 45 mm', { withPlace: true });
     // without a frame: only a piece of chain upwards (to the beam of the veranda)
     b.chain([node, p.withFrame ? hook : [x, node[1] + (hook[1] - node[1]) * 0.3, node[2] + 300]]);
     // holes: eye bolt in front (vertically through the seat rail), eye bolt at the rear (through the back support), passage in the armrest exactly
     // where the chain goes through
     b.hole({ pos: [x, yFrontEye, zRt], dir: [0, 0, -1], d: 13, L: 95, label: 'eye bolt M12' });
     b.hole({ pos: [s * (X - 45), yRearEye, zRearEye], dir: [-s, 0, 0], d: 13, L: 45, label: 'eye bolt M12' });
-    b.hardware({ id: 'liftingEye', pos: [x, yFrontEye, zRt], n: [0, 0, 1], as: [0, 1, 0], size: [40, 40, 3], label: 'eye bolt M12', explanation: 'vertically through the seat rail in front of the seat, washer + nut' });
-    b.hardware({ id: 'liftingEye', pos: [s * (X - 45), yRearEye, zRearEye], n: [s, 0, 0], as: [0, 0, 1], size: [40, 40, 3], label: 'eye bolt M12', explanation: 'horizontal through the back support, washer + nut' });
+    b.hardware({ id: 'eyeBolt140', pos: [x, yFrontEye, zRt], n: [0, 0, 1], as: [0, 1, 0], size: [40, 40, 3], label: 'eye bolt M12 (seat rail)', explanation: 'vertically through the seat rail in front of the seat, washer + nut' });
+    b.hardware({ id: 'eyeBolt80', pos: [s * (X - 45), yRearEye, zRearEye], n: [s, 0, 0], as: [0, 0, 1], size: [40, 40, 3], label: 'eye bolt M12 (back support)', explanation: 'horizontal through the back support, washer + nut' });
     for (const o of [front, rear]) {
       const t = (zArm + 45 - o[2]) / (zNode - o[2]);
       const yA = o[1] + (yNode - o[1]) * t;

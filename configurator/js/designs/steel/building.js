@@ -1,5 +1,7 @@
 // Steel parts of a house or deck: garden stairs, railing and veranda posts. Preliminary designs: they carry people or a roof, and
 // nobody can see from a drawing how good a weld is. No sales price for these (steel that is sold for buildings: EN 1090).
+import { footingSide } from '../../core/loads.js';
+import { FROST } from '../../blocks/footings.js';
 import { SNOW_ZONES, finishParameter, number } from '../../blocks/parameters.js';
 import { reportPreliminary } from '../../blocks/permit.js';
 import { bar, beamOf, choice, floorScrew, paintParameter, tubeSize, weldingDone, evenly, tubeStrength } from '../../blocks/steelFrame.js';
@@ -24,11 +26,11 @@ export const steelRailingDesign = {
     const r = steelRailing(b, { a: [-x, 0, 0], c: [x, 0, 0], h: p.height, tube: TUBE, bays, foot: () => zp });
     for (const [px] of r.posts) {
       // plate behind the post, against the edge of the deck; four bolts beside the post
-      bar(b, { name: 'Fixing plate', section: '10x100', p: [px, T / 2 + 5, zp], q: [px, T / 2 + 5, -15], n: [0, 1, 0], remark: 'drill four holes Ø13 at 15 mm from the long edges' });
+      bar(b, { name: 'Fixing plate', section: '10x130', p: [px, T / 2 + 5, zp], q: [px, T / 2 + 5, -15], n: [0, 1, 0], remark: 'drill four holes Ø13 at 20 mm from the long edges' });
       for (const e of [-1, 1]) b.weld({ points: [[px + (e * T) / 2, T / 2, zp + 3], [px + (e * T) / 2, T / 2, -18]], a: 3, label: 'plate–post' });
       for (const e of [-1, 1]) for (const z of [zp + 25, -40]) {
-        b.hole({ pos: [px + e * 36, T / 2, z], dir: [0, 1, 0], d: 13, L: 10, label: 'hole Ø13 for the bolt M12' });
-        b.hardware({ id: 'galvBolt12', pos: [px + e * 36, T / 2, z], n: [0, -1, 0], as: [1, 0, 0], size: [19, 19, 8], label: 'bolt M12 × 160', explanation: 'right through the edge joist, with a wide washer inside' });
+        b.hole({ pos: [px + e * 45, T / 2, z], dir: [0, 1, 0], d: 13, L: 10, label: 'hole Ø13 for the bolt M12' });
+        b.hardware({ id: 'galvBolt12x80', pos: [px + e * 45, T / 2, z], n: [0, -1, 0], as: [1, 0, 0], size: [19, 19, 8], label: 'bolt M12 × 80', explanation: 'right through the edge joist of 45 mm, with a wide washer inside; thicker joist: its thickness + 35 mm' });
       }
     }
     r.handrail();
@@ -57,7 +59,7 @@ export const steelStairs = {
   parameters: [number('height', 'Total height', 500, 1300, 700, { hint: 'from the ground to the floor above' }), number('width', 'Width', 700, 1200, 900), paintParameter(true), finishParameter('none')],
   groups: () => ['pressureTreated', 'steelTube', 'steelFlat', 'steelRod'],
   build(p, b) {
-    const T = tubeSize(TUBE).t, n = Math.max(2, Math.round(p.height / 172)), R = p.height / n, m = n - 1, Y = p.width / 2, BT = 8, slope = R / GO;
+    const T = tubeSize(TUBE).t, n = Math.max(2, Math.round(p.height / 172)), R = p.height / n, m = n - 1, Y = p.width / 2, BT = 5, BEAR = 100, slope = R / GO;
     // the nose of tread i (1 … m) lies at x = (i − 1)·GO, its top at i·R; the stringer touches the back of every bearer
     const U = [GO, 0, R], L = Math.hypot(GO, R), up = [-R / L, 0, GO / L], line = (x) => R - TT - BT + slope * (x - TD), xb = (i) => (i - 1) * GO + TD;
     const FT = 10, ys = [-1, 1].map((s) => s * (Y - T / 2)), drop = T * L / GO, x0 = xb(1) - (line(xb(1)) - drop / 2 - FT) / slope, x1 = m * GO + 17, mid = (x) => line(x) - drop / 2;
@@ -66,10 +68,11 @@ export const steelStairs = {
       bar(b, { name: 'Stringer', section: TUBE, p: [x0, y, FT], q: [x1, y, mid(x1)], n: [0, 1, 0], cutP: [0, 0, 1], cutQ: [1, 0, 0], weld: 'pq', label: 'stringer–plate' });
       const fl = drop / slope / 2, fp = Math.min(10, x0 - fl - 45);   // also under the front of the first tread
       bar(b, { name: 'Foot plate', section: '10x100', p: [fp, y, 5], q: [x0 + fl + 45, y, 5], n: [0, 0, 1], remark: 'drill two holes Ø11, before and behind the stringer' });
-      bar(b, { name: 'Head plate', section: '10x100', p: [x1 + 5, y, mid(x1) - drop / 2 - 45], q: [x1 + 5, y, mid(x1) + drop / 2 + 45], n: [1, 0, 0], remark: 'drill a hole Ø13 at 22 mm from both ends' });
+      bar(b, { name: 'Head plate', section: '10x100', p: [x1 + 5, y, mid(x1) - drop / 2 - 15], q: [x1 + 5, y, p.height - 35], n: [1, 0, 0], remark: 'reaches up against the edge joist; drill holes Ø13 at 35 and 105 mm from the upper end' });
       for (let i = 1; i <= m; i++) {
         const z = i * R - TT - BT, xe = xb(i), xf = (i - 1) * GO + 20;
-        bar(b, { name: 'Bearer', section: '8x50', p: [xf, y, z + BT / 2], q: [xe, y, z + BT / 2], n: [0, 0, 1], remark: 'drill four holes Ø6 before welding' });
+        const yb = Math.sign(y) * (Y - BEAR / 2);   // half of it beside the stringer: there you can reach the screws from below
+        bar(b, { name: 'Bearer', section: '5x100', p: [xf, yb, z + BT / 2], q: [xe, yb, z + BT / 2], n: [0, 0, 1], remark: 'drill four holes Ø6 in the half beside the stringer before welding' });
         b.weld({ points: [[xe, y - 22, z], [xe, y + 22, z]], a: 3, label: 'bearer–stringer' });
         const xu = xf + 12, low = Math.max(FT, line(xu + 4)), onPlate = low === FT;
         bar(b, { name: 'Bearer support', section: '8x50', p: [xu, y, low], q: [xu, y, z], n: [1, 0, 0], weld: 'q', a: 3, label: 'support–bearer', ...(onPlate ? {} : { remark: `lower end cut at ${Math.round((Math.atan(slope) * 180) / Math.PI)}°` }) });
@@ -77,10 +80,9 @@ export const steelStairs = {
       }
       b.end();
       for (const x of [x0 - fl - 23, x0 + fl + 23]) floorScrew(b, { pos: [x, y, FT], through: 10 });
-      for (const e of [-1, 1]) {
-        const z = mid(x1) + e * (drop / 2 + 23);
+      for (const z of [p.height - 70, p.height - 140]) {
         b.hole({ pos: [x1, y, z], dir: [1, 0, 0], d: 13, L: 10, label: 'hole Ø13 for the bolt M12' });
-        b.hardware({ id: 'galvBolt12', pos: [x1, y, z], n: [-1, 0, 0], as: [0, 1, 0], size: [19, 19, 8], label: 'bolt M12 × 160', explanation: 'right through the edge joist or a beam behind it' });
+        b.hardware({ id: 'galvBolt12x80', pos: [x1, y, z], n: [-1, 0, 0], as: [0, 1, 0], size: [19, 19, 8], label: 'bolt M12 × 80', explanation: 'right through the edge joist of 45 mm, with a wide washer behind it; thicker joist: its thickness + 35 mm' });
       }
     }
     /** @type {(() => void)[]} */ const handrails = [];
@@ -96,7 +98,13 @@ export const steelStairs = {
     for (let i = 1; i <= m; i++) for (const k of [0, 1]) {
       const a = (i - 1) * GO + k * 150, z = i * R - TT;
       b.block({ name: 'Tread', section: '45x145', min: [a, -Y, z], max: [a + 145, Y, z + TT], visible: 'upper' });
-      for (const y of ys) for (const u of k ? [35, 95] : [50, 115]) b.screw({ pos: [a + u, y, z - BT], dir: [0, 0, 1], through: BT, receive: TT, insertion: 32, type: 'deckScrew', label: 'bearer–tread (from below)' });
+      for (const y of ys) for (const u of k ? [35, 95] : [50, 115]) b.screw({ pos: [a + u, Math.sign(y) * (Y - (T + BEAR) / 2), z - BT], dir: [0, 0, 1], through: BT, receive: TT, insertion: 32, type: 'deckScrew', label: 'bearer–tread (from below)' });
+    }
+    for (let i = 1; i <= m; i++) {
+      // child safety: a lath under the tread makes the opening smaller than 100 mm
+      const a = (i - 1) * GO + 50, z = i * R - 2 * TT, e = Y - BEAR - 6;
+      b.block({ name: 'Safety lath', section: '28x45', min: [a, -e, z], max: [a + 28, e, z + TT], remark: 'upright under the tread: opening ≤ 100 mm' });
+      for (const y of [-e + 40, 0, e - 40]) b.screw({ pos: [a + 14, y, z], dir: [0, 0, 1], through: TT, receive: TT, insertion: 35, type: 'structuralScrew5', label: 'safety lath–tread (from below)' });
     }
     for (const add of handrails) add();
     const span = x1 - x0, st = beamOf(b, TUBE);
@@ -106,6 +114,8 @@ export const steelStairs = {
     const incline = Math.round(2 * R + GO);
     b.infoLine('Steps', `${n} rises of ${R.toFixed(0)} mm, going ${GO} mm (2 × rise + going = ${incline} mm)`);
     b.infoLine('Outside dimension (L × W × H)', `${Math.round(x1 + 10 - x0 + 45)} × ${p.width + 2 * Tr} × ${p.height} mm`);
+    b.message('info', 'Stairs in Sweden (BFS 2024:9): openings between the treads at most 100 mm, hence the lath under every tread.');
+    b.message('info', 'The head plates need an edge joist or beam that reaches at least 180 mm down from the floor above. Lower: bolt a second joist under it first.');
     b.message('info', 'Put the foot plates on a footing of concrete below the frost line or on a slab that does not move. Screw a strip of anti-slip or fine wire mesh on every tread: wet timber is slippery.');
     reportPreliminary(b); ce(b);
     b.size('front', [x0, 0, 0], [x1 + 10, 0, 0], 'h', 'lower', 0); b.size('front', [x1 + 10, 0, 0], [x1 + 10, 0, p.height], 'v', 'right', 0); b.size('front', [0, 0, 0], [0, 0, R], 'v', 'left', 0);
@@ -114,7 +124,7 @@ export const steelStairs = {
     b.step('Draw the stairs full size on the floor: floor line, noses and stringer. Weld the first stringer on the drawing and the second as its mirror image, so all treads lie level.');
     b.step('Weld the railing flat on the floor and then with its posts against the outside of the stringer.');
     paint(b);
-    b.step('Set the stringers at the right width, bolt the head plates through the edge of the deck and the foot plates to the concrete. Screw the treads from below.');
+    b.step('Set the stringers at the right width, bolt the head plates through the edge of the deck and the foot plates to the concrete. Screw the treads and the laths under them from below.');
   },
 };
 
@@ -146,8 +156,10 @@ export const steelVerandaPosts = {
     for (const e of [0, 1]) b.block({ name: 'Beam plank', section: p.beam, min: [-X, e ? 0 : -bt, H], max: [X, e ? bt : 0, H + bh] });
     for (const x of evenly(-X + 60, X - 60, 450)) for (const f of [0.25, 0.75]) b.screw({ pos: [x + (xs.some((v) => Math.abs(v - x) < 45) ? 60 : 0) * (x < 0 ? 1 : -1), f < 0.5 ? -bt : bt, H + bh * f], dir: [0, f < 0.5 ? 1 : -1, 0], through: bt, receive: bt, insertion: 35, type: 'structuralScrew5', label: 'beam plank–beam plank' });
     b.end();
-    b.article('concreteFooting', n, 'one per post, below the frost line');
-    const N = q * s * (n > 2 ? 1.25 : (s / 2 + over) / s);
+    const N = q * s * (n > 2 ? 1.25 : (s / 2 + over) / s), side = Math.max(300, footingSide(N / 1000)), foot = side > 300 ? (side / 1000) ** 2 * 0.1 : 0;
+    b.article('formTube300', Math.ceil(n * (FROST + 0.05) * 10) / 10, 'one per post, 1.1 m deep; Ø300, so the screws stay clear of the edge');
+    b.article('concreteBag', Math.ceil(n * (Math.PI * 0.15 ** 2 * (FROST + 0.05) + foot) * 87), 'for the footings with their foot, 1.1 m deep; more where the frost goes deeper');
+    b.infoLine('Footing per post', `a foot of at least ${side} × ${side} mm, cast in one with the tube (bearing capacity of the ground 100 kN/m²)`);
     b.bending({ name: 'Beam (snow and roof)', L: s, t: bh, w: bt, n: 2, P: 0.625 * q * s, consequence: 'high' });
     b.steelCase(column({ name: 'Post (snow and roof, buckling)', N, h: H, tube: st.tube, fy }));
     b.size('front', [-X, 0, H + bh], [X, 0, H + bh], 'h', 'upper', 0); b.size('front', [-X, 0, 0], [-X, 0, H], 'v', 'left', 0); b.size('front', [xs[0], 0, 0], [xs[1], 0, 0], 'h', 'lower', 0);

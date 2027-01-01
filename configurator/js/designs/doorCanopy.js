@@ -1,13 +1,15 @@
 // Canopy above the front door (skärmtak): lean-to roof of ledger, rafters and front beam, on wooden brackets or two posts.
 // Built as one frame on the ground (screwed from behind through the ledger), then lifted against the wall.
+import { footings } from '../blocks/footings.js';
 import { knee } from '../blocks/brace.js';
+import { orderHouseFixings } from './houseParts/fixings.js';
 import { bevelledSurface } from '../blocks/basis.js';
 import { fits } from '../blocks/beam.js';
 import { distributeBoards } from '../blocks/distribute.js';
-import { finishParameter, fixMatParameter, number, snowParameter, speciesParameter } from '../blocks/parameters.js';
+import { finishParameter, fixMatParameter, number, snowParameter, speciesParameter, WIND_QP } from '../blocks/parameters.js';
 import { dripEdge, roofBoarding, roofCovering } from '../blocks/roof.js';
 import { rad } from '../core/geo.js';
-import { driftShape } from '../core/loads.js';
+import { CP, driftShape, uplift } from '../core/loads.js';
 import { bendingStrength, shopGrade } from '../core/strength.js';
 
 const T = 45, OV = 30, BOARD = 120, BT = 20;
@@ -40,8 +42,9 @@ export default {
     while (!k.ok && p.depth > 700) k = calculate(p = { ...p, depth: p.depth - 20 });
     if (p.depth < asked) b.adjusted(`Snow and width leave at most ${p.depth} mm of depth for this canopy: depth ${asked} mm is reduced to that.`);
     Object.assign(k, { b, p, C, S, tan });
-    frame(k); roof(k);
+    frame(k);
     if (p.support === 'posts') posts(k); else brackets(k);
+    roof(k); orderHouseFixings(b);
     b.bending({ name: 'Rafter (snow)', L: k.span, t: k.w, w: T, P: 0.625 * k.q * k.s * k.span, duration: 'medium', consequence: 'high' });
     b.bending({ name: 'Front beam (snow)', L: k.field, t: k.HB - (k.plies * T * k.tan) / 2, w: T, n: k.plies, P: 0.625 * k.qb * k.field, duration: 'medium', consequence: 'high' });
     b.infoLine('Snow on the canopy', `${k.snow.toFixed(1)} kN/m² (shape factor ${k.mu.toFixed(1)}: drift against the house)`);
@@ -95,7 +98,6 @@ function frame(k) {
   }
   if (plies > 1) for (let i = 0, n = Math.ceil((2 * X - 120) / 400) + 1; i < n; i++) for (const z of [35, zR(yb) - zb - 30]) b.screw({ pos: [-X + 60 + (i * (2 * X - 120)) / (n - 1), yb, zb + z], dir: [0, 1, 0], through: T, receive: T, insertion: 35, type: 'structuralScrew5', label: 'front beam: both halves together' });
   b.end();
-  b.article('anchorBolt', Math.ceil((xs.length * 2 * 8) / 100), 'anchor screws for the angle brackets');
   // wall screws through the ledger, between the rafters
   const s = xs[1] - xs[0];
   for (let i = 0; i + 1 < xs.length; i++) for (const [f, z] of /** @type {[number, number][]} */ (s > 350 ? [[0.3, 45], [0.7, 105]] : [[0.5, 45]])) b.hole({ pos: [xs[i] + f * s, -T, zL + z], dir: [0, 1, 0], d: 10, L: T, label: 'wall screw 10 × 140 with washer (in the studs of the house)' });
@@ -157,7 +159,7 @@ function brackets(k) {
 
 /** Two posts under the double front beam, an angle bracket on both sides against lifting by the wind. */
 function posts(k) {
-  const { b, yb, zb } = k, yc = yb + T;
+  const { b, p, yb, zb } = k, yc = yb + T;
   for (const x of [-k.xSup, k.xSup]) {
     b.block({ name: 'Post', section: '95x95', min: [x - 47.5, yc - 47.5, 0], max: [x + 47.5, yc + 47.5, zb], remark: 'straight under the front beam' });
     // the outer side of the post is flush with the end of the beam: one bracket on the inside, one at the rear
@@ -165,7 +167,8 @@ function posts(k) {
     b.screw({ pos: [x, yc - 47.5, zb - 45], dir: [0, 0.5, 0.866], through: 52, receive: 145, insertion: 60, type: 'structuralScrew6', label: 'post–front beam (at a slant)' });
     b.hardware({ id: 'postShoe96', pos: [x, yc, 0], n: [0, 0, -1], as: [1, 0, 0], size: [95, 95, 6], colour: '#555', label: 'post base', explanation: 'cast in the concrete footing, 50 mm above ground' });
   }
-  b.article('concreteFooting', 2, 'footings under the posts, below the frost line');
+  const area = ((2 * (k.X + OV)) * (p.depth + OV)) / 4e6, foot = footings(b, 2, { N: k.q * 1e3 * area + 0.5, U: uplift({ qp: WIND_QP.garden, cp: CP.canopy, area, g: 0.35 }) });
+  b.infoLine('Footing per post', `${foot.text} (bearing capacity of the ground 100 kN/m²)`);
 }
 
 function texts({ b, p, X, yb, zb, xSup }) {

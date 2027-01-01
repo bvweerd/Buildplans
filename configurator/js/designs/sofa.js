@@ -42,6 +42,8 @@ function seat({ b, A, xi, yF, zs, zS, rail, hR, yRear, n }) {
   A.block('Rear seat rail', rail, [-xi, y1, zS], [xi, yRear, zs]);
   for (const s of [-1, 1]) for (const [y, e] of [[y0, -1], [y1 - 45, 1]])
     cornerBlock(A, { from: [s * (xi - 45), y, zS], to: [s * xi, y + 45, zs - T - 33], targets: [{ dir: [s, 0, 0], thickness: 45, label: 'block–seat side rail' }, { dir: [0, e, 0], thickness: 45, label: 'block–seat rail' }] });
+  // slats on their cleats as one mat, screwed on the bench: above the corner blocks there is no room for a drill
+  b.begin('Seat slats', 'slats screwed onto two cleats from below; dropped in between the rails and screwed to them from inside');
   const remark = 'against the rail, 21 mm below its top: the slats lie flush with the rail; glue and screw';
   const front = cornerCleat(A, { name: 'Slat cleat', u0: -xi, u1: xi, v: y0, side: 1, z: zs - T, outside: false, receive: 45, label: 'slat cleat–seat rail (+ glue)', remark });
   const rear = cornerCleat(A, { name: 'Slat cleat', u0: -xi, u1: xi, v: y1, side: -1, z: zs - T, outside: false, receive: 45, label: 'slat cleat–seat rail (+ glue)', remark });
@@ -51,6 +53,7 @@ function seat({ b, A, xi, yF, zs, zS, rail, hR, yRear, n }) {
     A.block('Seat slat', '21x69', [x, y0, zs - T], [x + SLAT, y1, zs], { remark: 'edges rounded, so they do not wear the cushions' });
     for (const c of [front, rear]) for (const dx of [-14, 14]) c.lower(x + SLAT / 2 + dx, { receive: T, label: 'slat cleat–seat slat (from below)' });
   }
+  b.end();
   b.bending({ name: 'Seat slat (person of 100 kg, spread by the cushion over 4 slats)', L: y1 - y0, t: T, w: SLAT, n: 4, P: 1000 });
   b.bending({ name: `Seat rails (${n} × 100 kg)`, L: 2 * xi, t: hR, w: 45, n: 2, P: n === 1 ? 1000 : 625 * n });
   return { y0, y1, m, gap };
@@ -62,6 +65,7 @@ function finish(p, b, { n, xi, zs, zArm, yF, yB, yR, V, ys }) {
   b.bending({ name: `Back rails (${n} × leaning with 30 kg)`, L: 2 * xi, t: 45, w: 70, n: backRails(xi), P: n === 1 ? 300 : 190 * n });
   b.tilt({ name: 'leaning back hard (25 kg against the top of the back, with a person of 80 kg)', P: 250, armLoad: V.top, armWeight: yR - (yF + p.seatDepth / 2), extraKg: 80, advice: 'Lower back or deeper seat.' });
   b.tilt({ name: 'someone of 100 kg sits on the front edge', P: 1000, armLoad: 1, armWeight: (yR - yF) / 2, advice: 'Deeper seat.' });
+  b.article('feltPads', 1, 'under the legs');
   b.size('front', [-X, 0, 0], [X, 0, 0], 'h', 'lower', 0);
   b.size('front', [-xi, 0, zArm + T], [xi, 0, zArm + T], 'h', 'upper', 0);
   b.size('front', [-X, 0, 0], [-X, 0, top], 'v', 'left', 1);
@@ -75,10 +79,11 @@ function finish(p, b, { n, xi, zs, zArm, yF, yB, yR, V, ys }) {
   b.message('info', 'The cushions are outdoor cushions, because those are sold in fixed sizes with washable covers; foam cut to size with your own covers works just as well. Put a strip of anti-slip mat on the slats, so they stay in place.');
   b.step('Cut everything to length (cut list). Cut the lower end of the back stiles at the back angle. Sand all parts and round over the edges you touch before you assemble them.');
   b.step('Arm boxes (left and right mirrored): lay the legs flat, glue and screw the seat side rail and the upper arm rail onto them from inside, then the slats, and last the arm board from below. No screw shows outside.');
-  b.step('Glue and screw the slat cleats against the front and rear seat rail, 21 mm below the top. Join the rails to the side rails with corner blocks and check that the diagonals are equal.');
+  b.step('Join the front and rear seat rail to the seat side rails with corner blocks and check that the diagonals are equal.');
+  b.step('Make the seat slats on the bench: screw the slats from below onto the two cleats. Drop this mat between the rails, the slats flush with their top, and glue and screw the cleats to the rails from inside.');
   b.step('Back: put the rails face down, screw the boards on from behind with 3 mm between them, then the capping board from below through the top rail.');
-  b.step('Glue and screw the back stiles against the inside of the seat side rails and upper arm rails, set the back in front of them and screw it on from behind through the stiles.');
-  b.step('Screw the slats on from below through the cleats. Fit felt pads under the legs. Oil the wood and let it cure for a week before the cushions go on.');
+  b.step('Screw the two back stiles to the rails of the back from behind (+ glue). Set the back between the arm boxes and screw the stiles from inside to the seat side rails and upper arm rails.');
+  b.step('Fit felt pads under the legs. Oil the wood and let it cure for a week before the cushions go on.');
 }
 
 const common = { category: 'Living room', outside: false, groups: () => ['planed', 'structural'], fixMat: () => 'galvanised' };

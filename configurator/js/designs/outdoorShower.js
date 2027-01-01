@@ -1,7 +1,7 @@
 // Outdoor shower: screens of horizontal slats between posts in concrete, a loose duckboard on a bed of gravel and a board for a
 // bought shower set. The water sinks into the ground under the duckboard.
 import { axes, distribution } from '../blocks/basis.js';
-import { digIn, groundPost, windLoad } from '../blocks/groundPost.js';
+import { digIn, groundPost, postConcrete, windLoad } from '../blocks/groundPost.js';
 import { finishParameter, fixMatParameter, number, sizeChoice, windParameter } from '../blocks/parameters.js';
 import { screenPanel } from '../blocks/screen.js';
 import { parseSize } from '../core/catalogue.js';
@@ -39,16 +39,19 @@ export default {
       screenPanel(axes(b, { o: [s * (X + PW), 0, 0], u: [0, 1, 0], v: [s, 0, 0] }), { size: p.slat, u: [-Y + PW, Y], ends: [-Y, Y + PW], z: [Z0, top], max: 900 });
     }
     caps(b, { X, Y, H, t, left, right, xc, yc, middle: back.middle });
-    fittings(b, { X, Y, top, left, xm: back.middle[Math.floor((back.middle.length - 1) / 2)] });
+    const xm = back.middle[Math.floor((back.middle.length - 1) / 2)];
+    mountingBoard(b, { Y, top, xm });
+    if (left) hookRail(b, { X, Y });
+    fittings(b, { X, Y, left, xm });
     duckboard(b, { X, Y });
 
     const q = windLoad(p.wind, 1), bay = Math.max(p.width + PW, left ? p.depth : 0) / 2;
     b.bending({ name: 'Screen post (wind on the screen)', L: H / 2, t: PW, w: PW, P: q * bay * H, kind: 'cantilever', duration: 'instantaneous' });
     b.bending({ name: 'Duckboard (foot of 120 kg)', L: 400 - S, t: FLOOR, w: 120, P: 1200 });
-    b.article('concreteFooting', left ? (right ? 4 : 3) : 2, `one per post, ${dg} mm deep on 100 mm of gravel`);
+    postConcrete(b, left ? (right ? 4 : 3) : 2, { dg });
     b.infoLine('Outside dimension (W × D × H)', `${Math.round(p.width + 2 * PW + ((left ? 1 : 0) + (right ? 1 : 0)) * t)} × ${Math.round(p.depth + PW + t)} × ${H} mm`);
     b.infoLine('Gap between the slats', `${back.gap.toFixed(0)} mm: nobody looks in, the wind dries the wood`);
-    texts(b, { p, X, Y, H, dg, t });
+    texts(b, { p, X, Y, H, dg, t, left });
   },
 };
 
@@ -69,29 +72,45 @@ function caps(b, { X, Y, H, t, left, right, xc, yc, middle }) {
   for (const x of middle) for (const d of [-9, 9]) b.screw({ pos: [x + d, Y + PW - S / 2 + d, H], dir: [0, 0, -1], through: S, receive: 600, insertion: 45, type: 'structuralScrew5', label: 'capping rail–post (batten)' });
 }
 
-/** Mounting board with the shower set and, at the left, a rail with hooks for towels. */
-function fittings(b, { X, Y, top, left, xm }) {
+/** Board for the shower set on the middle batten, from the front: the slats close the back, and they are screwed through that same batten. */
+function mountingBoard(b, { Y, top, xm }) {
   const yb = Y + PW - S - FLOOR, z1 = top - 40;
-  b.block({ name: 'Mounting board', section: '28x145', visible: 'front', min: [xm - 72.5, yb, 200], max: [xm + 72.5, yb + FLOOR, z1], chamfer: [{ direction: [0, 0, 1], size: 20 }], remark: 'the pipe runs behind it, beside the batten' });
-  for (let i = 0; i < 5; i++) for (const d of [-9, 9]) b.screw({ fromRear: true, pos: [xm + d, yb, 260 + (i * (z1 - 340)) / 4 + d], dir: [0, 1, 0], through: FLOOR, receive: S, insertion: 20, type: 'structuralScrew5', label: 'mounting board–batten' });
+  b.block({ name: 'Mounting board', section: '28x145', min: [xm - 72.5, yb, 200], max: [xm + 72.5, yb + FLOOR, z1], chamfer: [{ direction: [0, 0, 1], size: 20 }], remark: 'the pipe runs behind it, beside the batten' });
+  for (let i = 0; i < 5; i++) for (const d of [-9, 9]) b.screw({ pos: [xm + d, yb, 260 + (i * (z1 - 340)) / 4 + d], dir: [0, 1, 0], through: FLOOR, receive: S, insertion: 32, type: 'deckScrew', label: 'mounting board–batten (from the front)' });
+}
+
+/** Rail for towel hooks between the posts of the left screen, on its battens; from the front, like the mounting board. */
+function hookRail(b, { X, Y }) {
+  const x = -X - PW + S, y0 = -Y + PW, y1 = Y;
+  b.block({ name: 'Hook rail', section: '22x95', min: [x, y0, 1560], max: [x + 22, y1, 1655] });
+  for (const y of [y0 + S / 2, y1 - S / 2]) for (const d of [-1, 1]) b.screw({ pos: [x + 22, y + d * 9, 1607 + d * 24], dir: [-1, 0, 0], through: 22, receive: S, insertion: 33, type: 'deckScrew', label: 'hook rail–batten (from the front)' });
+}
+
+/** The shower set on its board and the towel hooks on their rail. */
+function fittings(b, { X, Y, left, xm }) {
+  const yb = Y + PW - S - FLOOR;
   b.hardware({ id: 'showerSet', pos: [xm, yb, 1450], n: [0, -1, 0], as: [0, 0, 1], size: [900, 50, 35], colour: '#c3c7ca', label: 'shower set', explanation: 'bought outdoor shower with mixer: fix it with the screws that come with it; head at about 2.1 m' });
   const ring = Array.from({ length: 16 }, (_, i) => [xm + 100 * Math.cos((i * Math.PI) / 8), yb - 330 + 100 * Math.sin((i * Math.PI) / 8), 2095]);
   b.cladding({ name: 'Shower head', poly: ring, n: [0, 0, 1], as: [1, 0, 0], t: 12, colour: '#c3c7ca' });
   b.cladding({ name: 'Shower arm', poly: [[xm - 10, yb - 340, 2107], [xm + 10, yb - 340, 2107], [xm + 10, yb - 50, 2107], [xm - 10, yb - 50, 2107]], n: [0, 0, 1], as: [0, 1, 0], t: 18, colour: '#c3c7ca' });
   b.cladding({ name: 'Shower arm', poly: [[xm - 10, yb - 70, 1890], [xm + 10, yb - 70, 1890], [xm + 10, yb - 50, 1890], [xm - 10, yb - 50, 1890]], n: [0, 0, 1], as: [1, 0, 0], t: 217, colour: '#c3c7ca' });
   if (!left) return;
-  // hook rail between the battens of the left screen
   const x = -X - PW + S, y0 = -Y + PW, y1 = Y;
-  b.block({ name: 'Hook rail', section: '22x95', visible: 'front', min: [x, y0, 1560], max: [x + 22, y1, 1655] });
-  for (const y of [y0 + S / 2, y1 - S / 2]) for (const d of [-1, 1]) b.screw({ fromRear: true, pos: [x + 22, y + d * 9, 1607 + d * 24], dir: [-1, 0, 0], through: 22, receive: S, insertion: 20, type: 'structuralScrew5', label: 'hook rail–batten' });
   for (let i = 0; i < 3; i++) b.hardware({ id: 'hookSmall', pos: [x + 22, y0 + 130 + (i * (y1 - y0 - 260)) / 2, 1610], n: [1, 0, 0], as: [0, 0, 1], size: [60, 20, 3], label: 'towel hook' });
 }
 
-/** Loose duckboard: joists between two rims, boards with 8 mm gaps, on paving slabs in the gravel. */
+/** Loose duckboard in two halves that one person lifts out, on paving slabs in the gravel. */
 function duckboard(b, { X, Y }) {
-  const xa = -X + 10, xb = X - 10, ya = -Y, yb = Y - 10, n = Math.max(2, Math.ceil((xb - xa - S) / 400)), xj = Array.from({ length: n + 1 }, (_, i) => xa + S / 2 + (i * (xb - xa - S)) / n);
+  const xs = [half(b, { xa: -X + 10, xb: -4, Y }), half(b, { xa: 4, xb: X - 10, Y })], ya = -Y, yb = Y - 10;
+  for (const x of [xs[0][0], 0, xs[1].at(-1)]) for (const y of [ya + 205, yb - 205]) b.cladding({ name: 'Paving slab', poly: [[x - 100, y - 100, -50], [x + 100, y - 100, -50], [x + 100, y + 100, -50], [x - 100, y + 100, -50]], n: [0, 0, 1], as: [1, 0, 0], t: 50, colour: '#b9b6ae' });
+  b.article('pavingSlab', 6, 'under the corners of the two halves of the duckboard, level in the gravel');
+}
+
+/** One half: joists between two rims, boards with 8 mm gaps. Returns the centres of the joists. */
+function half(b, { xa, xb, Y }) {
+  const ya = -Y, yb = Y - 10, n = Math.max(1, Math.ceil((xb - xa - S) / 400)), xj = Array.from({ length: n + 1 }, (_, i) => xa + S / 2 + (i * (xb - xa - S)) / n);
   b.newUnit();
-  b.begin('Duckboard', 'loose, so you can lift it out to clean under it');
+  b.begin('Half of the duckboard', 'loose, so you can lift it out to clean under it');
   for (const [y, d] of [[ya, 1], [yb - S, -1]]) {
     b.block({ name: 'Duckboard rim', section: '45x95', min: [xa, y, 0], max: [xb, y + S, JOIST] });
     for (const x of xj) for (const [dx, z] of [[-8, 22], [8, 55]]) b.screw({ pos: [x + dx, d > 0 ? y : y + S, z], dir: [0, d, 0], through: S, receive: 600, insertion: 65, type: 'structuralScrew5', label: 'duckboard rim–joist' });
@@ -105,11 +124,10 @@ function duckboard(b, { X, Y }) {
     for (const x of xj) for (const [dx, y] of at) b.screw({ pos: [x + dx, y, JOIST + FLOOR], dir: [0, 0, -1], through: FLOOR, receive: JOIST, insertion: 27, type: 'deckScrew', label: 'floor slat–joist' });
   }
   b.end();
-  for (const x of [xj[0], xj.at(-1)]) for (const y of [ya + 205, yb - 205]) b.cladding({ name: 'Paving slab', poly: [[x - 100, y - 100, -50], [x + 100, y - 100, -50], [x + 100, y + 100, -50], [x - 100, y + 100, -50]], n: [0, 0, 1], as: [1, 0, 0], t: 50, colour: '#b9b6ae' });
-  b.article('pavingSlab', 4, 'under the corners of the duckboard, level in the gravel');
+  return xj;
 }
 
-function texts(b, { p, X, Y, H, dg, t }) {
+function texts(b, { p, X, Y, H, dg, t, left }) {
   b.message('info', 'Drainage: dig out 600 mm under the duckboard, lay a geotextile and fill it with washed crushed stone 16–32: enough for a rinse in sandy ground. In clay, or when you use the shower every day, lead the water to a soakaway (stenkista) of 1 m³ at least 5 m from the house and from any well.');
   b.message('info', 'Sweden: rinsing off without soap needs no permit. With soap or shampoo it is grey water (BDT-vatten): ask your municipality before you let it into the ground, and never drain it towards a well or a lake.');
   b.message('info', 'Frost: feed the shower from a branch with a stop valve and a drain valve inside the house, or from a frost-proof tap. Close it, drain pipe, mixer and hose before the first frost, and take the shower set indoors if its maker asks for that.');
@@ -124,7 +142,7 @@ function texts(b, { p, X, Y, H, dg, t }) {
   b.step('Assemble the screen panels flat on the ground: slats on the battens with a spacer, screwed from the back.');
   b.step('Set the posts plumb with the panels between them as spacers, screw the battens to the posts and pour the concrete.');
   b.step('Screw the capping boards on the posts, mitred at the corners.');
-  b.step('Screw the mounting board from behind to the middle batten (before its slats close the back), then the hook rail. Fit the shower set.');
-  b.step('Fill the bed with crushed stone, lay the four slabs level and set the duckboard on them.');
+  b.step(left ? 'Screw the mounting board on the middle batten and the hook rail on the left screen, from the front with stainless screws in a straight line: the slats close the back. Fit the shower set and the hooks.' : 'Screw the mounting board on the middle batten, from the front with stainless screws in a straight line: the slats close the back. Fit the shower set.');
+  b.step('Make the two halves of the duckboard. Fill the bed with crushed stone, lay the six slabs level and set the halves on them, side by side.');
   void p;
 }

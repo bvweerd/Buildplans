@@ -1,6 +1,6 @@
 // Outdoor kitchen for a kamado in a hut of its own: the kitchen of blocks/kamadoUnit.js between three boarded walls under a
 // lean-to roof (kamadoHutShell.js), with a hatch that swings up into an awning (kamadoHatch.js).
-import { kamadoDoors, kamadoFrame, kamadoOf, kamadoParameters, kamadoStrength, kamadoTexts, lowestTop, openDome, showKamado, unitSizes } from '../../blocks/kamadoUnit.js';
+import { faceStiles, kamadoDoors, kamadoFrame, kamadoOf, kamadoParameters, kamadoStrength, kamadoTexts, lowestTop, openDome, showKamado, unitSizes } from '../../blocks/kamadoUnit.js';
 import { translated } from '../../blocks/moveTo.js';
 import { finishParameter, fixMatParameter, number, snowParameter, WIND_QP, windParameter } from '../../blocks/parameters.js';
 import { reportPermit } from '../../blocks/permit.js';
@@ -35,6 +35,7 @@ export default {
     b.begin('Front bottom rail', 'under the face stiles, from post to post');
     frontRail(b, h);
     b.end();
+    faceStiles(U, k);
     shell(b, h);
     rearWorktop(b, h);
     const door = p.doors ? kamadoDoors(U, k, s > 0 ? k.e + S : -k.e - S - W, s > 0 ? k.e + S + W : -k.e - S, 'Cabinet door') : null;
@@ -89,7 +90,7 @@ function texts(b, p, h, g, w) {
 
 function steps(b, door) {
   b.step('Measure your own kamado: the largest diameter, the height from under its feet to just below the steel band, and the hinge. Change the settings when they differ. Stain the boards before you fit them.');
-  b.step('Make the footings or the slab, dead level. Assemble the kitchen: pairs of posts with their cross rails, shelf rails bolted, long rails, shelf boards and worktop from below. The front bottom rail goes on before the face stiles that stand on it.');
+  b.step('Make the footings or the slab, dead level. Assemble the kitchen: pairs of posts with their cross rails, shelf rails bolted, long rails, shelf boards and worktop from below. Then the front bottom rail, and the face stiles that stand on it.');
   b.step('Make the front and rear frames flat: two planks per post, then the beam in its rebate, then the rafter cleat. Make the three wall frames and screw their boards on from inside.');
   b.step('Stand the rear frame up with the rear wall in it, prop it, then the side walls and the front frame. Check both diagonals, screw the end studs to the posts and fix the brackets to the footings.');
   b.step('Slide the kitchen in from the front, before the worktop bearers go on. Screw the ledge and bearers to the rear wall and to the kitchen, and lay the rear worktop board.');

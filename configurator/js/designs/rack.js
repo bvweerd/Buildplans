@@ -4,13 +4,14 @@
 //   boards           choice of shelf boards [[section, note], …];  gap: space between them (default 8)
 //   parameters       settings of their own
 //   levels(p, zTop, b)  undersides of the shelves (default: evenly spaced, the highest at zTop)
-//   rearInside       true: rear long rails between the cross rails, flush under the shelves (nothing sticks out at the back); cross rails chamfered at the front
+//   rearInside       true: rear long rails between the cross rails, in front of the uprights, flush under the shelves (nothing sticks out at the back); cross rails chamfered at the front
 //   rearBrace        true: brace from corner to corner between the rear long rails (tall racks)
 //   finish(p, b, c)  parts, messages and steps of their own
 import { parseSize } from '../core/catalogue.js';
 import { axes } from '../blocks/basis.js';
 import { rearBrace } from '../blocks/brace.js';
 import { finishParameter, fixMatParameter, speciesParameter, WOOD_OUTSIDE } from '../blocks/parameters.js';
+import { screwsAcross } from '../blocks/distribute.js';
 
 const MAT_OUTSIDE = WOOD_OUTSIDE;
 const opt = (l) => l.map(([m, n]) => ({ value: m, label: `${m.replace('x', ' × ')}${n ? ' ' + n : ''}` }));
@@ -57,6 +58,20 @@ function buildRack(p, b, preset) {
   // frames: x positions (outside of the left post)
   const nFields = Math.max(1, Math.ceil((B - 2 * st) / (preset.maxField ?? 1000)));
   const frameX = Array.from({ length: nFields + 1 }, (_, i) => -B / 2 + (i * (B - st)) / nFields);
+  // two screws per crossing on a diagonal; on both sides of a middle upright the diagonals cross, so the points do not meet
+  const two = (sy, za, put, turn = -1) => { for (const e of [-1, 1]) put(sy * (D / 2 - sw / 2) + e * Math.max(10, sw * 0.22), za + wr / 2 + turn * e * 8); };
+  // long rails between the cross rails under the lowest and the top shelf: joined through the cross rails, before a middle
+  // upright covers those screws; in front of the rear uprights, so the screws into those stay within reach
+  const inner = !!preset.rearInside, yl = D / 2 - sw, joined = inner ? [...new Set([zs[0], zs[zs.length - 1]])] : [];
+  const front = preset.rearInside ? { chamfer: { direction: [0, -1, -1], size: 25 }, remark: 'front chamfered at 45°' } : {};
+  for (const z of joined) for (let v = 0; v < nFields; v++) {
+    const a = frameX[v] + st + tr, c = frameX[v + 1] - tr;
+    b.begin('Shelf frame', 'a long rail between two cross rails, an upright away from their rear ends');
+    for (const x of [a - tr, c]) b.block({ name: 'Cross rail', section: rail, min: [x, -D / 2, z - wr], max: [x + tr, D / 2, z], ...front });
+    b.block({ name: 'Rear long rail', section: rail, min: [a, yl - tr, z - wr], max: [c, yl, z] });
+    for (const [x, s1] of [[a, 1], [c, -1]]) for (const e of [-1, 1]) b.screw({ pos: [x - s1 * tr, yl - tr / 2 + e * 10, z - wr / 2 + e * 10], dir: [s1, 0, 0], through: tr, receive: c - a, insertion: 55, type: 'structuralScrew5', label: 'cross rail–long rail' });
+    b.end();
+  }
   for (const [fi, x0] of frameX.entries()) {
     b.begin(fi > 0 && fi < frameX.length - 1 ? 'Middle frame' : 'Side frame', 'uprights with cross rails, assemble flat on the floor');
     for (const sy of [1, -1]) {
@@ -71,13 +86,13 @@ function buildRack(p, b, preset) {
       if (middle) {
         // middle frame: a rail on both sides of the post
         for (const xx of [x0 - tr, x0 + st]) {
-          b.block({ name: 'Cross rail', section: rail, min: [xx, -D / 2, za], max: [xx + tr, D / 2, z] });
-          for (const sy of [1, -1]) b.screw({ pos: [xx === x0 - tr ? xx : xx + tr, sy * (D / 2 - sw / 2), za + wr / 2], dir: [xx === x0 - tr ? 1 : -1, 0, 0], through: tr, receive: st, type: 'structuralScrew5', label: 'cross rail–upright (+ glue)' });
+          if (!joined.includes(z)) b.block({ name: 'Cross rail', section: rail, min: [xx, -D / 2, za], max: [xx + tr, D / 2, z] });
+          for (const sy of [1, -1]) two(sy, za, (y, z2) => b.screw({ pos: [xx === x0 - tr ? xx : xx + tr, y, z2], dir: [xx === x0 - tr ? 1 : -1, 0, 0], through: tr, receive: st, insertion: preset.rearInside ? 15 : 35, type: 'structuralScrew5', label: 'cross rail–upright (+ glue)' }), xx < x0 && !preset.rearInside ? 1 : -1);
         }
       } else {
-        b.block({ name: 'Cross rail', section: rail, min: [xr, -D / 2, za], max: [xr + tr, D / 2, z], ...(preset.rearInside ? { chamfer: { direction: [0, -1, -1], size: 25 }, remark: 'front chamfered at 45°' } : {}) });
+        if (!joined.includes(z)) b.block({ name: 'Cross rail', section: rail, min: [xr, -D / 2, za], max: [xr + tr, D / 2, z], ...front });
         const side = fi === 0 ? -1 : 1;                  // screw from the inside through the rail
-        for (const sy of [1, -1]) b.screw({ pos: [fi === 0 ? xr + tr : xr, sy * (D / 2 - sw / 2), za + wr / 2], dir: [side, 0, 0], through: tr, receive: st, type: 'structuralScrew5', label: 'cross rail–upright (+ glue)' });
+        for (const sy of [1, -1]) two(sy, za, (y, z2) => b.screw({ pos: [fi === 0 ? xr + tr : xr, y, z2], dir: [side, 0, 0], through: tr, receive: st, type: 'structuralScrew5', label: 'cross rail–upright (+ glue)' }));
       }
       b.glue(2);
     }
@@ -89,6 +104,16 @@ function buildRack(p, b, preset) {
   if (wReal > wp + 0.5) b.message('info', 'Shelf boards slightly narrower than the depth: a larger gap remains.');
   const width = Math.min(wp, wReal);
   const sp = nPl > 1 ? (D - nPl * width) / (nPl - 1) : 0;
+  // long rails at the rear (stability lengthwise)
+  const zl = preset.rearInside ? [] : [zs[0] - wr - 5 - wr, H - 120].filter((z, i, a) => z >= 0 && (i === 0 || Math.abs(z - a[0]) > wr + 10 || a[0] < 0));
+  for (const z of zl) {
+    b.block({ name: 'Rear long rail', section: rail, min: [-B / 2, D / 2, z], max: [B / 2, D / 2 + tr, z + wr] });
+    // thin post: from the inside, no screw heads on the back; deep post: from the back through the rail, or the screws get too long
+    for (const x0 of frameX) {
+      if (sw > 45) b.screw({ pair: true, pos: [x0 + st / 2, D / 2 + tr, z + wr / 2], dir: [0, -1, 0], through: tr, receive: sw, insertion: 45, type: 'structuralScrew5', label: 'long rail–upright (from the back)' });
+      else b.screw({ pair: true, pos: [x0 + st / 2, D / 2 - sw, z + wr / 2], dir: [0, 1, 0], through: sw, receive: tr, insertion: Math.max(12, tr - 6), type: 'structuralScrew5', label: 'upright–long rail (from inside)' });
+    }
+  }
   // per bay: board from the inside of one frame to the inside of the next, resting on the cross rails at both ends
   for (let v = 0; v < nFields; v++) {
     const x0 = frameX[v] + st, x1 = frameX[v + 1];
@@ -96,24 +121,8 @@ function buildRack(p, b, preset) {
     for (const z of zs) for (let i = 0; i < nPl; i++) {
       const y0 = -D / 2 + i * (width + sp);
       b.block({ name: 'Shelf board', visible: 'upper', section: p.board, min: [x0, y0, z], max: [x1, y0 + width, z + tp], rip: Math.abs(width - wp) > 0.01 ? width : undefined, ripCuts: 1 });
-      for (const x of [rL, rR]) b.screw({ fromRear: true, pos: [x, y0 + width / 2, z + tp], dir: [0, 0, -1], through: tp, receive: wr, type: screw, label: 'shelf–rail' });
-    }
-  }
-  // long rails at the rear (stability lengthwise)
-  const zl = preset.rearInside ? [] : [zs[0] - wr - 5 - wr, H - 120].filter((z, i, a) => z >= 0 && (i === 0 || Math.abs(z - a[0]) > wr + 10 || a[0] < 0));
-  const inner = !!preset.rearInside;
-  // between the cross rails under the lowest and the top shelf, screwed through the cross rails into both ends
-  if (inner) for (const z of new Set([zs[0], zs[zs.length - 1]])) for (let v = 0; v < nFields; v++) {
-    const a = frameX[v] + st + tr, c = frameX[v + 1] - tr;
-    b.block({ name: 'Rear long rail', section: rail, min: [a, D / 2 - tr, z - wr], max: [c, D / 2, z] });
-    for (const [x, s1] of [[a, 1], [c, -1]]) for (const e of [-1, 1]) b.screw({ pos: [x - s1 * tr, D / 2 - tr / 2 + e * 10, z - wr / 2 + e * 10], dir: [s1, 0, 0], through: tr, receive: c - a, insertion: 55, type: 'structuralScrew5', label: 'cross rail–long rail' });
-  }
-  for (const z of zl) {
-    b.block({ name: 'Rear long rail', section: rail, min: [-B / 2, D / 2, z], max: [B / 2, D / 2 + tr, z + wr] });
-    // thin post: from the inside, no screw heads on the back; deep post: from the back through the rail, or the screws get too long
-    for (const x0 of frameX) {
-      if (sw > 45) b.screw({ pair: true, pos: [x0 + st / 2, D / 2 + tr, z + wr / 2], dir: [0, -1, 0], through: tr, receive: sw, insertion: 45, type: 'structuralScrew5', label: 'long rail–upright (from the back)' });
-      else b.screw({ pair: true, pos: [x0 + st / 2, D / 2 - sw, z + wr / 2], dir: [0, 1, 0], through: sw, receive: tr, insertion: Math.max(12, tr - 6), type: 'structuralScrew5', label: 'upright–long rail (from inside)' });
+      for (const x of [rL, rR]) if (tp >= 45) for (const d of width >= 70 ? [-width * 0.22, width * 0.22] : [0]) b.screw({ pos: [x, y0 + width / 2 + d, z - wr], dir: [0, 0, 1], through: wr, receive: tp, insertion: 30, type: screw, label: 'shelf–rail (from below)' });
+      else for (const y of screwsAcross(y0, y0 + width)) b.screw({ fromRear: true, pos: [x, y, z + tp], dir: [0, 0, -1], through: tp, receive: wr, type: screw, label: 'shelf–rail' });
     }
   }
   if (preset.rearBrace && zl.length > 1) rearBrace(axes(b), { u0: -B / 2, u1: B / 2, v0: zl[0] + wr, v1: zl[1], surface: D / 2, posts: frameX.map((x) => x + st / 2), depth: sw });
@@ -131,8 +140,9 @@ function buildRack(p, b, preset) {
   b.infoLine('Shelves', `${zs.length} × ${Math.round(B)} × ${D} mm, ${nPl} boards per shelf`);
 
   b.step('Cut uprights, cross rails, shelf boards and long rails to length (cut-list).');
-  b.step('Make the side frames flat on the floor: 2 uprights + cross rails at the shelf heights (2 screws per crossing, glue).');
-  b.step(inner ? 'Screw the long rails between the cross rails at the rear, flush at the top, before the cross rails go on the uprights; then stand the frames up and check for square.' : 'Stand the frames up, screw the long rails on at the back and check for square.');
+  if (inner) b.step('Join the cross rails of the lowest and the top shelf with the long rails first, screwed through the cross rails: flush at the top, and the width of an upright away from their rear ends, so the uprights fit beside them.');
+  b.step(inner ? 'Screw the uprights on these shelf frames, then the cross rails of the shelves between them (2 screws per crossing, glue).' : 'Make the side frames flat on the floor: 2 uprights + cross rails at the shelf heights (2 screws per crossing, glue).');
+  b.step(inner ? 'Stand the rack up and check for square.' : 'Stand the frames up, screw the long rails on at the back and check for square.');
   if (preset.rearBrace && zl.length > 1) b.step('Screw the brace on the back from corner to corner: it keeps the loaded rack from leaning sideways.');
   b.step('Screw the shelf boards on from below through the cross rails (boards at the front and back fit between the uprights).');
   preset.finish?.(p, b, { B, D, H, st, sw, zs, frameX, zTop, tr, wr });

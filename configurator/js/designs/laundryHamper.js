@@ -65,22 +65,35 @@ function slats(c, { along, from, to, face, rail, dir }) {
   }
 }
 
-/** Front and back: rails between the posts per compartment, with slats. */
+/** Front and back: rails between the posts per compartment, all glued in together, then the slats. */
 function longSides(c) {
-  const { b, A, Y, zTop, posts, n } = c;
-  for (const [dir, name] of /** @type {[number, string][]} */ ([[-1, 'Front'], [1, 'Back']])) {
-    b.begin(name, 'rails dowelled between the posts, slats screwed on from inside');
+  const { b, A, Y, zTop, posts, n } = c, bays = [];
+  b.begin('Front and back', 'rails of front and back dowelled between the frames in one go, slats screwed on from inside');
+  for (const dir of [-1, 1]) {
     const face = dir * (Y - T), rail = face - dir * T;
     for (let i = 0; i < n; i++) {
       const x0 = posts[i] + P, x1 = posts[i + 1];
       for (const z of [FLOOR, zTop - RH]) {
-        A.block(`${name} rail`, '21x69', [x0, Math.min(face, rail), z], [x1, Math.max(face, rail), z + RH]);
+        A.block('Long rail', '21x69', [x0, Math.min(face, rail), z], [x1, Math.max(face, rail), z + RH]);
         for (const [x, s] of [[x0, -1], [x1, 1]]) dowelJoint(b, { at: [18, 50].map((dz) => [x, (face + rail) / 2, z + dz]), dir: [s, 0, 0], L: 40, into: 20, seam: [[x, (face + rail) / 2, z + 4], [x, (face + rail) / 2, z + RH - 4]], label: 'rail–post' });
       }
-      slats(c, { along: 'x', from: x0, to: x1, face, rail, dir });
+      bays.push({ along: 'x', from: x0, to: x1, face, rail, dir });
     }
-    b.end();
   }
+  for (const bay of bays) slats(c, bay);
+  hingePacking(c);
+  b.end();
+}
+
+/** Fills the gap between two slats at the back where a hinge comes, so that all its screws hit wood. */
+function hingePacking(c) {
+  const { b, A, Y, zTop, posts, n, p } = c, m = Math.max(1, Math.round((p.bay - GAP) / (43 + GAP))), gap = (p.bay - m * 43) / (m + 1);
+  const left = posts[0] + P + gap + 43, right = posts[n] - gap - 43 - gap;
+  for (const x of [left, right]) {
+    A.block('Hinge packing', '21x43', [x, Y - T, zTop - RH], [x + gap, Y, zTop], { rip: gap, ripCuts: 1, remark: 'between two slats, flush with them: the hinge comes over it' });
+    for (const dz of [18, 51]) b.screw({ pos: [x + gap / 2, Y - 2 * T, zTop - dz], dir: [0, 1, 0], through: T, receive: T, insertion: 14, type: 'woodScrew', label: 'rail–hinge packing (from inside, + glue)' });
+  }
+  c.hingeX = [left + gap / 2, right + gap / 2];
 }
 
 /** The bought bags with their hooks in the top rails. */
@@ -104,7 +117,7 @@ function lidOf(c) {
   lid(A, { size: '21x95', s: [-X, X], boards, surface: zTop, ledges, kv: [-Y + P + 3, Y - P - 3], ledgeSize: '21x69', flat: true, ledgeName: 'Lid ledge' });
   gripHole(A, { pos: [0, boards[0].a0 + 30, zTop + T], L: T, double: true });
   b.end();
-  for (const x of [posts[0] + P + 60, posts[n] - 60]) hinge(b, { pos: [x, Y, zTop], n: [0, 1, 0], as: [1, 0, 0], hingeAxis: [1, 0, 0], group: 'lid', explanation: 'on the back: one leaf on the edge of the lid, one on the back rail' });
+  for (const x of c.hingeX) hinge(b, { pos: [x, Y, zTop], n: [0, 1, 0], as: [1, 0, 0], hingeAxis: [1, 0, 0], group: 'lid', explanation: 'on the back: one leaf on the edge of the lid, one on two slats with the packing between them' });
   for (const s of [-1, 1]) b.hardware({ id: 'lidStay', count: s > 0 ? 1 : 0, pos: [s * (X - 2 * T), Y - P - 90, zTop - 35], n: [-s, 0, 0], as: [0, 1, 0], size: [140, 25, 4], label: 'lid stay (gas strut)', explanation: 'holds the lid open and lowers it slowly; choose a light one for a lid of this weight' });
   return id;
 }
@@ -125,8 +138,8 @@ function finish(c, id) {
   b.infoLine('Outside dimension (W × D × H)', `${L} × ${D + 12} × ${H} mm`);
   b.infoLine('Bags', `${n}, ± ${Math.round(((p.bay - 24) * (D - 4 * T - 10) * c.bagH) / 1e6)} litres each`);
   b.step('Cut posts, rails and slats to length, round over the edges and sand everything before assembly.');
-  b.step('Drill the dowel holes with a jig. Glue the end and partition frames first: two posts with their rails; then join them with the front and back rails. Check the diagonals.');
-  b.step('Screw the slats on from inside, evenly spaced with a spacer block, flush at the top with the posts.');
+  b.step('Drill the dowel holes with a jig. Glue the end and partition frames first: two posts with their rails; then join them with all front and back rails at the same time. Check the diagonals.');
+  b.step('Screw the slats on from inside, evenly spaced with a spacer block, flush at the top with the posts. At the back glue the two hinge packings in the gaps where the hinges come.');
   b.step('Lid: screw the ledges under the boards with 3 mm between them, drill and saw the grip hole, and hinge it at the back.');
   b.step('Varnish all sides, screw in the hooks and hang the bags.');
 }

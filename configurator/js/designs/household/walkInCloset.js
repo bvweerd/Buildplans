@@ -3,7 +3,7 @@
 // clear of each other and a corner unit with a diagonal front fills the corner, so nothing disappears behind a rod.
 // Local axes of a run: u along the wall (to the right when you face it), v = 0 at the wall (−: into the room), z up.
 import { axes, distribution } from '../../blocks/basis.js';
-import { drawer, runnerLength } from '../../blocks/drawer.js';
+import { drawer, runnerHeight, runnerLength } from '../../blocks/drawer.js';
 import { LATH_HIGH, acrossBoard, lathBoards, postLath } from '../../blocks/lathShelf.js';
 import { finishParameter, number, screwType, sizeChoice } from '../../blocks/parameters.js';
 import { roundShape } from '../../blocks/roundShape.js';
@@ -177,12 +177,13 @@ function drawers(c, A, y) {
   const { b, p, D, tb } = c, n = p.drawers, z0 = FLOOR - tb, zc = FLOOR + n * 190 + 25, NL = runnerLength(D - 10), f = (zc - z0) / n;
   shelf(c, A, y, zc);
   for (let i = 0; i < n; i++) {
-    const zb = z0 + i * f + 1.5, k = drawer(A, { u0: y.u0 + LATH, u1: y.u1 - LATH, y0: -D, NL, front: { x0: y.u0 - P / 2 + 1.5, x1: y.u1 + P / 2 - 1.5, z0: zb, z1: z0 + (i + 1) * f - 1.5 }, low: i ? zb + 12 : FLOOR + 4, high: i === n - 1 ? zc - tb - 8 : zb + f });
+    const zb = z0 + i * f + 1.5, low = i ? zb + 12 : FLOOR + 4, z = runnerHeight(zb, low);
     for (const [u, s] of [[y.u0, -1], [y.u1, 1]]) {
-      const x = s < 0 ? u : u - LATH, z = k.zRunner;
+      const x = s < 0 ? u : u - LATH;
       A.block('Runner bearer', LAP, [x, -D, z - 34.5], [x + LATH, 0, z + 34.5], { rip: 69, remark: 'front flush with the post' });
       for (const v of [-D + P / 2, -P / 2]) for (const dz of [-20, 20]) A.screw([s < 0 ? u + LATH : u - LATH, v, z + dz], [s, 0, 0], { through: LATH, receive: P, insertion: 20, type: 'woodScrew', label: 'runner bearer–post' });
     }
+    drawer(A, { u0: y.u0 + LATH, u1: y.u1 - LATH, y0: -D, NL, front: { x0: y.u0 - P / 2 + 1.5, x1: y.u1 + P / 2 - 1.5, z0: zb, z1: z0 + (i + 1) * f - 1.5 }, low, high: i === n - 1 ? zc - tb - 8 : zb + f });
   }
   c.fronts = Math.max(c.fronts ?? 0, n * f);
   return zc;
@@ -294,7 +295,7 @@ function finish(c, runs, W, sides) {
 
   b.step('Saw all posts, rails, laths and boards to length (cut list). Sand the smooth side and the edges of the boards (P120 → P180): clothes catch on splinters.');
   b.step('Lay the two posts of each ladder frame on the floor, glue and screw the top rail on them from above, and draw the heights of all laths on the posts at once.');
-  b.step('Screw the laths (+ glue) to the posts while the frames still lie flat.' + (has('drawers') ? ' In the bays with drawers also the runner bearers: the runners have to be level and square to the front.' : ''));
+  b.step('Screw the laths (+ glue) to the posts while the frames still lie flat.' + (has('drawers') ? ' In the bays with drawers also the runner bearers, level and square to the front, but the highest pair only after the shelf above it.' : ''));
   b.step(template('Stand the frames {n} mm apart, screw the lowest shelves and the wall rails between them and check with a level.', { n: Math.round(back.cw) }) + ' Then screw the wall rails to the wall.');
   if (spans.corner) b.step('Corner: screw the two rails of every shelf to the corner post first and stand it in the corner. Then screw the rails and the diagonal rail at an angle to the laths of the end frames, and lay the boards from the wall to the front; draw the diagonal over them and saw it in one go.');
   b.step('Lay the shelves and the top boards with 2 mm between the boards and screw them on from below.');

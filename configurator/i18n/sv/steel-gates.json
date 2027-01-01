@@ -3,7 +3,6 @@
 "keeper on the post":"hake på stolpen",
 "leaf with a load of {0} kg at its end":"blad med {0} kg last i ytterkanten",
 "On a drive the gate may not open over the road.":"Vid en infart får grinden inte öppnas ut över vägen.",
-"one per gate post":"en per grindstolpe",
 "Värmland":"Värmland",
 "Northern Värmland":"Norra Värmland",
 "kg in the middle":"kg på mitten",
@@ -42,7 +41,6 @@
 "hole for the sliding bolt":"hål för regeln",
 "hole Ø{0} for the floor anchor":"hål Ø{0} för golvankaret",
 "hole Ø{0} for the hook bolt M{1}":"hål Ø{0} för gångjärnsbulten M{1}",
-"hole Ø{0} for the wall screw":"hål Ø{0} för väggskruven",
 "hook bolt right through the post":"gångjärnsbult rakt genom stolpen",
 "in the open ends of the tubes":"i rörens öppna ändar",
 "into a hole in the lock post":"i ett hål i låsstolpen",
@@ -71,7 +69,6 @@
 "Touch up every scratch":"Bättra på varje repa",
 "Touch up every scratch.":"Bättra på varje repa.",
 "tube with a cap welded on":"rör med påsvetsat lock",
-"under the screw heads in the slots":"under skruvskallarna i de avlånga hålen",
 "use one that a horse cannot open":"använd en som en häst inte kan öppna",
 "washer under the head":"bricka under skallen",
 "Weld outdoors or with good ventilation, away from timber, sawdust and solvents, with a mask, gloves and cotton clothes.":"Svetsa utomhus eller med god ventilation, långt från trä, sågspån och lösningsmedel, med svetshjälm, handskar och bomullskläder.",
@@ -90,4 +87,6 @@
 "no gap that a head fits in":"ingen öppning som ett huvud går in i",
 "Slim steel gate that does not sag, filled with treated boards or round bars, on steel posts in concrete.":"Smäcker stålgrind som inte hänger sig, fylld med tryckimpregnerade brädor eller runda stänger, på stålstolpar i betong.",
 "to practise":"för träning",
-"half of {0} kg in the middle":"halva av {0} kg i mitten"}
+"half of {0} kg in the middle":"halva av {0} kg i mitten",
+"filled round the posts":"fylld runt stolparna",
+"two holes of {0} mm":"två hål på {0} mm"}

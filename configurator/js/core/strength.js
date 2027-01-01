@@ -51,3 +51,9 @@ export const ROUND = (3 * Math.PI) / 16;
 
 /** Factor on the deflection for creep; only for loads that stay (long and permanent). */
 export const creep = (duration, serviceClass) => (duration === 'long' || duration === 'permanent' ? 1 + KDEF[serviceClass] : 1);
+
+/**
+ * Bite (mm) a screw of this diameter needs in a part of this thickness: 4·d in timber, 3·d in a board under 30 mm, whose other
+ * face has to stay whole (point ≥ 6 mm below it).
+ */
+export const biteNeeded = (d, thick) => (thick >= 30 ? 4 * d : Math.min(3 * d, Math.max(0, thick - 6)));

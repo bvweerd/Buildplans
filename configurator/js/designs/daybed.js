@@ -95,7 +95,7 @@ function back(k) {
   for (const z of [zBot + 30, zTop - 30]) for (const dx of [-10, 10]) A.screw([dx, y + 70, z + dx / 2], [0, -1, 0], { through: 70, receive: BT, insertion: 30, type: 'structuralScrew6', label: 'back leg–back beam (from behind, no glue)' });
   for (const q of distribution(zTop, Hb - T, 95, 3, 'equal')) {
     A.block('Back board', '21x95', [-X, v, q.a0], [X, y, q.a1], { rip: q.rip, ripCuts: q.rip ? 1 : 0, visible: 'front', remark: 'round over the front edges' });
-    for (const x of [-X + 22.5, 0, X - 22.5]) for (const f of [0.25, 0.75]) A.screw([x, y + 45, q.a0 + f * (q.a1 - q.a0)], [0, -1, 0], { through: 45, receive: T, insertion: 15, type: 'woodScrew', label: 'back leg–back board (from behind)' });
+    for (const x of [-X + 22.5, 0, X - 22.5]) for (const f of [0.25, 0.75]) A.screw([x, y + 45, Math.min(q.a0 + f * (q.a1 - q.a0), Hb - T - 36)], [0, -1, 0], { through: 45, receive: T, insertion: 15, type: 'woodScrew', label: 'back leg–back board (from behind)' });
   }
   A.block('Back capping board', '21x118', [-X - T, v - 12, Hb - T], [X + T, y + 82, Hb], { visible: 'upper', rip: y + 82 - v + 12, ripCuts: 1, remark: 'round over all edges well' });
   for (const x of [-X + 22.5, 0, X - 22.5]) dowelJoint(b, { at: [-15, 15].map((d) => A.p(x, y + 35 + d, Hb - T)), dir: [0, 0, 1], d: 8, L: 40, into: 14, seam: [A.p(x, y + 5, Hb - T), A.p(x, y + 65, Hb - T)], label: 'capping board–back leg' });
@@ -164,5 +164,5 @@ function finish(k) {
   b.step('Stand the end frames up and screw the front and back beam on from inside through the legs, without glue: then the daybed comes apart for a move. Check the diagonals.');
   b.step('Glue and screw the slat rails inside the beams, then screw the slats down with equal gaps.');
   b.step('Screw the back boards from behind to the three back legs, the arm boards from inside to the legs, and dowel the capping boards and armrests on top.');
-  if (drawer) b.step('Build the drawers, screw the castors under their end cleats and roll them in under the front beam.');
+  if (drawer) b.step('Build the drawers: cleats on the walls, the bottom screwed onto the cleats, and only then the corner posts on top of it. Screw the castors under their end cleats and roll them in under the front beam.');
 }

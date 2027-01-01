@@ -3,6 +3,7 @@ import { parseSize } from '../core/catalogue.js';
 import { finishParameter, number, sizeChoice } from '../blocks/parameters.js';
 import { inside, norm } from '../core/geo.js';
 import { equalBoards, ripSize } from '../blocks/distribute.js';
+import { halfLap } from '../blocks/halfLap.js';
 import { knee } from '../blocks/brace.js';
 
 export const pictureFrame = { // #57
@@ -28,6 +29,8 @@ export const pictureFrame = { // #57
     piece('Side batten', [[Bo / 2, 0], [Bo / 2, Ho], [B / 2, Ho - w], [B / 2, w]], [0, 0, 1], Ho);
     for (const [sx, sz] of [[-1, 0], [1, 0], [-1, 1], [1, 1]]) b.glueSeamLine([sx * B / 2, 0, sz ? Ho - w : w], [sx * Bo / 2, 0, sz ? Ho : 0]);   // mitres
     b.glue(4);
+    b.article('pictureHanger', 1, 'on the side battens, a quarter of the height below the top');
+    b.article('panelPin', 1, 'hold the backing board in the rebate');
     b.message('info', `Rout an 8 × ${Math.min(10, t - 6)} mm rebate on the back (router, rebate bit). Have the glass/mirror and backing board (e.g. plywood 4 mm) cut to ${B + 16} × ${H + 16} mm.`);
     b.size('front', [-Bo / 2, 0, Ho], [Bo / 2, 0, Ho], 'h', 'upper', 0);
     b.size('front', [-B / 2, 0, 0], [B / 2, 0, 0], 'h', 'lower', 0);
@@ -36,7 +39,7 @@ export const pictureFrame = { // #57
     b.step('Cut the mitres on the mitre saw (45°) – cut a test corner first and check with a square.');
     b.step('Rout the rebate on the back (before gluing, over the whole length).');
     b.step('Glue the corners and clamp with a strap clamp; secure the corners further with V-nails or a spline (saw kerf + veneer strip).');
-    b.step('Sand, finish, fit glass/mirror and backing board (fix with panel pins).');
+    b.step('Sand, finish, fit glass/mirror and backing board (fix with panel pins). Screw the D-rings on the side battens and stretch the wire between them.');
   },
 };
 
@@ -55,15 +58,13 @@ export const christmasTree = { // #91
     const H = p.height, Bmax = p.width, n = p.laths;
     const foot = '45x45', post = '45x45', lath = '21x43';
     const Lv = Math.max(400, Bmax * 0.6);
-    // cross foot: continuous piece along X, two half pieces along Y against it (same level)
-    b.begin('Cross base', 'continuous piece with two half pieces against it');
-    b.block({ name: 'Long base', visible: 'upper', section: foot, min: [-Lv / 2, -22.5, 0], max: [Lv / 2, 22.5, 45] });
-    b.block({ name: 'Half base', visible: 'upper', section: foot, min: [-22.5, -Lv / 2, 0], max: [22.5, -22.5, 45] });
-    b.block({ name: 'Half base', visible: 'upper', section: foot, min: [-22.5, 22.5, 0], max: [22.5, Lv / 2, 45] });
+    b.begin('Cross base', 'two pieces halved over each other and glued');
+    const lower = b.block({ name: 'Base with the notch on top', visible: 'upper', section: foot, min: [-Lv / 2, -22.5, 0], max: [Lv / 2, 22.5, 45] });
+    const upper = b.block({ name: 'Base with the notch below', visible: 'upper', section: foot, min: [-22.5, -Lv / 2, 0], max: [22.5, Lv / 2, 45] });
+    halfLap(b, lower, upper, [0, 0, 0]);
     b.end();
     b.block({ name: 'Centre post', section: post, min: [-22.5, -22.5, 45], max: [22.5, 22.5, H] });
     b.screw({ pos: [0, 0, 0], dir: [0, 0, 1], through: 45, receive: 200, insertion: 60, type: 'structuralScrew6', label: 'foot–post (from below)' });
-    for (const s of [1, -1]) b.screw({ fromRear: true, pos: [12, -s * 22.5, 22.5], dir: [0, s, 0], through: 45, receive: 100, insertion: 40, type: 'structuralScrew5', label: 'long base–half base' });
     // four small braces (45°) from the pole to the feet – no brackets
     const rS = Math.min(160, Lv / 2 - 22.5 - 40);
     for (const d of [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0]]) {
@@ -92,8 +93,8 @@ export const christmasTree = { // #91
     b.size('front', [-Bmax / 2, 0, z0], [Bmax / 2, 0, z0], 'h', 'lower', 0);
     b.size('front', [-Bmax / 2, 0, 0], [-Bmax / 2, 0, H], 'v', 'left', 0);
     b.infoLine('Size', `${Bmax} wide × ${H} high`);
-    b.step('Cut the base (3 parts), the centre post and the slats (each slat shorter, see parts list).');
-    b.step('Make the cross base: screw the half pieces against the continuous piece, set the post on it (screw from below) and screw the 4 small braces (45°) between post and base arms.');
+    b.step('Cut the base (2 parts), the centre post and the slats (each slat shorter, see parts list).');
+    b.step('Make the cross base: saw a notch halfway in both pieces, 45 mm wide and half the height deep, and glue them over each other. Set the post on it (screw from below) and screw the 4 small braces (45°) between post and base arms.');
     b.step('Screw the slats alternately (front, right, back, left) onto the post with two screws each, so they cannot turn, from large to small.');
   },
 };
@@ -222,15 +223,18 @@ export const midsummerPole = { // #93
         b.cladding({ name: 'Ring (green)', poly: [P(r, t0), P(R, t0), P(R, t1), P(r, t1)], n: [0, 1, 0], as: [1, 0, 0], t: 30, colour: '#4f7d3a' });
       }
     }
+    b.article('ringBar6', 2, 'bent to two rings of Ø 600, the ends overlap 100 mm and are tied with wire');
+    b.article('sisalRope', 3, 'to hang each ring at two points on the cross beam');
     b.bending({ name: 'Post (wind on greenery, 15 kg sideways at the top)', L: H, t: 2 * hy, w: 2 * hx, n: 1, P: 150, kind: 'cantilever' });
-    b.message('info', 'Rings: bend reinforcing steel or wire Ø6 into a ring (Ø ± 600), wrap with birch branches and flowers. Bury the pole 60 cm (with gravel) or in a ground socket (post base).');
+    b.message('info', 'Bury the pole 60 cm (with gravel) or in a ground socket (post base).');
     b.size('front', [-Lb / 2, 0, zd + 95], [Lb / 2, 0, zd + 95], 'h', 'upper', 0);
     b.size('front', [-Lb / 2, 0, 0], [-Lb / 2, 0, H], 'v', 'left', 0);
     b.infoLine('Post', `${glued ? '2 × 45 × 145 glued' : '95 × 95'}, ${H + 600} mm (of which 600 in the ground)`);
     if (glued) b.step('Glue the two boards of the pole flat together (waterproof glue) and screw them from the back, two screws every 40 cm.');
     b.step('Cut pole and cross beam; cut the top of the pole as a pyramid.');
     b.step('Bolt the cross beam at 70 cm below the top (2 carriage bolts M10).');
-    b.step('Cover the pole, cross beam and rings with birch branches and flowers (on Midsummer Eve), hang the rings and raise the pole together.');
+    b.step('Bend the two steel bars into rings of Ø ± 600 round a bucket or a drum, overlap the ends by 100 mm and tie them with wire.');
+    b.step('Cover the pole, cross beam and rings with birch branches and flowers (on Midsummer Eve). Tie each ring under an end of the cross beam with rope at two points, and raise the pole together.');
   },
 };
 

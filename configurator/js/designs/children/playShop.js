@@ -1,6 +1,6 @@
 // Play shop that is a puppet theatre as well: a counter between four posts, boarded at the front and sides, a shelf inside and a board across
 // the top for the name of the shop. A curtain on a cord turns the opening into a stage.
-import { axes, cornerCleat, distribution } from '../../blocks/basis.js';
+import { axes, cornerCleat, distribution, slantedScrew } from '../../blocks/basis.js';
 import { finishParameter, number } from '../../blocks/parameters.js';
 
 const P = 45, T = 21;
@@ -41,11 +41,14 @@ export default {
   },
 };
 
+/** Undersides of the rails between the posts of a side. */
+const SIDE_RAILS = (H, C) => [180 - P, C - T - P, H - P - 20];
+
 /** Two posts, three rails between them and lying boards on the outside up to the counter. */
 function side({ b, A, X, Y, H, C, xi, yi }, s) {
   b.begin(s < 0 ? 'Left side' : 'Right side', 'two posts with rails between them, boards screwed on from inside');
   for (const d of [-1, 1]) A.block('Post', '45x45', [s * xi, d * Y, 0], [s * X, d * yi, H], { remark: 'round over the edges' });
-  for (const z of [180 - P, C - T - P, H - P - 20]) {
+  for (const z of SIDE_RAILS(H, C)) {
     A.block('Side rail', '45x45', [s * xi, -yi, z], [s * X, yi, z + P]);
     for (const d of [-1, 1]) for (const dx of [-9, 9]) A.screw([s * (X - P / 2) + dx, d * Y, z + P / 2 + dx / 3], [0, -d, 0], { through: P, receive: 300, insertion: 55, type: 'structuralScrew5', label: 'post–side rail (sunk, filled)' });
   }
@@ -56,11 +59,13 @@ function side({ b, A, X, Y, H, C, xi, yi }, s) {
   b.end();
 }
 
-function rails({ b, A, Y, H, xi, X, yi }) {
+function rails({ b, A, Y, H, C, xi, X, yi }) {
   b.begin('Rear rails', 'keep the sides apart; the child stands between them');
   for (const z of [180 - P, H - P - 20]) {
     A.block('Rear rail', '45x45', [-xi, yi, z], [xi, Y, z + P]);
-    for (const s of [-1, 1]) for (const dz of [-9, 9]) A.screw([s * X, Y - P / 2 + dz / 3, z + P / 2 + dz], [-s, 0, 0], { through: P, receive: 300, insertion: 55, type: 'structuralScrew5', label: 'post–rear rail (sunk, filled)' });
+    // the side boards cover the lower joint on the outside
+    if (z < C) for (const s of [-1, 1]) for (const dz of [12, 33]) slantedScrew(A, [s * xi, yi, z + dz], s, 1, 'rear rail–post');
+    else for (const s of [-1, 1]) for (const dz of [-9, 9]) A.screw([s * X, Y - P / 2 + dz / 3, z + P / 2 + dz], [-s, 0, 0], { through: P, receive: 300, insertion: 55, type: 'structuralScrew5', label: 'post–rear rail (sunk, filled)' });
   }
   b.end();
 }
@@ -70,7 +75,9 @@ function front({ b, A, X, Y, H, C, yi }) {
   b.begin('Front', 'lying boards and a sign, screwed on from inside the posts');
   const put = (name, size, q, extra = {}) => {
     A.block(name, size, [-X - T, -Y - T, q.a0], [X + T, -Y, q.a1], { rip: q.rip, ripCuts: q.rip ? 1 : 0, visible: 'front', ...extra });
-    for (const s of [-1, 1]) for (const f of [0.25, 0.75]) A.screw([s * (X - 14), -yi, q.a0 + f * (q.a1 - q.a0) + (f < 0.5 ? 6 : -6)], [0, -1, 0], { through: P, receive: T, insertion: 15, type: 'woodScrew', label: 'post–front board (from inside)' });
+    // clear of the side rails, which end behind the posts
+    const at = [0.25, 0.75].map((f) => { const z = q.a0 + f * (q.a1 - q.a0) + (f < 0.5 ? 6 : -6), r = SIDE_RAILS(H, C).find((a) => z > a - 8 && z < a + P + 8); return r === undefined ? z : [r - 10, r + P + 10].filter((v) => v > q.a0 + 9 && v < q.a1 - 9).sort((v, w) => Math.abs(v - z) - Math.abs(w - z))[0] ?? z; });
+    for (const s of [-1, 1]) for (const z of at) A.screw([s * (X - 14), -yi, z], [0, -1, 0], { through: P, receive: T, insertion: 15, type: 'woodScrew', label: 'post–front board (from inside)' });
   };
   for (const q of distribution(60, C - T, 95, 3, 'equal')) put('Front board', '21x95', q);
   for (const q of distribution(H - 190, H, 95, 0, 'equal')) put('Sign board', '21x95', q, { remark: 'paint the name of the shop on it' });
@@ -85,12 +92,11 @@ function shelf({ b, A, X, Y, xi, yi }, z, name, over) {
     const w = q.a1 - q.a0, mid = q.a0 >= -yi - 0.1 && q.a1 <= yi + 0.1;
     if (!mid && !over) continue;                           // the inner shelf ends at the posts
     const x = mid ? X - 1 : xi - 1, size = '21x118';
+    // the front board of the counter rests on a cleat behind the front boards, so that comes first
+    const cl = mid ? null : cornerCleat(A, { name: 'Counter cleat', u0: -xi, u1: xi, v: -Y, side: 1, z, outside: false, receive: T, label: 'counter cleat–front board (+ glue)' });
     A.block(`${name} board`, size, [-x, q.a0, z], [x, q.a1, z + T], { rip: w, ripCuts: 1, visible: 'upper', remark: 'round over the edges' });
     if (mid) for (const s of [-1, 1]) for (const f of [0.25, 0.75]) A.screw([s * (X - P / 2), q.a0 + f * w, z - P], [0, 0, 1], { through: P, receive: T, insertion: 15, type: 'woodScrew', label: 'side rail–board (from below)' });
-    else {
-      const cl = cornerCleat(A, { name: 'Counter cleat', u0: -xi, u1: xi, v: -Y, side: 1, z, outside: false, receive: T, label: 'counter cleat–front board (+ glue)' });
-      for (const dx of [-xi + 60, -xi / 3, xi / 3, xi - 60]) cl.lower(dx, { receive: T, label: 'counter–cleat (from below)' });
-    }
+    else for (const dx of [-xi + 60, -xi / 3, xi / 3, xi - 60]) cl.lower(dx, { receive: T, label: 'counter–cleat (from below)' });
   }
   b.end();
 }

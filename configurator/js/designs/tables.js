@@ -45,9 +45,10 @@ export const gardenTable = makeTable({ // #4
 
 export const stoolInside = makeTable({ // #53
   handHole: true, id: 'stool', name: 'Stool / step', sv: 'Pall', category: 'Living room',
-  description: 'Sturdy stool to sit or stand on (kitchen, bathroom).', sitting: true,
+  description: 'Sturdy stool to sit on; up to 45 cm high also a step to stand on (kitchen, bathroom).', sitting: true,
   std: { length: 400, width: 300, height: 450, overhang: 15, leg: '45x45', apron: '21x69', topSection: '21x95' },
   range: { length: [300, 600], width: [250, 450], height: [200, 650] }, load: seat,
+  na: (p, b) => { if (p.height > 450) b.message('info', 'This stool is for sitting only. To stand on it, make it at most 450 mm high.'); },
 });
 
 export const stoolOutside = makeTable({ // #19
@@ -100,7 +101,7 @@ export const pottingBench = makeTable({ // #24
 });
 
 export const skiWaxBench = makeTable({ // #94
-  id: 'skiWaxBench', name: 'Ski waxing bench', sv: 'Vallabänk', category: 'Workshop', lowerBoard: true,
+  feet: 500, id: 'skiWaxBench', name: 'Ski waxing bench', sv: 'Vallabänk', category: 'Workshop', lowerBoard: true,
   description: 'Narrow, sturdy workbench for waxing and sharpening skis: at working height, with a lower shelf for iron and wax. Screw a ski vice (vallabock) onto it.',
   std: { length: 1300, width: 300, height: 850, overhang: 30, leg: '70x70', apron: '45x95', topType: 'boards', topSection: '45x145', topDirection: 'length', lowerBoard: true, finish: 'none' },
   range: { length: [900, 2000], width: [250, 450], height: [750, 950] },
@@ -112,6 +113,11 @@ export const grillTable = makeTable({ // #31
   description: 'Work table next to the barbecue: worktop height, lower shelf for charcoal and dishes. Hooks on the short side for the grill tools.',
   std: { length: 1200, width: 600, height: 900, overhang: 30, leg: '70x70', apron: '45x95', topType: 'boards', topSection: '28x145', topDirection: 'length', lowerBoard: true },
   range: { length: [600, 2000], width: [400, 800], height: [800, 950] },
+  na: (p, b, { xo, yo, py, hp }) => {
+    const n = Math.max(2, Math.min(4, Math.floor((2 * (yo - py)) / 90))), w = yo - py - 45;
+    for (let i = 0; i < n; i++) b.hardware({ id: 'hookSmall', pos: [xo - 5, -w + (i * 2 * w) / (n - 1), hp - 50], n: [1, 0, 0], as: [0, 0, 1], size: [60, 20, 3], label: 'hook for the grill tools' });
+  },
+  lastStep: 'Screw the hooks for the grill tools on the short apron.',
   info: () => [['Note', 'do not place directly next to the grill (± 50 cm distance); hot pans on a trivet']],
 });
 
@@ -120,6 +126,7 @@ export const scaffoldBench = makeTable({ // #39
   description: 'Heavy bench for the jetty or the beach: thick boards, posts of 95 × 95. On a jetty, fix with angle brackets against wind and ice.',
   std: { length: 1500, width: 445, height: 450, overhang: 30, leg: '95x95', apron: '45x120', topType: 'boards', topSection: '45x145', topDirection: 'length', finish: 'none' },
   range: { length: [800, 2400], width: [300, 600], height: [400, 480] }, load: { P: 1000, name: 'person of 100 kg' },
+  na: (p, b) => b.article('bracket70', 4, 'to screw the legs to the jetty boards; stainless ones with salt water', { withPlace: true }),
   info: () => [['Fixing', '4 angle brackets on the jetty boards (stainless with salt water)']],
 });
 

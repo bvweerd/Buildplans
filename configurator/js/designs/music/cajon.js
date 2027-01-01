@@ -21,18 +21,18 @@ export default {
     b.begin('Shell', 'two sides, top and bottom, glued and screwed from inside through corner laths');
     const sheet = (name, size, pts, n, as, { remark = undefined, visible = undefined } = {}) => sheetPart(b, { name, kind: 'birchPlywood', thickness: size, poly: pts, n, as, remark, visible });
     for (const s of [-1, 1]) sheet('Side', T, [[y0, 0], [y1, 0], [y1, H - T], [y0, H - T]].map(([v, z]) => A.p(s > 0 ? X - T : -X, v, z)), [1, 0, 0], [0, 0, 1], { visible: 'front' });
-    sheet('Seat', T, [[-X, y0], [X, y0], [X, y1], [-X, y1]].map(([u, v]) => A.p(u, v, H - T)), [0, 0, 1], [1, 0, 0], { visible: 'upper', remark: 'round over the side edges well' });
-    sheet('Bottom', T, [[-X + T, y0], [X - T, y0], [X - T, y1], [-X + T, y1]].map(([u, v]) => A.p(u, v, 0)), [0, 0, 1], [1, 0, 0]);
     for (const s of [-1, 1]) for (const [z, dz, label] of /** @type {[number, number, string][]} */ ([[H - T, -1, 'seat'], [T, 1, 'bottom']])) {
       const u = s * (X - T);
       cornerBlock(A, { name: 'Corner lath', size: '21x33', from: [u, y0 + 12, z], to: [u - s * 21, y1 - 12, z + dz * 33], targets: [{ dir: [s, 0, 0], thickness: T, label: 'corner lath–side' }, { dir: [0, 0, -dz], thickness: T, label: `corner lath–${label}` }] });
       b.glueSeamLine(A.p(s * (X - T / 2), y0 + 5, z), A.p(s * (X - T / 2), y1 - 5, z));
     }
+    sheet('Bottom', T, [[-X + T, y0], [X - T, y0], [X - T, y1], [-X + T, y1]].map(([u, v]) => A.p(u, v, 0)), [0, 0, 1], [1, 0, 0]);
+    sheet('Seat', T, [[-X, y0], [X, y0], [X, y1], [-X, y1]].map(([u, v]) => A.p(u, v, H - T)), [0, 0, 1], [1, 0, 0], { visible: 'upper', remark: 'round over the side edges well' });
     b.glue(1);
     b.end();
     if (p.snares) snares(k);
-    face(k, sheet, 'Front (tapa)', TAPA, -1);
     face(k, sheet, 'Back', BACK, 1);
+    face(k, sheet, 'Front (tapa)', TAPA, -1);
     b.article('rubberFoot', 4, 'under the bottom, 30 mm from the corners');
     b.bending({ name: 'Seat (adult of 120 kg)', L: 2 * X - 2 * T, t: T, w: 2 * Y - 20, P: 1200, duration: 'medium' });
     b.message('info', 'The two front screws at the top corners tune the sharp sound: leave the top edge of the front without glue and turn them half a turn looser until it slaps. Everywhere else the front is glued.');

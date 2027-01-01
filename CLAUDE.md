@@ -81,6 +81,8 @@ Check them before you deliver a design. `[auto]` = checked by `analysis/verify.j
   under a seat): one continuous corner cleat against the rail, flush at the top, short screws up through it; above a leg at
   an angle from the leg. Block `cornerCleat`: outdoors treated läkt 28 × 45 flat, indoors planed pine 21 × 33 upright; no
   loose blocks per board. List: `node tools/longscrews.mjs` (stays empty).
+- [auto] **A screw bites** at least 4·d in the timber that holds it, 3·d in a board under 30 mm (point ≥ 6 mm below its face): sink the head, or
+  screw floor boards from above. List: `node tools/shortbites.mjs`; `tests/screwBite.test.mjs` (the list of old cases is empty and stays empty).
 - [auto] **No screw heads in visible faces** (top of tops, seats, armrests, shelves; front of backrests): screw from the
   hidden side, point ≥ 5 mm below the face. Give visible parts `visible: 'upper' | 'front'` (`top.js` and `lid.js` do it
   themselves); without it a face does not count as visible.
@@ -98,6 +100,8 @@ Check them before you deliver a design. `[auto]` = checked by `analysis/verify.j
   every `b.glue(n)` belongs to such a line.
 - [auto] **Shiplap and weatherboarding move**: one screw per stud, ± 25 mm above the visible lower edge, through one board
   only (`works: true`). Never a hinge on the sloping face: lift-off hinges on the door edge, or a flat batten.
+- [auto] **The order of making can be glued**: what is dowelled between two parts is made before those two are fixed to each other
+  (rails before the last stile, cross rails before the second apron, the top last). `tests/glueUp.test.mjs` tries every design with dowels.
 
 **Construction**
 - A sloping back is not a leg through the seat: vertical leg + separate sloping stile, ending flush with the underside of
@@ -182,6 +186,8 @@ Check them before you deliver a design. `[auto]` = checked by `analysis/verify.j
   laps, dowels, studs screwed up through the bottom rail.
 - [auto] **Hardware lies fully on timber**; bracket inside the last rafter/rail; wall anchor no longer than the part is deep.
 - [auto] **Wall anchors out of sight** (below the top part); on top only when nothing else fits.
+- [auto] **A lid level with the board beside it turns at the top of the joint** (`jointHinge` in `blocks/lid.js`): with the knuckle
+  below it jams after a few degrees (`tests/buildable.test.mjs`).
 - [auto] **Hinges of one leaf share one axis** (`hingeAxis`, `pin`), each on a ledge/rail: a Z-door with three hinges has three
   rails with a brace between each pair. **Both leaves are fixed** in the same plane, so a door never ends where nothing is.
 - [auto] **What opens can be gripped**: handle, knob, catch or grip hole (`gripHole`: 2 × Ø30, saw out between).
@@ -219,6 +225,9 @@ Check them before you deliver a design. `[auto]` = checked by `analysis/verify.j
 **Manual**
 - [auto] **Show how to make it**: every assembly in sub-steps per kind of part, hardware drawn and counted in its own step
   (`output/manual.js` derives it from `b.begin`/`b.end` and `b.hardware`).
+- [auto] **The order of the code is the order of the glue-up** (`tests/glueUp.test.mjs`, `tests/buildable.test.mjs`): rails first, then
+  the posts pushed on from both ends; rails that close a frame all in one step (same name, the difference in brackets). `b.begin`
+  with `apart: true` for a part that is made on its own and placed at the end.
 - [auto] **Hardware counts as on the shopping list**: `unit: pair` in the catalogue and `count` 1 + 0 or 0.5 + 0.5 per place gives
   "1 pair"; ground anchors and post bases go with the part they hold (`tests/manual.test.mjs`).
 - [auto] **Fits the page**: nothing outside sheet or frame, nothing silently left out. The cutting plan and the steps run on over

@@ -2,7 +2,7 @@
 // a hand grip at every seat and half a tyre in the ground under each end. Limits after EN 71-8, 4.7 (read in the 2011 edition):
 // middle of the seat at most 1200 mm high, seat at most 30° out of level, a damper at the ends, a hand support per seat.
 import { axes, cornerCleat } from '../../blocks/basis.js';
-import { groundPost } from '../../blocks/groundPost.js';
+import { groundPost, postConcrete } from '../../blocks/groundPost.js';
 import { WOOD_OUTSIDE, finishParameter, fixMatParameter, number, speciesParameter } from '../../blocks/parameters.js';
 
 const BH = 145, BT = 45, FILL = 45, W2 = FILL / 2 + BT;      // beam: two halves of 45 × 145 with 45 between them
@@ -49,7 +49,7 @@ function posts(k) {
     b.block({ name: 'Post tie', section: '45x95', groups: ['pressureTreated'], min: [x0, -y - P, 40], max: [x0 + 45, y + P, 135], remark: 'keeps the posts at their distance while the concrete sets' });
     for (const sy of [-1, 1]) for (const dz of [25, 70]) b.screw({ pos: [s * (P / 2 + 45), sy * (y + P / 2), 40 + dz], dir: [-s, 0, 0], through: 45, receive: P, insertion: 55, type: 'structuralScrew5', label: 'post tie–pivot post' });
   }
-  b.article('concreteFooting', 4, 'concrete for the two post holes, ø280 × 700 mm each (they run into one oblong hole): two sets per post, no form tubes');
+  postConcrete(b, 2, { dg: DIG, r: 140 });
   b.end();
 }
 

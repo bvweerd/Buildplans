@@ -57,11 +57,14 @@ export const terrace = {
     }
     const sides = { left: railing, right: railing, front: railing };
     const R = railing ? deckRailing(b, axesOf(b), { x0: -X, x1: X, y0, y1: Y, H, h: p.railingHeight, zj: K.zj, jh: K.jh, opening, sides, joists: xj }) : null;
-    deck(b, { x0: -X, x1: X, y0, y1: Y, H, board: p.board, K, xj, noggings: R?.noggings });
+    const W = S ? opening[1] - opening[0] : 0, A = S && axes(b, { o: [opening[0], y0 - S.end, 0], u: [0, 1, 0], v: [1, 0, 0] });
+    const beforeBoards = () => {
+      R?.posts();
+      if (S) hangStairs(b, { x0: opening[0] + 45, x1: opening[1] - 45, yRim: y0, K, xj, zB: stairs(A, S, { width: W }).zB });
+    };
+    deck(b, { x0: -X, x1: X, y0, y1: Y, H, board: p.board, K, xj, noggings: R?.noggings, beforeBoards });
+    R?.filling();
     if (S) {
-      const W = opening[1] - opening[0], A = axes(b, { o: [opening[0], y0 - S.end, 0], u: [0, 1, 0], v: [1, 0, 0] });
-      const { zB } = stairs(A, S, { width: W });
-      hangStairs(b, { x0: opening[0] + 45, x1: opening[1] - 45, yRim: y0, K, xj, zB });
       if (railing) for (const [i, side] of [-1, 1].entries()) stairRailing(A, S, { v: side < 0 ? 0 : W, side, h: stairH(p.railingHeight), top: R.flush[i] ? { u: S.end + 105, post: S.end + 105 } : { u: S.end, post: S.end - 47.5 } });
       stairMessages(b);
       b.size('side', [0, y0 - S.end, 0], [0, y0, 0], 'h', 'lower', 0);
@@ -84,8 +87,8 @@ function terraceSteps(b, K, { stairs: withStairs, railing }) {
   else b.step(K.posts ? 'Saw the posts to one level, set them in the post bases, screw the beam planks together and lay the beams on the posts with the splice boards on the outside.' : 'Screw the beam planks together, lay the beams level on the footings with a piece of roofing felt between them and fix them with the angle anchors.');
   b.step('Screw the joists between the rims, crown upwards, and check the diagonals; fix every joist on every beam with two screws at an angle.');
   if (railing) b.step('Bolt the railing posts plumb against the rim before the boards go on (large washers), with the noggings beside the posts at the sides.');
+  if (withStairs) b.step('Stairs, also before the boards: screw the cleats to the stringers and the bearer between their upper ends. Turn the stairs on their side and screw the treads and the laths on from below. Set them on level slabs with two people and screw the bearer to the rim from behind, between the joists.');
   b.step('Lay the boards from the front with 5 mm spacers, 2 deck screws per joist in a straight line; rip the last board. Saw the ends off in one line.');
-  if (withStairs) b.step('Screw the cleats to the stringers, screw the bearer between their upper ends, set the stairs on level slabs, screw the bearer from behind to the rim and lay the treads from the bottom upwards, screwed from below.');
   if (railing) b.step('Screw the rails to the inside of the posts, then the balusters from inside with a spacer (openings ≤ 100 mm), and the capping board from below through the top rail.');
 }
 
@@ -107,16 +110,17 @@ export const outdoorStairs = {
     const y0 = (S.end - D) / 2;                              // front of the platform (or the wall)
     const want = [p.railing === 'left' || p.railing === 'both', p.railing === 'right' || p.railing === 'both'];
     const A = axes(b, { o: [-X, y0 - S.end, 0], u: [0, 1, 0], v: [1, 0, 0] });
+    const climb = () => stairs(A, S, { width: W, support: platform ? 'rim' : 'wall' }).zB;
     let K = null, rails = want[0] || want[1];
     if (platform) {
       K = deckLevels(b, { H, board: p.board, joist: H < 28 + 195 + 60 ? '45x145' : '45x195' });
       if (rails && K.jh < 150) { rails = false; b.adjusted(`Railing left out: at a height of ${H} mm there is no room for joists of 45 × 195 mm, and the fall is small.`); }
       const xj = joistLine(-X, X), y1 = y0 + D;
       const R = rails ? deckRailing(b, axesOf(b), { x0: -X, x1: X, y0, y1, H, h: 1100, zj: K.zj, jh: K.jh, opening: [-X, X], sides: { left: want[0], right: want[1], front: true }, joists: xj }) : null;
-      deck(b, { x0: -X, x1: X, y0, y1, H, board: p.board, K, xj, noggings: R?.noggings });
-    }
-    const { zB } = stairs(A, S, { width: W, support: platform ? 'rim' : 'wall' });
-    if (platform) hangStairs(b, { x0: -X + 45, x1: X - 45, yRim: y0, K, xj: joistLine(-X, X), zB });
+      const beforeBoards = () => { R?.posts(); hangStairs(b, { x0: -X + 45, x1: X - 45, yRim: y0, K, xj, zB: climb() }); };
+      deck(b, { x0: -X, x1: X, y0, y1, H, board: p.board, K, xj, noggings: R?.noggings, beforeBoards });
+      R?.filling();
+    } else climb();
     if (rails) for (const [i, side] of [-1, 1].entries()) if (want[i]) stairRailing(A, S, { v: side < 0 ? 0 : W, side, h: stairH(1100), top: platform ? { u: S.end + 105, post: S.end + 105 } : { u: S.end } });
     stairMessages(b);
     if (rails) railingMessages(b, { h: 1100, drop: H });
@@ -131,8 +135,8 @@ export const outdoorStairs = {
     if (platform) terraceSteps(b, K, { stairs: true, railing: rails });
     else {
       b.step('Saw the stringers, screw the cleats level to the inside (the first tread one rise above the ground) and screw the stair bearer between the upper ends.');
-      b.step('Set the stringers on level slabs, screw the bearer to the wall and fix the angle anchors.');
-      b.step('Lay the treads from the bottom upwards and screw them from below through the cleats.');
+      b.step('Turn the stairs on their side and screw the treads and the laths on from below.');
+      b.step('Set the stairs on level slabs with two people, screw the bearer to the wall and fix the angle anchors.');
       if (rails) b.step('Bolt the posts to the stringers, screw the sloping rails to the inside of the posts and the balusters from inside (openings ≤ 100 mm).');
     }
   },

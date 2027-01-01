@@ -5,7 +5,7 @@ import { LEG, legFrame, RAIL } from '../../blocks/legFrame.js';
 import { finishParameter, number } from '../../blocks/parameters.js';
 import { roundShape } from '../../blocks/roundShape.js';
 
-const STEEL = '#c3c8cc', T = 45, W = 95, FOOT = 100;       // FOOT: how far a foot sticks out past the frame
+const STEEL = '#c3c8cc', T = 45, W = 95, FOOT = 100, KNOB = 32;       // KNOB: star knob with the end of its bolt; FOOT: how far a foot sticks out past the frame
 const BARREL = { small: { r: 120, h: 300, l: 10, kg: 0.9 }, large: { r: 150, h: 400, l: 20, kg: 1.4 } };
 
 export default {
@@ -19,7 +19,7 @@ export default {
   groups: () => ['structural', 'planed'],
   fixMat: () => 'stainless_a2',
   build(p, b) {
-    const V = BARREL[p.barrel], A = axes(b), half = V.h / 2 + 3, xs = V.r + 6, reach = Math.hypot(half + T, W / 2), za = p.axle;
+    const V = BARREL[p.barrel], A = axes(b), half = V.h / 2 + 3, xs = V.r + 6, reach = Math.max(Math.hypot(half + T, W / 2), Math.hypot(half + T + KNOB, 20)), za = p.axle;
     const X = xs + T + 40 + RAIL, Y = reach + 20 + RAIL, top = za + 47;
     b.begin('Stand', 'four legs with bolted rails on two long feet; the barrel swings free between them');
     legFrame(A, { X, Y, top, rails: [{ name: 'Top', z: top - 95, h: 95 }, { name: 'Low', z: 90, h: 70 }] });

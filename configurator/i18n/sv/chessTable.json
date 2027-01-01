@@ -21,7 +21,6 @@
 "Glue and screw the base and the ties between the side panels (clamps, right angle), slide the back with glue in the groove and check the diagonals. Let it dry overnight.":"Limma och skruva botten och reglarna mellan sidorna (limtvingar, rät vinkel), skjut in bakstycket med lim i spåret och kontrollera diagonalerna. Låt torka över natten.",
 "Glue and dowel the base and the ties between the side panels (clamps, right angle), slide the back with glue in the groove and check the diagonals. Let it dry overnight.":"Limma och plugga botten och reglarna mellan sidorna (limtvingar, rät vinkel), skjut in bakstycket med lim i spåret och kontrollera diagonalerna. Låt torka över natten.",
 "pre-drill Ø{0} in end grain – bottom rail–floor/joist, king stud–header, jack stud–sill rail, corner: side panel–front/back wall, top rail–gable rail (from below), outer frame–head (top of frame) (outside, against the wall) + glue, outer frame–frame sill (outside, against the wall) + glue":"förborra Ø{0} vid ändträ – underregel–golv/bjälke, huvudregel–avväxling, bärregel–bröstningsregel, hörn: sida–fram-/bakvägg, överregel–gavelregel (underifrån), karm–överstycke (utsida, mot väggen) + lim, karm–tröskel (utsida, mot väggen) + lim",
-"Hang it with {0} mm play all round.":"Häng den med {0} mm spel runt om.",
 "leaning on the edge":"lutar sig på kanten",
 "King":"Kung",
 "centre {0} mm below the top edge":"centrum {0} mm under överkanten",
@@ -33,7 +32,6 @@
 "beside it for captured pieces":"bredvid för slagna pjäser",
 "Chessboard":"Schackbräde",
 "Clamp the mitres with a band clamp.":"Spänn geringarna med ett spännband.",
-"Cut it to size with {0} mm play all round.":"Såga till den med {0} mm spel runt om.",
 "Cut the four rim boards to fit with mitred corners, check them dry and glue them onto legs and aprons with dowels, not onto the field.":"Såga de fyra rambrädorna på gering så att de passar, provmontera torrt och limma dem med dymlingar på ben och sargar, inte på spelplanen.",
 "Cut the lines {0} mm deep with a sharp knife along a steel ruler, mask the light squares and stain the dark ones and the border: the cuts stop the stain.":"Skär linjerna {0} mm djupt med en vass kniv längs en stållinjal, maskera de ljusa rutorna och betsa de mörka och kantlinjen: snitten stoppar betsen.",
 "dowelled onto legs and aprons":"dymlade på ben och sargar",
@@ -48,7 +46,6 @@
 "Glue the field from boards, let it dry overnight and sand it flat to {0} grit.":"Limma spelplanen av brädor, låt den torka över natten och slipa den plan till korn {0}.",
 "Glue the two halves of the cover, drill the finger holes and cut them to fit the recess with {0}–{1} mm play.":"Limma lockets två halvor, borra fingerhålen och såga dem så att de passar i fördjupningen med {0}–{1} mm spel.",
 "Glue two sides first":"Limma två sidor först",
-"Lay the field on the cleats and screw it on from below with two screws in the middle of the left and the right side only.":"Lägg spelplanen på bärläkterna och skruva fast den underifrån med två skruvar, bara i mitten av vänster och höger sida.",
 "Let it dry and varnish it three times.":"Låt torka och lacka tre gånger.",
 "Let it dry overnight":"Låt torka över natten",
 "loose between cleats and rim":"löst mellan bärläkter och ram",
@@ -70,4 +67,8 @@
 "Squares of the chessboard":"Schackbrädets rutor",
 "to sit at on a chair":"för att sitta vid på en stol",
 "With a loose cover it is an ordinary table again.":"Med ett löst lock är det ett vanligt bord igen.",
-"Drill the dowel holes Ø{0} with a dowel jig: {1} mm deep in the faces, {2} mm in the ends.":"Borra dymlingshålen Ø{0} med dymlingsmall: {1} mm djupt i ytorna, {2} mm i ändarna."}
+"Drill the dowel holes Ø{0} with a dowel jig: {1} mm deep in the faces, {2} mm in the ends.":"Borra dymlingshålen Ø{0} med dymlingsmall: {1} mm djupt i ytorna, {2} mm i ändarna.",
+"Cut it to size":"Såga till den",
+"Lay the field on the cleats, drill first and screw it on from below with two screws in the middle of the left and the right side only.":"Lägg spelplanen på bärläkterna, förborra och skruva fast den underifrån med två skruvar, bara i mitten av vänster och höger sida.",
+"Only {n} mm under the apron: most adults need {min} mm for their knees. Choose a higher table.":"Bara {n} mm under sargen: de flesta vuxna behöver {min} mm för knäna. Välj ett högre bord.",
+"play between the field and the legs all round.":"spel mellan spelplanen och benen runt om."}

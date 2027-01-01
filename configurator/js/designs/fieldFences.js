@@ -2,9 +2,10 @@
 //  - gameFence: mesh 200/17/15 on posts, end, corner and gate posts held by a strut, optional corner and mesh gate;
 //  - farmGate: one or two wide leaves of boards on a braced frame, on strap hinges bolted to posts 145 × 145.
 import { axes } from '../blocks/basis.js';
+import { orderHouseFixings } from './houseParts/fixings.js';
 import { brace } from '../blocks/brace.js';
 import { framedPanelDoor } from '../blocks/door.js';
-import { digIn, groundPost, stopLath, windLoad } from '../blocks/groundPost.js';
+import { digIn, groundPost, postConcrete, stopLath, windLoad } from '../blocks/groundPost.js';
 import { finishParameter, fixMatParameter, number, windParameter } from '../blocks/parameters.js';
 import { boltsM10, GROUND } from '../core/loads.js';
 import { bendingStrength, E_MEAN, GAMMA_D } from '../core/strength.js';
@@ -78,6 +79,8 @@ function meshGate(b, { x0, x1, H, list }) {
   b.hardware({ id: 'gateLatch', pos: [ua + 20, 0, 1050], n: [0, -1, 0], as: [1, 0, 0], size: [120, 40, 5], label: 'gate latch (handle)', explanation: 'keeper on the post' });
   b.end();
   stopLath(b, { x: x0, s: 1, y0: 47, z0, z1 });
+  orderHouseFixings(b);
+  b.article('hingeBolt6', rails.length, 'one through the long blade of every hinge and the rail');
   return ub - ua;
 }
 
@@ -87,7 +90,7 @@ function fenceSummary(p, b, { H, dg, run, posts, leaf, q, most, extra, count, us
   b.article('gameMesh', Math.ceil((run + leaf + 1000) / 50000), `${((run + leaf) / 1000).toFixed(1)} m with the gate; the narrow meshes at the bottom`);
   b.article('gameWire', Math.ceil(((extra.length + 1) * run * 1.05) / 125000), extra.length ? `straining wire through the line posts and ${extra.length} wires above the mesh` : 'straining wire through the line posts');
   b.article('fenceStaples', Math.ceil((posts * 10 + 40) / 300), 'every second wire on every post, all wires on end and corner posts');
-  b.article('concreteFooting', count.concrete, `end, corner and gate posts, ${dg + 100} mm deep`);
+  postConcrete(b, count.concrete, { dg: dg + 100, r: 150 });
   b.article('crushedRock', Math.max(0.1, Math.ceil(count.gravel * 0.7) / 10), 'packed in layers round the line posts, about 65 kg per post');
   b.bending({ name: 'Line post (wind on a fence covered with ice)', L: H / 2, t: PW, w: PW, P: q * bay * H, kind: 'cantilever', duration: 'instantaneous' });
   b.bending({ name: 'Line post (animal against the fence, 70 kg at 1.2 m)', L: ANIMAL.z, t: PW, w: PW, P: ANIMAL.P, kind: 'cantilever' });
@@ -289,7 +292,7 @@ export const farmGate = {
       b.end();
     }
     if (!two) lockPost(b, { s: leaves[0], X, H });
-    b.article('concreteFooting', 2 * Math.ceil((Math.PI * 0.2 ** 2 * dg / 1000) / 0.024), `hinge and lock post: holes of 400 mm, ${dg} mm deep on 100 mm of gravel`);
+    postConcrete(b, 2, { dg, r: 200, size: '145x145' });
     b.bending({ name: 'Gate post (leaf with a load of 40 kg at its end)', L: H, t: GP, w: GP, P: M / H, kind: 'cantilever' });
     if (T > Rd) b.message('error', `The top hinge pulls with ${(T / 1000).toFixed(1)} kN, its three bolts hold ${(Rd / 1000).toFixed(1)} kN: choose two leaves or a higher gate.`, 'strength.hinge');
     b.infoLine('Leaf', `${two ? '2 × ' : ''}${Math.round(lw)} × ${H - CLEAR} mm, approx. ${Math.round(mass)} kg`);

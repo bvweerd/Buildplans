@@ -1,6 +1,7 @@
 // Assembly table: a low, large table you can walk round, with a thick flat top, holes for hold-downs and an edge for clamps.
+import { castorBolsters, ON_BOLSTERS } from '../../blocks/castor.js';
 import { finishParameter, number, sizeChoice } from '../../blocks/parameters.js';
-import { CASTOR, legCastors, workTable } from '../../blocks/workTable.js';
+import { SLOTS, workTable } from '../../blocks/workTable.js';
 
 const DOG = 20;                                            // holes for bench dogs and hold-downs
 
@@ -19,9 +20,9 @@ export default {
   groups: () => ['structural', 'planed', 'batten'],
   fixMat: () => 'galvanised',
   build(p, b) {
-    const OV = 70, X = p.length / 2 - OV, Y = p.width / 2 - OV, H = p.height, z0 = p.castors ? CASTOR : 0;
+    const OV = 70, X = p.length / 2 - OV, Y = p.width / 2 - OV, H = p.height, z0 = p.castors ? ON_BOLSTERS : 0;
     const T = workTable(b, { X, Y, H, top: p.top, over: OV, shelf: H - z0 > 500 ? 170 : 110, z0, name: 'Table top', remark: p.castors ? undefined : 'round over the foot' });
-    if (p.castors) legCastors(b, T.legs);
+    if (p.castors) castorBolsters(b, { X, Y, ...T.legs });
     const n = p.holes ? dogHoles(b, { X, Y, H, us: T.us }) : 0;
     const clear = 2 * T.yi;
     b.bending({ name: 'Bearers under the top (load in the middle)', L: clear, t: 45, w: 70, n: 2, P: p.load * 9.81, duration: 'medium' });
@@ -36,9 +37,10 @@ export default {
     b.size('side', [0, -Y - OV, 0], [0, Y + OV, 0], 'h', 'lower', 0);
     b.step('Cut the legs and rails; drill the bolt holes in the long rails and legs together. Bolt them, screw the end rails on and check the diagonals.');
     b.step('Screw the bearers between the long rails, tops flush, and the shelf on its cleats.');
-    b.step('Glue the top boards on edge-straight joints, plane the panel flat and screw it on from below through the bearers.');
+    b.step('Glue the top boards on edge-straight joints and plane the panel flat.');
+    b.step(SLOTS);
     if (p.holes) b.step('Mark the holes on a grid and drill them square to the top with a drill stand or a guide block; put a scrap under the top against splitting.');
-    if (p.castors) b.step('Turn the table over with two people and screw the castors under the legs, in pre-drilled holes.');
+    if (p.castors) b.step('Turn the table over with two people, screw a bolster flat under each pair of legs (pre-drill Ø4 into the end grain) and a castor under it, straight below every leg.');
   },
 };
 

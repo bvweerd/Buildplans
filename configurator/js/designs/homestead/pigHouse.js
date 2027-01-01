@@ -13,7 +13,7 @@ const TB = 20, S = 45, SK = 95, FT = 45, PITCH = 8, KICK = 34;     // skids, flo
 
 export default {
   id: 'pigHouse', name: 'Pig house for outdoors', sv: 'Grishus för utegrisar', category: 'Animals', outside: true,
-  description: 'Strong shelter for two to four pigs in a field: thick floor, kick boards on the inside, a felt roof and a hatch to muck out. It stands on skids with towing eyes: one person moves it with a hand winch.',
+  description: 'Strong shelter for two to four pigs in a field: thick floor, kick boards on the inside, a felt roof and a hatch to muck out. It stands on skids with holes for a towing sling: one person moves it with a hand winch.',
   parameters: [
     { id: 'pigs', label: 'Pigs', group: 'Dimensions', type: 'number', min: 2, max: 4, step: 1, defaultValue: 2 },
     { id: 'size', label: 'Kind', group: 'Dimensions', type: 'choice', defaultValue: 'fattening', options: [{ value: 'small', label: 'small breeds (up to 80 kg)' }, { value: 'fattening', label: 'fattening pigs (up to 130 kg)' }] },
@@ -30,8 +30,8 @@ export default {
     floor(k);
     const door = { u0: -k.dw / 2, u1: k.dw / 2, z0: zF, z1: zF + k.dh, door: true }, hatch = { u0: -350, u1: 350, z0: zF, z1: zF + 700, door: true };
     shellWalls(k, { front: door, rear: hatch });
-    kickBoards(k, door, hatch);
     shellRoof(k, { front: 250 }); shellGables(k);
+    kickBoards(k, door, hatch);                              // last: behind them nobody reaches the screws of the side boards
     curtain(k, door); rearHatch(k, hatch);
     report(k, { W, D, q, front });
   },
@@ -42,8 +42,8 @@ function floor({ b, X, Y, zF }) {
   b.begin('Floor', 'thick boards on treated skids, two screws per crossing');
   const ys = [-Y, -SK / 2, Y - SK];
   for (const y of ys) b.block({ name: 'Skid', section: '95x95', groups: ['pressureTreated'], min: [-X, y, 0], max: [X, y + SK, SK], chamfer: [-1, 1].map((e) => ({ direction: [e, 0, -1], size: 50 })), remark: 'treated for ground contact (NTR A); the bevelled ends slide over the grass' });
-  for (const s of [-1, 1]) for (const e of [-1, 1]) b.hardware({ id: 'liftingEye', pos: [e * (X - 160), s * Y, 50], n: [0, s, 0], as: [0, 0, 1], size: [50, 50, 12], label: 'towing eye', explanation: 'M12 through the outer skid; the chain runs between the two eyes at one end' });
-  for (const s of [-1, 1]) for (const e of [-1, 1]) b.hole({ pos: [e * (X - 160), s * Y, 50], dir: [0, -s, 0], d: 13, L: SK, label: 'hole Ø13 for the towing eye' });
+  for (const s of [-1, 1]) for (const e of [-1, 1]) b.hole({ pos: [e * (X - 160), s * Y, 50], dir: [0, -s, 0], d: 30, L: SK, label: 'hole Ø30 for the towing sling' });
+  b.article('roundSling', 2, 'through the holes at one end and round the end of the skid, both loops on the hook of the winch');
   for (const q of distribution(-X, X, 145, 4, 'equal')) {
     b.block({ name: 'Floor board', section: '45x145', groups: ['structural'], rip: q.rip, ripCuts: q.rip ? 1 : 0, min: [q.a0, -Y, SK], max: [q.a1, Y, zF], remark: 'untreated: pigs chew' });
     for (const y of ys) for (const f of [0.22, 0.78]) b.screw({ pos: [q.a0 + f * (q.a1 - q.a0), y + SK / 2 + (f < 0.5 ? -12 : 12), zF], dir: [0, 0, -1], through: FT, receive: SK, insertion: 55, type: 'structuralScrew6', label: 'floor board–skid' });
@@ -63,11 +63,12 @@ function kickBoards({ b, X, Y, zF }, door, hatch) {
       for (const m of new Set(at.map((e) => Math.round((Math.max(e.u[0], u0) + Math.min(e.u[1], u1)) / 2)))) for (const dz of i ? [38, 107] : [62, 117]) A.screw([m, S + KICK, z + dz], [0, -1, 0], { through: KICK, receive: S, insertion: 36, type: 'structuralScrew5', label: 'kick board–stud' });
     }
   };
+  // the sides first: their screws in the corners lie behind the boards of front and rear
+  for (const s of [-1, 1]) lie(axes(b, { o: [s * X, 0, 0], u: [0, 1, 0], v: [-s, 0, 0] }), -yi, yi);
   for (const [s, o] of /** @type {[number, any][]} */ ([[-1, door], [1, hatch]])) {
     const A = axes(b, { o: [0, s * Y, 0], u: [-s, 0, 0], v: [0, -s, 0] });
     for (const [u0, u1] of [[-xi + KICK, o.u0], [o.u1, xi - KICK]]) lie(A, u0, u1);
   }
-  for (const s of [-1, 1]) lie(axes(b, { o: [s * X, 0, 0], u: [0, 1, 0], v: [-s, 0, 0] }), -yi, yi);
   b.end();
 }
 
@@ -100,15 +101,15 @@ function report({ b, p, X, Y, ca, zF, dw, dh, hS, R }, { W, D, q, front }) {
   b.message('info', 'Rules: every place with pigs, also two for your own table, has to be registered (Sweden: Jordbruksverket; Netherlands: RVO). Never feed kitchen scraps: that is forbidden because of swine fever. Fence against wild boar.');
   const { kg } = balance(b), pull = Math.ceil((kg * 0.6) / 10) * 10;      // timber over grass: friction about 0.6
   b.infoLine('Moving', `± ${Math.round(kg)} kg on skids, ± ${pull} kg to pull over grass: one person with a hand winch`);
-  b.message('info', 'Move the house empty and slowly over level ground: a chain between the two eyes at one end, and a hand winch of at least 500 kg on a tree, a gate post or a vehicle with its brake on. A quad bike or a small tractor does it too. Stand beside the cable, never in line with it. Pigs lift what is loose: lay the house level and fill the holes they dig under it.');
+  b.message('info', 'Move the house empty and slowly over level ground: a round sling through the hole at one end of both outer skids, and a hand winch of at least 500 kg on a tree, a gate post or a vehicle with its brake on. A quad bike or a small tractor does it too. Stand beside the cable, never in line with it. Pigs lift what is loose: lay the house level and fill the holes they dig under it.');
   b.size('front', [-X - TB, 0, 0], [X + TB, 0, 0], 'h', 'lower', 0);
   b.size('front', [-X - TB, 0, 0], [-X - TB, 0, Math.round(R.zMax)], 'v', 'left', 0);
   b.size('front', [-dw / 2, -Y, zF], [dw / 2, -Y, zF], 'h', 'lower', 1);
   b.size('side', [0, -Y - TB, 0], [0, Y + TB, 0], 'h', 'lower', 0);
-  b.step('Bevel the ends of the three skids, drill the outer ones and put in the towing eyes. Lay them level on gravel and screw the floor boards on, 4 mm apart so it drains.');
+  b.step('Bevel the ends of the three skids, drill a hole of 30 mm through both ends of the outer ones and round its edges, so it does not cut the sling. Lay them level on gravel and screw the floor boards on, 4 mm apart so it drains.');
   b.step('Build the frames of the front and rear wall flat, stand them on the floor and close the box with the two side frames.');
   b.step('Screw the wall boards of the front and rear on from inside, then the casings round the openings.');
-  b.step('Screw the kick boards on the studs: four rows, tight on the floor.');
-  b.step('Lay the rafters and the blocking, screw on the roof boards, the felt and the edges, and close the side walls up to the roof.');
+  b.step('Lay the rafters and the blocking, screw on the roof boards, the felt and the edges, and close the side walls up to the roof, screwed from inside.');
+  b.step('Screw the kick boards on the studs: four rows, tight on the floor. They come last: they cover the screws of the side walls.');
   b.step('Make the hatch and hang it. Hang the rubber strips in the doorway and put in 300 mm of straw.');
 }

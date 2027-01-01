@@ -167,7 +167,7 @@ function report(k) {
   b.step('Cut the boards and rip the spacers. Saw the grooves in the faces that come inside and on the landing board.');
   b.step('Lay the back boards with the grooves up, push the joints tight and screw the two spacers on their sides.');
   if (two) b.step('Screw the partition boards on the rear spacers (they start 30 mm up and stop below the roof), then the front spacers on top, through them into the partition.');
-  b.step('Screw the front boards on, joints tight. Plane the top edges to the slope if needed, screw the roof on and fold the roofing felt round it.');
-  b.step('Screw the hanging batten behind the back and hang the box with two stainless screws through the holes (on a tree: aluminium nails, which do not harm a saw later).');
+  b.step('Screw the front boards on, joints tight. Plane the top edges to the slope if needed. Screw the hanging batten behind the back.');
+  b.step('Screw the roof on and fold the roofing felt round it. Hang the box with two stainless screws through the holes (on a tree: aluminium nails, which do not harm a saw later).');
   if (p.height > 500) b.message('info', 'A tall box is warm at the top and cool at the bottom: the bats move as they like.');
 }

@@ -30,8 +30,8 @@ export default {
     b.size('side', [0, L / 2, 0], [0, L / 2, HIGH], 'v', 'right', 0);
     b.step('Have the plywood sawn to size. Mark the centre of the hole 229 mm below the top edge, in the middle, and saw Ø152 with a jigsaw or hole saw; sand the edge round so a bag slides in.');
     b.step('Screw the frame together and check the diagonals. Glue the plywood on and screw it from above with sunk screws; fill the holes.');
-    b.step('Saw the legs at 10.5° at the foot and round their tops, so they turn under the plywood. Bolt them inside the frame with a washer between, and screw the cross bar between them.');
-    b.step('Open the legs against the top rail and check that the top edge is 305 mm high.');
+    b.step('Saw the legs at 10.5° at the foot and round their tops, so they turn under the plywood. Bolt them inside the frame with a washer between and a wing nut inside, and screw the cross bar between them.');
+    b.step('Open the legs against the top rail, tighten the wing nuts and check that the top edge is 305 mm high.');
     b.step('Sand with grit 180 and lacquer three times, as smooth as you can: the bags have to slide. Paint your own pattern before the last coat.');
   },
 };
@@ -62,7 +62,7 @@ function legs(b, A, { X, a }) {
   b.begin('Legs', 'two legs with a cross bar; they fold in between the rails');
   for (const d of [-1, 1]) {
     A.part('Leg', '45x70', [[d * x1, v0, g(v0)], [d * x1, v1, g(v1)], [d * x1, v1, RW - 8], [d * x1, v0, RW - 8]], [-d, 0, 0], [0, 0, 1], { groups: ['structural'], angleA: +((a * 180) / Math.PI).toFixed(1), remark: 'foot sawn along the ground; round the top corner so it turns' });
-    A.b.bolt({ pos: A.p(d * (X + RT), v0 + 35, 28), dir: A.d(-d, 0, 0), clamp: RT + 2 + t, d: 8, label: 'side rail–leg (pivot, with a washer between)' });
+    A.b.bolt({ pos: A.p(d * (X + RT), v0 + 35, 28), dir: A.d(-d, 0, 0), clamp: RT + 2 + t, d: 8, label: 'side rail–leg (pivot, with a washer between)', nut: false });
     b.hardware({ id: 'wingNut8', pos: A.p(d * (x1 - t), v0 + 35, 28), n: A.d(-d, 0, 0), as: A.d(0, 1, 0), size: [30, 12, 12], label: 'wing nut M8' });
   }
   const z = -75, xb = x1 - t;

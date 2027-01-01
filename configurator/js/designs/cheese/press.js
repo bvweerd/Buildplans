@@ -96,7 +96,7 @@ function lever({ p, b, a, L, zl, zp }) {
   b.glue(2);
   b.hardware({ id: 'eyeScrew', pos: [L, 0, zl], n: [0, 0, -1], as: [1, 0, 0], size: [20, 20, 3], label: 'eye for the weight', explanation: 'in the grip block; the can hangs on it with an S-hook' });
   b.end();
-  b.bolt({ pos: [0, -C - TL, zp], dir: [0, 1, 0], clamp: 45 + 2 * TL, d: 12, label: 'pivot of the lever (do not tighten; second nut)' });
+  b.bolt({ pos: [0, -C - TL, zp], dir: [0, 1, 0], clamp: 45 + 2 * TL, d: 12, nuts: 2, label: 'pivot of the lever (do not tighten; second nut)' });
   for (const dz of [-60, 60]) b.hole({ pos: [0, -C, zp + dz], dir: [0, 1, 0], d: 13, L: 45, label: 'other height of the pivot' });
   // the can with the weight
   const r = Math.min(115, 60 + 4 * p.weight), h = Math.min(zl - ZT - 90, Math.max(90, (p.weight * 1e6) / (Math.PI * r * r)));

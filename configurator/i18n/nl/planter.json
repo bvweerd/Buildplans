@@ -4,6 +4,7 @@
 "Check for square with the diagonals.":"Controleer haaksheid met de diagonalen.",
 "EPDM {0} mm from {1} strip {2} × {3} mm round the walls (overlap {4} mm at a corner), open bottom":"EPDM {0} mm uit {1} strook {2} × {3} mm rondom de wanden (overlap {4} mm op een hoek), bodem open",
 "EPDM liner in one piece, corners folded, fixed under the rim: the wood stays dry":"EPDM-folie uit één stuk, hoeken gevouwen, onder de rand vastgezet: het hout blijft droog",
+"Dig the sandpit {0}–{1} cm in, lay weed fabric and set the box level.":"Graaf de bak {0}–{1} cm in, leg worteldoek en zet de bak waterpas.",
 "Short side boards are {0} × board thickness shorter than the width.":"Korte zijplanken zijn {0} × plankdikte korter dan de breedte.",
 "Lay weed fabric under the sand":"Leg worteldoek (markduk) onder het zand",
 "Lay weed fabric on the bottom.":"Leg worteldoek op de bodem.",
@@ -44,6 +45,7 @@
 "over the top of the wall":"over de bovenkant van de wand",
 "liner in one piece":"folie uit één stuk",
 "legs with {0} short side boards":"poten met {0} korte zijplanken",
+"rails on the inside":"regels aan de binnenkant",
 "easy on the back":"rugvriendelijk",
 "screws per board per post":"schroeven per plank per paal",
 "against voles, mesh under the planter if needed.":"tegen woelmuizen eventueel gaas onder de bak.",
@@ -61,4 +63,5 @@
 "mid post with {0} short side boards":"middenpaal met {0} planken korte zijde",
 "short side {0} mm":"korte zijde {0} mm",
 "For each short side screw the boards to two corner posts, from inside through the posts":"Schroef per korte zijde de planken aan twee hoekpalen, van binnenuit door de palen",
-"Stand the two short sides up and screw the long side boards to them, also from inside.":"Zet de twee korte zijden rechtop en schroef de lange zijplanken eraan, ook van binnenuit."}
+"Stand the two short sides up and screw the long side boards to them, also from inside.":"Zet de twee korte zijden rechtop en schroef de lange zijplanken eraan, ook van binnenuit.",
+"Glue and screw a corner block beside every post, flush with the top of the wall.":"Lijm en schroef naast elke stijl een hoekblokje, gelijk met de bovenkant van de wand."}

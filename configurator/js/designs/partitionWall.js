@@ -2,6 +2,7 @@
 // both sides and mineral wool between. Seams of the boards lie on a stud. Practice: Swedish stud walls (regelvägg cc 450/600,
 // 13 mm plasterboard 900 or 1200 wide); wall thickness fits the frames of the interior door design (95, 120, 145).
 import { axes } from '../blocks/basis.js';
+import { orderHouseFixings } from './houseParts/fixings.js';
 import { number, sizeChoice } from '../blocks/parameters.js';
 
 /** Mineral wool for studs, kg/m³ (Isover 37: 13–15, Bauhaus 2026-12-26). */
@@ -33,6 +34,7 @@ export default {
     if (p.insulation) wallInsulation(c);
     for (const side of [-1, 1]) wallBoards(c, side);
     if (p.skirting) for (const side of [-1, 1]) wallSkirting(c, side);
+    orderHouseFixings(b);
     wallInfo(c);
   },
 };
@@ -123,7 +125,7 @@ function wallBoards({ b, A, L, H, D, W, door, studs, cripples, layers }, side) {
   for (const [i, [kind, t]] of layers.entries()) {
     const board = (a, c, z0, z1) => {
       if (c - a < 5 || z1 - z0 < 5) return;
-      b.sheet({ name: kind === 'plasterboard' ? 'Plasterboard' : 'Plywood board', kind, thickness: t, min: A.p(a, Math.min(v, v + side * t), z0), max: A.p(c, Math.max(v, v + side * t), z1), remark: 'full height; tapered edges on the studs' });
+      b.sheet({ name: kind === 'plasterboard' ? 'Plasterboard' : 'Plywood board', kind, thickness: t, min: A.p(a, Math.min(v, v + side * t), z0), max: A.p(c, Math.max(v, v + side * t), z1), remark: z0 > 1500 ? 'above the door: better in one piece with the board beside it, cut in an L' : 'full height; tapered edges on the studs' });
       const zs = z1 - z0 > 900 ? [z0 + 60, (z0 + z1) / 2, z1 - 25] : [z0 + 22, z1 - 22];
       const hole = (u, z) => b.hole({ pos: A.p(u, v + side * t, z), dir: A.d(0, -side, 0), d: 3.5, L: i ? 45 : 35, label: `plasterboard screw 3.5 × ${i ? 45 : 35}, every 200 mm on every stud` });
       // above the door also into the header and the top plate
@@ -168,6 +170,6 @@ function wallInfo({ p, b, A, L, H, D, door, face, layers, cc }) {
   b.step('Mark the wall on the floor, plumb it up to the ceiling and look for pipes and cables. Screw the sole plate (not in the doorway) and the top plate down, on sealing strip.');
   b.step(`Fix the end studs to the walls. Cut every stud to its own length and screw it at a slant to both plates, ${cc} mm centre to centre from the left, so the board seams fall on a stud.`);
   if (door) b.step('Set the door studs plumb on both sides of the opening, fit the header at 2100 mm above the finished floor and the cripple studs above it.');
-  b.step(`Board one side: upright, 10 mm above the floor, a screw every 200 mm.${p.insulation ? ' Have the cables laid, press the mineral wool in without gaps and board the other side.' : ' Have the cables laid and board the other side.'}`);
+  b.step(`Board one side: upright, 10 mm above the floor, a screw every 200 mm.${door ? ' Beside the door let the boards run on over the opening and cut them out in an L: a seam above the corner of the opening cracks.' : ''}${p.insulation ? ' Have the cables laid, press the mineral wool in without gaps and board the other side.' : ' Have the cables laid and board the other side.'}`);
   b.step(`Fill the seams with paper tape and filler, sand and paint.${door ? ' Fit the door with its frame and architraves (design "Interior door with frame").' : ''}${p.skirting ? ' Nail the skirting boards on last.' : ''}`);
 }

@@ -3,7 +3,7 @@
 import { axes } from '../../blocks/basis.js';
 import { finishParameter, number } from '../../blocks/parameters.js';
 import { boxShape } from '../../blocks/roundShape.js';
-import { workTable } from '../../blocks/workTable.js';
+import { SLOTS, workTable } from '../../blocks/workTable.js';
 
 const T = 21, STONE = { l: 210, w: 70, h: 25 };
 
@@ -21,6 +21,7 @@ export default {
   fixMat: () => 'stainless_a2',
   build(p, b) {
     const X = p.length / 2 - 20, Y = p.depth / 2 - 20, H = p.height, A = axes(b);
+    b.glueName = 'glueLine_water';                          // water on the table: D4
     workTable(b, { X, Y, H, name: 'Table top' });
     rim(A, { X, Y, H, high: p.rail });
     const n = Math.min(p.stones, Math.floor((2 * X - 40) / 150));
@@ -38,8 +39,9 @@ export default {
     b.size('side', [0, -Y - 20, 0], [0, Y + 20, 0], 'h', 'lower', 0);
     b.step('Cut the legs and rails; drill the bolt holes in the long rails and legs together. Bolt them, screw the end rails on and check the diagonals.');
     b.step('Screw the bearers between the long rails, tops flush, and the shelf on its cleats.');
-    b.step('Glue the top boards with waterproof glue (D4), plane them flat and screw the top on from below.');
-    b.step('Glue the rim on the top with waterproof glue and seal the inside corner; varnish the top three times, also the edges.');
+    b.step('Glue the top boards with waterproof glue (D4), plane them flat.');
+    b.step(SLOTS);
+    b.step('Glue the front and rear rim on the top with waterproof glue. Glue the end rims only over the first 120 mm at the front and lay the rest on sanitary silicone: they lie across the grain. Seal the inside corner; varnish the top three times, also the edges.');
     if (p.rail) b.step('Drill the holes in the rail and glue it on the two blocks against the rear rim.');
     b.step('Make the stone holders: glue the stops on the base to the length of your own stone, with a wedge at one end. Glue leather on the strop board.');
   },
@@ -49,25 +51,29 @@ export default {
 function rim(A, { X, Y, H, high }) {
   const { b } = A, x = X + 20, y = Y + 20, G = { glued: true, visible: 'front', remark: 'round over the edges' };
   b.begin('Rim', 'glued on the top; keeps the water in and tools on the table');
-  A.block('Rear rim', high ? '21x95' : '21x43', [-x, y - T, H], [x, y, H + (high ? 95 : 43)], G);
+  // high: two boards on edge, so that the chisels hang free of the top
+  for (const i of high ? [0, 1] : [0]) A.block('Rear rim', high ? '21x95' : '21x43', [-x, y - T, H + i * 95], [x, y, H + (high ? (i + 1) * 95 : 43)], G);
   b.glueSeamLine([-x + 20, y - T / 2, H], [x - 20, y - T / 2, H]);
   for (const s of [-1, 1]) {
     A.block('End rim', '15x27', [Math.min(s * x, s * (x - 15)), -y + 15, H], [Math.max(s * x, s * (x - 15)), y - T, H + 27], G);
-    b.glueSeamLine([s * (x - 7.5), -y + 30, H], [s * (x - 7.5), y - 40, H]);
+    // across the grain of the top: glued at the front only, the rest lies on sealant, so the top can move
+    b.glueSeamLine([s * (x - 7.5), -y + 20, H], [s * (x - 7.5), -y + 120, H]);
   }
   A.block('Front rim', '15x27', [-x, -y, H], [x, -y + 15, H + 27], G);
   b.glueSeamLine([-x + 20, -y + 7.5, H], [x - 20, -y + 7.5, H]);
   b.glue(4);
+  b.article('sanitarySealant', 1, 'under the end rims behind the glued part, and along the inside corner of the rim');
   if (high) {
-    const l = Math.min(x - 100, 350), z = H + 95, slots = Math.floor((2 * l - 60) / 60) + 1;
+    const l = Math.min(x - 100, 350), z = H + 190, slots = Math.floor((2 * l - 60) / 60) + 1;
     A.block('Chisel rail', '21x95', [-l, y - T - 95, z - T], [l, y - T, z], { visible: 'upper', glued: true, remark: 'holes 20 mm wide, round over the edges' });
     for (const s of [-1, 1]) {
       A.block('Rail block', '45x70', [Math.min(s * l, s * (l - 45)), y - T - 70, H], [Math.max(s * l, s * (l - 45)), y - T, z - T], { glued: true, groups: ['structural'] });
       b.glueSeamLine([s * (l - 22), y - T - 60, H], [s * (l - 22), y - T - 10, H]);
+      b.glueSeamLine([s * (l - 22), y - T, H + 15], [s * (l - 22), y - T, z - T - 15]);
       b.glueSeamLine([s * (l - 22), y - T - 60, z - T], [s * (l - 22), y - T - 10, z - T]);
     }
     b.glueSeamLine([-l + 20, y - T, z - T / 2], [l - 20, y - T, z - T / 2]);
-    b.glue(5);
+    b.glue(8);
     for (let i = 0; i < slots; i++) {
       const u = -((slots - 1) * 60) / 2 + i * 60;
       if (Math.abs(u) < l - 60) b.hole({ pos: [u, y - T - 60, z], dir: [0, 0, -1], d: 20, L: T, label: 'hole Ø20 for a chisel or file' });

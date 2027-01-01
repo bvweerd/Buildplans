@@ -63,6 +63,7 @@
 "Width of the opening":"Öppningens bredd",
 "with a draught strip":"med tätningslist",
 "with bearers for the leaf":"med bärlister för luckan",
+"Carry the stairs in with two or three people, level the treads and screw the top bearer to the trimmer.":"Bär in trappan två eller tre personer, väg av stegen och skruva den övre bärregeln i växelbjälken.",
 "the leaf is {0} mm wider":"bladet är {0} mm bredare",
 "Upper trimmer":"Växel övre",
 "Lower trimmer":"Växel nedre",
@@ -72,6 +73,7 @@
 "and well ventilated":"och väl ventilerad",
 "between the trimmers":"mellan växelbärarna",
 "lip {0} mm all round":"kant {0} mm runt om",
+"Screw in the cross rails and the trimmers: they carry the edge of the plate, so set them exactly flush.":"Skruva i tvärreglarna och växlingarna: de bär plattans kant, så sätt dem exakt i liv.",
 "Trimmer":"Växling",
 "pre-drill Ø{0} in end grain – rafter–trimmer, end rail–rafter":"förborra Ø{0} vid ändträ – takstol–växel, gavelregel–takstol",
 "pre-drill Ø{0} in end grain – floor joist–joist, trimmer–header":"förborra Ø{0} vid ändträ – golvbjälke–golvbjälke, växelbärare–växelbjälke",
@@ -89,4 +91,10 @@
 "drill a hole Ø{0} in the middle":"borra ett hål Ø{0} i mitten",
 "hole Ø{0} in the ring":"hål Ø{0} i ringen",
 "round over the upper edges {0} mm":"runda av överkanterna {0} mm",
-"round over the upper edge":"runda överkanten"}
+"round over the upper edge":"runda överkanten",
+"both ends rest on the bearers, the front end {0} mm clear of the ring so the leaf can turn":"båda ändarna vilar på bärläkten, främre änden {0} mm fri från ramen så att luckan kan svänga",
+"glue on the middle of the board":"lim mitt på brädan",
+"in a hole Ø{0},":"i ett hål Ø{0},",
+"Put a dab of glue under the middle of every board and screw the ledges on from below: drill a hole Ø{0} to {1} mm under the boards for every screw, so short screws reach.":"Lägg en klick lim under mitten av varje bräda och skruva fast klamparna underifrån: borra ett hål Ø{0} till {1} mm under brädorna för varje skruv, så att korta skruvar räcker.",
+"hatch trimmer":"luckväxel",
+"Hatch trimmer":"Luckväxel"}

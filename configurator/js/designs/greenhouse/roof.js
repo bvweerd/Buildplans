@@ -69,7 +69,7 @@ export function trusses(c) {
     for (const sx of [-1, 1]) b.screw({ pos: [sx < 0 ? x : x + 45, Y(bS - 15), H + 45], dir: norm([-sx * 0.45, 0, -0.9]), through: 50, receive: 45, insertion: 40, type: 'structuralScrew5', label: 'rafter–top rail (angled)' });
     // at an angle into the ridge beam
     const yn = Y(yr - 40), dn = norm([0, right ? -1 : 1, -1]);
-    b.screw({ pair: true, pos: [x + 22.5, yn, zt(yr - 40)], dir: dn, through: 57, receive: 45, insertion: 40, type: 'structuralScrew5', label: 'rafter–ridge beam (angled)' });
+    b.screw({ pair: true, pos: [x + 22.5 + (right ? 5 : -5), yn, zt(yr - 40)], dir: dn, through: 57, receive: 45, insertion: 40, type: 'structuralScrew5', label: 'rafter–ridge beam (angled)' });
   };
   const ridge = parts(0, L, 500);
   for (const [a2, c2] of ridge) b.block({ name: 'Ridge beam', section: S, min: [a2, yr, Ztop - SD], max: [c2, yr + 45, Ztop], remark: ridge.length > 1 ? 'butt joint on the centre of a rafter' : undefined });
@@ -97,8 +97,10 @@ export function trusses(c) {
       }
     }
     b.end();
-    // tie on the top rails, on every other truss
-    if (!end && i % tieEvery === 0) {
+  }
+  // tie on the top rails, on every other truss; after the rafters, because it lies over their screws
+  for (const [i, x] of xs.entries()) {
+    if (i > 0 && i < xs.length - 1 && i % tieEvery === 0) {
       const left = crossLeft.has(i), xd = left ? x - 45 : x + 45, top = H + SD;
       let pts;
       if (zt(0) >= top) pts = [[0, H], [B, H], [B, top], [0, top]];
@@ -131,6 +133,10 @@ export function awningWindows(c) {
     b.part({ name: 'Opening window head rail', section: '45x45', poly: [P(right, xa, sT - 48, 0), P(right, xb, sT - 48, 0), P(right, xb, sT - 3, 0), P(right, xa, sT - 3, 0)], n: nD(right), as: [1, 0, 0], length: xb - xa });
     for (const xc of [x0 + 22.5, x1 + 22.5]) b.screw({ pos: P(right, xc + (xc < (xa + xb) / 2 ? 8 : -8), sT - 25.5, 45), dir: nD(right).map((v) => -v), through: 45, receive: SD, insertion: 60, type: 'structuralScrew5', label: 'end rail–rafter' });
     b.screw({ pos: P(right, (xa + xb) / 2, sT - 14, 45), dir: nD(right).map((v) => -v), through: 45, receive: 95, insertion: 40, type: 'structuralScrew5', label: 'end rail–trimmer' });
+  }
+  for (const right of [false, true]) for (const k of windows[String(right)]) {
+    if (sB + 200 > yr / ca) continue;
+    const xa = xs[k] + 24.5, xb = xs[k + 1] + 20.5;
     // vent: sash 45 × 45 with multiwall sheet on it
     b.begin(`Opening window ${Math.round(xb - xa)} × ${Lv}`, 'frame 45 × 45 with polycarbonate sheet 16 mm, hinges on the head rail, opener on the bottom rail');
     b.part({ name: 'Sash stile', section: '45x45', poly: [P(right, xa, sT, 0), P(right, xa + 45, sT, 0), P(right, xa + 45, sB, 0), P(right, xa, sB, 0)], n: nD(right), as: dS(right), length: Lv });
@@ -203,10 +209,10 @@ export function eavesRails(c) {
     const yv = right ? B : 0, nn = [0, right ? -1 : 1, 0];
     const zb = Math.max(H, zt(0) + 45 * ta - SD), h0 = zt(0) - zb, h1 = h0 + 45 * ta;
     b.part({ name: 'Eaves rail', section: S, poly: [[xa, yv, zb], [xb, yv, zb], [xb, yv, zb + h0], [xa, yv, zb + h0]], n: nn, as: [1, 0, 0], length: xb - xa, rip: h1 < SD - 0.5 ? Math.ceil(h1) : undefined, ripCuts: h1 < SD - 0.5 ? 1 : 0, translate: [[0, 0, 0], [0, 0, 0], [0, 0, 45 * ta], [0, 0, 45 * ta]], remark: `top ${p.roofPitch}° angled (under the roof sheet)` });
-    const ym = right ? B - 22.5 : 22.5, zm = zb + h0 / 2;
-    for (const dz of [-h0 / 4, h0 / 4]) {
-      b.screw({ pos: [xs[k], ym, zm + dz], dir: [1, 0, 0], through: xa - xs[k], receive: xb - xa, insertion: 50, type: kskr(xa - xs[k] + 50), label: 'rafter–eaves rail' });
-      b.screw({ pos: [xs[k + 1] + 45, ym, zm + dz], dir: [-1, 0, 0], through: 45, receive: xb - xa, insertion: 50, type: 'structuralScrew5', label: 'rafter–eaves rail' });
+    // at an angle from the inside face: the end grain lies against a rafter or a tie, and the next bay is closed by its own rail
+    const ym = right ? B - 45 : 45, zm = zb + h0 / 2, sg = right ? 1 : -1;
+    for (const dz of [-h0 / 4, h0 / 4]) for (const [x, d] of [[xa + 30, -1], [xb - 30, 1]]) {
+      b.screw({ pos: [x, ym, zm + dz], dir: norm([d, 0.6 * sg, 0]), through: 35, receive: 45, insertion: 40, type: 'structuralScrew5', label: 'eaves rail–rafter (angled)' });
     }
   }
 }

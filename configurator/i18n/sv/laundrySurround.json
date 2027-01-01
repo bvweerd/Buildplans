@@ -16,7 +16,6 @@
 "Free space beside and above each machine":"Fritt utrymme bredvid och ovanför varje maskin",
 "glue and screw the support battens to the posts, level left and right, and screw the shelves on from below.":"limma och skruva bärläkten på stolparna, i samma höjd på båda sidor, och skruva fast hyllorna underifrån.",
 "Glue the worktop from boards (rip the edges straight), let it dry {0} hours and sand it flat.":"Limma bänkskivan av brädor (såga kanterna raka), låt den torka {0} timmar och slipa den plan.",
-"join front and rear post with the upper and lower rail and glued corner blocks.":"foga främre och bakre stolpen med över- och underregeln och limmade hörnklossar.",
 "laundry basket and someone leaning on it":"tvättkorg och någon som lutar sig på den",
 "Lay it on the frames and screw it on from below":"Lägg den på ramarna och skruva fast den underifrån",
 "leave the front, the back and the space beside it open, so the warm air can get away.":"lämna fram- och baksidan och utrymmet bredvid öppna så att den varma luften kommer ut.",
@@ -30,7 +29,6 @@
 "put it where the tap and the drain are":"placera det där kranen och avloppet finns",
 "Put the surround against the wall and screw the two angle brackets under the top to the wall.":"Ställ tvättbänken mot väggen och skruva fast de två vinkelbeslagen under skivan i väggen.",
 "rails and corner blocks":"reglar och hörnklossar",
-"Screw the upright boards onto the outer frames from inside, and glue and screw the top cleats.":"Skruva de stående brädorna på ytterramarna inifrån och limma och skruva de övre hörnlisterna.",
 "screwed on from below through rails and cleats":"skruvad underifrån genom reglar och hörnlister",
 "Set the frames upright and join them with the front and rear rails and corner blocks":"Res ramarna och foga ihop dem med främre och bakre reglarna och hörnklossar",
 "Shelves in the bay":"Hyllor i facket",
@@ -58,4 +56,6 @@
 "{0} × {1} mm (inside ± {2} × {3}), walls clad double":"{0} × {1} mm (invändigt ± {2} × {3}), väggar dubbelklädda",
 "Width between the posts":"Bredd mellan stolparna",
 "boards screwed on from inside":"brädorna skruvas inifrån",
-"It weighs {0} kg":"Det väger {0} kg"}
+"It weighs {0} kg":"Det väger {0} kg",
+"lay front and rear post with the upper and lower rail flat and screw the upright boards of the outer frames on from inside.":"lägg främre och bakre stolpen med den övre och nedre regeln plant och skruva fast de yttre ramarnas stående brädor inifrån.",
+"Then glue and screw the corner blocks in the corners and the top cleats along the upper rails.":"Limma och skruva sedan hörnklossarna i hörnen och de övre hörnläkten längs de övre reglarna."}

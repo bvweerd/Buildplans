@@ -56,7 +56,7 @@ function build(s, p0, b) {
   const cross = crossRails(k);
   if (s.shelf && p.lowerShelf) shelf(k);
   if (s.rung) for (const y of [-1, 1]) lowRail(k, 'Footrest', p.rungHeight, y);
-  feet(b, [-1, 1].flatMap((a) => [-1, 1].map((c) => [a * (k.xo - T / 2), c * (k.yF - T / 2 - 2), FOOT])), { size: T });
+  feet(b, [-1, 1].flatMap((a) => [-1, 1].map((c) => [a * (k.xo - T / 2), c * (k.yF - T / 2 - 2), FOOT])), { size: T, outside: s.rubber });
   if (s.wall) b.wallAnchor({ side: 1, explanation: 'fix the table to the wall' });
   strength(k, built, cross);
   drawn(k);
@@ -73,7 +73,7 @@ function legFrames(k) {
     mitredFrame(b, { pts: [P(-yF, FOOT), P(-yT, zu), P(yT, zu), P(yF, FOOT)], n: [-e, 0, 0], section: p.tube, closed, names: ['Leg', 'Top rail', 'Leg', 'Floor rail'], label: 'corner of the leg frame',
       flush: (i) => (i === 1 || i === 2 ? [2] : []) });   // the long rails come against the inside of the top corners
     if (s.rung) innerRail(k, e, p.rungHeight, 'Footrest, short side');
-    if (s.shelf && p.lowerShelf) innerRail(k, e, p.shelfHeight, 'Shelf rail');
+    if (s.shelf && p.lowerShelf) { innerRail(k, e, p.shelfHeight, 'Shelf rail'); shelfStrip(k, e); }
     fixingStrip(b, { p: [e * xi, -inner + 5, zu], q: [e * xi, inner - 5, zu], out: [-e, 0, 0], across: [0, 1, 0], screws: across(inner - 5, k.boards).map((y) => y + inner - 5), receive: tt, what: s.seat ? 'seat' : 'top' });
     b.end();
   }
@@ -110,15 +110,23 @@ function crossRails(k) {
   return { n, pitch };
 }
 
+/** Size and places of the shelf boards. */
+function shelfRows({ p, T, xi, yAt }) {
+  const z = p.shelfHeight, span = 2 * xi, size = span <= 750 ? '21x95' : span <= 1100 ? '34x70' : '45x95', [t, w] = size.split('x').map(Number), y = yAt(z) - T - 3;
+  return { z, span, size, t, w, y, rows: distributeBoards(-y, y, w, 5) };
+}
+
+/** Strip under the shelf, welded on with the leg frame: no welding near the boards. */
+function shelfStrip(k, e) {
+  const { b, xi } = k, { z, t, y, rows } = shelfRows(k), L = 2 * (y - 6);
+  const at = rows.flatMap((r) => { const h = r.a1 - r.a0, d = h >= 70 ? 0.22 * h : 0; return d ? [(r.a0 + r.a1) / 2 - d, (r.a0 + r.a1) / 2 + d] : [(r.a0 + r.a1) / 2]; });
+  fixingStrip(b, { p: [e * xi, -L / 2, z], q: [e * xi, L / 2, z], out: [-e, 0, 0], across: [0, 1, 0], screws: at.map((v) => v + L / 2), receive: t, name: 'Shelf strip', what: 'shelf board', slot: 0 });
+}
+
 /** Boards on the shelf rails of the two leg frames, between the legs. */
 function shelf(k) {
-  const { p, b, T, xo, xi, yAt } = k, z = p.shelfHeight, span = 2 * xi, size = span <= 750 ? '21x95' : span <= 1100 ? '34x70' : '45x95', [t, w] = size.split('x').map(Number);
-  const y = yAt(z) - T - 3, rows = distributeBoards(-y, y, w, 5);
+  const { b, xo } = k, { z, span, size, t, w, rows } = shelfRows(k);
   for (const r of rows) b.block({ name: 'Shelf board', section: size, min: [-xo, r.a0, z], max: [xo, r.a1, z + t], visible: 'upper', ...(r.a1 - r.a0 < w - 0.01 ? { rip: r.a1 - r.a0 } : {}) });
-  for (const e of [-1, 1]) {
-    const L = 2 * (y - 6), at = rows.flatMap((r) => { const h = r.a1 - r.a0, d = h >= 70 ? 0.22 * h : 0; return d ? [(r.a0 + r.a1) / 2 - d, (r.a0 + r.a1) / 2 + d] : [(r.a0 + r.a1) / 2]; });
-    fixingStrip(b, { p: [e * xi, -L / 2, z], q: [e * xi, L / 2, z], out: [-e, 0, 0], across: [0, 1, 0], screws: at.map((v) => v + L / 2), receive: t, name: 'Shelf strip', what: 'shelf board', slot: 0 });
-  }
   b.bending({ name: 'Shelf board (box of 30 kg)', L: span, t, w, P: 300 });
 }
 
@@ -151,8 +159,10 @@ function drawn(k) {
   b.step(`Tack the two leg frames flat on a level floor or bench: outside ${Math.round(zu - FOOT)} mm high. Measure both diagonals, correct, and only then weld all round, alternating between the corners so the frame stays flat.`);
   b.step('Drill the slots in the fixing strips and weld the strips flush with the top of the rails with short stitches.');
   b.step('Stand the leg frames upside down on their top rails on a flat floor. Tack the long rails in the corners and the cross rails between them, check square and diagonals once more, and weld. Grind the welds on the top side flat.');
-  b.step('Grind, degrease and paint the frame. Push plugs in the open tube ends and stick the glides under it.');
+  b.step(s.rubber ? 'Grind, degrease and paint the frame. Push plugs in the open tube ends and glue the rubber feet under it.' : 'Grind, degrease and paint the frame. Push plugs in the open tube ends and stick the glides under it.');
   b.step(`Lay the ${s.seat ? 'seat' : 'top'} upside down on a blanket, put the frame on it and screw through the middle of the slots with a washer: hand tight, so the wood can move ± ${Math.max(1, Math.round(p.width * 0.005))} mm per side with the seasons.`);
+  if (s.shelf && p.lowerShelf) b.step('Lay the boards of the lower shelf on the two shelf strips with 5 mm between them and screw them on from below.');
+  if (s.wall) b.step('Put the table in its place and screw it to the wall through the rear long rail: drill Ø8 through the tube and use a washer.');
 }
 
 const dining = { P: 1000, name: 'person of 100 kg on it' }, seat = { P: 1000, name: 'person of 100 kg' };
@@ -186,5 +196,5 @@ export const weldedTables = [
   { id: 'weldedWorkbench', name: 'Heavy workbench on a welded steel frame', sv: 'Arbetsbänk med svetsat stålstativ', category: 'Workshop', widthLabel: 'Depth',
     description: 'Workbench that does not give way when you plane, hammer or clamp: 50 mm tube, thick top and a shelf for heavy things. You need to be able to weld.',
     std: { length: 1800, width: 700, height: 900, inset: 60 }, insetMax: 150, range: { length: [1000, 2500], width: [500, 900], height: [800, 1000] },
-    shapes: ['open', 'closed'], tube: '50x50x3', tubes: ['40x40x3', '50x50x2', '50x50x3'], load: { P: 2000, name: '200 kg in one place' }, push: 600, shelf: { range: [120, 400], std: 200 } },
+    shapes: ['open', 'closed'], tube: '50x50x3', tubes: ['40x40x3', '50x50x2', '50x50x3'], load: { P: 2000, name: '200 kg in one place' }, push: 600, rubber: true, shelf: { range: [120, 400], std: 200 } },
 ].map(weldedTable);

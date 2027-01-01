@@ -6,10 +6,12 @@
 import { axes, distribution } from '../../blocks/basis.js';
 import { fits } from '../../blocks/beam.js';
 import { framedDoor } from '../../blocks/door.js';
+import { footings } from '../../blocks/footings.js';
 import { leanRoof } from '../../blocks/leanRoof.js';
 import { finishParameter, fixMatParameter, snowParameter, speciesParameter, WIND_QP, WOOD_OUTSIDE_PANEL } from '../../blocks/parameters.js';
 import { reportPermit } from '../../blocks/permit.js';
 import { casingBoards, smallFrame, studs, uprightBoards } from '../../blocks/smallWall.js';
+import { strapCrosses } from '../../blocks/strapBracing.js';
 import { rafterLoad } from '../../core/loads.js';
 import { rad } from '../../core/geo.js';
 import { bendingStrength } from '../../core/strength.js';
@@ -57,8 +59,15 @@ function anchors(b, k) {
   const mid = xs.reduce((best, u) => (Math.abs(u + S / 2) < Math.abs(best + S / 2) ? u : best), xs[0]);
   spots.push({ pos: [-(mid + S / 2), Y - S, 105], n: [0, -1, 0] });
   for (const { pos, n } of spots) b.hardware({ id: 'postIron', pos, n, as: [0, 0, 1], size: [210, 40, 8], colour: '#555', label: 'ground anchor', explanation: 'on the inside of sill, bottom rail and stud with 4 anchor screws; 290 mm down in the concrete' });
-  b.article('anchorBolt', 1, 'the ground anchors on sill, rail and stud');
-  b.article('concreteFooting', spots.length, 'one at every ground anchor, with the iron cast in');
+  b.anchorScrews(4 * spots.length);
+  footings(b, spots.length, { N: 2 });
+}
+
+/** Crossed straps on the closed walls, above the ground anchors: with the boarded roof they keep the open front upright. */
+function straps(b, k) {
+  const { X, Y, ca, zR } = k, z0 = 240, xi = X - S, ya = -Y + S + 22, yc = Y - S - 22, top = (/** @type {number} */ y) => zR(y) - S / ca / 2;
+  strapCrosses(b, [{ a: [-X + 22, Y - S], c: [X - 22, Y - S], z0, za: zR(Y - S) - 22, n: [0, -1, 0] },
+    ...[-1, 1].map((s) => ({ a: [s * xi, ya], c: [s * xi, yc], z0, za: top(ya), zc: top(yc), n: [-s, 0, 0] }))]);
 }
 
 /** Front and rear frame with their boards; the top follows the roof slope. */
@@ -158,10 +167,11 @@ function doors(b, k) {
       b.begin(template(i ? 'Door leaf right {w} × {h}' : 'Door leaf left {w} × {h}', { w: Math.round(c - a), h: Math.round(z1 - z0) }), 'boards with a frame and braces outside');
       const { yF, zK, ks } = framedDoor(A, { u0: a, u1: c, z0, z1, v: 0, size: '20x95', boards: distribution(a, c, 95, 3, 'equal').map((q) => [q.a0, q.a1]), ks: 95, hingeLeft: i === 0, hingeExplanation: 'on the casing; one carriage bolt per leaf through the door, so the hinge cannot be unscrewed' });
       const zm = zK[1] + ks / 2;
+      for (const z of zK) b.bolt({ pos: A.p(i ? c - 47 : a + 47, yF, z + ks / 2), dir: A.d(0, 1, 0), clamp: 2 * TB, d: 8, label: 'hinge–door leaf (nut inside)' });
       if (i === 0) for (const z of [z0 + 90, z1 - 90]) b.hardware({ id: 'towerBolt', pos: A.p(c - 40, 0, z), n: A.d(0, 1, 0), as: A.d(0, 0, 1), size: [100, 30, 12], label: 'sliding bolt', explanation: 'inside the fixed leaf: top into the header, bottom into a hole in the paving' });
       else {
         b.hardware({ id: 'hasp', pos: A.p(a, yF, zm), n: A.d(0, -1, 0), as: A.d(1, 0, 0), size: [110, 35, 4], label: 'hasp', explanation: 'across the two leaves, screws covered when shut' });
-        b.hardware({ id: 'pullHandle', pos: A.p(a + 48, yF, zm - 250), n: A.d(0, -1, 0), as: A.d(0, 0, 1), size: [140, 30, 30], label: 'door handle' });
+        b.hardware({ id: 'pullHandle', pos: A.p(a + 48, yF, zm + 130), n: A.d(0, -1, 0), as: A.d(0, 0, 1), size: [140, 30, 30], label: 'door handle' });
         b.article('padlock', 1, 'for the hasp');
       }
       b.end();
@@ -176,7 +186,7 @@ function floorAnchor(b, k) {
   b.cladding({ name: 'Concrete footing (top, rest in the ground)', poly, n: [0, 0, 1], as: [1, 0, 0], t: 100, colour: '#b9b6ae' });
   b.cladding({ name: 'Floor anchor', poly: [[-70, y - 15, 0], [70, y - 15, 0], [45, y - 15, 70], [-45, y - 15, 70]], n: [0, 1, 0], as: [1, 0, 0], t: 30, colour: '#5a5e63', kg: 1 });
   b.article('floorAnchor', 1, 'screwed with its security screws or cast into its own footing');
-  b.article('concreteFooting', 1, 'for the floor anchor');
+  b.article('concreteBag', 4, 'footing of the floor anchor: a hole Ø 300, 500 mm deep');
 }
 
 function report(b, p, k, r, leaf) {
@@ -185,6 +195,7 @@ function report(b, p, k, r, leaf) {
   b.bending({ name: 'Header over the doors (snow)', L: span, t: hh, w: S, n: nh, P: 0.625 * qh * span, duration: 'medium', consequence: 'high' });
   const wind = Math.round(WIND_QP.garden * 1000 * 1.1 * ((2 * (X + TB) * top) / 1e6));
   b.tilt({ name: 'wind on the doors (garden)', P: wind, armLoad: top / 2, armWeight: Y, extraKg: 4 * 60, advice: 'Heavier footings.' });
+  b.infoLine('Wind bracing', `crossed straps 40 × 2 on the rear wall and both side walls; the roof boards carry the wind on a side (${((1.5 * WIND_QP.garden * 1.1 * 2 * (Y + TB) * top) / 2e6).toFixed(1)} kN at the top) from the open front to them`);
   reportPermit(b, { m2: area, ridge: top });
   b.infoLine('Outside dimension (W × D × H)', `${Math.round(r.width)} × ${Math.round(r.depth)} × ${Math.round(top)} mm`);
   b.infoLine('Inside (W × D)', `${k.inside} × ${k.deep} mm, ${Math.round(zF - S - ZW)} mm high at the doors, ${Math.round(zR(Y - S))} mm at the back`);
@@ -202,9 +213,9 @@ function report(b, p, k, r, leaf) {
   b.text('side', [0, 0, zR(0) + 220], `${PITCH}°`);
   b.step('Set out the shed, cast the footings with the ground anchors set where the studs will stand, and the footing of the floor anchor, and lay paving or gravel.');
   b.step('Lay the sills level on the footings and check the diagonals.');
-  b.step('Build the four frames flat. Stand them on the sills, screw the corners together, the bottom rails to the sills and the ground anchors to sill, rail and stud.');
+  b.step('Build the four frames flat. Stand them on the sills, screw the corners together, the bottom rails to the sills and the ground anchors to sill, rail and stud. Check the diagonals, then nail the straps crosswise on the inside of rear and side walls and pull them tight.');
   b.step('Lay the rafters on front and rear wall, screw them down, fit the blocking and the mesh. Board the walls from the inside, sides last: they are also screwed into the end rafters.');
-  b.step('Screw the roof boards, nail on the covering and drip edges and fit fascias and bargeboards.');
+  b.step('Screw the roof boards with two screws on every rafter (they keep the front square), nail on the covering and drip edges and fit fascias and bargeboards.');
   b.step('Build the doors flat, hang them on the casing, fit bolts, hasp and handle and mount the floor anchor. Paint before the bikes move in.');
 }
 
@@ -225,6 +236,7 @@ export default {
     frontRear(b, k);
     for (const s of [-1, 1]) sideFrame(b, k, s);
     anchors(b, k);
+    straps(b, k);
     const r = roof(b, p, k);
     const leaf = doors(b, k);
     floorAnchor(b, k);

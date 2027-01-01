@@ -1,5 +1,6 @@
 // Fruit and brassica cage: posts on footings with a flat top plate, cross beams and knee braces, net on walls and roof, and a
 // door. Wind on the net is carried by the posts; the roof net comes off before the snow.
+import { footings } from '../../blocks/footings.js';
 import { knee } from '../../blocks/brace.js';
 import { greenhouseDoor } from '../../blocks/door.js';
 import { WOOD_OUTSIDE, finishParameter, fixMatParameter, number, speciesParameter, windParameter, WIND_QP } from '../../blocks/parameters.js';
@@ -69,14 +70,14 @@ function posts({ b, xs, ys, zP, dl, X }) {
   const post = (x, y, remark) => {
     b.block({ name: 'Post', section: '95x95', min: [x - P / 2, y - P / 2, SHOE], max: [x + P / 2, y + P / 2, zP], ...(remark ? { remark } : {}) });
     b.hardware({ id: 'postShoe96', pos: [x, y, SHOE], n: [0, 0, -1], as: [1, 0, 0], size: [95, 95, 6], colour: '#555', label: 'post base', explanation: 'with the anchor rod in the wet concrete footing, post 50 mm above ground' });
-    b.article('concreteFooting', 1, 'one per post, to below the frost line');
+    footings(b, 1, { N: 1 });
   };
   for (const x of xs) for (const y of ys) post(x, y);
   // lock post of the door, under the first cross beam
   const yl = dl + 1 + DOOR + 3;
   b.block({ name: 'Lock post', section: '95x95', min: [-X, yl, SHOE], max: [-X + P, yl + P, zP - BH], remark: 'under the cross beam, takes the latch of the door' });
   b.hardware({ id: 'postShoe96', pos: [-X + P / 2, yl + P / 2, SHOE], n: [0, 0, -1], as: [1, 0, 0], size: [95, 95, 6], colour: '#555', label: 'post base', explanation: 'with the anchor rod in the wet concrete footing, post 50 mm above ground' });
-  b.article('concreteFooting', 1, 'one per post, to below the frost line');
+  footings(b, 1, { N: 1 });
 }
 
 /** Flat plates 45 × 95 over every row of posts, in lengths with joints over a post. */

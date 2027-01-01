@@ -23,7 +23,7 @@ export default {
     const z0 = pz + 35 - SLIDE;
     A.block('Slide', '21x69', [-GAP, -HALF, z0], [GAP, HALF, pz + 35], { remark: 'round over the top; wax it' });
     b.hole({ pos: [-GAP, 0, z0 + 50], dir: [1, 0, 0], d: 9, L: T, to: [-GAP, 0, z0 + 470], label: 'slot 9 mm in the slide' });
-    b.bolt({ pos: A.p(-GAP - T, 0, KNOB), dir: [1, 0, 0], clamp: 3 * T, d: 8, label: 'stiles–slide' });
+    b.bolt({ pos: A.p(-GAP - T, 0, KNOB), dir: [1, 0, 0], clamp: 3 * T, d: 8, nut: false, label: 'stiles–slide' });
     knob(b, [GAP + T, 0, KNOB], 'clamps the slide: sets the height');
     desk(p, b, pz);
     b.tilt({ name: 'bump of 1.2 kg against the top of the desk', P: 12, armLoad: pz + 130, armWeight: R * 0.92, extraKg: 1, advice: 'Set the desk lower.' });
@@ -55,7 +55,7 @@ function foot(b, A, R) {
 }
 
 function column(b, A) {
-  const zs = [90, 190];
+  const zs = [125, 200];                                  // above the tips of the screws through the foot
   b.begin('Column', 'two stiles with a spacer between them at the bottom');
   for (const s of [-1, 1]) A.block('Stile', '21x69', [s * GAP, -HALF, BASE], [s * (GAP + T), HALF, TOP], { visible: 'front' });
   A.block('Spacer', '21x69', [-GAP, -HALF, BASE], [GAP, HALF, BASE + 200]);
@@ -85,7 +85,7 @@ function desk(p, b, pz) {
   A.part('Music ledge', '21x43', [[-X, v0, w3], [X, v0, w3], [X, v0, w3 + 43], [-X, v0, w3 + 43]], [0, 1, 0], [1, 0, 0], { visible: 'upper', remark: 'round over the front edge' });
   for (const f of [-0.85, -0.3, 0.3, 0.85]) A.screw([f * X, v0 + T / 2, w2], [0, 0, 1], { through: DESK, receive: 43, insertion: 25, type: 'woodScrew', label: 'desk–music ledge (from behind, + glue)' });
   b.glue(2);
-  b.bolt({ pos: A.p(-GAP - T, 0, 0), dir: [1, 0, 0], clamp: 3 * T, d: 8, label: 'cheeks–slide (tilts)' });
+  b.bolt({ pos: A.p(-GAP - T, 0, 0), dir: [1, 0, 0], clamp: 3 * T, d: 8, nut: false, label: 'cheeks–slide (tilts)' });
   knob(b, A.p(GAP + T, 0, 0), 'clamps the cheeks: sets the tilt');
   b.end();
   b.cladding({ name: 'Sheet music', poly: [[-212, v0 + T + 1], [212, v0 + T + 1], [212, v0 + T + 298], [-212, v0 + T + 298]].map(([u, v]) => A.p(u * Math.min(1, (X - 10) / 212), v, w3)), n: A.d(0, 0, 1), as: [1, 0, 0], t: 1, colour: '#f6f4ec', kg: 0 });

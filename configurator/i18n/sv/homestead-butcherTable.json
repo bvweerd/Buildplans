@@ -8,7 +8,6 @@
 "Bolt the two posts to the end rails, bolt the beams on both sides and the blocks with the eyes between them.":"Bulta fast de två stolparna i gavelreglarna och bulta balkarna på båda sidor med öglornas klossar emellan.",
 "Bolt them, screw the end rails on and check the diagonals.":"Bulta ihop dem, skruva på gavelreglarna och kontrollera diagonalerna.",
 "Fix the frame to a wall or ceiling when animals are hoisted with a winch: it is calculated for a carcass that hangs still.":"Fäst ställningen i vägg eller tak när djur hissas med vinsch: den är beräknad för en slaktkropp som hänger still.",
-"Glue the top boards with waterproof glue (D{0}), plane them flat and screw the top on from below.":"Limma skivans brädor med vattenfast lim (D{0}), hyvla dem plana och skruva fast skivan underifrån.",
 "Height of the hanging eyes":"Höjd på lyftöglorna",
 "Leave the top bare.":"Lämna skivan obehandlad.",
 "Meat has to cool to {0} °C within a day and stay cold: work in a cool room or in winter.":"Kött måste kylas till {0} °C inom ett dygn och hållas kallt: arbeta i ett svalt rum eller på vintern.",
@@ -30,8 +29,12 @@
 "screwed on from below through the bearers":"skruvad underifrån genom bärreglarna",
 "two posts with a beam on both sides":"två stolpar med en balk på båda sidor",
 "Bearers under the top":"Bärreglar under skivan",
-"screws {0} × {1} in pre-drilled holes":"skruvar {0} × {1} i förborrade hål",
-"Screw the top on from below.":"Skruva fast skivan underifrån.",
 "three quarters":"trekvarts storlek",
 "boards screwed on from below through the bearers":"brädor skruvade underifrån genom bärreglarna",
-"Leave the top bare":"Lämna skivan obehandlad"}
+"Leave the top bare":"Lämna skivan obehandlad",
+"shank of {0} mm":"skaft på {0} mm",
+"Solid table for cutting up game, a pig or a lamb, with a frame above it to hang the carcass or the quarters at working height while you skin and bone.":"Kraftigt bord för att stycka vilt, en gris eller ett lamm, med en ram ovanför där slaktkroppen eller styckningsdelarna hänger på arbetshöjd medan du flår och benar ur.",
+"Drill the holes in the bearers Ø{0}":"Borra hålen i bärreglarna Ø{0}",
+"Glue the top boards with waterproof glue (D{0}), plane them flat.":"Limma skivans brädor med vattenfast lim (D{0}) och hyvla dem plana.",
+"round in the middle, and as slots from front to rear (two holes side by side, cut out between them) where they are more than {0} mm from the middle.":"runda i mitten, och som spår framifrån och bakåt (två hål bredvid varandra, utsågade emellan) där de sitter mer än {0} mm från mitten.",
+"Screw the top on from below with a washer under every head in a slot: the glued top swells and shrinks several millimetres and must be able to slide.":"Skruva fast skivan underifrån med en bricka under varje skalle i ett spår: den limmade skivan sväller och krymper flera millimeter och måste kunna glida."}

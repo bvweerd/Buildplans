@@ -26,6 +26,7 @@ export default {
     roundShape(b, 'Bucket', [0, 60, B.zb + 2], 2, 140, 260, '#5d6b62');
     roundShape(b, 'Urine can', [-X + 21 + 50 + 45, -Y + 110, B.zb + 2], 2, 50, 200, '#e8ebee');
     b.article('separatingInsert', 1, 'in the opening of the seat; the hose to the can falls all the way');
+    b.article('urineCan', 1, 'in the box beside the bucket; a second one saves a walk');
     b.article('latrineContainer', 2, 'one in use, one that rests with its lid on');
     if (p.fan) {
       b.hole({ pos: [X, Y - 130, H - 90], dir: [-1, 0, 0], d: 110, L: T, label: 'vent pipe Ø110' });
@@ -33,6 +34,7 @@ export default {
       roundShape(b, 'Vent pipe Ø110', [X + 125, Y - 130, H - 145], 2, 55, 700, '#d9dcde');
       b.article('ventPipe110', 1, 'from the box through the wall or roof, outside with a cap and mesh');
       b.article('ventFan12', 1, 'in the pipe; runs all the time and uses ± 2 W');
+      b.article('powerSupply12', 1, 'for the fan; in a dry place outside the box, or take 12 V from a battery with a solar panel');
     }
     b.bending({ name: 'Seat board (150 kg)', L: 2 * B.yi, t: T, w: 100, n: 2, P: 1100, limit: 100 });
     b.infoLine('Outside dimension (W × D × H)', `${p.width} × ${2 * Y + OVER} × ${p.seatHeight} mm`);
@@ -48,7 +50,7 @@ export default {
     b.step('Screw the ends between them and the bottom boards on from below. Saw the hole for the vent pipe.');
     b.step('Lay the seat boards on the four ledges and screw them on from below. Saw the opening after the drawing of your own insert, round its edge and sand it well.');
     b.step('Oil everything three times, inside too. Hang the seat on its two hinges.');
-    b.step('Fit the insert with sealant, lead the hose to the can and the pipe outside. Test the draught with a smoking match: the smoke must go down.');
+    b.step('Fit the insert with sealant, lead the hose to the can and the pipe outside. Put the fan in the pipe and its adapter in a dry socket. Test the draught with a smoking match: the smoke must go down.');
   },
 };
 

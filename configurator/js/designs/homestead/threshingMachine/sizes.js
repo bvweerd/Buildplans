@@ -31,7 +31,7 @@ export function sizes(p) {
     fans: Math.max(157, XI / 2),
     // opening for the grain in the floor of the channel, and the feed and straw openings
     drop: [-70, 150], feed: [-XI, -XI + IN], straw: [XI - OUT, XI],
-    midRail: slot + 11,
+    midRail: slot + 11, endRail: slot - 2,                 // the right end rail stays 7 mm below the lowest bars, which slide in over it
   };
 }
 

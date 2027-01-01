@@ -19,7 +19,7 @@ export default {
     // 0.05 m² per chick up to six weeks, length to depth 1.6
     const m2 = Math.max(0.4, p.chicks * 0.05), D = Math.round(Math.sqrt(m2 / 1.6) * 100) * 10 + 42, L = Math.round((m2 * 1e6) / (D - 42) / 10) * 10 + 42, X = L / 2, Y = D / 2, A = axes(b);
     b.begin('Box', 'boards screwed from the inside through the posts, bottom from below');
-    const B = boardBox(A, { X, Y, z0: 0, H: p.height, size: p.board, mid: L > 1000 ? 1 : 0 });
+    const B = boardBox(A, { X, Y, z0: 0, H: p.height, size: p.board, mid: L > 1000 ? 1 : 0, low: 25 });
     b.end();
     const top = meshLid(A, { X, Y, z: B.top, xi: B.xi, yi: B.yi });
     boxShape(b, 'Heating plate (not included)', [-B.xi + 60, -Math.min(150, B.yi - 60), B.zb + 120], [-B.xi + 60 + Math.min(400, B.xi - 80), Math.min(150, B.yi - 60), B.zb + 145], '#d9b23a');
@@ -35,7 +35,7 @@ export default {
     b.size('side', [0, -Y, 0], [0, Y, 0], 'h', 'lower', 0);
     b.step('Screw the long boards on their posts from the inside, flat on the table.');
     b.step('Screw the ends between them and the bottom boards on from below.');
-    b.step('Glue and screw the lid frame, staple the mesh on it from below and screw the guide laths under it.');
+    b.step('Glue and screw the lid frame, staple the mesh on it from below. The two cross pieces drop inside the walls: try it on the rim, then fit the hooks.');
     b.step('Test the heating plate for a day with a thermometer before the chicks arrive.');
   },
 };

@@ -4,8 +4,10 @@ import { WOOD_OUTSIDE, finishParameter, fixMatParameter, number } from '../../bl
 import { boxShape } from '../../blocks/roundShape.js';
 import { reportPreliminary } from '../../blocks/permit.js';
 import { evenLaths } from '../../blocks/postBox.js';
+import { footing } from '../../core/loads.js';
 
 const P = 95, B = 45, BH = 145, DT = 45, TANK = { x: 1200, y: 1000, h: 1160, kg: 1065 };
+const HOLD = 100, FOOT = footing({ N: 6, U: 0.88, depth: 0.6 });   // 100 kg (concrete and the soil on its foot) under every post
 const XP = 475, YP = 400;                                  // centre of the posts
 
 export default {
@@ -37,7 +39,8 @@ export default {
     }
     b.end();
     boxShape(b, 'Tank 1000 litres (not included)', [-TANK.x / 2, -TANK.y / 2, H + 1], [TANK.x / 2, TANK.y / 2, H + TANK.h], '#dfe6ea', { seeThrough: 0.5 });
-    b.article('concreteFooting', 4, 'one under every post, down to the frost-free depth, at least 100 kg each: they hold the tower in a storm');
+    b.article('concreteFooting', 4, 'one under every post, 600 deep or down to the frost-free depth');
+    b.article('concreteBag', 4 * (FOOT.bags - 2), `for a cast foot ${FOOT.side} × ${FOOT.side} × 100 under every form tube: with the soil on it ${HOLD} kg per post, against a storm`);
     b.article('hiveStrap', 2, 'over the tank, round the beams');
     report(p, b, { H, X, Y, n: u.length });
   },
@@ -64,7 +67,7 @@ function report(p, b, { H, X, Y, n }) {
   b.bending({ name: 'Deck boards (full tank)', L: 2 * YP - P, t: DT, w: 95, n: n - 1, P: 0.625 * N, duration: 'long' });
   b.bending({ name: 'Beams (full tank)', L: 2 * XP, t: BH, w: B, n: 4, P: 0.625 * N, duration: 'long' });
   const wind = Math.round(0.55e-3 * 1.3 * TANK.x * TANK.h);
-  b.tilt({ name: 'storm against the tank, a third full, posts bolted to the footings', P: wind, armLoad: H + TANK.h / 2, armWeight: YP, extraKg: 330 + 4 * 100 });
+  b.tilt({ name: 'storm against the tank, a third full, posts bolted to the footings', P: wind, armLoad: H + TANK.h / 2, armWeight: YP, extraKg: 330 + 4 * HOLD });
   b.infoLine('Weight', `full tank ± ${TANK.kg} kg, ± ${Math.round((TANK.kg + 150) / 4)} kg per post`);
   b.infoLine('Water pressure at the tap', `± ${(H / 10000).toFixed(2)} bar at the bottom of the tank, ${((H + 1000) / 10000).toFixed(2)} bar when full`);
   b.infoLine('Outside dimension (W × D × H)', `${2 * X} × ${2 * Y + 20} × ${H} mm, with tank ${H + TANK.h} mm`);
@@ -78,7 +81,7 @@ function report(p, b, { H, X, Y, n }) {
   b.size('front', [-XP, 0, 0], [XP, 0, 0], 'h', 'lower', 1);
   b.size('side', [0, -YP, 0], [0, YP, 0], 'h', 'lower', 1);
   b.size('side', [0, -Y - 10, 0], [0, Y + 10, 0], 'h', 'lower', 0);
-  b.step('Cast the four footings with the post bases, exactly square and level. Let the concrete harden for a week.');
+  b.step(`Dig four holes ${FOOT.side} × ${FOOT.side}, 600 deep or down to the frost-free depth. Pour a foot 100 mm thick over the whole bottom, set the form tube ø200 in the wet concrete and fill it in the same go. Set the post bases in it, exactly square and level, and tamp the soil back in layers on the foot: it helps to hold the tower. Let the concrete harden for a week.`);
   b.step('Clamp two posts and their two beams together on trestles, drill the holes in one go and bolt them. Make the second frame the same.');
   b.step('Stand both frames in the post bases, plumb them and bolt the braces on all four sides.');
   b.step('Screw the deck boards on; they tie the two frames together.');

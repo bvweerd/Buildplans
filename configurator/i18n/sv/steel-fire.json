@@ -30,7 +30,6 @@
 "Grind the mill scale, oil and any paint off to bare metal for {0} mm beside every weld.":"Slipa bort glödskal, olja och färg till ren metall {0} mm intill varje svets.",
 "hole Ø{0} for the chain":"hål Ø{0} för kedjan",
 "hole Ø{0} for the floor anchor":"hål Ø{0} för golvankaret",
-"hole Ø{0} for the wall screw":"hål Ø{0} för väggskruven",
 "hook it in another link to raise the grate":"haka i en annan länk för att höja gallret",
 "in the open ends of the tubes":"i rörens öppna ändar",
 "it always stands firm.":"står alltid stadigt.",
@@ -58,7 +57,6 @@
 "three legs under the head plate at {0}°":"tre ben under topplattan i {0}°",
 "Turn the tripod over":"Vänd på stativet",
 "under the head plate":"under topplattan",
-"under the screw heads in the slots":"under skruvskallarna i de avlånga hålen",
 "washer under the head":"bricka under skallen",
 "Weld both hoops flat on the floor with a square in the corner, then the grid in the lower one.":"Svetsa båda ramarna plant på golvet med en vinkelhake i hörnet, sedan gallret i den nedre.",
 "Weld outdoors or with good ventilation, away from timber, sawdust and solvents, with a mask, gloves and cotton clothes.":"Svetsa utomhus eller med god ventilation, långt från trä, sågspån och lösningsmedel, med svetshjälm, handskar och bomullskläder.",
@@ -79,4 +77,6 @@
 "Three legs welded under a steel plate, with a grate on chains above the fire: hook it in a higher or lower link for more or less heat.":"Tre ben svetsade under en stålplatta, med ett galler i kedjor över elden: haka i en högre eller lägre länk för mindre eller mer värme.",
 "at most {0} kg on the grate":"högst {0} kg på gallret",
 "adult of {0} kg swinging":"vuxen på {0} kg som gungar",
-"to practise":"för träning"}
+"to practise":"för träning",
+"no galvanised chain above a fire":"ingen förzinkad kedja över en eld",
+"through the hole in the grate":"genom hålet i gallret"}

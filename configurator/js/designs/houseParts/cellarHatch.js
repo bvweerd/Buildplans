@@ -57,13 +57,13 @@ function leaf({ b, A, X, Y, cold, zl }) {
   const x0 = -X + GAP, x1 = X - GAP, y0 = -Y + GAP, y1 = Y - GAP, rows = distributeBoards(y0, y1, BW, 0, 60);
   // ledges clear of the side laths, close enough for a heavy foot on one board
   const a = -X + 28 + 6, e = X - 28 - 6 - S, n = Math.max(1, Math.ceil((e - a) / 300)), xs = Array.from({ length: n + 1 }, (_, i) => a + (i * (e - a)) / n);
-  for (const x of xs) A.block('Ledge', '45x95', [x, y0 + 1, zl], [x + S, y1 - 1, -T], { remark: 'on edge; both ends rest on the bearers' });
+  for (const x of xs) A.block('Ledge', '45x95', [x, y0 + 15, zl], [x + S, y1 - 1, -T], { remark: 'on edge; both ends rest on the bearers, the front end 18 mm clear of the ring so the leaf can turn' });
   for (const [i, r] of rows.entries()) {
     A.block('Hatch board', '25x137', [x0, r.a0, -T], [x1, r.a1, 0], { groups: ['tongueGroove'], rip: r.rip, ripCuts: r.rip ? 1 : 0, visible: 'upper', remark: i === 0 || i === rows.length - 1 ? 'plane the tongue or groove off the outer edge; bevel that edge 3° inwards' : 'same boards as the floor, in the same direction' });
     // slotted cleats would be hidden too; here short screws at a slant through the side of the ledge
     for (const [j, x] of xs.entries()) for (const d of [-1, 1]) {
       const q = Math.min(Math.max((r.a0 + r.a1) / 2 + d * ((r.a1 - r.a0) / 2 - 28), y0 + 20), y1 - 20), s = j === n ? -1 : 1;
-      b.screw({ pos: A.p(x + (s > 0 ? 0 : S) + s * 14, q, -T - 24), dir: [0, 0, 1], through: 24, receive: T, insertion: 18, type: 'woodScrew', label: 'ledge–hatch board (from below, in a hole Ø12)' });
+      b.screw({ pos: A.p(x + (s > 0 ? 0 : S) + s * 14, q, -T - 24), dir: [0, 0, 1], through: 24, receive: T, insertion: 18, type: 'woodScrew', label: 'ledge–hatch board (from below, in a hole Ø12, + glue on the middle of the board)' });
     }
   }
   const sum = (2 * X * 2 * Y * T + xs.length * S * LH * 2 * Y) / 1e9 * 480;
@@ -87,7 +87,7 @@ function leaf({ b, A, X, Y, cold, zl }) {
 
 function fittings({ b, X, Y }) {
   const at = X > 450 ? [-X + 130, 0, X - 130] : [-X + 130, X - 130];
-  for (const x of at) hinge(b, { pos: [x, Y - 18 - GAP, 0], n: [0, 0, 1], as: [1, 0, 0], hingeAxis: [1, 0, 0], explanation: 'let in flush, over the rear joint: one leaf in the hatch, the other in the ring; screws 4.5 × 40' });
+  for (const x of at) hinge(b, { pos: [x, Y - 18 - GAP, 0], n: [0, 0, 1], as: [1, 0, 0], hingeAxis: [1, 0, 0], pin: [x, Y - GAP / 2, 0], explanation: 'let in flush, over the rear joint: one leaf in the hatch, the other in the ring; screws 4.5 × 40' });
   b.hardware({ id: 'liftRing', pos: [0, -Y + 75, 0], n: [0, 0, 1], as: [1, 0, 0], size: [90, 65, 3], colour: '#8f8f8f', label: 'flush lifting ring (handle)', explanation: 'let in flush near the front, bolted through the board' });
   for (const s of [-1, 1]) b.hardware({ id: 'hatchStay', pos: [s * (X - 28), 0, -T - 24], n: [-s, 0, 0], as: [0, 1, 0], size: [260, 18, 5], label: 'locking stay', explanation: 'one on each side, between the ring and the outer ledge: locks by itself when the hatch stands open at 95–100°' });
 }
@@ -111,7 +111,7 @@ function summary({ b, X, Y, cold }) {
   b.message('info', 'Not for a well, a cistern or a pit with water: those need a locked, child-proof cover. See the well house.');
   b.step(`Check the hole in the floor: ${2 * x} × ${2 * y} mm, square and with a trimmer or joist on all four sides.`);
   b.step('Screw the ring together, check the diagonals, glue and screw the bearers and side laths in it. Set it in the hole flush with the floor and screw it to the joists and trimmers.');
-  b.step(`Lay the boards for the leaf upside down on a flat floor, tight together. Screw the ledges on from below: drill a hole Ø12 to 24 mm under the boards for every screw, so short screws reach.${cold ? ' Fit the insulation between the ledges and stick the draught strip on the bearers.' : ''}`);
+  b.step(`Lay the boards for the leaf upside down on a flat floor, tight together. Put a dab of glue under the middle of every board and screw the ledges on from below: drill a hole Ø12 to 24 mm under the boards for every screw, so short screws reach.${cold ? ' Fit the insulation between the ledges and stick the draught strip on the bearers.' : ''}`);
   b.step('Lay the leaf in the ring with 3 mm all round. Let the hinges and the lifting ring in until nothing sticks out, then screw them on.');
   b.step('Open the leaf to just past upright, fit both stays and try them ten times with weight on the leaf before you use the stair.');
   b.step('Sand the leaf together with the floor and finish both in the same way.');

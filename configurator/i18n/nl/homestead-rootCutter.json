@@ -1,7 +1,9 @@
 {"bolted through the board":"met bouten door de plank",
 "layers of {0} and {1} boards":"lagen van {0} en {1} planken",
 "Wash your hands":"Was je handen",
+"Fix the cage to the shaft with the two hubs, lower it into the drum and bolt the bridge over it.":"Zet de kooi met de twee naven vast op de as, laat hem in het vat zakken en bout de brug erover.",
 "Pusher":"Aandrukker",
+"Slide the shaft through both ends and the drum, fix the hubs and screw the bearings on the outside.":"Schuif de as door beide kopkanten en de trommel, zet de naven vast en schroef de lagers aan de buitenkant.",
 "on the end of the shaft":"op het eind van de as",
 "pusher board":"plank aandrukker",
 "pusher grip":"greep aandrukker",
@@ -100,8 +102,10 @@
 "Try it with {0} kg first.":"Probeer het eerst met {0} kg.",
 "washer on both sides":"ring aan beide kanten",
 "the knuckle proud":"de knoop steekt uit",
+"Level the plinth first with thin slips.":"Stel eerst de plint waterpas met dunne wigjes.",
 "pusher ear":"duwplaatoor",
 "Pusher ear":"Duwplaatoor",
 "boards on the rails":"planken op de regels",
 "eight-sided {0} × {1}":"achtkantig {0} × {1}",
-"flush with the rear":"gelijk met de achterkant"}
+"flush with the rear":"gelijk met de achterkant",
+"with a washer on both sides":"met een ring aan beide kanten"}

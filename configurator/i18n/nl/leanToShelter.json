@@ -15,7 +15,6 @@
 "ask the rescue service about your place":"vraag de brandweer naar jouw plek",
 "bearers bolted to the posts":"liggers met bouten aan de palen",
 "Bolt the floor bearers to the posts and set their legs under them.":"Bout de vloerliggers aan de palen en zet hun poten eronder.",
-"bottom at least {0} × {1} mm":"onderkant minstens {0} × {1} mm",
 "bottom rails and two braces between the rear posts":"onderregels en twee schoren tussen de achterste palen",
 "Calculated for snow and for wind under the roof.":"Berekend op sneeuw en op wind onder het dak.",
 "choose a higher front or less depth.":"kies een hogere voorkant of minder diepte.",
@@ -80,6 +79,7 @@
 "You need the landowner's permission.":"Je hebt toestemming van de grondeigenaar nodig.",
 "on top of the posts":"boven op de palen",
 "two planks on edge":"twee balken op hun kant",
+"Uplift: the wind blows in at the open front and lifts the roof with up to {U} kN per post. Post bases, brackets and base plates on the footings hold it down: fill the holes with the base plate at the bottom and ram the soil on it in layers. A loose tube of concrete is too light ({kg} kg needed).":"Opwaaien: de wind blaast de open voorkant in en tilt het dak op met tot {U} kN per paal. Paalvoeten, hoekijzers en voetplaten onder de poeren houden het tegen: vul de gaten met de voetplaat onderin en stamp de grond er in lagen op. Een losse betonbuis is te licht ({kg} kg nodig).",
 "walls double clad":"wanden dubbel bekleed",
 "walls single clad":"wanden enkel bekleed",
 "wind under the roof {0} kN up":"wind onder het dak {0} kN omhoog",
@@ -90,4 +90,6 @@
 "It weighs {0} kg":"Het weegt {0} kg",
 "up to {0} mm thick and {1} mm long":"tot {0} mm dik en {1} mm lang",
 "Front of the opening":"Voorkant van de opening",
-"about {0} mm per person":"ongeveer {0} mm per persoon"}
+"about {0} mm per person":"ongeveer {0} mm per persoon",
+"wind blows in at the front and lifts the roof: {0} kN on a front post, so its footing with the soil on it weighs at least {1} kg: a foot of at least {2} × {3} mm, cast in one with the tube":"wind waait aan de voorkant naar binnen en tilt het dak op: {0} kN op een voorpaal, dus de poer met de grond erop weegt minstens {1} kg: een voet van minstens {2} × {3} mm, in één geheel met de koker gestort",
+"Lay the joists on the bearers, screw the floor boards on with {0} mm between them and close the front with the seat board; cover the floor until the roof is on.":"Leg de vloerbalken op de dragers, schroef de vloerplanken erop met {0} mm ertussen en sluit de voorkant met de zitplank; dek de vloer af tot het dak erop ligt."}

@@ -70,7 +70,7 @@ export function slats(b, { at, size, a, c, gap, z0, z1, rails, screw }) {
 /** Front: two posts, rails behind the slats, head rail above the air slot. */
 function front(b, k) {
   const { p, A, head, xi, X, yF, zS, zHead, zP, zb, ts } = k;
-  b.begin('Front', 'two posts with rails, slats screwed on from behind; open below and above the slats');
+  b.begin('Front', 'two posts with rails, slats screwed on from behind; open below and above the slats', { together: ['Front post', 'Front rail', 'Front head rail'] });
   for (const x of [-X, xi]) A.block('Front post', '45x45', [x, yF, 0], [x + POST, yF + POST, zP]);
   const yr = yF + ts, rows = [zb, zS - 69];
   for (const z of rows) rail(b, A, 'Front rail', '21x69', [-xi, yr, z], [xi, yr + 21, z + 69], 'x');
@@ -132,8 +132,9 @@ function finish(b, k) {
   const need = 0.7 * p.radiatorWidth * p.radiatorDepth, below = open * zb, above = open * p.airAbove, cm2 = (v) => Math.round(v / 100);
   if (Math.min(below, above) < need) b.message('warning', `The ${above <= below ? 'air slot at the top' : 'opening below'} (${cm2(Math.min(below, above))} cm²) is small for this radiator (± ${cm2(need)} cm² wanted): the room gets less heat. Make the opening higher.`);
   b.bending({ name: 'Head rail under the top (leaning with 50 kg)', L: open, t: HEAD, w: 45, n: 2, P: 500 });
-  b.message('warning', 'Fix the cover to the wall with the 2 angle brackets under the top: it is shallow, and children climb on it.');
-  b.wallAnchor({ side: 1, explanation: 'anchor the cover to the wall' });
+  b.message('warning', 'Fix the cover to the wall with the two angle brackets under the ends of the top: it is shallow, and children climb on it.');
+  // on the ends of the rear head rail: behind the radiator a drill does not reach
+  for (const s of [-1, 1]) b.angleBracket({ c: [s * X, yW, zHead + HEAD / 2], nA: [s, 0, 0], nB: [0, -1, 0], explanation: 'anchor the cover to the wall, on the end of the rear head rail', id: 'bracket40', leg: 40, wide: 20 });
   b.message('info', p.valve === 'none' ? 'Without a cover the radiator always gives a little more heat: keep both openings free of dust and curtains.' : 'A thermostat behind a cover measures warm air and closes too early: that side stays open; better still is a thermostat with a remote sensor outside the cover.');
   b.message('info', 'Electric radiators: only cover them when the manufacturer allows it (fire hazard).');
   b.size('front', [-X - OV, 0, H], [X + OV, 0, H], 'h', 'upper', 0);
@@ -150,5 +151,5 @@ function finish(b, k) {
   b.step('Screw the slats on from behind with spacers of the same width, flush with the underside of the lower rail.');
   b.step('Glue the side rails between front and rear posts, set the rear head rail with dowels on the rear posts and screw on the side slats from inside.');
   b.step(HEAD > 45 ? 'Glue the top from boards and sand it flat. Glue and screw the corner cleats to the head rails, flush with the top edge, and screw the top on from below through the cleats.' : 'Glue the top from boards, sand it flat and screw it on from below through the head rails.');
-  b.step('Finish everything before you put it up, with a finish that can take heat. Slide the cover over the radiator and screw the brackets under the rear head rail to the wall; loosen them to bleed or paint the radiator.');
+  b.step('Finish everything before you put it up, with a finish that can take heat. Slide the cover over the radiator and screw the brackets at the ends of the rear head rail to the wall; loosen them to bleed or paint the radiator.');
 }

@@ -179,8 +179,8 @@ function lowerBoard(p, b, k) {
     // corner cleat (pine 21 × 33) against the inside of every long bottom rail, between the short rails: the shelf boards from below through the cleat –
     // no 100 mm through the rail; also against the inside of the short bottom rails, between the cleats of the long rails
     const yK = Y - tr - CORNER_CLEAT.inside.b - 2;
-    const hbK = [1, -1].map((sx) => /** @type {[number, ReturnType<typeof cornerCleat>]} */ ([sx, cornerCleat(axes(b, { u: [0, 1, 0], v: [1, 0, 0] }), { name: 'Short bottom rail corner cleat', u0: -yK, u1: yK, v: sx * xInner, side: -sx, z: zTop, outside: false, receive: tr, label: 'corner cleat–bottom rail (+ glue)' })]));
     const hbs = [1, -1].map((sy) => cornerCleat(axes(b), { name: 'Bottom rail corner cleat', u0: -xInner, u1: xInner, v: sy * (Y - tr), side: -sy, z: zTop, outside: false, receive: tr, label: 'corner cleat–bottom rail (+ glue)' }));
+    const hbK = [1, -1].map((sx) => /** @type {[number, ReturnType<typeof cornerCleat>]} */ ([sx, cornerCleat(axes(b, { u: [0, 1, 0], v: [1, 0, 0] }), { name: 'Short bottom rail corner cleat', u0: -yK, u1: yK, v: sx * xInner, side: -sx, z: zTop, outside: false, receive: tr, label: 'corner cleat–bottom rail (+ glue)' })]));
     for (const q of distributeBoards(-(X - wl), X - wl, wsP, 5, 80)) {   // no strip < 80 mm: the outer board then lies over the cleat
       const x0 = q.a0, wq = q.a1 - q.a0;
       b.block({ name: 'Lower shelf', visible: 'upper', section: '22x145', rip: q.rip, ripCuts: 1, min: [x0, -Y, zTop], max: [x0 + wq, Y, zTop + tsP] });
@@ -222,6 +222,7 @@ function strengthAndInfo(p, b, k) {
   b.step('Stand the side frames up and screw the long rails on the outside onto the legs, 2 screws per crossing. Measure the diagonals: equal = square.');
   if (nMid) b.step(`Place ${nMid} intermediate rail(s) between the long rails and screw them through the long rails.`);
   b.step('Glue and screw the corner cleats (pine 21 × 33) against the inside of the top rails, tops flush.');
-  b.step('Lay the top with the good side down, put the underframe upside down on it with equal overhang all round and screw it from below through the corner cleats.');
+  b.step(top.type === 'glued' ? 'Lay the top with the good side down, put the underframe upside down on it with equal overhang all round and screw it from below through the corner cleats; make the holes in the cleats oval across the grain, so the top can move.'
+    : 'Lay the top with the good side down, put the underframe upside down on it with equal overhang all round and screw it from below through the corner cleats.');
   if (p.lowerBoard) b.step('Glue and screw the corner cleats against the inside of the bottom rails and screw the lower boards on from below.');
 }

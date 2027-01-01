@@ -41,7 +41,7 @@ function doorDesign({ id, name, sv, outside }) {
       finishParameter(outside ? 'lacquer' : 'lacquer'),
     ].filter(Boolean),
     groups: GROUPS,
-    fixMat: () => 'galvanised',
+    fixMat: () => (outside ? 'hotDipGalvanised' : 'galvanised'),
     build(p, b) { buildDoor(p, b, { outside }); },
   };
 }
@@ -65,7 +65,7 @@ export const window = {
     finishParameter('lacquer'),
   ],
   groups: GROUPS,
-  fixMat: () => 'galvanised',
+  fixMat: () => 'hotDipGalvanised',
   build(p, b) { buildWindow(p, b); },
 };
 

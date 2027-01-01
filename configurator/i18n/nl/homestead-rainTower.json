@@ -7,7 +7,6 @@
 "plumb and {0}° in plan":"loodrecht en in bovenaanzicht {0}°",
 "{0} × {1} frame with braces":"raamwerk {0} × {1} met schoren",
 "Buy a tank that held food, never one with chemicals.":"Koop een tank waar levensmiddelen in hebben gezeten, nooit een met chemicaliën.",
-"Cast the four footings with the post bases, exactly square and level.":"Stort de vier funderingen met de paalvoeten, precies haaks en waterpas.",
 "Children climb on it":"Kinderen klimmen erop",
 "Clamp two posts and their two beams together on trestles, drill the holes in one go and bolt them.":"Klem op schragen twee palen en hun twee balken op elkaar, boor de gaten in één keer en zet er bouten in.",
 "Cover the tank with dark cloth or paint, or algae grow in it.":"Dek de tank af met donker doek of verf, anders groeien er algen in.",
@@ -34,7 +33,6 @@
 "four posts with a beam on both sides of each pair":"vier staanders met aan beide kanten van elk paar een balk",
 "full tank ± {0} kg":"volle tank ± {0} kg",
 "is enough for a drip hose or a watering can":"is genoeg voor een druppelslang of gieter",
-"one under every post, down to the frost-free depth, at least {0} kg each: they hold the tower in a storm":"één onder elke paal, tot vorstvrije diepte, minstens {0} kg per stuk: ze houden de toren vast bij storm",
 "peat or filled ground":"veen of opgevulde grond",
 "posts bolted to the footings":"palen aan de funderingen gebout",
 "storm against the tank":"storm tegen de tank",
@@ -43,4 +41,11 @@
 "on the outside of the posts":"aan de buitenkant van de staanders",
 "not drinking water.":"geen drinkwater.",
 "Not drinking water.":"Geen drinkwater.",
-"the tank {0} l":"in de tank {0} l"}
+"the tank {0} l":"in de tank {0} l",
+"deep or down to the frost-free depth":"diep of tot op vorstvrije diepte",
+"Dig four holes {0} × {1}, {2} deep or down to the frost-free depth.":"Graaf vier gaten van {0} × {1}, {2} diep of tot op vorstvrije diepte.",
+"for a cast foot {0} × {1} × {2} under every form tube: with the soil on it {3} kg per post, against a storm":"voor een gestorte voet van {0} × {1} × {2} onder elke betonkoker: met de grond erop {3} kg per paal, tegen storm",
+"one under every post":"één onder elke paal",
+"Pour a foot {0} mm thick over the whole bottom, set the form tube ø{1} in the wet concrete and fill it in the same go.":"Stort over de hele bodem een voet van {0} mm dik, zet de betonkoker ø{1} in het natte beton en vul hem in dezelfde gang.",
+"Set the post bases in it, exactly square and level, and tamp the soil back in layers on the foot: it helps to hold the tower.":"Zet de paalhouders erin, precies haaks en waterpas, en stamp de grond in lagen terug op de voet: die helpt de toren vast te houden.",
+"Under the long walls pour a foot {0} mm thick over the whole bottom, set the form tube ø{1} in the wet concrete and fill it in the same go":"Stort onder de langswanden over de hele bodem een voet van {0} mm dik, zet de betonkoker ø{1} in het natte beton en vul hem in dezelfde gang"}

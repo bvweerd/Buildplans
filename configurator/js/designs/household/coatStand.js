@@ -38,11 +38,14 @@ export default {
 
 /** Cross of two beams, the post on it and a brace on every side. */
 function foot({ b, R, H }) {
-  b.begin('Foot and post', 'two feet with a half lap, the post screwed on from below, four braces with dowels and glue');
+  b.begin('Cross', 'two feet with a half lap, glued');
   const end = { chamfer: { direction: [0, 0, 1], size: 30 }, visible: 'upper' };
   const u = b.block({ name: 'Foot', section: '45x70', min: [-R, -FW / 2, 0], max: [R, FW / 2, FH], ...end });
   const v = b.block({ name: 'Foot', section: '45x70', min: [-FW / 2, -R, 0], max: [FW / 2, R, FH], ...end });
   halfLap(b, u, v, [0, 0, 0]);
+  b.end();
+  // the braces onto the post first: then all dowels into the feet point straight down
+  b.begin('Post', 'the post with four braces, dowelled and glued; then set on the cross', { together: true });
   b.block({ name: 'Post', section: '70x70', min: [-H2, -H2, FH], max: [H2, H2, H], chamfer: { direction: [0, 0, 1], size: 12 }, remark: 'round the edges with sandpaper' });
   b.screw({ pos: [0, 0, 0], dir: [0, 0, 1], through: FH, receive: 300, insertion: 70, type: 'structuralScrew6', label: 'foot–post (from below, + glue)' });
   dowelJoint(b, { at: [[14, 0, FH], [-14, 0, FH]], dir: [0, 0, -1], d: 10, L: 60, into: 28, seam: [[-20, 0, FH], [20, 0, FH]], label: 'post–foot' });
@@ -80,14 +83,16 @@ function pair({ b, p }, z, turned) {
 /** Frame of laths beside the post, above the corner between two feet, and a saucer for the drips on the floor. */
 function umbrellas({ b, A }) {
   const T = 21, z0 = 520, z1 = z0 + 43, x0 = -H2, x1 = 205, y1 = -H2, y0 = -220;
-  b.begin('Umbrella holder', 'frame of four laths, dowelled and glued, screwed to the post');
-  for (const [name, a] of /** @type {[string, number][]} */ ([['Holder back', y1 - T], ['Holder front', y0]])) A.block(name, '21x43', [x0, a, z0], [x1, a + T, z1], { visible: a === y0 ? 'front' : undefined });
+  // the back first: behind the front lath there is no room for a drill
+  A.block('Holder back', '21x43', [x0, y1 - T, z0], [x1, y1, z1]);
+  for (const [x, z] of [[-6, z0 + 13], [22, z0 + 30]]) b.screw({ pos: [x, y1 - T, z], dir: [0, 1, 0], through: T, receive: POST, insertion: 35, type: 'woodScrew', label: 'umbrella holder–post (from inside the holder, + glue)' });
+  b.glue(1);
+  b.begin('Umbrella holder', 'two sides and a front, dowelled and glued, pushed onto the dowels of the back', { together: true });
+  A.block('Holder front', '21x43', [x0, y0, z0], [x1, y0 + T, z1], { visible: 'front' });
   for (const x of [x0, x1 - T]) {
     A.block('Holder side', '21x43', [x, y0 + T, z0], [x + T, y1 - T, z1]);
     for (const [y, d] of [[y0 + T, -1], [y1 - T, 1]]) dowelJoint(b, { at: [12, 31].map((z) => [x + T / 2, y, z0 + z]), dir: [0, d, 0], d: 6, L: 30, into: 12, seam: [[x + T / 2, y, z0 + 3], [x + T / 2, y, z1 - 3]], label: 'holder side–front/back' });
   }
-  for (const [x, z] of [[-6, z0 + 13], [22, z0 + 30]]) b.screw({ pos: [x, y1 - T, z], dir: [0, 1, 0], through: T, receive: POST, insertion: 35, type: 'woodScrew', label: 'umbrella holder–post (from inside the holder, + glue)' });
-  b.glue(1);
   b.end();
   roundShape(b, 'Saucer for the drips', [118, -118, 0], 2, 85, 25, '#8d9499');
   b.article('dripSaucer', 1, 'between two feet, under the umbrella holder');
@@ -113,9 +118,9 @@ function finish(k) {
   b.size('side', [0, -R, 0], [0, R, 0], 'h', 'lower', 0);
   b.step('Saw the half laps in the middle of both feet: a notch of 45 × 35 mm, one from above and one from below. Saw to the line, chisel out the rest and glue the cross flat on the table.');
   b.step(`Mark the pegs on the post: two opposite faces per height. Drill Ø${PEG} at 45°, ${SUNK} mm deep, with a Forstner bit along a block sawn at 45°.`);
-  b.step('Glue the post on the cross with two dowels and drive the long screw from below. Check that it stands plumb from two sides.');
-  b.step('Drill the dowel holes for the braces with a jig or dowel points, and glue the four braces between the post and the feet.');
+  b.step('Drill the dowel holes for the braces with a jig or dowel points. Glue the four braces to the post, flush with its lower end, and let them dry.');
+  b.step('Lower the post with its braces onto the cross: all dowels point straight down. Drive the long screw from below and check that it stands plumb from two sides.');
   b.step('Round over the free ends of the pegs, sand them and glue them in. Wipe off the glue at once.');
-  if (p.umbrellas) b.step('Glue the umbrella holder and screw it to the post from inside. Put the saucer between two feet.');
+  if (p.umbrellas) b.step('Glue and screw the back of the umbrella holder to the post, then glue its sides and front onto it. Put the saucer between two feet.');
   b.step('Stick the felt glides under the ends of the feet; when it wobbles, put a second one under the short foot.');
 }

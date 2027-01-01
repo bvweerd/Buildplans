@@ -63,7 +63,22 @@ export function slopingBack(A, V, { xi, zS, zSeat, zArm, s0 = 12, board = '21x95
   const { b } = A, { cb, sb, d, nF, Q, yAt, L } = V, hR = BACK.board + BACK.rail, hS = hR + BACK.stile;
   const sTop = L - 25;                                      // stile ends below the capping board
   const r0 = Math.max(s0 + 18, 40), rails = Array.from({ length: backRails(xi) }, (_, i, n = backRails(xi) - 1) => r0 + (i * (L - 70 - r0)) / n);
-  b.begin('Back', 'two sloping stiles, rails across, upright boards screwed on from behind, capping board');
+  b.begin('Back', 'rails across with upright boards screwed on from behind, capping board, then two sloping stiles');
+  for (const r of rails) {
+    b.part({ name: 'Back rail', section: '45x70', poly: [Q(r, -xi, hR), Q(r, xi, hR), Q(r + 70, xi, hR), Q(r + 70, -xi, hR)], n: nF, as: [1, 0, 0], length: 2 * xi });
+  }
+  const { t, w } = parseSize(board);
+  for (const q of distribution(-xi, xi, w, 3, 'equal')) {
+    b.part({ name: 'Back board', visible: 'front', section: board, rip: q.rip, ripCuts: q.rip ? 1 : 0, poly: [Q(s0, q.a0, t), Q(L, q.a0, t), Q(L, q.a1, t), Q(s0, q.a1, t)].reverse(), n: nF, as: norm(d), length: L - s0, remark: 'round over the front edges' });
+    const e = Math.min(18, (q.a1 - q.a0) / 2 - 12), free = xi - 45 - 8;   // free: clear of the stile behind the ends of the rails
+    const lo = Math.max((q.a0 + q.a1) / 2 - e, -free), hi = Math.min((q.a0 + q.a1) / 2 + e, free), us = lo === -free ? [lo, Math.max(hi, lo + 24)] : [Math.min(lo, hi - 24), hi];
+    for (const r of rails) for (const f of [-1, 1]) b.screw({ pos: Q(r + 35 + f * 12, us[(f + 1) / 2], hR), dir: nF, through: BACK.rail, receive: t, insertion: 15, type: 'structuralScrew5', label: 'back rail–back board (from behind)' });
+  }
+  // capping board square to the slope: 8 mm in front of the boards, over the rail and the stiles
+  b.part({ name: 'Back capping board', visible: 'upper', section: '21x118', poly: [Q(L, -xi, -8), Q(L, xi, -8), Q(L, xi, 110), Q(L, -xi, 110)], n: d, as: [1, 0, 0], length: 2 * xi, remark: 'round over all edges well' });
+  const n = Math.max(3, Math.ceil((2 * xi) / 350));
+  for (let i = 0; i < n; i++) b.screw({ pos: Q(L - 70, -xi + 60 + (i * (2 * xi - 120)) / (n - 1), t + BACK.rail / 2 + (i % 2 ? 8 : -8)), dir: d, through: 70, receive: 21, insertion: 14, type: 'structuralScrew5', label: 'back rail–capping board (from below)' });
+  // the stiles last: they stand in front of the screws of the outer boards
   for (const s of [-1, 1]) {
     const x = s > 0 ? xi - 45 : -xi, P = (q) => [x, q[1], q[2]];
     b.part({ name: 'Back stile', section: '45x70', poly: [[x, yAt(zS, hR), zS], [x, yAt(zS, hS), zS], P(Q(sTop, x, hS)), P(Q(sTop, x, hR))], n: [1, 0, 0], as: norm(d), length: sTop + (V.Q(0, 0)[2] - zS) / cb, angleA: +((Math.atan2(sb, cb) * 180) / Math.PI).toFixed(1), angleB: 0, remark: 'bottom horizontal when installed, top square' });
@@ -72,19 +87,8 @@ export function slopingBack(A, V, { xi, zS, zSeat, zArm, s0 = 12, board = '21x95
     b.glue(1);
   }
   for (const r of rails) {
-    b.part({ name: 'Back rail', section: '45x70', poly: [Q(r, -xi, hR), Q(r, xi, hR), Q(r + 70, xi, hR), Q(r + 70, -xi, hR)], n: nF, as: [1, 0, 0], length: 2 * xi });
     for (const s of [-1, 1]) for (const f of [-14, 14]) b.screw({ pos: Q(r + Math.min(35, sTop - r - 14 - 8) + f, s * (xi - 22.5 - f / 2), hS), dir: nF, through: BACK.stile, receive: BACK.rail, insertion: 30, type: 'structuralScrew5', label: 'back stile–back rail (from behind, + glue)' });
     b.glue(1);
   }
-  const { t, w } = parseSize(board);
-  for (const q of distribution(-xi, xi, w, 3, 'equal')) {
-    b.part({ name: 'Back board', visible: 'front', section: board, rip: q.rip, ripCuts: q.rip ? 1 : 0, poly: [Q(s0, q.a0, t), Q(L, q.a0, t), Q(L, q.a1, t), Q(s0, q.a1, t)].reverse(), n: nF, as: norm(d), length: L - s0, remark: 'round over the front edges' });
-    const e = Math.min(18, (q.a1 - q.a0) / 2 - 12);
-    for (const r of rails) for (const f of [-1, 1]) b.screw({ pos: Q(r + 35 + f * 12, (q.a0 + q.a1) / 2 + f * e, hR), dir: nF, through: BACK.rail, receive: t, insertion: 15, type: 'structuralScrew5', label: 'back rail–back board (from behind)' });
-  }
-  // capping board square to the slope: 8 mm in front of the boards, over the rail and the stiles
-  b.part({ name: 'Back capping board', visible: 'upper', section: '21x118', poly: [Q(L, -xi, -8), Q(L, xi, -8), Q(L, xi, 110), Q(L, -xi, 110)], n: d, as: [1, 0, 0], length: 2 * xi, remark: 'round over all edges well' });
-  const n = Math.max(3, Math.ceil((2 * xi) / 350));
-  for (let i = 0; i < n; i++) b.screw({ pos: Q(L - 70, -xi + 60 + (i * (2 * xi - 120)) / (n - 1), t + BACK.rail / 2 + (i % 2 ? 8 : -8)), dir: d, through: 70, receive: 21, insertion: 14, type: 'structuralScrew5', label: 'back rail–capping board (from below)' });
   b.end();
 }

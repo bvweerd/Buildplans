@@ -8,7 +8,7 @@ import { finishParameter, number } from '../../blocks/parameters.js';
 
 const T = 28, UP = 45, UW = 70, R = 28, RW = 70;           // deck; upright 45 × 70; gate rails 28 × 70
 const KINDS = {
-  dwarf: { label: 'dwarf goat', length: 950, width: 500, kg: 40, neck: 80, throat: 260 },
+  dwarf: { label: 'dwarf goat', length: 950, width: 540, kg: 40, neck: 80, throat: 260 },
   goat: { label: 'dairy goat', length: 1150, width: 560, kg: 90, neck: 100, throat: 350 },
   sheep: { label: 'dairy sheep', length: 1150, width: 600, kg: 110, neck: 125, throat: 300 },
 };
@@ -33,18 +33,18 @@ export default {
     layer(axes(b, { u: [0, 1, 0], v: [-1, 0, 0] }), { name: 'Deck board', size: '28x120', s: [-Y, Y], r: [-X, X], surface: zt, gap: 8, distribution: 'equal', fastening: 'outside', filter: /rail/, label: 'deck board–rail', extra: { groups: ['deckingBoards_spruce'], remark: 'ribbed side up' }, outside: true });
     const G = gate(b, { X, Y, H, zt, a });
     if (p.feed) feed(b, { X, H, yu: G.yu });
-    report(p, b, { a, X, Y, H, top: G.top });
+    report(p, b, { a, X, Y, H, top: G.top, G });
   },
 };
 
 /** Uprights bolted to the front end rail, two pairs of rails with the neck bars between them. */
 function gate(b, { X, Y, H, zt, a }) {
-  const yu = Y - 45, z1 = H + a.throat, z2 = z1 + 430, top = z2 + RW + 60, x0 = X;
+  const yu = Y - 45, z1 = H + a.throat, z2 = z1 + 430, top = z2 + RW, x0 = X;
   b.begin('Head gate', 'two uprights, two pairs of rails, one fixed and one turning bar');
-  headGate(b, { x0, yu, zu: 70, z1, neck: a.neck, top });
+  const { y0, open } = headGate(b, { x0, yu, zu: 70, z1, neck: a.neck, top, aside: true });
   b.end();
   for (const s of [-1, 1]) for (const z of [zt - 57, 105]) b.bolt({ pos: [X + UP, s * (yu - UW / 2), z], dir: [-1, 0, 0], clamp: UP + 45 + 70, d: 8, label: 'gate upright–end rail–leg' });
-  return { yu, top };
+  return { yu, top: top + 60, y0, open };
 }
 
 /** Shelf for a feed bowl on two arms bolted beside the uprights. */
@@ -59,14 +59,14 @@ function feed(b, { X, H, yu }) {
   b.end();
 }
 
-function report(p, b, { a, X, Y, H, top }) {
+function report(p, b, { a, X, Y, H, top, G }) {
   b.bending({ name: 'Deck board (one hoof)', L: 2 * Y - 90, t: T, w: 110, P: a.kg * 9.81 * 0.75 });
   b.bending({ name: 'Long top rail', L: 2 * X - 230, t: 95, w: 45, P: a.kg * 9.81 });
   b.tilt({ name: 'the animal pulls back sideways', P: a.kg * 2, armLoad: H + a.throat, armWeight: Y - 45, extraKg: a.kg });
   const shelf = p.feed ? 403 : 73;
   b.infoLine('Outside dimension (W × D × H)', `${Math.round(2 * X + shelf)} × ${Math.round(2 * Y)} × ${Math.round(top)} mm`);
   carryInfo(b);
-  b.infoLine('Neck opening', `${a.neck} mm, closed by the turning bar and a pin`);
+  b.infoLine('Neck opening', `${a.neck} mm closed, ${Math.round(G.open)} mm with the turning bar open`);
   b.message('info', 'Measure the neck of your own animal just behind the ears: the bars must stop the head, not touch the throat. Never leave an animal alone in the gate.');
   b.message('info', 'Let the animal walk on and eat a few days before you close the gate. Stand the stand against a wall on the side where you do not milk.');
   b.message('info', 'Scrub the deck after milking and let it dry; a rubber mat gives more grip but keeps the wood wet. Horned animals need a wider gate opening above the neck: leave the turning bar fully open when the head goes through.');
@@ -74,10 +74,10 @@ function report(p, b, { a, X, Y, H, top }) {
   b.size('front', [-X, 0, 0], [-X, 0, H], 'v', 'left', 0);
   b.size('side', [0, -Y, 0], [0, Y, 0], 'h', 'lower', 0);
   b.size('side', [0, Y, 0], [0, Y, top], 'v', 'right', 0);
-  b.size('side', [0, -a.neck / 2, H + a.throat + 250], [0, a.neck / 2, H + a.throat + 250], 'h', 'upper', 0);
+  b.size('side', [0, G.y0, H + a.throat + 250], [0, G.y0 + a.neck, H + a.throat + 250], 'h', 'upper', 0);
   b.step('Bolt the long rails to the legs, screw the end rails on and check the diagonals.');
   b.step('Screw the deck boards on with equal gaps.');
-  b.step('Lay the two uprights on two rails, put the neck bars between them and screw the other two rails on. Screw the fixed bar, bolt the turning bar so that it moves freely.');
+  b.step('Lay the two uprights on two rails, put the neck bars between them, the fixed one against its upright, and screw the other two rails on. Screw the fixed bar, bolt the turning bar so that it moves freely.');
   b.step('Bolt the gate to the end rails. Close the turning bar and drill the hole for the pin through both upper rails and the bar at once.');
   if (p.feed) b.step('Bolt the two arms beside the uprights and screw the shelf boards on. Set a bowl on it, or a bucket in a hole of its size.');
   b.step('Round all edges the animal touches and sand them; no splinters and no sharp screw ends.');

@@ -5,7 +5,7 @@
 // Axes A: u along the bench, v from the front (0) to the wall (D), z up.
 import { cornerCleat, distribution, panel } from './basis.js';
 import { dowelJoint } from './dowel.js';
-import { gripHole, hinge, lid } from './lid.js';
+import { gripHole, jointHinge, lid } from './lid.js';
 
 export const PLINTH = 45, BOTTOM = 12, SEAT = 21;
 /** Widest lid: the lid boards of 21 mm carry a sitting adult from bearer to bearer. */
@@ -62,17 +62,22 @@ const box = (A, a, c) => { const p = A.p(...a), q = A.p(...c); return { min: p.m
 /** Posts on the bottom, the rear rail on their front, bearers from front to back. */
 function frame(k) {
   const { b, A, D, at, z0, zl, zPost, L, ends, back, extraRear = [] } = k;
-  b.begin('Bench frame', 'posts on the bottom, rear rail and bearers');
-  for (const u of at) A.block('Front post', '45x45', [u, SEAT, z0], [u + P, SEAT + P, zl - 70]);
+  b.begin('Bench frame', 'bearers on the rear rail, then the posts under and behind them');
   k.rear = [...at, ...extraRear].sort((a, c) => a - c);
-  for (const u of k.rear) A.block(back ? 'Back post' : 'Rear post', '45x45', [u, D - P, z0], [u + P, D, zPost]);
+  // rail and bearers first, flat on the bench: the posts come over the heads of their screws
   const u0 = ends[0] === 'panel' ? SEAT : 0, u1 = L - (ends[1] === 'panel' ? SEAT : 0), v = D - P - SEAT;
   A.block('Rear rail', '21x95', [u0, v, zl - 95], [u1, v + SEAT, zl], { remark: 'on the front of the rear posts' });
-  for (const u of k.rear) for (const dz of [20, 70]) A.screw([u + P / 2, v, zl - 95 + dz], [0, 1, 0], { through: SEAT, receive: P, insertion: 28, type: 'woodScrew', label: 'rear rail–post (from inside, + glue)' });
   for (const u of at) {
     A.block('Bearer', '45x70', [u, SEAT, zl - 70], [u + P, v, zl], { remark: 'on the front post, carries the lids' });
-    A.screw([u + P / 2, SEAT + P / 2, zl], [0, 0, -1], { through: 70, receive: zl - 70 - z0, insertion: 30, type: 'structuralScrew5', label: 'bearer–front post (from above, + glue)' });
     for (const dz of [18, 52]) A.screw([u + P / 2, v + SEAT, zl - dz], [0, -1, 0], { through: SEAT, receive: 70, insertion: 35, type: 'structuralScrew5', label: 'rear rail–bearer (from behind)' });
+  }
+  for (const u of at) {
+    A.block('Front post', '45x45', [u, SEAT, z0], [u + P, SEAT + P, zl - 70]);
+    A.screw([u + P / 2, SEAT + P / 2, zl], [0, 0, -1], { through: 70, receive: zl - 70 - z0, insertion: 30, type: 'structuralScrew5', label: 'bearer–front post (from above, + glue)' });
+  }
+  for (const u of k.rear) {
+    A.block(back ? 'Back post' : 'Rear post', '45x45', [u, D - P, z0], [u + P, D, zPost]);
+    for (const [du, dz] of [[12, 35], [33, 80]]) A.screw([u + du, D, zl - dz], [0, -1, 0], { through: P, receive: SEAT, insertion: 15, type: 'woodScrew', label: 'rear post–rail (from behind, + glue)' });
   }
   b.glue(k.rear.length);
   b.end();
@@ -100,7 +105,7 @@ function backrest(k) {
     for (const u of rear) if (u + P / 2 > backFrom) for (const f of [0.25, 0.75]) A.screw([u + P / 2, D, q.a0 + f * (q.a1 - q.a0)], [0, -1, 0], { through: P, receive: SEAT, insertion: 15, type: 'woodScrew', label: 'back post–back board (from behind)' });
   }
   A.block('Capping board', '21x95', [capFrom, D - 80, back - SEAT], [L, D, back], { rip: 80, ripCuts: 1, visible: 'upper', remark: 'round over all edges well' });
-  for (const u of rear) if (u >= capFrom - 1) dowelJoint(b, { at: [A.p(u + P / 2, D - P / 2, back - SEAT)], dir: [0, 0, 1], d: 8, L: 40, into: 14, seam: [A.p(u + 4, D - P / 2, back - SEAT), A.p(u + P - 4, D - P / 2, back - SEAT)], label: 'capping board–post' });
+  for (const u of rear) if (u >= capFrom - 1) dowelJoint(b, { at: [A.p(u + P / 2 - 12, D - P / 2, back - SEAT)], dir: [0, 0, 1], d: 8, L: 40, into: 14, seam: [A.p(u + 4, D - P / 2, back - SEAT), A.p(u + P - 4, D - P / 2, back - SEAT)], label: 'capping board–post' });
   k.anchor?.();   // wall brackets: with the backrest they hold
   b.end();
 }
@@ -122,11 +127,12 @@ function top(k) {
   if (fixed) {
     const uf = fixed;
     b.begin('Corner top', 'fixed boards in the corner, screwed from below through the bearers');
-    for (const q of distribution(0, vStrip, 118, 0, 'equal')) {
+    // a whole board at the front: wide enough to reach past the front post
+    for (const q of distribution(0, vStrip, 118, 0)) {
       A.block('Corner top board', '21x118', [0, q.a0, zl], [uf, q.a1, H], { rip: q.rip, ripCuts: q.rip ? 1 : 0, visible: 'upper' });
-      // from below through the bearer, beside the screw that holds the bearer on its post
-      const lo = Math.max(q.a0, SEAT) + 14, hi = Math.min(q.a1, vr) - 14;
-      if (hi >= lo) for (const u of at.filter((x) => x + P / 2 <= uf)) for (const v of hi - lo > 30 ? [lo, hi] : [(lo + hi) / 2]) A.screw([u + (v < SEAT + P + 10 ? 10 : P / 2), v, zl - 70], [0, 0, 1], { through: 70, receive: SEAT, insertion: 14, type: 'structuralScrew5', label: 'bearer–corner top (from below)' });
+      // from below through the bearer, behind the front post
+      const from = Math.max(q.a0, SEAT + P), to = Math.min(q.a1, vr), edge = Math.min(14, (to - from) / 2), lo = from + edge, hi = to - edge;
+      if (to - from >= 16) for (const u of at.filter((x) => x + P / 2 <= uf)) for (const v of hi - lo > 20 ? [lo, hi] : [(lo + hi) / 2]) A.screw([u + P / 2, v, zl - 70], [0, 0, 1], { through: 70, receive: SEAT, insertion: 14, type: 'structuralScrew5', label: 'bearer–corner top (from below)' });
     }
     b.end();
   }
@@ -141,7 +147,7 @@ function top(k) {
     lid(A, { size: '21x118', s: [a, c], boards, surface: zl, ledges: lu, ledgeSize: '21x69', flat: true, kv: [SEAT + 8, vStrip - 26] });
     const um = (a + c) / 2;
     gripHole(A, { pos: [um, (boards[0].a0 + boards[0].a1) / 2, H], L: SEAT });
-    for (const u of [lu[0] + 90, lu[1] - 20]) hinge(b, { pos: A.p(u, vStrip - 0.5, zl), n: [0, 0, -1], as: A.d(1, 0, 0), hingeAxis: A.d(1, 0, 0), explanation: 'lid on the seat strip (underside)' });
+    for (const u of [lu[0] + 90, lu[1] - 20]) jointHinge(b, { pos: A.p(u, vStrip - 0.5, H), out: A.d(0, 1, 0), as: A.d(1, 0, 0), explanation: 'let into the joint between seat strip and lid, knuckle on top' });
     b.end();
     for (const [u, side] of /** @type {[number, number][]} */ ([[lidAt[i] + P + 90, 1], [lidAt[i + 1] - 90, 0]])) b.hardware({ id: 'lidStay', count: side, pos: A.p(u, vr, zl - 62), n: A.d(0, -1, 0), as: A.d(1, 0, 0), size: [140, 30, 12], label: 'lid stay (soft close)', explanation: 'a pair per lid: holds it open and lets it close slowly' });
   }

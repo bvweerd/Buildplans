@@ -4,6 +4,7 @@
 "Check for square with the diagonals.":"Kontrollera vinkeln med diagonalerna.",
 "EPDM {0} mm from {1} strip {2} × {3} mm round the walls (overlap {4} mm at a corner), open bottom":"EPDM {0} mm av {1} remsa {2} × {3} mm runt väggarna (överlapp {4} mm i ett hörn), öppen botten",
 "EPDM liner in one piece, corners folded, fixed under the rim: the wood stays dry":"EPDM-duk i ett stycke, hörnen vikta, fäst under kanten: träet håller sig torrt",
+"Dig the sandpit {0}–{1} cm in, lay weed fabric and set the box level.":"Gräv ned sandlådan {0}–{1} cm, lägg markduk och ställ lådan i våg.",
 "Short side boards are {0} × board thickness shorter than the width.":"Korta sidobrädor är {0} × brädtjockleken kortare än bredden.",
 "Lay weed fabric under the sand":"Lägg markduk under sanden",
 "Lay weed fabric on the bottom.":"Lägg markduk på botten.",
@@ -44,6 +45,7 @@
 "over the top of the wall":"över väggens överkant",
 "liner in one piece":"duk i ett stycke",
 "legs with {0} short side boards":"ben med {0} korta sidobrädor",
+"rails on the inside":"reglar på insidan",
 "easy on the back":"ryggvänlig",
 "screws per board per post":"skruvar per bräda per stolpe",
 "against voles, mesh under the planter if needed.":"mot sorkar eventuellt nät under lådan.",
@@ -61,4 +63,5 @@
 "mid post with {0} short side boards":"mittstolpe med {0} brädor på kortsidan",
 "short side {0} mm":"kortsida {0} mm",
 "For each short side screw the boards to two corner posts, from inside through the posts":"Skruva för varje kortsida brädorna i två hörnstolpar, inifrån genom stolparna",
-"Stand the two short sides up and screw the long side boards to them, also from inside.":"Res de två kortsidorna och skruva fast de långa sidobrädorna på dem, också inifrån."}
+"Stand the two short sides up and screw the long side boards to them, also from inside.":"Res de två kortsidorna och skruva fast de långa sidobrädorna på dem, också inifrån.",
+"Glue and screw a corner block beside every post, flush with the top of the wall.":"Limma och skruva en hörnkloss bredvid varje stolpe, i nivå med väggens överkant."}

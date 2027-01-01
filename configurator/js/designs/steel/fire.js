@@ -71,7 +71,7 @@ export const grillTripod = {
     }
     b.end();
     b.hole({ pos: [0, 0, p.height], dir: [0, 0, -1], d: 13, L: 10, label: 'hole Ø13 for the eye bolt' });
-    b.hardware({ id: 'liftingEye', pos: [0, 0, zp], n: [0, 0, -1], as: [1, 0, 0], size: [25, 25, 8], label: 'eye bolt M12', explanation: 'under the head plate, nut on top' });
+    b.hardware({ id: 'eyeBoltShort', pos: [0, 0, zp], n: [0, 0, -1], as: [1, 0, 0], size: [25, 25, 8], label: 'eye bolt M12', explanation: 'under the head plate, nut on top' });
     b.newUnit();
     b.begin('Grate', 'square hoop of flat bar with rods between, chain holes near the corners');
     hoop(b, 'Grate hoop', '5x40', S, zg, 'corner of the grate');
@@ -83,7 +83,8 @@ export const grillTripod = {
       b.hole({ pos: [c[0], y * S, c[2]], dir: [0, -y, 0], d: 9, L: 5, label: 'hole Ø9 for the chain' });
       b.chain([c, eye]);
     }
-    b.article('chainRoll8', Math.ceil((4 * Math.hypot(S, S, zp - zg) + 400) / 2000), 'four equal lengths from the grate to the eye');
+    b.article('chainStainless4', Math.ceil((4 * Math.hypot(S, S, zp - zg) + 400) / 1000), 'four equal lengths from the grate to the eye; no galvanised chain above a fire');
+    b.article('quickLink4', 4, 'one per chain, through the hole in the grate');
     b.article('carabiner', 1, 'between the eye and the chains: hook it in another link to raise the grate');
     b.size('front', [-S, 0, zg], [S, 0, zg], 'h', 'lower', 1); b.size('front', [-R, 0, 0], [-R, 0, p.height], 'v', 'left', 0); b.size('front', [-R, 0, 0], [-R, 0, zg], 'v', 'left', 1);
     b.infoLine('Outside dimension', `Ø ${Math.round(2 * R + 64)} × ${p.height} mm`);

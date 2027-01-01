@@ -35,7 +35,6 @@
 "loose between the ledges":"los tussen de klampen",
 "lower makes a full box easier to lift":"lager maakt een volle bak makkelijker te tillen",
 "lower than the sides":"lager dan de zijkanten",
-"on a paving slab":"op een stoeptegel",
 "on the inner cover":"op het binnendeksel",
 "one on each side":"één aan elke kant",
 "Paint or oil only the outside, and let it dry for weeks before the bees move in.":"Verf of olie alleen de buitenkant, en laat die weken drogen voordat de bijen erin gaan.",
@@ -71,6 +70,7 @@
 "and {0} m beside the frame":"en {0} m naast het frame",
 "Insulation EPS {0} mm":"Isolatie EPS {0} mm",
 "out of the wind":"uit de wind",
+"boards on two ledges":"planken op twee klampen",
 "legs on the outside":"poten aan de buitenkant",
 "Screw a block between every two rafters on the door beam and staple insect mesh over the slit above it.":"Schroef tussen elke twee kepers een klos op de deurbalk en niet insectengaas over de spleet erboven.",
 "Screw a block between every two rafters on the door beam and the back rail and staple insect mesh over the slit above it.":"Schroef tussen elke twee kepers een klos op de deurbalk en op de achterregel en niet insectengaas over de spleet erboven.",
@@ -79,4 +79,6 @@
 "stands {0} mm lower than the sides":"staat {0} mm lager dan de zijden",
 "to {0} keeps damp and mice away":"tot {0} houdt vocht en muizen weg",
 "the box plus {0} mm on both sides":"de box plus {0} mm aan beide kanten",
-"Half of the top":"Helft van het blad"}
+"Half of the top":"Helft van het blad",
+"Glue the hand grips on and screw them from inside.":"Lijm de handgrepen erop en schroef ze van binnenuit vast.",
+"Screw the landing board on from inside, if you make one.":"Schroef de vliegplank van binnenuit vast, als je die maakt."}

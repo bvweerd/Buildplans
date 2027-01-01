@@ -30,8 +30,12 @@ export function checkTipping(model, kg) {
 
 // Hinge screws per leaf (number × Ø × length); design value for withdrawal f_ax,d ≈ 3 N/mm² × d × l (spruce, permanent
 // load: f_ax,k ± 10 × k_mod 0.6 / γ_M 1.3 and some reserve for screws close to the end grain).
+/** @type {Record<string, { n: number, d: number, l: number, extra: number, Rd?: number }>} */
 const HINGE_SCREWS = {
   hinge75: { n: 3, d: 3.5, l: 16, extra: 100 },          // furniture door 21 mm: short screws; 10 kg on the open door
+// concealed hinge: with the door open the pull runs along the side panel, so the two screws of the mounting plate work in shear:
+  // thin plate, 0.4 · f_h (24 N/mm²) · 17 · 4 = 650 N, × 0.9 / 1.3 (someone leaning on it: short) = 450 N each
+  cupHinge: { n: 2, d: 4, l: 17, extra: 100, Rd: 900 },
   windowHinge: { n: 3, d: 4, l: 30, extra: 0 },          // window: own weight only
   exteriorHinge: { n: 4, d: 4, l: 40, extra: 400 },           // building door: EN 1192 class 1, 40 kg at the free corner
   teeHinge: { n: 4, d: 5, l: 40, extra: 400 },
@@ -71,7 +75,7 @@ export function checkHinges(model) {
     const e = distance([mx / m, my / m, 0]), zs = list.map((s) => s.pos[2]), a = Math.max(...zs) - Math.min(...zs);
     if (a < 50) continue;
     const door = list[0].id !== 'windowHinge';
-    const sch = HINGE_SCREWS[list[0].id], extra = sch.extra, Rd = sch.n * FAX * sch.d * sch.l;
+    const sch = HINGE_SCREWS[list[0].id], extra = sch.extra, Rd = sch.Rd ?? sch.n * FAX * sch.d * sch.l;
     const H = (1.35 * m * 9.81 * e + 1.5 * extra * xmax) / a;
     const name = model.buildGroups?.find((g) => g.id === asm)?.name ?? (door ? 'door' : 'window');
     const r = { name, kg: m, e, a, wide: xmax, extra, H, Rd, screws: `${sch.n} × ${sch.d} × ${sch.l}`, door, ok: H <= Rd };

@@ -89,6 +89,7 @@ function upright(k, r, levels, post) {
   const H = arms.length ? arms.at(-1) + 110 : zPost + 60;
   k.xs.push(x);
   b.newUnit();
+  if (post) { b.begin('Scratching post on its blocks', 'made before it goes on the upright'); scratchingPost(k, x, zPost); b.end(); }
   b.begin('Upright with arms', 'arms and knee braces screwed on from the rear; then the whole goes on the wall');
   b.block({ name: 'Upright', section: '45x95', min: [x - RW / 2, -R, 0], max: [x + RW / 2, 0, H], remark: 'stands on the floor, that carries the weight; notch it over the skirting board', chamfer: { direction: [0, -1, 1], size: 20 } });
   for (const z of arms) {
@@ -101,7 +102,6 @@ function upright(k, r, levels, post) {
     }
     b.glue(2);
   }
-  if (post) scratchingPost(k, x, zPost);
   b.end();
   // wall screws: clear of arms, braces and the blocks of the post, at most 600 apart
   const busy = [...arms.map((z) => [z - AT - KN - 12, z + 12]), ...(post ? [[LOW - 15, zPost + 15]] : [])], free = (z) => busy.every(([a, c]) => z < a || z > c);
@@ -201,7 +201,7 @@ function report(k, used) {
   const pull = (P * D) / KN, hold = 2 * 300;
   b.infoLine('Arm on the upright', `a landing of ${Math.round(P / 9.81)} kg pulls with ${Math.round(pull)} N on two screws that hold ${hold} N`);
   if (pull > hold) b.message('error', 'The arm can come loose from the upright under this cat: choose a lower weight, or one cat at a time.', 'strength.wall');
-  wallCheck(b, { kg: 3 * p.kg + 12, e: R + D, h: Math.min(600, k.gap || 600), top: 1, all: k.screws, wall: p.wall, short: false });
+  wallCheck(b, { kg: 3 * p.kg + 12, e: R + D, h: Math.min(600, k.gap || 600), top: 1, all: k.screws, wall: p.wall, short: false, bought: false });
   if (k.mat) b.article('catCarpet', Math.ceil(k.mat * 1.1 * 10) / 10, 'low pile, no loops; with double-sided tape, so you can replace it');
   b.message('warning', 'Screw every upright into a stud or into solid masonry, never into plasterboard alone: a cat that takes a run pulls much harder than its weight. Children must not climb on it; hang nothing else on it.');
   b.message('info', 'Keep the landing places clear, and do not build over a cooker, an aquarium or a cot. Is the cat careful, then start with the lowest two shelves and a treat on each. Check the screws and the rope every few months.');
@@ -213,8 +213,9 @@ function report(k, used) {
   b.infoLine('Uprights', `${xs.length}, on the studs at ${STUD} mm`);
   if (k.scratch) b.infoLine('Scratching height', `${k.scratch} mm of rope in one piece, ${k.rope} m of sisal Ø${ROPE} mm`);
   b.step('Find the studs and mark their middles from floor to top; move the whole layout sideways until every upright is on one. Masonry: any place will do, 600 mm apart.');
+  if (k.scratch) b.step('Scratching post: screw the two blocks on the rear of the post, wind the rope between them with wood glue, turn against turn, and screw both ends down.');
   b.step('Saw the uprights, arms and knee braces. Mark the heights on all uprights side by side on the floor. Glue and screw the arms on from the rear, exactly square, then the braces tight in the corner.');
-  if (k.scratch) b.step('Scratching post: screw the two blocks on the rear of the post, wind the rope between them with wood glue, turn against turn, and screw both ends down. Then screw the blocks to the upright from the rear.');
+  if (k.scratch) b.step('Screw the scratching post with its blocks to its upright from the rear.');
   b.step('Notch the uprights over the skirting board and stand them on the floor. Check with a level that the arms of neighbours match, and screw them to the studs, top screw first. Glue plugs over the screws.');
   b.step('Glue the shelf boards, saw the corners round (r 30), round over the edges and oil them. Lay them on the arms and screw them on from below.');
   if (k.bridgeL) b.step(`Screw the slats of the bridge on its two bearers from below, ${Math.round(k.bridgeGap)} mm apart, then the bridge on the arms.`);

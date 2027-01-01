@@ -5,7 +5,7 @@
 // Machines differ and makers rarely give the height of the bed: the person measures their own machine.
 import { axes, cornerBlock, cornerCleat, distribution, layer } from '../blocks/basis.js';
 import { dowelJoint } from '../blocks/dowel.js';
-import { drawer, runnerLength } from '../blocks/drawer.js';
+import { drawer, runnerHeight, runnerLength } from '../blocks/drawer.js';
 import { finishParameter, number } from '../blocks/parameters.js';
 import { handleParameter } from '../blocks/pull.js';
 
@@ -58,6 +58,7 @@ function frame(c) {
     for (const [y, e] of [[yF + LEG, -1], [yR - LEG, 1]]) dowelJoint(b, { at: zs.map((z) => [xm, y, z]), dir: [0, e, 0], seam: [[xm, y, za + 3], [xm, y, hp - 3]], label: 'side apron–leg' });
     b.end();
   }
+  b.begin('Long rails', 'front rail, rear apron and rear stretcher between the two side frames, glued in one go', { together: true });
   A.block('Front rail', '45x70', [-xi, yF, hp - RAIL], [xi, yF + 45, hp], { visible: 'front', remark: 'under the front strip of the top' });
   A.block('Rear apron', '21x118', [-xi, yR - T, hp - 118], [xi, yR, hp], { remark: 'flush with the back of the legs' });
   A.block('Rear stretcher', '21x95', [-xi, yR - 33, 150], [xi, yR - 12, 245], { remark: 'stops the table from swaying when the machine runs' });
@@ -66,6 +67,7 @@ function frame(c) {
     dowelJoint(b, { at: [hp - 90, hp - 28].map((z) => [s * xi, yR - T / 2, z]), dir: [s, 0, 0], into: 22, seam: [[s * xi, yR - T / 2, hp - 115], [s * xi, yR - T / 2, hp - 3]], label: 'rear apron–leg' });
     dowelJoint(b, { at: [175, 220].map((z) => [s * xi, yR - 22.5, z]), dir: [s, 0, 0], into: 22, seam: [[s * xi, yR - 22.5, 153], [s * xi, yR - 22.5, 242]], label: 'rear stretcher–leg' });
   }
+  b.end();
 }
 
 /** Beam on both sides of the opening, on corner blocks at the front rail and the rear apron. */
@@ -103,8 +105,8 @@ function shelf(c) {
 function tabletop(c) {
   const { p, b, A, X, Y, hp, xi, xo, yF, yR, oL, oR, oF, oB, bL, bR } = c, AY = A.sub({ u: [0, 1, 0], v: [1, 0, 0] }), yb = yR - T, t = PLATE[p.insert];
   for (const s of [-1, 1]) cornerCleat(AY, { name: 'Side corner cleat', u0: yF + LEG, u1: yR - LEG, v: s * (xo - 5 - T), side: -s, z: hp, outside: false, receive: T, label: 'corner cleat–side apron (+ glue)' });
-  for (const [v, s] of [[bL, -1], [bR + LEG, 1]]) cornerCleat(AY, { name: 'Beam corner cleat', u0: yF + 45 + T + 1, u1: yb - T - 1, v, side: s, z: hp, outside: false, receive: LEG, label: 'corner cleat–shelf beam (+ glue)' });
-  for (const [x0, x1] of [[-xi + 2, bL - 1], [bL + LEG + 1, bR - 1], [bR + LEG + 1, xi - 2]]) if (x1 - x0 > 60) cornerCleat(A, { name: 'Rear corner cleat', u0: x0, u1: x1, v: yb, side: -1, z: hp, outside: false, receive: T, label: 'corner cleat–rear apron (+ glue)' });
+  for (const [v, s] of [[bL, -1], [bR + LEG, 1]]) cornerCleat(AY, { name: 'Beam corner cleat', u0: yF + 45 + T + 1, u1: yb - 45, v, side: s, z: hp, outside: false, receive: LEG, label: 'corner cleat–shelf beam (+ glue)' });
+  for (const [x0, x1] of [[-xi + 2, bL - 24], [bL + LEG + 1, bR - 1], [bR + LEG + 24, xi - 2]]) if (x1 - x0 > 60) cornerCleat(A, { name: 'Rear corner cleat', u0: x0, u1: x1, v: yb, side: -1, z: hp, outside: false, receive: T, label: 'corner cleat–rear apron (+ glue)' });
   for (const [x0, x1] of [[-xi + 2, bL - 44], [bL + LEG + 1, bR - 1], [bR + LEG + 44, xi - 2]]) if (x1 - x0 > 60) cornerCleat(A, { name: 'Front corner cleat', u0: x0, u1: x1, v: yF + 45, side: 1, z: hp, outside: false, receive: 45, label: 'corner cleat–front rail (+ glue)' });
   b.begin('Top', 'glued in one go: front strip, two short pieces beside the machine, rear strip');
   const rebate = `rebate ${REBATE} × ${t} mm along the opening for the insert plate`;
@@ -129,17 +131,18 @@ function insert(c) {
 /** One drawer between the right beam and the right legs. */
 function drawerRight(c) {
   const { b, A, xi, yF, yR, hp, bR } = c, a = bR + LEG, e = xi, y0 = yF + T, z1 = hp - RAIL - SEAM, z0 = z1 - FRONT, NL = runnerLength(yR - T - 44 - y0);
-  b.newUnit();
-  const d = drawer(A, { u0: a + T, u1: e - T, y0, NL, front: { x0: a - LEG, x1: xi - SEAM, z0, z1 }, low: z0 + 12, high: z1 - 10, frontSize: '21x95' });
+  const zr = runnerHeight(z0, z0 + 12);      // the bearers first: with the drawer in, no drill reaches them
   b.begin('Runner bearer', 'pine 21 × 69 from front to back, carries one runner');
   for (const [xb, s] of [[a, -1], [e - T, 1]]) {
     const leg = s > 0, ya = leg ? y0 + 2 : yF + 45, y1 = leg ? yR - T - 1 : yR - T - 45;
-    A.block('Runner bearer', '21x69', [xb, ya, d.zRunner - 34.5], [xb + T, y1, d.zRunner + 34.5], { remark: 'draw the centre line of the runner on it' });
+    A.block('Runner bearer', '21x69', [xb, ya, zr - 34.5], [xb + T, y1, zr + 34.5], { remark: 'draw the centre line of the runner on it' });
     for (const y of leg ? [yF + LEG - 11, yR - LEG + 11] : [ya + 45, (ya + y1) / 2, y1 - 45]) for (const dz of [-14, 17])
-      A.screw([leg ? xb : xb + T, y, d.zRunner + dz], [s, 0, 0], { through: T, receive: LEG, insertion: 25, type: 'woodScrew', label: leg ? 'runner bearer–leg (+ glue)' : 'runner bearer–shelf beam (+ glue)' });
+      A.screw([leg ? xb : xb + T, y, zr + dz], [s, 0, 0], { through: T, receive: LEG, insertion: 25, type: 'woodScrew', label: leg ? 'runner bearer–leg (+ glue)' : 'runner bearer–shelf beam (+ glue)' });
     b.glue(1);
   }
   b.end();
+  b.newUnit();
+  const d = drawer(A, { u0: a + T, u1: e - T, y0, NL, front: { x0: a - LEG, x1: xi - SEAM, z0, z1 }, low: z0 + 12, high: z1 - 10, frontSize: '21x95' });
   Object.assign(c, { NL, z0, drawer: d });
 }
 
@@ -168,8 +171,10 @@ function leaf(c) {
   for (const y of [-Y + 95, 0, Y - 95]) b.hardware({ id: 'hinge75', pos: [-X, y, hp], n: [0, 0, -1], as: [0, 1, 0], hingeAxis: [0, 1, 0], size: [75, 35, 2], label: 'hinge 75', explanation: 'under the joint between top and leaf' });
   b.end();
   for (const y of ys) {
-    b.hardware({ id: 'foldingConsole', pos: [-xo, y, hp - 95], n: [-1, 0, 0], as: [0, 0, 1], size: [180, 30, 20], label: 'folding bracket', explanation: 'on the leg, the arm level with the underside of the top' });
+    const arm = up ? b.begin('Folding bracket', 'on the leg; its arm folds away sideways before the leaf goes down') : undefined;
+    b.hardware({ id: 'foldingConsole', ...(up ? { hingeAxis: [0, 0, 1], leafId: arm } : {}), pos: [-xo, y, hp - 95], n: [-1, 0, 0], as: [0, 0, 1], size: [180, 30, 20], label: 'folding bracket', explanation: 'on the leg, the arm level with the underside of the top' });
     if (up) b.cladding({ name: 'Folding bracket', poly: [[-xo - 20, y, hp - 2], [-X - 280, y, hp - 2], [-X - 280, y, hp - 22], [-xo - 20, y, hp - 130]], n: [0, 1, 0], as: [1, 0, 0], t: 4, colour: '#2b2b2b', kg: 0 });
+    if (up) b.end();
   }
   b.tilt({ name: 'leaf folded out, leaning on it with 20 kg', P: 200, armLoad: LEAF + X - xo - 60, armWeight: xo, advice: 'Wider table.' });
 }

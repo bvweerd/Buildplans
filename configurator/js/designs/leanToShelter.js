@@ -4,11 +4,12 @@ import { axes } from '../blocks/basis.js';
 import { fits, maxField } from '../blocks/beam.js';
 import { brace } from '../blocks/brace.js';
 import { distributeBoards, equalBoards } from '../blocks/distribute.js';
+import { footings } from '../blocks/footings.js';
 import { finishParameter, fixMatParameter, number, snowParameter, speciesParameter, WIND_QP, windParameter, WOOD_OUTSIDE_PANEL } from '../blocks/parameters.js';
 import { reportPermit } from '../blocks/permit.js';
 import { BEAM, BT, FRONT, PW, shelterFrame, shelterRafters, shelterRoof, SIDE, snowOn, spread, T } from '../blocks/shelterFrame.js';
 import { rad } from '../core/geo.js';
-import { ballast, CP, footingSide, snowShape, uplift } from '../core/loads.js';
+import { CP, snowShape, uplift } from '../core/loads.js';
 import { bendingStrength } from '../core/strength.js';
 
 const CLAD = 22, LATH = 28, FLOOR = 450, LOW = 100, SEAT = 28;
@@ -147,16 +148,16 @@ function cladding(c) {
   // middle rail (PW … stud … D − PW): when only one of the two screws of a board lands on it, two above each other
   const onRail = (u) => u > PW && u < D - PW && Math.abs(u - ym) >= 24;
   const middle = (u, other) => (u > D || Math.abs(u - ym) < 24 ? null : ((z) => (onRail(u) && (!onRail(other) || other < ym !== u < ym) ? [z - 17, z + 17] : z))(u < ym ? zm[0] : zm[1]));
+  wall(axes(b, { o: [0, D, 0], u: [1, 0, 0], v: [0, -1, 0] }), {
+    name: 'Back wall cladding', laths: 'Cover laths of the back wall', u0: -X, u1: X, slope: 0, top: () => zU(D + CLAD + LATH) - 3, braces: c.braces.rear,
+    lines: [() => LOW + 40, (u) => (xr.some((x) => Math.abs(x - u) < 40) ? (LOW + zR - hB2) / 2 : LOW + 75), () => zR - 110, () => zR - 60],
+  });
   for (const s of [-1, 1]) wall(axes(b, { o: [s * X, 0, 0], u: [0, 1, 0], v: [-s, 0, 0] }), {
     name: 'Side wall cladding', laths: 'Cover laths of the side wall', u0: 0, u1: D + CLAD, slope: p.pitch, top: (u) => zU(u) + hv - 4, braces: c.braces[s],
     lines: [
       (u) => (u > D ? null : LOW + (onBearer(u) ? 55 : 40)), (u) => (u > D ? null : onBearer(u) ? LOW + 82 : u < ya || u > yb || Math.abs(u - ym) < 24 ? LOW + 70 : null),
       middle, (u) => (u > D ? null : zU(u) + 45), (u) => (u > D ? null : zU(u) + 85),
     ],
-  });
-  wall(axes(b, { o: [0, D, 0], u: [1, 0, 0], v: [0, -1, 0] }), {
-    name: 'Back wall cladding', laths: 'Cover laths of the back wall', u0: -X, u1: X, slope: 0, top: () => zU(D + CLAD + LATH) - 3, braces: c.braces.rear,
-    lines: [() => LOW + 40, (u) => (xr.some((x) => Math.abs(x - u) < 40) ? (LOW + zR - hB2) / 2 : LOW + 75), () => zR - 110, () => zR - 60],
   });
 }
 
@@ -188,12 +189,12 @@ const SHELTER = {
 function report(c, snow) {
   const { b, p, X, D, hF, hv, zU, zR, hB2, xf, xr, y0, y1, m2, legs, fields } = c, top = zU(y0) + hv + BT, posts = xf.length + xr.length;
   const share = (((2 * X + 2 * SIDE) / fields) * (D / 2 + FRONT)) / 1e6 / (fields === 1 ? 2 : 1), up = uplift({ qp: WIND_QP[p.wind], cp: CP.canopy, area: share, g: 0.25 });
-  const N = (c.load * (2 * X)) / 1000 / (fields === 1 ? 2 : fields) + (p.floor ? 2 : 0), side = footingSide(N);
-  b.article('concreteFooting', posts + legs, `one per post, below the frost line; bottom at least ${side} × ${side} mm`);
+  const N = (c.load * (2 * X)) / 1000 / (fields === 1 ? 2 : fields) + (p.floor ? 2 : 0), f = footings(b, posts, { N, U: up });
+  if (legs) footings(b, legs, { N: 2 });
   b.infoLine('Outside dimension (L × D × H)', `${2 * X + 2 * SIDE} × ${Math.round(y1 - y0)} × ${Math.round(top)} mm (floor plan ${2 * X} × ${D} mm)`);
   b.infoLine('Clear height', `${hF} mm at the front, ${Math.round(zR - hB2 - (p.floor ? FLOOR : 0))} mm at the back${p.floor ? ' above the floor' : ''}`);
   b.infoLine('Snow', `${snow} kN/m² on the ground: ${m2.toFixed(1)} m² of roof, up to ${N.toFixed(1)} kN on a front footing`);
-  b.infoLine('Uplift', `wind blows in at the front and lifts the roof: ${up.toFixed(1)} kN on a front post, so its footing with the soil on it weighs at least ${ballast(up)} kg`);
+  b.infoLine('Uplift', `wind blows in at the front and lifts the roof: ${up.toFixed(1)} kN on a front post, so its footing with the soil on it weighs at least ${f.kg} kg: ${f.text}`);
   if (p.floor) b.infoLine('Floor', `${FLOOR} mm high as a bench, ${Math.floor((2 * X - 100) / 700)} people lie side by side`);
   b.message('info', 'Turn the back to the wind and the open front away from it, on a dry spot that falls away from the shelter. Lift the timber clear of the ground: 50 mm under the posts, 130 mm under the wall boards.');
   b.message('info', 'Fire: keep a campfire at least 3–4 m in front of the opening, on stone, gravel or sand and never under the roof (our own advice; ask the rescue service about your place). Sparks fly with the wind: keep water at hand, and follow the fire ban (eldningsförbud).');
@@ -208,12 +209,11 @@ function report(c, snow) {
   b.text('side', [0, D / 2, zU(D / 2) + hv + 120], `${p.pitch}°`);
   b.step('Mark out the footings (equal diagonals), dig them to below the frost line and pour them with the post bases in the wet concrete, all at one level.');
   b.step('Screw the beam planks together. Set the posts plumb with temporary braces, lay the beams on top and fix them with the angle brackets, then the knee braces at the front.');
-  if (p.floor) b.step('Bolt the floor bearers to the posts and set their legs under them.');
+  if (p.floor) b.step('Bolt the floor bearers to the posts and set their legs under them. Lay the joists on the bearers, screw the floor boards on with 5 mm between them and close the front with the seat board; cover the floor until the roof is on.');
   b.step('Screw the wall rails and studs between the posts and fit the braces tight in their corners.');
   b.step('Saw the wedges to the roof pitch. Set every rafter on its wedges, fix it with a bracket on one side and two screws at an angle on the other; then the closing boards above the rear beam.');
   b.step('Screw the råspont on the rafters from the low side, nail the drip edges on and lay the roofing felt over them.');
   b.step('Screw the wall boards on, first the back, then the sides over its ends; cover the joints with laths, each fixed on one side only.');
-  if (p.floor) b.step('Lay the joists on the bearers, screw the floor boards on with 5 mm between them and close the front with the seat board.');
 }
 
 export default SHELTER;

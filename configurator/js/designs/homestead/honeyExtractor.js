@@ -7,7 +7,7 @@ import { roundShape } from '../../blocks/roundShape.js';
 import { slattedShelf } from '../../blocks/workTable.js';
 
 const DR = 260, DH = 600, SHELF = 350, S = 28;             // drum: radius and height; shelf (a pail fits under the tap); slat
-const C = 142.5, CH = 385, STEEL = '#c3c8cc';              // half the cage plate; clear height for a comb on its end
+const C = 150, CH = 385, STEEL = '#c3c8cc';              // half the cage plate; clear height for a comb on its end
 
 export default {
   id: 'honeyExtractor', name: 'Honey extractor for four combs', sv: 'Honungsslunga för fyra ramar', category: 'Kitchen & dining', outside: false,
@@ -49,9 +49,10 @@ export default {
     b.size('side', [0, -Y, 0], [0, Y, 0], 'h', 'lower', 0);
     b.step('Bolt the long rails to the legs, screw the end rails on and check the diagonals. Screw the slats of the shelf on from below.');
     b.step('Set the drum on the shelf. Mark the centre of the bottom on the bridge with a plumb line: the bearing goes exactly above it.');
-    b.step('Glue the two cage plates, screw the posts between them and staple the stainless mesh round the posts.');
-    b.step('Fix the cage to the shaft with the two hubs, lower it into the drum and bolt the bridge over it.');
+    b.step('Glue the two cage plates. Screw the posts on the lower one, turn a hanger bolt in the top of each post and staple the stainless mesh round the posts. The upper plate goes over the bolts with four wing nuts.');
+    b.step('Fix the lower plate to the shaft with the hub, lower the cage into the drum and bolt the bridge over it with wing nuts.');
     b.step('Turn the empty cage: it must run true, 30 mm clear of the drum all round, before the first comb goes in.');
+    b.step('To load it: take off the bridge with the crank and the upper plate, slide the four combs along the mesh, put plate and bridge back and tighten the wing nuts.');
   },
 };
 
@@ -60,8 +61,8 @@ function bridge(b, A, { Y, zt }) {
   b.begin('Bridge', 'board over the drum with the bearing; comes off to lift the cage out');
   A.block('Bridge', '45x95', [-47.5, -Y - 25, zt], [47.5, Y + 25, zt + 45], { remark: 'hole Ø28 in the middle' });
   A.hole([0, 0, zt + 45], [0, 0, -1], { d: 28, L: 45, label: 'shaft hole Ø28' });
-  b.hardware({ id: 'flangeBearing25', pos: [0, 0, zt], n: [0, 0, -1], as: [0, 1, 0], size: [130, 60, 25], label: 'flange bearing', explanation: 'under the bridge, exactly above the centre of the drum' });
-  for (const d of [-1, 1]) b.bolt({ pos: [0, d * (Y - RAIL / 2), zt + 45], dir: [0, 0, -1], clamp: 45 + 95, d: 8, label: 'bridge–long rail (wing nut)' });
+  b.hardware({ id: 'flangeBearing25', pos: [0, 0, zt], n: [0, 0, -1], as: [0, 1, 0], size: [130, 60, 25], label: 'flange bearing', explanation: 'under the bridge, exactly above the centre of the drum; leave its set screw loose, so the bridge lifts off' });
+  for (const d of [-1, 1]) b.bolt({ pos: [0, d * (Y - RAIL / 2), zt + 45], dir: [0, 0, -1], clamp: 45 + 95, d: 8, nut: 'nutWing', label: 'bridge–long rail' });
   b.end();
   roundShape(b, 'Crank drive', [0, 0, zt + 46], 2, 45, 60, '#5b646b');
   roundShape(b, 'Crank', [0, -190, zt + 75], 1, 9, 150, STEEL); roundShape(b, 'Crank', [0, -190, zt + 60], 2, 14, 120, '#8a5a35');
@@ -71,9 +72,9 @@ function bridge(b, A, { Y, zt }) {
 function cage(b, A, z0) {
   const T = 21, B = 21;                                      // plate, cross batten
   b.newUnit();
-  b.begin('Cage', 'two plates with four posts, mesh round it; the combs stand on end inside');
+  b.begin('Cage', 'two plates with four posts, mesh round it; the upper plate comes off to put the combs in');
   for (const [name, z, zb] of /** @type {[string, number, number][]} */ ([['Lower cage plate', z0, z0 - B], ['Upper cage plate', z0 + T + CH, z0 + 2 * T + CH]])) {
-    for (const q of distribution(-C, C, 95, 0, 'equal')) A.block(name, '21x95', [q.a0, -C, z], [q.a1, C, z + T], { glued: true, loose: true });
+    for (const q of distribution(-C, C, 118, 0, 'equal')) A.block(name, '21x118', [q.a0, -C, z], [q.a1, C, z + T], { glued: true, rip: q.rip, ripCuts: q.rip ? 1 : 0, loose: true });
     // cross battens over the joints, screwed through the plate
     for (const d of [-1, 1]) {
       const v = d * 95;
@@ -82,15 +83,22 @@ function cage(b, A, z0) {
       for (const u of [-105, 0, 105]) for (const du of [-12, 12]) A.screw([u + du, v + du / 2, up ? zb : zb + B], [0, 0, up ? 1 : -1], { through: B, receive: T, insertion: 14, type: 'woodScrew', label: 'batten–cage plate (+ glue)' });
     }
     b.glue(3);
-    b.hardware({ id: 'shaftHub25', pos: [0, 0, zb < z ? z0 : z0 + 2 * T + CH], n: [0, 0, zb < z ? -1 : 1], as: [1, 0, 0], size: [60, 60, 3], label: 'hub', explanation: 'fixes the plate to the shaft' });
+    A.hole([0, 0, z + T], [0, 0, -1], { d: 26, L: T, label: 'shaft hole Ø26' });
+    if (zb < z) b.hardware({ id: 'shaftHub25', pos: [0, 0, z0], n: [0, 0, -1], as: [1, 0, 0], size: [60, 60, 3], label: 'hub', explanation: 'fixes the lower plate to the shaft; the upper plate slides along it' });
   }
   for (const s of [-1, 1]) for (const d of [-1, 1]) {
     A.block('Cage post', '21x33', [s * C, d * C, z0 + T], [s * (C - 21), d * (C - 33), z0 + T + CH], { loose: true, remark: 'round over the edges' });
-    for (const [z, k] of [[z0, 1], [z0 + 2 * T + CH, -1]]) A.screw([s * (C - 10.5), d * (C - 10), z], [0, 0, k], { through: T, receive: CH, insertion: 34, type: 'woodScrew', label: 'cage plate–post' });
+    const x = s * (C - 10.5), zt = z0 + 2 * T + CH;
+    for (const v of [C - 9, C - 24]) A.screw([x, d * v, z0], [0, 0, 1], { through: T, receive: CH, insertion: 34, type: 'woodScrew', label: 'cage plate–post' });
+    // the upper plate lies on the posts, over four hanger bolts
+    A.hole([x, d * (C - 16.5), zt], [0, 0, -1], { d: 9, L: T, label: 'hole Ø9 for the hanger bolt' });
+    A.hole([x, d * (C - 16.5), z0 + T + CH], [0, 0, -1], { d: 6, L: 45, label: 'hole Ø6 for the hanger bolt M8' });
+    b.hardware({ id: 'wingNut8', pos: [x, d * (C - 16.5), zt], n: [0, 0, 1], as: [1, 0, 0], size: [30, 14, 14], label: 'wing nut M8', explanation: 'on a hanger bolt in the post: holds the upper plate' });
   }
   const c = C + 1;
-  for (const [n, P, Q] of [[[1, 0, 0], [c, -C], [c, C]], [[-1, 0, 0], [-c, C], [-c, -C]], [[0, 1, 0], [C, c], [-C, c]], [[0, -1, 0], [-C, -c], [C, -c]]]) b.cladding({ name: 'Cage mesh', poly: [[P[0], P[1], z0], [Q[0], Q[1], z0], [Q[0], Q[1], z0 + 2 * T + CH], [P[0], P[1], z0 + 2 * T + CH]], n, as: [0, 0, 1], t: 1, colour: '#9a9ea3', mesh: true, seeThrough: 0.3, kg: 0.15 });
+  for (const [n, P, Q] of [[[1, 0, 0], [c, -C], [c, C]], [[-1, 0, 0], [-c, C], [-c, -C]], [[0, 1, 0], [C, c], [-C, c]], [[0, -1, 0], [-C, -c], [C, -c]]]) b.cladding({ name: 'Cage mesh', poly: [[P[0], P[1], z0], [Q[0], Q[1], z0], [Q[0], Q[1], z0 + T + CH], [P[0], P[1], z0 + T + CH]], n, as: [0, 0, 1], t: 1, colour: '#9a9ea3', mesh: true, seeThrough: 0.3, kg: 0.15 });
+  b.article('hangerBolt80', 4, 'in the ends of the posts, for the upper plate');
   b.article('stainlessMesh', 0.6, 'round the cage; fold the cut ends over');
-  b.article('meshStaples', 1, 'mesh to the posts and plates');
+  b.article('meshStaples', 1, 'mesh to the posts and the lower plate');
   b.end();
 }

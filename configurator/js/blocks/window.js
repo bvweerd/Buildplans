@@ -9,7 +9,7 @@ export const MASONRY = '#cfcfcf';
 /** Frame in the opening; front = y < 0. Returns the inside sizes. */
 export function jambFrame(b, { B, Hk, D, z0 = 0, sill = null, stopY, post = false, architraves = true, play = 10, basePlay = 0, screwZ = null, lowerArchitraves = false }) {
   const xi = B / 2 - 45, size = `45x${D}`;
-  b.begin('Outer frame', 'stiles, sills and door stop; behind the door stop with frame screws into the wall');
+  b.begin('Outer frame', 'stiles, sills and door stop; behind the door stop with frame screws into the wall', { together: post ? ['Head', sill?.name ?? '', 'Frame post'] : false });   // the dowels of the post: no room between a fixed head and sill
   for (const s of [1, -1]) b.block({ name: 'Frame jamb', section: size, min: [s > 0 ? xi : -B / 2, -D / 2, z0], max: [s > 0 ? B / 2 : -xi, D / 2, z0 + Hk] });
   b.block({ name: 'Head', section: size, min: [-xi, -D / 2, z0 + Hk - 45], max: [xi, D / 2, z0 + Hk] });
   // stile–sill: from outside through the stile (against the wall after fitting)
@@ -77,13 +77,16 @@ export function jambFrame(b, { B, Hk, D, z0 = 0, sill = null, stopY, post = fals
   const outline = 2 * Hk + B + (basePlay ? B : 0);
   b.article('sealingStrip', Math.ceil((2 * outline) / 10000), 'gap all round, from inside and outside');
   b.article('sealant', 1, 'seal the joint vapour-tight on the inside (leave vapour-open on the outside)');
-  b.article('wedges', Math.ceil(nK / 20), `${nK / 2} pairs of wedges`);
+  const before = b.wedges ?? 0;
+  b.wedges = before + nK;
+  b.article('wedges', Math.ceil(b.wedges / 20) - Math.ceil(before / 20), 'a pair beside every frame screw, one from inside and one from outside');
 
-  // architraves 12 × 70 on both sides (cover frame + joint), mitred, 5 mm back from the inside of the frame; in a wall thicker
+  // call this last: architraves 12 × 70 on both sides (cover frame + joint), mitred, 5 mm back from the inside of the frame (clear of the leaf); in a wall thicker
   // than the frame only outside ('outside'): inside the reveal gets a lining
-  if (architraves) {
+  const finish = () => {
+    if (!architraves) return;
     for (const side of /** @type {any} */ (architraves) === 'outside' ? [-1] : [-1, 1]) {
-      const y0 = side < 0 ? -D / 2 - 12 : D / 2, xa = xi - 5, xb = xa + 70, zt = zTop + 5, zb = zt + 70;
+      const y0 = side < 0 ? -D / 2 - 12 : D / 2, xa = xi + 5, xb = xa + 70, zt = zTop + 5, zb = zt + 70;
       for (const s of [1, -1]) {
         const X = (x) => s * x;
         const zv = sill && side < 0 ? z0 + sill.h : z0;   // outside: the architrave stands on the sill
@@ -102,9 +105,24 @@ export function jambFrame(b, { B, Hk, D, z0 = 0, sill = null, stopY, post = fals
       }
     }
     b.article('panelPin', 1, 'architraves and door stops');
-  }
-  return { xi, zBin, zTop };
+  };
+  return { xi, zBin, zTop, finish };
 }
+
+/**
+ * How much the closing edge of a leaf has to slope back over its depth, so its inner corner passes the frame when it turns:
+ * that corner swings on a radius √(W² + deep²), the gap is `play`. 0 = a square edge is free.
+ */
+export function edgeRelief(W, deep, play = 3) {
+  const mm = Math.hypot(W, deep) - W - play + 1;
+  return mm > 0 ? Math.ceil(mm) : 0;
+}
+
+/** Adds a remark to the one a part already has. */
+const withRemark = (o, remark) => ({ ...o, remark: [remark, o.remark].filter(Boolean).join('; ') });
+
+/** Shift of the corners of a part at the back, so the face at `edge` (along axis 0, 1 or 2) slopes back by mm towards dir. */
+export const slopedEdge = (poly, axis, edge, dir, mm) => poly.map((p) => [0, 1, 2].map((i) => (i === axis && Math.abs(p[i] - edge) < 0.01 ? dir * mm : 0)));
 
 /** Drip flashing: profile above the frame, pushed under the cladding, drip edge 30 mm in front of the architrave. */
 export function dripFlashing(b, { B, D, z }) {
@@ -187,14 +205,16 @@ export const rebateParameter = (defaultValue = 'milled') => ({
  * the rebate of the stile), the lip as a face in wood colour (3D and drawing only). Glass in the rebate, one mitred bead
  * 12 × 21 inside.
  */
-function windowTimberMilled(b, { x0, x1, za, zc, y0, G, glass, sh = 0 }) {
+function windowTimberMilled(b, { x0, x1, za, zc, y0, G, glass, sh = 0, sloped }) {
   const deep = G.deep, g = GLASS[glass], sB = 15, sD = g.t + 16, lipD = deep - sD, colour = '#efd6a4';
   const ops = `rebate ${sB} × ${sD} routed inside`;
-  const beam = (name, [a0, c0], [a1, c1], as, remark) => { for (let i = 0; i < G.lam; i++) b.part({ name, section: G.ram, groups: ['joinery'], poly: [[a0, y0 + 45 * i, c0], [a1, y0 + 45 * i, c0], [a1, y0 + 45 * i, c1], [a0, y0 + 45 * i, c1]], n: [0, 1, 0], as, ...(G.lam > 1 ? { glued: true } : {}), remark: G.lam > 1 ? `${remark}; ${G.lam} laminations glued (${G.lam * 45} deep)` : remark }); };
+  const beam = (name, [a0, c0], [a1, c1], as, remark) => { for (let i = 0; i < G.lam; i++) { const s = sloped([a0, y0 + 45 * i, c0], [a1, c1], i), text = withRemark(s, remark).remark; b.part({ name, section: G.ram, groups: ['joinery'], n: [0, 1, 0], as, ...(G.lam > 1 ? { glued: true } : {}), ...s, remark: G.lam > 1 ? `${text}; ${G.lam} laminations glued (${G.lam * 45} deep)` : text }); } };
   const lip = (a0, a1, c0, c1) => b.cladding({ name: 'Rebate lip (window timber)', poly: [[a0, y0, c0], [a1, y0, c0], [a1, y0, c1], [a0, y0, c1]], n: [0, 1, 0], as: [1, 0, 0], t: lipD, colour, kg: ((a1 - a0) * (c1 - c0) * lipD * 4.5e-7) });
-  for (const [a, c] of [[x0, x0 + 55], [x1 - 55, x1]]) beam('Sash stile', [a, za], [c, zc], [0, 0, 1], `${ops} (70 wide, 55 up to the rebate)`);
+  // the order of gluing: both rails first, then a stile on the dowels at either end
+  const stile = (a) => beam('Sash stile', [a, za], [a + 55, zc], [0, 0, 1], `${ops} (70 wide, 55 up to the rebate)`);
   beam('Bottom sash rail', [x0 + 55, za], [x1 - 55, za + 55], [1, 0, 0], `${ops}; runs 15 mm into the rebate of the stiles`);
   beam('Top sash rail', [x0 + 55, zc - 55], [x1 - 55, zc], [1, 0, 0], `${ops}; runs 15 mm into the rebate of the stiles`);
+  for (const a of [x0, x1 - 55]) stile(a);
   lip(x0 + 55, x0 + 70, za + 70, zc - 70); lip(x1 - 70, x1 - 55, za + 70, zc - 70);
   lip(x0 + 55, x1 - 55, za + 55, za + 70); lip(x0 + 55, x1 - 55, zc - 70, zc - 55);
   // glass in the rebate (3 mm play all round, sealant outside), bead inside against the rebate
@@ -230,28 +250,39 @@ export function buildWindow(p, b, { loose = true } = {}) {
     const doubleCasement = type === 'doubleCasement' && n === 2, post = n === 2 && !doubleCasement;
     const stopY = -D / 2 + deep;
     if (loose) masonry(b, { D, opening: [+p.modulB * 100, p.parapet, p.parapet + +p.modulH * 100] });
-    const { xi, zBin, zTop } = jambFrame(b, { B, Hk, D, z0, sill: { name: 'Frame sill', h: 45, fall: 20 }, stopY, post, architraves: p.architraves, basePlay: 10, lowerArchitraves: true });
+    const { xi, zBin, zTop, finish } = jambFrame(b, { B, Hk, D, z0, sill: { name: 'Frame sill', h: 45, fall: 20 }, stopY, post, architraves: p.architraves, basePlay: 10, lowerArchitraves: true });
     // sill: ± 17° fall, 40 mm past the architrave (Hus AMA), upstands at the sides
     const ns = Math.hypot(82, 25);
-    b.cladding({ name: 'Window sill (fönsterbleck)', poly: [[-B / 2 - 30, -D / 2 - 52, z0 - 12], [B / 2 + 30, -D / 2 - 52, z0 - 12], [B / 2 + 30, -D / 2 + 30, z0 + 13], [-B / 2 - 30, -D / 2 + 30, z0 + 13]], n: [0, -25 / ns, 82 / ns], as: [1, 0, 0], t: 1, colour: '#4d4d4d', kg: 1 });
-    b.article('sillFlashing', Math.ceil((B + 60) / 100) / 10, 'sill flashing bent to size, ± 17° fall, 40 mm beyond the architrave, with drip edge');
+    b.cladding({ name: 'Window sill (fönsterbleck)', poly: [[-B / 2 - 40, -D / 2 - 52, z0 - 12], [B / 2 + 40, -D / 2 - 52, z0 - 12], [B / 2 + 40, -D / 2 + 30, z0 + 13], [-B / 2 - 40, -D / 2 + 30, z0 + 13]], n: [0, -25 / ns, 82 / ns], as: [1, 0, 0], t: 1, colour: '#4d4d4d', kg: 1 });
+    b.article('sillFlashing', Math.ceil((B + 80) / 100) / 10, 'sill flashing bent to size, ± 17° fall, 40 mm beyond the architrave, with drip edge');
     if (p.dripFlashing !== false) dripFlashing(b, { B: 2 * xi + 140, D, z: zTop + 5 + 70 });
     const bays = post ? [[-xi, -22.5], [22.5, xi]] : doubleCasement ? [[-xi, -1.5], [1.5, xi]] : [[-xi, xi]];
-    let glassM2 = 0, vlA = 0, vlL = 0, visibleA = 0, visibleL = 0;   // sashes, visible glass (m², m) for the U-value
+    let relief = 0, glassM2 = 0, vlA = 0, vlL = 0, visibleA = 0, visibleL = 0;   // sashes, visible glass (m², m) for the U-value
     for (const [k, [xa, xc]] of bays.entries()) {
       const nameR = type === 'fixed' ? 'Fixed window' : type === 'stayOpen' ? 'Top-hung window' : doubleCasement ? `Meeting sash ${k === 0 ? 'left (fixed)' : 'right (opening)'}` : 'Opening window';
       b.begin(nameR, `stiles and rails ${G.lam > 1 ? `${G.lam} × 45 × 70 glued` : G.ram.replace('x', ' × ')} with dowels + glue, ${G.name} ${milled ? 'in the milled rebate, glazing bead 12 × 21 inside' : 'between glazing beads 12 × 44'}`);
       const x0 = xa + (doubleCasement && k === 1 ? 0 : 3), x1 = xc - (doubleCasement && k === 0 ? 0 : 3), za = zBin + 3, zc = zTop - 3, y0 = -D / 2;
       if (x1 - x0 < 300 || zc - za < 300) { b.message('error', 'Window bay too small.'); b.abort(); b.end(); return; }
       const lamNote = G.lam > 1 ? { glued: true, remark: `${G.lam} laminations 45 × 70 glued (${deep} deep)` } : {};
-      if (!milled) for (const [a, c] of [[x0, x0 + 70], [x1 - 70, x1]]) for (let i = 0; i < G.lam; i++) b.block({ name: 'Sash stile', section: G.ram, groups: ['joinery'], min: [a, y0 + 45 * i, za], max: [c, y0 + 45 * (i + 1), zc], ...lamNote });
-      else glassM2 += windowTimberMilled(b, { x0, x1, za, zc, y0, G, glass: p.glass ?? 'double', sh: type === 'swinging' || type === 'doubleCasement' ? (xa < -1 ? -1 : 1) : 0 });
+      // the edge that closes last slopes back towards the inside, otherwise its inner corner jams in the frame (or the other sash)
+      const sash = type !== 'stayOpen' ? { axis: 0, ...(xa < -1 ? { edge: x1, dir: -1 } : { edge: x0, dir: 1 }), W: x1 - x0 } : { axis: 2, edge: za, dir: 1, W: zc - za };
+      const back = type === 'fixed' || (doubleCasement && k === 0) ? 0 : edgeRelief(sash.W, deep);
+      relief = Math.max(relief, back);
+      const sloped = ([a0, y, c0], [a1, c1], i) => {
+        const poly = [[a0, y, c0], [a1, y, c0], [a1, y, c1], [a0, y, c1]], { axis, edge, dir } = sash, mm = back / G.lam;
+        if (!back || !poly.some((q) => Math.abs(q[axis] - edge) < 0.01)) return { poly };
+        const translate = slopedEdge(poly, axis, edge, dir, mm);
+        return { poly: poly.map((q, j) => q.map((v, m) => v + translate[j][m] * i)), translate, w: 70, remark: `closing edge planed off ${back} mm towards the inside` };
+      };
+      const stile = (a) => { for (let i = 0; i < G.lam; i++) b.part({ name: 'Sash stile', section: G.ram, groups: ['joinery'], n: [0, 1, 0], as: [0, 0, 1], ...lamNote, ...withRemark(sloped([a, y0 + 45 * i, za], [a + 70, zc], i), lamNote.remark) }); };
+      if (milled) glassM2 += windowTimberMilled(b, { sloped, x0, x1, za, zc, y0, G, glass: p.glass ?? 'double', sh: type === 'swinging' || type === 'doubleCasement' ? (xa < -1 ? -1 : 1) : 0 });
       for (const [name, zr0] of /** @type {[string, number][]} */ ([['Bottom sash rail', za], ['Top sash rail', zc - 70]])) {
-        if (!milled) for (let i = 0; i < G.lam; i++) b.block({ name, section: G.ram, groups: ['joinery'], min: [x0 + 70, y0 + 45 * i, zr0], max: [x1 - 70, y0 + 45 * (i + 1), zr0 + 70], ...lamNote });
+        if (!milled) for (let i = 0; i < G.lam; i++) b.part({ name, section: G.ram, groups: ['joinery'], n: [0, 1, 0], as: [1, 0, 0], ...lamNote, ...withRemark(sloped([x0 + 70, y0 + 45 * i, zr0], [x1 - 70, zr0 + 70], i), lamNote.remark) });
         // one dowel per lamination at each end
         for (const [xe, dir] of [[x0 + 70 + 40, -1], [x1 - 70 - 40, 1]]) for (let i = 0; i < G.lam; i++) b.hole({ pos: [xe, y0 + 22.5 + 45 * i, zr0 + 35], dir: [dir, 0, 0], d: 10, L: 80, label: 'dowel Ø10 × 80 + glue' });
         b.glue(2);
       }
+      if (!milled) for (const a of [x0, x1 - 70]) stile(a);
       if (!milled) glassM2 += glazing(b, { gx0: x0 + 70, gx1: x1 - 70, gz0: za + 70, gz1: zc - 70, y0, deep, glass: p.glass ?? 'double', sh: type === 'swinging' || type === 'doubleCasement' ? (xa < -1 ? -1 : 1) : 0 });
       { const r = milled ? 70 : 70 + 44, w = (x1 - x0 - 2 * r) / 1000, h = (zc - za - 2 * r) / 1000;
         vlA += ((x1 - x0) * (zc - za)) / 1e6; vlL += (2 * (x1 - x0 + zc - za)) / 1000; visibleA += w * h; visibleL += 2 * (w + h); }
@@ -264,9 +295,9 @@ export function buildWindow(p, b, { loose = true } = {}) {
         b.hardware({ id: 'cabinHook', pos: [x0 + 200, y0 + deep, za + 35], n: [0, 1, 0], as: [1, 0, 0], size: [250, 15, 3], label: 'stay', explanation: 'stay (casement stay) per window: lies close along the bottom rail, hooks into an eye on the frame' });
         b.hardware({ id: 'espagnolette', pos: [xm, y0 + deep, za + 35], n: [0, 1, 0], as: [1, 0, 0], size: [140, 30, 6], label: 'window catch', explanation: 'per window' });
       } else {
-        // side hung: hinges on the outside of the bay; French casement: the left fixed with edge bolts, the right opens with a latch
+        // side hung: hinges on the outside of the bay, axis on the outside face (the sash opens outwards); French casement: the left fixed with edge bolts, the right opens with a latch
         const sh = xa < -1 ? -1 : 1, xe = sh < 0 ? x0 : x1, xo = sh < 0 ? x1 - 35 : x0 + 35;
-        for (const z of [za + 150, zc - 150]) b.hardware({ id: 'windowHinge', count: 0.5, pos: [xe, y0 + deep / 2, z], n: [sh, 0, 0], as: [0, 0, 1], hingeAxis: [0, 0, 1], group: grp, size: [80, 25, 3], label: 'window hinge', explanation: '1 pair per window' });
+        for (const z of [za + 150, zc - 150]) b.hardware({ id: 'windowHinge', count: 0.5, pos: [xe, y0 + 15, z], n: [sh, 0, 0], as: [0, 0, 1], hingeAxis: [0, 0, 1], pin: [xe, y0, z], group: grp, size: [80, 25, 3], label: 'window hinge', explanation: '1 pair per window' });
         if (doubleCasement && k === 0) for (const z of [za + 40, zc - 40]) b.hardware({ id: 'flushBolt', pos: [x1 - 10, y0 + deep, z], n: [0, 1, 0], as: [0, 0, 1], size: [120, 20, 3], label: 'flush bolt', explanation: 'fixed double-casement sash at top and bottom' });
         else b.hardware({ id: 'espagnolette', pos: [xo, y0 + deep, (za + zc) / 2], n: [0, 1, 0], as: [0, 0, 1], size: [140, 30, 6], label: 'window catch', explanation: 'per window' });
         b.hardware({ id: 'cabinHook', pos: [xm, y0 + deep, za + 35], n: [0, 1, 0], as: [1, 0, 0], size: [200, 15, 3], label: 'casement stay', explanation: 'per window' });
@@ -279,6 +310,7 @@ export function buildWindow(p, b, { loose = true } = {}) {
       b.end();
       b.bending({ name: 'Sash rail', L: x1 - x0 - 140, t: 70, w: deep, n: 1, P: 200 });
     }
+    finish();
     b.article(G.article, Math.ceil(glassM2 * 10) / 10, `${n} pane(s) to size`);
     // insulation value: frame (heat through the wall thickness D), window timber (through the depth), glass and glass edge
     { const Aw = (B * Hk) / 1e6, Ufk = uWood(D, 1.1), Ufv = uWood(deep);
@@ -300,8 +332,8 @@ export function buildWindow(p, b, { loose = true } = {}) {
     if (loose) b.step('Cut frame and sash timber (cut-list). Frame sill: chamfer the top at the front (fall outwards) and rout a drip groove in the underside.');
     if (loose && G.lam > 1) b.step(`For each piece of sash timber glue two laminations 45 × 70 together (waterproof glue D3/D4, clamps every 20 cm), let dry for 24 hours and plane flat: ${deep} mm deep. That sash timber insulates better and warps less than one thin piece.`);
     if (loose && milled) b.step(`Rout the rebate (glass rebate) ${15} × ${GLASS[p.glass ?? 'double'].t + 16} mm on the inside of stiles and rails (router with rebate bit, or two saw cuts on the table saw). The rails are 2 × 15 mm longer than the clear opening: they run into the rebate of the stiles.`);
-    if (loose) b.step('Glue and dowel the windows; let the glue dry and check for square. Paint everything before the glass (also the rebates).');
+    if (loose) b.step('Glue and dowel the windows; let the glue dry and check for square. ' + (relief ? `Plane the closing edge of ${n > 1 && !doubleCasement ? 'each' : 'the'} opening sash off towards the inside, ${relief} mm over its depth: otherwise the inside corner jams when you open it. ` : '') + 'Paint everything before the glass (also the rebates).');
     if (loose) b.step('Lay the setting blocks (bärklossar) level in the opening (75 mm from the corners' + (post ? ', and under the centre post' : '') + '), put the frame on them (± 10 mm joint all round), set it plumb with pairs of wedges, equal diagonals, and screw the frame screws behind the stop laths right next to the wedges. Fill the joint with drevremsa, seal vapour-tight on the inside.');
-    if (loose) b.step('Slide the sill flashing under the sill and fix it (40 mm beyond the architrave, drip edge). Drip flashing above the frame. Architraves 12 × 70 inside and outside, inside also under the window.');
     if (loose) b.step(type === 'fixed' ? (milled ? 'Fit the glass from inside in the rebate on glazing blocks, sealant between glass and rebate; nail the inside glazing bead.' : 'Fit the glass on glazing blocks, with sealant; nail the glazing beads.') + ' Fix the window in the frame with 4 countersunk screws.' : (milled ? 'Fit the glass from inside in the rebate on glazing blocks (support blocks at the bottom on the hinge side and at the top on the lock side: this way the glass keeps the sash square), sealant between glass and rebate; nail the inside glazing bead. ' : 'Fit the glass on glazing blocks (support blocks at the bottom on the hinge side and at the top on the lock side: this way the glass keeps the sash square), with sealant between glass and glazing beads; nail the beads. ') + 'Hang the windows, fit the catch and ' + (type === 'stayOpen' ? 'stay' : 'casement stay') + '' + (doubleCasement ? '; meeting-stile strip on the right-hand sash, flush bolts on the left.' : '.'));
+    if (loose) b.step('Slide the sill flashing under the sill and fix it (40 mm beyond the architrave, drip edge). Drip flashing above the frame. Architraves 12 × 70 inside and outside, inside also under the window.');
 }

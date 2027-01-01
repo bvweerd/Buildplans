@@ -7,7 +7,6 @@
 "plumb and {0}° in plan":"lodrätt och {0}° sett ovanifrån",
 "{0} × {1} frame with braces":"ram {0} × {1} med strävor",
 "Buy a tank that held food, never one with chemicals.":"Köp en tank som innehållit livsmedel, aldrig en med kemikalier.",
-"Cast the four footings with the post bases, exactly square and level.":"Gjut de fyra plintarna med stolpskorna, exakt i vinkel och i våg.",
 "Children climb on it":"Barn klättrar på det",
 "Clamp two posts and their two beams together on trestles, drill the holes in one go and bolt them.":"Tvinga ihop två stolpar och deras två balkar på bockar, borra hålen i ett svep och bulta ihop dem.",
 "Cover the tank with dark cloth or paint, or algae grow in it.":"Täck tanken med mörk duk eller färg, annars växer det alger i den.",
@@ -34,7 +33,6 @@
 "four posts with a beam on both sides of each pair":"fyra stolpar med en balk på båda sidor om varje par",
 "full tank ± {0} kg":"full tank ± {0} kg",
 "is enough for a drip hose or a watering can":"räcker till en droppslang eller vattenkanna",
-"one under every post, down to the frost-free depth, at least {0} kg each: they hold the tower in a storm":"en under varje stolpe, till frostfritt djup, minst {0} kg vardera: de håller tornet i storm",
 "peat or filled ground":"torv eller utfylld mark",
 "posts bolted to the footings":"stolparna bultade i plintarna",
 "storm against the tank":"storm mot tanken",
@@ -43,4 +41,11 @@
 "on the outside of the posts":"på utsidan av stolparna",
 "not drinking water.":"ej dricksvatten.",
 "Not drinking water.":"Ej dricksvatten.",
-"the tank {0} l":"tanken {0} l"}
+"the tank {0} l":"tanken {0} l",
+"deep or down to the frost-free depth":"djupt eller ner till frostfritt djup",
+"Dig four holes {0} × {1}, {2} deep or down to the frost-free depth.":"Gräv fyra hål {0} × {1}, {2} djupa eller ner till frostfritt djup.",
+"for a cast foot {0} × {1} × {2} under every form tube: with the soil on it {3} kg per post, against a storm":"till en gjuten fot {0} × {1} × {2} under varje plintrör: med jorden ovanpå {3} kg per stolpe, mot storm",
+"one under every post":"en under varje stolpe",
+"Pour a foot {0} mm thick over the whole bottom, set the form tube ø{1} in the wet concrete and fill it in the same go.":"Gjut en {0} mm tjock fot över hela botten, ställ plintröret ø{1} i den våta betongen och fyll det på samma gång.",
+"Set the post bases in it, exactly square and level, and tamp the soil back in layers on the foot: it helps to hold the tower.":"Sätt stolpskorna i den, exakt i vinkel och våg, och packa tillbaka jorden i lager på foten: den hjälper till att hålla tornet.",
+"Under the long walls pour a foot {0} mm thick over the whole bottom, set the form tube ø{1} in the wet concrete and fill it in the same go":"Gjut under långväggarna en {0} mm tjock fot över hela botten, ställ plintröret ø{1} i den våta betongen och fyll det på samma gång"}

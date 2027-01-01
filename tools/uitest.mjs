@@ -475,6 +475,28 @@ test('stock: add, the cutting plan uses it, made, offcuts back, undo', async (u)
   await u.page.locator('#stockDialog input[type=file]').setInputFiles({ name: 'stock.json', mimeType: 'application/json', buffer: data });
   await u.page.getByText(u.t('Everything in the file was here already.')).waitFor();
 }, { languages: ['nl'] });
+test('stock: glue in litres, metres are refused, and what another tab adds while typing stays', async (u) => {
+  await u.open('#nightstand');
+  await u.page.locator('#stockBlock summary').click(); await u.page.locator('#stockOpen').click();
+  await u.page.locator('#stockAdd summary').click();
+  const form = u.page.locator('.stockForm');
+  await form.locator('[name=kind]').selectOption('hardware');
+  assert.match(await form.innerText(), new RegExp(u.t('Number')));
+  await form.locator('[name=name]').fill(u.t('Indoor wood glue'));
+  assert.match(await form.innerText(), new RegExp(u.t('Litres'))); assert.equal(await form.locator('[name=count]').inputValue(), '0.75', 'one bottle');
+  await form.locator('[name=count]').fill('0.1'); await form.locator('button').click();
+  assert.equal(await u.page.locator('#stockList input[type=number]').inputValue(), '0.1');
+  await u.page.keyboard.press('Escape');
+  const box = u.page.locator('#stock');
+  await box.fill('45x95 2.4, 1200'); assert.equal(await u.page.locator('.tooShort').first().innerText(), '');
+  await box.blur(); assert.match(await u.page.locator('.tooShort').first().innerText(), /2\.4/); await u.noOverflow('the warning');
+  await box.click();   // the box has the focus and keeps its text
+  const tab = await u.page.context().newPage(); await tab.goto(u.page.url()); await tab.waitForFunction(() => document.body.dataset.ready);
+  const second = tab.locator('#stock'); if (!await second.isVisible()) await tab.locator('#stockBlock summary').click();
+  await second.fill('45x95 2.4, 1200\n45x145 5400'); await second.blur(); await tab.close();
+  await box.fill('45x95 1200, 900'); await box.blur(); await u.ready();
+  assert.equal(await box.inputValue(), '45x95 1200, 900\n45x145 5400');
+}, { languages: ['nl'] });
 test('stock: dark', async (u) => { await u.open(); await u.page.locator('#stockBlock summary').click(); await u.page.locator('#stock').fill('45x95 2400'); await u.page.locator('#stockOpen').click(); await stockDialog(u, 'stockDialog'); }, { scheme: 'dark', sizes: ['phone'] });
 
 test('what can I make from my timber', async (u) => {
@@ -622,20 +644,26 @@ test('projects: a share link does not touch the project that is open', async (u)
 
 test('projects: two tabs with the same project', async (u) => {
   await u.open(); await saveAs(u, 'Shared'); await u.page.keyboard.press('Escape');
+  await u.fill('Length', 1250); await savedLength(u, 1250);
   const other = new User(await u.page.context().newPage(), u.basis, u.language, u.size);
   await other.open('#stool'); await other.page.locator('#projects').click(); await doIn(other, 'open').click(); await other.ready();
   await other.fill('Length', 1500); await savedLength(other, 1500);
-  await u.page.locator('#notice .warning').waitFor();
+  await u.page.bringToFront(); await u.linkHas('length=1500'); assert.equal(await u.page.locator('#notice .warning').count(), 0, 'nothing was changed here: it follows');
+  await u.button('Undo').click(); await u.ready(); await savedLength(u, 1250); await other.page.bringToFront(); await other.linkHas('length=1250');
+  await other.fill('Length', 1500); await u.page.bringToFront(); await u.linkHas('length=1500');
+  // changed in both tabs at the same moment: this one has not heard of the other yet
+  await u.page.evaluate(() => { const k = Object.keys(localStorage).find((x) => x.startsWith('buildplans.project.')) ?? '', p = JSON.parse(localStorage[k]); localStorage[k] = JSON.stringify({ ...p, link: p.link.replace('length=1500', 'length=1550') }); });
+  await u.fill('Length', 1400); await u.page.locator('#notice .warning').waitFor();
   await u.axe('two tabs'); await u.noOverflow('two tabs');
   await u.fill('Length', 1300); await u.linkHas('length=1300');
-  await savedLength(u, 1500);
+  await savedLength(u, 1550);
   await u.button('Use the saved settings').click(); await u.ready();
-  assert.equal(await u.field('Length').inputValue(), '1500');
-  await u.button('Undo').click(); await u.ready(); await savedLength(u, 1300);
-  await other.page.locator('#notice .warning').waitFor();
-  await other.button('Save these as a copy').click();
-  assert.equal(await other.page.locator('#projectName').innerText(), 'Shared (2)');
-  await savedLength(other, 1500); await savedLength(other, 1300);
+  assert.equal(await u.field('Length').inputValue(), '1550');
+  await u.button('Undo').click(); await u.ready(); await savedLength(u, 1300); await other.page.bringToFront(); await other.linkHas('length=1300');
+  await u.page.evaluate(() => { const k = Object.keys(localStorage).find((x) => x.startsWith('buildplans.project.')) ?? '', p = JSON.parse(localStorage[k]); localStorage[k] = JSON.stringify({ ...p, link: p.link.replace('length=1300', 'length=1550') }); });
+  await u.fill('Length', 1200); await u.button('Save these as a copy').click();
+  assert.equal(await u.page.locator('#projectName').innerText(), 'Shared (2)');
+  await savedLength(u, 1200); await savedLength(u, 1550);
 }, { languages: ['nl'] });
 
 test('no room or no storage: says so, and the design stays', async (u) => {

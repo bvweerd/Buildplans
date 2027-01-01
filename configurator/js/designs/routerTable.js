@@ -26,7 +26,8 @@ export default {
     const st = stand(b, { X, Y, zTop: hp, levels: [floor ? { z: 150, name: 'bottom rail', shelf: true } : { z: 0, name: 'bottom rail', shelf: false }] });
     const xo = PLATE.l / 2 - LIP, yo = PLATE.w / 2 - LIP;    // half of the opening
     // slots for the fence bolts: between the grid and the corner cleats
-    const c = { p, b, H, X, Y, hp, st, floor, xo, yo, xs: (xo + 45 + st.xInner - 21) / 2, slot: [55, st.yInner - 21 - 14] };
+    const c = { p, b, H, X, Y, hp, st, floor, xo, yo, xs: (xo + 45 + st.xInner - 21) / 2, slot: [55, st.yInner - 21 - 14], cleats: /** @type {Record<number, any[]>} */ ({}) };
+    c.cleats = longCleats(c);
     grid(c);
     topSheet(c);
     fence(c);
@@ -35,31 +36,36 @@ export default {
   },
 };
 
+/** Corner cleats on the long top rails, before the grid: its trimmers leave no room for the screwdriver. */
+function longCleats({ b, hp, st, xo }) {
+  const A = axes(b), on = (/** @type {number} */ s) => [[-st.xInner, -xo - 45], [-xo, xo], [xo + 45, st.xInner]].map(([u0, u1]) => ({ u0, u1, k: cornerCleat(A, { name: 'Top corner cleat', u0, u1, v: s * st.yInner, side: -s, z: hp, outside: false, receive: 45, label: 'corner cleat–rail (+ glue)' }) }));
+  return { [-1]: on(-1), 1: on(1) };
+}
+
 /** Two cross rails and two trimmers around the opening, flush with the top rails. */
 function grid({ b, Y, hp, st, xo, yo }) {
   const z0 = hp - 70;
+  b.begin('Grid', 'two cross rails with two trimmers between them: made on the bench, there is no room for the screwdriver between the rails');
   for (const s of [-1, 1]) {
     b.block({ name: 'Cross rail', section: GRID, min: [s < 0 ? -xo - 45 : xo, -st.yInner, z0], max: [s < 0 ? -xo : xo + 45, st.yInner, hp] });
-    for (const sy of [-1, 1]) for (const dz of [-17.5, 17.5]) b.screw({ pos: [s * (xo + 22.5), sy * Y, z0 + 35 + dz], dir: [0, -sy, 0], through: 45, receive: 200, insertion: 75, type: 'structuralScrew6', label: 'long rail–cross rail' });
   }
   for (const sy of [-1, 1]) {
     b.block({ name: 'Trimmer', section: GRID, min: [-xo, sy < 0 ? -yo - 45 : yo, z0], max: [xo, sy < 0 ? -yo : yo + 45, hp] });
     for (const s of [-1, 1]) for (const dz of [-17.5, 17.5]) b.screw({ pos: [s * (xo + 45), sy * (yo + 22.5), z0 + 35 + dz], dir: [-s, 0, 0], through: 45, receive: 200, insertion: 55, type: 'structuralScrew5', label: 'cross rail–trimmer' });
   }
+  b.end();
+  for (const s of [-1, 1]) for (const sy of [-1, 1]) for (const dz of [-17.5, 17.5]) b.screw({ pos: [s * (xo + 22.5), sy * Y, z0 + 35 + dz], dir: [0, -sy, 0], through: 45, receive: 200, insertion: 75, type: 'structuralScrew6', label: 'long rail–cross rail' });
 }
 
 /** The sheet: from below through corner cleats at the outside and through the grid around the opening. */
-function topSheet({ b, p, hp, st, xo, yo, xs, slot }) {
+function topSheet({ b, p, hp, st, xo, yo, xs, slot, cleats }) {
   const L = p.length, W = p.width, xi = st.xInner, yi = st.yInner;
-  const A = axes(b), B = axes(b, { u: [0, 1, 0], v: [1, 0, 0] });
+  const B = axes(b, { u: [0, 1, 0], v: [1, 0, 0] });
   for (const s of [-1, 1]) {
-    for (const [u0, u1] of [[-xi, -xo - 45], [-xo, xo], [xo + 45, xi]]) {
-      const k = cornerCleat(A, { name: 'Top corner cleat', u0, u1, v: s * yi, side: -s, z: hp, outside: false, receive: 45, label: 'corner cleat–rail (+ glue)' });
-      for (const f of u1 - u0 > 200 ? [0.15, 0.5, 0.85] : [0.25, 0.75]) k.lower(u0 + f * (u1 - u0), { receive: T, label: 'table top–corner cleat (from below)' });
-    }
+    for (const { k, u0, u1 } of cleats[s]) for (const f of u1 - u0 > 200 ? [0.15, 0.5, 0.85] : [0.25, 0.75]) k.lower(u0 + f * (u1 - u0), { receive: T, label: 'table top–corner cleat (from below)' });
     const k = cornerCleat(B, { name: 'Top corner cleat', u0: -yi + 21, u1: yi - 21, v: s * xi, side: -s, z: hp, outside: false, receive: 45, label: 'corner cleat–rail (+ glue)' });
     for (const y of [-yi * 0.6, 0, yi * 0.6]) k.lower(y, { receive: T, label: 'table top–corner cleat (from below)' });
-    for (const y of [-yo - 60, 0, yo + 60]) b.screw({ pos: [s * (xo + 32), y, hp - 70], dir: [0, 0, 1], through: 70, receive: T, insertion: 10, type: 'structuralScrew5', label: 'table top–cross rail (from below)' });
+    for (const y of [-yo - 60, 0, yo + 60]) b.screw({ pos: [s * (xo + 32), y, hp - 67], dir: [0, 0, 1], through: 67, receive: T, insertion: 13, type: 'structuralScrew5', label: 'table top–cross rail (from below, head 3 mm countersunk)' });
     b.hole({ pos: [s * xs, slot[0], hp + T], dir: [0, 0, -1], d: 9, L: T, to: [s * xs, slot[1], hp + T], label: 'slot for the fence' });
   }
   b.sheet({ name: 'Table top', ...PLY, min: [-L / 2, -W / 2, hp], max: [L / 2, W / 2, hp + T], visible: 'upper', remark: 'opening for the plate: see the steps; round over the edges 3 mm' });
@@ -83,8 +89,8 @@ function fence({ b, p, H, xs }) {
     // braces: triangles that keep the upright square to the table
     for (const x of [s * 105, s * (L / 2 - 40)]) {
       b.part({ name: 'Fence brace', section: '21x95', poly: [[x - 10.5, 36, h], [x - 10.5, 116, h], [x - 10.5, 36, zt]], n: [1, 0, 0], as: [0, 0, 1], length: FACE - T, angleA: 0, angleB: 45, remark: 'triangle 80 × 82, exactly 90° between the straight sides' });
-      up(x, 52); up(x, 80);
-      for (const dz of [22, 48]) b.screw({ pos: [x, 18, h + dz], dir: [0, 1, 0], through: T, receive: 40, insertion: dz < 30 ? 30 : 17, type: 'woodScrew', label: 'fence upright–brace (+ glue)' });
+      up(x - 4, 52); up(x - 4, 80);
+      for (const dz of [22, 48]) b.screw({ pos: [x + 4, 18, h + dz], dir: [0, 1, 0], through: T, receive: 40, insertion: dz < 30 ? 30 : 17, type: 'woodScrew', label: 'fence upright–brace (+ glue)' });
       b.glue(2);
     }
     // dust box
@@ -95,7 +101,7 @@ function fence({ b, p, H, xs }) {
     for (const y of [60, 105]) b.screw({ pos: [xm, y, zt + T], dir: [0, 0, -1], through: T, receive: 80, insertion: 27, type: 'woodScrew', label: 'dust box cover–cheek' });
     // sliding face: two bolts in slots, so the opening closes up to the bit
     sheet('Sliding face', s < 0 ? [-L / 2, -20] : [20, L / 2], [0, 18], z(0, FACE), { visible: 'front', remark: 'two slots 9 × 40 with a counterbore for the bolt heads; wax the face' });
-    for (const x of [s * 150, s * (L / 2 - 100)]) b.bolt({ pos: [x, 0, H + 62], dir: [0, 1, 0], clamp: 36, d: 8, label: 'sliding face–fence (slot, wing nut behind)' });
+    for (const x of [s * 150, s * (L / 2 - 100)]) b.bolt({ pos: [x, 0, H + 62], dir: [0, 1, 0], clamp: 36, d: 8, label: 'sliding face–fence (slot, wing nut behind)', nut: 'nutWing' });
   }
   sheet('Dust box back', [-bx + T, bx - T], [y1 - T, y1], z(T, FACE));
   b.hole({ pos: [0, y1, H + T + 41], dir: [0, -1, 0], d: port, L: T, label: `dust port Ø${port}` });
@@ -141,9 +147,9 @@ function finishTable({ b, p, H, X, Y, st, floor, xo, yo, slot }) {
   b.size('upper', [-PLATE.l / 2, -PLATE.w / 2, H], [-PLATE.l / 2, PLATE.w / 2, H], 'v', 'left', 0);
   b.infoLine('Outside dimension', `${L} × ${W} × ${H} mm, fence ${FACE + T} mm high`);
   b.infoLine('Opening', `rebate ${PLATE.l} × ${PLATE.w} × ${PLATE.t} mm, through ${2 * xo} × ${2 * yo} mm (lip ${LIP} mm all round, on the rails)`);
-  b.infoLine('Fence', `moves ± ${Math.round(slot[1] - slot[0])} mm; faces open up to ± 80 mm`);
-  b.step('Make two side frames of two legs with short rails, and join them with the long rails on the outside. Screw in the cross rails and the trimmers: they carry the edge of the plate, so set them exactly flush.');
-  b.step('Glue and screw the corner cleats against the inside of the top rails. Check the whole grid with a straightedge and plane down what is high.');
+  b.infoLine('Fence', `moves ${Math.round(80 - slot[0])} mm to the front and ${Math.round(slot[1] - 80)} mm to the rear; faces open up to ± 80 mm`);
+  b.step('Make two side frames of two legs with short rails, and join them with the long rails on the outside. Glue and screw the corner cleats against the inside of the long top rails, in three pieces each: the cross rails come between them. Screw the two trimmers between the cross rails on the bench, then set this grid between the long rails and screw it on from outside: it carries the edge of the plate, so set it exactly flush.');
+  b.step('Glue and screw the last two corner cleats against the short top rails. Check the whole grid with a straightedge and plane down what is high.');
   b.step(`Opening: lay your own plate in the middle and draw around it. Clamp four straight laths along the line, rout the rebate as deep as the plate (± ${PLATE.t} mm) with a pattern bit that has the corner radius of the plate, then saw out the inside ${LIP} mm from the edge.`);
   b.step('Rout the two slots for the fence. Lay the top on the grid and screw it on from below; the plate rests on the lip with its levelling screws.');
   b.step(`Fence: glue and screw base, uprights and braces with a square; then the dust box with the port Ø${p.port}. Bolt on the sliding faces last and check that they stand at 90° to the table over the whole length.`);

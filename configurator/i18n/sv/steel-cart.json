@@ -1,5 +1,4 @@
 {"round the top corners":"runda de övre hörnen",
-"screwed from below through the rails":"skruvad underifrån genom reglarna",
 "Collar upstand (zinc)":"Uppvikning krage (plåt)",
 "zinc":"zink",
 "about the height of your hand with the arm hanging":"ungefär handens höjd med hängande arm",
@@ -29,7 +28,6 @@
 "Grind the mill scale, oil and any paint off to bare metal for {0} mm beside every weld.":"Slipa bort glödskal, olja och färg till ren metall {0} mm intill varje svets.",
 "Grind, degrease, prime and paint with two coats of metal paint.":"Slipa, avfetta, grunda och måla med två lager metallfärg.",
 "hole Ø{0} for the floor anchor":"hål Ø{0} för golvankaret",
-"hole Ø{0} for the wall screw":"hål Ø{0} för väggskruven",
 "hole Ø{0} in the lower wall":"hål Ø{0} i undersidan",
 "in the open ends of the tubes":"i rörens öppna ändar",
 "It rusts brown":"Det rostar brunt",
@@ -48,7 +46,6 @@
 "the box holds {0} litres":"lådan rymmer {0} liter",
 "The timber comes on only after welding and painting.":"Träet monteras först efter svetsning och målning.",
 "two arms with the grip between them":"två armar med handtaget mellan",
-"under the screw heads in the slots":"under skruvskallarna i de avlånga hålen",
 "washer under the head":"bricka under skallen",
 "Weld on the legs, the uprights and the handle.":"Svetsa fast benen, stolparna och handtaget.",
 "Weld outdoors or with good ventilation, away from timber, sawdust and solvents, with a mask, gloves and cotton clothes.":"Svetsa utomhus eller med god ventilation, långt från trä, sågspån och lösningsmedel, med svetshjälm, handskar och bomullskläder.",
@@ -66,4 +63,5 @@
 "to practise":"för träning",
 "holes Ø{0} at {1} and {2} mm from the lower end":"hål Ø{0} på {1} och {2} mm från nederänden",
 "Moving it with full load":"Flytta med full last",
-"under the long rails":"under långreglarna"}
+"under the long rails":"under långreglarna",
+"under the long rails, {0} mm is comfortable.":"under långreglarna, {0} mm är bekvämt."}

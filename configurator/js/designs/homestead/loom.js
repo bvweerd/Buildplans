@@ -31,8 +31,8 @@ export default {
   build(p, b) {
     const W = Number(p.width), n = Number(p.treadles), xi = W / 2 + 80, xo = xi + 2 * T, k = { W, n, xi, xo };
     for (const s of [-1, 1]) sideFrame(b, k, s);
+    beams(b, k);                                             // their pins go in both frames: before the rails join these
     crossRails(b, k);
-    beams(b, k);
     beater(b, k);
     shafts(b, k);
     treadles(b, k);
@@ -109,9 +109,9 @@ function beater(b, { W, xi, xo }) {
   b.begin('Beater', 'hangs from the arms; the reed stands in the grooves of sley and cap');
   for (const s of [-1, 1]) {
     b.block({ name: 'Beater sword', section: '34x70', min: [Math.min(s * (xi + 11), s * (xi + T)), y0, SLEY - 20], max: [Math.max(s * (xi + 11), s * (xi + T)), y0 + 70, H - 18] });
-    b.bolt({ pos: [s * xo, PIVOT, H - 60], dir: [-s, 0, 0], clamp: T + 34, d: 10, label: 'beater pivot (washers, lock nut)' });
+    b.bolt({ pos: [s * xo, PIVOT, H - 60], dir: [-s, 0, 0], clamp: T + 34, d: 10, nut: 'nutLock', label: 'beater pivot (washers, lock nut)' });
     for (const z of [SLEY + 18, SLEY + 52]) b.bolt({ pos: [s * (xi + 28), y0 - T, z], dir: [0, 1, 0], clamp: T + 70, d: 8, label: 'sley–sword' });
-    b.bolt({ pos: [s * (xi + 28), y0 - T, SLEY + 188], dir: [0, 1, 0], clamp: T + 70, d: 8, label: 'cap–sword (wing nut)' });
+    b.bolt({ pos: [s * (xi + 28), y0 - T, SLEY + 188], dir: [0, 1, 0], clamp: T + 70, d: 8, label: 'cap–sword (wing nut)', nut: 'nutWing' });
   }
   b.block({ name: 'Sley', section: '45x70', min: [-x1, y0 - T, SLEY], max: [x1, y0, SLEY + 70], remark: 'groove 12 deep in the top for the reed; sand smooth, the shuttle runs over it' });
   b.block({ name: 'Beater cap', section: '45x45', min: [-x1, y0 - T, SLEY + 166], max: [x1, y0, SLEY + 211], remark: 'groove 12 deep in the underside for the reed; round over the top' });
@@ -197,7 +197,7 @@ function bench(b, h, W) {
   b.begin('Weaving bench', 'frame of 45 × 70 with two seat boards');
   const st = stand(B, { X: X - 30, Y: 140, zTop: h - T, levels: [{ z: 120, name: 'bottom rail', shelf: false }] });
   const A = axes(B, { u: [0, 1, 0], v: [1, 0, 0] });
-  const cleats = [-1, 1].map((s) => cornerCleat(A, { u0: -st.yInner, u1: st.yInner, v: s * (st.xInner), side: -s, z: h - T, outside: false }));
+  const cleats = [-1, 1].map((s) => cornerCleat(A, { u0: 25 - st.yInner, u1: st.yInner - 25, v: s * (st.xInner), side: -s, z: h - T, outside: false }));
   for (const y0 of [-145, 0]) {
     B.block({ name: 'Seat board', section: '45x145', visible: 'upper', min: [-X, y0, h - T], max: [X, y0 + 145, h], remark: 'round over the edges' });
     for (const k of cleats) for (const y of [30, 70]) k.lower(y0 < 0 ? -y : y, { receive: T, label: 'seat board–corner cleat (from below)' });
@@ -239,7 +239,7 @@ function report(b, p, { W, xo }) {
   b.size('side', [0, YF + 70, 0], [0, YF + 70, H], 'v', 'left', 1);
   b.step('Choose straight, dry timber without twist. Drill the holes in the left and right posts and rails in pairs, clamped together, so both sides are the same.');
   b.step('Bolt the two side frames together flat on the floor. Drill the holes Ø28 for the beams and press the bushes in.');
-  b.step('Fix the steel pins in the ends of the beams, exactly in the centre, with a spring pin across. Slide the ratchet wheel over the right end and glue it.');
+  b.step('Fix the steel pins in the ends of the beams, exactly in the centre, with a spring pin across. Drill two holes Ø28 crosswise through each beam for the winding rod. Slide the ratchet wheel over the right end and glue it.');
   b.step('Stand the side frames up, put the two turning beams between them, and bolt the cross rails, breast beam and back beam on. Measure both diagonals before you tighten the bolts.');
   b.step('Slide the treadles and the lamms on their rods. Screw the pawls on: they have to drop into the teeth by their own weight.');
   b.step('Rout or saw the grooves in the sley and the cap, hang the swords from the arms and set the reed in. The beater has to swing freely and hang square to the warp.');

@@ -31,6 +31,7 @@ export default {
     const k = { p, b, FX, FY, T, xl, xe, X, f, z0, zr: f + p.rodHeight, xs: RODS.map((_, i) => (i - 3.5) * GAP) };
     sides(k); legs(k); field(k);
     for (const s of [-1, 1]) goalWall(k, s);
+    catchBoxes(k);                                           // after the goal walls: the cross laths cover their screws
     rods(k);
     checks(k); texts(k);
   },
@@ -68,9 +69,9 @@ function legs({ p, b, FY, xl, xe, X, f, z0 }) {
   for (const s of [-1, 1]) for (const t of [-1, 1]) for (const [dx, z] of [[-18, z0 + 45], [18, f + 62]]) b.bolt({ pos: [s * (xl + LEG / 2) + dx, t * (FY + S), z], dir: [0, -t, 0], clamp: S + LEG, d: 10, label: 'long side–leg' });
 }
 
-/** Playing field in one piece, and between the legs the floor of the two catch boxes. */
-function field({ p, b, FX, FY, T, xl, xe, f }) {
-  const zl = f - T, kind = p.sheet, y = FY - LEG;
+/** Playing field in one piece. */
+function field({ p, b, FX, FY, T, xl, f }) {
+  const zl = f - T, kind = p.sheet;
   b.begin('Playing field', 'one flat sheet without a seam, screwed from below; the lines go on before you fit it');
   b.sheet({ name: 'Playing field', kind, thickness: T, visible: 'upper', min: [-xl, -FY, zl], max: [xl, FY, f], remark: 'goal walls stand on its ends; paint it green or varnish it, then the white lines' });
   if (kind === 'mdf') b.cladding({ name: 'Field paint', poly: [[-FX, -FY, f], [FX, -FY, f], [FX, FY, f], [-FX, FY, f]], n: [0, 0, 1], as: [1, 0, 0], t: 0.6, colour: '#3f7d4a' });
@@ -78,6 +79,11 @@ function field({ p, b, FX, FY, T, xl, xe, f }) {
   const n = Math.ceil((2 * FX - 160) / 280);
   for (const s of [-1, 1]) for (let i = 0; i <= n; i++) b.screw({ pos: [-FX + 80 + (i * (2 * FX - 160)) / n, s * (FY - 22), zl - SUP], dir: [0, 0, 1], through: SUP, receive: T, insertion: 12, type: 'woodScrew', label: 'support lath–field (from below)' });
   b.end();
+}
+
+/** Floor of the two catch boxes, between the legs. */
+function catchBoxes({ p, b, FY, T, xl, xe, f }) {
+  const zl = f - T, kind = p.sheet, y = FY - LEG;
   for (const s of [-1, 1]) {
     b.begin('Floor of the catch box', 'sheet on a lath under it, between the legs');
     const [x0, x1] = s > 0 ? [xl, xe] : [-xe, -xl], lath = s > 0 ? [xe - S, xe] : [-xe, -xe + S];

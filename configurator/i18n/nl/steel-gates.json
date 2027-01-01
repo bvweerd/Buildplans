@@ -3,7 +3,6 @@
 "keeper on the post":"sluitplaat op de paal",
 "leaf with a load of {0} kg at its end":"vleugel met {0} kg belasting op het uiteinde",
 "On a drive the gate may not open over the road.":"Bij een oprit mag de poort niet over de weg openen.",
-"one per gate post":"één per poortpaal",
 "Värmland":"Värmland",
 "Northern Värmland":"Värmland noord",
 "kg in the middle":"kg in het midden",
@@ -42,7 +41,6 @@
 "hole for the sliding bolt":"gat voor de schuif",
 "hole Ø{0} for the floor anchor":"gat Ø{0} voor het vloeranker",
 "hole Ø{0} for the hook bolt M{1}":"gat Ø{0} voor de duimbout M{1}",
-"hole Ø{0} for the wall screw":"gat Ø{0} voor de muurschroef",
 "hook bolt right through the post":"duimbout dwars door de paal",
 "in the open ends of the tubes":"in de open uiteinden van de kokers",
 "into a hole in the lock post":"in een gat in de sluitpaal",
@@ -71,7 +69,6 @@
 "Touch up every scratch":"Werk elke kras bij",
 "Touch up every scratch.":"Werk elke kras bij.",
 "tube with a cap welded on":"koker met een dop erop gelast",
-"under the screw heads in the slots":"onder de schroefkoppen in de sleufgaten",
 "use one that a horse cannot open":"gebruik er een die een paard niet open krijgt",
 "washer under the head":"ring onder de kop",
 "Weld outdoors or with good ventilation, away from timber, sawdust and solvents, with a mask, gloves and cotton clothes.":"Las buiten of met goede ventilatie, uit de buurt van hout, zaagsel en oplosmiddelen, met een laskap, handschoenen en katoenen kleding.",
@@ -90,4 +87,6 @@
 "no gap that a head fits in":"geen opening waar een hoofd in past",
 "Slim steel gate that does not sag, filled with treated boards or round bars, on steel posts in concrete.":"Slanke stalen poort die niet doorzakt, gevuld met behandelde planken of ronde staven, aan stalen palen in beton.",
 "to practise":"om te oefenen",
-"half of {0} kg in the middle":"de helft van {0} kg in het midden"}
+"half of {0} kg in the middle":"de helft van {0} kg in het midden",
+"filled round the posts":"rond de palen gestort",
+"two holes of {0} mm":"twee gaten van {0} mm"}

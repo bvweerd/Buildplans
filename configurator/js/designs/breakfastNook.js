@@ -1,6 +1,7 @@
 // Breakfast nook: an L-shaped corner bench with backrest and storage under the lids. The long bench runs along the back
 // wall and takes the corner; the short bench stands against its front, along the left wall (or mirrored).
 import { axes } from '../blocks/basis.js';
+import { benchFeet } from '../blocks/benchFeet.js';
 import { BOTTOM, PLINTH, SEAT, baysFor, benchBox, benchStrength } from '../blocks/benchBox.js';
 import { finishParameter, number } from '../blocks/parameters.js';
 
@@ -32,9 +33,12 @@ function build(p, b) {
   const fixed = D + 18, na = baysFor(La - fixed), ns = baysFor(Ls);
   if (La < fixed + 450) { b.message('error', `The long bench is too short for a lid beside the corner: make it at least ${fixed + 450} mm.`); b.abort(); return; }
   benchBox(A, { L: La, D, H, ends: ['wall', 'panel'], bays: na, fixed, back, backFrom: 66, capFrom: 80, extraRear: [66], anchor: () => b.wallAnchor({ side: 1, explanation: 'fix the long bench to the back wall' }) });
+  benchFeet(A, b.parts);
+  const long = b.parts.length;
   // short bench: u away from the long bench, the wall at the outer side; its boards run on into the corner
   const S = axes(b, { o: [x0 + s * D, y0, 0], u: [0, -1, 0], v: [-s, 0, 0] });
   benchBox(S, { L: Ls, D, H, ends: ['wall', 'panel'], bays: ns, back, backFrom: -D, capFrom: -D });
+  benchFeet(S, b.parts.slice(long));
   // the boards of the short backrest also go into the corner post of the long bench
   for (const q of b.parts.filter((d) => d.name === 'Back board')) {
     const pts = [...q.lower, ...q.upper], ys = pts.map((v) => v[1]), zs = pts.map((v) => v[2]);
@@ -79,8 +83,8 @@ function info(p, b, { s, x0, y0, y1, H, fixed, na, ns }) {
   b.infoLine('Room for the table', `from the back wall ${D - 80 + tw} mm, and ± 600 mm beside it for a chair or to get up`);
   void fixed;
   b.step('Cut posts, rails, bearers and boards to length (cut-list). Sand everything before assembly; chamfer the edges of the front boards.');
-  b.step('Build each bench apart: plinth and bottom, posts, rear rail and bearers, then front and end boards from inside.');
+  b.step('Build each bench apart: plinth and bottom, the bearers on the rear rail, the posts (two screws from below through the plinth into each, the rear ones from behind into the rail as well), then front and end boards from inside.');
   b.step('Screw the backrest boards from behind to the back posts and dowel the capping board on top. At the corner the boards of the short side go onto the corner post of the long bench.');
-  b.step('Lay the fixed top in the corner and screw it from below, fit the seat strips on their cleats and hang the lids with two hinges and a soft-close lid stay each.');
+  b.step('Lay the fixed top in the corner and screw it from below, fit the seat strips on their cleats and hang the lids with two hinges each, let into the joint with the knuckle on top, and a soft-close lid stay.');
   b.step('Set the benches in the corner, screw the short one to the long one and fix the long one to the wall with the angle brackets.');
 }

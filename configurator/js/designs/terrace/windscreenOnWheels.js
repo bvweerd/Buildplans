@@ -2,10 +2,11 @@
 // design works out from what wind it starts to tip.
 import { axes, distribution } from '../../blocks/basis.js';
 import { boardBox } from '../../blocks/boardBox.js';
+import { CASTOR, castor100 } from '../../blocks/castor.js';
 import { finishParameter, fixMatParameter, number } from '../../blocks/parameters.js';
 import { roundShape } from '../../blocks/roundShape.js';
 
-const T = 45, PW = 70, CASTOR = 128, FEET = 45, CP = 1.3, KV = { groups: ['pressureTreated'] };   // CP: force coefficient of a free-standing screen
+const T = 45, PW = 70, FEET = 45, CP = 1.3, KV = { groups: ['pressureTreated'] };   // CP: force coefficient of a free-standing screen
 
 export default {
   id: 'windscreenOnWheels', name: 'Windscreen on wheels with a planter', sv: 'Vindskydd på hjul med blomlåda', category: 'Yard & outdoor living', outside: true,
@@ -21,15 +22,17 @@ export default {
   fixMat: (p) => p.fixMat,
   build(p, b) {
     const A = axes(b), X = p.width / 2, Y = p.depth / 2, zb = CASTOR + FEET, zTop = p.height - T;
-    b.begin('Planter', 'boards round posts in the corners, screwed from inside; floor boards with gaps, on two bearers');
-    for (const s of [-1, 1]) A.block('Bearer', '45x95', [-X + 15, s * (Y - 15), CASTOR], [X - 15, s * (Y - 110), zb], KV);
+    b.begin('Planter', 'boards round posts in the corners, screwed from inside; floor boards with gaps');
     const box = boardBox(A, { X, Y, z0: zb, H: p.soil, size: '22x120', bottom: true, drain: 6, mid: 1, outside: true, name: 'Planter', extra: { visible: undefined } });
-    for (const s of [-1, 1]) for (const q of distribution(-X, X, 120, 6, 'equal')) for (const d of [-25, 25]) {
-      A.screw([Math.max(25 - X, Math.min(X - 25, (q.a0 + q.a1) / 2 + d)), s * (Y - 62) + d, CASTOR], [0, 0, 1], { through: FEET, receive: box.t, insertion: 15, type: 'deckScrew', label: 'bearer–floor board (from below)' });
-    }
     b.end();
-    for (const e of [-1, 1]) for (const d of [-1, 1]) b.hardware({ id: 'castor100', pos: [e * (X - 85), d * (Y - 62.5), CASTOR], n: [0, 0, -1], as: [1, 0, 0], size: [105, 85, 4], colour: '#8a8d91', label: 'swivel castor Ø100 with brake', explanation: 'plate with 4 screws 6 × 40 under the bearer' });
-    const k = { p, b, A, X, Y, box, zTop, limit: 0 };
+    for (const s of [-1, 1]) A.block('Bearer', '45x95', [-X + 15, s * (Y - 15), CASTOR], [X - 15, s * (Y - 110), zb], KV);
+    const clear = box.xi - 57;                            // beside the corner posts, which stand on the floor
+    for (const s of [-1, 1]) for (const q of distribution(-X, X, 120, 6, 'equal')) for (const d of [-25, 25]) {
+      A.screw([Math.max(-clear, Math.min(clear, (q.a0 + q.a1) / 2 + d)), s * (Y - 72) + d, box.zb], [0, 0, -1], { through: box.t, receive: FEET, insertion: 33, type: 'deckScrew', label: 'floor board–bearer (from above, inside the planter)' });
+    }
+    for (const e of [-1, 1]) for (const d of [-1, 1]) castor100(b, e * (X - 85), d * (Y - 62.5), { under: 'under the bearer' });
+    b.article('geotextile', Math.ceil((p.width + 2 * p.soil) * (p.depth + 2 * p.soil) / 1e5) / 10, 'lines the planter, one piece');
+    const k = { p, b, A, X, Y, box, zTop, limit: 0, empty: 0 };
     screen(k);
     const litres = (4 * box.xi * box.yi * (p.soil - 40)) / 1e6, soil = Math.round(litres * 1.2);
     b.cladding({ name: 'Soil', poly: [[-box.xi + 1, -box.yi + 1, box.zb + 1], [box.xi - 1, -box.yi + 1, box.zb + 1], [box.xi - 1, box.yi - 1, box.zb + 1], [-box.xi + 1, box.yi - 1, box.zb + 1]], n: [0, 0, 1], as: [1, 0, 0], t: p.soil - 41, colour: '#5a4636', kg: 0 });
@@ -79,12 +82,14 @@ function wind(k, soil) {
   const { p, b, Y, box } = k, area = (p.width * (p.height - CASTOR)) / 1e6, arm = (p.height + CASTOR) / 2, hold = Y - 62.5 - 20, solid = p.screen === 'slats' ? 0.9 : 1;
   const q = (v) => 0.625 * v * v * CP * area * solid, v = 14;
   k.limit = Math.min(20, Math.floor(Math.sqrt(((soil + 25) * 9.81 * hold) / 1.5 / (q(1) * arm))));
+  k.empty = Math.floor(Math.sqrt((50 * 9.81 * hold) / (q(1) * arm)));    // no safety: ± 50 kg of wood and sheet
   b.tilt({ name: `gust of ${v} m/s square to the screen, planter full`, P: q(v), armLoad: arm, armWeight: hold, extraKg: soil, advice: 'A deeper planter, more soil or a lower screen.' });
   b.bending({ name: `Screen post (gust of ${v} m/s)`, L: (p.height - box.top) / 2 + 50, t: T, w: PW, n: 3, P: q(v) * 1.25, kind: 'cantilever' });
 }
 
-function notes({ p, b, X, Y, limit, box }, litres, soil) {
-  b.message('info', `It stands firm up to gusts of ± ${limit} m/s with the planter full and all four brakes on. When more is forecast, roll it against the house and turn it edge on to the wind. Empty or with dry compost it tips far sooner: fill it before the screen goes on.`);
+function notes({ p, b, X, Y, limit, empty, box }, litres, soil) {
+  b.message('info', `It stands firm up to gusts of ± ${limit} m/s with the planter full and all four brakes on. When more is forecast, roll it against the house and turn it edge on to the wind.`);
+  b.message('info', `Empty, with the screen on, it blows over at ± ${empty} m/s: fill it with moist soil before the screen goes on, and take the screen off before you empty it. Dry compost weighs half as much.`);
   b.message('info', `Full it weighs ± ${Math.round((soil + 60) / 10) * 10} kg. Roll it with two people on a flat, hard terrace, pushing low against the planter, never against the screen; not over a threshold, a step or a slope.`);
   b.message('info', 'Line the planter with geotextile and leave the gaps in the floor open: wet soil that cannot drain rots the boards.');
   b.size('front', [-X, 0, 0], [X, 0, 0], 'h', 'lower', 0);
@@ -95,8 +100,9 @@ function notes({ p, b, X, Y, limit, box }, litres, soil) {
   b.infoLine('Soil', `± ${Math.round(litres / 5) * 5} litres, ± ${Math.round(soil / 5) * 5} kg when moist`);
   b.infoLine('Wind', `stands up to gusts of ± ${limit} m/s, planter full and brakes on`);
   b.step('Cut the boards. Screw the walls of the planter round the posts from inside, then the floor boards, 6 mm apart.');
-  b.step('Turn the planter over, screw the two bearers across the floor boards and the castors under the bearers.');
-  b.step('Stand the three screen posts in the planter against the rear posts, plumb, and drill and bolt them through the back. Screw the capping rail on top.');
-  b.step(p.screen === 'slats' ? 'Screw the slats to the posts from the planter side, the same gap between all of them.' : 'Drill the sheet 2 mm larger than the screws. Screw it from behind to the posts and the capping rail, with rubber washers and not too tight: the sheet has to move with the heat.');
+  b.step('Screw two castors under each bearer. Stand both bearers on their wheels, put the brakes on, lay the planter on them and screw it down from above, through the floor boards.');
+  b.step('Stand the three screen posts in the planter against the rear posts, plumb, and drill and bolt them through the back.');
   b.step('Roll it to its place and put the brakes on. Line the planter with geotextile, lay 50 mm of gravel, fill up with soil and plant.');
+  b.step('Only now that the planter is full: screw the capping rail on the posts.');
+  b.step(p.screen === 'slats' ? 'Screw the slats to the posts from the planter side, the same gap between all of them.' : 'Drill the sheet 2 mm larger than the screws. Screw it from behind to the posts and the capping rail, with rubber washers and not too tight: the sheet has to move with the heat.');
 }

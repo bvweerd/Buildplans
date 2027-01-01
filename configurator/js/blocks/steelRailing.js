@@ -10,7 +10,7 @@ export const LOW = 50, RAIL = [45, 70];
  * h: height of the timber handrail above that line. foot(x): height where the post starts. bays: number of bays.
  */
 export function steelRailing(b, { a, c, h, tube, foot, bays, name = 'Railing', nose = 60 }) {
-  const T = tubeSize(tube).t, U = norm(sub(c, a)), N = norm(cross(U, [0, 1, 0])), up = N[2] < 0 ? mul(N, -1) : N, k = 1 / up[2], y = a[1];
+  const { t: T, s: wall } = tubeSize(tube), U = norm(sub(c, a)), N = norm(cross(U, [0, 1, 0])), up = N[2] < 0 ? mul(N, -1) : N, k = 1 / up[2], y = a[1];
   const at = (f) => add(a, mul(sub(c, a), f)), lift = (q, z) => [q[0], y, q[2] + z];
   const top = h - RAIL[0] * k - (T / 2) * k, low = LOW + (T / 2) * k, posts = evenly(0, 1, 1 / bays + 1e-9, bays), stretch = T / 2 / U[0];
   b.begin(name, 'posts, two rails and upright rods welded flat on the floor; check both diagonals');
@@ -27,7 +27,7 @@ export function steelRailing(b, { a, c, h, tube, foot, bays, name = 'Railing', n
   const handrail = () => {
     const e = mul(U, nose), s0 = add(lift(a, top + (T / 2) * k), mul(e, -1)), s1 = add(lift(c, top + (T / 2) * k), e), L = Math.hypot(s1[0] - s0[0], s1[2] - s0[2]), v = [0, RAIL[1] / 2, 0];
     b.part({ name: 'Handrail', section: '45x70', poly: [sub(s0, v), sub(s1, v), add(s1, v), add(s0, v)], n: up, as: U, length: L, visible: 'upper', remark: 'round all four edges: your hand goes round it' });
-    for (const u of evenly(nose + 60, L - nose - 60, 400)) b.screw({ pos: add(add(s0, mul(U, u)), mul(up, -T)), dir: up, through: T, receive: RAIL[0], insertion: 30, type: 'structuralScrew5', label: 'top rail–handrail (from below, hole Ø12 in the lower wall)' });
+    for (const u of evenly(nose + 60, L - nose - 60, 400)) b.screw({ pos: add(add(s0, mul(U, u)), mul(up, -wall)), dir: up, through: wall, receive: RAIL[0], insertion: 28, type: 'facadeScrew', label: 'top rail–handrail (from below, hole Ø12 in the lower wall)' });
   };
   return { posts: posts.map((f) => at(f)), span: (c[0] - a[0]) / bays, top, handrail };
 }

@@ -2,7 +2,6 @@
 "Pairs of skis per side":"Paar ski's per kant",
 "Space between the pegs":"Ruimte tussen de pennen",
 "Screw the pegs from the other side through the top rail (glue + {0} screws), the capping board from below.":"Schroef de pennen van de andere kant door de bovenregel (lijm + {0} schroeven), de afdekplank van onderaf.",
-"Tail battens from below through the foot beams, upstand from below through the tail batten.":"Staartlatten van onderaf door de voetbalken, opstaande rand van onderaf door de staartlat.",
 "Poles can hang between the pegs too.":"Stokken kunnen tussen de pennen meehangen.",
 "For the terrace, the carport or the garage.":"Voor het terras, de carport of de garage.",
 "Free-standing rack for skis and poles":"Vrijstaand rek voor ski's en stokken",
@@ -18,8 +17,12 @@
 "skis lean against it":"ski's leunen ertegen",
 "skis of {0}–{1} m":"ski's van {0}–{1} m",
 "upright and two knee braces":"staander en twee korbelen",
-"from the other side,":"van de andere kant,",
 "chamfer the foot beams at the top of the end, chamfer the pegs at the front.":"voetbalken boven aan de kop afschuinen, pennen voor afschuinen.",
 "outer lath and inner lath {0} × {1} bent over the jig, blocks {2} × {3} between them by the block pattern (long where the shear force is high); seams on a long block, staggered; two halves, cut square at the ridge":"buitenlat en binnenlat {0} × {1} over de mal gebogen, klosjes {2} × {3} ertussen volgens het klosjesschema (lang waar de dwarskracht groot is); naden op een lang klosje, verspringend; twee helften, in de nok loodrecht afgezaagd",
 "outer lath and inner lath {0} × {1} × {2} glued bent over the jig, blocks {3} × {4} between them by the block pattern (long where the shear force is high); seams on a long block, staggered; two halves, cut square at the ridge":"buitenlat en binnenlat {0} × {1} × {2} verlijmd over de mal gebogen, klosjes {3} × {4} ertussen volgens het klosjesschema (lang waar de dwarskracht groot is); naden op een lang klosje, verspringend; twee helften, in de nok loodrecht afgezaagd",
-"length of the foot":"lengte van de voet"}
+"length of the foot":"lengte van de voet",
+"before the batten goes on the foot beams":"voordat de lat op de voetbalken gaat",
+"foot beam and top rail":"voetbalk en bovenregel",
+"Screw the upstands from below to the tail battens, then the tail battens from above to the foot beams.":"Schroef de opstaande randen van onderaf aan de staartlatten en dan de staartlatten van bovenaf op de voetbalken.",
+"Tail batten with upstand":"Staartlat met opstaande rand",
+"upstand screwed on from below":"opstaande rand van onderaf vastgeschroefd"}

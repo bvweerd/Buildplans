@@ -2,6 +2,7 @@
 // ventilated low and high, with strong shelves on runners.
 import { axes, distribution } from '../../blocks/basis.js';
 import { finishParameter, number } from '../../blocks/parameters.js';
+import { cementBoard } from '../../blocks/cementBoard.js';
 import { boxShape } from '../../blocks/roundShape.js';
 import { cabinetBase, cabinetFront, cabinetGeometry, cabinetRoof, cabinetRunners, cabinetVents, clearOfRails } from '../../blocks/yardCabinet.js';
 
@@ -43,22 +44,24 @@ export default {
     b.size('side', [0, yv - 44, 0], [0, ya + 22, 0], 'h', 'lower', 0);
     b.step('Cut the posts and the rails; saw the tops of the posts and the sloping side rails at 8°. Make two side frames and join them with the front and rear rails.');
     b.step('Screw the boards on from inside and lay the floor boards.');
-    b.step('Glue up the door stiles and the head board in two layers and screw them on from inside. Make the doors flat on the floor and hang them.');
-    b.step('Screw the shelf runners on the posts and the shelf boards on the runners.');
-    b.step('Line the walls, the floor and the inside of the doors with fibre cement board between the posts and the rails, cut out round the shelf runners; wear a P3 mask when you saw it.');
+    b.step('Glue up the door stiles and the head board in two layers, the front layer 20 mm back from the opening: the door frame closes against the back one. Screw them on from inside. Make the doors flat on the floor and hang them.');
+    b.step('Screw the shelf runners on the posts.');
+    b.step('Line the walls, the floor and the inside of the doors with fibre cement board between the posts and the rails, cut out round the shelf runners: stainless screws in holes 3 mm larger. Wear a P3 mask when you saw it.');
+    b.step('Lay the shelf boards on the runners, the lowest shelf first: screw that one from above, there is no room for a drill under it, and the others from below.');
     b.step('Saw the vent holes, screw the grilles on and make the roof. Fix the cabinet to the wall before the batteries go in.');
   },
 };
 
-function shelves({ b, p }, R, zs) {
+function shelves({ b, p, DECK }, R, zs) {
   const A = axes(b);
   b.begin('Battery shelf', 'boards on the runners, two screws per crossing', { perKind: true });
   const y0 = R.y0 + P + 2, y1 = R.y1 - P - 2, xe = R.x + 28;
   for (const z of zs) {
+    const above = z - P - DECK < 250;                  // no room for a drill under the lowest shelf: screwed from above
     for (const q of distribution(y0, y1, 95, 8, 'equal')) {
       A.block('Battery shelf board', '45x95', [-xe, q.a0, z], [xe, q.a1, z + 45], { rip: q.rip, ripCuts: q.rip ? 1 : 0 });
       const w = q.a1 - q.a0;
-      for (const s of [-1, 1]) for (const f of [0.25, 0.75]) A.screw([s * (R.x + 14), q.a0 + f * w, z - 45], [0, 0, 1], { through: 45, receive: 45, insertion: 30, type: 'structuralScrew5', label: 'runner–shelf board (from below)' });
+      for (const s of [-1, 1]) for (const f of [0.25, 0.75]) A.screw([s * (R.x + 14), q.a0 + f * w, above ? z + 45 : z - 45], [0, 0, above ? -1 : 1], { through: 45, receive: 45, insertion: 30, type: 'structuralScrew5', label: above ? 'lowest shelf board–runner (from above)' : 'runner–shelf board (from below)' });
     }
     const w = Math.min(420, 2 * R.x - 80);
     boxShape(b, 'Battery (not included)', [-w / 2, y0 + 20, z + 46], [w / 2, y1 - 20, z + 46 + Math.min(230, p.height / p.shelves - 160)], '#3f4a55');
@@ -75,6 +78,6 @@ function lining({ b, p, X, yv, ya, DECK }, mid) {
     boxShape(b, 'Fibre cement board', [-xi + 1, ya - t - 0.5, a], [xi - 1, ya - 0.5, e], c, { kg: (2 * xi * (e - a) * t * 1.5) / 1e6 });
     for (const s of [-1, 1]) boxShape(b, 'Fibre cement board', [Math.min(s * (X - 0.5), s * (X - t)), yv + P + 1, a], [Math.max(s * (X - 0.5), s * (X - t)), ya - P - 1, e], c, { kg: ((ya - yv) * (e - a) * t * 1.5) / 1e6 });
   }
-  b.article('cementBoard', Math.ceil(m2 * 1.1 * 10) / 10, 'walls, floor and inside of the doors, screwed between the posts');
+  cementBoard(b, Math.ceil(m2 * 1.1 * 10) / 10, 'walls, floor and inside of the doors, screwed between the posts');
   b.article('smokeAlarmLinked', 1, 'linked pair: one in the cabinet, one in the house');
 }

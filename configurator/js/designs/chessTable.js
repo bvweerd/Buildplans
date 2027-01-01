@@ -4,9 +4,11 @@
 //  - the rim is dowelled onto legs and aprons and is as thick as the recess is deep, so a loose cover lies flush in it.
 import { axes, distribution } from '../blocks/basis.js';
 import { dowelJoint } from '../blocks/dowel.js';
-import { finishParameter, number } from '../blocks/parameters.js';
+import { finishParameter, KNEE, number } from '../blocks/parameters.js';
+import { template } from '../language.js';
 
 const LEG = 45, T = 21, APRON = 95, RIM = 95, OV = 15, CL = 43; // OV: rim outside the legs; CL: width of the cleats
+const PLAY = 4;                                             // between the field and the legs: 600 mm of pine moves ± 3 mm a side
 const DARK = '#5b3c26';
 
 export default {
@@ -23,7 +25,7 @@ export default {
   fixMat: () => 'galvanised',
   build(p, b) {
     const xo = p.size / 2 - OV, hp = p.height - T, xa = xo - 5 - T;      // outside of the legs; top of the field; inside of the aprons
-    const c = { p, b, A: axes(b), xo, hp, xa, half: xo - LEG - 2, open: p.size / 2 - RIM };
+    const c = { p, b, A: axes(b), xo, hp, xa, half: xo - LEG - PLAY, open: p.size / 2 - RIM };
     frame(c);
     field(c);
     rim(c);
@@ -55,7 +57,7 @@ function field(c) {
   const { p, b, A, xa, hp, half } = c, q = +p.square, r = 4 * q;
   b.begin('Field', 'boards glued into one panel; loose between cleats and rim, screwed in the middle only');
   const boards = distribution(-half, half, 118, 0, 'equal');
-  for (const d of boards) A.block('Field board', '21x118', [-half, d.a0, hp - T], [half, d.a1, hp], { visible: 'upper', glued: true, rip: d.rip, ripCuts: d.rip ? 1 : 0, remark: 'glue one panel; 3 mm play all round' });
+  for (const d of boards) A.block('Field board', '21x118', [-half, d.a0, hp - T], [half, d.a1, hp], { visible: 'upper', glued: true, rip: d.rip, ripCuts: d.rip ? 1 : 0, remark: `glue one panel; ${PLAY} mm play all round` });
   b.glue(boards.length - 1);
   for (const s of [-1, 1]) for (const y of [-30, 30]) A.screw([s * (xa - CL + 9), y, hp - 2 * T], [0, 0, 1], { through: T, receive: T, insertion: 14, type: 'woodScrew', label: 'cleat–field (from below, no glue)' });
   b.end();
@@ -77,7 +79,7 @@ function rim(c) {
     const pts = [[-X, s * X], [X, s * X], [open, s * open], [-open, s * open]].map(([u, v]) => B.p(u, v, hp));
     b.part({ name: 'Rim board', section: '21x95', poly: s > 0 ? [...pts].reverse() : pts, n: [0, 0, 1], as: B.d(1, 0, 0), length: 2 * X, angleA: 45, angleB: 45, visible: 'upper', remark: 'mitre 45°; round over the edges 2 mm' });
     const n = Math.round((2 * (xo - LEG)) / 180) + 1, u = xo - LEG - 40;
-    dowelJoint(b, { at: [-xo + 32, ...Array.from({ length: n }, (_, i) => -u + (i * 2 * u) / (n - 1)), xo - 32].map((a) => B.p(a, s * (Math.abs(a) > xo - LEG ? xo - 12 : vm), hp)), dir: [0, 0, 1], L: 40, into: 13, seam: [B.p(-xo + LEG, s * vm, hp), B.p(xo - LEG, s * vm, hp)], label: 'rim–frame' });
+    dowelJoint(b, { at: [-xo + 32, ...Array.from({ length: n }, (_, i) => -u + (i * 2 * u) / (n - 1)), xo - 32].map((a) => B.p(a, s * (Math.abs(a) > xo - LEG ? xo - 12 : vm), hp)), dir: [0, 0, 1], L: 30, into: 13, seam: [B.p(-xo + LEG, s * vm, hp), B.p(xo - LEG, s * vm, hp)], label: 'rim–frame' });
     b.glueSeamLine(B.p(X - 5, s * (X - 5), hp + T), B.p(open + 5, s * (open + 5), hp + T)); b.glue(1);
   }
   b.end();
@@ -90,7 +92,7 @@ function cover(c) {
     const y0 = s < 0 ? -x : 1, y1 = s < 0 ? -1 : x;
     b.begin('Cover', 'boards glued into one panel, loose in the recess');
     const list = distribution(y0, y1, 118, 0, 'equal');
-    for (const q of list) A.block('Cover board', '21x118', [-x, q.a0, hp], [x, q.a1, hp + T], { visible: 'upper', glued: true, rip: q.rip, ripCuts: q.rip ? 1 : 0, loose: 'loose in the recess', remark: 'finish both faces the same, so it stays flat; felt under it' });
+    for (const q of list) A.block('Cover board', '21x118', [-x, q.a0, hp], [x, q.a1, hp + T], { visible: 'upper', glued: true, rip: q.rip, ripCuts: q.rip ? 1 : 0, loose: 'loose in the recess', remark: 'finish both faces the same, so it stays flat' });
     b.glue(list.length - 1);
     A.hole([0, s * (x - 45), hp + T], [0, 0, -1], { d: 25, L: T, label: 'finger hole Ø25, edges rounded over' });
     b.end();
@@ -109,13 +111,14 @@ function finish(c) {
   b.infoLine('Recess', `${Math.round(2 * open)} × ${Math.round(2 * open)} mm, ${T} mm deep`);
   b.infoLine('Chessboard', `8 × 8 squares of ${q} mm (${8 * q} × ${8 * q} mm) with a border of 6 mm; ${free} mm beside it for captured pieces`);
   b.infoLine('Knee room', `${Math.round(hp - APRON)} mm under the apron`);
+  if (p.height >= 650 && hp - APRON < KNEE) b.message('warning', template('Only {n} mm under the apron: most adults need {min} mm for their knees. Choose a higher table.', { n: Math.round(hp - APRON), min: KNEE }));
   if (free < 30) b.message('info', 'Little room beside the chessboard for captured pieces: choose smaller squares or a larger table.');
   b.message('info', 'Small game pieces are a choking hazard for children under 3: put them away after playing.');
   b.step('Cut legs, aprons and cleats to length (cut list). Drill the dowel holes Ø8 in aprons and legs with a dowel jig. Glue two sides first, then the other two aprons between them; check the diagonals.');
   b.step('Glue and screw the cleats inside the aprons, 21 mm below the top edge: use a loose piece of board as a spacer.');
-  b.step('Glue the field from boards, let it dry overnight and sand it flat to 180 grit. Cut it to size with 3 mm play all round.');
+  b.step(`Glue the field from boards, let it dry overnight and sand it flat to 180 grit. Cut it to size: ${PLAY} mm play between the field and the legs all round.`);
   b.step(`Draw the chessboard in the middle with a light square at the right hand of each player: squares of ${q} mm. Cut the lines 0.5 mm deep with a sharp knife along a steel ruler, mask the light squares and stain the dark ones and the border: the cuts stop the stain. Let it dry and varnish it three times.`);
-  b.step('Lay the field on the cleats and screw it on from below with two screws in the middle of the left and the right side only. The rest stays loose, so the wood can move.');
+  b.step('Lay the field on the cleats, drill first and screw it on from below with two screws in the middle of the left and the right side only. The rest stays loose, so the wood can move.');
   b.step('Cut the four rim boards to fit with mitred corners, check them dry and glue them onto legs and aprons with dowels, not onto the field. Clamp the mitres with a band clamp.');
   if (p.cover) b.step('Glue the two halves of the cover, drill the finger holes and cut them to fit the recess with 1–2 mm play. Finish both faces.');
   b.step('Round over all edges and finish the frame and the rim.');

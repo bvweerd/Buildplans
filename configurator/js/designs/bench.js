@@ -83,14 +83,17 @@ export function buildBench(b, p) {
     const xHead = s > 0 ? X : -X;
     const zMid = (zRailTop + zRailBottomZ) / 2;
     b.bolt({ pos: [xHead, yLegV + wf / 2, zMid], dir: [-s, 0, 0], clamp: 2 * tf, label: 'front leg–seat rail' });
-    // one bolt in the middle through rear leg, seat rail and stile; plus two structural screws from the inside through the stile
-    // into the seat rail (the stile ends flush with the underside of the rail)
+    // a leg on one bolt turns front to back: two screws from the inside on the diagonal, the upper one clear of the corner cleat
+    for (const [y, z] of [[yLegV + 24, zRailBottomZ + 22], [yLegV + wf - 20, zRailTop - 40]]) b.screw({ pos: [s * xRail, y, z], dir: [s, 0, 0], through: tf, receive: tf, insertion: 35, type: 'structuralScrew6', label: 'seat rail–front leg (from inside)' });
+    // one bolt in the middle through rear leg, seat rail and stile; plus two structural screws on the diagonal from the inside
+    // through all three, so the leg does not turn on its bolts (the stile ends flush with the underside of the rail)
     {
       // two bolts side by side (same height), within the overlap of stile and leg
       const lo = Math.max(yLegA, frontFace(zMid)) + 24, hi = Math.min(yEnd - 42, frontFace(zMid) + wh - 24);   // 42: ≥ 4·d from the end of the seat rail
       for (const yb of hi - lo >= 30 ? [lo, hi] : [(lo + hi) / 2]) b.bolt({ pos: [xHead, yb, zMid], dir: [-s, 0, 0], clamp: 3 * tf, label: 'rear leg–seat rail–back stile' });
       const xIn = s > 0 ? xStile : -xStile;
-      for (const [z, dy] of [[zRailBottomZ + 22, -1], [zRailTop - 22, 1]]) b.screw({ pos: [xIn, frontFace(z) + wh / 2 + dy * wh * 0.2, z], dir: [s, 0, 0], through: tf, receive: tf, insertion: 35, type: 'structuralScrew6', label: 'back stile–seat rail (from inside)' });
+      const za = zRailBottomZ + 22, zb = zRailTop - 22;
+      for (const [y, z] of [[Math.max(frontFace(za), yLegA) + 20, za], [Math.min(frontFace(zb) + wh, yEnd) - 26, zb]]) b.screw({ pos: [xIn, y, z], dir: [s, 0, 0], through: 2 * tf, receive: tf, insertion: 30, type: 'structuralScrew6', label: 'back stile–seat rail–rear leg (from inside)' });
     }
     b.end();
   }
@@ -278,7 +281,7 @@ function strengthAndInfo(b, p, k) {
   b.infoLine('Seat', `${nz} boards, ${Math.round(Dz)} mm deep · back ${nr} boards`);
 
   b.step('Cut all parts (cut-list). Back stiles: cut the bottom at the back angle (becomes horizontal), top square – cut one first, use it as a template for the others.');
-  b.step('Make a frame for each side: front leg and vertical rear leg on the floor, seat rail on the inside, the angled back stile again inside against it. Check seat height and back angle and drill Ø11 for the carriage bolts (at the back through the leg, rail and back stile).');
+  b.step('Make a frame for each side: front leg and vertical rear leg on the floor, seat rail on the inside, the angled back stile again inside against it. Check seat height and back angle and drill Ø11 for the carriage bolts (at the back through the leg, rail and back stile). Then drive two structural screws per leg from the inside, on the diagonal beside the bolts: on bolts alone the bench would lean to and fro.');
   b.step('Stand both side frames up and join them with the long rails front and back (2 structural screws per end) and the bottom rail between the front legs.' + (middle ? ' Place the middle rail under the seat.' : ''));
   b.step(`Glue and screw the corner cleats against the rails, tops flush, and screw the seat boards on from below through them (gap ${sp} mm, start at the front with an even overhang).`);
   b.step('Glue and screw the corner cleats against the back stiles and screw the back boards on from behind through them, from bottom to top, with spacers for the gap.');

@@ -6,6 +6,7 @@
 "screwed onto the legs":"skruvad på benen",
 "eye and ear protection":"ögon- och hörselskydd",
 "trimmer":"växel",
+"rails on the inside":"reglar på insidan",
 "cheek":"sidostycke",
 "set the trimmers between the rafters, the fixed head rail above them, and make the window frame {0} × {1} with polycarbonate sheet.":"sätt växlarna mellan takstolarna, det fasta överstycket ovanför, och bygg fönsterramen {0} × {1} med kanalplast.",
 "between the trimmers":"mellan växelbärarna",
@@ -30,7 +31,6 @@
 "Feed from right to left, against the rotation, and never between the bit and the fence.":"Mata från höger till vänster, mot rotationen, och aldrig mellan fräset och anhållet.",
 "from below through the slot":"underifrån genom spåret",
 "glue and screw base":"limma och skruva bottenskivan",
-"Glue and screw the corner cleats against the inside of the top rails.":"Limma och skruva hörnlisterna mot insidan av de övre reglarna.",
 "in a rebate in the table top":"i en fals i bordsskivan",
 "Join them with the long rails on the outside":"Förbind dem med de långa reglarna på utsidan",
 "kg between the rails":"kg mellan reglarna",
@@ -77,4 +77,11 @@
 "square to the table":"vinkelrätt mot bordet",
 "rails on the outside":"reglar på utsidan",
 "cheek below":"vangen under",
-"with the top rail":"med den övre regeln"}
+"with the top rail":"med den övre regeln",
+"hatch trimmer":"luckväxel",
+"Hatch trimmer":"Luckväxel",
+"moves {0} mm to the front and {1} mm to the rear":"går {0} mm framåt och {1} mm bakåt",
+"Screw the two trimmers between the cross rails on the bench, then set this grid between the long rails and screw it on from outside: it carries the edge of the plate, so set it exactly flush.":"Skruva de två växlarna mellan tvärreglarna på arbetsbänken, sätt sedan detta galler mellan de långa reglarna och skruva fast det utifrån: det bär plattans kant, så sätt det exakt i liv.",
+"two cross rails with two trimmers between them: made on the bench, there is no room for the screwdriver between the rails":"två tvärreglar med två växlar emellan: görs på arbetsbänken, det finns ingen plats för skruvdragaren mellan reglarna",
+"Glue and screw the corner cleats against the inside of the long top rails, in three pieces each: the cross rails come between them.":"Limma och skruva hörnlisterna mot insidan av de långa övre reglarna, i tre delar per regel: tvärreglarna hamnar emellan.",
+"Glue and screw the last two corner cleats against the short top rails.":"Limma och skruva de två sista hörnlisterna mot de korta övre reglarna."}

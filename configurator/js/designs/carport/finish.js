@@ -2,8 +2,9 @@
 import { P, RBT, RBH } from './sizes.js';
 import { template } from '../../language.js';
 import { reportPermit } from '../../blocks/permit.js';
-import { ballast, CP, footingSide, uplift } from '../../core/loads.js';
+import { CP, uplift } from '../../core/loads.js';
 import { WIND_QP } from '../../blocks/parameters.js';
+import { footings } from '../../blocks/footings.js';
 
 /** Largest span (centre to centre) between the posts of a line. */
 const field = (xs) => { const s = [...xs].sort((a, c) => a - c); let m = 0; for (let k = 1; k < s.length; k++) m = Math.max(m, s[k] - s[k - 1]); return m; };
@@ -22,11 +23,12 @@ export function postForce(c) {
   const { b, p, qA, wing: W, tribFront, tribMain, tribWing, frontX, backX, wingX } = c;
   const A = Math.max(tribFront * field(frontX), tribMain * field(backX), W ? tribWing * field(wingX) : 0) / 1e6;   // m² of roof per post
   const N = qA * 1e3 * A + 1.5, U = uplift({ qp: WIND_QP[p.wind] ?? 0.55, cp: CP.canopy, area: A, g: 0.35 });   // 1.5 kN: post, ring beam and footing
-  c.foot = { N, U, flank: Math.max(300, footingSide(N)), kg: ballast(U) };
+  const f = footings(b, c.posts.size, { N, U });
+  c.foot = { N, U, text: f.text, kg: f.kg };
   const nl = (v) => v.toFixed(1);
   b.infoLine('Force per post', `snow and roof ${nl(N)} kN down, wind under the roof ${nl(U)} kN up (design value)`);
-  b.infoLine('Footing per post', `base plate at least ${c.foot.flank} × ${c.foot.flank} mm (bearing capacity of the ground 100 kN/m²), concrete with the soil on it together at least ${c.foot.kg} kg`);
-  b.message('warning', template('Uplift: wind under an open roof pulls up to {U} kN on a post. Make each footing with base plate, together with the soil on it, at least {kg} kg, and choose post bases, storm anchors and screws that carry this force to the footing. A loose ø200 footing is too light.', { U: nl(U), kg: c.foot.kg }), 'wind.uplift');
+  b.infoLine('Footing per post', `${c.foot.text} (bearing capacity of the ground 100 kN/m²), concrete with the soil on it together at least ${c.foot.kg} kg`);
+  b.message('warning', template('Uplift: wind under an open roof pulls up to {U} kN on a post. Cast each footing with its foot in one with the tube: together with the soil on it at least {kg} kg. Choose post bases, storm anchors and screws that carry this force to the footing. A loose ø200 tube is too light.', { U: nl(U), kg: c.foot.kg }), 'wind.uplift');
 }
 
 export function finish(c) {
@@ -67,7 +69,7 @@ export function sizesAndInfo(c) {
   if (i === 0) b.message('warning', 'Without fall water stays on the EPDM. Choose ≥ 16 mm/m (firring strips on the joists).');
   if (+p.snow < 1 && b.cat) b.message('warning', 'Snow load 0.7 kN/m² applies to the Netherlands/Belgium. In Sweden the snow load is higher: choose the zone of your municipality, then the joists and posts become heavier.');
 
-  b.step(`Set out the posts (equal diagonals), dig ${posts.size} holes to below the frost line, cast the footings (with base plate, see Footing per post) with the post bases in them, level and in line.`);
+  b.step(`Set out the posts (equal diagonals), dig ${posts.size} holes to below the frost line, cast the footings (foot and tube in one, see Footing per post) with the post bases in them, level and in line.`);
   b.step('Set the posts 150 × 150 on the post bases and brace them temporarily. Cut them to one height (laser).');
   b.step('Lay the ring beams 70 × 200 on the posts (front and back continuous to the roof edge, end beams between them) and screw them from above into the posts with structural screws 8 mm; angle brackets on the intermediate posts.' + (W ? ' Hang the side beams of the wing from the front ring beam with joist hangers.' : ''));
   b.step('Fit the knee braces 50 × 150 (45°) between post and ring beam in the open bays, in both directions.');
@@ -77,5 +79,5 @@ export function sizesAndInfo(c) {
   b.step('Fit the fascia against the joist ends and the edge beams, then the trim (mitred corners).');
   b.step(`Roof: ${tPir ? 'PIR 30 mm glued on the boarding, seams taped; ' : ''}roof trim all round on the edge, glue the EPDM in one piece (primer + contact adhesive at the edges), turn it over the roof trim and finish; downpipe outlet${layer > 1 ? 's' : ''} on the low side.`);
   if (walls.length) b.step(`Walls: framing 45 × 75 between the posts (bottom and top rail, studs ≤ 600 centres, braces in the corners), then Swedish weatherboard from bottom to top, thick edge down, ${double ? 'outside and inside' : 'outdoor'}.`);
-  if (doorInfo) b.step('Make the door: frame 45 × 75 (stiles, three rails, Z-braces from bottom on the hinge side upwards), weatherboarding on it in line with the wall. Hang it with three T-hinges on the door rails and fit handle and hasp (padlock).');
+  if (doorInfo) b.step('Make the door: frame 45 × 75 (stiles, three rails, Z-braces from bottom on the hinge side upwards), weatherboarding on it in line with the wall. Hang it on three lift-off hinges on its edge, at the height of the rails, and fit handle and hasp (padlock).');
 }

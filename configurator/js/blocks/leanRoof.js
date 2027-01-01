@@ -40,12 +40,13 @@ export function leanRoof(b, { xs, X, tc = 20, hS, y0, y1, Y, zR, pitch, cover, f
   }
   const yA = y0 - tf, yC = y1 + tf, hb = hF;
   for (const sx of [-1, 1]) {
-    bargeboard(b, { x: sx < 0 ? -X - tf : X, y0: yA, y1: yC, zTop: zB, h: hb / ca, section: fascia, extra: { ...PANEL, rip: hb < hf - 0.01 ? hb : undefined, ripCuts: hb < hf - 0.01 ? 1 : 0 }, length: (yC - yA) / ca, angleA: pitch, angleB: pitch, remark: 'both ends plumb, flush with the fascias' });
+    // the filler first: the bargeboard covers its screws
     for (const [ya, yb] of fullFiller ? [[y0, y1]] : [[y0, -Y], [Y, y1]]) {
       const F = (y, z) => [sx < 0 ? -X : X - tc, y, z], hw = Math.min(95, hv - 5);
       b.part({ name: 'Bargeboard filler rail', section: '20x95', ...PANEL, rip: hw < 94.99 ? hw : undefined, ripCuts: hw < 94.99 ? 1 : 0, poly: [F(ya, zB(ya) - hw), F(yb, zB(yb) - hw), F(yb, zB(yb)), F(ya, zB(ya))], n: [1, 0, 0], as: norm([0, ca, -sa]), length: (yb - ya) / ca, remark: fullFiller ? 'against the end rafter, as thick as the wall cladding' : 'in the overhang against the end rafter, as thick as the wall cladding' });
       for (const f of fullFiller ? [0.06, 0.35, 0.65, 0.94] : [0.25, 0.75]) for (const dz of [-22, 22]) { const y = ya + f * (yb - ya); b.screw({ pos: [sx * X, y, zB(y) - hw / 2 + dz], dir: [-sx, 0, 0], through: tc, receive: TR, insertion: 32, type: 'deckScrew', label: 'filler rail–end rafter' }); }
     }
+    bargeboard(b, { x: sx < 0 ? -X - tf : X, y0: yA, y1: yC, zTop: zB, h: hb / ca, section: fascia, extra: { ...PANEL, rip: hb < hf - 0.01 ? hb : undefined, ripCuts: hb < hf - 0.01 ? 1 : 0 }, length: (yC - yA) / ca, angleA: pitch, angleB: pitch, remark: 'both ends plumb, flush with the fascias' });
     const nS = Math.ceil((yC - yA) / 500);
     for (let i = 0; i < nS; i++) for (const dz of [-24, 24]) {
       const y = y0 + 40 + (i * (y1 - y0 - 80)) / (nS - 1) + (dz > 0 ? 10 : -10);

@@ -47,7 +47,8 @@ function walls(k) {
       const a = list[i] + S, c = u, x0 = Math.min(mirror * a, mirror * c), x1 = Math.max(mirror * a, mirror * c);
       if (c - a < 30) return;
       b.block({ name: 'Lining lath', section: '45x45', groups: ['structural'], min: [x0, y, k.zL - S], max: [x1, y + S, k.zL] });
-      for (const [x, d] of [[x0 - S, 1], [x1 + S, -1]]) for (const dz of [-10, 10]) b.screw({ pos: [x, y + 22.5 + dz / 2, k.zL - 22.5 + dz], dir: [d, 0, 0], through: S, receive: c - a, insertion: 50, type: 'structuralScrew5', label: 'stud–lining lath' });
+      // from inside the house, at an angle: between the studs there is no room for a drill
+      for (const d of [-1, 1]) b.screw({ pos: [d < 0 ? x0 + 20 : x1 - 20, mirror > 0 ? y + S : y, k.zL - 22.5 + d * 9], dir: [d * Math.SQRT1_2, -mirror * Math.SQRT1_2, 0], through: 28.3, receive: S, insertion: 30, type: 'structuralScrew5', label: 'lining lath–stud (at an angle, from inside)' });
     });
   }
   b.end();
@@ -103,7 +104,7 @@ function lining(k) {
   for (const s of [1, -1]) {
     const x0 = s * (X - S), x1 = x0 - s * PLY, yi = yB - PLY;
     b.block({ name: 'Lining lath', section: '45x45', groups: ['structural'], min: [Math.min(x0, s * X), -yB, zL - S], max: [Math.max(x0, s * X), yB, zL], remark: 'between the front and rear wall' });
-    for (const e of [1, -1]) b.screw({ pos: [s * (X - 22.5), e * Y, zL - 22.5], dir: [0, -e, 0], through: S, receive: 200, insertion: 50, type: 'structuralScrew5', label: 'corner: front/rear wall–end wall' });
+    for (const e of [1, -1]) b.screw({ pos: [x0, e * (yB - 21), zL - 22.5], dir: [s * Math.SQRT1_2, e * Math.SQRT1_2, 0], through: 29.7, receive: S, insertion: 28, type: 'structuralScrew5', label: 'lining lath–stud (at an angle, from inside)' });
     sheet('Lining side', [Math.min(x0, x1), -yi, zF], [Math.max(x0, x1), yi, zL]);
     screws([-yi + 40, 0, yi - 40].flatMap((y) => [zF + 22, zL - 22].map((z) => [x1, y, z])), [s, 0, 0]);
   }

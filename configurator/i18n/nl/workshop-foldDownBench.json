@@ -2,6 +2,7 @@
 "arm and knee brace":"arm en knieschoor",
 "load in the middle":"belasting in het midden",
 "Load on the top":"Belasting op het blad",
+"folds flat.":"klapt plat in.",
 "wall screw through the rail":"muurschroef door de regel",
 "A longer bench can be deeper.":"Een langere werkbank kan dieper zijn.",
 "Arm of a gate in front of the brace":"Arm van een draaiframe vóór de schoor",
@@ -10,7 +11,6 @@
 "Full workbench for a garage or shed where the car has to fit too: a thick top on two braced gates that turn against the wall, so only {0} cm of it sticks out when folded.":"Volwaardige werkbank voor een garage of schuur waar ook de auto in moet: een dik blad op twee geschoorde draaiframes die tegen de muur klappen, zodat hij ingeklapt maar {0} cm uitsteekt.",
 "Glue and screw the lath under the strip against the front of the rail, tops flush, and screw the strip on it from below.":"Lijm en schroef de lat onder de strook tegen de voorkant van de regel, bovenkanten gelijk, en schroef de strook er van onderen op.",
 "Glue the top boards, plane the panel flat and screw the two bearers and stops under it.":"Lijm de bladdelen, schaaf het paneel vlak en schroef de twee dragers en aanslagen eronder.",
-"Hang them on the uprights with three hinges each.":"Hang ze met elk drie scharnieren aan de wandstaanders.",
 "Lay the top against the strip, upside down on the gates if you work alone, and screw the hinges on the underside.":"Leg het blad tegen de strook, ondersteboven op de draaiframes als je alleen werkt, en schroef de scharnieren aan de onderkant.",
 "Let the top down slowly with both hands: it is heavy and can pinch your fingers at the hinges.":"Laat het blad langzaam met twee handen zakken: het is zwaar en je vingers kunnen bij de scharnieren klem komen.",
 "Make the two gates":"Maak de twee draaiframes",
@@ -28,4 +28,8 @@
 "under the joint between the strip and the hinged top":"onder de naad tussen de strook en het scharnierende blad",
 "wall screw through the upright":"muurschroef door de wandstaander",
 "wax the top edge":"zet de bovenrand in de was",
-"with a bearer and a stop per gate":"met een drager en een aanslag per draaiframe"}
+"with a bearer and a stop per gate":"met een drager en een aanslag per draaiframe",
+"Weight that folds":"Gewicht dat meeklapt",
+"Folds up":"Klapt op",
+"Hang them on the uprights with three hinges each, on the inner faces, so they fold towards each other.":"Hang ze met elk drie scharnieren aan de staanders, op de binnenvlakken, zodat ze naar elkaar toe klappen.",
+"uprights on the wall":"staanders aan de muur"}

@@ -35,7 +35,6 @@
 "loose between the ledges":"löst mellan reglarna",
 "lower makes a full box easier to lift":"lägre gör en full låda lättare att lyfta",
 "lower than the sides":"lägre än sidorna",
-"on a paving slab":"på en betongplatta",
 "on the inner cover":"på innertaket",
 "one on each side":"en på varje sida",
 "Paint or oil only the outside, and let it dry for weeks before the bees move in.":"Måla eller olja bara utsidan, och låt den torka i flera veckor innan bina flyttar in.",
@@ -71,6 +70,7 @@
 "and {0} m beside the frame":"och {0} m bredvid ställningen",
 "Insulation EPS {0} mm":"Isolering EPS {0} mm",
 "out of the wind":"i lä",
+"boards on two ledges":"brädor på två reglar",
 "legs on the outside":"benen på utsidan",
 "Screw a block between every two rafters on the door beam and staple insect mesh over the slit above it.":"Skruva en kortling mellan varje par sparrar på dörrbalken och häfta insektsnät över springan ovanför.",
 "Screw a block between every two rafters on the door beam and the back rail and staple insect mesh over the slit above it.":"Skruva en kortling mellan varje par sparrar på dörrbalken och på bakregeln och häfta insektsnät över springan ovanför.",
@@ -79,4 +79,6 @@
 "stands {0} mm lower than the sides":"står {0} mm lägre än sidorna",
 "to {0} keeps damp and mice away":"till {0} håller fukt och möss borta",
 "the box plus {0} mm on both sides":"boxen plus {0} mm på båda sidor",
-"Half of the top":"Halva bordsskivan"}
+"Half of the top":"Halva bordsskivan",
+"Glue the hand grips on and screw them from inside.":"Limma på handtagen och skruva fast dem inifrån.",
+"Screw the landing board on from inside, if you make one.":"Skruva fast flusterbrädan inifrån, om du gör en."}

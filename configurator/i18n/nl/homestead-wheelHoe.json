@@ -4,6 +4,7 @@
 "between the two beams":"tussen de twee balken",
 "crossbar":"dwarsgreep",
 "Crossbar":"Dwarsgreep",
+"Drill the bush holes through both beams at once, screw the rear cross piece between them and bolt on handles, struts and crossbar.":"Boor de busgaten door beide balken tegelijk, schroef de achterste dwarsregel ertussen en bout handgrepen, schoren en dwarsgreep vast.",
 "hole Ø{0} at {1} mm from the front end":"gat Ø{0} op {1} mm van de voorkant",
 "round to a comfortable grip":"rond af tot een prettige greep",
 "two handles and struts":"twee handgrepen en schoren",
@@ -46,4 +47,5 @@
 "crosspiece":"dwarsstuk",
 "Crosspiece":"Dwarsstuk",
 "Threads per cm":"Draden per cm",
-"high and {0} mm high":"hoog en {0} mm hoog"}
+"high and {0} mm high":"hoog en {0} mm hoog",
+"shank of {0} mm":"schacht van {0} mm"}

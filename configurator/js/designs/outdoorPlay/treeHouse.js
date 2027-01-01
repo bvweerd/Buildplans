@@ -4,10 +4,10 @@
 import { axes } from '../../blocks/basis.js';
 import { fits, kskr } from '../../blocks/beam.js';
 import { distributeBoards } from '../../blocks/distribute.js';
-import { groundPost } from '../../blocks/groundPost.js';
+import { groundPost, postConcrete } from '../../blocks/groundPost.js';
 import { finishParameter, fixMatParameter, number, snowParameter, WIND_QP, windParameter } from '../../blocks/parameters.js';
 import { reportPermit } from '../../blocks/permit.js';
-import { barrierBoards, ladder, LADDER, uprights } from '../../blocks/playPlatform.js';
+import { barrierBoards, ladder, LADDER, ladderHeight, uprights } from '../../blocks/playPlatform.js';
 import { inBoards, shellDoor, shellGables, shellRoof, shellWalls } from '../../blocks/smallShell.js';
 import { studs } from '../../blocks/smallWall.js';
 import { rad } from '../../core/geo.js';
@@ -40,7 +40,8 @@ export default {
     const needW = 2 * (hole + 2 * S + LADDER / 2 + JW + TB), needP = hole + 2 * (STRIP + S), W = through ? Math.max(p.width, needW) : p.width, porch = through ? Math.max(p.porch, needP) : p.porch;
     if (W > p.width) b.adjusted(`Width increased to ${W} mm: the ladder needs free floor beside the trunk.`);
     if (porch > p.porch) b.adjusted(`Porch made ${porch} mm deep: free floor in front of and behind the opening for the trunk.`);
-    const X = W / 2 - TB, Y = p.hutDepth / 2 - TB, H = p.platform, zr = H - DT - RH, yF = -Y - TB - porch;
+    const X = W / 2 - TB, Y = p.hutDepth / 2 - TB, H = ladderHeight(p.platform), zr = H - DT - RH, yF = -Y - TB - porch;
+    if (H !== p.platform) b.adjusted(`Platform ${p.platform} → ${H} mm high: then no head gets stuck between the rungs of the ladder and no step is higher than 310 mm.`);
     const ta = Math.tan(rad(p.pitch)), ca = Math.cos(rad(p.pitch)), ZF = H + p.frontHeight, zR = (y) => ZF - (y + Y) * ta;
     const xs = studs(-X, X, 600), sp = (xs[1] - xs[0]) / 1000, q = rafterLoad({ sk: +p.snow, pitch: p.pitch, g: 0.35, spacing: sp });
     const k = {
@@ -235,7 +236,7 @@ function anchorWalls(k, D) {
 
 /** Boarded leaf that opens onto the porch. */
 function door(k, D0) {
-  const { b, zF } = k, A = k.AF, D = shellDoor(b, A, inBoards(D0), 'opens onto the porch; handle on both sides, magnet instead of a lock', 'Door', 'door on the casing');
+  const { b, zF } = k, A = k.AF, D = shellDoor(b, A, inBoards(D0), 'opens onto the porch; handle on both sides, magnet instead of a lock', 'Door', 'door on the casing', { side: 12, below: 12 });
   b.hardware({ id: 'pullHandle', pos: A.p(D.u1 - 47, D.yF, zF + 650), n: A.d(0, -1, 0), as: A.d(0, 0, 1), size: [150, 30, 30], label: 'door handle' });
   b.hardware({ id: 'pullHandle', pos: A.p(D.u1 - 110, 0, zF + 560), n: A.d(0, 1, 0), as: A.d(0, 0, 1), size: [150, 30, 30], label: 'door handle (inside)' });
   b.hardware({ id: 'magnetCatch', pos: A.p(D0.u1, 12, zF + 760), n: A.d(-1, 0, 0), as: A.d(0, 0, 1), size: [45, 14, 13], label: 'magnetic catch', explanation: 'on the stud, strike plate on the back of the door' });
@@ -270,7 +271,7 @@ function report(k) {
   if (up > 0) b.message('warning', 'Wind: the posts on the windward side can lift. Dig the footings deeper or choose a more sheltered place.');
   const N = ((0.8 * +p.snow * 4 * X * (Y + 200)) / 1e6 * 1.5 + 1.5 * 2 * A + 1.2 * own) / 6 * 1.4, kPa = N / (Math.PI * 0.15 ** 2);
   b.infoLine('Pressure under the footings', `± ${Math.round(kPa / 10) * 10} kPa with snow and children (firm ground carries 150–200)`);
-  b.article('concreteFooting', k.mid ? 16 : 12, `${k.mid ? 8 : 6} posts, ${DG} mm deep, Ø300, two sets per hole; top of the concrete below the lawn, rounded off`);
+  postConcrete(b, k.mid ? 8 : 6, { dg: DG, r: 150 });
   b.article('pavingSlab', 2, 'under the feet of the ladder, 300 mm below the bark or sand');
   k.top = R.zMax;
   reportPermit(b, { m2: (2 * (X + TB) * (2 * Y + 2 * TB)) / 1e6, ridge: k.top });
@@ -289,6 +290,7 @@ function texts(k) {
   b.message('info', `Ground: children can fall from ${Hp} mm and more. Lay 300 mm of loose bark or sand at least 2 m round the platform and rake it level often. Grass is only enough for falls up to ± 1 m; never tiles, gravel or concrete.`);
   b.message('info', 'For children from 3 years, with an adult nearby; no scarf, cords or skipping ropes on the platform. At most six children at the same time. Nothing to climb on (box, bench, plant pot) beside the barrier.');
   b.message('info', 'Sizes follow EN 71-8 (climbing frames and slides at home) and the ideas of EN 1176; this drawing is not a certified product and not meant for a public playground.');
+  b.message('info', 'Safety: no lock or bolt on the door, so nobody gets shut in. Gaps at the door are 4 mm at the hinges and 12 mm at the closing side; keep them so: gaps between 5 and 12 mm at a moving hinge pinch fingers.');
   b.message('warning', 'Safety: let the concrete harden for a week before the first child climbs. Cap or recess all bolt ends, sand every edge, and check bolts, rungs, knee braces and the posts at the ground every spring.');
   b.step(`Mark out the ${k.mid ? 'eight' : 'six'} posts with equal diagonals, clear of the roots, and dig holes ${DG + 100} mm deep with 100 mm of gravel.`);
   b.step(`Bolt the rims to the posts (underside at ${Math.round(zr)} mm), check level and plumb, and pour the concrete.`);

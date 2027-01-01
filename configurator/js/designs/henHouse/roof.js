@@ -3,6 +3,9 @@
 // hips (≤ 600 centres), råspont, underlay + shingles, ventilation mesh under the eaves.
 // Roof plane k: o = outwards (horizontal), e = along the eaves (o turned 90°); r = distance outwards from the middle, l = along the
 // eaves. A point is l·e + r·o + z. The hip between plane k and k+1 lies at l = +r of plane k.
+import { WIND_QP } from '../../blocks/parameters.js';
+import { CP, uplift } from '../../core/loads.js';
+import { footings } from '../../blocks/footings.js';
 import { norm } from '../../core/geo.js';
 import { kskr } from '../../blocks/beam.js';
 import { roofArticles } from '../../blocks/roof.js';
@@ -104,6 +107,9 @@ export function roof(c) {
   c.zTop = zNt + 36;
   c.zEave = zt(re);
   c.roofM2 = m2;
+  // 0.8 × snow and roof on the plan of the eaves, and 1.5 kN of walls, floor and hens on a post; the wind sucks at the roof
+  const plan = (re * re) / 1e6, foot = footings(b, 4, { N: (0.8 * +p.snow + 0.4) * plan + 1.5, U: uplift({ qp: WIND_QP.garden, cp: CP.roof, area: plan, g: 0.35 }) });
+  b.infoLine('Footing per post', `${foot.text} (bearing capacity of the ground 100 kN/m²)`);
 }
 
 /**

@@ -38,6 +38,8 @@ Projects of the public site come along with *Save a copy* there and *Open a copy
 - Every half minute, and when you come back to the page, it looks for news. An open project follows when nothing was changed here.
 - **Without a network** work goes on in the browser and is saved later. Logging out of Nextcloud empties the browser's storage, so wait for *Saved* first.
 - A session that ended: the page says so, everything stays in the browser, and after logging in again (also in another tab) it goes on.
+- When you close the page within a few seconds of a change, the last bit still goes out. Only with a large file (more than 64 kB) the browser asks
+  first, as long as it is not saved.
 - Several people in one browser each have their own storage. Ticks on the checklist stay on the device, unless the list is in Tasks.
 - A file that is damaged, or saved by a newer version, is never written over.
 - **Copy link** makes a link to the public site that holds the whole design, so the other needs no account.
@@ -52,6 +54,7 @@ Projects of the public site come along with *Save a copy* there and *Open a copy
 - **A tick goes both ways**: ticked off on a phone is bought here, the next time the project is open. When more is needed afterwards, the line opens again.
 - **Into the stock** only when you say so: the page offers what was ticked. Do it once: here, or with the receipt. What was put in the stock before for
   this project, and recent receipts, are shown beside it. On two devices the same line counts once.
+- After *I made this design* the tasks stay as they are. *Make it once more* opens the list again, less what is in the stock.
 - *Take it out of my tasks* removes what the app put there, and nothing else. When the project is deleted, its open tasks go too.
 - It uses CalDAV, so the app Tasks is not needed to use it on a phone (for example through DAVx⁵). To see the list in Nextcloud on the web, install *Tasks* there.
 

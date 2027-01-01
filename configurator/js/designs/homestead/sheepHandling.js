@@ -160,7 +160,7 @@ function sideGate({ b, a, crate: q, C, W }, s) {
 function frontGate(k) {
   const { b, a, C, W } = k, yl = W + T + 30, x0 = C + GATE.r, z0 = ZF + LOW, z1 = ZF + a.throat, xf = C + FRONT, n = a.neck / 2, py = yl + 17;
   b.begin('Head gate (door)', 'gate with the neck bars in it, closed below and beside the neck');
-  const top = z1 + GATE.gap + GATE.rw + 60, { z2 } = headGate(b, { x0, yu: yl, zu: z0, z1, neck: a.neck, top });
+  const top = z1 + GATE.gap + GATE.rw + 60, { z2, open } = headGate(b, { x0, yu: yl, zu: z0, z1, neck: a.neck, top });
   const drive = (y, z) => b.screw({ pos: [x0 + F, y, z], dir: [-1, 0, 0], through: F, receive: T, insertion: 20, type: 'structuralScrew5', label: 'gate upright–board (from the front)' });
   for (const q of distribution(z0, z1 - 2, BW, GAP, 'equal')) {
     b.block({ name: 'Throat board', section: '28x145', groups: ['deckingBoards_spruce'], rip: q.rip, ripCuts: q.rip ? 1 : 0, min: [C, -yl, q.a0], max: [C + T, yl, q.a1], visible: 'front', remark: 'smooth side inwards, round over the edges' });
@@ -177,7 +177,7 @@ function frontGate(k) {
   }
   b.hardware({ id: 'gateLatch', pos: [xf, -yl + 50, z2 + 35], n: [1, 0, 0], as: [0, 1, 0], size: [90, 40, 5], label: 'gate latch (handle)', explanation: 'head gate: keeper on the crate post; opens with one hand, also when the animal pushes' });
   b.end();
-  k.end = xf; k.top = ZF + k.crate.H + 120 + SL;
+  k.neckOpen = open; k.end = xf; k.top = ZF + k.crate.H + 120 + SL;
 }
 
 // ---------- gathering pen ----------
@@ -217,7 +217,7 @@ function report(k) {
   b.tilt({ name: 'an animal jumps against the side', P: 0.7 * N, armLoad: ZF + 0.6 * q.H, armWeight: wide / 2, extraKg: a.kg });
   b.infoLine('Outside dimension (W × D × H)', `${Math.round(R + end + (p.pen ? p.hurdle + 73 : 0))} × ${Math.round(Math.max(wide, p.pen ? p.hurdle + 146 : 0))} × ${Math.round(top)} mm`);
   b.infoLine('Race', p.shape === 'v' ? `${2 * a.low} mm wide at the floor, ${2 * a.up} mm at the top, sides ${Math.round(q.H)} mm high` : `${2 * a.half} mm wide, sides ${Math.round(q.H)} mm high`);
-  b.infoLine('Neck opening', `${a.neck} mm, closed by the turning bar and a pin`);
+  b.infoLine('Neck opening', `${a.neck} mm closed, ${Math.round(k.neckOpen)} mm with the turning bar open`);
   if (p.pen) b.infoLine('Gathering pen', `${(p.hurdle ** 2 / 1e6).toFixed(1)} m², for about ${Math.floor(p.hurdle ** 2 / 1e6 / (a.kg > 60 ? 0.45 : 0.3))} animals during the work`);
   b.message('info', 'Measure your own animals first, with their fleece: the race fits when the widest one walks through without turning round, and the neck opening when the head cannot slip back but nothing presses on the throat.');
   b.message('info', 'Never leave an animal alone in the head gate. If it falls or panics, pull the pin first: the neck bar drops open. The whole front swings open to let it walk on.');

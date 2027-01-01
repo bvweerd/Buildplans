@@ -43,7 +43,7 @@ const OUTDATED = [
   [/\.tilt\s*\?\?=|\.tilt\.push\(/, 'b.tilt({...})'],
   [/\.aborted\s*=(?!=)/, 'b.abort()'],
   [/\.glueLine\s*(\+=|=(?!=)|\+\+)/, 'b.glue(n)'],
-  [/\bb\.(other|parts|fastening)\.(push|splice)\(/, 'b.article / b.part / b.screw / b.removeItem'],
+  [/\bb\.(other|parts|fastening)\.(push|splice)\(/, 'b.article / b.part / b.screw / b.removeItem / b.removeScrew'],
 ];
 
 /** Top-level functions (and methods or arrow functions of a design object) may have at most this many lines. */

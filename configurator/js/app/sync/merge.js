@@ -3,25 +3,30 @@
 // of the stock are simply put together (the stock is their sum). Pure.
 
 import { merge as joinBookings } from '../stock/items.js';
+import { numbered } from '../projects.js';
 
 /** @typedef {import('./file.js').Doc} Doc @typedef {import('./file.js').Project} Project */
 
-const same = (a, b) => !!a && !!b && a.name === b.name && a.link === b.link && a.tasks === b.tasks;
+/** @param {Project | undefined} a @param {Project | undefined} b */
+export const same = (a, b) => (!a && !b) || (!!a && !!b && a.name === b.name && a.link === b.link && a.tasks === b.tasks);
 /** A short name that follows from a text. @param {string} s */
 export const print = (s) => { let a = 5381, b = 52711; for (let i = 0; i < s.length; i++) { a = ((a * 33) ^ s.charCodeAt(i)) | 0; b = ((b * 31) ^ s.charCodeAt(i)) | 0; } return (a >>> 0).toString(36) + (b >>> 0).toString(36); };
 
-/** The one value of a field when only one side changed it. @returns {any} undefined: both did */
-const field = (b, m, t) => (m === t || t === b ? m : m === b ? t : undefined);
+/** A project and its copies. */
+const family = (/** @type {string} */ id) => id.split('-')[0];
+const BOTH = Symbol('changed on both sides');
+/** The one value of a field when only one side changed it, else BOTH; the value can be undefined: taken away. @returns {any} */
+const field = (b, m, t) => (m === t || t === b ? m : m === b ? t : BOTH);
 
 const listOf = (/** @type {string | undefined} */ tasks) => (tasks ? { tasks } : {});
 /** A project that is there on both sides. @returns {{ one: Project, other?: Project }} other: has to stay beside it */
 function both(base, mine, theirs) {
   const name = field(base?.name, mine.name, theirs.name), link = field(base?.link, mine.link, theirs.link);
-  const tasks = listOf(field(base?.tasks, mine.tasks, theirs.tasks) ?? mine.tasks);
+  const list = field(base?.tasks, mine.tasks, theirs.tasks), tasks = listOf(list === BOTH ? mine.tasks : list);
   const made = Math.min(mine.made, theirs.made), saved = Math.max(mine.saved, theirs.saved);
   // another name on both sides is no reason for a second project: the last one counts
-  if (link !== undefined) return { one: { name: name ?? (theirs.saved > mine.saved ? theirs : mine).name, made, saved, link, ...tasks } };
-  return { one: mine, other: theirs };
+  if (link !== BOTH) return { one: { name: name === BOTH ? (theirs.saved > mine.saved ? theirs : mine).name : name, made, saved, link, ...tasks } };
+  return { one: { name: mine.name, made: mine.made, saved: mine.saved, link: mine.link, ...tasks }, other: theirs };
 }
 
 /**
@@ -44,12 +49,18 @@ export function merge(base, mine, theirs, now = Date.now()) {
   }
   const names = new Set(Object.values(out.projects).map((p) => p.name));
   for (const [id, p] of beside) {
-    const copy = `${id.split('-')[0]}-${print(p.link)}`, first = p.name.replace(/ \(\d+\)$/, '');   // the same on every device and at every try
-    if (out.projects[copy]) continue;
-    let name = p.name;
-    for (let n = 2; names.has(name); n++) name = `${first} (${n})`;
+    if (Object.entries(out.projects).some(([k, x]) => family(k) === family(id) && x.link === p.link)) continue;   // there already, as the first or as a copy
+    // the same id on every device and at every try; when somebody went on with that copy, this is one more
+    let copy = '', n = 0;
+    do copy = `${family(id)}-${print(p.link + (n ? `\n${n}` : ''))}`; while (n++ >= 0 && out.projects[copy]);
+    let { name } = p;
+    for (let k = 2; names.has(name); k++) name = numbered(p.name, k);
     names.add(name); delete out.gone[copy];
     out.projects[copy] = { name, made: p.made, saved: p.saved, link: p.link };   // without tasks: they belong to the first
+  }
+  // two devices that met the same conflict may each have kept the same version in another place: a new copy of what is there already goes
+  for (const [id, p] of Object.entries(out.projects)) {
+    if (id.includes('-') && !base.projects[id] && Object.entries(out.projects).some(([k, x]) => k !== id && family(k) === family(id) && x.link === p.link)) { delete out.projects[id]; out.gone[id] ??= now; }
   }
   return out;
 }

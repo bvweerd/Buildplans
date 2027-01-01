@@ -35,12 +35,14 @@ export const ownWeight = (b) => b.parts.reduce((t, d) => t + volume(d) * 1e-9 * 
 
 /**
  * Checks the fixing: kg = everything that hangs, e = its centre in front of the wall, h = height between the top screws and
- * the bottom edge that presses on the wall, top/all = number of screws in the top row and in all rows.
+ * the bottom edge that presses on the wall, top/all = number of screws in the top row and in all rows. The screws go on the
+ * shopping list, unless the design puts them there itself (bought: false).
  */
-export function wallCheck(b, { kg, e, h, top, all, wall, short }) {
+export function wallCheck(b, { kg, e, h, top, all, wall, short, bought = true }) {
   const w = WALLS[wall], G = 1.35 * kg * 9.81, pull = (G * e) / (h * top), shear = G / all;
   const share = Math.round(100 * (pull / w.pull + shear / w.shear));
   b.infoLine('Wall fixing', `${all} × ${w.text}; ± ${Math.round(kg)} kg: ${Math.round(pull)} N pull and ${Math.round(shear)} N shear per top screw = ${share} % of what it holds`);
+  if (bought) b.article('houseScrew6', all, 'on the wall: as long as the timber + 50 mm in the stud or plug');
   if (share > 100) b.message('error', `Wall fixing: with ± ${Math.round(kg)} kg the top screws are loaded to ${share} % of what they hold. Hang less in it, make it wider (more studs) or choose a shallower one.`, 'strength.wall');
   if (short) b.message('info', 'Narrower than the stud spacing: only one stud is behind it. First screw a 45 × 95 across two studs (or plywood 15 mm over the wall) and hang it on that.');
   b.message('info', wall === 'studs' ? 'Find the studs with a stud finder or a thin nail and move the screw holes to them; plasterboard alone holds nothing.' : 'Test one plug first: crumbling plaster or hollow blocks need a longer plug or an injection anchor.');

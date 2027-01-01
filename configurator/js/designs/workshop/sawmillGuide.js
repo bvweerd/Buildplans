@@ -173,6 +173,8 @@ function report(b, p, { mill, stack, yS, top }) {
   if (mill) b.infoLine('Outside dimension (L × W × H)', `log bed ${p.log - 400} × ${2 * YB} × ${p.bed + STOP} mm, guide ${p.log + 600} × ${p.guide} × ${RAIL} mm`);
   if (stack) b.infoLine(mill ? 'Outside dimension of the stack' : 'Outside dimension (L × W × H)', `${p.log + 580} × ${p.stackWidth + 480} × ${Math.round(top + (p.stackWidth + 440) * Math.tan(rad(PITCH)) + 140)} mm`);
   if (mill) {
+    const rungs = b.parts.filter((d) => d.name === 'Guide rung').filter((d) => Math.abs((Math.min(...d.lower.map((v) => v[0])) + Math.max(...d.lower.map((v) => v[0]))) / 2) < p.log / 2 - 100).length;
+    b.article('houseScrew6', 2 * rungs, 'through the rungs of the guide into the log: 6 × 90');
     b.article('timberDog', 4, 'two per end bunk, driven into the log and the bunk plank below the cut');
     b.infoLine('Log', `up to ${p.diameter} mm thick and ${p.log} mm long: ± ${Math.round(mass(p) / 10) * 10} kg of fresh spruce`);
     b.infoLine('First cut', `at least ${RAIL + 60} mm below the top of the guide rails: 15 mm clear of the screw points in the log`);
@@ -196,6 +198,7 @@ function report(b, p, { mill, stack, yS, top }) {
     b.size('front', [-p.log / 2, yS, 0], [-p.log / 2, yS, top], 'v', 'left', 1);
     b.size('side', [0, yS - p.stackWidth / 2, 0], [0, yS + p.stackWidth / 2, 0], 'h', 'lower', 0);
     b.step('Level a bed of gravel, set the concrete blocks and lay the two long beams on them, dead level. Screw the bearers on with their blocks, one under every row of stickers.');
-    b.step('Stack the boards by thickness with 20 mm between them and a sticker above every bearer. Lay the roof on the top stickers with the low side towards the sun and the rain, and strap every frame down to the long beams.');
+    b.step('Stack the boards by thickness with 20 mm between them and a sticker above every bearer. '
+      + 'Do not lift the roof on in one piece: set the loose frames on the top stickers, with the low side towards the sun and the rain, screw the battens across them and then the sheets on, one by one. Strap every frame down to the long beams.');
   }
 }

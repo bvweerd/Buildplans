@@ -2,6 +2,7 @@
 "Bottom slat under wet soil":"Bottenribba under våt jord",
 "a stretcher":"en bår",
 "Gap between the slats":"Springa mellan ribborna",
+"Glue the footrest and rear stretcher together with the aprons between the side frames":"Limma fotstödet och bakre tvärslån tillsammans med sargerna mellan sidoramarna",
 "rear stretcher":"bakre tvärslå",
 "Rear stretcher":"Bakre tvärslå",
 "side stretcher":"sidotvärslå",
@@ -10,7 +11,6 @@
 "Stretcher":"Tvärslå",
 "armrests":"armstöd",
 "top {0} deep at {1} mm":"övre {0} djup på {1} mm",
-"on a paving slab":"på en betongplatta",
 "lower {0} deep at {1} mm":"nedre {0} djup på {1} mm",
 "over the whole length":"på hela listen",
 "between the armrests":"mellan armstöden",
@@ -86,4 +86,6 @@
 "Width of a place":"Bredd per plats",
 "level in both directions":"i våg åt båda hållen",
 "Mark out the six posts with equal diagonals, clear of the roots, and dig holes {0} mm deep with {1} mm of gravel.":"Märk ut de sex stolparna med lika diagonaler, fritt från rötterna, och gräv {0} mm djupa hål med {1} mm grus.",
-"Back stretcher":"Bakre tvärslå"}
+"Back stretcher":"Bakre tvärslå",
+"head let in flush":"huvudet infällt i plan",
+"At the end frames let the bolt heads into the outside of the legs: the end boards lie over them.":"Fäll in bulthuvudena i benens utsida på gavelramarna: gavelbrädorna ligger över dem."}

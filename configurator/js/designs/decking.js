@@ -1,6 +1,7 @@
 // Decking panel / shower mat / plant stand: slats on 2–4 bearers.
 import { parseSize } from '../core/catalogue.js';
 import { finishParameter } from '../blocks/parameters.js';
+import { screwsAcross } from '../blocks/distribute.js';
 
 function makeDecking(preset) {
   const s = preset.std, outside = !!preset.outside;
@@ -37,8 +38,8 @@ function makeDecking(preset) {
         const x0 = -L2 / 2 + i * (w + sp);
         b.block({ name: 'Slat', section: p.slat, min: [x0, -B / 2, hr], max: [x0 + w, B / 2, hr + t] });
         // every slat fixed, the outer ones too (bearers start 20 mm inside the edge)
-        const xs = Math.min(Math.max(x0 + w / 2, -LR / 2 + 10), LR / 2 - 10);
-        for (const y of ys) if (xs > x0 + 6 && xs < x0 + w - 6) b.screw({ fromRear: true, pos: [xs, y, hr + t], dir: [0, 0, -1], through: t, receive: hr, type: outside ? 'deckScrew' : 'woodScrew', label: 'slat–bottom rail' });
+        const at = [...new Set(screwsAcross(x0, x0 + w).map((x) => Math.min(Math.max(x, -LR / 2 + 10), LR / 2 - 10)))];
+        for (const y of ys) for (const xs of at) if (xs > x0 + 6 && xs < x0 + w - 6) b.screw({ fromRear: true, pos: [xs, y, hr + t], dir: [0, 0, -1], through: t, receive: hr, type: outside ? 'deckScrew' : 'woodScrew', label: 'slat–bottom rail' });
       }
       b.bending({ name: 'Slats (foot of 100 kg)', L: (B - 80) / (nR - 1), t, w, n: Math.max(1, Math.floor(120 / (w + sp))), P: 1000 });
       if (!outside) b.message('info', 'Shower mat: stainless steel screws, round over the slats all round and several coats of varnish or oil; let the mat dry after use.');

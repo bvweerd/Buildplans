@@ -36,6 +36,7 @@ export default {
     // bearing board under the upper beams, held by two screws per beam
     A.block('Jack bearing board', '45x145', [-72.5, -P / 2 - B, z0 - B], [72.5, P / 2 + B, z0], { remark: 'spreads the force of the jack over both beams' });
     for (const s of [-1, 1]) for (const du of [-45, 45]) A.screw([du, s * (P / 2 + B / 2), z0 - B], [0, 0, 1], { through: B, receive: BH, insertion: 55, type: 'structuralScrew6', label: 'bearing board–upper beam (from below)' });
+    packing(b, A, zj);
     roundShape(b, 'Bottle jack', [0, 0, zj], 2, 55, 120, '#a33b2e'); roundShape(b, 'Bottle jack', [0, 0, zj + 120], 2, 16, z0 - B - zj - 120, '#c3c8cc');
     b.article('bottleJack', 1, 'between the press board and the bearing board');
     b.article('pressCloth', p.layers, 'one per layer, ± 2.5 × the size of the rack');
@@ -43,6 +44,12 @@ export default {
     report(p, b, { F, W, X, top });
   },
 };
+
+/** Loose blocks that fill the space above the press board when the stack has sunk further than the jack reaches. */
+function packing(b, A, z) {
+  b.newUnit();
+  for (const s of [-1, 1]) for (const k of [0, 1]) A.block('Packing block', '45x95', [s * 75, -100, z + k * 45], [s * 170, 100, z + (k + 1) * 45], { loose: 'loose on the press board', remark: 'goes under the jack when the stack has sunk' });
+}
 
 /** Press table across the lower beams: glued boards with a rim at the back. */
 function table(b, A, { W, zt }) {
@@ -104,5 +111,6 @@ function report(p, b, { F, W, X, top }) {
   b.step('Bolt a foot to the outside of each post and stand the frame up.');
   b.step('Screw the press table on the lower beams and the bearing board under the upper beams.');
   b.step('Make the racks: laths side by side in a jig, the second layer across, glue and one screw per crossing. Round all edges.');
+  b.step('Saw the four packing blocks. The stack sinks about half its height, more than the jack reaches: let the jack down, lay two blocks side by side on the press board, two more across them if needed, and pump on.');
   b.step('Glue the press board and try the frame with a stack of offcuts at half the force first.');
 }

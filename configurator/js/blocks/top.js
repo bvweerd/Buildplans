@@ -128,7 +128,7 @@ export function buildTop(b, p, { x0, x1, y0, y1, z, count = undefined, direction
     }
     if (!p.topRipping && /structural|[tT]reated/.test(b.cat.searchSection(p.topSection, b.groups)?.group ?? '')) b.message('warning', 'Structural timber has rounded edges: without ripping you get visible grooves in the glue lines.');
     if (outside) b.message('warning', 'Glued top outdoors: use D4 or PU glue, and expect small cracks due to shrinking and swelling. Loose boards with a gap are more durable.');
-    else if (S > 400) b.message('info', `A solid glued top moves ± ${r0(S * 0.01)} mm in width per season: fix it with some play (oval holes in the top blocks).`);
+    else if (S > 400) b.message('info', `A solid glued top moves ± ${r0(S * 0.01)} mm in width per season: fix it with some play (oval holes under the outer screws).`);
     b.step(`Glue up the top: ${rip ? 'rip the edges straight (3 mm per side), ' : ''}lay the boards with alternating growth rings, ${p.topDowels ? 'drill dowel holes, ' : ''}glue the seams and place ${Math.max(2, Math.ceil(L / 300) + 1)} clamps alternately above/below. Scrape off the glue after 30 min, sand flat after 24 hours (K80 → K120).`);
   }
   // strength: load on one board (loose) or on a strip of 300 mm (glued/sheet)

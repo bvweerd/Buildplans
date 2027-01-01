@@ -27,9 +27,11 @@ export default {
     const box = boardBox(A, { X, Y: X, z0: FEET, H, size: '22x120', bottom: true, drain: 6, mid: 0, outside: true, name: 'Planter', extra: { visible: undefined } });
     for (const s of [-1, 1]) for (const q of distribution(-X, X, 120, 6, 'equal')) for (const dy of [-15, 15]) A.screw([Math.min(X - 50, Math.max(50 - X, (q.a0 + q.a1) / 2 + dy)), s * (X - 95) + dy, 0], [0, 0, 1], { through: FEET, receive: T, insertion: 15, type: 'deckScrew', label: 'foot–floor board (from below)' });
     b.end();
+    const top = sleeve(b, A, { box, X, H });              // before the rim: its rails fit tight between the walls
     rim(b, A, { box, X });
-    const top = sleeve(b, A, { box, X, H });
     const litres = ((2 * box.xi) ** 2 * (H - 50)) / 1e6, soil = litres * 1.3;
+    b.article('geotextile', Math.ceil(((8 * box.xi * H) / 1e6) * 11) / 10, 'against the walls, so the soil stays in and the boards dry');
+    b.article('filterGravel', Math.ceil(((2 * box.xi) ** 2 * 100 * 1.6e-6) / 20), 'the lowest 100 mm');
     b.cladding({ name: 'Soil', poly: [[-box.xi + 1, -box.xi + 1, box.zb + 1], [box.xi - 1, -box.xi + 1, box.zb + 1], [box.xi - 1, box.xi - 1, box.zb + 1], [-box.xi + 1, box.xi - 1, box.zb + 1]], n: [0, 0, 1], as: [1, 0, 0], t: H - 51, colour: '#5a4636', kg: 0 });
     roundShape(b, 'Parasol pole (yours)', [0, 0, box.zb + 2], 2, 24, top + 500, '#c9c3b5');
     // moderate breeze of 8 m/s on the tilted canopy: half of its area, cf 1.0
