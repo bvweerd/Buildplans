@@ -1,6 +1,6 @@
 // Dog house with a lift-off lean-to roof, raised insulated floor and a draught lobby.
 // Inside sizes after the Swedish rules for dogs, SJVFS 2020:8 chapter 3 section 8 table 4 (lagen.nu, read 2026-12-26): length ≥ 1.1 × nose
-// to tail base, width ≥ 1.2 × and height ≥ 1.1 × the height at the withers.
+// to tail base, width ≥ 1.1 × and height ≥ 1.2 × the height at the withers.
 import { dogHut } from '../blocks/dogHut.js';
 import { finishParameter, number } from '../blocks/parameters.js';
 import { FLOOR_BOARD as TB } from '../blocks/raisedFloor.js';
@@ -30,7 +30,7 @@ export default {
   fixMat: () => 'hotDipGalvanised',
   build(p, b) {
     const dog = own(p) ? { withers: p.withers, body: p.body } : DOGS[p.dog] ?? DOGS.medium;
-    const k = dogHut(b, p, dog, { width: 1.2, height: 1.1 });
+    const k = dogHut(b, p, dog, { width: 1.1, height: 1.2 });
     report(k);
   },
 };
@@ -43,7 +43,7 @@ function report(k) {
   b.bending({ name: 'Roof boards (dog or child of 40 kg on the roof)', L: 2 * Y, t: TB, w: 120, n: 2, P: 400 });
   b.infoLine('Outside dimension (W × D × H)', `${Math.round(2 * k.x1)} × ${Math.round(k.ye - k.ya)} × ${Math.round(zr(k.ya) + 25)} mm`);
   b.infoLine('Bed (L × W × lowest height)', `${Ls} × ${Di} × ${Hi} mm`);
-  b.infoLine('Minimum for this dog', `${Math.round(dog.body * 1.1)} × ${Math.round(dog.withers * 1.2)} × ${Math.round(dog.withers * 1.1)} mm (SJVFS 2020:8, table 4)`);
+  b.infoLine('Minimum for this dog', `${Math.round(dog.body * 1.1)} × ${Math.round(dog.withers * 1.1)} × ${Math.round(dog.withers * 1.2)} mm (SJVFS 2020:8, table 4)`);
   b.infoLine('Opening (W × H)', `${dw} × ${dh} mm, threshold ${open.z0 - zF} mm above the floor`);
   b.infoLine('Roof', `approx. ${Math.round(k.roofKg)} kg, lifts off in one piece${k.roofKg > 20 ? ' (with two people)' : ''}`);
   b.message('info', 'Not much larger than needed: the dog warms the house itself. Fill the bed with straw or a dry blanket; replace it when damp. The threshold keeps the straw inside.');
