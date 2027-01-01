@@ -29,6 +29,7 @@ function ring(A, { X, Y, yi, legU }, { name, z, h, open = false }) {
   }
   for (const e of [-1, 1]) {
     A.block(`${name} end rail`, section, [e < 0 ? -X : X - RAIL, -yi, z], [e < 0 ? -X + RAIL : X, yi, z + h]);
-    for (const d of [-1, 1]) for (const zb of [z + h * 0.3, z + h * 0.7]) A.screw([e * X, d * (yi - LEG / 2), zb], [-e, 0, 0], { through: RAIL, receive: LEG, insertion: 50, type: 'structuralScrew5', label: 'end rail–leg' });
+    // the screws pass between the carriage bolts of the long rails: diagonally in a high rail, side by side in a low one
+    for (const d of [-1, 1]) for (const [dv, zb] of h > 70 ? [[15, z + 38], [-15, z + 70]] : [[-15, z + 35], [15, z + 35]]) A.screw([e * X, d * (yi - LEG / 2) + dv, zb], [-e, 0, 0], { through: RAIL, receive: LEG, insertion: 50, type: 'structuralScrew5', label: 'end rail–leg' });
   }
 }

@@ -135,7 +135,12 @@ function buildCrate(k) {
   b.end();
   // race and crate are bolted together where their stiles cross
   const r = k.race, z = r.tan ? ZF + (yi + SW / 2 - SW / 2 / r.cos - T / r.cos - r.low) / r.tan : ZF + q.H / 2;
-  for (const s of [-1, 1]) for (const dz of [-45, 45]) b.bolt({ pos: [-F, s * (yi + SW / 2 + dz * r.tan / 2), z + dz], dir: [1, 0, 0], clamp: 2 * F, d: 10, label: 'race–crate' });
+  // clear of the screws of the wall boards in the same stiles
+  const free = (y, zb) => !b.fastening.some((f) => f.kind !== 'bolt' && Math.abs(f.pos[0]) <= F && Math.abs(f.dir[1]) > 0.5 && (y - f.pos[1]) / f.dir[1] >= -5 && (y - f.pos[1]) / f.dir[1] <= f.L + 5 && Math.abs(f.pos[2] + ((y - f.pos[1]) / f.dir[1]) * f.dir[2] - zb) < 11);
+  for (const s of [-1, 1]) for (const e of [-1, 1]) {
+    const at = (dz) => [-F, s * (yi + SW / 2 + dz * r.tan / 2), z + dz], dz = [45, 39, 51, 33, 57, 27].map((q) => e * q).find((q) => free(at(q)[1], at(q)[2])) ?? e * 45;
+    b.bolt({ pos: at(dz), dir: [1, 0, 0], clamp: 2 * F, d: 10, label: 'race–crate' });
+  }
 }
 
 // ---------- gates ----------

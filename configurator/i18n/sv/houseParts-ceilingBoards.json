@@ -38,7 +38,6 @@
 "Set the first board {0} mm from the wall with its tongue to the room.":"Sätt den första brädan {0} mm från väggen med fjädern mot rummet.",
 "Stretch a string or use a laser to find the lowest one.":"Spänn ett snöre eller använd laser för att hitta den lägsta.",
 "strips to the wall":"lister i väggen",
-"sunk and filled":"försänkt och spacklad",
 "The battens and boards carry nothing":"Glespanelen och brädorna bär ingenting",
 "the vapour barrier has to be whole and taped, on the warm side of the insulation, above these battens.":"ångspärren ska vara hel och tejpad, på isoleringens varma sida, ovanför den här glespanelen.",
 "tongues too":"även fjädrarna",
@@ -60,5 +59,4 @@
 "screws ({0}×{1}) into the wall":"skruvar ({0}×{1}) i väggen",
 "between the flats":"mellan sidorna",
 "clear between the flats":"fritt mellan sidorna",
-"Rooms":"Rum",
-"head sunk":"skallen försänkt"}
+"Rooms":"Rum"}

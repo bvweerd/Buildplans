@@ -14,6 +14,21 @@ const PERMITTED = [
   // sight). From inside it would take toe screws, which hold less and can split the joist end.
   [/^rim–joist$/, 'deck: the rim is screwed through its face into the joist ends'],
 ];
+// judged one by one (2027-01-01): allowed in these designs only, so the same label elsewhere is still reported
+const ACCEPTED = [
+  [/^(swingBench|swingSet|swingPergola|pergola|footballGoal)$/, /top beam–A-frame|rafter–beam|bearer–beam|crossbar–post/, 'top of a beam above eye level; the goal gets a plug'],
+  [/^horseStable$/, /^partition tie–/, 'top of a wall above eye level'],
+  [/^walkInCloset$/, /rear post–wall rail|from the wall side/, 'wall side, or above eye level at the back of the end post'],
+  [/^(harvestWashTable|cheeseDrainTable|oilPress|milkingStand|poultryTable|uncappingTable|honeyExtractor|preservingStation)$/, /^end rail–leg$|^long rail–|^slab lath–bay rail$/, 'working table: the carriage bolts of the long rails are in sight too'],
+  [/^(sawhorse|soilSieve|palletRack|bikeRack|greenhouseBench|winnower|steelCart)$/, /./, 'tool or rack for the workshop or yard: strength from outside, nothing leans or sits on it'],
+  [/^(feedTrough|sheepHandling)$/, /./, 'animals: heads countersunk on the outside, the side of the animal stays smooth'],
+  [/^(fruitCage|compostBin|binStore|rootCellar)$/, /./, 'cladding, clamping or retaining board: screwed from outside as on any shed'],
+  [/^(polytunnel|trailerCover)$/, /^clamping /, 'a lath that clamps film or tarpaulin can only be screwed from outside'],
+  [/^(solarDryer|solarCollector)$/, /./, 'narrow side of a technical box; glass or insulation inside'],
+  [/^camperConversion$/, /./, 'under the mattress, or against the van'],
+  [/^midsummerPole$/, /./, 'rear of the pole, covered with leaves'],
+  [/^foldingPicnicTable$/, /^stop block–leg/, 'set last, with the top hanging: the seat rail is in the way on the inside'],
+];
 const ids = process.argv.slice(2).length ? process.argv.slice(2) : designs.map((o) => o.id);
 let to = 0;
 for (const id of ids) {
@@ -23,7 +38,7 @@ for (const id of ids) {
   const lo = [0, 1, 2].map((i) => Math.min(...pts.map((q) => q[i]))), hi = [0, 1, 2].map((i) => Math.max(...pts.map((q) => q[i])));
   const per = {};
   for (const f of x.model.fastening) {
-    if (!f.pos || f.kind === 'bolt' || /hinge/i.test(f.label ?? '') || PERMITTED.some(([r]) => r.test(f.label ?? ''))) continue;
+    if (!f.pos || f.kind === 'bolt' || /hinge/i.test(f.label ?? '') || PERMITTED.some(([r]) => r.test(f.label ?? '')) || ACCEPTED.some(([d, r]) => d.test(id) && r.test(f.label ?? ''))) continue;
     const side = [0, 1].flatMap((i) => [[i, lo[i], -1], [i, hi[i], 1]]).concat([[2, hi[2], 1]])
       .find(([i, v, s]) => Math.abs(f.pos[i] - v) < 1.5 && f.dir[i] * s < -0.5);
     if (side) per[f.label] = (per[f.label] ?? 0) + 1;

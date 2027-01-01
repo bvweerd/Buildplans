@@ -62,7 +62,8 @@ export default {
         block('Rear leg', '45x95', [xp, yA - 47.5, 0], [xp + 45, yA + 47.5, hA - 30]);
         block('Pivot post', '45x95', [xp, yD - 47.5, 0], [xp + 45, yD + 47.5, P[1] + 70], { remark: 'hole Ø11 for the pivot bolt' });
         block('Seat rail', '45x95', [xr, -Ds, zr0], [xr + 45, 0, zr1]);
-        for (const y of [yV, yD, yA]) b.bolt({ pos: W(sx > 0 ? X : -X, y, (zr0 + zr1) / 2), dir: dirW([-sx, 0, 0]), clamp: 90, d: 10, label: 'leg–seat rail' });
+        // two bolts per leg, diagonally: on one bolt the legs would fold under the seat; nuts sunk, the long rail lies against the seat rail
+        for (const y of [yV, yD, yA]) for (const e of [-1, 1]) b.bolt({ pos: W(sx > 0 ? X : -X, y + e * 10, (zr0 + zr1) / 2 + e * 17.5), dir: dirW([-sx, 0, 0]), clamp: 75, d: 10, label: 'leg–seat rail (nut countersunk)' });
         // stop blocks on the outside of front and rear leg (in the plane of the arm)
         for (const [name, y, h] of /** @type {[string, number, number][]} */ ([['Table position stop', yV, hV], ['Bench position stop', yA, hA]])) {
           block(name, '45x95', [xo, y - 22.5, h - 160], [xo + 45, y + 22.5, h], { rip: 45, ripCuts: 1, remark: 'chamfer the top parallel to the arm' });
@@ -86,11 +87,12 @@ export default {
         for (const [y, d] of [[y1 + 45, -1], [y0 - 45, 1]]) for (const dz of [-18, 18])
           b.screw({ pos: W(0, y, zr1 - 35 + dz), dir: dirW([0, d, 0]), through: 45, receive: y1 - y0, insertion: 70, type: 'structuralScrew6', label: 'long rail–middle bearer' });
       }
-      // seat boards, from below through the seat rails (and the middle bearer)
+      // seat boards, from below through the seat rails (and the middle bearer), clear of the bolts in the seat rails
+      const clear = (y) => { const near = [yV, yD, yA].flatMap((q) => [q - 10, q + 10]), ok = (v) => near.every((q) => Math.abs(q - v) >= 11); return [0, 6, -6, 12, -12, 18, -18].map((d) => y + d).find(ok) ?? y; };
       for (let i = 0; i < 3; i++) {
         const y0 = -Ds + i * (wz + sp);
         block('Seat board', board, [-(X - 45), y0, zr1], [X - 45, y0 + wz, Hs], { visible: 'upper', remark: 'round the edges' });
-        for (const sx of [1, -1]) for (const f of [0.28, 0.72]) b.screw({ pos: W(sx * (X - 67.5), y0 + f * wz, zr0), dir: [0, 0, 1], through: 95, receive: tz, insertion: 22, type: 'structuralScrew5', label: 'seat rail–seat board (from below)' });
+        for (const sx of [1, -1]) for (const f of [0.28, 0.72]) b.screw({ pos: W(sx * (X - 67.5), clear(y0 + f * wz), zr0), dir: [0, 0, 1], through: 95, receive: tz, insertion: 22, type: 'structuralScrew5', label: 'seat rail–seat board (from below)' });
         if (middleBearer) {
           const a = Math.max(y0, yA + 22.5) + 15, c = Math.min(y0 + wz, yV - 22.5) - 15;
           for (const y of [a, c]) b.screw({ pos: W(0, y, zr1 - 70), dir: [0, 0, 1], through: 70, receive: tz, insertion: 22, type: 'structuralScrew5', label: 'middle bearer–seat board (from below)' });
@@ -148,7 +150,7 @@ export default {
     b.infoLine('Position', p.stand === 'bench' ? '2 benches with backrest (15°)' : `picnic table: top ${Math.round(2 * Bp)} × ${2 * X} mm at ${zT} mm`);
     b.infoLine('Pivot point', `${Math.round(-P[0])} mm behind the front of the seat, ${Math.round(P[1])} mm high; rotation angle 105°`);
     b.step('Cut all parts (cut-list). Folding arms: 2 holes for the ledge and the pivot hole exactly as in the drawing (use the first as a template).');
-    b.step(`For each bench make two side frames (front leg, pivot post, rear leg, seat rail; carriage bolts) and join them with the long rails and corner blocks.${middleBearer ? ' Screw a bearer between the long rails in the middle of each bench.' : ''} Screw the seat boards on from below.`);
+    b.step(`For each bench make two side frames (front leg, pivot post, rear leg, seat rail; carriage bolts) and join them with the long rails and corner blocks. Sink the nuts into the seat rails: the long rails lie against them.${middleBearer ? ' Screw a bearer between the long rails in the middle of each bench.' : ''} Screw the seat boards on from below.`);
     b.step('Table top: screw boards from below onto the ledges. Arm with 2 carriage bolts to the outer ledges.');
     b.step('Hang the top on the pivot post with the pivot bolt (lock nut, washers on both sides of the arm). Screw the stop blocks so that the arm is horizontal in the table position and leans back 15° in the bench position.');
   },

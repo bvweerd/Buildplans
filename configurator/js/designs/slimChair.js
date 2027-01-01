@@ -1,8 +1,8 @@
 // Chair with a slim back: the back stiles stand inside the rear legs (the back is no wider than the seat), as in most bought kitchen chairs;
 // the back slats are as wide as the seat. Next to the ordinary `chair` (back stiles outside the legs).
 //  - rear legs run up to the top of the seat (end flush with the seat, edges broken);
-//  - back stile 45 × 45 against the inside of the rear leg, screwed from outside through the leg (countersunk, filled with a wood plug) and
-//    glued; bevelled at the top rear;
+//  - back stile 45 × 45 against the inside of the rear leg, screwed from inside through the stile (heads behind the seat and the rear
+//    apron) and glued; bevelled at the top rear;
 //  - rear apron between the back stiles (angled screws + glue), side and front aprons with corner blocks;
 //  - seat glued on corner cleats; at the rear a ripped strip between the stiles (the notch for the stiles).
 import { parseSize } from '../core/catalogue.js';
@@ -16,7 +16,7 @@ export default {
   name: 'Chair with slender back',
   sv: 'Köksstol',
   outside: false,
-  description: 'Dining chair with the back stiles inside the rear legs: the back boards are as wide as the seat and the chair looks slimmer. Rear legs up into the seat, glued seat, angled back; no visible screws (wood plugs on the outside of the rear legs).',
+  description: 'Dining chair with the back stiles inside the rear legs: the back boards are as wide as the seat and the chair looks slimmer. Rear legs up into the seat, glued seat, angled back; no visible screws.',
   parameters: [
     { id: 'width', label: 'Width', group: 'Dimensions', type: 'number', unit: 'mm', min: 400, max: 520, step: 10, defaultValue: 440 },
     { id: 'depth', label: 'Seat depth', group: 'Dimensions', type: 'number', unit: 'mm', min: 380, max: 480, step: 10, defaultValue: 420 },
@@ -48,9 +48,8 @@ export default {
     const nr0 = 60 / cb, rp = '21x95', { t: tr, w: wr } = parseSize(rp), sp = 10;
     const nr = Math.max(2, Math.floor((p.backHeight - 60 + sp) / (wr + sp)));
     const backTop = H + (nr0 + nr * (wr + sp) - sp) * cb;
-    const plugs = [];
     for (const s of [1, -1]) {
-      b.begin('Side frame with back stile', 'front leg, rear leg and side apron with corner blocks; back stile inside against the rear leg (glue + wood plugs)');
+      b.begin('Side frame with back stile', 'front leg, rear leg and side apron with corner blocks; back stile inside against the rear leg (glue, screwed from inside)');
       const xp = s > 0 ? X - pp : -X;
       b.block({ name: 'Front leg', section: leg, min: [xp, Yv, 0], max: [xp + pp, Yv + pp, hp], chamfer: { direction: [0, 0, -1], size: 3 }, remark: 'edges lightly rounded, bottom chamfered 3 mm all round' });
       b.block({ name: 'Rear leg', section: leg, min: [xp, yo - pp, 0], max: [xp + pp, yo, H], chamfer: [{ direction: [0, 0, -1], size: 3 }, { direction: [0, 0, 1], size: 2 }], remark: 'to the top of the seat; end grain chamfered 2 mm at the top' });
@@ -65,17 +64,15 @@ export default {
       const F = [frontFace(backTop), backTop], Bk = [F[0] + pp * cb, F[1] - pp * sb];
       const P = (yz) => [xs, yz[0], yz[1]];
       b.part({ name: 'Back stile', section: leg, poly: [P([frontFace(zS), zS]), P([frontFace(zS) + wh, zS]), P([Bk[0] - c * sb, Bk[1] - c * cb]), P([Bk[0] - c * cb, Bk[1] + c * sb]), P(F)], n: [1, 0, 0], as: norm([0, tb, 1]), length: (backTop - zS) / cb, angleA: p.backAngle - 90, angleB: 0, remark: `bottom at ${p.backAngle - 90}° (horizontal when installed), top square with the rear corner chamfered 12 mm; inside against the rear leg` });
-      // from outside through the rear leg into the stile, countersunk and filled (wood plug) + glue
+      // from inside through the stile into the rear leg, before the rear apron and the seat cover the heads
       for (const z of [zS + 15, (zS + H) / 2, H - 15]) {
         const y0 = Math.max(frontFace(z), yo - pp) + 8, y1 = Math.min(frontFace(z) + wh, yo) - 8;
-        b.screw({ pos: [s * X, (y0 + y1) / 2, z], dir: [-s, 0, 0], through: pp, insertion: 25, type: 'structuralScrew5', label: 'rear leg–back stile (from outside, countersunk + wood plug, + glue)' });
-        plugs.push(z);
+        b.screw({ pos: [s * (X - 2 * pp), (y0 + y1) / 2, z], dir: [s, 0, 0], through: pp, receive: pp, insertion: 33, type: 'structuralScrew5', label: 'rear leg–back stile (from inside + glue)' });
       }
       b.glueSeamLine([s * (X - pp), yo - pp / 2, zS], [s * (X - pp), yo - pp / 2, H]);
       b.glue(1);
       b.end();
     }
-    b.article('woodDowel', plugs.length, 'wood plugs Ø10 over the countersunk screws in the rear legs (glue in, plane flush)');
 
     // ---- front apron (corner blocks) and rear apron between the stiles (angled screws) ----
     b.block({ name: 'Front apron', section: apron, min: [-(X - pp), Yv + recess, zS], max: [X - pp, Yv + recess + tz, hp] });
@@ -152,7 +149,7 @@ export default {
 
     b.step('Cut legs, aprons, corner blocks (45 × 45 ripped to 19), corner cleats 21 × 33, seat boards and back parts. Back stiles: bottom at the back angle, top square and chamfer the rear corner 12 mm.');
     b.step('Glue the seat boards into a panel (clamps) and glue the ripped strip at the back between the stiles against it; sand flat and round over the front and sides.');
-    b.step('Side frames: front leg, rear leg and side apron (5 mm back) with corner blocks. Glue the back stile inside against the rear leg (bottom flush with the apron, front at the apron flush with the leg) and screw from outside through the leg: drill countersunk Ø10, glue a wood plug in and plane flush.');
+    b.step('Side frames: front leg, rear leg and side apron (5 mm back) with corner blocks. Glue the back stile inside against the rear leg (bottom flush with the apron, front at the apron flush with the leg) and screw from inside through the stile into the leg, heads flush.');
     b.step('Set the front apron with corner blocks between the front legs and the rear apron between the back stiles (glue, 2 skew screws per side). Glue and screw the corner cleats against the aprons.');
     b.step('Lay the seat on it and screw from below through the corner cleats and the rear apron. Then screw the back boards from behind through the back stiles, from bottom to top with 10 mm spacers.');
   },

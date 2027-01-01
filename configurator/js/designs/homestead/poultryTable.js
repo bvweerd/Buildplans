@@ -50,18 +50,18 @@ function surface({ b, X, Y, H, u0, uR }, S) {
 /** Uprights bolted to the rear rails, the cone rail, the splash back below it and the hook rail at the top. */
 function rear(k, S) {
   const { p, b, X, Y, zt, H, u0, uR } = k, zc = H + OVER + CONE.l - 30, top = p.hooks ? TOP : zc + CR, ui = X - END - UW;
-  const mid = (u0 + p.pans * PITCH - RAIL) + 20, us = [-ui - UW, mid, ui];
+  const us = [u0, u0 + p.pans * PITCH, ui];       // beside the pan bearers, so the bolts and nuts stay clear of them
   b.begin('Rear frame', 'uprights with the cone rail, the splash back and the hook rail');
   for (const u of us) {
     b.block({ name: 'Upright', section: '45x70', min: [u, Y, 160], max: [u + UW, Y + UT, top], chamfer: { direction: [0, 1, 1], size: 20 } });
   }
   const rail = (name, z) => {
-    b.block({ name, section: '45x95', min: [-ui - UW, Y - RAIL, z], max: [ui + UW, Y, z + CR], visible: 'front', remark: 'round over the edges' });
+    b.block({ name, section: '45x95', min: [u0, Y - RAIL, z], max: [ui + UW, Y, z + CR], visible: 'front', remark: 'round over the edges' });
     for (const u of us) for (const [du, dz] of [[18, 25], [52, 70]]) b.screw({ pos: [u + du, Y + UT, z + dz], dir: [0, -1, 0], through: UT, receive: RAIL, insertion: 35, type: 'structuralScrew5', label: 'upright–rail (from behind)' });
   };
   rail('Cone rail', zc);
   if (p.hooks) rail('Hook rail', TOP - CR);
-  boxShape(b, 'Splash back', [-ui - UW, Y - 3, H + S.t], [ui + UW, Y, zc], '#f4f5f3');
+  boxShape(b, 'Splash back', [u0, Y - 3, H + S.t], [ui + UW, Y, zc], '#f4f5f3');
   for (let i = 0; i < p.pans; i++) {
     const u = u0 + i * PITCH + (PITCH - RAIL) / 2, y = Y - RAIL - CONE.top - 4, zTop = zc + CR - 15;
     b.hardware({ id: 'killingCone', pos: [u, Y - RAIL, zTop - 25], n: [0, -1, 0], as: [1, 0, 0], size: [120, 40, 3], colour: '#b9c0c5', label: 'killing cone', explanation: 'two screws 6 × 40 through its back plate into the cone rail; lifts off to wash' });
@@ -72,9 +72,9 @@ function rear(k, S) {
     for (let i = 0; i < n; i++) b.hardware({ id: 'pluckingHook', pos: [a + (i * (c - a)) / (n - 1), Y - RAIL, HOOKS + 20], n: [0, -1, 0], as: [0, 0, 1], size: [60, 30, 25], colour: '#aab1b6', label: 'plucking hook', explanation: 'on the hook rail over the worktop; the feet hang in the two slots' });
   }
   b.end();
-  for (const u of us) for (const [z, dz] of [[200, [20, 50]], [zt - RH, [25, 70]]]) for (const [i, d] of /** @type {number[]} */ (dz).entries()) b.bolt({ pos: [u + (i ? 50 : 20), Y + UT, /** @type {number} */ (z) + d], dir: [0, -1, 0], clamp: UT + RAIL, d: 8, label: 'upright–long rail' });
+  for (const u of us) for (const [z, dz] of [[200, [24, 24]], [zt - RH, [25, 55]]]) for (const [i, d] of /** @type {number[]} */ (dz).entries()) b.bolt({ pos: [u + (i ? 50 : 20), Y + UT, /** @type {number} */ (z) + d], dir: [0, -1, 0], clamp: UT + RAIL, d: 8, label: 'upright–long rail' });
   for (const u of us) b.hole({ pos: [u + UW / 2, Y, top - (p.hooks ? CR : 0) - 60 - (p.hooks ? 0 : CR)], dir: [0, 1, 0], d: 6, L: UT, label: 'screw 6 × 100 into the wall, so the frame cannot tip when you pull at a hook' });
-  b.article('pvcLining', Math.ceil((2 * (ui + UW) * (zc - H)) / 1e5) / 10, 'splash back on the uprights, screwed at the edges and sealed to the top');
+  b.article('pvcLining', Math.ceil((2 * (ui + UW - u0) * (zc - H)) / 1e5) / 10, 'splash back on the uprights, screwed at the edges and sealed to the top');
   Object.assign(k, { top, zc });
 }
 
