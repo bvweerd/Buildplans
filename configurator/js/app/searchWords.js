@@ -33,6 +33,7 @@ export const SEARCH_WORDS = {
   treeBench: { en: 'hexagonal tree bench, seat around a tree', nl: 'boomrondbank, zeshoekig, boombank', sv: 'trädbänk, sexkantig, bänk runt träd' },
   hammockStand: { en: 'hammock stand, hammock', nl: 'hangmatstandaard, hangmat', sv: 'hängmattsställning, hängmatta' },
   swingBench: { en: 'swing bench with frame, porch swing, garden swing', nl: 'schommelbank, schommel met zitbank, hollywoodschommel', sv: 'hammock, gungsoffa, gungbänk med ställning' },
+  swingPergola: { en: 'pergola with swing bench, swing arbor, porch swing, garden swing, hammock bench', nl: 'pergola met schommelbank, hangbank, tuinschommel, prieel', sv: 'pergola med hammock, gungsoffa, hängande bänk, gungbänk' },
   barTable: { en: 'outdoor bar table, standing table, high table', nl: 'bartafel buiten, statafel', sv: 'barbord utomhus, ståbord' },
   gardenTable: { en: 'garden table, patio table, outdoor dining table', nl: 'tuintafel, terrastafel, buitentafel, tuinset', sv: 'trädgårdsbord, utebord, altanbord' },
   outdoorStool: { en: 'outdoor stool, footstool', nl: 'kruk, voetenbank buiten, tuinkruk', sv: 'pall utomhus, fotpall, trädgårdspall' },

@@ -1,6 +1,7 @@
 // Pergola and spaljé (trellis with a cover lath).
 import { inside as insidePart, clip, norm } from '../core/geo.js';
-import { knee } from '../blocks/brace.js';
+import { axes } from '../blocks/basis.js';
+import { knee, twinBeamKnee } from '../blocks/brace.js';
 import { WOOD_OUTSIDE, WOOD_OUTSIDE_PANEL, finishParameter, fixMatParameter, number, speciesParameter } from '../blocks/parameters.js';
 
 // ===================================================================== pergola
@@ -36,12 +37,9 @@ export const pergola = { // #35
       for (const x0 of xs) for (const side of [-1, 1]) {
         const xFace = side > 0 ? x0 + pw : x0;
         // reach: up to 650, but two braces in one bay do not touch
-        const reach = Math.min(650, ((L - 600 - pw) / nField - pw) / 2 - 40), h45 = pw * Math.SQRT2;
+        const reach = Math.min(650, ((L - 600 - pw) / nField - pw) / 2 - 40);
         if ((side < 0 && xFace - reach - 100 < -L / 2) || (side > 0 && xFace + reach + 100 > L / 2)) continue;
-        const P = (dx, z) => [xFace + side * dx, y0, z];
-        knee(b, { name: 'Knee brace (brace)', size: post, corner: P(0, zT), post: [0, 0, -1], beam: [side, 0, 0], r: reach, n: [0, 1, 0], remark: 'post timber; one end vertical, one horizontal (flush with the top of the beam)' });
-        b.screw({ pair: true, pos: [side > 0 ? x0 : x0 + pw, y0 + pw / 2, zT - reach + h45 / 2], dir: [side, 0, 0], through: pw, receive: 80, insertion: 60, type: 'structuralScrew6', label: 'post–knee brace' });
-        bolt([xFace + side * (reach - h45 / 2 - 80), y0 - 45, zT - 80], [0, 1, 0], 'beam–knee brace–beam');
+        twinBeamKnee(axes(b, { o: [xFace, y0, 0], u: [side, 0, 0] }), { zT, r: reach });
       }
       b.end();
     }
