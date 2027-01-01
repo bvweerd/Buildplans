@@ -4,6 +4,7 @@
 // Page rules: a worker started from an address has the rules of its own file, not those of the page, so the page needs only
 // script-src (or worker-src) 'self' and connect-src 'self'. A server that also sends a Content-Security-Policy with
 // worker.min.js must allow 'wasm-unsafe-eval' there. A photo is a file input: no permission for the camera is needed.
+import { dataFile } from '../host.js';
 import { evenLight, findPaper, grey, slope } from './receiptImage.js';
 
 const PLACE = new URL('../../../vendor/tesseract/', import.meta.url).href;
@@ -79,7 +80,7 @@ export async function readPhoto(file, { onProgress = () => {}, signal } = {}) {
   });
   alive();
   // the worker and its parts by address, not as a blob: that needs nothing extra in the Content-Security-Policy
-  const making = createWorker(LANGUAGES, 1, { workerPath: `${PLACE}worker.min.js`, workerBlobURL: false, corePath: `${PLACE}tesseract-core-simd-lstm.js`, langPath: PLACE.slice(0, -1), cacheMethod: 'none', errorHandler: () => {},
+  const making = createWorker(LANGUAGES, 1, { workerPath: `${PLACE}worker.min.js`, workerBlobURL: false, corePath: `${PLACE}tesseract-core-simd-lstm.js`, langPath: new URL(dataFile('configurator/vendor/tesseract'), location.href).href, cacheMethod: 'none', errorHandler: () => {},
     logger: (/** @type {any} */ m) => { alive(); onProgress(m.progress, m.status === 'recognizing text'); } });
   let over = false;
   making.then((/** @type {any} */ w) => { if (over) w.terminate(); }, () => {});

@@ -7,14 +7,15 @@ import { entryOf } from '../designs/load.js';
 import { StockStore } from './stock/store.js';
 import { writeParams } from './params.js';
 import { migrateStorage, readLink, writeLink } from './migrate.js';
+import { browserStorage, page } from './host.js';
 
-try { migrateStorage(localStorage); } catch { /* private mode */ }
+try { migrateStorage(browserStorage()); } catch { /* private mode */ }
 
 /** Settings per user, remembered in this browser. */
 export const storage = {
-  read(k, std) { try { const v = localStorage.getItem('buildplans.' + k); return v == null ? std : JSON.parse(v); } catch { return std; } },
+  read(k, std) { try { const v = browserStorage().getItem('buildplans.' + k); return v == null ? std : JSON.parse(v); } catch { return std; } },
   /** @returns {boolean} false: no room, or blocked (private mode) */
-  write(k, v) { try { localStorage.setItem('buildplans.' + k, JSON.stringify(v)); return true; } catch { return false; } },
+  write(k, v) { try { browserStorage().setItem('buildplans.' + k, JSON.stringify(v)); return true; } catch { return false; } },
 };
 
 export const state = {
@@ -35,13 +36,17 @@ export const state = {
 
 /** Design and settings from the address bar; unknown design → the first one. @returns {{ id: string, query: URLSearchParams }} */
 export function readHash() {
-  const { id, query } = readLink(location.hash);
+  const { id, query } = readLink(page().location.hash);
   return { id: (entryOf(id) ?? LIST[0]).id, query };
 }
+
+/** Id of the project that this page in the history of the tab shows. @returns {string | null} */
+export const openProject = () => page().history.state?.project ?? null;
 
 /** Puts the current design and its changed settings in the address bar (without history); the page remembers which project it shows.
  * @param {any} state @param {string | null} project id of the open project */
 export function writeHash({ design, params }, project) {
   const h = writeLink(design.id, writeParams(params, defaultParams(design)));
-  if (location.hash !== h || (history.state?.project ?? null) !== project) history.replaceState(project ? { project } : null, '', h);
+  const { location: at, history } = page();
+  if (at.hash !== h || openProject() !== project) history.replaceState(project ? { project } : null, '', h);
 }

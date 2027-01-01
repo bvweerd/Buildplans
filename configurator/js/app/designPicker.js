@@ -4,13 +4,14 @@
 import { makeSearch } from './search.js';
 import { esc, kr, t } from './markup.js';
 import { locale } from '../language.js';
+import { dataFile, picture } from './host.js';
 
 const PAGE = 8;   // options per Page Up / Page Down
 
 /** Price per design as the gallery shows it (materials at the default settings), read from its page. */
 async function galleryPrices() {
   try {
-    const r = await fetch('../gallery/index.html', { cache: 'no-cache' });
+    const r = await fetch(dataFile('gallery/index.html'), { cache: 'no-cache' });
     const html = r.ok ? await r.text() : '';
     return new Map([...html.matchAll(/href="\.\.\/configurator\/#([^"]+)"[\s\S]*?data-kr="(\d+)"/g)].map((m) => [m[1], Number(m[2])]));
   } catch { return new Map(); }   // no prices, the choice still works
@@ -53,7 +54,7 @@ export class DesignPicker {
     this.options = new Map(this.items.map((x) => {
       const el = document.createElement('div');
       el.id = `pick_${x.id}`; el.dataset.id = x.id; el.setAttribute('role', 'option'); el.setAttribute('aria-selected', 'false');
-      el.innerHTML = `<img loading="lazy" width="96" height="66" alt="" src="../gallery/img/${esc(x.id)}.jpg"><span class="what"><span class="name">${esc(x.local)}</span> <span class="fact"><span class="price"></span> <span class="in">${esc(t(x.category))}${x.welded ? ` · ${esc(t('welding needed'))}` : ''}</span></span></span>`;
+      el.innerHTML = `<img loading="lazy" width="96" height="66" alt="" src="${esc(picture('gallery/img/'))}${esc(x.id)}.jpg"><span class="what"><span class="name">${esc(x.local)}</span> <span class="fact"><span class="price"></span> <span class="in">${esc(t(x.category))}${x.welded ? ` · ${esc(t('welding needed'))}` : ''}</span></span></span>`;
       return [x.id, el];
     }));
     this.category.innerHTML = `<option value="">${esc(t('All categories'))}</option>${categories.map((c) => `<option value="${esc(c)}">${esc(t(c))}</option>`).join('')}`;

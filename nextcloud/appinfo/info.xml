@@ -1,0 +1,26 @@
+<?xml version="1.0"?>
+<info xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://apps.nextcloud.com/schema/apps/info.xsd">
+	<id>buildplans</id>
+	<name>Building plans</name>
+	<name lang="nl">Bouwtekeningen</name>
+	<name lang="sv">Byggritningar</name>
+	<summary>Design wooden furniture and outbuildings in your own size, with drawings, a cut list and a shopping list</summary>
+	<summary lang="nl">Ontwerp houten meubels en bijgebouwen op eigen maat, met tekeningen, zaaglijst en boodschappenlijst</summary>
+	<summary lang="sv">Rita trämöbler och uthus i egna mått, med ritningar, kaplista och inköpslista</summary>
+	<description>Choose a design, change the sizes in 3D and print the working drawings and instructions. Your projects and your stock of wood and screws are one file in your own Nextcloud; the shopping list can go to your tasks.</description>
+	<version>1.0.0</version>
+	<author>bvweerd</author>
+	<namespace>Buildplans</namespace>
+	<category>organization</category>
+	<bugs>https://github.com/bvweerd/Buildplans/issues</bugs>
+	<dependencies>
+		<php min-version="8.3"/>
+		<nextcloud min-version="35" max-version="35"/>
+	</dependencies>
+	<navigations>
+		<navigation>
+			<name>Building plans</name>
+			<route>buildplans.page.index</route>
+		</navigation>
+	</navigations>
+</info>

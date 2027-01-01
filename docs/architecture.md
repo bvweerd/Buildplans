@@ -107,6 +107,12 @@ does not protect it. `/galerij/` redirects to `/gallery/`.
 - `app/ticks.js`: a tick holds the quantity that was bought, under a key of article + size (`buildplans.ticks.<project or
   design>`). It counts only while the list asks for exactly that; otherwise the row shows as changed, or under "no longer on
   the list". `app/checklist.js` shows it.
+- `app/host.js` knows where the page runs: on its own site, or in a frame inside Nextcloud (`docs/nextcloud.md`). Addresses of files, the
+  window with the address bar and the browser storage (per user) come from there.
+- `app/sync/` keeps projects and stock in one file besides the browser: in Nextcloud by itself, on the public site in a file
+  somebody chooses. `merge.js` joins what two devices did, without writing anything over.
+- `app/tasks/` (only inside Nextcloud): the shopping list less the stock as tasks, through CalDAV. Ticks belong to a device, so each
+  device remembers which tasks were done when it looked last.
 
 ## Editing by picking a part
 

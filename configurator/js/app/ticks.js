@@ -5,8 +5,8 @@ import { m, short, section, t } from './markup.js';
 const PLACE = 'buildplans.ticks.';
 
 /**
- * @typedef {{ key: string, group: string, title: string, note: string, buy: string }} Item
- *   key = article and size, without the quantity; buy = English source text of the quantity; title and note are translated
+ * @typedef {{ key: string, group: string, title: string, note: string, buy: string, price: number }} Item
+ *   key = article and size, without the quantity; buy = English source text of the quantity; title and note are translated; price in SEK
  * @typedef {Record<string, { buy: string, title: string }>} Marks
  */
 
@@ -18,11 +18,11 @@ export function shoppingItems(res, cat) {
     out.push({ key: n > 1 ? `${key}#${n}` : key, ...item, note: item.note.filter(Boolean).join(' · ') });
   };
   for (const s of res.cutPlan.sections) for (const i of s.purchase)
-    add(`timber|${s.group}|${s.section}|${i.length}|${i.short ? 1 : 0}`, { group: cat.isSteel(s.group) ? 'Steel' : 'Timber', title: `${section(s.section)} · ${m(i.length)}`, note: [short(t(cat.nameGroup(s.group))), cat.group(s.group)?.name_sv, i.short ? t('short length') : ''], buy: `${i.count} ×` });
+    add(`timber|${s.group}|${s.section}|${i.length}|${i.short ? 1 : 0}`, { group: cat.isSteel(s.group) ? 'Steel' : 'Timber', title: `${section(s.section)} · ${m(i.length)}`, note: [short(t(cat.nameGroup(s.group))), cat.group(s.group)?.name_sv, i.short ? t('short length') : ''], buy: `${i.count} ×`, price: i.count * i.length / 1000 * i.pricePerM });
   for (const p of res.cutPlan.sheets.filter((x) => !x.error && x.count))
-    add(`sheet|${p.kind}|${p.thickness}|${p.format.b}|${p.format.l}`, { group: 'Timber', title: `${t(cat.sheet(p.kind)?.name ?? p.kind)} · ${p.thickness} × ${p.format.b} × ${p.format.l} mm`, note: [cat.sheet(p.kind)?.name_sv], buy: `${p.count} ×` });
-  for (const b of res.fastening) add(`fastener|${b.name}|${b.mat}`, { group: 'Fasteners', title: t(b.name), note: [b.sv, short(t(b.mat))], buy: String(b.buying) });
-  for (const a of res.finish.lines) add(`finish|${a.name}`, { group: 'Finish', title: t(a.name), note: [], buy: String(a.buying) });
+    add(`sheet|${p.kind}|${p.thickness}|${p.format.b}|${p.format.l}`, { group: 'Timber', title: `${t(cat.sheet(p.kind)?.name ?? p.kind)} · ${p.thickness} × ${p.format.b} × ${p.format.l} mm`, note: [cat.sheet(p.kind)?.name_sv], buy: `${p.count} ×`, price: p.price });
+  for (const b of res.fastening) add(`fastener|${b.name}|${b.mat}`, { group: 'Fasteners', title: t(b.name), note: [b.sv, short(t(b.mat))], buy: String(b.buying), price: b.price });
+  for (const a of res.finish.lines) add(`finish|${a.name}`, { group: 'Finish', title: t(a.name), note: [], buy: String(a.buying), price: a.price });
   return out;
 }
 
@@ -33,6 +33,7 @@ export class Ticks {
     /** ticks that could not be saved: they count until the page closes @type {Map<string, Marks>} */
     this.unsaved = new Map();
     this.slot = '';
+    /** something was ticked here */ this.changed = () => {};
   }
 
   /** @param {string} [slot] @returns {Marks} */
@@ -43,6 +44,7 @@ export class Ticks {
 
   /** @param {Marks} marks @param {string} [slot] @returns {boolean} false: they are only kept until the page closes */
   write(marks, slot = this.slot) {
+    queueMicrotask(() => this.changed());
     try {
       if (Object.keys(marks).length) this.store.setItem(PLACE + slot, JSON.stringify(marks)); else this.store.removeItem(PLACE + slot);
       this.unsaved.delete(slot); return true;
@@ -55,8 +57,8 @@ export class Ticks {
     return this.write(on ? { ...marks, [item.key]: { buy: item.buy, title: item.title } } : marks);
   }
 
-  /** Is this storage event about the ticks shown here? @param {StorageEvent} e */
-  mine(e) { return e.key === null || e.key === PLACE + this.slot; }
+  /** Is a change of this key in another tab about the ticks shown here? @param {string | null} key */
+  mine(key) { return key === null || key === PLACE + this.slot; }
 }
 
 /**

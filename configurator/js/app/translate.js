@@ -4,8 +4,9 @@
 // data-t-aria (aria-label), data-t-content (meta), data-t-alt. The English text in the HTML is the key.
 import { LANGUAGES, DEFAULT_LANGUAGE, chooseLanguage, setLanguage, addTexts, onMissing, currentLanguage, t } from '../language.js';
 import { migrateStorage, readSearch } from './migrate.js';
+import { browserStorage, host } from './host.js';
 
-try { migrateStorage(globalThis.localStorage); } catch { /* private mode */ }
+try { migrateStorage(browserStorage()); } catch { /* private mode */ }
 
 const STORAGE_KEY = 'buildplans.language';
 
@@ -41,9 +42,9 @@ export function completeTexts(again) {
 export async function loadLanguage(map, file) {
   folder = map;
   let saved = null;
-  try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? 'null'); } catch { /* private mode */ }
+  try { saved = JSON.parse(browserStorage().getItem(STORAGE_KEY) ?? 'null'); } catch { /* private mode */ }
   const requested = readSearch(location.search).language;
-  const code = chooseLanguage(requested, saved, navigator.languages ?? [navigator.language]);
+  const code = chooseLanguage(requested, saved, [...(host ? [host.lang] : []), ...(navigator.languages ?? [navigator.language])]);
   if (requested && requested.toLowerCase().slice(0, 2) === code) keepLanguage(code);
   let book = {}, own = {};
   if (code !== DEFAULT_LANGUAGE) {
@@ -58,7 +59,7 @@ export async function loadLanguage(map, file) {
 
 /** @param {string} code */
 export function keepLanguage(code) {
-  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(code)); } catch { /* private mode */ }
+  try { browserStorage().setItem(STORAGE_KEY, JSON.stringify(code)); } catch { /* private mode */ }
 }
 
 /**

@@ -658,6 +658,52 @@ test('no room or no storage: says so, and the design stays', async (u) => {
   assert.equal(await b.field('Length').inputValue(), '1400');
 }, { languages: ['sv'], sizes: ['phone'] });
 
+// ---------- projects in a file ----------
+/** The choice of a file is a window of the browser that a test cannot click: it gives a real file in the browser's own folder. */
+const fakeFiles = () => {
+  const pick = async () => (await navigator.storage.getDirectory()).getFileHandle('buildplans.json', { create: true });
+  Object.assign(window, { showSaveFilePicker: pick, showOpenFilePicker: async () => [await pick()] });
+  FileSystemFileHandle.prototype.queryPermission = async () => localStorage.noPermission ? 'prompt' : 'granted';
+  FileSystemFileHandle.prototype.requestPermission = async () => { delete localStorage.noPermission; return 'granted'; };
+};
+const fileText = (u) => u.page.evaluate(async () => (await (await (await navigator.storage.getDirectory()).getFileHandle('buildplans.json')).getFile()).text());
+const fileSaved = (u, yes) => u.page.waitForFunction(async (x) => (await (await (await navigator.storage.getDirectory()).getFileHandle('buildplans.json')).getFile()).text().then((s) => s.includes(x)), yes);
+const act = (u, what) => u.page.locator(`[data-sync="${what}"]`);
+async function inFile(u) {
+  await u.page.addInitScript(fakeFiles); await u.open('#stool');
+  await saveAs(u, 'In a file'); await act(u, 'new').focus(); await u.page.keyboard.press('Enter');
+  await u.page.locator('#cloud[data-state="saved"]').waitFor(); await u.axe('file'); await u.noOverflow('file');
+  await fileSaved(u, 'In a file');
+  // another device wrote in the same file
+  await u.page.evaluate(async () => {
+    const h = await (await navigator.storage.getDirectory()).getFileHandle('buildplans.json'), x = JSON.parse(await (await h.getFile()).text());
+    x.projects.other1 = { name: 'From a phone', made: 1, saved: 1, link: '#bench?v=2' };
+    const w = await h.createWritable(); await w.write(JSON.stringify(x)); await w.close(); document.dispatchEvent(new Event('visibilitychange'));
+  });
+  await rows(u).filter({ hasText: 'From a phone' }).waitFor();
+  // after a new start the browser asks again
+  await u.page.evaluate(() => { localStorage.noPermission = '1'; }); await u.page.reload(); await u.ready();
+  await u.page.locator('#cloud[data-state="permission"]').waitFor(); await u.axe('permission');
+  await u.page.locator('#notice').getByRole('button', { name: u.t('Go on with {file}').replace('{file}', 'buildplans.json') }).click();
+  await u.page.locator('#cloud[data-state="saved"]').waitFor();
+  await u.page.locator('#projects').click(); await act(u, 'stop').click();
+  assert.ok(await u.page.locator('#cloud').isHidden()); assert.equal(await rows(u).count(), 2, 'everything stays here');
+  assert.match(await fileText(u), /From a phone/, 'and in the file');
+}
+test('file: keep projects in it, news from another device, permission, stop', inFile);
+test('file: keep projects in it, news from another device, permission, stop', inFile, { languages: ['nl', 'sv'], sizes: ['phone'], scheme: 'dark' });
+test('file: a copy by hand where the browser cannot keep one', async (u) => {
+  await u.page.addInitScript(() => { delete window.showSaveFilePicker; });
+  await u.open('#stool'); await saveAs(u, 'Mine');
+  assert.equal(await act(u, 'new').count(), 0);
+  const { name, data } = await u.download('[data-sync="save"]', 'json');
+  assert.equal(name, 'buildplans.json');
+  await doIn(u, 'delete').click(); await u.page.locator('#projectList .hint').waitFor();
+  const open = (text) => u.page.locator('#syncOpen').setInputFiles({ name: 'copy.json', mimeType: 'application/json', buffer: Buffer.from(text) });
+  await open(data); await rows(u).filter({ hasText: 'Mine' }).waitFor();
+  await open('{"something":"else"}'); await u.page.locator('#noticeDialog .warning').waitFor(); assert.equal(await rows(u).count(), 1);
+});
+
 // ---------- checklist for the store ----------
 test('checklist: tick offline, progress, kept per project, clear and undo', async (u) => {
   await u.open(); await saveAs(u, 'Shopping'); await u.page.keyboard.press('Escape');

@@ -4,6 +4,7 @@ import { matchDesign, sortMatches } from '../../analysis/leftover.js';
 import { openDialog } from './dialog.js';
 import { entryOf } from '../../designs/load.js';
 import { dec, esc, kr, m, section, short, t } from '../markup.js';
+import { picture } from '../host.js';
 
 /** A frame has 16 ms; the page gets the rest. */
 const SLICE = 8;
@@ -63,7 +64,7 @@ export class Finder {
     }
     if (mine !== this.run || !count.isConnected) return;
     const { whole, nearly } = sortMatches(found);
-    const row = (x) => { const o = entryOf(x.id); return `<li><button type="button" data-id="${esc(x.id)}"><img loading="lazy" width="96" height="66" alt="" src="../gallery/img/${esc(x.id)}.jpg"><span class="what"><strong>${esc(t(o.name))}</strong>
+    const row = (x) => { const o = entryOf(x.id); return `<li><button type="button" data-id="${esc(x.id)}"><img loading="lazy" width="96" height="66" alt="" src="${esc(picture(`gallery/img/${x.id}.jpg`))}"><span class="what"><strong>${esc(t(o.name))}</strong>
       <small>${x.buy.length ? `${esc(t('{n}% is there, still ± {kr} of timber', { n: Math.round(x.share * 100), kr: kr(x.price) }))}<br>${esc(t('Buy:'))} ${esc(toGet(x, cat))}` : esc(x.usedM ? t('Uses {m} m of your timber', { m: dec(x.usedM.toFixed(1)) }) : t('The sheets are there'))}</small></span></button></li>`; };
     this.show([[t('All the timber is there'), whole.map(row)], [t('Nearly: something to buy'), nearly.map(row)]],
       found.length ? t('{n} designs can be made now, {m} more with something extra.', { n: whole.length, m: nearly.length }) : t('No design uses these sizes at its default settings.'));

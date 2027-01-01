@@ -12,13 +12,16 @@ import { makeManual } from '../output/manual.js';
 import { Viewer } from '../output/viewer3d.js';
 import { DEFAULT_VALUE_SALES } from '../analysis/sales.js';
 import { setCurrency, DEFAULT_VALUE_RATE } from '../currency.js';
-import { state, storage, readHash, writeHash } from './state.js';
+import { state, storage, openProject, readHash, writeHash } from './state.js';
 import { readSearch } from './migrate.js';
 import { readParams, writeParams } from './params.js';
+import { dataFile, onAddress, shareLink } from './host.js';
 import { Notice } from './notice.js';
 import { Checklist } from './checklist.js';
 import { ProjectPanel } from './projectPanel.js';
+import { SyncPanel, server } from './sync/syncPanel.js';
 import { StockDesk } from './stock/desk.js';
+import { TaskPanel } from './tasks/taskPanel.js';
 import { StylePanel } from './style/panel.js';
 import { buildSettingsForm, syncFields } from './settingsForm.js';
 import { History } from './history.js';
@@ -40,7 +43,7 @@ const t = state;
 // ---------- loading ----------
 async function loadCatalogue() {
   const files = ['timber_se.yaml', 'fastening_se.yaml', 'finish_se.yaml', 'steel_se.yaml'];
-  for (const basis of ['../catalogue/', './catalogue/']) {
+  for (const basis of [dataFile('catalogue/'), './catalogue/']) {
     try {
       const texts = await Promise.all(files.map(async (f) => {
         const r = await fetch(basis + f, { cache: 'no-cache' });
@@ -58,6 +61,7 @@ async function loadCatalogue() {
 const past = new History();
 /** @type {Picking} */ let picking;
 /** @type {ProjectPanel} */ let projects;
+/** @type {TaskPanel | null} */ let tasks = null;
 /** @type {Checklist} */ let checklist;
 /** @type {DesignPicker} */ let picker;
 const notice = new Notice(() => $('dialog[open] .notice') ?? $('#notice'), () => $('dialog[open] h2') ?? $('.tabs [aria-selected=true]'));
@@ -102,7 +106,7 @@ function update() {
   if (t.tab === 'manual') showManual();
   $('#saw').innerHTML = sawHtml(res, ctx);
   $('#purchase').innerHTML = purchaseHtml(res, ctx);
-  checklist.update();
+  checklist.update(); tasks?.soon();
   $('#mounting').innerHTML = mountingHtml(res, ctx);
   $('#sales').innerHTML = salesHtml(res);
   $('#total').innerHTML = `${kr(res.costs.total)} <small>${tl('indicative')}</small>`;
@@ -215,7 +219,7 @@ function coupleSettings() {
 
 async function copyLink() {
   flushLink();
-  try { await navigator.clipboard.writeText(location.href); return true; } catch { return false; }
+  try { await navigator.clipboard.writeText(shareLink()); return true; } catch { return false; }
 }
 
 function coupleViewer() {
@@ -283,7 +287,7 @@ function cannotStart(text) { document.body.innerHTML = `<div style="padding:24px
 
 async function start() {
   loadDesign(readHash().id).catch(() => {});   // on its way while the rest loads; a failure is reported below
-  await loadLanguage('i18n/', entryOf(readHash().id).file);
+  await loadLanguage(dataFile('configurator/i18n/'), entryOf(readHash().id).file);
   translateDom();
   coupleLanguageChoice($('#language'));
   /** @type {any} */ (window).missing = missing; // in the console: missing() = texts without a translation
@@ -307,15 +311,18 @@ async function start() {
   new StylePanel(t, { change: settings, storage, projects, notice });
   coupleTabs(); coupleUndo();
   window.addEventListener('pagehide', flushLink);
+  const sync = new SyncPanel({ panel: projects, stock: t.stock, notice });   // after flushLink: the last change goes along
+  if (server) tasks = new TaskPanel(t, { server, panel: projects, checklist, notice });
   $('#status').addEventListener('click', toChecks);
   completeTexts(textsComplete);
-  show(first, readParams(first, h.query), history.state?.project);
-  window.addEventListener('hashchange', () => { const x = readHash(); choose(x.id, x.query, history.state?.project); });   // writeHash() causes no hashchange
+  show(first, readParams(first, h.query), openProject());
+  onAddress(() => { const x = readHash(); choose(x.id, x.query, openProject()); });   // writeHash() causes no hashchange
   $('#reset').addEventListener('click', () => { settings(defaultParams(t.design)); });
   coupleSettings();
   coupleViewer();
   coupleDownloads(t, { makeDrawings: showDrawings });
   couplePrint();
+  sync.begin(); tasks?.begin();
 }
 
 start();

@@ -110,7 +110,7 @@ function fasteningOf({ model, design, cat }) {
     for (const id of ['washer', 'nutHex']) put({ id, size: `M${f.d}`, group: f.mat });
   }
   for (const o of model.other) put(o.id ? { id: o.id, count: o.count } : { note: o.name, count: o.count });
-  const id = design.outside ? 'glueLine_outside' : 'glueLine_inside';
+  const id = design.outside === false ? 'glueLine_inside' : 'glueLine_outside';   // as makeFasteningList() does
   if (model.glueLine > 0) put({ id, count: model.glueLine * cat.fix.other[id].ml_per_connection / 1000, unit: 'l' });
   return cleanAll(out);
 }

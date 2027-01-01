@@ -5,6 +5,7 @@ import { calculate } from '../../calculate.js';
 import { entryOf, loadDesign } from '../../designs/load.js';
 import { writeLink } from '../migrate.js';
 import { writeParams } from '../params.js';
+import { picture } from '../host.js';
 import { esc, t } from '../markup.js';
 
 /** @typedef {import('./style.js').Style} Style */
@@ -47,7 +48,7 @@ export class StylePanel {
       <div class="actions"><button type="button" class="button silent" data-do="take">${esc(t('Take over from: {name}', { name: t(state.design.name) }))}</button>
         <button type="button" class="button" data-do="use">${esc(t('Use on: {name}', { name: t(state.design.name) }))}</button></div>
       <h3>${t('Make a set')}</h3><p class="hint">${t('Every ticked piece is saved as a project in this style, at its default sizes.')}</p>
-      <ul class="items pieces">${PIECES.map((id) => `<li><label><input type="checkbox" value="${id}"><img loading="lazy" width="72" height="50" alt="" src="../gallery/img/${id}.jpg"><span>${esc(t(entryOf(id).name))}</span></label></li>`).join('')}</ul>
+      <ul class="items pieces">${PIECES.map((id) => `<li><label><input type="checkbox" value="${id}"><img loading="lazy" width="72" height="50" alt="" src="${esc(picture(`gallery/img/${id}.jpg`))}"><span>${esc(t(entryOf(id).name))}</span></label></li>`).join('')}</ul>
       <div class="actions"><button type="button" class="button" data-do="set" disabled></button></div>`;
     body.onchange = (e) => this.changed(/** @type {any} */ (e.target));
     body.onclick = (e) => { const what = /** @type {HTMLElement} */ (e.target).closest('[data-do]')?.getAttribute('data-do'); if (what === 'take') this.take(); else if (what === 'use') this.use(); else if (what === 'set') this.makeSet(); };

@@ -3,6 +3,7 @@ import { openBuilt } from './built.js';
 import { Finder } from './finder.js';
 import { StockPanel } from './panel.js';
 import { t } from '../markup.js';
+import { onOtherTab } from '../host.js';
 
 const $ = (s) => /** @type {any} */ (document.querySelector(s));
 /** The dialog that reads a receipt: openReceiptDialog({ cat, t, onBook(items) }). Without it there is no button. */
@@ -30,7 +31,7 @@ export class StockDesk {
       if (this.box !== document.activeElement) this.box.value = store.text;
       this.panel.draw(); app.plan();
     });
-    window.addEventListener('storage', (e) => store.changed(e.key));
+    onOtherTab((key) => store.changed(key));
   }
 
   made() {

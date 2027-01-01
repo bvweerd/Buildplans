@@ -123,6 +123,29 @@ jobs:
       # the texts the page loads for a design are enough for it (otherwise it fetches the whole dictionary)
       - run: node tools/translationgaps.mjs ${{ matrix.language }} --divided -n 0 --strict --shard ${{ matrix.part }}/2
 
+  nextcloud:
+    name: App in a real Nextcloud
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: { node-version: 26, cache: npm }
+      - run: npm ci
+      - run: npx playwright install --with-deps --only-shell chromium
+      # Nextcloud as it is just after its installation, without the app; made again when the script changes
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        id: installed
+        with:
+          path: .cache/nextcloud
+          key: nextcloud-${{ runner.os }}-${{ hashFiles('tools/nextcloud-server.sh') }}
+      - if: steps.installed.outputs.cache-hit != 'true'
+        run: bash tools/nextcloud-server.sh .cache/nextcloud prepare
+      # on a copy: the cache keeps the clean one
+      - run: cp -r .cache/nextcloud "$RUNNER_TEMP/nextcloud" && sed -i "s|$PWD/.cache/nextcloud|$RUNNER_TEMP/nextcloud|g" "$RUNNER_TEMP/nextcloud/nextcloud/config/config.php"
+      - run: npm run nextcloudtest
+        env: { NEXTCLOUD_DIR: "${{ runner.temp }}/nextcloud" }
+
   secrets:
     name: Secret scan
     runs-on: ubuntu-latest
@@ -131,3 +154,26 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { fetch-depth: 0 }
       - run: docker run --rm -v "$PWD:/repo:ro" ghcr.io/gitleaks/gitleaks@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f git /repo --redact --no-banner
+
+  release: # the package that site/nextcloud.sh installs: only of what passed every test
+    name: Package for Nextcloud
+    needs: [check, designs, browser, ui, model-texts, nextcloud, secrets]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: { node-version: 26, cache: npm }
+      - run: npm ci
+      - run: npm run nextcloud
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          notes="Made from ${GITHUB_SHA::7}. Install or update: docs/nextcloud.md"
+          gh release view nextcloud >/dev/null 2>&1 || gh release create nextcloud --target "$GITHUB_SHA" --title "Nextcloud app" --notes "$notes"
+          gh release upload nextcloud tools/out/nextcloud/buildplans.tar.gz --clobber
+          gh release edit nextcloud --notes "$notes"

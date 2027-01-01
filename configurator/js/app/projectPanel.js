@@ -1,7 +1,8 @@
 // Projects in the page: the button in the head, the dialog with the list, and keeping the open project up to date. A design is
 // loose (only in the address bar) until it gets a name; from then on every change is saved in its project. The project that is
 // open belongs to the page in the history of the tab (history.state): a reload keeps it, a link or another design leaves it.
-import { Projects, MAX_NAME, PLACE, browserStorage } from './projects.js';
+import { Projects, MAX_NAME, PLACE } from './projects.js';
+import { browserStorage, onOtherTab } from './host.js';
 import { readLink, writeLink } from './migrate.js';
 import { readParams, writeParams } from './params.js';
 import { defaultParams } from '../calculate.js';
@@ -31,7 +32,7 @@ export class ProjectPanel {
     this.dialog.addEventListener('click', (e) => { const b = e.target.closest('[data-do]'); if (b) this.act(b.dataset.do, b.dataset.id); });
     this.dialog.addEventListener('submit', (e) => { e.preventDefault(); const name = e.target.elements.name.value; if (e.target.dataset.id) this.rename(e.target.dataset.id, name); else this.saveNew(name); });
     this.dialog.addEventListener('keydown', (e) => { if (e.key === 'Escape' && this.renaming) { e.preventDefault(); this.act('stop', this.renaming); } });
-    window.addEventListener('storage', (e) => { if (e.key === null || e.key.startsWith(PLACE)) { this.keep(); this.title(); if (this.dialog.open && !this.renaming) this.drawList(); } });
+    onOtherTab((key) => { if (key === null || key.startsWith(PLACE)) this.refresh(); });
   }
 
   show() { this.renaming = null; this.draw(); this.dialog.showModal(); this.app.notice.draw(); }
@@ -53,6 +54,14 @@ export class ProjectPanel {
     this.title(); this.app.flush();
   }
 
+  /** Another tab or device changed projects. @param {boolean} [follow] what is on the screen follows when nothing was changed here */
+  refresh(follow = false) {
+    const r = this.open && this.projects.get(this.open.id);
+    if (follow && r && this.open.base !== undefined && r.link !== this.open.base && this.link() === this.open.shown && !this.same(r.link)) this.takeOver();
+    this.keep(); this.title();
+    if (this.dialog.open && !this.renaming) this.drawList();
+  }
+
   /** Saves the changes in the open project. @returns {boolean} false: the settings on the screen are not saved anywhere */
   keep() {
     if (!this.open) return false;
@@ -63,7 +72,7 @@ export class ProjectPanel {
       const result = this.projects.save(id, link, base), name = r?.name ?? '';
       if (result === 'gone') {
         this.open = null; this.app.checklist.use(this.slot()); this.title();
-        notice.show('gone', t('This project was deleted in another tab. The design is still here: save it again to keep it.'), [], true);
+        notice.show('gone', t('This project was deleted in another tab or on another device. The design is still here: save it again to keep it.'), [], true);
         return false;
       }
       if (result === 'changed') {

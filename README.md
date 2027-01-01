@@ -9,7 +9,7 @@ prices of Swedish DIY stores. Every design gives a 3D model, working drawings, a
 shopping list and a cost estimate, and is checked automatically for construction and strength. In English, Dutch and Swedish.
 
 Save designs under a name with **Projects** (kept in your browser only; *Copy link* takes a design to another device). In
-**Shopping & costs**, *Checklist for the store* turns the shopping list into rows to tick on a phone, saved per project.
+**Shopping & costs**, *Checklist for the store* turns the shopping list into rows to tick on a phone, saved per project. It also runs [as an app in your own Nextcloud](docs/nextcloud.md), with the projects as a file there.
 
 **Online:** https://bvweerd.github.io/Buildplans/ · **Configurator:** https://bvweerd.github.io/Buildplans/configurator/ · **Gallery:** [`gallery/`](https://bvweerd.github.io/Buildplans/gallery/)
 
@@ -28,6 +28,7 @@ npm run check                   # calculate all designs
 - [docs/fastener-stock.md](docs/fastener-stock.md): a basic stock of screws, bolts and brackets (also [in Dutch](docs/nl/basisvoorraad.md))
 - [docs/joints-and-ergonomics.md](docs/joints-and-ergonomics.md): rules of thumb for joints, and comfortable sizes
 - [docs/threshing-machine.md](docs/threshing-machine.md): settings, wiring, calculations and first test of the threshing machine
+- [docs/nextcloud.md](docs/nextcloud.md): the app for your own Nextcloud, and projects in a synchronised file
 - [docs/glossary.md](docs/glossary.md): shop terms in Swedish, English and Dutch
 - [docs/architecture.md](docs/architecture.md): how the code works, how to add a design
 - [docs/open-work.md](docs/open-work.md): open work and ideas

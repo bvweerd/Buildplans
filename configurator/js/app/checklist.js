@@ -1,6 +1,6 @@
 // The shopping list to tick in the store: the same items as the shopping tab, large rows, progress and the ticks (ticks.js).
 import { Ticks, compare, shoppingItems } from './ticks.js';
-import { browserStorage } from './projects.js';
+import { browserStorage, onOtherTab } from './host.js';
 import { storage } from './state.js';
 import { esc, t } from './markup.js';
 
@@ -27,7 +27,7 @@ export class Checklist {
       if (e.target.id === 'clearTicks') this.drop(() => true, t('All ticks cleared.'));
       if (e.target.id === 'clearGone') { const now = new Set(this.items.map((i) => i.key)); this.drop((k) => !now.has(k), t('Removed from the checklist.')); }
     });
-    window.addEventListener('storage', (e) => { if (this.ticks.mine(e)) this.paint(); });
+    onOtherTab((key) => { if (this.ticks.mine(key)) this.paint(); });
   }
 
   /** Takes ticks away, with a way back. @param {(key: string) => boolean} which @param {string} text */

@@ -1,0 +1,228 @@
+// The app inside a real Nextcloud, in a real browser: saving, two devices, two people, no network, no session.
+//   npm run nextcloudtest                  all tests (the first time tools/nextcloud-server.sh downloads 240 MB)
+//   npm run nextcloudtest -- device        only tests with these words in their name
+// NEXTCLOUD_DIR: where that Nextcloud is, otherwise tools/out/nextcloud-server. Only on this computer, and stopped afterwards.
+import fs from 'node:fs';
+import { createRequire } from 'node:module';
+import path from 'node:path';
+import assert from 'node:assert/strict';
+import { spawn } from 'node:child_process';
+import { ROOT, startBrowser } from './server.mjs';
+import { photo } from './receiptocr.mjs';
+
+const SITE = 'http://127.0.0.1:8140', PASS = 'Test-geheim-123', OUT = path.join(ROOT, 'tools/out/nextcloudtest');
+const UID = { anna: 'anna x@test', bo: 'bo' };   // a name with characters that an address must escape
+const FILE = 'Buildplans/buildplans.json';
+
+/** A request as another program does it: with the password, without the page. */
+export const dav = (user, method, address, { headers = {}, body } = {}) => fetch(`${SITE}/remote.php/dav/${address}`, { method, body, headers: { Authorization: `Basic ${Buffer.from(`${UID[user]}:${PASS}`).toString('base64')}`, ...headers } });
+/** Away for good, not in the trash of the calendars; a busy SQLite is asked again. */
+const gone = (user, address) => until(async () => [204, 404].includes((await dav(user, 'DELETE', address, { headers: { 'X-NC-CalDAV-No-Trashbin': '1' } })).status), `${address} gone`);
+const files = (user) => `files/${encodeURIComponent(UID[user])}`;
+const saved = async (user = 'anna') => { const r = await dav(user, 'GET', `${files(user)}/${FILE}`); return r.ok ? r.json() : null; };
+const names = (doc) => Object.values(doc?.projects ?? {}).map((p) => p.name).sort();
+/** Waits until something is so. */
+async function until(fn, what) {
+  let last;
+  for (const end = Date.now() + 20000; Date.now() < end; await new Promise((ok) => setTimeout(ok, 200))) { try { last = await fn(); if (last) return last; } catch (e) { last = e; } }
+  assert.fail(`${what}: ${last instanceof Error ? last.message : JSON.stringify(last)}`);
+}
+
+const tests = [], test = (name, run) => tests.push({ name, run });
+/** A device: a browser of its own, logged in, with the app open. */
+class Device {
+  constructor(context, page, bad) { Object.assign(this, { context, page, bad }); this.app = page.frameLocator('#buildplans'); }
+  static async open(browser, user = 'anna', options = {}) {
+    const context = await browser.newContext({ viewport: { width: 1280, height: 860 }, ...options }), page = await context.newPage(), bad = [];
+    page.on('pageerror', (e) => bad.push(e.stack));
+    page.on('console', (m) => { if (m.type() === 'error' && /Content.Security|buildplans\/(web|data|frame)/.test(m.text() + m.location().url)) bad.push(m.text()); });
+    page.on('request', (r) => { const u = new URL(r.url()); if (u.protocol.startsWith('http') && u.host !== new URL(SITE).host) bad.push(`request to ${u.host}`); });
+    const d = new Device(context, page, bad); await d.login(user);
+    if (options.locale === 'nl-NL') {   // Nextcloud keeps the first language of a person, so it is chosen here
+      await d.app.locator('#language').selectOption('nl'); await until(async () => await d.frame().evaluate(() => document.documentElement.lang) === 'nl', 'Dutch'); await d.ready();
+    }
+    return d;
+  }
+  async login(user) {
+    await this.page.goto(`${SITE}/index.php/login?redirect_url=${encodeURIComponent('/index.php/apps/buildplans/')}`);
+    await this.page.fill('#user', UID[user]); await this.page.fill('#password', PASS); await this.page.keyboard.press('Enter');
+    await this.page.locator('#buildplans').waitFor(); await this.ready();
+  }
+  frame() { return this.page.frames().find((f) => f.url().includes('/buildplans/frame')); }
+  async ready() { await until(() => this.frame()?.evaluate(() => Boolean(document.body.dataset.ready && !document.querySelector('#cloud').hidden)), 'the app is ready'); }
+  state(s) { return until(async () => await this.app.locator('#cloud').getAttribute('data-state') === s, `state ${s}`); }
+  async projects() { if (!await this.app.locator('#projectDialog').isVisible()) await this.app.locator('#projects').click(); return (await this.app.locator('#projectList strong').allInnerTexts()).sort(); }
+  async close() { await this.app.locator('#projectDialog [data-do=close]').click(); }
+  async add(name) { await this.projects(); if (!await this.app.locator('#newName').isVisible()) { await this.app.locator('[data-do=new]').click(); await this.ready(); await this.projects(); } await this.app.locator('#newName').fill(name); await this.app.locator('#newName').press('Enter'); await this.close(); }
+  async open(name) { await this.projects(); await this.app.locator('.projectOpen', { hasText: name }).click(); await this.ready(); }
+  async length(n) { await this.app.locator('#p_length').fill(String(n)); await this.app.locator('#p_length').press('Tab'); }
+  /** What a person does by going to another window and back: look for news. */
+  look() { return this.frame().evaluate(() => { document.dispatchEvent(new Event('visibilitychange')); }); }
+  sees(list) { return until(async () => JSON.stringify(await this.projects()) === JSON.stringify(list), `projects ${list}`); }
+}
+
+test('a project goes to the file, and to a second device; the changes of both come together', async (open) => {
+  const a = await open(); await a.add('Bench Anna'); await a.state('saved');
+  await until(async () => names(await saved())[0] === 'Bench Anna', 'in the file');
+  const b = await open(); await b.state('saved'); await b.open('Bench Anna'); await b.length(1700); await b.state('saved');
+  await until(async () => Object.values((await saved()).projects)[0].link.includes('length=1700'), 'the new length in the file');
+  await a.look(); await until(async () => await a.app.locator('#p_length').inputValue() === '1700', 'the open project follows');
+  await a.add('Second'); await b.add('Third'); await a.state('saved'); await b.state('saved'); await a.look(); await b.look();
+  await a.sees(['Bench Anna', 'Second', 'Third']); await b.sees(['Bench Anna', 'Second', 'Third']);
+  await a.app.locator('#projectList li', { hasText: 'Second' }).locator('[data-do=delete]').click(); await a.state('saved'); await b.look(); await b.sees(['Bench Anna', 'Third']);
+});
+test('both change the same project: both versions stay', async (open) => {
+  const a = await open(); await a.add('Table'); await a.state('saved'); const b = await open(); await b.state('saved'); await b.open('Table');
+  await a.context.setOffline(true); await a.length(1500); await a.state('offline'); await b.length(1900); await b.state('saved');
+  await a.context.setOffline(false); await a.look(); await a.state('saved'); await a.sees(['Table', 'Table (2)']);
+  await until(async () => /1500.*1900|1900.*1500/.test(Object.values((await saved()).projects).map((p) => p.link.match(/length=(\d+)/)[1]).join(' ')), 'both lengths in the file');
+});
+test('without a network work goes on, also after loading again', async (open) => {
+  const a = await open(); await a.add('Shed'); await a.state('saved');
+  await a.context.route('**/remote.php/**', (r) => r.abort()); await a.length(1800); await a.state('offline');
+  await a.page.reload(); await a.ready(); assert.equal(await a.app.locator('#p_length').inputValue(), '1800', 'the open project is still there');
+  await a.context.unroute('**/remote.php/**'); await a.look(); await a.state('saved');
+  assert.match(Object.values((await saved()).projects)[0].link, /length=1800/);
+});
+test('the session ends: nothing is lost, and it goes on after logging in again', async (open) => {
+  const a = await open(); await a.add('Before'); await a.state('saved');
+  await a.context.clearCookies(); await a.add('After'); await a.state('login');
+  await until(() => a.app.locator('#notice').getByText('log in again').isVisible(), 'it says so');
+  assert.deepEqual(await a.projects(), ['After', 'Before']); await a.close();
+  await a.page.screenshot({ path: path.join(OUT, 'login.png') });
+  const tab = await a.context.newPage(); await tab.goto(`${SITE}/index.php/login`); await tab.fill('#user', UID.anna); await tab.fill('#password', PASS); await tab.keyboard.press('Enter'); await tab.waitForURL(/apps/);
+  await a.look(); await a.state('saved'); await until(async () => names(await saved()).length === 2, 'both in the file');
+});
+test('another person in the same browser sees nothing of the first', async (open) => {
+  const a = await open(); await a.add('Private'); await a.state('saved');
+  await a.context.clearCookies(); await a.login('bo'); await a.state('saved'); assert.deepEqual(await a.projects(), []); await a.close();
+  await a.add('Of Bo'); await a.state('saved'); assert.deepEqual(names(await saved('bo')), ['Of Bo']); assert.deepEqual(names(await saved('anna')), ['Private']);
+});
+test('closing at once after a change still saves it', async (open) => {
+  const a = await open(); await a.add('Quick'); await a.state('saved'); await a.length(1650);
+  await a.page.waitForTimeout(300); await a.page.goto('about:blank');
+  await until(async () => Object.values((await saved()).projects)[0].link.includes('length=1650'), 'the last change');
+});
+test('a copy from the public site is opened beside what is there', async (open) => {
+  const a = await open(); await a.add('Here'); await a.state('saved'); await a.projects();
+  const file = { app: 'buildplans', version: 1, projects: { old1: { name: '<img src=x onerror=alert(1)>', made: 1, saved: 1, link: '#stool?v=2' } }, gone: {} };
+  await a.app.locator('#syncOpen').setInputFiles({ name: 'copy.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(file)) });
+  await a.state('saved'); await until(async () => names(await saved()).length === 2, 'both in the file'); assert.equal(await a.app.locator('#projectList img').count(), 0);
+});
+test('files of the app only for who is logged in, and no others', async (open) => {
+  const a = await open(), data = await a.frame().evaluate(() => JSON.parse(/** @type {any} */ (document.querySelector('meta[name=nextcloud]')).content).data);
+  const get = (u) => a.context.request.get(SITE + u, { maxRedirects: 0 }).then((r) => r.status());
+  assert.equal(await get(`${data}catalogue/timber_se.yaml`), 200); assert.equal(await get(`${data}configurator/i18n/nl.json`), 200);
+  for (const u of ['configurator/i18n/../../../current', 'configurator/i18n/%2e%2e/%2e%2e/%2e%2e/%2e%2e/appinfo/info.xml', 'configurator/index.html', 'catalogue/..%2f..%2f..%2fcurrent.yaml']) assert.notEqual(await get(data + u), 200, u);
+  assert.notEqual((await fetch(`${SITE}${data}catalogue/timber_se.yaml`, { redirect: 'manual' })).status, 200, 'without a login');
+  assert.match(await a.frame().evaluate(async () => { document.querySelector('#share').click(); await new Promise((ok) => setTimeout(ok, 300)); return document.querySelector('#share').textContent; }), /Cop/);
+});
+// ---------- the shopping list as tasks ----------
+const cal = (list, name = '') => `calendars/${encodeURIComponent(UID.anna)}/${list}/${name}`;
+/** The lists the app made: another name when one is in the trash of the calendars. */
+async function ownLists(user = 'anna') {
+  const r = await dav(user, 'PROPFIND', `calendars/${encodeURIComponent(UID[user])}/`, { headers: { Depth: '1' } });
+  return [...(await r.text()).matchAll(/<d:href>[^<]*\/(buildplans(?:-\d+)?)\/<\/d:href>/g)].map((m) => m[1]);
+}
+/** The tasks as an app on a phone gets them: name of the file → text. */
+async function tasks(list) {
+  list ??= (await ownLists())[0]; if (!list) return null;
+  const r = await dav('anna', 'PROPFIND', cal(list), { headers: { Depth: '1' } }); if (!r.ok) return null;
+  const out = new Map();
+  for (const [, n] of (await r.text()).matchAll(/<d:href>[^<]*\/([^/<]+\.ics)<\/d:href>/g)) out.set(n, (await (await dav('anna', 'GET', cal(list, n))).text()).replace(/\r\n[ \t]/g, ''));
+  return out;
+}
+const summaries = (all) => [...all.values()].map((x) => x.match(/SUMMARY:(.*)/)[1].trim()).sort();
+/** Ticks a line off as an app on a phone does. */
+const tickOff = async (name, text) => dav('anna', 'PUT', cal((await ownLists())[0], name), { body: text.replace(/STATUS:NEEDS-ACTION/, 'STATUS:COMPLETED\r\nCOMPLETED:20270101T120000Z').replace('END:VTODO', 'PRIORITY:1\r\nEND:VTODO'), headers: { 'Content-Type': 'text/calendar' } });
+async function send(d, list) {
+  await d.app.locator('[role=tab][data-tab=purchase]').click(); await d.app.locator('#tasksOpen').click();
+  if (list) await d.app.locator('#taskList').selectOption({ label: list });
+  await d.app.locator('#tasksDialog form .button:not(.silent)').click(); await d.app.locator('#tasksStop').waitFor();
+  await d.app.locator('#tasksDialog [data-do=close]').click();
+}
+test('tasks: send, follow the design, tick off outside the app, put in the stock', async (open) => {
+  const a = await open(); await a.add('Bench; oak, big'); await a.state('saved'); assert.equal(await tasks(), null, 'off until somebody sends it');
+  await send(a); const first = await tasks(); assert.ok(first.size > 3);
+  assert.ok([...first.values()].every((x) => x.includes('CATEGORIES:Bench\\; oak\\, big')), 'the name of the project');
+  await a.length(2000); await until(async () => JSON.stringify(summaries(await tasks())) !== JSON.stringify(summaries(first)), 'the tasks follow');
+  await a.page.waitForTimeout(5000);
+  const [name, text] = [...await tasks()].find(([, x]) => /SUMMARY:\d+ × 45/.test(x)); await until(async () => (await tickOff(name, text)).ok, 'ticked off');
+  await a.look(); await a.app.locator('#notice').getByRole('button', { name: 'Put in the stock' }).click();
+  await a.app.locator('#tasksDialog .items').first().waitFor(); await a.page.screenshot({ path: path.join(OUT, 'tasks.png') });
+  assert.equal(await a.app.locator('#tasksDialog .items input').count(), 1); assert.deepEqual((await saved()).stock.bookings, [], 'not before somebody says so');
+  await a.app.locator('#bookBought').click(); await a.state('saved'); await until(async () => (await saved()).stock.bookings.length === 1, 'one booking in the file');
+  await a.page.waitForTimeout(6000); const now = await tasks();
+  assert.match(now.get(name), /STATUS:COMPLETED/); assert.match(now.get(name), /PRIORITY:1/, 'what somebody added stays');
+  assert.equal([...now.values()].filter((x) => /SUMMARY:\d+ × 45/.test(x) && x.match(/SUMMARY:(.*)/)[1] === text.match(/SUMMARY:(.*)/)[1]).length, 1);
+});
+test('tasks: nothing double on a second device, also in another language; ticks go out', async (open) => {
+  const a = await open(); await a.add('Table'); await a.state('saved'); await send(a); await a.state('saved');
+  const before = await tasks(), b = await open('anna', { locale: 'nl-NL' }); await b.state('saved'); await b.open('Table'); await b.page.waitForTimeout(8000);
+  const after = await tasks(); assert.deepEqual([...after].sort(), [...before].sort(), 'nothing written again');
+  await b.app.locator('[role=tab][data-tab=purchase]').click(); await b.app.locator('#showChecklist').click(); await b.app.locator('#checklist label').first().click();
+  await until(async () => [...(await tasks()).values()].filter((x) => x.includes('STATUS:COMPLETED')).length === 1, 'the tick is in the tasks');
+  await a.look(); await until(() => a.app.locator('#notice').getByText('Ticked off in your tasks: 1').isVisible(), 'and on the first device');
+});
+test('tasks: an existing list, taking them out, and a deleted project', async (open) => {
+  const body = '<?xml version="1.0"?><c:mkcalendar xmlns:d="DAV:" xmlns:c="urn:ietf:params:xml:ns:caldav"><d:set><d:prop><d:displayname>Home</d:displayname><c:supported-calendar-component-set><c:comp name="VTODO"/></c:supported-calendar-component-set></d:prop></d:set></c:mkcalendar>';
+  await gone('anna', cal('home')); await dav('anna', 'MKCALENDAR', cal('home'), { body, headers: { 'Content-Type': 'application/xml' } });
+  const own = 'BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:x\r\nBEGIN:VTODO\r\nUID:mine\r\nDTSTAMP:20270101T000000Z\r\nSUMMARY:Call mum\r\nEND:VTODO\r\nEND:VCALENDAR\r\n';
+  await dav('anna', 'PUT', cal('home', 'mine.ics'), { body: own, headers: { 'Content-Type': 'text/calendar' } });
+  const a = await open(); await a.add('Stool'); await a.state('saved'); await send(a, 'Home');
+  assert.ok((await tasks('home')).size > 2); await a.app.locator('#tasksOpen').click(); await a.app.locator('#tasksStop').click();
+  await until(async () => JSON.stringify(summaries(await tasks('home'))) === '["Call mum"]', 'only our own are gone');
+  await until(() => a.app.locator('#tasksDialog form .button').first().isEnabled(), 'ready'); await a.app.locator('#tasksDialog [data-do=close]').click();
+  await send(a, 'Home'); assert.ok((await tasks('home')).size > 2); await a.projects(); await a.app.locator('#projectList [data-do=delete]').click();
+  await a.look(); await until(async () => (await tasks('home')).size === 1, 'the project is gone, and so are its tasks'); await gone('anna', cal('home'));
+});
+
+test('receipt: a photo is read, goes into the stock and the file', async (open) => {
+  const a = await open(), away = [], loaded = []; a.page.on('request', (r) => { if (r.method() === 'POST' || r.method() === 'PUT') away.push(r); });
+  a.page.on('response', (r) => { if (r.url().includes('tesseract')) loaded.push(`${r.status()} ${r.url().split('/').pop()}`); });
+  await a.app.locator('#stockBlock summary').click(); await a.app.locator('#stockOpen').click(); await a.app.locator('#stockDialog [data-do=scan]').click();
+  const text = 'BYGGMAX EXEMPELSTAD\nKvitto 1001\n\nREGEL 45X45 2400\n  2 st x 41,90               83,80\nTRALLSKRUV C4 4,2X55 250ST  149,00\n\nTOTALT                     232,80\nKORT  VISA ************1234';
+  const draw = await a.context.newPage(), picture = await photo(draw, text, { angle: 2, noise: 15 }); await draw.close();
+  const d = a.app.locator('#receiptDialog'); await d.locator('input[type=file]').last().setInputFiles({ name: 'receipt.jpg', mimeType: 'image/jpeg', buffer: picture });
+  await d.getByRole('group', { name: 'REGEL 45X45' }).waitFor({ timeout: 100000 }).catch((e) => { throw new Error(`${e.message}\n${loaded.join(', ')}`); });
+  for (const f of ['nld.traineddata.gz', 'swe.traineddata.gz', 'tesseract-core-simd-lstm.wasm', 'worker.min.js']) assert.ok(loaded.includes(`200 ${f}`), `${f}: ${loaded.join(', ')}`);
+  await d.locator('[data-do=book]').click(); await until(async () => (await saved())?.stock.bookings.length === 1, 'the booking is in the file');
+  const file = JSON.stringify(await saved()); assert.match(file, /"what":"receipt"/); assert.ok(!/VISA|\*\*\*/.test(file), 'nothing of the payment');
+  assert.ok(away.every((r) => r.url().includes('/remote.php/dav/files/') || !(r.postData() ?? '').includes('image')), 'the photo stays here');
+});
+test('on a phone, in Dutch and dark', async (open) => {
+  const a = await open('anna', { viewport: { width: 375, height: 760 }, hasTouch: true, isMobile: true, locale: 'nl-NL', colorScheme: 'dark' });
+  await a.projects(); await a.page.screenshot({ path: path.join(OUT, 'phone.png') });
+  const fits = async () => { const [w, room] = await a.frame().evaluate(() => [document.documentElement.scrollWidth, window.innerWidth]); assert.ok(w <= room, `${w} px wide on ${room} px`); };
+  await fits(); await a.close();
+  await a.add('Een werkbank met een heel lange naam voor in de schuur'); await send(a); await a.app.locator('#showChecklist').click();
+  await a.app.locator('#checklist label').first().click(); await a.app.locator('#tasksOpen').click(); await a.app.locator('#tasksStop').waitFor();
+  await a.page.screenshot({ path: path.join(OUT, 'phone-tasks.png') }); await fits();
+  await a.frame().evaluate(fs.readFileSync(createRequire(import.meta.url).resolve('axe-core/axe.min.js'), 'utf8'));
+  const bad = await a.frame().evaluate(async () => (await /** @type {any} */ (window).axe.run('#tasksDialog')).violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.html).join(' ').slice(0, 200)}`));
+  assert.deepEqual(bad, [], 'axe');
+});
+
+// ---------- running ----------
+fs.mkdirSync(OUT, { recursive: true });
+const words = process.argv.slice(2).filter((a) => !a.startsWith('--')), chosen = tests.filter((x) => !words.length || words.some((w) => x.name.includes(w)));
+const server = spawn('bash', [path.join(ROOT, 'tools/nextcloud-server.sh'), process.env.NEXTCLOUD_DIR ?? path.join(ROOT, 'tools/out/nextcloud-server')], { stdio: ['ignore', 'inherit', 'inherit'] });
+const ended = new Promise((_, no) => server.once('exit', (code) => no(new Error(`the server stopped (${code})`)))); ended.catch(() => {});
+for (const s of ['SIGTERM', 'SIGINT']) process.once(s, () => { server.kill('SIGTERM'); process.exit(1); });
+let failed = 0;
+try {
+  const up = async () => { for (;;) { try { if ((await fetch(`${SITE}/status.php`)).ok) return; } catch { /* not yet */ } await new Promise((ok) => setTimeout(ok, 500)); } };
+  await Promise.race([up(), ended]);
+  const browser = await startBrowser();
+  for (const x of chosen) {
+    for (const u of ['anna', 'bo']) { await dav(u, 'DELETE', `${files(u)}/Buildplans`); for (const l of await ownLists(u)) await gone(u, `calendars/${encodeURIComponent(UID[u])}/${l}`); }
+    const open = [], t0 = Date.now(); let problem = null;
+    try { await x.run(async (user, options) => { const d = await Device.open(browser, user, options); open.push(d); return d; }); assert.deepEqual(open.flatMap((d) => d.bad), [], 'errors in the page'); }
+    catch (e) { problem = e; failed++; for (const [i, d] of open.entries()) await d.page.screenshot({ path: path.join(OUT, `${x.name.replace(/\W+/g, '-').slice(0, 60)}-${i}.png`) }).catch(() => {}); }
+    console.log(`${problem ? '✗' : '✓'} ${x.name} (${((Date.now() - t0) / 1000).toFixed(1)} s)${problem ? `\n    ${String(problem.stack ?? problem).split('\n').slice(0, 8).join('\n    ')}` : ''}`);
+    for (const d of open) await d.context.close();
+  }
+  await browser.close();
+} finally { server.kill('SIGTERM'); }
+console.log(`\n${chosen.length - failed} of ${chosen.length} tests passed`);
+process.exit(failed || !chosen.length ? 1 : 0);

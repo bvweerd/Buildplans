@@ -18,7 +18,9 @@
     "uitest": "node tools/uitest.mjs",
     "gallery": "node tools/gallery.mjs",
     "pages": "node tools/pages.mjs",
-    "vendor": "node tools/vendor.mjs"
+    "vendor": "node tools/vendor.mjs",
+    "nextcloud": "node tools/nextcloud.mjs",
+    "nextcloudtest": "node tools/nextcloudtest.mjs"
   },
   "devDependencies": {
     "@tesseract.js-data/nld": "1.0.0",

@@ -4,22 +4,22 @@
 export const PLACE = 'buildplans.project.';
 export const MAX_NAME = 80;
 
-/** @typedef {{ name: string, made: number, saved: number, link: string }} Project */
+/** @typedef {{ name: string, made: number, saved: number, link: string, tasks?: string }} Project   tasks: the list in Nextcloud where its shopping list is */
 
 /** @param {string | null} text @returns {Project | null} */
 function parse(text) {
   try {
     const r = JSON.parse(text ?? 'null');
-    return typeof r?.link === 'string' && r.link ? { name: String(r.name ?? ''), made: Number(r.made) || 0, saved: Number(r.saved) || 0, link: r.link } : null;
+    return typeof r?.link === 'string' && r.link ? { name: String(r.name ?? ''), made: Number(r.made) || 0, saved: Number(r.saved) || 0, link: r.link, ...(typeof r.tasks === 'string' && r.tasks ? { tasks: r.tasks } : {}) } : null;
   } catch { return null; }
 }
 
-/** localStorage, or null when the browser blocks it. */
-export function browserStorage() { try { return window.localStorage; } catch { return null; } }
-
 export class Projects {
   /** @param {Storage | null} store @param {() => number} [now] */
-  constructor(store, now = Date.now) { this.store = store; this.now = now; }
+  constructor(store, now = Date.now) {
+    this.store = store; this.now = now;
+    /** something was written or removed here */ this.changed = () => {};
+  }
 
   /** Every project, the one changed last first. @returns {(Project & { id: string })[]} */
   list() {
@@ -38,7 +38,8 @@ export class Projects {
 
   /** Writes a project as it is (also to put a deleted one back). @param {string} id @param {Project} project @returns {boolean} false: no room, or blocked */
   put(id, project) {
-    try { this.store.setItem(PLACE + id, JSON.stringify(project)); return true; } catch { return false; }
+    try { this.store.setItem(PLACE + id, JSON.stringify(project)); } catch { return false; }
+    this.changed(); return true;
   }
 
   /** A new project beside the others. @param {string} name @param {string} link @returns {string | null} its id, null when it could not be saved */
@@ -64,7 +65,7 @@ export class Projects {
   rename(id, name) { const r = this.get(id); return !!r && this.put(id, { ...r, name: this.freeName(name, id) }); }
 
   /** @param {string} id */
-  remove(id) { try { this.store.removeItem(PLACE + id); } catch { /* blocked */ } }
+  remove(id) { try { this.store.removeItem(PLACE + id); } catch { return; } this.changed(); }
 
   /** The name, with a number behind it when another project has it: "Bench (2)". @param {string} name @param {string} [id] this project's own name does not count */
   freeName(name, id) {

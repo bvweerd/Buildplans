@@ -300,6 +300,17 @@ dialog .button { min-height: 36px; }
 .projectOpen small { display: block; color: var(--muted); }
 #projectList li.now small { color: var(--text); }
 .projectActions { display: flex; flex-wrap: wrap; gap: 6px; }
+#sync { margin-top: 14px; }
+#sync h3 { margin: 0; font-size: 14px; }
+#sync p { margin: 6px 0; overflow-wrap: anywhere; }
+.syncActions { position: relative; display: flex; flex-wrap: wrap; gap: 6px; }
+.syncActions label.button { display: inline-flex; align-items: center; }
+.syncActions .unseen:focus-visible { outline: none; }
+.syncActions label:has(+ :focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+#cloud { display: inline-flex; align-items: center; gap: 5px; min-height: 34px; }
+#cloud[hidden] { display: none; }
+#cloud svg { width: 18px; height: 18px; flex: none; }
+#cloud:not([data-state="saved"], [data-state="saving"]) { color: var(--warning); border-color: currentColor; }
 .notice { flex: none; }
 .notice .message { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 6px 12px; }
 .notice .message span { flex: 1 1 130px; overflow-wrap: anywhere; }
@@ -332,6 +343,7 @@ dialog .notice .message { margin: 10px 0 0; }
 
 /* the header has no room for it: it is under the settings too */
 @media (max-width: 1280px) { .galleryLink.support { display: none; } }
+@media (max-width: 1400px) { #cloud span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
 @media (max-width: 860px) {
   .head { padding: 8px 12px; gap: 6px 10px; }
   .mark p, .mark h1 { display: none; }
