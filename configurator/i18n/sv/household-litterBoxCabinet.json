@@ -1,5 +1,4 @@
 {"The drawing shows {0} mm.":"Ritningen visar {0} mm.",
-"gaps of {0} mm":"springor på {0} mm",
 "+ {0} pocket holes or dowels":"+ {0} fickhål eller träpluggar",
 "CLIP top hinges on the top panel":"CLIP top gångjärn på toppen",
 "smell and draught":"lukt och drag",
@@ -152,13 +151,11 @@
 "for a small cat":"för en liten katt",
 "In the left side":"I vänster sida",
 "In the right side":"I höger sida",
-"large cats":"stora katter",
 "Low cabinet of solid pine that hides the litter tray: an arched cat door, an entry with a grate that catches the litter, doors for cleaning and a washable lining.":"Lågt skåp av massiv furu som döljer kattlådan: en välvd kattdörr, en ingång med ett galler som fångar upp kattsanden, dörrar för rengöring och en avtorkbar beklädnad.",
-"most cats":"de flesta katter",
 "Size of the tray":"Lådans storlek",
-"small cats":"små katter",
 "the less litter in the room":"desto mindre kattsand i rummet",
 "the longer the walk over the grate":"ju längre väg över gallret",
 "Width of the cat door":"Kattdörrens bredd",
 "Width of the entry":"Ingångens bredd",
-"for a scoop":"för skopa"}
+"for a scoop":"för skopa",
+"keeps the door flat":"håller dörren plan"}

@@ -10,7 +10,6 @@
 "rails bolted outside the legs":"reglar bultade utanpå benen",
 "screwed from below through the cleats":"skruvade underifrån genom bärläkterna",
 "slats from front to rear between the legs":"ribbor framifrån och bakåt mellan benen",
-"boards from front to rear":"brädor framifrån och bakåt",
 "a perforated pan {0} mm deep in a closed one of {1} mm":"en perforerad kantin med {0} mm djup i en tät på {1} mm",
 "bearers between the pans":"tvärreglar mellan kantinerna",
 "Bolt the long rails to the legs, screw the end rails on and check the diagonals.":"Bulta långreglarna på benen, skruva fast kortreglarna och kontrollera diagonalerna.",
@@ -52,4 +51,7 @@
 "screwed from below through cleats":"skruvade underifrån genom hörnlister",
 "Posts and rims":"Stolpar och kantbalkar",
 "Screw the joists between the rims, then bolt the knee braces in both directions.":"Skruva fast reglarna mellan kantbalkarna och bulta sedan snedsträvorna i båda riktningarna.",
-"boards screwed on from below through the bearers":"brädor skruvade underifrån genom bärreglarna"}
+"boards screwed on from below through the bearers":"brädor skruvade underifrån genom bärreglarna",
+"candles":"ljus",
+"candles and soap":"ljus och tvål",
+"Candles per stick":"Ljus per sticka"}

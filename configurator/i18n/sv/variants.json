@@ -112,7 +112,6 @@
 "use D{0} or PU glue, and expect small cracks due to shrinking and swelling.":"använd D{0}- eller PU-lim, och räkna med små sprickor av krympning och svällning.",
 "corner cleat under the top":"hörnläkt under skivan",
 "corner blocks glued and screwed":"hörnklossar limmade och skruvade",
-"horizontal when installed":"vågrät i monterat läge",
 "wood dowel Ø{0} every {1} cm per joint":"träplugg Ø{0} var {1} cm per skarv",
 "someone on the end":"någon på änden",
 "in head rail and post tops":"i överregel och stolptoppar",
@@ -199,7 +198,9 @@
 "Lay the top with the good side down, put the underframe upside down on it with equal overhang all round and screw it from below through the top rails (countersink the hole).":"Lägg skivan med fina sidan nedåt, ställ underredet upp och ned på den med lika utsprång runt om och skruva fast underifrån genom överreglarna (försänk hålet).",
 "Make two side frames: {0} legs + short apron, apron {1} mm back from the outside of the leg (spacer block). Glue in the holes and on the end grain, dowels in, clamp until the glue is dry.":"Bygg två sidoramar: {0} ben + kort sarg, sargen {1} mm indragen från benets utsida (distanskloss). Stryk lim i hålen och på ändträet, sätt i pluggarna, spänn fast tills limmet har torkat.",
 "Glue up the top: lay the boards with alternating growth rings, glue the seams and place {0} clamps alternately above/below. Scrape off the glue after {1} min, sand flat after {2} hours (K{3} → K{4}).":"Limma skivan: lägg brädorna med växelvisa årsringar, limma fogarna och sätt {0} limtvingar växelvis över/under. Skrapa bort limmet efter {1} min, slipa plant efter {2} timmar (K{3} → K{4}).",
+"outer lath and inner lath {0} × {1} bent over the jig, blocks {2} × {3} between them by the block pattern (long where the shear force is high); seams on a long block, staggered; two halves, cut square at the ridge":"ytterribba och innerribba {0} × {1} böjda över mallen, klossar {2} × {3} emellan enligt klosschemat (långa där tvärkraften är stor); skarvar på en lång kloss, förskjutna; två halvor, kapad vinkelrätt vid nocken",
 "Glue up the top: lay the boards with alternating growth rings, drill dowel holes, glue the seams and place {0} clamps alternately above/below. Scrape off the glue after {1} min, sand flat after {2} hours (K{3} → K{4}).":"Limma skivan: lägg brädorna med växlande årsringar, borra plugghål, limma fogarna och sätt {0} limtvingar växelvis över/under. Skrapa bort limmet efter {1} min, slipa plant efter {2} timmar (K{3} → K{4}).",
+"outer lath and inner lath {0} × {1} × {2} glued bent over the jig, blocks {3} × {4} between them by the block pattern (long where the shear force is high); seams on a long block, staggered; two halves, cut square at the ridge":"ytterribba och innerribba {0} × {1} × {2} limmade, böjda över mallen, klossar {3} × {4} emellan enligt klosschemat (långa där tvärkraften är stor); skarvar på en lång kloss, förskjutna; två halvor, kapad vinkelrätt vid nocken",
 "Make two side frames: {0} legs + short apron (+ short bottom rail with corner blocks), apron {1} mm back from the outside of the leg (spacer block). Glue in the holes and on the end grain, dowels in, clamp until the glue is dry.":"Bygg två sidoramar: {0} ben + kort sarg (+ kort nedre regel med hörnklossar), sargen {1} mm indragen från benets utsida (distanskloss). Stryk lim i hålen och på ändträet, sätt i pluggarna, spänn fast tills limmet har torkat.",
 "At each crossing drill {0} (rail) or {1} (bench bearer) holes Ø{2} mm right through leg and rail. Fit carriage bolts M{3} with the domed head on the outside; washer + nut on the inside. Tap the domed head into the wood before tightening.":"Borra vid varje korsning {0} (regel) eller {1} (bänkbärare) hål Ø{2} mm tvärs genom ben och regel. Montera slottbultar M{3} med det runda huvudet på utsidan; bricka + mutter på insidan. Knacka in det runda huvudet i träet innan du drar åt.",
 "Glue up the top: rip the edges straight ({0} mm per side), lay the boards with alternating growth rings, glue the seams and place {1} clamps alternately above/below. Scrape off the glue after {2} min, sand flat after {3} hours (K{4} → K{5}).":"Limma skivan: klyv kanterna raka ({0} mm per sida), lägg brädorna med växelvisa årsringar, limma fogarna och sätt {1} limtvingar växelvis över/under. Skrapa bort limmet efter {2} min, slipa plant efter {3} timmar (K{4} → K{5}).",
@@ -223,4 +224,5 @@
 "exactly in the middle":"exakt i mitten",
 "short side {0} mm":"kortsida {0} mm",
 "seated":"sittande",
-"Length of the top":"Skivans längd"}
+"Length of the top":"Skivans längd",
+"bottom corners of the ends at {0}°":"ändarnas nedre hörn i {0}°"}

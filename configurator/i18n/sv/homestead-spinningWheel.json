@@ -1,10 +1,7 @@
-{"Rods":"Stavar",
-"layers of {0} and {1} boards":"lager av {0} och {1} brädor",
+{"layers of {0} and {1} boards":"lager av {0} och {1} brädor",
 "lapped":"snedkapad mot",
 "pre-drill Ø{0} in end grain – block–end rail (corner block + glue), block–bottom rail (corner block + glue), brace–end rail (lapped)":"förborra Ø{0} vid ändträ – kloss–ändregel (hörnkloss + lim), kloss–underregel (hörnkloss + lim), sträva–ändregel (snedkapad mot)",
-"Rods per side":"Stänger per sida",
 "Turn it by hand":"Vrid den för hand",
-"Smoking rods":"Rökstänger",
 "Spoke frame":"Ekerram",
 "spoke rail":"ekerregel",
 "Spoke rail":"Ekerregel",
@@ -112,4 +109,5 @@
 "Spins wool and flax to yarn for knitting or the loom: a compact upright wheel with one treadle and four speeds, made without a lathe.":"Spinner ull och lin till garn för stickning eller vävstolen: en kompakt stående spinnrock med en trampa och fyra hastigheter, byggd utan svarv.",
 "The flyer with its bobbin is a standard spare part you buy.":"Vingen med spole är en standardreservdel som du köper.",
 "twist two threads into one yarn":"tvinna två trådar till ett garn",
-"with two extra bobbins":"med två extra spolar"}
+"with two extra bobbins":"med två extra spolar",
+"eight handles":"åtta handtag"}

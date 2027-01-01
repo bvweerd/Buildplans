@@ -114,6 +114,8 @@
 "pre-drill Ø{0} in end grain – rafter–king post (angled), rafter–hip (angled)":"förborra Ø{0} vid ändträ – sparre–kungsstolpe (snett), sparre–grat (snett)",
 "pre-drill Ø{0} in end grain – hip–king post (angled), door stile–door rail (+ glue)":"förborra Ø{0} vid ändträ – grat–kungsstolpe (snett), dörrstolpe–dörregel (+ lim)",
 "pre-drill Ø{0} in end grain – king stud–floor (from below), jack stud–floor (from below)":"förborra Ø{0} vid ändträ – huvudregel–golv (underifrån), bärregel–golv (underifrån)",
+"outer lath and inner lath {0} × {1} bent over the jig, blocks {2} × {3} between them by the block pattern (long where the shear force is high); seams on a long block, staggered; two halves, cut square at the ridge":"ytterribba och innerribba {0} × {1} böjda över mallen, klossar {2} × {3} emellan enligt klosschemat (långa där tvärkraften är stor); skarvar på en lång kloss, förskjutna; två halvor, kapad vinkelrätt vid nocken",
+"outer lath and inner lath {0} × {1} × {2} glued bent over the jig, blocks {3} × {4} between them by the block pattern (long where the shear force is high); seams on a long block, staggered; two halves, cut square at the ridge":"ytterribba och innerribba {0} × {1} × {2} limmade, böjda över mallen, klossar {3} × {4} emellan enligt klosschemat (långa där tvärkraften är stor); skarvar på en lång kloss, förskjutna; två halvor, kapad vinkelrätt vid nocken",
 "pre-drill Ø{0} in end grain – bottom rail–floor/joist, king stud–header, jack stud–sill rail, corner: side panel–front/back wall, top rail–gable rail (from below), outer frame–head (top of frame) (outside, against the wall) + glue, outer frame–frame sill (outside, against the wall) + glue":"förborra Ø{0} vid ändträ – underregel–golv/bjälke, huvudregel–avväxling, bärregel–bröstningsregel, hörn: sida–fram-/bakvägg, överregel–gavelregel (underifrån), karm–överstycke (utsida, mot väggen) + lim, karm–tröskel (utsida, mot väggen) + lim",
 "adult of {0} kg on {1} slats":"vuxen på {0} kg på {1} ribbor",
 "down to the rear":"faller bakåt",
@@ -124,4 +126,5 @@
 "Not a certified product":"Ingen certifierad produkt",
 "against the end rafter":"mot den yttersta takbjälken",
 "cut along the roof":"sågad längs taket",
-"EPDM {0} mm in {1} piece {2} × {3} mm, corners folded, holes Ø{4} only along the lowest line, so nothing drips on your knees":"EPDM {0} mm i {1} bit {2} × {3} mm, vikta hörn, hål Ø{4} bara längs den lägsta linjen, så att inget droppar på knäna"}
+"EPDM {0} mm in {1} piece {2} × {3} mm, corners folded, holes Ø{4} only along the lowest line, so nothing drips on your knees":"EPDM {0} mm i {1} bit {2} × {3} mm, vikta hörn, hål Ø{4} bara längs den lägsta linjen, så att inget droppar på knäna",
+"King":"Kung"}

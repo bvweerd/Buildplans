@@ -7,14 +7,11 @@
 "one per gate post":"en per grindstolpe",
 "Värmland":"Värmland",
 "Northern Värmland":"Norra Värmland",
-"dig the holes below frost depth, set the form tubes level at height (diagonals equal) and fill them.":"gräv hålen till tjälfritt djup, ställ gjutrören i våg på rätt höjd (diagonalerna lika) och fyll dem.",
 "kg in the middle":"kg på mitten",
-"oven gloves":"grytlappar",
 "Go below the frost line in clay or silt":"Gå under tjäldjupet i lera eller silt",
 "silt":"silt",
 "stands on the floor":"står på golvet",
 "wide and {0} mm high":"bred och {0} mm hög",
-"for gloves":"för vantar",
 "wind on the screen":"vind på skärmen",
 "so water runs off":"så att vattnet rinner av",
 "Värmland ± {0} m":"Värmland ± {0} m",
@@ -96,4 +93,5 @@
 "Light, strong field gate of welded tube with a tie from the top hinge to the far corner, on treated posts {0} × {1} in concrete.":"Lätt, stark hagegrind av svetsat rör med ett dragstag från det övre gångjärnet till det bortre hörnet, på tryckimpregnerade stolpar {0} × {1} i betong.",
 "no gap that a head fits in":"ingen öppning som ett huvud går in i",
 "Slim steel gate that does not sag, filled with treated boards or round bars, on steel posts in concrete.":"Smäcker stålgrind som inte hänger sig, fylld med tryckimpregnerade brädor eller runda stänger, på stålstolpar i betong.",
-"turns freely":"går lätt"}
+"turns freely":"går lätt",
+"wide and {0} deep":"bred och {0} djup"}

@@ -19,6 +19,7 @@
 "Stair baluster":"Trappspjäla",
 "beams {0} × {1} on either side":"balkar {0} × {1} på var sida",
 "Skirting board thickness":"Golvlistens tjocklek",
+"with gaps of {0} mm":"med springor på {0} mm",
 "landing board":"flusterbräda",
 "Landing board":"Flusterbräda",
 "hole Ø{0} (neck hole Ø{1} at {2}° (Forstner bit, drilling jig))":"hål Ø{0} (halshål Ø{1} i {2}° (cylinderborr, borrmall))",
@@ -111,8 +112,7 @@
 "round over the free edges":"runda de fria kanterna",
 "Keeper of the bolt":"Regelns slutbleck",
 "the keepers on the latch post":"slutblecken på låsstolpen",
-"large cats":"stora katter",
-"most cats":"de flesta katter",
-"small cats":"små katter",
 "Choose at least {0} mm.":"Välj minst {0} mm.",
-"Pull hard at the top":"Dra hårt upptill"}
+"Pull hard at the top":"Dra hårt upptill",
+"Drill them {0} mm deep with a Forstner bit Ø{1} and a depth stop":"Borra dem {0} mm djupa med ett Forstnerborr Ø{1} och djupstopp",
+"round over all edges (r {0}) and sand smooth":"runda av alla kanter (r {0}) och slipa släta"}

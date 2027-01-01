@@ -14,7 +14,6 @@
 "boards {0} × {1} on two battens":"brädor {0} × {1} på två reglar",
 "roof in one piece {0} × {1} m (roll width; ± {2} m extra all round to bury and wrap round the end arches), roll film side walls {3} m², end gables {4} m²":"tak i ett stycke {0} × {1} m (rullbredd; ± {2} m extra runt om att gräva ned och vika runt gavelbågarna), rullfolie sidoväggar {3} m², gavlar {4} m²",
 "hole Ø{0} (hole Ø{1} for the rung (+ glue))":"hål Ø{0} (hål Ø{1} för pinnen (+ lim))",
-"dig the holes below frost depth, set the form tubes level at height (diagonals equal) and fill them.":"gräv hålen till tjälfritt djup, ställ gjutrören i våg på rätt höjd (diagonalerna lika) och fyll dem.",
 "king stud":"huvudregel",
 "rung block":"kloss steg",
 "on the concrete footing":"på betongplinten",
@@ -195,4 +194,5 @@
 "bolted to the posts":"bultad i stolparna",
 "Top of the partitions":"Mellanväggarnas övre del",
 "guide rung":"stegpinne",
-"Guide rung":"Stegpinne"}
+"Guide rung":"Stegpinne",
+"King":"Kung"}

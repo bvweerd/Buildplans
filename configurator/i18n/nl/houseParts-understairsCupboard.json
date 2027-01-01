@@ -22,7 +22,6 @@
 "hinge CLIP top BLUMOTION":"scharnier CLIP top BLUMOTION",
 "hinge CLIP top {0}°":"scharnier CLIP top {0}°",
 "stands on the floor":"staat op de vloer",
-"foot of {0} kg":"voet van {0} kg",
 "Rows limited to {0}: with {1} rows SAMLA {2} l the cabinet becomes taller than {3} m.":"Rijen begrensd op {0}: met {1} rijen SAMLA {2} l wordt de kast hoger dan {3} m.",
 "with {0} rows SAMLA {1} l the rack becomes taller than {2} m.":"met {0} rijen SAMLA {1} l wordt de stelling hoger dan {2} m.",
 "the castors go under it":"de wielen komen eronder",
@@ -106,4 +105,5 @@
 "where the cupboard ends":"waar de kast eindigt",
 "width of the stairs":"breedte van de trap",
 "without it the cupboard ends against a wall":"zonder eindigt de kast tegen een muur",
-"side rail–castor beam":"zijregel–wielbalk"}
+"side rail–castor beam":"zijregel–wielbalk",
+"Route":"Route"}

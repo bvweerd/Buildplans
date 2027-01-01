@@ -50,7 +50,6 @@
 "no hot screw head":"inget hett skruvhuvud",
 "corner boards on the corners.":"hörnbrädor på hörnen.",
 "king stud":"huvudregel",
-"horizontal when installed":"vågrät i monterat läge",
 "in the roof overhang against the end rafter":"i takutsprånget mot gavelsparren",
 "ring-shank nails per strip end":"ankarspik per bandände",
 "check with the municipality whether a building permit or notification (bygglov / anmälan) is required":"kontrollera med kommunen om bygglov eller anmälan behövs",
@@ -256,4 +255,5 @@
 "clear of the floor":"fritt från golvet",
 "Electricity and water":"El och vatten",
 "against the end rafter":"mot den yttersta takbjälken",
-"slot {0} × {1} in the beam":"slits {0} × {1} i balken"}
+"slot {0} × {1} in the beam":"slits {0} × {1} i balken",
+"King":"Kung"}

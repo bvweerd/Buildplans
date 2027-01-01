@@ -129,7 +129,6 @@
 "through gable/filler rail":"door gevel/opvulregel",
 "as thick as the wall cladding":"even dik als de gevelbekleding",
 "expansion bolt":"expanderbout",
-"dig the holes below frost depth, set the form tubes level at height (diagonals equal) and fill them.":"graaf de gaten vorstvrij uit, zet de plintkokers waterpas op hoogte (diagonalen gelijk) en stort ze vol.",
 "corner boards on the corners.":"hoekplanken op de hoeken.",
 "king stud":"hoofdstijl",
 "in the roof overhang against the end rafter":"in het dakoverstek tegen de eindspar",
@@ -219,4 +218,5 @@
 "lines of {0} mm along the edges":"lijnen van {0} mm langs de randen",
 "against the end rafter":"tegen de buitenste dakspar",
 "slot {0} × {1} in the beam":"sleuf {0} × {1} in de balk",
-"on the timber floor":"op de houten vloer"}
+"on the timber floor":"op de houten vloer",
+"King":"Koning"}

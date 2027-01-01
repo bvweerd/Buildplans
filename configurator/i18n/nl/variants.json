@@ -112,7 +112,6 @@
 "use D{0} or PU glue, and expect small cracks due to shrinking and swelling.":"gebruik D{0}- of PU-lijm, en reken op scheurtjes door krimpen en zwellen.",
 "corner cleat under the top":"hoekbalkje onder het blad",
 "corner blocks glued and screwed":"hoekklossen gelijmd en geschroefd",
-"horizontal when installed":"horizontaal in het werk",
 "wood dowel Ø{0} every {1} cm per joint":"houtdeuvel Ø{0} elke {1} cm per naad",
 "someone on the end":"iemand op het uiteinde",
 "in head rail and post tops":"in kopregel en paalkoppen",
@@ -199,7 +198,9 @@
 "Lay the top with the good side down, put the underframe upside down on it with equal overhang all round and screw it from below through the top rails (countersink the hole).":"Leg het blad met de goede kant naar beneden, zet het onderstel ondersteboven erop met gelijke overstek rondom en schroef het van onderaf vast door de bovenregels (gat verzinken).",
 "Make two side frames: {0} legs + short apron, apron {1} mm back from the outside of the leg (spacer block). Glue in the holes and on the end grain, dowels in, clamp until the glue is dry.":"Maak twee zijframes: {0} poten + korte zarge, zarge {1} mm terug van de buitenkant poot (afstandsklosje). Lijm in de gaten én op de kopse kant, deuvels erin, klemmen tot de lijm droog is.",
 "Glue up the top: lay the boards with alternating growth rings, glue the seams and place {0} clamps alternately above/below. Scrape off the glue after {1} min, sand flat after {2} hours (K{3} → K{4}).":"Blad verlijmen: leg de planken met afwisselende jaarringen, lijm de naden en zet {0} lijmklemmen afwisselend boven/onder. Lijm na {1} min afsteken, na {2} uur vlak schuren (K{3} → K{4}).",
+"outer lath and inner lath {0} × {1} bent over the jig, blocks {2} × {3} between them by the block pattern (long where the shear force is high); seams on a long block, staggered; two halves, cut square at the ridge":"buitenlat en binnenlat {0} × {1} over de mal gebogen, klosjes {2} × {3} ertussen volgens het klosjesschema (lang waar de dwarskracht groot is); naden op een lang klosje, verspringend; twee helften, in de nok loodrecht afgezaagd",
 "Glue up the top: lay the boards with alternating growth rings, drill dowel holes, glue the seams and place {0} clamps alternately above/below. Scrape off the glue after {1} min, sand flat after {2} hours (K{3} → K{4}).":"Blad verlijmen: leg de planken met afwisselende jaarringen, boor deuvelgaten, lijm de naden en zet {0} lijmklemmen afwisselend boven/onder. Lijm na {1} min afsteken, na {2} uur vlak schuren (K{3} → K{4}).",
+"outer lath and inner lath {0} × {1} × {2} glued bent over the jig, blocks {3} × {4} between them by the block pattern (long where the shear force is high); seams on a long block, staggered; two halves, cut square at the ridge":"buitenlat en binnenlat {0} × {1} × {2} verlijmd over de mal gebogen, klosjes {3} × {4} ertussen volgens het klosjesschema (lang waar de dwarskracht groot is); naden op een lang klosje, verspringend; twee helften, in de nok loodrecht afgezaagd",
 "Make two side frames: {0} legs + short apron (+ short bottom rail with corner blocks), apron {1} mm back from the outside of the leg (spacer block). Glue in the holes and on the end grain, dowels in, clamp until the glue is dry.":"Maak twee zijframes: {0} poten + korte zarge (+ korte onderregel met hoekklossen), zarge {1} mm terug van de buitenkant poot (afstandsklosje). Lijm in de gaten én op de kopse kant, deuvels erin, klemmen tot de lijm droog is.",
 "At each crossing drill {0} (rail) or {1} (bench bearer) holes Ø{2} mm right through leg and rail. Fit carriage bolts M{3} with the domed head on the outside; washer + nut on the inside. Tap the domed head into the wood before tightening.":"Boor per kruising {0} (regel) of {1} (bankdrager) gaten Ø{2} mm dwars door poot en regel. Monteer slotbouten M{3} met de bolkop aan de buitenkant; ring + moer aan de binnenkant. Klop de bolkop in het hout voor je aandraait.",
 "Glue up the top: rip the edges straight ({0} mm per side), lay the boards with alternating growth rings, glue the seams and place {1} clamps alternately above/below. Scrape off the glue after {2} min, sand flat after {3} hours (K{4} → K{5}).":"Blad verlijmen: rip de randen recht ({0} mm per kant), leg de planken met afwisselende jaarringen, lijm de naden en zet {1} lijmklemmen afwisselend boven/onder. Lijm na {2} min afsteken, na {3} uur vlak schuren (K{4} → K{5}).",
@@ -228,4 +229,5 @@
 "exactly in the middle":"precies in het midden",
 "short side {0} mm":"korte zijde {0} mm",
 "seated":"zittend",
-"Length of the top":"Lengte van het blad"}
+"Length of the top":"Lengte van het blad",
+"bottom corners of the ends at {0}°":"onderhoeken van de uiteinden onder {0}°"}

@@ -1,7 +1,6 @@
 {"sunk and filled":"försänkt och spacklad",
 "Drill the holes Ø{0} at {1}°":"Borra hålen Ø{0} i {1}°",
 "a stretcher":"en bår",
-"round over the front edge":"runda av framkanten",
 "Cut everything to length":"Kapa allt i längd",
 "Check the diagonals before the glue sets.":"Kontrollera diagonalerna innan limmet härdar.",
 "flush with the back of the legs":"i liv med benens baksida",
@@ -106,4 +105,5 @@
 "you see the bobbin":"du ser spolen",
 "with dowels and glue":"med pluggar och lim",
 "front screwed on from inside":"fronten skruvas inifrån",
-"screw it on from inside":"skruva fast den inifrån"}
+"screw it on from inside":"skruva fast den inifrån",
+"wide and {0} deep":"bred och {0} djup"}

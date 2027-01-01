@@ -1,5 +1,4 @@
-{"round over the top edge":"bovenrand afronden",
-"Height of top of slats":"Hoogte bovenkant latten",
+{"Height of top of slats":"Hoogte bovenkant latten",
 "Lay the slats with equal spacing (spacer block) and screw them down.":"Leg de latten met gelijke tussenruimte (afstandsklosje) en schroef ze vast.",
 "Glue and screw the slat rails to the inside of the side beams.":"Lijm en schroef de latregels aan de binnenkant van de zijbalken.",
 "Free-standing headboard against the wall behind the bed: two uprights, vertical panels and a capping board.":"Los hoofdeinde dat tegen de muur achter het bed staat: twee staanders, verticale panelen en een afdekplank.",
@@ -27,4 +26,5 @@
 "vertical boards {0} × {1}":"verticale planken {0} × {1}",
 "round the front and corners":"voorkant en hoeken afronden",
 "Side beam (upright, person on the edge)":"Zijbalk (staand, persoon op de rand)",
-"Back raised to {0} mm above the slats":"Rugleuning tot {0} mm boven de latten"}
+"Back raised to {0} mm above the slats":"Rugleuning tot {0} mm boven de latten",
+"chamfer the edges {0} mm":"schuin de randen {0} mm af"}

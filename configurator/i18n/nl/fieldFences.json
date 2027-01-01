@@ -104,7 +104,6 @@
 "silt":"silt",
 "wide and {0} mm high":"breed en {0} mm hoog",
 "sloping slats downwards":"schuine lamellen naar beneden",
-"foot of {0} kg":"voet van {0} kg",
 "wind on the screen":"wind op het scherm",
 "so water runs off":"zodat water eraf loopt",
 "{0} × {1} frame with braces":"raamwerk {0} × {1} met schoren",
@@ -120,4 +119,5 @@
 "Set the posts plumb in concrete, exactly {0} mm apart.":"Zet de palen loodrecht in beton, precies {0} mm uit elkaar.",
 "on the outside of the posts":"aan de buitenkant van de staanders",
 "deep and {0} mm high":"diep en {0} mm hoog",
-"Check that both diagonals are equal.":"Controleer of beide diagonalen gelijk zijn."}
+"Check that both diagonals are equal.":"Controleer of beide diagonalen gelijk zijn.",
+"wide and {0} deep":"breed en {0} diep"}

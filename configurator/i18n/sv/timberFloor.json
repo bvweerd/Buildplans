@@ -45,7 +45,6 @@
 "on battens under the joists":"på glespanel under bjälkarna",
 "or against cold from below":"eller mot kyla underifrån",
 "Rip the last board to width and draw it tight with a crowbar.":"Klyv sista brädan till bredd och dra åt den med en kofot.",
-"round over the top edge":"runda överkanten",
 "Sag under full load":"Nedböjning vid full last",
 "Sag under one person of {0} kg":"Nedböjning under en person på {0} kg",
 "Sand the floor and lacquer it three times.":"Slipa golvet och lacka det tre gånger.",
@@ -81,4 +80,6 @@
 "heart side out":"kärnsidan ut",
 "and well ventilated":"och väl ventilerad",
 "lip {0} mm all round":"kant {0} mm runt om",
+"outer lath and inner lath {0} × {1} bent over the jig, blocks {2} × {3} between them by the block pattern (long where the shear force is high); seams on a long block, staggered; two halves, cut square at the ridge":"ytterribba och innerribba {0} × {1} böjda över mallen, klossar {2} × {3} emellan enligt klosschemat (långa där tvärkraften är stor); skarvar på en lång kloss, förskjutna; två halvor, kapad vinkelrätt vid nocken",
+"outer lath and inner lath {0} × {1} × {2} glued bent over the jig, blocks {3} × {4} between them by the block pattern (long where the shear force is high); seams on a long block, staggered; two halves, cut square at the ridge":"ytterribba och innerribba {0} × {1} × {2} limmade, böjda över mallen, klossar {3} × {4} emellan enligt klosschemat (långa där tvärkraften är stor); skarvar på en lång kloss, förskjutna; två halvor, kapad vinkelrätt vid nocken",
 "Rooms":"Rum"}

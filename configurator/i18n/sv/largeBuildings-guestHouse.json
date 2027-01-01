@@ -137,7 +137,6 @@
 "through gable/filler rail":"genom gavel/utfyllnadsregel",
 "as thick as the wall cladding":"lika tjock som fasadpanelen",
 "expansion bolt":"expanderbult",
-"dig the holes below frost depth, set the form tubes level at height (diagonals equal) and fill them.":"gräv hålen till tjälfritt djup, ställ gjutrören i våg på rätt höjd (diagonalerna lika) och fyll dem.",
 "corner boards on the corners.":"hörnbrädor på hörnen.",
 "king stud":"huvudregel",
 "in the roof overhang against the end rafter":"i takutsprånget mot gavelsparren",
@@ -224,4 +223,6 @@
 "notched from below":"urtag underifrån",
 "lines of {0} mm along the edges":"linjer på {0} mm längs kanterna",
 "against the end rafter":"mot den yttersta takbjälken",
-"slot {0} × {1} in the beam":"slits {0} × {1} i balken"}
+"slot {0} × {1} in the beam":"slits {0} × {1} i balken",
+"King":"Kung",
+"wide and {0} deep":"bred och {0} djup"}

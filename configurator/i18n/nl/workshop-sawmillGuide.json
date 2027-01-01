@@ -9,7 +9,6 @@
 "hole Ø{0} (hole Ø{1} for the rung (+ glue))":"gat Ø{0} (gat Ø{1} voor de sport (+ lijm))",
 "rung block":"klosje sport",
 "boots":"laarzen",
-"oven gloves":"pannenlappen",
 "rungs":"sporten",
 "bearer (at an angle), rafter through the wedge into the beam (at an angle), closing board":"ligger (schuin), spant door de wig in de balk (schuin), sluitplank",
 "closing board above the rear beam":"sluitplank boven de achterste balk",
@@ -28,7 +27,6 @@
 "rung":"sport",
 "two planks on edge":"twee balken op hun kant",
 "for boots":"voor laarzen",
-"for gloves":"voor wanten",
 "At {0} mm height at most {1} rungs fit (at least {2} mm between them): {3} used.":"Bij {0} mm hoogte passen maximaal {1} sporten (minstens {2} mm ertussen): {3} gebruikt.",
 "pre-drill Ø{0} in end grain – ledge–lid board (from below), rung–ramp, side panel–support (from outside)":"voorboren Ø{0} bij kopse kant – klamp–dekselplank (van onderaf), sport–loopplank, zijwand–drager (van buiten)",
 "pre-drill Ø{0} in end grain – block–upright (corner block + glue), slat rail–side beam (+ glue), side beam–ladder stile (from inside), guard rail–ladder stile (from inside), small block–rung (corner block + glue), knee brace–upright":"voorboren Ø{0} bij kopse kant – klos–staander (hoekklos + lijm), latregel–zijbalk (+ lijm), zijbalk–ladderstijl (van binnenuit), valregel–ladderstijl (van binnenuit), klosje–sport (hoekklos + lijm), korbeel–staander",
@@ -129,4 +127,5 @@
 "To mill your own logs with a bought chainsaw mill: a low bed that holds the log with stops and wedges, a straight ladder that guides the first cut, and a covered stack to dry the boards.":"Om je eigen stammen te zagen met een gekochte zaagslede voor de kettingzaag: een laag bed dat de stam met stops en wiggen vasthoudt, een rechte ladder die de eerste snede geleidt en een overdekte stapel om de planken te drogen.",
 "Width of the guide":"Breedte van de geleider",
 "Width of the stack":"Breedte van de stapel",
-"jackets and trousers":"jasjes en broeken"}
+"jackets and trousers":"jasjes en broeken",
+"the straightest planks":"de rechtste planken"}

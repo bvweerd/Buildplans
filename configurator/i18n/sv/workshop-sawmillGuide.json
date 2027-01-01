@@ -9,7 +9,6 @@
 "hole Ø{0} (hole Ø{1} for the rung (+ glue))":"hål Ø{0} (hål Ø{1} för pinnen (+ lim))",
 "rung block":"kloss steg",
 "boots":"stövlar",
-"oven gloves":"grytlappar",
 "rungs":"pinnar",
 "bearer (at an angle), rafter through the wedge into the beam (at an angle), closing board":"bärlist (snett), takstol genom kilen in i balken (snett), täckbräda",
 "closing board above the rear beam":"täckbräda över den bakre balken",
@@ -28,7 +27,6 @@
 "rung":"stegpinne",
 "two planks on edge":"två plankor på högkant",
 "for boots":"för stövlar",
-"for gloves":"för vantar",
 "At {0} mm height at most {1} rungs fit (at least {2} mm between them): {3} used.":"Vid {0} mm höjd ryms högst {1} pinnar (minst {2} mm emellan): {3} används.",
 "pre-drill Ø{0} in end grain – ledge–lid board (from below), rung–ramp, side panel–support (from outside)":"förborra Ø{0} vid ändträ – regel–lockbräda (underifrån), stegpinne–landgång, sida–bärläkt (utifrån)",
 "pre-drill Ø{0} in end grain – block–upright (corner block + glue), slat rail–side beam (+ glue), side beam–ladder stile (from inside), guard rail–ladder stile (from inside), small block–rung (corner block + glue), knee brace–upright":"förborra Ø{0} vid ändträ – kloss–stolpe (hörnkloss + lim), ribbregel–sidobalk (+ lim), sidobalk–stegens sidostycke (inifrån), skyddsräcke–stegens sidostycke (inifrån), kloss–stegpinne (hörnkloss + lim), snedsträva–stolpe",
@@ -129,4 +127,5 @@
 "To mill your own logs with a bought chainsaw mill: a low bed that holds the log with stops and wedges, a straight ladder that guides the first cut, and a covered stack to dry the boards.":"För att såga dina egna stockar med ett köpt motorsågverk: en låg bädd som håller stocken med stopp och kilar, en rak stege som styr det första snittet och en täckt stapel där brädorna torkar.",
 "Width of the guide":"Styrstegens bredd",
 "Width of the stack":"Stapelns bredd",
-"jackets and trousers":"kavajer och byxor"}
+"jackets and trousers":"kavajer och byxor",
+"the straightest planks":"de rakaste plankorna"}

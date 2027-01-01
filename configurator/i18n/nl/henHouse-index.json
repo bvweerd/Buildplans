@@ -14,7 +14,6 @@
 "boards {0} × {1} on two battens":"planken {0} × {1} op twee latten",
 "roof in one piece {0} × {1} m (roll width; ± {2} m extra all round to bury and wrap round the end arches), roll film side walls {3} m², end gables {4} m²":"dak uit één stuk {0} × {1} m (rolbreedte; ± {2} m extra rondom om in te graven en om de eindbogen te slaan), rolfolie zijwanden {3} m², kopgevels {4} m²",
 "hole Ø{0} (hole Ø{1} for the rung (+ glue))":"gat Ø{0} (gat Ø{1} voor de sport (+ lijm))",
-"dig the holes below frost depth, set the form tubes level at height (diagonals equal) and fill them.":"graaf de gaten vorstvrij uit, zet de plintkokers waterpas op hoogte (diagonalen gelijk) en stort ze vol.",
 "king stud":"hoofdstijl",
 "rung block":"klosje sport",
 "on the concrete footing":"op de betonpoer",
@@ -195,4 +194,5 @@
 "bolted to the posts":"aan de palen gebout",
 "Top of the partitions":"Bovenkant van de tussenwanden",
 "guide rung":"geleidersport",
-"Guide rung":"Geleidersport"}
+"Guide rung":"Geleidersport",
+"King":"Koning"}

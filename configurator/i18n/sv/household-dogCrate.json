@@ -1,5 +1,4 @@
-{"gaps of {0} mm":"springor på {0} mm",
-"Structural timber has rounded edges":"Konstruktionsvirke har rundade kanter",
+{"Structural timber has rounded edges":"Konstruktionsvirke har rundade kanter",
 "Great tit":"Talgoxe",
 "Loose boards with a gap are more durable.":"Lösa brädor med springa håller längre.",
 "A solid glued top moves ± {0} mm in width per season: fix it with some play":"En massiv limmad skiva rör sig ± {0} mm i bredd per säsong: fäst den med lite spel",
@@ -39,7 +38,6 @@
 "Glue up the top: rip the edges straight ({0} mm per side), lay the boards with alternating growth rings, drill dowel holes, glue the seams and place {1} clamps alternately above/below. Scrape off the glue after {2} min, sand flat after {3} hours (K{4} → K{5}).":"Limma skivan: klyv kanterna raka ({0} mm per sida), lägg brädorna med växelvisa årsringar, borra plugghål, limma fogarna och sätt {1} limtvingar växelvis över/under. Skrapa bort limmet efter {2} min, slipa plant efter {3} timmar (K{4} → K{5}).",
 "on the front of the post":"på stolpens framsida",
 "boards with a gap":"brädor med springa",
-"boards from front to rear":"brädor framifrån och bakåt",
 "one leaf on the edge of the door":"ett blad på dörrens kant",
 "one screw and glue per crossing":"en skruv och lim per korsning",
 "someone sits on it":"någon sitter på den",
@@ -110,4 +108,6 @@
 "Front of the opening":"Öppningens framsida",
 "Longer than the dog needs":"Längre än hunden behöver",
 "Side table or sideboard with a den for your dog: pine frame with upright bars all round, so there is fresh air and a view, a board floor and an opening that stays open.":"Sidobord eller skänk med en koja för din hund: furustomme med stående spjälor runt om, så att det finns frisk luft och utsikt, brädgolv och en öppning som förblir öppen.",
-"Sized by the height of your dog.":"Mått efter din hunds höjd."}
+"Sized by the height of your dog.":"Mått efter din hunds höjd.",
+"handle and magnet":"handtag och magnet",
+"plate on the door":"bleck på dörren"}

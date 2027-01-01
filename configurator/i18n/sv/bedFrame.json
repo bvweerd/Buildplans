@@ -1,5 +1,4 @@
-{"round over the top edge":"runda överkanten",
-"Height of top of slats":"Höjd ovansida ribbor",
+{"Height of top of slats":"Höjd ovansida ribbor",
 "Lay the slats with equal spacing (spacer block) and screw them down.":"Lägg ribborna med lika mellanrum (distanskloss) och skruva fast dem.",
 "Glue and screw the slat rails to the inside of the side beams.":"Limma och skruva ribbreglarna på insidan av sidobalkarna.",
 "Free-standing headboard against the wall behind the bed: two uprights, vertical panels and a capping board.":"Fristående huvudgavel mot väggen bakom sängen: två stolpar, stående paneler och en täckbräda.",
@@ -27,4 +26,5 @@
 "vertical boards {0} × {1}":"stående brädor {0} × {1}",
 "round the front and corners":"runda framkant och hörn",
 "Side beam (upright, person on the edge)":"Sidobalk (stående, person på kanten)",
-"Back raised to {0} mm above the slats":"Ryggstödet upp till {0} mm över ribborna"}
+"Back raised to {0} mm above the slats":"Ryggstödet upp till {0} mm över ribborna",
+"chamfer the edges {0} mm":"fasa kanterna {0} mm"}

@@ -39,7 +39,6 @@
 "structural screws per end":"konstruktionsskruvar per ände",
 "hole Ø{0} for the carriage bolt":"hål Ø{0} för slottbulten",
 "centre-to-centre {0} mm":"centrumavstånd {0} mm",
-"horizontal when installed":"vågrät i monterat läge",
 "children's bikes ± {0}":"barncyklar ± {0}",
 "slats with {0} mm gap":"ribbor med {0} mm springa",
 "slats at {0} mm":"ribbor på {0} mm",
@@ -77,4 +76,5 @@
 "Cheek cleat":"Sidostyckets list",
 "Tray cheek":"Fackets sidostycke",
 "cheek cleat":"sidostyckets list",
-"down to the rear":"faller bakåt"}
+"down to the rear":"faller bakåt",
+"bottom corners of the ends at {0}°":"ändarnas nedre hörn i {0}°"}

@@ -1,5 +1,4 @@
 {"Drill the holes Ø{0} at {1}°":"Borra hålen Ø{0} i {1}°",
-"Rods":"Stavar",
 "towels and bottles":"handdukar och flaskor",
 "screwed through the leg":"skruvad genom benet",
 "wet towels":"våta handdukar",
@@ -8,8 +7,6 @@
 "screwed through the legs":"skruvade genom benen",
 "half of the load in the middle":"halva lasten i mitten",
 "load in the middle":"last i mitten",
-"Rods per side":"Stänger per sida",
-"Smoking rods":"Rökstänger",
 "breast board":"bröstbräda",
 "Breast board":"Bröstbräda",
 "hole Ø{0} exactly in the centre":"hål Ø{0} exakt i mitten",
@@ -131,4 +128,5 @@
 "your elbows just above the breast beam":"armbågarna strax ovanför bröstbommen",
 "Tie every treadle to one shaft and press two together, one with each foot: {0}+{1} and {2}+{3} give plain weave, {4}+{5}, {6}+{7}, {8}+{9} and {10}+{11} twill.":"Knyt varje trampa till ett skaft och trampa två samtidigt, en med varje fot: {0}+{1} och {2}+{3} ger tuskaft, {4}+{5}, {6}+{7}, {8}+{9} och {10}+{11} kypert.",
 "cord holes Ø{0} at the rear":"snörhål Ø{0} baktill",
-"turns freely":"går lätt"}
+"turns freely":"går lätt",
+"deep in the top":"djupa i ovansidan"}

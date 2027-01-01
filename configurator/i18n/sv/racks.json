@@ -37,7 +37,6 @@
 "cross rails at the shelf heights":"tvärreglar i hyllhöjderna",
 "hole Ø{0} (hole Ø{1} for the rung (+ glue))":"hål Ø{0} (hål Ø{1} för pinnen (+ lim))",
 "use that as a template":"använd den som mall",
-"horizontal when installed":"vågrät i monterat läge",
 "kg pots/books":"kg krukor/böcker",
 "rung block":"kloss steg",
 "blocks against the stiles":"klossar mot sidostyckena",
@@ -68,11 +67,9 @@
 "pre-drill Ø{0} in end grain – block–upright (corner block + glue), slat rail–side beam (+ glue), side beam–ladder stile (from inside), guard rail–ladder stile (from inside), small block–rung (corner block + glue), knee brace–upright":"förborra Ø{0} vid ändträ – kloss–stolpe (hörnkloss + lim), ribbregel–sidobalk (+ lim), sidobalk–stegens sidostycke (inifrån), skyddsräcke–stegens sidostycke (inifrån), kloss–stegpinne (hörnkloss + lim), snedsträva–stolpe",
 "ramp rung":"steglist",
 "Ramp rung":"Steglist",
-"large cats":"stora katter",
-"most cats":"de flesta katter",
-"small cats":"små katter",
 "blankets":"filtar",
 "towels":"handdukar",
 "against a wall or fence":"mot en vägg eller ett staket",
 "guide rung":"stegpinne",
-"Guide rung":"Stegpinne"}
+"Guide rung":"Stegpinne",
+"No aluminium pots.":"Inga aluminiumkastruller."}

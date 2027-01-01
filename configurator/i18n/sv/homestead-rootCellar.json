@@ -5,6 +5,8 @@
 "replace it when it rots":"byt den när den ruttnar",
 "Electricity":"El",
 "post on the floor":"stolpe på golvet",
+"outer lath and inner lath {0} × {1} bent over the jig, blocks {2} × {3} between them by the block pattern (long where the shear force is high); seams on a long block, staggered; two halves, cut square at the ridge":"ytterribba och innerribba {0} × {1} böjda över mallen, klossar {2} × {3} emellan enligt klosschemat (långa där tvärkraften är stor); skarvar på en lång kloss, förskjutna; två halvor, kapad vinkelrätt vid nocken",
+"outer lath and inner lath {0} × {1} × {2} glued bent over the jig, blocks {3} × {4} between them by the block pattern (long where the shear force is high); seams on a long block, staggered; two halves, cut square at the ridge":"ytterribba och innerribba {0} × {1} × {2} limmade, böjda över mallen, klossar {3} × {4} emellan enligt klosschemat (långa där tvärkraften är stor); skarvar på en lång kloss, förskjutna; två halvor, kapad vinkelrätt vid nocken",
 "Staple the mesh on, then stand them on the footings and hold them with temporary struts.":"Klamra fast nätet, res sedan väggarna på plintarna och staga dem tillfälligt.",
 "Apples and pears give off ethylene, which makes potatoes sprout: store them apart.":"Äpplen och päron avger eten, som får potatis att gro: förvara dem åtskilda.",
 "Carbon dioxide can collect at the floor":"Koldioxid kan samlas vid golvet",

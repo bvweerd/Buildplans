@@ -19,6 +19,7 @@
 "Stair baluster":"Spijl trapleuning",
 "beams {0} × {1} on either side":"balken {0} × {1} aan weerszijden",
 "Skirting board thickness":"Dikte van de plint",
+"with gaps of {0} mm":"met kieren van {0} mm",
 "landing board":"vliegplank",
 "Landing board":"Vliegplank",
 "hole Ø{0} (neck hole Ø{1} at {2}° (Forstner bit, drilling jig))":"gat Ø{0} (halsgat Ø{1} onder {2}° (forstnerboor, boormal))",
@@ -111,8 +112,7 @@
 "round over the free edges":"rond de vrije randen af",
 "Keeper of the bolt":"Sluitplaat van de grendel",
 "the keepers on the latch post":"de sluitplaten op de sluitpaal",
-"large cats":"grote katten",
-"most cats":"de meeste katten",
-"small cats":"kleine katten",
 "Choose at least {0} mm.":"Kies minstens {0} mm.",
-"Pull hard at the top":"Trek hard aan de bovenkant"}
+"Pull hard at the top":"Trek hard aan de bovenkant",
+"Drill them {0} mm deep with a Forstner bit Ø{1} and a depth stop":"Boor ze {0} mm diep met een forstnerboor Ø{1} en een diepteaanslag",
+"round over all edges (r {0}) and sand smooth":"rond alle randen af (r {0}) en schuur glad"}

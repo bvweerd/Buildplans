@@ -1,10 +1,7 @@
-{"Rods":"Stokken",
-"layers of {0} and {1} boards":"lagen van {0} en {1} planken",
+{"layers of {0} and {1} boards":"lagen van {0} en {1} planken",
 "lapped":"aangeplat",
 "pre-drill Ø{0} in end grain – block–end rail (corner block + glue), block–bottom rail (corner block + glue), brace–end rail (lapped)":"voorboren Ø{0} bij kopse kant – klos–eindregel (hoekklos + lijm), klos–onderregel (hoekklos + lijm), schoor–eindregel (aangeplat)",
-"Rods per side":"Roeden per kant",
 "Turn it by hand":"Draai hem met de hand",
-"Smoking rods":"Rookstokken",
 "Spoke frame":"Spaakframe",
 "spoke rail":"spaakregel",
 "Spoke rail":"Spaakregel",
@@ -112,4 +109,5 @@
 "Spins wool and flax to yarn for knitting or the loom: a compact upright wheel with one treadle and four speeds, made without a lathe.":"Spint wol en vlas tot garen om te breien of te weven: een compact staand spinnewiel met één trapper en vier snelheden, gemaakt zonder draaibank.",
 "The flyer with its bobbin is a standard spare part you buy.":"De vleugel met klos is een standaardonderdeel dat je koopt.",
 "twist two threads into one yarn":"draai twee draden tot één garen",
-"with two extra bobbins":"met twee extra klossen"}
+"with two extra bobbins":"met twee extra klossen",
+"eight handles":"acht handgrepen"}

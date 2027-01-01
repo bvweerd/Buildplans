@@ -24,7 +24,6 @@
 "through the knee brace":"genom snedsträvan",
 "parallel to the posts":"parallell med stolparna",
 "hole Ø{0} for the carriage bolt":"hål Ø{0} för slottbulten",
-"horizontal when installed":"vågrät i monterat läge",
 "head rail and centre post":"överregel och mittstolpe",
 "knee brace to the beam":"snedsträva till balken",
 "but needs more space":"men kräver mer utrymme",
@@ -87,6 +86,8 @@
 "seat is {0} mm":"sitsen är {0} mm",
 "to the outside of the posts":"till stolparnas utsida",
 "load in the middle":"last i mitten",
+"outer lath and inner lath {0} × {1} bent over the jig, blocks {2} × {3} between them by the block pattern (long where the shear force is high); seams on a long block, staggered; two halves, cut square at the ridge":"ytterribba och innerribba {0} × {1} böjda över mallen, klossar {2} × {3} emellan enligt klosschemat (långa där tvärkraften är stor); skarvar på en lång kloss, förskjutna; två halvor, kapad vinkelrätt vid nocken",
+"outer lath and inner lath {0} × {1} × {2} glued bent over the jig, blocks {3} × {4} between them by the block pattern (long where the shear force is high); seams on a long block, staggered; two halves, cut square at the ridge":"ytterribba och innerribba {0} × {1} × {2} limmade, böjda över mallen, klossar {3} × {4} emellan enligt klosschemat (långa där tvärkraften är stor); skarvar på en lång kloss, förskjutna; två halvor, kapad vinkelrätt vid nocken",
 "adult of {0} kg on {1} slats":"vuxen på {0} kg på {1} ribbor",
 "screw every ± {0} mm to the frame":"skruva var ± {0}:e mm i ramen",
 "from {0} with an adult":"från {0} år med en vuxen",
@@ -100,4 +101,5 @@
 "one child {0}–{1} mm":"ett barn {0}–{1} mm",
 "two children {0} mm":"två barn {0} mm",
 "Put on the rafters, the boarding and the felt, and lay the bark or sand.":"Montera taksparrar, råspont och takpapp och lägg ut bark eller sand.",
-"Put on the rafters, the boarding and the felt, then hang the door, and lay the bark or sand.":"Montera taksparrar, råspont och takpapp, häng sedan dörren och lägg ut bark eller sand."}
+"Put on the rafters, the boarding and the felt, then hang the door, and lay the bark or sand.":"Montera taksparrar, råspont och takpapp, häng sedan dörren och lägg ut bark eller sand.",
+"bottom corners of the ends at {0}°":"ändarnas nedre hörn i {0}°"}

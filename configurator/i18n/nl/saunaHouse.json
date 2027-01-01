@@ -50,7 +50,6 @@
 "no hot screw head":"geen hete schroefkop",
 "corner boards on the corners.":"hoekplanken op de hoeken.",
 "king stud":"hoofdstijl",
-"horizontal when installed":"horizontaal in het werk",
 "in the roof overhang against the end rafter":"in het dakoverstek tegen de eindspar",
 "ring-shank nails per strip end":"kamnagels per stripeind",
 "check with the municipality whether a building permit or notification (bygglov / anmälan) is required":"kijk bij de gemeente of een bygglov of anmälan nodig is",
@@ -258,4 +257,5 @@
 "clear of the floor":"vrij van de vloer",
 "Electricity and water":"Elektriciteit en water",
 "against the end rafter":"tegen de buitenste dakspar",
-"slot {0} × {1} in the beam":"sleuf {0} × {1} in de balk"}
+"slot {0} × {1} in the beam":"sleuf {0} × {1} in de balk",
+"King":"Koning"}

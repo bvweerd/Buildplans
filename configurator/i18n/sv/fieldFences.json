@@ -104,7 +104,6 @@
 "silt":"silt",
 "wide and {0} mm high":"bred och {0} mm hög",
 "sloping slats downwards":"sneda lameller nedåt",
-"foot of {0} kg":"fot på {0} kg",
 "wind on the screen":"vind på skärmen",
 "so water runs off":"så att vattnet rinner av",
 "{0} × {1} frame with braces":"ram {0} × {1} med strävor",
@@ -120,4 +119,5 @@
 "Set the posts plumb in concrete, exactly {0} mm apart.":"Gjut in stolparna i lod, exakt {0} mm isär.",
 "on the outside of the posts":"på utsidan av stolparna",
 "deep and {0} mm high":"djup och {0} mm hög",
-"Check that both diagonals are equal.":"Kontrollera att båda diagonalerna är lika."}
+"Check that both diagonals are equal.":"Kontrollera att båda diagonalerna är lika.",
+"wide and {0} deep":"bred och {0} djup"}
