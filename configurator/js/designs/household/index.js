@@ -4,5 +4,6 @@ import coatStand from './coatStand.js';
 import libraryWall from './libraryWall.js';
 import litterBoxCabinet from './litterBoxCabinet.js';
 import standingDesk from './standingDesk.js';
+import walkInCloset from './walkInCloset.js';
 
-export const designs = [coatStand, aquariumStand, litterBoxCabinet, standingDesk, libraryWall];
+export const designs = [coatStand, aquariumStand, litterBoxCabinet, standingDesk, libraryWall, walkInCloset];

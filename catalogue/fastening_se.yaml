@@ -548,6 +548,8 @@ hardware:   # Byggmax 2026-11-30 (krok-och-ogla, katting, vinkeljarn); "från" p
   ladderBracket: {name: "Bracket for a ladder rail", name_sv: "Fäste för stegskena", price_st: 149, remark: "estimate 2026-12-31: sets with a rail of 2 m cost 348–752 dollar online, divided over the parts; no Swedish shop price found"}
   ladderHook: {name: "Ladder hook with roller, 75 kg each", name_sv: "Stegkrok med rulle, 75 kg per styck", price_st: 690, remark: "estimate 2026-12-31: sets with a rail of 2 m cost 348–752 dollar online, divided over the parts; no Swedish shop price found"}
   ladderWheel: {name: "Floor wheel for a ladder, with a spring brake", name_sv: "Golvhjul för stege, med fjäderbroms", price_st: 490, remark: "estimate 2026-12-31: sets with a rail of 2 m cost 348–752 dollar online, divided over the parts; no Swedish shop price found"}
+  closetRod: {name: "Wardrobe rod, steel tube Ø25 mm, chromed, 2 m", name_sv: "Garderobsstång 25x2000 mm krom", price_st: 149, remark: "Bauhaus 2027-01-01 (Suki 149 kr); Hornbach white 125 kr"}
+  rodHolder: {unit: pair, name: "Holder for a wardrobe rod Ø25 mm, pair", name_sv: "Rörhållare 25 mm, par", price_st: 115, remark: "Bygghemma 2027-01-01 (Habo 758 S, 2-pack 115 kr)"}
 
 other:
   glueLine_outside: {name: "Exterior wood glue D3", content_ml: 750, price: 79.95, ml_per_connection: 5}
