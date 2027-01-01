@@ -335,11 +335,14 @@ export class Builder {
     return r.group;
   }
 
-  /** General part from an outline. */
+  /**
+   * General part from an outline. o.rolled: { t, w } real size of this shape when it is one of the plates of a rolled section, or
+   * a plate drawn on its edge (steel only): the section then says what you order.
+   */
   part(o) {
     const { t, w } = parseSize(o.section);
     const group = o.group ?? this._group(o.section, o.groups);
-    const d = makePart({ ...o, t, w: o.rip ?? w, group });
+    const d = makePart({ ...o, t: o.rolled?.t ?? t, w: o.rolled?.w ?? o.rip ?? w, group });
     if (o.rip) { d.rip = o.rip; d.ripCuts = o.ripCuts ?? 1; }
     if (o.colour) d.colour = o.colour;       // painted part: its colour in 3D
     if (o.glued) d.glued = true;             // part of a glued panel (glue lines on the drawing)

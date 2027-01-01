@@ -7,7 +7,7 @@ const rnd = (x) => Math.round(x);
 const r1 = (x) => Math.round(x * 10) / 10;
 
 /** Fixed order of the material groups in the parts list: a change renumbers the positions on drawings people already printed. */
-const GROUP_ORDER = ['worktop_oak', 'saunaRoom', 'birchPlywood', 'douglas', 'hardFibreboard', 'structural', 'batten', 'gluedPanel_pine', 'mdf', 'panel', 'planed', 'plywood', 'dowelRod', 'joinery', 'deckingBoards', 'deckingBoards_spruce', 'pressureTreated', 'steelTube', 'steelFlat', 'steelRod', 'steelCut'];
+const GROUP_ORDER = ['worktop_oak', 'saunaRoom', 'birchPlywood', 'douglas', 'hardFibreboard', 'structural', 'batten', 'gluedPanel_pine', 'mdf', 'panel', 'planed', 'plywood', 'dowelRod', 'joinery', 'deckingBoards', 'deckingBoards_spruce', 'pressureTreated', 'steelBeam', 'steelTube', 'steelFlat', 'steelRod', 'steelCut'];
 const groupRang = (id) => { const i = GROUP_ORDER.indexOf(id); return i < 0 ? GROUP_ORDER.length : i; };
 
 // ---------- parts list ----------
