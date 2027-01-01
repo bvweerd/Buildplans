@@ -11,7 +11,7 @@ const TB = FLOOR_BOARD, S = 45, KV = { groups: ['structural'] }, PANEL = { group
  * Floor of 2X × 2Y around the origin. joist: height of the joists; skidAt(i, n): is there a skid under joist i of n;
  * insulated: EPS 50 mm on mesh between the joists. Returns the top of the floor.
  */
-export function raisedFloor(b, { X, Y, joist = 70, insulated = false, meshNote = 'under the joists, so mice and the dog cannot reach the insulation', skidAt = (i, n) => i === 0 || i === n - 1 || (n > 4 && i === Math.floor(n / 2)) }) {
+export function raisedFloor(b, { X, Y, joist = 70, insulated = false, skidEnd = 0, meshNote = 'under the joists, so mice and the dog cannot reach the insulation', skidAt = (i, n) => i === 0 || i === n - 1 || (n > 4 && i === Math.floor(n / 2)) }) {
   const z0 = 70, z1 = z0 + joist, zF = z1 + TB, J = { section: `45x${joist}`, ...KV };
   b.begin('Floor', 'joists on treated skids, tongue-and-groove floor');
   const xs = studs(-X, X, 480);
@@ -20,7 +20,7 @@ export function raisedFloor(b, { X, Y, joist = 70, insulated = false, meshNote =
     b.block({ name: 'Floor joist', ...J, min: [x, -Y + S, z0], max: [x + S, Y - S, z1] });
     for (const s of [1, -1]) for (const dz of [-15, 15]) b.screw({ pos: [x + 22.5, s * Y, z0 + joist / 2 + dz], dir: [0, -s, 0], through: S, receive: 200, insertion: 55, type: 'structuralScrew5', label: 'rim joist–floor joist' });
     if (!skidAt(i, xs.length)) return;
-    b.block({ name: 'Skid', section: '45x70', ...TREATED, min: [x, -Y, 0], max: [x + S, Y, z0], remark: 'treated for ground contact (NTR A); lay it on paving slabs or gravel' });
+    b.block({ name: 'Skid', section: '45x70', ...TREATED, min: [x, -Y, 0], max: [x + S, Y, z0], ...(skidEnd ? { chamfer: { direction: [0, 1, -1], size: skidEnd } } : {}), remark: 'treated for ground contact (NTR A); lay it on paving slabs or gravel' });
     for (const y of [-Y + S + 30, Y - S - 30]) b.screw({ pos: [x + 22.5, y, z1], dir: [0, 0, -1], through: joist, receive: 70, insertion: 50, type: kskr(joist + 50), label: 'floor joist–skid' });
   });
   for (const q of distribution(-Y, Y, 120, 0, 'full')) {

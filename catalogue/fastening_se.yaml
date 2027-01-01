@@ -218,6 +218,7 @@ hardware:   # Byggmax 2026-11-30 (krok-och-ogla, katting, vinkeljarn); "från" p
   lightChain:   {name: "Galvanised chain 3 mm with two S-hooks, per m", name_sv: "Kätting förzinkad 3 mm per m", price_st: 29, remark: "estimate 2026-12-27"}
   cartWheel400: {name: "Pneumatic wheel 400 × 100 mm, hub for axle Ø20, max. 200 kg", name_sv: "Skottkärrehjul 400×100×20 mm", price_st: 429, remark: "Bauhaus 2026-12-27 (Stabilit 400 × 100 × 20, 200–250 kg)"}
   cartWheel25:  {name: "Pneumatic wheel 400 × 100 mm, ball bearings for axle Ø25, min. 200 kg", name_sv: "Lufthjul 400 mm för axel 25 mm", price_st: 549, remark: "estimate 2026-12-27; less common than Ø20: buy wheels and axle together"}
+  trolleyWheel260: {name: "Pneumatic sack truck wheel 260 × 85 mm, hub for axle Ø20, max. 130 kg", name_sv: "Lufthjul till säckkärra 260×85 mm, axel 20 mm", price_st: 129, remark: "estimate 2027-01-01 (DIY store)"}
   cartAxle20:   {name: "Axle: round steel Ø20 S235, galvanised, 1.2 m, with 2 split pins and 4 washers", name_sv: "Hjulaxel rundstål 20 mm", price_st: 199, remark: "estimate 2026-12-27; cut to length and drill the split-pin holes"}
   cartAxle25:   {name: "Axle: round steel Ø25 S235, galvanised, 1.2 m, with 2 split pins and 4 washers", name_sv: "Hjulaxel rundstål 25 mm", price_st: 279, remark: "estimate 2026-12-27; cut to length and drill the split-pin holes"}
   axleClamp:    {name: "Saddle clamp for the axle, galvanised, two screw holes, each", name_sv: "Rörklammer för axel, tvåskruvs", price_st: 19, remark: "estimate 2026-12-27"}
