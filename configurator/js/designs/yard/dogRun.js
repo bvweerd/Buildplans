@@ -7,6 +7,7 @@
 import { axes } from '../../blocks/basis.js';
 import { distributeBoards } from '../../blocks/distribute.js';
 import { dogHut } from '../../blocks/dogHut.js';
+import { DOG_SIZES } from '../../blocks/dogSizes.js';
 import { framedPanelDoor } from '../../blocks/door.js';
 import { DEEP, eavesMesh, endWall, longWall, mesh, PH, rafter, roof, S, SLOPE, Z0 } from '../../blocks/meshRun.js';
 import { translated } from '../../blocks/moveTo.js';
@@ -17,15 +18,6 @@ import { norm, rad } from '../../core/geo.js';
 import { bendingStrength } from '../../core/strength.js';
 import { template } from '../../language.js';
 
-/** Classes of the rule: height at the withers and body (nose to tail base) that we build for, m² for the first and every other dog. */
-const DOGS = {
-  w25: { label: 'up to 25 cm at the withers (dachshund)', withers: 250, body: 480, first: 7, more: 4 },
-  w35: { label: '25–35 cm (beagle, small terrier)', withers: 350, body: 620, first: 10, more: 6 },
-  w45: { label: '36–45 cm (cocker spaniel)', withers: 450, body: 770, first: 15, more: 8 },
-  w55: { label: '46–55 cm (border collie, spitz)', withers: 550, body: 930, first: 16, more: 10 },
-  w65: { label: '56–65 cm (labrador, German shepherd)', withers: 650, body: 1100, first: 18, more: 12 },
-  w80: { label: 'over 65 cm (Bernese mountain dog, great Dane)', withers: 780, body: 1300, first: 20, more: 14 },
-};
 const DOOR = 800, DOOR_TOP = 1800, ROOM = 90, TB = 28, TIE = 95, APRON = 500;
 const WOOD = { groups: ['pressureTreated'] }, TRALL = { groups: ['deckingBoards'] };
 
@@ -33,7 +25,7 @@ export default {
   id: 'dogRun', name: 'Dog run with a dog house', sv: 'Hundgård med koja', category: 'Animals', outside: true,
   description: 'Dog run that follows the Swedish rules for your dog: braced frames with strong welded mesh, a door that opens inwards, a roof over an insulated dog house, a timber floor and a raised place to lie and look out.',
   parameters: [
-    { id: 'dog', label: 'Dog', group: 'Dimensions', type: 'choice', defaultValue: 'w55', options: Object.entries(DOGS).map(([value, d]) => ({ value, label: d.label })) },
+    { id: 'dog', label: 'Dog', group: 'Dimensions', type: 'choice', defaultValue: 'w55', options: Object.entries(DOG_SIZES).map(([value, d]) => ({ value, label: d.label })) },
     { id: 'dogs', label: 'Number of dogs', group: 'Dimensions', type: 'choice', defaultValue: '1', options: [{ value: '1', label: 'one' }, { value: '2', label: 'two that like each other' }] },
     number('width', 'Width', 2400, 3200, 2900, { step: 100 }),
     number('extra', 'Longer than the rules ask', 0, 4000, 0, { step: 100, hint: 'the length follows from the area the rules ask for your dog; more room is always better' }),
@@ -44,7 +36,7 @@ export default {
   ],
   groups: () => ['pressureTreated', 'deckingBoards', 'structural', 'panel'],
   build(p, b) {
-    const dog = DOGS[p.dog] ?? DOGS.w55, n = Number(p.dogs), hut = dogHut(b, { lobby: p.lobby, insulated: true }, dog, { width: 1.1, height: 1.2, beds: n });
+    const dog = DOG_SIZES[p.dog] ?? DOG_SIZES.w55, n = Number(p.dogs), hut = dogHut(b, { lobby: p.lobby, insulated: true }, dog, { width: 1.1, height: 1.2, beds: n });
     if (!hut.open) return;
     const k = layout(b, p, dog, n, hut);
     if (!k) { b.message('error', 'No rafter carries this snow over this width: choose a narrower run.'); b.abort(); return; }
