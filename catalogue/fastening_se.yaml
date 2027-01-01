@@ -560,6 +560,10 @@ hardware:   # Byggmax 2026-11-30 (krok-och-ogla, katting, vinkeljarn); "från" p
   spinAxle: {name: "Threaded rod M12 × 200 mm with four lock nuts and two washers Ø36", name_sv: "Gängstång M12 × 200 mm med fyra låsmuttrar och två brickor Ø36", price_st: 59, remark: "estimate 2027-01-01; sawn from 1 m"}
   steelRod6: {name: "Round steel rod Ø6 mm, 1 m", name_sv: "Rundstång stål Ø6 mm, 1 m", price_st: 35, remark: "estimate 2027-01-01"}
   potBurner: {name: "Gas burner 7–8 kW, cast iron, for large pans, with flame failure device, hose and regulator", name_sv: "Gasbrännare 7–8 kW i gjutjärn för stora grytor, med tändsäkring, slang och regulator", price_st: 1499, remark: "Bauhaus 2027-01-01: Hot Wok 7 kW cast iron 1499 kr; simpler ring burners cost less"}
+  zincSheet: {name: "Galvanised steel sheet 0.5–0.6 mm, flat, per m²", name_sv: "Slät förzinkad plåt 0,5–0,6 mm per m²", price_st: 199, remark: "estimate 2027-01-01"}
+  steelEdge: {name: "Galvanised steel corner strip 20 × 20 mm, per m", name_sv: "Hörnlist förzinkad plåt 20 × 20 mm per m", price_st: 29, remark: "estimate 2027-01-01"}
+  treadleLink: {name: "Galvanised flat steel strip 20 × 3 mm with two bolts M6, washers and lock nuts", name_sv: "Förzinkat plattstål 20 × 3 mm med två bultar M6, brickor och låsmuttrar", price_st: 29, remark: "estimate 2027-01-01; drill the holes yourself"}
+  lidWeight: {name: "Flat steel bar 50 × 10 mm, 260 mm (1 kg)", name_sv: "Plattstål 50 × 10 mm, 260 mm (1 kg)", price_st: 39, remark: "estimate 2027-01-01 (steel merchant); saw it to the weight needed"}
 
 other:
   glueLine_outside: {name: "Exterior wood glue D3", content_ml: 750, price: 79.95, ml_per_connection: 5}
