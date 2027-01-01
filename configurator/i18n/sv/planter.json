@@ -1,5 +1,6 @@
 {"Number of board rows":"Antal brädrader",
 "Bottom slat under wet soil":"Bottenribba under våt jord",
+"A raised planter needs at least {0} rows of boards: with {1} row there is no room for soil. {2} rows used.":"En odlingslåda på ben behöver minst {0} brädrader: med {1} rad finns ingen plats för jord. {2} rader används.",
 "Check for square with the diagonals.":"Kontrollera vinkeln med diagonalerna.",
 "EPDM {0} mm from {1} strip {2} × {3} mm round the walls (overlap {4} mm at a corner), open bottom":"EPDM {0} mm av {1} remsa {2} × {3} mm runt väggarna (överlapp {4} mm i ett hörn), öppen botten",
 "EPDM liner in one piece, corners folded, fixed under the rim: the wood stays dry":"EPDM-duk i ett stycke, hörnen vikta, fäst under kanten: träet håller sig torrt",

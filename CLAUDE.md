@@ -29,7 +29,8 @@ same result (`configurator/js/app/migrate.js`, `tests/links.test.mjs`). Never ed
    impossible geometry (legs through a seat, chains through boards, overlap). Strength, deflection, tipping and edge
    distances are checked (`analysis/`, `b.bending`, `b.tilt`).
 4. **Boards fill the face completely**: whole boards, the last one ripped (`distributeBoards`, `distribution`); never an
-   empty strip or a shelf that stops short of the wall. Shelves, doors and rungs evenly spaced; one shelf goes in the middle.
+   empty strip, a shelf that stops short of the wall, or a lower shelf that stops at the legs (an end board between them, up to
+   the end rail). Shelves, doors and rungs evenly spaced; one shelf goes in the middle.
 5. **A setting that does not fit** is adjusted with `b.adjusted(text)` (yellow) or rejected in red, never silently. Limits
    keep the choices useful (door width 350–1000 mm, so 3 and 4 doors fit on 3 m).
 6. **Can be made at home**: DIY-store materials and ordinary tools (cordless drill, mitre, circular/table saw, router); no
@@ -68,6 +69,8 @@ Check them before you deliver a design. `[auto]` = checked by `analysis/verify.j
 - [auto] **No screw heads in visible faces** (top of tops, seats, armrests, shelves; front of backrests): screw from the
   hidden side, point ≥ 5 mm below the face. Give visible parts `visible: 'upper' | 'front'` (`top.js` and `lid.js` do it
   themselves); without it a face does not count as visible.
+- **One fastener is a hinge**: a cleat that cantilevers past its stile, or a leg on one bolt, gets a second screw as far away as the
+  timber allows (ladder shelf, middle legs of the lounge bench). Dowels, blind holes and screws in the steps are those of the model.
 - **Corner cleats instead of visible screws or pocket holes**; cleats not visible on a bottom or shelf. Exception: sheet
   kitchen cabinets may have pocket holes + glue in hidden sides only (underside of bottom and fixed shelves, top of rails);
   the underside of a wall cabinet and the fronts stay dowelled. Dowels remain a choice.

@@ -245,9 +245,10 @@ function solidCarcass(c) {
       }
       continue;
     }
+    const wk = Math.min(43, Math.floor(X - ps - 1));     // narrow cabinet: the two blocks ripped, so they fit side by side
     for (const sx of [-1, 1]) {
-      const xk = sx < 0 ? -X + ps : X - ps - 43;
-      cornerBlock(A, { from: [xk, yk, zr0], to: [xk + 43, yk + 21, zbot], size: '21x43', targets: [{ dir: [sx, 0, 0], thickness: ps, label: 'bottom rail–upright' }, { dir: [0, -sy, 0], thickness: 21, label: 'block–bottom rail' }] });
+      const xk = sx < 0 ? -X + ps : X - ps - wk;
+      cornerBlock(A, { from: [xk, yk, zr0], to: [xk + wk, yk + 21, zbot], size: '21x43', extra: wk < 43 ? { rip: wk, ripCuts: 1 } : {}, targets: [{ dir: [sx, 0, 0], thickness: ps, label: 'bottom rail–upright' }, { dir: [0, -sy, 0], thickness: 21, label: 'block–bottom rail' }] });
     }
   }
   if (c.nDowel) b.article('woodDowel', c.nDowel, 'dowels Ø8 × 50 lower rail–upright (fluted, with wood glue)');
@@ -272,8 +273,10 @@ function solidCarcass(c) {
   for (const xm of cross) {
     A.block('Lower cross rail', '21x69', [xm - 10.5, yv + 21, zr0], [xm + 10.5, ya - 21, zbot]);
     const sx = xm > 0 ? -1 : 1;                         // block on the inside of the rail
-    const xk = sx > 0 ? xm + 10.5 : xm - 10.5 - 43;
-    for (const [yk, dy] of [[yv + 21, -1], [ya - 42, 1]]) cornerBlock(A, { from: [xk, yk, zr0], to: [xk + 43, yk + 21, zbot], size: '21x43', targets: [{ dir: [0, dy, 0], thickness: 21, label: 'cross rail–bottom rail' }, { dir: [-sx, 0, 0], thickness: 21, label: 'block–cross rail' }] });
+    // two rails close together with their blocks facing each other (narrow cabinet): both blocks ripped
+    const facing = cross.filter((q) => (q - xm) * sx > 0 && (q > 0) !== (xm > 0)).map((q) => Math.floor((Math.abs(q - xm) - 21) / 2 - 1));
+    const wk = Math.min(43, ...facing), xk = sx > 0 ? xm + 10.5 : xm - 10.5 - wk;
+    for (const [yk, dy] of [[yv + 21, -1], [ya - 42, 1]]) cornerBlock(A, { from: [xk, yk, zr0], to: [xk + wk, yk + 21, zbot], size: '21x43', extra: wk < 43 ? { rip: wk, ripCuts: 1 } : {}, targets: [{ dir: [0, dy, 0], thickness: 21, label: 'cross rail–bottom rail' }, { dir: [-sx, 0, 0], thickness: 21, label: 'block–cross rail' }] });
   }
 }
 

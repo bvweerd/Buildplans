@@ -1,5 +1,6 @@
 {"Number of board rows":"Aantal plankrijen",
 "Bottom slat under wet soil":"Bodemlat onder natte aarde",
+"A raised planter needs at least {0} rows of boards: with {1} row there is no room for soil. {2} rows used.":"Een plantenbak op poten heeft minstens {0} rijen planken nodig: met {1} rij is er geen ruimte voor aarde. {2} rijen gebruikt.",
 "Check for square with the diagonals.":"Controleer haaksheid met de diagonalen.",
 "EPDM {0} mm from {1} strip {2} × {3} mm round the walls (overlap {4} mm at a corner), open bottom":"EPDM {0} mm uit {1} strook {2} × {3} mm rondom de wanden (overlap {4} mm op een hoek), bodem open",
 "EPDM liner in one piece, corners folded, fixed under the rim: the wood stays dry":"EPDM-folie uit één stuk, hoeken gevouwen, onder de rand vastgezet: het hout blijft droog",

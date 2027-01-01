@@ -39,6 +39,8 @@ export default {
     }
     const { t, w } = parseSize(p.board);
     const { t: pp } = parseSize(p.post);
+    // the slatted bottom takes 73 mm: one row leaves no room for soil, nor for the blocks under the capping board
+    if (p.raised && p.rows < 2) { b.adjusted('A raised planter needs at least 2 rows of boards: with 1 row there is no room for soil. 2 rows used.'); p = { ...p, rows: 2 }; }
     const L = p.length, B = p.width;
     const hb = p.rows * w;                          // height of the box
     const H = p.raised ? Math.max(p.workHeight, hb + 250) : hb;
@@ -126,7 +128,7 @@ function cornerLathsAndEdge(p, b, k) {
     // fixed from the inside: per post a corner block next to it, against the wall and under the capping board (screwed into the post and up
     // into the board; no screws in the top of the board)
     const A = axes(b);
-    const hK = Math.max(30, Math.min(70, H - z0 - 45 - 28 - 5));   // low box: keep the block above the bottom slats
+    const hK = p.raised ? Math.min(70, H - z0 - 45 - 28 - 5) : Math.max(30, Math.min(70, H - 78));   // low box: keep the block above the bottom slats
     const cleat = (from, to, dirPost) => cornerBlock(A, { from: [from[0], from[1], H - hK], to, size: '45x45', targets: [{ dir: dirPost, thickness: pp, label: 'block–post' }, { dir: [0, 0, 1], thickness: 28, label: 'block–capping rim' }] });
     for (const sy of [1, -1]) for (const x0 of [-xi, xi - pp, ...xsMid]) {              // long walls
       const toward = x0 + pp + 45 <= xi - pp - 2 ? 1 : -1, xk = toward > 0 ? x0 + pp : x0 - 45;

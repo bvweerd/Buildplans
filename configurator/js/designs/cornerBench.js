@@ -174,6 +174,8 @@ function makeSeatFrame(p, b, k) {
     const dv0 = vSupport !== null ? vSupport + 45 : v0 + 45;
     // no cross rails under lids: every lid lies with its ledges on the support lath and the lowered front
     if (!dk) for (const uc of ucs) rail(A, { name: 'Cross rail', size: REG70, from: [uc - 22.5, dv0, zr1 - 70], to: [uc + 22.5, v1 - 115, zr1], along: 'v', ends: [[v1 - 70, -1], [vSupport !== null ? vSupport : v0, 1]], zs: zs70, ...T, label: 'rail–cross rail' });
+    // a middle post stands against its cross rail: two screws, otherwise the short rear post can turn on its one bolt
+    if (!dk) for (const [pa] of between) for (const v of [v0 + 60, v0 + 100]) b.screw({ pos: P(sw, pa - 45, v, zr1 - 18), dir: R(sw, 1, 0, 0), through: 45, receive: 70, insertion: 35, type: 'structuralScrew5', label: 'cross rail–post' });
     if (vSupport !== null) {
       // continuous corner cleat behind the (high) support rail, flush at the top: the fixed rear seat board is screwed through it from
       // below, so no long screw through the support rail (fit it after the cross rails)
@@ -435,7 +437,12 @@ function flanksBuildUp(p, b, k) {
         return;
       }
       if (stack.length === 1 && t <= 45) {
-        for (const z of [z0, zr1 - 100]) screw(sw, [a - t, v, z], [1, 0, 0], { through: t, receive: c - a, insertion: 45, type: screwType(t + 45, true), label: 'wall–seat frame (from inside)' });
+        // two screws side by side per height, each pair well inside one wall board (not in a seam), with the back of the wall free
+        for (const z of [z0, zr1 - 100]) {
+          const wall = support(P(sw, a - 5, v, z), []) ?? stack[0].d, [l, h] = ext(sw, wall, 'z'), zs = Math.max(l + 20, Math.min(z, h - 20));
+          const dv = [15, 10, 5].find((q) => [-q, q].every((e) => v + e >= va + 15 && v + e <= vc - 15 && support(P(sw, a - 5, v + e, zs), []) === wall && !support(P(sw, a - t - 5, v + e, zs), []))) ?? 0;
+          for (const e of dv ? [-dv, dv] : [0]) screw(sw, [a - t, v + e, zs], [1, 0, 0], { through: t, receive: c - a, insertion: 45, type: screwType(t + 45, true), label: 'wall–seat frame (from inside)' });
+        }
         return;
       }
     }

@@ -275,7 +275,7 @@ function topFasten(p, b, preset, k) {
 
 /** Bottom shelf. */
 function lowerBoard(p, b, preset, k) {
-  const { outside, lathLower, ly, withLower, px, railLower, recess, xo, yo, apron, zrLower } = k;
+  const { outside, lathLower, ly, withLower, px, py, railLower, recess, xo, yo, apron, zrLower } = k;
   if (withLower) lowerBoard();
   function lowerBoard() {
     const rail = railLower, lath = lathLower, zr = zrLower;
@@ -295,6 +295,13 @@ function lowerBoard(p, b, preset, k) {
       const x0 = -insideX / 2 + i * (wl + sp) + (n === 1 ? (insideX - wl) / 2 : 0);
       b.block({ name: 'Lower shelf slat', visible: 'upper', section: lath, groups: groupsLath, rip: wl < ws - 0.01 ? wl : undefined, ripCuts: 1, min: [x0, -ly2 / 2, zTop], max: [x0 + wl, ly2 / 2, zTop + ts] });
       for (const s2 of [1, -1]) b.screw({ fromRear: true, pos: [x0 + wl / 2, s2 * (ly2 / 2 - parseSize(rail).t / 2), zTop + ts], dir: [0, 0, -1], through: ts, receive: wr, type: outside ? 'deckScrew' : 'woodScrew', label: 'lower shelf–bottom rail' });
+    }
+    // the shelf runs on between the legs up to the short bottom rails: one narrow board at each end, on the rail and its corner blocks
+    const { t: tr } = parseSize(rail), rr = Math.max(0, Math.min(recess, Math.min(px, py) - tr)), xa = insideX / 2 + g, xb = xo - rr, we = xb - xa, hy = ly / 2 - 2;
+    if (n >= 1 && we >= tr) for (const s of [-1, 1]) {
+      b.block({ name: 'Lower shelf end board', visible: 'upper', section: lath, groups: groupsLath, rip: we < ws - 0.01 ? we : undefined, ripCuts: 1, min: [s > 0 ? xa : -xb, -hy, zTop], max: [s > 0 ? xb : -xa, hy, zTop + ts], remark: 'between the legs, on the short bottom rail' });
+      const m = Math.max(hy * 0.5, hy - 70), ns = Math.max(2, Math.ceil((2 * m) / 300) + 1);
+      for (let i = 0; i < ns; i++) b.screw({ fromRear: true, pos: [s * (xb - tr / 2), -m + (2 * m * i) / (ns - 1), zTop + ts], dir: [0, 0, -1], through: ts, receive: wr, type: outside ? 'deckScrew' : 'woodScrew', label: 'lower shelf–bottom rail' });
     }
     if (n > 1 && sp > 40) b.message('info', `Gap between the lower laths is ${Math.round(sp)} mm.`);
     if (n >= 1) b.bending({ name: 'Lower shelf slat', L: ly, t: ts, w: wl, n: 1, P: 300 });

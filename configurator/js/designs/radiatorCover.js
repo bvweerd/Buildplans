@@ -57,10 +57,11 @@ function rail(b, A, name, size, from, to, along) {
 
 /** Upright slats in front of rails: evenly spaced over [a, c], from inside through every rail. */
 function slats(b, { at, size, a, c, gap, z0, z1, rails, screw }) {
-  const { w } = parseSize(size), n = Math.max(1, Math.round((c - a - gap) / (w + gap))), g = (c - a - n * w) / (n + 1);
+  const full = parseSize(size).w, w = Math.min(full, c - a - 6), rip = w < full ? { rip: w, ripCuts: 1 } : {};   // narrow side: one ripped slat
+  const n = Math.max(1, Math.round((c - a - gap) / (w + gap))), g = (c - a - n * w) / (n + 1);
   for (let i = 0; i < n; i++) {
     const m = a + g + i * (w + g) + w / 2;
-    at(m - w / 2, m + w / 2, z0, z1);
+    at(m - w / 2, m + w / 2, z0, z1, rip);
     for (const z of rails) for (const dz of [-16, 16]) screw(m, z + dz);
   }
   return { n, g };
@@ -76,7 +77,7 @@ function front(b, k) {
   rail(b, A, 'Front head rail', head, [-xi, yF, zHead], [xi, yF + POST, zP], 'x');
   k.front = slats(b, {
     size: p.slat, a: -xi, c: xi, gap: p.slatGap, z0: zb, z1: zS, rails: rows.map((z) => z + 34.5),
-    at: (a, c, z0, z1) => A.block('Slat', p.slat, [a, yF, z0], [c, yr, z1], { visible: 'front' }),
+    at: (a, c, z0, z1, rip) => A.block('Slat', p.slat, [a, yF, z0], [c, yr, z1], { visible: 'front', ...rip }),
     screw: (x, z) => A.screw([x, yr + 21, z], [0, -1, 0], { through: 21, receive: ts, insertion: ts - 6, type: 'woodScrew', label: 'rail–slat (from behind)' }),
   });
   b.end();
@@ -93,7 +94,7 @@ function side(b, k, s) {
     for (const z of rows) rail(b, A, 'Side rail', '21x69', [xr, ya, z], [xr + 21, yc, z + 69], 'y');
     if (!open) slats(b, {
       size: p.slat, a: ya, c: yc, gap: p.slatGap, z0: zb, z1: zS, rails: rows.map((z) => z + 34.5),
-      at: (a, c, z0, z1) => A.block('Side slat', p.slat, s > 0 ? [X - ts, a, z0] : [-X, a, z0], s > 0 ? [X, c, z1] : [-X + ts, c, z1], { visible: 'front' }),
+      at: (a, c, z0, z1, rip) => A.block('Side slat', p.slat, s > 0 ? [X - ts, a, z0] : [-X, a, z0], s > 0 ? [X, c, z1] : [-X + ts, c, z1], { visible: 'front', ...rip }),
       screw: (y, z) => A.screw([s > 0 ? xr : xr + 21, y, z], [s, 0, 0], { through: 21, receive: ts, insertion: ts - 6, type: 'woodScrew', label: 'rail–slat (from behind)' }),
     });
   } else for (const z of rows) rail(b, A, 'Side rail', '21x69', [xr, ya, z], [xr + 21, yc, z + 69], 'y');

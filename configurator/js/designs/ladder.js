@@ -45,7 +45,8 @@ function buildLadder(p, b, preset) {
   }
   // top rail at the rear against the wall
   const zBR = H - 80;
-  const br = rung ? '21x43' : '21x69';
+  const treated = outside && p.material === 'treated';         // no thin planed pine in treated timber: thicker sections
+  const br = rung ? '21x43' : treated ? '28x70' : '21x69';
   const { t: tbr, w: wbr } = parseSize(br);
   // top rail inside the stile at its lowest point (the stile leans to the rear)
   const yBR = yA(zBR) - 2;
@@ -76,16 +77,17 @@ function buildLadder(p, b, preset) {
     b.bending({ name: 'Rung (wet towels, 5 kg)', L: 2 * xi, t: 27, w: 27, round: true, n: 1, P: 50 });
   } else {
     const { t: tp, w: wp } = parseSize(p.board);
-    const kl = '21x43', { t: tk, w: wk } = parseSize(kl);
+    const kl = treated ? '28x45' : '21x43', { t: tk, w: wk } = parseSize(kl);
     for (const [iz, z] of zs.entries()) {
       b.begin(`Shelf ${iz + 1} (from the bottom)`, 'boards on two blocks; blocks against the stiles');
       // cleat on the inside of each stile, within the range of the stile at that height, from the front of the stile to the wall; fixed in
       // the part that lies against the stile
-      const za = z - wk, ya0 = yV(z) + 3, ya1 = -5, yStile = (yV(z) + yA(za)) / 2;
+      const za = z - wk, ya0 = yV(z) + 3, ya1 = -5, yStile = (yV(z) + yA(za)) / 2, dyS = Math.max(12, (yA(za) - yV(z)) / 2 - 15);
       for (const s of [1, -1]) {
         const x0 = s > 0 ? xi - tk : -xi;
         b.block({ name: 'Small block', section: kl, groups: outside ? ['pressureTreated', 'deckingBoards', 'planed'] : ['planed'], min: [x0, ya0, za], max: [x0 + tk, ya1, z] });
-        b.screw({ pos: [s > 0 ? x0 : x0 + tk, yStile, za + wk / 2], dir: [s, 0, 0], through: tk, receive: ts, type: outside ? 'structuralScrew5' : 'woodScrew', label: 'small block–stile (+ glue)' });
+        // the block cantilevers to the wall: two screws as far apart as the stile allows, so it cannot turn like a hinge
+        for (const e of [-1, 1]) b.screw({ pos: [s > 0 ? x0 : x0 + tk, yStile + e * dyS, za + wk / 2], dir: [s, 0, 0], through: tk, receive: ts, type: outside ? 'structuralScrew5' : 'woodScrew', label: 'small block–stile (+ glue)' });
         b.glue(1);
       }
       // shelves from the front of the stile to the wall
@@ -120,7 +122,7 @@ function buildLadder(p, b, preset) {
   b.infoLine('Outside dimension (W × D × H)', `${Bw} × ${Math.round(-yV(0))} × ${H} mm`);
 
   b.step('Cut the stiles with both ends parallel at the angle (cut one, use that as a template).');
-  b.step(rung ? 'Drill holes in the stiles for the rungs (Ø4, screw from outside into the end of the round rod) and glue.' : 'Glue and screw the blocks to the inside of the stiles, measured level (the stiles are angled!).');
+  b.step(rung ? 'Drill holes Ø27 in the inside of the stiles for the rungs, not right through, and glue the rungs in.' : 'Glue and screw the blocks to the inside of the stiles, measured level (the stiles are angled!).');
   b.step('Join the stiles with the top rail and check that the ladder is not skewed.');
   if (!rung) b.step('Lay the shelves on the blocks and screw them on.');
   b.step('Set the ladder against the wall and fix the top.');
