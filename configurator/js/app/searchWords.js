@@ -268,6 +268,7 @@ export const SEARCH_WORDS = {
   exteriorDoor: { en: 'exterior door with frame for a shed', nl: 'buitendeur met kozijn, schuurdeur, deur, schuur, berging', sv: 'ytterdörr med karm, förrådsdörr, bod' },
   window: { en: 'window with frame', nl: 'raam met kozijn, venster', sv: 'fönster med karm' },
   babyCot: { en: 'cot or playpen, baby bed, crib, cot, playpen, nursery', nl: 'ledikant of box, babybed, kinderbed, babybox, kinderbox, wieg', sv: 'spjälsäng eller lekhage, babysäng, barnsäng, lekhage, hage' },
+  breadTable: { en: "baker's table with proofing cupboard, bread table, kneading table, baking, proofer, flour bin", nl: 'bakkerstafel met rijskast, broodtafel, kneedtafel, bakken, rijskast, meelbak', sv: 'bakbord med jässkåp, bakbänk, baka, bröd, jäslåda, mjöllår' },
   stairGate: { en: 'stair gate for children and dogs, baby gate, safety gate, dog gate, child barrier', nl: 'traphekje voor kinderen en honden, traphek, kinderhekje, veiligheidshek, hondenhek', sv: 'trappgrind för barn och hund, barngrind, säkerhetsgrind, hundgrind' },
   slidingDoor: { en: 'sliding door on a rail, barn door', nl: 'schuifdeur aan een rail, loftdeur', sv: 'skjutdörr på skena, loftdörr, ladudörr' },
   garageDoors: { en: 'garage doors, pair side-hung, barn doors, carriage doors, double gate', nl: 'garagedeuren, paar, draaiend, schuurdeuren, openslaande deuren, staldeuren', sv: 'slagportar till garage, par, garageportar, ladudörrar, pardörrar' },

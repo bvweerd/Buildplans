@@ -13,6 +13,7 @@ import wormBin from './wormBin.js';
 import brooder from './brooder.js';
 import incubator from './incubator.js';
 import butcherTable from './butcherTable.js';
+import breadTable from './breadTable.js';
 import poultryTable from './poultryTable.js';
 import fruitPress from './fruitPress.js';
 import fruitMill from './fruitMill.js';
@@ -43,4 +44,4 @@ import batteryCabinet from './batteryCabinet.js';
 import compostToilet from './compostToilet.js';
 import rootCellar from './rootCellar.js';
 
-export const designs = [oilPress, milkingStand, sheepHandling, hayBox, jarShelf, wormBin, brooder, incubator, butcherTable, poultryTable, fruitPress, fruitMill, threshingBox, winnower, threshingMachine, grainDryer, grainMill, seedDrill, wheelHoe, butterChurn, rootCutter, uncappingTable, honeyExtractor, compostSieve, feedTrough, solarDryer, smoker, chickenTractor, pigHouse, rainTower, solarCollector, batteryCabinet, compostToilet, rootCellar, sandFilter, loom, spinningWheel, preservingStation, feedSilo, grainDehuller, potatoFork, kindlingSplitter, horseStable];
+export const designs = [oilPress, milkingStand, sheepHandling, hayBox, jarShelf, wormBin, brooder, incubator, butcherTable, breadTable, poultryTable, fruitPress, fruitMill, threshingBox, winnower, threshingMachine, grainDryer, grainMill, seedDrill, wheelHoe, butterChurn, rootCutter, uncappingTable, honeyExtractor, compostSieve, feedTrough, solarDryer, smoker, chickenTractor, pigHouse, rainTower, solarCollector, batteryCabinet, compostToilet, rootCellar, sandFilter, loom, spinningWheel, preservingStation, feedSilo, grainDehuller, potatoFork, kindlingSplitter, horseStable];
