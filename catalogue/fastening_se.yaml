@@ -174,6 +174,7 @@ hardware:   # Byggmax 2026-11-30 (krok-och-ogla, katting, vinkeljarn); "från" p
   acousticCloth: {name: "Acoustic cloth, black, open weave, fire class B-s1,d0, per m²", name_sv: "Akustiktyg svart per m²", price_st: 69, remark: "estimate, no shop price looked up"}
   # small hardware (groups 1/2) – indicative prices Byggmax/Clas Ohlson 2026-12
   gnPan:       {name: "Stainless steel pan GN 1/2, 100 mm deep", name_sv: "Kantin GN 1/2 djup 100 mm, rostfri", price_st: 99, remark: "estimate, no shop price looked up (restaurant supplier or kitchen shop)"}
+  liftOffHingeSmall: {name: "Lift-off furniture hinge 60 mm, bent leaf, each", name_sv: "Lyftgångjärn för möbel 60 mm, styck", price_st: 39, remark: "estimate 2026-12-31, no shop price looked up"}
   woodKnob:    {name: "Wooden knob Ø40 with screw from behind", name_sv: "Träknopp Ø40 med skruv", price_st: 25, remark: "estimate, no shop price looked up"}
   pivotPin:    {name: "Steel dowel Ø6 × 40, pivot of a small door", name_sv: "Cylindrisk pinne 6 × 40 mm, stål", price_st: 3, remark: "estimate, no shop price looked up"}
   magnetCatchSmall: {name: "Magnetic door catch, 2 kg, in a closed housing", name_sv: "Magnetlås 2 kg", price_st: 19, remark: "estimate, no shop price looked up"}
@@ -276,6 +277,7 @@ hardware:   # Byggmax 2026-11-30 (krok-och-ogla, katting, vinkeljarn); "från" p
   fenceStaples:  {name: "Barbed fence staples 4 × 40 mm, galvanised, box ± 2 kg (300 pcs)", name_sv: "Stängselkrampa / märla 4x40 mm, 2 kg", price_st: 199, remark: "estimate, no shop price looked up; not driven fully home, so the wire can move"}
   dogCushion: {name: "Dog cushion with washable cover (about the size of the bed)", name_sv: "Hundbädd / madrass med avtagbart överdrag", price_st: 299, remark: "estimate 2026-12-27; prices differ much with size and filling"}
   weldedMesh: {name: "Welded mesh, hot-dip galvanised, mesh 19 × 19 mm, wire 1.45 mm, roll 1 m wide, per m²", name_sv: "Svetsat nät varmförzinkat 19×19×1,45 mm per m²", price_st: 65, remark: "estimate 2026-12-27; check in the shop (farm supplier)"}
+  fenceMesh: {name: "Welded fence mesh for dogs, hot-dip galvanised, mesh 50 × 100 mm, wire at least 2 mm, roll 1.8 m wide, per m²", name_sv: "Svetsat stängselnät varmförzinkat 50×100 mm, höjd 1,8 m, per m²", price_st: 45, remark: "Bauhaus 2026-12-31: 2 039 kr for a roll of 1.8 × 25 m; check the wire thickness in the shop"}
   meshPin: {name: "Ground peg for mesh, galvanised", name_sv: "Markpinne / najpinne förzinkad", price_st: 5, remark: "estimate 2026-12-27"}
   roofSheet: {name: "Profiled steel roof sheet TP20, coated, per m²", name_sv: "Takplåt TP20 lackerad per m²", price_st: 139, remark: "estimate 2026-12-27; cut to length at the dealer"}
   roofSheetScrew: {name: "Roof sheet screws with sealing washer 4.8 × 35, 100 pcs", name_sv: "Plåtskruv med tätbricka 4,8×35, 100 st", price_st: 149, remark: "estimate 2026-12-27"}
@@ -564,6 +566,8 @@ hardware:   # Byggmax 2026-11-30 (krok-och-ogla, katting, vinkeljarn); "från" p
   steelEdge: {name: "Galvanised steel corner strip 20 × 20 mm, per m", name_sv: "Hörnlist förzinkad plåt 20 × 20 mm per m", price_st: 29, remark: "estimate 2027-01-01"}
   treadleLink: {name: "Galvanised flat steel strip 20 × 3 mm with two bolts M6, washers and lock nuts", name_sv: "Förzinkat plattstål 20 × 3 mm med två bultar M6, brickor och låsmuttrar", price_st: 29, remark: "estimate 2027-01-01; drill the holes yourself"}
   lidWeight: {name: "Flat steel bar 50 × 10 mm, 260 mm (1 kg)", name_sv: "Plattstål 50 × 10 mm, 260 mm (1 kg)", price_st: 39, remark: "estimate 2027-01-01 (steel merchant); saw it to the weight needed"}
+  closetRod: {name: "Wardrobe rod, steel tube Ø25 mm, chromed, 2 m", name_sv: "Garderobsstång 25x2000 mm krom", price_st: 149, remark: "Bauhaus 2027-01-01 (Suki 149 kr); Hornbach white 125 kr"}
+  rodHolder: {unit: pair, name: "Holder for a wardrobe rod Ø25 mm, pair", name_sv: "Rörhållare 25 mm, par", price_st: 115, remark: "Bygghemma 2027-01-01 (Habo 758 S, 2-pack 115 kr)"}
 
 other:
   glueLine_outside: {name: "Exterior wood glue D3", content_ml: 750, price: 79.95, ml_per_connection: 5}
