@@ -2,7 +2,6 @@
 "Width of the steps":"Trappstegens bredd",
 "drive it {0} mm into the ground":"slå ner den {0} mm i marken",
 "Cheek":"Sidostycke",
-"adult of {0} kg":"vuxen på {0} kg",
 "on geotextile":"på geotextil",
 "cheek":"sidostycke",
 "Dust box cheek":"Dammlådans sida",
@@ -12,7 +11,6 @@
 "pre-drill Ø{0} in end grain – back rail–post, bottom rail–cheek (from below)":"förborra Ø{0} vid ändträ – bakregel–stolpe, underregel–sidostycke (underifrån)",
 "Cheek cleat":"Sidostyckets list",
 "Tray cheek":"Fackets sidostycke",
-"adult of {0} kg on {1} slats":"vuxen på {0} kg på {1} ribbor",
 "cheek cleat":"sidostyckets list",
 "Adjust the lowest step in the ground, not the ones above it.":"Justera det lägsta steget i marken, inte stegen ovanför.",
 "adult of {0} kg stepping on its edge":"vuxen på {0} kg som trampar på kanten",
@@ -46,4 +44,5 @@
 "Only {0} mm of tread":"Bara {0} mm stegdjup",
 "risers of {0} mm and treads of {1} mm.":"steghöjder på {0} mm och stegdjup på {1} mm.",
 "Steps of treated boards filled with gravel, each frame standing on the one below.":"Steg av impregnerade brädor fyllda med grus, där varje ram står på den under.",
-"too steep to walk down safely.":"för brant att gå ner säkert."}
+"too steep to walk down safely.":"för brant att gå ner säkert.",
+"cheeks":"kinder"}

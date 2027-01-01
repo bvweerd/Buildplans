@@ -33,7 +33,7 @@ export function sawRows(res, cat) {
 export function purchaseRows(res, cat) {
   const r = [['Category', 'Item', 'Swedish', 'Qty', 'Buy', 'Price (SEK)'].map((k) => t(k))];
   for (const s of res.cutPlan.sections) for (const i of s.purchase) r.push([t(cat.isSteel(s.group) ? 'Steel' : 'Timber'), `${s.section} ${short(t(cat.nameGroup(s.group)))} ${i.length} mm${i.short ? ` (${t('short length')})` : ''}`, cat.group(s.group)?.name_sv, i.count, `${i.count} x ${i.length}`, Math.round(i.count * i.length / 1000 * i.pricePerM)]);
-  for (const p of res.cutPlan.sheets.filter((x) => !x.error)) r.push([t('Sheet'), `${p.thickness}x${p.format?.b}x${p.format?.l}`, cat.sheet(p.kind)?.name_sv, p.count, p.count, p.price]);
+  for (const p of res.cutPlan.sheets.filter((x) => !x.error && x.count)) r.push([t('Sheet'), `${p.thickness}x${p.format?.b}x${p.format?.l}`, cat.sheet(p.kind)?.name_sv, p.count, p.count, p.price]);
   for (const b of res.fastening) r.push([t('Fasteners'), `${t(b.name)} ${t(b.mat)}`, b.sv, b.count, t(b.buying), b.price]);
   for (const a of res.finish.lines) r.push([t('Finish'), t(a.name), '', a.count, t(a.buying), a.price]);
   r.push([t('Total'), '', '', '', '', res.costs.total]);

@@ -4,6 +4,7 @@ import { buildSolid } from './cabinet.js';
 import { cornerBlock, panel } from '../blocks/basis.js';
 import { brace } from '../blocks/brace.js';
 import { finishParameter, number, sizeChoice } from '../blocks/parameters.js';
+import { handleParameter, pull } from '../blocks/pull.js';
 
 const RECESS = 25;                                          // shelves behind the ledges and braces of the doors (21)
 const HAT = 300;                                            // clear height above the hat shelf
@@ -26,6 +27,7 @@ export default {
     { id: 'underside', label: 'Bottom', group: 'Material', type: 'choice', defaultValue: 'plinth', options: [{ value: 'plinth', label: 'Plinth' }, { value: 'legs', label: 'Legs 45×45' }] },
     { id: 'legHeight', label: 'Leg length', group: 'Material', type: 'number', unit: 'mm', min: 60, max: 200, step: 10, defaultValue: 100, isVisible: (p) => p.underside === 'legs' },
     finishParameter('furnitureOil'),
+    handleParameter(),
   ],
   groups: () => ['structural', 'planed', 'dowelRod'],
   fixMat: () => 'galvanised',
@@ -85,7 +87,7 @@ function braceDoors(c) {
     const Ab = A.sub({ o: [0, yv, 0] });
     for (const i of [0, 1]) brace(Ab, { name: 'Door brace', size: '21x69', u0: left ? ka : kb, v0: zs[i] + 69, u1: left ? kb : ka, v1: zs[i + 1] });
     panel(A.sub({ o: [0, yv, 0], u: [1, 0, 0], v: [0, -1, 0] }), { name: 'Door board', size: '21x95', s: [zd0, zd1], r: [xa, xb], surface: 0, side: 1, direction: 'standing', distribution: 'equal', gap: 2, label: 'ledge–door board', filter: /Door (ledge|brace)/, extra: { remark: 'lightly chamfer the edges (V-groove)' }, visible: 'front' });
-    b.hardware({ id: 'barHandle320', pos: A.p(left ? xb - 45 : xa + 45, yv - 21, 1050), n: A.d(0, -1, 0), as: [0, 0, 1], size: [340, 12, 30], label: 'handle 320' });
+    pull(b, { pos: A.p(left ? xb - 45 : xa + 45, yv - 21, 1050), n: A.d(0, -1, 0), as: [0, 0, 1], long: true });
     b.end();
     for (const z of zs) b.hardware({ id: 'hinge75', leafId: asm, group: `door ${j + 1}`, pos: A.p(left ? xa + 20 : xb - 20, yv, z + 34.5), n: A.d(0, 1, 0), as: [0, 0, 1], size: [75, 35, 2], label: 'hinge 75', explanation: `door ${j + 1}: hinge ${left ? 'left' : 'right'}` });
     c.doorWidth = Math.max(c.doorWidth, xb - xa);

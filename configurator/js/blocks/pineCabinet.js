@@ -9,6 +9,7 @@ import { parseSize } from '../core/catalogue.js';
 import { screwType } from './parameters.js';
 import { WALLS } from './wallHanging.js';
 import { template } from '../language.js';
+import { pull } from './pull.js';
 
 export const T = 21, TB = 15;                                // boards of the carcass and doors; back boards
 export const PLINTH = 69;                                    // underside of the bottom above the floor
@@ -97,7 +98,7 @@ export function pineDoor(c, { xa, xb, za, zb, side, zLedges, xIn, zHandle, extra
   for (const { r, d } of list) fasten(b, { r0: r.a0, r1: r.a1, s0: za, s1: zb, rear: (s, x) => [x, yF + 6, s], rOf: (v) => v[0], except: [d], filter: /Door ledge/,
     place: (s, x) => b.screw({ pos: [x, yF + T, s], dir: [0, -1, 0], through: T, receive: T, insertion: 14, type: 'woodScrew', label: 'ledge–door (from inside)' }) });
   if (list.length > 1) b.glue(list.length - 1);
-  b.hardware({ id: 'barHandle', pos: [left ? xb - 40 : xa + 40, y0, zHandle], n: [0, -1, 0], as: [0, 0, 1], size: [180, 12, 30], label: 'handle 160' });
+  pull(b, { pos: [left ? xb - 40 : xa + 40, y0, zHandle], n: [0, -1, 0], as: [0, 0, 1] });
   extra?.();
   b.end();
   // cup hinges: cup Ø35 in the door, mounting plate on the side panel

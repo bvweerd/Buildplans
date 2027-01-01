@@ -10,6 +10,7 @@ import { roundShape } from '../../blocks/roundShape.js';
 import { WALLS, wallParameter } from '../../blocks/wallHanging.js';
 import { parseSize } from '../../core/catalogue.js';
 import { template } from '../../language.js';
+import { handleParameter } from '../../blocks/pull.js';
 
 const P = 45, LATH = 22, LAP = '22x95', GAP = 2;                           // posts; support laths, 45 high: two from one board; gap between the boards
 const FLOOR = 100, DIAGONAL = 300;                          // top of the lowest shelf; how far the runs stay out of the corner
@@ -43,6 +44,7 @@ export default {
     sizeChoice('board', 'Shelf boards', '22x120', ['22x120', '21x118']),
     wallParameter,
     finishParameter('none'),
+    handleParameter(undefined, { isVisible: (p) => p.drawerBays > 0 }),
   ],
   groups: () => ['structural', 'planed', 'panel'],
   fixMat: () => 'galvanised',

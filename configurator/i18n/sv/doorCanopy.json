@@ -42,7 +42,6 @@
 "two arms and a knee brace":"två armar och en snedsträva",
 "two posts at the front":"två stolpar framtill",
 "upstand behind the cladding":"uppvik bakom panelen",
-"front beam {0} × {1} × {2}":"frambalk {0} × {1} × {2}",
 "in the load-bearing studs of the house or in masonry":"i husets bärande reglar eller i murverk",
 "never only in the cladding":"aldrig bara i panelen",
 "post to front beam":"stolpe i frambalk",
@@ -54,4 +53,6 @@
 "plumb and {0}° in plan":"lodrätt och {0}° sett ovanifrån",
 "footings under the posts":"plintar under stolparna",
 "Height under the front beam":"Höjd under främre balken",
-"ledger to the wall":"väggbalk mot väggen"}
+"ledger to the wall":"väggbalk mot väggen",
+"all screws from the outside":"alla skruvar utifrån",
+"from the front edge":"från framkanten"}

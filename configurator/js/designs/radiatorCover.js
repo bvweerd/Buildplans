@@ -56,7 +56,7 @@ function rail(b, A, name, size, from, to, along) {
 }
 
 /** Upright slats in front of rails: evenly spaced over [a, c], from inside through every rail. */
-function slats(b, { at, size, a, c, gap, z0, z1, rails, screw }) {
+export function slats(b, { at, size, a, c, gap, z0, z1, rails, screw }) {
   const full = parseSize(size).w, w = Math.min(full, c - a - 6), rip = w < full ? { rip: w, ripCuts: 1 } : {};   // narrow side: one ripped slat
   const n = Math.max(1, Math.round((c - a - gap) / (w + gap))), g = (c - a - n * w) / (n + 1);
   for (let i = 0; i < n; i++) {

@@ -6,6 +6,7 @@ import { boxBoards } from '../../blocks/boardBox.js';
 import { tongueBoards } from '../../blocks/boarded.js';
 import { brace } from '../../blocks/brace.js';
 import { finishParameter, number } from '../../blocks/parameters.js';
+import { handleParameter, pull } from '../../blocks/pull.js';
 
 const P = 45, F = 70, T = 21, R = 22, RW = 95, LOW = 12, GAP = 4;       // posts, front boards, rails 22 × 95, play above the floor and between fronts
 const WHEEL = 75, BEAM = 45, LEDGE = 17, ROUGH = { groups: ['panel'] };     // LEDGE: how far a front lies over the post it shares
@@ -24,6 +25,7 @@ export default {
     { id: 'openEnd', label: 'High end stands free', group: 'Layout', type: 'tick', defaultValue: false, hint: 'boards on the end; without it the cupboard ends against a wall' },
     { ...boxBoards('only the shelves; sand them'), label: 'Shelf boards', defaultValue: '22x120' },
     finishParameter('none', { hint: 'the calculated amount covers all timber; painting only the front takes about a third' }),
+    handleParameter(),
   ],
   groups: () => ['structural', 'planed', 'tongueGroove', 'panel'],
   fixMat: () => 'galvanised',
@@ -93,7 +95,7 @@ function cart(c, { f0, f1, last }, i) {
   const mid = tall > 800 ? [[tall / 2 - 40, tall / 2 - 40 + RW]] : [];
   b.begin(`Front of unit ${i + 1}`, 'boards screwed on their rails from behind, before the posts come on');
   const f = front(c, { name: 'Front', u0: f0, u1: f1, r0, r1, levels: [[z0, z0 + RW], ...mid] });
-  b.hardware({ id: 'barHandle', pos: A.p((f0 + f1) / 2, -T, Math.min(top(f0) - 90, 850)), n: A.d(0, -1, 0), as: A.d(1, 0, 0), size: [180, 12, 30], label: 'handle 160' });
+  pull(b, { pos: A.p((f0 + f1) / 2, -T, Math.min(top(f0) - 90, 850)), n: A.d(0, -1, 0), as: A.d(1, 0, 0) });
   b.end();
   // beams on castors
   for (const v of [y0, y1 - RW]) {
@@ -261,7 +263,7 @@ function door(c, j) {
   }
   const zs = [165 + RW, ...(top(e) > 1500 ? [mid + RW + 60] : []), f.slope(e)[0] - 60];
   for (const z of zs) b.hardware({ id: 'cupHinge', leafId: asm, group: `door ${j + 1}`, pos: A.p(e, 37, z), n: A.d(-1, 0, 0), as: A.d(0, 1, 0), hingeAxis: [0, 0, 1], pin: A.p(f1, -T, 0), size: [50, 40, 12], label: 'hinge CLIP top BLUMOTION', explanation: 'mounting plate on the post, 37 mm from the front; cup Ø35 in the door board' });
-  b.hardware({ id: 'barHandle', pos: A.p(f0 + 50, -T, Math.min(1050, top(f0) - 200)), n: A.d(0, -1, 0), as: [0, 0, 1], size: [180, 12, 30], label: 'handle 160' });
+  pull(b, { pos: A.p(f0 + 50, -T, Math.min(1050, top(f0) - 200)), n: A.d(0, -1, 0), as: [0, 0, 1] });
   b.end();
 }
 

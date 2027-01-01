@@ -69,6 +69,7 @@
 "left in the front":"till vänster framtill",
 "right in the front":"till höger framtill",
 "against the house wall":"mot husväggen",
+"Move the house with a chain round both outer skids, empty and slowly, over level ground.":"Flytta huset tomt och långsamt över plan mark, med en kedja runt båda yttermedarna.",
 "Staple the mesh under it.":"Häfta nätet under.",
 "dry straw":"torr halm",
 "hay or straw":"hö eller halm",
@@ -83,4 +84,6 @@
 "Sleeping box end":"Sovlådans gavel",
 "Sleeping box long side":"Sovlådans långsida",
 "warmed":"uppvärmt",
-"clear of the wall":"fritt från väggen"}
+"clear of the wall":"fritt från väggen",
+"between the blankets":"mellan filtarna",
+"kg on skids":"kg på medar"}

@@ -21,6 +21,7 @@
 "plumb and {0}° in plan":"loodrecht en in bovenaanzicht {0}°",
 "Collar upstand (zinc)":"Opstand kraag (zink)",
 "At {0} mm height at most {1} rungs fit (at least {2} mm between them): {3} used.":"Bij {0} mm hoogte passen maximaal {1} sporten (minstens {2} mm ertussen): {3} gebruikt.",
+"pre-drill Ø{0} in end grain – ledge–lid board (from below), rung–ramp, side panel–support (from outside)":"voorboren Ø{0} bij kopse kant – klamp–dekselplank (van onderaf), sport–loopplank, zijwand–drager (van buiten)",
 "pre-drill Ø{0} in end grain – block–upright (corner block + glue), slat rail–side beam (+ glue), side beam–ladder stile (from inside), guard rail–ladder stile (from inside), small block–rung (corner block + glue), knee brace–upright":"voorboren Ø{0} bij kopse kant – klos–staander (hoekklos + lijm), latregel–zijbalk (+ lijm), zijbalk–ladderstijl (van binnenuit), valregel–ladderstijl (van binnenuit), klosje–sport (hoekklos + lijm), korbeel–staander",
 "zinc":"zink",
 "ramp rung":"klimlat",
@@ -153,4 +154,6 @@
 "from the wall side":"vanaf de muurkant",
 "s out and {0} s back":"s uit en {0} s terug",
 "for ponies":"voor pony's",
-"to practise":"om te oefenen"}
+"to practise":"om te oefenen",
+"holes ø{0} at {1} mm from both ends":"gaten ø{0} op {1} mm van beide uiteinden",
+"top of the frame":"bovenkant van het frame"}

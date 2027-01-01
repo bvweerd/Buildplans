@@ -8,6 +8,7 @@ import { parseSize } from '../core/catalogue.js';
 import { axes, cornerBlock } from '../blocks/basis.js';
 import { fits, furniture } from '../blocks/beam.js';
 import { rad } from '../core/geo.js';
+import { balance, carryInfo } from '../blocks/moving.js';
 import { WOOD_OUTSIDE, finishParameter, fixMatParameter, speciesParameter } from '../blocks/parameters.js';
 
 
@@ -149,6 +150,8 @@ export default {
     b.size('front', [-X - 45, 0, 0], [X + 45, 0, 0], 'h', 'lower', 0);
     b.infoLine('Position', p.stand === 'bench' ? '2 benches with backrest (15°)' : `picnic table: top ${Math.round(2 * Bp)} × ${2 * X} mm at ${zT} mm`);
     b.infoLine('Pivot point', `${Math.round(-P[0])} mm behind the front of the seat, ${Math.round(P[1])} mm high; rotation angle 105°`);
+    const all = balance(b);
+    carryInfo(b, { ...all, kg: all.kg / 2 }, 'Moving one bench');
     b.step('Cut all parts (cut-list). Folding arms: 2 holes for the ledge and the pivot hole exactly as in the drawing (use the first as a template).');
     b.step(`For each bench make two side frames (front leg, pivot post, rear leg, seat rail; carriage bolts) and join them with the long rails and corner blocks. Sink the nuts into the seat rails: the long rails lie against them.${middleBearer ? ' Screw a bearer between the long rails in the middle of each bench.' : ''} Screw the seat boards on from below.`);
     b.step('Table top: screw boards from below onto the ledges. Arm with 2 carriage bolts to the outer ledges.');

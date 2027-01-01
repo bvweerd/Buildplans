@@ -1,9 +1,8 @@
 // Strength of the log splitter at the full relief pressure. Everything that carries the splitting force keeps a factor of 2:
 // allowed is half the yield strength (S235), for welds half the design strength of EN 1993-1-8 (360 / 0.8 / 1.25 = 360 N/mm²).
 import { E_STEEL, FY } from '../../../core/steel.js';
+import { balance, liftAtGrip } from '../../../blocks/moving.js';
 import { beamOf } from '../../../blocks/steelFrame.js';
-import { volume } from '../../../core/geo.js';
-import { everyShapes, isWood } from '../../../core/model.js';
 import { AXIS, LUG, T, WEDGE, YL } from './sizes.js';
 
 export const HIGH = 150;                       // the log presses on the wedge at most this high on average (± Ø300)
@@ -13,13 +12,6 @@ const STEEL = FY.S235 / 2, WELD = 180, PIN = 650 / 2;
 function weldStress({ M, V, l, a, n = 2 }) {
   const across = (6 * M) / (n * a * l * l) / Math.SQRT2, along = V / (n * a * l);
   return Math.sqrt(across ** 2 + 3 * (across ** 2 + along ** 2));
-}
-
-/** Weight (kg) of what is modelled and its middle along x. */
-export function mass(b) {
-  let m = 0, mx = 0;
-  for (const d of everyShapes(b)) { const kg = isWood(d) ? volume(d) * 1e-9 * b.cat.density(d.group) : d.kg ?? 0; m += kg; mx += kg * d.middle[0]; }
-  return { m: m + 15, x: (mx + 15 * 450) / (m + 15) };       // 15 kg of oil in the tank
 }
 
 export function strength(k) {
@@ -43,7 +35,7 @@ export function strength(k) {
   // half of the log off centre: the sled wants to tip and hangs on three bolts M12 8.8 a side
   show('Bolts of the sled (factor 2)', (F * (HIGH - AXIS)) / 140 / 2 / 84, 640 / 2, 200);
 
-  const { m, x } = mass(b), mv = k.moving, arm = mv.grip - s.axle, lift = (m * (x - s.axle)) / arm, tube = beamOf(b, '40x40x3');
+  const mv = k.moving, all = balance(b, { extra: [{ kg: 15, at: [s.rear + 255, 0, 250] }] }), m = all.kg, lift = liftAtGrip(all, { axle: s.axle, grip: mv.grip }), tube = beamOf(b, '40x40x3');
   b.bending({ name: 'Steel axle Ø20 (moving over a bump)', L: mv.yw - 40 - YL - 5, t: 20, w: 20, round: true, P: (((m - lift) * 9.81) / 2) * 1.5, kind: 'cantilever', E: E_STEEL, fmd: FY.S235, limit: 50 });
   b.bending({ name: 'Handle', L: mv.handle, P: ((lift * 9.81) / 2) * 1.5, kind: 'cantilever', ...tube });
   b.bending({ name: 'Arm of the cradle (half a log of 40 kg dropped on it)', L: 290, P: 1200, kind: 'cantilever', ...tube });

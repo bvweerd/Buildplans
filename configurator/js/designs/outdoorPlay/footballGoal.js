@@ -1,6 +1,7 @@
 // Football goal for the garden. A loose goal that tips over kills children, so the frame is bolted to four ground screws and
 // everything is worked out for the test loads of EN 16579: above 42 kg 1800 N down and 1100 N forward or back on the crossbar,
 // between 10 and 42 kg 1000 N and 700 N.
+import { carryInfo } from '../../blocks/moving.js';
 import { finishParameter, fixMatParameter, number } from '../../blocks/parameters.js';
 import { clip } from '../../core/geo.js';
 
@@ -115,6 +116,7 @@ function strength(b, { W, H, P, D, kg, yc, Fh, Fv }) {
 function texts(b, { W, H, P, D, kg, Fh, Fv, each, rear, front }) {
   const w = W + 2 * P + 2 * S, up = (/** @type {number} */ v) => Math.ceil(v / 98.1) * 10;
   b.infoLine('Outside dimension (W × D × H)', `${w} × ${D} × ${H + P} mm`);
+  carryInfo(b);
   b.infoLine('Test loads (EN 16579)', `${Fv} N down and ${Fh} N forward or back on the crossbar, for a goal of ± ${Math.round(kg)} kg`);
   b.infoLine('Every ground screw has to hold', `${up(each)} kg (with 1.5 safety)`);
   b.infoLine('Without ground screws', `it would take ${up(Math.max(rear, 0))} kg on the rear bar and ${up(Math.max(front, 0))} kg against the posts: too much for a garden, so there is no version with ballast`);

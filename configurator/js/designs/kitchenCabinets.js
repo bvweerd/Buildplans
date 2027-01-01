@@ -4,6 +4,7 @@
 import { finishParameter } from '../blocks/parameters.js';
 import { translated } from '../blocks/moveTo.js';
 import { CORPUS, KITCHEN, FRIDGE_NICHE, kitchenCabinet, cabinetHangers, levelFeetAndPlinth, plinthPiece, frontPanel } from '../blocks/kitchenCabinet.js';
+import { handleParameter, pull } from '../blocks/pull.js';
 
 const choices = (list, fmt = (v) => `${v} mm`) => list.map((v) => ({ value: v, label: fmt(v) }));
 const FRONT = { id: 'front', label: 'Fronts', group: 'Fronts', type: 'choice', defaultValue: 'casing', options: [{ value: 'casing', label: 'framed front (shaker): MDF frame with recessed panel, painted' }, { value: 'surface', label: 'flat front MDF 19, painted' }] };
@@ -13,7 +14,7 @@ const HINGE = { id: 'hinge', label: 'Hinge side (single door)', group: 'Fronts',
 const PLINTH = { id: 'plinth', label: 'Plinth height (adjustable legs)', group: 'Dimensions', type: 'number', unit: 'mm', min: 100, max: 170, step: 5, defaultValue: 150 };
 const LOWER_HEIGHT = { id: 'height', label: 'Carcass height', group: 'Dimensions', type: 'choice', defaultValue: 720, options: choices(KITCHEN.lowerHeights), hint: '720 with a plinth of 150 and worktop 30: working height 900' };
 const width = (std, list = KITCHEN.widths) => ({ id: 'width', label: 'Width', group: 'Dimensions', type: 'choice', defaultValue: std, options: choices(list), hint: 'standard widths (EN 1116): fits next to any other kitchen' });
-const COMMON = [FRONT, CORPUSP, CONNECTION, finishParameter('lacquer')];
+const COMMON = [FRONT, CORPUSP, CONNECTION, finishParameter('lacquer'), handleParameter()];
 
 const LAYOUT = {
   door: { label: 'door(s) with a shelf', fronts: [{ kind: 'door', h: 1 }] },
@@ -223,7 +224,7 @@ export const kitchenBlock = {
         b.newUnit();                                  // the front hangs on the appliance, not on the cabinets
         b.begin(`Dishwasher front ${k.B - N} × ${H - N}`, 'front on the door of the fully integrated dishwasher, with the supplied screws');
         const fr = frontPanel(Bd, { x0: -k.B / 2 + N / 2, x1: k.B / 2 - N / 2, z0: hP, z1: zTop - N, y0: yv - tF, front: p.front, rail: 70, extra: { loose: 'on the dishwasher door (screws supplied)' } });
-        Bd.hardware({ id: 'barHandle', pos: [0, yv - tF, fr.casing ? zTop - N - fr.rail / 2 : zTop - N - 50], n: [0, -1, 0], as: [1, 0, 0], size: [180, 12, 30], label: 'handle 160' });
+        pull(Bd, { pos: [0, yv - tF, fr.casing ? zTop - N - fr.rail / 2 : zTop - N - 50], n: [0, -1, 0], as: [1, 0, 0] });
         b.end();
         k.x0 = x; x += k.B;
         continue;

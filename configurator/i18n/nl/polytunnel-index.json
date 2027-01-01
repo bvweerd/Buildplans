@@ -29,7 +29,6 @@
 "Semicircular tunnel greenhouse":"Halfronde tunnelkas",
 "Hang the control box inside on the door post, run the cables along the sole plate and have an electrician connect the {0} V":"Hang de besturingskast binnen aan de deurpost, leg de kabels langs de voetregel en laat een elektricien de {0} V aansluiten",
 "Higher in the middle and the snow slides off sooner":"Hoger in het midden en de sneeuw glijdt er eerder af",
-"Cables":"Kabels",
 "Head jamb clamping batten":"Klemlat bovendorpel",
 "Door post clamping batten":"Klemlat deurpost",
 "End arch clamping batten":"Klemlat eindboog",
@@ -369,8 +368,6 @@
 "the tension becomes too large":"de trekkracht wordt te groot",
 "even for a double cross tie with carriage bolts":"ook voor een dubbele dwarslat met slotbouten",
 "Facade stud {0} × {1} for wind":"Gevelstijl {0} × {1} op wind",
-"top {0}° sloped against the arch":"bovenkant {0}° schuin tegen de boog",
-"top {0}° sloped under the purlin":"bovenkant {0}° schuin onder de gording",
 "concrete strip footing {0} × {1} all round: {2} m³ + {3} %":"betonband {0} × {1} rondom: {2} m³ + {3} %",
 "Facade stud {0} × {1} every {2} mm for wind (qp {3} kN/m²)":"Gevelstijl {0} × {1} om de {2} mm op wind (qp {3} kN/m²)",
 "lath {0} × {1} ({2} per {3} × {4} ripped), bent cold over the jig":"lat {0} × {1} ({2} per {3} × {4} gerept), koud over de mal gebogen",
@@ -491,7 +488,6 @@
 "Concrete kerb end wall":"Betonband kopgevel",
 "Clamp profile side wall":"Klemprofiel zijwand",
 "Greenhouse film side wall":"Kasfolie zijwand",
-"two sloped uprights":"twee schuine staanders",
 "Mark out the run beside the hen house (equal diagonals), dig the footings below the frost line, pour them level and set the ground anchors.":"Zet de ren uit naast het kippenhok (gelijke diagonalen), graaf de poeren tot onder de vorstgrens, stort ze waterpas en plaats de grondankers.",
 "on the purlins":"op de gordingen",
 "residual waste":"restafval",
@@ -510,4 +506,6 @@
 "Roof chord":"Dakligger",
 "wider sags sooner":"breder zakt eerder door",
 "a bend {0} kN":"een bocht {0} kN",
-"high and {0} mm high":"hoog en {0} mm hoog"}
+"high and {0} mm high":"hoog en {0} mm hoog",
+"a multiple of {0} mm":"een veelvoud van {0} mm",
+"from the inner edge":"van de binnenrand"}

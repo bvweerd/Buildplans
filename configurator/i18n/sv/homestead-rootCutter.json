@@ -1,8 +1,5 @@
 {"bolted through the board":"bultad genom brädan",
 "layers of {0} and {1} boards":"lager av {0} och {1} brädor",
-"top {0}° sloped against the arch":"ovansida {0}° sned mot bågen",
-"top {0}° sloped under the purlin":"ovansida {0}° sned under åsen",
-"two sloped uprights":"två lutande reglar",
 "Pusher":"Påmatare",
 "on the end of the shaft":"på axelns ände",
 "pusher board":"bräda påmatare",
@@ -88,7 +85,6 @@
 "the cross lath meets the trough {0} mm before the block meets the knife":"tvärlisten når rännan {0} mm innan klossen når kniven",
 "the feet reach under the grip":"fötterna når in under handtaget",
 "The knife cuts fingers as easily as beets.":"Kniven skär fingrar lika lätt som betor.",
-"This gives slices.":"Det här ger skivor.",
 "through leg and closed knife":"genom ben och stängd kniv",
 "Tighten the lock nut of the knife until it stays up by itself, and check that every day you use it.":"Dra åt knivens låsmutter tills den stannar uppe av sig själv och kontrollera det varje dag du använder den.",
 "with a timber grip":"med trähandtag",
@@ -103,9 +99,8 @@
 "Try it with {0} kg first.":"Prova först med {0} kg.",
 "washer on both sides":"bricka på båda sidor",
 "the knuckle proud":"knuten sticker ut",
-"eight-sided":"åttkantigt",
-"eight handles":"åtta handtag",
 "pusher ear":"tryckplattans öra",
 "Pusher ear":"Tryckplattans öra",
 "boards on the rails":"brädor på reglarna",
-"eight-sided {0} × {1}":"åttkantig {0} × {1}"}
+"eight-sided {0} × {1}":"åttkantig {0} × {1}",
+"flush with the rear":"i liv med baksidan"}

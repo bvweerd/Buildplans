@@ -23,6 +23,7 @@ export function buildModel(design, params, cat) {
     fixMat: p.fixMat ?? design.fixMat?.(p) ?? 'stainless_a2',
     outside: !!design.outside,
   });
+  if (p.pulls && p.pulls !== 'steel') b.pulls = p.pulls;
   try {
     design.build(p, b);
   } catch (e) {
@@ -37,7 +38,7 @@ export function buildModel(design, params, cat) {
  * @param {Record<string, any>} params   settings (missing ones get the default)
  * @param {import('./core/catalogue.js').Catalogue} cat
  * @param {object} [options]
- * @param {string} [options.stock]  text with own offcuts, e.g. "45x95 1200, 800"
+ * @param {string | (import('./analysis/lists.js').StockBoard | import('./analysis/lists.js').StockSheet)[]} [options.stock]  what is there: a list, or text like "45x95 1200, 800"
  * @param {any} [options.sales]   {hourlyRate, markup, wear, efficiency} (see analysis/sales.js)
  */
 export function calculate(design, params, cat, options = {}) {
@@ -50,7 +51,7 @@ export function calculate(design, params, cat, options = {}) {
   b.deriveAssemblies();                           // part drawings, after the corrections (with their screws)
   b.glueSeams = glueSeams(b);                          // for the drawings
   const partsList = makePartsList(b.parts);
-  const cutPlan = makeCutPlan(partsList, cat, parseStock(options.stock));
+  const cutPlan = makeCutPlan(partsList, cat, typeof options.stock === 'object' ? options.stock : parseStock(options.stock));
   for (const s of cutPlan.sections) for (const pl of s.boards) if (pl.too_long) b.message('error', `Piece ${s.section} does not fit in a length you can buy.`, 'material.sawLength');
   const fastening = makeFasteningList(b.fastening, cat, { glueLine: b.glueLine ?? 0, outside: design.outside, other: b.other });
   const finish = makeFinish(b.parts, cat, p.finish, p.steelFinish);

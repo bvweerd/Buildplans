@@ -15,7 +15,6 @@
 "short side {0} × {1} mm":"kortsida {0} × {1} mm",
 "lay the boards with alternating growth rings, drill dowel holes, glue the joints and fit {0} clamps alternately above/below.":"lägg brädorna med växlande årsringar, borra plugghål, limma fogarna och sätt {0} limtvingar växelvis över/under.",
 "lay the boards with alternating growth rings, glue the joints and set {0} clamps alternately above/below.":"lägg brädorna med växelvisa årsringar, limma fogarna och sätt {0} limtvingar växelvis över/under.",
-"leaning with {0} kg":"lutar sig med {0} kg",
 "needed with structural timber (rounded edges) for tight glue lines":"behövs med konstruktionsvirke (rundade kanter) för täta limfogar",
 "oval holes in the top blocks":"ovala hål i skivklossarna",
 "rip the edges straight ({0} mm per side), lay the boards with alternating growth rings, glue the joints and set {1} clamps alternately above/below.":"klyv kanterna raka ({0} mm per sida), lägg brädorna med växelvisa årsringar, limma fogarna och sätt {1} limtvingar växelvis över/under.",
@@ -26,6 +25,7 @@
 "without ripping you get visible grooves in the glue lines.":"utan att klyva får du synliga spår i limfogarna.",
 "rip the edges straight ({0} mm per side), lay the boards with alternating growth rings, drill dowel holes, glue the joints and fit {1} clamps alternately above/below.":"klyv kanterna raka ({0} mm per sida), lägg brädorna med växelvisa årsringar, borra plugghål, limma fogarna och sätt {1} limtvingar växelvis över/under.",
 "Collar upstand (zinc)":"Uppvikning krage (plåt)",
+"pre-drill Ø{0} in end grain – ledge–lid board (from below), rung–ramp, side panel–support (from outside)":"förborra Ø{0} vid ändträ – regel–lockbräda (underifrån), stegpinne–landgång, sida–bärläkt (utifrån)",
 "Glue up the top: lay the boards with alternating growth rings, glue the seams and place {0} clamps alternately above/below. Scrape off the glue after {1} min, sand flat after {2} hours (K{3} → K{4}).":"Limma skivan: lägg brädorna med växelvisa årsringar, limma fogarna och sätt {0} limtvingar växelvis över/under. Skrapa bort limmet efter {1} min, slipa plant efter {2} timmar (K{3} → K{4}).",
 "Glue up the top: lay the boards with alternating growth rings, drill dowel holes, glue the seams and place {0} clamps alternately above/below. Scrape off the glue after {1} min, sand flat after {2} hours (K{3} → K{4}).":"Limma skivan: lägg brädorna med växlande årsringar, borra plugghål, limma fogarna och sätt {0} limtvingar växelvis över/under. Skrapa bort limmet efter {1} min, slipa plant efter {2} timmar (K{3} → K{4}).",
 "pre-drill Ø{0} in end grain – block–upright (corner block + glue), slat rail–side beam (+ glue), side beam–ladder stile (from inside), guard rail–ladder stile (from inside), small block–rung (corner block + glue), knee brace–upright":"förborra Ø{0} vid ändträ – kloss–stolpe (hörnkloss + lim), ribbregel–sidobalk (+ lim), sidobalk–stegens sidostycke (inifrån), skyddsräcke–stegens sidostycke (inifrån), kloss–stegpinne (hörnkloss + lim), snedsträva–stolpe",
@@ -108,4 +108,5 @@
 "short side {0} mm":"kortsida {0} mm",
 "guide rung":"stegpinne",
 "Guide rung":"Stegpinne",
-"to practise":"för träning"}
+"to practise":"för träning",
+"Boards of the top":"Brädor till skivan"}

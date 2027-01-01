@@ -9,6 +9,7 @@ import { END } from '../../blocks/panTable.js';
 import { finishParameter, number } from '../../blocks/parameters.js';
 import { boxShape, roundShape } from '../../blocks/roundShape.js';
 import { workTable } from '../../blocks/workTable.js';
+import { handleParameter, pull } from '../../blocks/pull.js';
 
 const OVER = 60, SHELF = 150, SLAT = 28, TRAY = 475, P = 45, T = 21;   // overhang; low rails; slat; width between the posts
 const LATH = 45, LT = 22, HEAT = 170, STEP = 150, BIN = 354;            // rack laths; first rack above the heater; rack pitch; bin inside
@@ -26,6 +27,7 @@ export default {
     { id: 'edge', label: 'Raised edge at the rear', group: 'Options', type: 'tick', defaultValue: true },
     { ...boxBoards('door and front frame are always planed; turn the planed side to where you see it'), defaultValue: '22x120' },
     finishParameter('none'),
+    handleParameter(),
   ],
   groups: () => ['structural', 'planed', 'panel', 'batten'],
   fixMat: () => 'galvanised',
@@ -99,7 +101,7 @@ function door(k) {
     C.block('Door ledge', '21x43', [-e, 0, z], [e, T, z + 43], { remark: 'keeps the door flat; slotted holes, no glue' });
     for (const q of rows) { const lo = Math.max(q.a0, -e) + 16, hi = Math.min(q.a1, e) - 16; if (hi > lo) for (const [u, d] of [[lo, -8], [hi, 8]]) C.screw([u, T, z + 21 + d], [0, -1, 0], { through: T, receive: T, insertion: 14, type: 'woodScrew', label: 'ledge–door (from inside)' }); }
   }
-  b.hardware({ id: 'barHandle', pos: C.p(-s * (x - 45), -T, za + h * 0.62), n: [0, -1, 0], as: [0, 0, 1], size: [180, 12, 30], label: 'handle 160' });
+  pull(b, { pos: C.p(-s * (x - 45), -T, za + h * 0.62), n: [0, -1, 0], as: [0, 0, 1] });
   b.end();
   for (const z of [za + 75, zb - 75]) b.hardware({ id: 'hinge75', leafId: id, pos: [xc + s * x, C.p(0, 0, 0)[1], z], n: [s, 0, 0], as: [0, 0, 1], hingeAxis: [0, 0, 1], pin: [xc + s * x, C.p(0, 0, 0)[1], z], size: [75, 36, 3], label: 'hinge 75', explanation: 'one leaf on the edge of the door, the other on the edge of the front stile' });
   b.hardware({ id: 'magnetCatchSmall', pos: C.p(-s * xi, T / 2, za + h * 0.62), n: [s, 0, 0], as: [0, 0, 1], size: [40, 15, 14], label: 'magnetic catch', explanation: 'on the edge of the front stile, plate on the door' });
@@ -128,7 +130,7 @@ function bins(k) {
     b.newUnit();
     b.begin('Flour bin', 'boards screwed from the inside through the corner posts, bottom from below');
     const B = boardBox(A, { X: w / 2, Y: Y - 2, z0, H: BIN, size: p.board, low: 45, name: 'Bin' });
-    b.hardware({ id: 'barHandle', pos: A.p(0, -Y + 2, B.top - 70), n: [0, -1, 0], as: [1, 0, 0], size: [180, 12, 30], label: 'handle 160' });
+    pull(b, { pos: A.p(0, -Y + 2, B.top - 70), n: [0, -1, 0], as: [1, 0, 0] });
     b.end();
     liftLid(A, { X: w / 2, Y: Y - 2, xi: B.xi, yi: B.yi, z: B.top, size: p.board, over: 4, name: 'Bin lid', handle: false });
     b.hardware({ id: 'woodKnob', pos: A.p(0, 0, B.top + t), n: [0, 0, 1], as: [1, 0, 0], size: [40, 40, 30], label: 'wooden knob' });

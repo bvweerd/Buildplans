@@ -86,6 +86,7 @@
 "Screw the wall boards on":"Skruva på väggbrädorna",
 "walls double clad":"väggar dubbelklädda",
 "walls single clad":"väggar enkelklädda",
+"wood chips":"flis",
 "holds the roof open":"håller taket öppet",
 "one leaf on the rear wall":"ett blad på bakväggen",
 "opening at {0} mm":"inkast på {0} mm",
@@ -110,4 +111,8 @@
 "Sleeping box bottom board":"Sovlådans bottenbräda",
 "Sleeping box corner post":"Sovlådans hörnstolpe",
 "Sleeping box end":"Sovlådans gavel",
-"Sleeping box long side":"Sovlådans långsida"}
+"Sleeping box long side":"Sovlådans långsida",
+"at ± {0} kg this hutch is not made to be moved.":"med ± {0} kg är buren inte gjord för att flyttas.",
+"Choose the place with care":"Välj platsen med omsorg",
+"cover the soil with straw or wood chips and replace it when it is dirty.":"täck marken med halm eller träflis och byt när det är smutsigt.",
+"The grass in the run is gone after a few weeks":"Gräset i rastgården är borta efter några veckor"}

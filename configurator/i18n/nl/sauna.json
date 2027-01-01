@@ -7,10 +7,8 @@
 "Cut studwork (frames) and seat slats.":"Zaag regelwerk (spanten) en zitlatten.",
 "Set the frames every max.":"Zet de spanten om de max.",
 "rear leg against the wall":"achterpoot aan de wand",
-"rear leg and front leg under the joist":"achterpoot en voorpoot onder de ligger",
 "top {0} deep at {1} mm":"boven {0} diep op {1} mm",
 "cm against the wall, level, and fix them at the top with an angle bracket.":"cm tegen de wand, waterpas, en zet ze bovenaan vast met een hoekijzer.",
-"the lower-bench joist screwed next to the front leg.":"de onderbank-ligger naast de voorpoot geschroefd.",
 "no hot screw head":"geen hete schroefkop",
 "high = warmer":"hoog = warmer",
 "longest sauna slat {0} m":"langste saunalat {0} m",
@@ -23,7 +21,6 @@
 "round over all edges and end grain":"rond alle randen en kopse kanten af",
 "back slat from behind":"ruglat van achteren",
 "manufacturer's template":"sjabloon van de fabrikant",
-"low frame rail between them":"spantregel laag ertussen",
 "upper {0} deep at {1} mm":"bovenste {0} diep op {1} mm",
 "front leg and joist":"voorpoot en ligger",
 "before mounting on the wall":"vóór montage op de wand",
@@ -37,4 +34,6 @@
 "Less than {0} cm height difference between the benches: you sit with your knees high.":"Minder dan {0} cm hoogteverschil tussen de banken: je zit met hoge knieën.",
 "warmer and cooler":"warmer en koeler",
 "warmer air":"warmere lucht",
-"clear of the wall":"vrij van de muur"}
+"clear of the wall":"vrij van de muur",
+"the lower-bench joist goes beside the front leg and its own short leg.":"de balk van de onderste bank komt naast de voorpoot en zijn eigen korte poot.",
+"the upper joist beside the tops of the rear leg and the front leg with a carriage bolt and two screws each, the low frame rail on the same side":"de bovenste balk naast de koppen van achterpoot en voorpoot met elk een slotbout en twee schroeven, de lage regel aan dezelfde kant"}

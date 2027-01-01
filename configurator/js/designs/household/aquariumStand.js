@@ -12,6 +12,7 @@ import { boxShape } from '../../blocks/roundShape.js';
 import { ownWeight } from '../../blocks/wallHanging.js';
 import { parseSize } from '../../core/catalogue.js';
 import { creep, elasticity } from '../../core/strength.js';
+import { handleParameter } from '../../blocks/pull.js';
 
 const P = 45, PD = 70, RAIL = 95, SILL = 45, T = 21;          // posts 45 × 70 (70 deep), rails 45 × 95 on edge, sills 45 × 70 flat
 const GAP = 75, FRONT = 32, SIDE = 32, OVER = 16;     // room behind the tank; overhang of the top; how far a door covers the frame
@@ -33,6 +34,7 @@ export default {
     { id: 'topKind', label: 'Top', group: 'Material', type: 'choice', defaultValue: 'boards', options: [{ value: 'boards', label: 'Glued pine boards 21 mm' }, { value: 'plywood', label: 'Birch plywood 18 mm (stays flatter)' }] },
     boxBoards('for sides and doors; turn the planed side out, sand it and paint it'),
     finishParameter('lacquer'),
+    handleParameter(),
   ],
   groups: () => ['structural', 'planed', 'panel'],
   fixMat: () => 'stainless_a2',

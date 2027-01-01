@@ -94,6 +94,8 @@
 "down in the concrete":"diep in het beton",
 "round the door opening":"rond de deuropening",
 "Jordbruksverket":"Jordbruksverket",
+"Lay the three skids level on gravel, bevel their ends and screw the floor boards on, {0} mm apart so it drains.":"Leg de drie glijders waterpas op grind, schuin de einden af en schroef de vloerplanken met {0} mm tussenruimte vast, zodat het afwatert.",
+"Move the house with a chain round both outer skids, empty and slowly, over level ground.":"Verplaats het hok leeg en langzaam over vlak terrein, met een ketting om beide buitenste glijders.",
 "dry straw":"droog stro",
 "hay or straw":"hooi of stro",
 "heads {0} mm out":"koppen {0} mm uitstekend",
@@ -199,4 +201,6 @@
 "clear of the wall":"vrij van de muur",
 "walls {0} mm above it":"wanden {0} mm erboven",
 "handles {0} mm above it":"handgrepen {0} mm erboven",
-"official":"officieel"}
+"official":"officieel",
+"a multiple of {0} mm":"een veelvoud van {0} mm",
+"kg on skids":"kg op sleden"}

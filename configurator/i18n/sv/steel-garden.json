@@ -21,6 +21,7 @@
 "plumb and {0}° in plan":"lodrätt och {0}° sett ovanifrån",
 "Collar upstand (zinc)":"Uppvikning krage (plåt)",
 "At {0} mm height at most {1} rungs fit (at least {2} mm between them): {3} used.":"Vid {0} mm höjd ryms högst {1} pinnar (minst {2} mm emellan): {3} används.",
+"pre-drill Ø{0} in end grain – ledge–lid board (from below), rung–ramp, side panel–support (from outside)":"förborra Ø{0} vid ändträ – regel–lockbräda (underifrån), stegpinne–landgång, sida–bärläkt (utifrån)",
 "pre-drill Ø{0} in end grain – block–upright (corner block + glue), slat rail–side beam (+ glue), side beam–ladder stile (from inside), guard rail–ladder stile (from inside), small block–rung (corner block + glue), knee brace–upright":"förborra Ø{0} vid ändträ – kloss–stolpe (hörnkloss + lim), ribbregel–sidobalk (+ lim), sidobalk–stegens sidostycke (inifrån), skyddsräcke–stegens sidostycke (inifrån), kloss–stegpinne (hörnkloss + lim), snedsträva–stolpe",
 "zinc":"zink",
 "ramp rung":"steglist",
@@ -153,4 +154,6 @@
 "from the wall side":"från väggsidan",
 "s out and {0} s back":"s ut och {0} s tillbaka",
 "for ponies":"för ponnyer",
-"to practise":"för träning"}
+"to practise":"för träning",
+"holes ø{0} at {1} mm from both ends":"hål ø{0} {1} mm från båda ändarna",
+"top of the frame":"ramens ovansida"}

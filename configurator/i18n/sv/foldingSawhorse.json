@@ -12,10 +12,8 @@
 "boards on the chamfered top":"skivor på den fasade ovansidan",
 "hole Ø{0} (hole Ø{1} for the spreader cord (knot on the outside))":"hål Ø{0} (hål Ø{1} för spärrlinan (knut på utsidan))",
 "halves at {0} × {1}°":"halvor i {0} × {1}°",
-"horizontal when installed":"vågrät i monterat läge",
 "kg in the middle":"kg på mitten",
 "bottom corners of the ends chamfered {0}°":"ändarnas nedre hörn fasade {0}°",
-"bottom at {0}° (horizontal when installed), top square with the rear corner chamfered {1} mm":"undersidan i {0}° (vågrät i monterat läge), ovansidan vinkelrät med det bakre hörnet fasat {1} mm",
 "pin exactly on the ridge":"sprinten exakt på nocken",
 "legs on the outside":"benen på utsidan",
 "legs and the lower rail":"benen och den nedre regeln",
@@ -30,4 +28,5 @@
 "two halves on top with {0} hinges on the ridge, spreader cord through the lower rails":"två halvor upptill med {0} gångjärn på nocken, spännrep genom de nedre reglarna",
 "adult of {0} kg in the middle":"vuxen på {0} kg i mitten",
 "Spreader":"Spridarplåt",
-"Spreader rib":"Spridarplåtens ribba"}
+"Spreader rib":"Spridarplåtens ribba",
+"half of {0} kg in the middle":"halva av {0} kg i mitten"}

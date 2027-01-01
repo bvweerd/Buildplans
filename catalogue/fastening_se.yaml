@@ -218,6 +218,7 @@ hardware:   # Byggmax 2026-11-30 (krok-och-ogla, katting, vinkeljarn); "från" p
   lightChain:   {name: "Galvanised chain 3 mm with two S-hooks, per m", name_sv: "Kätting förzinkad 3 mm per m", price_st: 29, remark: "estimate 2026-12-27"}
   cartWheel400: {name: "Pneumatic wheel 400 × 100 mm, hub for axle Ø20, max. 200 kg", name_sv: "Skottkärrehjul 400×100×20 mm", price_st: 429, remark: "Bauhaus 2026-12-27 (Stabilit 400 × 100 × 20, 200–250 kg)"}
   cartWheel25:  {name: "Pneumatic wheel 400 × 100 mm, ball bearings for axle Ø25, min. 200 kg", name_sv: "Lufthjul 400 mm för axel 25 mm", price_st: 549, remark: "estimate 2026-12-27; less common than Ø20: buy wheels and axle together"}
+  jockeyWheel: {name: "Jockey wheel Ø200 mm with crank and clamp for a trailer, 150 kg", name_sv: "Stödhjul till släpvagn 200 mm med vev och klämma, 150 kg", price_st: 299, remark: "estimate 2027-01-01"}
   trolleyWheel260: {name: "Pneumatic sack truck wheel 260 × 85 mm, hub for axle Ø20, max. 130 kg", name_sv: "Lufthjul till säckkärra 260×85 mm, axel 20 mm", price_st: 129, remark: "estimate 2027-01-01 (DIY store)"}
   cartAxle20:   {name: "Axle: round steel Ø20 S235, galvanised, 1.2 m, with 2 split pins and 4 washers", name_sv: "Hjulaxel rundstål 20 mm", price_st: 199, remark: "estimate 2026-12-27; cut to length and drill the split-pin holes"}
   cartAxle25:   {name: "Axle: round steel Ø25 S235, galvanised, 1.2 m, with 2 split pins and 4 washers", name_sv: "Hjulaxel rundstål 25 mm", price_st: 279, remark: "estimate 2026-12-27; cut to length and drill the split-pin holes"}
@@ -230,6 +231,12 @@ hardware:   # Byggmax 2026-11-30 (krok-och-ogla, katting, vinkeljarn); "från" p
   castor100:      {name: "Swivel castor 100 mm with brake, polyurethane tread, 200 kg, 128 mm high, with plate", name_sv: "Länkhjul PU med broms 100x128x30 mm, max 200 kg", price_st: 289, remark: "Hornbach 2026-12-26 (Tarrox)"}
   routerPlate:    {name: "Router table insert plate 306 × 229 × 10 mm, with reducing rings and levelling screws", name_sv: "Insatsplatta för fräsbord 306x229x10 mm", price_st: 1190, remark: "size: Trend and UJK 2026-12-26; price is an estimate – measure the plate before you cut the opening"}
   safetySwitch:   {name: "No-volt release switch with emergency stop and socket, 230 V (router table)", name_sv: "Manöverdosa med nödstopp för fräsbord 230 V", price_st: 579, remark: "Bygghemma 2026-12-26 (Hawk); check that it has a no-volt release (nollspänningsutlösning)"}
+  shadeCloth:   {name: "Shade cloth, knitted HDPE 180 g/m², lets rain and wind through, per m²", name_sv: "Solskyddsväv / skuggväv HDPE 180 g/m², per m²", price_st: 69, remark: "estimate 2027-01-01"}
+  projectionCloth: {name: "Projection screen cloth, matt white PVC, per m²", name_sv: "Projektorduk matt vit PVC, per m²", price_st: 149, remark: "estimate 2027-01-01"}
+  sandBag:      {name: "Sandbag, empty, filled with ± 15 kg of sand", name_sv: "Sandsäck, tom, för ca 15 kg sand", price_st: 15, remark: "estimate 2027-01-01"}
+  clearSheet5:  {name: "Clear solid polycarbonate 5 mm, UV-protected, per m²", name_sv: "Kanalfri polykarbonatskiva klar 5 mm, UV-skyddad, per m²", price_st: 590, remark: "estimate 2027-01-01"}
+  foamTube:     {name: "Foam tube for pipe insulation, 28 mm inside, 9 mm wall, per m", name_sv: "Rörisolering av cellplast 28 mm, per m", price_st: 15, remark: "estimate 2027-01-01"}
+  snareWires:   {name: "Snare wires for a cajon or snare drum, half a set", name_sv: "Sejarmatta till cajón eller virveltrumma, halv", price_st: 79, remark: "estimate 2027-01-01"}
   starKnob:       {name: "Star knob M8", name_sv: "Stjärnratt M8", price_st: 20, remark: "€1.45–1.81, 2026-12-31"}
   bitGuard:       {name: "Clear polycarbonate strip 5 mm, 120 × 120 (guard over the router bit)", name_sv: "Polykarbonat 5 mm, 120x120 (skydd över fräset)", price_st: 49, remark: "estimate; offcut"}
   ikea_seatCushion: {name: "Outdoor seat cushion 62 × 62 cm (IKEA FRÖSÖN cover + DUVHOLMEN inner cushion)", name_sv: "FRÖSÖN/DUVHOLMEN sittdyna utomhus 62x62", price_st: 449, remark: "indicative, ikea.se"}
@@ -387,6 +394,8 @@ hardware:   # Byggmax 2026-11-30 (krok-och-ogla, katting, vinkeljarn); "från" p
   sisalRope: {name: "Sisal rope Ø8 mm, per m", name_sv: "Sisalrep Ø8 mm, per m", price_st: 7, remark: "Hornbach 2026-12-26: Mamutec 10 m 69 kr; also Bauhaus (per m) and Biltema (15 m)"}
   barHandle:  {name: "Stainless steel bar handle, c/c 160 mm", name_sv: "Handtag rostfritt cc 160", price_st: 89, remark: "indicative"}
   barHandle320: {name: "Stainless steel bar handle, c/c 320 mm (wide drawer, tall door)", name_sv: "Handtag rostfritt cc 320", price_st: 129, remark: "indicative"}
+  woodHandle:  {name: "Wooden bar handle, oak, c/c 160 mm, with two screws from behind", name_sv: "Handtag ek cc 160 med skruv", price_st: 79, remark: "estimate 2027-01-01"}
+  woodHandle320: {name: "Wooden bar handle, oak, c/c 320 mm, with two screws from behind", name_sv: "Handtag ek cc 320 med skruv", price_st: 139, remark: "estimate 2027-01-01"}
   aventos_hk:  {unit: pair, name: "Blum AVENTOS HK top lift system (set left + right, BLUMOTION), with 2 CLIP top hinges", name_sv: "Blum AVENTOS HK top liftbeslag, sats", price_st: 1090, remark: "indicative; choose the force by front weight × height"}
   cabinetConnector: {name: "Cabinet connector (screw sleeve Ø5, 2 parts), cabinets together", name_sv: "Skåpförbindare", price_st: 9, remark: "indicative"}
   worktopConnector: {name: "Worktop connector (tension bolt 150 mm) for a joint in the worktop", name_sv: "Bänkskivebeslag / skarvbeslag", price_st: 39, remark: "indicative; 3 per seam + glue or sealant"}
@@ -401,6 +410,9 @@ hardware:   # Byggmax 2026-11-30 (krok-och-ogla, katting, vinkeljarn); "från" p
   aquariumMat: {name: "Foam mat for under an aquarium, 6 mm, per m²", name_sv: "Akvariematta / skumunderlag 6 mm, per m²", price_st: 217, source: "Hornbach 2026-12 (JBL AquaPad 120 × 40: 104 kr)"}
   dripSaucer: {name: "Plastic plant saucer Ø170 mm", name_sv: "Krukfat plast Ø17 cm", price_st: 29, source: "estimate"}
   feltPads:    {name: "Self-adhesive felt pads, sheet", name_sv: "Möbeltassar filt, ark", price_st: 29, remark: "estimate 2026-12-27"}
+  woodStain:   {name: "Wood stain, dark brown, small tin 0.25 l", name_sv: "Träbets mörkbrun, liten burk 0,25 l", price_st: 99, remark: "estimate 2027-01-01"}
+  tableRunner: {name: "Extension runner for a table with a fixed frame, steel, per side", name_sv: "Utdragsbeslag för matbord med fast sarg, stål, per sida", price_st: 600, remark: "estimate 2027-01-01; sold in pairs, compare opening and closed length"}
+  leafCatch:   {name: "Catch for table leaves (hook and plate) with screws", name_sv: "Skivlås för bordsskivor (hake och bleck) med skruv", price_st: 39, remark: "estimate 2027-01-01"}
   springHinge100: {name: "Spring hinge 100 mm, self-closing, galvanised, each", name_sv: "Gångjärn med fjäder 100 mm, förzinkat", price_st: 30, remark: "Bauhaus 2026-12-31 (Suki 29.95 kr)"}
   springBolt80: {name: "Spring-loaded slide bolt 60–80 mm with keeper", name_sv: "Fjäderbelastad skjutregel 60–80 mm med slutbleck", price_st: 59, remark: "estimate 2026-12-31 (a plain slide bolt is 54 kr at Hornbach)"}
   acrylicSheet5: {name: "Acrylic sheet 5 mm, clear, 500 × 750 mm", name_sv: "Akrylskiva 5 mm klar, 500 × 750 mm", price_st: 399, remark: "estimate 2026-12-31 (Bauhaus 750 × 1000: 799 kr)"}
@@ -420,6 +432,14 @@ hardware:   # Byggmax 2026-11-30 (krok-och-ogla, katting, vinkeljarn); "från" p
   wallScrew8:  {name: "Wall screw 8 × 100 with washer and plug", name_sv: "Skruv 8×100 med bricka och plugg", price_st: 9, remark: "estimate 2026-12-30"}
   feltGlide:   {name: "Felt glide 34 × 34 × 4 mm, self-adhesive, each", name_sv: "Möbeltass filt, styck", price_st: 5, remark: "estimate 2026-12-30"}
   rubberFoot:  {name: "Rubber foot 4 mm, glued on, each", name_sv: "Gummifot 4 mm, styck", price_st: 8, remark: "estimate 2026-12-30"}
+  pianoHinge: {name: "Piano hinge, stainless, 32 mm wide, cut to length", name_sv: "Pianogångjärn rostfritt 32 mm, kapas", price_st: 89, remark: "estimate 2027-01-01"}
+  dogBowl: {name: "Stainless steel dog bowl with a rim", name_sv: "Hundskål rostfri med kant", price_st: 69, remark: "estimate 2027-01-01"}
+  beechRod12: {name: "Round beech rod Ø12 × 900 mm", name_sv: "Rundstav bok 12 × 900 mm", price_st: 29, remark: "estimate 2027-01-01"}
+  rubberLining: {name: "Rubber strip 3 mm, self-adhesive, 50 × 500 mm", name_sv: "Gummiremsa 3 mm självhäftande, 50 × 500 mm", price_st: 49, remark: "estimate 2027-01-01"}
+  longBolt8: {name: "Carriage bolt M8 × 180, galvanised", name_sv: "Vagnsbult M8 × 180 fzb", price_st: 22, remark: "estimate 2027-01-01"}
+  longBolt10: {name: "Hexagon bolt M10 × 200, galvanised", name_sv: "Sexkantskruv M10 × 200 fzb", price_st: 32, remark: "estimate 2027-01-01"}
+  wingNut10: {name: "Wing nut M10 with a large washer", name_sv: "Vingmutter M10 med stor bricka", price_st: 9, remark: "estimate 2027-01-01"}
+  drillBush: {name: "Hardened drill bush, pressed in", name_sv: "Borrbussning härdad, för inpressning", price_st: 45, remark: "estimate 2027-01-01"}
 
   # cheese dairy (press, draining table, turning cabinet) – estimates 2026-12-29, no shop prices looked up
   gnPanDeep:   {name: "Stainless steel pan GN 1/1, 150 mm deep", name_sv: "Kantin GN 1/1 djup 150 mm, rostfri", price_st: 249, remark: "estimate 2026-12-29 (restaurant supplier)"}
@@ -610,6 +630,10 @@ hardware:   # Byggmax 2026-11-30 (krok-och-ogla, katting, vinkeljarn); "från" p
   splitHoses: {name: "Set of four hydraulic hoses 3/8 inch, pressed fittings, working pressure 330 bar, with sleeves and a pressure gauge 0–250 bar", name_sv: "Hydraulslangar 3/8 tum med pressade kopplingar, skyddsstrumpa och manometer", price_st: 1100, remark: "estimate 2027-01-01 (made to length by a hose shop)"}
   hydraulicOil: {name: "Hydraulic oil ISO VG 32, 20 l", name_sv: "Hydraulolja ISO VG 32, 20 l", price_st: 699, remark: "estimate 2027-01-01"}
   sledBolt: {name: "Hex bolt M12 × 55, 8.8, with two washers and lock nut", name_sv: "Sexkantsskruv M12x55 8.8 med brickor och låsmutter", price_st: 12, remark: "estimate 2027-01-01"}
+  # insect screens and wardrobe for children
+  cedarBlocks: {name: "Cedar blocks against clothes moths, pack of 10", name_sv: "Cederträklossar mot mal, 10-pack", price_st: 79, remark: "estimate 2027-01-01"}
+  screenSpline: {name: "Rubber cord Ø4.5–5 mm to hold insect mesh in a groove (kederlist), per m", name_sv: "Kederlist för insektsnät Ø4,5–5 mm per m", price_st: 9, remark: "estimate 2027-01-01"}
+  turnButton: {name: "Turn button 45 mm with screw, galvanised or brass", name_sv: "Vridhake 45 mm med skruv", price_st: 15, remark: "estimate 2027-01-01"}
   # tiny house on a bought trailer
   tinyTrailer54: {name: "Tiny house chassis 5.4 × 2.44 m, 3500 kg, two braked axles, own weight 570 kg", name_sv: "Tiny house-chassi 5,4 × 2,44 m, 3500 kg, bromsad boggi", price_st: 51700, remark: "Vlemmix TH540, 4598 euro with VAT at helpo.be, 2027-01-01; collect it there"}
   tinyTrailer60: {name: "Tiny house chassis 6.0 × 2.44 m, 3500 kg, two braked axles, own weight 630 kg", name_sv: "Tiny house-chassi 6,0 × 2,44 m, 3500 kg, bromsad boggi", price_st: 56000, remark: "estimate from the one of 5.4 m, 2027-01-01"}

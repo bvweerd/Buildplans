@@ -4,7 +4,6 @@
 "boards {0} × {1} on two battens":"planken {0} × {1} op twee latten",
 "the floor gets wet":"de vloer wordt nat",
 "Height of the top":"Hoogte van het blad",
-"leaning with {0} kg":"leunen met {0} kg",
 "rims and joists":"randbalken en balken",
 "heart side up":"kernzijde boven",
 "heart side out":"kernzijde buiten",
@@ -53,7 +52,6 @@
 "Keep the flour in its paper sack in the bin, or in a food-safe bucket, and brush the bin out before you put in the next: old flour attracts moths and beetles.":"Laat het meel in zijn papieren zak in de bak staan, of in een voedselveilige emmer, en borstel de bak uit voordat de volgende erin gaat: oud meel trekt motten en kevers aan.",
 "Keep the water away from plug and thermostat, and do not set more than {0} °C.":"Houd het water weg van stekker en thermostaat en stel niet meer dan {0} °C in.",
 "keeps flour and dough on the table":"houdt meel en deeg op tafel",
-"keeps the door flat":"houdt de deur vlak",
 "kg on the overhang":"kg op het overstek",
 "lay the battens in a jig, screw the slats on from below, sand them and round every edge.":"leg de dragers in een mal, schroef de latten van onderaf vast, schuur ze en rond elke rand af.",
 "leaning with both hands":"leunen met beide handen",
@@ -101,4 +99,5 @@
 "warmed":"verwarmd",
 "with racks for loaves":"met roosters voor broden",
 "walls {0} mm above it":"wanden {0} mm erboven",
-"handles {0} mm above it":"handgrepen {0} mm erboven"}
+"handles {0} mm above it":"handgrepen {0} mm erboven",
+"Boards of the top":"Planken van het blad"}

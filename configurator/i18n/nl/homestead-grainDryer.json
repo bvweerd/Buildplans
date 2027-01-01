@@ -1,8 +1,8 @@
 {"Lay weed fabric under the sand":"Leg worteldoek (markduk) onder het zand",
-"slats with {0} mm gap":"latten met {0} mm spleet",
 "skid":"onderlegger",
 "Skid":"Onderlegger",
 "air hole Ø{0}":"luchtgat Ø{0}",
+"Move the house with a chain round both outer skids, empty and slowly, over level ground.":"Verplaats het hok leeg en langzaam over vlak terrein, met een ketting om beide buitenste glijders.",
 "air holes Ø{0} every {1} mm":"luchtgaten Ø{0} elke {1} mm",
 "Air through the grain":"Lucht door het graan",
 "battens under the bottom":"latten onder de bodem",
@@ -53,4 +53,5 @@
 "on the bottom and {0} mm up the walls":"op de bodem en {0} mm hoog tegen de wanden",
 "Scoop every day":"Schep elke dag",
 "Let it run day and night":"Laat hem dag en nacht lopen",
-"for a scoop":"voor een schep"}
+"for a scoop":"voor een schep",
+"kg on skids":"kg op sleden"}

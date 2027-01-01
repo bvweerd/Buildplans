@@ -4,7 +4,6 @@
 "and someone leaning on it":"en iemand die erop leunt",
 "full basin and someone leaning on it":"volle waskom en iemand die erop leunt",
 "hole Ø{0} for the carriage bolt":"gat Ø{0} voor de slotbout",
-"leaning with {0} kg":"leunen met {0} kg",
 "opening at {0} mm":"opening op {0} mm",
 "so water runs off":"zodat water eraf loopt",
 "treat the foot with end-grain preservative":"behandel de voet met kopshoutverduurzaming",
@@ -52,4 +51,5 @@
 "the opening must be {0}–{1} mm smaller than its rim on every side.":"de opening moet aan elke kant {0}–{1} mm kleiner zijn dan de rand.",
 "two full crates":"twee volle kratten",
 "Depth set to {d} mm: beside the opening for this basin one board of 145 mm has to be enough.":"Diepte op {d} mm gezet: naast de opening voor deze bak moet één plank van 145 mm genoeg zijn.",
-"cut {0} mm smaller":"{0} mm kleiner gezaagd"}
+"cut {0} mm smaller":"{0} mm kleiner gezaagd",
+"the good side down":"de mooie kant naar beneden"}

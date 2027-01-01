@@ -1,8 +1,6 @@
 {"Smaller back angle or lower back.":"Mindre ryggvinkel eller lägre rygg.",
-"Screw the back boards on from behind":"Skruva fast ryggbrädorna bakifrån",
 "leaning back (test load of EN {0})":"luta sig bakåt (provlast enligt EN {0})",
 "angle between seat and back":"vinkel mellan sits och rygg",
-"slats with {0} mm gap":"ribbor med {0} mm springa",
 "at the seat {0} mm":"vid sitsen {0} mm",
 "screws into the apron":"skruvar i sargen",
 "back from the outside of the legs":"indragen från benens utsida",
@@ -47,4 +45,6 @@
 "No visible screws from the front.":"Inga synliga skruvar framifrån.",
 "Rails and slats with dowels, aprons with corner blocks: no screw in sight.":"Slåar och ribbor med dymlingar, sarger med hörnklossar: ingen skruv syns.",
 "rear leg and back in one piece, aprons with corner blocks, glued seat and three boards as a back.":"bakben och rygg i ett stycke, sarger med hörnklossar, limmad sits och tre brädor som rygg.",
-"Seat overhang at the front":"Sitsens överhäng framtill"}
+"Seat overhang at the front":"Sitsens överhäng framtill",
+"Drill the dowel holes Ø{0} in legs and aprons.":"Borra dymlingshålen Ø{0} i ben och sargar.",
+"Drill the dowel holes Ø{0} with a dowel jig: {1} mm deep in the faces, {2} mm in the ends.":"Borra dymlingshålen Ø{0} med dymlingsmall: {1} mm djupt i ytorna, {2} mm i ändarna."}

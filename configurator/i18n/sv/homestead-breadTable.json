@@ -4,7 +4,6 @@
 "boards {0} × {1} on two battens":"brädor {0} × {1} på två reglar",
 "the floor gets wet":"golvet blir blött",
 "Height of the top":"Skivans höjd",
-"leaning with {0} kg":"lutar sig med {0} kg",
 "rims and joists":"kantbalkar och bjälkar",
 "heart side up":"kärnsidan upp",
 "heart side out":"kärnsidan ut",
@@ -53,7 +52,6 @@
 "Keep the flour in its paper sack in the bin, or in a food-safe bucket, and brush the bin out before you put in the next: old flour attracts moths and beetles.":"Förvara mjölet i sin papperssäck i låren, eller i en livsmedelsgodkänd hink, och borsta ur låren innan nästa ställs i: gammalt mjöl drar till sig mott och baggar.",
 "Keep the water away from plug and thermostat, and do not set more than {0} °C.":"Håll vattnet borta från stickkontakt och termostat, och ställ inte in mer än {0} °C.",
 "keeps flour and dough on the table":"håller mjöl och deg kvar på bordet",
-"keeps the door flat":"håller dörren plan",
 "kg on the overhang":"kg på överhänget",
 "lay the battens in a jig, screw the slats on from below, sand them and round every edge.":"lägg bärläkten i en mall, skruva fast ribborna underifrån, slipa dem och runda av varje kant.",
 "leaning with both hands":"lutar med båda händerna",
@@ -101,4 +99,5 @@
 "warmed":"uppvärmt",
 "with racks for loaves":"med galler för bröd",
 "walls {0} mm above it":"väggar {0} mm över det",
-"handles {0} mm above it":"handtag {0} mm över den"}
+"handles {0} mm above it":"handtag {0} mm över den",
+"Boards of the top":"Brädor till skivan"}

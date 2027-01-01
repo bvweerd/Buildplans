@@ -14,7 +14,6 @@
 "Place the middle rail under the seat.":"Placera mittregeln under sitsen.",
 "Round over all edges, sand and finish.":"Runda alla kanter, slipa och ytbehandla.",
 "Brooklyn outdoor sofa":"Utomhussoffa Brooklyn",
-"Screw the back boards on from behind":"Skruva fast ryggbrädorna bakifrån",
 "with a person {0}° back":"med en person {0}° bakåt",
 "For each leg cut an arm support from {0} × {1} (both ends {2}°, round the angled edge) and screw it against the outside of the leg.":"Kapa för varje ben en armkonsol av {0} × {1} (båda ändarna {2}°, runda den sneda kanten) och skruva fast den mot benets utsida.",
 "For each leg cut an arm support from {0} × {1} with an angled bottom ({2}°) and screw it against the outside of the leg.":"Kapa för varje ben en armkonsol av {0} × {1} med sned undersida ({2}°) och skruva fast den mot benets utsida.",
@@ -29,13 +28,11 @@
 "hole Ø{0} for the carriage bolt":"hål Ø{0} för slottbulten",
 "measured along the back":"mätt längs ryggen",
 "angle between seat and back":"vinkel mellan sits och rygg",
-"horizontal when installed":"vågrät i monterat läge",
 "kg horizontally against the back":"kg vågrätt mot ryggen",
 "length and seat depth are matched to the cushions":"längd och sittdjup anpassas efter dynorna",
 "length {0} mm, seat depth {1} mm.":"längd {0} mm, sittdjup {1} mm.",
 "with a person of {0} kg":"med en person på {0} kg",
 "cut the bottom at the back angle":"kapa undersidan i ryggvinkeln",
-"bottom at {0}° (horizontal when installed), top square with the rear corner chamfered {1} mm":"undersidan i {0}° (vågrät i monterat läge), ovansidan vinkelrät med det bakre hörnet fasat {1} mm",
 "person in the middle":"person på mitten",
 "person on the edge":"person på kanten",
 "rail and back stile":"regel och ryggstolpe",
@@ -57,4 +54,5 @@
 "Stub shaft":"Axeltapp",
 "stub shafts":"axeltappar",
 "Glue and screw the corner cleats against the back stiles and screw the back boards on from behind through them, from bottom to top, with spacers for the gap.":"Limma och skruva hörnläkten mot ryggstolparna och skruva fast ryggbrädorna bakifrån genom dem, nerifrån och upp, med distanser för springan.",
-"Glue and screw the corner cleats against the rails, tops flush, and screw the seat boards on from below through them":"Limma och skruva hörnläkten mot reglarna, ovankanterna jäms, och skruva fast sittbrädorna underifrån genom dem"}
+"Glue and screw the corner cleats against the rails, tops flush, and screw the seat boards on from below through them":"Limma och skruva hörnläkten mot reglarna, ovankanterna jäms, och skruva fast sittbrädorna underifrån genom dem",
+"behind the long rail":"bakom långregeln"}

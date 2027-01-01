@@ -43,7 +43,9 @@ const fresh = html.slice(0, html.indexOf(START) + START.length)
 
 const check = process.argv.includes('--check');
 let old = 0;
-const texts = dividedTexts(page, sources);
+// also the parts of the page that load later (the receipt dialog): their texts are the page's, whatever design has the same words
+const app = path.join(WEB, 'js/app'), later = fs.readdirSync(app, { recursive: true, encoding: 'utf8' }).filter((f) => f.endsWith('.js')).map((f) => path.join(app, f));
+const texts = dividedTexts(new Set([...page, ...later]), sources);
 for (const [f, text] of [[path.join(DESIGNS, 'list.js'), list], [path.join(WEB, 'index.html'), fresh], ...texts]) {
   if (fs.existsSync(f) && fs.readFileSync(f, 'utf8').replace(/\r\n/g, '\n') === text) continue;
   old++;

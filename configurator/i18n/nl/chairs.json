@@ -12,7 +12,6 @@
 "Make a frame for each side":"Maak per zijkant een frame",
 "Place the middle rail under the seat.":"Plaats de middenregel onder de zitting.",
 "Round over all edges, sand and finish.":"Rond alle randen af, schuur en werk af.",
-"Screw the back boards on from behind":"Schroef de achterplanken van achteren vast",
 "with a person {0}° back":"met een persoon {0}° achterover",
 "For each leg cut an arm support from {0} × {1} (both ends {2}°, round the angled edge) and screw it against the outside of the leg.":"Zaag per poot een armsteun uit {0} × {1} (beide uiteinden {2}°, schuine kant afronden) en schroef hem tegen de buitenkant van de poot.",
 "For each leg cut an arm support from {0} × {1} with an angled bottom ({2}°) and screw it against the outside of the leg.":"Zaag per poot een armsteun uit {0} × {1} met een schuine onderkant ({2}°) en schroef hem tegen de buitenkant van de poot.",
@@ -28,13 +27,11 @@
 "hole Ø{0} for the carriage bolt":"gat Ø{0} voor de slotbout",
 "measured along the back":"gemeten langs de rug",
 "angle between seat and back":"hoek tussen zitting en rug",
-"horizontal when installed":"horizontaal in het werk",
 "kg horizontally against the back":"kg horizontaal tegen de rug",
 "length and seat depth are matched to the cushions":"lengte en zitdiepte worden afgestemd op de kussens",
 "length {0} mm, seat depth {1} mm.":"lengte {0} mm, zitdiepte {1} mm.",
 "with a person of {0} kg":"met persoon van {0} kg",
 "cut the bottom at the back angle":"onderkant afkorten onder de rughoek",
-"bottom at {0}° (horizontal when installed), top square with the rear corner chamfered {1} mm":"onderkant onder {0}° (horizontaal in het werk), bovenkant haaks met de achterhoek {1} mm afgeschuind",
 "person in the middle":"persoon midden",
 "person on the edge":"persoon op de rand",
 "rail and back stile":"regel én rugstijl",
@@ -58,4 +55,5 @@
 "Stub shaft":"Asstomp",
 "stub shafts":"asstompen",
 "Glue and screw the corner cleats against the back stiles and screw the back boards on from behind through them, from bottom to top, with spacers for the gap.":"Lijm en schroef de hoekbalkjes tegen de rugstijlen en schroef de rugplanken er van achteren door vast, van onder naar boven, met afstandhouders voor de spleet.",
-"Glue and screw the corner cleats against the rails, tops flush, and screw the seat boards on from below through them":"Lijm en schroef de hoekbalkjes tegen de regels, bovenkanten gelijk, en schroef de zitplanken er van onderaf door vast"}
+"Glue and screw the corner cleats against the rails, tops flush, and screw the seat boards on from below through them":"Lijm en schroef de hoekbalkjes tegen de regels, bovenkanten gelijk, en schroef de zitplanken er van onderaf door vast",
+"behind the long rail":"achter de langsregel"}

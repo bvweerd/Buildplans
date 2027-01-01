@@ -6,6 +6,7 @@
 // Axes A: u = width, v = depth (+ to the back), z up; v = `y0` is the front of the carcass.
 import { distribution } from './basis.js';
 import { parseSize } from '../core/catalogue.js';
+import { pull } from './pull.js';
 
 /** Space for one runner beside the drawer. */
 export const RUNNER = 13;
@@ -60,7 +61,7 @@ export function drawer(A, { u0, u1, y0, NL, front, low, high, frontSize = '21x11
   }
   if (boards.length > 1) b.glue(boards.length - 1);
   const wide = x1 - x0 > 700;
-  A.b.hardware({ id: wide ? 'barHandle320' : 'barHandle', pos: A.p((x0 + x1) / 2, y0 - 21, (z0 + z1) / 2), n: A.d(0, -1, 0), as: A.d(1, 0, 0), size: [wide ? 340 : 180, 12, 30], label: `handle ${wide ? 320 : 160}` });
+  pull(A.b, { pos: A.p((x0 + x1) / 2, y0 - 21, (z0 + z1) / 2), n: A.d(0, -1, 0), as: A.d(1, 0, 0), long: wide, pair: wide });
   // runners: one pair per drawer
   for (const s of [-1, 1]) b.hardware({ id: 'drawerRunner', count: s < 0 ? 1 : 0, pos: A.p(s < 0 ? u0 : u1, y0 + 2 + NL / 2, zRunner), n: A.d(-s, 0, 0), as: A.d(0, 1, 0), size: [NL, 45, RUNNER], colour: '#8a8d91', label: `drawer runner ${NL}`, explanation: 'full extension, 2 mm behind the front of the carcass; the inner part on the drawer side' });
   b.end();

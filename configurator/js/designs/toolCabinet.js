@@ -5,6 +5,7 @@ import { dowelJoint } from '../blocks/dowel.js';
 import { finishParameter, number } from '../blocks/parameters.js';
 import { ownWeight, wallCheck, wallParameter, wallPositions } from '../blocks/wallHanging.js';
 import { parseSize } from '../core/catalogue.js';
+import { handleParameter, pull } from '../blocks/pull.js';
 
 const Z0 = 1100, T = 21, K = 45, BACK = K + T;               // underside (example height); boards; cleat zone; front of the back
 const GAP = 2, SHELF = 220;                                  // carcass–door; clear height per shelf
@@ -23,6 +24,7 @@ export default {
     wallParameter,
     { id: 'lock', label: 'Hasp for a padlock', group: 'Options', type: 'tick', defaultValue: true, hint: 'keeps sharp tools away from children' },
     finishParameter('furnitureOil'),
+    handleParameter(),
   ],
   groups: () => ['planed', 'structural'],
   fixMat: () => 'galvanised',
@@ -153,7 +155,7 @@ function boxDoor(c, s) {
     toolRail(b, { name: 'Door tool rail', size: '21x69', x0: xa + T, x1: xb - T, y: yf, z, boards: inner, dir: -1 });
     toolsShown(b, { x0: xa + T + 25, x1: xb - T - 25, y: yf + T, z: z - 12, room: room - 70, dir: -1, kg: p.doorLoad / n, start: i + 1 });
   }
-  b.hardware({ id: 'barHandle', pos: [s * 48, yf - T, Z0 + 0.42 * H], n: [0, -1, 0], as: [0, 0, 1], size: [180, 12, 30], label: 'handle 160' });
+  pull(b, { pos: [s * 48, yf - T, Z0 + 0.42 * H], n: [0, -1, 0], as: [0, 0, 1] });
   b.end();
   const zs = H > 700 || p.doorLoad > 8 ? [Z0 + 90, Z0 + H / 2, z1 - 90] : [Z0 + 90, z1 - 90];
   for (const z of zs) b.hardware({ id: 'hinge75', leafId: id, group: s < 0 ? 'left door' : 'right door', pos: [s * X, ya - 18, z], n: [s, 0, 0], as: [0, 0, 1], pin: [s * X, -D - GAP / 2, z], hingeAxis: [0, 0, 1], size: [75, 35, 2], label: 'hinge 75', explanation: 'outside on the side of the cabinet and the door stile: the doors open flat against the wall' });

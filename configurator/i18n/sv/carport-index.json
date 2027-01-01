@@ -83,7 +83,6 @@
 "on the concrete footing":"på betongplinten",
 "on a concrete strip footing":"på ett betongband",
 "kerb edging":"kantsten",
-"per door {0}–{1} mm wide":"per dörr {0}–{1} mm bred",
 "frame {0} × {1} (stiles, three rails, Z-braces from bottom on the hinge side upwards), weatherboarding on it in line with the wall.":"ramverk {0} × {1} (stycken, tre tvärstycken, Z-strävor nerifrån på gångjärnssidan uppåt), panel på i linje med väggen.",
 "weatherboarding outside and inside":"panel utvändigt och invändigt",
 "edges with contact adhesive":"kanter med kontaktlim",
@@ -208,6 +207,5 @@
 "Stub shaft":"Axeltapp",
 "stub shafts":"axeltappar",
 "high at the front":"hög framtill",
-"turns freely":"går lätt",
 "chamfer the ends {0} mm":"fasa ändarna {0} mm",
 "chamfer the ends {0} mm all round":"fasa ändarna {0} mm runt om"}

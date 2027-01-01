@@ -1,7 +1,7 @@
 // Pergola and spaljé (trellis with a cover lath).
 import { inside as insidePart, clip, norm } from '../core/geo.js';
 import { axes } from '../blocks/basis.js';
-import { knee, twinBeamKnee } from '../blocks/brace.js';
+import { twinBeamKnee } from '../blocks/brace.js';
 import { WOOD_OUTSIDE, WOOD_OUTSIDE_PANEL, finishParameter, fixMatParameter, number, speciesParameter } from '../blocks/parameters.js';
 
 // ===================================================================== pergola
@@ -43,30 +43,28 @@ export const pergola = { // #35
       }
       b.end();
     }
-    // cross rail per row of posts (portal) + braces in the cross plane: stiffness in the depth
-    const yi0 = ys[0] + pw + 45, yi1 = ys[1] - 45;
+    // portal per row of posts: a cross rail on both sides of the posts under the top beams, bolted, with knee braces between them
+    const yo = D / 2 - 300, yi = yo - pw, zd = zP - 145;
     for (const x0 of xs) {
-      const xr = x0 + (pw - 45) / 2, zd = zP - 145;
-      b.block({ name: 'Cross rail', section: joist, min: [xr, ys[0] + pw, zd], max: [xr + 45, ys[1], zP] });
-      for (const [yy, d] of [[ys[0], 1], [ys[1] + pw, -1]]) for (const dz of [-35, 35]) b.screw({ pos: [x0 + pw / 2, yy, zd + 72.5 + dz], dir: [0, d, 0], through: pw, receive: 80, insertion: 45, type: 'structuralScrew6', label: 'post–cross rail' });
-      for (const side of [1, -1]) {
-        const yFace = side > 0 ? ys[0] + pw : ys[1];
-        const reach = 450, bs = 95, h45 = bs * Math.SQRT2;
-        const Q = (dy, z) => [xr, yFace + side * dy, z];
-        knee(b, { name: 'Transverse knee brace', size: brace, corner: Q(0, zd), post: [0, 0, -1], beam: [0, side, 0], r: reach, n: [1, 0, 0], remark: 'one end vertical, one horizontal' });
-        b.screw({ pos: [xr + 22.5, side > 0 ? ys[0] : ys[1] + pw, zd - reach + h45 / 2], dir: [0, side, 0], through: pw, receive: 80, insertion: 45, type: 'structuralScrew6', label: 'post–knee brace' });
-        // at the top from above through the cross rail into the brace (before the joists go on)
-        b.screw({ pos: [xr + 22.5, yFace + side * (reach - h45 / 2), zP], dir: [0, 0, -1], through: 145, receive: 80, insertion: 50, type: 'structuralScrew6', label: 'cross rail–knee brace (from above)' });
+      const A = axes(b, { o: [x0, 0, 0], u: [0, 1, 0], v: [1, 0, 0] });
+      for (const v of [-45, pw]) A.block('Cross rail', joist, [-yo - 130, v, zd], [yo + 130, v + 45, zP], { chamfer: { direction: [0, 0, -1], size: 45 }, remark: 'bottom corners of the ends at 45°' });
+      for (const t of [-1, 1]) {
+        for (const [u, z] of [[-20, zd + 42], [20, zd + 103]]) b.bolt({ pos: A.p(t * (yo - pw / 2) + u, -45, z), dir: A.d(0, 1, 0), clamp: 45 + pw + 45, d: 10, label: 'cross rail–post–cross rail' });
+        twinBeamKnee(axes(b, { o: A.p(t * yi, 0, 0), u: [0, -t, 0], v: [1, 0, 0] }), { zT: zP, r: Math.min(550, Math.floor((yi - 60) / 10) * 10), name: 'Transverse knee brace', remark: 'post timber; one end vertical, one horizontal (flush with the top of the cross rails)' });
       }
     }
-    void yi0; void yi1;
     // joists across the beams
     const nL = Math.max(2, Math.floor((L - 45) / p.joistDistance) + 1);
     for (let i = 0; i < nL; i++) {
       const x0 = -L / 2 + (i * (L - 45)) / (nL - 1);
       b.block({ name: 'Bearer', section: joist, chamfer: { direction: [0, 0, -1], size: 45 },  min: [x0, -D / 2, zT], max: [x0 + 45, D / 2, zT + 145], remark: 'finish the ends angled or rounded' });
-      for (const y0 of ys) for (const yb of [y0 - 22.5, y0 + pw + 22.5]) b.screw({ pos: [x0 + 22.5, yb, zT + 145], dir: [0, 0, -1], through: 145, receive: 195, insertion: 50, type: 'structuralScrew6', label: 'bearer–beam' });
+      for (const y0 of ys) for (const yb of [y0 - 22.5, y0 + pw + 22.5]) {
+        const e = x0 > 0 ? -1 : 1;                           // on the side towards the middle
+        b.angleBracket({ c: [x0 + (e > 0 ? 45 : 0), yb, zT], nA: [0, 0, 1], nB: [e, 0, 0], explanation: 'bearer on the beams, on the side towards the middle' });
+        b.hole({ pos: [x0 + (e > 0 ? 45 : 0), yb, zT + 45], dir: [-e, 0, 0], d: 5, L: 30, label: 'anchor screws 5 × 35' });
+      }
     }
+    b.article('anchorBolt', Math.ceil((nL * 4 * 8) / 100), 'anchor screws for the angle brackets');
     const field = (L - 600 - pw) / nField;
     b.bending({ name: 'Double top beam (bearers + 1 person doing maintenance)', L: field, t: 195, w: 45, n: 2, P: 1000, consequence: 'high' });
     b.bending({ name: 'Bearer (span + cantilever)', L: D - 600 - pw, t: 145, w: 45, n: 1, P: 1000, consequence: 'high' });
@@ -78,8 +76,8 @@ export const pergola = { // #35
     b.infoLine('Outside dimension (L × D × H)', `${L} × ${D} × ${zT + 145} mm`);
     b.step('For each row lay the posts on the ground and clamp the two top beams on either side (top flush with the posts); drill through beam–post–beam and fix with 2 carriage bolts M10 per post.');
     b.step('Set the knee braces (post timber, 45°) between the two beams: screwed to the post at the bottom, at the top with a carriage bolt through beam–knee brace–beam. Raise the frame, on footings or ground screws, level and in line.');
-    b.step('Screw the cross rails between the posts and the transverse knee braces under them (from above through the cross rail).');
-    b.step('Lay the joists at equal spacing and screw them from above onto the beams.');
+    b.step('Bolt the two cross rails of each portal on both sides of the posts, directly under the top beams, and the transverse knee braces between them.');
+    b.step('Lay the joists at equal spacing and fix them on every beam with an angle bracket.');
   },
 };
 // ===================================================================== spaljé (trellis)
@@ -106,12 +104,12 @@ export const trellis = { // #36
     // rails (70 deep, 45 high) between the posts, front flush with the posts
     for (const [name, z0] of /** @type {[string, number][]} */ ([['Bottom rail', zLower], ['Top rail', zUpper]])) {
       b.block({ name, section: rail, min: [-X + pw, pf, z0], max: [X - pw, pf + 70, z0 + 45] });
-      for (const s of [1, -1]) for (const dy of [15, 55]) b.screw({ pos: [s * X, pf + dy, z0 + 22.5], dir: [-s, 0, 0], through: pw, receive: 300, insertion: 80, type: 'structuralScrew6', label: 'post–rail' });
+      for (const s of [1, -1]) b.angleBracket({ c: [s * (X - pw), pf + 40, z0], nA: [0, 0, -1], nB: [-s, 0, 0], explanation: 'rail between the posts, out of sight under the rail' });
     }
     // capping rail on the posts (also covers the trellis)
     const yOff0 = pf - 84 - 10, yOff1 = yOff0 + 145;                // sticks out 10 mm in front of the cover lath
     b.block({ name: 'Capping rail', section: '45x145', min: [-X - 30, yOff0, H], max: [X + 30, yOff1, H + 45], remark: 'cut the end grain at an angle, round over the top' });
-    for (const s of [1, -1]) for (const dy of [-35, -8]) b.screw({ pos: [s * (X - pw / 2), dy, H + 45], dir: [0, 0, -1], through: 45, receive: 200, insertion: 70, type: 'structuralScrew6', label: 'capping rail–post' });
+    for (const s of [1, -1]) for (const dy of [-35, -8]) b.screw({ pos: [s * (X - pw / 2), dy, H + 45], dir: [0, 0, -1], through: 45, receive: 200, insertion: 55, type: 'structuralScrew5', label: 'capping rail–post' });
     // trellis: two layers of diagonal laths in front of the frame; the laths run 25 mm over posts and rails
     const xa = -X + pw - 25, xb = X - pw + 25, za = zLower + 20, zb = zUpper + 25;
     const rectangle = [[xa, za], [xb, za], [xb, zb], [xa, zb]];

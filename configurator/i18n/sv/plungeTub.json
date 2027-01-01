@@ -26,7 +26,6 @@
 "screw it to them before the top rail goes on":"skruva fast den i dem innan toppregeln läggs på",
 "Side wall with hatch":"Sidovägg med lucka",
 "someone of {0} kg sitting on it":"någon på {0} kg som sitter på den",
-"steps {0} mm in front of it":"trappa {0} mm framför",
 "studs between the rails, {0} mm apart, and two studs beside the hatch.":"stående reglar mellan de liggande, {0} mm isär, och två reglar bredvid luckan.",
 "two posts and a rail that fits the hand":"två stolpar och en ledstång som ligger bra i handen",
 "two rails with studs between them":"två liggande reglar med stående emellan",
@@ -128,4 +127,7 @@
 "where the tap of your tank is":"där kranen på din tank sitter",
 "With a mitred rim, a lid that locks, steps with a handrail and a small bench to change on.":"Med geringssågad kant, lock som går att låsa, trappa med ledstång och en liten bänk för ombytet.",
 "with its pallet of {0} mm":"med pallen på {0} mm",
-"the tank {0} l":"tanken {0} l"}
+"the tank {0} l":"tanken {0} l",
+"half of {0} kg in the middle":"halva av {0} kg i mitten",
+"Full it weighs ± {0} kg.":"Full väger det ± {0} kg.",
+"top of the frame":"ramens ovansida"}

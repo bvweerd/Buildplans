@@ -77,6 +77,7 @@
 "Jordbruksverket":"Jordbruksverket",
 "Meant for the season.":"Avsedd för säsongen.",
 "Move house and run every two to four days, before the grass is bare: unhook the run, two people carry it on, then lift the front of the house and roll it after.":"Flytta hus och rastgård varannan till var fjärde dag, innan gräset är kalt: haka loss rastgården, två personer bär den vidare, lyft sedan husets framkant och rulla det efter.",
+"Move the house with a chain round both outer skids, empty and slowly, over level ground.":"Flytta huset tomt och långsamt över plan mark, med en kedja runt båda yttermedarna.",
 "Room in the house":"Utrymme i huset",
 "Set two nest boxes of {0} × {1} mm with straw on the floor, lower than the perch, or hens will sleep in them.":"Ställ två värpreden på {0} × {1} mm med halm på golvet, lägre än sittpinnen, annars sover hönsen i dem.",
 "Small hen house on wheels with a mesh run on its front: the hens graze, scratch and manure a fresh strip of grass every few days, safe from fox and hawk.":"Litet hönshus på hjul med en nätrastgård framför: hönsen betar, krafsar och gödslar en ny remsa gräs med några dagars mellanrum, säkra för räv och hök.",
@@ -116,7 +117,6 @@
 "Bolt the shafts to the corner studs and screw the bar between them.":"Bulta skaklarna i hörnreglarna och skruva dragstången emellan.",
 "Clamp the floor joists together and drill the hole Ø{0} for the axle through all of them.":"Spänn ihop golvbjälkarna och borra hålet Ø{0} för axeln genom alla på en gång.",
 "Fit the perch.":"Montera sittpinnen.",
-"kg to lift at the bar":"kg att lyfta i dragstången",
 "lift it at the house end and roll it on":"lyft den i husänden och rulla fram den",
 "Move house and run every two to four days, before the grass is bare.":"Flytta hus och hage varannan till var fjärde dag, innan gräset är bart.",
 "On a slope or in long wet grass do it with two.":"Var två i sluttning eller i långt vått gräs.",
@@ -132,4 +132,6 @@
 "underside tapered from {0} to {1} mm in front of the house":"undersidan smalnar av från {0} till {1} mm framför huset",
 "unhook the run":"haka loss hagen",
 "Wheels and pulling bar":"Hjul och dragstång",
-"Small hen house on pneumatic wheels with a mesh run on its front, moved by one person like a wheelbarrow: the hens graze, scratch and manure a fresh strip of grass every few days, safe from fox and hawk.":"Litet hönshus på lufthjul med en nätad hage framför, som en person flyttar som en skottkärra: hönsen betar, krafsar och gödslar en ny remsa gräs med några dagars mellanrum, säkra för räv och hök."}
+"Small hen house on pneumatic wheels with a mesh run on its front, moved by one person like a wheelbarrow: the hens graze, scratch and manure a fresh strip of grass every few days, safe from fox and hawk.":"Litet hönshus på lufthjul med en nätad hage framför, som en person flyttar som en skottkärra: hönsen betar, krafsar och gödslar en ny remsa gräs med några dagars mellanrum, säkra för räv och hök.",
+"kg on skids":"kg på medar",
+"of which ± {0} kg to lift at the house end: one person":"varav ± {0} kg att lyfta vid husänden: en person"}

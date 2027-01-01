@@ -3,12 +3,14 @@
 import { axes } from '../../blocks/basis.js';
 import { hutWalls, liftOffRoof } from '../../blocks/hut.js';
 import { cleaningDoor, rampDoor } from '../../blocks/hutDoors.js';
+import { balance, rollInfo } from '../../blocks/moving.js';
 import { meshFrame } from '../../blocks/meshFrame.js';
 import { finishParameter } from '../../blocks/parameters.js';
 import { FLOOR_BOARD as TB, raisedFloor } from '../../blocks/raisedFloor.js';
 import { roundShape } from '../../blocks/roundShape.js';
 import { smallFrame, studs } from '../../blocks/smallWall.js';
 import { norm, rad } from '../../core/geo.js';
+import { everyShapes } from '../../core/model.js';
 
 const S = 45, SLOPE = 8, VENT = 55, RH = 600;               // timber; roof pitch; ventilation strip; height of the run
 const JOIST = 95, WHEEL = 130, AXLE = 115, BAR = { z: 612, out: 600 }, FALL = 0.07;   // floor joists; radius of the wheels; axle in front of the rear; underside of the shafts and how far they stick out in front; their slope
@@ -115,14 +117,12 @@ function run({ b, p, X, Y }) {
   return L;
 }
 
-/** Weight of house and run (timber, roof covering and hardware); y: centre of gravity of the house. */
+/** House and run apart: weight with what is not drawn (wheels and bolts; hinges and staples of the run), and what to lift. */
 function weights(b, Y) {
-  let house = 0, run = 0, m = 0;
-  for (const d of b.parts) {
-    const a = Math.abs(d.profile.reduce((t, q, i, all) => { const n = all[(i + 1) % all.length]; return t + q[0] * n[1] - n[0] * q[1]; }, 0)) / 2, kg = a * d.t * 480e-9;
-    if (d.middle[1] < -Y - TB - 20 && !/Shaft|Pulling bar|Roof/.test(d.name)) run += kg; else { house += kg; m += kg * d.middle[1]; }
-  }
-  return { house: house + 14, y: m / house, run: run + 7 };   // wheels, axle, bolts, EPDM; mesh and wheels
+  const inRun = (/** @type {any} */ d) => d.middle[1] < -Y - TB - 20 && !/Shaft|Pulling bar|Roof|Drip/.test(d.name), all = everyShapes(b), axle = Y - AXLE;
+  const house = balance(b, { parts: all.filter((d) => !inRun(d)), extra: [{ kg: 6, at: [0, axle, WHEEL] }, { kg: 2, at: [0, 0, BAR.z] }] });
+  const run = balance(b, { parts: all.filter(inRun), extra: [{ kg: 3, at: [0, 0, 0] }] });
+  return { house, run, place: { along: 1, axle, grip: -Y - TB - BAR.out + 32 } };
 }
 
 function report({ b, p, X, Y, zr, open }, { W, D, R, L }) {
@@ -131,9 +131,9 @@ function report({ b, p, X, Y, zr, open }, { W, D, R, L }) {
   b.infoLine('House (W × D × H)', `${Math.round(2 * R.x1)} × ${Math.round(R.ye - R.ya)} × ${Math.round(zr(R.ya) + 25)} mm`);
   b.infoLine('Room in the house', `${((W * D) / 1e6).toFixed(2)} m² for ${p.hens} hens, ${Math.round((W * 2 - 90) / 2 / p.hens)} mm of perch each`);
   if (L) b.infoLine('Run', `${2 * X} × ${L} mm = ${((2 * X * L) / 1e6).toFixed(1)} m²`);
-  const kg = weights(b, Y), ya = Y - AXLE, bar = ya + Y + TB + BAR.out - 32, lift = Math.ceil;
-  const up = lift((kg.house * (ya - kg.y)) / bar), upRun = lift(kg.run / 2);
-  b.infoLine('Moving', `house ± ${Math.round(kg.house)} kg, ± ${up} kg to lift at the bar` + (L ? `; run ± ${Math.round(kg.run)} kg, ± ${upRun} kg to lift` : ''));
+  const kg = weights(b, Y);
+  rollInfo(b, kg.house, kg.place, 'Moving the house');
+  if (L) { const lift = Math.ceil(kg.run.kg / 2); b.infoLine('Moving the run', `± ${Math.round(kg.run.kg)} kg, of which ± ${lift} kg to lift at the house end: one person`); }
   b.message('info', 'Move house and run every two to four days, before the grass is bare. One person can do it: close the ramp, unhook the run, lift it at the house end and roll it on; then lift the bar of the house about 200 mm and pull it after. On a slope or in long wet grass do it with two.');
   b.message('info', 'Meant for the season. In winter hens need a larger, dry house; keep them near the home. The keeping of hens, also a few, has to be registered with Jordbruksverket in Sweden; in the Netherlands ask your municipality.');
   b.message('info', 'Fox and marten dig: lay the run flat on the ground without gaps, close the ramp every evening and clip the carabiners in. Give shade over a third of the run and water at both ends in summer.');

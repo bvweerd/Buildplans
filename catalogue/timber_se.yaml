@@ -332,12 +332,14 @@ sheets:
     name_sv: Björkplywood
     source: indicative (building/sheet merchant 2026-12) – check in the shop
     colour: "#e6cfa0"
-    thicknesses: [12, 15, 18]
+    thicknesses: [3, 6, 12, 15, 18]      # 3 and 6: estimate 2027-01-01 (model and instrument building)
     formats_per_thickness:
+      3: [[1525, 1525]]
+      6: [[1525, 1525]]
       12: [[1220, 2440], [1525, 1525]]
       15: [[1220, 2440], [1525, 1525]]
       18: [[1220, 2440], [1525, 1525]]
-    price_per_m2: {12: 330, 15: 400, 18: 470}
+    price_per_m2: {3: 150, 6: 210, 12: 330, 15: 400, 18: 470}
   filmFacedPlywood:
     name: Film-faced plywood (exterior glue, smooth phenolic film on both sides)
     name_sv: Formplywood

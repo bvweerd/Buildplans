@@ -48,13 +48,11 @@
 "the {0} cm cushions stick out {1} mm at the front.":"dynorna på {0} cm sticker ut {1} mm framtill.",
 "measured along the back":"mätt längs ryggen",
 "angle between seat and back":"vinkel mellan sits och rygg",
-"horizontal when installed":"vågrät i monterat läge",
-"leaning with {0} kg":"lutar sig med {0} kg",
 "with a person of {0} kg":"med en person på {0} kg",
-"bottom at {0}° (horizontal when installed), top square with the rear corner chamfered {1} mm":"undersidan i {0}° (vågrät i monterat läge), ovansidan vinkelrät med det bakre hörnet fasat {1} mm",
 "between the armrests":"mellan armstöden",
 "front chamfered at {0}°":"framkant fasad i {0}°",
 "clear between the armrests":"fritt mellan armstöden",
 "in front of the boards":"framför brädorna",
 "seat depth {0} mm":"sittdjup {0} mm",
-"a person of {0} kg":"en person på {0} kg"}
+"a person of {0} kg":"en person på {0} kg",
+"The back is hardly higher than the armrests: choose a higher back or lower armrests.":"Ryggen är knappt högre än armstöden: välj en högre rygg eller lägre armstöd."}

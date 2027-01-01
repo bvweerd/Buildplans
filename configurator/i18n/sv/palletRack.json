@@ -5,7 +5,6 @@
 "Clamp the beams front and back onto the uprights, drill through beam and upright (Ø{0}) and fix them with carriage bolts M{1}":"Spänn fast balkarna fram och bak på stolparna, borra genom balk och stolpe (Ø{0}) och fäst dem med slottbultar M{1}",
 "Long side to the front":"Långsidan framåt",
 "Lay the deck boards on them ({0} mm gap) and screw them on from below through the corner cleats.":"Lägg däckbrädorna på ({0} mm springa) och skruva fast dem underifrån genom hörnläkten.",
-"front beam {0} × {1} × {2}":"frambalk {0} × {1} × {2}",
 "Sized for IKEA SAMLA boxes.":"Anpassad för IKEA SAMLA-lådor.",
 "Open shelving like a pallet rack":"Öppen hylla som ett pallställ",
 "Rows limited to {0}":"Rader begränsade till {0}",
@@ -68,4 +67,4 @@
 "rack laths crossed":"korsade gallerribbor",
 "two stubs":"två axeltappar",
 "turn the planed side up and sand it":"vänd den hyvlade sidan uppåt och slipa den",
-"from below through the corner cleats":"underifrån genom hörnläkten"}
+"One bay with {0} × SAMLA {1} l (flat) becomes {2} mm wide: fewer boxes per bay.":"Ett fack med {0} × SAMLA {1} l (platt) blir {2} mm brett: färre lådor per fack."}

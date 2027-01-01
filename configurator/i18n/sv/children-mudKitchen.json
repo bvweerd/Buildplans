@@ -1,15 +1,13 @@
 {"Width of the opening":"Öppningens bredd",
 "kg hanging on it":"kg som hänger i den",
-"Screw the back boards on from behind":"Skruva fast ryggbrädorna bakifrån",
 "child of {0} kg sitting on it":"barn på {0} kg sitter på den",
 "For children from {0} years":"För barn från {0} år",
 "with an adult nearby":"med en vuxen i närheten",
 "someone of {0} kg hanging on it":"någon på {0} kg som hänger i den",
 "someone of {0} kg sitting on it":"någon på {0} kg som sitter på den",
 "boards on the front":"brädor på framsidan",
-"round rod Ø{0}":"rundstav Ø{0}",
-"round rod ø{0}":"rundstav ø{0}",
 "vertical boards {0} × {1} on the side rails":"stående brädor {0} × {1} på sidoreglarna",
+"Wash your hands":"Tvätta händerna",
 "so a child cannot pull it over":"så att ett barn inte kan dra omkull den",
 "this drawing is not a certified product and is meant for private use.":"den här ritningen är ingen certifierad produkt och är avsedd för privat bruk.",
 "A child can drown in a few centimetres of water: empty the pan after playing and never leave a child under {0} alone with it.":"Ett barn kan drunkna i några centimeter vatten: töm kärlet efter leken och lämna aldrig ett barn under {0} år ensamt med det.",
@@ -54,4 +52,5 @@
 "a person of {0} kg sitting on it":"en person på {0} kg som sitter på den",
 "Not a certified product":"Ingen certifierad produkt",
 "peg hole Ø{0} at {1}°":"pinnhål Ø{0} i {1}°",
-"round all edges (R{0}) and sand smooth":"runda alla kanter (R{0}) och slipa släta"}
+"round all edges (R{0}) and sand smooth":"runda alla kanter (R{0}) och slipa släta",
+"in front of the rear legs":"framför bakbenen"}

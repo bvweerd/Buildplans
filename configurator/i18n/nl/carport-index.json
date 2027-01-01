@@ -83,7 +83,6 @@
 "on the concrete footing":"op de betonpoer",
 "on a concrete strip footing":"op een betonband",
 "kerb edging":"opsluitband",
-"per door {0}–{1} mm wide":"per deur {0}–{1} mm breed",
 "frame {0} × {1} (stiles, three rails, Z-braces from bottom on the hinge side upwards), weatherboarding on it in line with the wall.":"raamwerk {0} × {1} (stijlen, drie regels, Z-schoren van onder aan de scharnierkant naar boven), rabat erop in lijn met de wand.",
 "weatherboarding outside and inside":"rabat buiten én binnen",
 "edges with contact adhesive":"randen met contactlijm",
@@ -210,6 +209,5 @@
 "Stub shaft":"Asstomp",
 "stub shafts":"asstompen",
 "high at the front":"hoog aan de voorkant",
-"turns freely":"draait vrij",
 "chamfer the ends {0} mm":"schuin de uiteinden {0} mm af",
 "chamfer the ends {0} mm all round":"schuin de uiteinden rondom {0} mm af"}

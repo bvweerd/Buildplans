@@ -5,6 +5,7 @@ import { rad } from '../core/geo.js';
 import { axes, distribution, layer } from '../blocks/basis.js';
 import { boardedLeaf, tongueBoards } from '../blocks/boarded.js';
 import { finishParameter, number } from '../blocks/parameters.js';
+import { handleParameter, pull } from '../blocks/pull.js';
 
 const P = 45, F = 70, ZB = 70, TB = 21, ZF = ZB + TB, RAIL = 95, CLEAR = 10, BACK = 12, DOOR = 33, MIN_REAR = 200;
 
@@ -19,6 +20,7 @@ export default {
     { id: 'bays', label: 'Number of doors', group: 'Layout', type: 'number', min: 1, max: 8, step: 1, defaultValue: 3 },
     { id: 'shelves', label: 'Shelves', group: 'Layout', type: 'number', min: 0, max: 2, step: 1, defaultValue: 1 },
     finishParameter('lacquer'),
+    handleParameter(),
   ],
   groups: () => ['structural', 'planed', 'tongueGroove'],
   fixMat: () => 'galvanised',
@@ -150,7 +152,7 @@ function door({ b, A, n, bw, x, hb }, j) {
   const zs = [rails[0], rails.at(-1)].map(([c, d]) => (c + d) / 2), us = left ? a + 1 : a + bw - 1;
   for (const z of zs) b.hardware({ id: 'hinge75', leafId: asm, group: `door ${j + 1}`, pos: A.p(us, 0, z), n: A.d(0, -1, 0), as: [0, 0, 1], size: [75, 35, 2], label: 'hinge 75', explanation: `door ${j + 1}: hinge on post and stile` });
   const uk = left ? ur - w / 2 : ul + w / 2;
-  b.hardware({ id: 'barHandle', pos: A.p(uk, 0, z1 - 200), n: A.d(0, -1, 0), as: [0, 0, 1], size: [170, 12, 30], label: 'bar handle', explanation: 'on the stile, high: you reach it without bending' });
+  pull(b, { pos: A.p(uk, 0, z1 - 200), n: A.d(0, -1, 0), as: [0, 0, 1], steel: { size: [170, 12, 30], label: 'bar handle', explanation: 'on the stile, high: you reach it without bending' } });
   b.hardware({ id: 'magnetCatch', pos: A.p(left ? ur - 60 : ul + 60, DOOR + 9.5, hb - 27), n: [0, 0, -1], as: A.d(1, 0, 0), size: [45, 14, 13], label: 'magnetic catch', explanation: 'under the door stop, the plate on the back of the door' });
   b.end();
 }

@@ -3,6 +3,7 @@
 import { anchorToWall, backBoards, fixedBoard, pineDoor, pineFrame, pinShelf, PLINTH, plinthBoard, sidePanels, T, wallRail } from '../../blocks/pineCabinet.js';
 import { finishParameter, number } from '../../blocks/parameters.js';
 import { ownWeight, wallParameter } from '../../blocks/wallHanging.js';
+import { handleParameter } from '../../blocks/pull.js';
 
 const GAP = 2;
 
@@ -14,6 +15,7 @@ export default {
     number('open', 'Open compartment', 250, 450, 350, { hint: 'a pile of four folded towels: 300 mm' }),
     { id: 'hinge', label: 'Hinges on the', group: 'Layout', type: 'choice', defaultValue: 'left', options: [{ value: 'left', label: 'left' }, { value: 'right', label: 'right' }] },
     wallParameter, finishParameter('lacquer'),
+    handleParameter(),
   ],
   groups: () => ['planed'],
   fixMat: () => 'stainless_a2',

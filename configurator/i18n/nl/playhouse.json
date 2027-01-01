@@ -11,7 +11,6 @@
 "as thick as the wall cladding":"even dik als de gevelbekleding",
 "king stud":"hoofdstijl",
 "on the plumb rafter ends":"op de loodrechte sparkoppen",
-"adult of {0} kg":"volwassene van {0} kg",
 "joists on treated skids":"vloerbalken op geïmpregneerde onderleggers",
 "lay it on paving slabs or gravel":"leg hem op stoeptegels of grind",
 "skid":"onderlegger",
@@ -116,9 +115,9 @@
 "outer lath and inner lath {0} × {1} bent over the jig, blocks {2} × {3} between them by the block pattern (long where the shear force is high); seams on a long block, staggered; two halves, cut square at the ridge":"buitenlat en binnenlat {0} × {1} over de mal gebogen, klosjes {2} × {3} ertussen volgens het klosjesschema (lang waar de dwarskracht groot is); naden op een lang klosje, verspringend; twee helften, in de nok loodrecht afgezaagd",
 "outer lath and inner lath {0} × {1} × {2} glued bent over the jig, blocks {3} × {4} between them by the block pattern (long where the shear force is high); seams on a long block, staggered; two halves, cut square at the ridge":"buitenlat en binnenlat {0} × {1} × {2} verlijmd over de mal gebogen, klosjes {3} × {4} ertussen volgens het klosjesschema (lang waar de dwarskracht groot is); naden op een lang klosje, verspringend; twee helften, in de nok loodrecht afgezaagd",
 "pre-drill Ø{0} in end grain – bottom rail–floor/joist, king stud–header, jack stud–sill rail, corner: side panel–front/back wall, top rail–gable rail (from below), outer frame–head (top of frame) (outside, against the wall) + glue, outer frame–frame sill (outside, against the wall) + glue":"voorboren Ø{0} bij kopse kant – onderregel–vloer/balk, hoofdstijl–overligger, kreupelstijl–borstweringsregel, hoek: zijwand–voor/achterwand, bovenregel–gevelregel (van onderaf), karm–bovendorpel (buitenkant, tegen de muur) + lijm, karm–onderdorpel (buitenkant, tegen de muur) + lijm",
-"adult of {0} kg on {1} slats":"volwassene van {0} kg op {1} latten",
 "down to the rear":"aflopend naar achteren",
 "insect mesh over the slit above":"insectengaas over de spleet erboven",
+"Move the house with a chain round both outer skids, empty and slowly, over level ground.":"Verplaats het hok leeg en langzaam over vlak terrein, met een ketting om beide buitenste glijders.",
 "high at the front":"hoog aan de voorkant",
 "into the top rail":"in de bovenregel",
 "Skids":"Onderlatten",
@@ -127,4 +126,5 @@
 "cut along the roof":"langs het dak gezaagd",
 "EPDM {0} mm in {1} piece {2} × {3} mm, corners folded, holes Ø{4} only along the lowest line, so nothing drips on your knees":"EPDM {0} mm uit {1} stuk {2} × {3} mm, hoeken gevouwen, gaten Ø{4} alleen langs de laagste lijn, zodat er niets op je knieën druppelt",
 "King":"Koning",
-"Length of the slope":"Lengte van het talud"}
+"Length of the slope":"Lengte van het talud",
+"kg on skids":"kg op sleden"}

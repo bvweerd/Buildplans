@@ -8,6 +8,8 @@ import { hardwareTally, makeSteps } from '../configurator/js/output/manual.js';
 
 /** Hardware that the shopping list counts in another unit than the places on the drawing. */
 const EXCEPTIONS = {
+  tableRunner: 'one runner per side: the fixed member and both moving members each have their own place',
+  feltPads: 'strips cut from a sheet: the list counts sheets',
   bracing: 'strips cut from a roll: the list counts rolls',
   rollTube: 'the list counts metres',
   mirrorSheet: 'the list counts m²',

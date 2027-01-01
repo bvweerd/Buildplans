@@ -86,6 +86,7 @@
 "Screw the wall boards on":"Schroef de wandplanken erop",
 "walls double clad":"wanden dubbel bekleed",
 "walls single clad":"wanden enkel bekleed",
+"wood chips":"houtsnippers",
 "holds the roof open":"houdt het dak open",
 "one leaf on the rear wall":"één blad op de achterwand",
 "opening at {0} mm":"opening op {0} mm",
@@ -110,4 +111,8 @@
 "Sleeping box bottom board":"Bodemplank van het slaaphuisje",
 "Sleeping box corner post":"Hoekstijl van het slaaphuisje",
 "Sleeping box end":"Kopse kant van het slaaphuisje",
-"Sleeping box long side":"Lange zijde van het slaaphuisje"}
+"Sleeping box long side":"Lange zijde van het slaaphuisje",
+"at ± {0} kg this hutch is not made to be moved.":"met ± {0} kg is dit hok niet bedoeld om te verplaatsen.",
+"Choose the place with care":"Kies de plek met zorg",
+"cover the soil with straw or wood chips and replace it when it is dirty.":"bedek de grond met stro of houtsnippers en vervang het als het vuil is.",
+"The grass in the run is gone after a few weeks":"Het gras in de ren is na een paar weken weg"}

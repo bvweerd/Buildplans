@@ -1,5 +1,6 @@
 // Garden cart: a welded frame with a timber box, two bought pneumatic wheels and legs that keep it level.
 import { cartAxle, cartWheels, WHEEL_R } from '../../blocks/cartWheels.js';
+import { balance, rollInfo } from '../../blocks/moving.js';
 import { finishParameter, number } from '../../blocks/parameters.js';
 import { bar, beamOf, evenly, mitredFrame, paintParameter, tubeParameter, tubeSize, weldingDone } from '../../blocks/steelFrame.js';
 import { E_STEEL, FY } from '../../core/steel.js';
@@ -74,6 +75,7 @@ export const steelCart = {
     b.size('front', [-X, 0, zs], [X, 0, zs], 'h', 'upper', 0); b.size('front', [-X, 0, 0], [-X, 0, zs], 'v', 'left', 0); b.size('front', [X + run, 0, 0], [X + run, 0, p.handle], 'v', 'right', 0); b.size('side', [0, -Y, zs], [0, Y, zs], 'h', 'upper', 0); b.size('side', [0, -yw - 40, 0], [0, yw + 40, 0], 'h', 'lower', 0);
     b.infoLine('Outside dimension (L × W × H)', `${Math.round(p.length + run + 15)} × ${Math.round(2 * yw + 140)} × ${Math.max(zs, p.handle)} mm`);
     b.infoLine('Load', `at most 150 kg; the box holds ${Math.round((p.length - 2 * t) * (p.width - 2 * t) * p.sides * 1e-6)} litres`);
+    rollInfo(b, balance(b, { extra: [{ kg: 6, at: [XA, 0, WHEEL_R] }, { kg: 150, at: [0, 0, 400] }] }), { axle: XA, grip: X + run }, 'Moving it with full load');
     b.message('info', 'Only for pulling and pushing by hand in the garden: not behind a car, tractor or quad bike.');
     weldingDone(b, p, { outside: true });
     b.step('Weld the frame flat on the floor. Clamp both axle plates together, drill the hole for the axle through both at once, and weld them under the long rails with the axle in them, so they line up.');

@@ -1,6 +1,5 @@
 {"round over the upper edges":"rond de bovenranden af",
 "screws every {0} mm along the edges":"schroeven om de {0} mm langs de randen",
-"For {0}–{1} people.":"Voor {0}–{1} personen.",
 "screw them on from below.":"schroef ze van onderen vast.",
 "treat the foot with end-grain preservative":"behandel de voet met kopshoutverduurzaming",
 "long rails bolted outside them":"lange regels er aan de buitenkant tegenaan gebout",
@@ -17,7 +16,6 @@
 "Half of the table":"Helft van de tafel",
 "Have the sheet sawn in two halves in the shop, sand the edges, seal them, and screw them on from below.":"Laat de plaat in de winkel in twee helften zagen, schuur de kanten, verzegel ze en schroef de helften van onderaf vast.",
 "Have the two sheets sawn in the shop":"Laat de twee platen in de winkel zagen",
-"It does not fold and has no wheels, on purpose: a folding half of this weight has crushed children.":"De tafel is met opzet niet inklapbaar en heeft geen wielen: door een klappende helft van dit gewicht zijn kinderen verpletterd.",
 "Lay a long straight edge over the rails and plane down what sticks out: the top becomes as flat as the frame.":"Leg een lange rei over de regels en schaaf weg wat uitsteekt: het blad wordt zo vlak als het onderstel.",
 "legs, long rails bolted outside them, cross rails between and the top screwed on from below":"poten met lange regels er met bouten buitenop, dwarsregels ertussen en het blad van onderaf vastgeschroefd",
 "Let it stand on four paving slabs per half, level in both directions, with the tops of the two halves flush: put a slip of plastic under a foot where needed.":"Zet elke helft op vier stoeptegels, waterpas in beide richtingen en met de bladen van de helften gelijk: leg waar nodig een plastic plaatje onder een poot.",
@@ -44,7 +42,6 @@
 "take it inside after the game":"neem het na het spelen mee naar binnen",
 "the centre line of {0} mm with a white paint marker":"de middenlijn van {0} mm met een witte verfstift",
 "The seams lie {0} mm from the net and under the centre line, where hardly a ball bounces, on top of a rail.":"De naden liggen {0} mm van het net en onder de middenlijn, waar bijna geen bal stuitert, boven op een regel.",
-"To store it, undo the four bolts and carry the halves with two people.":"Wil je hem opbergen, maak dan de vier bouten los en til de helften met z'n tweeën.",
 "Wipe the top dry before you play, and use a cover that lets air through at the sides, or the paint stays damp underneath.":"Veeg het blad droog voordat je speelt en gebruik een hoes die aan de zijkanten lucht doorlaat, anders blijft de verf eronder vochtig.",
 "somebody of {0} kg sits on the end of the table":"iemand van {0} kg zit op het uiteinde van de tafel",
 "somebody of {0} kg sits on the side of the table":"iemand van {0} kg zit op de zijkant van de tafel",
@@ -64,4 +61,8 @@
 "children up to about {0} years":"kinderen tot ongeveer {0} jaar",
 "round over the upper edge":"rond de bovenrand af",
 "level in both directions":"waterpas in beide richtingen",
-"official":"officieel"}
+"official":"officieel",
+"a folding half of this weight has crushed children.":"een opklaphelft van dit gewicht heeft kinderen verpletterd.",
+"behind the outer leg":"achter de buitenste poot",
+"It does not fold":"Hij klapt niet op",
+"To store it, undo the four bolts, lift a half at the net rail and roll it away on its two wheels, flat and with two people to steer.":"Om hem op te bergen draai je de vier bouten los, til je een helft op aan de netregel en rol je hem weg op zijn twee wielen, plat en met twee personen om te sturen."}

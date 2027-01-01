@@ -4,6 +4,7 @@ import { axes, cornerCleat, distribution } from '../blocks/basis.js';
 import { dowelJoint } from '../blocks/dowel.js';
 import { RUNNER, drawer, runnerLength } from '../blocks/drawer.js';
 import { finishParameter, number } from '../blocks/parameters.js';
+import { handleParameter } from '../blocks/pull.js';
 
 const T = 21, LEG = 45, TOE = 28, FRONT = 130, APRON = FRONT + 3 + 45, OV = 20, DRAWER_KG = 3;
 
@@ -18,6 +19,7 @@ export default {
     { id: 'shelf', label: 'Lower shelf', group: 'Options', type: 'tick', defaultValue: true },
     { id: 'taper', label: 'Tapered legs', group: 'Options', type: 'tick', defaultValue: true },
     finishParameter('furnitureOil'),
+    handleParameter(undefined, { isVisible: (p) => p.drawers > 0 }),
   ],
   groups: () => ['planed', 'structural'],
   fixMat: () => 'galvanised',

@@ -1,6 +1,7 @@
 // Sawbuck (sågbock): crossed legs in pairs carry the log in a V, so it cannot roll while you saw. Every pair is bolted at the
 // crossing; four rails on the outside of the legs keep the pairs upright. All metal stays below the lowest point of the log.
 import { fits } from '../blocks/beam.js';
+import { carryInfo } from '../blocks/moving.js';
 import { finishParameter, fixMatParameter, number, speciesParameter, WOOD_OUTSIDE } from '../blocks/parameters.js';
 import { clip, rad } from '../core/geo.js';
 
@@ -56,6 +57,7 @@ export default {
     if (!fits(W, T, step, 1, 1.5)) b.message('warning', 'The rails are long for their section: add a pair of legs.');
     b.tilt({ name: 'pulling the saw at the log (15 kg)', P: 150, armLoad: seat + 75, armWeight: foot, extraKg: 15, advice: 'Choose a lower sawbuck.' });
     b.infoLine('Outside dimension (L × D × H)', `${L} × ${Math.round(2 * foot)} × ${H} mm`);
+    carryInfo(b);
     b.infoLine('Log', `diameter up to ${most} mm, 200 kg; its underside lies ${Math.round(seat)} mm above the ground`);
     b.infoLine('Pairs of legs', `${n + 1}, ${Math.round(step)} mm apart: every piece longer than that rests on two of them`);
     b.message('info', 'Saw between the pairs of legs or beyond the end, never above a rail or a leg. The highest metal is the bolt, 80 mm below the log. With a chainsaw, use one with a chain brake and wear leg, eye and ear protection; the pieces fall down between the legs.');

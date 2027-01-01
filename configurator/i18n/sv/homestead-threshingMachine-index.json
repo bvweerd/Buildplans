@@ -14,8 +14,6 @@
 "Collar upstand (zinc)":"Uppvikning krage (plåt)",
 "round over the outer edges":"runda av ytterkanterna",
 "Trimmer":"Växling",
-"top {0}° sloped against the arch":"ovansida {0}° sned mot bågen",
-"top {0}° sloped under the purlin":"ovansida {0}° sned under åsen",
 "pre-drill Ø{0} in end grain – rafter–trimmer, end rail–rafter":"förborra Ø{0} vid ändträ – takstol–växel, gavelregel–takstol",
 "on edge ({0} deep, inward), top {1}° sloped against the arch":"på högkant ({0} djup, inåt), ovansida {1}° sned mot bågen",
 "on edge ({0} deep, inward), top {1}° sloped under the purlin":"på högkant ({0} djup, inåt), ovansida {1}° sned under åsen",
@@ -25,7 +23,6 @@
 "zinc":"zink",
 "pneumatic wheel {0} mm with a washer and split pin on both sides":"lufthjul {0} mm med bricka och saxpinne på båda sidor",
 "Steel axle Ø{0}":"Stålaxel Ø{0}",
-"two sloped uprights":"två lutande reglar",
 "straw":"halm",
 "residual waste":"restavfall",
 "Turn it by hand":"Vrid den för hand",
@@ -375,7 +372,6 @@
 "scarves":"halsdukar",
 "lid fully open, both stays locked, brakes on.":"locket helt öppet, båda stagen låsta, bromsarna på.",
 "castors with brakes":"länkhjul med broms",
-"eight-sided":"åttkantigt",
 "goggles":"skyddsglasögon",
-"eight handles":"åtta handtag",
-"to practise":"för träning"}
+"to practise":"för träning",
+"holes Ø{0} at {1} and {2} mm from the lower end":"hål Ø{0} på {1} och {2} mm från nederänden"}

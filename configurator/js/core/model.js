@@ -11,7 +11,7 @@ import { add, sub, mul, dot, cross, len, norm, mean, inside, bounds } from './ge
 /** Hinges: within one group (door, lid, window) they have to share one axis. */
 const HINGES = new Set(['hinge75', 'teeHinge', 'strapHinge', 'strapHinge300', 'exteriorHinge', 'windowHinge', 'cupHinge', 'springHinge100', 'stableHinge']);
 /** Hardware that always needs a place on the drawing (through b.hardware). */
-const PLACE_BOUND = new Set(['barnRail', 'barnHanger', 'railStop', 'floorGuide', 'flushPull', 'magnetCatch', 'bracket70', 'bracket40', 'legBracket', 'lidStay', 'postShoe', 'postShoe96', 'joistShoe', 'windowOpener', 'hinge75', 'teeHinge', 'strapHinge', 'strapHinge300', 'exteriorHinge', 'windowHinge', 'espagnolette', 'cabinHook', 'mortiseLock', 'rimLock', 'pullHandle', 'hasp', 'towerBolt', 'castor', 'castor100', 'castorLow', 'tiltFitting', 'ruleJointHinge', 'routerPlate', 'safetySwitch', 'starKnob', 'hookSmall', 'liftingEye', 'swingBracket', 'foldingConsole', 'candleCup', 'postIron', 'dropBolt', 'liftRing', 'hatchStay', 'footingAnchor40', 'footingAnchor65', 'flushBolt', 'cupHinge', 'legrabox_m', 'legrabox_k', 'legrabox_c', 'legrabox_f', 'drawerRunner', 'levelFoot', 'shelfPin', 'cabinetHanger', 'barHandle', 'barHandle320', 'aventos_hk', 'cabinetConnector', 'worktopConnector', 'slidingDoorHardware', 'plinthGrille', 'mirror45x60', 'mirrorSheet', 'flangeBearing25', 'shaftHub25', 'wormMotor24', 'limitSwitch', 'doorSwitch', 'controlBox', 'climateSensor', 'wallCooler', 'pressureLatch', 'motor15three', 'motor15single', 'inverter15', 'stopStation', 'plateFan250', 'fanSpeed', 'springHinge100', 'springBolt80', 'acrylicSheet5', 'wallBedFitting', 'stableHinge', 'stableRoller', 'stableLatch', 'stableGuide']);
+const PLACE_BOUND = new Set(['barnRail', 'barnHanger', 'railStop', 'floorGuide', 'flushPull', 'magnetCatch', 'bracket70', 'bracket40', 'legBracket', 'lidStay', 'postShoe', 'postShoe96', 'joistShoe', 'windowOpener', 'hinge75', 'teeHinge', 'strapHinge', 'strapHinge300', 'exteriorHinge', 'windowHinge', 'espagnolette', 'cabinHook', 'mortiseLock', 'rimLock', 'pullHandle', 'hasp', 'towerBolt', 'castor', 'castor100', 'castorLow', 'tiltFitting', 'ruleJointHinge', 'routerPlate', 'safetySwitch', 'starKnob', 'hookSmall', 'liftingEye', 'swingBracket', 'foldingConsole', 'candleCup', 'postIron', 'dropBolt', 'liftRing', 'hatchStay', 'footingAnchor40', 'footingAnchor65', 'flushBolt', 'cupHinge', 'legrabox_m', 'legrabox_k', 'legrabox_c', 'legrabox_f', 'drawerRunner', 'levelFoot', 'shelfPin', 'cabinetHanger', 'barHandle', 'barHandle320', 'woodHandle', 'woodHandle320', 'aventos_hk', 'cabinetConnector', 'worktopConnector', 'slidingDoorHardware', 'plinthGrille', 'mirror45x60', 'mirrorSheet', 'flangeBearing25', 'shaftHub25', 'wormMotor24', 'limitSwitch', 'doorSwitch', 'controlBox', 'climateSensor', 'wallCooler', 'pressureLatch', 'motor15three', 'motor15single', 'inverter15', 'stopStation', 'plateFan250', 'fanSpeed', 'springHinge100', 'springBolt80', 'acrylicSheet5', 'wallBedFitting', 'stableHinge', 'stableRoller', 'stableLatch', 'stableGuide']);
 
 const EPS = 0.01;
 
@@ -157,6 +157,7 @@ export class Builder {
     this.cat = cat;
     this.groups = groups;
     this.fixMat = fixMat;
+    /** other handles than steel ones, see blocks/pull.js @type {string | undefined} */ this.pulls = undefined;
     // does the design stand outside (service class 3 in the strength check)? Input, not part of the model: not enumerable
     Object.defineProperty(this, 'outside', { value: outside, enumerable: false });
     /** @type {import('../types').Part[]} timber and sheets */
@@ -247,15 +248,16 @@ export class Builder {
    * Hole without a fastener. `to`: second centre → a slot (hand hole: 2 holes Ø d, saw out between them). Holes from Ø20
    * (nest box entrance, hand hole, cable hole) are also drawn as an opening (3D and elevations): a dark shape on the face
    * of the part where the hole goes in and comes out.
+   * shown: draw that opening for a smaller hole too (a row of holes that sets a height).
    * outsideSize: the hole is in an outer face; its 0.5 mm shape does not count in the main sizes of the assembly drawing.
    * @param {any} o
    */
-  hole({ pos, dir, d, L, label, to, outsideSize = false }) {
+  hole({ pos, dir, d, L, label, to, outsideSize = false, shown = d >= 20 }) {
     /** @type {import('../types').Hole} */
     const g = { kind: 'hole', pos, dir: norm(dir), d, L, hole: d, label };
     if (to) g.to = to;
     this.holes.push(g);
-    if (d >= 20) this._holeOpening(g, outsideSize);
+    if (shown) this._holeOpening(g, outsideSize);
   }
 
   /** Opening of a hole (display only): the outline square to the hole, projected on the face of the part. */

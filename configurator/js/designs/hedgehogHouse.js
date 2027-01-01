@@ -3,6 +3,7 @@
 // Sizes: British Hedgehog Preservation Society, leaflet "Hedgehog homes" (box 40 × 30 × 30 cm, entrance 13 × 13 cm, tunnel
 // 30 cm, "a base and a tunnel or internal baffle", lid not nailed down, no treated wood inside). Advice, no rule.
 import { distributeBoards } from '../blocks/distribute.js';
+import { carryInfo } from '../blocks/moving.js';
 import { finishParameter, fixMatParameter, number } from '../blocks/parameters.js';
 import { lid } from '../blocks/lid.js';
 import { axes, distribution } from '../blocks/basis.js';
@@ -135,6 +136,7 @@ function report(k) {
   b.bending({ name: 'Lid boards (a dog or a child of 30 kg)', L: L - 2 * POST, t: T, w: 145, n: 1, P: 300 });
   const front = wall ? -Y - OVER : -Y - TUNNEL;
   b.infoLine('Outside dimension (W × D × H)', `${2 * (X + OVER)} × ${Math.round(Y + OVER - front)} × ${zT + T + 2} mm`);
+  carryInfo(b);
   b.infoLine('Nest (L × D × H)', `${p.length} × ${D} × ${H} mm`);
   b.infoLine('Entrance (W × H)', `${DOOR} × ${DOOR} mm`);
   b.message('info', 'Put it in a quiet, shady and dry corner, against a hedge, wall or wood pile, with the entrance away from north and north-east. Heap leaves and twigs over the tunnel and the sides, but keep the air holes and the entrance free.');

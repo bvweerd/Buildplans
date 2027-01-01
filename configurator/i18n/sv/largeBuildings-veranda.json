@@ -119,7 +119,6 @@
 "cut the opening in the sheet":"ta upp hålet i skivan",
 "do not cover the air intakes, vents or drains of the house.":"täck inte husets luftintag, ventiler eller brunnar.",
 "footings of {0} kg":"plintar på {0} kg",
-"front beam {0} × {1} × {2}":"frambalk {0} × {1} × {2}",
 "high in both sides":"högt i båda sidor",
 "in the load-bearing studs of the house or in masonry":"i husets bärande reglar eller i murverk",
 "keep every escape window free.":"håll varje utrymningsfönster fritt.",
@@ -146,6 +145,7 @@
 "whole roof sheets of {0} mm":"hela takskivor på {0} mm",
 "Fit the rims and the hanging batten, finish and hang.":"Montera kantlisterna och upphängningslisten, ytbehandla och häng upp.",
 "Back stringer":"Ryggbärlist",
+"Screw the cross rails between the posts and the transverse knee braces under them":"Skruva tvärreglarna mellan stolparna och snedsträvorna tvärs under dem",
 "Screw the clamping profiles onto the clamping rails.":"Skruva klämprofilerna på klämreglarna.",
 "Transverse stability":"Stabilitet tvärs",
 "U-profiles":"U-profiler",
@@ -186,5 +186,4 @@
 "splice boards and knee braces":"skarvbrädor och snedstag",
 "Posts and rims":"Stolpar och kantbalkar",
 "Screw the joists between the rims, then bolt the knee braces in both directions.":"Skruva fast reglarna mellan kantbalkarna och bulta sedan snedsträvorna i båda riktningarna.",
-"screw {0} × {1} into the joist":"skruv {0} × {1} i bjälken",
 "Boverket gives no fixed height":"Boverket anger ingen fast höjd"}

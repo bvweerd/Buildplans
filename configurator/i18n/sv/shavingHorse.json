@@ -86,7 +86,6 @@
 "work up to ± {0} mm thick and {1} mm wide":"arbetsstycken upp till ± {0} mm tjocka och {1} mm breda",
 "pre-drill Ø{0} in end grain – back rail–post, bottom rail–cheek (from below)":"förborra Ø{0} vid ändträ – bakregel–stolpe, underregel–sidostycke (underifrån)",
 "Strength: Top board (seated child / heavy pot) deflects {0} mm at {1} kg (comfort limit {2} mm) – feels springy. Thicker wood or a shorter span helps.":"Hållfasthet: Skivbräda (sittande barn / tung kruka) böjer ned {0} mm vid {1} kg (komfortgräns {2} mm) – känns fjädrande. Tjockare virke eller kortare spännvidd hjälper.",
-"Lay the top with the good side down, put the underframe upside down on it with equal overhang all round and screw it from below through the corner cleats.":"Lägg skivan med fina sidan nedåt, ställ underredet upp och ned på den med lika utsprång runt om och skruva fast underifrån genom hörnläkten.",
 "Lay the top with the good side down, put the underframe upside down on it with equal overhang all round and screw it from below through the top rails (countersink the hole).":"Lägg skivan med fina sidan nedåt, ställ underredet upp och ned på den med lika utsprång runt om och skruva fast underifrån genom överreglarna (försänk hålet).",
 "Cheek cleat":"Sidostyckets list",
 "Tray cheek":"Fackets sidostycke",
@@ -96,5 +95,6 @@
 "glue leather {0} × {1} on it":"limma läder {0} × {1} på den",
 "seated":"sittande",
 "up to {0} mm thick and {1} mm long":"upp till {0} mm tjock och {1} mm lång",
-"turns freely":"går lätt",
-"cheek below":"vangen under"}
+"cheek below":"vangen under",
+"half of {0} kg in the middle":"halva av {0} kg i mitten",
+"cheeks":"kinder"}

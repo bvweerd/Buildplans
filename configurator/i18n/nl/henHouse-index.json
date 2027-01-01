@@ -145,8 +145,6 @@
 "Collar upstand (zinc)":"Opstand kraag (zink)",
 "Trimmer":"Raveling",
 "Too little perch for {n} hens: allow 20–25 cm per hen.":"Te weinig zitstok voor {n} kippen: reken 20–25 cm per kip.",
-"top {0}° sloped against the arch":"bovenkant {0}° schuin tegen de boog",
-"top {0}° sloped under the purlin":"bovenkant {0}° schuin onder de gording",
 "{0} m² under the coop, {1} mm high":"{0} m² onder het hok, {1} mm hoog",
 "{0} m² floor, {1} mm wall + roof space":"{0} m² vloer, {1} mm wand + dakruimte",
 "pre-drill Ø{0} in end grain – king stud–jack stud":"voorboren Ø{0} bij kopse kant – hoofdstijl–kreupelstijl",
@@ -174,7 +172,6 @@
 "side skirt":"zijschortplank",
 "Side skirt":"Zijschortplank",
 "skirt":"schort",
-"two sloped uprights":"twee schuine staanders",
 "Fox and marten":"Vos en marter",
 "marten and hawk":"marter en havik",
 "ramp rung":"klimlat",
@@ -197,5 +194,5 @@
 "guide rung":"geleidersport",
 "Guide rung":"Geleidersport",
 "King":"Koning",
-"screw {0} × {1} into the joist":"schroef {0} × {1} in de balk",
-"Fit the perch.":"Plaats de zitstok."}
+"Fit the perch.":"Plaats de zitstok.",
+"Number of nests":"Aantal nesten"}

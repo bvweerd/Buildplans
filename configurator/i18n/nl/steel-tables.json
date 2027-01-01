@@ -15,7 +15,6 @@
 "short side {0} × {1} mm":"korte kant {0} × {1} mm",
 "lay the boards with alternating growth rings, drill dowel holes, glue the joints and fit {0} clamps alternately above/below.":"leg de planken met afwisselende jaarringen, boor deuvelgaten, lijm de naden en zet {0} lijmklemmen afwisselend boven/onder.",
 "lay the boards with alternating growth rings, glue the joints and set {0} clamps alternately above/below.":"leg de planken met afwisselende jaarringen, lijm de naden en zet {0} lijmklemmen afwisselend boven/onder.",
-"leaning with {0} kg":"leunen met {0} kg",
 "needed with structural timber (rounded edges) for tight glue lines":"nodig bij constructiehout (afgeronde randen) voor dichte lijmnaden",
 "oval holes in the top blocks":"ovale gaten in de bladklosjes",
 "rip the edges straight ({0} mm per side), lay the boards with alternating growth rings, glue the joints and set {1} clamps alternately above/below.":"rip de randen recht ({0} mm per kant), leg de planken met afwisselende jaarringen, lijm de naden en zet {1} lijmklemmen afwisselend boven/onder.",
@@ -26,6 +25,7 @@
 "without ripping you get visible grooves in the glue lines.":"zonder rippen krijg je zichtbare groeven in de lijmnaden.",
 "rip the edges straight ({0} mm per side), lay the boards with alternating growth rings, drill dowel holes, glue the joints and fit {1} clamps alternately above/below.":"rip de randen recht ({0} mm per kant), leg de planken met afwisselende jaarringen, boor deuvelgaten, lijm de naden en zet {1} lijmklemmen afwisselend boven/onder.",
 "Collar upstand (zinc)":"Opstand kraag (zink)",
+"pre-drill Ø{0} in end grain – ledge–lid board (from below), rung–ramp, side panel–support (from outside)":"voorboren Ø{0} bij kopse kant – klamp–dekselplank (van onderaf), sport–loopplank, zijwand–drager (van buiten)",
 "Glue up the top: lay the boards with alternating growth rings, glue the seams and place {0} clamps alternately above/below. Scrape off the glue after {1} min, sand flat after {2} hours (K{3} → K{4}).":"Blad verlijmen: leg de planken met afwisselende jaarringen, lijm de naden en zet {0} lijmklemmen afwisselend boven/onder. Lijm na {1} min afsteken, na {2} uur vlak schuren (K{3} → K{4}).",
 "Glue up the top: lay the boards with alternating growth rings, drill dowel holes, glue the seams and place {0} clamps alternately above/below. Scrape off the glue after {1} min, sand flat after {2} hours (K{3} → K{4}).":"Blad verlijmen: leg de planken met afwisselende jaarringen, boor deuvelgaten, lijm de naden en zet {0} lijmklemmen afwisselend boven/onder. Lijm na {1} min afsteken, na {2} uur vlak schuren (K{3} → K{4}).",
 "pre-drill Ø{0} in end grain – block–upright (corner block + glue), slat rail–side beam (+ glue), side beam–ladder stile (from inside), guard rail–ladder stile (from inside), small block–rung (corner block + glue), knee brace–upright":"voorboren Ø{0} bij kopse kant – klos–staander (hoekklos + lijm), latregel–zijbalk (+ lijm), zijbalk–ladderstijl (van binnenuit), valregel–ladderstijl (van binnenuit), klosje–sport (hoekklos + lijm), korbeel–staander",
@@ -108,4 +108,5 @@
 "short side {0} mm":"korte zijde {0} mm",
 "guide rung":"geleidersport",
 "Guide rung":"Geleidersport",
-"to practise":"om te oefenen"}
+"to practise":"om te oefenen",
+"Boards of the top":"Planken van het blad"}

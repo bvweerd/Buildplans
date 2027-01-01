@@ -8,6 +8,7 @@
 import { parseSize } from '../core/catalogue.js';
 import { distribution } from '../blocks/basis.js';
 import { rad } from '../core/geo.js';
+import { carryInfo } from '../blocks/moving.js';
 import { WOOD_OUTSIDE, finishParameter, fixMatParameter, speciesParameter } from '../blocks/parameters.js';
 
 const STANDS = [20, 40, 60];
@@ -161,6 +162,7 @@ export default {
     b.size('front', [xK, 0, 0], [xh, 0, 0], 'h', 'lower', 0);
     b.size('side', [0, -Yo, zL], [0, Yo, zL], 'h', 'upper', 0);
     b.infoLine('Outside dimension (L × W)', `${L} × ${2 * Yo} mm, lying surface at ${zL} mm`);
+    carryInfo(b);
     b.infoLine('Back', `${Lr} mm, positions flat / ${STANDS.join('° / ')}° (now ${+p.backPosition ? p.backPosition + '°' : 'flat'})`);
     b.infoLine('Cushion', `± ${L - 60} × ${2 * Yi} mm, 2-part (bend at the hinge, ${Math.round(xh - xK)} mm from the head end)`);
 

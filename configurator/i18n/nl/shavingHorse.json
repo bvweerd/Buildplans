@@ -86,7 +86,6 @@
 "work up to ± {0} mm thick and {1} mm wide":"werk tot ± {0} mm dik en {1} mm breed",
 "pre-drill Ø{0} in end grain – back rail–post, bottom rail–cheek (from below)":"voorboren Ø{0} bij kopse kant – achterregel–paal, onderregel–wang (van onderaf)",
 "Strength: Top board (seated child / heavy pot) deflects {0} mm at {1} kg (comfort limit {2} mm) – feels springy. Thicker wood or a shorter span helps.":"Sterkte: Bladplank (zittend kind / zware pot) buigt {0} mm door bij {1} kg (comfortgrens {2} mm) – voelt verend. Dikker hout of kortere overspanning helpt.",
-"Lay the top with the good side down, put the underframe upside down on it with equal overhang all round and screw it from below through the corner cleats.":"Leg het blad met de goede kant naar beneden, zet het onderstel ondersteboven erop met gelijke overstek rondom en schroef het van onderaf vast door de hoekbalkjes.",
 "Lay the top with the good side down, put the underframe upside down on it with equal overhang all round and screw it from below through the top rails (countersink the hole).":"Leg het blad met de goede kant naar beneden, zet het onderstel ondersteboven erop met gelijke overstek rondom en schroef het van onderaf vast door de bovenregels (gat verzinken).",
 "Beam ({0} kg in the middle)":"Balk ({0} kg midden)",
 "Cheek cleat":"Wangklos",
@@ -97,5 +96,6 @@
 "glue leather {0} × {1} on it":"lijm er leer van {0} × {1} op",
 "seated":"zittend",
 "up to {0} mm thick and {1} mm long":"tot {0} mm dik en {1} mm lang",
-"turns freely":"draait vrij",
-"cheek below":"wang eronder"}
+"cheek below":"wang eronder",
+"half of {0} kg in the middle":"de helft van {0} kg in het midden",
+"cheeks":"wangen"}

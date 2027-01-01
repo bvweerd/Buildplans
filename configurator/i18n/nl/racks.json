@@ -35,7 +35,6 @@
 "cross rails at the shelf heights":"dwarsregels op de legbordhoogtes",
 "hole Ø{0} (hole Ø{1} for the rung (+ glue))":"gat Ø{0} (gat Ø{1} voor de sport (+ lijm))",
 "use that as a template":"gebruik die als mal",
-"horizontal when installed":"horizontaal in het werk",
 "kg pots/books":"kg potten/boeken",
 "rung block":"klosje sport",
 "blocks against the stiles":"klosjes tegen de stijlen",
@@ -45,7 +44,6 @@
 "with {0} shelves and {1} mm between them it does not fit any higher.":"met {0} legborden en {1} mm ertussen past het niet hoger.",
 "wet towels":"natte handdoeken",
 "deeper at the bottom":"onder dieper",
-"bottom at {0}° (horizontal when installed), top square with the rear corner chamfered {1} mm":"onderkant onder {0}° (horizontaal in het werk), bovenkant haaks met de achterhoek {1} mm afgeschuind",
 "bottom shelf the deepest.":"onderste legplank het diepst.",
 "at {0} mm height":"op {0} mm hoogte",
 "rungs":"sporten",
@@ -53,8 +51,6 @@
 "boards on two blocks":"planken op twee klosjes",
 "assemble flat on the floor":"plat op de vloer in elkaar zetten",
 "rest skewed against the arch":"rest schuin tegen de boog",
-"round rod Ø{0}":"rondhout Ø{0}",
-"round rod ø{0}":"rondhout ø{0}",
 "rung":"sport",
 "uprights with cross rails":"staanders met dwarsregels",
 "shelving against the wall":"stelling aan de muur",
@@ -77,4 +73,6 @@
 "Lay the shelves on the blocks and screw them on from below.":"Leg de legplanken op de klosjes en schroef ze van onderaf vast.",
 "with the top rail":"met de bovenregel",
 "Screw the long rails between the cross rails at the rear, flush at the top, before the cross rails go on the uprights":"Schroef de lange regels aan de achterkant tussen de dwarsregels, aan de bovenkant gelijk, voordat de dwarsregels op de stijlen komen",
-"then stand the frames up and check for square.":"zet daarna de frames overeind en controleer de haaksheid."}
+"then stand the frames up and check for square.":"zet daarna de frames overeind en controleer de haaksheid.",
+"rail at the rear":"regel aan de achterkant",
+"between the blankets":"tussen de dekens"}

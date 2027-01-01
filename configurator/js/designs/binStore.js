@@ -37,15 +37,17 @@ export const binStore = { // #26
       b.block({ name: 'Front post', section: st, min: [x0, yv, 0], max: [x0 + 45, yv + 70, zB(yv)] });
       b.block({ name: 'Rear post', section: st, min: [x0, ya - 70, 0], max: [x0 + 45, ya, zB(ya - 70)] });
       b.part({ name: 'Top side rail', section: st, poly: [[x0, yv, zB(yv)], [x0, ya, zB(ya)], [x0, ya, zT(ya)], [x0, yv, zT(yv)]], n: [1, 0, 0], as: norm([0, 1, Math.tan(slope)]), length: D / Math.cos(slope), angleA: 6, angleB: 6, remark: 'ends square' });
-      for (const y of [yv + 35, ya - 35]) b.screw({ pos: [x0 + 22.5, y, zT(y)], dir: [0, 0, -1], through: 70, receive: 300, insertion: 70, type: 'structuralScrew6', label: 'side rail–post (from above, under the lid)' });
+      for (const [y, d] of [[yv + 70, 1], [ya - 70, -1]]) b.angleBracket({ c: [x0 + 22.5, y, zB(y)], nA: norm([0, Math.tan(slope), -1]), nB: [0, d, 0], explanation: 'side rail on the posts, on the inside; bend it to the slope of 6°' });
       b.block({ name: 'Bottom side rail', section: st, min: [x0, yv + 70, 150], max: [x0 + 45, ya - 70, 220] });
-      for (const [y, d] of [[yv, 1], [ya, -1]]) b.screw({ pos: [x0 + 22.5, y, 185], dir: [0, d, 0], through: 70, receive: D - 140, insertion: 80, type: 'structuralScrew6', label: 'post–side rail' });
+      for (const [y, d] of [[yv + 70, 1], [ya - 70, -1]]) for (const [z, e] of [[150, -1], [220, 1]]) b.angleBracket({ c: [x0 + 22.5, y, z], nA: [0, 0, e], nB: [0, d, 0], explanation: 'bottom side rail between the posts: one above and one below at each end' });
+      for (const y of [yv + 110, ya - 110]) b.hole({ pos: [x0 + 22.5, y, 220], dir: [0, 0, -1], d: 5, L: 30, label: 'anchor screws 5 × 35' });
     }
+    b.article('anchorBolt', 1, 'anchor screws for the angle brackets');
     // front sill per bay (the doors close against it)
     for (let k = 0; k < n; k++) {
       const a = xf[k] + 45, c = xf[k + 1];
       b.block({ name: 'Front sill', section: '45x95', min: [a, yv, zB(yv) - 95], max: [c, yv + 45, zB(yv)] });
-      for (const [x, d] of [[a - 45, 1], [c + 45, -1]]) b.screw({ pair: true, pos: [x, yv + 22.5, zB(yv) - 47.5], dir: [d, 0, 0], through: 45, receive: 300, insertion: 80, type: 'structuralScrew6', label: 'post–front sill' });
+      for (const [x, d] of [[a - 45, 1], [c + 45, -1]]) b.screw({ pair: true, pos: [x, yv + 22.5, zB(yv) - 47.5], dir: [d, 0, 0], through: 45, receive: 300, insertion: 55, type: 'structuralScrew5', label: 'post–front sill' });
     }
     // slatted walls: rear and both outer sides, 10 mm air gap. Closed up to the lid: at the sides a strip sawn at an angle
     // (parallel to the lid, 6°) comes above the lying slats, and the rear wall runs up to the rear bar
@@ -132,7 +134,7 @@ export const binStore = { // #26
     b.infoLine('Outside dimension', `${Math.round(B + 44)} × ${Math.round(D + 66)} × ${Math.round(zT(ya + 22) + 22)} mm`);
     b.infoLine('Bays', `${n} × ${bay - 45} mm wide, ${D - 70} mm deep`);
     b.step('Cut posts, side rails (the top ones with both ends square at 6°), front sills and slats.');
-    b.step('Make a frame for each divider: front and rear post with the lower side rail; stand the frames upright on slabs and join them with the front sills.');
+    b.step('Make a frame for each divider: front and rear post with the lower side rail on angle brackets; stand the frames upright on slabs and join them with the front sills.');
     b.step('Lay the top side rails on the posts (angle brackets) and screw on the back and side slats with a 10 mm gap.');
     b.step('Make a door (slats on Z-ledges) and a lid for each bay (slats across two ledges); hang them with T-hinges.');
   },

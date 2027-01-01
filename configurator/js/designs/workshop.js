@@ -1,6 +1,7 @@
 // Workshop: saw horse (a pair).
 import { parseSize } from '../core/catalogue.js';
 import { rad } from '../core/geo.js';
+import { axes, cornerCleat } from '../blocks/basis.js';
 import { finishParameter, number } from '../blocks/parameters.js';
 import { splayFrame } from '../blocks/frame.js';
 import { equalBoards, ripSize } from '../blocks/distribute.js';
@@ -58,39 +59,46 @@ export const mitreSawTable = { // #81
     const leg = '45x70', reg = '45x95', pl = '45x145';
     const yv = -D / 2, ya = D / 2;
     const legsX = [-X, -xm - 45, xm, X - 45];             // left side of every leg
-    for (const x0 of legsX) for (const y0 of [yv, ya - 70]) b.block({ name: 'Leg', section: leg, min: [x0, y0, 0], max: [x0 + 45, y0 + 70, H - tb] });
-    // cross rails (in the depth) between front and rear leg; at the saw bay an extra lower rail inside the bay
+    const yl = D / 2 - 45, up = H - tb;                   // legs inside the long rails; top of the rails under the wings
+    for (const x0 of legsX) for (const s of [-1, 1]) b.block({ name: 'Leg', section: leg, min: [x0, s > 0 ? yl - 70 : -yl, 0], max: [x0 + 45, s > 0 ? yl : 70 - yl, up] });
+    // boards from below through a corner cleat against the cross rail: no long screws through the rail
+    const C = axes(b, { u: [0, 1, 0], v: [1, 0, 0] });
+    const cleat = (/** @type {number} */ v, /** @type {number} */ side, /** @type {number} */ z, /** @type {number} */ half) => cornerCleat(C, { u0: -half, u1: half, v, side, z, outside: false, receive: 45 });
+    const fix = (cl, y0, y1, half, label) => { for (const f of y1 - y0 >= 70 ? [0.25, 0.75] : [0.5]) cl.lower(Math.min(Math.max(y0 + f * (y1 - y0), 12 - half), half - 12), { receive: tb, label }); };
+    /** Cross rails beside the legs, on the side of the wing (e: which way), with a carriage bolt per leg. */
+    const cleats = { top: /** @type {any[]} */ ([]), low: /** @type {any[]} */ ([]), bay: /** @type {any[]} */ ([]) };
     for (const [i, x0] of legsX.entries()) {
-      for (const [z, name] of /** @type {[number, string][]} */ ([[H - tb - 95, 'Wing cross rail'], [150, 'Lower cross rail']])) {
-        b.block({ name, section: reg, min: [x0, yv + 70, z], max: [x0 + 45, ya - 70, z + 95] });
-        for (const [y, d] of [[yv, 1], [ya, -1]]) b.screw({ pos: [x0 + 22.5, y, z + 47.5], dir: [0, d, 0], through: 70, receive: D - 140, insertion: 80, type: 'structuralScrew6', label: 'leg–cross rail' });
+      const e = i % 2 ? -1 : 1, xr = e > 0 ? x0 + 45 : x0 - 45, xo = e > 0 ? x0 : x0 + 45, xi = e > 0 ? xr + 45 : xr;
+      b.block({ name: 'Wing cross rail', section: reg, min: [xr, -yl, up - 95], max: [xr + 45, yl, up] });
+      b.block({ name: 'Lower cross rail', section: reg, min: [xr, -yl, 150], max: [xr + 45, yl, 245] });
+      for (const s of [-1, 1]) {
+        b.bolt({ pos: [xo, s * (yl - 35), up - 47.5], dir: [e, 0, 0], clamp: 90, d: 8, label: 'leg–cross rail' });
+        for (const z of [180, 215]) b.bolt({ pos: [xo, s * (yl - 35), z], dir: [e, 0, 0], clamp: 90, d: 8, label: 'leg–cross rail' });
       }
+      cleats.top.push(cleat(xi, e, up, yl - 5)); cleats.low.push(cleat(xi, e, 245, yl - 120));
       if (i === 1 || i === 2) {
-        const xx = i === 1 ? x0 + 45 : x0 - 45, z = zp - tb - 95;
-        b.block({ name: 'Saw bay cross rail', section: reg, min: [xx, yv, z], max: [xx + 45, ya, z + 95] });
-        for (const y of [yv + 35, ya - 35]) b.screw({ pair: true, pos: [i === 1 ? xx + 45 : xx, y, z + 47.5], dir: [i === 1 ? -1 : 1, 0, 0], through: 45, receive: 45, insertion: 35, type: 'structuralScrew5', label: 'saw bay cross rail–leg' });
+        const xb = e > 0 ? x0 - 45 : x0 + 45, z = zp - tb - 95;
+        b.block({ name: 'Saw bay cross rail', section: reg, min: [xb, yv, z], max: [xb + 45, ya, z + 95] });
+        for (const s of [-1, 1]) for (const d of [-1, 1]) b.screw({ pos: [e > 0 ? xb : xb + 45, s * (yl - 35) + d * 22, z + 47.5 + d * 24], dir: [e, 0, 0], through: 45, receive: 45, insertion: 35, type: 'structuralScrew5', label: 'saw bay cross rail–leg' });
+        cleats.bay.push(cleat(e > 0 ? xb : xb + 45, -e, zp - tb, D / 2 - 5));
       }
     }
-    // long rails front/rear under the wings (stiffness)
-    for (const [a, c] of [[-X + 45, -xm - 45], [xm + 45, X - 45]]) for (const y0 of [yv, ya - 45]) {
-      b.block({ name: 'Long rail', section: reg, min: [a, y0, H - tb - 95], max: [c, y0 + 45, H - tb] });
-      for (const [x, d] of [[a - 45, 1], [c + 45, -1]]) for (const z of [H - tb - 70, H - tb - 25]) b.screw({ pos: [x, y0 + 22.5, z], dir: [d, 0, 0], through: 45, receive: c - a, insertion: 80, type: 'structuralScrew6', label: 'leg–long rail' });
+    // long rails front and rear on the outside of the legs
+    for (const [a, c] of [[-X, -xm], [xm, X]]) for (const s of [-1, 1]) {
+      b.block({ name: 'Long rail', section: reg, min: [a, s > 0 ? yl : -yl - 45, up - 95], max: [c, s > 0 ? yl + 45 : -yl, up], remark: 'screwed on the outside of the legs' });
+      for (const x of [a + 22.5, c - 22.5]) for (const z of [up - 24, up - 71]) b.screw({ pos: [x, s * (yl + 45), z], dir: [0, -s, 0], through: 45, receive: 70, insertion: 45, type: 'structuralScrew6', label: 'long rail–leg' });
     }
     // tops: wings and lowered platform, boards 45×145 lengthwise
-    for (const [a, c, z, name] of /** @type {[number, number, number, string][]} */ ([[-X, -xm, H - tb, 'Wing board'], [xm, X, H - tb, 'Wing board'], [-xm, xm, zp - tb, 'Platform board']])) {
+    for (const [a, c, z, name, cl, half] of /** @type {[number, number, number, string, any[], number][]} */ ([[-X, -xm, up, 'Wing board', cleats.top.slice(0, 2), yl - 5], [xm, X, up, 'Wing board', cleats.top.slice(2), yl - 5], [-xm, xm, zp - tb, 'Platform board', cleats.bay, D / 2 - 5]])) {
       for (const [y0, y1] of equalBoards(yv, ya, 145, 3)) {
         b.block({ name, visible: 'upper', section: pl, min: [a, y0, z], max: [c, y1, z + tb], rip: ripSize(y1 - y0, 145), ripCuts: 1 });
-        const xsch = name === 'Platform board' ? [a + 22.5, c - 22.5] : a < 0 ? [-X + 22.5, -xm - 22.5] : [xm + 22.5, X - 22.5];
-        for (const x of xsch) for (const dx of [-11, 11]) b.screw({ fromRear: true, pos: [x + dx, Math.min(Math.max((y0 + y1) / 2, yv + 70 + 12), ya - 70 - 12), z + tb], dir: [0, 0, -1], through: tb, receive: 95, insertion: 50, type: 'structuralScrew5', label: 'board–cross rail' });
+        for (const q of cl) fix(q, Math.max(y0, -half), Math.min(y1, half), half, 'board–corner cleat (from below)');
       }
     }
-    // bottom shelf over the whole length
-    for (const [y0, y1] of equalBoards(yv + 70, ya - 70, 145, 10)) {
-      // the shelf boards lie on the bottom cross rails (out over the rails)
-      for (const [a, c] of [[-X, -xm], [xm, X]]) {
-        b.block({ name: 'Lower shelf', visible: 'upper', section: pl, min: [a, y0, 245], max: [c, y1, 290], rip: ripSize(y1 - y0, 145), ripCuts: 1 });
-        for (const x of [a + 22.5, c - 22.5]) for (const dy of (y1 - y0 >= 70 ? [-0.25, 0.25] : [0])) b.screw({ fromRear: true, pos: [x, (y0 + y1) / 2 + dy * (y1 - y0), 290], dir: [0, 0, -1], through: 45, receive: 95, insertion: 50, type: 'structuralScrew5', label: 'lower shelf–cross rail' });
-      }
+    // bottom shelf between the legs, on the lower cross rails
+    for (const [y0, y1] of equalBoards(-yl + 75, yl - 75, 145, 10)) for (const [a, c, cl] of /** @type {[number, number, any[]][]} */ ([[-X, -xm, cleats.low.slice(0, 2)], [xm, X, cleats.low.slice(2)]])) {
+      b.block({ name: 'Lower shelf', visible: 'upper', section: pl, min: [a, y0, 245], max: [c, y1, 290], rip: ripSize(y1 - y0, 145), ripCuts: 1 });
+      for (const q of cl) fix(q, y0, y1, yl - 120, 'lower shelf–corner cleat (from below)');
     }
     b.bending({ name: 'Wing board (board + leaning 40 kg)', L: X - xm - 45, t: tb, w: 145, n: 2, P: 400 });
     b.bending({ name: 'Platform board (saw 25 kg)', L: Wz, t: tb, w: 145, n: 2, P: 250 });
@@ -101,8 +109,9 @@ export const mitreSawTable = { // #81
     b.size('front', [xm, 0, zp], [xm, 0, H], 'v', 'right', 0);
     b.infoLine('Saw bay', `${Wz} mm wide, ${p.sawHeight} mm lowered`);
     b.step('Cut the legs, rails and boards (cut-list). Measure your mitre saw first: height from the base to the saw table.');
-    b.step('Make four leg pairs with cross rails (at the saw bay also the lower cross rail) and join them with the long rails.');
-    b.step('Screw the wing boards, platform boards and lower shelf boards on from below through the cross rails.');
+    b.step('Lay two legs parallel, bolt the cross rails on the side of the wing and screw the saw bay cross rail on the other side. Make four of these pairs, two of them mirrored.');
+    b.step('Stand the pairs up and screw the long rails on the outside of the legs, tops flush. Measure the diagonals.');
+    b.step('Glue and screw the corner cleats against the cross rails, tops flush, and screw the wing boards, platform boards and lower shelf boards on from below through them.');
     b.step('Fix the saw, check with a straightedge that saw table and wings are level (shim if necessary).');
   },
 };

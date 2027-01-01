@@ -54,8 +54,8 @@ function cutPlan(res, cat) {
 
 function sheetsHtml(res, cat) {
   const sheets = res.cutPlan.sheets.map((p) => p.error ? `<tr><td colspan="4"><strong>${t('Does not fit any standard sheet:')}</strong> pos ${p.pieces[0].pos} (${Math.round(p.pieces[0].b)} × ${Math.round(p.pieces[0].l)})</td></tr>` :
-    `<tr><td>${esc(t(cat.sheet(p.kind)?.name ?? p.kind))} ${p.thickness} × ${p.format.b} × ${p.format.l}</td><td class="n">${p.count}×</td><td>${p.strips.map((st) => st.pieces.map((x) => `${x.pos}: ${Math.round(x.b)}×${Math.round(x.l)}`).join(' + ')).join('<br>')}${p.perSheet > 1 ? `<br><small>${t('{n} strips of {b} mm per sheet', { n: p.perSheet, b: Math.round(p.stripWidth) })}</small>` : p.stripWidth < p.format.b ? `<br><small>${t('rip to width: {b} mm', { b: Math.round(p.stripWidth) })}</small>` : ''}</td><td class="n">${dec(p.restM2.toFixed(2))} m²</td></tr>`).join('');
-  return sheets ? `<h2>${t('Sheet material – layout')}</h2><div class="tableWrap" tabindex="0"><table><thead><tr>${head([['Sheet (to buy)'], ['Qty', 1], ['Parts per sheet/strip (pos: w × l)'], ['Offcut', 1]])}</tr></thead><tbody>${sheets}</tbody></table></div>` : '';
+    `<tr><td>${esc(t(cat.sheet(p.kind)?.name ?? p.kind))} ${p.thickness} × ${p.format.b} × ${p.format.l}</td><td class="n">${p.count + (p.own?.length ?? 0)}×${p.own ? `<br><small>${t('{n} from stock', { n: p.own.length })}</small>` : ''}</td><td>${p.strips.map((st) => st.pieces.map((x) => `${x.pos}: ${Math.round(x.b)}×${Math.round(x.l)}`).join(' + ')).join('<br>')}${p.perSheet > 1 ? `<br><small>${t('{n} strips of {b} mm per sheet', { n: p.perSheet, b: Math.round(p.stripWidth) })}</small>` : p.stripWidth < p.format.b ? `<br><small>${t('rip to width: {b} mm', { b: Math.round(p.stripWidth) })}</small>` : ''}</td><td class="n">${dec(p.restM2.toFixed(2))} m²</td></tr>`).join('');
+  return sheets ? `<h2>${t('Sheet material – layout')}</h2><div class="tableWrap" tabindex="0"><table><thead><tr>${head([['Sheet'], ['Qty', 1], ['Parts per sheet/strip (pos: w × l)'], ['Offcut', 1]])}</tr></thead><tbody>${sheets}</tbody></table></div>` : '';
 }
 
 export function sawHtml(res, { cat }) {
@@ -66,6 +66,6 @@ export function sawHtml(res, { cat }) {
     <h2>${t('Cutting plan')}</h2>
     <p class="hint" style="color:var(--muted)">${t('Each bar is a board as you buy it (hatched = offcut). Angled pieces are nested so they share one cut. Start each board by squaring off {n} mm.', { n: cat.trimLoss })}</p>
     <div class="cutPlan">${cutPlan(res, cat)}</div>
-    ${remnants.length ? `<h2>${t('Offcuts after this project')}</h2><p>${t('Keep these and enter them under <em>Use my own offcuts</em> for your next project:')}</p><pre><code>${esc(remnants.join('\n'))}</code></pre>` : ''}
+    ${remnants.length ? `<h2>${t('Offcuts after this project')}</h2><p>${t('Keep these for a next project. “I made this design” puts them in your stock:')}</p><pre><code>${esc(remnants.join('\n'))}</code></pre>` : ''}
     ${sheetsHtml(res, cat)}`;
 }

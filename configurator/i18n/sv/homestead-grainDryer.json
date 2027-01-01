@@ -1,8 +1,8 @@
 {"Lay weed fabric under the sand":"Lägg markduk under sanden",
-"slats with {0} mm gap":"ribbor med {0} mm springa",
 "skid":"med",
 "Skid":"Med",
 "air hole Ø{0}":"lufthål Ø{0}",
+"Move the house with a chain round both outer skids, empty and slowly, over level ground.":"Flytta huset tomt och långsamt över plan mark, med en kedja runt båda yttermedarna.",
 "air holes Ø{0} every {1} mm":"lufthål Ø{0} var {1} mm",
 "Air through the grain":"Luft genom spannmålen",
 "battens under the bottom":"reglar under botten",
@@ -53,4 +53,5 @@
 "on the bottom and {0} mm up the walls":"på botten och {0} mm upp på väggarna",
 "Scoop every day":"Skopa varje dag",
 "Let it run day and night":"Låt den gå dygnet runt",
-"for a scoop":"för skopa"}
+"for a scoop":"för skopa",
+"kg on skids":"kg på medar"}

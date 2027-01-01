@@ -77,6 +77,7 @@
 "Jordbruksverket":"Jordbruksverket",
 "Meant for the season.":"Bedoeld voor het seizoen.",
 "Move house and run every two to four days, before the grass is bare: unhook the run, two people carry it on, then lift the front of the house and roll it after.":"Verplaats hok en ren om de twee tot vier dagen, voordat het gras kaal is: haak de ren los, draag hem met twee personen verder, til dan de voorkant van het hok op en rijd het erachteraan.",
+"Move the house with a chain round both outer skids, empty and slowly, over level ground.":"Verplaats het hok leeg en langzaam over vlak terrein, met een ketting om beide buitenste glijders.",
 "Room in the house":"Ruimte in het hok",
 "Set two nest boxes of {0} × {1} mm with straw on the floor, lower than the perch, or hens will sleep in them.":"Zet twee legnesten van {0} × {1} mm met stro op de vloer, lager dan de zitstok, anders slapen de kippen erin.",
 "Small hen house on wheels with a mesh run on its front: the hens graze, scratch and manure a fresh strip of grass every few days, safe from fox and hawk.":"Klein kippenhok op wielen met een gazen ren ervoor: de kippen grazen, scharrelen en bemesten om de paar dagen een vers stuk gras, veilig voor vos en havik.",
@@ -116,7 +117,6 @@
 "Bolt the shafts to the corner studs and screw the bar between them.":"Bout de draagbomen aan de hoekstijlen en schroef de trekstang ertussen.",
 "Clamp the floor joists together and drill the hole Ø{0} for the axle through all of them.":"Klem de vloerbalken op elkaar en boor het gat Ø{0} voor de as door allemaal tegelijk.",
 "Fit the perch.":"Plaats de zitstok.",
-"kg to lift at the bar":"kg tillen aan de trekstang",
 "lift it at the house end and roll it on":"til hem aan de kant van het huisje op en rol hem weg",
 "Move house and run every two to four days, before the grass is bare.":"Verplaats huisje en ren elke twee tot vier dagen, voordat het gras kaal is.",
 "On a slope or in long wet grass do it with two.":"Doe het op een helling of in lang nat gras met z'n tweeën.",
@@ -132,4 +132,6 @@
 "underside tapered from {0} to {1} mm in front of the house":"onderkant voor het huisje taps van {0} naar {1} mm",
 "unhook the run":"haak de ren los",
 "Wheels and pulling bar":"Wielen en trekstang",
-"Small hen house on pneumatic wheels with a mesh run on its front, moved by one person like a wheelbarrow: the hens graze, scratch and manure a fresh strip of grass every few days, safe from fox and hawk.":"Klein kippenhuisje op luchtbanden met een gazen ren ervoor, door één persoon te verplaatsen als een kruiwagen: de kippen grazen, scharrelen en bemesten om de paar dagen een verse strook gras, veilig voor vos en havik."}
+"Small hen house on pneumatic wheels with a mesh run on its front, moved by one person like a wheelbarrow: the hens graze, scratch and manure a fresh strip of grass every few days, safe from fox and hawk.":"Klein kippenhuisje op luchtbanden met een gazen ren ervoor, door één persoon te verplaatsen als een kruiwagen: de kippen grazen, scharrelen en bemesten om de paar dagen een verse strook gras, veilig voor vos en havik.",
+"kg on skids":"kg op sleden",
+"of which ± {0} kg to lift at the house end: one person":"waarvan ± {0} kg te tillen aan de kant van het hok: één persoon"}

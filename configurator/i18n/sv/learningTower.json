@@ -1,7 +1,5 @@
 {"kg leaning on it":"kg som lutar sig mot den",
 "screw them on from below.":"skruva fast dem underifrån.",
-"horizontal when installed":"vågrät i monterat läge",
-"bottom at {0}° (horizontal when installed), top square with the rear corner chamfered {1} mm":"undersidan i {0}° (vågrät i monterat läge), ovansidan vinkelrät med det bakre hörnet fasat {1} mm",
 "This drawing is not a certified product.":"Den här ritningen är ingen certifierad produkt.",
 "A hard push from the side can still tip a tower of this kind: no climbing on the outside.":"En hård knuff från sidan kan ändå välta ett sådant torn: ingen klättring på utsidan.",
 "a small body cannot slip through":"en liten kropp kan inte glida igenom",
@@ -61,4 +59,6 @@
 "Then bolt the bearers to the inside of the stiles":"Bulta sedan bärreglarna på insidan av stolparna",
 "Then put front, rear rail and riser with glue between the side frames in one go and clamp them.":"Sätt sedan framsida, bakre regel och sättsteg med lim mellan sidoramarna på en gång och spänn ihop.",
 "two rails with upright slats between them":"två reglar med stående ribbor emellan",
-"upright slats between two rails":"stående ribbor mellan två reglar"}
+"upright slats between two rails":"stående ribbor mellan två reglar",
+"hinged {0} mm in front of the rear":"gångjärn {0} mm framför bakkanten",
+"Round all edges with a router ({0} mm) and sand them.":"Runda alla kanter med handöverfräs ({0} mm) och slipa dem."}

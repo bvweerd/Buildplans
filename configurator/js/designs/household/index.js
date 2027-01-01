@@ -17,6 +17,11 @@ import innerRailing from './innerRailing.js';
 import petCage from './petCage.js';
 import dartCabinet from './dartCabinet.js';
 import christmasTreeStand from './christmasTreeStand.js';
+import blanketChest from './blanketChest.js';
+import dressUpWardrobe from './dressUpWardrobe.js';
+import growingDesk from './growingDesk.js';
+import radiatorBench from './radiatorBench.js';
 
 export const designs = [coatStand, aquariumStand, litterBoxCabinet, standingDesk, libraryWall, walkInCloset, homeBar, dogCrate, catWall,
-  wallDesk, bathroomCabinet, bathTray, ceilingAirer, fireplaceSurround, innerRailing, petCage, dartCabinet, christmasTreeStand];
+  wallDesk, bathroomCabinet, bathTray, ceilingAirer, fireplaceSurround, innerRailing, petCage, dartCabinet, christmasTreeStand, growingDesk, blanketChest,
+  dressUpWardrobe, radiatorBench];

@@ -1,6 +1,7 @@
 // Outdoor play kitchen (mud kitchen): worktop of boards with a bought stainless pan as the sink, a shelf under it, a back panel with a
 // ledge and wooden pegs on the ends. The pan lifts out, so no water stays behind; the worktop and the shelf have gaps that drain.
 import { axes, cornerCleat, layer } from '../../blocks/basis.js';
+import { carryInfo } from '../../blocks/moving.js';
 import { WOOD_OUTSIDE, finishParameter, fixMatParameter, number, speciesParameter } from '../../blocks/parameters.js';
 
 const T = 28, LW = 70, LD = 45, OV = 65, GAP = 5;            // boards 28 mm; legs 45 × 70; overhang of the worktop at the ends: the pegs (45 mm) stay inside it
@@ -119,6 +120,7 @@ function report({ b, p, H, zt, xo, xs, bx }) {
   b.bending({ name: 'Front worktop board (child of 25 kg sitting on it)', L: 2 * xs - 135, t: T, w: 120, n: 1, P: 250 });
   b.bending({ name: 'Ledge (child of 25 kg hanging on it)', L: 2 * xs, t: T, w: 145, n: 1, P: 250 });
   b.infoLine('Outside dimension (W × D × H)', `${p.width} × ${Y.end + LD} × ${zt + T} mm`);
+  carryInfo(b);
   b.infoLine('Worktop height', `${H} mm`);
   b.infoLine('Sink', 'stainless pan GN 1/2, 100 mm deep, ± 6 litres, loose');
   b.message('info', 'For children from 2 years, with an adult nearby. A child can drown in a few centimetres of water: empty the pan after playing and never leave a child under 4 alone with it.');

@@ -52,7 +52,6 @@
 "Apron {0}x{1} is too low for dowels (≥ {2} mm needed for the stiffness): corner blocks used.":"Sarg {0}x{1} är för låg för träpluggar (≥ {2} mm behövs för styvheten): hörnklossar används.",
 "Leg {0}x{1} → {2}x{3}: with an apron of {4} mm thick the leg must project inward, so that the corner blocks can be screwed to it.":"Ben {0}x{1} → {2}x{3}: med en sarg på {4} mm tjocklek måste benet sticka ut inåt, så att hörnklossarna kan skruvas fast på det.",
 "Strength: Top board (seated child / heavy pot) deflects {0} mm at {1} kg (comfort limit {2} mm) – feels springy. Thicker wood or a shorter span helps.":"Hållfasthet: Skivbräda (sittande barn / tung kruka) böjer ned {0} mm vid {1} kg (komfortgräns {2} mm) – känns fjädrande. Tjockare virke eller kortare spännvidd hjälper.",
-"Lay the top with the good side down, put the underframe upside down on it with equal overhang all round and screw it from below through the corner cleats.":"Lägg skivan med fina sidan nedåt, ställ underredet upp och ned på den med lika utsprång runt om och skruva fast underifrån genom hörnläkten.",
 "Lay the top with the good side down, put the underframe upside down on it with equal overhang all round and screw it from below through the top rails (countersink the hole).":"Lägg skivan med fina sidan nedåt, ställ underredet upp och ned på den med lika utsprång runt om och skruva fast underifrån genom överreglarna (försänk hålet).",
 "Make two side frames: {0} legs + short apron, apron {1} mm back from the outside of the leg (spacer block). Glue in the holes and on the end grain, dowels in, clamp until the glue is dry.":"Bygg två sidoramar: {0} ben + kort sarg, sargen {1} mm indragen från benets utsida (distanskloss). Stryk lim i hålen och på ändträet, sätt i pluggarna, spänn fast tills limmet har torkat.",
 "Glue up the top: lay the boards with alternating growth rings, glue the seams and place {0} clamps alternately above/below. Scrape off the glue after {1} min, sand flat after {2} hours (K{3} → K{4}).":"Limma skivan: lägg brädorna med växelvisa årsringar, limma fogarna och sätt {0} limtvingar växelvis över/under. Skrapa bort limmet efter {1} min, slipa plant efter {2} timmar (K{3} → K{4}).",
@@ -72,7 +71,6 @@
 "short side {0} mm":"kortsida {0} mm",
 "seated":"sittande",
 "clamp until the glue is dry.":"sätt tvingar tills limmet är torrt.",
-"from below through the corner cleats":"underifrån genom hörnläkten",
 "Screw the lower shelf slats on from below through the lower rails":"Skruva fast den nedre hyllans ribbor underifrån genom de nedre reglarna",
 "centre {0} mm below the top edge":"centrum {0} mm under överkanten",
 "corner cleat under the boards":"hörnläkt under brädorna",
@@ -94,4 +92,8 @@
 "there is no free spot under the seat":"det finns ingen fri plats under sitsen",
 "apron or boards too narrow":"sarg eller brädor för smala",
 "The outermost board is only {0} mm wide and does not reach the corner cleat beside the apron: change the size of the top a little or choose a thinner apron.":"Den yttersta brädan är bara {0} mm bred och når inte hörnläkten bredvid sargen: ändra skivans mått lite eller välj en tunnare sarg.",
-"Drill the dowel holes Ø{0} with a dowel jig.":"Borra dymlingshålen Ø{0} med en dymlingsmall."}
+"Drill the dowel holes Ø{0} with a dowel jig.":"Borra dymlingshålen Ø{0} med en dymlingsmall.",
+"Drill the dowel holes Ø{0} in legs and aprons.":"Borra dymlingshålen Ø{0} i ben och sargar.",
+"Boards of the top":"Brädor till skivan",
+"Drill the dowel holes Ø{0} with a dowel jig: {1} mm deep in the faces, {2} mm in the ends.":"Borra dymlingshålen Ø{0} med dymlingsmall: {1} mm djupt i ytorna, {2} mm i ändarna.",
+"the good side down":"den fina sidan nedåt"}

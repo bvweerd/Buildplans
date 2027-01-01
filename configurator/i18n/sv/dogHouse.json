@@ -76,6 +76,7 @@
 "about {kg} kg, lifts off in one piece":"cirka {kg} kg, lyfts av i ett stycke",
 "Build the roof upside down":"Bygg taket upp och ned",
 "straw":"halm",
+"Move the house with a chain round both outer skids, empty and slowly, over level ground.":"Flytta huset tomt och långsamt över plan mark, med en kedja runt båda yttermedarna.",
 "Staple the mesh under it.":"Häfta nätet under.",
 "dry straw":"torr halm",
 "hay or straw":"hö eller halm",
@@ -83,4 +84,6 @@
 "pigs chew":"grisar gnager",
 "Skids":"Underreglar",
 "small terrier":"liten terrier",
-"clear of the wall":"fritt från väggen"}
+"clear of the wall":"fritt från väggen",
+"a multiple of {0} mm":"en multipel av {0} mm",
+"kg on skids":"kg på medar"}

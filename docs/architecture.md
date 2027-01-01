@@ -6,7 +6,9 @@ all follow from it.
 ## Principles
 
 1. **No build step, no framework.** Static ES modules on GitHub Pages; three.js and js-yaml from `configurator/vendor/`
-   (`npm run vendor`) through an import map. The content security policy holds a hash of that map.
+   (`npm run vendor`) through an import map. The content security policy holds a hash of that map. Reading a
+   photo of a receipt (`app/stock/receipt*.js`) uses tesseract.js from the same folder, loaded at the first photo; its worker has
+   the rules of its own file, so the policy of the page stays as it is. `node tools/receiptocr.mjs` measures it on drawn receipts.
 2. **Deterministic, no DOM.** The whole pipeline runs in Node, so the sweep and the snapshot recalculate every design at
    hundreds of settings.
 3. **Change behaviour with proof.** A refactor leaves the snapshot equal; a deliberate change updates it in its own commit.
@@ -91,6 +93,15 @@ does not protect it. `/galerij/` redirects to `/gallery/`.
   `app/projects.js` keeps each project under a key of its own (`buildplans.project.<id>`: name, dates and a share link with
   **all** settings, so `migrate.js` reads old projects and a new default does not change them). `history.state` holds which
   project a page shows: a reload keeps it, a link or another design leaves it. Own offcuts are not part of a project.
+- **Stock** (`app/stock/`): a list of bookings (in, out), each with an id of its own; the present stock is their sum, so bookings of
+  two tabs or devices join in any order (`exportData`, `importData`, `onChange` in `store.js`). Undo is a booking too, with an id that
+  follows from the one it takes back. The text box for offcuts is the timber of the same stock. `items.js` is pure: `bookBuilt` takes off
+  what a design used and puts its offcuts back, `toBuy` says what is still missing. The cutting plan gets `store.plan()`.
+- **Matching furniture** (`app/style/`): one style (legs, apron, handles, finish), kept as `style` in the storage. `style.js` is pure:
+  `dress` puts it on a design through the settings that design already has, and takes the nearest leg or apron size when the one of the
+  style gives a fault there. A set is saved as ordinary projects.
+- **What can I make from this?** compares the stock with `configurator/timber.json` (`npm run timber`: what every design needs at its
+  defaults); `check.mjs` fails when a line of it is old.
 - `save()` compares the stored link with the one this tab knows; when another tab wrote something else, it refuses and
   `app/projectPanel.js` asks. What could not be saved stays in the address bar, with a message (`app/notice.js`).
 - `app/ticks.js`: a tick holds the quantity that was bought, under a key of article + size (`buildplans.ticks.<project or

@@ -6,6 +6,7 @@ import { finishParameter, number, sizeChoice } from '../blocks/parameters.js';
 import { stand } from '../blocks/stand.js';
 import { buildTop } from '../blocks/top.js';
 import { ownWeight } from '../blocks/wallHanging.js';
+import { handleParameter } from '../blocks/pull.js';
 
 const CASTOR = 128, OV = 25, REACH = 130, ROD = 33;          // height of the castor; overhang of the top; handle
 
@@ -21,6 +22,7 @@ export default {
     sizeChoice('top', 'Top', '45x145', ['45x95', '45x145']),
     { id: 'load', label: 'Load on the top', group: 'Load', type: 'number', unit: 'kg', min: 50, max: 200, step: 10, defaultValue: 100 },
     finishParameter('furnitureOil'),
+    handleParameter(undefined, { isVisible: (p) => p.layout === 'drawers' }),
   ],
   groups: () => ['structural', 'planed', 'panel', 'dowelRod'],
   fixMat: () => 'galvanised',

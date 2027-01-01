@@ -6,8 +6,6 @@
 "Side stretcher":"Sidotvärslå",
 "stretcher":"tvärslå",
 "Stretcher":"Tvärslå",
-"adult of {0} kg":"vuxen på {0} kg",
-"adult of {0} kg on {1} slats":"vuxen på {0} kg på {1} ribbor",
 "check that it is square":"kontrollera att det är i vinkel",
 "Room for your knees":"Plats för knäna",
 "post {0} mm above it":"stolpen {0} mm ovanför",
@@ -36,4 +34,6 @@
 "room for your knees between the handles":"plats för knäna mellan handtagen",
 "the handles are then {0} mm less above the kneeling board":"handtagen hamnar då {0} mm lägre över knäbrädan",
 "the other way up":"åt andra hållet",
-"the width less {0} mm":"bredden minus {0} mm"}
+"the width less {0} mm":"bredden minus {0} mm",
+"Back stretcher":"Bakre tvärslå",
+"Check that it is square.":"Kontrollera att den är vinkelrät."}

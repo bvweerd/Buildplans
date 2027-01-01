@@ -163,8 +163,6 @@
 "Fit two hinges on top across the joint (the front half folds back onto the rear one) and two at the back on the lid rail and lid.":"Sätt två gångjärn ovanpå över skarven (den främre halvan fälls bakåt på den bakre) och två baktill på lockregeln och locket.",
 "This gives the lid a slope":"Så får locket fall",
 "lip {0} mm all round":"kant {0} mm runt om",
-"top {0}° sloped against the arch":"ovansida {0}° sned mot bågen",
-"top {0}° sloped under the purlin":"ovansida {0}° sned under åsen",
 "Divider board (litter bay (strövak), closed)":"Mellanväggsbräda (ströfack, sluten)",
 "garden waste (no notification needed)":"trädgårdsavfall (utan anmälan)",
 "pre-drill Ø{0} in end grain – firring strip–beam":"förborra Ø{0} vid ändträ – fallregel–balk",
@@ -197,7 +195,6 @@
 "glued to the front board":"limmad på frontbrädan",
 "Roofing felt (ytpapp) on the lid":"Takpapp (ytpapp) på locket",
 "snow on the lid":"snö på locket",
-"two sloped uprights":"två lutande reglar",
 "straw":"halm",
 "folds flat.":"fälls ihop platt.",
 "Glue the sides, dividers, drawer floors and back rail to the shelf upside down on a flat table":"Limma sidorna, mellanväggarna, lådbottnarna och den bakre regeln på hyllplanet upp och ner på ett plant bord",
@@ -214,4 +211,5 @@
 "Folds up":"Fälls upp",
 "from post to post":"från stolpe till stolpe",
 "for a scoop":"för skopa",
-"warmed":"uppvärmt"}
+"warmed":"uppvärmt",
+"rail at the rear":"regel baktill"}

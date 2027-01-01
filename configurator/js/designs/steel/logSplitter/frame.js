@@ -74,7 +74,19 @@ function console2(b, s, { arm, z }) {
   return { xc, top: top + 186 };
 }
 
-/** Wheels hang free at the heavy end, handles at the other. */
+/** Jockey wheel of a trailer, clamped on the front cross tube beside the beam: wound down it carries that end, so nobody lifts it. */
+function jockey(b, s) {
+  const x = s.front + T / 2 + 38, y = 135, z = s.zb - T / 2;
+  b.hardware({ id: 'jockeyWheel', pos: [s.front + T / 2, y, z], n: [1, 0, 0], as: [0, 1, 0], size: [100, 45, 10], label: 'clamp of the jockey wheel', explanation: 'bolted on the front cross tube; wind the wheel down to move, up to split' });
+  const tube = (/** @type {string} */ name, /** @type {number} */ r, /** @type {number} */ z0, /** @type {number} */ z1) => roundShape(b, name, [x, y, z0], 2, r, z1 - z0, '#b9bcc0');
+  tube('Jockey wheel tube', 24, 215, z + 35);
+  roundShape(b, 'Jockey wheel', [x, y - 30, 135], 1, 100, 60, '#26272a');
+  for (const d of [-1, 1]) boxShape(b, 'Jockey wheel fork', [x - 15, y + d * 35 - 2, 120], [x + 15, y + d * 35 + 2, 215], '#b9bcc0');
+  boxShape(b, 'Jockey wheel fork', [x - 24, y - 37, 213], [x + 24, y + 37, 219], '#b9bcc0');
+  boxShape(b, 'Crank of the jockey wheel', [x - 5, y - 5, z + 35], [x + 5, y + 90, z + 43], '#8d9095');
+}
+
+/** Wheels hang free at the heavy end, handles to steer with at the other. */
 function moving(b, s) {
   const za = WHEEL_R + GAP, yo = YL + 5, yw = YL + 10 + 60, zh = s.zb - T - 60;
   for (const e of [-1, 1]) {
@@ -87,6 +99,7 @@ function moving(b, s) {
   cartWheels(b, { xa: s.axle, yw, id: 'cartWheel400', z: za });
   cartAxle(b, { xa: s.axle, z: za, d: D, half: yw + 60 });
   b.article('cartAxle20', 1, `cut to ${2 * yw + 140} mm`);
+  jockey(b, s);
   return { half: yw + 70, yw, zh, end: s.x1 + REACH, handle: s.x1 + REACH - 65 - s.front - T / 2, grip: s.x1 + REACH - 65 };
 }
 

@@ -119,7 +119,6 @@
 "cut the opening in the sheet":"maak de opening in de plaat",
 "do not cover the air intakes, vents or drains of the house.":"dek de luchtinlaten, ontluchting en afvoeren van het huis niet af.",
 "footings of {0} kg":"poeren van {0} kg",
-"front beam {0} × {1} × {2}":"voorbalk {0} × {1} × {2}",
 "high in both sides":"hoog in beide zijkanten",
 "in the load-bearing studs of the house or in masonry":"in de dragende stijlen van het huis of in metselwerk",
 "keep every escape window free.":"houd elk vluchtraam vrij.",
@@ -146,6 +145,7 @@
 "whole roof sheets of {0} mm":"hele dakplaten van {0} mm",
 "Fit the rims and the hanging batten, finish and hang.":"Monteer de randjes en de ophanglat, werk af en hang op.",
 "Back stringer":"Rugligger",
+"Screw the cross rails between the posts and the transverse knee braces under them":"Schroef de dwarsregels tussen de palen en de dwarse korbelen eronder",
 "Screw the clamping profiles onto the clamping rails.":"Schroef de klemprofielen op de klemregels.",
 "Transverse stability":"Stabiliteit dwars",
 "U-profiles":"U-profielen",
@@ -186,5 +186,4 @@
 "splice boards and knee braces":"lasplanken en schoren",
 "Posts and rims":"Palen en randbalken",
 "Screw the joists between the rims, then bolt the knee braces in both directions.":"Schroef de balken tussen de randbalken en bout daarna de schoren in beide richtingen.",
-"screw {0} × {1} into the joist":"schroef {0} × {1} in de balk",
 "Boverket gives no fixed height":"Boverket geeft geen vaste hoogte"}

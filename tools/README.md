@@ -13,6 +13,7 @@ see [CLAUDE.md](../CLAUDE.md). Browser tools and texts run in English; `UI_LANG=
 | `node tools/snapshot.mjs --show sideboard 0` | normalised output of one case (0 = defaults), to compare with `main` |
 | `npm run types` · `npm run layers` | JSDoc types · layers, import cycles, builder API, functions ≤ 150 lines |
 | `npm run register [-- --check]` | after a new or renamed design, category, import or translation: `designs/list.js`, the preloads in `index.html` and the texts per design in `configurator/i18n/{nl,sv}/` |
+| `npm run timber [-- <ids>]` | after a change of the timber or sheets of a design: `configurator/timber.json`, for "What can I make from this?" (`check.mjs` tells when it is old) |
 | `npm run translation` | every fixed UI text in Dutch and Swedish, same placeholders |
 | `node tools/translationgaps.mjs sv [-n 10] [design …] [--write] [--strict]` | texts from the models without a translation (± 3 min for all) |
 | `npm run uitest [-- words]` | UI tasks in a real browser: desktop, tablet, phone, all languages, axe; failures → `tools/out/uitest/` |

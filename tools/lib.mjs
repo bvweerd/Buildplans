@@ -10,7 +10,7 @@ const imp = (p) => import(pathToFileURL(path.join(ROOT, p)).href);
 const { Catalogue } = await imp('configurator/js/core/catalogue.js');
 const { calculate, defaultParams } = await imp('configurator/js/calculate.js');
 export const { designs } = await imp('configurator/js/designs/index.js');
-export { defaultParams };
+export { defaultParams, calculate };
 
 const read = (f) => load(fs.readFileSync(path.join(ROOT, 'catalogue', f), 'utf8'));
 export const cat = new Catalogue(read('timber_se.yaml'), read('fastening_se.yaml'), read('finish_se.yaml'), read('steel_se.yaml'));

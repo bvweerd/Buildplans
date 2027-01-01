@@ -4,6 +4,7 @@
 // entrance 13–15 cm): large enough to turn round, small enough to be warmed by the cat itself. Advice, no rule.
 import { axes } from '../blocks/basis.js';
 import { hutWalls, liftOffRoof } from '../blocks/hut.js';
+import { carryInfo } from '../blocks/moving.js';
 import { finishParameter, number } from '../blocks/parameters.js';
 import { FLOOR_BOARD as TB, raisedFloor } from '../blocks/raisedFloor.js';
 import { rad } from '../core/geo.js';
@@ -134,6 +135,7 @@ function report(k) {
   b.bending({ name: 'Floor boards (cat of 8 kg and a hand with a cloth, 40 kg)', L: 480, t: TB, w: 120, n: 1, P: 400 });
   b.bending({ name: 'Roof boards (a dog or child of 40 kg on the roof)', L: 2 * Y, t: TB, w: 120, n: 2, P: 400 });
   b.infoLine('Outside dimension (W × D × H)', `${Math.round(2 * x1)} × ${Math.round(ye - ya)} × ${Math.round(zr(ya) + 25)} mm`);
+  carryInfo(b);
   b.infoLine('Inside dimension', template('{w} × {d} mm, about {h} mm high', { w: p.width, d: p.depth, h: k.zL - zF }));
   b.infoLine('Entrance (W × H)', `${DW} × ${DH} mm, threshold ${open.z0 - zF} mm above the floor`);
   b.infoLine('Roof', template('about {kg} kg, lifts off in one piece', { kg: Math.round(k.roofKg) }));

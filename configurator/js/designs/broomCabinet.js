@@ -4,6 +4,7 @@ import { anchorToWall, backBoards, fixedBoard, glued, pineDoor, pineFrame, pinSh
 import { dowelJoint } from '../blocks/dowel.js';
 import { finishParameter, number } from '../blocks/parameters.js';
 import { ownWeight, wallParameter } from '../blocks/wallHanging.js';
+import { handleParameter } from '../blocks/pull.js';
 
 const BAY = 280;                                            // clear width of the tool bay at least
 const GAP = 3;
@@ -20,6 +21,7 @@ export default {
     { id: 'shelves', label: 'Shelves in the column', group: 'Layout', type: 'number', min: 2, max: 6, step: 1, defaultValue: 4, isVisible: (p) => p.column !== 'none' },
     wallParameter,
     finishParameter('lacquer'),
+    handleParameter(),
   ],
   groups: () => ['planed'],
   fixMat: () => 'galvanised',

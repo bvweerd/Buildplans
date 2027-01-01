@@ -9,6 +9,7 @@
 // Axes: x = out from the shore (0 … L), y = across, z = up from the bottom under the outer end; water surface at z = depth.
 import { fits } from '../../blocks/beam.js';
 import { distributeBoards } from '../../blocks/distribute.js';
+import { balance, carryInfo } from '../../blocks/moving.js';
 import { fixMatParameter, number } from '../../blocks/parameters.js';
 import { reportPreliminary } from '../../blocks/permit.js';
 import { volume } from '../../core/geo.js';
@@ -21,13 +22,14 @@ const Q = 3.85e-3, DENSITY = 600, STONE = 30;
 
 /** Sizes that follow from the settings; the joists as high as the span of a section asks. */
 function sizes(p) {
-  const L = p.length, W = p.width, n = Math.ceil(L / 2400), Ls = L / n;
-  const nS = Math.ceil((W - T) / 550) + 1, ys = Array.from({ length: nS }, (_, i) => -W / 2 + T / 2 + (i * (W - T)) / (nS - 1)), s = ys[1] - ys[0];
-  const jh = [145, 170, 195].find((h) => fits(h, T, Ls, Q * s, 1.5, { grade: 'C24', fmd: bendingStrength({ t: h, w: T, duration: 'medium', serviceClass: 3 }) })) ?? 195;
+  const L = p.length, W = p.width, n = Math.ceil(L / 2400), Ls = L / n, half = W / 2;
+  // two halves side by side, so that two people can lift each of them; ys: the joists of the half with y > 0
+  const nS = Math.ceil((half - T) / 560) + 1, ys = Array.from({ length: nS }, (_, i) => T / 2 + (i * (half - T)) / (nS - 1)), s = ys[1] - ys[0], share = nS === 2 ? half / 2 : s;
+  const jh = [145, 170, 195].find((h) => fits(h, T, Ls, Q * share, 1.5, { grade: 'C24', fmd: bendingStrength({ t: h, w: T, duration: 'medium', serviceClass: 3 }) })) ?? 195;
   const H = p.depth + p.freeboard, zs = H - BT - jh, bed = (x) => (p.depth * (1 - x / L));
   const xc = Array.from({ length: n }, (_, i) => (i + 1 < n ? (i + 1) * Ls : L - 95));
   const sole = Math.round(Math.max(W + 300, 1.2 * H) / 10) * 10;
-  return { L, W, n, Ls, ys, s, jh, H, zs, bed, xc, sole, yL: W / 2 - 150, size: `45x${jh}` };
+  return { L, W, n, Ls, ys, s, share, jh, H, zs, bed, xc, sole, yL: W / 2 - 150, size: `45x${jh}` };
 }
 
 /** Bed of the lake and water surface: only to show how the jetty stands. */
@@ -90,10 +92,10 @@ function trestle(b, p, k, i) {
   return { hl, braced, parts: b.parts.slice(first), zb };
 }
 
-/** One deck section: joists, blocking at both ends and boards across. */
-function section(b, p, k, i) {
-  const { Ls, n, ys, zs, jh, H, W, size } = k, x0 = i * Ls, x1 = x0 + Ls, a = x0 + (i ? 1 : 0), e = x1 - (i + 1 < n ? 1 : 0), first = b.parts.length;
-  b.begin('Deck section', template('joists {size} with blocking at both ends and boards across; lifted out as one piece', { size: size.replace('x', ' × ') }));
+/** Half a deck section (e0: which side): joists, blocking at both ends and boards across. The two halves are bolted together. */
+function section(b, p, k, i, e0) {
+  const ys = e0 > 0 ? k.ys : k.ys.map((y) => -y).reverse(), { Ls, n, zs, jh, H, W, size } = k, x0 = i * Ls, x1 = x0 + Ls, a = x0 + (i ? 1 : 0), e = x1 - (i + 1 < n ? 1 : 0), first = b.parts.length;
+  b.begin('Half deck section', template('joists {size} with blocking at both ends and boards across; lifted out as one piece', { size: size.replace('x', ' × ') }));
   for (const y of ys) b.block({ name: 'Joist', section: size, min: [a, y - T / 2, zs], max: [e, y + T / 2, zs + jh] });
   for (const [xa, side] of /** @type {[number, number][]} */ ([[a, 0], [e - T, 1]])) for (let j = 0; j + 1 < ys.length; j++) {
     b.block({ name: 'End blocking', section: size, min: [xa, ys[j] + T / 2, zs], max: [xa + T, ys[j + 1] - T / 2, zs + jh], remark: 'covers nothing: it keeps the joists upright' });
@@ -102,7 +104,7 @@ function section(b, p, k, i) {
   }
   const bx0 = x0 + (i ? 4 : 0), bx1 = x1 - (i + 1 < n ? 4 : 0);
   for (const r of distributeBoards(bx0, bx1, 120, 8, 60)) {
-    b.block({ name: 'Deck board', section: '28x120', min: [r.a0, -W / 2, H - BT], max: [r.a1, W / 2, H], rip: r.rip, ripCuts: r.rip ? 1 : 0, visible: false, remark: 'grooved side up, heart side up; round over the edges' });
+    b.block({ name: 'Deck board', section: '28x120', min: [r.a0, e0 > 0 ? 2 : -W / 2, H - BT], max: [r.a1, e0 > 0 ? W / 2 : -2, H], rip: r.rip, ripCuts: r.rip ? 1 : 0, visible: false, remark: 'grooved side up, heart side up; round over the edges' });
     const d = Math.min(30, (r.a1 - r.a0) / 4), mid = (r.a0 + r.a1) / 2;
     for (const y of ys) for (const s of [-1, 1]) b.screw({ pos: [mid + s * d, y + s * 4, H], dir: [0, 0, -1], through: BT, receive: jh, insertion: 40, type: 'structuralScrew5', label: 'deck board–joist' });
   }
@@ -115,7 +117,7 @@ function seats(b, k) {
   const { n, ys, zs, xc } = k;
   for (let i = 0; i < n; i++) {
     const x0 = i ? xc[i - 1] + 70 : 70, x1 = xc[i] - 70;
-    for (const x of [x0, x1]) for (const [y, d] of /** @type {[number, number][]} */ ([[ys[0] + T / 2, 1], [ys.at(-1) - T / 2, -1]])) b.angleBracket({ c: [x, y, zs], nA: [0, 0, 1], nB: [0, d, 0], explanation: 'outer joist on the sill or beam plank, on the inside; loosen these screws to lift the section out' });
+    for (const x of [x0, x1]) for (const [y, d] of /** @type {[number, number][]} */ ([[T / 2 - ys.at(-1), 1], [ys.at(-1) - T / 2, -1]])) b.angleBracket({ c: [x, y, zs], nA: [0, 0, 1], nB: [0, d, 0], explanation: 'outer joist on the sill or beam plank, on the inside; loosen these screws to lift the section out' });
   }
 }
 
@@ -135,8 +137,8 @@ function ladder(b, p, k) {
 
 /** Strength of joists, beam planks and boards. */
 function strength(b, k) {
-  const { Ls, s, jh, yL } = k;
-  b.bending({ name: 'Joist (350 kg/m² on the deck)', L: Ls - 95, t: jh, w: T, P: 0.625 * Q * s * (Ls - 95), duration: 'medium', consequence: 'high' });
+  const { Ls, s, share, jh, yL } = k;
+  b.bending({ name: 'Joist (350 kg/m² on the deck)', L: Ls - 95, t: jh, w: T, P: 0.625 * Q * share * (Ls - 95), duration: 'medium', consequence: 'high' });
   b.bending({ name: 'Beam planks of a trestle (350 kg/m² on the deck)', L: 2 * yL, t: PLANK, w: T, n: 2, P: Q * s * Ls, duration: 'medium', consequence: 'high' });
   b.bending({ name: 'Deck board (foot of 100 kg, over several joists)', L: s - T, t: BT, w: 120, P: 800 });
 }
@@ -156,11 +158,11 @@ function stability(b, p, k, trestles) {
 
 function report(b, p, k, trestles, { dry, wet }, zLow) {
   const { L, W, H, n, Ls, sole, jh } = k;
-  const perSection = Math.round((n ? (W * Ls * BT * (120 / 128) + k.ys.length * T * jh * Ls + 2 * (W - k.ys.length * T) * T * jh) : 0) * 1e-9 * DENSITY);
   const press = (Q * Ls * W) / (195 * sole) * 1000;
   b.infoLine('Outside dimension (L × W × H)', `${L} × ${W} × ${H} mm; deck ${p.freeboard} mm above the water`);
   b.infoLine('Load', '350 kg/m² on the deck (people close together); not for vehicles');
-  b.infoLine('Deck sections', `${n} × ${Math.round(Ls)} mm, joists 45 × ${jh}, about ${perSection} kg each: lift with two or more people`);
+  b.infoLine('Deck sections', `${n} × ${Math.round(Ls)} mm in two halves, joists 45 × ${jh}`);
+  carryInfo(b, balance(b, { parts: k.half }), 'Half a deck section');
   b.infoLine('Trestles', `legs ${trestles.map((t) => Math.round(t.hl)).join(' / ')} mm, soles ${sole} mm; ${Math.round(press)} kN/m² on the bottom when the deck is full`);
   b.infoLine('Weight and buoyancy', `timber ${Math.round(dry)} kg, ${Math.round(wet)} kg of it lifted by the water; ${2 * STONE} kg of stones on every sole`);
   if (press > 40) b.message('info', 'Soft bottom (mud): lay a second plank crosswise under each sole, or do not build here. Sand, gravel and stone are fine.');
@@ -181,11 +183,11 @@ function report(b, p, k, trestles, { dry, wet }, zLow) {
   b.step('Measure the depth where every trestle will stand, on a calm day at normal water level, and ask what the highest and lowest level of the lake is.');
   b.step('Cast two footings on firm ground at the water\'s edge and fix the shore sill level on them, square to the direction of the jetty.');
   b.step('Cut the legs to the measured depths, fix them on the soles with angle brackets and bolt the two beam planks through them; screw the brace on where there is room for it. Brush the cuts with preservative.');
-  b.step('Build the deck sections upside down: joists, blocking at both ends, check the diagonals; turn over and screw the boards on with 8 mm between them.');
-  b.step('Stand the first trestle in the water, lay a section from the sill onto it, check level and fix the outer joists with angle brackets. Go on section by section.');
+  b.step('Build the halves of the deck sections upside down: joists, blocking at both ends, check the diagonals; turn over and screw the boards on with 8 mm between them.');
+  b.step('Stand the first trestle in the water, lay the two halves of a section from the sill onto it, bolt them together, check level and fix the outer joists with angle brackets. Go on section by section.');
   b.step('Lay stones on both ends of every sole until the trestle no longer rocks, at least 30 kg at each end.');
   if (zLow !== null) b.step('Bolt the bathing ladder on the outer end; at least two steps have to be under water at low water.');
-  b.step('Before the ice: lift out the ladder, loosen the brackets, carry the sections and trestles ashore and stack them off the ground.');
+  b.step('Before the ice: lift out the ladder, loosen the brackets and the bolts between the halves, carry halves and trestles ashore and stack them off the ground.');
 }
 
 export default {
@@ -205,7 +207,10 @@ export default {
     site(b, p, k);
     shoreSill(b, p, k);
     const trestles = k.xc.map((_, i) => trestle(b, p, k, i));
-    for (let i = 0; i < k.n; i++) section(b, p, k, i);
+    for (let i = 0; i < k.n; i++) {
+      for (const e of [-1, 1]) k.half = section(b, p, k, i, e);
+      for (const f of [0.25, 0.75]) b.bolt({ pos: [(i + f) * k.Ls, -T, k.zs + k.jh / 2], dir: [0, 1, 0], clamp: 2 * T, d: 10, label: 'half–half of the deck section' });
+    }
     seats(b, k);
     const zLow = p.ladder ? ladder(b, p, k) : null;
     strength(b, k);

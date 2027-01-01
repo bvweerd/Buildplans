@@ -5,6 +5,7 @@
 "Lay the top side rails on the posts (angle brackets) and screw on the back and side slats with a {0} mm gap.":"Lägg de övre sidoreglarna på stolparna (vinkelbeslag) och skruva på bak- och sidoribborna med {0} mm springa.",
 "Make a frame for each divider":"Gör en ram för varje mellanvägg",
 "Make a door (slats on Z-ledges) and a lid for each bay":"Gör för varje fack en dörr (ribbor på Z-reglar) och ett lock",
+"anchor screws for the angle brackets":"ankarskruvar till vinkelbeslagen",
 "{0} litres ({1} wide, {2} high)":"{0} liter ({1} bred, {2} hög)",
 "Cut posts, side rails (the top ones with both ends square at {0}°), front sills and slats.":"Kapa stolpar, sidoreglar (de övre med båda ändarna vinkelräta {0}°), främre syllar och ribbor.",
 "top cut at an angle ({0}°, parallel to the lid): front {1}":"ovansidan snedkapad ({0}°, parallell med locket): fram {1}",
@@ -17,7 +18,6 @@
 "short leaf of the T-hinges":"korta bladet på T-gångjärnen",
 "slats across two ledges":"ribbor tvärs över två reglar",
 "slats with a frame (stiles, rails, brace) on the outside":"ribbor med en ram (stolpar, reglar, sträva) på utsidan",
-"slats with {0} mm gap":"ribbor med {0} mm springa",
 "slats on two ledges":"ribbor på två reglar",
 "slatted walls with air gaps, a door per bin and a flap lid sloping forward.":"ribbväggar med luftspalter, en dörr per kärl och ett lock som lutar framåt.",
 "measure your own bin":"mät ditt eget kärl",
@@ -35,4 +35,8 @@
 "Containers four-compartment bin (fyrfackskärl) {0} litres ({1} × {2} × {3}) ({4} × {5} × {6} mm) fit with ± {7} mm clearance at the sides.":"Kärl fyrfackskärl {0} liter ({1} × {2} × {3}) ({4} × {5} × {6} mm) får plats med ± {7} mm spel på sidorna.",
 "ground pins can anchor it against wind.":"markspett kan förankra den mot vind.",
 "Put the posts on paving slabs":"Ställ stolparna på betongplattor",
-"Bins of {0} × {1} × {2} mm fit with ± {3} mm clearance at the sides.":"Kärl på {0} × {1} × {2} mm får plats med ± {3} mm spel på sidorna."}
+"Bins of {0} × {1} × {2} mm fit with ± {3} mm clearance at the sides.":"Kärl på {0} × {1} × {2} mm får plats med ± {3} mm spel på sidorna.",
+"bend it to the slope of {0}°":"böj det efter lutningen {0}°",
+"front and rear post with the lower side rail on angle brackets":"främre och bakre stolpe med den nedre sidoregeln på vinkelbeslag",
+"rail between the posts":"regel mellan stolparna",
+"side rail on the posts":"sidoregel på stolparna"}

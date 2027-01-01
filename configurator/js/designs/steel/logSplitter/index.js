@@ -34,7 +34,7 @@ export default {
     b.size('side', [0, -YL, 0], [0, YL, 0], 'h', 'lower', 0);
     const q = (KW[p.motor] * 600 * 0.85) / s.bar, out = (s.litres / q) * 60;
     b.infoLine('Outside dimension (L × W × H)', `${Math.round(mv.end + 125)} × ${2 * mv.half} × ${top} mm`);
-    b.infoLine('To lift at the handles', `± ${Math.round(lift)} kg of the ${Math.round(m)} kg with oil: a job for two`);
+    b.infoLine('Moving', `± ${Math.round(m)} kg with oil on two wheels and a jockey wheel that carries ± ${Math.round(lift * (mv.grip - s.axle) / (s.front + 63 - s.axle))} kg: nothing to lift, ± ${Math.ceil(m * 0.08)} kg to push on a hard yard`);
     b.infoLine('Splitting force', `${kN.toFixed(0)} kN at ${s.bar} bar`);
     b.infoLine('Time for a full stroke at full force', `± ${Math.round(out)} s out and ${Math.round(out * s.back)} s back; the two-stage pump is faster until the log resists`);
     b.infoLine('Opening between pusher and wedge', `${s.S + CLEAR} mm; the pusher stops ${CLEAR} mm before the edge`);
@@ -65,7 +65,7 @@ function steps(b, s) {
   b.step('Have the welds tested, and only then weld on the cross tubes, the arms and the console. Keep the ground clamp on the beam, never on the cylinder.');
   b.step('Weld pusher and ears on the sled plate. Slide the sled on the beam, bolt on the keeper rails and check that it runs over the whole length by hand with 1 mm play; grease the flange.');
   b.step('Paint everything but the top and the edges of the upper flange. Close all tube ends with a plug or plate.');
-  b.step('Fit the axle and the wheels, the power unit on its bearers, the cylinder with its pins, the valve and the switch. Let a hose shop press the hoses.');
+  b.step('Fit the axle and the wheels, clamp the jockey wheel on the front cross tube, and fit the power unit on its bearers, the cylinder with its pins, the valve and the switch. Let a hose shop press the hoses.');
   b.step(`Fill with oil, let the cylinder go in and out ten times without a log to get the air out, and have the relief valve set to ${s.bar} bar with the gauge at the end of the stroke. Seal it.`);
   b.step('Test both levers: one alone does nothing, letting go of either brings the pusher back. Then a small log, then a large one; look at the welds after each.');
 }

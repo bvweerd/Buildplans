@@ -5,6 +5,7 @@
 import { parseSize } from '../core/catalogue.js';
 import { axes, layer, panel, cornerBlock, distribution } from '../blocks/basis.js';
 import { finishParameter } from '../blocks/parameters.js';
+import { handleParameter, pull } from '../blocks/pull.js';
 
 const SHEET = {
   gluedPanel18: { label: 'Pine glued panel 18 mm', kind: 'gluedPanel_pine', t: 18 },
@@ -38,6 +39,7 @@ export function makeCabinet(preset) {
       { id: 'underside', label: 'Bottom', group: 'Material', type: 'choice', defaultValue: s.underside ?? 'plinth', options: [{ value: 'plinth', label: 'Plinth' }, { value: 'legs', label: 'Legs 45×45' }, { value: 'none', label: 'Directly on the floor' }] },
       { id: 'legHeight', label: 'Leg length', group: 'Material', type: 'number', unit: 'mm', min: 60, max: 300, step: 10, defaultValue: s.legHeight ?? 150, isVisible: (p) => p.underside === 'legs' },
       finishParameter('furnitureOil'),
+      handleParameter('Black handle', { isVisible: (p) => p.structure === 'solid' && p.doors }),
     ],
     groups: () => (preset.roughShelf ? ['structural', 'planed', 'panel'] : ['structural', 'planed']),
     fixMat: () => 'galvanised',
@@ -441,7 +443,7 @@ export function solidDoors(c) {
       const xh = left ? xa + 20 : xb - 20, xg = left ? xb - 40 : xa + 40;
       const dS = Math.max(45, Math.min(100, 0.15 * (zd1 - zd0)));   // low door: hinges closer to the edge, further apart
       for (const z of [zd0 + dS, zd1 - dS]) b.hardware({ id: 'hinge75', leafId: asmD, pos: [xh, yv, z], n: [0, 1, 0], as: [0, 0, 1], size: [75, 35, 2], label: 'hinge 75', explanation: `door ${j + 1}${nr ? (nr === 1 ? 'a' : 'b') : ''}: hinge ${left ? 'left' : 'right'}` });
-      b.hardware({ id: 'pullHandle', pos: [xg, yd, Math.min(zd1 - 150, zbot + 900)], n: [0, -1, 0], as: [0, 0, 1], size: [120, 20, 4], label: 'door handle', explanation: 'knob/handle' });
+      pull(b, { pos: [xg, yd, Math.min(zd1 - 150, zbot + 900)], n: [0, -1, 0], as: [0, 0, 1], steel: { id: 'pullHandle', size: [120, 20, 4], label: 'door handle', explanation: 'knob/handle' } });
     }
   }
   b.message('info', 'Ledged doors: the ledges keep the boards straight and sit inside the bay. A magnetic catch at the top keeps the door closed.');

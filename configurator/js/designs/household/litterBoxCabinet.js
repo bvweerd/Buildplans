@@ -6,6 +6,7 @@ import { dowelJoint } from '../../blocks/dowel.js';
 import { finishParameter, number } from '../../blocks/parameters.js';
 import { boxShape } from '../../blocks/roundShape.js';
 import { ownWeight, wallParameter } from '../../blocks/wallHanging.js';
+import { handleParameter } from '../../blocks/pull.js';
 
 const RISE = 60, STEP = 60, SILL = 100;                    // an arch is this much higher than wide; threshold outside and at the tray
 const OVER = 12, LATH = 15, LH = 27;                       // overhang of the top; laths of the grate on edge
@@ -25,6 +26,7 @@ export default {
     { id: 'lining', label: 'Washable lining (PVC wall sheet)', group: 'Options', type: 'tick', defaultValue: true },
     wallParameter,
     finishParameter('lacquer'),
+    handleParameter(),
   ],
   groups: () => ['planed'],
   fixMat: () => 'galvanised',

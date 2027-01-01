@@ -24,10 +24,7 @@
 "Skirting board thickness":"Golvlistens tjocklek",
 "two from one board":"två ur en bräda",
 "from the back wall {0} mm":"från bakväggen {0} mm",
-"Screwed to the wall.":"Fastskruvat i väggen.",
-"screwed to the wall.":"fastskruvat i väggen.",
 "carries the wall screws":"bär väggskruvarna",
-"screw {0} × {1} in a plug":"skruv {0} × {1} i plugg",
 "bays of {0} mm":"fack om {0} mm",
 "Stone holders":"Stenhållare",
 "front screwed on from inside":"fronten skruvas inifrån",
@@ -102,5 +99,4 @@
 "top of the upper shelf":"ovansidan av översta hyllan",
 "Width of the back wall":"Bredd på bakre väggen",
 "end {0} mm back and bevelled":"änden {0} mm indragen och fasad",
-"rails to the wall":"reglar i väggen",
-"screw {0} × {1} in a plug {2} × {3}":"skruv {0} × {1} i en plugg {2} × {3}"}
+"rails to the wall":"reglar i väggen"}

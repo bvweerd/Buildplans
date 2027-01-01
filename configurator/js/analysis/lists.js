@@ -30,7 +30,12 @@ export function makePartsList(parts) {
   return list;
 }
 
-// ---------- cutting plan ----------
+// ---------- own stock ----------
+/**
+ * @typedef {{ size: string, length: number, group?: string }} StockBoard one board or offcut; without a group it goes for every wood
+ * @typedef {{ sheet: string, thickness: number, width: number, length: number, count: number }} StockSheet
+ */
+
 /** Stock text "45x95 1200, 800\n45x145: 2000" → [{size, length}] */
 export function parseStock(text) {
   const out = [];
@@ -42,16 +47,46 @@ export function parseStock(text) {
   return out;
 }
 
+/** Boards of the plan that would be bought, taken from own boards instead: null when one of them is not there.
+ * @param {any[]} boards @param {StockBoard[]} own @param {number} kerf */
+function exactlyBought(boards, own, kerf) {
+  const left = own.slice().sort((a, b) => a.length - b.length), out = [];
+  for (const p of boards) {
+    const i = left.findIndex((v) => v.length >= p.used - kerf - 1e-6);
+    if (i < 0) return null;
+    const [v] = left.splice(i, 1);
+    out.push({ ...p, cap: v.length, length: v.length, ownGroup: v.group, stock: true, pricePerM: 0, short: undefined, too_long: false });
+  }
+  return out;
+}
+
+/** Whole sheets that are in the stock do not have to be bought: `own` of the sheets of a line. @param {any[]} sheets @param {StockSheet[]} stock */
+function takeOwnSheets(sheets, stock) {
+  const left = stock.map((s) => ({ ...s, b: Math.min(s.width, s.length), l: Math.max(s.width, s.length) })).sort((a, b) => a.b * a.l - b.b * b.l);
+  for (const p of sheets) {
+    if (p.error) continue;
+    const from = [];
+    for (const s of left) {
+      if (s.sheet !== p.kind || s.thickness !== p.thickness || s.b < p.format.b || s.l < p.format.l) continue;
+      const n = Math.min(s.count, p.count - from.length);
+      for (let i = 0; i < n; i++) from.push({ width: s.width, length: s.length });
+      s.count -= n;
+    }
+    if (from.length) Object.assign(p, { own: from, price: p.price * (1 - from.length / p.count), count: p.count - from.length });
+  }
+}
+
+// ---------- cutting plan ----------
 /**
  * Per (group, section): divides all pieces over boards.
- * - first your own offcuts (stock, free), then lengths for sale
+ * - first your own boards and offcuts (stock, free), then lengths for sale; what was bought for this very plan is used that way
  * - kerf (3 mm) per cut, measured along the board (angled cut: /cos α)
  * - trimming loss (10 mm) at the start of every bought board
  * - pieces with parallel mitres (legs, braces) are nested: they share the angled cut (saves w·tan α per piece)
  * - first-fit-decreasing for every candidate length, then every board to the cheapest length that fits; the cheapest
  * total wins
  */
-export function makeCutPlan(partsList, cat, stockList = []) {
+export function makeCutPlan(partsList, cat, stockList = /** @type {(StockBoard | StockSheet)[]} */ ([])) {
   let kerf = cat.sawCut, head = cat.trimLoss;   // per section: steel is cut with a thin disc
   const minRest = cat.offcutUsable;
   const rad = (g) => (g * Math.PI) / 180;
@@ -102,16 +137,9 @@ export function makeCutPlan(partsList, cat, stockList = []) {
     const pieces = sec.pieces.slice().sort((a, b) => b.length - a.length);
     const options = cat.lengthOptions(sec.group, sec.section);
     const maxL = options[options.length - 1].length;
-    // 1. own stock
-    const vr = stockList.filter((v) => v.size === sec.section).map((v) => ({ cap: v.length, length: v.length, used: 0, pieces: [], stock: true, pricePerM: 0 }))
-      .sort((a, b) => a.cap - b.cap);
-    const rest = [];
-    for (const s of pieces) if (!place(vr, s, null)) rest.push(s);
-    const vrUsed = vr.filter((p) => p.pieces.length);
-    // 2. buy
-    let best = { boards: [], costs: 0, total: 0 };
-    if (rest.length) {
-      best = null;
+    const buy = (/** @type {any[]} */ rest) => {
+      if (!rest.length) return { boards: [], costs: 0, total: 0 };
+      let best = null;
       for (const cap of [...new Set(options.map((o) => o.length))]) {
         if (rest[0].length + head > cap && cap !== maxL) continue;
         const boards = [];
@@ -126,6 +154,20 @@ export function makeCutPlan(partsList, cat, stockList = []) {
         }
         if (!best || costs < best.costs - 0.01 || (Math.abs(costs - best.costs) < 0.01 && boards.length < best.boards.length)) best = { boards, costs, total };
       }
+      return best;
+    };
+    // 1. own stock
+    const own = /** @type {StockBoard[]} */ (stockList.filter((v) => 'size' in v && v.size === sec.section && (!v.group || v.group === sec.group)));
+    const vr = own.map((v) => ({ cap: v.length, length: v.length, used: 0, pieces: [], stock: true, pricePerM: 0, ...(v.group ? { ownGroup: v.group } : {}) }))
+      .sort((a, b) => a.cap - b.cap);
+    const rest = [];
+    for (const s of pieces) if (!place(vr, s, null)) rest.push(s);
+    let vrUsed = vr.filter((p) => p.pieces.length);
+    // 2. buy
+    let best = buy(rest);
+    if (own.length && rest.length) {
+      const exact = exactlyBought(buy(pieces).boards, own, kerf);
+      if (exact) { vrUsed = exact; best = buy([]); }
     }
     const every = [...vrUsed, ...best.boards];
     for (const p of every) {
@@ -157,6 +199,7 @@ export function makeCutPlan(partsList, cat, stockList = []) {
   // sheets: per piece the narrowest board width that fits (limfog) or strips from a sheet (plywood); then divide the lengths
   // over the boards or strips (FFD)
   const sheets = makeSheetPlan(partsList, cat);
+  takeOwnSheets(sheets, /** @type {StockSheet[]} */ (stockList.filter((v) => 'sheet' in v)));
   const sum = (f) => result.reduce((t, x) => t + f(x), 0);
   const total = {
     boughtM: sum((x) => x.totalM), neededM: sum((x) => x.neededM),

@@ -76,6 +76,7 @@
 "about {kg} kg, lifts off in one piece":"ongeveer {kg} kg, in één stuk af te nemen",
 "Build the roof upside down":"Bouw het dak ondersteboven",
 "straw":"stro",
+"Move the house with a chain round both outer skids, empty and slowly, over level ground.":"Verplaats het hok leeg en langzaam over vlak terrein, met een ketting om beide buitenste glijders.",
 "Staple the mesh under it.":"Niet het gaas eronder.",
 "dry straw":"droog stro",
 "hay or straw":"hooi of stro",
@@ -83,4 +84,6 @@
 "pigs chew":"varkens knagen",
 "Skids":"Onderlatten",
 "small terrier":"kleine terriër",
-"clear of the wall":"vrij van de muur"}
+"clear of the wall":"vrij van de muur",
+"a multiple of {0} mm":"een veelvoud van {0} mm",
+"kg on skids":"kg op sleden"}

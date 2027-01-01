@@ -1,8 +1,5 @@
 {"bolted through the board":"met bouten door de plank",
 "layers of {0} and {1} boards":"lagen van {0} en {1} planken",
-"top {0}° sloped against the arch":"bovenkant {0}° schuin tegen de boog",
-"top {0}° sloped under the purlin":"bovenkant {0}° schuin onder de gording",
-"two sloped uprights":"twee schuine staanders",
 "Pusher":"Aandrukker",
 "on the end of the shaft":"op het eind van de as",
 "pusher board":"plank aandrukker",
@@ -88,7 +85,6 @@
 "the cross lath meets the trough {0} mm before the block meets the knife":"de dwarslat raakt de goot {0} mm voordat het blok het mes raakt",
 "the feet reach under the grip":"de voeten lopen door tot onder de greep",
 "The knife cuts fingers as easily as beets.":"Het mes snijdt net zo makkelijk door vingers als door bieten.",
-"This gives slices.":"Dit geeft plakken.",
 "through leg and closed knife":"door poot en gesloten mes",
 "Tighten the lock nut of the knife until it stays up by itself, and check that every day you use it.":"Draai de borgmoer van het mes zo vast dat het uit zichzelf omhoog blijft staan en controleer dat elke dag dat je het gebruikt.",
 "with a timber grip":"met een houten greep",
@@ -103,9 +99,8 @@
 "Try it with {0} kg first.":"Probeer het eerst met {0} kg.",
 "washer on both sides":"ring aan beide kanten",
 "the knuckle proud":"de knoop steekt uit",
-"eight-sided":"achtkantig",
-"eight handles":"acht handgrepen",
 "pusher ear":"duwplaatoor",
 "Pusher ear":"Duwplaatoor",
 "boards on the rails":"planken op de regels",
-"eight-sided {0} × {1}":"achtkantig {0} × {1}"}
+"eight-sided {0} × {1}":"achtkantig {0} × {1}",
+"flush with the rear":"gelijk met de achterkant"}

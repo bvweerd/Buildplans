@@ -14,8 +14,6 @@
 "Collar upstand (zinc)":"Opstand kraag (zink)",
 "round over the outer edges":"rond de buitenranden af",
 "Trimmer":"Raveling",
-"top {0}° sloped against the arch":"bovenkant {0}° schuin tegen de boog",
-"top {0}° sloped under the purlin":"bovenkant {0}° schuin onder de gording",
 "pre-drill Ø{0} in end grain – rafter–trimmer, end rail–rafter":"voorboren Ø{0} bij kopse kant – spant–raveelregel, kopregel–spant",
 "on edge ({0} deep, inward), top {1}° sloped against the arch":"op zijn kant ({0} diep, naar binnen), bovenkant {1}° schuin tegen de boog",
 "on edge ({0} deep, inward), top {1}° sloped under the purlin":"op zijn kant ({0} diep, naar binnen), bovenkant {1}° schuin onder de gording",
@@ -25,7 +23,6 @@
 "zinc":"zink",
 "pneumatic wheel {0} mm with a washer and split pin on both sides":"luchtwiel {0} mm met aan beide kanten een ring en splitpen",
 "Steel axle Ø{0}":"Stalen as Ø{0}",
-"two sloped uprights":"twee schuine staanders",
 "straw":"stro",
 "residual waste":"restafval",
 "Turn it by hand":"Draai hem met de hand",
@@ -375,7 +372,6 @@
 "scarves":"sjaals",
 "lid fully open, both stays locked, brakes on.":"deksel helemaal open, beide scharen vergrendeld, remmen erop.",
 "castors with brakes":"zwenkwielen met rem",
-"eight-sided":"achtkantig",
 "goggles":"veiligheidsbril",
-"eight handles":"acht handgrepen",
-"to practise":"om te oefenen"}
+"to practise":"om te oefenen",
+"holes Ø{0} at {1} and {2} mm from the lower end":"gaten Ø{0} op {1} en {2} mm van de onderkant"}

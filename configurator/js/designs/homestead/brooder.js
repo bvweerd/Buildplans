@@ -1,6 +1,7 @@
 // Brooder for chicks: a box with a mesh lid and a warm end under a heating plate, so the chicks choose their own temperature.
 import { axes } from '../../blocks/basis.js';
 import { boardBox, boxBoards, meshLid } from '../../blocks/boardBox.js';
+import { carryInfo } from '../../blocks/moving.js';
 import { finishParameter, number } from '../../blocks/parameters.js';
 import { boxShape } from '../../blocks/roundShape.js';
 
@@ -24,6 +25,7 @@ export default {
     boxShape(b, 'Heating plate (not included)', [-B.xi + 60, -Math.min(150, B.yi - 60), B.zb + 120], [-B.xi + 60 + Math.min(400, B.xi - 80), Math.min(150, B.yi - 60), B.zb + 145], '#d9b23a');
     b.bending({ name: 'Bottom boards when you lift the full box', L: D, t: 21, w: 110, n: 2, P: 200 });
     b.infoLine('Outside dimension (W × D × H)', `${L} × ${D} × ${Math.round(top)} mm`);
+    carryInfo(b);
     b.infoLine('Floor area', `${m2.toFixed(2)} m² for ${p.chicks} chicks up to six weeks`);
     b.message('info', 'Warm end 35 °C at the height of the chicks in the first week, then 3 °C less every week until they have their feathers. Huddling and cheeping: too cold. Lying far away and panting: too warm.');
     b.message('info', 'Use a heating plate, not a red heat lamp: a lamp that falls into the litter is a common cause of barn fires. Keep the cable outside the box and out of reach of the chicks.');

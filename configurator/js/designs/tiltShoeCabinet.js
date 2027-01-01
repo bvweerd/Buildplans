@@ -4,6 +4,7 @@
 import { axes, distribution } from '../blocks/basis.js';
 import { dowelJoint } from '../blocks/dowel.js';
 import { finishParameter, number } from '../blocks/parameters.js';
+import { handleParameter, pull } from '../blocks/pull.js';
 
 const T = 21, FOOT = 70, OV = 10, GAP = 3, PIVOT = 28, ANGLE = 40, PAIR = 220;
 
@@ -16,6 +17,7 @@ export default {
     number('compartment', 'Height of a compartment', 330, 450, 390),
     { id: 'compartments', label: 'Compartments above each other', group: 'Layout', type: 'number', min: 1, max: 3, step: 1, defaultValue: 2 },
     finishParameter('furnitureOil'),
+    handleParameter(),
   ],
   groups: () => ['planed', 'structural'],
   fixMat: () => 'galvanised',
@@ -93,7 +95,7 @@ function front(k, i) {
   for (const s of [-1, 1]) for (const dz of [12, 31]) A.screw([s * ct, vr - T / 2, zc - dz], [-s, 0, 0], { through: 9, receive: 40, insertion: 21, type: 'woodScrew', label: 'cheek–shoe rail (+ glue)' });
   b.glue(6);
   for (const s of [-1, 1]) b.hardware({ id: 'tiltFitting', count: s < 0 ? 1 : 0, pos: [s * xi, yf + 14, z0 - GAP + PIVOT + 25], n: [-s, 0, 0], as: [0, 0, 1], size: [90, 26, 2], colour: '#8a8d91', label: 'tilt fitting', explanation: `pair per front, with a stop at about ${ANGLE}°` });
-  b.hardware({ id: 'barHandle', pos: [0, yf, z1 - 40], n: [0, -1, 0], as: [1, 0, 0], size: [180, 12, 30], label: 'handle 160' });
+  pull(b, { pos: [0, yf, z1 - 40], n: [0, -1, 0], as: [1, 0, 0] });
   b.end();
   b.hardware({ id: 'magnetCatch', pos: [0, yf + T + 22, k.floor(i) + h], n: [0, 0, -1], as: [0, 1, 0], size: [40, 18, 14], label: 'magnetic catch', explanation: 'under the board above, strike plate on the front' });
 }

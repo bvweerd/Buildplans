@@ -2,6 +2,7 @@
 import { buildSolid } from './cabinet.js';
 import { drawer, runnerLength, FRONT_MIN } from '../blocks/drawer.js';
 import { finishParameter, number, sizeChoice } from '../blocks/parameters.js';
+import { handleParameter } from '../blocks/pull.js';
 
 const SEAM = 3;                                             // gap between fronts
 const FULL_KG = 10;                                         // clothes in one drawer
@@ -77,6 +78,7 @@ export default {
     { id: 'underside', label: 'Bottom', group: 'Material', type: 'choice', defaultValue: 'legs', options: [{ value: 'plinth', label: 'Plinth' }, { value: 'legs', label: 'Legs 45×45' }] },
     { id: 'legHeight', label: 'Leg length', group: 'Material', type: 'number', unit: 'mm', min: 60, max: 200, step: 10, defaultValue: 100, isVisible: (p) => p.underside === 'legs' },
     finishParameter('furnitureOil'),
+    handleParameter(),
   ],
   groups: () => ['structural', 'planed'],
   fixMat: () => 'galvanised',

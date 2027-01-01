@@ -7,6 +7,7 @@ import { axes, cornerBlock, cornerCleat, distribution, layer } from '../blocks/b
 import { dowelJoint } from '../blocks/dowel.js';
 import { drawer, runnerLength } from '../blocks/drawer.js';
 import { finishParameter, number } from '../blocks/parameters.js';
+import { handleParameter } from '../blocks/pull.js';
 
 const LEG = 45, T = 21, OV = 25, FRONT = 95, RAIL = 70, SEAM = 3, KG = 6;  // KG: full drawer
 const STRIP = 118, PLAY = 30, LATH = 43, PLATE = { ply: 9, acrylic: 5 }, REBATE = 10;  // front strip; room around the machine
@@ -28,6 +29,7 @@ export default {
     { id: 'show', label: 'Show the leaf', group: 'Options', type: 'choice', defaultValue: 'up', options: [{ value: 'up', label: 'folded out' }, { value: 'down', label: 'hanging down' }], isVisible: (p) => p.leaf },
     { id: 'cable', label: 'Cable hole in the top', group: 'Options', type: 'tick', defaultValue: true, hint: 'for a lamp; the cable of the machine goes down through the opening' },
     finishParameter('furnitureOil'),
+    handleParameter(),
   ],
   groups: () => ['planed', 'structural'],
   fixMat: () => 'galvanised',

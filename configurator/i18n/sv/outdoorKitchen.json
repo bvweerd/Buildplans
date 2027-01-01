@@ -5,7 +5,6 @@
 "joins beam and post":"förbinder balk och stolpe",
 "kg leaning on it":"kg som lutar sig mot den",
 "underside of the tails cut to the height of the fascia":"undersidan av tassarna kapad till fotbrädans höjd",
-"front beam {0} × {1} × {2}":"frambalk {0} × {1} × {2}",
 "Värmland":"Värmland",
 "Northern Värmland":"Norra Värmland",
 "Set out the posts (diagonals equal), dig {0} holes to below frost depth, pour the footings with the post bases in them, level and in line.":"Sätt ut stolparna (diagonalerna lika), gräv {0} hål till under tjälfritt djup, gjut plintarna med stolpskorna i, i våg och i linje.",
@@ -63,7 +62,6 @@
 "Roofed kitchen for the garden":"Kök med tak för trädgården",
 "Saw the posts level under the beams, screw the beam planks together with their tops ripped to {0}°, lay them on the posts and fix them with the splice boards and knee braces.":"Såga stolparna i våg under balkarna, skruva ihop balkplankorna med ovansidan sågad till {0}°, lägg dem på stolparna och fäst dem med skarvbrädorna och knästrävorna.",
 "sawn level under the beam":"sågad vågrät under balken",
-"Screens":"Skärmar",
 "Screw the rafters to both beams from above, then the fascias, and lay the råspont with its joints on a rafter.":"Skruva takstolarna uppifrån i båda balkarna, sedan vindskivorna, och lägg råsponten med skarvarna på en takstol.",
 "Screw the spacer laths in the grill bay and the fibre cement board on them, with oversize holes and {0} mm at the joints.":"Skruva distansläkten i grillfacket och fibercementskivan på den, med överdimensionerade hål och {0} mm vid skarvarna.",
 "screwed from inside and below":"skruvat inifrån och underifrån",
@@ -94,10 +92,10 @@
 "wind under the roof {0} kN up":"vind under taket {0} kN uppåt",
 "Height under the front beam":"Höjd under främre balken",
 "Mark out the run beside the hen house (equal diagonals), dig the footings below the frost line, pour them level and set the ground anchors.":"Sätt ut gården bredvid hönshuset (lika diagonaler), gräv för plintarna till frostfritt djup, gjut dem i våg och sätt i markankarna.",
-"Screens on it":"Skärmar på hyllan",
 "an animal of {0} kg leaning on it":"ett djur på {0} kg som lutar sig mot den",
 "screwed to the post":"skruvad i stolpen",
 "Height of the worktop {0} → {1} mm":"Bänkskivans höjd {0} → {1} mm",
 "splice boards and knee braces":"skarvbrädor och snedstag",
 "Between the outsides of the posts":"Mellan stolparnas utsidor",
-"screwed to the posts":"skruvad i stolparna"}
+"screwed to the posts":"skruvad i stolparna",
+"lined with rubber":"klädd med gummi"}

@@ -17,9 +17,16 @@ const FILES = [
   ['three/build/three.core.js', 'three/three.core.js'],
   ['three/LICENSE', 'three/LICENSE'],
   ...['controls/OrbitControls.js', 'exporters/GLTFExporter.js', 'exporters/OBJExporter.js'].map((f) => /** @type {[string, string]} */ ([`three/examples/jsm/${f}`, `three/addons/${f}`])),
+  // reading a receipt (app/stock/receiptScan.js): the smallest data, and the one build for browsers with SIMD (all since 2023)
+  ...['tesseract.esm.min.js', 'worker.min.js'].map((f) => /** @type {[string, string]} */ ([`tesseract.js/dist/${f}`, `tesseract/${f}`])),
+  ...['tesseract-core-simd-lstm.js', 'tesseract-core-simd-lstm.wasm'].map((f) => /** @type {[string, string]} */ ([`tesseract.js-core/${f}`, `tesseract/${f}`])),
+  ...['nld', 'swe'].map((l) => /** @type {[string, string]} */ ([`@tesseract.js-data/${l}/4.0.0_best_int/${l}.traineddata.gz`, `tesseract/${l}.traineddata.gz`])),
+  ['tesseract.js/LICENSE.md', 'tesseract/LICENSE'],
+  ['tesseract.js/dist/worker.min.js.LICENSE.txt', 'tesseract/LICENSE.worker.txt'],
 ];
 // text compared without line-end differences (git on Windows) and without the source map comment
-const read = (p) => fs.readFileSync(p, 'utf8').replace(/\r\n/g, '\n').replace(/\n?\/\/# sourceMappingURL=.*\n?$/, '\n');
+const BYTES = /\.(?:wasm|gz)$/;
+const read = (p) => BYTES.test(p) ? fs.readFileSync(p, 'latin1') : fs.readFileSync(p, 'utf8').replace(/\r\n/g, '\n').replace(/\n?\/\/# sourceMappingURL=.*\n?$/, '\n');
 
 const check = process.argv.includes('--check');
 let wrong = 0;
@@ -29,7 +36,7 @@ for (const [from, to] of FILES) {
     if (!fs.existsSync(target) || read(target) !== text) { wrong++; console.log(`✗ configurator/vendor/${to} differs from node_modules/${from}`); }
   } else {
     fs.mkdirSync(path.dirname(target), { recursive: true });
-    fs.writeFileSync(target, text);
+    fs.writeFileSync(target, text, BYTES.test(target) ? 'latin1' : 'utf8');
   }
 }
 if (check) {

@@ -94,6 +94,8 @@
 "down in the concrete":"ner i betongen",
 "round the door opening":"runt dörröppningen",
 "Jordbruksverket":"Jordbruksverket",
+"Lay the three skids level on gravel, bevel their ends and screw the floor boards on, {0} mm apart so it drains.":"Lägg de tre medarna i våg på grus, fasa ändarna och skruva på golvbrädorna med {0} mm mellanrum, så att det dränerar.",
+"Move the house with a chain round both outer skids, empty and slowly, over level ground.":"Flytta huset tomt och långsamt över plan mark, med en kedja runt båda yttermedarna.",
 "dry straw":"torr halm",
 "hay or straw":"hö eller halm",
 "heads {0} mm out":"skallarna {0} mm ut",
@@ -199,4 +201,6 @@
 "clear of the wall":"fritt från väggen",
 "walls {0} mm above it":"väggar {0} mm över det",
 "handles {0} mm above it":"handtag {0} mm över den",
-"official":"officiellt"}
+"official":"officiellt",
+"a multiple of {0} mm":"en multipel av {0} mm",
+"kg on skids":"kg på medar"}

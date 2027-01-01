@@ -4,7 +4,6 @@
 "and someone leaning on it":"och någon som lutar sig på den",
 "full basin and someone leaning on it":"fullt tvättställ och någon som lutar sig på det",
 "hole Ø{0} for the carriage bolt":"hål Ø{0} för slottbulten",
-"leaning with {0} kg":"lutar sig med {0} kg",
 "opening at {0} mm":"inkast på {0} mm",
 "so water runs off":"så att vattnet rinner av",
 "treat the foot with end-grain preservative":"behandla foten med ändträskydd",
@@ -52,4 +51,5 @@
 "the opening must be {0}–{1} mm smaller than its rim on every side.":"urtaget ska vara {0}–{1} mm mindre än kanten på varje sida.",
 "two full crates":"två fulla backar",
 "Depth set to {d} mm: beside the opening for this basin one board of 145 mm has to be enough.":"Djupet ändrat till {d} mm: bredvid urtaget för den här hon ska en bräda på 145 mm räcka.",
-"cut {0} mm smaller":"kapade {0} mm mindre"}
+"cut {0} mm smaller":"kapade {0} mm mindre",
+"the good side down":"den fina sidan nedåt"}

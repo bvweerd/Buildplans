@@ -52,7 +52,6 @@
 "Apron {0}x{1} is too low for dowels (≥ {2} mm needed for the stiffness): corner blocks used.":"Zarge {0}x{1} is te laag voor deuvels (≥ {2} mm nodig voor de stijfheid): hoekklossen gebruikt.",
 "Leg {0}x{1} → {2}x{3}: with an apron of {4} mm thick the leg must project inward, so that the corner blocks can be screwed to it.":"Poot {0}x{1} → {2}x{3}: bij een zarge van {4} mm dik moet de poot naar binnen uitsteken, zodat de hoekklossen erop vastgeschroefd kunnen worden.",
 "Strength: Top board (seated child / heavy pot) deflects {0} mm at {1} kg (comfort limit {2} mm) – feels springy. Thicker wood or a shorter span helps.":"Sterkte: Bladplank (zittend kind / zware pot) buigt {0} mm door bij {1} kg (comfortgrens {2} mm) – voelt verend. Dikker hout of kortere overspanning helpt.",
-"Lay the top with the good side down, put the underframe upside down on it with equal overhang all round and screw it from below through the corner cleats.":"Leg het blad met de goede kant naar beneden, zet het onderstel ondersteboven erop met gelijke overstek rondom en schroef het van onderaf vast door de hoekbalkjes.",
 "Lay the top with the good side down, put the underframe upside down on it with equal overhang all round and screw it from below through the top rails (countersink the hole).":"Leg het blad met de goede kant naar beneden, zet het onderstel ondersteboven erop met gelijke overstek rondom en schroef het van onderaf vast door de bovenregels (gat verzinken).",
 "Make two side frames: {0} legs + short apron, apron {1} mm back from the outside of the leg (spacer block). Glue in the holes and on the end grain, dowels in, clamp until the glue is dry.":"Maak twee zijframes: {0} poten + korte zarge, zarge {1} mm terug van de buitenkant poot (afstandsklosje). Lijm in de gaten én op de kopse kant, deuvels erin, klemmen tot de lijm droog is.",
 "Glue up the top: lay the boards with alternating growth rings, glue the seams and place {0} clamps alternately above/below. Scrape off the glue after {1} min, sand flat after {2} hours (K{3} → K{4}).":"Blad verlijmen: leg de planken met afwisselende jaarringen, lijm de naden en zet {0} lijmklemmen afwisselend boven/onder. Lijm na {1} min afsteken, na {2} uur vlak schuren (K{3} → K{4}).",
@@ -74,7 +73,6 @@
 "short side {0} mm":"korte zijde {0} mm",
 "seated":"zittend",
 "clamp until the glue is dry.":"klem tot de lijm droog is.",
-"from below through the corner cleats":"van onderaf door de hoekbalkjes",
 "Screw the lower shelf slats on from below through the lower rails":"Schroef de latten van de onderplank van onderaf vast door de onderregels",
 "centre {0} mm below the top edge":"middelpunt {0} mm onder de bovenrand",
 "corner cleat under the boards":"hoekbalkje onder de planken",
@@ -96,4 +94,8 @@
 "there is no free spot under the seat":"er is geen vrije plek onder de zitting",
 "apron or boards too narrow":"zarge of planken te smal",
 "The outermost board is only {0} mm wide and does not reach the corner cleat beside the apron: change the size of the top a little or choose a thinner apron.":"De buitenste plank is maar {0} mm breed en haalt het hoekbalkje naast de zarge niet: maak het blad iets breder of smaller, of kies een dunnere zarge.",
-"Drill the dowel holes Ø{0} with a dowel jig.":"Boor de deuvelgaten Ø{0} met een deuvelmal."}
+"Drill the dowel holes Ø{0} with a dowel jig.":"Boor de deuvelgaten Ø{0} met een deuvelmal.",
+"Drill the dowel holes Ø{0} in legs and aprons.":"Boor de deuvelgaten Ø{0} in poten en zargen.",
+"Boards of the top":"Planken van het blad",
+"Drill the dowel holes Ø{0} with a dowel jig: {1} mm deep in the faces, {2} mm in the ends.":"Boor de deuvelgaten Ø{0} met een deuvelmal: {1} mm diep in de vlakken, {2} mm in de koppen.",
+"the good side down":"de mooie kant naar beneden"}

@@ -7,10 +7,8 @@
 "Cut studwork (frames) and seat slats.":"Kapa reglar (ramar) och sittribbor.",
 "Set the frames every max.":"Sätt ramarna var max.",
 "rear leg against the wall":"bakben mot väggen",
-"rear leg and front leg under the joist":"bakben och framben under bäraren",
 "top {0} deep at {1} mm":"övre {0} djup på {1} mm",
 "cm against the wall, level, and fix them at the top with an angle bracket.":"cm mot väggen, i våg, och fäst dem upptill med ett vinkeljärn.",
-"the lower-bench joist screwed next to the front leg.":"underlavens bärare skruvad bredvid frambenet.",
 "no hot screw head":"inget hett skruvhuvud",
 "high = warmer":"högt = varmare",
 "longest sauna slat {0} m":"längsta bastulist {0} m",
@@ -23,7 +21,6 @@
 "round over all edges and end grain":"runda alla kanter och ändträ",
 "back slat from behind":"ryggribba bakifrån",
 "manufacturer's template":"tillverkarens mall",
-"low frame rail between them":"låg ramregel emellan",
 "upper {0} deep at {1} mm":"övre {0} djup på {1} mm",
 "front leg and joist":"framben och bärare",
 "before mounting on the wall":"före montering på väggen",
@@ -36,4 +33,6 @@
 "Less than {0} cm height difference between the benches: you sit with your knees high.":"Mindre än {0} cm höjdskillnad mellan bänkarna: du sitter med höga knän.",
 "warmer and cooler":"varmare och svalare",
 "warmer air":"varmare luft",
-"clear of the wall":"fritt från väggen"}
+"clear of the wall":"fritt från väggen",
+"the lower-bench joist goes beside the front leg and its own short leg.":"den nedre bänkens regel sitter bredvid frambenet och sitt eget korta ben.",
+"the upper joist beside the tops of the rear leg and the front leg with a carriage bolt and two screws each, the low frame rail on the same side":"den övre regeln bredvid topparna på bakbenet och frambenet med en vagnsbult och två skruvar i varje, den låga ramregeln på samma sida"}

@@ -5,6 +5,7 @@ import { cornerCleat } from '../blocks/basis.js';
 import { dowelJoint } from '../blocks/dowel.js';
 import { finishParameter, number } from '../blocks/parameters.js';
 import { ownWeight, wallParameter } from '../blocks/wallHanging.js';
+import { handleParameter } from '../blocks/pull.js';
 
 const GAP = 3, RACK = 95;                                   // between two doors; depth of a door rack
 const JAR = 110, JAR_KG = 1.7;                              // a full 1-litre preserve jar takes 110 × 110 mm
@@ -26,6 +27,7 @@ export default {
     { id: 'racks', label: 'Spice racks on the doors', group: 'Layout', type: 'tick', defaultValue: true, hint: 'the shelves behind them are 100 mm shallower' },
     wallParameter,
     finishParameter('lacquer'),
+    handleParameter(),
   ],
   groups: () => ['planed'],
   fixMat: () => 'galvanised',

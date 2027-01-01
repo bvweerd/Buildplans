@@ -6,8 +6,6 @@
 "Side stretcher":"Zijtussenregel",
 "stretcher":"tussenregel",
 "Stretcher":"Tussenregel",
-"adult of {0} kg":"volwassene van {0} kg",
-"adult of {0} kg on {1} slats":"volwassene van {0} kg op {1} latten",
 "check that it is square":"controleer of het haaks is",
 "Room for your knees":"Ruimte voor je knieën",
 "post {0} mm above it":"paal {0} mm erboven",
@@ -36,4 +34,6 @@
 "room for your knees between the handles":"ruimte voor je knieën tussen de handgrepen",
 "the handles are then {0} mm less above the kneeling board":"de handgrepen zitten dan {0} mm minder hoog boven de knielplank",
 "the other way up":"andersom",
-"the width less {0} mm":"de breedte min {0} mm"}
+"the width less {0} mm":"de breedte min {0} mm",
+"Back stretcher":"Achterregel",
+"Check that it is square.":"Controleer of hij haaks is."}

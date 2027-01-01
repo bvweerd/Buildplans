@@ -49,7 +49,6 @@
 "no hot screw head":"geen hete schroefkop",
 "corner boards on the corners.":"hoekplanken op de hoeken.",
 "king stud":"hoofdstijl",
-"horizontal when installed":"horizontaal in het werk",
 "in the roof overhang against the end rafter":"in het dakoverstek tegen de eindspar",
 "ring-shank nails per strip end":"kamnagels per stripeind",
 "check with the municipality whether a building permit or notification (bygglov / anmälan) is required":"kijk bij de gemeente of een bygglov of anmälan nodig is",
@@ -62,7 +61,6 @@
 "lower {0} deep at {1} mm":"onder {0} diep op {1} mm",
 "lower-bench joist screwed next to it":"onderbank-ligger ernaast geschroefd",
 "bottom plumb, flush with the fascia":"onderkant loodrecht gelijk met het boeiboord",
-"bottom at {0}° (horizontal when installed), top square with the rear corner chamfered {1} mm":"onderkant onder {0}° (horizontaal in het werk), bovenkant haaks met de achterhoek {1} mm afgeschuind",
 "bottom plate, studs c/c":"onderregel, stijlen h.o.h.",
 "on the concrete footing":"op de betonpoer",
 "on the plumb rafter ends":"op de loodrechte sparkoppen",
@@ -261,5 +259,4 @@
 "King":"Koning",
 "edge beams with floor joists between them":"randbalken met vloerbalken ertussen",
 "Header over an opening":"Latei boven een opening",
-"joists {0} × {1} c/c {2} on the chassis":"balken {0} × {1} h.o.h. {2} op het chassis",
-"screw {0} × {1} into the joist":"schroef {0} × {1} in de balk"}
+"joists {0} × {1} c/c {2} on the chassis":"balken {0} × {1} h.o.h. {2} op het chassis"}

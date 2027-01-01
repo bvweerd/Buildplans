@@ -1,6 +1,7 @@
 // Cover for the outdoor unit of an air-source heat pump: slatted sides, open rear and front, sloping roof. It stands loose
 // around the unit and hooks to the wall, so it lifts away for service.
 import { bevelledSurface, axes } from '../blocks/basis.js';
+import { carryInfo } from '../blocks/moving.js';
 import { WOOD_OUTSIDE_PANEL, finishParameter, fixMatParameter, number, snowParameter, speciesParameter } from '../blocks/parameters.js';
 import { lathWall, postFrame, smallRoof } from '../blocks/postBox.js';
 
@@ -33,7 +34,7 @@ export default {
     number('lift', 'Underside of the unit above the ground', 250, 800, 400, { hint: 'room for snow and ice from the defrost water' }),
     number('side', 'Free space beside the unit', 150, 400, 200), number('rear', 'Free space behind the unit', 100, 300, 150, { hint: 'the unit draws its air in here: see its installation manual' }),
     { id: 'front', label: 'Front', group: 'Dimensions', type: 'choice', defaultValue: 'open', options: [{ value: 'open', label: 'open in front of the fan (best for the heat pump)' }, { value: 'slats', label: 'open slats over the full height' }] },
-    { ...number('gap', 'Gap between the slats', 20, 60, 30), step: 5, group: 'Material' },
+    { ...number('gap', 'Gap between the slats', 20, 60, 45), step: 5, group: 'Material' },
     speciesParameter(WOOD_OUTSIDE_PANEL), snowParameter(), fixMatParameter('hotDipGalvanised'), finishParameter('linseedPaint'),
   ],
   groups: (p) => WOOD_OUTSIDE_PANEL[p.material].groups,
@@ -83,6 +84,7 @@ export default {
     b.size('side', [0, yv - 28, 0], [0, ya, 0], 'h', 'lower', 0);
     b.size('side', [0, ya, 0], [0, ya, zT(ya)], 'v', 'right', 0);
     b.infoLine('Outside dimension', `${Math.round(2 * xR)} × ${Math.round(ya + 10 - y0)} × ${Math.round(zT(ya) + 25)} mm`);
+    carryInfo(b);
     b.infoLine('Free space around the unit', `${p.side} mm beside, ${p.rear} mm behind, ${ROOM_ABOVE} mm above`);
     b.infoLine('Open part of the side walls', `${Math.round((100 * gapSide) / (gapSide + 45))} % (gap ${gapSide.toFixed(0)} mm)`);
     b.step('Cut posts, rails and slats. The tops of the posts and side slats and the ends of the sloping rails are cut at 8°.');

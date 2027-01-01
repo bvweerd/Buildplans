@@ -1,6 +1,5 @@
 {"round over the upper edges":"runda de övre kanterna",
 "screws every {0} mm along the edges":"skruv var {0} mm längs kanterna",
-"For {0}–{1} people.":"För {0}–{1} personer.",
 "screw them on from below.":"skruva fast dem underifrån.",
 "treat the foot with end-grain preservative":"behandla foten med ändträskydd",
 "long rails bolted outside them":"långreglar bultade på utsidan",
@@ -17,7 +16,6 @@
 "Half of the table":"Bordshalva",
 "Have the sheet sawn in two halves in the shop, sand the edges, seal them, and screw them on from below.":"Låt butiken såga skivan i två halvor, slipa kanterna, försegla dem och skruva fast halvorna underifrån.",
 "Have the two sheets sawn in the shop":"Låt butiken såga de två skivorna",
-"It does not fold and has no wheels, on purpose: a folding half of this weight has crushed children.":"Bordet är med avsikt inte hopfällbart och har inga hjul: barn har klämts ihjäl av en så tung bordshalva som fällts ihop.",
 "Lay a long straight edge over the rails and plane down what sticks out: the top becomes as flat as the frame.":"Lägg en lång rätskiva över reglarna och hyvla ner det som sticker upp: skivan blir lika plan som stommen.",
 "legs, long rails bolted outside them, cross rails between and the top screwed on from below":"ben med långreglar bultade på utsidan, tvärreglar emellan och skivan fastskruvad underifrån",
 "Let it stand on four paving slabs per half, level in both directions, with the tops of the two halves flush: put a slip of plastic under a foot where needed.":"Ställ varje halva på fyra betongplattor, i våg åt båda hållen och med halvornas skivor i samma höjd: lägg en plastbricka under ett ben där det behövs.",
@@ -44,7 +42,6 @@
 "take it inside after the game":"ta in det efter spelet",
 "the centre line of {0} mm with a white paint marker":"mittlinjen på {0} mm med en vit färgpenna",
 "The seams lie {0} mm from the net and under the centre line, where hardly a ball bounces, on top of a rail.":"Skarvarna ligger {0} mm från nätet och under mittlinjen, där knappt någon boll studsar, ovanpå en regel.",
-"To store it, undo the four bolts and carry the halves with two people.":"När du vill ställa undan bordet lossar du de fyra bultarna och bär halvorna två personer.",
 "Wipe the top dry before you play, and use a cover that lets air through at the sides, or the paint stays damp underneath.":"Torka av skivan innan du spelar och använd ett överdrag som släpper in luft i sidorna, annars förblir färgen fuktig under det.",
 "somebody of {0} kg sits on the end of the table":"någon på {0} kg sitter på bordets kortsida",
 "somebody of {0} kg sits on the side of the table":"någon på {0} kg sitter på bordets långsida",
@@ -64,4 +61,8 @@
 "children up to about {0} years":"barn upp till cirka {0} år",
 "round over the upper edge":"runda överkanten",
 "level in both directions":"i våg åt båda hållen",
-"official":"officiellt"}
+"official":"officiellt",
+"a folding half of this weight has crushed children.":"en uppfällbar halva av den här vikten har krossat barn.",
+"behind the outer leg":"bakom det yttre benet",
+"It does not fold":"Det går inte att fälla ihop",
+"To store it, undo the four bolts, lift a half at the net rail and roll it away on its two wheels, flat and with two people to steer.":"För att ställa undan det lossar du de fyra bultarna, lyfter en halva i nätregeln och rullar bort den på dess två hjul, plant och med två personer som styr."}

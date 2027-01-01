@@ -17,7 +17,6 @@
 "Skirting board thickness":"Golvlistens tjocklek",
 "Sleeping part":"Sovdel",
 "wood plug Ø{0} over the countersunk wall screw":"träplugg Ø{0} över den försänkta väggskruven",
-"slats with {0} mm gap":"ribbor med {0} mm springa",
 "against upright and arm":"mot ståndare och arm",
 "Slippery":"Halt",
 "boards glued edge to edge":"brädor limmade kant mot kant",
@@ -95,4 +94,5 @@
 "young and agile":"ung och smidig",
 "screw {0} × {1} into a stud or a plug":"skruv {0} × {1} i en regel eller en plugg",
 "No room for a bridge on this wall: shelves only.":"Ingen plats för en bro på den här väggen: bara hyllor.",
-"with a knee brace":"med en snedsträva"}
+"with a knee brace":"med en snedsträva",
+"round the corners (r {0}) and the edges":"runda hörnen (r {0}) och kanterna"}

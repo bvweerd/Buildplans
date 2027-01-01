@@ -12,10 +12,8 @@
 "boards on the chamfered top":"bladen op de afgeschuinde bovenkant",
 "hole Ø{0} (hole Ø{1} for the spreader cord (knot on the outside))":"gat Ø{0} (gat Ø{1} voor de spreidlijn (knoop aan de buitenkant))",
 "halves at {0} × {1}°":"helften onder {0} × {1}°",
-"horizontal when installed":"horizontaal in het werk",
 "kg in the middle":"kg in het midden",
 "bottom corners of the ends chamfered {0}°":"onderhoeken van de koppen {0}° afgeschuind",
-"bottom at {0}° (horizontal when installed), top square with the rear corner chamfered {1} mm":"onderkant onder {0}° (horizontaal in het werk), bovenkant haaks met de achterhoek {1} mm afgeschuind",
 "pin exactly on the ridge":"pen precies op de nok",
 "legs on the outside":"poten aan de buitenkant",
 "legs and the lower rail":"poten en de onderregel",
@@ -31,4 +29,5 @@
 "two halves on top with {0} hinges on the ridge, spreader cord through the lower rails":"twee helften bovenop met {0} scharnieren op de nok, spreidkoord door de onderregels",
 "adult of {0} kg in the middle":"volwassene van {0} kg in het midden",
 "Spreader":"Spreidplaat",
-"Spreader rib":"Rib van de spreidplaat"}
+"Spreader rib":"Rib van de spreidplaat",
+"half of {0} kg in the middle":"de helft van {0} kg in het midden"}

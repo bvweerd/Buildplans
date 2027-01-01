@@ -25,6 +25,7 @@ const ACCEPTED = [
   [/^(fruitCage|compostBin|binStore|rootCellar)$/, /./, 'cladding, clamping or retaining board: screwed from outside as on any shed'],
   [/^(polytunnel|trailerCover)$/, /^clamping /, 'a lath that clamps film or tarpaulin can only be screwed from outside'],
   [/^(solarDryer|solarCollector)$/, /./, 'narrow side of a technical box; glass or insulation inside'],
+  [/^cajon$/, /^front–/, 'the thin front of a cajon is screwed from outside: the top screws tune it, and it comes off for a new one'],
   [/^camperConversion$/, /./, 'under the mattress, or against the van'],
   [/^midsummerPole$/, /./, 'rear of the pole, covered with leaves'],
   [/^foldingPicnicTable$/, /^stop block–leg/, 'set last, with the top hanging: the seat rail is in the way on the inside'],

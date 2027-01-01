@@ -64,6 +64,12 @@ export function hardwareShape(b, e) {
       cylinder(b, 'knob', add(top, mul(n, 10)), n, l / 2, 16, '#c9a267');
       break;
     }
+    case 'woodHandle': case 'woodHandle320': {
+      // wooden bar on two blocks, 30 mm from the face
+      for (const s of [-1, 1]) smallBlock(b, 'handle foot', add(top, mul(as, s * (l / 2 - 20))), as, n, 20, 14, 26, '#b98d52');
+      smallBlock(b, 'handle', add(top, mul(n, 24)), as, n, l, 18, 12, '#c9a267');
+      break;
+    }
     case 'pivotPin': {
       cylinder(b, 'pivot', pos, n, l / 2, 40, '#888');
       break;

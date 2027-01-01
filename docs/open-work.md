@@ -4,10 +4,6 @@ Only what is still open; finished work is in the git history.
 
 ## Designs
 
-- [ ] **Long screws leg–rail in other furniture** (`tools/longscrews.mjs` only tests rail–board): mitre saw table (160 and
-      140 mm), canoe rack (140), headboard (140), sauna bench (140), workbench (120), offcut rack (120), bin store (160), trellis
-      (180), pergola (140). Do it like the corner lounge bench: leg beside the rail with carriage bolts, T-joints ≤ 100 mm.
-      Framing of buildings is carpentry and stays.
 - [ ] **Finish, next round**: decorative details where they fit (bead, shadow gap), wooden handles as a choice beside black
       hardware.
 

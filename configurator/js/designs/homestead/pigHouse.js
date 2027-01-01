@@ -2,6 +2,7 @@
 // inside, a doorway they walk through and a hatch at the rear to muck out.
 import { axes, distribution } from '../../blocks/basis.js';
 import { fits } from '../../blocks/beam.js';
+import { balance } from '../../blocks/moving.js';
 import { finishParameter, snowParameter } from '../../blocks/parameters.js';
 import { inBoards, shellDoor, shellGables, shellRoof, shellWalls } from '../../blocks/smallShell.js';
 import { studs } from '../../blocks/smallWall.js';
@@ -12,7 +13,7 @@ const TB = 20, S = 45, SK = 95, FT = 45, PITCH = 8, KICK = 34;     // skids, flo
 
 export default {
   id: 'pigHouse', name: 'Pig house for outdoors', sv: 'Grishus för utegrisar', category: 'Animals', outside: true,
-  description: 'Strong shelter for two to four pigs in a field: thick floor, kick boards on the inside, a felt roof and a hatch to muck out. It stands on skids, so a tractor or a winch can move it.',
+  description: 'Strong shelter for two to four pigs in a field: thick floor, kick boards on the inside, a felt roof and a hatch to muck out. It stands on skids with towing eyes: one person moves it with a hand winch.',
   parameters: [
     { id: 'pigs', label: 'Pigs', group: 'Dimensions', type: 'number', min: 2, max: 4, step: 1, defaultValue: 2 },
     { id: 'size', label: 'Kind', group: 'Dimensions', type: 'choice', defaultValue: 'fattening', options: [{ value: 'small', label: 'small breeds (up to 80 kg)' }, { value: 'fattening', label: 'fattening pigs (up to 130 kg)' }] },
@@ -40,7 +41,9 @@ export default {
 function floor({ b, X, Y, zF }) {
   b.begin('Floor', 'thick boards on treated skids, two screws per crossing');
   const ys = [-Y, -SK / 2, Y - SK];
-  for (const y of ys) b.block({ name: 'Skid', section: '95x95', groups: ['pressureTreated'], min: [-X, y, 0], max: [X, y + SK, SK], remark: 'treated for ground contact (NTR A); saw the lower edge of both ends off at 45°, so it slides' });
+  for (const y of ys) b.block({ name: 'Skid', section: '95x95', groups: ['pressureTreated'], min: [-X, y, 0], max: [X, y + SK, SK], chamfer: [-1, 1].map((e) => ({ direction: [e, 0, -1], size: 50 })), remark: 'treated for ground contact (NTR A); the bevelled ends slide over the grass' });
+  for (const s of [-1, 1]) for (const e of [-1, 1]) b.hardware({ id: 'liftingEye', pos: [e * (X - 160), s * Y, 50], n: [0, s, 0], as: [0, 0, 1], size: [50, 50, 12], label: 'towing eye', explanation: 'M12 through the outer skid; the chain runs between the two eyes at one end' });
+  for (const s of [-1, 1]) for (const e of [-1, 1]) b.hole({ pos: [e * (X - 160), s * Y, 50], dir: [0, -s, 0], d: 13, L: SK, label: 'hole Ø13 for the towing eye' });
   for (const q of distribution(-X, X, 145, 4, 'equal')) {
     b.block({ name: 'Floor board', section: '45x145', groups: ['structural'], rip: q.rip, ripCuts: q.rip ? 1 : 0, min: [q.a0, -Y, SK], max: [q.a1, Y, zF], remark: 'untreated: pigs chew' });
     for (const y of ys) for (const f of [0.22, 0.78]) b.screw({ pos: [q.a0 + f * (q.a1 - q.a0), y + SK / 2 + (f < 0.5 ? -12 : 12), zF], dir: [0, 0, -1], through: FT, receive: SK, insertion: 55, type: 'structuralScrew6', label: 'floor board–skid' });
@@ -95,12 +98,14 @@ function report({ b, p, X, Y, ca, zF, dw, dh, hS, R }, { W, D, q, front }) {
   b.message('info', 'Pigs lie together on deep, dry straw: that keeps them warm down to frost. Turn the doorway away from the wind and put the house on a high, dry spot.');
   b.message('info', 'Summer: pigs cannot sweat and burn in the sun. Give a mud pool and shade, open the rear hatch and take the curtain away.');
   b.message('info', 'Rules: every place with pigs, also two for your own table, has to be registered (Sweden: Jordbruksverket; Netherlands: RVO). Never feed kitchen scraps: that is forbidden because of swine fever. Fence against wild boar.');
-  b.message('info', 'Move the house with a chain round both outer skids, empty and slowly, over level ground. Pigs lift what is loose: lay it level and fill the holes they dig under it.');
+  const { kg } = balance(b), pull = Math.ceil((kg * 0.6) / 10) * 10;      // timber over grass: friction about 0.6
+  b.infoLine('Moving', `± ${Math.round(kg)} kg on skids, ± ${pull} kg to pull over grass: one person with a hand winch`);
+  b.message('info', 'Move the house empty and slowly over level ground: a chain between the two eyes at one end, and a hand winch of at least 500 kg on a tree, a gate post or a vehicle with its brake on. A quad bike or a small tractor does it too. Stand beside the cable, never in line with it. Pigs lift what is loose: lay the house level and fill the holes they dig under it.');
   b.size('front', [-X - TB, 0, 0], [X + TB, 0, 0], 'h', 'lower', 0);
   b.size('front', [-X - TB, 0, 0], [-X - TB, 0, Math.round(R.zMax)], 'v', 'left', 0);
   b.size('front', [-dw / 2, -Y, zF], [dw / 2, -Y, zF], 'h', 'lower', 1);
   b.size('side', [0, -Y - TB, 0], [0, Y + TB, 0], 'h', 'lower', 0);
-  b.step('Lay the three skids level on gravel, bevel their ends and screw the floor boards on, 4 mm apart so it drains.');
+  b.step('Bevel the ends of the three skids, drill the outer ones and put in the towing eyes. Lay them level on gravel and screw the floor boards on, 4 mm apart so it drains.');
   b.step('Build the frames of the front and rear wall flat, stand them on the floor and close the box with the two side frames.');
   b.step('Screw the wall boards of the front and rear on from inside, then the casings round the openings.');
   b.step('Screw the kick boards on the studs: four rows, tight on the floor.');

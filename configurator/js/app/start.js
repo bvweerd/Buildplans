@@ -18,6 +18,8 @@ import { readParams, writeParams } from './params.js';
 import { Notice } from './notice.js';
 import { Checklist } from './checklist.js';
 import { ProjectPanel } from './projectPanel.js';
+import { StockDesk } from './stock/desk.js';
+import { StylePanel } from './style/panel.js';
 import { buildSettingsForm, syncFields } from './settingsForm.js';
 import { History } from './history.js';
 import { Picking, partCount } from './picking.js';
@@ -58,7 +60,7 @@ const past = new History();
 /** @type {ProjectPanel} */ let projects;
 /** @type {Checklist} */ let checklist;
 /** @type {DesignPicker} */ let picker;
-const notice = new Notice(() => $('#projectDialog').open ? $('#noticeDialog') : $('#notice'), () => ($('#projectDialog').open ? $('#projectDialog h2') : $('.tabs [aria-selected=true]')));
+const notice = new Notice(() => $('dialog[open] .notice') ?? $('#notice'), () => $('dialog[open] h2') ?? $('.tabs [aria-selected=true]'));
 let timer = 0, linkTimer = 0;
 /** After a change: update the fields and calculate again. While dragging it keeps calculating, at the pace the design allows. */
 function plan() { delete document.body.dataset.ready; syncFields(t); if (!timer) timer = window.setTimeout(update, 30); }
@@ -86,8 +88,8 @@ function flushLink() { clearTimeout(linkTimer); linkTimer = 0; if (t.design) { p
 
 function update() {
   clearTimeout(timer); timer = 0;
-  t.res = calculate(t.design, t.params, t.cat, { stock: t.stock, sales: t.sales });
-  const { res } = t, ctx = { cat: t.cat, design: t.design };
+  t.res = calculate(t.design, t.params, t.cat, { stock: t.stock.plan(), sales: t.sales });
+  const { res } = t, ctx = { cat: t.cat, design: t.design, stock: t.stock.items };
   if (!linkTimer) linkTimer = window.setTimeout(flushLink, 150);
   $('#info').innerHTML = infoHtml(res);
   $('#verify').innerHTML = verifyHtml(res);
@@ -195,7 +197,7 @@ function coupleUndo() {
   $('#undo').addEventListener('click', () => restore(past.undo()));
   $('#redo').addEventListener('click', () => restore(past.redo()));
   document.addEventListener('keydown', (e) => {
-    if (!(e.ctrlKey || e.metaKey) || e.target instanceof HTMLTextAreaElement || $('#designDialog').open) return;
+    if (!(e.ctrlKey || e.metaKey) || e.target instanceof HTMLTextAreaElement || $('#designDialog').open || $('dialog.stock[open]')) return;
     const k = e.key.toLowerCase(), back = k === 'z' && !e.shiftKey, on = k === 'y' || (k === 'z' && e.shiftKey);
     if (!back && !on) return;
     e.preventDefault();
@@ -205,9 +207,6 @@ function coupleUndo() {
 }
 
 function coupleSettings() {
-  const vt = $('#stock'); vt.value = t.stock;
-  if (t.stock) $('#stockBlock').open = true;
-  vt.addEventListener('input', () => { t.stock = vt.value; storage.write('stock', t.stock); plan(); });
   for (const k of Object.keys(DEFAULT_VALUE_SALES)) {
     const el = $('#v_' + k); el.value = t.sales[k];
     el.addEventListener('change', () => { t.sales[k] = Number(el.value) || DEFAULT_VALUE_SALES[k]; storage.write('sales', t.sales); plan(); });
@@ -303,6 +302,9 @@ async function start() {
   checklist = new Checklist(t, notice);
   const settings = (p) => { t.params = p; past.commit(p); past.end(); showUndo(); plan(); };
   projects = new ProjectPanel(t, { choose, change: settings, flush: flushLink, copyLink, checklist, notice });
+  const made = () => ({ key: projects.id ? `project:${projects.id}` : projects.link(), name: (projects.id && $('#projectName').textContent) || tl(t.design.name) });
+  new StockDesk(t, { plan, flush: update, choose, notice, made });
+  new StylePanel(t, { change: settings, storage, projects, notice });
   coupleTabs(); coupleUndo();
   window.addEventListener('pagehide', flushLink);
   $('#status').addEventListener('click', toChecks);

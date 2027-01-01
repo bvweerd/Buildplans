@@ -17,10 +17,14 @@ export function saunaBenches(b, p, frame = 'Rafter') {
     const dn = ix === xs.length - 1 ? 1 : -1;
     b.begin(ix === xs.length - 1 ? `${frame} (end, mirrored)` : frame, ix === xs.length - 1 ? 'like the other frames, but frame rail and lower-bench joist on the other side of the legs' : 'rear leg, front leg and joist(s); lower-bench joist screwed next to it');
     // upper bench
-    b.block({ name: 'Rear leg', section: reg, min: [x0, -70, 0], max: [x0 + 45, 0, zLb - 70] });
-    b.block({ name: 'Upper front leg', section: reg, min: [x0, -Db + 40, 0], max: [x0 + 45, -Db + 110, zLb - 70] });
-    b.block({ name: 'Upper joist', section: reg, chamfer: { direction: [0, 0, -1], size: 20 },  min: [x0, -Db + 20, zLb - 70], max: [x0 + 45, 0, zLb], remark: 'round the front' });
-    for (const y of [-35, -Db + 75]) b.screw({ pos: [x0 + 22.5, y, zLb], dir: [0, 0, -1], through: 70, receive: zLb - 70, insertion: 70, type: 'structuralScrew6', label: 'bearer–leg (from above, under the slats)' });
+    b.block({ name: 'Rear leg', section: reg, min: [x0, -70, 0], max: [x0 + 45, 0, zLb] });
+    b.block({ name: 'Upper front leg', section: reg, min: [x0, -Db + 40, 0], max: [x0 + 45, -Db + 110, zLb] });
+    b.block({ name: 'Upper joist', section: reg, chamfer: { direction: [0, 0, -1], size: 20 },  min: [xn, -Db + 20, zLb - 70], max: [xn + 45, 0, zLb], remark: 'round the front' });
+    const bolted = (/** @type {number} */ y, /** @type {number} */ z, /** @type {string} */ label) => {
+      b.bolt({ pos: [xnb, y, z - 35], dir: [dn, 0, 0], clamp: 90, d: 8, label });
+      for (const e of [-1, 1]) b.screw({ pos: [xnb, y + e * 21, z - 35 + e * 17], dir: [dn, 0, 0], through: 45, receive: 45, insertion: 35, type: 'structuralScrew5', label });
+    };
+    for (const y of [-35, -Db + 75]) bolted(y, zLb, 'upper joist–leg');
     // connecting lath between rear and front leg, low (stiffness)
     b.block({ name: 'Frame rail', section: reg, min: [xn, -Db + 40, 150], max: [xn + 45, 0, 220] });
     for (const y of [-35, -Db + 75]) b.screw({ pair: true, pos: [xnb, y, 185], dir: [dn, 0, 0], through: 45, receive: 45, insertion: 35, type: 'structuralScrew5', label: 'frame rail–leg' });
@@ -28,8 +32,8 @@ export function saunaBenches(b, p, frame = 'Rafter') {
       const yo0 = -Db - Do + 20;
       b.block({ name: 'Lower joist', section: reg, min: [xn, yo0, zLo - 70], max: [xn + 45, -Db + 110, zLo] });
       b.screw({ pair: true, pos: [xnb, -Db + 75, zLo - 35], dir: [dn, 0, 0], through: 45, receive: 45, insertion: 35, type: 'structuralScrew5', label: 'lower joist–upper front leg' });
-      b.block({ name: 'Lower front leg', section: reg, min: [xn, yo0 + 20, 0], max: [xn + 45, yo0 + 90, zLo - 70] });
-      for (const y of [38, 72]) b.screw({ pos: [xn + 22.5, yo0 + y, zLo], dir: [0, 0, -1], through: 70, receive: zLo - 70, insertion: 70, type: 'structuralScrew6', label: 'lower joist–front leg' });
+      b.block({ name: 'Lower front leg', section: reg, min: [x0, yo0 + 20, 0], max: [x0 + 45, yo0 + 90, zLo] });
+      bolted(yo0 + 55, zLo, 'lower joist–leg');
     }
     b.end();
     b.angleBracket({ c: [x0 + 45, 0, zLb - 130], nA: [1, 0, 0], nB: [0, -1, 0], explanation: 'rear leg against the wall (top)' });
@@ -41,13 +45,14 @@ export function saunaBenches(b, p, frame = 'Rafter') {
       for (const x of joistX) b.screw({ pos: [x, (q.a0 + q.a1) / 2, z - 70], dir: [0, 0, 1], through: 70, receive: tl, insertion: 20, type: 'structuralScrew5', label: 'seat slat from below (no hot screw head)' });
     }
   };
-  laths(-Db, p.back ? -55 : -10, zLb, 'Upper seat slat', xs.map((x) => x + 22.5));
-  if (lower) laths(-Db - Do, -Db + 35, zLo, 'Lower seat slat', xs.map((x, i) => (i === xs.length - 1 ? x - 22.5 : x + 67.5)));
+  const joistX = xs.map((x, i) => (i === xs.length - 1 ? x - 22.5 : x + 67.5));
+  laths(-Db, p.back ? -55 : -10, zLb, 'Upper seat slat', joistX);
+  if (lower) laths(-Db - Do, -Db + 35, zLo, 'Lower seat slat', joistX);
   // back: two or more upright laths on the wall with horizontal back slats
   if (p.back) {
     const z0 = Hb + 80, z1 = Hb + 600;
     for (const x0 of xs) {
-      // the back rail stands on the bearer (behind the seat slats) and goes against the wall
+      // the back rail stands on the rear leg (behind the seat slats) and goes against the wall
       b.block({ name: 'Back rail (on the wall)', section: '45x45', min: [x0, -45, zLb], max: [x0 + 45, 0, z1] });
       // angle bracket on the inside of the back rail (at the last rail on the left: not outside the bench)
       const final = x0 === Math.max(...xs);

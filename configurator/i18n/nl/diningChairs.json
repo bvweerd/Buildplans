@@ -1,8 +1,6 @@
 {"Smaller back angle or lower back.":"Kleinere rughoek of lagere rug.",
-"Screw the back boards on from behind":"Schroef de achterplanken van achteren vast",
 "leaning back (test load of EN {0})":"achterover leunen (proefbelasting van EN {0})",
 "angle between seat and back":"hoek tussen zitting en rug",
-"slats with {0} mm gap":"latten met {0} mm spleet",
 "at the seat {0} mm":"bij het zitje {0} mm",
 "screws into the apron":"schroeven in de zarge",
 "back from the outside of the legs":"terug van de buitenkant van de poten",
@@ -47,4 +45,6 @@
 "No visible screws from the front.":"Van voren geen schroeven in zicht.",
 "Rails and slats with dowels, aprons with corner blocks: no screw in sight.":"Regels en latten met deuvels, zarges met hoekklossen: geen schroef te zien.",
 "rear leg and back in one piece, aprons with corner blocks, glued seat and three boards as a back.":"achterpoot en rug uit één stuk, zarges met hoekklossen, verlijmde zitting en drie planken als rug.",
-"Seat overhang at the front":"Overstek van de zitting aan de voorkant"}
+"Seat overhang at the front":"Overstek van de zitting aan de voorkant",
+"Drill the dowel holes Ø{0} in legs and aprons.":"Boor de deuvelgaten Ø{0} in poten en zargen.",
+"Drill the dowel holes Ø{0} with a dowel jig: {1} mm deep in the faces, {2} mm in the ends.":"Boor de deuvelgaten Ø{0} met een deuvelmal: {1} mm diep in de vlakken, {2} mm in de koppen."}

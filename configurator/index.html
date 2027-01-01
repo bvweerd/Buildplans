@@ -38,6 +38,8 @@
   <link rel="modulepreload" href="js/app/notice.js">
   <link rel="modulepreload" href="js/app/checklist.js">
   <link rel="modulepreload" href="js/app/projectPanel.js">
+  <link rel="modulepreload" href="js/app/stock/desk.js">
+  <link rel="modulepreload" href="js/app/style/panel.js">
   <link rel="modulepreload" href="js/app/settingsForm.js">
   <link rel="modulepreload" href="js/app/history.js">
   <link rel="modulepreload" href="js/app/picking.js">
@@ -64,9 +66,15 @@
   <link rel="modulepreload" href="vendor/three/addons/controls/OrbitControls.js">
   <link rel="modulepreload" href="vendor/three/addons/exporters/GLTFExporter.js">
   <link rel="modulepreload" href="vendor/three/addons/exporters/OBJExporter.js">
+  <link rel="modulepreload" href="js/app/stock/store.js">
   <link rel="modulepreload" href="js/app/names-v1.js">
   <link rel="modulepreload" href="js/app/ticks.js">
   <link rel="modulepreload" href="js/app/projects.js">
+  <link rel="modulepreload" href="js/app/stock/built.js">
+  <link rel="modulepreload" href="js/app/stock/finder.js">
+  <link rel="modulepreload" href="js/app/stock/panel.js">
+  <link rel="modulepreload" href="js/app/style/style.js">
+  <link rel="modulepreload" href="js/app/stock/dialog.js">
   <link rel="modulepreload" href="js/app/steps.js">
   <link rel="modulepreload" href="js/app/influence.js">
   <link rel="modulepreload" href="js/app/handles.js">
@@ -74,10 +82,13 @@
   <link rel="modulepreload" href="js/app/partPanel.js">
   <link rel="modulepreload" href="js/app/partNames.js">
   <link rel="modulepreload" href="js/app/derived.js">
+  <link rel="modulepreload" href="js/app/stock/names.js">
   <link rel="modulepreload" href="js/app/searchWords.js">
   <link rel="modulepreload" href="js/core/hardwareShape.js">
   <link rel="modulepreload" href="js/core/strength.js">
   <link rel="modulepreload" href="vendor/three/three.core.js">
+  <link rel="modulepreload" href="js/app/stock/items.js">
+  <link rel="modulepreload" href="js/analysis/leftover.js">
   <!-- /modules -->
 </head>
 <body>
@@ -117,6 +128,7 @@
       </section>
       <p class="description" id="description"></p>
       <form id="form" autocomplete="off"></form>
+      <div class="actions"><button type="button" class="button silent" id="matching" aria-haspopup="dialog" data-t>Matching furniture</button></div>
       <section id="checks" tabindex="-1" data-t-aria aria-label="Check and messages">
         <div id="verify"></div>
         <div id="messages"></div>
@@ -127,9 +139,10 @@
       </details>
       <section class="card" id="info"></section>
       <details class="extra" id="stockBlock">
-        <summary data-t>Use my own offcuts</summary>
-        <p class="hint" data-t>One line per section, lengths in mm. These are used first (free).</p>
-        <textarea id="stock" rows="3" placeholder="45x95 1200, 800&#10;45x145 2000"></textarea>
+        <summary data-t>My stock and offcuts</summary>
+        <p class="hint" id="stockHint" data-t>One line per section, lengths in mm. These are used first (free).</p>
+        <textarea id="stock" rows="3" placeholder="45x95 1200, 800&#10;45x145 2000" aria-labelledby="stockHint"></textarea>
+        <div class="actions"><button type="button" class="button silent" id="stockFind" data-t>What can I make from this?</button><button type="button" class="button silent" id="stockOpen" data-t>Whole stock</button></div>
       </details>
       <details class="extra" id="salesBlock">
         <summary data-t>Sales settings (hobby)</summary>
@@ -196,7 +209,7 @@
       </div>
 
       <div class="tab" id="panel_purchase" role="tabpanel" aria-labelledby="tab_purchase" data-tab="purchase" hidden>
-        <div class="beam"><span class="hint" id="priceHint" data-t-html>Prices are indicative – adjust them in <code>catalogue/*.yaml</code></span><span class="space"></span><button type="button" class="button silent toggle" id="showChecklist" aria-pressed="false" data-t>Checklist for the store</button><button class="button silent" id="dlPurchase">CSV</button></div>
+        <div class="beam"><span class="hint" id="priceHint" data-t-html>Prices are indicative – adjust them in <code>catalogue/*.yaml</code></span><span class="space"></span><button type="button" class="button silent" id="stockMade" data-t>I made this design</button><button type="button" class="button silent toggle" id="showChecklist" aria-pressed="false" data-t>Checklist for the store</button><button class="button silent" id="dlPurchase">CSV</button></div>
         <div id="purchase" class="content"></div>
         <div id="checklist" class="content checklist" hidden></div>
       </div>
@@ -217,7 +230,7 @@
       <input type="search" id="designSearch" role="combobox" aria-controls="designList" aria-expanded="true" aria-autocomplete="list" autocomplete="off" spellcheck="false" enterkeyhint="go" data-t-aria aria-label="Search designs" data-t-placeholder placeholder="Search: bench, shed, sauna…">
       <select id="designCategory" data-t-aria aria-label="Category"></select>
     </div>
-    <p id="designCount" role="status"></p>
+    <div class="pickCount"><p id="designCount" role="status"></p><button type="button" class="button silent" id="designFind" data-t>From my own timber</button></div>
     <div id="designList" role="listbox" tabindex="0" data-t-aria aria-label="Designs"></div>
     <div id="designEmpty" hidden>
       <p></p>

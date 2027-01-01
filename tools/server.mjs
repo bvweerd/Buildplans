@@ -13,6 +13,7 @@ export const { readParams } = await import(pathToFileURL(path.join(ROOT, 'config
 const TYPES = {
   '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css',
   '.yaml': 'text/plain', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg',
+  '.wasm': 'application/wasm',
 };
 
 /** Starts a web server on the root folder (free port). Returns { basis, close } with basis = URL of the configurator. */

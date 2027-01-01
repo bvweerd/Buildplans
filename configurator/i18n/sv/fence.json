@@ -56,7 +56,6 @@
 "PBL chapter {0} sections {1} and {2}":"PBL {0} kap. {1} och {2} §§",
 "Värmland":"Värmland",
 "Northern Värmland":"Norra Värmland",
-"slats with {0} mm gap":"ribbor med {0} mm springa",
 "Dig two holes {0} mm deep with {1} mm of gravel at the bottom.":"Gräv två hål, {0} mm djupa, med {1} mm grus i botten.",
 "Dig four holes {0} mm deep with {1} mm of gravel at the bottom.":"Gräv fyra hål, {0} mm djupa, med {1} mm grus i botten.",
 "of gravel at the bottom":"grus i botten",
@@ -74,4 +73,5 @@
 "Dig both holes {0} mm wide and {1} mm deep with {2} mm of gravel.":"Gräv båda hålen {0} mm breda och {1} mm djupa med {2} mm grus.",
 "for ever":"för alltid",
 "Dig a hole Ø{0} and {1} mm deep, with {2} mm of gravel at the bottom.":"Gräv ett hål Ø{0} och {1} mm djupt, med {2} mm grus i botten.",
-"Ø{0} and {1} mm deep, with {2} mm of gravel.":"Ø{0} och {1} mm djupa, med {2} mm grus."}
+"Ø{0} and {1} mm deep, with {2} mm of gravel.":"Ø{0} och {1} mm djupa, med {2} mm grus.",
+"Screw the capping rail on top.":"Skruva täckregeln ovanpå."}

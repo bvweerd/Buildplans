@@ -6,6 +6,7 @@ import { axes, cornerCleat, cornerBlock, distribution, layer } from '../blocks/b
 import { dowelJoint } from '../blocks/dowel.js';
 import { drawer, runnerLength } from '../blocks/drawer.js';
 import { finishParameter, number } from '../blocks/parameters.js';
+import { handleParameter } from '../blocks/pull.js';
 
 const LEG = 45, T = 21, FRONT = 95, SEAM = 3, OV = 20, KG = 6;   // KG: full drawer
 const MIRROR = { b: 450, h: 600, t: 4 };                    // sold size
@@ -20,6 +21,7 @@ export default {
     { id: 'drawers', label: 'Drawers side by side', group: 'Layout', type: 'number', min: 1, max: 2, step: 1, defaultValue: 2 },
     { id: 'mirror', label: 'Mirror', group: 'Layout', type: 'tick', defaultValue: true, hint: '45 × 60 cm, with safety film' },
     finishParameter('furnitureOil'),
+    handleParameter(),
   ],
   groups: () => ['planed', 'structural'],
   fixMat: () => 'galvanised',

@@ -3,6 +3,7 @@ import { axes } from '../../blocks/basis.js';
 import { fixedBoard, pineDoor, pineFrame, T } from '../../blocks/pineCabinet.js';
 import { finishParameter, number } from '../../blocks/parameters.js';
 import { ownWeight, wallCheck, wallParameter, wallPositions } from '../../blocks/wallHanging.js';
+import { handleParameter } from '../../blocks/pull.js';
 
 const BULL = 1730, BOARD = 451, PT = 12;                     // centre of the bull and diameter of a board (WDF); back panel
 
@@ -12,6 +13,7 @@ export default {
   parameters: [
     number('side', 'Width and height', 560, 700, 620), number('depth', 'Inside depth', 70, 110, 90, { hint: 'a board is 38 mm thick; the darts stay out' }),
     wallParameter, finishParameter('lacquer'),
+    handleParameter(),
   ],
   groups: () => ['planed'],
   fixMat: () => 'galvanised',

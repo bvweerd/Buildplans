@@ -1,10 +1,12 @@
 // Table tennis table for outdoors in two halves that stand on their own and are bolted together under the net. The game needs a
 // flat top: film-faced plywood on cross rails at most 450 mm apart, screwed from below through corner cleats.
 import { axes, cornerCleat } from '../../blocks/basis.js';
+import { balance, rollInfo } from '../../blocks/moving.js';
 import { WOOD_OUTSIDE, finishParameter, fixMatParameter, number, speciesParameter } from '../../blocks/parameters.js';
-import { boxShape } from '../../blocks/roundShape.js';
+import { boxShape, roundShape } from '../../blocks/roundShape.js';
+import { everyShapes } from '../../core/model.js';
 
-const T = 21, R = 45, RH = 95, LEG = 70, LOW = 150, SIDE = 110, END = 60, SEAM = 170, NET = 152.5;
+const T = 21, R = 45, RH = 95, LEG = 70, LOW = 150, WHEEL = 100, SIDE = 110, END = 60, SEAM = 170, NET = 152.5;
 /** Length of one half and width of the playing surface. */
 const SIZE = { full: { L: 1370, W: 1525 }, mid: { L: 1030, W: 1150 } };
 
@@ -28,6 +30,8 @@ export default {
     if (p.net === 'timber') timberNet(b, { W, H, zt }); else boughtNet(b, { W, H, zt });
     strength(b, p, { L, W, Y, gap });
     texts(b, p, { L, W, H, seam });
+    const one = balance(b, { parts: everyShapes(b).filter((d) => d.middle[0] > 5) });
+    rollInfo(b, one, { axle: L - p.knee + 110, grip: R }, 'Moving one half');
   },
 };
 
@@ -44,6 +48,12 @@ function half(b, A, { L, W, H, zt, Y, seam, knee }) {
       A.block('Leg', '70x70', [x, l0, 0], [x + LEG, l1, zt], { remark: 'treat the foot with end-grain preservative' });
       for (const [z, d] of [[zt - 25, -14], [zt - 68, 14], [LOW + 22, -14], [LOW + 48, 14]]) b.bolt({ pos: A.p(x + LEG / 2 + d, s * Y, z), dir: [0, -s, 0], clamp: R + LEG, d: 8, label: 'rail–leg' });
     }
+  }
+  // two small wheels behind the outer legs, 5 mm clear: lift the net end and the half rolls like a wheelbarrow
+  for (const s of [-1, 1]) {
+    const y = s * (yi - LEG / 2), q = A.p(out0 + LEG + 110, y - 20, WHEEL + 5);
+    b.hardware({ id: 'wheelBracket', pos: A.p(out0 + LEG, y, 100), n: A.d(1, 0, 0), as: [0, 0, 1], size: [90, 40, 5], label: 'wheel with bracket', explanation: 'behind the outer leg, 5 mm above the slab' });
+    roundShape(b, 'Wheel Ø200', [q[0], Math.min(q[1], A.p(0, y + 20, 0)[1]), q[2]], 1, WHEEL, 40, '#33383c');
   }
   // cross rails: under the net, under the seam (beside the inner legs), beside the outer legs, at the end and evenly between
   const field = out0 - in0 - R, n = Math.max(0, Math.ceil(field / 450) - 1);
@@ -132,7 +142,7 @@ function texts(b, p, { L, W, H, seam }) {
   b.infoLine('Free space', `${((2 * L) / 1000 + 4).toFixed(1)} × ${(W / 1000 + 2).toFixed(1)} m: 2 m behind both ends and 1 m beside the table`);
   b.infoLine('Net', '152.5 mm high, 152.5 mm past the table on both sides');
   b.message('info', 'Let it stand on four paving slabs per half, level in both directions, with the tops of the two halves flush: put a slip of plastic under a foot where needed. Never leave a half alone with children while it is not bolted to the other one.');
-  b.message('info', 'It does not fold and has no wheels, on purpose: a folding half of this weight has crushed children. To store it, undo the four bolts and carry the halves with two people.');
+  b.message('info', 'It does not fold, on purpose: a folding half of this weight has crushed children. To store it, undo the four bolts, lift a half at the net rail and roll it away on its two wheels, flat and with two people to steer.');
   b.message('info', 'Rain does no harm when every sawn edge is sealed: touch up the paint each spring. Wipe the top dry before you play, and use a cover that lets air through at the sides, or the paint stays damp underneath.');
   if (seam) b.message('info', 'The seams lie 170 mm from the net and under the centre line, where hardly a ball bounces, on top of a rail. Fill them with two-component filler and sand them flat before you paint. A single sheet of 1525 × 3050 mm has no seams, but it costs almost twice as much and has to be ordered.');
   if (p.size === 'full') b.infoLine('Price to compare', 'a light folding table for outdoors is sold from about 3 400 kr, a heavy one with a weatherproof top for 11 000 kr');

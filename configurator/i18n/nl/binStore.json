@@ -5,6 +5,7 @@
 "Lay the top side rails on the posts (angle brackets) and screw on the back and side slats with a {0} mm gap.":"Leg de bovenste zijregels op de palen (hoekijzers) en schroef de achter- en zijlatten met {0} mm spleet.",
 "Make a frame for each divider":"Maak per scheiding een frame",
 "Make a door (slats on Z-ledges) and a lid for each bay":"Maak per vak een deur (latten op Z-klampen) en een deksel",
+"anchor screws for the angle brackets":"ankerschroeven voor de hoekankers",
 "{0} litres ({1} wide, {2} high)":"{0} liter ({1} breed, {2} hoog)",
 "Cut posts, side rails (the top ones with both ends square at {0}°), front sills and slats.":"Zaag palen, zijregels (bovenste met beide uiteinden {0}° loodrecht), voordorpels en latten.",
 "top cut at an angle ({0}°, parallel to the lid): front {1}":"bovenkant schuin gezaagd ({0}°, evenwijdig aan het deksel): voor {1}",
@@ -17,7 +18,6 @@
 "short leaf of the T-hinges":"kort blad van de T-scharnieren",
 "slats across two ledges":"latten dwars op twee klampen",
 "slats with a frame (stiles, rails, brace) on the outside":"latten met een kader (stijlen, regels, schoor) aan de buitenkant",
-"slats with {0} mm gap":"latten met {0} mm spleet",
 "slats on two ledges":"latten op twee klampen",
 "slatted walls with air gaps, a door per bin and a flap lid sloping forward.":"lattenwanden met luchtspleten, per container een deur en een klepdeksel dat schuin naar voren afloopt.",
 "measure your own bin":"meet je eigen kärl na",
@@ -37,4 +37,8 @@
 "Containers four-compartment bin (fyrfackskärl) {0} litres ({1} × {2} × {3}) ({4} × {5} × {6} mm) fit with ± {7} mm clearance at the sides.":"Containers vierkamerbak (fyrfackskärl) {0} liter ({1} × {2} × {3}) ({4} × {5} × {6} mm) passen met ± {7} mm speling aan de zijkanten.",
 "ground pins can anchor it against wind.":"met grondpennen veranker je hem tegen wind.",
 "Put the posts on paving slabs":"Zet de palen op tegels",
-"Bins of {0} × {1} × {2} mm fit with ± {3} mm clearance at the sides.":"Containers van {0} × {1} × {2} mm passen met ± {3} mm speling aan de zijkanten."}
+"Bins of {0} × {1} × {2} mm fit with ± {3} mm clearance at the sides.":"Containers van {0} × {1} × {2} mm passen met ± {3} mm speling aan de zijkanten.",
+"bend it to the slope of {0}°":"buig het naar de helling van {0}°",
+"front and rear post with the lower side rail on angle brackets":"voor- en achterstijl met de onderste zijregel op hoekankers",
+"rail between the posts":"regel tussen de palen",
+"side rail on the posts":"zijregel op de stijlen"}

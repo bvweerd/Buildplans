@@ -638,7 +638,7 @@ function pagesCutPlan(res, start, options) {
   }
   for (const p of res.cutPlan.sheets.filter((x) => !x.error)) {
     if (y > LAST) further('CUTTING PLAN (continued)');
-    out += txt(16, y + 3, done(`${p.count}× ${vt('sheet')} ${p.thickness}×${p.format.b}×${p.format.l}: ${p.strips.map((st) => st.pieces.map((x) => `${x.pos}:${rnd(x.b)}×${rnd(x.l)}`).join(' + ')).join(' | ')}`.slice(0, 150)), { size: 2.3 });
+    out += txt(16, y + 3, done(`${p.count + (p.own?.length ?? 0)}× ${vt('sheet')} ${p.thickness}×${p.format.b}×${p.format.l}: ${p.strips.map((st) => st.pieces.map((x) => `${x.pos}:${rnd(x.b)}×${rnd(x.l)}`).join(' + ')).join(' | ')}`.slice(0, 150)), { size: 2.3 });
     y += 4.5;
   }
   // shopping list + costs at the right of the first sheet
@@ -647,7 +647,7 @@ function pagesCutPlan(res, start, options) {
   out += txt(tx, ty, res.material === 'Timber' ? 'TIMBER SHOPPING LIST' : 'MATERIAL SHOPPING LIST', { size: 3, weight: 'bold' }); ty += 2;
   const tableRows = [];
   for (const s of res.cutPlan.sections) for (const i of s.purchase) tableRows.push([done(`${s.section.replaceAll('x', '×')} ${vt(res.cat.nameGroup(s.group)).split(/[,(]/)[0]}`.slice(0, 40)), done(`${i.count}× ${nl(i.length / 1000)} m${i.short ? ' ' + vt('short') : ''}`), kr(i.count * i.length / 1000 * i.pricePerM)]);
-  for (const p of res.cutPlan.sheets.filter((x) => !x.error)) tableRows.push([`Sheet ${p.thickness}×${p.format.b}×${p.format.l}`, `${p.count}×`, kr(p.price)]);
+  for (const p of res.cutPlan.sheets.filter((x) => !x.error && x.count)) tableRows.push([`Sheet ${p.thickness}×${p.format.b}×${p.format.l}`, `${p.count}×`, kr(p.price)]);
   let t = tableData(tx, ty, [{ t: 'Item', w: 70 }, { t: 'Qty', w: 22 }, { t: 'Price*', w: 20, r: true }], tableRows, { size: 2.2, rowH: 3.9 });
   out += t.svg; ty = t.y + 7;
   out += txt(tx, ty, 'COST ESTIMATE*', { size: 3, weight: 'bold' }); ty += 2;

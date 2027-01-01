@@ -107,6 +107,11 @@ import daybed from './daybed.js';
 import consoleTable from './consoleTable.js';
 import tiltShoeCabinet from './tiltShoeCabinet.js';
 import dropLeafTable from './dropLeafTable.js';
+import extendingTable from './extendingTable.js';
+import displayCabinet from './displayCabinet.js';
+import nestOfTables from './nestOfTables.js';
+import sofaBed from './sofaBed.js';
+import chessTable from './chessTable.js';
 
 import broomCabinet from './broomCabinet.js';
 import pantryCabinet from './pantryCabinet.js';
@@ -117,6 +122,8 @@ import keyCabinet from './keyCabinet.js';
 import monitorRiser from './monitorRiser.js';
 import { designs as cheese } from './cheese/index.js';
 import { designs as household } from './household/index.js';
+import { designs as music } from './music/index.js';
+import { designs as terrace } from './terrace/index.js';
 import { designs as homestead } from './homestead/index.js';
 import { roundTables } from './roundTables/index.js';
 import { designs as workshopFitting } from './workshop/index.js';
@@ -131,6 +138,9 @@ import { designs as groundwork } from './groundwork/index.js';
 
 import { CATEGORIES } from './categories.js';
 export { CATEGORIES };
+import { designs as wildlifeBoxes } from './wildlifeBoxes.js';
+import { raisedDogFeeder } from './dogFeeder.js';
+import { designs as worktopHelpers } from './worktopHelpers.js';
 
 /** @type {import('../types').Design[]} */
 export const designs = [
@@ -160,16 +170,18 @@ export const designs = [
   gardenStorage[0], gardenStorage[1], pergolas[0], animals[0], sandpit, compostBin, ...henHouse, pergolas[1], animals[1], gardenStorage[2], ...storageShed, gardenHouse, ...carport, ...greenhouse, ...polytunnel, ...kitchen, ...smallTables, palletBench, palletRack, binStore, ...sauna, ...decorations, ...variants,
   coldFrame, heatPumpCover, mowerGarage, mailboxStand, ...yard, ...children, ...houseParts, ...waterYard,
   windowSeat, breakfastNook, underBedDrawer, daybed, consoleTable, tiltShoeCabinet, dropLeafTable,
+  extendingTable, displayCabinet, nestOfTables, sofaBed, chessTable,
   batBox, hedgehogHouse, duckHouse, chickenRun, beeShelter, outdoorCatHouse, dogBed,
   recyclingCabinet, broomCabinet, pantryCabinet, laundryHamper, foldingClothesHorse, keyCabinet, monitorRiser,
   ...cheese,
   ...homestead,
-  ...household,
+  ...household, ...music, ...terrace,
   ...workshopFitting,
   ...roundTables,
   ...steel,
   ...outdoorPlay,
   ...gardenPosts, strawberryPlanter, parasolPlanter, gardenKneeler, ...riding, ...groundwork,
+  ...wildlifeBoxes, raisedDogFeeder, ...worktopHelpers,
 ];
 
 /** Checks on loading whether every design has the fields the rest of the app expects. */

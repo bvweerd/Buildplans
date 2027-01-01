@@ -2,12 +2,13 @@
 // sides on bolted stakes; the end boards slide out of grooves. A sloped handle brings the grip to hand height while the floor
 // stays level. The axle lies a little behind the middle, so the cart rests on its two front legs; the rear legs stop it from
 // tipping back.
+import { balance, rollInfo } from '../../blocks/moving.js';
 import { WOOD_OUTSIDE, finishParameter, fixMatParameter, number, speciesParameter } from '../../blocks/parameters.js';
 import { WHEEL_R, cartAxle, cartWheels } from '../../blocks/cartWheels.js';
 import { distribution } from '../../blocks/basis.js';
 import { elasticity } from '../../core/strength.js';
 
-const Z0 = 238, H = 95, ZF = Z0 + H + H, XA = -120, SIDE = 190;    // underside of the beams, top of bearers
+const Z0 = 238, H = 95, ZF = Z0 + H + H, XA = -85, SIDE = 190;    // underside of the beams, top of bearers
 const LOADS = {
   l100: { kg: 100, d: 20, label: '100 kg (axle Ø20)' },
   l150: { kg: 150, d: 20, label: '150 kg (axle Ø20)' },
@@ -168,9 +169,8 @@ function checks(k) {
   const bx = bearerX(k), field = bx[1] - bx[0];
   b.bending({ name: 'Floor planks (full load)', L: field, t: 28, w: 2 * yb, n: 1, P: 0.625 * F * (field / L) });
   b.tilt({ name: 'a sack of 40 kg set on the rear edge of the empty cart', P: 400, armLoad: X - (X - 80), armWeight: X - 80 + XA + 60, kg: empty });
-  const onHandle = (F * -XA) / (X + 300 - XA);
   b.infoLine('Load', `${load.kg} kg`);
-  b.infoLine('Lift at the grip with full load', `± ${Math.round(onHandle / 9.81)} kg`);
+  rollInfo(b, balance(b, { extra: [{ kg: 6, at: [XA, 0, WHEEL_R] }, { kg: load.kg, at: [0, 0, 400] }] }), { axle: XA, grip: X + 300 }, 'Moving it with full load');
   b.infoLine('Handle height', `${p.handle} mm`);
 }
 

@@ -4,6 +4,7 @@
 // screw anchors: an upturned hull is a sail.
 // Axes: x = along the boat, y = across, z up.
 import { knee } from '../../blocks/brace.js';
+import { balance, carryInfo } from '../../blocks/moving.js';
 import { finishParameter, fixMatParameter, number, snowParameter, speciesParameter, WIND_QP, WOOD_OUTSIDE } from '../../blocks/parameters.js';
 
 const P = 95, T = 45, CAP = 45, PLANK = 145, PAD = 10, CH = 95, CL = 180;
@@ -120,6 +121,7 @@ export default {
     checks(b, p, k);
     const { D, Lb, zCap, foot } = k;
     b.infoLine('Outside dimension (one trestle)', `${foot} × ${Lb} × ${zCap + CH} mm`);
+    carryInfo(b, balance(b, { parts: b.parts.filter((d) => d.middle[0] < 0) }), 'Moving one trestle');
     b.size('front', [-D / 2 - foot / 2, 0, 0], [-D / 2 + foot / 2, 0, 0], 'h', 'lower', 0);
     b.size('front', [-D / 2, 0, 0], [D / 2, 0, 0], 'h', 'lower', 1);
     b.size('side', [0, -Lb / 2, zCap], [0, Lb / 2, zCap], 'h', 'upper', 0);

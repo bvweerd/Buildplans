@@ -33,7 +33,7 @@ export const saunaBench = { // #86
     b.size('front', [-X, 0, Hb], [X, 0, Hb], 'h', 'upper', 0);
     b.infoLine('Benches', `upper ${Db} deep at ${Hb} mm${lower ? `, lower ${Do} deep at ${Ho} mm` : ''}, ${n} trusses`);
     b.step('Cut studwork (frames) and seat slats. Round over all edges and end grain of the slats and sand smooth (K120).');
-    b.step('Make the frames: rear leg and front leg under the joist, low frame rail between them; the lower-bench joist screwed next to the front leg.');
+    b.step('Make the frames: the upper joist beside the tops of the rear leg and the front leg with a carriage bolt and two screws each, the low frame rail on the same side; the lower-bench joist goes beside the front leg and its own short leg.');
     b.step('Set the frames every max. 60 cm against the wall, level, and fix them at the top with an angle bracket.');
     b.step('Screw the seat slats from below through the joists (stainless), 10 mm gap, 10 mm clear of the wall.');
     if (p.back) b.step('Screw the back slats from behind onto the back rails and fix the whole to the wall.');

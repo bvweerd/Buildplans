@@ -12,6 +12,7 @@ import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import { ROOT, startServer, startBrowser } from './server.mjs';
 import { takeShard } from './pool.mjs';
+import { photo } from './receiptocr.mjs';
 
 const AXE = fs.readFileSync(createRequire(import.meta.url).resolve('axe-core/axe.min.js'), 'utf8');
 const OUT = path.join(ROOT, 'tools/out/uitest');
@@ -194,7 +195,7 @@ test('find a design: nothing found, category, Ctrl+Z stays in the box', async (u
   assert.ok(await options(u).count() > 100);
   await u.page.locator('#designCategory').selectOption('Animals');
   assert.equal(await u.page.locator('#designList [role=group]').count(), 1);
-  assert.ok(await options(u).count() < 40);
+  assert.ok(await options(u).count() < 100, 'only the designs of the category');
   await search(u).fill('schutting');
   assert.equal(await options(u).count(), 0, 'the category and the words together');
   await u.page.keyboard.press('Escape');
@@ -435,6 +436,83 @@ test('reload keeps design, settings, offcuts and language', async (u) => {
   assert.equal(await u.field('Height').inputValue(), '600');
   assert.equal(await u.page.locator('#stock').inputValue(), '45x95 1200, 800');
 }, { languages: ['sv'] });
+
+/** Everything the stock dialogs show when they have just opened. */
+const stockDialog = async (u, id) => { await u.page.locator(`#${id}[open]`).waitFor(); await u.noOverflow(id); await u.axe(id); const [w, room] = await u.page.locator(`#${id}`).evaluate((d) => [d.scrollWidth, d.clientWidth]); assert.ok(w <= room, `${id}: ${w} px wide in ${room} px`); };
+
+test('stock: add, the cutting plan uses it, made, offcuts back, undo', async (u) => {
+  await u.open('#nightstand');
+  const total = () => u.page.locator('#total').innerText(), empty = await total();
+  await u.page.locator('#stockBlock summary').click(); await u.page.locator('#stockOpen').click();
+  await stockDialog(u, 'stockDialog');
+  await u.page.locator('#stockAdd summary').click();
+  const form = u.page.locator('.stockForm'), put = async (fields) => { for (const [k, v] of Object.entries(fields)) await form.locator(`[name=${k}]`).fill(v); await form.locator('button').click(); };
+  await put({ size: '45x45', length: '2400', count: '2' });
+  await form.locator('[name=kind]').selectOption('finish'); await form.locator('[name=id]').selectOption('sandpaper'); await put({ count: '25' });
+  await u.axe('stock with the form open'); await u.ready();
+  assert.equal(await u.page.locator('#stockList li').count(), 2);
+  assert.equal(await u.page.locator('#stock').inputValue(), '45x45 2400, 2400');
+  await u.page.waitForFunction((e) => /** @type {HTMLElement} */ (document.querySelector('#total')).innerText !== e, empty);
+  await u.page.keyboard.press('Escape');
+  await u.tab('Cut list'); assert.ok(await u.page.locator('#saw .stick.stock').count(), 'a board from the stock in the cutting plan');
+  await u.tab('Shopping & costs'); await u.page.locator('#stockMade').click();
+  await stockDialog(u, 'builtDialog');
+  assert.ok(await u.page.locator('#builtDialog [data-out]').count() >= 2);
+  await u.page.locator('#bookBuilt').click(); await u.ready();
+  const after = await u.page.locator('#stock').inputValue();
+  assert.ok(!after.includes('45x45 2400, 2400'), after);
+  await u.page.locator('#stockMade').click();
+  await u.page.locator('#builtDialog .message.warning').waitFor();   // booked before
+  await u.page.keyboard.press('Escape');
+  await u.page.reload(); await u.ready();
+  assert.equal(await u.page.locator('#stock').inputValue(), after, 'kept');
+  if (await u.page.locator('#stockOpen').isVisible() === false) await u.tab('3D');
+  await u.page.locator('#stockOpen').click(); await u.page.locator('#stockLog summary').click();
+  await u.page.locator('#stockLog [data-do=undo]').first().click();
+  await u.page.locator('#stockLog li.done').waitFor(); await u.ready();
+  assert.equal(await u.page.locator('#stock').inputValue(), '45x45 2400, 2400');
+  const { data } = await u.download('#stockDialog [data-do=save]', 'json');
+  await u.page.locator('#stockDialog input[type=file]').setInputFiles({ name: 'stock.json', mimeType: 'application/json', buffer: data });
+  await u.page.getByText(u.t('Everything in the file was here already.')).waitFor();
+}, { languages: ['nl'] });
+test('stock: dark', async (u) => { await u.open(); await u.page.locator('#stockBlock summary').click(); await u.page.locator('#stock').fill('45x95 2400'); await u.page.locator('#stockOpen').click(); await stockDialog(u, 'stockDialog'); }, { scheme: 'dark', sizes: ['phone'] });
+
+test('what can I make from my timber', async (u) => {
+  await u.open();
+  await u.page.locator('#design').click(); await u.page.locator('#designFind').click();
+  await stockDialog(u, 'finderDialog');
+  const ready = () => u.page.waitForFunction(() => document.querySelector('#finderList')?.getAttribute('aria-busy') === 'false' && document.querySelector('#finderList li'));
+  await u.page.locator('#finderStock').fill('45x95 3600, 3600, 2400, 2400, 1200\n22x95 3000, 3000, 3000'); await ready();
+  const ids = await u.page.locator('#finderList [data-id]').evaluateAll((l) => l.map((x) => x.dataset.id));
+  assert.ok(ids.length > 6, ids.join());
+  await stockDialog(u, 'finderDialog');
+  await u.page.locator('#finderList [data-id]').first().click();
+  await u.page.waitForFunction((id) => document.body.dataset.ready === id, ids[0]);
+  await u.tab('Cut list'); assert.equal(await u.page.locator('#saw .stick:not(.stock)').count(), 0, 'nothing to buy, as it said');
+}, { languages: LANGUAGES });
+test('what can I make: dark', async (u) => { await u.open(); await u.page.locator('#stockBlock summary').click(); await u.page.locator('#stockFind').click(); await u.page.locator('#finderStock').fill('45x145 4200, 4200'); await u.page.locator('#finderList li').first().waitFor(); await stockDialog(u, 'finderDialog'); }, { scheme: 'dark', sizes: ['phone'] });
+
+test('matching furniture: one style on this design and on a set', async (u) => {
+  await u.open('#sideTable');
+  const openIt = async () => { await u.page.locator('#matching').click(); await stockDialog(u, 'styleDialog'); };
+  await openIt();
+  assert.equal(await u.page.locator('#style_leg').inputValue(), '45x45', 'starts with the style of this design');
+  await u.page.locator('#style_leg').selectOption('70x70'); await u.page.locator('#style_pulls').selectOption('wood');
+  await u.page.locator('#styleDialog [data-do=use]').click(); await u.ready();
+  await u.linkHas('leg=70x70');
+  await u.page.locator('#undo').click(); await u.ready();
+  assert.ok(!u.page.url().includes('leg=') || (await u.page.locator('#p_leg').inputValue()) === '45x45', 'one step back');
+  await openIt();
+  assert.equal(await u.page.locator('#style_leg').inputValue(), '70x70', 'kept');
+  for (const id of ['diningTable', 'sideboard']) await u.page.locator(`#styleDialog .pieces input[value=${id}]`).check();
+  await u.page.locator('#styleDialog [data-do=set]').click();
+  await u.page.locator('#projectDialog[open] #projectList li').nth(1).waitFor();
+  assert.equal(await u.page.locator('#projectList li').count(), 2);
+  await stockDialog(u, 'projectDialog');
+  await u.page.locator('#projectList .projectOpen').filter({ hasText: u.language === 'nl' ? /dressoir/i : u.language === 'sv' ? /sideboard|skänk/i : /sideboard/i }).click(); await u.ready();
+  assert.equal(await u.page.locator('#p_pulls').inputValue(), 'wood');
+}, { languages: LANGUAGES });
+test('matching furniture: dark', async (u) => { await u.open(); await u.page.locator('#matching').click(); await stockDialog(u, 'styleDialog'); }, { scheme: 'dark', sizes: ['phone'] });
 
 test('a link of the Dutch version opens the same design', async (u) => {
   await u.open('#salontafel?lengte=1400&hoogte=450');
@@ -734,6 +812,87 @@ test('only the texts of the design are fetched; all of them when one is missing'
   await u.choose('bookcase'); await whole;
   await u.page.waitForFunction(() => document.body.dataset.ready === 'bookcase' && !/** @type {any} */ (window).missing().length);
 }, { sizes: ['desktop'], languages: ['nl'] });
+
+// ---------- a receipt into the stock ----------
+/** Opens the dialog on its own; what is booked comes in window.booked. */
+async function openReceipt(u) {
+  await u.open();
+  await u.page.evaluate(async () => {
+    const load = (f) => import(/** @type {any} */ (new URL(f, document.baseURI).href)), w = /** @type {any} */ (window);
+    const [{ openReceiptDialog }, { Catalogue }, { t }, yaml] = await Promise.all(['js/app/stock/receiptDialog.js', 'js/core/catalogue.js', 'js/language.js', 'vendor/js-yaml/js-yaml.js'].map(load));
+    const files = await Promise.all(['timber_se', 'fastening_se', 'finish_se', 'steel_se'].map(async (f) => (yaml.load ?? yaml.default.load)(await (await fetch(`../catalogue/${f}.yaml`)).text())));
+    document.querySelector('#design').focus();
+    openReceiptDialog({ cat: new /** @type {any} */ (Catalogue)(...files), t, onBook: (items) => { w.booked = items; } });
+  });
+}
+const receiptText = (name) => fs.readFileSync(path.join(ROOT, `tests/fixtures/receipts/${name}.txt`), 'utf8');
+
+const receiptByText = async (u) => {
+  await openReceipt(u);
+  const d = u.page.locator('#receiptDialog'), line = (s) => d.getByRole('group', { name: s });
+  await u.axe('receipt dialog, start');
+  await d.getByLabel(u.t('Or paste the text of a receipt or order confirmation')).fill(receiptText('gamma-nl'));
+  await u.button('Read the text').press('Enter');
+  await line('VUREN BALK').waitFor();
+  assert.equal(await d.locator('[data-line]').count(), 7);
+  assert.ok(!(await d.innerText()).includes('1234'), 'nothing of the card or the loyalty card');
+  await u.axe('receipt dialog, lines'); await u.noOverflow('receipt dialog');
+  const [inside, room] = await d.evaluate((x) => [x.scrollWidth, x.clientWidth]); assert.ok(inside <= room, `dialog ${inside} px wide in ${room} px`);
+  assert.equal(await line('KOFFIE').getByRole('checkbox').isChecked(), false);
+  assert.equal(await line('VUREN BALK').getByRole('checkbox').isChecked(), true);
+  // a correction; and a line that was not recognised becomes a board, first without its size
+  await line('VUREN BALK').getByLabel(u.t('Number')).fill('3');
+  await line('KOFFIE').getByRole('combobox').selectOption({ label: u.t('Another board: fill in the size') });
+  const book = d.locator('[data-do=book]');
+  await book.press('Enter');
+  const section = line('KOFFIE').getByLabel(u.t('Section (mm)'));
+  assert.equal(await section.getAttribute('aria-invalid'), 'true'); assert.ok(await section.evaluate((x) => x === document.activeElement), 'focus on the field that is wrong');
+  await section.fill('95 x 45'); await line('KOFFIE').getByLabel(u.t('Length (mm)')).fill('1800'); await u.page.keyboard.press('Tab');
+  await book.press('Enter');
+  await d.waitFor({ state: 'detached' });
+  const items = await u.page.evaluate(() => /** @type {any} */ (window).booked);
+  assert.ok(items.some((i) => i.kind === 'hardware' && i.id === 'woodScrew' && i.count === 200));
+  assert.deepEqual(items[0], { kind: 'timber', size: '45x95', group: 'structural', length: 2400, count: 3, price: 373.56, unit: 'pcs' });
+  assert.deepEqual(items.at(-1), { kind: 'timber', size: '45x95', length: 1800, count: 1, price: 27.5, unit: 'pcs' });
+  assert.equal(await u.page.evaluate(() => document.activeElement.id), 'design', 'focus back where it was');
+};
+test('receipt: pasted text, check, book', receiptByText, { languages: LANGUAGES });
+test('receipt: pasted text, check, book', receiptByText, { scheme: 'dark' });
+
+test('receipt: a photo is read on this device', async (u) => {
+  await openReceipt(u);
+  const hosts = new Set(); u.page.on('request', (r) => { if (r.url().startsWith('http')) hosts.add(new URL(r.url()).host); });
+  const d = u.page.locator('#receiptDialog'), file = d.locator('input[type=file]').last();
+  await file.setInputFiles({ name: 'receipt.jpg', mimeType: 'image/jpeg', buffer: Buffer.from('not a picture') });
+  await d.getByText(u.t('This browser cannot open that file as a picture. Choose a JPEG or PNG, or paste the text.')).waitFor();
+  await file.setInputFiles({ name: 'receipt.jpg', mimeType: 'image/jpeg', buffer: await photo(u.page, receiptText('byggmax-se'), { angle: 3, noise: 15 }) });
+  await d.getByRole('group', { name: 'REGEL 45X95' }).waitFor({ timeout: 100000 });
+  assert.ok(await d.locator('[data-line]').count() >= 7);
+  assert.deepEqual([...hosts], [new URL(u.basis).host], 'only from this site');
+}, { sizes: ['desktop'] });
+
+test('receipt: photo, check, booked, the cutting plan uses it, undo', async (u) => {
+  await u.open('#nightstand');
+  await u.page.locator('#stockBlock summary').click(); await u.page.locator('#stockOpen').click();
+  await u.page.locator('#stockDialog [data-do=scan]').click();
+  const d = u.page.locator('#receiptDialog'), text = 'BYGGMAX EXEMPELSTAD\nKvitto 1001\n\nREGEL 45X45 2400\n  2 st x 41,90               83,80\nTRALLSKRUV C4 4,2X55 250ST  149,00\nMÄSSA BLÅ STL 54             39,00\n\nTOTALT                     271,80\nKORT  VISA ************1234';
+  await d.locator('input[type=file]').last().setInputFiles({ name: 'receipt.jpg', mimeType: 'image/jpeg', buffer: await photo(u.page, text, { angle: 2, noise: 15 }) });
+  const board = d.getByRole('group', { name: 'REGEL 45X45' }); await board.waitFor({ timeout: 100000 });
+  assert.equal(await d.getByRole('group', { name: 'STL 54' }).getByRole('checkbox').isChecked(), false);
+  assert.equal(await board.getByLabel(u.t('Number')).inputValue(), '2');
+  await d.locator('[data-do=book]').click(); await d.waitFor({ state: 'detached' });
+  await u.page.getByText(u.t('The receipt is in your stock.')).waitFor(); await u.ready();
+  assert.equal(await u.page.locator('#stockList li').count(), 2);
+  assert.equal(await u.page.locator('#stock').inputValue(), '45x45 2400, 2400');
+  await u.page.keyboard.press('Escape');
+  await u.tab('Cut list'); assert.ok(await u.page.locator('#saw .stick.stock').count(), 'a board of the receipt in the cutting plan');
+  if (!await u.page.locator('#stockOpen').isVisible()) await u.tab('3D');
+  await u.page.locator('#stockOpen').click(); await u.page.locator('#stockLog summary').click();
+  await u.page.locator('#stockLog [data-do=undo]').first().click(); await u.page.locator('#stockLog li.done').waitFor(); await u.ready();
+  assert.equal(await u.page.locator('#stock').inputValue(), '');
+  await u.page.keyboard.press('Escape'); await u.tab('Cut list');
+  assert.equal(await u.page.locator('#saw .stick.stock').count(), 0, 'nothing from the stock after undo');
+});
 
 // ---------- running ----------
 const words = process.argv.slice(2), shard = takeShard(words);   // --shard 1/2: the first of two equal parts (CI)

@@ -2,8 +2,6 @@
 "walking plank":"loopplank",
 "Walking plank":"Loopplank",
 "load in the middle":"belasting in het midden",
-"top {0}° sloped against the arch":"bovenkant {0}° schuin tegen de boog",
-"top {0}° sloped under the purlin":"bovenkant {0}° schuin onder de gording",
 "both ends sawn level":"beide einden waterpas afgezaagd",
 "a brace and the grip":"een schoor en de handgreep",
 "about the height of your hand with the arm hanging":"ongeveer de hoogte van je hand met hangende arm",
@@ -19,7 +17,6 @@
 "it is not a trailer and must not be pulled by a vehicle.":"het is geen aanhanger en mag niet door een voertuig getrokken worden.",
 "Keep the tyres at the pressure printed on them.":"Houd de banden op de spanning die erop staat.",
 "Lay the heaviest load in the middle and towards the front: the axle lies behind the middle, so the cart stays on its front legs.":"Leg de zwaarste last in het midden en naar voren: de as ligt achter het midden, zodat de kar op zijn voorpoten blijft.",
-"Lift at the grip with full load":"Tillast aan de greep bij volle last",
 "lifts out of the grooves":"is uit de sponningen te tillen",
 "Make the two end boards with their battens and saw the hand holes.":"Maak de twee eindschotten met hun klampen en zaag de handgaten.",
 "Never carry people in it.":"Vervoer er nooit mensen in.",
@@ -40,7 +37,6 @@
 "Total width over the wheels":"Totale breedte over de wielen",
 "two beams with cross bearers on top and a block under each for the axle":"twee balken met dwarsliggers erop en onder elk een klos voor de as",
 "two boards on two battens":"twee planken op twee klampen",
-"two sloped uprights":"twee schuine staanders",
 "Two-wheeled hand cart with bought pneumatic wheels: a plank box with end boards that lift out, a handle at hand height and legs that keep it level and stop it tipping back.":"Handkar op twee gekochte luchtwielen: een bak van planken met uitneembare eindschotten, een greep op handhoogte en poten die hem vlak houden en achterover kiepen tegengaan.",
 "boards on two battens":"planken op twee klampen",
 "round all four edges":"rond alle vier de randen af",
@@ -48,4 +44,5 @@
 "Stake":"Rong",
 "Stakes":"Rongen",
 "with bumps":"met hobbels",
-"square to each other":"haaks op elkaar"}
+"square to each other":"haaks op elkaar",
+"Moving it with full load":"Verplaatsen met volle lading"}

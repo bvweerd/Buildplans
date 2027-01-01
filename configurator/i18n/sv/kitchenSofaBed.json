@@ -1,6 +1,5 @@
 {"Armrests":"Armstöd",
 "left and right mirrored":"vänster och höger spegelvända",
-"front beam {0} × {1} × {2}":"frambalk {0} × {1} × {2}",
 "Round over the edges.":"Runda kanterna.",
 "round over all edges well":"runda av alla kanter ordentligt",
 "all screws from inside":"alla skruvar inifrån",
@@ -66,11 +65,8 @@
 "capping board on top":"täckbräda ovanpå",
 "armrests":"armstöd",
 "measured along the back":"mätt längs ryggen",
-"horizontal when installed":"vågrät i monterat läge",
 "slats at {0} mm":"ribbor på {0} mm",
-"leaning with {0} kg":"lutar sig med {0} kg",
 "with a person of {0} kg":"med en person på {0} kg",
-"bottom at {0}° (horizontal when installed), top square with the rear corner chamfered {1} mm":"undersidan i {0}° (vågrät i monterat läge), ovansidan vinkelrät med det bakre hörnet fasat {1} mm",
 "plate with {0} screws under the leg":"platta med {0} skruvar under benet",
 "front of the bench":"bänkens framsida",
 "between the armrests":"mellan armstöden",
@@ -84,4 +80,7 @@
 "brakes":"bromsar",
 "lid fully open, both stays locked, brakes on.":"locket helt öppet, båda stagen låsta, bromsarna på.",
 "castors with brakes":"länkhjul med broms",
-"someone sits on the edge":"någon sitter på kanten"}
+"someone sits on the edge":"någon sitter på kanten",
+"front board and beam on castors":"frontbräda och balk på länkhjul",
+"plate with {0} screws under the beam":"platta med {0} skruvar under balken",
+"The back is hardly higher than the armrests: choose a higher back or lower armrests.":"Ryggen är knappt högre än armstöden: välj en högre rygg eller lägre armstöd."}

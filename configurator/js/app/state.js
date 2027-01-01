@@ -4,6 +4,7 @@ import { DEFAULT_VALUE_SALES } from '../analysis/sales.js';
 import { defaultParams } from '../calculate.js';
 import { LIST } from '../designs/list.js';
 import { entryOf } from '../designs/load.js';
+import { StockStore } from './stock/store.js';
 import { writeParams } from './params.js';
 import { migrateStorage, readLink, writeLink } from './migrate.js';
 
@@ -12,7 +13,8 @@ try { migrateStorage(localStorage); } catch { /* private mode */ }
 /** Settings per user, remembered in this browser. */
 export const storage = {
   read(k, std) { try { const v = localStorage.getItem('buildplans.' + k); return v == null ? std : JSON.parse(v); } catch { return std; } },
-  write(k, v) { try { localStorage.setItem('buildplans.' + k, JSON.stringify(v)); } catch { /* private mode */ } },
+  /** @returns {boolean} false: no room, or blocked (private mode) */
+  write(k, v) { try { localStorage.setItem('buildplans.' + k, JSON.stringify(v)); return true; } catch { return false; } },
 };
 
 export const state = {
@@ -28,7 +30,7 @@ export const state = {
   drawingOutdated: true,
   manualOutdated: true,
   sales: { ...DEFAULT_VALUE_SALES, ...storage.read('sales', {}) },
-  /** own offcuts, one per line @type {string} */ stock: storage.read('stock', ''),
+  /** boards, sheets, screws … somebody has; the cutting plan uses them first */ stock: new StockStore(storage),
 };
 
 /** Design and settings from the address bar; unknown design → the first one. @returns {{ id: string, query: URLSearchParams }} */

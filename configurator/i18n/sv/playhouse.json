@@ -11,7 +11,6 @@
 "as thick as the wall cladding":"lika tjock som fasadpanelen",
 "king stud":"huvudregel",
 "on the plumb rafter ends":"på de lodräta sparrändarna",
-"adult of {0} kg":"vuxen på {0} kg",
 "joists on treated skids":"golvbjälkar på impregnerade medar",
 "lay it on paving slabs or gravel":"lägg den på plattor eller grus",
 "skid":"med",
@@ -116,9 +115,9 @@
 "outer lath and inner lath {0} × {1} bent over the jig, blocks {2} × {3} between them by the block pattern (long where the shear force is high); seams on a long block, staggered; two halves, cut square at the ridge":"ytterribba och innerribba {0} × {1} böjda över mallen, klossar {2} × {3} emellan enligt klosschemat (långa där tvärkraften är stor); skarvar på en lång kloss, förskjutna; två halvor, kapad vinkelrätt vid nocken",
 "outer lath and inner lath {0} × {1} × {2} glued bent over the jig, blocks {3} × {4} between them by the block pattern (long where the shear force is high); seams on a long block, staggered; two halves, cut square at the ridge":"ytterribba och innerribba {0} × {1} × {2} limmade, böjda över mallen, klossar {3} × {4} emellan enligt klosschemat (långa där tvärkraften är stor); skarvar på en lång kloss, förskjutna; två halvor, kapad vinkelrätt vid nocken",
 "pre-drill Ø{0} in end grain – bottom rail–floor/joist, king stud–header, jack stud–sill rail, corner: side panel–front/back wall, top rail–gable rail (from below), outer frame–head (top of frame) (outside, against the wall) + glue, outer frame–frame sill (outside, against the wall) + glue":"förborra Ø{0} vid ändträ – underregel–golv/bjälke, huvudregel–avväxling, bärregel–bröstningsregel, hörn: sida–fram-/bakvägg, överregel–gavelregel (underifrån), karm–överstycke (utsida, mot väggen) + lim, karm–tröskel (utsida, mot väggen) + lim",
-"adult of {0} kg on {1} slats":"vuxen på {0} kg på {1} ribbor",
 "down to the rear":"faller bakåt",
 "insect mesh over the slit above":"insektsnät över springan ovanför",
+"Move the house with a chain round both outer skids, empty and slowly, over level ground.":"Flytta huset tomt och långsamt över plan mark, med en kedja runt båda yttermedarna.",
 "high at the front":"hög framtill",
 "into the top rail":"in i överregeln",
 "Skids":"Underreglar",
@@ -127,4 +126,5 @@
 "cut along the roof":"sågad längs taket",
 "EPDM {0} mm in {1} piece {2} × {3} mm, corners folded, holes Ø{4} only along the lowest line, so nothing drips on your knees":"EPDM {0} mm i {1} bit {2} × {3} mm, vikta hörn, hål Ø{4} bara längs den lägsta linjen, så att inget droppar på knäna",
 "King":"Kung",
-"Length of the slope":"Släntens längd"}
+"Length of the slope":"Släntens längd",
+"kg on skids":"kg på medar"}

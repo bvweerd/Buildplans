@@ -11,6 +11,7 @@
     "types": "tsc -p tsconfig.types.json",
     "layers": "node tools/layers.mjs",
     "register": "node tools/register.mjs",
+    "timber": "node tools/timber.mjs",
     "translation": "node tools/translation.mjs",
     "review": "node tools/review.mjs",
     "manualcheck": "node tools/manualcheck.mjs",
@@ -20,9 +21,12 @@
     "vendor": "node tools/vendor.mjs"
   },
   "devDependencies": {
+    "@tesseract.js-data/nld": "1.0.0",
+    "@tesseract.js-data/swe": "1.0.0",
     "axe-core": "4.14.1",
     "js-yaml": "5.6.1",
     "playwright": "1.66.1",
+    "tesseract.js": "7.0.0",
     "three": "0.188.0",
     "typescript": "7.1.2"
   },

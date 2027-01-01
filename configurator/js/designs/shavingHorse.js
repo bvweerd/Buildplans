@@ -4,6 +4,7 @@
 import { axes, cornerCleat } from '../blocks/basis.js';
 import { knee } from '../blocks/brace.js';
 import { splayFrame } from '../blocks/frame.js';
+import { carryInfo } from '../blocks/moving.js';
 import { finishParameter, number } from '../blocks/parameters.js';
 import { rad } from '../core/geo.js';
 
@@ -164,6 +165,7 @@ function finishHorse(c) {
   b.tilt({ name: 'someone leans sideways on the seated person (150 N at chest height)', P: 150, armLoad: zs + 350, armWeight: arm, extraKg: 75, advice: 'Choose four legs or a lower beam.' });
   const lever = (zp - zf) / (zj - 35 - zp);
   b.infoLine('Outside dimension', `${p.length} × ${Math.round(2 * Math.max(foot, 240))} × ${Math.round(zj + 50 + W / 2)} mm`);
+  carryInfo(b);
   b.infoLine('Seat height', `${Math.round(zB + T)} / ${Math.round(zB + T + LIFT)} / ${Math.round(zB + T + 2 * LIFT)} mm, drawn at ${Math.round(zs)} mm`);
   b.infoLine('Reach', `${places} seat places of ${STEP} mm and 3 pivot holes; seat to foot bar ${Math.round(seatX - xp - W / 2 - T)} mm as drawn`);
   b.infoLine('Clamping', `lever ${lever.toFixed(1)} : 1; the slope pulls the jaw tighter as you pull the knife; work up to ± ${WORK + 50} mm thick and 130 mm wide`);

@@ -1,0 +1,10 @@
+HORNBACH
+Art.nr     Benämning                       Antal   À-pris   Summa
+10234567   Limfogskiva furu 18x400x2000 mm     2   449,00   898,00
+5551234    Hänglås 40 mm väderbeständigt       1    99,00    99,00
+6012345    Konstruktionsskruv 6,0x120 50-pack  1   129,00   129,00
+7012345    Vinkelbeslag 90x90x65               4    12,90    51,60
+7112345    Gipsskiva 13x900x2500               3   118,00   354,00
+7212345    Planhyvlad furu 21x95 mm 3,0 m      2   204,75   409,50
+Summa                                                     1 941,10
+Betalt med kort

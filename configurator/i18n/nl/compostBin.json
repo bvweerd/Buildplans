@@ -163,8 +163,6 @@
 "Fit two hinges on top across the joint (the front half folds back onto the rear one) and two at the back on the lid rail and lid.":"Zet twee scharnieren bovenop over de naad (de voorste helft klapt naar achteren op de achterste) en twee achter op dekselregel en deksel.",
 "This gives the lid a slope":"Zo ligt het deksel onder afschot",
 "lip {0} mm all round":"rand {0} mm rondom",
-"top {0}° sloped against the arch":"bovenkant {0}° schuin tegen de boog",
-"top {0}° sloped under the purlin":"bovenkant {0}° schuin onder de gording",
 "Divider board (litter bay (strövak), closed)":"Tussenwandplank (strövak, dicht)",
 "garden waste (no notification needed)":"tuinafval (zonder anmälan)",
 "pre-drill Ø{0} in end grain – firring strip–beam":"voorboren Ø{0} bij kopse kant – afschotlat–balk",
@@ -200,7 +198,6 @@
 "glued to the front board":"op de voorplank gelijmd",
 "Roofing felt (ytpapp) on the lid":"Dakleer (ytpapp) op het deksel",
 "snow on the lid":"sneeuw op het deksel",
-"two sloped uprights":"twee schuine staanders",
 "straw":"stro",
 "folds flat.":"klapt plat in.",
 "Glue the sides, dividers, drawer floors and back rail to the shelf upside down on a flat table":"Lijm de zijden, tussenschotten, ladebodems en achterregel ondersteboven op de plank op een vlakke tafel",
@@ -217,4 +214,5 @@
 "Folds up":"Klapt op",
 "from post to post":"van staander tot staander",
 "for a scoop":"voor een schep",
-"warmed":"verwarmd"}
+"warmed":"verwarmd",
+"rail at the rear":"regel aan de achterkant"}

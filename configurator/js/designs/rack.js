@@ -110,8 +110,11 @@ function buildRack(p, b, preset) {
   }
   for (const z of zl) {
     b.block({ name: 'Rear long rail', section: rail, min: [-B / 2, D / 2, z], max: [B / 2, D / 2 + tr, z + wr] });
-    // from the inside through the rear post into the long rail: no screw heads on the back
-    for (const x0 of frameX) b.screw({ pair: true, pos: [x0 + st / 2, D / 2 - sw, z + wr / 2], dir: [0, 1, 0], through: sw, receive: tr, insertion: Math.max(12, tr - 6), type: 'structuralScrew5', label: 'upright–long rail (from inside)' });
+    // thin post: from the inside, no screw heads on the back; deep post: from the back through the rail, or the screws get too long
+    for (const x0 of frameX) {
+      if (sw > 45) b.screw({ pair: true, pos: [x0 + st / 2, D / 2 + tr, z + wr / 2], dir: [0, -1, 0], through: tr, receive: sw, insertion: 45, type: 'structuralScrew5', label: 'long rail–upright (from the back)' });
+      else b.screw({ pair: true, pos: [x0 + st / 2, D / 2 - sw, z + wr / 2], dir: [0, 1, 0], through: sw, receive: tr, insertion: Math.max(12, tr - 6), type: 'structuralScrew5', label: 'upright–long rail (from inside)' });
+    }
   }
   if (preset.rearBrace && zl.length > 1) rearBrace(axes(b), { u0: -B / 2, u1: B / 2, v0: zl[0] + wr, v1: zl[1], surface: D / 2, posts: frameX.map((x) => x + st / 2), depth: sw });
   // strength

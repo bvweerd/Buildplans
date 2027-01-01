@@ -35,7 +35,6 @@
 "cross rails at the shelf heights":"tvärreglar i hyllhöjderna",
 "hole Ø{0} (hole Ø{1} for the rung (+ glue))":"hål Ø{0} (hål Ø{1} för pinnen (+ lim))",
 "use that as a template":"använd den som mall",
-"horizontal when installed":"vågrät i monterat läge",
 "kg pots/books":"kg krukor/böcker",
 "rung block":"kloss steg",
 "blocks against the stiles":"klossar mot sidostyckena",
@@ -45,7 +44,6 @@
 "with {0} shelves and {1} mm between them it does not fit any higher.":"med {0} hyllplan och {1} mm emellan ryms den inte högre.",
 "wet towels":"våta handdukar",
 "deeper at the bottom":"djupare nedtill",
-"bottom at {0}° (horizontal when installed), top square with the rear corner chamfered {1} mm":"undersidan i {0}° (vågrät i monterat läge), ovansidan vinkelrät med det bakre hörnet fasat {1} mm",
 "bottom shelf the deepest.":"nedersta hyllan djupast.",
 "at {0} mm height":"på {0} mm höjd",
 "rungs":"pinnar",
@@ -53,8 +51,6 @@
 "boards on two blocks":"brädor på två klossar",
 "assemble flat on the floor":"montera plant på golvet",
 "rest skewed against the arch":"resten snett mot bågen",
-"round rod Ø{0}":"rundstav Ø{0}",
-"round rod ø{0}":"rundstav ø{0}",
 "rung":"stegpinne",
 "uprights with cross rails":"stolpar med tvärreglar",
 "shelving against the wall":"hylla mot väggen",
@@ -77,4 +73,6 @@
 "Lay the shelves on the blocks and screw them on from below.":"Lägg hyllorna på klossarna och skruva fast dem underifrån.",
 "with the top rail":"med den övre regeln",
 "Screw the long rails between the cross rails at the rear, flush at the top, before the cross rails go on the uprights":"Skruva de långa reglarna baktill mellan tvärreglarna, i liv upptill, innan tvärreglarna sätts på stolparna",
-"then stand the frames up and check for square.":"res sedan ramarna och kontrollera att allt är vinkelrätt."}
+"then stand the frames up and check for square.":"res sedan ramarna och kontrollera att allt är vinkelrätt.",
+"rail at the rear":"regel baktill",
+"between the blankets":"mellan filtarna"}

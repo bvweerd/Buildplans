@@ -231,33 +231,35 @@ export const canoeRack = { // #40
         }
       }
     }
-    // ridge beam on the tops, ends bevelled
-    const Xn = Lr / 2 + 45 + 120;
-    b.part({ name: 'Ridge beam', section: ridge, poly: [[-Xn + 80, -22.5, H], [Xn - 80, -22.5, H], [Xn, -22.5, H + 80], [Xn, -22.5, H + 145], [-Xn, -22.5, H + 145], [-Xn, -22.5, H + 80]], n: [0, 1, 0], as: [1, 0, 0], length: 2 * Xn, remark: 'cut the bottom corners of the ends at an angle' });
-    for (const s of [1, -1]) for (const sy of [1, -1]) b.hardware({ id: 'bracket70', pos: [s * (Lr / 2 - 22.5), sy * 22.5, H + 20], n: [0, sy, 0], as: [0, 0, 1], size: [70, 40, 3], label: 'angle bracket 70', explanation: 'ridge beam on the legs (2 per A-frame)' });
-    for (const s of [1, -1]) for (const sy of [1, -1]) b.screw({ pos: [s * (Lr / 2 - 22.5), sy * 15, H + 145], dir: [0, 0, -1], through: 145, receive: 300, insertion: 80, type: 'structuralScrew6', label: 'ridge beam–leg' });
+    // ridge beam flat on the tops: short screws from above and a bracket under it on the inside of each frame, against racking
+    const Xn = Lr / 2 + 45 + 60, top = H + 45;
+    b.block({ name: 'Ridge beam', section: ridge, min: [-Xn, -72.5, H], max: [Xn, 72.5, top], chamfer: [-1, 1].map((e) => ({ direction: [e, 0, -1], size: 25 })), remark: 'lies flat; round over the top edges, so the rain runs off' });
+    for (const s of [1, -1]) for (const sy of [1, -1]) {
+      for (const dy of [30, 58]) b.screw({ pos: [s * (Lr / 2 - 22.5), sy * dy, top], dir: [0, 0, -1], through: 45, receive: 300, insertion: 55, type: 'structuralScrew5', label: 'ridge beam–leg' });
+      b.angleBracket({ c: [s * (Lr / 2 - 45), sy * 45, H], nA: [0, 0, -1], nB: [-s, 0, 0], explanation: 'ridge beam on the legs, on the inside (2 per A-frame)' });
+    }
     // long rails low between the A-frames (stiffness lengthwise)
     const zl = 300;
     for (const sy of [1, -1]) {
       const y = sy * yc(zl + 47.5);
       b.block({ name: 'Long rail', section: '45x95', min: [-Lr / 2 + 45, y - 22.5, zl], max: [Lr / 2 - 45, y + 22.5, zl + 95] });
-      for (const s of [1, -1]) for (const dz of [25, 70]) b.screw({ pos: [s * Lr / 2, y, zl + dz], dir: [-s, 0, 0], through: 45, receive: 300, insertion: 80, type: 'structuralScrew6', label: 'leg–long rail' });
+      for (const s of [1, -1]) for (const dz of [25, 70]) b.screw({ pos: [s * Lr / 2, y, zl + dz], dir: [-s, 0, 0], through: 45, receive: 300, insertion: 55, type: 'structuralScrew5', label: 'leg–long rail' });
     }
     b.bending({ name: 'Support arm (boat 30 kg per side)', L: p.projection + d, t: 95, w: 45, n: 1, P: 1.5 * 150, kind: 'cantilever', duration: 'long', consequence: 'high' });
     const armLoad = yc(zArm[0]) + d + p.projection / 2 - (yF + d);   // boat outside the foot?
     if (armLoad > 0) b.tilt({ name: 'boat on one side on the top level', P: 300, armLoad, armWeight: yF + d, extraKg: 0, advice: 'Larger spread, shorter arms or anchor the rack.' });
     b.message('info', 'Cover the arms with old carpet, pipe insulation or foam so the boat is not damaged. Store kayaks hull up or on their side.');
-    b.size('front', [-Xn, 0, H + 145], [Xn, 0, H + 145], 'h', 'upper', 0);
+    b.size('front', [-Xn, 0, top], [Xn, 0, top], 'h', 'upper', 0);
     b.size('front', [-Lr / 2, 0, 0], [Lr / 2, 0, 0], 'h', 'lower', 0);
-    b.size('front', [-Lr / 2, 0, 0], [-Lr / 2, 0, H + 145], 'v', 'left', 0);
+    b.size('front', [-Lr / 2, 0, 0], [-Lr / 2, 0, top], 'v', 'left', 0);
     b.size('side', [0, -(yF + d), 0], [0, yF + d, 0], 'h', 'lower', 0);
     const e0 = yc(zArm[0]) + d + p.projection;
     b.size('side', [0, -e0, zArm[0] + 95], [0, e0, zArm[0] + 95], 'h', 'upper', 0);
-    b.infoLine('Outside dimension', `${Math.round(2 * Xn)} × ${Math.round(2 * Math.max(e0, yF + d))} × ${H + 145} mm`);
+    b.infoLine('Outside dimension', `${Math.round(2 * Xn)} × ${Math.round(2 * Math.max(e0, yF + d))} × ${top} mm`);
     b.infoLine('Places', `${2 * p.levels} boats (2 per level)`);
     b.step('Cut the legs (both ends 15°), support arms (bottom corners angled), stop blocks, long rails and ridge beam.');
     b.step('For each A-frame lay two legs on the ground, lay the support arms on them at the right height and drill Ø11 for the carriage bolts (2 per crossing).');
-    b.step('Stand the A-frames up, screw the long rails between them and set the ridge beam on the tops (screws + corner fitting).');
+    b.step('Stand the A-frames up, screw the long rails between them and lay the ridge beam flat on the tops (screws from above, angle brackets on the inside).');
     b.step('Screw the stop blocks onto the arms and cover the arms.');
   },
 };

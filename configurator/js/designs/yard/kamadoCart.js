@@ -1,6 +1,7 @@
 // Mobile outdoor kitchen with a kamado: the frame of blocks/kamadoUnit.js on two bolsters with big wheels, and one lid with gas
 // springs over everything (kamadoLid.js).
 import { kamadoDoors, kamadoFrame, kamadoOf, kamadoParameters, kamadoStrength, kamadoTexts, kamadoWalls, lowestTop, showKamado, unitSizes } from '../../blocks/kamadoUnit.js';
+import { pushInfo } from '../../blocks/moving.js';
 import { finishParameter, fixMatParameter, number } from '../../blocks/parameters.js';
 import { roundShape } from '../../blocks/roundShape.js';
 import { volume } from '../../core/geo.js';
@@ -116,6 +117,7 @@ function texts(b, p, k, q, { body, g, w, cart, open }) {
   b.infoLine('Outside dimension (L × D × H)', `${Math.round(L)} × ${Math.round(q.vF + 60)} × ${Math.round(q.zH + q.zT(0) + 25)} mm`);
   b.infoLine('With the lid open', `${Math.round(q.vF + q.zT(0) + 60)} mm deep and ${Math.round(q.zH + q.vF + 45)} mm high`);
   b.infoLine('Weight', `cart ± ${Math.round(cart)} kg, lid ± ${Math.round(body.kg)} kg, with a kamado of ${Math.round(m.kg[1])} kg ± ${Math.round(w.total)} kg in all, on four wheels of 200 kg each`);
+  pushInfo(b, w.total);
   b.infoLine('Gas springs', `2 × ${g.F} N at 20 °C, 540 mm long, stroke 230 mm; the lid presses them in to ${Math.round(g.short)} mm and pulls them out to ${Math.round(g.long)} mm`);
   b.infoLine('Force on the edge of the lid', `lift ${n(g.lift)} N (${n(g.liftCold)} N at −10 °C, ${n(g.without)} N without springs); past ${Math.round(g.stands)}° it stays open by itself; ${n(g.back)} N to pull it back`);
   b.infoLine('Room round the kamado', `closed ${c.cap} mm above the cap; open ± ${c.screen} mm from the dome to the screen, ± ${c.vent} mm from the cap to the canopy, ${Math.round(g.heat)} mm from the bowl to the gas spring`);

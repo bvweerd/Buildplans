@@ -13,5 +13,8 @@ import sheetCart from './sheetCart.js';
 import workshopStool from './workshopStool.js';
 import benchHook from './benchHook.js';
 import sawmillGuide from './sawmillGuide.js';
+import bikeRepairStand from './bikeRepairStand.js';
+import panelClampTable from './panelClampTable.js';
+import drillingJig from './drillingJig.js';
 
-export const designs = [foldDownBench, assemblyTable, machineStand, sandingTable, sharpeningStation, chargingStation, partsCabinet, toolCaseRack, longTimberRack, sheetCart, workshopStool, benchHook, sawmillGuide];
+export const designs = [foldDownBench, assemblyTable, machineStand, sandingTable, sharpeningStation, chargingStation, partsCabinet, toolCaseRack, longTimberRack, sheetCart, workshopStool, benchHook, sawmillGuide, bikeRepairStand, panelClampTable, drillingJig];

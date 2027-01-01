@@ -6,6 +6,7 @@ import { cornerCleat, distribution } from '../blocks/basis.js';
 import { dowelJoint } from '../blocks/dowel.js';
 import { finishParameter, number } from '../blocks/parameters.js';
 import { ownWeight, wallParameter } from '../blocks/wallHanging.js';
+import { handleParameter, pull } from '../blocks/pull.js';
 
 /** Bought sorting bin of 20 l: width × depth × height. */
 const BIN = { w: 338, d: 246, h: 330 };
@@ -23,6 +24,7 @@ export default {
     number('depth', 'Depth', 340, 450, 360),
     wallParameter,
     finishParameter('lacquer'),
+    handleParameter(),
   ],
   groups: () => ['planed'],
   fixMat: () => 'galvanised',
@@ -88,7 +90,7 @@ function tray(c, k, t, n) {
   }
   A.block('Tray back lip', '15x69', [xa + TB, y1 - TB, zf + TB], [xb - TB, y1, zf + TB + 69]);
   for (const x of [xa + 60, xb - 60]) b.screw({ pos: [x, y1 - TB / 2, zf], dir: [0, 0, 1], through: TB, receive: 69, insertion: 25, type: 'woodScrew', label: 'tray floor–back lip (from below)' });
-  b.hardware({ id: 'barHandle', pos: [mid, yF, front.z1 - 45], n: [0, -1, 0], as: [1, 0, 0], size: [180, 12, 30], label: 'handle 160' });
+  pull(b, { pos: [mid, yF, front.z1 - 45], n: [0, -1, 0], as: [1, 0, 0] });
   b.end();
   // hinges in the 2 mm gap under the front, the knuckle at the front edge
   for (const x of [x0 + 70, x0 + WC - 70]) b.hardware({ id: 'hinge75', leafId: id, group: `compartment ${n + 1}`, pos: [x, yF + 18, zf - 2], n: [0, 0, 1], as: [1, 0, 0], hingeAxis: [1, 0, 0], pin: [x, yF, zf - 2], size: [75, 35, 2], label: 'hinge 75', explanation: 'under the front, one leaf let into the shelf, the other on the tray' });

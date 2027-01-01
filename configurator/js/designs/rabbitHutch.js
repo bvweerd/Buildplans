@@ -4,6 +4,7 @@
 // (lagen.nu, read 2026-12-26). A proposal for much larger areas was withdrawn in 2025; new rules are being prepared.
 import { axes, bevelledSurface, distribution } from '../blocks/basis.js';
 import { hinge } from '../blocks/lid.js';
+import { balance } from '../blocks/moving.js';
 import { finishParameter, number, screwType } from '../blocks/parameters.js';
 import { dripEdge, roofArticles, roofCovering } from '../blocks/roof.js';
 import { uprightBoards } from '../blocks/smallWall.js';
@@ -297,6 +298,7 @@ function report(k) {
   b.infoLine('Roof', `approx. ${Math.round(k.kg)} kg, hinged: you lift half of it at the front`);
   b.message('info', 'Rules: the floor area is the minimum of SJVFS 2019:15 (read 2026-12-26). Rabbits need far more room to run: let them out into a larger pen every day. New rules for pets are being prepared; check jordbruksverket.se before you build.');
   b.message('info', 'Lay straw on the floor, more in the sleeping part. Give hay all day and branches to gnaw. Below 0 °C outdoors: water that does not freeze, or fresh lukewarm water at least twice a day.');
+  b.message('info', `Choose the place with care: at ± ${Math.round(balance(b).kg)} kg this hutch is not made to be moved. The grass in the run is gone after a few weeks; cover the soil with straw or wood chips and replace it when it is dirty.`);
   b.message('info', 'Rabbits gnaw on everything: all timber is untreated. Paint only the outside and let it dry well; keep paint, felt and foam out of their reach.');
   b.message('info', 'Set the hutch level on paving slabs, in the shade in summer and with the closed rear wall to the wind. The mesh under the run stops digging, both ways; cover it with 50 mm of sand or turf.');
   sizes(k); steps(k);

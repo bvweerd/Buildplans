@@ -26,13 +26,15 @@ export class ProjectPanel {
     this.open = null;
     this.renaming = null;
     this.dialog = $('#projectDialog');
-    $('#projects').addEventListener('click', () => { this.renaming = null; this.draw(); this.dialog.showModal(); app.notice.draw(); });
+    $('#projects').addEventListener('click', () => this.show());
     this.dialog.addEventListener('close', () => app.notice.draw());
     this.dialog.addEventListener('click', (e) => { const b = e.target.closest('[data-do]'); if (b) this.act(b.dataset.do, b.dataset.id); });
     this.dialog.addEventListener('submit', (e) => { e.preventDefault(); const name = e.target.elements.name.value; if (e.target.dataset.id) this.rename(e.target.dataset.id, name); else this.saveNew(name); });
     this.dialog.addEventListener('keydown', (e) => { if (e.key === 'Escape' && this.renaming) { e.preventDefault(); this.act('stop', this.renaming); } });
     window.addEventListener('storage', (e) => { if (e.key === null || e.key.startsWith(PLACE)) { this.keep(); this.title(); if (this.dialog.open && !this.renaming) this.drawList(); } });
   }
+
+  show() { this.renaming = null; this.draw(); this.dialog.showModal(); this.app.notice.draw(); }
 
   get id() { return this.open?.id ?? null; }
   link() { return fullLink(this.state.design, this.state.params); }

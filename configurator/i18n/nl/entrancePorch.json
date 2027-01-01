@@ -68,10 +68,10 @@
 "corner of the railing rails":"hoek van de balustraderegels",
 "otherwise they lie in the ground at a height of {0} mm.":"anders liggen ze in de grond bij een hoogte van {0} mm.",
 "PBL chapter {0} sections {1} and {2}":"PBL hoofdstuk {0} artikel {1} en {2}",
-"front beam {0} × {1} × {2}":"voorbalk {0} × {1} × {2}",
 "never only in the cladding":"nooit alleen in de gevelbekleding",
 "Fit the rims and the hanging batten, finish and hang.":"Monteer de randjes en de ophanglat, werk af en hang op.",
 "Back stringer":"Rugligger",
+"Screw the cross rails between the posts and the transverse knee braces under them":"Schroef de dwarsregels tussen de palen en de dwarse korbelen eronder",
 "Transverse stability":"Stabiliteit dwars",
 "Värmland":"Värmland",
 "Northern Värmland":"Värmland noord",
@@ -207,6 +207,5 @@
 "kg on two boards":"kg op twee planken",
 "King":"Koning",
 "Edge of the floor":"Rand van de vloer",
-"screw {0} × {1} into the joist":"schroef {0} × {1} in de balk",
 "Boverket gives no fixed height":"Boverket geeft geen vaste hoogte",
 "Length of the slope":"Lengte van het talud"}

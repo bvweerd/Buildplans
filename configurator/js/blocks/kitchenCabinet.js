@@ -16,6 +16,7 @@
 //  - flap (wall cabinet): Blum AVENTOS HK top with 2 CLIP top hinges on the top panel;
 //  - corner cabinet: one door next to a blind front, where the cabinet of the other leg meets it.
 // Axes: x along the width (middle 0), y in the depth (−: front of the carcass, +: wall), z up.
+import { pull } from './pull.js';
 
 /** Standard sizes (EN 1116 / common in Sweden and the Netherlands). */
 export const KITCHEN = {
@@ -257,7 +258,7 @@ function makeFronts(b, o, k) {
       frontPanel(b, { x0: xF0, x1: xF1, z0: f.z0, z1: f.z1, y0: yF0, front, rail: 70, extra: { loose: 'on the fridge door (sliding door guides)' } });
       for (const z of [f.z0 + hF * 0.25, f.z0 + hF * 0.75]) b.hardware({ id: 'slidingDoorHardware', count: z < f.z0 + hF / 2 ? 1 : 0, pos: [xF1 - 60, yF1, z], n: [0, 1, 0], as: [0, 0, 1], size: [200, 30, 8], label: 'sliding-door guide', explanation: 'on the back of the front, slides in the guide on the fridge door' });
       const xg = hinge === 'left' ? xF1 - 40 : xF0 + 40;
-      b.hardware({ id: 'barHandle320', pos: [xg, yF0, f.z1 - Math.min(400, hF / 3)], n: [0, -1, 0], as: [0, 0, 1], size: [340, 12, 30], label: 'handle 320' });
+      pull(b, { pos: [xg, yF0, f.z1 - Math.min(400, hF / 3)], n: [0, -1, 0], as: [0, 0, 1], long: true });
       b.end();
       continue;
     }
@@ -270,7 +271,7 @@ function makeFronts(b, o, k) {
         nHinge++;
       }
       for (const s of [-1, 1]) b.hardware({ id: 'aventos_hk', count: s < 0 ? 1 : 0, pos: [s * xi, yv + 70, zTop - 110], n: [-s, 0, 0], as: [0, 0, 1], size: [180, 70, 25], colour: '#d8d8d8', label: 'AVENTOS HK top', explanation: 'power unit on the side panel, arm on the flap (stays in any position)' });
-      b.hardware({ id: xF1 - xF0 > 700 ? 'barHandle320' : 'barHandle', pos: [0, yF0, fr.casing ? f.z0 + fr.rail / 2 : f.z0 + 50], n: [0, -1, 0], as: [1, 0, 0], size: [xF1 - xF0 > 700 ? 340 : 180, 12, 30], label: 'handle (at the bottom of the flap)' });
+      pull(b, { pos: [0, yF0, fr.casing ? f.z0 + fr.rail / 2 : f.z0 + 50], n: [0, -1, 0], as: [1, 0, 0], long: xF1 - xF0 > 700, pair: xF1 - xF0 > 700, steel: { label: 'handle (at the bottom of the flap)' } });
       b.end();
       shelvesIn(boardLower(f), boardUpper(f), f.shelves ?? 0, [[-xi, xi]]);
       continue;
@@ -300,7 +301,7 @@ function makeFronts(b, o, k) {
         // handle: vertical on the lock side, at ± 1/4 from the top (base cabinet) or bottom (wall cabinet)
         const xg = left ? xb - 40 : xa + 40, lang = hF > 1200;
         const zg = kind === 'upper' || (kind === 'tall' && f.z0 > z0 + 900) ? f.z0 + Math.min(120, hF / 3) : f.z1 - Math.min(120, hF / 3);
-        b.hardware({ id: lang ? 'barHandle320' : 'barHandle', pos: [xg, yF0, zg], n: [0, -1, 0], as: [0, 0, 1], size: [lang ? 340 : 180, 12, 30], label: `handle ${lang ? 320 : 160}` });
+        pull(b, { pos: [xg, yF0, zg], n: [0, -1, 0], as: [0, 0, 1], long: lang });
         b.end();
       }
       // loose shelves on shelf pins, evenly divided over the door bay
@@ -321,7 +322,7 @@ function makeFronts(b, o, k) {
       // front on the LEGRABOX front fixing: 2 holes Ø10 per side in the back of the front
       for (const s of [-1, 1]) for (const dz of [hz * 0.3, hz * 0.7]) b.hole({ pos: [s * (xi - 25), yF1 + 1, zBottom + dz], dir: [0, -1, 0], d: 10, L: 12, label: 'front fixing Ø10 × 12 (LEGRABOX)' });
       const lang = xF1 - xF0 > 700;
-      b.hardware({ id: lang ? 'barHandle320' : 'barHandle', pos: [0, yF0, fr.casing ? f.z1 - fr.rail / 2 : hF < 200 ? (f.z0 + f.z1) / 2 : f.z1 - 50], n: [0, -1, 0], as: [1, 0, 0], size: [lang ? 340 : 180, 12, 30], label: `handle ${lang ? 320 : 160}` });
+      pull(b, { pos: [0, yF0, fr.casing ? f.z1 - fr.rail / 2 : hF < 200 ? (f.z0 + f.z1) / 2 : f.z1 - 50], n: [0, -1, 0], as: [1, 0, 0], long: lang, pair: lang });
       b.end();
     }
   }

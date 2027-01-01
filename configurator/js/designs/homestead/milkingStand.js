@@ -3,6 +3,7 @@
 import { axes, layer } from '../../blocks/basis.js';
 import { headGate } from '../../blocks/headGate.js';
 import { legFrame } from '../../blocks/legFrame.js';
+import { carryInfo } from '../../blocks/moving.js';
 import { finishParameter, number } from '../../blocks/parameters.js';
 
 const T = 28, UP = 45, UW = 70, R = 28, RW = 70;           // deck; upright 45 × 70; gate rails 28 × 70
@@ -64,6 +65,7 @@ function report(p, b, { a, X, Y, H, top }) {
   b.tilt({ name: 'the animal pulls back sideways', P: a.kg * 2, armLoad: H + a.throat, armWeight: Y - 45, extraKg: a.kg });
   const shelf = p.feed ? 403 : 73;
   b.infoLine('Outside dimension (W × D × H)', `${Math.round(2 * X + shelf)} × ${Math.round(2 * Y)} × ${Math.round(top)} mm`);
+  carryInfo(b);
   b.infoLine('Neck opening', `${a.neck} mm, closed by the turning bar and a pin`);
   b.message('info', 'Measure the neck of your own animal just behind the ears: the bars must stop the head, not touch the throat. Never leave an animal alone in the gate.');
   b.message('info', 'Let the animal walk on and eat a few days before you close the gate. Stand the stand against a wall on the side where you do not milk.');

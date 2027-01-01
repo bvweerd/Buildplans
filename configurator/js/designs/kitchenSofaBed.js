@@ -42,7 +42,7 @@ export default {
 };
 
 /** All sizes. The depth of the bench follows from the bed width. */
-function layout(p, b) {
+export function layout(p, b, low = false) {
   const A = axes(b), L = +p.bedLength, xi = L / 2 + 5, zt = p.seatHeight - PAD, zb = zt - S, zS = zt - 145, zArm = p.seatHeight + p.armHeight - T;
   const beta = rad(p.backAngle - 90), hS = BACK.board + BACK.rail + BACK.stile;
   const sizes = (W) => {
@@ -56,11 +56,11 @@ function layout(p, b) {
   const first = sizes(600), size = sizes(600 + (+p.bedWidth - first.bed) / 2), k = Math.ceil((+p.bedWidth - size.bed) / 2 - 1e-6);
   const g = sizes(Math.ceil(size.W + Math.max(0, k)));
   if (g.V.top < zArm + 60) { b.message('error', 'The back is hardly higher than the armrests: choose a higher back or lower armrests.'); b.abort(); return null; }
-  return { p, b, A, L, xi, zt, zb, zS, zArm, ...g, off: p.position === 'bed' ? g.run : 0 };
+  return { p, b, A, L, xi, zt, zb, zS, zArm, low, ...g, off: p.position === 'bed' ? g.run : 0 };
 }
 
 /** Front and rear beam with corner blocks against the side rails and a leg in the middle. */
-function beams(c) {
+export function beams(c) {
   const { b, A, xi, fb, rb, zb } = c;
   for (const [name, y] of /** @type {[string, number][]} */ ([['Front beam', fb], ['Rear beam', rb]])) {
     b.begin(name, 'beam 45 × 95 with a leg in the middle, two corner blocks under it');
@@ -73,7 +73,7 @@ function beams(c) {
 }
 
 /** Fixed slats over both beams; the loose ones get the places between them. */
-function slats(c) {
+export function slats(c) {
   const { b, A, xi, fb, rb, zb, zt } = c, half = xi - S - 3;   // clear of the back stiles
   let n = Math.floor((2 * half + 6) / (S + 6)); if (n % 2 === 0) n--;
   const pitch = (2 * half - S) / (n - 1), x = (i) => -half + i * pitch;
@@ -87,23 +87,23 @@ function slats(c) {
   c.fixed = n - c.loose.length;
 }
 
-/** Pull-out part: front board and beam on three legs with castors, loose slats, batten at the rear. */
-function pullOut(c) {
-  const { b, A, xi, yF, rb, zb, zt, off, loose } = c, y0 = yF + T - off, x = xi - 5, xf = xi + S - 3, yS = rb + S - off, yb = rb - PLAY - 43 - off;
-  b.begin('Pull-out part', 'front board and beam on three legs with castors; loose slats joined by a batten at the rear');
-  A.block('Pull-out beam', '45x95', [-x, y0, zb - 95], [x, y0 + S, zb]);
+/** Pull-out part: front board and beam on three legs with castors, loose slats, batten at the rear. c.low: a beam of 45 × 120 straight on the castors, without legs. */
+export function pullOut(c) {
+  const { b, A, xi, yF, rb, zb, zt, off, loose, low } = c, hb = low ? 120 : 95, y0 = yF + T - off, x = xi - 5, xf = xi + S - 3, yS = rb + S - off, yb = rb - PLAY - 43 - off;
+  b.begin('Pull-out part', low ? 'front board and beam on castors; loose slats joined by a batten at the rear' : 'front board and beam on three legs with castors; loose slats joined by a batten at the rear');
+  A.block('Pull-out beam', `45x${hb}`, [-x, y0, zb - hb], [x, y0 + S, zb]);
   for (const [z, rows] of /** @type {[number, number[]][]} */ ([[zt - 69, [zt - 57]], [zt - 138, [zt - 84, zt - 122]]])) {
     A.block('Front board', '21x69', [-xf, y0 - T, z], [xf, y0, z + 69], { visible: 'front', glued: true, remark: 'two boards glued to one; round over the edges. You pull at its lower edge' });
     for (const r of rows) for (let i = 0; i < 6; i++) A.screw([-x + 70 + (i * (2 * x - 140)) / 5, y0 + S, r], [0, -1, 0], { through: S, receive: T, insertion: 15, type: 'structuralScrew5', label: 'pull-out beam–front board (from behind)' });
   }
   b.glue(3);
   for (const xl of [-x + 40, -S / 2, x - 40 - S]) {
-    A.block('Pull-out leg', '45x45', [xl, y0, 75], [xl + S, y0 + S, zb - 95]);
-    for (const s of xl < -S ? [1] : xl > S ? [-1] : [-1, 1]) {
+    if (!low) A.block('Pull-out leg', '45x45', [xl, y0, 75], [xl + S, y0 + S, zb - 95]);
+    for (const s of low ? [] : xl < -S ? [1] : xl > S ? [-1] : [-1, 1]) {
       const xa = s > 0 ? xl + S : xl;
       cornerBlock(A, { from: [xa, y0, zb - 95 - 60], to: [xa + s * S, y0 + S, zb - 95], targets: [{ dir: [-s, 0, 0], thickness: S, label: 'block–pull-out leg' }, { dir: [0, 0, 1], thickness: 95, label: 'block–pull-out beam' }] });
     }
-    b.hardware({ id: 'castor', pos: [xl + S / 2, y0 + S / 2, 75], n: [0, 0, -1], as: [1, 0, 0], size: [41, 41, 6], colour: '#2b2b2b', label: 'swivel castor Ø50', explanation: 'with brake; plate with 4 screws under the leg' });
+    b.hardware({ id: 'castor', pos: [xl + S / 2, y0 + S / 2, 75], n: [0, 0, -1], as: [1, 0, 0], size: [41, 41, 6], colour: '#2b2b2b', label: 'swivel castor Ø50', explanation: low ? 'with brake; plate with 4 screws under the beam' : 'with brake; plate with 4 screws under the leg' });
   }
   A.block('Slat batten', '21x43', [-(xi - S - 5), yb, zb - T], [xi - S - 5, yb + 43, zb], { remark: 'under the loose slats; stops against the front beam' });
   for (const a of loose) {
@@ -126,8 +126,8 @@ function pads(c) {
   b.article('foamPad', +((2 * L * w) / 1e6).toFixed(2), `2 pads of ${w} × ${L} × ${PAD} mm, with covers of your own`);
 }
 
-/** Strength, tipping, sizes, info and steps. */
-function finish(c) {
+/** Strength, tipping, sizes and info of the frame; seat: text about the seat, pads: text about the foam. */
+export function checks(c, seat, pads) {
   const { p, b, L, W, xi, yF, yR, fb, zb, zt, zArm, V, run, off, free, fixed, loose } = c, X = xi + CAP, r = Math.round, top = V.top + T * V.cb, gap = 2 * free + S;
   b.bending({ name: 'Slat of the pulled-out part (person of 100 kg on 3 slats)', L: fb - (yF + T + S - run), t: S, w: S, n: 3, P: 1000, duration: 'medium' });
   b.bending({ name: 'Front beam (half of two people, both halves of the bed lie on it)', L: xi, t: 95, w: S, P: 1000 * 0.625 * 2, duration: 'medium' });
@@ -142,11 +142,16 @@ function finish(c) {
   b.size('side', [0, yF - off, 0], [0, yR, 0], 'h', 'lower', 0);
   b.size('side', [0, yF - off, 0], [0, yF - off, zt], 'v', 'left', 0);
   b.infoLine('Outside dimension (W × D × H)', `${r(2 * X)} × ${r(yR - yF)} × ${r(top)} mm`);
-  b.infoLine('Seat', `${r(W - PAD)} mm deep in front of the back pad, ${p.seatHeight} mm high`);
+  b.infoLine('Seat', seat);
   b.infoLine('Pulled out', `${r(W - T + run)} × ${L} mm of slats at ${zt} mm, lying height ${p.seatHeight} mm; the part comes out ${r(run)} mm`);
   b.infoLine('Room in front', `${r(run + 600)} mm free in front of the bench to pull it out and get past`);
-  b.infoLine('Foam pads', `2 × ${+p.bedWidth / 2} × ${L} × ${PAD} mm`);
+  b.infoLine('Foam pads', pads);
   b.infoLine('Slats', `${fixed} fixed and ${loose.length} loose, 45 × 45 mm; ${r(free * 10) / 10} mm play on each side, ${r(gap)} mm between the slats of the bed`);
+}
+
+function finish(c) {
+  const { p, b, L, W, free } = c;
+  checks(c, `${Math.round(W - PAD)} mm deep in front of the back pad, ${p.seatHeight} mm high`, `2 × ${+p.bedWidth / 2} × ${L} × ${PAD} mm`);
   b.step('Pick straight, dry 45 × 45 for the slats and sort out what is bent or twisted: the slats slide with only a few millimetres between them. Cut everything to length (cut list) and round over the edges.');
   b.step('Arm boxes (left and right mirrored): lay the legs flat, glue and screw the seat side rail and the upper arm rail onto them from inside, then the slats, and last the arm board from below.');
   b.step('Front and rear beam: fit the middle leg under each with two corner blocks. Set the beams between the side rails with corner blocks behind them. Check that the diagonals are equal and that both beams are level: the slats run over them.');

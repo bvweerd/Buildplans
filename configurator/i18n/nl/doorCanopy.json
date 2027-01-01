@@ -42,7 +42,6 @@
 "two arms and a knee brace":"twee armen en een schoor",
 "two posts at the front":"twee palen aan de voorkant",
 "upstand behind the cladding":"opstand achter de gevelbekleding",
-"front beam {0} × {1} × {2}":"voorbalk {0} × {1} × {2}",
 "in the load-bearing studs of the house or in masonry":"in de dragende stijlen van het huis of in metselwerk",
 "never only in the cladding":"nooit alleen in de gevelbekleding",
 "post to front beam":"paal aan voorbalk",
@@ -54,4 +53,6 @@
 "plumb and {0}° in plan":"loodrecht en in bovenaanzicht {0}°",
 "footings under the posts":"poeren onder de palen",
 "Height under the front beam":"Hoogte onder de voorste balk",
-"ledger to the wall":"muurbalk aan de muur"}
+"ledger to the wall":"muurbalk aan de muur",
+"all screws from the outside":"alle schroeven van buitenaf",
+"from the front edge":"van de voorkant"}

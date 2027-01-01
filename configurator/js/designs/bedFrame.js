@@ -148,7 +148,7 @@ export const headboard = { // #72
     const zr = [250, H - 21 - 70];
     for (const z of zr) {
       b.block({ name: 'Rail', section: '45x70', min: [-X + 45, -45, z], max: [X - 45, 0, z + 70] });
-      for (const s of [1, -1]) b.screw({ pair: true, pos: [s * X, -22.5, z + 35], dir: [-s, 0, 0], through: 45, receive: 300, insertion: 80, type: 'structuralScrew6', label: 'upright–rail' });
+      for (const s of [1, -1]) dowelJoint(b, { at: [17, 53].map((dz) => [s * (X - 45), -22.5, z + dz]), dir: [s, 0, 0], d: 10, L: 80, into: 30, seam: [[s * (X - 45), -22.5, z + 4], [s * (X - 45), -22.5, z + 66]], label: 'rail–upright' });
     }
     for (const [x0, x1] of equalBoards(-X + 45, X - 45, wp, 3)) {
       b.block({ name: 'Panel', visible: 'front', section: p.panel, min: [x0, -45 - 21, 200], max: [x1, -45, H - 21], rip: ripSize(x1 - x0, wp), ripCuts: 1, remark: 'edges lightly chamfered' });
@@ -161,7 +161,8 @@ export const headboard = { // #72
     b.size('front', [-X, 0, 0], [-X, 0, H], 'v', 'left', 0);
     b.infoLine('Outside dimension', `${B + 30} × 118 × ${H} mm`);
     b.step('Cut uprights, rails, panels and capping board. Lightly chamfer the edges of the panels (block plane or sanding block) for a V-groove.');
-    b.step('Screw the rails between the uprights, check for square and screw the panels on from behind through the rails (3 mm gap).');
+    b.step('Drill two dowel holes Ø10 in each end of the rails, 52 mm deep, and 32 mm deep in the uprights. Glue the rails between the uprights and clamp the frame square until the glue is dry.');
+    b.step('Screw the panels on from behind through the rails (3 mm gap).');
     b.step('Screw the capping board on from below through the top rail, finish it and fix the headboard to the wall with 2 angle brackets.');
   },
 };

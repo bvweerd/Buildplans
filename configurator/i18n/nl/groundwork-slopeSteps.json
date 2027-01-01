@@ -2,7 +2,6 @@
 "Width of the steps":"Breedte van de treden",
 "drive it {0} mm into the ground":"sla hem {0} mm de grond in",
 "Cheek":"Wang",
-"adult of {0} kg":"volwassene van {0} kg",
 "on geotextile":"op worteldoek",
 "cheek":"wang",
 "Dust box cheek":"Wang stofkast",
@@ -12,7 +11,6 @@
 "pre-drill Ø{0} in end grain – back rail–post, bottom rail–cheek (from below)":"voorboren Ø{0} bij kopse kant – achterregel–paal, onderregel–wang (van onderaf)",
 "Cheek cleat":"Wangklos",
 "Tray cheek":"Wang van de bak",
-"adult of {0} kg on {1} slats":"volwassene van {0} kg op {1} latten",
 "cheek cleat":"wangklos",
 "Adjust the lowest step in the ground, not the ones above it.":"Pas de onderste trede in de grond aan, niet de treden erboven.",
 "adult of {0} kg stepping on its edge":"volwassene van {0} kg die op de rand stapt",
@@ -46,4 +44,5 @@
 "Only {0} mm of tread":"Maar {0} mm aantrede",
 "risers of {0} mm and treads of {1} mm.":"optreden van {0} mm en aantreden van {1} mm.",
 "Steps of treated boards filled with gravel, each frame standing on the one below.":"Treden van geïmpregneerde planken, gevuld met grind, waarbij elk raam op het vorige staat.",
-"too steep to walk down safely.":"te steil om veilig af te dalen."}
+"too steep to walk down safely.":"te steil om veilig af te dalen.",
+"cheeks":"wangen"}

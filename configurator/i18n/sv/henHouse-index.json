@@ -145,8 +145,6 @@
 "Collar upstand (zinc)":"Uppvikning krage (plåt)",
 "Trimmer":"Växling",
 "Too little perch for {n} hens: allow 20–25 cm per hen.":"För lite sittpinne för {n} höns: räkna med 20–25 cm per höna.",
-"top {0}° sloped against the arch":"ovansida {0}° sned mot bågen",
-"top {0}° sloped under the purlin":"ovansida {0}° sned under åsen",
 "{0} m² under the coop, {1} mm high":"{0} m² under huset, {1} mm högt",
 "{0} m² floor, {1} mm wall + roof space":"{0} m² golv, {1} mm vägg + takutrymme",
 "pre-drill Ø{0} in end grain – king stud–jack stud":"förborra Ø{0} vid ändträ – huvudregel–bärregel",
@@ -174,7 +172,6 @@
 "side skirt":"sidans kantbräda",
 "Side skirt":"Sidans kantbräda",
 "skirt":"kantbräda",
-"two sloped uprights":"två lutande reglar",
 "Fox and marten":"Räv och mård",
 "marten and hawk":"mård och hök",
 "ramp rung":"steglist",
@@ -197,5 +194,5 @@
 "guide rung":"stegpinne",
 "Guide rung":"Stegpinne",
 "King":"Kung",
-"screw {0} × {1} into the joist":"skruv {0} × {1} i bjälken",
-"Fit the perch.":"Montera sittpinnen."}
+"Fit the perch.":"Montera sittpinnen.",
+"Number of nests":"Antal bon"}

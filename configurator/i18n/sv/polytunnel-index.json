@@ -29,7 +29,6 @@
 "Semicircular tunnel greenhouse":"Halvrunt tunnelväxthus",
 "Hang the control box inside on the door post, run the cables along the sole plate and have an electrician connect the {0} V":"Häng styrboxen invändigt på dörrposten, dra kablarna längs syllen och låt en elektriker ansluta {0} V",
 "Higher in the middle and the snow slides off sooner":"Högre i mitten och snön glider av tidigare",
-"Cables":"Kablar",
 "Head jamb clamping batten":"Klämlist överstycke",
 "Door post clamping batten":"Klämlist dörrpost",
 "End arch clamping batten":"Klämlist gavelbåge",
@@ -369,8 +368,6 @@
 "the tension becomes too large":"dragkraften blir för stor",
 "even for a double cross tie with carriage bolts":"även för ett dubbelt hanband med vagnsbult",
 "Facade stud {0} × {1} for wind":"Gavelregel {0} × {1} vid vind",
-"top {0}° sloped against the arch":"ovansida {0}° sned mot bågen",
-"top {0}° sloped under the purlin":"ovansida {0}° sned under åsen",
 "concrete strip footing {0} × {1} all round: {2} m³ + {3} %":"betongband {0} × {1} runt om: {2} m³ + {3} %",
 "Facade stud {0} × {1} every {2} mm for wind (qp {3} kN/m²)":"Gavelregel {0} × {1} var {2} mm vid vind (qp {3} kN/m²)",
 "lath {0} × {1} ({2} per {3} × {4} ripped), bent cold over the jig":"ribba {0} × {1} ({2} kluven av {3} × {4}), kallböjd över mallen",
@@ -491,7 +488,6 @@
 "Concrete kerb end wall":"Betongkantsten gavel",
 "Clamp profile side wall":"Klämprofil långsida",
 "Greenhouse film side wall":"Växthusfolie långsida",
-"two sloped uprights":"två lutande reglar",
 "Mark out the run beside the hen house (equal diagonals), dig the footings below the frost line, pour them level and set the ground anchors.":"Sätt ut gården bredvid hönshuset (lika diagonaler), gräv för plintarna till frostfritt djup, gjut dem i våg och sätt i markankarna.",
 "on the purlins":"på bärläkten",
 "residual waste":"restavfall",
@@ -510,4 +506,6 @@
 "Roof chord":"Takunderram",
 "wider sags sooner":"bredare sviktar tidigare",
 "a bend {0} kN":"en kurva {0} kN",
-"high and {0} mm high":"hög och {0} mm hög"}
+"high and {0} mm high":"hög och {0} mm hög",
+"a multiple of {0} mm":"en multipel av {0} mm",
+"from the inner edge":"från innerkanten"}

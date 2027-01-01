@@ -68,10 +68,10 @@
 "corner of the railing rails":"hörn i räckets reglar",
 "otherwise they lie in the ground at a height of {0} mm.":"annars ligger de i marken vid en höjd på {0} mm.",
 "PBL chapter {0} sections {1} and {2}":"PBL {0} kap. {1} och {2} §§",
-"front beam {0} × {1} × {2}":"frambalk {0} × {1} × {2}",
 "never only in the cladding":"aldrig bara i panelen",
 "Fit the rims and the hanging batten, finish and hang.":"Montera kantlisterna och upphängningslisten, ytbehandla och häng upp.",
 "Back stringer":"Ryggbärlist",
+"Screw the cross rails between the posts and the transverse knee braces under them":"Skruva tvärreglarna mellan stolparna och snedsträvorna tvärs under dem",
 "Transverse stability":"Stabilitet tvärs",
 "Värmland":"Värmland",
 "Northern Värmland":"Norra Värmland",
@@ -207,6 +207,5 @@
 "kg on two boards":"kg på två brädor",
 "King":"Kung",
 "Edge of the floor":"Golvkant",
-"screw {0} × {1} into the joist":"skruv {0} × {1} i bjälken",
 "Boverket gives no fixed height":"Boverket anger ingen fast höjd",
 "Length of the slope":"Släntens längd"}

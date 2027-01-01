@@ -43,6 +43,8 @@ ${res.length} design(s), ${to} runs in ${((Date.now() - t0) / 1000).toFixed(1)} 
   process.exit(bad ? 1 : 0);
 } else {
   const { search, runDesign, rng, random, isVerifyError, key } = await import('./lib.mjs');
+  const { timberNeed } = await import('../configurator/js/analysis/leftover.js');
+  const timber = (await import('./timber.mjs')).readTimber();
   serve(({ id, k, d }) => {
     const o = search(id), r = rng(workerData.seed * 7919 + id.length * 31 + id.charCodeAt(0));
     // part 0 runs the defaults; every part runs run i with i % d === k (same series of settings)
@@ -50,6 +52,7 @@ ${res.length} design(s), ${to} runs in ${((Date.now() - t0) / 1000).toFixed(1)} 
     // at the defaults every red message counts (strength and tipping too), and so does a yellow "adjusted": the defaults have to
     // be right without adjustment
     const stdError = std.exception ? [`EXCEPTION ${std.exception.message}`] : std.messages.filter((m) => m.type === 'error' || m.code === 'adjusted').map((m) => (m.code === 'adjusted' ? 'adjusted: ' : '') + m.text.slice(0, 200));
+    if (std.r && JSON.stringify(timberNeed(std.r.partsList)) !== JSON.stringify(timber[id])) stdError.push('configurator/timber.json is out of date: npm run timber');
     const errors = {};
     let runs = k === 0 ? 1 : 0;
     for (let i = 0; i < workerData.n; i++) {

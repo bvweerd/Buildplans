@@ -2,19 +2,11 @@
 // free and the machine stands on its four legs, so it does not roll or bounce. The low rails have no legs under the motor then:
 // lifting the handles brings that end down.
 import { cartAxle, cartWheels, WHEEL_R } from '../../../blocks/cartWheels.js';
+import { balance, liftAtGrip } from '../../../blocks/moving.js';
 import { E_STEEL, FY } from '../../../core/steel.js';
-import { volume } from '../../../core/geo.js';
-import { everyShapes, isWood } from '../../../core/model.js';
 import { GRAVITY, LEG, LOW, RAIL, YI } from './sizes.js';
 
 const GAP = 15, D = 20, YW = YI + RAIL + 55, REACH = 400;   // wheel above the ground; axle; middle of a wheel; handle beyond the rails
-
-/** Weight (kg) of what is modelled and its middle along x. */
-function mass(b) {
-  let m = 0, mx = 0;
-  for (const d of everyShapes(b)) { const kg = isWood(d) ? volume(d) * 1e-9 * b.cat.density(d.group) : d.kg ?? 0; m += kg; mx += kg * d.middle[0]; }
-  return { m, x: mx / m };
-}
 
 export function movable({ b, A, s }) {
   const xa = s.XF - RAIL / 2, za = WHEEL_R + GAP, z0 = LOW + 95, zh = s.midRail + 25;
@@ -30,7 +22,7 @@ export function movable({ b, A, s }) {
   cartAxle(b, { xa, z: za, d: D, half: YW + 60 });
   b.article('cartAxle20', 1, `cut to ${2 * YW + 140} mm`);
   // fans, bearings and controls (15 kg) are not in the model: count them in the middle
-  const { m, x } = mass(b), kg = m + 15, arm = s.XF + REACH - 75, lift = (kg * (xa - (x * m) / kg)) / (xa + arm), axle = (kg - lift) * GRAVITY;
+  const m = balance(b, { extra: [{ kg: 15, at: [0, 0, 0] }] }), kg = m.kg, lift = liftAtGrip(m, { axle: xa, grip: 75 - s.XF - REACH }), axle = (kg - lift) * GRAVITY;
   b.bending({ name: `Steel axle Ø${D} (moving over a bump)`, L: YW - 40 - YI, t: D, w: D, round: true, P: (axle / 2) * 1.5, kind: 'cantilever', E: E_STEEL, fmd: FY.S235, limit: 50 });
   b.bending({ name: 'Lifting handle', L: REACH - 75, t: 45, w: 45, P: (lift / 2) * GRAVITY * 1.5, kind: 'cantilever' });
   b.bending({ name: 'Low rails with the motor', L: s.xm - s.legX, t: 95, w: 45, n: 2, P: 40 * GRAVITY, kind: 'cantilever', duration: 'long' });
