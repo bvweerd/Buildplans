@@ -38,6 +38,8 @@ groups:
       - {size: 8x50,  certainty: medium, grade: S235, lengths: [1000, 2000, 3000], price_per_m: 95}
       - {size: 5x100, certainty: medium, grade: S235, lengths: [1000, 2000, 3000], price_per_m: 130}
       - {size: 10x100, certainty: medium, grade: S235, lengths: [1000, 2000, 3000], price_per_m: 230}
+      - {size: 10x50, certainty: medium, grade: S235, lengths: [1000, 2000, 3000], price_per_m: 120}
+      - {size: 16x25, certainty: medium, grade: S235, lengths: [1000, 2000, 3000], price_per_m: 95}
 
   steelRod:
     name: Round steel bar
@@ -65,3 +67,24 @@ groups:
     colour: "#565d64"
     sectionList:
       - {size: 8x240, certainty: medium, grade: S235, lengths: [240, 430], price_per_m: 900}
+      # thick plates of the log splitter, about 60 kr/kg cut to shape
+      - {size: 10x80,  certainty: medium, grade: S235, lengths: [250, 500, 1000], price_per_m: 380}
+      - {size: 10x170, certainty: medium, grade: S235, lengths: [250, 500, 1000], price_per_m: 800}
+      - {size: 12x200, certainty: medium, grade: S235, lengths: [250, 500], price_per_m: 1130}
+      - {size: 15x160, certainty: medium, grade: S235, lengths: [300, 600, 1000], price_per_m: 1130}
+      - {size: 20x200, certainty: medium, grade: S235, lengths: [200, 400], price_per_m: 1880}
+      - {size: 20x220, certainty: medium, grade: S235, lengths: [360], price_per_m: 2070}
+
+  steelBeam:
+    name: Steel beam HEB, hot rolled
+    name_sv: Stålbalk HEB, S235JR, kapad på längd
+    material: steel
+    source: steel merchant (estimate, 35 kr/kg; Stalgrossen listed 37 kr/kg for HEA in 2024, builders paid 17–22 kr/kg)
+    outside: false
+    density_kg_m3: 7850
+    sawCut_mm: 0        # the merchant saws it to length
+    trimLoss_mm: 0
+    colour: "#3b4046"
+    sectionList:        # flange and web: thickness in mm
+      - {size: 140x140, flange: 12, web: 7, certainty: medium, grade: S235, lengths: [1650, 1850, 2050], price_per_m: 1180}
+      - {size: 160x160, flange: 13, web: 8, certainty: medium, grade: S235, lengths: [1650, 1850, 2050], price_per_m: 1490}

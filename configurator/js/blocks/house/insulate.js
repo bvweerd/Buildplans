@@ -16,20 +16,24 @@ function bays(c, A, name) {
   }
 }
 
-/** All insulation and membranes; ceiling: total thickness on and between the ties. */
-export function insulate(c, { floor = 0 } = {}) {
+/** All insulation and membranes; on and between the ties, or with `rafters` (wool thickness) between the rafters up to the ridge. */
+export function insulate(c, { floor = 0, rafters = 0 } = {}) {
   const { b, L, D, ws, tF, zV, zTop, openings } = c;
   for (const [name, A] of [['front', c.YFront], ['rear', c.YBack], ['left', c.ALeft], ['right', c.ARight]]) bays(c, A, name);
   const every = Object.values(openings).flat(), holes = every.reduce((t, o) => t + ((o.u1 - o.u0) * (o.z1 - o.z0)) / 1e6, 0);
   const wall = Math.max(1, (2 * (L + D) * (zTop - zV)) / 1e6 - holes), plan = ((L - 2 * (tF + ws)) * (D - 2 * (tF + ws))) / 1e6, m2 = (v) => Math.ceil(v * 1.05);
   b.article(`mineralWool${ws}`, m2(wall), 'walls, between the studs');
-  b.article('mineralWool145', m2(plan), 'ceiling, between the ties');
-  b.article('mineralWool195', m2(plan), 'ceiling, crosswise over the ties');
+  const gables = (c.yw - ws) ** 2 * c.ta * 2e-6, slope = plan / c.ca;
+  if (rafters) { b.article(`mineralWool${rafters}`, m2(slope), 'roof, between the rafters, 50 mm of air above it'); b.article(`mineralWool${ws}`, m2(gables), 'both gables'); } else {
+    b.article('mineralWool145', m2(plan), 'ceiling, between the ties');
+    b.article('mineralWool195', m2(plan), 'ceiling, crosswise over the ties');
+  }
   if (floor) b.article(`mineralWool${floor}`, m2(plan), 'floor, between the joists');
   b.article('windBarrier', m2(wall * 1.1 + (floor ? plan * 1.1 : 0)), 'outside of the studs, under the battens, overlaps taped');
-  b.article('vapourBarrier', Math.ceil(((wall + plan) * 1.15) / 67.5), 'warm side of walls and ceiling, overlaps taped, no holes');
+  b.article('vapourBarrier', Math.ceil(((wall + (rafters ? slope + gables : plan)) * 1.15) / 67.5), 'warm side of walls and ceiling, overlaps taped, no holes');
   b.article('mouseMesh', Math.ceil(((L + D) * 2 * 0.1) / 1000), 'strip along the lower edge of the ventilated gap');
-  const uW = mixed([ws], 0.15), uC = mixed([145, 195], 0.06), uF = floor ? mixed([floor], 0.1) : null;
-  b.infoLine('U-value of walls, ceiling and floor (estimate)', `walls ${nlU(uW)} · ceiling ${nlU(uC)}${uF ? ` · floor ${nlU(uF)}` : ''} W/m²K`);
-  return { uW, uC, uF };
+  const uW = mixed([ws], 0.15), uC = rafters ? mixed([rafters], 0.1) : mixed([145, 195], 0.06), uF = floor ? mixed([floor], 0.1) : null;
+  if (rafters) b.infoLine('U-value of walls, roof and floor (estimate)', `walls ${nlU(uW)} · roof ${nlU(uC)}${uF ? ` · floor ${nlU(uF)}` : ''} W/m²K`);
+  else b.infoLine('U-value of walls, ceiling and floor (estimate)', `walls ${nlU(uW)} · ceiling ${nlU(uC)}${uF ? ` · floor ${nlU(uF)}` : ''} W/m²K`);
+  return { uW, uC, uF, wall, plan, slope, gables };
 }

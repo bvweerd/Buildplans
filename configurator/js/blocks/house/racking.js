@@ -46,16 +46,18 @@ function sheet(c, A, [a, e], s, studs, timber) {
 
 /**
  * Braces every wall: `walls` = [{ name, A, u0, u1, open, wide }], wide = width of the building the wind blows against (mm), half of
- * it for this wall. A wall without openings gets crossed straps when those hold the wind, otherwise plywood.
+ * it for this wall. A wall without openings gets crossed straps when those hold the wind, otherwise plywood. c.sheets: plywood on
+ * every wall. Sets c.bracing: what each wall holds (kN).
  */
 export function brace(c, walls) {
   const { p, b, ts, ws, zV, zTop, zRidge } = c, qp = WIND_QP[p.wind] ?? 0.55, h = (zTop - zV - 50) / 1000, lines = [];
+  c.bracing = {};
   let m = 0, straps = 0;
   for (const { name, A, u0, u1, open, wide } of walls) {
     const F = (GAMMA.q * qp * CP.wall * (wide / 1000) * ((zTop - zV) / 2 + (zRidge - zTop))) / 2000;
     const L = (u1 - u0 - 40) / 1000, n = Math.max(1, Math.round(L / 3.2)), br = L / n, kap = (n * STRAP * br) / Math.hypot(br, h);
     let R = 0;
-    if (!open.length && kap >= F) {
+    if (!open.length && !c.sheets && kap >= F) {
       R = kap;
       for (let i = 0; i < n; i++) for (const [a, e] of [[i, i + 1], [i + 1, i]]) {
         const ua = u0 + 20 + a * br * 1000, ue = u0 + 20 + e * br * 1000, Ls = Math.hypot(br, h) * 1000;
@@ -69,6 +71,7 @@ export function brace(c, walls) {
       for (const q of list) sheet(c, A, q, s, studs, timber);
       lines.push([name, s]);
     }
+    c.bracing[name] = R;
     if (F > R) b.message('warning', template('Wind bracing: the wall {name} must take {F} kN, its bracing holds {kap} kN. Choose a smaller opening or fewer windows in that wall, or let the structural engineer add steel bracing.', { name, F: nl(F), kap: nl(R) }), 'wind.racking');
     b.infoLine(`Wind on wall ${name}`, `${nl(F)} kN, bracing holds ${nl(R)} kN (${!open.length && straps && R === kap ? 'crossed straps 40 × 2' : `plywood 12 mm, screws every ${lines.at(-1)?.[1]} mm along the edges`})`);
   }

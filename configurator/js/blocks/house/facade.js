@@ -65,6 +65,7 @@ function clothe(c, A, u0, u1, open, { facade = null, supports = [] } = {}) {
 /**
  * Upright battens 28 × 45 on the studs (ventilated gap behind the cladding of an insulated wall): on every full stud, beside and
  * above/below every opening and on the gable rails; `extra`: u of the corner studs of the neighbouring walls.
+ * c.battenFoot: height of the lowest screw above the end of the batten, when the floor frame is so low that it would hit the floorboards.
  */
 function battens(c, A, name, open, rails = [], extra = []) {
   const { b, ts, gap, zV, zTop, zC0, zU, yw, hS, ca, ta, Y } = c, ld = c.members.get(name), gable = rails.length > 0;
@@ -75,7 +76,7 @@ function battens(c, A, name, open, rails = [], extra = []) {
     const top = Math.max(...poly.map((q) => q[1]));
     A.part('Cladding batten', '28x45', poly.map(([u, z]) => [u, -gap, z]), [0, 1, 0], [0, 0, 1], { groups: ['batten'], length: top - z0, remark: 'upright on the stud, keeps the ventilated gap open' });
     const n = Math.max(2, Math.ceil((top - z0 - 160) / 500) + 1), e = Math.min(80, (top - z0) / 4);
-    for (let i = 0; i < n; i++) { const z = z0 + e + (i * (top - z0 - 2 * e)) / (n - 1); A.screw([u0 + ts / 2 + (i % 2 ? 7 : -7), -gap, z], [0, 1, 0], { through: gap, receive: 45, insertion: 42, type: 'structuralScrew5', label: 'batten–stud' }); }
+    for (let i = 0; i < n; i++) { const z = !i && c.battenFoot && z0 === zC0 ? z0 + c.battenFoot : z0 + e + (i * (top - z0 - 2 * e)) / (n - 1); A.screw([u0 + ts / 2 + (i % 2 ? 7 : -7), -gap, z], [0, 1, 0], { through: gap, receive: 45, insertion: 42, type: 'structuralScrew5', label: 'batten–stud' }); }
   };
   const top = gable ? zTop - 2 : zU(Y) - 2, full = new Set(ld.filter((m) => !m.h && m.z1 - m.z0 > (zTop - zV) * 0.8 && open.every((o) => m.u1 < o.u0 - 10 || m.u0 > o.u1 + 10)).map((m) => m.u0));
   for (const o of open) for (const u of [o.u0 - ts, o.u1, ...((o.jacks ?? 1) > 1 ? [o.u0 - 2 * ts, o.u1 + ts] : [])]) full.add(u);

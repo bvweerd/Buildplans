@@ -38,7 +38,7 @@ function spread(free, count, w, studs) {
 
 /** Overhang at which a door or gate leaf in the front wall still opens under the eaves. */
 function clearEaves(p, b, o) {
-  const high = Math.max(o.door?.wall === 'front' ? 2100 : 0, o.gate?.wall === 'front' && o.gate.kind === 'leaves' ? o.gate.height : 0) - (o.slab ? KERB : 0);
+  const high = Math.max(o.door?.wall === 'front' ? o.doorH ?? 2100 : 0, o.gate?.wall === 'front' && o.gate.kind === 'leaves' ? o.gate.height : 0) - (o.slab ? KERB : 0);
   if (high < 1000) return p.overhang;
   const most = Math.floor(((p.wallHeight - high - 15) / Math.tan(rad(p.roofPitch)) - TP - (o.gap ?? 0) - 22) / 10) * 10;
   if (p.overhang <= most) return p.overhang;
@@ -48,18 +48,19 @@ function clearEaves(p, b, o) {
 
 /**
  * The object `c` of the house blocks. `o`: { slab, ws, gap, qFloor, gate: { wall, width, height, kind } | null,
- * door: { wall, place } | null, windows: { front, rear, left, right } (numbers), lining }.
+ * door: { wall, place } | null, windows: { front, rear, left, right } (numbers), lining }. Fixed instead of worked out: floor (as
+ * floorSizes), zB0 (underside of the floor frame), nTop (top rails), hS (rafters), doorH (height of the door).
  */
 export function layout(p0, b, o) {
   const p = { ...p0, overhang: clearEaves(p0, b, o) };
   const L = p.length, D = p.depth, X = L / 2, Y = D / 2, { ws, gap = 0, slab = false } = o, tF = TP + gap;
-  const a = rad(p.roofPitch), ta = Math.tan(a), ca = Math.cos(a), sa = Math.sin(a), nTop = 2;
+  const a = rad(p.roofPitch), ta = Math.tan(a), ca = Math.cos(a), sa = Math.sin(a), nTop = o.nTop ?? 2;
   const snow = snowShape(p.roofPitch) * +p.snow, qRoof = snow + G_ROOF / ca;             // on plan, kN/m²
   const qWall = qRoof * 1e-3 * (Y + p.overhang) + 0.9e-3 * (p.wallHeight / 1000);        // roof and wall on an edge beam, N/mm
-  const F = floorSizes(D, o.qFloor ?? 2, qWall, o.minJoist), zB0 = 100;
+  const F = o.floor ?? floorSizes(D, o.qFloor ?? 2, qWall, o.minJoist), zB0 = o.zB0 ?? 100;
   const zV = slab ? SLAB + KERB : zB0 + F.hV + 28, zTop = zV + p.wallHeight, yw = Y - tF;
   const qRafter = rafterLoad({ sk: +p.snow, pitch: p.roofPitch, g: G_ROOF, spacing: 0.6 });
-  const hS = [145, 170, 195, 220].find((h) => h >= (Y / ca > 1700 ? 195 : 170) && fits(h, TS, Y / ca, (qRafter * ca * ca) / GAMMA.q)) ?? 220;
+  const hS = o.hS ?? [145, 170, 195, 220].find((h) => h >= (Y / ca > 1700 ? 195 : 170) && fits(h, TS, Y / ca, (qRafter * ca * ca) / GAMMA.q)) ?? 220;
   const zU = (y) => zTop + (yw - Math.abs(y)) * ta, zR = (y) => zU(y) + hS / ca;
   const group = (...g) => ({ groups: g });
   const c = {
@@ -91,8 +92,8 @@ function openings(c, o) {
     if (w > most) { w = gate.kind === 'sectional' ? 2500 : most; b.adjusted(`A door of ${gate.width} mm leaves too little wall beside it: ${w} mm used.`); }
     add(gate.wall, 'gate', gate.wall === 'front' ? e - 250 - w / 2 : 0, w, low, tops(gate.height), { gate: gate.kind });
   }
-  let dH = 2100;
-  if (room(tops(dH)) < 145) { dH = 2000; b.adjusted('Wall too low for a door of 2.1 m with its header: door height M20 used.'); }
+  let dH = o.doorH ?? 2100;
+  if (!o.doorH && room(tops(dH)) < 145) { dH = 2000; b.adjusted('Wall too low for a door of 2.1 m with its header: door height M20 used.'); }
   c.dH = dH;
   if (door) {
     const [a, e] = ends[door.wall], dB = +p.doorB * 100, k = dB / 2 + 2 * TS + 120, taken = c.openings[door.wall];
