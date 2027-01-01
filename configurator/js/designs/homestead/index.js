@@ -1,5 +1,6 @@
 // Designs for people who grow, keep and make their own food: animals, keeping and processing the harvest, water and warmth.
 import oilPress from './oilPress.js';
+import spinningWheel from './spinningWheel.js';
 import loom from './loom.js';
 import milkingStand from './milkingStand.js';
 import sheepHandling from './sheepHandling.js';
@@ -40,4 +41,4 @@ import batteryCabinet from './batteryCabinet.js';
 import compostToilet from './compostToilet.js';
 import rootCellar from './rootCellar.js';
 
-export const designs = [oilPress, milkingStand, sheepHandling, hayBox, jarShelf, wormBin, brooder, incubator, butcherTable, poultryTable, fruitPress, fruitMill, threshingBox, winnower, threshingMachine, grainDryer, grainMill, seedDrill, wheelHoe, butterChurn, rootCutter, uncappingTable, honeyExtractor, compostSieve, feedTrough, solarDryer, smoker, chickenTractor, pigHouse, rainTower, solarCollector, batteryCabinet, compostToilet, rootCellar, sandFilter, loom, grainDehuller, potatoFork, kindlingSplitter, horseStable];
+export const designs = [oilPress, milkingStand, sheepHandling, hayBox, jarShelf, wormBin, brooder, incubator, butcherTable, poultryTable, fruitPress, fruitMill, threshingBox, winnower, threshingMachine, grainDryer, grainMill, seedDrill, wheelHoe, butterChurn, rootCutter, uncappingTable, honeyExtractor, compostSieve, feedTrough, solarDryer, smoker, chickenTractor, pigHouse, rainTower, solarCollector, batteryCabinet, compostToilet, rootCellar, sandFilter, loom, spinningWheel, grainDehuller, potatoFork, kindlingSplitter, horseStable];
