@@ -47,7 +47,7 @@ export default {
       for (const e of end) {
         const xs = e > 0 ? x1 : x0;
         const [k0, k1] = cleatZ(z0, z1);
-        cornerBlock(A, { from: [xs - e * 45, yi - s * dk, k0], to: [xs, yi, k1], extra: dk < 45 ? { rip: dk, ripCuts: 1 } : {}, targets: [{ dir: [0, s, 0], thickness: t, label: `cleat–${name.toLowerCase()}` }, { dir: [e, 0, 0], thickness: 70, label: 'block–upright' }] });
+        cornerBlock(A, { from: [xs - e * 45, yi - s * dk, k0], to: [xs, yi, k1], extra: dk < 45 ? { rip: dk, ripCuts: 1 } : {}, targets: [{ dir: [0, s, 0], thickness: t, label: `cleat–${name.toLowerCase()}` }, { dir: [e, 0, 0], thickness: 70, label: 'block–upright', dry: true }] });
       }
     };
     const endGrain = (name, size, z0, z1, e) => {
@@ -84,7 +84,7 @@ function beds(p, b, ctx) {
       const { t } = parseSize('45x145');
       const ya = s > 0 ? ym + 70 - t : -ym - 70, yb = ya + t, yi = s > 0 ? ya : yb;
       b.block({ name: 'Side beam', section: '45x145', min: [-xm, ya, z0], max: [xm, yb, z1] });
-      for (const e of [1, -1]) cornerBlock(A, { from: [e * (xm - 45), yi - s * 25, z0], to: [e * xm, yi, kz], extra: { rip: 25, ripCuts: 1 }, targets: [{ dir: [0, s, 0], thickness: 45, label: 'block–side beam' }, { dir: [e, 0, 0], thickness: 70, label: 'block–upright' }] });
+      for (const e of [1, -1]) cornerBlock(A, { from: [e * (xm - 45), yi - s * 25, z0], to: [e * xm, yi, kz], extra: { rip: 25, ripCuts: 1 }, targets: [{ dir: [0, s, 0], thickness: 45, label: 'block–side beam' }, { dir: [e, 0, 0], thickness: 70, label: 'block–upright', dry: true }] });
       // slat rail between the corner blocks, from the inside against the side beam
       const yr0 = s > 0 ? yi - 45 : yi;
       b.block({ name: 'Slat rail', section: '45x45', min: [-(xm - 45), yr0, kz - 45], max: [xm - 45, yr0 + 45, kz] });
@@ -219,8 +219,8 @@ function strengthAndInfo(p, b, ctx) {
 
   b.step('Cut all parts (cut-list), sand and round over all edges (children\'s hands!). Varnish or oil preferably before assembly.');
   b.step('Glue and screw the corner blocks against the ends of the beams and guard rails (2 screws into the beam).');
-  b.step('Make the two end frames: 2 uprights + end beam(s) + end panel battens; screw the blocks into the uprights and the end panel boards from inside through the battens.');
-  b.step('Stand the end frames up and join them with the side beams (blocks in the uprights). Measure the diagonals. Screw the slat rails against the side beams.');
+  b.step('Make the two end frames: 2 uprights + end beam(s) + end panel battens; glue and screw the blocks into the uprights and the end panel boards from inside through the battens.');
+  b.step('Stand the end frames up and join them with the side beams: screw these blocks into the uprights without glue, so that the bed comes apart again for a move. Measure the diagonals. Screw the slat rails against the side beams.');
   b.step('Fit guard rails; on the ladder side they end at the ladder stiles. Screw the ladder stiles from inside through the side beam(s), rungs on the blocks.');
   b.step('Fix the slats from below through the slat rails. Anchor the bed to the wall with angle brackets.');
 }

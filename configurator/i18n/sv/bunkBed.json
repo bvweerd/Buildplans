@@ -29,7 +29,6 @@
 "across the width the end panels of both beds stiffen the frame":"på bredden gör båda sängarnas gavlar ramen styv",
 "in length and width":"på längden och bredden",
 "rung block":"kloss steg",
-"blocks in the uprights":"klossar i stolparna",
 "ladder opening {0} mm":"stegöppning {0} mm",
 "slat rails and slatted base":"ribbreglar och ribbotten",
 "slats at {0} mm":"ribbor på {0} mm",
@@ -60,4 +59,6 @@
 "ramp rung":"steglist",
 "Ramp rung":"Steglist",
 "guide rung":"stegpinne",
-"Guide rung":"Stegpinne"}
+"Guide rung":"Stegpinne",
+"Stand the end frames up and join them with the side beams: screw these blocks into the uprights without glue, so that the bed comes apart again for a move.":"Res gavelramarna och förbind dem med sidobalkarna: skruva dessa klossar i stolparna utan lim, så att sängen kan tas isär vid en flytt.",
+"glue and screw the blocks into the uprights and the end panel boards from inside through the battens.":"limma och skruva klossarna i stolparna och skruva gavelbrädorna inifrån genom läkten."}

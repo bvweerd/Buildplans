@@ -13,7 +13,7 @@ const MIN_WIDTH = 370;                                      // narrower: the cor
 const table = makeTable({
   id: 'desk', name: 'Desk with drawer unit', sv: 'Skrivbord med hurts', category: 'Living room',
   description: 'Desk with a glued solid top, a cable hole and an optional pedestal with drawers on the left or right.',
-  std: { length: 1400, width: 700, height: 740, overhang: 20, leg: '70x70', apron: '21x69', topType: 'glued', topSection: '21x118', topDirection: 'length' },
+  std: { length: 1400, width: 700, height: 740, overhang: 20, leg: '70x70', apron: '21x69', connection: 'brackets', topType: 'glued', topSection: '21x118', topDirection: 'length' },
   range: { length: [900, 2000], width: [550, 900], height: [680, 780] },
   heightHint: '720–750 for most people; the elbows level with the top', load: { P: 750, name: 'leaning with 75 kg' },
   na: deskExtras,

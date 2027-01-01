@@ -13,7 +13,7 @@ export const coffeeTable = makeTable({ // #43
 export const diningTable = makeTable({ // #61
   id: 'diningTable', name: 'Dining table', sv: 'Matbord', category: 'Kitchen & dining',
   description: 'Sturdy dining table with a glued top of 45 mm structural timber and a heavy apron.',
-  std: { length: 1800, width: 900, height: 750, overhang: 60, leg: '95x95', apron: '45x95', topType: 'glued', topSection: '45x145', topDirection: 'length' },
+  std: { length: 1800, width: 900, height: 750, overhang: 60, leg: '95x95', apron: '45x95', connection: 'brackets', topType: 'glued', topSection: '45x145', topDirection: 'length' },
   range: { length: [1000, 2700], width: [700, 1100], height: [700, 780] },
   maxOverhang: 150, load: { P: 1000, name: 'leaning / sitting on the edge' },
   info: (p, L) => [['Seats', `${2 * Math.max(1, Math.floor((L - 200) / 600)) + (p.width >= 850 ? 2 : 0)} people`]],

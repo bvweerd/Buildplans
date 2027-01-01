@@ -30,6 +30,15 @@ export function hardwareShape(b, e) {
   const heads = (list) => { for (const [u, v] of list) cylinder(b, 'screwHead', add(top, add(mul(as, u), mul(W, v))), n, 4, 0.8, '#777'); };
   if (id === 'footingAnchor40' || id === 'footingAnchor65') heads([[-l * 0.25, -w * 0.25], [-l * 0.25, w * 0.25], [l * 0.25, -w * 0.25], [l * 0.25, w * 0.25]]);
   if (id === 'bracket70' || id === 'bracket40') heads([[-l * 0.1, 0], [l * 0.25, 0]]);                       // leg: corner at u = −l/2
+  if (id === 'legBracket') {
+    // flanges along both aprons with their screws, and the two nuts on the hanger bolts
+    for (const s of [1, -1]) {
+      const along = norm(add(mul(as, s), n)), out = norm(sub(n, mul(as, s))), c = add(add(pos, mul(as, (s * l) / 2)), mul(along, 9));
+      smallBlock(b, 'flange', c, along, out, 18, w, t, '#a9adb0');
+      for (const v of [-20, 0, 20]) cylinder(b, 'screwHead', add(add(c, mul(out, t)), mul(W, v)), out, 4, 1.2, '#777');
+    }
+    for (const v of [-15, 15]) { cylinder(b, 'nut', add(top, mul(W, v)), n, 7.5, 6.5, '#c9ccce'); cylinder(b, 'hanger bolt', add(top, mul(W, v)), n, 4, 14, '#c9ccce'); }
+  }
   if (['hinge75', 'exteriorHinge', 'windowHinge'].includes(id)) heads([[-l * 0.3, 0], [0, 0], [l * 0.3, 0]]);
   if (id === 'strapHinge' || id === 'strapHinge300' || id === 'stableHinge') {
     // eye round the hook of the bolt in the post

@@ -267,13 +267,13 @@ export function pocket(A, { pos, dir, n = 2, dz = 20, label, through = 12, recei
 export function cornerBlock(A, { from, to, targets, name = 'Corner block', size = '45x45', remark = 'glue and screw', extra = {} }) {
   const k = A.block(name, size, from, to, { remark, ...extra });
   const lo = from.map((x, i) => Math.min(x, to[i])), hi = from.map((x, i) => Math.max(x, to[i]));
-  for (const { dir, thickness = 45, label } of targets) {
+  for (const { dir, thickness = 45, label, dry = false } of targets) {
     const as = dir.findIndex((x) => x !== 0), sgn = Math.sign(dir[as]);
     const through = hi[as] - lo[as], insertion = Math.max(10, Math.min(30, thickness - 7));
     const free = [0, 1, 2].filter((i) => i !== as), lang = hi[free[0]] - lo[free[0]] >= hi[free[1]] - lo[free[1]] ? free[0] : free[1];
     for (const f of [0.28, 0.72]) {
       const pos = [0, 1, 2].map((i) => (i === as ? (sgn > 0 ? lo[i] : hi[i]) : i === lang ? lo[i] + f * (hi[i] - lo[i]) : (lo[i] + hi[i]) / 2));
-      A.screw(pos, dir, { through, receive: thickness, insertion, type: through + insertion <= 60 ? 'woodScrew' : 'structuralScrew5', label: `${label} (corner block + glue)` });
+      A.screw(pos, dir, { through, receive: thickness, insertion, type: through + insertion <= 60 ? 'woodScrew' : 'structuralScrew5', label: dry ? `${label} (corner block without glue)` : `${label} (corner block + glue)` });
     }
   }
   A.b.glue(1);

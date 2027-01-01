@@ -61,10 +61,9 @@ function longSides(k) {
   A.block('Back beam', '45x120', [-Xo, Y, zBot], [Xo, Y + BT, zTop]);
   for (const s of [-1, 1]) {
     for (const du of [12, 33]) for (const z of [zBot + 25, zTop - 25 - (du > 20 ? 12 : 0)]) {
-      A.screw([s * (X - du), -Y + 70, z], [0, -1, 0], { through: 70, receive: BT, insertion: 30, type: 'structuralScrew6', label: 'front leg–front beam (from inside, + glue)' });
-      A.screw([s * (X - du), Y + BT + 70, z + 6], [0, -1, 0], { through: 70, receive: BT, insertion: 30, type: 'structuralScrew6', label: 'back leg–back beam (from behind, + glue)' });
+      A.screw([s * (X - du), -Y + 70, z], [0, -1, 0], { through: 70, receive: BT, insertion: 30, type: 'structuralScrew6', label: 'front leg–front beam (from inside, no glue)' });
+      A.screw([s * (X - du), Y + BT + 70, z + 6], [0, -1, 0], { through: 70, receive: BT, insertion: 30, type: 'structuralScrew6', label: 'back leg–back beam (from behind, no glue)' });
     }
-    b.glue(2);
   }
   for (const [y0, x, face, dir] of /** @type {[number, number, number, number][]} */ ([[-Y, X - 45, -Y + RAIL, -1], [Y - RAIL, X, Y - RAIL, 1]])) {
     A.block('Slat rail', '45x45', [-x, y0, zRail - RAIL], [x, y0 + RAIL, zRail]);
@@ -93,7 +92,7 @@ function back(k) {
   const { b, A, X, Y, zTop, zBot, Hb } = k, y = Y + BT, v = y - T;
   b.begin('Back', 'middle leg, horizontal boards screwed from behind through the legs, capping board dowelled on top');
   A.block('Middle back leg', '45x70', [-22.5, y, 0], [22.5, y + 70, Hb - T]);
-  for (const z of [zBot + 30, zTop - 30]) for (const dx of [-10, 10]) A.screw([dx, y + 70, z + dx / 2], [0, -1, 0], { through: 70, receive: BT, insertion: 30, type: 'structuralScrew6', label: 'back leg–back beam (from behind, + glue)' });
+  for (const z of [zBot + 30, zTop - 30]) for (const dx of [-10, 10]) A.screw([dx, y + 70, z + dx / 2], [0, -1, 0], { through: 70, receive: BT, insertion: 30, type: 'structuralScrew6', label: 'back leg–back beam (from behind, no glue)' });
   for (const q of distribution(zTop, Hb - T, 95, 3, 'equal')) {
     A.block('Back board', '21x95', [-X, v, q.a0], [X, y, q.a1], { rip: q.rip, ripCuts: q.rip ? 1 : 0, visible: 'front', remark: 'round over the front edges' });
     for (const x of [-X + 22.5, 0, X - 22.5]) for (const f of [0.25, 0.75]) A.screw([x, y + 45, q.a0 + f * (q.a1 - q.a0)], [0, -1, 0], { through: 45, receive: T, insertion: 15, type: 'woodScrew', label: 'back leg–back board (from behind)' });
@@ -162,7 +161,7 @@ function finish(k) {
   if (drawer) b.infoLine('Drawers', `${p.drawers}: ${drawer.L} × ${drawer.D} × ${drawer.Ht} mm, on castors`);
   b.step('Cut legs, beams, slat rails, slats and boards to length (cut-list). Sand everything and round over every edge you can touch.');
   b.step('Make two end frames: front leg, back leg and end beam, glued and screwed from inside the leg.');
-  b.step('Stand the end frames up and fix the front and back beam: glue, and screw from inside through the legs. Check the diagonals.');
+  b.step('Stand the end frames up and screw the front and back beam on from inside through the legs, without glue: then the daybed comes apart for a move. Check the diagonals.');
   b.step('Glue and screw the slat rails inside the beams, then screw the slats down with equal gaps.');
   b.step('Screw the back boards from behind to the three back legs, the arm boards from inside to the legs, and dowel the capping boards and armrests on top.');
   if (drawer) b.step('Build the drawers, screw the castors under their end cleats and roll them in under the front beam.');

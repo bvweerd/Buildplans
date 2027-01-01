@@ -32,7 +32,7 @@ export function makeTable(preset) {
     ...(outside ? [speciesParameter(MATERIAL_OUTSIDE)] : []),
     { id: 'leg', label: 'Legs', group: 'Material', type: 'choice', defaultValue: s.leg ?? (outside ? '70x70' : '45x45'), options: opt(outside ? ['70x70', '95x95'] : ['45x45', '45x70', '70x70', '95x95']) },
     { id: 'apron', label: 'Apron (edge rail)', group: 'Material', type: 'choice', defaultValue: s.apron ?? (outside ? '45x95' : '21x69'), options: opt(aprons) },
-    ...(!outside && !preset.noneDowels ? [{ id: 'connection', label: 'Apron to the leg', group: 'Material', type: 'choice', defaultValue: 'cleats', options: [{ value: 'cleats', label: 'corner blocks (glued and screwed)' }, { value: 'dowels', label: 'dowels + glue (no blocks; apron ≥ 69 high)' }], hint: 'dowels: tighter from inside, but the glue must hold it – indoors only' }] : []),
+    ...(!outside && !preset.noneDowels ? [{ id: 'connection', label: 'Apron to the leg', group: 'Material', type: 'choice', defaultValue: s.connection ?? 'cleats', options: [{ value: 'brackets', label: 'steel corner brackets (legs come off; leg ≥ 70, apron ≥ 69 high)' }, { value: 'cleats', label: 'corner blocks (glued and screwed)' }, { value: 'dowels', label: 'dowels + glue (no blocks; apron ≥ 69 high)' }], hint: 'dowels: tighter from inside, but the glue must hold it – indoors only' }] : []),
     { id: 'lowerBoard', label: preset.lowerBoardLabel ?? 'Lower shelf', group: 'Options', type: 'tick', defaultValue: !!s.lowerBoard },
     ...(outside ? [fixMatParameter('stainless_a2')] : []),
     finishParameter(s.finish ?? (outside ? 'woodOil' : 'furnitureOil')),
@@ -62,6 +62,7 @@ function buildTable(p, b, preset) {
       p = { ...p, leg: fresh };
     }
   }
+  const brackets = !outside && p.connection === 'brackets' && bracketsFit(p, b);
   const { t: tp, w: wp } = parseSize(p.leg);
   const { t: tz, w: wz } = parseSize(p.apron);
   const ov = p.overhang, H = p.height;
@@ -70,7 +71,7 @@ function buildTable(p, b, preset) {
   const heavy = tz >= 40;
 
   const nTop0 = b.parts.length;
-  const k = { H, outside, dowels, nTop0, ov, recess, tp, tt, tz, wp, wz, heavy };
+  const k = { H, outside, dowels, brackets, nTop0, ov, recess, tp, tt, tz, wp, wz, heavy };
   const topOut = topMaking(p, b, preset, k);
   if (!topOut) return;
   Object.assign(k, topOut);
@@ -82,9 +83,32 @@ function buildTable(p, b, preset) {
   strengthAndInfo(p, b, preset, k);
 }
 
+const BRACKET = { h: 60, flange: 18, t: 2.5 };               // steel corner bracket between two aprons, with two hanger bolts in the leg
+
+/** The bracket stands diagonally between the aprons against the corner of the leg: that corner has to stick out 30 to 60 mm. */
+function bracketsFit(p, b) {
+  const leg = parseSize(p.leg), apron = parseSize(p.apron);
+  const out = leg.t - apron.t - Math.max(0, Math.min(5, leg.t - apron.t));
+  // room between two brackets for a corner cleat under the top
+  const free = Math.min(p.length, p.width) - 2 * p.overhang - 2 * leg.t - 2 * BRACKET.flange;
+  const why = p.lowerBoard ? 'The lower shelf ties the legs together' : leg.t !== leg.w || out < 30 || out > 60 ? `Leg ${p.leg} does not fit a corner bracket (square, 70 or 95 mm)` : apron.w < 69 ? `Apron ${p.apron} is too low for a corner bracket (≥ 69 mm needed)` : free < 250 ? 'Too little room between the legs for corner brackets' : '';
+  if (why) b.adjusted(`${why}: corner blocks used.`);
+  return !why;
+}
+
+/** A steel bracket in every corner, screwed to both aprons; two hanger bolts through it pull the leg against the ends of the aprons. */
+function legBrackets(b, { xo, yo, px, py, tz, recess, hp }) {
+  const out = px - tz - recess, q = Math.SQRT1_2, z = hp - 5 - BRACKET.h / 2;
+  for (const sx of [1, -1]) for (const sy of [1, -1]) {
+    const n = [-sx * q, -sy * q, 0], c = [sx * (xo - px), sy * (yo - py), z];
+    b.hardware({ id: 'legBracket', pos: [c[0] + 2 * n[0], c[1] + 2 * n[1], z], n, as: [-sx * q, sy * q, 0], size: [2 * out * Math.SQRT2 - 2, BRACKET.h, BRACKET.t], colour: '#a9adb0', label: 'corner bracket for a table leg', explanation: 'with 2 hanger bolts M8 × 80, washers, nuts and screws 4 × 16' });
+    for (const d of [-15, 15]) b.hole({ pos: [c[0], c[1], z + d], dir: [sx, sy, 0], d: 6, L: 50, label: 'hole Ø6 for a hanger bolt M8, square to the planed corner' });
+  }
+}
+
 /** Top: loose or glued boards or a sheet; the outer board reaches onto the corner cleat. null when it does not fit. */
 function topMaking(p, b, preset, k) {
-  const { H, outside, dowels, ov, recess, tp, tt, tz, wp, wz } = k;
+  const { H, outside, dowels, brackets, ov, recess, tp, tt, tz, wp, wz } = k;
   const reach = tt <= 28 ? recess + tz + Math.min(24, (outside ? CORNER_CLEAT.outside : CORNER_CLEAT.inside).b) : recess + tz / 2 + 15;
   const top = buildTop(b, p, { x0: -p.length / 2, x1: p.length / 2, y0: -p.width / 2, y1: p.width / 2, z: H - tt, outside, name: preset.sitting ? 'Seat board' : 'Top board', overhang: p.overhang + reach - 30 });
   const nTop1 = b.parts.length;
@@ -95,6 +119,10 @@ function topMaking(p, b, preset, k) {
     // the outer board also has to land on the corner cleat (≥ 21 mm), so it can be fixed from below with short screws – not only on the apron
     // (the screw would then go 120 mm through the apron)
     const maxOv = Math.max(0, Math.floor(wpl - reach));
+    if (tt <= 28 && wpl < recess + tz + 18) {                // 18: middle of the cleat plus the edge distance of a screw
+      b.message('error', `The outermost board is only ${Math.round(wpl)} mm wide and does not reach the corner cleat beside the apron: change the size of the top a little or choose a thinner apron.`);
+      b.abort(); return null;
+    }
     if (top.direction === 'width' && ovX > maxOv) { ovX = maxOv; b.adjusted(`Overhang at the short sides limited to ${maxOv} mm, so that the outermost board rests ${tt <= 28 ? 'on the corner cleat beside the apron' : 'on the apron'}.`); }
     if (top.direction === 'length' && ov > maxOv) { ovY = maxOv; b.adjusted(`Overhang at the long sides limited to ${maxOv} mm, so that the outermost board rests ${tt <= 28 ? 'on the corner cleat beside the apron' : 'on the apron'}.`); }
   }
@@ -121,9 +149,11 @@ function topMaking(p, b, preset, k) {
   }
 
   const lx = 2 * xo - 2 * px, ly = 2 * yo - 2 * py;
-  const cleatText = (withTop) => (dowels && withTop ? `2 dowels + glue per end in the leg${withTop ? ' + corner cleat under the top' : ''}` : `corner blocks on the inside${withTop ? ' + corner cleat under the top' : ''} (glue and screw)`);
+  const cleatText = (withTop) => (brackets ? 'steel bracket in every corner + corner cleat under the top' : dowels && withTop ? `2 dowels + glue per end in the leg${withTop ? ' + corner cleat under the top' : ''}` : `corner blocks on the inside${withTop ? ' + corner cleat under the top' : ''} (glue and screw)`);
   const crossX = crossPositions(b, p, preset.load?.P ?? 500, top, xo);
-  return { B, L, top, hp, cleatText, lx, ly, nTop1, legs, px, py, xo, yo, crossX };
+  // the corner cleats under the top stop short of the brackets
+  const clear = brackets ? px - recess - tz + BRACKET.flange + 7 : 0;
+  return { clear, B, L, top, hp, cleatText, lx, ly, nTop1, legs, px, py, xo, yo, crossX };
 }
 
 /** Loose boards lengthwise only lie on the two short aprons, and nothing ties them together: whoever leans on one board pushes down that
@@ -156,7 +186,7 @@ function crossRails(p, b, k, sitting) {
 
 /** Joints apron–leg (dowels or corner blocks) and the side frame. */
 function connections(p, b, preset, k) {
-  const { top, outside, dowels, cleatText, lx, ly, px, py, tt, xo, yo, crossX } = k;
+  const { top, outside, dowels, brackets, clear, cleatText, lx, ly, px, py, tt, xo, yo, crossX } = k;
   const dowelCounter = { n: 0 };
   const dowelConnection = (long, e, surface, mid, z0, w, t) => {
     const d = t <= 22 ? 8 : 10, Ld = t <= 22 ? 50 : 60, jump = d + 8;
@@ -194,7 +224,7 @@ function connections(p, b, preset, k) {
       if (!long) b.block({ name: name + ' short', section: size, min: [x0, -ly / 2, z0], max: [x0 + t, ly / 2, z0 + w], remark: cleatText(withTop) });
       const yIn = s > 0 ? y0 : y0 + t, xIn = s > 0 ? x0 : x0 + t;
       const kdY = Math.min(45, py - t - recess), kdX = Math.min(45, px - t - recess);
-      for (const e of [1, -1]) {
+      if (!brackets) for (const e of [1, -1]) {
         if (dowels && withTop) { dowelConnection(long, e, long ? lx / 2 : ly / 2, long ? y0 + t / 2 : x0 + t / 2, z0, w, t); continue; }
         if (long) {
           cleat([e * (lx / 2 - 45), yIn - s * kdY, z0], [e * lx / 2, yIn, zk],
@@ -224,9 +254,10 @@ function connections(p, b, preset, k) {
         // the corner cleats come after the long aprons: they run from leg to leg over the corner blocks
         if (long && lx >= 40) {
           // in pieces when cross rails stand between the long aprons
-          const cuts = [-lx / 2, ...crossX.flatMap((c) => [c - t / 2, c + t / 2]), lx / 2];
+          const cuts = [-lx / 2 + clear, ...crossX.flatMap((c) => [c - t / 2, c + t / 2]), lx / 2 - clear];
           for (let i = 0; i < cuts.length; i += 2) {
             const u0 = cuts[i], u1 = cuts[i + 1], mid = (u0 + u1) / 2;
+            if (u1 - u0 < 40) continue;
             const hb = cornerCleat(A, { name: 'Apron corner cleat', u0, u1, v: yIn, side: -s, z: z0 + w, outside, receive: t, label: 'corner cleat–apron (+ glue)' });
             const yk = yIn - s * HB.b / 2;
             bRects.push([[u0, Math.min(yIn, yIn - s * HB.b)], [u1, Math.max(yIn, yIn - s * HB.b)]]);
@@ -234,7 +265,7 @@ function connections(p, b, preset, k) {
           }
         }
         // the short cleat stops against the long cleats when those reach over the short apron (thin leg)
-        const hy = px < recess + t + HB.b ? Math.min(ly / 2, yo - recess - t - HB.b) : ly / 2;
+        const hy = Math.min(ly / 2 - clear, px < recess + t + HB.b ? yo - recess - t - HB.b : ly / 2);
         if (long && 2 * hy >= 40) {
           const hb = cornerCleat(axes(b, { u: [0, 1, 0], v: [1, 0, 0] }), { name: 'Short apron corner cleat', u0: -hy, u1: hy, v: xIn, side: -s, z: z0 + w, outside, receive: t, label: 'corner cleat–apron (+ glue)' });
           const xk = xIn - s * HB.b / 2;
@@ -250,11 +281,21 @@ function connections(p, b, preset, k) {
 
 /** Bottom rail, the two side frames and the long aprons. */
 function frames(p, b, preset, k) {
-  const { outside, dowelCounter, dowels, hp, legs, tz, wz, apron, heavy } = k;
+  const { outside, dowelCounter, dowels, brackets, hp, legs, tz, wz, apron, heavy } = k;
   const railLower = heavy ? '45x45' : '21x43', lathLower = outside ? '28x120' : heavy ? '22x145' : '21x95';
   const zrLower = Math.min(preset.lowerBoardHeight ?? 120, hp * 0.25);
   const withLower = p.lowerBoard && zrLower + parseSize(railLower).w + parseSize(lathLower).t <= hp - wz - 40;
   if (p.lowerBoard && !withLower) b.message('warning', 'No room for a lower shelf under the apron (too low) – omitted.');
+  if (brackets) {
+    // the aprons and brackets make a frame under the top; the legs come last and come off again
+    b.begin('Apron frame', 'two short and two long aprons joined by a steel bracket in every corner', { perKind: true });
+    for (const sx of [1, -1]) apron(hp - wz, p.apron, 'Apron', true, sx);
+    apron(hp - wz, p.apron, 'Apron', true, 'long');
+    legBrackets(b, k);
+    b.end();
+    for (const sx of [1, -1]) legs(sx);
+    return { lathLower, withLower, railLower, zrLower };
+  }
   // first the two side frames (2 legs + short apron [+ short bottom rail] with corner blocks), then the long aprons
   for (const sx of [1, -1]) {
     b.begin('Side frame', `2 legs + short apron${withLower ? ' + short lower rail' : ''}, ${dowels ? 'apron with dowels + glue' + (withLower ? ', lower rail with corner blocks' : '') : 'corner blocks glued and screwed'}`);
@@ -347,7 +388,7 @@ function lowerBoard(p, b, preset, k) {
 
 /** Strength, sizes, info and steps. */
 function strengthAndInfo(p, b, preset, k) {
-  const { B, H, L, top, outside, dowels, hp, lx, px, py, recess, tt, tz, wz, xo, yo, crossX } = k;
+  const { B, H, L, top, outside, dowels, brackets, hp, lx, px, py, recess, tt, tz, wz, xo, yo, crossX } = k;
   if (preset.handHole && p.handHole && top.type !== 'sheet') {
     // hand hole in the seat: 2 holes Ø30 (70 centres), saw out between them, in one board, with free space below for the hand (not above an apron
     // or block)
@@ -384,6 +425,18 @@ function strengthAndInfo(p, b, preset, k) {
   if (preset.info) for (const [k, v] of preset.info(p, L, B)) b.infoLine(k, v);
 
   b.step('Cut legs, apron and (if chosen) lower rails and slats according to the cut list. Sand everything before assembly (K120).');
+  const crossText = `Glue and screw the cross rail${crossX.length > 1 ? 's' : ''} between the long aprons with a corner block at each end, top flush, and the corner cleat against ${crossX.length > 1 ? 'them: they tie' : 'it: it ties'} the loose boards together, so that no board sags on its own.`;
+  const turned = `Lay the ${preset.sitting ? 'seat surface' : 'sheet'} with the good side down on a blanket, put the underframe upside down on it, centre it and screw it from below through the corner cleats (with a glued top, make the holes in the cleats oval across the grain, so that the top can move).`;
+  if (brackets) {
+    b.step('Saw the corner cleats (pine 21 × 33) and glue and screw them along the aprons, top flush; they stop short of the brackets.');
+    b.step('Lay the aprons upside down on a flat floor round four scraps of leg and screw a bracket into every corner, 5 mm below the top edge. Check that the diagonals are equal.');
+    if (crossX.length) b.step(crossText);
+    b.step(turned);
+    b.step('Plane the inner corner of every leg flat over the height of the bracket, 12 mm wide. Mark the holes through your own bracket, drill them Ø6 and 50 mm deep, square to that flat, and turn the hanger bolts in with two nuts locked against each other.');
+    b.step('Put the legs in the corners with the bolts through the brackets and tighten the nuts: the legs are pulled against the aprons. Tighten them again after the first winter.');
+    b.step('Finish according to the finishing list.');
+    return;
+  }
   if (dowels) {
     const dd = tz <= 22 ? 8 : 10, Ld = tz <= 22 ? 50 : 60;
     b.step(`Saw the corner cleats (pine 21 × 33, from leg to leg)${p.lowerBoard ? ' and the corner blocks for the bottom rails' : ''}. Drill the dowel holes Ø${dd} with a dowel jig or centre points, ${Ld / 2 + 2} mm deep in the end grain of the apron and in the leg; those of the short and the long apron are ${dd + 8} mm apart in height, so that they do not meet in the leg.`);
@@ -393,8 +446,8 @@ function strengthAndInfo(p, b, preset, k) {
     b.step(`Make two side frames: 2 legs + short apron (+ short lower rail), apron ${recess} mm back from the outside of the leg (spacer block). Glue and screw a corner block on the inside of each corner: 2 screws into the apron, 2 into the leg.`);
   }
   b.step('Join both side frames with the long aprons. Check for square (equal diagonals) before the glue sets.');
-  if (crossX.length) b.step(`Glue and screw the cross rail${crossX.length > 1 ? 's' : ''} between the long aprons with a corner block at each end, top flush, and the corner cleat against ${crossX.length > 1 ? 'them: they tie' : 'it: it ties'} the loose boards together, so that no board sags on its own.`);
+  if (crossX.length) b.step(crossText);
   if (p.lowerBoard) b.step('Screw the lower shelf slats on from below through the lower rails (pre-drill).');
-  b.step(`Lay the ${preset.sitting ? 'seat surface' : 'sheet'} with the good side down on a blanket, put the underframe upside down on it, centre it and screw it from below through the corner cleats (with a glued top, make the holes in the cleats oval across the grain, so that the top can move).`);
+  b.step(turned);
   b.step('Finish according to the finishing list.');
 }

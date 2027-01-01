@@ -83,7 +83,6 @@
 "under the knee braces":"onder de korbelen",
 "under the rear beam":"onder de achterbalk",
 "Uplift: the wind blows in at the open front and lifts the roof with up to {U} kN per post. Post bases, brackets and base plates on the footings hold it down: fill the holes with the base plate at the bottom and ram the soil on it in layers. A loose tube of concrete is too light ({kg} kg needed).":"Opwaaien: de wind blaast de open voorkant in en tilt het dak op met tot {U} kN per paal. Paalvoeten, hoekijzers en voetplaten onder de poeren houden het tegen: vul de gaten met de voetplaat onderin en stamp de grond er in lagen op. Een losse betonbuis is te licht ({kg} kg nodig).",
-"wide and {0} mm high":"breed en {0} mm hoog",
 "with this snow load a header of {0} × {1} × {2} mm does not span further.":"bij deze sneeuwlast overspant een overligger van {0} × {1} × {2} mm niet meer.",
 "Footings below the frost line":"Poeren onder de vorstgrens",
 "on the rafter ends":"op de spantkoppen",
@@ -111,6 +110,5 @@
 "rails on the outside":"regels aan de buitenkant",
 "against the end rafter":"tegen de buitenste dakspar",
 "slot {0} × {1} in the beam":"sleuf {0} × {1} in de balk",
-"wide and {0} deep":"breed en {0} diep",
 "No petrol engine":"Geen benzinemotor",
 "Height of the opening":"Hoogte van de opening"}

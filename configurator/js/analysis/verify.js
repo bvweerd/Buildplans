@@ -328,6 +328,8 @@ function fixedAndLong(res, k) {
     for (const g of res.model.holes ?? []) pad(g.pos, g.dir, g.L ?? 0);
     for (const [p1, p2] of res.model.glueLineLines ?? []) { const d = sub(p2, p1), L = len(d); for (let k = 0; k <= L; k += 3) mark(add(p1, mul(d, k / (L || 1))), 3); }
     for (const w of res.model.welds ?? []) for (const t of [0.1, 0.5, 0.9]) mark(add(w.p1, mul(sub(w.p2, w.p1), t)), 1.5);
+    // a leg bracket is screwed with both ends to the aprons, and its bolts are holes in the leg
+    for (const h of res.model.hardwareItems ?? []) if (h.id === 'legBracket') for (const s of [1, -1]) pad(h.pos, mul(h.as, s), h.size[0] / 2 + 6);
     // a bent lamination (continuationFrom: shapes of one piece) is fixed when one of its shapes is
     for (const d of parts) if (d.continuationFrom && fixed.has(d)) fixed.add(/** @type {any} */ (d.continuationFrom));
     for (const d of parts) if (d.continuationFrom && fixed.has(/** @type {any} */ (d.continuationFrom))) fixed.add(d);

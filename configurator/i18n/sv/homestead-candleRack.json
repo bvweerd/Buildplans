@@ -2,7 +2,6 @@
 "kg pots/books":"kg krukor/böcker",
 "Screw a block between every two rafters on the door beam and staple insect mesh over the slit above it.":"Skruva en kortling mellan varje par sparrar på dörrbalken och häfta insektsnät över springan ovanför.",
 "Screw a block between every two rafters on the door beam and the back rail and staple insect mesh over the slit above it.":"Skruva en kortling mellan varje par sparrar på dörrbalken och på bakregeln och häfta insektsnät över springan ovanför.",
-"wide and {0} mm high":"bred och {0} mm hög",
 "thickness of the bar":"skenans tjocklek",
 "Strength: Shelf ({0} kg pots/books) deflects {1} mm at {2} kg (comfort limit {3} mm) – feels springy. Thicker wood or a shorter span helps.":"Hållfasthet: Hyllplan ({0} kg krukor/böcker) böjer ned {1} mm vid {2} kg (komfortgräns {3} mm) – känns fjädrande. Tjockare virke eller kortare spännvidd hjälper.",
 "slats screwed on from below":"ribbor skruvade underifrån",
@@ -79,5 +78,4 @@
 "Shelves in the curing rack":"Hyllor i torkstället",
 "the whole row goes into the pot at once":"hela raden doppas på en gång",
 "Thickness of a bar of soap":"Tvålens tjocklek",
-"your pot has to be about {0} mm deeper":"kärlet måste vara ungefär {0} mm djupare",
-"wide and {0} deep":"bred och {0} djup"}
+"your pot has to be about {0} mm deeper":"kärlet måste vara ungefär {0} mm djupare"}

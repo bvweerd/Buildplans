@@ -556,7 +556,7 @@ export const NEEDS = {
   "barStool.js": [145,5,21,51,78,17],
   "batBox.js": [17,51,59,5],
   "bathroomVanity.js": [88,51,5,17],
-  "bedFrame.js": [17,5,51],
+  "bedFrame.js": [21,17,5,51],
   "beeShelter.js": [5,51,52,68,69,85,17,11,59,6,72],
   "beehive.js": [5,51,59,17],
   "binStore.js": [5,51,46,20,17,11,82,40],

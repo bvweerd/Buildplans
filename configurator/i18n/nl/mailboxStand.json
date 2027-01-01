@@ -1,6 +1,5 @@
 {"frame {0} × {1} with the opening":"frame {0} × {1} met de opening",
 "lower corners bevelled {0}°":"onderhoeken afgeschuind {0}°",
-"wide and {0} mm high":"breed en {0} mm hoog",
 "{0}–{1} cm above the ground":"{0}–{1} cm boven de grond",
 "A mailbox of at least {0} mm high, {1} mm wide and {2} mm deep takes a large letter flat":"In een brievenbus van minstens {0} mm hoog, {1} mm breed en {2} mm diep past een grote brief zonder vouwen",
 "Add name and address.":"Zet naam en adres erop.",
@@ -28,5 +27,4 @@
 "PostNord":"PostNord",
 "Trafikverket":"Trafikverket",
 "with the anchor rod in the wet concrete footing":"met de ankerstaaf in de natte betonpoer",
-"level in both directions":"waterpas in beide richtingen",
-"wide and {0} deep":"breed en {0} diep"}
+"level in both directions":"waterpas in beide richtingen"}
