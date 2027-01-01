@@ -111,6 +111,7 @@ hardware:   # Byggmax 2026-11-30 (krok-och-ogla, katting, vinkeljarn); "från" p
   footballBearings: {name: "Set of 16 plain bearings for 16 mm rods, with rubber buffers and washers", name_sv: "Glidlager 16 st till 16 mm stång, med gummibuffertar och brickor", price_st: 400, remark: "estimate from loose prices: buffers 10-22 EUR a set (2026-12)"}
   footballHandles: {name: "Set of 8 handles and end caps for 16 mm rods, with six balls", name_sv: "Handtag och ändskydd 8 st till 16 mm stång, med sex bollar", price_st: 260, remark: "handles 12.50-21 EUR for 8 (2026-12), balls estimated"}
   adjustFoot: {name: "Levelling foot M8 with drive-in nut, each", name_sv: "Ställfot M8 med islagsmutter", price_st: 29, remark: "estimate 2027-01-01"}
+  handrail45: {name: "Round pine handrail Ø43–45 mm, 2.4 m (six batons of 300 mm)", name_sv: "Ledstång furu rund 43–45 mm, 2,4 m", price_st: 229, remark: "estimate 2027-01-01 (DIY store)"}
   slide120: {name: "Slide 2.2 m for a platform of 1200 mm, ± 490 mm wide", name_sv: "Rutschkana 2,2 m för plattform 120 cm", price_st: 1199, remark: "Jungle Gym 2,2 m (platform up to 125 cm) 1 199 kr, Bygghemma 2026-12-26"}
   slide150: {name: "Slide 2.65 m for a platform of 1500 mm, ± 490 mm wide", name_sv: "Rutschkana 2,65 m för plattform 150 cm", price_st: 1569, remark: "Jungle Gym 2,65 m 1 569 kr, Bygghemma 2026-12-26"}
   climbingHold: {name: "Climbing hold for children with M10 bolt and drive-in nut, each", name_sv: "Klättergrepp för barn med M10-bult och islagsmutter", price_st: 25, remark: "estimate, no shop price looked up"}

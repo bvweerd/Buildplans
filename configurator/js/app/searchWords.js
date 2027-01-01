@@ -94,6 +94,7 @@ export const SEARCH_WORDS = {
   treeHouse: { en: 'tree house, treehouse, tree fort, play hut on posts, stilt house, den, children', nl: 'boomhut, boomhuis, speelhut op palen, hut op poten, kinderen', sv: 'trädkoja, koja, kojan i trädet, lekstuga på stolpar, barn' },
   playhouse: { en: 'playhouse, wendy house, children', nl: 'speelhuisje, speelhuis, kinderen', sv: 'lekstuga, lekhus, barn' },
   swingSet: { en: 'swing set, swings, children', nl: 'schommel, schommelframe, speeltoestel', sv: 'gungställning, gunga, lekställning' },
+  kubb: { en: 'kubb lawn game, Viking chess, garden game, skittles, throwing game', nl: 'kubbspel, vikingspel, kubb, tuinspel, werpspel', sv: 'kubbspel, kubb, trädgårdsspel, kastspel, utespel' },
   tableFootball: { en: 'table football, foosball, football table, soccer table, games table', nl: 'tafelvoetbal, voetbaltafel, tafelvoetbaltafel, kicker', sv: 'fotbollsspel, fotbollsbord, foosball, bordsfotboll' },
   sandpit: { en: 'sandpit with seat edge and lid, sandbox', nl: 'zandbak met zitrand en deksel, zandkist', sv: 'sandlåda med sittkant och lock, sand' },
   kidsPicnicTable: { en: 'children’s picnic table, kids table outdoors', nl: 'picknicktafel voor kinderen, kinderpicknicktafel', sv: 'picknickbord för barn, barnbord utomhus' },

@@ -107,7 +107,7 @@ function goalWall({ p, b, FX, FY, T, xl, f }, s) {
   }
   b.block({ name: 'Goal rail', section: '45x70', visible: 'upper', min: [x0, -FY, zg], max: [x1, FY, p.height], remark: 'top flush with the long sides' });
   b.end();
-  // from behind through the leg into the goal rail, before the end rail goes on
+  // from behind through the leg into the goal rail, above the end rail
   for (const t of [-1, 1]) for (const dz of [24, 36]) b.screw({ pos: [s * (xl + LEG), t * (FY - LEG / 2 - 30), zg - 10 + dz - (t > 0 ? 4 : 0)], dir: [-s, 0, 0], through: LEG, receive: S, insertion: 35, type: 'structuralScrew6', label: 'leg–goal rail (from behind)' });
 }
 
@@ -164,7 +164,7 @@ function texts({ p, b, FX, FY, X, f, zr, xs }) {
   b.step('Screw the support laths to the long sides from inside. Saw the field to size, paint it in two thin coats and put the lines on: centre line, centre circle and the two goal areas.');
   b.step('Bolt the two end frames together: legs, end rail and low rail. Drill with the parts clamped, so the bolts fit tight.');
   b.step('Lay the field upside down and screw the goal walls to it from below, the blocks first to their rail. Glue the cross laths under the ends with the floor of the catch boxes.');
-  b.step('Bolt the long sides to the end frames, slide the field between them on the support laths and screw it from below. Then screw the legs to the goal rails from behind, before the end rails go on for good.');
+  b.step('Bolt the long sides to the end frames, slide the field between them on the support laths and screw it from below. Then screw the legs to the goal rails from behind.');
   b.step('Press the bearings in, push each rod through one side, slide buffer and men on, and then through the other side. Fix the men in line, all feet pointing down, and put on the handles: both teams have theirs on their own side.');
   b.step('Turn the levelling feet until a ball lies still in the middle of the field. Oil the rods with a little silicone oil.');
 }
