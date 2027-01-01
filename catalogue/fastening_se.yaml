@@ -572,6 +572,7 @@ hardware:   # Byggmax 2026-11-30 (krok-och-ogla, katting, vinkeljarn); "från" p
   bolt6x100: {name: "Carriage bolt M6 × 100 with washer and lock nut, galvanised", name_sv: "Vagnsbult M6 × 100 med bricka och låsmutter", price_st: 6, remark: "estimate 2027-01-01; Hornbach sells packs of 50"}
   tubeHeater: {name: "Tube heater 230 V, 45–60 W, with feet, guard and over-temperature cut-out", name_sv: "Rörvärmare 230 V, 45–60 W, med fötter, skydd och överhettningsskydd", price_st: 299, remark: "estimate 2027-01-01"}
   plugThermostat: {name: "Plug-in thermostat 230 V with a sensor on a cable, 0–50 °C", name_sv: "Termostat för vägguttag 230 V med givare på kabel, 0–50 °C", price_st: 299, remark: "estimate 2027-01-01"}
+  catCarpet: {name: "Low-pile carpet, offcut, with double-sided tape, per m²", name_sv: "Nålfiltsmatta, stuvbit, med dubbelhäftande tejp, per m²", price_st: 99, remark: "estimate 2027-01-01"}
 
 other:
   glueLine_outside: {name: "Exterior wood glue D3", content_ml: 750, price: 79.95, ml_per_connection: 5}
