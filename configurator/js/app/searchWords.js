@@ -33,6 +33,7 @@ export const SEARCH_WORDS = {
   treeBench: { en: 'hexagonal tree bench, seat around a tree', nl: 'boomrondbank, zeshoekig, boombank', sv: 'trädbänk, sexkantig, bänk runt träd' },
   hammockStand: { en: 'hammock stand, hammock', nl: 'hangmatstandaard, hangmat', sv: 'hängmattsställning, hängmatta' },
   swingBench: { en: 'swing bench with frame, porch swing, garden swing', nl: 'schommelbank, schommel met zitbank, hollywoodschommel', sv: 'hammock, gungsoffa, gungbänk med ställning' },
+  swingPergola: { en: 'pergola with swing bench, swing arbor, porch swing, garden swing, hammock bench', nl: 'pergola met schommelbank, hangbank, tuinschommel, prieel', sv: 'pergola med hammock, gungsoffa, hängande bänk, gungbänk' },
   barTable: { en: 'outdoor bar table, standing table, high table', nl: 'bartafel buiten, statafel', sv: 'barbord utomhus, ståbord' },
   gardenTable: { en: 'garden table, patio table, outdoor dining table', nl: 'tuintafel, terrastafel, buitentafel, tuinset', sv: 'trädgårdsbord, utebord, altanbord' },
   outdoorStool: { en: 'outdoor stool, footstool', nl: 'kruk, voetenbank buiten, tuinkruk', sv: 'pall utomhus, fotpall, trädgårdspall' },
@@ -94,6 +95,8 @@ export const SEARCH_WORDS = {
   treeHouse: { en: 'tree house, treehouse, tree fort, play hut on posts, stilt house, den, children', nl: 'boomhut, boomhuis, speelhut op palen, hut op poten, kinderen', sv: 'trädkoja, koja, kojan i trädet, lekstuga på stolpar, barn' },
   playhouse: { en: 'playhouse, wendy house, children', nl: 'speelhuisje, speelhuis, kinderen', sv: 'lekstuga, lekhus, barn' },
   swingSet: { en: 'swing set, swings, children', nl: 'schommel, schommelframe, speeltoestel', sv: 'gungställning, gunga, lekställning' },
+  kubb: { en: 'kubb lawn game, Viking chess, garden game, skittles, throwing game', nl: 'kubbspel, vikingspel, kubb, tuinspel, werpspel', sv: 'kubbspel, kubb, trädgårdsspel, kastspel, utespel' },
+  tableFootball: { en: 'table football, foosball, football table, soccer table, games table', nl: 'tafelvoetbal, voetbaltafel, tafelvoetbaltafel, kicker', sv: 'fotbollsspel, fotbollsbord, foosball, bordsfotboll' },
   sandpit: { en: 'sandpit with seat edge and lid, sandbox', nl: 'zandbak met zitrand en deksel, zandkist', sv: 'sandlåda med sittkant och lock, sand' },
   kidsPicnicTable: { en: 'children’s picnic table, kids table outdoors', nl: 'picknicktafel voor kinderen, kinderpicknicktafel', sv: 'picknickbord för barn, barnbord utomhus' },
 
@@ -117,6 +120,7 @@ export const SEARCH_WORDS = {
   // Yard and outdoor living
   clothesLine: { en: 'clothes drying frame, washing line, laundry', nl: 'droogrek voor de was, waslijn, droogmolen', sv: 'torkställning, torkvinda, tvättlina, torka tvätt' },
   hotTubSurround: { en: 'hot tub surround with steps, spa, jacuzzi', nl: 'hottubombouw met trap, jacuzzi, spa', sv: 'inbyggnad för spabad med trappa, badtunna, bubbelpool' },
+  plungeTub: { en: 'cold plunge tub, ice bath, cold bath, plunge pool, IBC tank, stock tank', nl: 'koudwaterbad, ijsbad, dompelbad, koud bad, IBC-container', sv: 'kallbadkar, isbad, kallbad, vinterbad, IBC-tank' },
   outdoorKitchen: { en: 'outdoor kitchen with roof, barbecue', nl: 'buitenkeuken met dak, barbecue', sv: 'utekök med tak, grillplats' },
   outdoorShower: { en: 'outdoor shower, solar shower', nl: 'buitendouche, tuindouche', sv: 'utedusch, utomhusdusch' },
   kamadoKitchen: { en: 'outdoor kitchen for a kamado, kamado table, built-in kamado, ceramic egg grill, barbecue kitchen, charcoal grill island', nl: 'buitenkeuken voor een kamado, kamadotafel, inbouwkamado, keramische bbq, barbecuekeuken, kookeiland buiten', sv: 'utekök för kamado, kamadobord, inbyggd kamado, keramisk grill, grillkök, kolgrill' },

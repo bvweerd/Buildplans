@@ -70,3 +70,16 @@ export function knee(b, { name = 'Knee brace', size, corner, post, beam, r, n, w
   }
   return { part, h45, point };
 }
+
+/**
+ * Knee brace of post timber 95 × 95 between the two halves of a beam that is bolted to both sides of a post (pergola): screwed
+ * through the post at the bottom, a carriage bolt through beam–knee–beam at the top.
+ * A: axes with u along the beam away from the post (0 = its face), v along the bolts (0 = the face of the post there), z up;
+ * zT: top of the beam (and of the brace); r: leg length.
+ */
+export function twinBeamKnee(A, { zT, r, pw = 95, beam = 45, name = 'Knee brace (brace)', remark = 'post timber; one end vertical, one horizontal (flush with the top of the beam)' }) {
+  const h45 = pw * Math.SQRT2;
+  knee(A.b, { name, size: `${pw}x${pw}`, corner: A.p(0, 0, zT), post: [0, 0, -1], beam: A.d(1, 0, 0), r, n: A.d(0, 1, 0), remark });
+  A.screw([-pw, pw / 2, zT - r + h45 / 2], [1, 0, 0], { pair: true, through: pw, receive: 80, insertion: 60, type: 'structuralScrew6', label: 'post–knee brace' });
+  A.b.bolt({ pos: A.p(r - h45 / 2 - 80, -beam, zT - 80), dir: A.d(0, 1, 0), clamp: 2 * beam + pw, d: 10, label: 'beam–knee brace–beam' });
+}

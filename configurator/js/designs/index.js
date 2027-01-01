@@ -18,6 +18,10 @@ import coffeeTableFlap from './coffeeTableFlap.js';
 import slimChair from './slimChair.js';
 import { designs as homeFurniture } from './homeFurniture.js';
 import swingBench from './swingBench.js';
+import swingPergola from './swingPergola.js';
+import plungeTub from './plungeTub.js';
+import kubb from './kubb.js';
+import tableFootball from './tableFootball.js';
 import { designs as gardenAndPlay } from './gardenAndPlay.js';
 import sunLounger from './sunLounger.js';
 import bunkBed from './bunkBed.js';
@@ -127,7 +131,7 @@ export const designs = [
   ...workshopTools,
   picnicTable, foldingPicnicTable, gardenBench, loungeBench, cornerLoungeBench, sunLounger, treeBench, skiStand, ...frames,
   ...gardenAndPlay,
-  swingBench, planter,
+  swingBench, swingPergola, plungeTub, tableFootball, kubb, planter,
   ...kidsAndAnimals,
   sideTable, tvUnit, coffeeTableFlap, slimChair,
   ...homeFurniture,
