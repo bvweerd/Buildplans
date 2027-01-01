@@ -36,8 +36,6 @@
 "assemble on the ground":"montera på marken",
 "with the ground anchor cast in":"med markankaret ingjutet",
 "posts {0}×{1}, double top beams {2}×{3} on either side of the posts (carriage bolts), joists {4}×{5} on top, knee braces of {6}° against racking.":"stolpar {0}×{1}, dubbla överbalkar {2}×{3} på var sida av stolparna (slottbultar), bjälkar {4}×{5} ovanpå, snedsträvor i {6}° mot snedställning.",
-"person during maintenance":"person vid underhåll",
-"person doing maintenance":"person vid underhåll",
 "rails between the posts":"reglar mellan stolparna",
 "small screw or stainless rivet":"liten skruv eller rostfri nit",
 "one under each post":"en under varje stolpe",
@@ -48,4 +46,5 @@
 "cover strip on the trellis":"täcklist på spaljén",
 "flush with the posts":"i liv med stolparna",
 "between the two beams":"mellan de två balkarna",
-"screwed to the post":"skruvad i stolpen"}
+"screwed to the post":"skruvad i stolpen",
+"front flush with the post":"framkant i liv med stolpen"}

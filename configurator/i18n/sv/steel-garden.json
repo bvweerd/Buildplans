@@ -7,7 +7,6 @@
 "Rods":"Stavar",
 "Height on the wall":"Höjd på väggen",
 "roofing nails every {0} mm":"pappspik var {0} mm",
-"laid flat":"lagd på flatsidan",
 "hole Ø{0} (hole Ø{1} for the rung (+ glue))":"hål Ø{0} (hål Ø{1} för pinnen (+ lim))",
 "dig the holes below frost depth, set the form tubes level at height (diagonals equal) and fill them.":"gräv hålen till tjälfritt djup, ställ gjutrören i våg på rätt höjd (diagonalerna lika) och fyll dem.",
 "rung block":"kloss steg",
@@ -159,4 +158,5 @@
 "guide rung":"stegpinne",
 "Guide rung":"Stegpinne",
 "Put on the rafters, the boarding and the felt, and lay the bark or sand.":"Montera taksparrar, råspont och takpapp och lägg ut bark eller sand.",
-"Put on the rafters, the boarding and the felt, then hang the door, and lay the bark or sand.":"Montera taksparrar, råspont och takpapp, häng sedan dörren och lägg ut bark eller sand."}
+"Put on the rafters, the boarding and the felt, then hang the door, and lay the bark or sand.":"Montera taksparrar, råspont och takpapp, häng sedan dörren och lägg ut bark eller sand.",
+"from the wall side":"från väggsidan"}

@@ -65,8 +65,6 @@
 "underside of the tails cut to the height of the fascia":"undersidan av tassarna kapad till fotbrädans höjd",
 "Back stringer":"Ryggbärlist",
 "Rung":"Pinne",
-"Pour the footings (every {0} arches ({1} m) and under the door posts) and lay the sill on both sides level and square":"Gjut plintarna (var {0}:e båge ({1} m) och under dörrposterna) och lägg syllen på båda sidor i våg och i vinkel",
-"Pour the footings (under every arch foot and under the door posts) and lay the sill on both sides level and square":"Gjut plintarna (under varje bågfot och under dörrposterna) och lägg syllen på båda sidor i våg och i vinkel",
 "upright cords":"stående snören",
 "cords both ways":"snören åt båda hållen",
 "cords":"snören",
@@ -128,8 +126,6 @@
 "back stringer":"ryggbärlist",
 "rung":"stegpinne",
 "trunk":"stam",
-"pour {0} footings under the posts (post base with anchor rod), set the posts {1} × {2} on them (the first and last in the end gable, instead of a gable stud) and bolt the beam ({3} × {4} × {5}, top at {6} mm) round the post on both sides":"gjut {0} plintar under stolparna (stolpsko med ankarstång), ställ stolparna {1} × {2} på dem (den första och den sista i gaveln, i stället för en gavelregel) och bulta balken ({3} × {4} × {5}, ovankant på {6} mm) på båda sidor om stolpen",
-"pour {0} footings under the posts (post base with anchor rod), set the posts {1} × {2} on them (the first and last against the inside of the end gable) and bolt the beam ({3} × {4} × {5}, top at {6} mm) round the post on both sides":"gjut {0} plintar under stolparna (stolpsko med ankarstång), ställ stolparna {1} × {2} på dem (den första och den sista mot gavelns insida) och bulta balken ({3} × {4} × {5}, ovankant på {6} mm) på båda sidor om stolpen",
 "between the bargeboards":"mellan vindskivorna",
 "fascias and bargeboards":"takfotsbrädor och vindskivor",
 "flush with the fascias":"i liv med takfotsbrädorna",
@@ -242,4 +238,5 @@
 "Play hut on a platform with a barrier and a ladder, beside a tree or with the trunk growing through the porch.":"Lekkoja på en plattform med räcke och stege, bredvid ett träd eller med stammen genom altanen.",
 "stands beside the porch":"står bredvid altanen",
 "the posts on the windward side can lift.":"stolparna på lovartsidan kan lyftas.",
-"on the stud, strike plate on the back of the door":"på regeln, slutbleck på dörrens baksida"}
+"on the stud, strike plate on the back of the door":"på regeln, slutbleck på dörrens baksida",
+"eight-sided":"åttkantigt"}

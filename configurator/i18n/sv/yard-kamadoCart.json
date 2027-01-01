@@ -109,7 +109,6 @@
 "Shelf board under the kamado":"Hyllbräda under kamadon",
 "Shelf for the kamado":"Hylla för kamadon",
 "Shelf under the kamado":"Hylla under kamadon",
-"shut":"stängt",
 "Shut the lid by hand, fasten the two storm hooks, and check the room above the cap and behind the hinge.":"Stäng locket för hand, fäst de två stormhakarna och kontrollera utrymmet ovanför hatten och bakom gångjärnet.",
 "Shut the lid only when the kamado is completely cold: {0} to {1} hours after the last fire, vents closed.":"Stäng locket först när kamadon är helt kall: {0} till {1} timmar efter sista elden, med spjällen stängda.",
 "Shut the lid when gusts pass {0} m/s":"Stäng locket när vindbyarna överstiger {0} m/s",
@@ -175,4 +174,7 @@
 "The lid is too heavy or too low for shop gas springs.":"Locket är för tungt eller för lågt för gasfjädrar från butik.",
 "post {0} mm above it":"stolpen {0} mm ovanför",
 "castors with brakes":"länkhjul med broms",
-"The scale should read about {0} kg.":"Vågen ska visa ungefär {0} kg."}
+"The scale should read about {0} kg.":"Vågen ska visa ungefär {0} kg.",
+"for jar tongs":"för burktång",
+"heat shield {0} × {1} mm":"värmeskydd {0} × {1} mm",
+"Shield filler":"Utfyllnad till värmeskyddet"}

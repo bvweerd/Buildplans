@@ -6,7 +6,6 @@
 "Lid board (snow {0} kN/m²) deflects {1} mm at {2} kg":"Lockbräda (snö {0} kN/m²) böjer ned {1} mm vid {2} kg",
 "Lid board between the ledges":"Lockbräda mellan reglarna",
 "Choose a spot in partial shade":"Välj en plats i halvskugga",
-"against mice":"mot möss",
 "Untreated timber is advisable if you use the compost in the vegetable garden.":"Obehandlat virke rekommenderas om du använder komposten i köksträdgården.",
 "Screw the capping rails onto the posts":"Skruva täckreglarna på stolparna",
 "Slide the front boards into the rebates.":"Skjut in frambrädorna i falsarna.",
@@ -213,4 +212,5 @@
 "With the lid open":"Med locket öppet",
 "Weight that folds":"Vikt som fälls",
 "Folds up":"Fälls upp",
-"from post to post":"från stolpe till stolpe"}
+"from post to post":"från stolpe till stolpe",
+"for a scoop":"för skopa"}

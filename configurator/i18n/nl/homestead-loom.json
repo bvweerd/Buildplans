@@ -32,10 +32,6 @@
 "Breast beam":"Borstboom",
 "Build it because you want this size, or because you enjoy it.":"Bouw er zelf een omdat je deze maat wilt, of omdat je het leuk vindt.",
 "carries the treadle rod":"draagt de as van de trappers",
-"castle post":"middenstijl",
-"Castle post":"Middenstijl",
-"castle rail":"bovenregel van de middenstijlen",
-"Castle rail":"Bovenregel van de middenstijlen",
 "Choose straight, dry timber without twist.":"Kies recht, droog hout dat niet scheluw is.",
 "Cloth on the beam":"Doek op de boom",
 "cord holes Ø{0} above every treadle and in the middle":"koordgaten Ø{0} boven elke trapper en in het midden",
@@ -112,9 +108,6 @@
 "they need twice the tension and a much heavier beater and frame.":"die vragen twee keer zoveel spanning en een veel zwaardere lade en een zwaarder frame.",
 "Tie every treadle to two shafts":"Knoop elke trapper aan twee schachten",
 "Tie the lamms horizontal, and the treadles with their front end ± {0} mm above the floor.":"Knoop de lammen horizontaal, en de trappers met het voorste uiteinde ± {0} mm boven de vloer.",
-"Treadle":"Trapper",
-"treadle block":"trapperblok",
-"Treadle block":"Trapperblok",
 "treadle rod Ø{0}":"trapperas Ø{0}",
 "Treadle rod Ø{0}":"Trapperas Ø{0}",
 "two small ones under it":"twee kleine eronder",
@@ -136,4 +129,6 @@
 "Treadles":"Trappers",
 "wool blanket {0}–{1}":"wollen deken {0}–{1}",
 "your elbows just above the breast beam":"je ellebogen net boven de borstboom",
-"Tie every treadle to one shaft and press two together, one with each foot: {0}+{1} and {2}+{3} give plain weave, {4}+{5}, {6}+{7}, {8}+{9} and {10}+{11} twill.":"Knoop elke trapper aan één schacht en trap er twee tegelijk in, met elke voet één: {0}+{1} en {2}+{3} geven platbinding, {4}+{5}, {6}+{7}, {8}+{9} en {10}+{11} keper."}
+"Tie every treadle to one shaft and press two together, one with each foot: {0}+{1} and {2}+{3} give plain weave, {4}+{5}, {6}+{7}, {8}+{9} and {10}+{11} twill.":"Knoop elke trapper aan één schacht en trap er twee tegelijk in, met elke voet één: {0}+{1} en {2}+{3} geven platbinding, {4}+{5}, {6}+{7}, {8}+{9} en {10}+{11} keper.",
+"cord holes Ø{0} at the rear":"koordgaten Ø{0} aan de achterkant",
+"turns freely":"draait vrij"}

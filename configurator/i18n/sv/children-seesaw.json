@@ -1,11 +1,7 @@
 {"sunk and filled":"försänkt och spacklad",
-"Pour the footings (every {0} arches ({1} m) and under the door posts) and lay the sill on both sides level and square":"Gjut plintarna (var {0}:e båge ({1} m) och under dörrposterna) och lägg syllen på båda sidor i våg och i vinkel",
-"Pour the footings (under every arch foot and under the door posts) and lay the sill on both sides level and square":"Gjut plintarna (under varje bågfot och under dörrposterna) och lägg syllen på båda sidor i våg och i vinkel",
 "one on each side":"en på varje sida",
 "For children from {0} years":"För barn från {0} år",
 "with an adult nearby":"med en vuxen i närheten",
-"pour {0} footings under the posts (post base with anchor rod), set the posts {1} × {2} on them (the first and last in the end gable, instead of a gable stud) and bolt the beam ({3} × {4} × {5}, top at {6} mm) round the post on both sides":"gjut {0} plintar under stolparna (stolpsko med ankarstång), ställ stolparna {1} × {2} på dem (den första och den sista i gaveln, i stället för en gavelregel) och bulta balken ({3} × {4} × {5}, ovankant på {6} mm) på båda sidor om stolpen",
-"pour {0} footings under the posts (post base with anchor rod), set the posts {1} × {2} on them (the first and last against the inside of the end gable) and bolt the beam ({3} × {4} × {5}, top at {6} mm) round the post on both sides":"gjut {0} plintar under stolparna (stolpsko med ankarstång), ställ stolparna {1} × {2} på dem (den första och den sista mot gavelns insida) och bulta balken ({3} × {4} × {5}, ovankant på {6} mm) på båda sidor om stolpen",
 "two planks on edge":"två plankor på högkant",
 "wind on the screen":"vind på skärmen",
 "this drawing is not a certified product and is meant for private use.":"den här ritningen är ingen certifierad produkt och är avsedd för privat bruk.",
@@ -64,4 +60,7 @@
 "two children {0} mm":"två barn {0} mm",
 "the knuckle proud":"knuten sticker ut",
 "Put on the rafters, the boarding and the felt, and lay the bark or sand.":"Montera taksparrar, råspont och takpapp och lägg ut bark eller sand.",
-"Put on the rafters, the boarding and the felt, then hang the door, and lay the bark or sand.":"Montera taksparrar, råspont och takpapp, häng sedan dörren och lägg ut bark eller sand."}
+"Put on the rafters, the boarding and the felt, then hang the door, and lay the bark or sand.":"Montera taksparrar, råspont och takpapp, häng sedan dörren och lägg ut bark eller sand.",
+"slot {0} × {1} in the beam":"slits {0} × {1} i balken",
+"turns freely":"går lätt",
+"round all edges (R{0}) and sand smooth":"runda alla kanter (R{0}) och slipa släta"}

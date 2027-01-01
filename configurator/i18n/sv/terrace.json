@@ -119,8 +119,6 @@
 "PBL chapter {0} sections {1} and {2}":"PBL {0} kap. {1} och {2} §§",
 "Back stringer":"Ryggbärlist",
 "Transverse stability":"Stabilitet tvärs",
-"Pour the footings (every {0} arches ({1} m) and under the door posts) and lay the sill on both sides level and square":"Gjut plintarna (var {0}:e båge ({1} m) och under dörrposterna) och lägg syllen på båda sidor i våg och i vinkel",
-"Pour the footings (under every arch foot and under the door posts) and lay the sill on both sides level and square":"Gjut plintarna (under varje bågfot och under dörrposterna) och lägg syllen på båda sidor i våg och i vinkel",
 "Värmland":"Värmland",
 "Northern Värmland":"Norra Värmland",
 "Set out the posts (diagonals equal), dig {0} holes to below frost depth, pour the footings with the post bases in them, level and in line.":"Sätt ut stolparna (diagonalerna lika), gräv {0} hål till under tjälfritt djup, gjut plintarna med stolpskorna i, i våg och i linje.",
@@ -136,8 +134,6 @@
 "Wall stringer":"Väggvang",
 "Footings below the frost line (Värmland ± {0} m) in clay or silt.":"Fundament under tjälgränsen (Värmland ± {0} m) i lera eller silt.",
 "back stringer":"ryggbärlist",
-"pour {0} footings under the posts (post base with anchor rod), set the posts {1} × {2} on them (the first and last in the end gable, instead of a gable stud) and bolt the beam ({3} × {4} × {5}, top at {6} mm) round the post on both sides":"gjut {0} plintar under stolparna (stolpsko med ankarstång), ställ stolparna {1} × {2} på dem (den första och den sista i gaveln, i stället för en gavelregel) och bulta balken ({3} × {4} × {5}, ovankant på {6} mm) på båda sidor om stolpen",
-"pour {0} footings under the posts (post base with anchor rod), set the posts {1} × {2} on them (the first and last against the inside of the end gable) and bolt the beam ({3} × {4} × {5}, top at {6} mm) round the post on both sides":"gjut {0} plintar under stolparna (stolpsko med ankarstång), ställ stolparna {1} × {2} på dem (den första och den sista mot gavelns insida) och bulta balken ({3} × {4} × {5}, ovankant på {6} mm) på båda sidor om stolpen",
 "footings below the frost line":"plintar under tjäldjupet",
 "Footings below the frost line":"Plintar under tjäldjupet",
 "foot of {0} kg":"fot på {0} kg",
@@ -154,4 +150,5 @@
 "boards from front to back":"brädor från framkant till bakkant",
 "splice boards and knee braces":"skarvbrädor och snedstag",
 "Posts and rims":"Stolpar och kantbalkar",
-"Screw the joists between the rims, then bolt the knee braces in both directions.":"Skruva fast reglarna mellan kantbalkarna och bulta sedan snedsträvorna i båda riktningarna."}
+"Screw the joists between the rims, then bolt the knee braces in both directions.":"Skruva fast reglarna mellan kantbalkarna och bulta sedan snedsträvorna i båda riktningarna.",
+"decking boards on joists":"trallbrädor på reglar"}

@@ -4,8 +4,6 @@
 "Height at the front":"Höjd framtill",
 "crown upwards":"kullrig sida uppåt",
 "front beam {0} × {1} × {2}":"frambalk {0} × {1} × {2}",
-"Pour the footings (every {0} arches ({1} m) and under the door posts) and lay the sill on both sides level and square":"Gjut plintarna (var {0}:e båge ({1} m) och under dörrposterna) och lägg syllen på båda sidor i våg och i vinkel",
-"Pour the footings (under every arch foot and under the door posts) and lay the sill on both sides level and square":"Gjut plintarna (under varje bågfot och under dörrposterna) och lägg syllen på båda sidor i våg och i vinkel",
 "Set out the posts (diagonals equal), dig {0} holes to below frost depth, pour the footings with the post bases in them, level and in line.":"Sätt ut stolparna (diagonalerna lika), gräv {0} hål till under tjälfritt djup, gjut plintarna med stolpskorna i, i våg och i linje.",
 "m² on the ground":"m² på marken",
 "round the top edge":"runda överkanten",
@@ -82,8 +80,6 @@
 "with this snow load the front beam cannot span more.":"med den här snölasten klarar den främre balken inte större spännvidd.",
 "Within the shore protection (strandskydd) and in a nature reserve you need an exemption as well, even when no building permit (bygglov) is needed.":"Inom strandskydd och i naturreservat behöver du också dispens, även när inget bygglov krävs.",
 "You need the landowner's permission.":"Du behöver markägarens tillstånd.",
-"pour {0} footings under the posts (post base with anchor rod), set the posts {1} × {2} on them (the first and last in the end gable, instead of a gable stud) and bolt the beam ({3} × {4} × {5}, top at {6} mm) round the post on both sides":"gjut {0} plintar under stolparna (stolpsko med ankarstång), ställ stolparna {1} × {2} på dem (den första och den sista i gaveln, i stället för en gavelregel) och bulta balken ({3} × {4} × {5}, ovankant på {6} mm) på båda sidor om stolpen",
-"pour {0} footings under the posts (post base with anchor rod), set the posts {1} × {2} on them (the first and last against the inside of the end gable) and bolt the beam ({3} × {4} × {5}, top at {6} mm) round the post on both sides":"gjut {0} plintar under stolparna (stolpsko med ankarstång), ställ stolparna {1} × {2} på dem (den första och den sista mot gavelns insida) och bulta balken ({3} × {4} × {5}, ovankant på {6} mm) på båda sidor om stolpen",
 "on top of the posts":"ovanpå stolparna",
 "two planks on edge":"två plankor på högkant",
 "walls double clad":"väggar dubbelklädda",
@@ -94,4 +90,5 @@
 "Mark out the run beside the hen house (equal diagonals), dig the footings below the frost line, pour them level and set the ground anchors.":"Sätt ut gården bredvid hönshuset (lika diagonaler), gräv för plintarna till frostfritt djup, gjut dem i våg och sätt i markankarna.",
 "bolted to the posts":"bultad i stolparna",
 "It weighs {0} kg":"Det väger {0} kg",
-"up to {0} mm thick and {1} mm long":"upp till {0} mm tjock och {1} mm lång"}
+"up to {0} mm thick and {1} mm long":"upp till {0} mm tjock och {1} mm lång",
+"Front of the opening":"Öppningens framsida"}

@@ -60,8 +60,6 @@
 "with {0} rows of SAMLA {1} l the unit becomes taller than {2} m.":"med {0} rader SAMLA {1} l blir hyllan högre än {2} m.",
 "glued onto the first":"limmad på den första",
 "per door {0}–{1} mm wide":"per dörr {0}–{1} mm bred",
-"person during maintenance":"person vid underhåll",
-"person doing maintenance":"person vid underhåll",
 "boards across the depth":"brädor i djupled",
 "boards with a frame on the outside":"brädor med en ram på utsidan",
 "boards on the front":"brädor på framsidan",
@@ -130,6 +128,5 @@
 "top sawn at {0}° to the roof pitch":"toppen sågad i takets lutning {0}°",
 "against the house wall":"mot husväggen",
 "insect mesh over the slit above":"insektsnät över springan ovanför",
-"linseed paint":"linoljefärg",
 "hole Ø{0} in the centre":"hål Ø{0} i mitten",
 "Fix it to the wall with {0} angle brackets":"Fäst den i väggen med {0} vinkelbeslag"}

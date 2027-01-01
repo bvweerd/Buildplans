@@ -6,10 +6,7 @@
 "Clad the walls":"Klä väggarna",
 "Height at the front":"Höjd framtill",
 "crown upwards":"kullrig sida uppåt",
-"against mice":"mot möss",
 "front beam {0} × {1} × {2}":"frambalk {0} × {1} × {2}",
-"Pour the footings (every {0} arches ({1} m) and under the door posts) and lay the sill on both sides level and square":"Gjut plintarna (var {0}:e båge ({1} m) och under dörrposterna) och lägg syllen på båda sidor i våg och i vinkel",
-"Pour the footings (under every arch foot and under the door posts) and lay the sill on both sides level and square":"Gjut plintarna (under varje bågfot och under dörrposterna) och lägg syllen på båda sidor i våg och i vinkel",
 "above the lower edge":"ovanför underkanten",
 "Set out the posts (diagonals equal), dig {0} holes to below frost depth, pour the footings with the post bases in them, level and in line.":"Sätt ut stolparna (diagonalerna lika), gräv {0} hål till under tjälfritt djup, gjut plintarna med stolpskorna i, i våg och i linje.",
 "mill the groove {0} × {1} for the bottom, {2} mm above the lower edge.":"fräs spåret {0} × {1} för botten, {2} mm ovanför underkanten.",
@@ -58,8 +55,6 @@
 "two planks screwed together":"två plankor hopskruvade",
 "up to {0} kN on a front footing":"upp till {0} kN på en främre plint",
 "wind blows in at the front and lifts the roof: {0} kN on a front post, so its footing with the soil on it weighs at least {1} kg":"vinden blåser in framtill och lyfter taket: {0} kN på en främre stolpe, så plinten med jorden ovanpå väger minst {1} kg",
-"pour {0} footings under the posts (post base with anchor rod), set the posts {1} × {2} on them (the first and last in the end gable, instead of a gable stud) and bolt the beam ({3} × {4} × {5}, top at {6} mm) round the post on both sides":"gjut {0} plintar under stolparna (stolpsko med ankarstång), ställ stolparna {1} × {2} på dem (den första och den sista i gaveln, i stället för en gavelregel) och bulta balken ({3} × {4} × {5}, ovankant på {6} mm) på båda sidor om stolpen",
-"pour {0} footings under the posts (post base with anchor rod), set the posts {1} × {2} on them (the first and last against the inside of the end gable) and bolt the beam ({3} × {4} × {5}, top at {6} mm) round the post on both sides":"gjut {0} plintar under stolparna (stolpsko med ankarstång), ställ stolparna {1} × {2} på dem (den första och den sista mot gavelns insida) och bulta balken ({3} × {4} × {5}, ovankant på {6} mm) på båda sidor om stolpen",
 "walls double clad":"väggar dubbelklädda",
 "walls single clad":"väggar enkelklädda",
 "{0} × {1} mm (inside ± {2} × {3}), walls clad single":"{0} × {1} mm (invändigt ± {2} × {3}), väggar enkelklädda",
@@ -102,4 +97,5 @@
 "you walk in at the other end":"du går in i den andra änden",
 "up to {0} mm thick and {1} mm long":"upp till {0} mm tjock och {1} mm lång",
 "Put on the rafters, the boarding and the felt, and lay the bark or sand.":"Montera taksparrar, råspont och takpapp och lägg ut bark eller sand.",
-"Put on the rafters, the boarding and the felt, then hang the door, and lay the bark or sand.":"Montera taksparrar, råspont och takpapp, häng sedan dörren och lägg ut bark eller sand."}
+"Put on the rafters, the boarding and the felt, then hang the door, and lay the bark or sand.":"Montera taksparrar, råspont och takpapp, häng sedan dörren och lägg ut bark eller sand.",
+"inside the side wall":"på insidan av sidoväggen"}

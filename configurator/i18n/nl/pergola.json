@@ -36,8 +36,6 @@
 "assemble on the ground":"op de grond in elkaar zetten",
 "with the ground anchor cast in":"met het grondanker mee ingestort",
 "posts {0}×{1}, double top beams {2}×{3} on either side of the posts (carriage bolts), joists {4}×{5} on top, knee braces of {6}° against racking.":"palen {0}×{1}, dubbele bovenbalken {2}×{3} aan weerszijden van de palen (slotbouten), liggers {4}×{5} erop, korbelen (schoren) van {6}° tegen scheefstand.",
-"person during maintenance":"persoon bij onderhoud",
-"person doing maintenance":"persoon onderhoud",
 "rails between the posts":"regels tussen de palen",
 "small screw or stainless rivet":"schroefje of RVS-niet",
 "one under each post":"één onder elke paal",
@@ -49,4 +47,5 @@
 "Posts on concrete footings or ground screws with post base (stolpsko). A pergola catches a lot of wind once climbing plants or fabric are on it – do not omit the knee braces.":"Palen op betonpoeren of grondschroeven met paalvoet (stolpsko). Een pergola vangt veel wind als er klimplanten of doek op komen – korbelen niet weglaten.",
 "flush with the posts":"gelijk met de staanders",
 "between the two beams":"tussen de twee balken",
-"screwed to the post":"aan de paal geschroefd"}
+"screwed to the post":"aan de paal geschroefd",
+"front flush with the post":"voorkant gelijk met de stijl"}

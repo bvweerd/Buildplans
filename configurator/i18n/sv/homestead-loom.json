@@ -32,10 +32,6 @@
 "Breast beam":"Bröstbom",
 "Build it because you want this size, or because you enjoy it.":"Bygg den för att du vill ha den här storleken, eller för att det är roligt.",
 "carries the treadle rod":"bär trampornas axel",
-"castle post":"mittstolpe",
-"Castle post":"Mittstolpe",
-"castle rail":"överslå",
-"Castle rail":"Överslå",
 "Choose straight, dry timber without twist.":"Välj rakt, torrt virke som inte är skevt.",
 "Cloth on the beam":"Väv på bommen",
 "cord holes Ø{0} above every treadle and in the middle":"snörhål Ø{0} ovanför varje trampa och i mitten",
@@ -112,9 +108,6 @@
 "they need twice the tension and a much heavier beater and frame.":"de kräver dubbla spänningen och en mycket tyngre slagbom och stomme.",
 "Tie every treadle to two shafts":"Knyt varje trampa till två skaft",
 "Tie the lamms horizontal, and the treadles with their front end ± {0} mm above the floor.":"Knyt lattorna vågrätt, och tramporna med främre änden ± {0} mm över golvet.",
-"Treadle":"Trampa",
-"treadle block":"trampblock",
-"Treadle block":"Trampblock",
 "treadle rod Ø{0}":"trampaxel Ø{0}",
 "Treadle rod Ø{0}":"Trampaxel Ø{0}",
 "two small ones under it":"två små under den",
@@ -136,4 +129,6 @@
 "Treadles":"Trampor",
 "wool blanket {0}–{1}":"ullfilt {0}–{1}",
 "your elbows just above the breast beam":"armbågarna strax ovanför bröstbommen",
-"Tie every treadle to one shaft and press two together, one with each foot: {0}+{1} and {2}+{3} give plain weave, {4}+{5}, {6}+{7}, {8}+{9} and {10}+{11} twill.":"Knyt varje trampa till ett skaft och trampa två samtidigt, en med varje fot: {0}+{1} och {2}+{3} ger tuskaft, {4}+{5}, {6}+{7}, {8}+{9} och {10}+{11} kypert."}
+"Tie every treadle to one shaft and press two together, one with each foot: {0}+{1} and {2}+{3} give plain weave, {4}+{5}, {6}+{7}, {8}+{9} and {10}+{11} twill.":"Knyt varje trampa till ett skaft och trampa två samtidigt, en med varje fot: {0}+{1} och {2}+{3} ger tuskaft, {4}+{5}, {6}+{7}, {8}+{9} och {10}+{11} kypert.",
+"cord holes Ø{0} at the rear":"snörhål Ø{0} baktill",
+"turns freely":"går lätt"}
