@@ -18,7 +18,6 @@
 "walking plank":"gångplanka",
 "Walking plank":"Gångplanka",
 "rung":"stegpinne",
-"wind on the screen":"vind på skärmen",
 "plumb and {0}° in plan":"lodrätt och {0}° sett ovanifrån",
 "Collar upstand (zinc)":"Uppvikning krage (plåt)",
 "At {0} mm height at most {1} rungs fit (at least {2} mm between them): {3} used.":"Vid {0} mm höjd ryms högst {1} pinnar (minst {2} mm emellan): {3} används.",
@@ -26,7 +25,6 @@
 "zinc":"zink",
 "ramp rung":"steglist",
 "Ramp rung":"Steglist",
-"Screw it to the wall":"Skruva fast det i väggen",
 "bark or sand":"bark eller sand",
 "pigs chew":"grisar gnager",
 "a stack of {0} mm thick":"en trave på {0} mm",
@@ -153,4 +151,6 @@
 "Put on the rafters, the boarding and the felt, and lay the bark or sand.":"Montera taksparrar, råspont och takpapp och lägg ut bark eller sand.",
 "Put on the rafters, the boarding and the felt, then hang the door, and lay the bark or sand.":"Montera taksparrar, råspont och takpapp, häng sedan dörren och lägg ut bark eller sand.",
 "from the wall side":"från väggsidan",
-"s out and {0} s back":"s ut och {0} s tillbaka"}
+"s out and {0} s back":"s ut och {0} s tillbaka",
+"for ponies":"för ponnyer",
+"to practise":"för träning"}

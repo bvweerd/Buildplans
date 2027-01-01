@@ -9,7 +9,6 @@
 "under the skirting":"onder de plint",
 "find the studs first":"zoek eerst de stijlen",
 "Gap between the boards":"Kier tussen de planken",
-"screw {0} × {1} in a stud":"schroef {0} × {1} in een stijl",
 "screwed on from below through the top":"van onderaf door het blad vastgeschroefd",
 "+ {0} mm on every side":"+ {0} mm aan elke kant",
 "behind the front of the carcass":"achter de voorkant van de romp",
@@ -102,4 +101,6 @@
 "the design makes the bays of one wall equally wide":"het ontwerp maakt de vakken van één muur even breed",
 "top of the upper shelf":"bovenkant van de bovenste plank",
 "Width of the back wall":"Breedte van de achterwand",
-"end {0} mm back and bevelled":"uiteinde {0} mm terug en afgeschuind"}
+"end {0} mm back and bevelled":"uiteinde {0} mm terug en afgeschuind",
+"rails to the wall":"regels aan de wand",
+"screw {0} × {1} in a plug {2} × {3}":"schroef {0} × {1} in een plug {2} × {3}"}

@@ -411,7 +411,7 @@ export function makeManual(res, options) {
       o += txt(x + 3, y + 11, nr, { size: 10, weight: 'bold' });
       if ((s.kind === 'group' || s.kind === 'hardware') && s.count > 1) o += txt(x + cw - 3, y + 10, `${s.count}×`, { size: 6, anchor: 'end', weight: 'bold' });
       // the caption of the step, on a second line when it is longer than the cell is wide
-      wrapText(once(s.name), 80).slice(0, 2).forEach((l, i) => (o += txt(x + 3, y + 16 + i * 3, l, { size: 2.3, fill: '#888' })));
+      wrapText(once(s.name), 77).slice(0, 2).forEach((l, i) => (o += txt(x + 3, y + 16 + i * 3, l, { size: 2.3, fill: '#888' })));
       const rep = s.items.find((e) => e.kind === 'bolt') ?? s.items[0];
       // bottom block: fastenings (2 per row, 9 high) and hardware (5.5 per line); leave nothing out
       const everyFix = [...s.fix.values()].sort((a, c) => c.n - a.n), list = everyFix.slice(0, 8);

@@ -7,7 +7,6 @@
 "posts first, then the rails, then the balusters.":"eerst de stijlen, dan de regels, dan de spijlen.",
 "heart side down":"hartzijde onder",
 "then fit the other end blocks and noggings, and fix every joist at a slant to the support.":"plaats daarna de andere eindklossen en tussenklossen, en zet elke balk schuin aan de oplegging vast.",
-"deep on {0} mm of gravel":"diep op {0} mm grind",
 "anchor stringer on slab":"trapboom op tegel verankeren",
 "anchor stringer on slab on pos {0}":"trapboom op tegel verankeren op pos {0}",
 "angle anchor on the inside of the stringer: {0} anchor screws {1} × {2}, {3} concrete screw {4} × {5} in the slab or footing":"hoekanker aan de binnenkant van de trapboom: {0} ankerschroeven {1} × {2}, {3} betonschroef {4} × {5} in tegel of poer",
@@ -86,8 +85,6 @@
 "Screw the ground planks from below to the sleepers before you lay them out.":"Schroef de grondplanken van onderaf aan de dwarsliggers voordat je ze uitlegt.",
 "Set the sleepers level across the walk":"Leg de dwarsliggers overdwars waterpas",
 "Set the beams on the sleepers, joints on the middle of a sleeper and not beside each other, and fix them with two screws at an angle.":"Zet de langsliggers op de dwarsliggers, naden op het midden van een dwarsligger en niet naast elkaar, en zet ze vast met twee schuine schroeven.",
-"sleeper":"dwarsligger",
-"Sleeper":"Dwarsligger",
 "Sleepers":"Dwarsliggers",
 "sleepers on gravel":"dwarsliggers op grind",
 "soft or boggy":"zacht of drassig",
@@ -118,7 +115,6 @@
 "keeps the outer beam upright beside a railing post":"houdt de buitenste langsligger rechtop naast een balustradepaal",
 "keeps wheels and feet on the bridge":"houdt wielen en voeten op de brug",
 "kg/m² on the bridge":"kg/m² op de brug",
-"kN per sleeper":"kN per dwarsligger",
 "kN/m² on the gravel":"kN/m² op het grind",
 "Lay the mesh and fill the path with gravel up to the end boards.":"Leg het gaas en vul het pad met grind tot aan de kopse planken.",
 "Mark both sleepers {0} mm apart (centre to centre), dig out {1} mm, lay geotextile and {2} mm of packed gravel.":"Zet beide dwarsliggers uit op {0} mm (hart op hart), graaf {1} mm uit en leg worteldoek en {2} mm aangestampt grind.",
@@ -161,4 +157,6 @@
 "Walking distance":"Loopafstand",
 "boards from front to back":"planken van voor naar achter",
 "lines of {0} mm along the edges":"lijnen van {0} mm langs de randen",
-"for ever":"blijvend"}
+"for ever":"blijvend",
+"wrapped in geotextile":"ingepakt in geotextiel",
+"Boverket gives no fixed height":"Boverket geeft geen vaste hoogte"}

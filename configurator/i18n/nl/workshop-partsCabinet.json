@@ -6,7 +6,6 @@
 "glued against the back":"tegen de achterwand gelijmd",
 "keeps the door flat.":"houdt de deur vlak.",
 "loose on {0} shelf supports":"los op {0} plankdragers",
-"screw {0} × {1} in a stud":"schroef {0} × {1} in een stijl",
 "play on each side":"speling aan elke kant",
 "screwed to the rear corners of the sides":"aan de achterhoeken van de zijkanten geschroefd",
 "open behind the appliance":"achter het apparaat open",
@@ -81,7 +80,6 @@
 "groove {0} × {1} for the back, {2} mm from the rear edge; row of holes Ø{3} (system {4}) for the shelf pins":"groef {0} × {1} voor de achterwand, {2} mm uit de achterkant; gatenrij Ø{3} ({4}-systeem) voor de planksteuntjes",
 "side plinth: runs round the corner up to the wall, mitred with the front plinth":"zijplint: loopt om de hoek tot tegen de muur, in verstek met de voorplint",
 "base and back MDF {0}":"bodem en rug MDF {0}",
-"Screw it to the wall":"Schroef het aan de muur",
 "Screwed to the wall.":"Aan de muur geschroefd.",
 "screwed to the wall.":"aan de muur geschroefd.",
 "{what}: free-standing it would tip; each of the {n} wall screws then takes {pull} N (it holds {max} N)":"{what}: vrijstaand zou hij omvallen; elk van de {n} muurschroeven krijgt dan {pull} N (hij houdt {max} N)",
@@ -93,7 +91,6 @@
 "a child of {0} kg hanging on an open door":"een kind van {0} kg dat aan een open deur hangt",
 "upright boards glued into one panel":"staande planken tot één paneel gelijmd",
 "mounting plate on the side":"montageplaat op de zijkant",
-"boards screwed on from behind":"planken van achteren vastgeschroefd",
 "Dowel the sides to the fronts, screw the back between them and the bottom under them.":"Zet de zijkanten met deuvels aan de fronten, schroef de achterkant ertussen en de bodem eronder.",
 "Fit each drawer with {0} mm play on each side, wax the laths and the bottoms and screw on the knobs.":"Pas elke lade met {0} mm speling aan elke kant, zet de latten en bodems in de was en schroef de knoppen erop.",
 "Glue the carcass with the pieces of wall rail and dowels, check the diagonals and screw the back boards on.":"Lijm de romp met de stukken wandregel en deuvels, controleer de diagonalen en schroef de achterplanken erop.",
@@ -118,4 +115,5 @@
 "top and bottom with dowels":"boven- en onderkant met deuvels",
 "wall screw through the wall rail":"muurschroef door de wandregel",
 "the knobs {0} mm apart":"de knoppen {0} mm uit elkaar",
-"keeps the door flat":"houdt de deur vlak"}
+"keeps the door flat":"houdt de deur vlak",
+"screw {0} × {1} in a plug {2} × {3}":"schroef {0} × {1} in een plug {2} × {3}"}

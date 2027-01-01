@@ -2,11 +2,13 @@
 // makeTable(preset) returns a complete design object.
 import { parseSize } from '../core/catalogue.js';
 import { inside } from '../core/geo.js';
+import { elasticity, creep } from '../core/strength.js';
 import { axes, cornerCleat, cornerBlock, CORNER_CLEAT } from '../blocks/basis.js';
 import { topParameters, topThickness, buildTop } from '../blocks/top.js';
 import { finishParameter, fixMatParameter, speciesParameter, WOOD_OUTSIDE } from '../blocks/parameters.js';
 
 const MATERIAL_OUTSIDE = WOOD_OUTSIDE;
+const MAX_SAG = 4;                                          // mm, one loose board that carries the load alone
 const TOP_INSIDE = [['21x118', 'planed pine'], ['21x95', 'planed pine'], ['21x69', 'planed pine'], ['45x95', 'structural timber'], ['45x145', 'structural timber'], ['22x145', 'baspanel (rough)']];
 const TOP_OUTSIDE = [['28x145', 'decking board'], ['28x120', 'decking board'], ['34x145', 'decking board'], ['22x95', 'decking board'], ['45x95', 'rail'], ['45x145', 'rail']];
 const opt = (list) => list.map((m) => ({ value: m, label: m.replace('x', ' × ') + ' mm' }));
@@ -74,6 +76,7 @@ function buildTable(p, b, preset) {
   Object.assign(k, topOut);
   Object.assign(k, connections(p, b, preset, k));
   Object.assign(k, frames(p, b, preset, k));
+  crossRails(p, b, k, preset.sitting);
   topFasten(p, b, preset, k);
   lowerBoard(p, b, preset, k);
   strengthAndInfo(p, b, preset, k);
@@ -119,12 +122,41 @@ function topMaking(p, b, preset, k) {
 
   const lx = 2 * xo - 2 * px, ly = 2 * yo - 2 * py;
   const cleatText = (withTop) => (dowels && withTop ? `2 dowels + glue per end in the leg${withTop ? ' + corner cleat under the top' : ''}` : `corner blocks on the inside${withTop ? ' + corner cleat under the top' : ''} (glue and screw)`);
-  return { B, L, top, hp, cleatText, lx, ly, nTop1, legs, px, py, xo, yo };
+  const crossX = crossPositions(b, p, preset.load?.P ?? 500, top, xo);
+  return { B, L, top, hp, cleatText, lx, ly, nTop1, legs, px, py, xo, yo, crossX };
+}
+
+/** Loose boards lengthwise only lie on the two short aprons, and nothing ties them together: whoever leans on one board pushes down that
+ * board alone. Where that is more than MAX_SAG, cross rails go under them. Returns the middles of those rails. */
+function crossPositions(b, p, P, top, xo) {
+  if (top.type !== 'boards' || top.direction !== 'length') return [];
+  const { t, w } = parseSize(p.topSection), I = (w * t ** 3) / 12, E = elasticity({ t, w, outdoor: b.outside });
+  const spanMax = Math.cbrt((MAX_SAG * 48 * E * I) / (P * creep('short', b.outside ? 3 : 1)));
+  const fields = Math.ceil((2 * xo) / spanMax - 1e-6);
+  return Array.from({ length: fields - 1 }, (_, i) => -xo + ((i + 1) * 2 * xo) / fields);
+}
+
+/** The cross rails between the long aprons: a corner block at each end and a corner cleat, through which every board is screwed from below. */
+function crossRails(p, b, k, sitting) {
+  const { crossX, top, outside, hp, tt, tz, wz, xo, yo, recess, bRects } = k;
+  const HB = outside ? CORNER_CLEAT.outside : CORNER_CLEAT.inside, A = axes(b, {}), yIn = yo - recess - tz, z0 = hp - wz;
+  for (const c of crossX) {
+    b.block({ name: 'Cross rail', section: p.apron, min: [c - tz / 2, -yIn, z0], max: [c + tz / 2, yIn, hp], remark: 'corner blocks at the ends + corner cleat under the boards (glue and screw)' });
+    const x = c + tz / 2, hy = yIn - HB.b;
+    for (const s of [1, -1]) cornerBlock(A, { from: [x, s * (yIn - 45), z0], to: [x + 45, s * yIn, hp - HB.h], targets: [{ dir: [0, s, 0], thickness: tz, label: 'block–apron' }, { dir: [-1, 0, 0], thickness: tz, label: 'block–cross rail' }] });
+    const cleat = cornerCleat(axes(b, { u: [0, 1, 0], v: [1, 0, 0] }), { name: 'Cross rail corner cleat', u0: -hy, u1: hy, v: x, side: 1, z: hp, outside, receive: tz, label: 'corner cleat–cross rail (+ glue)' });
+    bRects.push([[x, -hy], [x + HB.b, hy]]);
+    for (const q of top.boards) {
+      const a0 = Math.max(q.a0 + 12, -hy + 12), a1 = Math.min(q.a1 - 12, hy - 12);
+      if (a1 - a0 < 10) continue;
+      for (const y of a1 - a0 < 30 ? [(a0 + a1) / 2] : [Math.max(a0, (a0 + a1) / 2 - 13.2), Math.min(a1, (a0 + a1) / 2 + 13.2)]) cleat.lower(y, { receive: tt, label: `${sitting ? 'seat' : 'sheet'}–corner cleat (from below)` });
+    }
+  }
 }
 
 /** Joints apron–leg (dowels or corner blocks) and the side frame. */
 function connections(p, b, preset, k) {
-  const { top, outside, dowels, cleatText, lx, ly, px, py, tt, xo, yo } = k;
+  const { top, outside, dowels, cleatText, lx, ly, px, py, tt, xo, yo, crossX } = k;
   const dowelCounter = { n: 0 };
   const dowelConnection = (long, e, surface, mid, z0, w, t) => {
     const d = t <= 22 ? 8 : 10, Ld = t <= 22 ? 50 : 60, jump = d + 8;
@@ -191,10 +223,15 @@ function connections(p, b, preset, k) {
         };
         // the corner cleats come after the long aprons: they run from leg to leg over the corner blocks
         if (long && lx >= 40) {
-          const hb = cornerCleat(A, { name: 'Apron corner cleat', u0: -lx / 2, u1: lx / 2, v: yIn, side: -s, z: z0 + w, outside, receive: t, label: 'corner cleat–apron (+ glue)' });
-          const yk = yIn - s * HB.b / 2;
-          bRects.push([[-lx / 2, Math.min(yIn, yIn - s * HB.b)], [lx / 2, Math.max(yIn, yIn - s * HB.b)]]);
-          for (const x of series(lx / 2, 'width')) if (hit(x - dS, yk) && hit(x + dS, yk)) for (const dx of [-dS, dS]) hb.lower(x + dx, { receive: tt, label: `${preset.sitting ? 'seat' : 'sheet'}–corner cleat (from below)` });
+          // in pieces when cross rails stand between the long aprons
+          const cuts = [-lx / 2, ...crossX.flatMap((c) => [c - t / 2, c + t / 2]), lx / 2];
+          for (let i = 0; i < cuts.length; i += 2) {
+            const u0 = cuts[i], u1 = cuts[i + 1], mid = (u0 + u1) / 2;
+            const hb = cornerCleat(A, { name: 'Apron corner cleat', u0, u1, v: yIn, side: -s, z: z0 + w, outside, receive: t, label: 'corner cleat–apron (+ glue)' });
+            const yk = yIn - s * HB.b / 2;
+            bRects.push([[u0, Math.min(yIn, yIn - s * HB.b)], [u1, Math.max(yIn, yIn - s * HB.b)]]);
+            for (const x of series((u1 - u0) / 2, 'width').map((v) => v + mid)) if (hit(x - dS, yk) && hit(x + dS, yk)) for (const dx of [-dS, dS]) hb.lower(x + dx, { receive: tt, label: `${preset.sitting ? 'seat' : 'sheet'}–corner cleat (from below)` });
+          }
         }
         // the short cleat stops against the long cleats when those reach over the short apron (thin leg)
         const hy = px < recess + t + HB.b ? Math.min(ly / 2, yo - recess - t - HB.b) : ly / 2;
@@ -310,7 +347,7 @@ function lowerBoard(p, b, preset, k) {
 
 /** Strength, sizes, info and steps. */
 function strengthAndInfo(p, b, preset, k) {
-  const { B, H, L, top, outside, dowels, hp, lx, px, py, recess, tt, tz, wz, xo, yo } = k;
+  const { B, H, L, top, outside, dowels, hp, lx, px, py, recess, tt, tz, wz, xo, yo, crossX } = k;
   if (preset.handHole && p.handHole && top.type !== 'sheet') {
     // hand hole in the seat: 2 holes Ø30 (70 centres), saw out between them, in one board, with free space below for the hand (not above an apron
     // or block)
@@ -325,9 +362,10 @@ function strengthAndInfo(p, b, preset, k) {
   }
   const load = preset.load ?? { P: 500, name: 'seated child / heavy pot' };
   // loose boards carry in their own direction; a glued top/sheet rests on all four aprons → shortest span
-  const spanTop = top.type === 'boards' ? (top.direction === 'length' ? 2 * xo : 2 * yo) : Math.min(2 * xo, 2 * yo);
+  const spanTop = top.type === 'boards' ? (top.direction === 'length' ? (2 * xo) / (crossX.length + 1) : 2 * yo) : Math.min(2 * xo, 2 * yo);
   b.bending({ name: `${top.type === 'boards' ? (preset.sitting ? 'Seat board' : 'Top board') : preset.sitting ? 'Seat' : 'Table top'} (${load.name})`, L: spanTop, t: tt, w: top.wStrength ?? 300, n: top.type === 'boards' ? 2 : 1, P: load.P });
   b.bending({ name: `Long apron (${load.name})`, L: lx, t: wz, w: tz, n: 2, P: load.P });
+  if (crossX.length) b.bending({ name: `Cross rail (${load.name})`, L: 2 * yo, t: wz, w: tz, n: 1, P: load.P });
   // the centre of gravity of someone sitting on the end is ± 150 mm inside the edge
   if (preset.sitting) b.tilt({ name: 'sit on the end', P: 1000, armLoad: Math.max(0, L / 2 - 150 - xo), armWeight: xo, advice: 'Smaller overhang at the short sides.' });
 
@@ -355,6 +393,7 @@ function strengthAndInfo(p, b, preset, k) {
     b.step(`Make two side frames: 2 legs + short apron (+ short lower rail), apron ${recess} mm back from the outside of the leg (spacer block). Glue and screw a corner block on the inside of each corner: 2 screws into the apron, 2 into the leg.`);
   }
   b.step('Join both side frames with the long aprons. Check for square (equal diagonals) before the glue sets.');
+  if (crossX.length) b.step(`Glue and screw the cross rail${crossX.length > 1 ? 's' : ''} between the long aprons with a corner block at each end, top flush, and the corner cleat against ${crossX.length > 1 ? 'them: they tie' : 'it: it ties'} the loose boards together, so that no board sags on its own.`);
   if (p.lowerBoard) b.step('Screw the lower shelf slats on from below through the lower rails (pre-drill).');
   b.step(`Lay the ${preset.sitting ? 'seat surface' : 'sheet'} with the good side down on a blanket, put the underframe upside down on it, centre it and screw it from below through the corner cleats (with a glued top, make the holes in the cleats oval across the grain, so that the top can move).`);
   b.step('Finish according to the finishing list.');

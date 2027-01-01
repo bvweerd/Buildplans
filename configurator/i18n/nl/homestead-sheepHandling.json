@@ -6,9 +6,6 @@
 "medium breeds":"middelgrote rassen",
 "small breeds":"kleine rassen",
 "Slippery":"Glad",
-"sleeper":"dwarsligger",
-"Sleeper":"Dwarsligger",
-"kN per sleeper":"kN per dwarsligger",
 "flush with their outside":"gelijk met hun buitenkant",
 "{0} × {1} frame with braces":"raamwerk {0} × {1} met schoren",
 "Staple the mesh on, then stand them on the footings and hold them with temporary struts.":"Niet het gaas erop, zet ze dan op de poeren en houd ze met tijdelijke schoren vast.",
@@ -96,4 +93,5 @@
 "at every corner of the pen":"op elke hoek van de kraal",
 "Screw the entrance boards to the first stiles, make the hurdles and couple them at the corners.":"Schroef de ingangsplanken op de eerste stijlen, maak de losse hekken en koppel ze op de hoeken.",
 "The hurdle at the back is the entrance.":"Het achterste hek is de ingang.",
-"screwed from the outside":"van buitenaf geschroefd"}
+"screwed from the outside":"van buitenaf geschroefd",
+"the box plus {0} mm on both sides":"de box plus {0} mm aan beide kanten"}

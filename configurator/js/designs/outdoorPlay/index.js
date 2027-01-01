@@ -5,5 +5,7 @@ import pizzaOvenStand from './pizzaOven/index.js';
 import sjoelbak from './sjoelbak.js';
 import treeHouse from './treeHouse.js';
 import tableTennisTable from './tableTennisTable.js';
+import cornhole from './cornhole.js';
+import pullUpFrame from './pullUpFrame.js';
 
-export const designs = [tableTennisTable, footballGoal, sledge, pizzaOvenStand, sjoelbak, treeHouse];
+export const designs = [tableTennisTable, footballGoal, sledge, pizzaOvenStand, sjoelbak, treeHouse, cornhole, pullUpFrame];

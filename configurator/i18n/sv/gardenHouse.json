@@ -164,4 +164,5 @@
 "King":"Kung",
 "edge beams with floor joists between them":"kantbalkar med golvbjälkar emellan",
 "Header over an opening":"Avväxling över en öppning",
-"joists {0} × {1} c/c {2} on the chassis":"bjälkar {0} × {1} c/c {2} på chassit"}
+"joists {0} × {1} c/c {2} on the chassis":"bjälkar {0} × {1} c/c {2} på chassit",
+"screw {0} × {1} into the joist":"skruv {0} × {1} i bjälken"}

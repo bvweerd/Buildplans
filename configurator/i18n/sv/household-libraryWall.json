@@ -139,4 +139,7 @@
 "no higher than {0} m":"inte högre än {0} m",
 "front end {0} mm back and bevelled":"framänden {0} mm indragen och fasad",
 "end {0} mm back and bevelled":"änden {0} mm indragen och fasad",
-"chamfer the edges {0} mm":"fasa kanterna {0} mm"}
+"chamfer the edges {0} mm":"fasa kanterna {0} mm",
+"for the curtain":"för gardinen",
+"screw eye for the curtain cord (at {0} of the {1}): centre at {2} mm":"skruvögla för gardinsnöret (på {0} av {1}): centrum på {2} mm",
+"screw eye for the curtain cord on pos {0}":"skruvögla för gardinsnöret på pos {0}"}

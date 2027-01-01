@@ -9,7 +9,6 @@
 "glued against the back":"tegen de achterwand gelijmd",
 "keeps the door flat.":"houdt de deur vlak.",
 "loose on {0} shelf supports":"los op {0} plankdragers",
-"screw {0} × {1} in a stud":"schroef {0} × {1} in een stijl",
 "Screw the back boards on from behind":"Schroef de achterplanken van achteren vast",
 "screwed to the rear corners of the sides":"aan de achterhoeken van de zijkanten geschroefd",
 "open behind the appliance":"achter het apparaat open",
@@ -87,7 +86,6 @@
 "side plinth: runs round the corner up to the wall, mitred with the front plinth":"zijplint: loopt om de hoek tot tegen de muur, in verstek met de voorplint",
 "base and back MDF {0}":"bodem en rug MDF {0}",
 "tray {0} mm deep inside":"bak {0} mm diep binnenin",
-"Screw it to the wall":"Schroef het aan de muur",
 "Screwed to the wall.":"Aan de muur geschroefd.",
 "screwed to the wall.":"aan de muur geschroefd.",
 "{what}: free-standing it would tip; each of the {n} wall screws then takes {pull} N (it holds {max} N)":"{what}: vrijstaand zou hij omvallen; elk van de {n} muurschroeven krijgt dan {pull} N (hij houdt {max} N)",
@@ -129,8 +127,10 @@
 "wall rail and plinth":"muurregel en plint",
 "What goes in it":"Wat erin komt",
 "mounting plate on the side":"montageplaat op de zijkant",
-"boards screwed on from behind":"planken van achteren vastgeschroefd",
 "rail on the wall":"regel aan de muur",
 "post {0} mm above it":"paal {0} mm erboven",
 "at least {0} mm wide and {1} mm deep inside":"binnenin minstens {0} mm breed en {1} mm diep",
-"keeps the door flat":"houdt de deur vlak"}
+"keeps the door flat":"houdt de deur vlak",
+"walls {0} mm above it":"wanden {0} mm erboven",
+"handles {0} mm above it":"handgrepen {0} mm erboven",
+"screw {0} × {1} in a plug {2} × {3}":"schroef {0} × {1} in een plug {2} × {3}"}

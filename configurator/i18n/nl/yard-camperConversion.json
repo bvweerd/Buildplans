@@ -6,7 +6,6 @@
 "glued against the back":"tegen de achterwand gelijmd",
 "keeps the door flat.":"houdt de deur vlak.",
 "loose on {0} shelf supports":"los op {0} plankdragers",
-"screw {0} × {1} in a stud":"schroef {0} × {1} in een stijl",
 "screwed to the rear corners of the sides":"aan de achterhoeken van de zijkanten geschroefd",
 "open behind the appliance":"achter het apparaat open",
 "back panel MDF {0} in a groove":"achterwand MDF {0} in een groef",
@@ -92,7 +91,6 @@
 "side plinth: runs round the corner up to the wall, mitred with the front plinth":"zijplint: loopt om de hoek tot tegen de muur, in verstek met de voorplint",
 "base and back MDF {0}":"bodem en rug MDF {0}",
 "Drill the dowel holes with a jig":"Boor de deuvelgaten met een mal",
-"Screw it to the wall":"Schroef het aan de muur",
 "Screwed to the wall.":"Aan de muur geschroefd.",
 "screwed to the wall.":"aan de muur geschroefd.",
 "{what}: free-standing it would tip; each of the {n} wall screws then takes {pull} N (it holds {max} N)":"{what}: vrijstaand zou hij omvallen; elk van de {n} muurschroeven krijgt dan {pull} N (hij houdt {max} N)",
@@ -104,7 +102,6 @@
 "a child of {0} kg hanging on an open door":"een kind van {0} kg dat aan een open deur hangt",
 "upright boards glued into one panel":"staande planken tot één paneel gelijmd",
 "mounting plate on the side":"montageplaat op de zijkant",
-"boards screwed on from behind":"planken van achteren vastgeschroefd",
 "heads {0} mm out":"koppen {0} mm uitstekend",
 "rail on the wall":"regel aan de muur",
 "bolt M{0} for the star knob":"bout M{0} voor de sterknop",
@@ -191,4 +188,5 @@
 "Width between the wheel arches":"Breedte tussen de wielkasten",
 "Worktop on the right-hand drawer":"Werkblad op de rechterlade",
 "front screwed on from inside":"front van binnenuit vastgeschroefd",
-"keeps the door flat":"houdt de deur vlak"}
+"keeps the door flat":"houdt de deur vlak",
+"screw {0} × {1} in a plug {2} × {3}":"schroef {0} × {1} in een plug {2} × {3}"}

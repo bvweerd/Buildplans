@@ -8,7 +8,6 @@
 "glued against the back":"tegen de achterwand gelijmd",
 "keeps the door flat.":"houdt de deur vlak.",
 "loose on {0} shelf supports":"los op {0} plankdragers",
-"screw {0} × {1} in a stud":"schroef {0} × {1} in een stijl",
 "Screw the back boards on from behind":"Schroef de achterplanken van achteren vast",
 "screwed to the rear corners of the sides":"aan de achterhoeken van de zijkanten geschroefd",
 "open behind the appliance":"achter het apparaat open",
@@ -82,9 +81,7 @@
 "groove {0} × {1} for the back, {2} mm from the rear edge; row of holes Ø{3} (system {4}) for the shelf pins":"groef {0} × {1} voor de achterwand, {2} mm uit de achterkant; gatenrij Ø{3} ({4}-systeem) voor de planksteuntjes",
 "side plinth: runs round the corner up to the wall, mitred with the front plinth":"zijplint: loopt om de hoek tot tegen de muur, in verstek met de voorplint",
 "base and back MDF {0}":"bodem en rug MDF {0}",
-"Tiers":"Lagen",
 "Compartments above each other":"Vakken boven elkaar",
-"Screw it to the wall":"Schroef het aan de muur",
 "Screwed to the wall.":"Aan de muur geschroefd.",
 "screwed to the wall.":"aan de muur geschroefd.",
 "{what}: free-standing it would tip; each of the {n} wall screws then takes {pull} N (it holds {max} N)":"{what}: vrijstaand zou hij omvallen; elk van de {n} muurschroeven krijgt dan {pull} N (hij houdt {max} N)",
@@ -137,8 +134,8 @@
 "coloured and dark":"bont en donker",
 "mounting plate on the side":"montageplaat op de zijkant",
 "adjust until the gaps are even.":"stel af tot de naden gelijk zijn.",
-"boards screwed on from behind":"planken van achteren vastgeschroefd",
 "Batteries":"Accu's",
 "rail on the wall":"regel aan de muur",
 "wall rails and plinth between the sides":"de wandregels en de plint tussen de zijkanten",
-"keeps the door flat":"houdt de deur vlak"}
+"keeps the door flat":"houdt de deur vlak",
+"screw {0} × {1} in a plug {2} × {3}":"schroef {0} × {1} in een plug {2} × {3}"}

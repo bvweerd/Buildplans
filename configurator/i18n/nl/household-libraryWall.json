@@ -141,4 +141,7 @@
 "no higher than {0} m":"niet hoger dan {0} m",
 "front end {0} mm back and bevelled":"voorkant {0} mm terug en afgeschuind",
 "end {0} mm back and bevelled":"uiteinde {0} mm terug en afgeschuind",
-"chamfer the edges {0} mm":"schuin de randen {0} mm af"}
+"chamfer the edges {0} mm":"schuin de randen {0} mm af",
+"for the curtain":"voor het gordijn",
+"screw eye for the curtain cord (at {0} of the {1}): centre at {2} mm":"schroefoog voor het gordijnkoord (op {0} van de {1}): hart op {2} mm",
+"screw eye for the curtain cord on pos {0}":"schroefoog voor het gordijnkoord op pos {0}"}

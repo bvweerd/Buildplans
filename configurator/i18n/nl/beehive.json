@@ -1,9 +1,4 @@
-{"Fix them to the cross board with angle brackets, and the landing joists behind it in the same way.":"Zet ze met hoekankers tegen de dwarsbalk, en de bordesbalken erachter op dezelfde manier.",
-"Fix them between the cross boards with angle brackets, and the landing joists behind it in the same way.":"Zet ze met hoekankers tussen de dwarsbalken, en de bordesbalken erachter op dezelfde manier.",
-"landing {0} mm":"bordes {0} mm",
-"landing joist":"bordesbalk",
-"Landing joist":"Bordesbalk",
-"a colony winters in one or two and needs three to five in summer":"een volk overwintert in één of twee bakken en heeft er in de zomer drie tot vijf nodig",
+{"a colony winters in one or two and needs three to five in summer":"een volk overwintert in één of twee bakken en heeft er in de zomer drie tot vijf nodig",
 "a storm tips an empty hive over":"een storm gooit een lege kast om",
 "along the edges only":"alleen langs de randen",
 "Ask the bee inspector (bitillsynsman) before you buy or move bees.":"Vraag de bijeninspecteur (bitillsynsman) voordat je bijen koopt of verplaatst.",
@@ -34,8 +29,6 @@
 "Hoffman":"Hoffman",
 "holds it together when it is pushed":"houdt alles bij elkaar als er iets tegenaan duwt",
 "it lies on the rails of the stand.":"hij ligt op de regels van de standaard.",
-"landing board":"vliegplank",
-"Landing board":"Vliegplank",
 "lansstyrelsen.se":"lansstyrelsen.se",
 "leaves a rest of {0} mm for the ears of the frames":"laat een rust van {0} mm over voor de oren van de ramen",
 "lift with a straight back or take the frames out one by one":"til met een rechte rug of haal de ramen er één voor één uit",
@@ -84,4 +77,5 @@
 "better {0}–{1} mm lower":"liever {0}–{1} mm lager",
 "cut {0} mm smaller":"{0} mm kleiner gezaagd",
 "stands {0} mm lower than the sides":"staat {0} mm lager dan de zijden",
-"to {0} keeps damp and mice away":"tot {0} houdt vocht en muizen weg"}
+"to {0} keeps damp and mice away":"tot {0} houdt vocht en muizen weg",
+"the box plus {0} mm on both sides":"de box plus {0} mm aan beide kanten"}

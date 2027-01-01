@@ -1,5 +1,4 @@
-{"screw {0} × {1} in a stud":"skruv {0} × {1} i en regel",
-"holes Ø{0} in the bottom":"hål Ø{0} i botten",
+{"holes Ø{0} in the bottom":"hål Ø{0} i botten",
 "a hole Ø{0} every {1} mm in the bottom":"ett hål Ø{0} var {1} mm i botten",
 "A layer of {0} mm of expanded clay under the soil keeps the roots dry":"Ett lager på {0} mm lecakulor under jorden håller rötterna torra",
 "A thin sheet-metal sill does not":"Ett tunt fönsterbleck gör det inte",
@@ -46,5 +45,4 @@
 "Wet soil weighs about {0} kg per litre.":"Våt jord väger ungefär {0} kg per liter.",
 "with wet soil the box weighs approx.":"med våt jord väger lådan ca",
 "boards screwed from inside":"brädor skruvade inifrån",
-"plumb and {0}° in plan":"lodrätt och {0}° sett ovanifrån",
-"Screw it to the wall":"Skruva fast det i väggen"}
+"plumb and {0}° in plan":"lodrätt och {0}° sett ovanifrån"}

@@ -11,7 +11,6 @@
 "boards on the top rails":"planken op de bovenregels",
 "assemble flat on the floor":"plat op de vloer in elkaar zetten",
 "two full crates":"twee volle kratten",
-"Tiers":"Lagen",
 "Clear height per shelf":"Vrije hoogte per plank",
 "Brush the planks with hot water and a little soda, rinse, and dry them fully (sun or a warm room) before they go back.":"Borstel de planken met heet water en een beetje soda, spoel ze af en laat ze helemaal drogen (zon of een warme kamer) voordat ze teruggaan.",
 "cheeses of ± {0} kg":"kazen van ± {0} kg",
@@ -38,4 +37,5 @@
 "{0}–{1} °C and {2} % humidity.":"{0}–{1} °C en {2} % luchtvochtigheid.",
 "turn the planed side up and sand it":"leg de geschaafde kant boven en schuur hem",
 "Length of the runners":"Lengte van de glijders",
-"rinse before use":"spoelen voor gebruik"}
+"rinse before use":"spoelen voor gebruik",
+"the box plus {0} mm on both sides":"de box plus {0} mm aan beide kanten"}

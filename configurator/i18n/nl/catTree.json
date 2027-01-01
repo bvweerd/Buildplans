@@ -1,9 +1,4 @@
-{"Fix them to the cross board with angle brackets, and the landing joists behind it in the same way.":"Zet ze met hoekankers tegen de dwarsbalk, en de bordesbalken erachter op dezelfde manier.",
-"Fix them between the cross boards with angle brackets, and the landing joists behind it in the same way.":"Zet ze met hoekankers tussen de dwarsbalken, en de bordesbalken erachter op dezelfde manier.",
-"landing {0} mm":"bordes {0} mm",
-"landing joist":"bordesbalk",
-"Landing joist":"Bordesbalk",
-"Drill the holes Ø{0} at {1}°":"Boor de gaten Ø{0} onder {1}°",
+{"Drill the holes Ø{0} at {1}°":"Boor de gaten Ø{0} onder {1}°",
 "Cut everything to length":"Zaag alles op lengte",
 "about {0} months":"ongeveer {0} maanden",
 "a cat stretches to {0}–{1} cm":"een kat rekt zich uit tot {0}–{1} cm",
@@ -48,10 +43,9 @@
 "Width of the base":"Breedte van de voet",
 "Without that, build it no higher than the low platform.":"Bouw hem zonder dat niet hoger dan het lage platform.",
 "Height of the top":"Hoogte van het blad",
-"landing board":"vliegplank",
-"Landing board":"Vliegplank",
 "Drill the holes Ø{0} for the bolts.":"Boor de gaten Ø{0} voor de bouten.",
 "no higher than {0} m":"niet hoger dan {0} m",
 "child of {0} kg jumping":"springend kind van {0} kg",
 "Children must not climb on it":"Kinderen mogen er niet op klimmen",
-"of rope in one piece":"touw uit één stuk"}
+"of rope in one piece":"touw uit één stuk",
+"high and {0} mm high":"hoog en {0} mm hoog"}

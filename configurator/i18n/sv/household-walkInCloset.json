@@ -9,7 +9,6 @@
 "under the skirting":"under golvsockeln",
 "find the studs first":"leta först upp reglarna",
 "Gap between the boards":"Springa mellan brädorna",
-"screw {0} × {1} in a stud":"skruv {0} × {1} i en regel",
 "screwed on from below through the top":"skruvad underifrån genom skivan",
 "+ {0} mm on every side":"+ {0} mm på varje sida",
 "behind the front of the carcass":"bakom stommens framkant",
@@ -102,4 +101,6 @@
 "the design makes the bays of one wall equally wide":"ritningen gör facken på en vägg lika breda",
 "top of the upper shelf":"ovansidan av översta hyllan",
 "Width of the back wall":"Bredd på bakre väggen",
-"end {0} mm back and bevelled":"änden {0} mm indragen och fasad"}
+"end {0} mm back and bevelled":"änden {0} mm indragen och fasad",
+"rails to the wall":"reglar i väggen",
+"screw {0} × {1} in a plug {2} × {3}":"skruv {0} × {1} i en plugg {2} × {3}"}

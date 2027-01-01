@@ -7,7 +7,6 @@
 "glued against the back":"tegen de achterwand gelijmd",
 "keeps the door flat.":"houdt de deur vlak.",
 "loose on {0} shelf supports":"los op {0} plankdragers",
-"screw {0} × {1} in a stud":"schroef {0} × {1} in een stijl",
 "screwed to the rear corners of the sides":"aan de achterhoeken van de zijkanten geschroefd",
 "open behind the appliance":"achter het apparaat open",
 "back panel MDF {0} in a groove":"achterwand MDF {0} in een groef",
@@ -89,7 +88,6 @@
 "base and back MDF {0}":"bodem en rug MDF {0}",
 "Drill the dowel holes with a jig":"Boor de deuvelgaten met een mal",
 "Drill the dowel holes with a jig.":"Boor de deuvelgaten met een mal.",
-"Screw it to the wall":"Schroef het aan de muur",
 "Screwed to the wall.":"Aan de muur geschroefd.",
 "screwed to the wall.":"aan de muur geschroefd.",
 "{what}: free-standing it would tip; each of the {n} wall screws then takes {pull} N (it holds {max} N)":"{what}: vrijstaand zou hij omvallen; elk van de {n} muurschroeven krijgt dan {pull} N (hij houdt {max} N)",
@@ -103,7 +101,6 @@
 "Glue the side panels":"Lijm de zijpanelen",
 "residual waste":"restafval",
 "mounting plate on the side":"montageplaat op de zijkant",
-"boards screwed on from behind":"planken van achteren vastgeschroefd",
 "rail on the wall":"regel aan de muur",
 "A concrete slab carries it.":"Een betonvloer draagt het.",
 "a filter for {0}–{1} litres is ± Ø{2} × {3} mm":"een filter voor {0}–{1} liter is ± Ø{2} × {3} mm",
@@ -176,4 +173,5 @@
 "to look into it from a sofa":"om er vanaf de bank in te kijken",
 "turn the planed side out":"draai de geschaafde kant naar buiten",
 "keeps the door flat":"houdt de deur vlak",
-"the tank {0} l":"in de tank {0} l"}
+"the tank {0} l":"in de tank {0} l",
+"screw {0} × {1} in a plug {2} × {3}":"schroef {0} × {1} in een plug {2} × {3}"}

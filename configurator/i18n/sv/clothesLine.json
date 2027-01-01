@@ -1,5 +1,4 @@
 {"kg hanging on it":"kg som hänger i den",
-"deep on {0} mm of gravel":"djup på {0} mm grus",
 "Frost can lift short footings in clay or silt: there":"Tjäle kan lyfta korta plintar i lera eller silt",
 "go below the frost line":"gå där under frostfritt djup",
 "crown upwards":"kullrig sida uppåt",
@@ -47,7 +46,6 @@
 "Dig both holes {0} mm wide and {1} mm deep with {2} mm of gravel at the bottom.":"Gräv båda hålen {0} mm breda och {1} mm djupa med {2} mm grus i botten.",
 "comfortable":"bekvämt",
 "silt":"silt",
-"wind on the screen":"vind på skärmen",
 "so water runs off":"så att vattnet rinner av",
 "plumb and {0}° in plan":"lodrätt och {0}° sett ovanifrån",
 "Värmland ± {0} m":"Värmland ± {0} m",
@@ -55,4 +53,5 @@
 "two posts in concrete":"två stolpar i betong",
 "from post to post":"från stolpe till stolpe",
 "eight-sided":"åttkantigt",
-"eight handles":"åtta handtag"}
+"eight handles":"åtta handtag",
+"Dig a hole Ø{0} and {1} mm deep, with {2} mm of gravel at the bottom.":"Gräv ett hål Ø{0} och {1} mm djupt, med {2} mm grus i botten."}

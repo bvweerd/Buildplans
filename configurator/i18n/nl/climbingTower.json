@@ -11,7 +11,6 @@
 "then fit the other end blocks and noggings, and fix every joist at a slant to the support.":"plaats daarna de andere eindklossen en tussenklossen, en zet elke balk schuin aan de oplegging vast.",
 "Rung block":"Klosje sport",
 "Glue and screw the end pieces and side rims around the bottom":"Lijm en schroef de kopstukken en zijranden om de bodem",
-"deep on {0} mm of gravel":"diep op {0} mm grind",
 "anchor stringer on slab":"trapboom op tegel verankeren",
 "anchor stringer on slab on pos {0}":"trapboom op tegel verankeren op pos {0}",
 "angle anchor on the inside of the stringer: {0} anchor screws {1} × {2}, {3} concrete screw {4} × {5} in the slab or footing":"hoekanker aan de binnenkant van de trapboom: {0} ankerschroeven {1} × {2}, {3} betonschroef {4} × {5} in tegel of poer",
@@ -145,7 +144,6 @@
 "back stringer":"rugligger",
 "rung":"sport",
 "from {0} × {1} planed to {2} mm high":"uit {0} × {1} geschaafd tot {2} mm hoog",
-"wind on the screen":"wind op het scherm",
 "At {0} mm height at most {1} rungs fit (at least {2} mm between them): {3} used.":"Bij {0} mm hoogte passen maximaal {1} sporten (minstens {2} mm ertussen): {3} gebruikt.",
 "pre-drill Ø{0} in end grain – deck board–bearer (layer {1}) (from below/behind, head {2} mm countersunk), back board–back stringer (from below/behind, head {3} mm countersunk)":"voorboren Ø{0} bij kopse kant – dekplank–ligger (laag {1}) (van onderaf/achteren, kop {2} mm verzonken), rugplank–rugligger (van onderaf/achteren, kop {3} mm verzonken)",
 "pre-drill Ø{0} in end grain – block–upright (corner block + glue), slat rail–side beam (+ glue), side beam–ladder stile (from inside), guard rail–ladder stile (from inside), small block–rung (corner block + glue), knee brace–upright":"voorboren Ø{0} bij kopse kant – klos–staander (hoekklos + lijm), latregel–zijbalk (+ lijm), zijbalk–ladderstijl (van binnenuit), valregel–ladderstijl (van binnenuit), klosje–sport (hoekklos + lijm), korbeel–staander",
@@ -170,4 +168,7 @@
 "Put on the rafters, the boarding and the felt, and lay the bark or sand.":"Breng de daksporen, het dakbeschot en het dakleer aan en leg de schors of het zand.",
 "Put on the rafters, the boarding and the felt, then hang the door, and lay the bark or sand.":"Breng de daksporen, het dakbeschot en het dakleer aan, hang daarna de deur af en leg de schors of het zand.",
 "Screw the joists between the rims, then bolt the knee braces in both directions.":"Schroef de balken tussen de randbalken en bout daarna de schoren in beide richtingen.",
-"snow and {0} kg/m² on the platform":"sneeuw en {0} kg/m² op het platform"}
+"snow and {0} kg/m² on the platform":"sneeuw en {0} kg/m² op het platform",
+"screw {0} × {1} into the joist":"schroef {0} × {1} in de balk",
+"Boverket gives no fixed height":"Boverket geeft geen vaste hoogte",
+"Length of the slope":"Lengte van het talud"}

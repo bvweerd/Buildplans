@@ -11,7 +11,6 @@
 "Lay weed fabric under the sand":"Lägg markduk under sanden",
 "Glue and screw the end pieces and side rims around the bottom":"Limma och skruva gavlarna och sidokanterna runt botten",
 "a closed fence (plank) up to {0} m within {1} m of a building, or up to {2} m elsewhere, needs no building permit":"ett plank upp till {0} m inom {1} m från en byggnad, eller annars upp till {2} m, kräver inget bygglov",
-"deep on {0} mm of gravel":"djup på {0} mm grus",
 "a deck (altan) up to {0} m above the ground within {1} m of a building, or up to {2} m elsewhere, needs no building permit":"en altan upp till {0} m över marken inom {1} m från en byggnad, eller annars upp till {2} m, kräver inget bygglov",
 "against a deck into its rim.":"mot en altan i dess kantbalk.",
 "against post and beam":"mot stolpe och balk",
@@ -135,4 +134,6 @@
 "splice boards and knee braces":"skarvbrädor och snedstag",
 "Posts and rims":"Stolpar och kantbalkar",
 "Screw the joists between the rims, then bolt the knee braces in both directions.":"Skruva fast reglarna mellan kantbalkarna och bulta sedan snedsträvorna i båda riktningarna.",
-"decking boards on joists":"trallbrädor på reglar"}
+"decking boards on joists":"trallbrädor på reglar",
+"screw {0} × {1} into the joist":"skruv {0} × {1} i bjälken",
+"Boverket gives no fixed height":"Boverket anger ingen fast höjd"}

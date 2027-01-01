@@ -9,7 +9,6 @@
 "glued against the back":"tegen de achterwand gelijmd",
 "keeps the door flat.":"houdt de deur vlak.",
 "loose on {0} shelf supports":"los op {0} plankdragers",
-"screw {0} × {1} in a stud":"schroef {0} × {1} in een stijl",
 "Screw the back boards on from behind":"Schroef de achterplanken van achteren vast",
 "screwed to the rear corners of the sides":"aan de achterhoeken van de zijkanten geschroefd",
 "open behind the appliance":"achter het apparaat open",
@@ -88,7 +87,6 @@
 "Glue and dowel base and top between the side panels (clamps, right angle), slide the back with glue in the groove and check the diagonals. Let it dry overnight.":"Lijm en deuvel bodem en bovenblad tussen de zijwanden (lijmklemmen, haakse hoek), schuif de achterwand met lijm in de groef en controleer de diagonalen. Laat een nacht drogen.",
 "side plinth: runs round the corner up to the wall, mitred with the front plinth":"zijplint: loopt om de hoek tot tegen de muur, in verstek met de voorplint",
 "base and back MDF {0}":"bodem en rug MDF {0}",
-"Screw it to the wall":"Schroef het aan de muur",
 "Screwed to the wall.":"Aan de muur geschroefd.",
 "round the upper edge":"rond de bovenkant af",
 "round the upper edges":"rond de bovenkanten af",
@@ -104,7 +102,6 @@
 "upright boards glued into one panel":"staande planken tot één paneel gelijmd",
 "mounting plate on the side":"montageplaat op de zijkant",
 "in the left side":"in de linkerkant",
-"boards screwed on from behind":"planken van achteren vastgeschroefd",
 "lifts out for cleaning":"uitneembaar om schoon te maken",
 "someone sits on it":"iemand gaat erop zitten",
 "ventilation hole Ø{0}":"ventilatiegat Ø{0}",
@@ -156,4 +153,5 @@
 "Width of the cat door":"Breedte van de kattendeur",
 "Width of the entry":"Breedte van de entree",
 "for a scoop":"voor een schep",
-"keeps the door flat":"houdt de deur vlak"}
+"keeps the door flat":"houdt de deur vlak",
+"screw {0} × {1} in a plug {2} × {3}":"schroef {0} × {1} in een plug {2} × {3}"}

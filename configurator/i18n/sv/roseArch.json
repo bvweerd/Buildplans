@@ -1,5 +1,4 @@
-{"deep on {0} mm of gravel":"djup på {0} mm grus",
-"Frost can lift short footings in clay or silt: there":"Tjäle kan lyfta korta plintar i lera eller silt",
+{"Frost can lift short footings in clay or silt: there":"Tjäle kan lyfta korta plintar i lera eller silt",
 "go below the frost line":"gå där under frostfritt djup",
 "against post and beam":"mot stolpe och balk",
 "Värmland":"Värmland",
@@ -36,7 +35,6 @@
 "silt":"silt",
 "Clear height under the beams":"Fri höjd under balkarna",
 "sloping slats downwards":"sneda lameller nedåt",
-"wind on the screen":"vind på skärmen",
 "Värmland ± {0} m":"Värmland ± {0} m",
 "apron and passage":"markremsa och passage",
 "Passage":"Passage",
@@ -49,4 +47,5 @@
 "Passage rail":"Passagens regel",
 "Height under the beam":"Höjd under balken",
 "Walking distance":"Gångsträcka",
-"Mark out the six posts with equal diagonals, clear of the roots, and dig holes {0} mm deep with {1} mm of gravel.":"Märk ut de sex stolparna med lika diagonaler, fritt från rötterna, och gräv {0} mm djupa hål med {1} mm grus."}
+"Mark out the six posts with equal diagonals, clear of the roots, and dig holes {0} mm deep with {1} mm of gravel.":"Märk ut de sex stolparna med lika diagonaler, fritt från rötterna, och gräv {0} mm djupa hål med {1} mm grus.",
+"Dig a hole Ø{0} and {1} mm deep, with {2} mm of gravel at the bottom.":"Gräv ett hål Ø{0} och {1} mm djupt, med {2} mm grus i botten."}

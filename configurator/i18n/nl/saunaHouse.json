@@ -8,7 +8,6 @@
 "Lower cripple":"Kortling onder",
 "Cripple stud":"Kreupele stijl",
 "Lintel":"Latei",
-"deep on {0} mm of gravel":"diep op {0} mm grind",
 "base plate at least {0} × {1} mm on firm ground":"voetplaat minstens {0} × {1} mm op vaste grond",
 "on the top rail between the trusses":"op de bovenregel tussen de spanten",
 "the gap above it ventilates the roof":"de kier erboven ventileert het dak",
@@ -260,4 +259,5 @@
 "King":"Koning",
 "edge beams with floor joists between them":"randbalken met vloerbalken ertussen",
 "Header over an opening":"Latei boven een opening",
-"joists {0} × {1} c/c {2} on the chassis":"balken {0} × {1} h.o.h. {2} op het chassis"}
+"joists {0} × {1} c/c {2} on the chassis":"balken {0} × {1} h.o.h. {2} op het chassis",
+"screw {0} × {1} into the joist":"schroef {0} × {1} in de balk"}

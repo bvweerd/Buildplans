@@ -1,9 +1,4 @@
-{"Fix them to the cross board with angle brackets, and the landing joists behind it in the same way.":"Fäst dem mot tvärbalken med vinkelbeslag, och vilplanets bjälkar bakom på samma sätt.",
-"Fix them between the cross boards with angle brackets, and the landing joists behind it in the same way.":"Fäst dem mellan tvärbalkarna med vinkelbeslag, och vilplanets bjälkar bakom på samma sätt.",
-"landing {0} mm":"vilplan {0} mm",
-"landing joist":"vilplansbjälke",
-"Landing joist":"Vilplansbjälke",
-"a colony winters in one or two and needs three to five in summer":"ett samhälle övervintrar i en eller två lådor och behöver tre till fem på sommaren",
+{"a colony winters in one or two and needs three to five in summer":"ett samhälle övervintrar i en eller två lådor och behöver tre till fem på sommaren",
 "a storm tips an empty hive over":"en storm välter en tom kupa",
 "along the edges only":"bara längs kanterna",
 "Ask the bee inspector (bitillsynsman) before you buy or move bees.":"Fråga bitillsynsmannen innan du köper eller flyttar bin.",
@@ -34,8 +29,6 @@
 "Hoffman":"Hoffman",
 "holds it together when it is pushed":"håller ihop allt när något knuffar till den",
 "it lies on the rails of the stand.":"den ligger på stativets reglar.",
-"landing board":"flusterbräda",
-"Landing board":"Flusterbräda",
 "lansstyrelsen.se":"lansstyrelsen.se",
 "leaves a rest of {0} mm for the ears of the frames":"lämnar en hylla på {0} mm för ramarnas öron",
 "lift with a straight back or take the frames out one by one":"lyft med rak rygg eller ta ut ramarna en och en",
@@ -84,4 +77,5 @@
 "better {0}–{1} mm lower":"hellre {0}–{1} mm lägre",
 "cut {0} mm smaller":"kapade {0} mm mindre",
 "stands {0} mm lower than the sides":"står {0} mm lägre än sidorna",
-"to {0} keeps damp and mice away":"till {0} håller fukt och möss borta"}
+"to {0} keeps damp and mice away":"till {0} håller fukt och möss borta",
+"the box plus {0} mm on both sides":"boxen plus {0} mm på båda sidor"}

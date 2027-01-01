@@ -8,5 +8,15 @@ import libraryWall from './libraryWall.js';
 import litterBoxCabinet from './litterBoxCabinet.js';
 import standingDesk from './standingDesk.js';
 import walkInCloset from './walkInCloset.js';
+import wallDesk from './wallDesk.js';
+import bathroomCabinet from './bathroomCabinet.js';
+import bathTray from './bathTray.js';
+import ceilingAirer from './ceilingAirer.js';
+import fireplaceSurround from './fireplaceSurround.js';
+import innerRailing from './innerRailing.js';
+import petCage from './petCage.js';
+import dartCabinet from './dartCabinet.js';
+import christmasTreeStand from './christmasTreeStand.js';
 
-export const designs = [coatStand, aquariumStand, litterBoxCabinet, standingDesk, libraryWall, walkInCloset, homeBar, dogCrate, catWall];
+export const designs = [coatStand, aquariumStand, litterBoxCabinet, standingDesk, libraryWall, walkInCloset, homeBar, dogCrate, catWall,
+  wallDesk, bathroomCabinet, bathTray, ceilingAirer, fireplaceSurround, innerRailing, petCage, dartCabinet, christmasTreeStand];

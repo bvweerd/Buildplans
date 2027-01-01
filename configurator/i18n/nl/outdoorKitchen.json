@@ -1,6 +1,5 @@
 {"Clear height under the front beam":"Vrije hoogte onder de voorbalk",
 "top ripped to the roof pitch":"bovenkant onder de dakhelling geschulpt",
-"deep on {0} mm of gravel":"diep op {0} mm grind",
 "against post and beam":"tegen paal en balk",
 "Footings below the frost line (Värmland ± {0} m), on a base plate on firm ground.":"Poeren onder de vorstgrens (Värmland ± {0} m), op een voetplaat op vaste grond.",
 "joins beam and post":"verbindt balk en paal",
@@ -89,7 +88,6 @@
 "snow ≤ {0} kN/m² on the roof":"sneeuw ≤ {0} kN/m² op het dak",
 "footings below the frost line":"poeren onder de vorstgrens",
 "Footings below the frost line":"Poeren onder de vorstgrens",
-"wind on the screen":"wind op het scherm",
 "shields the EPS":"schermt de cellplast af",
 "Värmland ± {0} m":"Värmland ± {0} m",
 "lip {0} mm all round":"rand {0} mm rondom",
@@ -101,4 +99,5 @@
 "screwed to the post":"aan de paal geschroefd",
 "Height of the worktop {0} → {1} mm":"Hoogte van het werkblad {0} → {1} mm",
 "splice boards and knee braces":"lasplanken en schoren",
-"Between the outsides of the posts":"Tussen de buitenkanten van de staanders"}
+"Between the outsides of the posts":"Tussen de buitenkanten van de staanders",
+"screwed to the posts":"aan de palen geschroefd"}

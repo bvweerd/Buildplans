@@ -1,5 +1,4 @@
 {"braced frame":"geschoord frame",
-"deep on {0} mm of gravel":"diep op {0} mm grind",
 "go below the frost line":"ga daar dieper dan de vorstgrens",
 "carriage bolt M{0} × {1} through the hinge and the post":"slotbout M{0} × {1} door het scharnier en de paal",
 "Clear width between the posts":"Vrije breedte tussen de palen",
@@ -104,7 +103,6 @@
 "silt":"silt",
 "wide and {0} mm high":"breed en {0} mm hoog",
 "sloping slats downwards":"schuine lamellen naar beneden",
-"wind on the screen":"wind op het scherm",
 "so water runs off":"zodat water eraf loopt",
 "{0} × {1} frame with braces":"raamwerk {0} × {1} met schoren",
 "Värmland ± {0} m":"Värmland ± {0} m",
@@ -120,4 +118,5 @@
 "on the outside of the posts":"aan de buitenkant van de staanders",
 "deep and {0} mm high":"diep en {0} mm hoog",
 "Check that both diagonals are equal.":"Controleer of beide diagonalen gelijk zijn.",
-"wide and {0} deep":"breed en {0} diep"}
+"wide and {0} deep":"breed en {0} diep",
+"Dig a hole Ø{0} and {1} mm deep, with {2} mm of gravel at the bottom.":"Graaf een gat Ø{0} en {1} mm diep, met {2} mm grind op de bodem."}

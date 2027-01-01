@@ -6,9 +6,6 @@
 "medium breeds":"medelstora raser",
 "small breeds":"små raser",
 "Slippery":"Halt",
-"sleeper":"syll",
-"Sleeper":"Syll",
-"kN per sleeper":"kN per syll",
 "flush with their outside":"i liv med deras utsida",
 "{0} × {1} frame with braces":"ram {0} × {1} med strävor",
 "Staple the mesh on, then stand them on the footings and hold them with temporary struts.":"Klamra fast nätet, res sedan väggarna på plintarna och staga dem tillfälligt.",
@@ -96,4 +93,5 @@
 "at every corner of the pen":"i varje hörn av fållan",
 "Screw the entrance boards to the first stiles, make the hurdles and couple them at the corners.":"Skruva fast ingångsbrädorna på de första stolparna, gör fårgrindarna och koppla ihop dem i hörnen.",
 "The hurdle at the back is the entrance.":"Grinden längst bak är ingången.",
-"screwed from the outside":"skruvade utifrån"}
+"screwed from the outside":"skruvade utifrån",
+"the box plus {0} mm on both sides":"boxen plus {0} mm på båda sidor"}

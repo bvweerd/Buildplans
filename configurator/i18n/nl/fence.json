@@ -2,7 +2,6 @@
 "An open, low fence (staket) needs no permit.":"Een open, laag hek (staket) heeft geen vergunning nodig.",
 "boards on both sides":"planken aan beide kanten",
 "closed screen with boards on both sides, horizontal slats or an open picket fence.":"dicht scherm met planken aan beide kanten, horizontale latten of een open tuinhek.",
-"deep on {0} mm of gravel":"diep op {0} mm grind",
 "Fence in three styles":"Schutting in drie stijlen",
 "Frost can lift short footings in clay or silt: there":"In klei of leem kan vorst ondiepe poeren optillen",
 "Gap between the boards":"Kier tussen de planken",
@@ -63,7 +62,6 @@
 "of gravel at the bottom":"grind onderin",
 "Dig both holes {0} mm wide and {1} mm deep with {2} mm of gravel at the bottom.":"Graaf beide gaten {0} mm breed en {1} mm diep met {2} mm grind onderin.",
 "silt":"silt",
-"wind on the screen":"wind op het scherm",
 "so water runs off":"zodat water eraf loopt",
 "plumb and {0}° in plan":"loodrecht en in bovenaanzicht {0}°",
 "{0} × {1} frame with braces":"raamwerk {0} × {1} met schoren",
@@ -74,4 +72,6 @@
 "joints on a post":"naden op een staander",
 "Dig both holes {0} mm deep with {1} mm of gravel.":"Graaf beide gaten {0} mm diep met {1} mm grind.",
 "Dig both holes {0} mm wide and {1} mm deep with {2} mm of gravel.":"Graaf beide gaten {0} mm breed en {1} mm diep met {2} mm grind.",
-"for ever":"blijvend"}
+"for ever":"blijvend",
+"Dig a hole Ø{0} and {1} mm deep, with {2} mm of gravel at the bottom.":"Graaf een gat Ø{0} en {1} mm diep, met {2} mm grind op de bodem.",
+"Ø{0} and {1} mm deep, with {2} mm of gravel.":"Ø{0} en {1} mm diep, met {2} mm grind."}

@@ -121,6 +121,12 @@ import { roundTables } from './roundTables/index.js';
 import { designs as workshopFitting } from './workshop/index.js';
 import { designs as steel } from './steel/index.js';
 import { designs as outdoorPlay } from './outdoorPlay/index.js';
+import { gardenPosts } from './gardenPosts.js';
+import strawberryPlanter from './strawberryPlanter.js';
+import gardenKneeler from './gardenKneeler.js';
+import parasolPlanter from './parasolPlanter.js';
+import { riding } from './riding.js';
+import { designs as groundwork } from './groundwork/index.js';
 
 import { CATEGORIES } from './categories.js';
 export { CATEGORIES };
@@ -162,6 +168,7 @@ export const designs = [
   ...roundTables,
   ...steel,
   ...outdoorPlay,
+  ...gardenPosts, strawberryPlanter, parasolPlanter, gardenKneeler, ...riding, ...groundwork,
 ];
 
 /** Checks on loading whether every design has the fields the rest of the app expects. */

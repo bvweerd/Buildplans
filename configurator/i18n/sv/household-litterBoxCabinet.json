@@ -9,7 +9,6 @@
 "glued against the back":"limmad mot baksidan",
 "keeps the door flat.":"håller dörren plan.",
 "loose on {0} shelf supports":"löst på {0} hyllbärare",
-"screw {0} × {1} in a stud":"skruv {0} × {1} i en regel",
 "Screw the back boards on from behind":"Skruva fast ryggbrädorna bakifrån",
 "screwed to the rear corners of the sides":"skruvad i sidornas bakre hörn",
 "open behind the appliance":"öppet bakom apparaten",
@@ -90,7 +89,6 @@
 "Birch plywood {0} mm (strong, nice edges); back panel MDF {1} in a groove; pocket holes + glue in the hidden side (underside of the bottom, top of rails/top panel)":"Björkplywood {0} mm (stark, fina kanter); bakstycke MDF {1} i ett spår; fickhål + lim på den dolda sidan (bottens undersida, ovansida reglar/topp)",
 "side plinth: runs round the corner up to the wall, mitred with the front plinth":"sidosockel: går runt hörnet fram till väggen, i gering med frontsockeln",
 "base and back MDF {0}":"botten och rygg MDF {0}",
-"Screw it to the wall":"Skruva fast det i väggen",
 "Screwed to the wall.":"Fastskruvat i väggen.",
 "round the upper edge":"runda överkanten",
 "round the upper edges":"runda överkanterna",
@@ -106,7 +104,6 @@
 "upright boards glued into one panel":"stående brädor limmade till en skiva",
 "mounting plate on the side":"montageplatta på sidan",
 "in the left side":"i vänster sida",
-"boards screwed on from behind":"brädorna skruvas bakifrån",
 "lifts out for cleaning":"lyfts ur för rengöring",
 "someone sits on it":"någon sitter på den",
 "ventilation hole Ø{0}":"ventilationshål Ø{0}",
@@ -158,4 +155,5 @@
 "Width of the cat door":"Kattdörrens bredd",
 "Width of the entry":"Ingångens bredd",
 "for a scoop":"för skopa",
-"keeps the door flat":"håller dörren plan"}
+"keeps the door flat":"håller dörren plan",
+"screw {0} × {1} in a plug {2} × {3}":"skruv {0} × {1} i en plugg {2} × {3}"}

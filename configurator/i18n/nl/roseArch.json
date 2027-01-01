@@ -1,5 +1,4 @@
-{"deep on {0} mm of gravel":"diep op {0} mm grind",
-"Frost can lift short footings in clay or silt: there":"In klei of leem kan vorst ondiepe poeren optillen",
+{"Frost can lift short footings in clay or silt: there":"In klei of leem kan vorst ondiepe poeren optillen",
 "go below the frost line":"ga daar dieper dan de vorstgrens",
 "against post and beam":"tegen paal en balk",
 "Värmland":"Värmland",
@@ -36,7 +35,6 @@
 "silt":"silt",
 "Clear height under the beams":"Vrije hoogte onder de balken",
 "sloping slats downwards":"schuine lamellen naar beneden",
-"wind on the screen":"wind op het scherm",
 "Värmland ± {0} m":"Värmland ± {0} m",
 "apron and passage":"grondstrook en doorgang",
 "Passage":"Doorgang",
@@ -49,4 +47,5 @@
 "Passage rail":"Regel van de doorgang",
 "Height under the beam":"Hoogte onder de balk",
 "Walking distance":"Loopafstand",
-"Mark out the six posts with equal diagonals, clear of the roots, and dig holes {0} mm deep with {1} mm of gravel.":"Zet de zes palen uit met gelijke diagonalen, vrij van de wortels, en graaf gaten van {0} mm diep met {1} mm grind."}
+"Mark out the six posts with equal diagonals, clear of the roots, and dig holes {0} mm deep with {1} mm of gravel.":"Zet de zes palen uit met gelijke diagonalen, vrij van de wortels, en graaf gaten van {0} mm diep met {1} mm grind.",
+"Dig a hole Ø{0} and {1} mm deep, with {2} mm of gravel at the bottom.":"Graaf een gat Ø{0} en {1} mm diep, met {2} mm grind op de bodem."}

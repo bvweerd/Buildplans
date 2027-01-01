@@ -1,9 +1,4 @@
-{"Fix them to the cross board with angle brackets, and the landing joists behind it in the same way.":"Zet ze met hoekankers tegen de dwarsbalk, en de bordesbalken erachter op dezelfde manier.",
-"Fix them between the cross boards with angle brackets, and the landing joists behind it in the same way.":"Zet ze met hoekankers tussen de dwarsbalken, en de bordesbalken erachter op dezelfde manier.",
-"landing {0} mm":"bordes {0} mm",
-"landing joist":"bordesbalk",
-"Landing joist":"Bordesbalk",
-"Skirting board":"Plint",
+{"Skirting board":"Plint",
 "Skirting boards":"Plinten",
 "boards and skirting":"planken en plint",
 "skirting":"plint",
@@ -20,8 +15,6 @@
 "Use only oil or water-based varnish that is safe for toys (EN {0}-{1}), and keep the cat away until it is dry.":"Gebruik alleen olie of watergedragen lak die veilig is voor speelgoed (EN {0}-{1}) en houd de kat weg tot het droog is.",
 "screw them on from below.":"schroef ze van onderen vast.",
 "Skirting board thickness":"Dikte van de plint",
-"landing board":"vliegplank",
-"Landing board":"Vliegplank",
 "Sleeping part":"Slaapdeel",
 "wood plug Ø{0} over the countersunk wall screw":"houtplugje Ø{0} over de verzonken muurschroef",
 "slats with {0} mm gap":"latten met {0} mm spleet",
@@ -101,4 +94,5 @@
 "Width on the wall":"Breedte aan de muur",
 "young and agile":"jong en lenig",
 "screw {0} × {1} into a stud or a plug":"schroef {0} × {1} in een stijl of een plug",
-"No room for a bridge on this wall: shelves only.":"Geen plaats voor een brug aan deze muur: alleen planken."}
+"No room for a bridge on this wall: shelves only.":"Geen plaats voor een brug aan deze muur: alleen planken.",
+"with a knee brace":"met een schoor"}

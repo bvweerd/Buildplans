@@ -1,6 +1,5 @@
 {"Clear height under the front beam":"Fri höjd under frambalken",
 "top ripped to the roof pitch":"ovankanten kluven i taklutningen",
-"deep on {0} mm of gravel":"djup på {0} mm grus",
 "against post and beam":"mot stolpe och balk",
 "Footings below the frost line (Värmland ± {0} m), on a base plate on firm ground.":"Plintar till frostfritt djup (Värmland ± {0} m), på en bottenplatta på fast mark.",
 "joins beam and post":"förbinder balk och stolpe",
@@ -89,7 +88,6 @@
 "snow ≤ {0} kN/m² on the roof":"snö ≤ {0} kN/m² på taket",
 "footings below the frost line":"plintar under tjäldjupet",
 "Footings below the frost line":"Plintar under tjäldjupet",
-"wind on the screen":"vind på skärmen",
 "shields the EPS":"skyddar cellplasten",
 "Värmland ± {0} m":"Värmland ± {0} m",
 "lip {0} mm all round":"kant {0} mm runt om",
@@ -101,4 +99,5 @@
 "screwed to the post":"skruvad i stolpen",
 "Height of the worktop {0} → {1} mm":"Bänkskivans höjd {0} → {1} mm",
 "splice boards and knee braces":"skarvbrädor och snedstag",
-"Between the outsides of the posts":"Mellan stolparnas utsidor"}
+"Between the outsides of the posts":"Mellan stolparnas utsidor",
+"screwed to the posts":"skruvad i stolparna"}

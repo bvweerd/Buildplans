@@ -1,5 +1,4 @@
 {"kg hanging on it":"kg die eraan hangt",
-"deep on {0} mm of gravel":"diep op {0} mm grind",
 "Frost can lift short footings in clay or silt: there":"In klei of leem kan vorst ondiepe poeren optillen",
 "go below the frost line":"ga daar dieper dan de vorstgrens",
 "crown upwards":"bolle kant boven",
@@ -47,7 +46,6 @@
 "Dig both holes {0} mm wide and {1} mm deep with {2} mm of gravel at the bottom.":"Graaf beide gaten {0} mm breed en {1} mm diep met {2} mm grind onderin.",
 "comfortable":"comfortabel",
 "silt":"silt",
-"wind on the screen":"wind op het scherm",
 "so water runs off":"zodat water eraf loopt",
 "plumb and {0}° in plan":"loodrecht en in bovenaanzicht {0}°",
 "Värmland ± {0} m":"Värmland ± {0} m",
@@ -55,4 +53,5 @@
 "two posts in concrete":"twee palen in beton",
 "from post to post":"van staander tot staander",
 "eight-sided":"achtkantig",
-"eight handles":"acht handgrepen"}
+"eight handles":"acht handgrepen",
+"Dig a hole Ø{0} and {1} mm deep, with {2} mm of gravel at the bottom.":"Graaf een gat Ø{0} en {1} mm diep, met {2} mm grind op de bodem."}

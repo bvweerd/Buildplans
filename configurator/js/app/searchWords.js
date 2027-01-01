@@ -412,6 +412,40 @@ export const SEARCH_WORDS = {
   steelStairs: { en: 'garden stairs with steel stringers, outdoor steps, deck stairs, welding', nl: 'buitentrap met stalen trapbomen, tuintrap, terrastrap, lassen', sv: 'utomhustrappa med vangstycken av stål, trädgårdstrappa, altantrappa, svetsa' },
   steelRailing: { en: 'steel railing for a deck or balcony, balustrade, banister, welding', nl: 'stalen balustrade voor terras of balkon, hekwerk, reling, leuning, lassen', sv: 'stålräcke till altan eller balkong, balkongräcke, svetsa' },
   steelVerandaPosts: { en: 'steel posts with a beam for a veranda, porch posts, columns, welding', nl: 'stalen staanders met balk voor een veranda, palen, kolommen, overkapping, lassen', sv: 'stålstolpar med bärlina till veranda, pelare, altantak, svetsa' },
+
+  // Garden, yard, horses
+  lanternPost: { en: 'post for a lantern, lantern post, hanging basket post, garden lamp', nl: 'paal voor een lantaarn of hangmand, lantaarnpaal, hangplant, tuinlamp', sv: 'stolpe för lykta eller ampel, lyktstolpe, trädgårdslampa' },
+  waterPost: { en: 'water post, standpipe, outdoor tap, garden hose', nl: 'waterpaal met kraan en slanghouder, buitenkraan, tuinslang, tappunt', sv: 'vattenstolpe med kran och slanghållare, utekran, trädgårdsslang, vattenpost' },
+  chargerPost: { en: 'post for an electric car charger, charging post, wallbox, EV', nl: 'paal voor een laadbox, laadpaal, elektrische auto, wallbox', sv: 'stolpe för laddbox, laddstolpe, elbil' },
+  strawberryPlanter: { en: 'strawberry planter in tiers, herb tower, stepped planter', nl: 'aardbeientoren in lagen, aardbeien, kruidentoren, trapbak', sv: 'jordgubbslåda i våningar, jordgubbar, kryddor, odlingstrappa' },
+  parasolPlanter: { en: 'planter with a parasol holder, umbrella stand, parasol base', nl: 'plantenbak met parasolhouder, parasolvoet, parasolstandaard', sv: 'blomlåda med parasollfot, parasollhållare' },
+  gardenKneeler: { en: 'garden kneeler and seat, kneeling bench, weeding', nl: 'tuinkniel- en zitbankje, knielbank, tuinbankje, wieden', sv: 'knäpall och sittbänk för trädgården, knäbänk, rensa ogräs' },
+  retainingWall: { en: 'timber retaining wall, garden wall, sleeper wall', nl: 'houten keermuur, keerwand, grondkering, beschoeiing', sv: 'stödmur av trä, trädgårdsmur, terrassering, slipersmur' },
+  slopeSteps: { en: 'garden steps in a slope, hillside stairs, sleeper steps', nl: 'tuintrap in een talud, talud, buitentrap, treden van bielzen', sv: 'trädgårdstrappa i slänt, slänttrappa, utetrappa' },
+  raisedPond: { en: 'raised pond with a seat rim, garden pond, water feature', nl: 'verhoogde vijver met zitrand, tuinvijver, vijverbak', sv: 'upphöjd damm med sittkant, trädgårdsdamm, vattenspegel' },
+  parcelBox: { en: 'parcel box with a lock, package drop box, delivery box', nl: 'pakketkist met slot, pakketbox, pakketbrievenbus, bezorging', sv: 'paketlåda med lås, paketbox, leveranslåda, postlåda för paket' },
+  farmStand: { en: 'roadside farm stand, honesty stall, egg stand, farm shop', nl: 'kraampje langs de weg, eierkraam, boerderijwinkel, verkoopstalletje', sv: 'gårdsbod vid vägen, äggbod, gårdsbutik, självplock, försäljningsbod' },
+  saddleRack: { en: 'saddle rack, saddle stand, tack room, horse', nl: 'zadelrek, zadelstandaard, zadelkamer, paard', sv: 'sadelställ, sadelhängare, sadelkammare, häst' },
+  horseJump: { en: 'horse jump, show jumping, jump stands and poles, cavaletti', nl: 'paardenhindernis, twee staanders en balken, hindernis, springen, springbalken, paard', sv: 'hopphinder, två stöd och bommar, hinderstöd, hästhoppning, hinder för häst' },
+
+  // Play and children
+  cornhole: { en: 'cornhole set, bean bag toss, lawn game', nl: 'cornholeset, werpspel, zakjes gooien, tuinspel', sv: 'cornhole-spel, kastspel, trädgårdsspel' },
+  pullUpFrame: { en: 'outdoor pull-up bars, calisthenics, chin-up bar, horizontal bar', nl: 'rekstokken voor buiten, optrekstang, duikelrek, calisthenics', sv: 'räckhävsställning, räckhäv, kullerbyttestång, utegym' },
+  houseBed: { en: 'house bed for a child, toddler bed, floor bed, Montessori bed', nl: 'huisbed voor een kind, peuterbed, vloerbed, kinderbed', sv: 'hussäng för barn, barnsäng, golvsäng, juniorsäng' },
+  wallBars: { en: 'wall bars for gymnastics, stall bars, Swedish ladder', nl: 'wandrek voor gymnastiek, klimrek, gymrek, sportrek', sv: 'ribbstol för gymnastik, gymnastikribbor, träning' },
+  easel: { en: 'children’s easel with a blackboard, painting, drawing board', nl: 'kinderezel met schoolbord, schildersezel, krijtbord, tekenen', sv: 'ritstaffli med griffeltavla för barn, målarstaffli, rita, måla' },
+  playShop: { en: 'play shop and puppet theatre, toy store, market stall', nl: 'speelwinkel en poppenkast, winkeltje, marktkraam, poppentheater', sv: 'lekaffär och dockteater, marknadsstånd, leksaksaffär' },
+
+  // In the house
+  wallDesk: { en: 'wall desk with a fold-down front, secretary desk, home office', nl: 'wandbureau met klapfront, klapbureau, secretaire, thuiswerken', sv: 'väggsekretär, väggskrivbord, fällbart skrivbord, hemmakontor' },
+  bathroomCabinet: { en: 'tall bathroom cabinet, towel cabinet, linen tower', nl: 'hoge badkamerkast, handdoekenkast, kolomkast', sv: 'högskåp till badrum, badrumsskåp, handduksskåp' },
+  bathTray: { en: 'bath tray, bathtub caddy, bath shelf', nl: 'badplank, badbrug, badrekje', sv: 'badkarsbricka, badkarshylla, bricka för badkar' },
+  ceilingAirer: { en: 'ceiling airer on a pulley, laundry rack, clothes dryer', nl: 'plafonddroogrek met katrol, droogrek, wasrek', sv: 'torkställning i taket med linblock, tvättställning, hissbar torkvinda' },
+  fireplaceSurround: { en: 'mantelpiece for an electric fire, fireplace surround, mantel', nl: 'schouw voor een elektrische haard, schoorsteenmantel, sfeerhaard', sv: 'spiselkrans till elkamin, eldstad, kaminomfattning' },
+  innerRailing: { en: 'railing with round bars, balustrade, banister, landing', nl: 'balustrade met ronde spijlen, traphek, overloop, leuning', sv: 'räcke med runda spjälor, trappräcke, inomhusräcke, loft' },
+  petCage: { en: 'guinea pig pen on legs, rabbit cage indoors, rodent', nl: 'caviaverblijf op poten, caviakooi, cavia, konijn binnen', sv: 'marsvinsbur på ben, marsvin, kaninbur inomhus, gnagare' },
+  dartCabinet: { en: 'dart cabinet with score boards, dartboard, darts', nl: 'dartkast met scoreborden, dartbord, darten', sv: 'dartskåp med poängtavlor, darttavla, pilkastning' },
+  christmasTreeStand: { en: 'christmas tree stand, tree foot', nl: 'kerstboomstandaard, kerstboomvoet, kerst', sv: 'julgransfot, granfot, jul' },
 };
 
 /** The words for a category (the English name of CATEGORIES is the key): names in the three languages and synonyms. @type {Record<string, { en: string, nl: string, sv: string }>} */

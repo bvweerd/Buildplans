@@ -6,7 +6,6 @@
 "glued against the back":"tegen de achterwand gelijmd",
 "keeps the door flat.":"houdt de deur vlak.",
 "loose on {0} shelf supports":"los op {0} plankdragers",
-"screw {0} × {1} in a stud":"schroef {0} × {1} in een stijl",
 "screwed to the rear corners of the sides":"aan de achterhoeken van de zijkanten geschroefd",
 "open behind the appliance":"achter het apparaat open",
 "back panel MDF {0} in a groove":"achterwand MDF {0} in een groef",
@@ -81,7 +80,6 @@
 "groove {0} × {1} for the back, {2} mm from the rear edge; row of holes Ø{3} (system {4}) for the shelf pins":"groef {0} × {1} voor de achterwand, {2} mm uit de achterkant; gatenrij Ø{3} ({4}-systeem) voor de planksteuntjes",
 "side plinth: runs round the corner up to the wall, mitred with the front plinth":"zijplint: loopt om de hoek tot tegen de muur, in verstek met de voorplint",
 "base and back MDF {0}":"bodem en rug MDF {0}",
-"Screw it to the wall":"Schroef het aan de muur",
 "Screwed to the wall.":"Aan de muur geschroefd.",
 "screwed to the wall.":"aan de muur geschroefd.",
 "{what}: free-standing it would tip; each of the {n} wall screws then takes {pull} N (it holds {max} N)":"{what}: vrijstaand zou hij omvallen; elk van de {n} muurschroeven krijgt dan {pull} N (hij houdt {max} N)",
@@ -94,7 +92,6 @@
 "upright boards glued into one panel":"staande planken tot één paneel gelijmd",
 "Clear height per shelf":"Vrije hoogte per plank",
 "mounting plate on the side":"montageplaat op de zijkant",
-"boards screwed on from behind":"planken van achteren vastgeschroefd",
 "Batteries":"Accu's",
 "Glue the panels for the sides":"Lijm de panelen voor de zijkanten",
 "Glue the shelves, top and wall rail between the sides with dowels, check the diagonals and screw the back boards on.":"Lijm de planken, de bovenkant en de wandregel met deuvels tussen de zijkanten, controleer de diagonalen en schroef de achterplanken erop.",
@@ -121,4 +118,7 @@
 "shelves and top with dowels":"planken en bovenkant met deuvels",
 "wall screw through the wall rail":"muurschroef door de wandregel",
 "keeps the door flat":"houdt de deur vlak",
-"Route":"Route"}
+"Route":"Route",
+"hole Ø{0} for the cable":"gat Ø{0} voor de kabel",
+"one hole Ø{0} for the cable":"één gat Ø{0} voor de kabel",
+"screw {0} × {1} in a plug {2} × {3}":"schroef {0} × {1} in een plug {2} × {3}"}

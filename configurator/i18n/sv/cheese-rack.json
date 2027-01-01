@@ -11,7 +11,6 @@
 "boards on the top rails":"brädor på toppreglarna",
 "assemble flat on the floor":"montera plant på golvet",
 "two full crates":"två fulla backar",
-"Tiers":"Plan",
 "Clear height per shelf":"Fri höjd per hyllplan",
 "Brush the planks with hot water and a little soda, rinse, and dry them fully (sun or a warm room) before they go back.":"Borsta plankorna med hett vatten och lite soda, skölj och låt dem torka helt (sol eller ett varmt rum) innan de läggs tillbaka.",
 "cheeses of ± {0} kg":"ostar på ± {0} kg",
@@ -38,4 +37,5 @@
 "{0}–{1} °C and {2} % humidity.":"{0}–{1} °C och {2} % luftfuktighet.",
 "turn the planed side up and sand it":"vänd den hyvlade sidan uppåt och slipa den",
 "Length of the runners":"Medarnas längd",
-"rinse before use":"skölj före användning"}
+"rinse before use":"skölj före användning",
+"the box plus {0} mm on both sides":"boxen plus {0} mm på båda sidor"}

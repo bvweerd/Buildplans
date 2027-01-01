@@ -11,7 +11,6 @@
 "then fit the other end blocks and noggings, and fix every joist at a slant to the support.":"plaats daarna de andere eindklossen en tussenklossen, en zet elke balk schuin aan de oplegging vast.",
 "Rung block":"Klosje sport",
 "Glue and screw the end pieces and side rims around the bottom":"Lijm en schroef de kopstukken en zijranden om de bodem",
-"deep on {0} mm of gravel":"diep op {0} mm grind",
 "Gap between the boards":"Kier tussen de planken",
 "anchor stringer on slab":"trapboom op tegel verankeren",
 "anchor stringer on slab on pos {0}":"trapboom op tegel verankeren op pos {0}",
@@ -127,7 +126,6 @@
 "over the slits under the roof at the front and rear":"over de spleten onder het dak voor en achter",
 "staple insect mesh over the slit above it":"niet insectengaas over de spleet erboven",
 "studs between the bottom rail and a sloping top rail":"stijlen tussen de onderregel en een schuine bovenregel",
-"wind on the screen":"wind op het scherm",
 "At {0} mm height at most {1} rungs fit (at least {2} mm between them): {3} used.":"Bij {0} mm hoogte passen maximaal {1} sporten (minstens {2} mm ertussen): {3} gebruikt.",
 "pre-drill Ø{0} in end grain – ledge–lid board (from below), rung–ramp, side panel–support (from outside)":"voorboren Ø{0} bij kopse kant – klamp–dekselplank (van onderaf), sport–loopplank, zijwand–drager (van buiten)",
 "pre-drill Ø{0} in end grain – deck board–bearer (layer {1}) (from below/behind, head {2} mm countersunk), back board–back stringer (from below/behind, head {3} mm countersunk)":"voorboren Ø{0} bij kopse kant – dekplank–ligger (laag {1}) (van onderaf/achteren, kop {2} mm verzonken), rugplank–rugligger (van onderaf/achteren, kop {3} mm verzonken)",
@@ -224,4 +222,7 @@
 "on the stud, strike plate on the back of the door":"op de stijl, sluitplaatje op de achterkant van de deur",
 "eight-sided":"achtkantig",
 "handle and magnet":"handgreep en magneet",
-"eight handles":"acht handgrepen"}
+"eight handles":"acht handgrepen",
+"screw {0} × {1} into the joist":"schroef {0} × {1} in de balk",
+"Trunk":"Stam",
+"Boverket gives no fixed height":"Boverket geeft geen vaste hoogte"}

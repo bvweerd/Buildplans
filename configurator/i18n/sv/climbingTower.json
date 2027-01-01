@@ -11,7 +11,6 @@
 "then fit the other end blocks and noggings, and fix every joist at a slant to the support.":"montera sedan övriga ändkortlingar och kortlingar, och snedskruva varje bjälke i upplaget.",
 "Rung block":"Kloss steg",
 "Glue and screw the end pieces and side rims around the bottom":"Limma och skruva gavlarna och sidokanterna runt botten",
-"deep on {0} mm of gravel":"djup på {0} mm grus",
 "anchor stringer on slab":"förankra vangstycke på platta",
 "anchor stringer on slab on pos {0}":"förankra vangstycke på platta på pos {0}",
 "angle anchor on the inside of the stringer: {0} anchor screws {1} × {2}, {3} concrete screw {4} × {5} in the slab or footing":"vinkelbeslag på vangstyckets insida: {0} ankarskruvar {1} × {2}, {3} betongskruv {4} × {5} i platta eller plint",
@@ -145,7 +144,6 @@
 "back stringer":"ryggbärlist",
 "rung":"stegpinne",
 "from {0} × {1} planed to {2} mm high":"av {0} × {1} hyvlad till {2} mm höjd",
-"wind on the screen":"vind på skärmen",
 "At {0} mm height at most {1} rungs fit (at least {2} mm between them): {3} used.":"Vid {0} mm höjd ryms högst {1} pinnar (minst {2} mm emellan): {3} används.",
 "pre-drill Ø{0} in end grain – deck board–bearer (layer {1}) (from below/behind, head {2} mm countersunk), back board–back stringer (from below/behind, head {3} mm countersunk)":"förborra Ø{0} vid ändträ – däckbräda–bärlist (lager {1}) (underifrån/bakifrån, huvud {2} mm försänkt), ryggbräda–ryggbärlist (underifrån/bakifrån, huvud {3} mm försänkt)",
 "pre-drill Ø{0} in end grain – block–upright (corner block + glue), slat rail–side beam (+ glue), side beam–ladder stile (from inside), guard rail–ladder stile (from inside), small block–rung (corner block + glue), knee brace–upright":"förborra Ø{0} vid ändträ – kloss–stolpe (hörnkloss + lim), ribbregel–sidobalk (+ lim), sidobalk–stegens sidostycke (inifrån), skyddsräcke–stegens sidostycke (inifrån), kloss–stegpinne (hörnkloss + lim), snedsträva–stolpe",
@@ -170,4 +168,7 @@
 "Put on the rafters, the boarding and the felt, and lay the bark or sand.":"Montera taksparrar, råspont och takpapp och lägg ut bark eller sand.",
 "Put on the rafters, the boarding and the felt, then hang the door, and lay the bark or sand.":"Montera taksparrar, råspont och takpapp, häng sedan dörren och lägg ut bark eller sand.",
 "Screw the joists between the rims, then bolt the knee braces in both directions.":"Skruva fast reglarna mellan kantbalkarna och bulta sedan snedsträvorna i båda riktningarna.",
-"snow and {0} kg/m² on the platform":"snö och {0} kg/m² på plattformen"}
+"snow and {0} kg/m² on the platform":"snö och {0} kg/m² på plattformen",
+"screw {0} × {1} into the joist":"skruv {0} × {1} i bjälken",
+"Boverket gives no fixed height":"Boverket anger ingen fast höjd",
+"Length of the slope":"Släntens längd"}

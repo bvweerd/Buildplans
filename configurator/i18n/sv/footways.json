@@ -7,7 +7,6 @@
 "posts first, then the rails, then the balusters.":"först stolparna, sedan reglarna, sedan spjälorna.",
 "heart side down":"kärnsidan nedåt",
 "then fit the other end blocks and noggings, and fix every joist at a slant to the support.":"montera sedan övriga ändkortlingar och kortlingar, och snedskruva varje bjälke i upplaget.",
-"deep on {0} mm of gravel":"djup på {0} mm grus",
 "anchor stringer on slab":"förankra vangstycke på platta",
 "anchor stringer on slab on pos {0}":"förankra vangstycke på platta på pos {0}",
 "angle anchor on the inside of the stringer: {0} anchor screws {1} × {2}, {3} concrete screw {4} × {5} in the slab or footing":"vinkelbeslag på vangstyckets insida: {0} ankarskruvar {1} × {2}, {3} betongskruv {4} × {5} i platta eller plint",
@@ -86,8 +85,6 @@
 "Screw the ground planks from below to the sleepers before you lay them out.":"Skruva markplankorna underifrån i syllarna innan du lägger ut dem.",
 "Set the sleepers level across the walk":"Lägg syllarna vågrätt tvärs gångriktningen",
 "Set the beams on the sleepers, joints on the middle of a sleeper and not beside each other, and fix them with two screws at an angle.":"Ställ längsbalkarna på syllarna, med skarvar mitt på en syll och inte bredvid varandra, och fäst dem med två sneda skruvar.",
-"sleeper":"syll",
-"Sleeper":"Syll",
 "Sleepers":"Syllar",
 "sleepers on gravel":"syllar på grus",
 "soft or boggy":"mjuk eller sank",
@@ -118,7 +115,6 @@
 "keeps the outer beam upright beside a railing post":"håller den yttre längsbalken upprätt bredvid en räckesstolpe",
 "keeps wheels and feet on the bridge":"håller hjul och fötter kvar på bron",
 "kg/m² on the bridge":"kg/m² på bron",
-"kN per sleeper":"kN per syll",
 "kN/m² on the gravel":"kN/m² på gruset",
 "Lay the mesh and fill the path with gravel up to the end boards.":"Lägg nätet och fyll gången med grus fram till gavelbrädorna.",
 "Mark both sleepers {0} mm apart (centre to centre), dig out {1} mm, lay geotextile and {2} mm of packed gravel.":"Märk ut båda syllarna {0} mm isär (centrum till centrum), gräv ur {1} mm och lägg geotextil och {2} mm packat grus.",
@@ -161,4 +157,6 @@
 "Walking distance":"Gångsträcka",
 "boards from front to back":"brädor från framkant till bakkant",
 "lines of {0} mm along the edges":"linjer på {0} mm längs kanterna",
-"for ever":"för alltid"}
+"for ever":"för alltid",
+"wrapped in geotextile":"inlindat i fiberduk",
+"Boverket gives no fixed height":"Boverket anger ingen fast höjd"}

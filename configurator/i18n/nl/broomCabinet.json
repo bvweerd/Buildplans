@@ -7,7 +7,6 @@
 "glued against the back":"tegen de achterwand gelijmd",
 "keeps the door flat.":"houdt de deur vlak.",
 "loose on {0} shelf supports":"los op {0} plankdragers",
-"screw {0} × {1} in a stud":"schroef {0} × {1} in een stijl",
 "Screw the back boards on from behind":"Schroef de achterplanken van achteren vast",
 "Then hang and adjust the doors.":"Hang daarna de deuren en stel ze af.",
 "screwed to the rear corners of the sides":"aan de achterhoeken van de zijkanten geschroefd",
@@ -87,7 +86,6 @@
 "base and back MDF {0}":"bodem en rug MDF {0}",
 "Drill the dowel holes with a jig":"Boor de deuvelgaten met een mal",
 "Drill the dowel holes with a jig.":"Boor de deuvelgaten met een mal.",
-"Screw it to the wall":"Schroef het aan de muur",
 "Screwed to the wall.":"Aan de muur geschroefd.",
 "screwed to the wall.":"aan de muur geschroefd.",
 "{what}: free-standing it would tip; each of the {n} wall screws then takes {pull} N (it holds {max} N)":"{what}: vrijstaand zou hij omvallen; elk van de {n} muurschroeven krijgt dan {pull} N (hij houdt {max} N)",
@@ -125,7 +123,8 @@
 "wall rail and plinth":"muurregel en plint",
 "Width of the shelf column":"Breedte van de plankenkolom",
 "mounting plate on the side":"montageplaat op de zijkant",
-"boards screwed on from behind":"planken van achteren vastgeschroefd",
 "rail on the wall":"regel aan de muur",
 "Glued pine boards {0} mm":"Verlijmde grenen planken {0} mm",
-"keeps the door flat":"houdt de deur vlak"}
+"keeps the door flat":"houdt de deur vlak",
+"bottom and top with dowels":"onder- en bovenkant met deuvels",
+"screw {0} × {1} in a plug {2} × {3}":"schroef {0} × {1} in een plug {2} × {3}"}

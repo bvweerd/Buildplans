@@ -1,9 +1,4 @@
-{"Fix them to the cross board with angle brackets, and the landing joists behind it in the same way.":"Fäst dem mot tvärbalken med vinkelbeslag, och vilplanets bjälkar bakom på samma sätt.",
-"Fix them between the cross boards with angle brackets, and the landing joists behind it in the same way.":"Fäst dem mellan tvärbalkarna med vinkelbeslag, och vilplanets bjälkar bakom på samma sätt.",
-"landing {0} mm":"vilplan {0} mm",
-"landing joist":"vilplansbjälke",
-"Landing joist":"Vilplansbjälke",
-"Skirting board":"Golvsockel",
+{"Skirting board":"Golvsockel",
 "Skirting boards":"Golvsocklar",
 "boards and skirting":"brädor och golvsockel",
 "skirting":"golvsockel",
@@ -20,8 +15,6 @@
 "Use only oil or water-based varnish that is safe for toys (EN {0}-{1}), and keep the cat away until it is dry.":"Använd bara olja eller vattenbaserad lack som är säker för leksaker (EN {0}-{1}) och håll katten borta tills det har torkat.",
 "screw them on from below.":"skruva fast dem underifrån.",
 "Skirting board thickness":"Golvlistens tjocklek",
-"landing board":"flusterbräda",
-"Landing board":"Flusterbräda",
 "Sleeping part":"Sovdel",
 "wood plug Ø{0} over the countersunk wall screw":"träplugg Ø{0} över den försänkta väggskruven",
 "slats with {0} mm gap":"ribbor med {0} mm springa",
@@ -101,4 +94,5 @@
 "Width on the wall":"Bredd på väggen",
 "young and agile":"ung och smidig",
 "screw {0} × {1} into a stud or a plug":"skruv {0} × {1} i en regel eller en plugg",
-"No room for a bridge on this wall: shelves only.":"Ingen plats för en bro på den här väggen: bara hyllor."}
+"No room for a bridge on this wall: shelves only.":"Ingen plats för en bro på den här väggen: bara hyllor.",
+"with a knee brace":"med en snedsträva"}

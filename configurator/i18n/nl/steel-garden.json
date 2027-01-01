@@ -18,7 +18,6 @@
 "walking plank":"loopplank",
 "Walking plank":"Loopplank",
 "rung":"sport",
-"wind on the screen":"wind op het scherm",
 "plumb and {0}° in plan":"loodrecht en in bovenaanzicht {0}°",
 "Collar upstand (zinc)":"Opstand kraag (zink)",
 "At {0} mm height at most {1} rungs fit (at least {2} mm between them): {3} used.":"Bij {0} mm hoogte passen maximaal {1} sporten (minstens {2} mm ertussen): {3} gebruikt.",
@@ -26,7 +25,6 @@
 "zinc":"zink",
 "ramp rung":"klimlat",
 "Ramp rung":"Klimlat",
-"Screw it to the wall":"Schroef het aan de muur",
 "bark or sand":"boomschors of zand",
 "pigs chew":"varkens knagen",
 "a stack of {0} mm thick":"een stapel van {0} mm dik",
@@ -153,4 +151,6 @@
 "Put on the rafters, the boarding and the felt, and lay the bark or sand.":"Breng de daksporen, het dakbeschot en het dakleer aan en leg de schors of het zand.",
 "Put on the rafters, the boarding and the felt, then hang the door, and lay the bark or sand.":"Breng de daksporen, het dakbeschot en het dakleer aan, hang daarna de deur af en leg de schors of het zand.",
 "from the wall side":"vanaf de muurkant",
-"s out and {0} s back":"s uit en {0} s terug"}
+"s out and {0} s back":"s uit en {0} s terug",
+"for ponies":"voor pony's",
+"to practise":"om te oefenen"}
