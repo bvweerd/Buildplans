@@ -4,6 +4,7 @@
 // Local axes of a run: u along the wall (to the right when you face it), v = 0 at the wall (−: into the room), z up.
 import { axes, distribution } from '../../blocks/basis.js';
 import { drawer, runnerLength } from '../../blocks/drawer.js';
+import { LATH_HIGH, acrossBoard, lathBoards, postLath } from '../../blocks/lathShelf.js';
 import { finishParameter, number, screwType, sizeChoice } from '../../blocks/parameters.js';
 import { roundShape } from '../../blocks/roundShape.js';
 import { WALLS, wallParameter } from '../../blocks/wallHanging.js';
@@ -104,33 +105,20 @@ function buildRun(c, r) {
 }
 
 /** Two screws across a board, clear of the posts at both ends of a rail or lath. */
-function onRail(q, D) {
-  const lo = Math.max(q.a0 + 15, -D + P + 10), hi = Math.min(q.a1 - 15, -P - 10);
-  return [lo + (hi - lo) * 0.12, hi - (hi - lo) * 0.12];
-}
+const onRail = (q, D) => acrossBoard(q, clear(D));
+const clear = (D) => [-D + P + 10, -P - 10];
 
-/** Lath on the faces of both posts of a frame, top at z; s = −1: on the left side of the bay. */
-function lath(c, A, { name, size, u, s, z, label, remark = 'front end 8 mm back and bevelled' }) {
-  const { D } = c, lap = name === 'Shelf lath', h = lap ? 45 : parseSize(size).w, x = s < 0 ? u : u - LATH;
-  A.block(name, size, [x, -D + 8, z - h], [x + LATH, 0, z], { chamfer: { direction: A.d(0, -1, -1), size: 20 }, remark, ...(lap ? { rip: 45 } : {}) });
-  const o = { through: LATH, receive: P, insertion: 20, type: 'woodScrew', label }, at = s < 0 ? u + LATH : u - LATH, upper = z > c.zt + P - 1 && h > 60;
-  for (const v of [-D + P / 2 + 3, -P / 2]) {
-    if (upper) A.screw([at, v, z - P / 2], [s, 0, 0], o);    // this one into the top rail, the pair below it into the post
-    for (const k of [-1, 1]) A.screw([at, v + k * 9, (upper ? z - 70 : z - h / 2) + s * k * (h > 60 && !upper ? 20 : 9)], [s, 0, 0], o);
-  }
-}
+/** Lath on both posts of a frame; s = −1: on the left side of the bay. */
+const lath = (D, o) => ({ v: [-D + 8, 0], at: [-D + P / 2 + 3, -P / 2], remark: 'front end 8 mm back and bevelled', ...o });
 
 /** Shelf of loose-laid boards on two laths, screwed on from below; z = top. */
 function shelf(c, A, y, z) {
   const { b, p, D, tb } = c, { u0, u1 } = y;
   (y.levels ??= []).push(z);
   b.begin('Shelf with its laths', 'screw the laths to the posts first, then the boards from below');
-  for (const [u, s] of [[u0, -1], [u1, 1]]) lath(c, A, { name: 'Shelf lath', size: LAP, u, s, z: z - tb, label: 'shelf lath–post (+ glue)' });
+  for (const [u, s] of [[u0, -1], [u1, 1]]) postLath(A, lath(D, { rip: LATH_HIGH, u, s, z: z - tb }));
   b.glue(1);
-  for (const q of distribution(-D, 0, parseSize(p.board).w, GAP, 'equal')) {
-    A.block('Shelf board', p.board, [u0, q.a0, z - tb], [u1, q.a1, z], { visible: 'upper' });
-    for (const u of [u0 + LATH / 2, u1 - LATH / 2]) for (const v of onRail(q, D)) A.screw([u, v, z - tb - 45], [0, 0, 1], { through: 45, receive: tb, insertion: tb - 7, type: 'woodScrew', label: 'shelf lath–shelf board (from below)' });
-  }
+  lathBoards(A, { size: p.board, u: [u0, u1], rows: distribution(-D, 0, parseSize(p.board).w, GAP, 'equal'), z, clear: clear(D) });
   b.end();
   c.spans.shelf = Math.max(c.spans.shelf, u1 - u0);
 }
@@ -140,7 +128,7 @@ function rod(c, A, { u0, u1 }, z, upper) {
   const { b, H, tb } = c, h = 95, top = upper ? H - tb : z + h / 2;
   b.begin('Rod with its laths', 'laths on the posts, a holder on each, the rod sawn to length between them');
   for (const [u, s] of [[u0, -1], [u1, 1]]) {
-    lath(c, A, { name: 'Rod lath', size: '22x95', u, s, z: top, label: 'rod lath–frame (+ glue)' });
+    if (upper) upperLath(c, A, u, s); else postLath(A, lath(c.D, { name: 'Rod lath', u, s, z: top, label: 'rod lath–frame (+ glue)' }));
     const f = u - s * LATH;
     b.hardware({ id: 'rodHolder', count: 0.5, pos: A.p(f, -HANG, z), n: A.d(-s, 0, 0), as: [0, 0, 1], size: [50, 50, 12], colour: METAL, label: 'rod holder Ø25' });
   }
@@ -151,6 +139,16 @@ function rod(c, A, { u0, u1 }, z, upper) {
   const L = u1 - u0 - 2 * LATH;
   c.rods.push(L);
   c.spans.rod = Math.max(c.spans.rod, L);
+}
+
+/** Rod lath right under the top boards: a pair of screws in each post, one in the top rail above it. */
+function upperLath(c, A, u, s) {
+  const { D, H, tb } = c, z = H - tb, x = s < 0 ? u : u - LATH, o = { through: LATH, receive: P, insertion: 20, type: 'woodScrew', label: 'rod lath–frame (+ glue)' };
+  A.block('Rod lath', LAP, [x, -D + 8, z - 95], [x + LATH, 0, z], { chamfer: { direction: A.d(0, -1, -1), size: 20 }, remark: 'front end 8 mm back and bevelled' });
+  for (const v of [-D + P / 2 + 3, -P / 2]) {
+    A.screw([s < 0 ? u + LATH : u - LATH, v, z - P / 2], [s, 0, 0], o);
+    for (const k of [-1, 1]) A.screw([s < 0 ? u + LATH : u - LATH, v + k * 9, z - 70 + s * k * 9], [s, 0, 0], o);
+  }
 }
 
 /** What goes in a bay: the lowest shelf always, the rest by its kind. */
