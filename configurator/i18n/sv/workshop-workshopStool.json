@@ -23,6 +23,7 @@
 "every {0} cm per joint":"var {0} cm per fog",
 "use D{0} or PU glue, and expect small cracks due to shrinking and swelling.":"använd D{0}- eller PU-lim, och räkna med små sprickor av krympning och svällning.",
 "corner cleat under the top":"hörnläkt under skivan",
+"corner blocks on the inside":"hörnklossar på insidan",
 "corner blocks glued and screwed":"hörnklossar limmade och skruvade",
 "wood dowel Ø{0} every {1} cm per joint":"träplugg Ø{0} var {1} cm per skarv",
 "short side {0} × {1} mm":"kortsida {0} × {1} mm",
@@ -71,6 +72,7 @@
 "workbench of {0} mm":"arbetsbänk på {0} mm",
 "short side {0} mm":"kortsida {0} mm",
 "seated":"sittande",
+"clamp until the glue is dry.":"sätt tvingar tills limmet är torrt.",
 "from below through the corner cleats":"underifrån genom hörnläkten",
 "Screw the lower shelf slats on from below through the lower rails":"Skruva fast den nedre hyllans ribbor underifrån genom de nedre reglarna",
 "centre {0} mm below the top edge":"centrum {0} mm under överkanten",
@@ -92,4 +94,5 @@
 "Too little room between the legs for corner brackets":"För lite plats mellan benen för hörnbeslag",
 "there is no free spot under the seat":"det finns ingen fri plats under sitsen",
 "apron or boards too narrow":"sarg eller brädor för smala",
-"The outermost board is only {0} mm wide and does not reach the corner cleat beside the apron: change the size of the top a little or choose a thinner apron.":"Den yttersta brädan är bara {0} mm bred och når inte hörnläkten bredvid sargen: ändra skivans mått lite eller välj en tunnare sarg."}
+"The outermost board is only {0} mm wide and does not reach the corner cleat beside the apron: change the size of the top a little or choose a thinner apron.":"Den yttersta brädan är bara {0} mm bred och når inte hörnläkten bredvid sargen: ändra skivans mått lite eller välj en tunnare sarg.",
+"Drill the dowel holes Ø{0} with a dowel jig.":"Borra dymlingshålen Ø{0} med en dymlingsmall."}

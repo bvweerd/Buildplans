@@ -352,7 +352,7 @@ function solidShelves(c) {
     for (const z of levels(j)) {
       b.begin('Shelf', 'boards on two support battens');
       for (const [x0, neighbours] of [[a, j === 0 ? 'upright' : 'divider'], [c2 - 21, j === k - 1 ? 'upright' : 'divider']]) {
-        // support lath 8 mm back and bevelled at the front bottom: nearly disappears under the shelf
+        // support lath 8 mm back and bevelled at the front: nearly disappears under the shelf
         A.block('Support batten', '21x43', [x0, yb, z - 43], [x0 + 21, yA, z], { chamfer: { direction: [0, -1, -1], size: 12 }, remark: 'front chamfered at 45°' });
         const sx = x0 === a ? -1 : 1;
         const ys = neighbours === 'upright' ? [recess ? (yb + yv + pd) / 2 : yv + pd / 2, ya - pd / 2].filter((y) => y > yv + 5 + 8 && y < yA - 8) : [yS + 60, (yv + yA) / 2, yA - 40];
@@ -411,12 +411,13 @@ export function solidDoors(c) {
   const zd0 = zbot, zd1 = zTop - 3, yd = yv - 21;
   for (let j = 0; j < k; j++) {
     const xA = (j === 0 ? -X : xL(j) - tD / 2) + 1.5, xB = (j === k - 1 ? X : xL(j) + cw + tD / 2) - 1.5;
+    // doors open in pairs; the last of an odd number is hinged on the outer upright
     // wide bay (> 650): a pair of doors, each hinged at its outer side (a wide low door on two hinges close together would sag,
     // see the hinge check)
     const pair = c.pairs ?? xB - xA > 650, xm = (xA + xB) / 2;
     for (const [nr, xa, xb, left, ka, kb] of /** @type {[number, number, number, boolean, number, number][]} */ (pair
       ? [[1, xA, xm - 1.5, true, xL(j) + 3, xm - 30], [2, xm + 1.5, xB, false, xm + 30, xL(j) + cw - 3]]
-      : [[0, xA, xB, j % 2 === 0, xL(j) + 3, xL(j) + cw - 3]])) {
+      : [[0, xA, xB, j % 2 === 0 && !(k % 2 && k > 1 && j === k - 1), xL(j) + 3, xL(j) + cw - 3]])) {
       const asmD = b.begin(`Door (${Math.round(xb - xa)} × ${Math.round(zd1 - zd0)})`, 'vertical boards on two ledges on the inside');
       const Ad = A.sub({ o: [0, yv, 0], u: [1, 0, 0], v: [0, -1, 0] });
       // ledges at a clear height: not at a shelf or support lath or at the corner cleats of a divider

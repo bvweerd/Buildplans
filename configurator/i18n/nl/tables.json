@@ -52,6 +52,7 @@
 "hot pans on a trivet":"hete pannen op een onderzetter",
 "corner cleat under the top":"hoekbalkje onder het blad",
 "angle brackets on the jetty boards":"hoekijzers op de steigerplanken",
+"corner blocks on the inside":"hoekklossen aan de binnenzijde",
 "corner blocks glued and screwed":"hoekklossen gelijmd en geschroefd",
 "wood dowel Ø{0} every {1} cm per joint":"houtdeuvel Ø{0} elke {1} cm per naad",
 "kg pots/books":"kg potten/boeken",
@@ -114,6 +115,7 @@
 "short side {0} mm":"korte zijde {0} mm",
 "seated":"zittend",
 "No aluminium pots.":"Geen aluminium pannen.",
+"clamp until the glue is dry.":"klem tot de lijm droog is.",
 "from below through the corner cleats":"van onderaf door de hoekbalkjes",
 "Screw the lower shelf slats on from below through the lower rails":"Schroef de latten van de onderplank van onderaf vast door de onderregels",
 "centre {0} mm below the top edge":"middelpunt {0} mm onder de bovenrand",
@@ -135,4 +137,5 @@
 "Too little room between the legs for corner brackets":"Te weinig ruimte tussen de poten voor hoekbeugels",
 "there is no free spot under the seat":"er is geen vrije plek onder de zitting",
 "apron or boards too narrow":"zarge of planken te smal",
-"The outermost board is only {0} mm wide and does not reach the corner cleat beside the apron: change the size of the top a little or choose a thinner apron.":"De buitenste plank is maar {0} mm breed en haalt het hoekbalkje naast de zarge niet: maak het blad iets breder of smaller, of kies een dunnere zarge."}
+"The outermost board is only {0} mm wide and does not reach the corner cleat beside the apron: change the size of the top a little or choose a thinner apron.":"De buitenste plank is maar {0} mm breed en haalt het hoekbalkje naast de zarge niet: maak het blad iets breder of smaller, of kies een dunnere zarge.",
+"Drill the dowel holes Ø{0} with a dowel jig.":"Boor de deuvelgaten Ø{0} met een deuvelmal."}

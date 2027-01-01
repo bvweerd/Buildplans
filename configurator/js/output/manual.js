@@ -376,7 +376,9 @@ export function makeManual(res, options) {
       rows.slice(b0, b0 + perPage).forEach((r, i) => {
         const x = 10 + (i % col) * cw, y = 20 + Math.floor(i / col) * ch;
         o += `<rect x='${f(x + 1)}' y='${f(y)}' width='${f(cw - 2)}' height='${f(ch - 2)}' rx='2' fill='#fafafa' stroke='#ddd' stroke-width='0.3'/>`;
-        o += iso([r.parts[0]], [r.parts[0]], { x: x + 2, y: y + 6, w: cw - 4, h: ch - 18 }, { balloons: false });
+        // a part sawn to a free shape is drawn from several shapes: show them all
+        const first = r.parts[0], shapes = first.cut ? [first, ...parts.filter((d) => d.continuationFrom === first)] : [first];
+        o += iso(shapes, shapes, { x: x + 2, y: y + 6, w: cw - 4, h: ch - 18 }, { balloons: false });
         o += `<circle cx='${f(x + 6)}' cy='${f(y + 6)}' r='3.2' fill='#fff' stroke='#111' stroke-width='0.3'/>` + txt(x + 6, y + 7.1, r.pos, { size: 3, anchor: 'middle', weight: 'bold' });
         o += txt(x + cw - 4, y + 7, `${r.count}×`, { size: 4, anchor: 'end', weight: 'bold' });
         const size = r.sheet ? `${r.sheet.thickness} × ${Math.round(r.sheet.b)} × ${Math.round(r.sheet.l)}` : `${r.section.replaceAll('x', ' × ')} × ${Math.round(r.length)}${r.rip ? ` (${Math.round(r.rip)})` : ''}`;

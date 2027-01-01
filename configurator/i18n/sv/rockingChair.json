@@ -67,11 +67,13 @@
 "screw them on from below.":"skruva fast dem underifrån.",
 "measured along the back":"mätt längs ryggen",
 "angle between seat and back":"vinkel mellan sits och rygg",
+"horizontal when installed":"vågrät i monterat läge",
 "leaning with {0} kg":"lutar sig med {0} kg",
+"bottom at {0}° (horizontal when installed), top square with the rear corner chamfered {1} mm":"undersidan i {0}° (vågrät i monterat läge), ovansidan vinkelrät med det bakre hörnet fasat {1} mm",
 "between the armrests":"mellan armstöden",
 "front chamfered at {0}°":"framkant fasad i {0}°",
-"front chamfered {0} mm":"framkant fasad {0} mm",
 "clear between the armrests":"fritt mellan armstöden",
 "in front of the boards":"framför brädorna",
 "seat depth {0} mm":"sittdjup {0} mm",
-"Drill the holes Ø{0} for the bolts.":"Borra hålen Ø{0} för bultarna."}
+"Drill the holes Ø{0} for the bolts.":"Borra hålen Ø{0} för bultarna.",
+"Lay the floor boards on the long rails with {0} mm between them and screw them on from below.":"Lägg bottenbrädorna på de långa reglarna med {0} mm mellanrum och skruva fast dem underifrån."}

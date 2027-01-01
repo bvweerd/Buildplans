@@ -15,7 +15,8 @@ import loungeBench from './loungeBench.js';
 import { cornerLoungeBench } from './cornerBench.js';
 import tvUnit from './tvUnit.js';
 import coffeeTableFlap from './coffeeTableFlap.js';
-import slimChair from './slimChair.js';
+import { designs as diningChairs } from './diningChairs.js';
+import { designs as firewoodRacks } from './firewoodRack.js';
 import { designs as homeFurniture } from './homeFurniture.js';
 import swingBench from './swingBench.js';
 import swingPergola from './swingPergola.js';
@@ -139,11 +140,11 @@ export const designs = [
   ...gardenAndPlay,
   swingBench, swingPergola, plungeTub, tableFootball, kubb, planter,
   ...kidsAndAnimals,
-  sideTable, tvUnit, coffeeTableFlap, slimChair,
+  sideTable, tvUnit, coffeeTableFlap,
   ...homeFurniture,
   wineRack, wallWineRack, foldingSawhorse,
   ...innerStairs, stairGate, partitionWall, slidingDoor, wainscoting, timberFloor, eavesCupboard,
-  ...tables, ...chairs,
+  ...tables, ...diningChairs, ...firewoodRacks, ...chairs,
   ...farmAnimals,
   ...cabinets,
   machineShed, outhouse, entrancePorch, gardenPavilion, saunaHouse,

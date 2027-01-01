@@ -106,7 +106,7 @@ function drawers(c) {
 
 /** Mirror on a panel of glued boards, carried by two uprights behind the rear apron. */
 function mirrorPanel(c) {
-  const { b, A, yR, hp, H } = c, W = MIRROR.b + 80, h = MIRROR.h + 80, zp = H + 25, xu = W / 2 - 90;
+  const { b, A, yR, hp, H } = c, W = MIRROR.b + 80, h = MIRROR.h + 80, zp = H + 2, xu = W / 2 - 90;
   b.begin('Mirror panel', 'boards glued into one panel on two uprights, screwed on from behind; the mirror in its clips on the front');
   for (const s of [-1, 1]) {
     A.block('Mirror upright', '21x69', [s * xu - 34.5, yR, hp - 95], [s * xu + 34.5, yR + T, zp + h - 30], { chamfer: { direction: [0, 0, 1], size: 12 } });

@@ -11,7 +11,9 @@ import { DESIGNS_V1 } from '../configurator/js/app/names-v1.js';
 import { defaultParams } from '../configurator/js/calculate.js';
 
 const links = JSON.parse(fs.readFileSync(new URL('./fixtures/links-v1.json', import.meta.url), 'utf8'));
-const open = (link) => { const { id, query } = readLink(link); const o = designs.find((x) => x.id === id); return { o, p: o && readParams(o, query), n: query.size }; };
+// settings that no longer exist: these two were redesigned (chair: fixed timber sizes, rear leg and back in one piece)
+const GONE = { chair: ['topType', 'topSheet', 'topSection', 'topDirection', 'topGap', 'topRipping', 'topDowels', 'leg', 'apron', 'lowerBoard'], firewoodRack: ['upright'] };
+const open = (link) => { const { id, query } = readLink(link); const o = designs.find((x) => x.id === id); return { o, p: o && readParams(o, query), n: [...query.keys()].filter((k) => !GONE[id]?.includes(k)).length }; };
 
 test('links of version 1 give the same geometry, fastenings, checks and price', () => {
   assert.equal(new Set(links.map((l) => l.link.slice(1).split('?')[0])).size, 116);

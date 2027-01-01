@@ -113,7 +113,7 @@ function topMaking(p, b, preset, k) {
   const top = buildTop(b, p, { x0: -p.length / 2, x1: p.length / 2, y0: -p.width / 2, y1: p.width / 2, z: H - tt, outside, name: preset.sitting ? 'Seat board' : 'Top board', overhang: p.overhang + reach - 30 });
   const nTop1 = b.parts.length;
   const L = top.x1 - top.x0, B = top.y1 - top.y0;
-  let ovX = preset.sideOverhang0 ? 0 : ov, ovY = ov;
+  let ovX = ov, ovY = ov;
   if (top.type === 'boards') {
     const pl = top.boards, wpl = Math.min(pl[0].a1 - pl[0].a0, pl[pl.length - 1].a1 - pl[pl.length - 1].a0);   // outer boards
     // the outer board also has to land on the corner cleat (≥ 21 mm), so it can be fixed from below with short screws – not only on the apron

@@ -13,14 +13,7 @@ export const shoeRackOutside = makeRack({ // #30
   id: 'bootRack', name: 'Outdoor boot/shoe rack', sv: 'Skohylla utomhus', category: 'Yard & outdoor living', outside: true,
   description: 'Low rack by the front door for boots and shoes; slatted shelves so water drains away.',
   std: { width: 800, height: 500, depth: 300, shelfBoards: 2, board: '28x70', upright: '45x45', lowest: 60 },
-  range: { width: [400, 1600], height: [300, 900], depth: [250, 400], shelfBoards: 4 }, loadPerM: 0.1, loadName: 'boots',
-});
-
-export const firewoodRack = makeRack({ // #28
-  id: 'firewoodRack', name: 'Indoor firewood rack', sv: 'Vedställ', category: 'Living room',
-  description: 'Firewood rack next to the stove: sides with rails so nothing falls out, top for kindling and matches.', sideRails: true,
-  std: { width: 600, height: 900, depth: 350, shelfBoards: 2, board: '21x95', upright: '45x45', lowest: 60, finish: 'furnitureOil' },
-  range: { width: [400, 1200], height: [500, 1400], depth: [250, 450], shelfBoards: 3 }, loadPerM: 1.0, loadName: 'firewood 100 kg/m',
+  range: { width: [400, 1600], height: [300, 900], depth: [250, 400], shelfBoards: 4 }, loadPerM: 0.1, loadName: 'boots', rearInside: true,
 });
 
 export const woodRack = makeRack({ // #82
@@ -51,4 +44,4 @@ export const plantSteps = makeLadder({ // #23
   range: { height: [800, 1800], width: [500, 1400], treads: 6 },
 });
 
-export const designs = [storageRack, shoeRackOutside, firewoodRack, woodRack, ladderShelf, towelLadder, plantSteps];
+export const designs = [storageRack, shoeRackOutside, woodRack, ladderShelf, towelLadder, plantSteps];

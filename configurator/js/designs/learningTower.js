@@ -1,11 +1,13 @@
 // Learning tower (kitchen helper): a stand for a toddler at the worktop. Front stiles plumb against the cabinets, rear stiles
 // sloping outwards; platform on bearers with bolts; upright slats in front and at the sides, a rail behind the child.
 // No product standard existed when this was made; the openings and the 10° slope test follow EN 71-8 (4.3.1, 6.2.1).
+import { dowelJoint } from '../blocks/dowel.js';
 import { axes, clearOfBolts, distribution, fasten } from '../blocks/basis.js';
 import { finishParameter, number } from '../blocks/parameters.js';
 import { norm } from '../core/geo.js';
 
 const T = 45, WS = 70, TAN = 0.1;                           // stiles 45 × 70, slope of the rear stile
+const RAIL = 95;                                            // height of the rails
 const MAX_GAP = 85;                                         // openings < 89 mm (torso probe C of EN 71-8)
 
 export default {
@@ -33,61 +35,56 @@ export default {
   },
 };
 
-/** The two side frames: stiles, bearers of platform and step (carriage bolts), top rail and upright slats. */
+/** Upright slats between two rails, a dowel in each end. at(u, z) is a point in the middle of the slats; spans: where they may stand. */
+function slats(k, name, { u0, u1, slack, zl, zh, at, size }) {
+  const { b } = k, w = 69, n = Math.max(1, Math.ceil((u1 - u0 + slack - MAX_GAP) / (w + MAX_GAP - slack))), g = (u1 - u0 - n * w) / (n + 1);
+  for (let i = 0; i < n; i++) {
+    const a = u0 + g + i * (w + g), m = a + w / 2;
+    b.block({ name, visible: 'front', section: '21x69', ...size(a, a + w, zl, zh), remark: 'round the edges' });
+    for (const [z, e] of [[zl, -1], [zh, 1]]) dowelJoint(b, { at: [at(m - 17, z), at(m + 17, z)], dir: [0, 0, e], d: 8, L: 40, seam: [at(a + 4, z), at(a + w - 4, z)], label: 'slat–rail' });
+  }
+  return g + slack;
+}
+
+/** The two side frames: stiles, rails with slats between them (dowels), bearers of platform and step (carriage bolts). */
 function sides(k) {
   const { b, H, zp, c, yb, yi, xs } = k;
   const zb = zp - 21 - WS, zs = Math.round(zp / 2) - 21 - WS;   // underside of the bearers (platform, step)
   Object.assign(k, { zb, zs });
   for (const s of [1, -1]) {
-    b.begin('Side frame', 'plumb front stile, sloping rear stile, two bearers with carriage bolts, top rail and slats');
-    const X = (a) => (s > 0 ? xs + a : -xs - T + a), x0 = X(0);
+    b.begin('Side frame', 'plumb front stile, sloping rear stile, two rails with slats between them, two bearers with carriage bolts');
+    const x0 = s > 0 ? xs : -xs - T, xr = x0 + 12, xm = x0 + T / 2;
     b.block({ name: 'Front stile', section: '45x70', min: [x0, 0, 0], max: [x0 + T, WS, H], remark: 'round all edges (radius 5 mm)' });
     b.part({ name: 'Rear stile', section: '45x70', poly: [[x0, yb(0), 0], [x0, yb(H), H], [x0, yi(H), H], [x0, yi(0), 0]], n: [1, 0, 0], as: norm([0, -TAN, 1]), length: H * c + WS * TAN, angleA: 5.7, angleB: 5.7, remark: 'both ends parallel, horizontal when installed; round all edges' });
-    // bearers on the inside of the stiles, rear end parallel to the stile
-    const xr = s > 0 ? xs - T : -xs, out = s > 0 ? xs + T : -xs - T;
-    for (const [name, z] of /** @type {[string, number][]} */ ([['Platform bearer', zb], ['Step bearer', zs]])) {
-      b.part({ name, section: '45x70', poly: [[xr, 0, z], [xr, yb(z), z], [xr, yb(z + WS), z + WS], [xr, 0, z + WS]], n: [1, 0, 0], as: [0, 1, 0], length: yb(z), angleB: 5.7, remark: 'rear end parallel to the stile' });
-      for (const dz of [-18, 18]) for (const y of [WS / 2, (yb(z + 35 + dz) + yi(z + 35 + dz)) / 2]) b.bolt({ pos: [out, y, z + 35 + dz], dir: [-s, 0, 0], clamp: 2 * T, d: 8, label: 'stile–bearer' });
-    }
-    // top rail against the inside of the stiles
-    const xt = s > 0 ? xs - 21 : -xs, zt = H - 95;
-    b.part({ name: 'Side top rail', section: '21x95', poly: [[xt, 0, zt], [xt, yb(zt), zt], [xt, yb(H), H], [xt, 0, H]], n: [1, 0, 0], as: [0, 1, 0], length: yb(zt), angleB: 5.7, remark: 'round the top edge: this is where the child holds on' });
-    const inner = s > 0 ? xt : xt + 21;
-    for (const y0 of [WS / 2, (yb(H - 47) + yi(H - 47)) / 2]) for (const [dy, dz] of [[-12, -25], [12, 25]]) b.screw({ pos: [inner, y0 + dy, H - 47 + dz], dir: [s, 0, 0], through: 21, receive: T, insertion: 28, type: 'woodScrew', label: 'top rail–stile (from inside, + glue)' });
-    b.glue(6);
-    // slats in the plane of the stiles, against the outside of bearer and top rail; the last one 28 mm from the rear stile at the top
-    const zTop = H - 15, a0 = WS, a1 = yi(zTop) - 28, w = 69, n = Math.max(1, Math.ceil((a1 - a0 - 0.001) / (w + MAX_GAP - 10))), g = (a1 - a0 - n * w) / n;
-    k.gapSide = Math.max(g, 28 + (zTop - zp) * TAN);
-    const xl = s > 0 ? xs : -xs - 21;
-    for (let i = 0; i < n; i++) {
-      const y0 = a0 + g + i * (w + g), ym = y0 + w / 2;
-      b.block({ name: 'Side slat', section: '21x69', min: [xl, y0, zb], max: [xl + 21, y0 + w, zTop] });
-      for (const dy of [-18, 18]) {
-        b.screw({ pos: [s > 0 ? xs - T : -xs + T, ym + dy, zb + 35], dir: [s, 0, 0], through: T, receive: 21, insertion: 15, type: 'woodScrew', label: 'bearer–slat (from inside)' });
-        b.screw({ pos: [inner, ym + dy, H - 55], dir: [s, 0, 0], through: 21, receive: 21, insertion: 14, type: 'woodScrew', label: 'top rail–slat (from inside)' });
+    for (const [name, z] of /** @type {[string, number][]} */ ([['Side bottom rail', zp], ['Side top rail', H - RAIL]])) {
+      b.part({ name, visible: 'front', section: '21x95', poly: [[xr, WS, z], [xr, yi(z), z], [xr, yi(z + RAIL), z + RAIL], [xr, WS, z + RAIL]], n: [1, 0, 0], as: [0, 1, 0], length: yi(z) - WS, angleB: 5.7, remark: 'between the stiles, rear end parallel to the stile; round the edges: the child holds on here' });
+      for (const e of [-1, 1]) {
+        const P = (/** @type {number} */ q) => [xm, e < 0 ? WS : yi(q), q];
+        dowelJoint(b, { at: [P(z + 22), P(z + RAIL - 22)], dir: [0, e, 0], d: 8, L: 50, seam: [P(z + 4), P(z + RAIL - 4)], label: 'side rail–stile' });
       }
+    }
+    const zl = zp + RAIL, zh = H - RAIL, zm = (zl + zh) / 2;
+    k.gapSide = slats(k, 'Side slat', { u0: WS, u1: yi(zm), slack: (zm - zl) * TAN, zl, zh, at: (y, z) => [xm, y, z], size: (y0, y1, z0, z1) => ({ min: [xr, y0, z0], max: [xr + 21, y1, z1] }) });
+    // bearers on the inside of the stiles, rear end parallel to the stile
+    const xi = s > 0 ? xs - T : -xs, out = s * (xs + T);
+    for (const [name, z] of /** @type {[string, number][]} */ ([['Platform bearer', zb], ['Step bearer', zs]])) {
+      b.part({ name, section: '45x70', poly: [[xi, 0, z], [xi, yb(z), z], [xi, yb(z + WS), z + WS], [xi, 0, z + WS]], n: [1, 0, 0], as: [0, 1, 0], length: yb(z), angleB: 5.7, remark: 'flush with the stiles at the front and the rear' });
+      for (const dz of [-18, 18]) for (const y of [WS / 2, (yb(z + 35 + dz) + yi(z + 35 + dz)) / 2]) b.bolt({ pos: [out, y, z + 35 + dz], dir: [-s, 0, 0], clamp: 2 * T, d: 8, label: 'stile–bearer' });
     }
     b.end();
   }
 }
 
-/** Front: two rails on the front face of the stiles with upright slats behind them. */
+/** Front: two rails between the stiles with upright slats between them, all with dowels. */
 function front(k) {
-  const { b, H, W, zb, xs } = k;
-  const rails = /** @type {[string, number][]} */ ([['Front bottom rail', zb], ['Front top rail', H - 95]]);
-  for (const [name, z] of rails) {
-    b.block({ name, visible: 'front', section: '21x95', min: [-W / 2, -21, z], max: [W / 2, 0, z + 95], remark: 'round the edges' });
-    for (const s of [1, -1]) for (const [dx, dz] of [[-12, z === zb ? -12 : -25], [12, 25]]) b.screw({ pos: [s * (W / 2 - T / 2) + dx, WS, z + 47.5 + dz], dir: [0, -1, 0], through: WS, receive: 21, insertion: 13, type: 'structuralScrew5', label: 'front rail–stile (from behind, + glue)' });
+  const { b, H, zp, xs } = k, y = 12, ym = y + 10.5;
+  b.begin('Front', 'two rails with upright slats between them, dowels and glue');
+  for (const [name, z] of /** @type {[string, number][]} */ ([['Front bottom rail', zp], ['Front top rail', H - RAIL]])) {
+    b.block({ name, visible: 'front', section: '21x95', min: [-xs, y, z], max: [xs, y + 21, z + RAIL], remark: 'round the edges' });
+    for (const s of [1, -1]) dowelJoint(b, { at: [[s * xs, ym, z + 22], [s * xs, ym, z + RAIL - 22]], dir: [s, 0, 0], d: 8, L: 50, seam: [[s * xs, ym, z + 4], [s * xs, ym, z + RAIL - 4]], label: 'front rail–stile' });
   }
-  // the outer slats lie against the platform bearers, so what stays open beside them is only 45 mm
-  const a0 = -(xs - T), a1 = xs - T, w = 69, n = Math.max(2, Math.ceil((a1 - a0 + MAX_GAP - 10) / (w + MAX_GAP - 10))), g = (a1 - a0 - n * w) / (n - 1);
-  k.gapFront = Math.max(g, T);
-  for (let i = 0; i < n; i++) {
-    const x0 = a0 + i * (w + g);
-    b.block({ name: 'Front slat', section: '21x69', min: [x0, 0, zb], max: [x0 + w, 21, H - 15] });
-    for (const [z, dz] of [[zb + 47, 22], [H - 55, 20]]) for (const e of [-1, 1]) b.screw({ pos: [x0 + w / 2 + e * 16, 21, z + e * dz], dir: [0, -1, 0], through: 21, receive: 21, insertion: 14, type: 'woodScrew', label: 'slat–front rail (from behind)' });
-  }
-  b.glue(8);
+  k.gapFront = slats(k, 'Front slat', { u0: -xs, u1: xs, slack: 0, zl: zp + RAIL, zh: H - RAIL, at: (x, z) => [x, ym, z], size: (a, c, z0, z1) => ({ min: [a, y, z0], max: [c, y + 21, z1] }) });
+  b.end();
 }
 
 /** Platform and step: boards on the bearers, screwed from below. */
@@ -100,27 +97,26 @@ function platform(k) {
         place: (s, r) => b.screw({ pos: [s, r + clearOfBolts(b, (k) => [s, r + k, z - WS], [0, 0, 1], 80), z - WS], dir: [0, 0, 1], through: WS, receive: 21, insertion: 12, type: 'structuralScrew5', label: `${name.toLowerCase()}–bearer (from below)` }) });
     }
   };
-  board('Platform board', 21, yb(zp), zb + WS, /Platform bearer/);
+  board('Platform board', 0, yb(zp), zb + WS, /Platform bearer/);
   const zt = zs + WS, y1 = yb(zt + 21);
   board('Step board', y1 - 194, y1, zt, /Step bearer/);
 }
 
-/** Rear: a rail behind the child and a riser under the platform, on the sloping stiles. */
+/** Rear: a rail behind the child between the sloping stiles, and a riser under the platform between the bearers. */
 function rear(k) {
-  const { b, H, W, zb, zs, yb, c } = k;
+  const { b, H, zb, zs, yb, c, xs } = k;
   const riser = Math.min(95, zb + WS - (zs + WS + 21) - 60);     // opening between step and riser 60: a foot fits, a body does not
-  const on = (name, size, zLow, h) => {
-    const full = +size.split('x')[1];
-    const n = [0, 1 / c, TAN / c], P = (x, z) => [x, yb(z), z], dz = h / c;
-    b.part({ name, visible: 'front', section: size, rip: h < full - 0.1 ? h : undefined, ripCuts: h < full - 0.1 ? 1 : 0, poly: [P(-W / 2, zLow), P(W / 2, zLow), P(W / 2, zLow + dz), P(-W / 2, zLow + dz)], n, as: [1, 0, 0], length: W, remark: 'round the edges' });
-    for (const s of [1, -1]) for (const e of [-1, 1]) {
-      const z = zLow + dz / 2 + e * dz * 0.25, x = s * (W / 2 - T / 2) + e * 11;
-      b.screw({ pos: [x, yb(z) - WS * n[1], z - WS * n[2]], dir: n, through: WS, receive: 21, insertion: 13, type: 'structuralScrew5', label: `${name.toLowerCase()}–stile (from the front, + glue)` });
-    }
-    b.glue(2);
+  const n = [0, -1 / c, -TAN / c];                                // from the rear face inwards
+  const on = (name, size, zTop, h, half, into, d, label) => {
+    const full = +size.split('x')[1], deep = 24;   // 24 mm in front of the rear of the stiles: the middle of their thickness side
+    const P = (x, u, v) => [x, yb(zTop) - (u - h) * (TAN / c) + v * n[1], zTop + (u - h) / c + v * n[2]];
+    b.part({ name, visible: 'front', section: size, rip: h < full - 0.1 ? h : undefined, ripCuts: h < full - 0.1 ? 1 : 0, poly: [P(-half, 0, deep), P(half, 0, deep), P(half, h, deep), P(-half, h, deep)], n, as: [1, 0, 0], length: 2 * half, remark: 'round the edges' });
+    for (const s of [1, -1]) dowelJoint(b, { at: (h > 60 ? [20, h - 24] : [h / 2 - 9, h / 2 + 9]).map((u) => P(s * half, u, deep + 10.5)), dir: [s, 0, 0], d, L: 50, into, seam: [P(s * half, 4, deep + 10.5), P(s * half, h - 4, deep + 10.5)], label });
   };
-  on('Rear rail', '21x118', H - 118 / c, 118);
-  if (riser >= 40) on('Riser', '21x95', zb + WS - riser / c, riser);
+  b.begin('Rear', 'rail behind the child and riser under the platform, dowels and glue');
+  on('Rear rail', '21x118', H - 3, 118, xs, 25, 8, 'rear rail–stile');
+  if (riser >= 40) on('Riser', '21x95', zb + WS - 3, Math.min(riser, 66), xs - T, 25, 8, 'riser–bearer');
+  b.end();
 }
 
 /** Stability, strength, sizes and the text about safety. */
@@ -134,8 +130,8 @@ function checks(k) {
   b.bending({ name: 'Platform (adult, foot over two boards)', L: 2 * xs - T, t: 21, w: 95, n: 2, P: 1000 });
   b.bending({ name: 'Step (adult, foot over two boards)', L: 2 * xs - T, t: 21, w: 95, n: 2, P: 1000 });
   b.bending({ name: 'Rear rail (child of 25 kg leaning on it, × 2)', L: W - T, t: 21, w: 118, P: 500 });
-  b.infoLine('Outside dimension (W × D × H)', `${W} × ${B + 21} × ${H} mm`);
-  b.infoLine('Standing platform', `${zp} mm high, ${2 * xs} × ${Math.round(yb(zp) - 21)} mm; step at ${zs + WS + 21} mm`);
+  b.infoLine('Outside dimension (W × D × H)', `${W} × ${B} × ${H} mm`);
+  b.infoLine('Standing platform', `${zp} mm high, ${2 * xs} × ${Math.round(yb(zp))} mm; step at ${zs + WS + 21} mm`);
   b.infoLine('Openings between the slats', `${Math.round(Math.max(k.gapFront, k.gapSide))} mm at most (< 89: a small body cannot slip through)`);
   b.infoLine('Rail above the platform', `${H - zp} mm`);
   b.message('info', 'For children who stand steadily (± 1.5 to 5 years, up to 25 kg), one at a time and always with an adult within reach.');
@@ -149,8 +145,9 @@ function checks(k) {
   b.size('side', [0, 0, H], [0, yb(H), H], 'h', 'upper', 0);
   b.size('side', [0, B, 0], [0, B, zs + WS + 21], 'v', 'right', 0);
   b.step('Cut the stiles; the rear ones and the rear ends of bearers and side top rails at 5.7° (1 in 10). Round all edges with a router (5 mm) and sand: little hands hold on everywhere.');
-  b.step('Build two mirrored side frames: bolt the bearers to the inside of the stiles (drill Ø9, round heads outside), glue and screw the top rail and fix the slats from the inside.');
-  b.step('Stand the side frames up and glue and screw the front rails, rear rail and riser to them from the inside. Check that the tower stands square and without wobbling.');
-  b.step('Screw the front slats to the rails from behind. Lay the platform and step boards on the bearers and screw them from below.');
+  b.step('Drill all dowel holes Ø8 with a dowel jig, two in every end of the rails and slats. Dry-fit everything once.');
+  b.step('Build two mirrored side frames: glue the slats between the two rails and the rails between the stiles, and clamp them. Then bolt the bearers to the inside of the stiles (drill Ø9, round heads outside).');
+  b.step('Glue the front: slats between the two rails. Then put front, rear rail and riser with glue between the side frames in one go and clamp them. Check that the tower stands square and without wobbling.');
+  b.step('Lay the platform and step boards on the bearers and screw them on from below.');
   b.step('Measure every opening between the slats: none wider than 89 mm. Sand, finish with a varnish that is safe for toys and stick felt or rubber pads under the legs.');
 }
