@@ -5,8 +5,9 @@
 import { axes } from '../blocks/basis.js';
 import { dowelJoint } from '../blocks/dowel.js';
 import { finishParameter, number } from '../blocks/parameters.js';
+import { BAR, LET_IN, barSpacing, roundBars } from '../blocks/roundBars.js';
 
-const S = 45, LATCH = 70, BAR = 27, LET_IN = 22, UNDER = 40;  // posts and rails; latch stile; bars; gap above the floor
+const S = 45, LATCH = 70, UNDER = 40;                          // posts and rails; latch stile; gap above the floor
 const PLAY = { hinge: 3, latch: 5 }, FREE = 650;             // finger gaps stay under 7 mm; height above the highest foothold
 const GAP = { child: 60, small: 40 };
 
@@ -61,7 +62,7 @@ function posts(c) {
 /** The leaf: stiles, two rails, round bars; hinges at the landing side, two spring bolts on the stair side. */
 function leaf(c) {
   const { p, b, A, H, a, e } = c, h = S / 2, u0 = a + S, u1 = e - LATCH, w = u1 - u0, max = GAP[p.bars];
-  const n = Math.ceil((w - max) / (BAR + max) - 1e-6), g = (w - n * BAR) / (n + 1), rails = [[UNDER, UNDER + S], [H - S, H]];
+  const { n, g } = barSpacing(w, max), rails = [[UNDER, UNDER + S], [H - S, H]];
   Object.assign(c, { n, g, w, top: rails[0][1] });
   b.newUnit();
   b.begin('Gate leaf', 'round bars glued into two rails, stiles with dowels; no nail or screw to come loose');
@@ -71,16 +72,7 @@ function leaf(c) {
     A.block(i ? 'Top rail' : 'Bottom rail', '45x45', [u0, -h, z0], [u1, h, z1], { remark: `${n} holes Ø${BAR}, ${LET_IN} mm deep; drill both rails clamped together` });
     for (const [u, s] of [[u0, -1], [u1, 1]]) dowelJoint(b, { at: [z0 + 12, z0 + 33].map((z) => A.p(u, 0, z)), dir: A.d(s, 0, 0), d: 10, L: 60, into: 30, seam: [A.p(u, 0, z0 + 3), A.p(u, 0, z1 - 3)], label: 'rail–stile' });
   }
-  const zb = rails[0][1], zt = rails[1][0], r = BAR / 2;
-  for (let i = 0; i < n; i++) {
-    const m = u0 + g + r + i * (BAR + g);
-    A.part('Bar (round rod Ø27)', '27x27', [[m - r, -r, zb], [m + r, -r, zb], [m + r, -r, zt], [m - r, -r, zt]], [0, 1, 0], [0, 0, 1], { groups: ['dowelRod'], length: zt - zb + 2 * LET_IN, remark: `goes ${LET_IN} mm into both rails, glued` });
-    for (const [z, d] of [[zb, -1], [zt, 1]]) {
-      A.hole([m, 0, z - d * 5], [0, 0, d], { d: 6, L: LET_IN + 5, label: `centre line of the hole Ø${BAR}, ${LET_IN} deep (+ glue)` });
-      b.glueSeamLine(A.p(m - r, 0, z), A.p(m + r, 0, z));
-    }
-  }
-  b.glue(Math.ceil(n / 2));
+  roundBars(A, { u0, n, g, zb: rails[0][1], zt: rails[1][0] });
   const hinge = p.selfClosing ? { id: 'springHinge100', size: [100, 36, 3], label: 'spring hinge 100' } : { id: 'hinge75', size: [75, 36, 3], label: 'hinge 75' };
   for (const z of [UNDER + 85, H - 85]) b.hardware({ ...hinge, pos: A.p(a, -h + 18, z), n: A.d(-1, 0, 0), as: [0, 0, 1], hingeAxis: [0, 0, 1], pin: A.p(a - 1.5, -h - 3, z), explanation: 'let into the stile, knuckle on the landing side; screws 4 × 30' });
   for (const z of [H - 50, H - 135]) {
