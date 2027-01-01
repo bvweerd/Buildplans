@@ -25,7 +25,7 @@ export function workTable(b, { X, Y, H, top = '45x95', topGroups = ['structural'
     for (const d of [-1, 1]) for (const du of [-20, 20]) A.screw([u + du, d * Y, h - 22], [0, -d, 0], { through: RAIL, receive: 2 * yi, insertion: 55, type: 'structuralScrew5', label: 'long rail–top bearer' });
   }
   b.end();
-  if (shelf) slattedShelf({ b, A, X, Y, yi }, shelf);
+  if (shelf) slattedShelf({ b, A, X, Y, yi, outside }, shelf);
   const B = axes(b), ins = Math.min(t - 8, 30), rows = distribution(-Y - over, Y + over, w, gap, 'equal');
   b.begin(name, glued ? 'boards glued to one panel, screwed on from below through the bearers' : 'boards screwed on from below through the bearers');
   for (const q of rows) {
