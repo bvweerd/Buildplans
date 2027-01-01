@@ -53,6 +53,7 @@ const COVERING = {
   shingles: { name: 'Shingles on underlay', t: 5, kgM2: 11 },
   capSheet: { name: 'Roofing felt (ytpapp)', t: 3, kgM2: 4 },
   roofingFelt: { name: 'Roofing felt', t: 2, kgM2: 0 },
+  seamSteel: { name: 'Standing seam steel sheet on underlay', t: 5, kgM2: 6 },
 };
 
 /**
@@ -61,7 +62,7 @@ const COVERING = {
  * `roofArticles` once with the total.
  * @param {any} b
  * @param {(s: number, x: number, h?: number) => number[]} Q
- * @param {{ kind: 'shingles'|'capSheet'|'roofingFelt', s0: number, s1: number, x0: number, x1: number, h: number,
+ * @param {{ kind: 'shingles'|'capSheet'|'roofingFelt'|'seamSteel', s0: number, s1: number, x0: number, x1: number, h: number,
  * n: number[], kg?: number, m2?: number, articles?: boolean }} o
  * @returns {number} the area in m² (as used for the articles)
  */
@@ -74,16 +75,20 @@ export function roofCovering(b, Q, { kind, s0, s1, x0, x1, h, n, kg, m2, article
 }
 
 /**
- * Articles to order for `m2` m² of roof: shingles → underlay, shingles, nails; ytpapp → rolls of felt and nails. Felt on small
+ * Articles to order for `m2` m² of roof (one gable roof of length `long` mm for the ridge flashing of steel): shingles → underlay, shingles, nails; ytpapp → rolls of felt and nails. Felt on small
  * roofs (strips) is in the design itself.
- * @param {any} b @param {'shingles'|'capSheet'|'roofingFelt'} kind @param {number} m2
+ * @param {any} b @param {'shingles'|'capSheet'|'roofingFelt'|'seamSteel'} kind @param {number} m2
  */
-export function roofArticles(b, kind, m2) {
+export function roofArticles(b, kind, m2, long = 0) {
   const text = m2.toFixed(1);
   if (kind === 'shingles') {
     b.article('underlayFelt', Math.ceil((m2 * 1.15) / 10), `${text} m² roof + overlap; strips parallel to the roof edge, 10 cm overlap`);
     b.article('shingle', Math.ceil((m2 * 1.1) / 2), `${text} m² + 10 % cutting waste, starter row and ridge strips`);
     b.article('roofingNail', Math.max(1, Math.ceil(m2 / 15)), '± 4 nails per shingle strip + underlay');
+  } else if (kind === 'seamSteel') {
+    b.article('underlayFelt', Math.ceil((m2 * 1.15) / 10), `${text} m² roof + overlap; strips parallel to the roof edge, 10 cm overlap`);
+    b.article('seamSteel', Math.ceil(m2 * 1.1), `${text} m² + 10 %, cut to length, straight on the underlay and the boarding`);
+    b.article('ridgeFlashing', Math.ceil(long / 1900), 'over the ridge, 2 m pieces with 100 mm overlap');
   } else if (kind === 'capSheet') {
     b.article('capSheet', Math.ceil((m2 * 1.15) / 8), `${text} m² + overlap, strips parallel to the low edge`);
     b.article('roofingNail', 1, 'nail down roofing felt and drip edge');

@@ -59,7 +59,7 @@ export function trusses(c) {
   // thrust (design value): 2 or 3 carriage bolts M10 per end; the first 8·d from the end of the tie
   const tension = tieForce({ q: c.qRafter, span: (2 * yw) / 1000, rise: (yw * ta) / 1000 });
   const dy2 = Math.min(185, Math.max(130, 85 / ta)), holds = (n) => boltsM10(n, dy2 - 80);   // steep roof: closer together, ≥ 2·d from the edge
-  const nBolt = tension > holds(2) && 290 * ta < 85 ? 3 : 2;
+  const nBolt = c.bolts ?? (tension > holds(2) && 290 * ta < 85 ? 3 : 2);
   // still too much: a tie on both sides of the rafters (the end trusses carry half the load and keep one)
   const twin = !!c.twinTies && tension > holds(nBolt);
   Object.assign(c, { tension, nBolt, twin, holds: holds(nBolt) * (twin ? 2 : 1) });
@@ -117,7 +117,7 @@ export function roof(c) {
     const Q = bevelledSurface([0, 0, zR(0)], d, nD);
     for (const [i, q] of rows.entries()) for (const run of lengths(xD0, xD1, xM, i)) roofBoarding(b, Q, { rows: [q], x0: run[0], x1: run[1], n: nD, part: { name: 'Roof boarding (råspont)', section: '20x95', ...PANEL, works: true, remark: 'tongue and groove' },
       attach: (um) => { for (const x of xM) if (x > run[0] - 1 && x < run[1] + 1) b.screw({ pos: Q(c.eaves ? Math.min(um, yE / ca - 25) : um, besideJoint(x, run), 20), dir: nD.map((v) => -v), through: 20, receive: hS, insertion: 40, type: 'deckScrew', label: 'tongue-and-groove boarding–rafter' }); } });
-    roofCovering(b, Q, { kind: 'shingles', s0: -30, s1: Lsl + 10, x0: xD0 - 10, x1: xD1 + 10, h: 20, n: nD });
+    roofCovering(b, Q, { kind: c.covering ?? 'shingles', s0: -30, s1: Lsl + 10, x0: xD0 - 10, x1: xD1 + 10, h: 20, n: nD });
     dripEdge(b, Q, { s0: 0, s1: Lsl, x0: xD0 - 10, x1: xD1 + 10, hTop: 25, flap: 50, edges: ['end', 'left', 'right'], dir: d });
     // fascia on the rafter ends
     const zb = c.zFascia, yb = s * yE;
@@ -127,7 +127,7 @@ export function roof(c) {
     }
   }
   const m2roof = (2 * Lsl * (xD1 - xD0)) / 1e6;
-  roofArticles(b, 'shingles', m2roof);
+  roofArticles(b, c.covering ?? 'shingles', m2roof, xD1 - xD0);
   // bargeboards on the side gables, under the råspont overhang: over the gable cladding, and in the overhang a packing rail between
   // bargeboard and end rafter
   for (const sx of [-1, 1]) for (const s of [-1, 1]) {

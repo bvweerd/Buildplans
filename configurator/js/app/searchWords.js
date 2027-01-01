@@ -144,6 +144,7 @@ export const SEARCH_WORDS = {
   garage: { en: 'garage for a car, preliminary design', nl: 'garage, auto, voorontwerp', sv: 'garage, bil, preliminär' },
   workshopBuilding: { en: 'workshop building, preliminary design', nl: 'werkplaatsgebouw, werkplaats, klusschuur, voorontwerp', sv: 'verkstad, verkstadsbyggnad, snickarbod, preliminär' },
   guestHouse: { en: 'guest house, annex, cabin, preliminary design', nl: 'gastenhuis, gastenverblijf, voorontwerp', sv: 'gästhus, attefallshus, gäststuga, preliminär' },
+  tinyHouse: { en: 'tiny house on a trailer, tiny home, mobile home, caravan, cabin on wheels, loft, preliminary design', nl: 'tiny house op aanhanger, minihuis, mobiel huisje, woonwagen, pipowagen, caravan, huisje op wielen, vide, voorontwerp', sv: 'tiny house på släpvagn, minihus, mobilt hus, husvagn, stuga på hjul, loft, preliminär' },
   glazedVeranda: { en: 'glazed veranda, conservatory, sunroom, preliminary design', nl: 'glazen veranda, serre, tuinkamer, voorontwerp', sv: 'uterum, inglasad veranda, preliminär' },
   logStore: { en: 'firewood shed, log store, wood store', nl: 'houtopslag, brandhout, houthok, haardhout', sv: 'vedförråd, vedbod, vedskjul, ved' },
   shed: { en: 'lean-to storage shed, tool shed against the wall', nl: 'berghok tegen de muur, schuurtje, tuinkast', sv: 'väggförråd, redskapsskåp, redskapsbod, förråd' },

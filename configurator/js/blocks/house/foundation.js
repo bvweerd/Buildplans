@@ -2,25 +2,28 @@
 import { distribution } from '../basis.js';
 import { besideJoint, lengths, spacing } from './common.js';
 
-/** Foundation: edge beams on concrete footings, floor joists between them, floor boards on top; deep buildings get a middle beam. */
+/**
+ * Foundation: edge beams on concrete footings, floor joists between them, floor boards on top; deep buildings get a middle beam.
+ * c.chassis: no footings, the frame lies on the cross members of a trailer at these x (the design fixes it itself).
+ */
 export function joistFloor(c) {
   const { b, L, X, tF, ts, yw, zB0, hV, TREATED, midBeam = false, joistSpacing = 600 } = c;
-  b.begin('Foundation and joists', 'edge beams on concrete footings, floor joists between them');
+  if (c.chassis) b.begin('Floor frame', 'edge beams with floor joists between them, on the chassis'); else b.begin('Foundation and joists', 'edge beams on concrete footings, floor joists between them');
   const x0 = -X + tF, x1 = X - tF;
   const xVB = [...spacing(x0, x1, ts, midBeam ? joistSpacing - ts : joistSpacing), ...(c.extraJoists ?? [])];   // positions of the floor joists
-  const nP = Math.max(2, Math.ceil((L - 2 * tF) / (c.footStep ?? 1500)) + 1), xF = Array.from({ length: nP }, (_, i) => x0 + 100 + (i * (L - 2 * tF - 200)) / (nP - 1));
+  const nP = Math.max(2, Math.ceil((L - 2 * tF) / (c.footStep ?? 1500)) + 1), xF = c.chassis ?? Array.from({ length: nP }, (_, i) => x0 + 100 + (i * (L - 2 * tF - 200)) / (nP - 1));
   for (const s of midBeam ? [-1, 0, 1] : [-1, 1]) {
     const y0 = s < 0 ? -yw : s > 0 ? yw - ts : -ts / 2, runs = lengths(x0, x1, xF);
     for (const [a, e] of runs) b.block({ name: s ? 'Edge beam' : 'Middle beam', section: `45x${hV}`, ...TREATED, min: [a, y0, zB0], max: [e, y0 + ts, zB0 + hV] });
     for (const x of xF) {
-      b.cladding({ name: 'Concrete footing ø200', poly: [[x - 100, y0 + 22.5 - 100, 0], [x + 100, y0 + 22.5 - 100, 0], [x + 100, y0 + 22.5 + 100, 0], [x - 100, y0 + 22.5 + 100, 0]], n: [0, 0, 1], as: [1, 0, 0], t: zB0, colour: '#9a9a9a', kg: 0 });
+      if (!c.chassis) b.cladding({ name: 'Concrete footing ø200', poly: [[x - 100, y0 + 22.5 - 100, 0], [x + 100, y0 + 22.5 - 100, 0], [x + 100, y0 + 22.5 + 100, 0], [x - 100, y0 + 22.5 + 100, 0]], n: [0, 0, 1], as: [1, 0, 0], t: zB0, colour: '#9a9a9a', kg: 0 });
       const joint = runs.length > 1 && Math.abs(x - runs[0][1]) < 1;
-      for (const dx of joint ? [-60, 60] : [0]) b.angleBracket({ c: [x + dx, s <= 0 ? y0 + ts : y0, zB0], nA: [0, 0, 1], nB: [0, s <= 0 ? 1 : -1, 0], explanation: 'edge beam on the concrete footing (expansion bolt)' });
+      if (!c.chassis) for (const dx of joint ? [-60, 60] : [0]) b.angleBracket({ c: [x + dx, s <= 0 ? y0 + ts : y0, zB0], nA: [0, 0, 1], nB: [0, s <= 0 ? 1 : -1, 0], explanation: 'edge beam on the concrete footing (expansion bolt)' });
       if (joint) for (const [y, n] of s ? [[s < 0 ? y0 : y0 + ts, s]] : [[y0, -1]]) b.hardware({ id: 'nailPlate', pos: [x, y, zB0 + hV / 2], n: [0, n, 0], as: [1, 0, 0], size: [160, 100, 1.5], label: 'nail plate (joint in the beam)', explanation: 'joint in the edge beam, straight above a footing' });
     }
   }
   c.nP = nP;
-  b.article('concreteFooting', (midBeam ? 3 : 2) * nP, 'footings under the edge beams, dug in below frost depth, on a base plate (size in the info)');
+  if (!c.chassis) b.article('concreteFooting', (midBeam ? 3 : 2) * nP, 'footings under the edge beams, dug in below frost depth, on a base plate (size in the info)');
   // the joists of both halves lie side by side on the middle beam, so each can be screwed straight through it
   const halves = midBeam ? [[-yw + ts, -ts / 2, -1, 0], [ts / 2, yw - ts, 1, ts]] : [[-yw + ts, yw - ts, 0, 0]];
   const joists = [];

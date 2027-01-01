@@ -50,7 +50,7 @@ function inWall(c, o, z) {
 }
 
 /** Doors, windows and the wide door in their openings. */
-function frames(c, { doorType, windowType }) {
+export function frames(c, { doorType, windowType }) {
   const { p, b, zV, jamb, thick, dH, rH, apronRail } = c, A = { front: c.YFront, rear: c.YBack, left: c.ALeft, right: c.ARight }, architraves = thick ? 'outside' : true;
   for (const o of Object.values(c.openings).flat()) {
     if (o.kind === 'gate') { if (o.gate === 'sectional') sectionalDoor(c, A[o.wall], o); else doubleGate(c, A[o.wall], o); continue; }
@@ -76,9 +76,14 @@ export function buildHouse(c, o) {
     { name: 'left', A: c.ALeft, u0: -yi + 12, u1: yi - 12, open: openings.left, wide: L }, { name: 'right', A: c.ARight, u0: -yi + 12, u1: yi - 12, open: openings.right, wide: L },
   ]);
   strength(c);
+  paintOutside(b);
+  return c;
+}
+
+/** Only what you see outside gets paint: the structure none, boards on one side. */
+export function paintOutside(b) {
   const seen = /^(Cladding board|.*corner board|Fascia|Bargeboard|Gate (casing|casing \(top\)|board)|Door (stile|rail|brace))$/;
   for (const d of b.parts) if (!d.group || !['joinery', 'planed'].includes(d.group)) { if (seen.test(d.name)) d.applyFinishFactor = 0.6; else d.finishing = false; }
-  return c;
 }
 
 /** Bending checks, thrust, footings. */
