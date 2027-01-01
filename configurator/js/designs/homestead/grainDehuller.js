@@ -146,7 +146,7 @@ function frontPlate(b, A) {
   b.begin('Front plate', 'glued boards; six bolts through the posts, so it only comes off with a spanner');
   for (const q of distribution(-X, X, 145, 0, 'equal')) A.block('Front plate board', '45x145', [q.a0, YF, LOW], [q.a1, -D, TOP], { rip: q.rip, ripCuts: q.rip ? 1 : 0, glued: true });
   b.glue(4);
-  for (const e of [-1, 1]) for (const z of [155, -40, -290]) b.bolt({ pos: A.p(...[e * (XI + S / 2), PLY, z]), dir: [0, -1, 0], clamp: PLY + D + S, d: 8, label: 'rear plate–post–front plate (nut in front)' });
+  for (const e of [-1, 1]) for (const z of [155, -64, -290]) b.bolt({ pos: A.p(...[e * (XI + S / 2), PLY, z]), dir: [0, -1, 0], clamp: PLY + D + S, d: 8, label: 'rear plate–post–front plate (nut in front)' });
   A.hole([0, YF, 55], [0, 1, -1], { d: 41, L: S * Math.SQRT2, label: 'feed pipe Ø41 at 45°' });
   b.end();
 }

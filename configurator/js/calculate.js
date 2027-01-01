@@ -3,7 +3,7 @@ import { Builder, everyShapes, isSteel } from './core/model.js';
 import { limits } from './core/geo.js';
 import { makePartsList, makeCutPlan, makeFasteningList, makeFinish, makeCosts, parseStock } from './analysis/lists.js';
 import { verify, glueSeams } from './analysis/verify.js';
-import { doubleUpScrews, hideScrews } from './analysis/corrections.js';
+import { clearBolts, doubleUpScrews, hideScrews } from './analysis/corrections.js';
 import { weight, checkTipping, checkHinges } from './analysis/stability.js';
 import { makeSales } from './analysis/sales.js';
 
@@ -45,6 +45,8 @@ export function calculate(design, params, cat, options = {}) {
   b.closeAssemblies();
   b.doubled = doubleUpScrews(b);                // rule: at least 2 screws per crossing in wide boards (safety net)
   b.hidden = hideScrews(b);                   // rule: no screw heads in visible faces
+  const moved = clearBolts(b);                // rule: no screw runs into a bolt (safety net)
+  if (moved) b.moved = moved;
   b.deriveAssemblies();                           // part drawings, after the corrections (with their screws)
   b.glueSeams = glueSeams(b);                          // for the drawings
   const partsList = makePartsList(b.parts);

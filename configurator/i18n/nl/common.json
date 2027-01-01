@@ -5804,6 +5804,7 @@
 "Strength: {name} is too weak – {kind} {L} mm, {kg} kg gives {sigma} N/mm² (max {fmd}). Choose thicker wood or a shorter span.":"Sterkte: {name} is te zwak – {kind} {L} mm, {kg} kg geeft {sigma} N/mm² (max {fmd}). Kies dikker hout of een kortere overspanning.",
 "Strength: {name} deflects {d} mm at {kg} kg (comfort limit {max} mm) – feels springy. Thicker wood or a shorter {kind} helps.":"Sterkte: {name} buigt {d} mm door bij {kg} kg (comfortgrens {max} mm) – voelt verend. Dikker hout of kortere {kind} helpt.",
 "Check: {a} and {b} overlap by {d} mm.":"Controle: {a} en {b} overlappen {d} mm.",
+"Check: screws or bolts run into a bolt ({joints}): keep at least 10 mm between them.":"Controle: schroeven of bouten lopen in een bout ({joints}): houd er minstens 10 mm tussen.",
 "Check: bolt hole in {part} is {side} mm from the side (min. {min}).":"Controle: boutgat in {part} ligt {side} mm van de zijkant (min. {min}).",
 "Check: bolt hole in {part} is {head} mm from the end grain (min. {min}) – risk of splitting.":"Controle: boutgat in {part} ligt {head} mm van de kopse kant (min. {min}) – splijtgevaar.",
 "{n}× hole Ø{d} ({label}) – centre {v} mm from the bottom edge":"{n}× gat Ø{d} ({label}) – hart {v} mm van de onderrand",

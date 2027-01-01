@@ -233,7 +233,7 @@ export function arch(b, { x0, ym, zc, R, shape = 'round', t, hk, size = '45x95',
       for (const u of us) b.screw({ pos: V.atChord(xm, s, d, u0 + u), dir, through, receive, insertion, type, label: lath === 0 ? 'outer lath–small block' : 'inner lath–small block' });
     }
   }
-  for (const side of [-1, 1]) for (const [d, direction] of [[0, -side], [h, side]]) for (const z of [zc * 0.35, zc * 0.8]) {
+  for (const side of [-1, 1]) for (const [d, direction] of [[0, -side], [h, side]]) for (const z of [zc * 0.5, zc * 0.86]) {          // between and above the bolts of the sill
     b.screw({ pos: [xm, ym + side * (R - d), z], dir: [0, direction, 0], through, receive, insertion, type, label: 'slat–foot block' });
   }
   const Lt = 2 * zc + V.length(t / 2);

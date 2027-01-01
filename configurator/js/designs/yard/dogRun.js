@@ -4,7 +4,7 @@
 // dog house stands around the origin of the model, so the run is moved over it (`translated`).
 // Sources: SJVFS 2020:8 (Jordbruksverket, official text read 2026-12-31): chapter 10 section 4 (area of a run), section 8 table 4
 // (place to lie: 1.1 × body, 1.1 × withers wide, 1.2 × withers high), chapter 3 sections 16, 17, 24 and 25 (look-out, shade, house).
-import { axes } from '../../blocks/basis.js';
+import { axes, clearOfBolts } from '../../blocks/basis.js';
 import { distributeBoards } from '../../blocks/distribute.js';
 import { dogHut } from '../../blocks/dogHut.js';
 import { DOG_SIZES } from '../../blocks/dogSizes.js';
@@ -142,7 +142,10 @@ function lookout(k) {
     A.block('Look-out board', '28x120', [q.a0, 0, zb], [q.a1, w, zt], { ...TRALL, rip: q.rip, ripCuts: q.rip ? 1 : 0, remark: 'ends rounded' });
     const first = q.a0 < 1, edge = first || q.a1 > l - 1;
     for (const v of [0, ...mid, w - S]) if (edge && v && v < w - S) for (const u of [62, 100]) screwed(first ? u : l - u, v + S / 2, 'look-out board–rail');
-    else A.screw([(q.a0 + q.a1) / 2, v + S / 2, zt], [0, 0, -1], { pair: true, through: TB, receive: 95, insertion: 42, type: 'structuralScrew5', label: 'look-out board–rail' });
+    else for (const e of [-1, 1]) {
+      const u = (q.a0 + q.a1) / 2 + e * 0.22 * (q.a1 - q.a0);
+      screwed(u + clearOfBolts(b, (k) => A.p(u + k, v + S / 2, zt), [0, 0, -1], 70), v + S / 2, 'look-out board–rail');
+    }
     if (edge) for (const f of [0.3, 0.7]) screwed(first ? S / 2 : l - S / 2, f * w, 'look-out board–end rail');
   }
   b.end();

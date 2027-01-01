@@ -10,8 +10,9 @@
 //  8. a screw does not run partly through air; hinges of one leaf share one axis
 //  9. what opens has a handle; 10. hardware does not stick out of the furniture
 // 11. no board is fixed with a long screw through a high rail (use a corner cleat)
+// 12. a weld joins two steel parts and every steel part has one; 13. nothing runs into a bolt
 
-import { dot, sub, add, mul, len, inside, bounds, protrusion, spaceIndex } from '../core/geo.js';
+import { dot, sub, add, mul, len, inside, bounds, lineDistance, protrusion, spaceIndex } from '../core/geo.js';
 import { partsFrom, woodParts, otherShapes, isSteel } from '../core/model.js';
 import { template } from '../language.js';
 
@@ -41,6 +42,7 @@ export function verify(res) {
   crossingsAndHardware(res, k);
   fixedAndLong(res, k);
   welds(res, k);
+  clashes(res, k);
   const { nB, nS } = k;
   return { messages: errors, tallyList: { parts: parts.length, bolts: nB, screws: nS } };
 }
@@ -62,6 +64,31 @@ export function longScrews(model, { minThrough = 80, maxBoard = 28 } = {}) {
     let through = 2; while (through < s.L && inside(head, at(through + 1), 0.3)) through += 1;
     if (through >= minThrough) out.push({ screw: s, head, point, through });
   }
+  return out;
+}
+
+/** How deep the shafts of two fasteners (or a hole) run into each other, mm; negative: the room between them. @param {any} f @param {any} g */
+export const runsInto = (f, g) => (f.d + g.d) / 2 - lineDistance(f.pos, f.dir, f.clamp ?? f.L, g.pos, g.dir, g.clamp ?? g.L);
+
+/**
+ * Bolts with another bolt or a screw running into them: the shafts overlap by more than `play` mm. Two screws that only just
+ * meet are left out: a carpenter tilts one of them, a bolt hole cannot move.
+ * @param {any} model @param {number} [play]
+ * @returns {{ bolt: any, other: any, overlap: number }[]}
+ */
+export function boltClashes(model, play = 0.5) {
+  /** @type {any[]} */ const all = model.fastening.filter((/** @type {any} */ f) => f.pos && f.dir), bolts = all.filter((f) => f.kind === 'bolt'), out = [];
+  const middle = (/** @type {any} */ f, /** @type {number} */ i) => f.pos[i] + (f.dir[i] * (f.clamp ?? f.L)) / 2;
+  bolts.forEach((bolt, i) => {
+    const c = [0, 1, 2].map((k) => middle(bolt, k));
+    for (const other of all) {
+      const far = ((bolt.clamp ?? bolt.L) + (other.clamp ?? other.L)) / 2 + 20;   // quick rejection: the middles are too far apart
+      if (Math.abs(middle(other, 0) - c[0]) > far || Math.abs(middle(other, 1) - c[1]) > far || Math.abs(middle(other, 2) - c[2]) > far) continue;
+      if (other === bolt || (other.kind === 'bolt' && bolts.indexOf(other) < i)) continue;
+      const overlap = runsInto(bolt, other);
+      if (overlap > play) out.push({ bolt, other, overlap });
+    }
+  });
   return out;
 }
 
@@ -281,6 +308,12 @@ function welds(res, k) {
   const steel = res.model.welds?.length ? k.parts.filter(isSteel) : [], welded = new Set(steel.filter(has).map((/** @type {any} */ d) => d.continuationFrom ?? d));
   const thin = steel.filter((/** @type {any} */ d) => !d.continuationFrom && !welded.has(d));
   if (thin.length) message('error', `Check: ${thin.length} steel part(s) without a weld: ${[...new Set(thin.map(name))].slice(0, 3).join(', ')}.`, 'verify.weld');
+}
+
+/** Rule 13: no screw or second bolt runs into a bolt. */
+function clashes(res, { message }) {
+  const kinds = [...new Set(boltClashes(res.model).map(({ bolt, other }) => `${bolt.label} × ${other.label}`))];
+  if (kinds.length) message('error', template('Check: screws or bolts run into a bolt ({joints}): keep at least 10 mm between them.', { joints: `${kinds.slice(0, 3).join(', ')}${kinds.length > 3 ? ' …' : ''}` }), 'verify.clash');
 }
 
 /** Rules 7 and 11: every part is fixed; no long screw through a high rail. */

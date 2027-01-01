@@ -74,16 +74,17 @@ export function framedDoor(A, {
  * per crossing, and in every bay a Z-brace from the bottom on the hinge side to the top on the lock side, with two screws
  * through the stile at both ends (halfway the contact face, also with a flat brace). The design adds the cladding.
  * u0/u1, z0/z1: the leaf; v: back of the frame (it lies from v to v + t); size: '45x70' …
+ * screws(i): heights of the two screws in rail i from its middle, for a hinge bolted there (default: side by side in the middle).
  * Returns { rails: [[z0, z1], …], w (width of stile/rail), t } (the hinges belong at the height of the rails).
  */
-export function framedPanelDoor(A, { u0: ua, u1: ub, z0, z1, v = 0, size, hingeLeft = true }) {
+export function framedPanelDoor(A, { u0: ua, u1: ub, z0, z1, v = 0, size, hingeLeft = true, screws = undefined }) {
   const b = A.b, { t, w } = parseSize(size), db = ub - ua, vm = v + t / 2;
   for (const [a, c] of [[ua, ua + w], [ub - w, ub]]) A.block('Door stile', size, [a, v, z0], [c, v + t, z1]);
   const zm = Math.round((z0 + z1) / 2 - w / 2);
   const rails = [[z0, z0 + w], [zm, zm + w], [z1 - w, z1]];
-  for (const [a, c] of rails) {
+  for (const [i, [a, c]] of rails.entries()) {
     A.block('Door rail', size, [ua + w, v, a], [ub - w, v + t, c], { remark: 'over the full width between the door stiles' });
-    for (const [s, d] of [[ua, 1], [ub, -1]]) b.screw({ pair: true, pos: A.p(s, vm, (a + c) / 2), dir: A.d(d, 0, 0), through: w, receive: db - 2 * w, insertion: 60, type: 'structuralScrew6', label: 'door stile–door rail (+ glue)' });
+    for (const [s, d] of [[ua, 1], [ub, -1]]) for (const dz of screws?.(i) ?? [null]) b.screw({ pair: dz === null, pos: A.p(s, vm, (a + c) / 2 + (dz ?? 0)), dir: A.d(d, 0, 0), through: w, receive: db - 2 * w, insertion: 60, type: 'structuralScrew6', label: 'door stile–door rail (+ glue)' });
     b.glue(2);
   }
   const xl = hingeLeft ? ua + w : ub - w, xr = hingeLeft ? ub - w : ua + w;

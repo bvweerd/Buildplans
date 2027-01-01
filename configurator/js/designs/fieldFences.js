@@ -156,8 +156,8 @@ export const gameFence = {
     for (const x of us.slice(2, -2)) { b.newUnit(); post(x, 0, 'Line post'); }
     for (const y of vs.slice(2, -2)) { b.newUnit(); back(y, 'Line post'); }
     strutBay(A, { a: us[0], c: us[1], H });
-    strutBay(A, { a: us.at(-1), c: us.at(-2), H });
-    if (side) { strutBay(S, { a: vs[0], c: vs[1], H, dz: 30 }); strutBay(S, { a: vs.at(-1), c: vs.at(-2), H, dz: 30 }); }
+    strutBay(A, { a: us.at(-1), c: us.at(-2), H, dz: us.length === 3 ? -30 : 0 });          // two bays: both struts end at the middle post, their bolts cross there
+    if (side) { strutBay(S, { a: vs[0], c: vs[1], H, dz: 30 }); strutBay(S, { a: vs.at(-1), c: vs.at(-2), H, dz: vs.length === 3 ? 60 : 30 }); }
     for (const x of us.slice(1, -1)) strain(A, x);
     for (const y of vs.slice(1, -1)) strain(S, y);
     meshFace(A, { u0: us[0] - PW / 2, u1: X, list: mesh, extra });

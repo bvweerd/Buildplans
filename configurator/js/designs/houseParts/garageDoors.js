@@ -62,7 +62,7 @@ function leaf({ p, b, X, H, vb, z0, z1, lw }, s) {
   const A = axes(b, { o: [s * (X - PLAY), 0, 0], u: [-s, 0, 0] }), passive = s < 0;
   b.newUnit();
   b.begin(`Garage door ${passive ? 'left' : 'right'}`, 'braced frame, boards on the front');
-  const { rails } = framedPanelDoor(A, { u0: 0, u1: lw, z0, z1, v: 0, size: '45x95' });
+  const { rails } = framedPanelDoor(A, { u0: 0, u1: lw, z0, z1, v: 0, size: '45x95', screws: (i) => (i === 1 ? [12, 37] : [-26, 26]) });     // above and below the hinge bolts
   const boards = panel(A, { name: 'Door board', size: '22x95', s: [z0, z1], r: [0, lw], surface: 0, side: -1, direction: 'upright', distribution: 'equal', gap: 2, outside: true, label: 'door board–frame', extra: { groups: ['panel'], remark: 'tongue and groove or lap boards also do; paint all sides before assembly' } });
   if (p.insulated) lining(A, { lw, z0, z1, rails });
   for (const [i, [a, e]] of rails.entries()) {

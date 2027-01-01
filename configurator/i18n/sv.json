@@ -11441,6 +11441,7 @@
     "Strength: {name} is too weak – {kind} {L} mm, {kg} kg gives {sigma} N/mm² (max {fmd}). Choose thicker wood or a shorter span.": "Hållfasthet: {name} är för svag – {kind} {L} mm, {kg} kg ger {sigma} N/mm² (max {fmd}). Välj tjockare virke eller kortare spännvidd.",
     "Strength: {name} deflects {d} mm at {kg} kg (comfort limit {max} mm) – feels springy. Thicker wood or a shorter {kind} helps.": "Hållfasthet: {name} böjer ned {d} mm vid {kg} kg (komfortgräns {max} mm) – känns fjädrande. Tjockare virke eller kortare {kind} hjälper.",
     "Check: {a} and {b} overlap by {d} mm.": "Kontroll: {a} och {b} överlappar {d} mm.",
+    "Check: screws or bolts run into a bolt ({joints}): keep at least 10 mm between them.": "Kontroll: skruvar eller bultar går in i en bult ({joints}): håll minst 10 mm emellan.",
     "Check: bolt hole in {part} is {side} mm from the side (min. {min}).": "Kontroll: bulthål i {part} ligger {side} mm från sidan (min. {min}).",
     "Check: bolt hole in {part} is {head} mm from the end grain (min. {min}) – risk of splitting.": "Kontroll: bulthål i {part} ligger {head} mm från ändträet (min. {min}) – risk för sprickor.",
     "{n}× hole Ø{d} ({label}) – centre {v} mm from the bottom edge": "{n}× hål Ø{d} ({label}) – centrum {v} mm från underkanten",

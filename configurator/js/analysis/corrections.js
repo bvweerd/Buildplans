@@ -1,9 +1,11 @@
 // Corrections of the model after building (they change the model and run before the checks):
 //  - doubleUpScrews: rule 6 (at least 2 screws per crossing in boards ≥ 70 mm) as a safety net;
-//  - hideScrews: no screw heads in visible faces (turn round, cleat or pocket hole).
+//  - hideScrews: no screw heads in visible faces (turn round, cleat or pocket hole);
+//  - clearBolts: a screw that runs into a bolt moves aside.
 
 import { dot, sub, add, mul, cross, norm, len, inside, protrusion, spaceIndex } from '../core/geo.js';
 import { isSteel, woodParts } from '../core/model.js';
+import { boltClashes, runsInto } from './verify.js';
 
 /**
  * Applies rule 6: every crossing where a board ≥ 70 mm wide is fixed with only one screw gets a second one next to it –
@@ -61,6 +63,35 @@ export function doubleUpScrews(model) {
     }
   }
   return added;
+}
+
+/**
+ * A screw that runs into a bolt moves 8 to 30 mm aside, to the nearest place where head and point still land in the same two
+ * parts, ≥ 5 mm from their edges, and nothing else is in the way. Returns how many moved; what finds no place stays and is
+ * reported by the check.
+ */
+export function clearBolts(model) {
+  const stuck = new Set(boltClashes(model).map((c) => c.other).filter((f) => f.kind === 'screw'));
+  if (!stuck.size) return 0;
+  const parts = woodParts(model), idx = spaceIndex(parts), others = model.fastening.filter((f) => f.pos && f.dir);
+  let moved = 0;
+  for (const f of stuck) {
+    const at = (p, k) => add(p, mul(f.dir, k)), head = idx.at(at(f.pos, 1)), recv = head && idx.at(at(f.pos, f.L - 1), 0.6, head);
+    if (!head || !recv) continue;
+    const sides = [head.U, head.V, head.n, recv.U, recv.V, recv.n].filter((a, i, l) => Math.abs(dot(a, f.dir)) < 0.35 && l.findIndex((c) => Math.abs(dot(c, a)) > 0.99) === i);
+    const fits = (pos) => {
+      for (const o of sides) for (const e of [5, -5]) if (!inside(head, add(at(pos, 1), mul(o, e))) || !inside(recv, add(at(pos, f.L - 1), mul(o, e)))) return false;
+      for (let k = 2; k < f.L - 1; k += 3) { const p = at(pos, k); if (!idx.somewhere(p) || idx.candidates(p, -0.5).some((x) => x !== head && x !== recv && inside(x, p, -0.5))) return false; }
+      const g = { ...f, pos };
+      if (others.some((o) => o !== f && runsInto(g, o) > (o.kind === 'bolt' ? -2 : 0))) return false;
+      return !(model.holes ?? []).some((h) => runsInto(g, { ...h, L: h.L ?? 0 }) > -2);
+    };
+    search: for (const d of [8, 10, 12, 15, 18, 22, 26, 30]) for (const a of sides) for (const s of [d, -d]) {
+      const pos = add(f.pos, mul(a, s));
+      if (fits(pos)) { f.pos = pos; f.moved = true; moved++; break search; }
+    }
+  }
+  return moved;
 }
 
 /**

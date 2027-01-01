@@ -49,7 +49,7 @@ function logBed(b, p) {
     for (const s of [-1, 1]) {
       A.block('Bunk plank', '45x120', [x + s * (LEG / 2), -YB, h - HB], [x + s * (LEG / 2 + T), YB, h], { remark: 'the log lies on it' });
       A.block('Foot plank', '45x95', [x + s * (LEG / 2), -YL - LEG / 2, 40], [x + s * (LEG / 2 + T), YL + LEG / 2, 135]);
-      for (const e of [-1, 1]) for (const [dy, z] of [[-24, 62], [24, 113]]) b.screw({ pos: [x + s * (LEG / 2 + T), e * YL + dy, z], dir: [-s, 0, 0], through: T, receive: LEG, insertion: 35, type: 'structuralScrew5', label: 'foot plank–leg' });
+      for (const e of [-1, 1]) for (const [dy, z] of [[-24, 53], [24, 91]]) b.screw({ pos: [x + s * (LEG / 2 + T), e * YL + dy, z], dir: [-s, 0, 0], through: T, receive: LEG, insertion: 35, type: 'structuralScrew5', label: 'foot plank–leg' });
     }
     stops(b, A, x, h, r);
     // wedge on one plank, its top touches the log
@@ -60,7 +60,7 @@ function logBed(b, p) {
   for (const s of [-1, 1]) {
     const y = s * (YL + LEG / 2);
     A.block('Bed rail', '45x120', [-L, y, 30], [L, y + s * T, 150], { chamfer: [{ direction: [-1, 0, 1], size: 30 }, { direction: [1, 0, 1], size: 30 }] });
-    for (const x of xs) for (const [dx, z] of [[-22, 70], [22, 110]]) b.bolt({ pos: [x + dx, y + s * T, z], dir: [0, -s, 0], clamp: T + LEG, d: 10, label: 'bed rail–leg' });
+    for (const x of xs) for (const [dx, z] of [[-22, 72], [22, 110]]) b.bolt({ pos: [x + dx, y + s * T, z], dir: [0, -s, 0], clamp: T + LEG, d: 10, label: 'bed rail–leg' });
   }
   b.end();
   const G = mass(p) * 9.81;

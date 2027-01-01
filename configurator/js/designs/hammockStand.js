@@ -77,11 +77,11 @@ function hammock(b, X, zh) {
   for (const y of [-1, -0.5, 0, 0.5, 1]) b.chain(f.map((k) => [k * X, y * 330 * Math.sqrt(1 - Math.abs(k)), z(Math.abs(k)) + (y * y) * 110 * (1 - Math.abs(k))]));
 }
 
-/** Two planks on either side of posts and struts, on the cross feet. */
+/** Two planks on either side of posts and struts, on the cross feet; the screws stand outside the bolts of the sloping post. */
 function base(b, { Xb, g }) {
   for (const y of [-PW / 2 - BT, PW / 2]) {
     b.block({ name: 'Base plank', section: '45x145', min: [-Xb, y, Z0], max: [Xb, y + BT, Z0 + BH], chamfer: { direction: [0, 0, 1], size: 60 }, remark: 'upper corners bevelled 45°' });
-    for (const s of [-1, 1]) for (const dx of [-24, 24]) b.screw({ pos: [s * g.foot + dx, y + BT / 2, Z0 + BH], dir: [0, 0, -1], through: BH, receive: PW, insertion: 55, type: 'structuralScrew8', label: 'base plank–cross foot (countersunk head)' });
+    for (const s of [-1, 1]) for (const dx of [-34, -3]) b.screw({ pos: [s * (g.foot + dx), y + BT / 2, Z0 + BH], dir: [0, 0, -1], through: BH, receive: PW, insertion: 55, type: 'structuralScrew8', label: 'base plank–cross foot (countersunk head)' });
   }
   for (const s of [-1, 1]) for (const [name, f] of [['post', g.onPost], ['strut', g.onStrut]]) for (const z of [Z0 + 43, Z0 + BH - 42]) {
     b.bolt({ pos: [s * f(z)[0], -PW / 2 - BT, z], dir: [0, 1, 0], clamp: PW + 2 * BT, d: 10, label: `base plank–${name}–base plank` });

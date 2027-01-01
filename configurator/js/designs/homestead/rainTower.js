@@ -23,7 +23,7 @@ export default {
       for (const e of [-1, 1]) {
         b.block({ name: 'Tower post', section: '95x95', min: [s * XP - P / 2, e * YP - P / 2, 0], max: [s * XP + P / 2, e * YP + P / 2, zt] });
         b.hardware({ id: 'postShoe', pos: [s * XP, e * YP, 0], n: [0, 0, -1], as: [1, 0, 0], size: [P, P, 5], label: 'post base', explanation: 'post on the concrete footing, 50 mm above the ground' });
-        for (const [dx, dz] of [[-20, 45], [20, 100]]) b.bolt({ pos: [s * XP + dx, e * YP - P / 2 - B, zb + dz], dir: [0, 1, 0], clamp: P + 2 * B, d: 12, label: 'beams–post' });
+        for (const [dx, dz] of [[-20, 45], [20, 85]]) b.bolt({ pos: [s * XP + dx, e * YP - P / 2 - B, zb + dz], dir: [0, 1, 0], clamp: P + 2 * B, d: 12, label: 'beams–post' });
       }
       for (const y0 of [s * YP - P / 2 - B, s * YP + P / 2]) b.block({ name: 'Tower beam', section: '45x145', min: [-X, y0, zb], max: [X, y0 + B, zt], chamfer: { direction: [0, 0, -1], size: 35 } });
     }
@@ -45,16 +45,16 @@ export default {
 
 /** One diagonal per side on the outside of the posts, both ends plumb and bolted; opposite sides slope the other way. */
 function braces(b, { zb, xo, yo }) {
-  const w = 95, side = (name, c, o, along, out, dir, z1) => {
+  const w = 95, side = (name, c, o, along, out, dir, z1, z0) => {
     // from low on one post to high on the other; c: centre of the posts, o: their outside
-    const z0 = 130, k = (z1 - z0) / (2 * c), len = Math.hypot(1, k), h = (w / 2) * len, zc = (u) => z0 + (u + c) * k, at = (u, z) => (along === 0 ? [dir * u, out > 0 ? out : out - B, z] : [out > 0 ? out : out - B, dir * u, z]);
+    const k = (z1 - z0) / (2 * c), len = Math.hypot(1, k), h = (w / 2) * len, zc = (u) => z0 + (u + c) * k, at = (u, z) => (along === 0 ? [dir * u, out > 0 ? out : out - B, z] : [out > 0 ? out : out - B, dir * u, z]);
     b.part({ name, section: '45x95', poly: [at(-o, zc(-o) - h), at(o, zc(o) - h), at(o, zc(o) + h), at(-o, zc(-o) + h)], n: along === 0 ? [0, 1, 0] : [1, 0, 0], as: along === 0 ? [dir / len, 0, k / len] : [0, dir / len, k / len], length: 2 * o * len + w * k / len, angleA: Math.round((Math.atan(k) * 180) / Math.PI), angleB: Math.round((Math.atan(k) * 180) / Math.PI), remark: 'both ends plumb, flush with the posts' });
     for (const u of [-c, c]) { const q = at(u, zc(u)), m = Math.sign(out); if (along === 0) q[1] = out + m * B; else q[0] = out + m * B; b.bolt({ pos: q, dir: along === 0 ? [0, -m, 0] : [-m, 0, 0], clamp: P + B, d: 12, label: 'brace–post' }); }
   };
   b.begin('Braces', 'a diagonal on each of the four sides, bolts M12');
   for (const s of [-1, 1]) {
-    side('Long brace', XP, xo, 0, s * yo, s, zb - 210);
-    side('Short brace', YP, yo, 1, s * xo, s, zb - 230);
+    side('Long brace', XP, xo, 0, s * yo, s, zb - 210, 130);
+    side('Short brace', YP, yo, 1, s * xo, s, zb - 240, 160);       // 30 mm off the bolts of the long braces in the same post
   }
   b.end();
 }

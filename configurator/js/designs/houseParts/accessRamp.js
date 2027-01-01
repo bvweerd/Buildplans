@@ -103,7 +103,7 @@ function supports(c) {
   if (screws) b.article('concreteScrew', screws, 'the anchors on the footings');
   slabs(c);
   for (const s of sides) for (const u of us) {
-    const x = postAt(c, u), z1 = railTop(c, x - PW / 2) - 8, zs = [lower(x) + 35, zt(x) - 35], w = A.p(x, 0, 0)[0];
+    const x = postAt(c, u), z1 = railTop(c, x - PW / 2) - 8, zs = [lower(x) + 35, zt(x) - 54], w = A.p(x, 0, 0)[0];
     groundPost(b, { x: w, y0: s > 0 ? Y : -Y - PW, top: z1, dg, name: 'Handrail post', r: 125, remark: 'heart side up; bevel the top outwards so water runs off' });
     for (const [i, z] of zs.entries()) b.bolt({ pos: A.p(x + (i ? 12 : -12), s * (Y + PW), z), dir: A.d(0, -s, 0), clamp: PW + S, d: 10, label: 'handrail post–stringer' });
     b.article('concreteFooting', 1);

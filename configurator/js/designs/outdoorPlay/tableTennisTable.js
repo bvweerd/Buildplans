@@ -61,7 +61,7 @@ function half(b, A, { L, W, H, zt, Y, seam, knee }) {
   }
   for (const [x, e] of [[in0 + LEG, -1], [out0 - R, 1]]) {
     A.block('Low cross rail', '45x70', [x, -yi, LOW], [x + R, yi, LOW + 70]);
-    for (const s of [-1, 1]) for (const [dy, dz] of [[20, 20], [50, 50]]) A.screw([e > 0 ? x : x + R, s * (yi - dy), LOW + dz], [e, 0, 0], { through: R, receive: LEG, insertion: 45, type: 'structuralScrew5', label: 'low cross rail–leg' });
+    for (const s of [-1, 1]) for (const dy of [20, 50]) A.screw([e > 0 ? x : x + R, s * (yi - dy), LOW + 35], [e, 0, 0], { through: R, receive: LEG, insertion: 45, type: 'structuralScrew5', label: 'low cross rail–leg' });
   }
   b.end();
   const sheet = (name, x0, xe, y0, y1) => {

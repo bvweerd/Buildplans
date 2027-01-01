@@ -72,7 +72,7 @@ export function tubSteps(k) {
     const z = (j + 1) * r - ST, y = front(j) + BT, next = j + 1 < n ? front(j + 1) + BT : y1 - R;
     b.block({ name: 'Step leg', section: '45x70', min: [x, y, 0], max: [x + S, y + R, z - R], remark: 'on the slab or on paving' });
     b.block({ name: 'Step bearer', section: '45x70', min: [x, y, z - R], max: [x + S, next, z] });
-    for (const e of [20, 50]) b.screw({ pos: [x + S / 2 + (e > 30 ? 8 : -8), y + e, z], dir: [0, 0, -1], through: R, receive: 400, insertion: 50, type: 'structuralScrew5', label: 'step bearer–leg' });
+    for (const e of [16, 33]) b.screw({ pos: [x + S / 2 + (e > 30 ? 8 : -8), y + e, z], dir: [0, 0, -1], through: R, receive: 400, insertion: 50, type: 'structuralScrew5', label: 'step bearer–leg' });
     // the rear end of the bearer hangs on the next leg, or on the rear leg
     for (const e of [22, 48]) b.screw({ pos: [x + S / 2 + (e > 30 ? 9 : -9), next + R, z - R + e], dir: [0, -1, 0], through: R, receive: 200, insertion: 50, type: 'structuralScrew5', label: 'leg–step bearer (from behind)' });
   }

@@ -65,7 +65,7 @@ function legs({ p, b, FY, xl, xe, X, f, z0 }) {
     }
     b.end();
   }
-  for (const s of [-1, 1]) for (const t of [-1, 1]) for (const [dx, z] of [[-18, z0 + 45], [18, f + 88]]) b.bolt({ pos: [s * (xl + LEG / 2) + dx, t * (FY + S), z], dir: [0, -t, 0], clamp: S + LEG, d: 10, label: 'long side–leg' });
+  for (const s of [-1, 1]) for (const t of [-1, 1]) for (const [dx, z] of [[-18, z0 + 45], [18, f + 62]]) b.bolt({ pos: [s * (xl + LEG / 2) + dx, t * (FY + S), z], dir: [0, -t, 0], clamp: S + LEG, d: 10, label: 'long side–leg' });
 }
 
 /** Playing field in one piece, and between the legs the floor of the two catch boxes. */

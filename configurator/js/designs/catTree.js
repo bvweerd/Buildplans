@@ -2,7 +2,7 @@
 //  - posts screwed to the base from below, into the end grain, with glue; the top is fixed to the wall: that takes the sideways push of a
 //    jumping cat, which would tip a high narrow post;
 //  - platforms on two bearers on both sides of the post, with two carriage bolts M10 right through.
-import { axes, distribution } from '../blocks/basis.js';
+import { axes, clearOfBolts, distribution } from '../blocks/basis.js';
 import { finishParameter, number } from '../blocks/parameters.js';
 import { ROPE, ropeWrap } from '../blocks/ropeWrap.js';
 
@@ -70,7 +70,10 @@ function platform(c, { name, x0, x1, y0, y1, x, y, top, cut = null }) {
     A.block('Platform board', '21x95', [q.a0, y0, z], [q.a1, y1, top], { visible: 'upper', rip: q.rip, ripCuts: q.rip ? 1 : 0, remark: 'round over the edges well' });
     // two screws per bearer, clear of its chamfered ends
     const lo = Math.max(q.a0 + 14, u0 + (cut ? 10 : 30)), hi = Math.min(q.a1 - 14, u1 - 30);
-    for (const s of [-1, 1]) for (const [u, d] of [[lo, -9], [hi, 9]]) A.screw([u, y + s * (P / 2 + B / 2) + d, z - B], [0, 0, 1], { through: B, receive: T, insertion: 15, type: 'structuralScrew5', label: 'platform–bearer (from below)' });
+    for (const s of [-1, 1]) for (const [u, d] of [[lo, -9], [hi, 9]]) {
+      const v = y + s * (P / 2 + B / 2) + d, k = clearOfBolts(b, (q) => A.p(u + q, v, z - B), [0, 0, 1], 60);
+      A.screw([u + k, v, z - B], [0, 0, 1], { through: B, receive: T, insertion: 15, type: 'structuralScrew5', label: 'platform–bearer (from below)' });
+    }
   }
   return z;
 }

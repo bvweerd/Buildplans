@@ -1,5 +1,5 @@
 // Frame: four legs with bolted rails; the low long rails run on under the motor. Then the two end walls and the outside boards.
-import { distribution } from '../../../blocks/basis.js';
+import { clearOfBolts, distribution } from '../../../blocks/basis.js';
 import { bearings, controls, motor } from './drive.js';
 import { BOARD, LEG, LOW, PLY, RAIL, RC, ROD, STUD, OPENING, YI } from './sizes.js';
 
@@ -46,7 +46,10 @@ export function endWalls(k) {
     A.hole([e * (s.XI + PLY), 0, s.za], [-e, 0, 0], { d: 40, L: PLY, label: 'shaft hole Ø40' });
     if (k.p.drum !== 'steel') for (const a of s.angles) A.hole([e * (s.XI + PLY), RC * Math.cos(a), s.za + RC * Math.sin(a)], [-e, 0, 0], { d: 2 * ROD, L: PLY, label: 'bar Ø12' });
     b.end();
-    for (const d of [-1, 1]) for (let i = 0; i < 6; i++) A.screw([e * s.XI, d * (s.legY + (i % 2 ? 12 : -12)), z0 + 60 + (i * (s.top - z0 - 130)) / 5], [e, 0, 0], { through: PLY, receive: LEG, insertion: 32, type: 'woodScrew', label: 'end wall–leg (from inside)' });
+    for (const d of [-1, 1]) for (let i = 0; i < 6; i++) {
+      const y = d * (s.legY + (i % 2 ? 12 : -12)), z = z0 + 60 + (i * (s.top - z0 - 130)) / 5;
+      A.screw([e * s.XI, y, z + clearOfBolts(b, (q) => A.p(e * s.XI, y, z + q), A.d(e, 0, 0), 50)], [e, 0, 0], { through: PLY, receive: LEG, insertion: 32, type: 'woodScrew', label: 'end wall–leg (from inside)' });
+    }
   }
 }
 

@@ -3,7 +3,7 @@ import { distributeBoards } from '../blocks/distribute.js';
 import { roofCovering, roofBoarding, dripEdge } from '../blocks/roof.js';
 import { parseSize } from '../core/catalogue.js';
 import { norm, rad } from '../core/geo.js';
-import { axes, cornerBlock, bevelledSurface } from '../blocks/basis.js';
+import { axes, clearOfBolts, cornerBlock, bevelledSurface } from '../blocks/basis.js';
 import { knee } from '../blocks/brace.js';
 import { WOOD_OUTSIDE, WOOD_OUTSIDE_PANEL, finishParameter, fixMatParameter, number, speciesParameter } from '../blocks/parameters.js';
 import { ballast, CP, uplift } from '../core/loads.js';
@@ -133,7 +133,7 @@ export const logStore = { // #27
     for (const x0 of spX) {
       const poly = [[x0, yv, zLower(yv)], [x0, ya, zLower(ya)], [x0, ya, zLower(ya) + hv], [x0, yv, zLower(yv) + hv]];
       b.part({ name: 'Rafter (roof beam)', section: track, poly, n: [1, 0, 0], as: norm([0, 1, -tt]), length: (ya - yv) / ct + 95 * tt, angleA: p.slope, angleB: p.slope, remark: 'ends vertical when installed (parallel)' });
-      for (const [yy, zz] of [[yBV + 38, zLower(yBV + 38)], [yBA + 38, zLower(yBA + 38)]]) b.screw({ pos: [x0 + 22.5, yy, zz + hv], dir: [0, 0, -1], through: hv, receive: 145, insertion: 45, type: 'structuralScrew6', label: 'rafter–top beam' });
+      for (const [yy, zz] of [[yBV + 38, zLower(yBV + 38)], [yBA + 38, zLower(yBA + 38)]]) b.screw({ pos: [x0 + 22.5 + clearOfBolts(b, (k) => [x0 + 22.5 + k, yy, zz + hv], [0, 0, -1], hv + 65, { d: 6, steps: [0, 12, -12] }), yy, zz + hv], dir: [0, 0, -1], through: hv, receive: 145, insertion: 45, type: 'structuralScrew6', label: 'rafter–top beam' });
     }
     // boarding (råspont/panel) along X on the rafters, in the sloping plane
     const roof = '22x120', { t: td, w: wd } = parseSize(roof);

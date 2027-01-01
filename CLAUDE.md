@@ -71,8 +71,9 @@ Check them before you deliver a design. `[auto]` = checked by `analysis/verify.j
   themselves); without it a face does not count as visible.
 - **One fastener is a hinge**: a cleat that cantilevers past its stile, or a leg on one bolt, gets a second screw as far away as the
   timber allows (ladder shelf, middle legs of the lounge bench). Dowels, blind holes and screws in the steps are those of the model.
-- **Bolts and screws that cross in one leg miss each other**: ≥ 10 mm between the axes, and the nut lies free (not in the rail or
-  cleat behind it; sink it otherwise). `tools/visible.mjs` lists screw heads on the outside: give a new one a reason there or move it inside.
+- [auto] **Bolts and screws that cross in one leg miss each other**: ≥ 10 mm between the axes (`clearOfBolts` in `basis.js`; list:
+  `node tools/clashes.mjs`), and the nut lies free (not in the rail or cleat behind it; sink it otherwise). `tools/visible.mjs`
+  lists screw heads on the outside: give a new one a reason there or move it inside.
 - **Corner cleats instead of visible screws or pocket holes**; cleats not visible on a bottom or shelf. Exception: sheet
   kitchen cabinets may have pocket holes + glue in hidden sides only (underside of bottom and fixed shelves, top of rails);
   the underside of a wall cabinet and the fronts stay dowelled. Dowels remain a choice.

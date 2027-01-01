@@ -6,7 +6,7 @@
 //  - rear braces in a V (wide: W) over the rear beams against racking.
 // Bay sizes follow from the chosen box (blocks/boxes.js).
 import { parseSize } from '../core/catalogue.js';
-import { axes, cornerCleat, distribution } from '../blocks/basis.js';
+import { axes, clearOfBolts, cornerCleat, distribution } from '../blocks/basis.js';
 import { fits, lasting, MAXL } from '../blocks/beam.js';
 import { finishParameter } from '../blocks/parameters.js';
 import { boxParameters, boxBay, boxInfo } from '../blocks/boxes.js';
@@ -242,7 +242,8 @@ function rearBraces(b, { brace, X, Y, joists }) {
     b.part({ name: 'Rear brace', section: brace, poly, n: [0, 1, 0], as: [s, 0, 0], length: Math.hypot(Math.abs(xb - xo), hi - lo) + wh / 2, angleA: deg, angleB: deg, remark: 'ends cut horizontally, flush with the bottom and top beam' });
     for (const [za, zb] of joists) {
       // screws in the part of the beam that the brace covers (not in the middle of the beam at the ends)
-      const zm = za === lo ? za + Math.min(30, (zb - za) / 2) : zb === hi ? zb - Math.min(30, (zb - za) / 2) : (za + zb) / 2;
+      const z0 = za === lo ? za + Math.min(30, (zb - za) / 2) : zb === hi ? zb - Math.min(30, (zb - za) / 2) : (za + zb) / 2;
+      const zm = z0 + clearOfBolts(b, (q) => [-15, 15].map((d) => [middle(z0 + q) + d, Y + t, z0 + q]), [0, -1, 0], t + 30, { d: 4 });
       b.screw({ pair: true, pos: [middle(zm), Y + t, zm], dir: [0, -1, 0], through: t, receive: TL, insertion: 30, type: 'woodScrew', label: 'rear brace–bearer' });
     }
     if (k % 2 === 0 || k === n - 1) anchors.push(middle(zAnchor));   // one anchor per apex

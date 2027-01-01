@@ -93,6 +93,7 @@ export interface Bolt {
   hole: number;
   doubled?: boolean;
   hidden?: boolean;
+  moved?: boolean;
   /** Path of assembly ids (outer → inner) when made between b.begin and b.end. */
   assembly?: number[];
 }
@@ -109,6 +110,7 @@ export interface Screw {
   pilot?: number;
   doubled?: boolean;
   hidden?: boolean;
+  moved?: boolean;
   /** Path of assembly ids (outer → inner) when made between b.begin and b.end. */
   assembly?: number[];
 }

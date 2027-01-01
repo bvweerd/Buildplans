@@ -1,7 +1,7 @@
 // A kamado (ceramic egg grill, bought) sunk in a worktop: posts, rails, a strong shelf with a stone tile under the kamado, a
 // non-combustible plate with a round hole round the bowl, a cabinet beside it and the worktop. Used by the fixed kitchen and
 // the cart. The kamado stands at x = 0, y = 0; the cook at −y.
-import { axes, distribution, panel } from './basis.js';
+import { axes, clearOfBolts, distribution, panel } from './basis.js';
 import { framedDoor } from './door.js';
 import { hinge } from './lid.js';
 import { number } from './parameters.js';
@@ -54,7 +54,7 @@ export const lowestTop = (p, z) => Math.ceil((kamadoOf(p).low + TILE + CB + S + 
 
 /** Screws from the face of a rail into the 45 × 70 post beside it. */
 function railToPost(b, x, s, y, z, label) {
-  for (const d of [20, 50]) b.screw({ pos: [x, y - Math.sign(y) * d, z], dir: [s, 0, 0], through: S, receive: S, insertion: 35, type: 'structuralScrew5', label });
+  for (const d of [20, 50]) b.screw({ pos: [x, y - Math.sign(y) * d, z + clearOfBolts(b, (k) => [x, y - Math.sign(y) * d, z + k], [s, 0, 0], 80, { steps: [0, 10, -10, 13, -13] })], dir: [s, 0, 0], through: S, receive: S, insertion: 35, type: 'structuralScrew5', label });
 }
 
 /** Posts, rails, shelf with tile, lining, plate, worktop and cabinet floors. */
@@ -85,7 +85,7 @@ function posts(b, k) {
     const x = s > 0 ? a : -a - S;
     cross('Ledge rail', '45x95', x, H - CB - 95, 95, s, H - 79, 'ledge rail–post');
     b.block({ name: 'Shelf rail', section: '45x70', min: [x, -yi, zS], max: [x + S, yi, zS + 70], remark: 'carries the kamado: bolted to the posts' });
-    for (const f of [-1, 1]) for (const [d, dz] of [[33, 20], [50, 50]]) b.bolt({ pos: [s * a, f * (yi - d), zS + dz], dir: [s, 0, 0], clamp: 2 * S, d: 8, label: 'shelf rail–post' });
+    for (const f of [-1, 1]) for (const [d, dz] of [[33, 20], [50, 50]]) b.bolt({ pos: [s * a, f * (yi - d), zS + dz], dir: [s, 0, 0], clamp: 2 * S, d: 8, label: 'shelf rail–post (nut countersunk)' });
     const c = k.sides.find((q) => q.s === s);
     if (!c) continue;
     for (const [z, zs] of [[zRail, H - 59], [k.zb, k.zb + 47]]) {
@@ -104,7 +104,7 @@ function posts(b, k) {
     if (f < 0) for (const x of k.posts) {
       const zl = k.zFace ?? 0;
       b.block({ name: 'Face stile', section: '45x45', min: [x, -yi - S, zl], max: [x + S, -yi, zRail] });
-      for (const z of [zl + 60, zl + 100, (zl + zRail) / 2, zRail - 60, zRail - 30]) b.screw({ pos: [x + S / 2 + (z === zRail - 30 ? 8 : 0), -yi + 70, z], dir: [0, -1, 0], through: 70, receive: S, insertion: 30, type: 'structuralScrew5', label: 'post–face stile (from inside)' });
+      for (const z of [zl + 60, zl + 100, (zl + zRail) / 2, zRail - 60, zRail - 30]) b.screw({ pos: [x + S / 2 + (z === zRail - 30 ? 8 : 0), -yi + 70, z + clearOfBolts(b, (k) => [x + S / 2, -yi + 70, z + k], [0, -1, 0], 100)], dir: [0, -1, 0], through: 70, receive: S, insertion: 30, type: 'structuralScrew5', label: 'post–face stile (from inside)' });
     }
   }
 }

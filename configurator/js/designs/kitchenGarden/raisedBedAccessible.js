@@ -1,7 +1,7 @@
 // Kitchen garden bed for a wheelchair or for someone who cannot bend: a tray on leg frames. The bottom slopes, shallow above the knees
 // and deep at the back (or in the middle, when both sides are used), so there is knee room and still depth for roots; it also drains
 // away from the knees.
-import { axes, cornerCleat, panel } from '../../blocks/basis.js';
+import { axes, clearOfBolts, cornerCleat, panel } from '../../blocks/basis.js';
 import { distributeBoards } from '../../blocks/distribute.js';
 import { WOOD_OUTSIDE, finishParameter, fixMatParameter, number, speciesParameter } from '../../blocks/parameters.js';
 
@@ -126,7 +126,10 @@ function slats(b, k) {
     for (const [i, x] of frames.entries()) for (const s of i === 0 ? [1] : i === frames.length - 1 ? [-1] : [-1, 1]) {
       const xs = x + s * (LEG / 2 + 22.5);
       if (xs < x0 + 10 || xs > x1 - 10) continue;
-      for (const r of rs) b.screw({ pos: [xs, Y(m, r) - m * sn * T, under(r) + c * T], dir: [0, m * sn, -c], through: T, receive: BEAR, insertion: 32, type: 'deckScrew', label: 'bottom slat–bearer' });
+      for (const r of rs) {
+        const from = (k) => [xs, Y(m, r + k) - m * sn * T, under(r + k) + c * T];
+        b.screw({ pos: from(clearOfBolts(b, from, [0, m * sn, -c], 75)), dir: [0, m * sn, -c], through: T, receive: BEAR, insertion: 32, type: 'deckScrew', label: 'bottom slat–bearer' });
+      }
     }
   };
   for (const m of halves) {

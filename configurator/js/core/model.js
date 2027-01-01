@@ -143,6 +143,7 @@ export class Builder {
   /** @type {boolean} */ outside;
   // set by calculate.js after building
   /** @type {number | undefined} */ doubled;
+  /** @type {number | undefined} */ moved;
   /** @type {{flipped: number, cleats: number, pockets: number} | undefined} */ hidden;
   /** @type {unknown[] | undefined} */ glueSeams;
   /** @type {{name: string, kg: number, e: number, a: number, wide: number, extra: number, H: number, Rd: number, screws: string, door: boolean, ok: boolean}[] | undefined} through checkHinges */ hingeCheck;

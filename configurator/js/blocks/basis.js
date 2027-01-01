@@ -4,7 +4,7 @@
 //  - every board is fixed to every part behind it, with 2 screws per crossing where possible;
 //  - screwed from the inside by default (through the corner cleat, rail or post), so no screw heads in the visible face;
 //  - screw length such that the point stays ≥ 6 mm below the visible face.
-import { inside, boundsOf, norm, clip } from '../core/geo.js';
+import { inside, boundsOf, norm, clip, lineDistance } from '../core/geo.js';
 import { parseSize } from '../core/catalogue.js';
 import { distributeBoards } from './distribute.js';
 import { screwType } from './parameters.js';
@@ -90,6 +90,22 @@ export function cornerCleat(A, { name = 'Corner cleat', u0, u1, v, side = 1, z, 
     A.b.screw({ pos: A.p(u, v + side * bb / 2 + dv, z - h), dir: A.d(0, 0, 1), through: h, receive: tp, insertion: ins2, type: screwType(h + ins2, outside), label: lb });
   };
   return { part, h, b: bb, lower };
+}
+
+/**
+ * First shift k out of `steps` at which a fastener stays clear of the bolts placed so far. It only leaves step 0 when it would
+ * really run into a bolt, and then wants 4 mm of room.
+ * @param {any} b @param {(k: number) => number[] | number[][]} at  start of the shaft for shift k (or several starts)
+ * @param {number[]} dir  direction, length 1 @param {number} L  length @param {{ d?: number, steps?: number[], head?: any }} [o]  head: part the shaft has to start in
+ */
+export function clearOfBolts(b, at, dir, L, { d = 5, steps = [0, 10, -10, 14, -14, 18, -18, 22, -22], head = null } = {}) {
+  const list = (/** @type {number} */ k) => { const p = at(k); return /** @type {any[]} */ (Array.isArray(p[0]) ? p : [p]); };
+  const on = (/** @type {number[]} */ q) => !head || inside(head, [q[0] + 8 * dir[0], q[1] + 8 * dir[1], q[2] + 8 * dir[2]], -5);
+  const free = (/** @type {number} */ k, /** @type {number} */ room) => {
+    const starts = list(k);
+    return starts.every((q) => b.fastening.every((/** @type {any} */ f) => f.kind !== 'bolt' || lineDistance(q, dir, L, f.pos, f.dir, f.clamp) >= (f.d + d) / 2 + room));
+  };
+  return free(steps[0], 0) ? steps[0] : steps.slice(1).find((k) => free(k, 4) && list(k).every(on)) ?? steps[0];
 }
 
 /** Part at a point (world coordinates), except the given ones. */
@@ -192,7 +208,8 @@ export function panel(A, { name, size, s: [s0, s1], r: [r0, r1], surface, side =
       if (fastening === 'inside') {
         const [a, c] = A.extent(d, 'v'), farOff = side > 0 ? a : c, through = Math.abs(surface - farOff), ins = Math.max(9, t - 6);
         if (through + ins > 160) return;
-        A.screw(loc(farOff), [0, side, 0], { through, receive: t, insertion: ins, type: screwType(through + ins, outside), label: `${label ?? name.toLowerCase()} (from inside)` });
+        const k = clearOfBolts(A.b, (q) => A.p(...(direction === 'lying' ? [s + q, farOff, r] : [r, farOff, s + q])), A.d(0, side, 0), through + ins, { head: d }), at = direction === 'lying' ? [s + k, farOff, r] : [r, farOff, s + k];
+        A.screw(at, [0, side, 0], { through, receive: t, insertion: ins, type: screwType(through + ins, outside), label: `${label ?? name.toLowerCase()} (from inside)` });
       } else if (fastening === 'rear') {
         // from outside through the board into the support (back panel against the wall): short screw, point within the support
         const [a, c] = A.extent(d, 'v'), deep = Math.abs((side > 0 ? a : c) - surface), ins = Math.max(9, Math.min(30, deep - 5));

@@ -3,7 +3,7 @@
 // frame), z up.
 import { parseSize } from '../core/catalogue.js';
 import { deg, inside } from '../core/geo.js';
-import { distribution, fasten } from './basis.js';
+import { clearOfBolts, distribution, fasten } from './basis.js';
 import { kskr } from './beam.js';
 import { screwType } from './parameters.js';
 
@@ -82,7 +82,7 @@ export function uprightBoards(A, { name = 'Wall board', size, u0, u1, z0, top, b
         const zAt = (u) => zl + ((u - r.a0) / (r.a1 - r.a0)) * (zr - zl);
         const screw = (s, u, d) => {
           const [, far] = A.extent(d, 'v'), ins = t - 6;
-          if (far >= 10 && far <= 80) A.screw([u, far, s], [0, -1, 0], { through: far, receive: t, insertion: ins, type: screwType(far + ins, true), label: 'wall board (from inside)' });
+          if (far >= 10 && far <= 80) A.screw([u, far, s + clearOfBolts(A.b, (k) => A.p(u, far, s + k), A.d(0, -1, 0), far + ins)], [0, -1, 0], { through: far, receive: t, insertion: ins, type: screwType(far + ins, true), label: 'wall board (from inside)' });
         };
         // sloping timber: one screw at each edge of the board, in the middle of the timber (the slope differs per edge)
         if (under) {

@@ -89,7 +89,7 @@ function seat(k) {
   }
   for (const [y, name] of /** @type {[number, string][]} */ ([[yf + 20, 'Front long rail'], [yr, 'Rear long rail']])) {
     b.block({ name, section: '45x120', min: [-xr, y, zRB], max: [xr, y + 45, zs], chamfer: name === 'Front long rail' ? { direction: [0, -1, -1], size: 20 } : undefined });
-    for (const s of [-1, 1]) for (const dz of [35, 85]) b.screw({ pos: [s * Xi, y + 22.5, zRB + dz], dir: [-s, 0, 0], through: 45, receive: 2 * xr, insertion: 55, type: 'structuralScrew5', label: 'seat rail–long rail' });
+    for (const s of [-1, 1]) for (const dz of [57, 102]) b.screw({ pos: [s * Xi, y + 22.5, zRB + dz], dir: [-s, 0, 0], through: 45, receive: 2 * xr, insertion: 55, type: 'structuralScrew5', label: 'seat rail–long rail' });
   }
   const AY = axes(b, { u: [0, 1, 0], v: [1, 0, 0] });
   const u0 = yf + 65, u1 = Math.floor(frontFace(k, zs - T)) - 2;      // the cleats stop before the back stiles

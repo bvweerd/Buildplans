@@ -80,7 +80,7 @@ export function trusses(c) {
     if (c.hanger && !end) hanger(c, xs, xb);
     for (const s of [-1, 1]) {
       for (const dy of [80, dy2, 2 * dy2 - 80].slice(0, nBolt)) { const y = s * (yw - dy), zc = Math.min(zTop + 110, (zU(y) + zTop + 145) / 2 + 15); b.bolt({ pos: [end === 1 || ties.length > 1 ? xs - ts : xs, y, Math.max(zc, zU(y) + 30)], dir: [1, 0, 0], clamp: 45 + 45 * ties.length, d: 10, label: 'rafter–tie beam (carriage bolt)' }); }
-      for (const x of ties) for (const dx of [12, 33]) b.screw({ pos: [x + dx, s * (yw - ws / 2), zTop + 145], dir: [0, 0, -1], through: 145, receive: 45, insertion: 40, type: 'structuralScrew8', label: 'tie beam–top rail' });
+      for (const x of ties) for (const dx of [12, 33]) b.screw({ pos: [x + dx, s * (yw - Math.min(ws / 2, 60)), zTop + 145], dir: [0, 0, -1], through: 145, receive: 45, insertion: 40, type: 'structuralScrew8', label: 'tie beam–top rail' });
     }
     for (const sxp of [-1, 1]) b.hardware({ id: 'nailPlate', pos: [sxp < 0 ? xs : xs + ts, 0, (zU(0) + zR(0)) / 2], n: [sxp, 0, 0], as: [0, 1, 0], size: [160, 100, 1.5], label: 'nail plate (ridge)', explanation: 'rafters at the ridge, on both sides' });
     b.end();

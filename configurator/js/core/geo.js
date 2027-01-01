@@ -102,6 +102,20 @@ export function insideStrict(d, p, tol) {
   return d.surfaces.every((v) => dot(sub(p, v.c), v.n) < tol);
 }
 
+/**
+ * Shortest distance between two line pieces, each given as start, direction (length 1) and length.
+ * @param {Vec3} p @param {Vec3} u @param {number} L @param {Vec3} q @param {Vec3} v @param {number} M
+ */
+export function lineDistance(p, u, L, q, v, M) {
+  const clamp = (/** @type {number} */ x, /** @type {number} */ hi) => Math.min(hi, Math.max(0, x));
+  const w = sub(p, q), b = dot(u, v), d = dot(u, w), e = dot(v, w), D = 1 - b * b;
+  let s = D < 1e-6 ? 0 : clamp((b * e - d) / D, L);
+  const t = clamp(e + s * b, M);
+  s = clamp(t * b - d, L);
+  const r = clamp(e + s * b, M);
+  return Math.hypot(w[0] + s * u[0] - r * v[0], w[1] + s * u[1] - r * v[1], w[2] + s * u[2] - r * v[2]);
+}
+
 /** Bounds of one part parallel to the axes: [[xmin, xmax], [ymin, ymax], [zmin, zmax]]. @param {Part} d */
 export function bounds(d) {
   /** @type {[number, number][]} */

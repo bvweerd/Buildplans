@@ -65,7 +65,7 @@ function beamRow(b, { yc, x0, x1, xs, K, out, end, sr }) {
 
 /** Joists, rims and (with a railing) noggings beside the posts of the side railing. */
 function joistFrame(b, { x0, x1, y0, y1, xj, K, noggings }) {
-  const { zj, jh, size } = K, zs = jh > 150 ? [35, jh / 2, jh - 35] : [35, jh - 35];
+  const { zj, jh, size } = K, zs = jh > 150 ? [22, jh / 2, jh - 58] : [22, jh - 58];      // clear of the railing bolts at 40 from both edges
   b.begin('Joist frame', `joists ${size.replace('x', ' × ')} between the rims, crown upwards`);
   for (const [y, d, name] of /** @type {[number, number, string][]} */ ([[y0, 1, 'Front rim'], [y1 - 45, -1, 'Rear rim']])) {
     b.block({ name, section: size, min: [x0, y, zj], max: [x1, y + 45, zj + jh] });

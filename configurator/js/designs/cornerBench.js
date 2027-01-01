@@ -11,7 +11,7 @@
 // left (−x). Each side is built in (u, v): u along the side, v = depth from the rear; u and v are swapped for B.
 import { parseSize } from '../core/catalogue.js';
 import { inside, norm } from '../core/geo.js';
-import { axes, cornerCleat, cornerBlock, componentAt, panel, fasten, distribution } from '../blocks/basis.js';
+import { axes, clearOfBolts, cornerCleat, cornerBlock, componentAt, panel, fasten, distribution } from '../blocks/basis.js';
 import { screwType } from '../blocks/parameters.js';
 import { lid, gripHole, hinge } from '../blocks/lid.js';
 import { slattedBase, rail } from '../blocks/frame.js';
@@ -273,7 +273,7 @@ function makeBackPanel(p, b, k) {
       b.part({ name: 'Back stile (angled)', role: 'backCarrier', section: '45x70', poly: poly.map((q) => P(sw, ...q)), n: P(sw, 1, 0, 0), as: norm(P(sw, 0, -sA, cA)), length: (hTop - zb) / cA + 70 * tA, angleA: p.backAngle ?? 12, angleB: p.backAngle ?? 12, remark: 'both ends cut horizontally' });
       const rs = support(P(sw, u + 22.5, v0 + 22.5, zb - 10), []), zl = rs ? ext(sw, rs, 'z')[0] : 0;
       const ins = Math.min(45, 100 - (zb - zl));            // screw at most 100 mm
-      if (rs && ins >= 25) for (const dv of [-10, 10]) screw(sw, [u + 22.5, v0 + 22.5 + dv, zl], [0, 0, 1], { through: zb - zl, receive: 100, insertion: ins, type: screwType(zb - zl + ins), label: 'seat frame–back stile (from below)' });
+      if (rs && ins >= 25) { const du = clearOfBolts(b, (k) => [-10, 10].map((dv) => P(sw, u + 22.5 + k, v0 + 22.5 + dv, zl)), [0, 0, 1], 100, { steps: [0, 10, -10, 12, -12] }); for (const dv of [-10, 10]) screw(sw, [u + 22.5 + du, v0 + 22.5 + dv, zl], [0, 0, 1], { through: zb - zl, receive: 100, insertion: ins, type: screwType(zb - zl + ins), label: 'seat frame–back stile (from below)' }); }
       if (lath.includes(u)) {
         // wedge between corner lath and sloping stile; at an angle through stile and wedge into the corner lath
         const h = 150;
@@ -358,7 +358,10 @@ function makeArmBox(p, b, k) {
     const atBoard = (v) => { const pl = insidePl.map((d) => ext(sw, d, 'v')).find(([a, c]) => v >= a + 8 && v <= c - 8); return pl ? v : (() => { const q = insidePl.map((d) => ext(sw, d, 'v')).sort((x, y) => Math.abs((x[0] + x[1]) / 2 - v) - Math.abs((y[0] + y[1]) / 2 - v))[0]; return Math.min(Math.max(v, q[0] + 10), q[1] - 10); })(); };
     // carriage bolt M10 through the end post of the seat frame, the inner board and the corner cleat (front) or arm rail (rear); nut
     // on the inside of the box (before the capping board goes on)
-    for (const [v, z] of [[atBoard(D - tc - 22.5), Math.min(200, zr1 - 85)], [atBoard(v0 + 80), 142.5]]) if (support(P(sw, ui + 22.5, v, z), []) && support(P(sw, u0 - 35, v, z), [])) b.bolt({ pos: P(sw, u0 - 70, v, z), dir: R(sw, 1, 0, 0), clamp: 70 + tc + 45, d: 10, label: 'seat frame–armrest box' });
+    for (const [v, z0] of [[atBoard(D - tc - 22.5), Math.min(200, zr1 - 85)], [atBoard(v0 + 80), 142.5]]) {
+      const z = z0 + clearOfBolts(b, (k) => P(sw, u0 - 70, v, z0 + k), R(sw, 1, 0, 0), 70 + tc + 45, { d: 10, steps: [0, -15, 15, -20, 20, -30] });
+      if (support(P(sw, ui + 22.5, v, z), []) && support(P(sw, u0 - 35, v, z), [])) b.bolt({ pos: P(sw, u0 - 70, v, z), dir: R(sw, 1, 0, 0), clamp: 70 + tc + 45, d: 10, label: 'seat frame–armrest box' });
+    }
   };
   return { armBox };
 }
@@ -433,7 +436,7 @@ function flanksBuildUp(p, b, k) {
       for (const { d } of stack) { const [la, lc] = ext(sw, d, 'v'), m = lc - la > 100 ? 40 : 20; o0 = Math.max(o0, la + m); o1 = Math.min(o1, lc - m); }
       if (stack[stack.length - 1].thickness >= 40 && o1 >= o0 && t <= 140) {
         const vb = (o0 + o1) / 2, zs = zr1 - 140 >= 210 ? [z0, zr1 - 140] : [z0];
-        for (const z of zs) if (support(P(sw, a - t + 10, vb, z), [])) b.bolt({ pos: P(sw, c, vb, z), dir: R(sw, -1, 0, 0), clamp: c - a + t, d: 10, label: 'seat frame–corner (nut countersunk)' });
+        for (const z1 of zs) { const z = z1 + clearOfBolts(b, (k) => P(sw, c, vb, z1 + k), R(sw, -1, 0, 0), c - a + t, { d: 10, steps: [0, 20, -20, 30, -30] }); if (support(P(sw, a - t + 10, vb, z), [])) b.bolt({ pos: P(sw, c, vb, z), dir: R(sw, -1, 0, 0), clamp: c - a + t, d: 10, label: 'seat frame–corner (nut countersunk)' }); }
         return;
       }
       if (stack.length === 1 && t <= 45) {

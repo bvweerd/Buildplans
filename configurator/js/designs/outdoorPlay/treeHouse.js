@@ -72,7 +72,7 @@ function posts(k) {
   for (const [y0, row] of k.rows) for (const s of [-1, 1]) groundPost(b, { x: s * (X - S - PW / 2), y0, top: row === 'front' ? zB + 50 : Hp - DT, dg: DG, r: 150, name: 'Post', chamfer: row === 'front' ? [{ direction: [s, 0, 1], size: 15 }, { direction: [0, -1, 1], size: 15 }] : undefined, remark: `${DG} mm in the ground${row === 'front' ? '; top bevelled' : ''}` });
   if (k.mid) for (const [y0, row] of k.rows.slice(1)) {
     groundPost(b, { x: 0, y0: Number(y0), top: Hp - DT, dg: DG, r: 150, name: 'Post', remark: `${DG} mm in the ground` });
-    for (const z of [35, 95]) b.bolt({ pos: row === 'hut' ? [0, y0 + PW, k.zr + z] : [0, y0, k.zr + z], dir: [0, row === 'hut' ? -1 : 1, 0], clamp: row === 'hut' ? PW + 2 * S : PW + S, d: 10, label: 'post–rim' });
+    for (const z of [52, 91]) b.bolt({ pos: row === 'hut' ? [0, y0 + PW, k.zr + z] : [0, y0, k.zr + z], dir: [0, row === 'hut' ? -1 : 1, 0], clamp: row === 'hut' ? PW + 2 * S : PW + S, d: 10, label: 'post–rim' });
   }
 }
 
@@ -103,8 +103,8 @@ function platform(k) {
   }
   for (const [y0, row] of rows) for (const s of [-1, 1]) {
     const x = s * (xi - PW / 2), clamp = row === 'hut' ? PW + 2 * S : PW + S;
-    for (const z of [35, 95]) b.bolt({ pos: [s * (xi - PW), y0 + PW / 2, zr + z], dir: [s, 0, 0], clamp: PW + S, d: 10, label: 'post–side rim (head recessed under the boards)' });
-    for (const z of [65, 120]) b.bolt({ pos: row === 'hut' ? [x, y0 + PW, zr + z] : [x, y0, zr + z], dir: [0, row === 'hut' ? -1 : 1, 0], clamp, d: 10, label: 'post–rim' });
+    for (const z of [32, 72]) b.bolt({ pos: [s * (xi - PW), y0 + PW / 2, zr + z], dir: [s, 0, 0], clamp: PW + S, d: 10, label: 'post–side rim (head recessed under the boards)' });
+    for (const z of [52, 91]) b.bolt({ pos: row === 'hut' ? [x, y0 + PW, zr + z] : [x, y0, zr + z], dir: [0, row === 'hut' ? -1 : 1, 0], clamp, d: 10, label: 'post–rim' });
   }
   b.end();
 }
@@ -205,7 +205,7 @@ function treeGuard(k) {
     b.block({ name: 'Guard post', section: P, min: [o.x0, y, zr], max: [o.x0 + PW, y + PW, zB], remark: 'round over the top' });
     b.bolt({ pos: A.p(o.x0 + PW / 2, PW, zr + 40), dir: A.d(0, -1, 0), clamp: PW + S, d: 10, label: 'guard post–joist' });
     b.bolt({ pos: A.p(o.x0 + PW / 2, PW, zr + 115), dir: A.d(0, -1, 0), clamp: PW + S, d: 10, label: 'guard post–joist' });
-    b.bolt({ pos: [o.x0 + PW, y + PW / 2, zr + 78], dir: [-1, 0, 0], clamp: PW + S, d: 10, label: 'guard post–header' });
+    b.bolt({ pos: [o.x0 + PW, y + PW / 2, zr + 92], dir: [-1, 0, 0], clamp: PW + S, d: 10, label: 'guard post–header' });
     rail(A, o.x0 - S, X - S, zB, [[o.x0 + PW / 2, 26, PW]]);
     for (const [e, z] of [[-8, 20], [8, 50]]) b.screw({ pos: [X, A.p(0, -S / 2, 0)[1] + e, zB - RAIL + z], dir: [-1, 0, 0], through: S, receive: 500, insertion: 75, type: 'structuralScrew6', label: 'barrier rail–side rail' });
     barrierBoards(A, { us: gaps(k, uprights(o.x0 + PW, X - S), o.x0 + PW, X - S), zr, zB, lim: [o.x0, X - S - 12] });
@@ -221,7 +221,8 @@ function anchorWalls(k, D) {
   const { b, X, Y, Hp } = k, W = axes(b, {});
   const near = (name, y) => b.parts.filter((d) => d.name === name).map((d) => [W.extent(d, 'u'), W.extent(d, 'v')]).filter(([, v]) => v[0] <= y && v[1] >= y).map(([u]) => u);
   for (const [y, face] of [[-Y + S / 2, -Y], [Y - S / 2, Y]]) {
-    const taken = near('Stud', y), boards = near('Deck board', y);
+    const posts = [-1, 0, 1].map((s) => s * (X - S - PW / 2)).map((x) => [x - 2, x + 2]);          // the bolts of the posts in the rim below
+    const taken = [...near('Stud', y), ...posts], boards = near('Deck board', y);
     let last = -Infinity;
     for (const [a, c] of boards.sort((p, q) => p[0] - q[0])) {
       const x = [0, 12, -12, 24, -24].map((d) => (a + c) / 2 + d).find((u) => u > a + 26 && u < c - 26 && Math.abs(u) < X - 60 && taken.every(([p, q]) => u < p - 12 || u > q + 12) && !(face < 0 && u > D.u0 - 30 && u < D.u1 + 30));

@@ -1,7 +1,7 @@
 // Learning tower (kitchen helper): a stand for a toddler at the worktop. Front stiles plumb against the cabinets, rear stiles
 // sloping outwards; platform on bearers with bolts; upright slats in front and at the sides, a rail behind the child.
 // No product standard existed when this was made; the openings and the 10° slope test follow EN 71-8 (4.3.1, 6.2.1).
-import { axes, distribution, fasten } from '../blocks/basis.js';
+import { axes, clearOfBolts, distribution, fasten } from '../blocks/basis.js';
 import { finishParameter, number } from '../blocks/parameters.js';
 import { norm } from '../core/geo.js';
 
@@ -77,7 +77,7 @@ function front(k) {
   const rails = /** @type {[string, number][]} */ ([['Front bottom rail', zb], ['Front top rail', H - 95]]);
   for (const [name, z] of rails) {
     b.block({ name, visible: 'front', section: '21x95', min: [-W / 2, -21, z], max: [W / 2, 0, z + 95], remark: 'round the edges' });
-    for (const s of [1, -1]) for (const [dx, dz] of [[-12, -25], [12, 25]]) b.screw({ pos: [s * (W / 2 - T / 2) + dx, WS, z + 47.5 + dz], dir: [0, -1, 0], through: WS, receive: 21, insertion: 13, type: 'structuralScrew5', label: 'front rail–stile (from behind, + glue)' });
+    for (const s of [1, -1]) for (const [dx, dz] of [[-12, z === zb ? -12 : -25], [12, 25]]) b.screw({ pos: [s * (W / 2 - T / 2) + dx, WS, z + 47.5 + dz], dir: [0, -1, 0], through: WS, receive: 21, insertion: 13, type: 'structuralScrew5', label: 'front rail–stile (from behind, + glue)' });
   }
   // the outer slats lie against the platform bearers, so what stays open beside them is only 45 mm
   const a0 = -(xs - T), a1 = xs - T, w = 69, n = Math.max(2, Math.ceil((a1 - a0 + MAX_GAP - 10) / (w + MAX_GAP - 10))), g = (a1 - a0 - n * w) / (n - 1);
@@ -97,7 +97,7 @@ function platform(k) {
     for (const q of distribution(y0, y1, 95, 4, 'equal')) {
       const d = b.block({ name, visible: 'upper', section: '21x95', rip: q.rip, ripCuts: q.rip ? 1 : 0, min: [-xs, q.a0, z], max: [xs, q.a1, z + 21] });
       fasten(b, { r0: q.a0, r1: q.a1, s0: -xs, s1: xs, rear: (s, r) => [s, r, z - 6], rOf: A.vOf, except: [d], filter,
-        place: (s, r) => b.screw({ pos: [s, r, z - WS], dir: [0, 0, 1], through: WS, receive: 21, insertion: 12, type: 'structuralScrew5', label: `${name.toLowerCase()}–bearer (from below)` }) });
+        place: (s, r) => b.screw({ pos: [s, r + clearOfBolts(b, (k) => [s, r + k, z - WS], [0, 0, 1], 80), z - WS], dir: [0, 0, 1], through: WS, receive: 21, insertion: 12, type: 'structuralScrew5', label: `${name.toLowerCase()}–bearer (from below)` }) });
     }
   };
   board('Platform board', 21, yb(zp), zb + WS, /Platform bearer/);

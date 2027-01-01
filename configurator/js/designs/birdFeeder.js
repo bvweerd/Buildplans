@@ -1,7 +1,7 @@
 // Bird feeder: a roof on four posts above a catch tray, on a post. Seed and suet hang in tubes and balls from a beam under the
 // ridge; the tray only catches what falls. That is what BirdLife Sverige and SVA advise: birds that sit in their food spread
 // salmonella (press release "Nya råd om fågelmatning" and the SVA fact sheet, read 2026-12-26).
-import { distribution } from '../blocks/basis.js';
+import { clearOfBolts, distribution } from '../blocks/basis.js';
 import { gableRoof } from '../blocks/gableRoof.js';
 import { finishParameter, fixMatParameter, number, WIND_QP } from '../blocks/parameters.js';
 import { deg } from '../core/geo.js';
@@ -36,7 +36,10 @@ export default {
     for (const q of boards) {
       b.block({ name: 'Tray board', section: '22x95', ...PANEL, rip: q.rip, ripCuts: q.rip ? 1 : 0, min: [q.a0, -Y, zt], max: [q.a1, Y, zf], remark: '6 mm gap: rain runs off, seed can be brushed out' });
       const lo = Math.max(q.a0 + 14, -X + 38), hi = Math.min(q.a1 - 14, X - 38);   // clear of the bevel of the bearer
-      for (const s of [1, -1]) for (const x of [lo, hi]) b.screw({ pos: [x, s * (P / 2 + 22.5), zt - 70], dir: [0, 0, 1], through: 70, receive: T, insertion: 14, type: 'structuralScrew5', label: 'bearer–tray board (from below)' });
+      for (const s of [1, -1]) for (const x0 of [lo, hi]) {
+        const x = x0 + clearOfBolts(b, (k) => [x0 + k, s * (P / 2 + 22.5), zt - 70], [0, 0, 1], 80);
+        b.screw({ pos: [x, s * (P / 2 + 22.5), zt - 70], dir: [0, 0, 1], through: 70, receive: T, insertion: 14, type: 'structuralScrew5', label: 'bearer–tray board (from below)' });
+      }
     }
     // edge all round: 22 × 95 ripped to 60, top 38 above the tray
     const z0 = zt, z1 = zt + 60, R = { section: '22x95', ...PANEL, rip: 60, ripCuts: 1 };
