@@ -5,16 +5,16 @@
 // z = 0 is the ground, the frames stand on footings that are 50 mm proud.
 // Sources: Commission implementing regulation (EU) 2020/464 (organic laying hens: at least 4 m² outdoor run per hen) as a
 // guide for room; welded mesh, a ground apron and latches a fox cannot lift are the usual advice against predators.
-import { axes, bevelledSurface } from '../blocks/basis.js';
-import { brace } from '../blocks/brace.js';
+import { axes } from '../blocks/basis.js';
 import { framedPanelDoor } from '../blocks/door.js';
+import { DEEP, eavesMesh, endWall, longWall, mesh, PH, roof, S, SLOPE, Z0 } from '../blocks/meshRun.js';
 import { finishParameter, fixMatParameter, number, snowParameter, windParameter, WIND_QP } from '../blocks/parameters.js';
 import { studs } from '../blocks/smallWall.js';
-import { rad, norm } from '../core/geo.js';
+import { rad } from '../core/geo.js';
 import { bendingStrength } from '../core/strength.js';
 import { template } from '../language.js';
 
-const RAFTERS = [145, 170, 195], SLOPE = 8, Z0 = 50, S = 45, DEEP = 70, PH = 70, DOOR = 800, DOOR_TOP = 1800, PASS = 150, PASS_TOP = 405;
+const RAFTERS = [145, 170, 195], DOOR = 800, DOOR_TOP = 1800, PASS = 150, PASS_TOP = 405;
 const WOOD = { groups: ['pressureTreated'] };
 
 export default {
@@ -43,84 +43,10 @@ export default {
     const stress = (rh) => (1.5 * q * 1e-3 * bay * span * span * 6 * 1.25) / (8 * S * rh * rh);   // as b.bending does, from the same point load
     const RH = RAFTERS.find((rh) => stress(rh) <= bendingStrength({ t: rh, w: S, duration: 'medium', serviceClass: 3, outdoor: true })) ?? RAFTERS.at(-1);
     const k = { b, p, L, h, ta, ca, sa, zr, xs, q, RH, purlinMax: heavy ? 450 : 600, zn: Z0 + 950, hv: RH / ca };
-    longWall(k, -1); longWall(k, 1); endWall(k, 0); endWall(k, 1); door(k); if (p.passage) passage(k); roof(k); netting(k); report(k);
+    longWall(k, -1); longWall(k, 1); endWall(k, 0, { half: PASS, head: Z0 + PASS_TOP + S, opening: p.passage }); endWall(k, 1, { half: DOOR / 2, head: Z0 + DOOR_TOP, opening: true });
+    door(k); if (p.passage) passage(k); roof(k, { near: p.passage ? 40 : 100 }); netting(k); report(k);
   },
 };
-
-/** Two screws through a stud into the end of a rail or brace that butts against it. */
-function butt(b, pos, dir, receive, label, dy = [-12, 12], through = S, insertion = 55) {
-  for (const d of dy) b.screw({ pos: [pos[0], pos[1] + d, pos[2]], dir, through, receive, insertion, type: 'structuralScrew5', label });
-}
-
-/** Front (side = −1) or rear (+1) wall: bottom rail, studs under the rafters, top rail planed to the slope, rails and braces. */
-function longWall(k, side) {
-  const { b, L, h, xs, zr, zn } = k;
-  const y0 = side < 0 ? -h : h - DEEP, yc = y0 + DEEP / 2, high = zr(y0), zb = high - S;      // bottom of the top rail
-  k[side < 0 ? 'zbFront' : 'zbRear'] = zb;
-  b.begin(side < 0 ? 'Front wall' : 'Rear wall', 'bottom rail, studs, a rail halfway, a top rail planed to the roof slope and braces in the end bays');
-  b.block({ name: 'Bottom rail', section: '45x70', ...WOOD, min: [0, y0, Z0], max: [L, y0 + DEEP, Z0 + S] });
-  xs.forEach((x) => {
-    b.block({ name: 'Stud', section: '45x70', ...WOOD, min: [x, y0, Z0 + S], max: [x + S, y0 + DEEP, zb] });
-    for (const d of [-18, 18]) b.screw({ pos: [x + S / 2, yc + d, Z0], dir: [0, 0, 1], through: S, receive: 300, insertion: 55, type: 'structuralScrew5', label: 'bottom rail–stud (from below)' });
-  });
-  const down = zr(y0) - zr(y0 + DEEP);
-  b.part({ name: 'Top rail', section: '45x70', ...WOOD, poly: [[0, y0, zb], [L, y0, zb], [L, y0 + DEEP, zb], [0, y0 + DEEP, zb]].map(([x, y]) => [x, y, zb]), n: [0, 0, 1], as: [1, 0, 0], length: L,
-    translate: [0, 1, 2, 3].map((i) => [0, 0, i >= 2 ? -down : 0]), remark: 'top planed to the slope of the roof' });
-  // the wind lifts the roof: screws at an angle from the stud's face into the rail (screws into end grain do not hold a pull)
-  for (const x of xs) for (const dx of [11, S - 11]) b.screw({ pos: [x + dx, side < 0 ? y0 + DEEP : y0, zb - 35], dir: norm([0, side, 1]), through: 50, receive: 60, insertion: 40, type: 'structuralScrew5', label: 'stud–top rail (at an angle)' });
-  for (const x of xs) for (const d of [-16, 16]) b.screw({ pos: [x + S / 2, yc + d, zr(yc + d) - 1], dir: [0, 0, -1], through: zr(yc + d) - 1 - zb, receive: 300, insertion: 55, type: 'structuralScrew5', label: 'top rail–stud (from above)' });
-  const A = axes(b, { o: [0, side < 0 ? -h : h, 0], u: [1, 0, 0], v: [0, -side, 0] });
-  xs.slice(1).forEach((x1, i) => {
-    const a = xs[i] + S, z = zn + (i % 2) * S, last = i === xs.length - 2;
-    b.block({ name: 'Wall rail', section: '45x70', ...WOOD, min: [a, y0, z], max: [x1, y0 + DEEP, z + S] });
-    butt(b, [a - S, yc, z + S / 2], [1, 0, 0], x1 - a, 'stud–wall rail');
-    butt(b, [x1 + S, yc, z + S / 2], [-1, 0, 0], x1 - a, 'stud–wall rail');
-    if (i === 0 || last) braces(k, A, i === 0 ? [a, x1] : [x1, a], z, zb);
-  });
-  anchors(k, side);
-  b.end();
-}
-
-/** Two braces in one bay, from the outer stud below to the inner stud at the rail, and back up to the top. */
-function braces(k, A, [outer, inner], z, zTop) {
-  const { b } = k, w = S;
-  for (const [u0, z0, u1, z1] of [[outer, Z0 + S, inner, z], [inner, z + S, outer, zTop]]) {
-    brace(A, { name: 'Wall brace', size: '45x45', u0, v0: z0, u1, v1: z1, surface: 0, extra: WOOD });
-    const phi = Math.atan2(z1 - z0, Math.abs(u1 - u0)), dz = (w / 4) / Math.cos(phi) + 4;
-    for (const [u, zz, to] of [[u0, z0 + dz, Math.sign(u1 - u0)], [u1, z1 - dz, Math.sign(u0 - u1)]]) {
-      butt(b, A.p(u - to * S, S / 2, zz), A.d(to, 0, 0), 40, 'stud–brace', [-10, 10], S, 30);
-    }
-  }
-}
-
-/** End wall at the hen house (0) or with the door (1): bottom rail, two studs round the opening, header, rails and braces. */
-function endWall(k, far) {
-  const { b, p, L, h, zr, zn } = k;
-  const x0 = far ? L - DEEP : 0, xm = x0 + DEEP / 2, inner = h - DEEP;
-  const half = far ? DOOR / 2 : PASS, head = far ? Z0 + DOOR_TOP : Z0 + PASS_TOP + S;
-  const opening = far || p.passage;
-  b.begin(far ? 'Far end wall' : 'Near end wall', far ? 'studs and a header round the door opening, rails and braces beside it' : 'studs round the passage opening, rails and braces beside it');
-  b.block({ name: 'Bottom rail', section: '45x70', ...WOOD, min: [x0, -inner, Z0], max: [x0 + DEEP, inner, Z0 + S] });
-  for (const s of [-1, 1]) butt(b, [xm, s * h, Z0 + S / 2], [0, -s, 0], 300, 'long wall–end rail', [0], DEEP);
-  for (const s of [-1, 1]) {
-    const ya = s < 0 ? -half - S : half, rise = zr(ya + S) - zr(ya);
-    b.part({ name: far ? 'Door stud' : 'End stud', section: '45x70', ...WOOD, poly: [[x0, ya, Z0 + S], [x0 + DEEP, ya, Z0 + S], [x0 + DEEP, ya, zr(ya)], [x0, ya, zr(ya)]], n: [0, 1, 0], as: [0, 0, 1], length: zr(ya) - Z0 - S,
-      translate: [[0, 0, 0], [0, 0, 0], [0, 0, rise], [0, 0, rise]], remark: 'top cut under the rafter' });
-    for (const d of [-18, 18]) b.screw({ pos: [xm + d, ya + S / 2, Z0], dir: [0, 0, 1], through: S, receive: 300, insertion: 55, type: 'structuralScrew5', label: 'end rail–stud (from below)' });
-    // halfway rail and brace between the long wall and the stud
-    const bay = inner - half - S;
-    if (bay < 120) continue;
-    const a = s < 0 ? -inner : half + S, c = a + bay;
-    b.block({ name: 'End wall rail', section: '45x70', ...WOOD, min: [x0, a, zn], max: [x0 + DEEP, c, zn + S] });
-    butt(b, [xm, s * h, zn + S / 2], [0, -s, 0], bay, 'long wall–end wall rail', [0], DEEP);
-    for (const d of [-20, 20]) b.screw({ pos: [xm + d, s * half, zn + S / 2], dir: [0, s, 0], through: S, receive: bay, insertion: 55, type: 'structuralScrew5', label: 'stud–end wall rail' });
-  }
-  if (opening) {
-    b.block({ name: 'Header', section: '45x70', ...WOOD, min: [x0, -half, head], max: [x0 + DEEP, half, head + S] });
-    for (const s of [-1, 1]) for (const d of [-20, 20]) b.screw({ pos: [xm + d, s * (half + S), head + S / 2], dir: [0, -s, 0], through: S, receive: 2 * half, insertion: 55, type: 'structuralScrew5', label: 'stud–header' });
-  }
-  b.end();
-}
 
 /** Door for a person: braced frame of 45 × 70 with mesh, hung outside the door studs. */
 function door(k) {
@@ -164,46 +90,6 @@ function passage(k) {
   k.len = len;
 }
 
-/** Rafters over the studs, purlins across them, and the roof sheet or mesh. */
-function roof(k) {
-  const { b, p, L, h, ta, ca, sa, zr, xs, hv, RH } = k;
-  const front = 150, rear = 200, y0 = -h - front, y1 = h + rear;
-  const near = p.passage ? 40 : 100, x0 = -near, x1 = L + 100;
-  b.begin('Rafters', 'one over every pair of studs, down to the rear');
-  for (const x of xs) {
-    const P = (y, z) => [x, y, z];
-    b.part({ name: 'Rafter', section: `45x${RH}`, ...WOOD, poly: [P(y0, zr(y0)), P(y1, zr(y1)), P(y1, zr(y1) + hv), P(y0, zr(y0) + hv)], n: [1, 0, 0], as: norm([0, 1, -ta]), length: (y1 - y0) / ca + RH * ta, angleA: SLOPE, angleB: SLOPE, remark: 'both ends plumb' });
-    for (const y of [-h + DEEP / 2, h - DEEP / 2]) for (const s of [-1, 1]) b.screw({ pos: [x + (s < 0 ? 0 : S), y, zr(y) + 30], dir: norm([-s * 0.42, 0, -1]), through: 33, receive: 60, insertion: 45, type: 'structuralScrew5', label: 'rafter–top rail (at an angle)' });
-  }
-  b.end();
-  const d = [0, ca, -sa], n = [0, sa, ca], Q = bevelledSurface([0, y0, zr(y0) + hv], d, n), len = (y1 - y0) / ca;
-  const count = Math.ceil((len - S) / k.purlinMax) + 1, ss = Array.from({ length: count }, (_, i) => (i * (len - S)) / (count - 1));
-  b.begin('Purlins', 'across the rafters, on edge');
-  for (const s of ss) {
-    b.part({ name: 'Purlin', section: `45x${PH}`, ...WOOD, poly: [Q(s, x0), Q(s, x1), Q(s, x1, PH), Q(s, x0, PH)], n: d, as: [1, 0, 0], length: x1 - x0, remark: 'on edge' });
-    for (const x of xs) for (const e of [1, -1]) b.screw({ pos: Q(e > 0 ? s : s + S, x + S / 2, 30), dir: norm(d.map((v, i) => v * 0.42 * e - n[i])), through: 33, receive: 80, insertion: 45, type: 'structuralScrew5', label: 'purlin–rafter (at an angle)' });
-  }
-  b.end();
-  const m2 = ((x1 - x0) * len) / 1e6, sheet = p.roof === 'sheet';
-  const poly = [Q(-30, x0 - 10, PH), Q(-30, x1 + 10, PH), Q(len + 30, x1 + 10, PH), Q(len + 30, x0 - 10, PH)];
-  if (sheet) {
-    b.cladding({ name: 'Profiled roof sheet', poly, n, as: [1, 0, 0], t: 20, colour: '#55595e', kg: m2 * 5 });
-    b.article('roofSheet', Math.ceil(m2 * 1.15 * 10) / 10, 'on the purlins, profiles down the slope, side overlap one profile');
-    b.article('roofSheetScrew', Math.ceil((m2 * 7) / 100), 'with sealing washer, through the crest into the purlins');
-  } else {
-    b.cladding({ name: 'Roof mesh', poly, n, as: [1, 0, 0], t: 1, colour: '#8c9196', kg: m2 * 1.2, seeThrough: 0.6, mesh: true });
-    k.meshM2 = (k.meshM2 ?? 0) + m2 * 1.1;
-  }
-  Object.assign(k, { y0, y1, x0, x1, m2, len, Q, purlinGap: ss[1] - ss[0] });
-}
-
-function mesh(k, name, poly, n) {
-  const len = (a, c) => Math.hypot(...a.map((v, i) => v - c[i]));
-  const area = (len(poly[0], poly[1]) * len(poly[1], poly[2])) / 1e6;
-  k.meshM2 = (k.meshM2 ?? 0) + area * 1.1;
-  k.b.cladding({ name, poly: poly.map((q) => q.map((v, i) => v + n[i])), n, as: norm(poly[1].map((v, i) => v - poly[0][i])), t: 1, colour: '#8c9196', kg: area * 1.2, seeThrough: 0.6, mesh: true });
-}
-
 /** Mesh on the outside of the frames and the door, and the apron flat on the ground. */
 function netting(k) {
   const { b, p, L, h, zr, door: dr } = k;
@@ -216,35 +102,12 @@ function netting(k) {
   }
   mesh(k, 'Door mesh', [[L + S, dr.u0, dr.z0], [L + S, dr.u1, dr.z0], [L + S, dr.u1, dr.z1], [L + S, dr.u0, dr.z1]], [1, 0, 0]);
   eavesMesh(k);
+  b.message('info', 'Under the roof: close the space between the rafters over the long walls, and between the purlins over the end walls, with strips of the same mesh stapled all round: a marten gets through a gap of a few centimetres.');
   const R = 500;
   for (const [a, c] of [[[0, -h - R], [L + R, -h]], [[0, h], [L + R, h + R]], [[L, -h], [L + R, h]]]) mesh(k, 'Ground apron (mesh flat on the ground)', [[a[0], a[1], 1], [c[0], a[1], 1], [c[0], c[1], 1], [a[0], c[1], 1]], [0, 0, 1]);
   b.article('weldedMesh', Math.ceil(k.meshM2 * 10) / 10, 'frames, door, apron and passage, with overlaps');
   b.article('meshStaples', Math.ceil(k.meshM2 / 12), 'every 5 cm along the edges of each frame');
   b.article('meshPin', Math.ceil((2 * L + 2 * h) / 500), 'hold the apron on the ground until grass grows through it');
-}
-
-/** Close the gaps under the roof: between the rafters over the long walls, and between the purlins over the end walls. */
-function eavesMesh(k) {
-  const { b, L, h, zr, xs, hv, ca } = k;
-  const roof = (y) => zr(y) + hv + PH / ca;                     // underside of the roof sheet or mesh
-  for (const s of [-1, 1]) xs.slice(1).forEach((x1, i) => {
-    const a = xs[i] + S, y = s * h;
-    mesh(k, 'Eaves mesh', [[a, y, zr(y)], [x1, y, zr(y)], [x1, y, roof(y)], [a, y, roof(y)]], [0, s, 0]);
-  });
-  for (const [x, dir] of [[0, -1], [L, 1]]) mesh(k, 'Eaves mesh', [[x, -h, zr(-h) + hv], [x, h, zr(h) + hv], [x, h, roof(h)], [x, -h, roof(-h)]], [dir, 0, 0]);
-  b.message('info', 'Under the roof: close the space between the rafters over the long walls, and between the purlins over the end walls, with strips of the same mesh stapled all round: a marten gets through a gap of a few centimetres.');
-}
-
-/**
- * A flat post iron on every stud of a long wall, over the bottom rail, cast into the footing: the wind lifts a roof. Four anchor
- * screws 5 × 35 into the stud (15 mm from its edges, at least 75 mm above its foot) carry some 4 kN in design, more than twice
- * the largest uplift this design accepts (1.8 kN per footing); a bolt through the lowest hole holds the iron in the concrete.
- */
-function anchors(k, side) {
-  const { b, h, xs } = k;
-  for (const x of xs) b.hardware({ id: 'postIron', pos: [x + S / 2, side * h, Z0 + 105], n: [0, side, 0], as: [0, 0, 1], size: [210, 40, 8], colour: '#555', label: 'ground anchor', explanation: 'on the outside of every stud under the mesh, with 4 anchor screws in the stud at least 75 mm above its foot and a bolt through the lowest hole, 290 mm down in the concrete' });
-  b.article('ironBolt', xs.length, 'one through the lowest hole of every ground anchor, in the concrete');
-  if (side < 0) b.article('anchorBolt', 1, 'the ground anchors on the studs');
 }
 
 function report(k) {

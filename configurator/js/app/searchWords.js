@@ -79,6 +79,7 @@ export const SEARCH_WORDS = {
   nestBox: { en: 'nest box, birdhouse, birds', nl: 'vogelhuisje, nestkast, vogelkastje, vogels', sv: 'fågelholk, holk, fåglar' },
   henHouse: { en: 'chicken coop shaped like a haystack, hen house, chickens, hens, poultry', nl: 'kippenhok, hooiberg, kippen, kip, hennen', sv: 'hönshus som höstack, hönsgård, höns, kycklingar' },
   chickenRun: { en: 'walk-in chicken run, run with roof, aviary for hens', nl: 'inloopren met stahoogte, kippenren, ren met dak, volière', sv: 'hönsgård att gå in i, hönsgård med tak, hönsrastgård, voljär' },
+  dogRun: { en: 'dog run, dog kennel, dog pen, enclosure for a dog with a kennel, run with roof', nl: 'hondenren, hondenkennel, kennel, buitenren voor de hond, hondenverblijf met nachthok', sv: 'hundgård, hundrastgård, hundkoja, kennel, inhägnad för hund' },
   duckHouse: { en: 'duck and goose house, ducks, geese, night house', nl: 'eenden en ganzenhok, eendenhok, eend, gans, nachthok', sv: 'anka och gåshus, ankhus, ankor, gäss, natthus' },
   outdoorCatHouse: { en: 'outdoor cat house, cat shelter, winter house for a stray cat', nl: 'buitenkattenhuis, kattenhuis, kattenhok, zwerfkat', sv: 'kattkoja, utekattens hus, katthus, hemlös katt' },
   dogBed: { en: 'dog bed with slatted base, dog basket, pet bed', nl: 'hondenbed met lattenbodem, hondenmand, hondenkussen', sv: 'hundsäng med ribbotten, hundbädd, hundkorg' },
