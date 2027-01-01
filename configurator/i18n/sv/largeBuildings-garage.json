@@ -206,6 +206,8 @@
 "doorway with lintel":"dörröppning med överliggare",
 "Concrete footing ø{0}":"Betongplint ø{0}",
 "boards round the opening":"brädor runt urtaget",
+"-{0} mm of air above it":"-{0} mm luft ovanför",
+"of air above it":"luft ovanför",
 "Mixed":"Blandat",
 "about {0} kN per metre":"cirka {0} kN per meter",
 "on a concrete slab {0} × {1} × {2}":"på en betongplatta {0} × {1} × {2}",
@@ -215,4 +217,9 @@
 "lines of {0} mm along the edges":"linjer på {0} mm längs kanterna",
 "against the end rafter":"mot den yttersta takbjälken",
 "slot {0} × {1} in the beam":"slits {0} × {1} i balken",
-"King":"Kung"}
+"King":"Kung",
+"edge beams with floor joists between them":"kantbalkar med golvbjälkar emellan",
+"Header over an opening":"Avväxling över en öppning",
+"joists {0} × {1} c/c {2} on the chassis":"bjälkar {0} × {1} c/c {2} på chassit",
+"membranes":"folier",
+"No gutters":"Inga hängrännor"}

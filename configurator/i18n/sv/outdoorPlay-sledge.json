@@ -1,6 +1,5 @@
 {"round the lower end":"runda av den nedre änden",
 "Check the diagonals before the glue sets.":"Kontrollera diagonalerna innan limmet härdar.",
-"children's hands!":"barnhänder!",
 "adult of {0} kg":"vuxen på {0} kg",
 "seat is {0} mm":"sitsen är {0} mm",
 "knot on the outside":"knut på utsidan",
@@ -89,4 +88,6 @@
 "Traditional wooden sledge on two runners with a steel strip: a low one with a slatted seat for one or two children, or a work sledge with stakes and a drawbar to bring firewood home over the snow.":"Traditionell träkälke på två medar med stålskena: en låg med ribbsits för ett eller två barn, eller en arbetskälke med stakar och dragstång för att få hem veden över snön.",
 "two children {0} mm":"två barn {0} mm",
 "Width of the seat":"Sitsens bredd",
-"work sledge for firewood":"arbetskälke för ved"}
+"work sledge for firewood":"arbetskälke för ved",
+"a bend {0} kN":"en kurva {0} kN",
+"Trailer drawbar":"Dragstång"}

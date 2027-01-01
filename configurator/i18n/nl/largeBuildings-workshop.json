@@ -210,6 +210,8 @@
 "doorway with lintel":"deuropening met latei",
 "Concrete footing ø{0}":"Betonpoer ø{0}",
 "boards round the opening":"planken rond de opening",
+"-{0} mm of air above it":"-{0} mm lucht erboven",
+"of air above it":"lucht erboven",
 "Mixed":"Gemengd",
 "about {0} kN per metre":"ongeveer {0} kN per meter",
 "rack laths crossed":"gekruiste roosterlatten",
@@ -219,4 +221,9 @@
 "against the end rafter":"tegen de buitenste dakspar",
 "slot {0} × {1} in the beam":"sleuf {0} × {1} in de balk",
 "on the timber floor":"op de houten vloer",
-"King":"Koning"}
+"King":"Koning",
+"edge beams with floor joists between them":"randbalken met vloerbalken ertussen",
+"Header over an opening":"Latei boven een opening",
+"joists {0} × {1} c/c {2} on the chassis":"balken {0} × {1} h.o.h. {2} op het chassis",
+"membranes":"folies",
+"No gutters":"Geen dakgoten"}

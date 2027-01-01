@@ -34,7 +34,6 @@
 "Width of the tub":"Badets bredd",
 "you can move them away from the hatch or for cleaning":"du kan flytta den från luckan eller för städning",
 "heart side up":"kärnsidan upp",
-"bearer (at an angle), rafter through the wedge into the beam (at an angle), closing board":"bärlist (snett), takstol genom kilen in i balken (snett), täckbräda",
 "heart side out":"kärnsidan ut",
 "Screw the wall boards on":"Skruva på väggbrädorna",
 "boards screwed from inside":"brädor skruvade inifrån",
@@ -128,4 +127,5 @@
 "stock tank or tub of your own size":"vattenkar eller balja med egna mått",
 "where the tap of your tank is":"där kranen på din tank sitter",
 "With a mitred rim, a lid that locks, steps with a handrail and a small bench to change on.":"Med geringssågad kant, lock som går att låsa, trappa med ledstång och en liten bänk för ombytet.",
-"with its pallet of {0} mm":"med pallen på {0} mm"}
+"with its pallet of {0} mm":"med pallen på {0} mm",
+"the tank {0} l":"tanken {0} l"}

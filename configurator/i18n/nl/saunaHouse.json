@@ -69,7 +69,6 @@
 "two gables":"twee gevels",
 "Electricity":"Elektriciteit",
 "two legs crossed":"twee poten gekruist",
-"bearer (at an angle), rafter through the wedge into the beam (at an angle), closing board":"ligger (schuin), spant door de wig in de balk (schuin), sluitplank",
 "footings under the edge beams":"poeren onder de randbalken",
 "edge beam on the concrete footing":"randbalk op de betonpoer",
 "edge beams on concrete footings":"randbalken op betonpoeren",
@@ -258,4 +257,7 @@
 "Electricity and water":"Elektriciteit en water",
 "against the end rafter":"tegen de buitenste dakspar",
 "slot {0} × {1} in the beam":"sleuf {0} × {1} in de balk",
-"King":"Koning"}
+"King":"Koning",
+"edge beams with floor joists between them":"randbalken met vloerbalken ertussen",
+"Header over an opening":"Latei boven een opening",
+"joists {0} × {1} c/c {2} on the chassis":"balken {0} × {1} h.o.h. {2} op het chassis"}

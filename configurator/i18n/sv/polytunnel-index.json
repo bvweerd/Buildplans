@@ -253,7 +253,6 @@
 "per reinforced angle anchor":"per förstärkt vinkelankare",
 "kN/m² on the roof":"kN/m² på taket",
 "two legs crossed":"två ben i kors",
-"bearer (at an angle), rafter through the wedge into the beam (at an angle), closing board":"bärlist (snett), takstol genom kilen in i balken (snett), täckbräda",
 "plant strings on it":"växtsnören på den",
 "footings ø{0} under the posts of the support rows":"plintar ø{0} under stödradernas stolpar",
 "footings ø{0} for the motor posts":"plintar ø{0} för motorstolparna",
@@ -509,4 +508,5 @@
 "lighter fork":"lättare grep",
 "roof chord":"takunderram",
 "Roof chord":"Takunderram",
-"wider sags sooner":"bredare sviktar tidigare"}
+"wider sags sooner":"bredare sviktar tidigare",
+"a bend {0} kN":"en kurva {0} kN"}

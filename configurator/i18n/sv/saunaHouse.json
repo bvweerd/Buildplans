@@ -69,7 +69,6 @@
 "two gables":"två gavlar",
 "Electricity":"El",
 "two legs crossed":"två ben i kors",
-"bearer (at an angle), rafter through the wedge into the beam (at an angle), closing board":"bärlist (snett), takstol genom kilen in i balken (snett), täckbräda",
 "footings under the edge beams":"plintar under kantbalkarna",
 "edge beam on the concrete footing":"kantbalk på betongplinten",
 "edge beams on concrete footings":"kantbalkar på betongplintar",
@@ -256,4 +255,7 @@
 "Electricity and water":"El och vatten",
 "against the end rafter":"mot den yttersta takbjälken",
 "slot {0} × {1} in the beam":"slits {0} × {1} i balken",
-"King":"Kung"}
+"King":"Kung",
+"edge beams with floor joists between them":"kantbalkar med golvbjälkar emellan",
+"Header over an opening":"Avväxling över en öppning",
+"joists {0} × {1} c/c {2} on the chassis":"bjälkar {0} × {1} c/c {2} på chassit"}
