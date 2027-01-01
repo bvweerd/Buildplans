@@ -5,7 +5,7 @@ import { LEG, legFrame, RAIL } from '../../blocks/legFrame.js';
 import { finishParameter, number } from '../../blocks/parameters.js';
 import { roundShape } from '../../blocks/roundShape.js';
 
-const STEEL = '#c3c8cc', T = 45, W = 95;
+const STEEL = '#c3c8cc', T = 45, W = 95, FOOT = 100;       // FOOT: how far a foot sticks out past the frame
 const BARREL = { small: { r: 120, h: 300, l: 10, kg: 0.9 }, large: { r: 150, h: 400, l: 20, kg: 1.4 } };
 
 export default {
@@ -21,8 +21,14 @@ export default {
   build(p, b) {
     const V = BARREL[p.barrel], A = axes(b), half = V.h / 2 + 3, xs = V.r + 6, reach = Math.hypot(half + T, W / 2), za = p.axle;
     const X = xs + T + 40 + RAIL, Y = reach + 20 + RAIL, top = za + 47;
-    b.begin('Stand', 'four legs with bolted rails; the barrel swings free between them');
+    b.begin('Stand', 'four legs with bolted rails on two long feet; the barrel swings free between them');
     legFrame(A, { X, Y, top, rails: [{ name: 'Top', z: top - 95, h: 95 }, { name: 'Low', z: 90, h: 70 }] });
+    // feet inside the legs, longer than the stand is deep: the crank would pull it over otherwise
+    for (const s of [-1, 1]) {
+      const u = X - RAIL - LEG;
+      A.block('Foot', '45x70', [s * u, -Y - FOOT, 0], [s * (u - 45), Y + FOOT, 70], { chamfer: [{ direction: [0, 1, 0], size: 20 }, { direction: [0, -1, 0], size: 20 }] });
+      for (const d of [-1, 1]) b.bolt({ pos: [s * (u + LEG), d * (Y - RAIL - LEG / 2), 35], dir: [-s, 0, 0], clamp: LEG + 45, d: 8, label: 'leg–foot' });
+    }
     for (const s of [-1, 1]) {
       A.hole([s * X, 0, za], [-s, 0, 0], { d: 28, L: RAIL, label: 'shaft hole Ø28' });
       b.hardware({ id: 'flangeBearing25iron', pos: [s * X, 0, za], n: [s, 0, 0], as: [0, 1, 0], size: [130, 60, 25], label: 'flange bearing', explanation: 'on the outside of the end rail, 2 screws' });
@@ -39,8 +45,8 @@ export default {
     b.article('crankHandle', 1, 'on the end of the longer stub');
     const cream = V.l * 0.4, kg = cream + V.kg + 8, crit = 42.3 / Math.sqrt(V.h / 1000), rpm = Math.round((crit * 0.65) / 5) * 5;
     b.bending({ name: 'End top rail (barrel turning)', L: 2 * Y, t: 95, w: 45, P: kg * 9.81 * 0.7 * 1.5 });
-    b.tilt({ name: 'turning the crank', P: 80, armLoad: za + 100, armWeight: Y - RAIL, extraKg: cream });
-    b.infoLine('Outside dimension (W × D × H)', `${Math.round(2 * X + 110)} × ${Math.round(2 * Y)} × ${Math.round(top)} mm`);
+    b.tilt({ name: 'turning the crank', P: 80, armLoad: za + 100, armWeight: Y + FOOT - 20, extraKg: cream });
+    b.infoLine('Outside dimension (W × D × H)', `${Math.round(2 * X + 110)} × ${Math.round(2 * (Y + FOOT))} × ${Math.round(top)} mm`);
     b.infoLine('One filling', `${cream} litres of cream, ± ${(cream * 0.43).toFixed(1)} kg of butter`);
     b.infoLine('Speed', `± ${rpm} turns per minute; at ${Math.round(crit)} the cream sticks to the wall`);
     b.message('info', 'Fill the barrel less than half: the cream needs room to fall. Let it stand at 12–14 °C first; warmer gives soft, greasy butter and colder takes much longer.');
@@ -49,8 +55,8 @@ export default {
     b.message('info', 'Only the barrel touches the cream: choose one that is marked for food and scald it after use. Knead the butter until no more water comes out; it keeps longer with 1–2 % salt.');
     b.size('front', [-X, 0, 0], [X, 0, 0], 'h', 'lower', 0);
     b.size('front', [-X, 0, 0], [-X, 0, za], 'v', 'left', 0);
-    b.size('side', [0, -Y, 0], [0, Y, 0], 'h', 'lower', 0);
-    b.step('Bolt the long rails to the legs and screw the end rails on. Drill the shaft holes in both end rails at once.');
+    b.size('side', [0, -Y - FOOT, 0], [0, Y + FOOT, 0], 'h', 'lower', 0);
+    b.step('Bolt the long rails to the legs, screw the end rails on and bolt the feet inside the legs. Drill the shaft holes in both end rails at once.');
     b.step('Glue and screw the cradle round the barrel you bought: measure it first. The top rail stays loose, on two bolts with star knobs.');
     b.step('Screw a hub in the exact middle of each cradle side, with a shaft stub in it, and hang the cradle in the bearings.');
     b.step('Turn it with water in the barrel: the lid has to stay dry and the cradle clear of the stand all round.');

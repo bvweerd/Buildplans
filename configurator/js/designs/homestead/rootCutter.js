@@ -8,7 +8,7 @@ import { sheetPart } from '../../blocks/sheetPart.js';
 import { slope } from '../../blocks/slope.js';
 import { leverCutter } from './leverCutter.js';
 
-const T = 21, XI = 235, YI = 230, R = 215, H = 472, STEEL = '#c3c8cc', YD = 40, FRONT = 47;   // inside of the housing (y = along the shaft); disc; its front at y = YD; the frame before it starts FRONT earlier
+const T = 21, XI = 235, YI = 230, R = 215, H = 472, STEEL = '#c3c8cc', YD = 40, FRONT = 47, FOOT = 165;   // inside of the housing (y = along the shaft); disc; its front at y = YD; the frame before it starts FRONT earlier; foot beside the housing
 
 export default {
   id: 'rootCutter', name: 'Root cutter for feed beets', sv: 'Rotfruktsskärare för foder', category: 'Animals', outside: false,
@@ -30,7 +30,7 @@ export default {
       A.block('Leg cross rail', '45x70', [e * YI, -XI + 45, 110], [e * (YI - 45), XI - 45, 180]);
       for (const d of [-1, 1]) for (const [du, dz] of [[14, 20], [31, 50]]) A.screw([e * (YI - du), d * XI, 110 + dz], [0, -d, 0], { through: 45, receive: 300, insertion: 55, type: 'structuralScrew5', label: 'leg–cross rail' });
       // feet beside the legs, wider than the housing: the crank pulls it over otherwise
-      A.block('Foot', '45x70', [e * (YI - 45), -X - 110, 0], [e * (YI - 90), X + 110, 70], { chamfer: [{ direction: [1, 0, 0], size: 20 }, { direction: [-1, 0, 0], size: 20 }] });
+      A.block('Foot', '45x70', [e * (YI - 45), -X - FOOT, 0], [e * (YI - 90), X + FOOT, 70], { chamfer: [{ direction: [1, 0, 0], size: 20 }, { direction: [-1, 0, 0], size: 20 }] });
       for (const d of [-1, 1]) b.bolt({ pos: [d * (XI - 22.5), e * YI, 35], dir: [0, -e, 0], clamp: 90, d: 8, label: 'leg–foot' });
       A.block('Leg side rail', '45x70', [-YI + 45, e * XI, 110], [YI - 45, e * (XI - 45), 180]);
       for (const d of [-1, 1]) for (const [dv, dz] of [[14, 20], [31, 50]]) A.screw([d * YI, e * (XI - dv), 110 + dz + (dz < 30 ? 12 : -12)], [-d, 0, 0], { through: 45, receive: 300, insertion: 55, type: 'structuralScrew5', label: 'leg–side rail' });
@@ -43,8 +43,8 @@ export default {
     const top = liftLid(A, { X: Y, Y: X, xi: YI, yi: XI, z: B.top }).top;
     const out = 20 * Number(p.strip);
     b.bending({ name: 'Leg (turning the crank)', L: z0 - 180, t: 45, w: 45, n: 4, P: 200, kind: 'cantilever' });
-    b.tilt({ name: 'turning the crank', P: 120, armLoad: za + 100, armWeight: X + 90, extraKg: 8 });
-    b.infoLine('Outside dimension (W × D × H)', `${2 * X + 220} × ${2 * Y + 170} × ${Math.round(top)} mm`);
+    b.tilt({ name: 'turning the crank', P: 120, armLoad: za + 100, armWeight: X + FOOT - 20, extraKg: 8 });
+    b.infoLine('Outside dimension (W × D × H)', `${2 * (X + FOOT)} × ${2 * Y + 170} × ${Math.round(top)} mm`);
     b.infoLine('Work', `± ${out} kg of beets per hour by hand (estimate)`);
     b.message('info', 'The knives cut fingers as easily as beets. Only turn with the lid on and never reach into the hopper or up into the outlet. Lock the crank with a rope when you stop, and keep children away.');
     b.message('info', 'Wash the roots first: sand blunts the knives and wears teeth. Halve anything larger than a fist and a half.');

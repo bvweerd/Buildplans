@@ -29,7 +29,7 @@ export function saunaBenches(b, p, frame = 'Rafter') {
       b.block({ name: 'Lower joist', section: reg, min: [xn, yo0, zLo - 70], max: [xn + 45, -Db + 110, zLo] });
       b.screw({ pair: true, pos: [xnb, -Db + 75, zLo - 35], dir: [dn, 0, 0], through: 45, receive: 45, insertion: 35, type: 'structuralScrew5', label: 'lower joist–upper front leg' });
       b.block({ name: 'Lower front leg', section: reg, min: [xn, yo0 + 20, 0], max: [xn + 45, yo0 + 90, zLo - 70] });
-      b.screw({ pos: [xn + 22.5, yo0 + 55, zLo], dir: [0, 0, -1], through: 70, receive: zLo - 70, insertion: 70, type: 'structuralScrew6', label: 'lower joist–front leg' });
+      for (const y of [38, 72]) b.screw({ pos: [xn + 22.5, yo0 + y, zLo], dir: [0, 0, -1], through: 70, receive: zLo - 70, insertion: 70, type: 'structuralScrew6', label: 'lower joist–front leg' });
     }
     b.end();
     b.angleBracket({ c: [x0 + 45, 0, zLb - 130], nA: [1, 0, 0], nB: [0, -1, 0], explanation: 'rear leg against the wall (top)' });

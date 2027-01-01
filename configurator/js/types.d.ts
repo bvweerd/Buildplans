@@ -210,7 +210,7 @@ export interface BuildGroup {
   turned?: boolean;
 }
 
-/** A tipping case; calculate.js checks G · armWeight ≥ 1.5 · P · armLoad. */
+/** A tipping case; analysis/stability.js checks G · armWeight ≥ need · P · armLoad. */
 export interface Tilt {
   name: string;
   /** Tipping force in N. */
@@ -220,6 +220,8 @@ export interface Tilt {
   /** Weight of a loose unit that stands on its own (default: the whole design). */
   kg?: number;
   extraKg?: number;
+  /** Required safety (default 1.5); 1 when P is the test load of a standard. */
+  need?: number;
   advice?: string;
 }
 
@@ -270,6 +272,8 @@ export interface Design {
   outside?: boolean;
   /** You have to be able to weld for it (shown and searchable). */
   welded?: boolean;
+  /** The 3D view opens at eye level instead of from above: for what hangs on the wall with the important side under a shelf. */
+  eyeLevel?: boolean;
   /** Carries people or a roof: a structural engineer has to look at it, and it gets no sales price. */
   preliminary?: boolean;
   /** The manual merges steps with loose parts up to this many kinds of parts (large buildings). */

@@ -8,7 +8,7 @@ import { sheetPart } from '../../blocks/sheetPart.js';
 
 // from the shaft: inside of the ring, its thickness; x of the posts; underside and top of the housing; depth of the chamber
 const AI = 160, S = 45, XI = AI + S, X = XI + S, LOW = -345, TOP = XI, D = 70, PLY = 15, RUB = 5, END = 110;
-const YF = -D - S, HOLE = -182, FRONT = -250, RPM = 2800, STEEL = '#8d9095', RUBBER = '#4a4d50';   // front of the front plate; feed hole; front of the top plate
+const YF = -D - S, HOLE = -182, FRONT = -250, FOOT = 430, RPM = 2800, STEEL = '#8d9095', RUBBER = '#4a4d50';   // front of the front plate; feed hole; front of the top plate; half a foot
 const ROTOR = { oats: { R: 100, r: 38, n: 12, bolt: 71, rate: 1.5 }, spelt: { R: 80, r: 27, n: 8, bolt: 51.5, rate: 1 } };
 const TAN = Math.tan(Math.PI / 8);
 
@@ -32,18 +32,18 @@ export default {
     feed(b, A);
     const top = zc + hopper(b, A);
     if (p.grain === 'both') rotor(b, ROTOR.spelt, (u, v, w) => [X + 180 + u, -60 + v, w], [0, 0, 1], 'Spelt rotor');
-    b.tilt({ name: 'a push against the hopper', P: 80, armLoad: top - 100, armWeight: 295, extraKg: 8 });
+    b.tilt({ name: 'a push against the hopper', P: 80, armLoad: top - 100, armWeight: FOOT - 35, extraKg: 8 });
     notes(b, p, g, top);
     b.size('front', [-X - S, 0, 0], [X + S, 0, 0], 'h', 'lower', 0);
     b.size('front', [-X, 0, 0], [-X, 0, top], 'v', 'left', 0);
     b.size('front', [X, 0, 0], [X, 0, p.clear], 'v', 'right', 0);
-    b.size('side', [0, -330, 0], [0, 330, 0], 'h', 'lower', 0);
+    b.size('side', [0, -FOOT, 0], [0, FOOT, 0], 'h', 'lower', 0);
   },
 };
 
 function notes(b, p, g, top) {
   const rim = (r) => (Math.PI * 2 * r * RPM) / 6e4;
-  b.infoLine('Outside dimension (W × D × H)', `${2 * (X + S)} × 660 × ${Math.round(top)} mm`);
+  b.infoLine('Outside dimension (W × D × H)', `${2 * (X + S)} × ${2 * FOOT} × ${Math.round(top)} mm`);
   b.infoLine('Speed at the rim', `${rim(g.R).toFixed(0)} m/s; the grain hits the rubber at ± ${(1.25 * rim(g.R)).toFixed(0)} m/s`);
   b.infoLine('Output', `± ${Math.round(g.rate * 60)} kg per hour per pass, so ± ${Math.round((g.rate * 60) / 5)} kg of grain per hour in five passes (estimate)`);
   b.message('info', 'Not built and tested yet. Oats: the same rotor, speed and hard rubber ring as a published open design, which gets ± 90 % clean in 3 to 6 passes. Spelt: impact works in the laboratory, but the smaller rotor for it is our own calculation. Try it with 1 kg first.');
@@ -68,7 +68,7 @@ function stand(b, A, zc) {
   b.begin('Stand', 'two posts with a foot and a strut each');
   for (const e of [-1, 1]) {
     A.block('Post', '45x70', [e * XI, -D, -zc], [e * X, 0, TOP + S]);
-    A.block('Foot', '45x70', [e * X, -330, -zc], [e * (X + S), 330, 70 - zc], { chamfer: [{ direction: [0, 1, 0], size: 20 }, { direction: [0, -1, 0], size: 20 }] });
+    A.block('Foot', '45x70', [e * X, -FOOT, -zc], [e * (X + S), FOOT, 70 - zc], { chamfer: [{ direction: [0, 1, 0], size: 20 }, { direction: [0, -1, 0], size: 20 }] });
     for (const [y, z] of [[-52, 36], [-18, 54]]) b.bolt({ pos: A.p(...[e * (X + S), y, z - zc]), dir: [-e, 0, 0], clamp: 2 * S, d: 8, label: 'foot–post' });
     const h = S * Math.SQRT1_2, line = (y, k) => 350 + k * h * 2 - (y + D / 2), x = e > 0 ? X : -X - S;   // at 45° down to the back
     A.part('Strut', '45x45', [[-D, line(-D, -0.5)], [-D, line(-D, 0.5)], [line(0, 0.5) - 70, 70], [line(0, -0.5) - 70, 70]].map(([y, z]) => [x, y, z - zc]), [1, 0, 0], [0, 1, -1], { remark: 'both ends sawn at 45°' });

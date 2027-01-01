@@ -29,7 +29,7 @@ function build(p, b) {
   const zV = 145, zR = H - 95;                          // top of the foot beam, underside of the top rail
   const corner = 12 * Math.PI / 180;                      // skis lean ± 12°
   const ys = Math.max(22.5 + (H - zV - 45) * Math.tan(corner), 35 + 220 + 15 + 47.5);   // centre of the tail lath, clear of the braces
-  const D = 2 * (ys + 47.5 + 60);                      // length of the foot beam
+  const D = 2 * (ys + 47.5 + 85);                      // length of the foot beam
   const k = 220;                                        // brace: 220 mm along both legs, 45°
   const xs = (s) => s * (X - 35);                       // centre of the post
 

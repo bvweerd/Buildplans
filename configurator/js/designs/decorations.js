@@ -76,25 +76,25 @@ export const christmasTree = { // #91
     const surfaces = [[0, -1], [1, 0], [0, 1], [-1, 0]];     // lath against the front, right, rear, left of the pole
     for (let i = 0; i < n; i++) {
       const z = z0 + (i * (z1 - z0)) / Math.max(1, n - 1);
-      const L = Bmax * (1 - (i / n) * 0.9);
+      const L = Math.max(150, Bmax * (1 - (i / Math.max(1, n - 1)) * 0.75));
       const [fx, fy] = surfaces[i % 4];
       if (fy !== 0) {
         const y0 = fy < 0 ? -22.5 - 21 : 22.5;
         b.block({ name: 'Slat', section: lath, min: [-L / 2, y0, z - 21.5], max: [L / 2, y0 + 21, z + 21.5] });
-        b.screw({ fromRear: true, pos: [0, fy < 0 ? y0 : y0 + 21, z], dir: [0, -fy, 0], through: 21, receive: 45, type: 'woodScrew', label: 'slat–post' });
+        for (const e of [-1, 1]) b.screw({ fromRear: true, pos: [e * 10, fy < 0 ? y0 : y0 + 21, z + e * 9], dir: [0, -fy, 0], through: 21, receive: 45, type: 'woodScrew', label: 'slat–post' });
       } else {
         const x0 = fx < 0 ? -22.5 - 21 : 22.5;
         b.block({ name: 'Slat', section: lath, min: [x0, -L / 2, z - 21.5], max: [x0 + 21, L / 2, z + 21.5] });
-        b.screw({ fromRear: true, pos: [fx < 0 ? x0 : x0 + 21, 0, z], dir: [-fx, 0, 0], through: 21, receive: 45, type: 'woodScrew', label: 'slat–post' });
+        for (const e of [-1, 1]) b.screw({ fromRear: true, pos: [fx < 0 ? x0 : x0 + 21, e * 10, z + e * 9], dir: [-fx, 0, 0], through: 21, receive: 45, type: 'woodScrew', label: 'slat–post' });
       }
     }
-    b.message('info', 'Tip: cut the slats slightly shorter than calculated if you want a narrower, tree you want slimmer; the slat lengths are in the parts list.');
+    b.message('info', 'Tip: cut the slats slightly shorter than calculated if you want a slimmer tree; the slat lengths are in the parts list.');
     b.size('front', [-Bmax / 2, 0, z0], [Bmax / 2, 0, z0], 'h', 'lower', 0);
     b.size('front', [-Bmax / 2, 0, 0], [-Bmax / 2, 0, H], 'v', 'left', 0);
     b.infoLine('Size', `${Bmax} wide × ${H} high`);
     b.step('Cut the base (3 parts), the centre post and the slats (each slat shorter, see parts list).');
     b.step('Make the cross base: screw the half pieces against the continuous piece, set the post on it (screw from below) and screw the 4 small braces (45°) between post and base arms.');
-    b.step('Screw the slats alternately (front, right, back, left) onto the post, from large to small.');
+    b.step('Screw the slats alternately (front, right, back, left) onto the post with two screws each, so they cannot turn, from large to small.');
   },
 };
 

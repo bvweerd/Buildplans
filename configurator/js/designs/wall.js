@@ -132,7 +132,7 @@ export const kitchenWallRack = makeWallRack({ // #67
 
 // ===================================================================== coat rack
 export const coatRack = { // #55
-  id: 'coatRack', name: 'Coat rack with hat shelf', sv: 'Hatthylla med krokar', category: 'Storage', outside: false,
+  id: 'coatRack', name: 'Coat rack with hat shelf', sv: 'Hatthylla med krokar', category: 'Storage', outside: false, eyeLevel: true,
   description: 'Wall coat rack: hanging board with hooks and above it a hat shelf on triangular brackets.',
   parameters: [number('length', 'Length', 500, 2000, 1000), { id: 'hooks', label: 'Number of hooks', group: 'Dimensions', type: 'number', min: 2, max: 12, step: 1, defaultValue: 6 }, finishParameter('furnitureOil')],
   groups: () => ['planed'],

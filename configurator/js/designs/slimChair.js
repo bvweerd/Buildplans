@@ -8,6 +8,7 @@
 import { parseSize } from '../core/catalogue.js';
 import { rad, norm } from '../core/geo.js';
 import { axes, cornerBlock, distribution } from '../blocks/basis.js';
+import { leaningBack } from '../blocks/chairStability.js';
 import { finishParameter } from '../blocks/parameters.js';
 
 export default {
@@ -137,7 +138,7 @@ export default {
     }
     b.bending({ name: 'Back board (leaning back)', L: 2 * (X - 1.5 * pp), t: tr, w: wr, n: 2, P: 400 });
     b.bending({ name: 'Seat (person 100 kg)', L: 2 * (xIn - 10.5), t: tt, w: yo - pp - Ys0, n: 1, P: 1000 });
-    b.tilt({ name: 'leaning back (20 kg horizontally against the back, with a person of 80 kg)', P: 200, armLoad: backTop, armWeight: Math.max(1, yo), extraKg: 80, advice: 'Smaller back angle or lower back.' });
+    leaningBack(b, { H, top: backTop, yBack: frontFace(H), yLeg: yo });
 
     // ---- sizes and info ----
     b.size('front', [-X, 0, 0], [X, 0, 0], 'h', 'lower', 0);

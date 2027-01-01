@@ -2,6 +2,7 @@
 // chair (same construction as the garden bench, one seat, wide arms).
 import { makeTable } from './table.js';
 import { benchParameters, benchGroups, buildBench } from './bench.js';
+import { leaningBack } from '../blocks/chairStability.js';
 import { rad, norm } from '../core/geo.js';
 import { parseSize } from '../core/catalogue.js';
 
@@ -49,7 +50,7 @@ function chairBack(p, b, { xo, yo, py, px, hp, H, outside }) {
     }
   }
   b.bending({ name: 'Back board (leaning back)', L: 2 * (xo + ts / 2), t: tr, w: wr, n: 2, P: 400 });
-  b.tilt({ name: 'leaning back (20 kg horizontally against the back, with a person of 80 kg)', P: 200, armLoad: backTop, armWeight: Math.max(1, yo), extraKg: 80, advice: 'Smaller back angle or lower back.' });
+  leaningBack(b, { H, top: backTop, yBack: frontFace(H), yLeg: yo });
   b.size('side', [0, yo + 200, 0], [0, yo + 200, backTop], 'v', 'right', 0);
   b.text('side', [0, frontFace(H) + 60, H + 90], `${p.backAngle}°`);
   b.infoLine('Back', `${nr} boards ${rp.replace('x', ' × ')}, ${p.backAngle}° to the seat, top at ${Math.round(backTop)} mm`);

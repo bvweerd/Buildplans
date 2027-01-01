@@ -131,10 +131,10 @@ export default {
         const xo = sx > 0 ? X : -X - 45;
         const A2 = (t, q) => [P[0] + u[0] * t + nrm[0] * q, P[1] + u[1] * t + nrm[1] * q];
         // rounded ends (half circle R 47.5 around the pivot and around the last bolt hole): no sharp corners
-        const R = 47.5, cB = L + 12.5, arch = (tc, a0) => Array.from({ length: 9 }, (_, i) => { const a = a0 + (i * Math.PI) / 8; return A2(tc + R * Math.cos(a), R * Math.sin(a)); });
-        part('Folding arm', '45x95', xo, xo + 45, [...arch(cB, -Math.PI / 2), ...arch(0, Math.PI / 2)], u, L + 12.5 + 2 * R, { remark: 'both ends round (R 47.5, jigsaw + sanding); holes Ø11: pivot point in the centre of one end, 2 for the ledge' });
+        const R = 47.5, cB = L + 17, arch = (tc, a0) => Array.from({ length: 9 }, (_, i) => { const a = a0 + (i * Math.PI) / 8; return A2(tc + R * Math.cos(a), R * Math.sin(a)); });
+        part('Folding arm', '45x95', xo, xo + 45, [...arch(cB, -Math.PI / 2), ...arch(0, Math.PI / 2)], u, L + 17 + 2 * R, { remark: 'both ends round (R 47.5, jigsaw + sanding); holes Ø11: pivot point in the centre of one end, 2 for the ledge' });
         b.bolt({ pos: W(sx > 0 ? X + 45 : -X - 45, P[0], P[1]), dir: dirW([-sx, 0, 0]), clamp: 90, d: 10, label: 'pivot bolt (lock nut, 2 washers)' });
-        for (const t of [L - 35, L + 15]) { const q = Q(...A2(t, 0)); b.bolt({ pos: W(sx > 0 ? X + 45 : -X - 45, ...q), dir: dirW([-sx, 0, 0]), clamp: 90, d: 10, label: 'folding arm–ledge' }); }
+        for (const t of [L - 22, L + 22]) { const q = Q(...A2(t, 0)); b.bolt({ pos: W(sx > 0 ? X + 45 : -X - 45, ...q), dir: dirW([-sx, 0, 0]), clamp: 90, d: 10, label: 'folding arm–ledge' }); }
       }
       b.end();
     }

@@ -13,17 +13,18 @@ export function weight(model) {
 }
 
 /**
- * Checks the tipping cases: G · armWeight ≥ 1.5 · P · armLoad. Error below 1, warning below 1.5.
+ * Checks the tipping cases: G · armWeight ≥ need · P · armLoad. Error below 1, warning below `need` (1.5; 1 when the load is the
+ * test load of a standard, which holds its own margin).
  * @param {import('../core/model.js').Builder} model
  * @param {number} kg  weight of the furniture
  */
 export function checkTipping(model, kg) {
   for (const k of model.tiltCases ?? []) {
     const G = ((k.kg ?? kg) + (k.extraKg ?? 0)) * 9.81;
-    const safety = (G * k.armWeight) / (k.P * k.armLoad);
+    const safety = (G * k.armWeight) / (k.P * k.armLoad), need = k.need ?? 1.5;
     if (safety < 1) model.message('error', template('Tipping risk at {load}: the furniture ({kg} kg) tips over. {advice}',
       { load: k.name, kg: Math.round(k.kg ?? kg), advice: k.advice ?? 'Smaller overhang or legs further out.' }), 'stability.tipping');
-    else if (safety < 1.5) model.message('warning', `Tipping: ${k.name} – safety ${safety.toFixed(2)} (desired ≥ 1.5).`, 'stability.tipping');
+    else if (safety < need) model.message('warning', `Tipping: ${k.name} – safety ${safety.toFixed(2)} (desired ≥ ${need}).`, 'stability.tipping');
   }
 }
 

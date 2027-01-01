@@ -271,7 +271,7 @@ export class Viewer {
     const { min, max } = res.limits;
     const diag = Math.hypot(max[0] - min[0], max[1] - min[1], max[2] - min[2]);
     const dist = (diag / (2 * Math.tan((this.camera.fov * Math.PI) / 360))) * 1.15 / Math.min(1, this.camera.aspect);
-    const r = new THREE.Vector3(0.85, -1.25, 0.75).normalize();
+    const r = (res.design.eyeLevel ? new THREE.Vector3(0.6, -1.25, 0.05) : new THREE.Vector3(0.85, -1.25, 0.75)).normalize();
     this.camera.position.copy(this.centreOf).addScaledVector(r, dist);
     this.controls.target.copy(this.centreOf);
     this.controls.update();

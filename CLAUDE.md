@@ -70,7 +70,7 @@ Check them before you deliver a design. `[auto]` = checked by `analysis/verify.j
   hidden side, point ≥ 5 mm below the face. Give visible parts `visible: 'upper' | 'front'` (`top.js` and `lid.js` do it
   themselves); without it a face does not count as visible.
 - **One fastener is a hinge**: a cleat that cantilevers past its stile, or a leg on one bolt, gets a second screw as far away as the
-  timber allows (ladder shelf, middle legs of the lounge bench). Dowels, blind holes and screws in the steps are those of the model.
+  timber allows (ladder shelf, middle legs of the lounge bench, slats of the Christmas tree). Dowels, blind holes and screws in the steps are those of the model.
 - [auto] **Bolts and screws that cross in one leg miss each other**: ≥ 10 mm between the axes (`clearOfBolts` in `basis.js`; list:
   `node tools/clashes.mjs`), and the nut lies free (not in the rail or cleat behind it; sink it otherwise). `tools/visible.mjs`
   lists screw heads on the outside: give a new one a reason there or move it inside.
@@ -99,6 +99,9 @@ Check them before you deliver a design. `[auto]` = checked by `analysis/verify.j
 - A-frames, tall racks, loft and bunk beds: braces in both directions (a closed end panel counts as a disc).
 - **Knee room under tables**: no cross rail halfway; the top rests on rails at the legs and a long beam on edge in the
   middle, braces beside it. Span > 1.6 m: a third frame, not thicker boards.
+- [auto] **No technical warning at the defaults** (strength, deflection, tipping, edge distance: `tests/defaults.test.mjs`).
+  First change the timber or the base; a limit of its own (`limit`, `need`) only with the reason or standard beside it.
+- **A machine with a crank stands on long feet**: they reach past the frame on both sides in the direction of cranking.
 - Suspension: chains on the seat frame (eye bolt through the rail) and through the armrest, rear eye higher than the front.
   Every hole through `b.hole(...)`.
 - An armrest beyond the leg rests on a support with a 45° underside or a 45° knee brace, no straight block.

@@ -98,7 +98,7 @@ function cart(c, { f0, f1, last }, i) {
   // beams on castors
   for (const v of [y0, y1 - RW]) {
     A.block('Castor beam', '45x95', [r0 + R, v, z0], [r1 - R, v + RW, zb], { remark: 'flat, the castors go under it' });
-    for (const u of [r0 + R + 32, r1 - R - 32]) b.hardware({ id: 'castorFixed50', pos: A.p(u, v + RW / 2, z0), n: [0, 0, -1], as: A.d(0, 1, 0), size: [60, 40, 6], label: 'fixed castor 50 mm', explanation: 'rolls only in and out; screws 5 × 35 up into the beam' });
+    for (const u of [r0 + R + 25, r1 - R - 25]) b.hardware({ id: 'castorFixed50', pos: A.p(u, v + RW / 2, z0), n: [0, 0, -1], as: A.d(0, 1, 0), size: [60, 40, 6], label: 'fixed castor 50 mm', explanation: 'rolls only in and out; screws 5 × 35 up into the beam' });
   }
   // posts with their tops along the stairs
   for (const u of pu) for (const v of [y0, y1 - P]) {
@@ -120,7 +120,7 @@ function cart(c, { f0, f1, last }, i) {
   sideRails(c, { r0, r1, y0, y1, z0, pu, zb: zb + t, t, levels, low: top(r0) });
   b.end();
   const wide = pu[1] + P - pu[0], kg = 12 + 0.02 * tall;
-  b.tilt({ name: 'a push against the top of a pulled-out unit (loaded low)', P: 60, armLoad: top(r1), armWeight: (r1 - r0) / 2 - R - 32, kg, extraKg: 15 + (levels.length + 1) * 6, advice: 'Choose a lower highest unit or fewer, wider units.' });
+  b.tilt({ name: 'a push against the top of a pulled-out unit (loaded low)', P: 60, armLoad: top(r1), armWeight: (r1 - r0) / 2 - R - 25, kg, extraKg: 15 + (levels.length + 1) * 6, advice: 'Choose a lower highest unit or fewer, wider units.' });
   b.bending({ name: 'Shelf of a pull-out unit (15 kg)', L: wide, t, w: 118, n: 2, P: 150, duration: 'long' });
 }
 

@@ -13,7 +13,7 @@ const S = 45;
  * @param {any} b
  * @param {{ yb: number, beam?: string, front?: number, tool: number, from?: number, reach?: number, grip: number, bar?: number, d?: number, hole?: number, holeLabel?: string }} o
  */
-export function walkingFrame(b, { yb, beam = '45x45', front = 60, tool, from = -250, reach = 1180, grip, bar = 560, d = 20, hole = d + 1, holeLabel = `axle Ø${d}` }) {
+export function walkingFrame(b, { yb, beam = '45x45', front = 60, tool, from = -250, reach = 1085, grip, bar = 560, d = 20, hole = d + 1, holeLabel = `axle Ø${d}` }) {
   const A = axes(b), h = parseSize(beam).w, zb = WHEEL_R - h / 2, zt = zb + h, x1 = -reach, z1 = grip - S / 2;
   const L = Math.hypot(x1 - from, z1 - WHEEL_R), dir = [(x1 - from) / L, 0, (z1 - WHEEL_R) / L], n = [dir[2], 0, -dir[0]];      // n: square to the handle, up
   const at = (s, k, y) => [from + s * dir[0] + k * n[0], y, WHEEL_R + s * dir[2] + k * n[2]], centre = (x) => WHEEL_R + ((x - from) * dir[2]) / dir[0];

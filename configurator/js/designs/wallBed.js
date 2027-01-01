@@ -137,13 +137,14 @@ function slats(c) {
   const at = side ? axes(b, { o: B.p(0, 0, 0), u: B.d(1, 0, 0), v: B.d(0, 0, 1), w: B.d(0, 1, 0) }) : axes(b, { o: B.p(0, 0, 0), u: B.d(0, 0, 1), v: B.d(1, 0, 0), w: B.d(0, 1, 0) });
   const [r0, r1, l0, l1] = side ? [45, S - 45, -x, x] : [-x, x, 45, S - 45];
   for (const [v, s] of [[r0, 1], [r1, -1]]) cornerCleat(at, { name: 'Slat cleat', u0: l0 + 46, u1: l1 - 46, v, side: s, z: zc, outside: false, receive: 45, label: 'slat cleat–bed rail (+ glue)', remark: 'glue and screw; 34 mm below the top of the rail' });
-  const n = Math.ceil((l1 - l0 - 92 + 75) / 145), pitch = (l1 - l0 - 92 - 70) / (n - 1);
+  // foam wants gaps of 60 mm at most; over a wide bed the slats lie closer, so the mattress brings a person on more of them
+  const gap = r1 - r0 > 1200 ? 40 : 60, n = Math.ceil((l1 - l0 - 92 + gap) / (70 + gap)), pitch = (l1 - l0 - 92 - 70) / (n - 1);
   for (let i = 0; i < n; i++) {
     const u = l0 + 46 + i * pitch;
     at.block('Slat', '34x70', [u, r0 + 1, zc], [u + 70, r1 - 1, TOP], { groups: ['structural'], remark: 'round over the edges' });
     for (const [v, s] of [[r0, 1], [r1, -1]]) for (const d of [-18, 18]) at.screw([u + 35 + d, v + s * 11, TOP], [0, 0, -1], { through: 34, receive: 33, insertion: 25, type: 'structuralScrew5', label: 'slat–slat cleat' });
   }
-  Object.assign(c, { n, pitch, span: r1 - r0 });
+  Object.assign(c, { n, pitch, span: r1 - r0, carry: gap < 60 ? 4 : 3 });
 }
 
 /** Foot board with the hinged leg panel: straight under it when folded out, flat against it when folded up. */
@@ -183,9 +184,10 @@ function lying(c) {
 
 /** Strength of the bed, the pull on the wall and the lifting force the fitting has to give. */
 function checks(c) {
-  const { b, S, H, n, span, side, U, kg, mkg, M } = c, G = (kg + mkg) * 9.81;
-  b.bending({ name: 'Slat (two people, 200 kg)', L: span, t: 34, w: 70, P: (2000 / n) * 1.5, duration: 'medium' });
-  b.bending({ name: 'Slat (someone sitting down, 100 kg, the mattress spreads it over three slats)', L: span, t: 34, w: 70, n: 3, P: 1000 });
+  const { b, S, H, n, span, carry, side, U, kg, mkg, M } = c, G = (kg + mkg) * 9.81;
+  // a slat under a mattress may give more than a shelf: L/130 instead of L/200
+  b.bending({ name: 'Slat (two people, 200 kg)', L: span, t: 34, w: 70, P: (2000 / n) * 1.5, duration: 'medium', limit: 130 });
+  b.bending({ name: `Slat (someone sitting down, 100 kg, the mattress spreads it over ${carry} slats)`, L: span, t: 34, w: 70, n: carry, P: 1000, limit: 130 });
   b.bending({ name: 'Bed rail (two people, 200 kg)', L: side ? U - 90 : S - HEAD, t: RAIL, w: 45, P: 1000, duration: 'medium' });
   // half open, the leg not down yet: weight of the bed and somebody pulling at the foot end with 30 kg
   const arm = S / 2 - HEAD - VP, edge = S - HEAD - VP, moment = G * Math.max(0, arm) + 300 * edge;
