@@ -187,5 +187,6 @@ jobs:
         run: |
           notes="Made from ${GITHUB_SHA::7}. Install or update: docs/nextcloud.md"
           gh release view nextcloud >/dev/null 2>&1 || gh release create nextcloud --target "$GITHUB_SHA" --title "Nextcloud app" --notes "$notes"
-          gh release upload nextcloud buildplans.tar.gz --clobber
+          sha256sum buildplans.tar.gz > buildplans.tar.gz.sha256
+          gh release upload nextcloud buildplans.tar.gz.sha256 buildplans.tar.gz --clobber
           gh release edit nextcloud --notes "$notes"
