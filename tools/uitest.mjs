@@ -16,7 +16,7 @@ import { photo } from './receiptocr.mjs';
 
 const AXE = fs.readFileSync(createRequire(import.meta.url).resolve('axe-core/axe.min.js'), 'utf8');
 const OUT = path.join(ROOT, 'tools/out/uitest');
-const SIZES = { desktop: { viewport: { width: 1440, height: 900 } }, tablet: { viewport: { width: 768, height: 1024 } }, phone: { viewport: { width: 375, height: 812 }, hasTouch: true, isMobile: true } };
+const SIZES = { desktop: { viewport: { width: 1440, height: 900 } }, tablet: { viewport: { width: 768, height: 1024 } }, phone: { viewport: { width: 375, height: 812 }, hasTouch: true, isMobile: true, userAgent: 'Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36' } };
 const LANGUAGES = ['en', 'nl', 'sv'];
 const books = Object.fromEntries(['nl', 'sv'].map((l) => {
   const { ui, designs, model, pages } = JSON.parse(fs.readFileSync(path.join(ROOT, `configurator/i18n/${l}.json`), 'utf8'));
@@ -54,9 +54,18 @@ class User {
     await this.page.locator(`#pick_${id}`).click();
   }
   design() { return this.page.locator('#design').getAttribute('data-id'); }
-  async tab(name) { await this.page.getByRole('tab', { name: name === '3D' ? name : this.t(name) }).click(); }
+  /** The bar at the bottom of a phone; a wide screen has everything beside each other. @param {'model' | 'form' | 'results'} part */
+  async part(part) { if (this.size === 'phone' || this.size === 'tablet') await this.page.locator(`.parts [data-part=${part}]`).click(); }
+  /** The settings, when they are not there. */
+  async form() { if (!await this.page.locator('#panel').isVisible()) await this.part('form'); }
+  async tab(name) {
+    if (this.size !== 'desktop') { await this.part(name === '3D' ? 'model' : 'results'); if (name === '3D') return; }
+    await this.page.getByRole('tab', { name: name === '3D' ? name : this.t(name) }).click();
+  }
+  /** Something from the menu in the head. */
+  async speak(code) { await this.page.locator('#menuBtn').click(); await this.page.locator('#language').selectOption(code); await this.page.waitForFunction((l) => document.documentElement.lang === l && document.body.dataset.ready, code); }
   title() { return this.page.locator('#partTitle'); }
-  async fill(label, value) { const f = this.field(label); await f.fill(String(value)); await f.press('Tab'); await this.ready(); }
+  async fill(label, value) { await this.form(); const f = this.field(label); await f.fill(String(value)); await f.press('Tab'); await this.ready(); }
   link() { return this.page.evaluate(() => location.hash); }
   async linkHas(part, yes = true) { await this.page.waitForFunction(([p, y]) => location.hash.includes(p) === y, [part, yes]); }
 
@@ -208,7 +217,7 @@ test('find a design: nothing found, category, Ctrl+Z stays in the box', async (u
 
 test('find a design: names follow the language', async (u) => {
   await u.open();
-  await u.page.locator('#language').selectOption('nl'); await u.page.waitForFunction(() => document.documentElement.lang === 'nl' && document.body.dataset.ready);
+  await u.speak('nl');
   assert.equal((await u.page.locator('#design span').innerText()).trim(), 'Salontafel');
   await u.page.locator('#design').click();
   await u.page.getByRole('combobox', { name: 'Ontwerpen zoeken' }).fill('bastu');
@@ -289,7 +298,7 @@ test('type a length: model, price and link follow', async (u) => {
   await u.fill('Length', 1500);
   await u.linkHas('length=1500');
   assert.notEqual(await u.page.locator('#total').innerText(), price);
-  assert.equal(await u.handle('Length').getAttribute('aria-valuenow'), '1500');
+  await u.tab('3D'); assert.equal(await u.handle('Length').getAttribute('aria-valuenow'), '1500'); await u.form();
   await u.page.locator('.field[data-param="length"] .standard').click();
   await u.linkHas('length', false);
 }, { languages: ['en', 'nl'] });
@@ -304,15 +313,15 @@ test('drag the length: grows live, one undo step', async (u) => {
   await u.page.mouse.up(); await u.ready();
   const after = Number(await u.field('Length').inputValue());
   assert.ok(after > 1100 && after >= during, `length ${after}`);
-  await u.button('Undo').click(); await u.ready();
+  await u.form(); await u.button('Undo').click(); await u.ready();
   assert.equal(await u.field('Length').inputValue(), '1100');
   assert.ok(await u.button('Undo').isDisabled(), 'the whole drag is one step');
-  await u.button('Redo').click(); await u.ready();
+  await u.form(); await u.button('Redo').click(); await u.ready();
   assert.equal(await u.field('Length').inputValue(), String(after));
 });
 
 test('pick a leg in the list, make it thicker, back', async (u) => {
-  await u.open();
+  await u.open(); await u.form();
   await u.page.locator('#partsBlock summary').click();
   const row = u.page.locator('#partsList button', { hasText: u.t('Leg') }).first();
   await row.click();
@@ -334,6 +343,7 @@ test('pick on the drawing: also picked in 3D and in the panel', async (u) => {
   await u.page.locator('#pages [data-part]').last().waitFor();
   await u.page.locator('#pages .page').first().locator('[data-part]').first().dispatchEvent('click');
   const name = await u.title().innerText();
+  await u.page.locator('#pages .page').first().evaluate((e) => e.parentElement.dispatchEvent(new MouseEvent('click', { bubbles: true })));   // beside the parts: nothing happens
   assert.ok(await u.page.locator('#pages .picked').count() > 0);
   await u.tab('3D');
   assert.equal(await u.title().innerText(), name);
@@ -402,6 +412,18 @@ test('the shadow follows every change of the model', async (u) => {
   await u.choose('nightstand'); await u.ready(); await fresh('another design');
 }, { sizes: ['desktop'] });
 
+test('a phone: a design chosen and made longer in the settings is whole in the model after that', async (u) => {
+  await u.open(); const at = () => u.page.evaluate(() => /** @type {any} */ (window).viewer.camera.position.distanceTo(/** @type {any} */ (window).viewer.centreOf));
+  await u.page.evaluate(async () => { const { Viewer } = await import(new URL('js/output/viewer3d.js', location.href).href), draw = Viewer.prototype.draw; Viewer.prototype.draw = function () { /** @type {any} */ (window).viewer = this; draw.call(this); }; });
+  await u.part('form'); await u.choose('gardenBench'); await u.ready(); await u.part('form'); await u.fill('Length', 2000); await u.part('model');
+  await u.page.waitForFunction(() => /** @type {any} */ (window).viewer?.camera.aspect < 0.9); const far = await at();
+  await u.page.locator('#resetView').click(); assert.ok(Math.abs(far - await at()) < far * 0.02, 'as Reset view shows it');
+}, { sizes: ['phone'] });
+test('a phone: back from a part, the focus is on something that shows', async (u) => {
+  await u.open(); await u.form(); await u.page.locator('#partsBlock summary').click(); await u.page.locator('#partsList button').first().click(); await u.part('model'); await u.button('Whole design').click();
+  assert.ok(await u.page.evaluate(() => document.activeElement !== document.body && document.activeElement.getClientRects().length > 0));
+}, { sizes: ['phone'] });
+
 /** With a device that can do augmented reality, played by tools/fakexr.js: put down, turned, lined up, on the table, and away again. */
 const inAr = async (u) => {
   const { page } = u, panel = page.locator('#ar'), fake = (f) => page.evaluate(f), t = (k) => u.t(k);
@@ -420,10 +442,25 @@ const inAr = async (u) => {
   }
 };
 test('augmented reality: put down, turned, on the table, and away again', inAr, { sizes: ['phone'], languages: LANGUAGES });
-test('augmented reality: no button on a device without it', async (u) => { await u.page.addInitScript(() => Object.defineProperty(navigator, 'xr', { configurable: true, value: undefined })); await u.open(); await u.tab('3D'); assert.equal(await u.page.locator('#arOpen').isVisible(), false); });
+test('augmented reality: a device without it says which can', async (u) => {
+  await u.page.addInitScript(() => Object.defineProperty(navigator, 'xr', { configurable: true, value: undefined })); await u.open(); await u.tab('3D'); await u.page.locator('#arOpen').click();
+  await u.page.locator('.tell').getByText(u.t('iPhone or iPad: Safari.')).waitFor(); await u.axe('no augmented reality'); await u.page.locator('.tell .primary').click(); await u.page.locator('.tell').waitFor({ state: 'detached' });
+});
+test('a phone: one part at a time, and the settings have the whole screen', async (u) => {
+  await u.open(); const high = async (id) => (await u.page.locator(id).boundingBox())?.height ?? 0, all = u.page.viewportSize().height;
+  assert.ok(await high('#viewer') > all * 0.5, 'the model is large'); assert.equal(await u.page.locator('#panel').isVisible(), false);
+  const b = await u.page.locator('#arOpen').boundingBox(); assert.ok(b.x >= 0 && b.x + b.width <= u.page.viewportSize().width, 'the button for augmented reality is on the screen');
+  await u.page.locator('#undoHere').waitFor({ state: 'hidden' });
+  const h = u.handle('Length'); await h.focus(); await u.page.keyboard.press('ArrowUp'); await u.ready(); await u.page.locator('#undoHere').click(); await u.ready(); assert.equal(await u.field('Length').inputValue(), '1100', 'undo on the model');
+  await u.part('form'); assert.ok(await high('#panel') > all * 0.7, 'the settings are large'); assert.equal(await u.page.locator('#viewer').isVisible(), false); assert.ok(await u.page.locator('#status').isVisible() && await u.page.locator('#total').isVisible(), 'the check and the price stay'); await u.axe('settings'); await u.noOverflow('settings');
+  await u.part('results'); await u.tab('Shopping & costs'); await u.noOverflow('results');
+  const row = await u.page.locator('#purchase tr td:last-child').first().boundingBox(); assert.ok(row.x + row.width <= u.page.viewportSize().width, 'the price of a line is on the screen');
+  await u.part('form'); await u.part('results'); assert.ok(await u.page.locator('#purchase').isVisible(), 'the result that was open'); await u.part('model'); await u.pick3d(); await u.part('results'); assert.equal(await u.page.locator('#panel').isVisible(), false, 'a picked part does not take half of a list');
+  await u.page.locator('#menuBtn').click(); await u.axe('menu'); await u.page.locator('#install').click(); await u.page.locator('.tell').waitFor(); await u.axe('install'); await u.page.locator('.tell .primary').click(); await u.page.waitForFunction(() => document.activeElement?.id === 'menuBtn');
+}, { sizes: ['phone'], languages: LANGUAGES });
 
 test('choose by picture', async (u) => {
-  await u.open('#carport');
+  await u.open('#carport'); await u.form();
   const pictures = u.page.locator('.field[data-param="lShape"] .pictures button');
   assert.equal(await pictures.count(), 3);
   assert.equal(await u.page.locator('#p_lWidth').isVisible(), false, 'the wing has no size without a wing');
@@ -434,7 +471,7 @@ test('choose by picture', async (u) => {
 });
 
 test('more options stay open and say what differs', async (u) => {
-  await u.open();
+  await u.open(); await u.form();
   const more = u.page.locator('details.more').last();
   assert.equal(await u.page.locator('#p_topRipping').isVisible(), false);
   await more.locator('summary').click();
@@ -447,7 +484,7 @@ test('more options stay open and say what differs', async (u) => {
 test('reload keeps design, settings, offcuts and language', async (u) => {
   await u.open('#nightstand');
   await u.fill('Height', 600);
-  await u.page.locator('#stockBlock summary').click();
+  await u.form(); await u.page.locator('#stockBlock summary').click();
   await u.page.locator('#stock').fill('45x95 1200, 800'); await u.ready();
   await u.linkHas('height=600');
   await u.page.goto(u.page.url().replace(/\?lang=\w+/, '')); await u.ready();
@@ -463,7 +500,7 @@ const stockDialog = async (u, id) => { await u.page.locator(`#${id}[open]`).wait
 test('stock: add, the cutting plan uses it, made, offcuts back, undo', async (u) => {
   await u.open('#nightstand');
   const total = () => u.page.locator('#total').innerText(), empty = await total();
-  await u.page.locator('#stockBlock summary').click(); await u.page.locator('#stockOpen').click();
+  await u.form(); await u.page.locator('#stockBlock summary').click(); await u.page.locator('#stockOpen').click();
   await stockDialog(u, 'stockDialog');
   await u.page.locator('#stockAdd summary').click();
   const form = u.page.locator('.stockForm'), put = async (fields) => { for (const [k, v] of Object.entries(fields)) await form.locator(`[name=${k}]`).fill(v); await form.locator('button').click(); };
@@ -486,7 +523,7 @@ test('stock: add, the cutting plan uses it, made, offcuts back, undo', async (u)
   await u.page.keyboard.press('Escape');
   await u.page.reload(); await u.ready();
   assert.equal(await u.page.locator('#stock').inputValue(), after, 'kept');
-  if (await u.page.locator('#stockOpen').isVisible() === false) await u.tab('3D');
+  await u.form();
   await u.page.locator('#stockOpen').click(); await u.page.locator('#stockLog summary').click();
   await u.page.locator('#stockLog [data-do=undo]').first().click();
   await u.page.locator('#stockLog li.done').waitFor(); await u.ready();
@@ -497,7 +534,7 @@ test('stock: add, the cutting plan uses it, made, offcuts back, undo', async (u)
 }, { languages: ['nl'] });
 test('stock: glue in litres, metres are refused, and what another tab adds while typing stays', async (u) => {
   await u.open('#nightstand');
-  await u.page.locator('#stockBlock summary').click(); await u.page.locator('#stockOpen').click();
+  await u.form(); await u.page.locator('#stockBlock summary').click(); await u.page.locator('#stockOpen').click();
   await u.page.locator('#stockAdd summary').click();
   const form = u.page.locator('.stockForm');
   await form.locator('[name=kind]').selectOption('hardware');
@@ -512,12 +549,12 @@ test('stock: glue in litres, metres are refused, and what another tab adds while
   await box.blur(); assert.match(await u.page.locator('.tooShort').first().innerText(), /2\.4/); await u.noOverflow('the warning');
   await box.click();   // the box has the focus and keeps its text
   const tab = await u.page.context().newPage(); await tab.goto(u.page.url()); await tab.waitForFunction(() => document.body.dataset.ready);
-  const second = tab.locator('#stock'); if (!await second.isVisible()) await tab.locator('#stockBlock summary').click();
+  const second = tab.locator('#stock'); if (!await tab.locator('#panel').isVisible()) await tab.locator('.parts [data-part=form]').click(); if (!await second.isVisible()) await tab.locator('#stockBlock summary').click();
   await second.fill('45x95 2.4, 1200\n45x145 5400'); await second.blur(); await tab.close();
   await box.fill('45x95 1200, 900'); await box.blur(); await u.ready();
   assert.equal(await box.inputValue(), '45x95 1200, 900\n45x145 5400');
 }, { languages: ['nl'] });
-test('stock: dark', async (u) => { await u.open(); await u.page.locator('#stockBlock summary').click(); await u.page.locator('#stock').fill('45x95 2400'); await u.page.locator('#stockOpen').click(); await stockDialog(u, 'stockDialog'); }, { scheme: 'dark', sizes: ['phone'] });
+test('stock: dark', async (u) => { await u.open(); await u.form(); await u.page.locator('#stockBlock summary').click(); await u.page.locator('#stock').fill('45x95 2400'); await u.page.locator('#stockOpen').click(); await stockDialog(u, 'stockDialog'); }, { scheme: 'dark', sizes: ['phone'] });
 
 test('what can I make from my timber', async (u) => {
   await u.open();
@@ -532,17 +569,17 @@ test('what can I make from my timber', async (u) => {
   await u.page.waitForFunction((id) => document.body.dataset.ready === id, ids[0]);
   await u.tab('Cut list'); assert.equal(await u.page.locator('#saw .stick:not(.stock)').count(), 0, 'nothing to buy, as it said');
 }, { languages: LANGUAGES });
-test('what can I make: dark', async (u) => { await u.open(); await u.page.locator('#stockBlock summary').click(); await u.page.locator('#stockFind').click(); await u.page.locator('#finderStock').fill('45x145 4200, 4200'); await u.page.locator('#finderList li').first().waitFor(); await stockDialog(u, 'finderDialog'); }, { scheme: 'dark', sizes: ['phone'] });
+test('what can I make: dark', async (u) => { await u.open(); await u.form(); await u.page.locator('#stockBlock summary').click(); await u.page.locator('#stockFind').click(); await u.page.locator('#finderStock').fill('45x145 4200, 4200'); await u.page.locator('#finderList li').first().waitFor(); await stockDialog(u, 'finderDialog'); }, { scheme: 'dark', sizes: ['phone'] });
 
 test('matching furniture: one style on this design and on a set', async (u) => {
   await u.open('#sideTable');
-  const openIt = async () => { await u.page.locator('#matching').click(); await stockDialog(u, 'styleDialog'); };
+  const openIt = async () => { await u.form(); await u.page.locator('#matching').click(); await stockDialog(u, 'styleDialog'); };
   await openIt();
   assert.equal(await u.page.locator('#style_leg').inputValue(), '45x45', 'starts with the style of this design');
   await u.page.locator('#style_leg').selectOption('70x70'); await u.page.locator('#style_pulls').selectOption('wood');
   await u.page.locator('#styleDialog [data-do=use]').click(); await u.ready();
   await u.linkHas('leg=70x70');
-  await u.page.locator('#undo').click(); await u.ready();
+  await u.form(); await u.page.locator('#undo').click(); await u.ready();
   assert.ok(!u.page.url().includes('leg=') || (await u.page.locator('#p_leg').inputValue()) === '45x45', 'one step back');
   await openIt();
   assert.equal(await u.page.locator('#style_leg').inputValue(), '70x70', 'kept');
@@ -554,7 +591,7 @@ test('matching furniture: one style on this design and on a set', async (u) => {
   await u.page.locator('#projectList .projectOpen').filter({ hasText: u.language === 'nl' ? /dressoir/i : u.language === 'sv' ? /sideboard|skänk/i : /sideboard/i }).click(); await u.ready();
   assert.equal(await u.page.locator('#p_pulls').inputValue(), 'wood');
 }, { languages: LANGUAGES });
-test('matching furniture: dark', async (u) => { await u.open(); await u.page.locator('#matching').click(); await stockDialog(u, 'styleDialog'); }, { scheme: 'dark', sizes: ['phone'] });
+test('matching furniture: dark', async (u) => { await u.open(); await u.form(); await u.page.locator('#matching').click(); await stockDialog(u, 'styleDialog'); }, { scheme: 'dark', sizes: ['phone'] });
 
 test('a link of the Dutch version opens the same design', async (u) => {
   await u.open('#salontafel?lengte=1400&hoogte=450');
@@ -567,7 +604,7 @@ test('another design starts clean', async (u) => {
   await u.open(); await u.pick3d();
   await u.choose('gardenBench'); await u.ready();
   assert.equal(await u.page.locator('#partView').isVisible(), false);
-  assert.ok(await u.button('Undo').isDisabled());
+  await u.form(); assert.ok(await u.button('Undo').isDisabled());
   assert.match(await u.link(), /^#gardenBench/);
 });
 
@@ -658,7 +695,7 @@ test('projects: a share link does not touch the project that is open', async (u)
   await u.fill('Length', 1250); await u.linkHas('length=1250'); await savedLength(u, 1500);
   await u.page.goBack(); await u.linkHas('length=1500'); await u.ready();
   assert.equal(await u.page.locator('#projectName').innerText(), 'Mine', 'back in the browser: the project again');
-  await u.page.locator('#language').selectOption('nl'); await u.page.waitForFunction(() => document.documentElement.lang === 'nl' && document.body.dataset.ready);
+  await u.speak('nl');
   assert.equal(await u.page.locator('#projectName').innerText(), 'Mine', 'another language keeps it open');
 }, { sizes: ['desktop'] });
 
@@ -669,7 +706,7 @@ test('projects: two tabs with the same project', async (u) => {
   await other.open('#stool'); await other.page.locator('#projects').click(); await doIn(other, 'open').click(); await other.ready();
   await other.fill('Length', 1500); await savedLength(other, 1500);
   await u.page.bringToFront(); await u.linkHas('length=1500'); assert.equal(await u.page.locator('#notice .warning').count(), 0, 'nothing was changed here: it follows');
-  await u.button('Undo').click(); await u.ready(); await savedLength(u, 1250); await other.page.bringToFront(); await other.linkHas('length=1250');
+  await u.form(); await u.button('Undo').click(); await u.ready(); await savedLength(u, 1250); await other.page.bringToFront(); await other.linkHas('length=1250');
   await other.fill('Length', 1500); await u.page.bringToFront(); await u.linkHas('length=1500');
   // changed in both tabs at the same moment: this one has not heard of the other yet
   await u.page.evaluate(() => { const k = Object.keys(localStorage).find((x) => x.startsWith('buildplans.project.')) ?? '', p = JSON.parse(localStorage[k]); localStorage[k] = JSON.stringify({ ...p, link: p.link.replace('length=1500', 'length=1550') }); });
@@ -679,7 +716,7 @@ test('projects: two tabs with the same project', async (u) => {
   await savedLength(u, 1550);
   await u.button('Use the saved settings').click(); await u.ready();
   assert.equal(await u.field('Length').inputValue(), '1550');
-  await u.button('Undo').click(); await u.ready(); await savedLength(u, 1300); await other.page.bringToFront(); await other.linkHas('length=1300');
+  await u.form(); await u.button('Undo').click(); await u.ready(); await savedLength(u, 1300); await other.page.bringToFront(); await other.linkHas('length=1300');
   await u.page.evaluate(() => { const k = Object.keys(localStorage).find((x) => x.startsWith('buildplans.project.')) ?? '', p = JSON.parse(localStorage[k]); localStorage[k] = JSON.stringify({ ...p, link: p.link.replace('length=1300', 'length=1550') }); });
   await u.fill('Length', 1200); await u.button('Save these as a copy').click();
   assert.equal(await u.page.locator('#projectName').innerText(), 'Shared (2)');
@@ -819,11 +856,12 @@ test('in Nextcloud: mine goes on as a new file with a stock and tasks of its own
 }, { sizes: ['desktop'] });
 test('in Nextcloud: the stock in a file of its own, and a new device opens the last project', async (u) => {
   const c = await inNextcloud(u); await u.open('#stool'); await saveAs(u, 'Stool'); await u.page.keyboard.press('Escape'); await c.state('saved');
-  await u.page.locator('#stockBlock summary').click(); await u.page.locator('#stock').fill('45x95 2400'); await u.page.locator('#stock').press('Tab');
+  await u.form(); await u.page.locator('#stockBlock summary').click(); await u.page.locator('#stock').fill('45x95 2400'); await u.page.locator('#stock').press('Tab');
   await c.until(() => c.read('stock.json')?.stock?.bookings.length === 1, 'the stock is saved'); assert.equal(c.read('stock.json').projects, undefined);
   await u.page.evaluate(() => localStorage.clear()); await u.page.goto('about:blank'); await u.open(''); await c.state('saved');
-  assert.equal(await u.design(), 'stool'); await u.page.locator('#stockBlock summary').click(); await c.until(async () => /2400/.test(await u.page.locator('#stock').inputValue()), 'the stock came along');
+  assert.equal(await u.design(), 'stool'); await u.form(); await u.page.locator('#stockBlock summary').click(); await c.until(async () => /2400/.test(await u.page.locator('#stock').inputValue()), 'the stock came along');
   assert.equal(c.names().length, 2, 'nothing double');
+  await u.part('model'); assert.ok(!await u.page.locator('#arOpen').isVisible(), 'no camera inside the frame of Nextcloud'); await u.page.locator('#menuBtn').click(); await u.page.locator('#language').waitFor(); assert.ok(!await u.page.locator('#install').isVisible(), 'Nextcloud has an app of its own');
 });
 
 // ---------- without internet ----------
@@ -891,15 +929,17 @@ test('wrong input: limited with an explanation, never lost', async (u) => {
 test('impossible settings: red line above every tab, the last good model stays', async (u) => {
   await u.open('#cornerLoungeBench');
   assert.equal(await u.page.locator('#viewer .rejected:not(.adjusted)').count(), 0);
-  await u.page.locator('#p_backHeight').fill('600'); await u.page.locator('#p_backHeight').press('Tab');
-  await u.page.locator('#viewer .rejected:not(.adjusted)').waitFor();
+  await u.form(); await u.page.locator('#p_backHeight').fill('600'); await u.page.locator('#p_backHeight').press('Tab');
+  await u.page.locator('#viewer .rejected:not(.adjusted)').waitFor({ state: 'attached' });
+  await u.tab('3D'); await u.page.locator('#viewer .rejected:not(.adjusted)').waitFor();
+  const red = await u.page.locator('#viewer .rejected').boundingBox(), ar = await u.page.locator('#arOpen').boundingBox(); assert.ok(red.y >= ar.y + ar.height, 'the message leaves the buttons on the model free');
   await u.tab('Cut list');
   const line = u.page.locator('#status');
   assert.match(await line.getAttribute('class'), /error/); assert.match(await line.innerText(), /cannot be built/);
   await line.click();
   assert.ok(await u.page.locator('#messages .message.error').first().isVisible(), 'the line leads to the message');
-  await u.button('Undo').click(); await u.ready();
-  assert.equal(await u.page.locator('#viewer .rejected:not(.adjusted)').count(), 0);
+  await u.form(); await u.button('Undo').click();
+  await u.page.locator('#viewer .rejected:not(.adjusted)').waitFor({ state: 'detached' });
 });
 
 test('a link that cannot be built says so, also after another design', async (u) => {
@@ -909,7 +949,7 @@ test('a link that cannot be built says so, also after another design', async (u)
   await box.waitFor(); await u.ready();
   assert.doesNotMatch(await box.innerText(), /last valid design/, 'there is no last valid design of this kind');
   assert.equal(await u.page.locator('#partView').isVisible(), false);
-  await u.button('Defaults').click(); await u.ready();
+  await u.form(); await u.button('Defaults').click(); await u.ready();
   assert.equal(await box.count(), 0);
 });
 
@@ -1012,6 +1052,7 @@ const receiptByText = async (u) => {
   await line('VUREN BALK').waitFor();
   assert.equal(await d.locator('[data-line]').count(), 7);
   assert.ok(!(await d.innerText()).includes('1234'), 'nothing of the card or the loyalty card');
+  await d.evaluate((x) => x.scrollTo(0, x.scrollHeight));   // the bar with the buttons sticks to the bottom: at the end it lies over nothing
   await u.axe('receipt dialog, lines'); await u.noOverflow('receipt dialog');
   const [inside, room] = await d.evaluate((x) => [x.scrollWidth, x.clientWidth]); assert.ok(inside <= room, `dialog ${inside} px wide in ${room} px`);
   assert.equal(await line('KOFFIE').getByRole('checkbox').isChecked(), false);
@@ -1049,7 +1090,7 @@ test('receipt: a photo is read on this device', async (u) => {
 
 test('receipt: photo, check, booked, the cutting plan uses it, undo', async (u) => {
   await u.open('#nightstand');
-  await u.page.locator('#stockBlock summary').click(); await u.page.locator('#stockOpen').click();
+  await u.form(); await u.page.locator('#stockBlock summary').click(); await u.page.locator('#stockOpen').click();
   await u.page.locator('#stockDialog [data-do=scan]').click();
   const d = u.page.locator('#receiptDialog'), text = 'BYGGMAX EXEMPELSTAD\nKvitto 1001\n\nREGEL 45X45 2400\n  2 st x 41,90               83,80\nTRALLSKRUV C4 4,2X55 250ST  149,00\nMÄSSA BLÅ STL 54             39,00\n\nTOTALT                     271,80\nKORT  VISA ************1234';
   await d.locator('input[type=file]').last().setInputFiles({ name: 'receipt.jpg', mimeType: 'image/jpeg', buffer: await photo(u.page, text, { angle: 2, noise: 15 }) });
@@ -1062,7 +1103,7 @@ test('receipt: photo, check, booked, the cutting plan uses it, undo', async (u) 
   assert.equal(await u.page.locator('#stock').inputValue(), '45x45 2400, 2400');
   await u.page.keyboard.press('Escape');
   await u.tab('Cut list'); assert.ok(await u.page.locator('#saw .stick.stock').count(), 'a board of the receipt in the cutting plan');
-  if (!await u.page.locator('#stockOpen').isVisible()) await u.tab('3D');
+  await u.form();
   await u.page.locator('#stockOpen').click(); await u.page.locator('#stockLog summary').click();
   await u.page.locator('#stockLog [data-do=undo]').first().click(); await u.page.locator('#stockLog li.done').waitFor(); await u.ready();
   assert.equal(await u.page.locator('#stock').inputValue(), '');

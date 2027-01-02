@@ -106,6 +106,7 @@ export class Viewer {
     this.renderer.setSize(w, h, false);
     this.camera.aspect = w / h;
     this.camera.updateProjectionMatrix();
+    if (this.unseen && this.el.clientWidth && this.final) this.fitting(this.final); // as it is now, not as it was chosen
     this.render();
   }
 
@@ -268,6 +269,8 @@ export class Viewer {
   fitting(res) {
     if (!res.model.parts.length) res = this.final ?? res;   // rejected setting: view of the model shown last
     if (!res.model.parts.length) return;
+    /** chosen while another part of the page was open: the camera goes by the shape of the picture, known when it shows */
+    this.unseen = !this.el.clientWidth;
     const { min, max } = res.limits;
     const diag = Math.hypot(max[0] - min[0], max[1] - min[1], max[2] - min[2]);
     const dist = (diag / (2 * Math.tan((this.camera.fov * Math.PI) / 360))) * 1.15 / Math.min(1, this.camera.aspect);

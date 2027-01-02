@@ -122,7 +122,7 @@ export class SyncPanel {
     const all = this.cloud ? button('files', t('All my projects')) : '', choose = host || on || !canKeepFile() ? '' : button('new', t('Keep them in a new file')) + button('choose', t('Use a file that is there'));
     const focus = /** @type {HTMLElement | null} */ (document.activeElement)?.dataset?.sync;
     this.el.innerHTML = `<h3>${esc(t('Where your projects are kept'))}</h3>${says}<p class="hint">${esc(hint)}</p><p class="syncActions">${on?.status === 'permission' ? button('allow', t('Go on with {file}', { file: this.file })) : ''}${all}${choose}
-      ${button('save', t('Save a copy'))}<label class="button silent" for="syncOpen">${esc(t('Open a copy'))}</label><input type="file" id="syncOpen" class="unseen" accept=".json,application/json">
+      ${button('save', t('Save as a file'))}<label class="button silent" for="syncOpen">${esc(t('Open a file'))}</label><input type="file" id="syncOpen" class="unseen" accept=".json,application/json">
       ${before.length ? button('before', t('Take over {n} projects that this browser kept before', { n: before.length })) : ''}${this.disk ? button('stop', t('Stop using this file')) : ''}</p>`;
     if (focus) this.el.querySelector(`[data-sync="${focus}"]`)?.focus();
   }

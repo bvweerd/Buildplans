@@ -117,7 +117,10 @@ does not protect it. `/galerij/` redirects to `/gallery/`.
 - `app/tasks/` (only inside Nextcloud): the shopping list less the stock as tasks, through CalDAV. Ticks belong to a device, so each
   device remembers which tasks were done when it looked last.
 
-**Augmented reality** (`app/ar.js`): a button under the 3D view, only on a device that can do it. `common/arstage.js` bakes the meshes that the 3D view shows into a few in
+**One part at a time on a phone** (up to 860 px): `body[data-part]` is `model`, `form` or `results`, set by `showPart` in `app/start.js` and the bar `.parts` at the bottom;
+a wide screen shows all of them and ignores it. A viewer that was hidden frames the model again when it shows (`unseen` in `viewer3d.js`).
+
+**Augmented reality** (`app/ar.js`): a button on the 3D view; on a device that cannot do it, it says which can. `common/arstage.js` bakes the meshes that the 3D view shows into a few in
 metres, in a scene with a renderer of its own; `common/ar.js` puts it down where the phone aims (Android, WebXR), in true size or as a model on the table, and lines it up
 by two real corners. iPhone: a still copy as a file for Quick Look. In true size posts disappear into the ground; what
 hangs on a wall keeps its height above the floor. It is for looking, not for

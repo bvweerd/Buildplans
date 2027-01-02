@@ -58,7 +58,7 @@ export class Picking {
 
   coupleDrawing() {
     const pages = $('#pages');
-    pages.addEventListener('click', (e) => { const p = e.target.closest('[data-part]'); if (p) this.pick(pickedAt(this.s.res.model, Number(p.dataset.part))); });
+    pages.addEventListener('click', (e) => { const p = e.target.closest('#pages [data-part]'); if (p) this.pick(pickedAt(this.s.res.model, Number(p.dataset.part))); });
     pages.addEventListener('keydown', (e) => { if (e.target === pages) this.key(e); });
   }
 
@@ -90,7 +90,10 @@ export class Picking {
     const { from } = this; this.from = null;
     this.pick(null);
     const row = typeof from === 'string' ? [...$('#partsList').querySelectorAll('button')].find((b) => b.dataset.name === from) : null;
-    if (row) { $('#partsBlock').open = true; row.focus(); } else (from instanceof HTMLElement ? from : $('#viewer').offsetParent ? $('#viewer') : $('#pages')).focus({ preventScroll: true });
+    if (row) $('#partsBlock').open = true;
+    // what the person came from can be in another part of the page by now (a phone shows one at a time)
+    const to = [row, from, $('#viewer'), $('#pages'), $('.parts [aria-pressed=true]')].find((e) => e instanceof HTMLElement && e.getClientRects().length);
+    if (to === row) row?.focus(); else /** @type {HTMLElement | undefined} */ (to)?.focus({ preventScroll: true });
   }
 
   /** Shows the picked part in the model, on the sheets, in the list and in the panel. */

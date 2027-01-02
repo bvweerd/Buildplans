@@ -1,5 +1,5 @@
 // The design in augmented reality: in true size in the room or the garden, or as a model on the table. Laying it down and the panel over
-// the camera are common/ar.js and common/arstage.js, loaded only where a device can do it.
+// the camera are common/ar.js and common/arstage.js, loaded after the start.
 
 /** Where what lies below zero is in the ground (posts, footings); elsewhere it hangs below the height it is measured from. */
 const OUTSIDE = new Set(['Decks, fences & paths', 'Garden furniture', 'Kitchen garden', 'Outbuildings', 'Play', 'Seasonal & decoration', 'Yard & outdoor living']), DEEP = -600;
@@ -14,7 +14,6 @@ export function thingOf(res, items) {
 
 /** @param {HTMLButtonElement} button @param {{ viewer: any, tell: (text: string) => void }} o */
 export async function offerModel(button, { viewer, tell }) {
-  if (!(/** @type {any} */ (navigator).xr || document.createElement('a').relList?.supports?.('ar'))) return;
   const { offerAr } = await import('./common/arstage.js');
   await offerAr(button, {
     thing: () => (viewer.final ? thingOf(viewer.final, viewer.shown()) : null), tell,

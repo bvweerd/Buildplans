@@ -219,7 +219,10 @@ Check them before you deliver a design. `[auto]` = checked by `analysis/verify.j
 - Important choices first, the rest under "More options"; a choice between shapes gets pictures by itself.
 - [auto] **A design can be found**: an entry in `app/searchWords.js` (the words people use in English, Dutch and Swedish,
   synonyms, what it is for) and the right one of `CATEGORIES`; a category is only presentation, never part of a link.
-- Every action also works by keyboard and on a phone with the model in view; focus stays where the person was; a drag is one
+- **On a phone the settings get the whole screen**: one part at a time (model, settings, results) in the bar at the bottom; the model never stays over
+  the settings. Only a picked part has its settings under the model. No button out of sight in a row that has to be pushed aside; the shopping list is cards, only a table
+  of numbers may move sideways inside its own frame.
+- Every action also works by keyboard and on a phone; focus stays where the person was; a drag is one
   undo step. A warning is never less visible than before.
 
 **Manual**

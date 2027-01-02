@@ -26,7 +26,7 @@ the menu of apps. For some people only: *Apps* → the app → *Limit to groups*
 CI puts the package there after every change on main, once all tests are green (the release *nextcloud*). `npm run nextcloud` makes the same one
 in `dist/`; `site/nextcloud.sh --package <file>` installs that.
 
-Projects of the public site come along with *Save a copy* there and *Open a copy* in the app (both under *Projects*).
+Projects of the public site come along with *Save as a file* there and *Open a file* in the app (both under *Projects*).
 
 ## How it works
 
@@ -70,8 +70,8 @@ file field, so no permission is needed. Mind two things when the web server is s
 
 On the public site, in Chrome or Edge on a computer: *Projects* → *Keep them in a new file* (or *Use a file that is there*), in a folder that the
 Nextcloud client synchronises. The page keeps that file up to date in the same way, and asks once in a while if it may go on. When two computers save
-at the same moment, the client puts a second file with *conflicted copy* in its name beside it: open that with *Open a copy*, and both are joined. Here projects and stock are in that one file.
-In other browsers and on a phone: *Save a copy* and *Open a copy* by hand.
+at the same moment, the client puts a second file with *conflicted copy* in its name beside it: open that with *Open a file*, and both are joined. Here projects and stock are in that one file.
+In other browsers and on a phone: *Save as a file* and *Open a file* by hand.
 
 ## Inside
 

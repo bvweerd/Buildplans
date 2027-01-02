@@ -53,6 +53,7 @@
   <link rel="modulepreload" href="js/app/picking.js">
   <link rel="modulepreload" href="js/app/downloads.js">
   <link rel="modulepreload" href="js/app/markup.js">
+  <link rel="modulepreload" href="js/app/menu.js">
   <link rel="modulepreload" href="js/app/translate.js">
   <link rel="modulepreload" href="js/language.js">
   <link rel="modulepreload" href="js/app/tabs/info.js">
@@ -108,6 +109,7 @@
   <link rel="modulepreload" href="js/app/partPanel.js">
   <link rel="modulepreload" href="js/app/partNames.js">
   <link rel="modulepreload" href="js/app/derived.js">
+  <link rel="modulepreload" href="js/app/common/install.js">
   <link rel="modulepreload" href="js/app/searchWords.js">
   <link rel="modulepreload" href="js/core/hardwareShape.js">
   <link rel="modulepreload" href="js/core/strength.js">
@@ -131,16 +133,23 @@
       </div>
     </div>
     <a class="galleryLink" href="../gallery/" data-t>Gallery</a>
-    <a class="galleryLink support" href="https://ko-fi.com/bvweerd" target="_blank" rel="noopener" data-t>Support on Ko-fi</a>
-    <label class="currencyChoice"><span data-t>Language</span><select id="language"></select></label>
-    <label class="currencyChoice"><span data-t>Currency</span><select id="currency"><option value="SEK">kr (SEK)</option><option value="EUR">€ (EUR)</option></select></label>
-    <label class="currencyChoice" data-t-title title="indicative exchange rate, adjust as needed"><span>1 € =</span><input type="number" id="rate" min="5" max="20" step="0.05" style="width:5.5em"><span>kr</span></label>
     <div class="designChoice">
       <span id="designLabel" data-t>Design</span>
       <button type="button" class="button silent" id="design" aria-haspopup="dialog" aria-labelledby="designLabel design"><span></span> <b aria-hidden="true">▾</b></button>
     </div>
     <button type="button" class="button silent" id="projects" aria-haspopup="dialog"><span data-t>Projects</span> <strong id="projectName"></strong></button>
     <button type="button" class="button silent" id="cloud" aria-haspopup="dialog" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18h10a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.1 9.6 4.3 4.3 0 0 0 7 18z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg> <span></span></button>
+    <button type="button" class="button silent" id="menuBtn" popovertarget="menu" data-t-title title="Menu"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <div id="menu" class="menu" popover>
+      <a class="galleryLink" href="../gallery/" data-t>Gallery</a>
+      <button type="button" id="install" hidden data-t>Install as an app</button>
+      <hr>
+      <label class="currencyChoice"><span data-t>Language</span><select id="language"></select></label>
+      <label class="currencyChoice"><span data-t>Currency</span><select id="currency"><option value="SEK">kr (SEK)</option><option value="EUR">€ (EUR)</option></select></label>
+      <label class="currencyChoice" data-t-title title="indicative exchange rate, adjust as needed"><span>1 € =</span><input type="number" id="rate" min="5" max="20" step="0.05" style="width:5.5em"><span>kr</span></label>
+      <hr>
+      <a class="support" href="https://ko-fi.com/bvweerd" target="_blank" rel="noopener" data-t>Support on Ko-fi</a>
+    </div>
   </header>
 
   <main class="layout">
@@ -202,17 +211,21 @@
       <div class="notice" id="notice" role="status"></div>
 
       <div class="tab" id="panel_3d" role="tabpanel" aria-labelledby="tab_3d" data-tab="3d">
-        <div class="viewer" id="viewer" tabindex="0" role="group" data-t-aria aria-label="3D model. Page Down and Page Up pick a part, Enter goes to its settings, the arrows turn the model."></div>
+        <div class="solid">
+          <div class="viewer" id="viewer" tabindex="0" role="group" data-t-aria aria-label="3D model. Page Down and Page Up pick a part, Enter goes to its settings, the arrows turn the model."></div>
+          <div class="undoHere"><button type="button" id="undoHere" class="button silent" disabled data-t-title title="Undo" data-t-aria aria-label="Undo"><span aria-hidden="true">↶</span></button><button type="button" id="redoHere" class="button silent" disabled data-t-title title="Redo" data-t-aria aria-label="Redo"><span aria-hidden="true">↷</span></button></div>
+          <button type="button" class="button" id="arOpen" hidden><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.500v9L12 21l-8-4.500v-9zM4 7.500l8 4.500 8-4.500M12 12v9"/></svg> <span data-t>View in your space</span></button>
+        </div>
         <p class="hintBox" id="hint" data-t>Select a part to change it. Drag a size to make the design larger or smaller.</p>
         <div class="beam">
           <label class="slide"><span data-t>Exploded view</span> <input type="range" id="explode" min="0" max="1" step="0.01" value="0"></label>
           <label class="tick"><input type="checkbox" id="showFix" checked> <span data-t>Screws &amp; bolts</span></label>
           <span class="space"></span>
-          <button type="button" class="button silent" id="arOpen" hidden data-t>View in your space</button>
           <button class="button silent" id="resetView" data-t>Reset view</button>
-          <button class="button silent" id="dlPng">PNG</button>
-          <button class="button silent" id="dlGlb">GLB</button>
-          <button class="button silent" id="dlObj">OBJ</button>
+          <span class="saveAs" role="group" aria-labelledby="saveAs"><span class="hint" id="saveAs" data-t>Save as</span>
+          <button class="button silent" id="dlPng" data-t-title title="Picture of the model">PNG</button>
+          <button class="button silent" id="dlGlb" data-t-title title="3D model with colours, for most 3D programs">GLB</button>
+          <button class="button silent" id="dlObj" data-t-title title="3D model without colours, for CAD and 3D printing">OBJ</button></span>
         </div>
       </div>
 
@@ -241,7 +254,7 @@
       </div>
 
       <div class="tab" id="panel_purchase" role="tabpanel" aria-labelledby="tab_purchase" data-tab="purchase" hidden>
-        <div class="beam"><span class="hint" id="priceHint" data-t-html>Prices are indicative – adjust them in <code>catalogue/*.yaml</code></span><span class="space"></span><button type="button" class="button silent" id="stockMade" data-t>I made this design</button><button type="button" class="button silent toggle" id="showChecklist" aria-pressed="false" data-t>Checklist for the store</button><button type="button" class="button silent" id="tasksOpen" hidden data-t>List in Tasks</button><button class="button silent" id="dlPurchase">CSV</button></div>
+        <div class="beam"><span class="hint" id="priceHint" data-t>Prices are indicative: check them in the store.</span><span class="space"></span><button type="button" class="button silent" id="stockMade" data-t>I made this design</button><button type="button" class="button silent toggle" id="showChecklist" aria-pressed="false" data-t>Checklist for the store</button><button type="button" class="button silent" id="tasksOpen" hidden data-t>List in Tasks</button><button class="button silent" id="dlPurchase">CSV</button></div>
         <div id="purchase" class="content"></div>
         <div id="checklist" class="content checklist" hidden></div>
       </div>
@@ -255,6 +268,11 @@
       </div>
     </section>
   </main>
+  <nav class="parts" data-t-aria aria-label="Part of the page">
+    <button type="button" data-part="model" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.500v9L12 21l-8-4.500v-9zM4 7.500l8 4.500 8-4.500M12 12v9"/></svg><span data-t>Model</span></button>
+    <button type="button" data-part="form" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg><span data-t>Settings</span></button>
+    <button type="button" data-part="results" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11M3.5 6l1.3 1.3L7 5M3.5 12l1.3 1.3L7 11M3.5 18l1.3 1.3L7 17"/></svg><span data-t>Results</span></button>
+  </nav>
 
   <dialog id="designDialog" aria-labelledby="designTitle">
     <div class="dialogHead"><h2 id="designTitle" data-t>Choose a design</h2><button type="button" class="button silent" id="designClose" data-t>Close</button></div>

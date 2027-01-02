@@ -42,6 +42,7 @@ if (!id) { console.error('usage: node tools/images.mjs <design> ["param=value&â€
   const cx = bb.x + bb.width / 2, cy = bb.y + bb.height / 2;
   const runDesign = async (dx, dy) => { await p.mouse.move(cx, cy); await p.mouse.down(); await p.mouse.move(cx + dx, cy + dy, { steps: 12 }); await p.mouse.up(); await p.waitForTimeout(350); };
   const shots = [];
+  await p.addStyleTag({ content: '#arOpen, .undoHere { visibility: hidden !important; }' });
   shots.push(await v.screenshot());
   await runDesign(260, 0); shots.push(await v.screenshot());
   await runDesign(260, 0); shots.push(await v.screenshot());

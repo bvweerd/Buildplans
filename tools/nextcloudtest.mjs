@@ -50,7 +50,7 @@ class Device {
     page.on('request', (r) => { const u = new URL(r.url()); if (u.protocol.startsWith('http') && u.host !== new URL(SITE).host) bad.push(`request to ${u.host}`); });
     const d = new Device(context, page, bad); await d.login(user);
     if (options.locale === 'nl-NL') {   // Nextcloud keeps the first language of a person, so it is chosen here
-      await d.frame().evaluate(() => { /** @type {any} */ (window).before = true; }); await d.app.locator('#language').selectOption('nl');
+      await d.frame().evaluate(() => { /** @type {any} */ (window).before = true; }); await d.app.locator('#menuBtn').click(); await d.app.locator('#language').selectOption('nl');
       await until(() => d.frame().evaluate(() => !(/** @type {any} */ (window).before)), 'the page loads again'); await until(async () => await d.frame().evaluate(() => document.documentElement.lang) === 'nl', 'Dutch'); await d.ready();
     }
     return d;

@@ -11,7 +11,7 @@ export default {
   nextcloud: {
     id: 'buildplans',
     /** The gallery stays on the public site; choosing a design has the same pictures. */
-    page: (/** @type {string} */ html) => html.replace(/^\s*<a class="galleryLink" href="\.\.\/gallery\/".*\n/m, ''),
+    page: (/** @type {string} */ html) => html.replace(/^\s*<a class="galleryLink" href="\.\.\/gallery\/".*\n/gm, ''),
     /** The project of + in the Nextcloud app of a phone (nextcloud/lib/Direct/Creator.php). */
     empty: () => ({ app: 'buildplans', version: 1, name: '', made: 0, saved: 0, link: `#${LIST[0].id}?v=2` }),
   },

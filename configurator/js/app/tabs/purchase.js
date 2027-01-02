@@ -3,7 +3,10 @@
 import { esc, dec, m, short, kr, section, t } from '../markup.js';
 import { inStock } from '../stock/names.js';
 
-const tableData = (heads, rows) => `<div class="tableWrap" tabindex="0"><table><thead><tr>${heads.map(([k, n]) => `<th${n ? ' class="n"' : ''}>${t(k)}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>`;
+/** On a phone a row is a card without the heads: every cell knows its own, and says that it is a cell. */
+const cells = (/** @type {string} */ row, /** @type {any[][]} */ heads) => { let i = 0; return row.replace(/<tr/g, '<tr role="row"').replace(/<td/g, () => `<td role="cell" data-label="${esc(t(heads[i++]?.[0] ?? ''))}"`); };
+const byRow = (/** @type {string} */ rows, /** @type {any[][]} */ heads) => rows.split(/(?=<tr)/).map((r) => cells(r, heads)).join('');
+const tableData = (heads, rows) => `<div class="tableWrap" tabindex="0"><table role="table"><thead><tr>${heads.map(([k, n]) => `<th${n ? ' class="n"' : ''}>${t(k)}</th>`).join('')}</tr></thead><tbody role="rowgroup">${byRow(rows, heads)}</tbody></table></div>`;
 const sum = (n, text, amount) => `<tr class="sum"><td colspan="${n}">${t(text)}</td><td class="n">${kr(amount)}</td></tr>`;
 
 function woodRows(res, cat) {

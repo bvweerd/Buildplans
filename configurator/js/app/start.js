@@ -30,6 +30,7 @@ import { History } from './history.js';
 import { Picking, partCount } from './picking.js';
 import { coupleDownloads } from './downloads.js';
 import { esc, kr, t as tl } from './markup.js';
+import { coupleMenu } from './menu.js';
 import { loadLanguage, loadTextsOf, completeTexts, coupleLanguageChoice, translateDom } from './translate.js';
 import { missing } from '../language.js';
 import { infoHtml, verifyHtml, messagesHtml, statusOf, rejected } from './tabs/info.js';
@@ -66,7 +67,7 @@ const past = new History();
 /** @type {TaskPanel | null} */ let tasks = null;
 /** @type {Checklist} */ let checklist;
 /** @type {DesignPicker} */ let picker;
-const notice = new Notice(() => $('dialog[open] .notice') ?? $('#notice'), () => $('dialog[open] h2') ?? $('.tabs [aria-selected=true]'));
+const notice = new Notice(() => $('dialog[open] .notice') ?? $('#notice'), () => $('dialog[open] h2') ?? ($('.tabs').offsetParent ? $('.tabs [aria-selected=true]') : $('.parts [aria-pressed=true]')));
 let timer = 0, linkTimer = 0;
 /** After a change: update the fields and calculate again. While dragging it keeps calculating, at the pace the design allows. */
 function plan() { delete document.body.dataset.ready; syncFields(t); if (!timer) timer = window.setTimeout(update, 30); }
@@ -81,7 +82,7 @@ function change(id, value, run = null) {
   plan();
 }
 
-function showUndo() { $('#undo').disabled = !past.past.length; $('#redo').disabled = !past.future.length; }
+function showUndo() { for (const id of ['#undo', '#undoHere']) $(id).disabled = !past.past.length; for (const id of ['#redo', '#redoHere']) $(id).disabled = !past.future.length; }
 
 /** @param {Record<string, any> | null} params settings of an earlier or later moment */
 function restore(params) {
@@ -122,9 +123,9 @@ function showStatus() {
   $('#status').className = `status ${grade}`; $('#status').textContent = text; $('#status').title = text;
 }
 
-/** To the messages in the side panel; on a phone that is under the model. */
+/** To the messages in the side panel; on a phone that is a part of the page of its own. */
 function toChecks() {
-  if (!$('#panel').offsetParent) chooseTab($('#tab_3d'));
+  if (!$('#panel').offsetParent) showPart('form');
   $('#checks').scrollIntoView({ block: 'start' }); $('#checks').focus({ preventScroll: true });
 }
 
@@ -183,15 +184,31 @@ function chooseTab(button) {
   document.querySelectorAll('.tab').forEach((/** @type {HTMLElement} */ x) => (x.hidden = x.dataset.tab !== t.tab));
   if (t.tab === 'drawing') { showDrawings(); picking.show(); }
   if (t.tab === 'manual') showManual();
+  showPart(t.tab === '3d' ? 'model' : 'results');
   if (t.tab === '3d') t.viewer.resize();
 }
 
+/** A phone shows one part of the page at a time, chosen in the bar at the bottom; a wide screen shows the settings beside the rest.
+ *  @param {string} part 'model', 'form' or 'results' */
+function showPart(part) {
+  document.body.dataset.part = part;
+  for (const b of document.querySelectorAll('.parts button')) b.setAttribute('aria-pressed', String(/** @type {HTMLElement} */ (b).dataset.part === part));
+}
+function coupleParts() {
+  let last = $('#tab_drawing'); // the result that was open
+  for (const b of document.querySelectorAll('.parts button')) b.addEventListener('click', () => {
+    const { part } = /** @type {HTMLElement} */ (b).dataset;
+    if (t.tab !== '3d') last = document.querySelector('.tabs [aria-selected=true]');
+    if (part === 'form') { if (picking.picked) picking.pick(null); showPart('form'); $('#panel').scrollTop = 0; } else chooseTab(part === 'model' ? $('#tab_3d') : last);
+    window.scrollTo(0, 0); // a phone on its side scrolls the whole page
+  });
+}
 /** Tabs with the keyboard: arrows, Home and End. */
 function coupleTabs() {
   const row = $('.tabs');
   row.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => chooseTab(b)));
   row.addEventListener('keydown', (e) => {
-    const list = [...row.querySelectorAll('button')].filter((b) => !b.hidden), i = list.indexOf(document.activeElement);
+    const list = [...row.querySelectorAll('button')].filter((b) => b.offsetParent), i = list.indexOf(document.activeElement);
     const to = { ArrowRight: list[(i + 1) % list.length], ArrowLeft: list[(i - 1 + list.length) % list.length], Home: list[0], End: list[list.length - 1] }[e.key];
     if (to) { e.preventDefault(); chooseTab(to); to.focus(); }
   });
@@ -200,8 +217,8 @@ function coupleTabs() {
 
 /** Undo and redo; Ctrl+Z works everywhere except in the text box for offcuts. */
 function coupleUndo() {
-  $('#undo').addEventListener('click', () => restore(past.undo()));
-  $('#redo').addEventListener('click', () => restore(past.redo()));
+  for (const id of ['#undo', '#undoHere']) $(id).addEventListener('click', () => restore(past.undo()));
+  for (const id of ['#redo', '#redoHere']) $(id).addEventListener('click', () => restore(past.redo()));
   document.addEventListener('keydown', (e) => {
     if (!(e.ctrlKey || e.metaKey) || e.target instanceof HTMLTextAreaElement || $('#designDialog').open || $('dialog.stock[open]')) return;
     const k = e.key.toLowerCase(), back = k === 'z' && !e.shiftKey, on = k === 'y' || (k === 'z' && e.shiftKey);
@@ -293,6 +310,7 @@ async function start() {
   translateDom();
   coupleLanguageChoice($('#language'));
   /** @type {any} */ (window).missing = missing; // in the console: missing() = texts without a translation
+  coupleMenu();
   adminMode();
   currencyAdjusting();
   try { t.cat = await loadCatalogue(); }
@@ -311,7 +329,7 @@ async function start() {
   const made = () => ({ key: projects.id ? `project:${projects.projects.keyOf(projects.id)}` : projects.link(), name: (projects.id && $('#projectName').textContent) || tl(t.design.name) });
   new StockDesk(t, { plan, flush: update, choose, notice, made });
   new StylePanel(t, { change: settings, storage, projects, notice });
-  coupleTabs(); coupleUndo();
+  coupleTabs(); coupleParts(); coupleUndo();
   for (const what of ['pagehide', 'beforeunload']) window.addEventListener(what, flushLink);
   document.addEventListener('visibilitychange', () => { if (document.hidden) flushLink(); });
   const sync = new SyncPanel({ panel: projects, stock: t.stock, notice });   // after flushLink: the last change goes along
