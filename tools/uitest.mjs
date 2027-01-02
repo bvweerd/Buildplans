@@ -402,6 +402,26 @@ test('the shadow follows every change of the model', async (u) => {
   await u.choose('nightstand'); await u.ready(); await fresh('another design');
 }, { sizes: ['desktop'] });
 
+/** With a device that can do augmented reality, played by tools/fakexr.js: put down, turned, lined up, on the table, and away again. */
+const inAr = async (u) => {
+  const { page } = u, panel = page.locator('#ar'), fake = (f) => page.evaluate(f), t = (k) => u.t(k);
+  const hint = (k) => panel.locator('p[role=status]').filter({ hasText: t(k) }).waitFor({ timeout: 20000 }), press = (k) => panel.getByRole('button', { name: t(k), exact: true }).click();
+  const shot = async (n) => { fs.mkdirSync(OUT, { recursive: true }); await page.screenshot({ path: path.join(OUT, `ar-${n}.png`) }); }, PLACED = 'Drag to move it, turn it with two fingers.';
+  await page.addInitScript({ path: path.join(ROOT, 'tools/fakexr.js') });
+  for (const id of ['coffeeTable', 'carport']) {
+    await u.open(`#${id}`); await u.tab('3D'); await page.locator('#arOpen').click();
+    await hint('The lines show where it comes. Tap to put it down; you can still move it after that.');
+    await fake(() => { window.fakeXr.aim = [0, -4]; }); await page.waitForTimeout(300); await fake(() => window.fakeXr.tap()); await hint(PLACED); await shot(`${id}-real`);
+    await fake(() => window.fakeXr.drag([[0, -4], [1, -4]], [[0, -4], [0.8, -3.4]])); await press('Undo');
+    await fake(() => { window.fakeXr.aim = [0, -2.5]; }); await press('On the table'); await hint('Aim at a table or the floor and tap to put it there.'); await page.waitForTimeout(300); await fake(() => window.fakeXr.tap());
+    await hint('Drag to move it; with two fingers you turn it and change its size.'); await shot(`${id}-table`);
+    await press('Stop'); await panel.waitFor({ state: 'detached' });
+    await page.locator('#arOpen').click(); await panel.waitFor(); await press('Stop'); await panel.waitFor({ state: 'detached' });   // once more
+  }
+};
+test('augmented reality: put down, turned, on the table, and away again', inAr, { sizes: ['phone'], languages: LANGUAGES });
+test('augmented reality: no button on a device without it', async (u) => { await u.page.addInitScript(() => Object.defineProperty(navigator, 'xr', { configurable: true, value: undefined })); await u.open(); await u.tab('3D'); assert.equal(await u.page.locator('#arOpen').isVisible(), false); });
+
 test('choose by picture', async (u) => {
   await u.open('#carport');
   const pictures = u.page.locator('.field[data-param="lShape"] .pictures button');

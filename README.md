@@ -9,7 +9,7 @@ prices of Swedish DIY stores. Every design gives a 3D model, working drawings, a
 shopping list and a cost estimate, and is checked automatically for construction and strength. In English, Dutch and Swedish.
 
 Save designs under a name with **Projects** (kept in your browser only; *Copy link* takes a design to another device). In
-**Shopping & costs**, *Checklist for the store* turns the shopping list into rows to tick on a phone, saved per project. It also runs [as an app in your own Nextcloud](docs/nextcloud.md), with every project as a file there. After the first visit it also works without internet.
+**Shopping & costs**, *Checklist for the store* turns the shopping list into rows to tick on a phone, saved per project. It also runs [as an app in your own Nextcloud](docs/nextcloud.md), with every project as a file there. After the first visit it also works without internet. On a phone that can do it, *View in your space* shows the design through the camera, in true size or on the table.
 
 **Online:** https://bvweerd.github.io/Buildplans/ · **Configurator:** https://bvweerd.github.io/Buildplans/configurator/ · **Gallery:** [`gallery/`](https://bvweerd.github.io/Buildplans/gallery/)
 

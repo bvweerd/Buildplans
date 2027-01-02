@@ -18,6 +18,7 @@ import { readParams, writeParams } from './params.js';
 import { dataFile, onAddress, page, shareLink } from './host.js';
 import { offline } from './common/offline.js';
 import { Notice } from './notice.js';
+import { offerModel } from './ar.js';
 import { Checklist } from './checklist.js';
 import { ProjectPanel } from './projectPanel.js';
 import { SyncPanel, server } from './sync/syncPanel.js';
@@ -326,6 +327,7 @@ async function start() {
   coupleDownloads(t, { makeDrawings: showDrawings });
   couplePrint();
   const say = (text, action) => notice.show('offline', text, action ? [{ label: action[0], run: action[1] }] : []);
+  offerModel($('#arOpen'), { viewer: t.viewer, tell: (text) => notice.show('ar', text, [], true) }).catch((e) => console.warn('AR', e));
   // the settings are in the address too: only what this browser refuses to save in a project would be gone
   offline({ say, keep: () => { flushLink(); return !projects.id || projects.keep(); } }).catch((e) => console.warn('offline', e));
   sync.begin({ choose, flush: flushLink, fresh });

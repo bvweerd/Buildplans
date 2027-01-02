@@ -241,7 +241,7 @@ export class Viewer {
       const length = a.distanceTo(c);
       const m = new THREE.Mesh(new THREE.CylinderGeometry(4, 4, length, 8), chainRefMat);
       m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), c.clone().sub(a).normalize());
-      m.position.copy(a).add(c).multiplyScalar(0.5);
+      m.position.copy(a).add(c).multiplyScalar(0.5); m.userData.chain = true;
       this.fix.add(m);
     }
     // the shadow reaches over the whole model: up to 2.5 m from the middle as it was, larger buildings a wider light
@@ -285,6 +285,12 @@ export class Viewer {
     this.fix.visible = this.showFix && f === 0;
     this.renderer.shadowMap.needsUpdate = true;
     this.render();
+  }
+
+  /** The meshes of the model as it is put together, without screws and bolts, for augmented reality (app/common/arstage.js). */
+  shown() {
+    const parts = this.model.children.map((g) => ({ geometry: g.children[0].geometry, material: g.children[0].material }));
+    return [...parts, ...this.fix.children.filter((m) => m.userData.chain).map((m) => { m.updateMatrix(); return { geometry: m.geometry, material: m.material, matrix: m.matrix }; })];
   }
 
   setFastening(on) { this.showFix = on; this.setExplode(this.explode); }

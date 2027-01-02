@@ -16,7 +16,7 @@ const FILES = [
   ['three/build/three.module.js', 'three/three.module.js'],
   ['three/build/three.core.js', 'three/three.core.js'],
   ['three/LICENSE', 'three/LICENSE'],
-  ...['controls/OrbitControls.js', 'exporters/GLTFExporter.js', 'exporters/OBJExporter.js'].map((f) => /** @type {[string, string]} */ ([`three/examples/jsm/${f}`, `three/addons/${f}`])),
+  ...['controls/OrbitControls.js', 'exporters/GLTFExporter.js', 'exporters/OBJExporter.js', 'exporters/USDZExporter.js', 'libs/fflate.module.js'].map((f) => /** @type {[string, string]} */ ([`three/examples/jsm/${f}`, `three/addons/${f}`])),
   // reading a receipt (app/stock/receiptScan.js): the smallest data, and the one build for browsers with SIMD (all since 2023)
   ...['tesseract.esm.min.js', 'worker.min.js'].map((f) => /** @type {[string, string]} */ ([`tesseract.js/dist/${f}`, `tesseract/${f}`])),
   ...['tesseract-core-simd-lstm.js', 'tesseract-core-simd-lstm.wasm'].map((f) => /** @type {[string, string]} */ ([`tesseract.js-core/${f}`, `tesseract/${f}`])),
