@@ -25,7 +25,7 @@ export function cloudProjects({ panel, choose, flush, shown }) {
     try { await choose(design, query, id); } finally { if (going === id) { going = null; cloud.changed(); } }
   }
   /** Of two files with one key (a copy made in Files) the oldest keeps it, on every device. @param {any} meta @param {{ id: string }} other a project here */
-  const first = (meta, other) => { const f = projects.file(other.id); return !f || f.gone || Number(meta?.id) <= Number(f.id); };
+  const first = (meta, other) => { const f = cloud.link(other.id); return !f || f.gone || Number(meta?.id) <= Number(f.id); };
   /** As a project of its own. @param {any} r */
   const alone = (r, /** @type {string} */ key) => { delete r.tasks; delete r.others; delete r.id; r.key = key; return r; };
   const room = (/** @type {boolean} */ ok) => { if (!ok) { panel.full(); throw new Error('This browser has no room left.'); } };
@@ -37,8 +37,7 @@ export function cloudProjects({ panel, choose, flush, shown }) {
       list: () => projects.list().map(({ id, name }) => ({ id, name })),
       take: (p, meta) => {
         const id = /** @type {string} */ (at()), r = fromFile(p, uid), other = projects.withKey(r.key, id), own = !!other && !first(meta, other);
-        if (own) alone(r, projects.keyOf(id));
-        else if (other) room(projects.put(other.id, alone(other, projects.newId())));
+        if (own) { const k = projects.keyOf(id); alone(r, k === r.key ? projects.newId() : k); } else if (other) cloud.within(other.id, () => room(projects.put(other.id, alone(other, projects.newId()))));
         room(projects.put(id, r)); panel.refresh(); return own;
       },
       add: (p, meta) => {
@@ -46,7 +45,7 @@ export function cloudProjects({ panel, choose, flush, shown }) {
         // the stock and the tasks belong to the one whose file this is; the other goes on as a project of its own
         if (own) alone(r, id);
         room(projects.put(id, { ...r, key: r.key ?? id }));
-        if (old && !own) room(projects.put(old.id, { ...alone(old, projects.newId()), name: projects.freeName(old.name, old.id) }));
+        if (old && !own) cloud.within(old.id, () => room(projects.put(old.id, { ...alone(old, projects.newId()), name: projects.freeName(old.name, old.id) })));
         open(id); return own;
       },
       // it leaves a file that is there: the stock and the tasks stay with that one
@@ -58,7 +57,7 @@ export function cloudProjects({ panel, choose, flush, shown }) {
 
   /** Before a project is deleted here: its file goes to the trash bin of Files. @param {string} id @returns {Promise<string>} why not; empty: it is gone */
   panel.away = (id) => cloud.queue(async () => {
-    const l = projects.file(id);
+    const l = cloud.link(id);
     if (!l || l.gone) return '';
     if (l.readonly) return t('You may look at this project, but not delete it.');
     try {
