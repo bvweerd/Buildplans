@@ -43,7 +43,7 @@ jobs:
       matrix:
         include:
           # unit tests: reading share links, …
-          - { name: Unit tests, run: npm test }
+          - { name: Unit tests, run: npm test -- --test-reporter=spec --test-reporter-destination=stdout --test-reporter=./tools/testreport.mjs --test-reporter-destination=stdout }
           # every design × random settings: no exceptions, no check errors, defaults without red messages
           - { name: Check all designs, run: npm run check }
           # every design equal to tools/snapshot.json (a deliberate change: npm run snapshot -- --update)
