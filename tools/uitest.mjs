@@ -790,6 +790,13 @@ test('in Nextcloud: every project a file, news from another device, both changed
   await c.until(async () => await c.cloud.getAttribute('data-state') === 'saved', 'saved'); await u.page.locator('[data-do=delete]').click(); await c.until(() => c.names().length === 1, 'the file is gone too');
   await u.page.locator('#noticeDialog').getByRole('button', { name: u.t('Undo') }).click(); await c.until(() => c.names().includes('Short one.buildplans.json'), 'back');
 });
+test('in Nextcloud: mine goes on as a new file with a stock and tasks of its own', async (u) => {
+  const c = await inNextcloud(u); await u.open('#stool'); await saveAs(u, 'Stool'); await u.page.keyboard.press('Escape'); await c.state('saved');
+  c.other('Stool.buildplans.json', (p) => ({ ...p, saved: p.saved + 1, tasks: { bo: 'his' }, link: '#stool?v=2&width=420' }));
+  await u.fill('Width', 400); await c.box.locator('button[value=new]').click(); await c.until(() => c.names().length === 2, 'two files'); await c.state('saved');
+  const [mine, theirs] = ['Stool (2).buildplans.json', 'Stool.buildplans.json'].map((x) => c.read(x));
+  assert.match(theirs.link, /width=420/); assert.match(mine.link, /width=400/); assert.notEqual(mine.key, theirs.key); assert.equal(mine.tasks, undefined); assert.equal(mine.name, 'Stool (2)');
+}, { sizes: ['desktop'] });
 test('in Nextcloud: the stock in a file of its own, and a new device opens the last project', async (u) => {
   const c = await inNextcloud(u); await u.open('#stool'); await saveAs(u, 'Stool'); await u.page.keyboard.press('Escape'); await c.state('saved');
   await u.page.locator('#stockBlock summary').click(); await u.page.locator('#stock').fill('45x95 2400'); await u.page.locator('#stock').press('Tab');
