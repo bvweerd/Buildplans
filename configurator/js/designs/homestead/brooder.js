@@ -14,7 +14,7 @@ export default {
     boxBoards(), finishParameter('none'),
   ],
   groups: () => ['planed', 'panel', 'structural'],
-  fixMat: () => 'galvanised',
+  fixMat: () => 'hotDipGalvanised',     // works in a damp barn or in moist air
   build(p, b) {
     // 0.05 m² per chick up to six weeks, length to depth 1.6
     const m2 = Math.max(0.4, p.chicks * 0.05), D = Math.round(Math.sqrt(m2 / 1.6) * 100) * 10 + 42, L = Math.round((m2 * 1e6) / (D - 42) / 10) * 10 + 42, X = L / 2, Y = D / 2, A = axes(b);

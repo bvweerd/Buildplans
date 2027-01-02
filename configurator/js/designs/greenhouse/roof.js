@@ -248,8 +248,8 @@ export function clampLaths(c) {
     const c2 = cs[i], sg = right ? 1 : -1, y0 = right ? B : 0, top = zt(-(KL.tt + KLT)) - 2;   // up to the roof sheet
     b.block({ name: 'Spacer batten', section: KL.between, rip: 20, ripCuts: 1, min: [c2 - 10, y0, 0], max: [c2 + 10, y0 + sg * KL.tt, top] });
     b.block({ name: 'Clamping batten', section: KL.lath, min: [c2 - 22.5, y0 + sg * KL.tt, 0], max: [c2 + 22.5, y0 + sg * (KL.tt + KLT), top], remark: 'EPDM strip underneath' });
-    clampM += top / 1000;
-    for (let z = 150; z < top - 100; z += 450) b.screw({ pos: [c2, y0 + sg * (KL.tt + KLT), z], dir: [0, -sg, 0], through: KLT + KL.tt, receive: SD, insertion: 45, type: kskr(KLT + KL.tt + 45), label: 'clamping batten + spacer batten–stud' });
+    clampM += top / 1000;   // the top screw stays below the long screw of the rafter
+    for (let z = 150; z < top - 100; z += 450) b.screw({ pos: [c2, y0 + sg * (KL.tt + KLT), z > c.H - 95 ? c.H - 95 : z], dir: [0, -sg, 0], through: KLT + KL.tt, receive: SD, insertion: 45, type: kskr(KLT + KL.tt + 45), label: 'clamping batten + spacer batten–stud' });
   }
   b.article('sealStrip', Math.ceil((clampM * 2) / 6), `EPDM strip under the clamping battens (2 strips, ${clampM.toFixed(1)} m slat)`);
 }

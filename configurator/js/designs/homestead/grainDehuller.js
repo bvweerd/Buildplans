@@ -23,7 +23,7 @@ export default {
     finishParameter('none'),
   ],
   groups: () => ['planed', 'structural'],
-  fixMat: () => 'galvanised',
+  fixMat: () => 'hotDipGalvanised',     // works in a damp barn or in moist air
   build(p, b) {
     const zc = p.clear - LOW, A = axes(b, { o: [0, 0, zc] }), g = p.grain === 'spelt' ? ROTOR.spelt : ROTOR.oats;
     stand(b, A, zc);

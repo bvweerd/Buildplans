@@ -190,8 +190,8 @@ function facadeFrame(b, k, { g, xg, xm }) {
       // first a place where at least 20 mm of the screw is in arch or purlin
       const seeks = () => {
         for (const nn of deep ? [38, 43, 48] : [38, 28, 48]) {
-          for (const dz of [40, 32, 50, 25, 60, 18]) for (const [a, c] of [[0.45, 0.89], [0.7, 0.71], [0.6, 0.8], [0.8, 0.6], [0.3, 0.95], [0.1, 0.99]]) {
-            const p0 = [xm, yy, zt - dz], q = norm([0, d * a, c]);
+          for (const dz of [40, 32, 50, 25, 60, 18]) for (const [a, c] of [[0.45, 0.89], [0.7, 0.71], [0.6, 0.8], [0.8, 0.6], [0.3, 0.95], [0.1, 0.99]]) for (const dx of [d * 8, 0]) {   // the screws from both sides pass each other
+            const p0 = [xm + dx, yy, zt - dz], q = norm([0, d * a, c]);
             if (fits(p0, q, nn)) { pos = p0; dir = q; n = nn; return true; }
           }
           // no room from the side face (partly under a purlin, steep foot): at an angle from the inside of the stud

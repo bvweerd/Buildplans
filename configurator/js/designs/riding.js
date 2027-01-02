@@ -17,7 +17,7 @@ const saddleRack = {
     finishParameter('furnitureOil'),
   ],
   groups: () => ['structural', 'planed'],
-  fixMat: () => 'galvanised',
+  fixMat: () => 'hotDipGalvanised',
   build(p, b) {
     const two = p.saddles === '2', L = p.length, zs = two ? [760, 1480] : [900], X = 260, Y = L / 2, A = axes(b), H = zs.at(-1);
     // two end frames of upright legs on feet, 45 mm thick, in the plane x–z

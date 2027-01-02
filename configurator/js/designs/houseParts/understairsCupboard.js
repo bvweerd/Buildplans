@@ -178,7 +178,9 @@ function cupboard(c) {
     rearPosts.push(() => {
       A.block('Rear post', '45x45', [u, y1 - P, ZF], [u + P, y1, s(u)], { remark: 'stands on the floorboards, above the cross rail' });
       A.block('Upper cross rail', '45x70', [u, F, zc], [u + P, y1 - P, zc + F]);
-      pocket(A, { pos: [u + P, F + 25, zc + F / 2], dir: [0, -1, 0], label: 'upper cross rail–front post', through: 25, receiveThickness: F });
+      // halfway between the heights of the head rail's screws, which come into the same post from the side
+      const off = zc + F / 2 - (top(u + P + 25) - 65 - F / cos / 2), between = 10 - (((off % 20) + 20) % 20);
+      pocket(A, { pos: [u + P, F + 25, zc + F / 2 + between], dir: [0, -1, 0], label: 'upper cross rail–front post', through: 25, receiveThickness: F });
       pocket(A, { pos: [u + P, y1 - P - 25, zc + F / 2], dir: [0, 1, 0], label: 'upper cross rail–rear post', through: 25, receiveThickness: P });
       for (const du of [11, 34]) b.screw({ pos: A.p(u + du, y1 - P / 2, ZF + 25), dir: [0, 0, -1], through: 25, receive: R + ZB, insertion: 38, type: 'skewScrew', label: 'rear post–floorboard and cross rail (pocket hole)' });
       A.hole([u + P / 2, y1 - P, s(u) - 150], [0, 1, 0], { d: 8, L: P, label: 'frame screw 7.5 × 100 through the rear post into the wall, packed out' });

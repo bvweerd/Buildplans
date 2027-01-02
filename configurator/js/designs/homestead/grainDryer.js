@@ -27,7 +27,7 @@ export default {
     boxBoards(), finishParameter('none'),
   ],
   groups: () => ['planed', 'panel', 'structural'],
-  fixMat: () => 'galvanised',
+  fixMat: () => 'hotDipGalvanised',     // works in a damp barn or in moist air
   build(p, b) {
     const { t: T, w } = parseSize(p.board), A = axes(b), yi = Y - T, long = p.batch / BULK / ((2 * yi / 1000) * (DEPTH / 1000)) * 1000, X = Math.ceil((long / 2 + T) / 5) * 5, xi = X - T;
     const mid = Math.max(1, Math.ceil((2 * xi) / 480) - 1), H = AIR + SLAT + DEPTH + HEAD;

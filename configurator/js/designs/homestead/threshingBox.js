@@ -12,7 +12,7 @@ export default {
     boxBoards(), finishParameter('none'),
   ],
   groups: () => ['planed', 'panel', 'structural'],
-  fixMat: () => 'galvanised',
+  fixMat: () => 'hotDipGalvanised',     // works in a damp barn or in moist air
   build(p, b) {
     const X = p.length / 2, Y = p.width / 2, A = axes(b), H = 236;
     b.begin('Box', 'boards screwed from the inside through the corner posts, bottom from below', { turned: true });

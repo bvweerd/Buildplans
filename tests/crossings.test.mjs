@@ -2,10 +2,18 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { screwClashes, spreadScrews } from '../configurator/js/analysis/spread.js';
-import { designs, runDesign, search } from '../tools/lib.mjs';
+import { designs, random, rng, runDesign, search } from '../tools/lib.mjs';
 
 test('no two screws meet, in any design', () => {
   const wrong = designs.flatMap((o) => { const { model } = runDesign(o, {}); return model ? screwClashes(model).map(([f, g]) => `${o.id}: ${f.label} × ${g.label}`) : []; });
+  assert.deepEqual([...new Set(wrong)], []);
+});
+
+test('nor at the small and large sizes where that once happened', () => {
+  const wrong = ['stool', 'bathroomStool', 'workshopStool', 'wardrobe', 'greenhouse', 'breakfastNook', 'duckHouse', 'homeBar', 'polytunnel', 'diningTable', 'skiWaxBench', 'understairsCupboard'].flatMap((id) => {
+    const o = search(id);
+    return [7, 23].flatMap((seed) => { const r = rng(seed); return Array.from({ length: 6 }, () => random(o, r)); }).flatMap((p) => { const { model } = runDesign(o, p); return model && !model.aborted ? screwClashes(model).map(([f, g]) => `${id}: ${f.label} × ${g.label}`) : []; });
+  });
   assert.deepEqual([...new Set(wrong)], []);
 });
 

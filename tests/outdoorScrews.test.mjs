@@ -4,8 +4,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { cat, designs, runDesign, search } from '../tools/lib.mjs';
 
-/** Stand in an unheated, damp building: to be treated as outdoors. */
-const DAMP = ['horseStable', 'poultryTable'];
+/** Stand in an unheated, damp building or in moist air: to be treated as outdoors. */
+const DAMP = ['horseStable', 'poultryTable', 'threshingBox', 'winnower', 'threshingMachine', 'grainDryer', 'rootCutter', 'grainDehuller', 'brooder', 'incubator', 'saddleRack'];
 
 test('outdoors every fastening is stainless or hot-dip galvanised', () => {
   const wrong = new Map();

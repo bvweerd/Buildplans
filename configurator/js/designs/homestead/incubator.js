@@ -17,7 +17,7 @@ export default {
     boxBoards(), finishParameter('none'),
   ],
   groups: () => ['planed', 'structural', 'panel'],
-  fixMat: () => 'galvanised',
+  fixMat: () => 'hotDipGalvanised',     // works in a damp barn or in moist air
   build(p, b) {
     const n = p.rows * p.perRow, T = parseSize(p.board).t, gridL = p.perRow * EGG + 40, gridW = p.rows * ROW + 15;
     // inside: the grid, beside it room for heater and fan; the posts stand in the insulation

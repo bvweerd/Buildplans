@@ -9,6 +9,8 @@ import { runsInto } from './verify.js';
 const CORE = 0.7, CELL = 80, STEP = 25;
 /** How far a screw may move, in mm, and how far it then stays from the edges of its parts and from the other screws. */
 const SHIFTS = [4, 5, 6, 7, 8, 10, 12, 14, 17, 20, 24, 28], EDGE = 6, ROOM = 1;
+/** When neither screw of a pair finds such a place: a little closer to an edge or to another screw. */
+const TIGHT = { shifts: SHIFTS, edge: 3, room: 0.3 }, NORMAL = { shifts: SHIFTS, edge: EDGE, room: ROOM };
 /** Behind the head this stays as free as it was (a bit and a short drill). */
 const BEHIND = [3, 25, 70];
 
@@ -60,21 +62,21 @@ export function spreadScrews(model) {
   const holes = shaftIndex((model.holes ?? []).map((/** @type {any} */ h) => ({ ...h, L: h.L || 1 })));
   let moved = 0;
   /** Nearest free place of f: { f, pos, cost }; null when there is none. */
-  const place = (/** @type {any} */ f) => {
+  const place = (/** @type {any} */ f, { shifts, edge: margin, room } = NORMAL) => {
     const owners = [...new Set(Array.from({ length: Math.ceil(f.L / 4) }, (_, i) => idx.at(at(f.pos, f, 1 + i * 4), -0.2)))].filter(Boolean);
     const head = idx.at(at(f.pos, f, 1)), recv = idx.at(at(f.pos, f, f.L - 1), 0.6);
     if (!head || !recv) return null;
     const sides = /** @type {any[]} */ ([head.U, head.V, head.n, recv.U, recv.V, recv.n]).filter((a, i, l) => Math.abs(dot(a, f.dir)) < 0.35 && l.findIndex((c) => Math.abs(dot(c, a)) > 0.99) === i);
     const near = [...index.near(f)], bores = [...holes.near(f)], covered = BEHIND.map((k) => idx.somewhere(at(f.pos, f, -k), -0.5));
-    const edge = (/** @type {any} */ d, /** @type {any} */ p, /** @type {any} */ a) => { let k = 0; while (k < EDGE && inside(d, add(p, mul(a, k + 1)), 0)) k++; return k; };
+    const edge = (/** @type {any} */ d, /** @type {any} */ p, /** @type {any} */ a) => { let k = 0; while (k < margin && inside(d, add(p, mul(a, k + 1)), 0)) k++; return k; };
     // only what lies within reach of the largest shift; the questions that fail most often first
-    const reach = (/** @type {any} */ o) => distance(f, o) < SHIFTS[SHIFTS.length - 1] + (f.d + o.d) / 2 + 2 * ROOM, shafts = near.filter(reach), drilled = bores.filter(reach);
+    const reach = (/** @type {any} */ o) => distance(f, o) < shifts[shifts.length - 1] + (f.d + o.d) / 2 + 2 * room, shafts = near.filter(reach), drilled = bores.filter(reach);
     const others = partsAlong(idx, f).filter((d) => !owners.includes(d));
     const spots = sides.flatMap((o) => [o, mul(o, -1)]).flatMap((a) => /** @type {[any, number][]} */ ([[head, 1], [recv, f.L - 1]]).map(([d, k]) => ({ a, d, k, was: edge(d, at(f.pos, f, k), a) })));
     const fits = (/** @type {any} */ pos) => {
       const g = { ...f, pos };
-      for (const o of shafts) if (distance(g, o) < (f.d + o.d) / 2 + ROOM) return false;
-      for (const h of drilled) if (runsInto(g, h) > -ROOM) return false;
+      for (const o of shafts) if (distance(g, o) < (f.d + o.d) / 2 + room) return false;
+      for (const h of drilled) if (runsInto(g, h) > -room) return false;
       for (const { a, d, k, was } of spots) if (was && !inside(d, add(at(pos, f, k), mul(a, was)), 0)) return false;
       for (const { a, d, k, was } of spots) if (edge(d, at(pos, f, k), a) < was) return false;
       for (let k = 2; k < f.L - 1; k += 3) { const p = at(pos, f, k); if (!owners.some((d) => inside(d, p, 0.3)) || others.some((x) => inside(x, p, -0.5))) return false; }
@@ -83,12 +85,12 @@ export function spreadScrews(model) {
     // a head in sight stays in its row when the other screw can go
     const stay = head.visible || f.type === 'deckScrew' || /cladding|boarding|in line/.test(f.label ?? '') ? 30 : 0, middle = (/** @type {any} */ a) => dot(sub(/** @type {any} */ (head.origin ?? f.pos), f.pos), a);
     const ways = sides.flatMap((a) => (middle(a) < 0 ? [mul(a, -1), a] : [a, mul(a, -1)])), slant = ways.flatMap((a, i) => ways.slice(i + 1).filter((c) => Math.abs(dot(a, c)) < 0.3).map((c) => mul(add(a, c), 0.7)));
-    for (const d of SHIFTS) for (const a of [...ways, ...slant]) { const pos = add(f.pos, mul(a, d)); if (fits(pos)) return { f, pos, cost: d + stay }; }
+    for (const d of shifts) for (const a of [...ways, ...slant]) { const pos = add(f.pos, mul(a, d)); if (fits(pos)) return { f, pos, cost: d + stay }; }
     return null;
   };
   for (let turn = 0, left = pairs; turn < 3 && left.length; turn++, left = left.filter(([f, g]) => meets(f, g))) for (const [f, g] of left) {
     if (!meets(f, g)) continue;                              // solved by an earlier move
-    const best = [place(f), place(g)].filter((x) => x !== null).sort((x, y) => x.cost - y.cost)[0];
+    const best = [NORMAL, TIGHT].reduce((/** @type {any} */ found, how) => found ?? [place(f, how), place(g, how)].filter((x) => x !== null).sort((x, y) => x.cost - y.cost)[0], undefined);
     if (!best) continue;
     best.f.pos = best.pos; best.f.spread = true; index.moved(best.f); moved++;
   }

@@ -15,7 +15,7 @@ export default {
     boxBoards(), finishParameter('none'),
   ],
   groups: () => ['planed', 'panel', 'structural'],
-  fixMat: () => 'galvanised',
+  fixMat: () => 'hotDipGalvanised',     // works in a damp barn or in moist air
   build(p, b) {
     const size = p.board, { t: T, w } = parseSize(size), X = p.length / 2, Y = W / 2 + T, A = axes(b), H = 354, z0 = p.height, uh = -X + 330;   // uh: middle of the slot
     b.begin('Channel', 'two long sides on four legs, open at both ends; the fan blows in on the left');

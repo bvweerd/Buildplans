@@ -196,6 +196,10 @@ function crossPositions(b, p, P, top, xo) {
   return Array.from({ length: fields - 1 }, (_, i) => -xo + ((i + 1) * 2 * xo) / fields);
 }
 
+/** An apron so low that only a sliver of corner block would fit under the corner cleat: the blocks are as high as the apron then, and the
+ * cleats lie between them. @param {number} w height of the apron @param {{ h: number }} HB the corner cleat */
+const lowApron = (w, HB) => w - HB.h < 20;
+
 /**
  * The corner cleats under the top, made with it: on the bench they are screwed to it from below, then the underframe goes into this ring
  * and the cleats are screwed sideways to the aprons. (Once they are on the aprons, the corner blocks are in the way of the drill.)
@@ -205,6 +209,7 @@ function topCleats(p, b, preset, k) {
   const { top, outside, clear, lx, ly, px, tt, tz: t, hp: z, xo, yo, crossX } = k, A = axes(b, {}), bRects = [];
   const recess = k.recess, what = `${preset.sitting ? 'seat' : 'top'}–corner cleat (from below)`;
   const HB = outside ? CORNER_CLEAT.outside : CORNER_CLEAT.inside, dS = 0.22 * 60, yIn0 = yo - recess - t, xIn0 = xo - recess - t;
+  const low = lowApron(k.wz, HB), corner = low && !k.brackets && !k.dowels ? 45 : clear, beside = low ? 45 : 0;
   const hit = (x, y) => top.type !== 'boards' || top.boards.some((q) => { const v = top.direction === 'length' ? y : x; return v >= q.a0 + 5 && v <= q.a1 - 5; });
   const series = (half, cross) => {
     const m = half - 20;
@@ -224,7 +229,7 @@ function topCleats(p, b, preset, k) {
     const yIn = s * yIn0, xIn = s * xIn0;
     if (lx >= 40) {
       // in pieces when cross rails stand between the long aprons
-      const cuts = [-lx / 2 + clear, ...crossX.flatMap((c) => [c - t / 2, c + t / 2]), lx / 2 - clear];
+      const cuts = [-lx / 2 + corner, ...crossX.flatMap((c) => [c - t / 2, c + t / 2 + beside]), lx / 2 - corner];
       for (let i = 0; i < cuts.length; i += 2) {
         const u0 = cuts[i], u1 = cuts[i + 1], mid = (u0 + u1) / 2;
         if (u1 - u0 < 40) continue;
@@ -235,7 +240,7 @@ function topCleats(p, b, preset, k) {
       }
     }
     // the short cleat stops against the long cleats when those reach over the short apron (thin leg)
-    const hy = Math.min(ly / 2 - clear, px < recess + t + HB.b ? yIn0 - HB.b : ly / 2);
+    const hy = Math.min(ly / 2 - corner, px < recess + t + HB.b ? yIn0 - HB.b : ly / 2);
     // a narrow side with two corner blocks: no room for a screwdriver between them, and the boards already lie on the long cleats
     const narrow = !k.brackets && !k.dowels && 2 * hy < 130 && top.type === 'boards' && top.direction === 'length';
     if (2 * hy >= 40 && !narrow) {
@@ -246,7 +251,7 @@ function topCleats(p, b, preset, k) {
     }
   }
   for (const c of crossX) {
-    const x = c + t / 2, hy = yIn0 - HB.b;
+    const x = c + t / 2, hy = yIn0 - Math.max(HB.b, beside);
     const cleat = cornerCleat(axes(b, { u: [0, 1, 0], v: [1, 0, 0] }), { name: 'Cross rail corner cleat', u0: -hy, u1: hy, v: x, side: 1, z, outside, receive: t, label: 'corner cleat–cross rail (+ glue)' });
     bRects.push([[x, -hy], [x + HB.b, hy]]);
     for (const q of top.boards) {
@@ -264,8 +269,9 @@ function crossRails(p, b, k) {
   const HB = outside ? CORNER_CLEAT.outside : CORNER_CLEAT.inside, A = axes(b, {}), yIn = yo - recess - tz, z0 = hp - wz;
   for (const c of crossX) {
     b.block({ name: 'Cross rail', section: p.apron, min: [c - tz / 2, -yIn, z0], max: [c + tz / 2, yIn, hp], remark: 'corner blocks at the ends + corner cleat under the boards (glue and screw)' });
-    const x = c + tz / 2;
-    for (const s of [1, -1]) cornerBlock(A, { from: [x, s * (yIn - 45), z0], to: [x + 45, s * yIn, hp - HB.h], targets: [{ dir: [0, s, 0], thickness: tz, label: 'block–apron' }, { dir: [-1, 0, 0], thickness: tz, label: 'block–cross rail' }] });
+    // in a low block the screws in two directions pass above each other
+    const x = c + tz / 2, low = lowApron(wz, HB), aside = low ? 8 : 0;
+    for (const s of [1, -1]) cornerBlock(A, { from: [x, s * (yIn - 45), z0], to: [x + 45, s * yIn, hp - (low ? 0 : HB.h)], targets: [{ dir: [0, s, 0], thickness: tz, label: 'block–apron', aside }, { dir: [-1, 0, 0], thickness: tz, label: 'block–cross rail', aside: -aside }] });
   }
 }
 
@@ -305,7 +311,7 @@ function connections(p, b, preset, k) {
       else blockScrews(A, { from, to, targets: [toApron] });
     };
     // under the top the corner cleats run from leg to leg; the corner blocks end below them
-    const HB = outside ? CORNER_CLEAT.outside : CORNER_CLEAT.inside, zk = z0 + w - (withTop ? HB.h : 0);
+    const HB = outside ? CORNER_CLEAT.outside : CORNER_CLEAT.inside, zk = z0 + w - (withTop && !lowApron(w, HB) ? HB.h : 0);
     for (const s of what === 'long' ? [1, -1] : [what]) {
       const long = what === 'long';
       const y0 = s > 0 ? yo - recess - t : -yo + recess, x0 = s > 0 ? xo - recess - t : -xo + recess;

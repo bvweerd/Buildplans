@@ -20,7 +20,7 @@ export default {
     finishParameter('none'),
   ],
   groups: () => ['planed', 'structural'],
-  fixMat: () => 'galvanised',
+  fixMat: () => 'hotDipGalvanised',     // works in a damp barn or in moist air
   build(p, b) {
     if (p.system === 'lever') { leverCutter(p, b); return; }
     const A = axes(b, { u: [0, 1, 0], v: [-1, 0, 0] }), X = XI + T, Y = YI + T, z0 = p.clear, za = z0 + 232;

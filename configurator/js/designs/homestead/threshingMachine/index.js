@@ -38,7 +38,7 @@ export default {
     boxBoards(), finishParameter('none'),
   ],
   groups: (p) => ['structural', 'planed', 'panel', ...(p.drum === 'steel' ? ['steelFlat', 'steelRod', 'steelCut'] : [])],
-  fixMat: () => 'galvanised',
+  fixMat: () => 'hotDipGalvanised',     // works in a damp barn or in moist air
   build(p, b) {
     const steel = p.drum === 'steel', s = sizes(p), { t: T, w } = parseSize(p.board), k = { p, b, s, T, w, size: p.board, A: axes(b), round: (...a) => roundShape(b, .../** @type {[any, any, any, any, any, any, any]} */ (a)), cylinder: cylinderOn(b) };
     frame(k);

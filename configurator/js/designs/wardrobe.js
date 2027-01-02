@@ -59,7 +59,7 @@ function clothesRail(c, j) {
   for (const [x, s, onPost] of /** @type {[number, number, boolean][]} */ ([[a, -1, j === 0], [e - 21, 1, j === k - 1]])) {
     A.block('Rod batten', '21x95', [x, y0, zs - 95], [x + 21, yA, zs]);
     for (const dy of [-8, 8]) A.screw([s < 0 ? x : x + 21, ym + dy, zr], [-s, 0, 0], { through: 21, receive: 200, insertion: 39, type: 'woodScrew', label: 'rod batten–rod (from behind, + glue)' });
-    for (const y of onPost ? [(y0 + yv + pd) / 2, (ya - pd + yA) / 2] : [y0 + 60, yA - 60]) for (const dz of [-25, 25])
+    for (const y of onPost ? [(y0 + yv + pd) / 2, (ya - pd + yA) / 2] : [y0 + 69 + s * 9, yA - 69 - s * 9]) for (const dz of [-25, 25])
       A.screw([s > 0 ? x : x + 21, y, zs - 47.5 + dz], [s, 0, 0], { through: 21, receive: 45, insertion: 25, type: 'woodScrew', label: onPost ? 'rod batten–upright' : 'rod batten–divider' });
   }
   b.glue(1);
