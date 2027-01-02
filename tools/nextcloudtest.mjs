@@ -265,6 +265,7 @@ try {
     try { await x.run(async (user, options) => { const d = await Device.open(browser, user, options); open.push(d); return d; }); assert.deepEqual(open.flatMap((d) => d.bad), [], 'errors in the page'); }
     catch (e) { problem = e; failed++; for (const [i, d] of open.entries()) await d.page.screenshot({ path: path.join(OUT, `${x.name.replace(/\W+/g, '-').slice(0, 60)}-${i}.png`) }).catch(() => {}); }
     console.log(`${problem ? '✗' : '✓'} ${x.name} (${((Date.now() - t0) / 1000).toFixed(1)} s)${problem ? `\n    ${String(problem.stack ?? problem).split('\n').slice(0, 8).join('\n    ')}` : ''}`);
+    if (problem && process.env.GITHUB_ACTIONS) console.log(`::error title=${x.name.replace(/[,:]/g, ' ')}::${String(problem.stack ?? problem).slice(0, 2500).replaceAll('%', '%25').replaceAll('\n', '%0A')}`);   // on the page of the run
     for (const d of open) await d.context.close();
   }
   await browser.close();
