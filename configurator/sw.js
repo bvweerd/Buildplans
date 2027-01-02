@@ -29,7 +29,7 @@ const FILES = {
   'configurator/js/analysis/verify.js': '2badd8c527843f786bc2',
   'configurator/js/app/checklist.js': 'c26c777bec753861d658',
   'configurator/js/app/common/cloud.js': '1a8bdd5f0aac23c37ca4',
-  'configurator/js/app/common/cloudmenu.js': '8abf9a4726784ffd0310',
+  'configurator/js/app/common/cloudmenu.js': 'dcc169dd0a1a9df7b7b5',
   'configurator/js/app/common/cloudsync.js': 'cf3c35c5c963d16c1f4b',
   'configurator/js/app/common/direct.js': 'a6c7718cfd2ff62ff756',
   'configurator/js/app/common/host.js': 'df95cf68a6eccd274e87',
