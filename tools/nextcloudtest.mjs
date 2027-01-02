@@ -123,12 +123,13 @@ test('a copy from the public site is opened beside what is there', async (open) 
   await a.app.locator('#syncOpen').setInputFiles({ name: 'copy.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(file)) });
   await until(async () => names(await saved()).length === 2, 'both are a file'); assert.equal(await a.app.locator('#projectList img').count(), 0);
 });
-test('files of the app only for who is logged in, and no others', async (open) => {
+test('the page only for who is logged in, and of the files of the app only its data', async (open) => {
   const a = await open(), data = await a.frame().evaluate(() => JSON.parse(/** @type {any} */ (document.querySelector('meta[name=nextcloud]')).content).data);
   const get = (u) => a.context.request.get(SITE + u, { maxRedirects: 0 }).then((r) => r.status());
   assert.equal(await get(`${data}catalogue/timber_se.yaml`), 200); assert.equal(await get(`${data}configurator/i18n/nl.json`), 200);
   for (const u of ['configurator/i18n/../../../current', 'configurator/i18n/%2e%2e/%2e%2e/%2e%2e/%2e%2e/appinfo/info.xml', 'configurator/js/app/start.js', 'catalogue/..%2f..%2f..%2fcurrent.yaml']) assert.notEqual(await get(data + u), 200, u);
-  assert.notEqual((await fetch(`${SITE}${data}catalogue/timber_se.yaml`, { redirect: 'manual' })).status, 200, 'without a login');
+  // the data are as public as the repository, for the page in the app of a phone, which has no session; the pages themselves and the files of a person are not
+  for (const u of [new URL(a.frame().url()).pathname, '/index.php/apps/buildplans/', `/remote.php/dav/${files('anna')}/`]) assert.notEqual((await fetch(SITE + u, { redirect: 'manual' })).status, 200, `${u} without a login`);
   assert.match(await a.frame().evaluate(async () => { document.querySelector('#share').click(); await new Promise((ok) => setTimeout(ok, 300)); return document.querySelector('#share').textContent; }), /Cop/);
 });
 // ---------- the shopping list as tasks ----------
