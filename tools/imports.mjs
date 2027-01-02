@@ -40,7 +40,7 @@ export function closure(f) {
 /** Per design the file that exports it and needs the fewest modules (a family can be split over files). */
 export async function filesOfDesigns() {
   const best = new Map();
-  const files = fs.readdirSync(DESIGNS, { recursive: true, encoding: 'utf8' }).filter((f) => f.endsWith('.js') && !['index.js', 'list.js', 'load.js'].includes(f)).sort();
+  const files = fs.readdirSync(DESIGNS, { recursive: true, encoding: 'utf8' }).map((f) => f.split(path.sep).join('/')).filter((f) => f.endsWith('.js') && !['index.js', 'list.js', 'load.js'].includes(f)).sort();   // with /: one order on every computer
   for (const f of files.map((x) => path.join(DESIGNS, x))) {
     const size = closure(f).size;
     for (const o of Object.values(await import(pathToFileURL(f).href)).flat()) {

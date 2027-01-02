@@ -50,7 +50,8 @@ class Device {
     page.on('request', (r) => { const u = new URL(r.url()); if (u.protocol.startsWith('http') && u.host !== new URL(SITE).host) bad.push(`request to ${u.host}`); });
     const d = new Device(context, page, bad); await d.login(user);
     if (options.locale === 'nl-NL') {   // Nextcloud keeps the first language of a person, so it is chosen here
-      await d.app.locator('#language').selectOption('nl'); await until(async () => await d.frame().evaluate(() => document.documentElement.lang) === 'nl', 'Dutch'); await d.ready();
+      await d.frame().evaluate(() => { /** @type {any} */ (window).before = true; }); await d.app.locator('#language').selectOption('nl');
+      await until(() => d.frame().evaluate(() => !(/** @type {any} */ (window).before)), 'the page loads again'); await until(async () => await d.frame().evaluate(() => document.documentElement.lang) === 'nl', 'Dutch'); await d.ready();
     }
     return d;
   }
@@ -86,7 +87,7 @@ test('a project is a file, also on a second device; the open one follows', async
 });
 test('both change the same project: a question, and both versions stay', async (open) => {
   const a = await open(); await a.add('Table'); await a.state('saved'); const b = await open(); await b.state('saved');
-  await a.context.setOffline(true); await a.length(1500); await a.state('offline'); await b.length(1900); await b.state('saved');
+  await a.context.setOffline(true); await a.length(1500); await a.state('offline'); await b.length(1900); await until(async () => Object.values((await saved()).projects)[0].link.includes('length=1900'), 'the other length in the file');
   await a.context.setOffline(false); await a.look(); await a.app.locator('.cloud-box button[value=theirs]').click({ timeout: 60000 }); await until(async () => (await there()).length === 2, 'two files'); await a.state('saved');
   assert.deepEqual(Object.values((await saved()).projects).map((p) => p.link.match(/length=(\d+)/)[1]).sort(), ['1500', '1900']);
 });
@@ -103,7 +104,7 @@ test('the session ends: nothing is lost, and it goes on after logging in again',
   await until(() => a.app.locator('#notice').getByText('log in again').isVisible(), 'it says so');
   await a.page.screenshot({ path: path.join(OUT, 'login.png') });
   const tab = await a.context.newPage(); await tab.goto(`${SITE}/index.php/login`); await tab.fill('#user', UID.anna); await tab.fill('#password', PASS); await tab.keyboard.press('Enter'); await tab.waitForURL(/apps/);
-  await a.look(); await a.state('saved'); await until(async () => names(await saved()).length === 2, 'both in the file');
+  await a.page.reload(); await a.ready(); await a.state('saved'); await until(async () => names(await saved()).length === 2, 'both in the file');   // as the message says
 });
 test('another person in the same browser sees nothing of the first', async (open) => {
   const a = await open(); await a.add('Private'); await a.state('saved');
@@ -126,7 +127,7 @@ test('files of the app only for who is logged in, and no others', async (open) =
   const a = await open(), data = await a.frame().evaluate(() => JSON.parse(/** @type {any} */ (document.querySelector('meta[name=nextcloud]')).content).data);
   const get = (u) => a.context.request.get(SITE + u, { maxRedirects: 0 }).then((r) => r.status());
   assert.equal(await get(`${data}catalogue/timber_se.yaml`), 200); assert.equal(await get(`${data}configurator/i18n/nl.json`), 200);
-  for (const u of ['configurator/i18n/../../../current', 'configurator/i18n/%2e%2e/%2e%2e/%2e%2e/%2e%2e/appinfo/info.xml', 'configurator/index.html', 'catalogue/..%2f..%2f..%2fcurrent.yaml']) assert.notEqual(await get(data + u), 200, u);
+  for (const u of ['configurator/i18n/../../../current', 'configurator/i18n/%2e%2e/%2e%2e/%2e%2e/%2e%2e/appinfo/info.xml', 'configurator/js/app/start.js', 'catalogue/..%2f..%2f..%2fcurrent.yaml']) assert.notEqual(await get(data + u), 200, u);
   assert.notEqual((await fetch(`${SITE}${data}catalogue/timber_se.yaml`, { redirect: 'manual' })).status, 200, 'without a login');
   assert.match(await a.frame().evaluate(async () => { document.querySelector('#share').click(); await new Promise((ok) => setTimeout(ok, 300)); return document.querySelector('#share').textContent; }), /Cop/);
 });
@@ -194,12 +195,12 @@ test('tasks: made: what was bought stays ticked off; once more: the list opens a
     await a.look(); await a.app.locator('#notice').getByRole('button', { name: 'Put in the stock' }).click(); await a.app.locator('#bookBought').click(); await a.app.locator('#bookBought').waitFor({ state: 'detached' }); await d.locator('[data-do=close]').click(); await a.state('saved');
   };
   const items = async () => { const b = (await saved()).stock.bookings; return b.filter((x) => x.what === 'add').reduce((s, x) => s + x.in.length, 0); };
-  await buy(); const first = await items(), all = await tasks(); assert.ok(first > 5); assert.ok([...all.values()].every((x) => x.includes('STATUS:COMPLETED')));
+  await buy(); await until(async () => await items() > 5, 'what was bought is in the file'); const first = await items(), all = await tasks(); assert.ok([...all.values()].every((x) => x.includes('STATUS:COMPLETED')));
   await a.app.locator('#stockMade').click(); await a.app.locator('#bookBuilt').click(); await until(async () => (await saved()).stock.bookings.some((b) => b.what === 'built'), 'made');
   await a.page.keyboard.press('Escape'); await a.page.waitForTimeout(6000); assert.deepEqual(await tasks(), all, 'made: the tasks stay as they are');
   await a.app.locator('#tasksOpen').click(); await a.page.screenshot({ path: path.join(OUT, 'made.png') }); await a.app.locator('#tasksAgain').click(); await a.app.locator('#taskList').waitFor(); await d.locator('[data-do=close]').click();
   await until(async () => [...(await tasks()).values()].some((x) => x.includes('NEEDS-ACTION')), 'open again'); await a.state('saved');
-  const open2 = [...(await tasks()).values()].filter((x) => x.includes('NEEDS-ACTION')).length; await buy(); assert.equal(await items(), first + open2, 'every line of the second purchase is in the stock');
+  const open2 = [...(await tasks()).values()].filter((x) => x.includes('NEEDS-ACTION')).length; await buy(); await until(async () => await items() > first, 'the second purchase is in the file'); assert.equal(await items(), first + open2, 'every line of the second purchase is in the stock');
 });
 test('tasks: nothing double on a second device, also in another language; ticks go out', async (open) => {
   const a = await open(); await a.add('Table'); await a.state('saved'); await send(a); await a.state('saved');

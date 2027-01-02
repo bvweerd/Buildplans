@@ -62,6 +62,8 @@ test('two people in one browser do not see each other’s keys', () => {
 });
 
 // ---------- with a server ----------
+// newer versions of Node have the locks of a browser, which hold for the whole process: here every “device” is in the same one
+if (globalThis.navigator) Object.defineProperty(globalThis.navigator, 'locks', { configurable: true, value: undefined });
 function fakeStorage(start = {}) {
   const map = new Map(Object.entries(start));
   return /** @type {any} */ ({ full: false, get length() { return map.size; }, key: (i) => [...map.keys()][i] ?? null, getItem: (k) => map.get(k) ?? null, setItem(k, v) { if (this.full) throw new Error('full'); map.set(k, String(v)); }, removeItem: (k) => { map.delete(k); } });

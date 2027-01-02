@@ -14,9 +14,11 @@ import { WEB, DESIGNS, web, html, closure, filesOfDesigns } from './imports.mjs'
 
 const page = closure(path.join(WEB, 'js/app/start.js')), files = await filesOfDesigns();
 const inDesigns = (f) => path.relative(DESIGNS, f).split(path.sep).join('/');
-const sources = [...new Set(designs.map((o) => files.get(o).f))].sort();
+/** In one order on every computer: sorted with /, not with the separator of this one. */
+const sorted = (list) => [...new Set(list)].sort((a, b) => (web(a) < web(b) ? -1 : 1));
+const sources = sorted(designs.map((o) => files.get(o).f));
 const extra = new Map(sources.map((f) => [f, [...closure(f)].filter((x) => x !== f && !page.has(x))]));
-const modules = [...new Set([...extra.values()].flat())].sort();
+const modules = sorted([...extra.values()].flat());
 const list = `// Made by tools/register.mjs (npm run register) from index.js: do not edit.
 /** @typedef {{ id: string, name: string, sv?: string, category: string, file: string, welded?: boolean }} Entry */
 
