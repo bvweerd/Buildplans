@@ -1,0 +1,11 @@
+# The secret scan of CI with its own rules, except for one thing: sw.js lists every file with a hash of its content, and a file
+# called keyCabinet.js then looks like a key. Only lines of that form, and only in that file.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "the list of files in the service worker"
+condition = "AND"
+paths = ['''(^|/)sw\.js$''']
+regexTarget = "line"
+regexes = [''''[\w./-]+\.(js|mjs|json|css|html|jpg|png|svg|webmanifest)': '[0-9a-f]{20}',?''']
