@@ -1,13 +1,12 @@
 // The server around the page, in the session of the person who is logged in: requests with the token of that session, and the
-// file with projects and stock through WebDAV. Nothing is kept here: no password, no other server.
+// file with the stock through WebDAV. The projects are files of their own (cloudProjects.js). Nothing is kept here: no password, no other server.
 import { SourceError } from './sync.js';
-import { FILE_NAME } from './file.js';
 
 const FOLDER = 'Buildplans', TIMEOUT = 60000;
 /** A browser sends at most 64 kB on behalf of a page that closes. */
 const CLOSING = 60000;
 /** Where the file is, as a person reads it in Files. */
-export const PLACE = `${FOLDER}/${FILE_NAME}`;
+export const PLACE = `${FOLDER}/stock.json`;
 
 export class Server {
   /** @param {{ uid: string, dav: string, page?: { token: () => string, renew: string } }} host page: for the token of the session */
@@ -53,8 +52,8 @@ export class NextcloudFile {
   /** @param {Server} server */
   constructor(server) {
     this.server = server;
-    this.folder = `${server.host.dav}/files/${encodeURIComponent(server.host.uid)}/${FOLDER}`;
-    this.path = `${this.folder}/${FILE_NAME}`;
+    const own = `${server.host.dav}/files/${encodeURIComponent(server.host.uid)}/`;
+    this.folder = own + FOLDER; this.path = own + PLACE;
   }
 
   /** @param {string | null} rev */

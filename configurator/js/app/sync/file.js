@@ -1,5 +1,5 @@
-// The file with all projects and the stock: one JSON document that a person can read, in Nextcloud or in a folder that is
-// synchronised. What comes from outside is checked here; a file that is not right is never written over.
+// The file with all projects and the stock: one JSON document that a person can read, in a folder that is synchronised or as a copy.
+// In Nextcloud every project is a file of its own (projectFile.js), and this one holds only the stock. What comes from outside is checked here; a file that is not right is never written over.
 import { MAX_NAME, isTime } from '../projects.js';
 import { cleanBooking } from '../stock/items.js';
 
@@ -24,14 +24,14 @@ export const emptyDoc = () => ({ projects: {}, gone: {}, bookings: [] });
 export const isEmpty = (d) => !Object.keys(d.projects).length && !Object.keys(d.gone).length && !d.bookings.length;
 
 /** The names that every object has (“constructor”) are no ids. */
-const isId = (k) => /^[a-z0-9][\w-]{0,79}$/i.test(k) && !(k in Object.prototype);
+export const isId = (k) => /^[a-z0-9][\w-]{0,79}$/i.test(k) && !(k in Object.prototype);
 const object = (x) => { if (!x || typeof x !== 'object' || Array.isArray(x)) throw new FileError('damaged'); return Object.entries(x); };
 
 /** Can the file hold this project? @param {string} id @param {any} r */
 export const fits = (id, r) => isId(id) && typeof r?.name === 'string' && typeof r.link === 'string' && /^#[\w-]+/.test(r.link) && r.link.length <= MAX_LINK && isTime(r.made) && isTime(r.saved)
-  && (r.tasks === undefined || (typeof r.tasks === 'string' && r.tasks.length <= 200));
+  && (r.key === undefined || isId(r.key)) && (r.tasks === undefined || (typeof r.tasks === 'string' && r.tasks.length <= 200));
 /** @param {any} r @returns {Project} */
-const project = (r) => ({ name: r.name.slice(0, MAX_NAME), made: r.made, saved: r.saved, link: r.link, ...(r.tasks ? { tasks: r.tasks } : {}) });
+const project = (r) => ({ name: r.name.slice(0, MAX_NAME), made: r.made, saved: r.saved, link: r.link, ...(r.tasks ? { tasks: r.tasks } : {}), ...(r.key ? { key: r.key } : {}) });
 
 /** @param {string} text @returns {Doc} */
 export function readFile(text) {
@@ -47,8 +47,8 @@ export function readFile(text) {
 }
 
 const sorted = (o, each = (x) => x) => Object.fromEntries(Object.entries(o).sort(([a], [b]) => (a < b ? -1 : 1)).map(([id, x]) => [id, each(x)]));
-/** The same contents always give the same text. @param {Doc} doc */
-export const writeFile = ({ projects, gone, bookings }) => `${JSON.stringify({
-  app: 'buildplans', version: VERSION, projects: sorted(projects, project), gone: sorted(gone),
+/** The same contents always give the same text. @param {Doc} doc @param {boolean} [stock] only the stock */
+export const writeFile = ({ projects, gone, bookings }, stock = false) => `${JSON.stringify({
+  app: 'buildplans', version: VERSION, ...(!stock ? { projects: sorted(projects, project), gone: sorted(gone) } : {}),
   stock: { kind: 'buildplans.stock', version: 1, bookings: bookings.slice().sort((a, b) => a.at - b.at || (a.id < b.id ? -1 : 1)) },
 }, null, 1)}\n`;

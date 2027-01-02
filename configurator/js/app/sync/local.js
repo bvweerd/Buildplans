@@ -9,13 +9,13 @@ const KEY = 'buildplans.sync';
  */
 
 export class LocalCopy {
-  /** @param {import('../projects.js').Projects} projects @param {Stock | null} stock @param {(ids: string[]) => void} [changed] projects that came from the file */
+  /** @param {import('../projects.js').Projects | null} projects null: only the stock @param {Stock | null} stock @param {(ids: string[]) => void} [changed] projects that came from the file */
   constructor(projects, stock, changed = () => {}) { this.projects = projects; this.stock = stock; this.changed = changed; this.applying = false; }
 
   /** What the file can hold; something odd that an older version kept stays here. @returns {Doc} */
   read() {
     const doc = emptyDoc();
-    for (const { id, ...p } of this.projects.list()) if (fits(id, p)) doc.projects[id] = p;
+    for (const { id, ...p } of this.projects?.list() ?? []) if (fits(id, p)) doc.projects[id] = p;
     doc.bookings = this.stock?.exportData().bookings ?? [];
     return doc;
   }
@@ -25,7 +25,7 @@ export class LocalCopy {
     const ids = []; let room = true;
     this.applying = true;
     try {
-      for (const id of new Set([...Object.keys(from.projects), ...Object.keys(to.projects)])) {
+      for (const id of this.projects ? new Set([...Object.keys(from.projects), ...Object.keys(to.projects)]) : []) {
         const a = from.projects[id], b = to.projects[id];
         if (a && b && a.name === b.name && a.link === b.link && a.saved === b.saved && a.tasks === b.tasks) continue;
         if (b) room = this.projects.put(id, b) && room; else this.projects.remove(id);

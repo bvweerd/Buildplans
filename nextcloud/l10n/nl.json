@@ -1,6 +1,8 @@
 {
  "translations": {
-  "Building plans": "Bouwtekeningen"
+  "Building plans": "Bouwtekeningen",
+  "New building plan": "Nieuwe bouwtekening",
+  "Open in Building plans": "Openen in Bouwtekeningen"
  },
  "pluralForm": "nplurals=2; plural=(n != 1);"
 }

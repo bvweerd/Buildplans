@@ -7,8 +7,8 @@
 	<summary>Design wooden furniture and outbuildings in your own size, with drawings, a cut list and a shopping list</summary>
 	<summary lang="nl">Ontwerp houten meubels en bijgebouwen op eigen maat, met tekeningen, zaaglijst en boodschappenlijst</summary>
 	<summary lang="sv">Rita trämöbler och uthus i egna mått, med ritningar, kaplista och inköpslista</summary>
-	<description>Choose a design, change the sizes in 3D and print the working drawings and instructions. Your projects and your stock of wood and screws are one file in your own Nextcloud; the shopping list can go to your tasks.</description>
-	<version>1.0.0</version>
+	<description>Choose a design, change the sizes in 3D and print the working drawings and instructions. Every project is a file in your own Nextcloud, and so is your stock of wood and screws; the shopping list can go to your tasks.</description>
+	<version>1.1.0</version>
 	<author>bvweerd</author>
 	<namespace>Buildplans</namespace>
 	<category>organization</category>
@@ -17,6 +17,14 @@
 		<php min-version="8.3"/>
 		<nextcloud min-version="35" max-version="35"/>
 	</dependencies>
+	<repair-steps>
+		<post-migration>
+			<step>OCA\Buildplans\Direct\Known</step>
+		</post-migration>
+		<install>
+			<step>OCA\Buildplans\Direct\Known</step>
+		</install>
+	</repair-steps>
 	<navigations>
 		<navigation>
 			<name>Building plans</name>

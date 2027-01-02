@@ -18,6 +18,8 @@ const BOTH = Symbol('changed on both sides');
 /** The one value of a field when only one side changed it, else BOTH; the value can be undefined: taken away. @returns {any} */
 const field = (b, m, t) => (m === t || t === b ? m : m === b ? t : BOTH);
 
+const keyOf = (/** @type {Project} */ p) => (p.key ? { key: p.key } : {});
+const othersOf = (/** @type {Project} */ p) => (p.others ? { others: p.others } : {});
 const listOf = (/** @type {string | undefined} */ tasks) => (tasks ? { tasks } : {});
 /** A project that is there on both sides. @returns {{ one: Project, other?: Project }} other: has to stay beside it */
 function both(base, mine, theirs) {
@@ -25,8 +27,8 @@ function both(base, mine, theirs) {
   const list = field(base?.tasks, mine.tasks, theirs.tasks), tasks = listOf(list === BOTH ? mine.tasks : list);
   const made = Math.min(mine.made, theirs.made), saved = Math.max(mine.saved, theirs.saved);
   // another name on both sides is no reason for a second project: the last one counts
-  if (link !== BOTH) return { one: { name: name === BOTH ? (theirs.saved > mine.saved ? theirs : mine).name : name, made, saved, link, ...tasks } };
-  return { one: { name: mine.name, made: mine.made, saved: mine.saved, link: mine.link, ...tasks }, other: theirs };
+  if (link !== BOTH) return { one: { name: name === BOTH ? (theirs.saved > mine.saved ? theirs : mine).name : name, made, saved, link, ...tasks, ...othersOf(mine), ...keyOf(mine.key ? mine : theirs) } };
+  return { one: { name: mine.name, made: mine.made, saved: mine.saved, link: mine.link, ...tasks, ...othersOf(mine), ...keyOf(mine) }, other: theirs };
 }
 
 /**

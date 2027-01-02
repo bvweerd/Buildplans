@@ -2,7 +2,7 @@
 
 Parametric construction drawings and a web configurator for furniture and outbuildings in spruce (some on a welded
 steel frame), with the standard sizes of Swedish DIY stores (Byggmax, Bauhaus, Hornbach). Structure, model, languages and how to add a design:
-[docs/architecture.md](docs/architecture.md). All commands: [tools/README.md](tools/README.md). Ideas and open work:
+[docs/architecture.md](docs/architecture.md). All commands: [tools/README.md](tools/README.md). What holds for all four apps: [docs/shared.md](docs/shared.md). Ideas and open work:
 [docs/open-work.md](docs/open-work.md).
 
 Everything in the repository is English; the UI is also in Dutch and Swedish. **The English text is the key** in
@@ -49,7 +49,7 @@ same result (`configurator/js/app/migrate.js`, `tests/links.test.mjs`). Never ed
    Dutch and Swedish fit. Every assembly you make separately has its own drawing (`b.begin`/`b.end`).
 4. **Before every commit** a code review (below) and `npm run quick`: types, layers, translation, unit tests, and check, snapshot, manual and model texts
    for the designs the change touches (shared code: all of them). CI runs everything for every design; not through a pipe.
-   After a new or renamed design `npm run register`; after any change of timber `npm run timber`; when `tests/pages.test.mjs` says so `npm run pages`; after a UI change `npm run uitest`; after a
+   After a new or renamed design `npm run register`; after any change of timber `npm run timber`; when `tests/pages.test.mjs` says so `npm run pages`; after a UI change `npm run uitest`; as the last step after any change of the site `npm run offline`; after a
    change to the manual, steps or assemblies `npm run manualcheck`, also with `UI_LANG=nl` and `UI_LANG=sv`. At the defaults
    every red message and every yellow "adjusted" counts as a fault.
 5. **A deliberate design change**: first the code commit, then `npm run snapshot -- --update` in its own commit that names

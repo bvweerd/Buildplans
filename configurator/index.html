@@ -7,8 +7,11 @@
   <link rel="canonical" href="https://bvweerd.github.io/Buildplans/configurator/">
   <meta name="description" data-t-content content="Configure simple wooden furniture in Swedish standard timber sizes and get a 3D model, working drawings, a cut list, fasteners and costs.">
   <!-- everything comes from this site; the hash is that of the import map below (tools/vendor.mjs --check compares it) -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-RzUQrMfAx8U2bcmj7O0Spfcydt0jvYhJWdCnQLSZBwM='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' data: blob:; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-RzUQrMfAx8U2bcmj7O0Spfcydt0jvYhJWdCnQLSZBwM='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' data: blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
   <script type="importmap">
   {
     "imports": {
@@ -36,6 +39,7 @@
   <link rel="modulepreload" href="js/app/migrate.js">
   <link rel="modulepreload" href="js/app/params.js">
   <link rel="modulepreload" href="js/app/host.js">
+  <link rel="modulepreload" href="js/app/common/offline.js">
   <link rel="modulepreload" href="js/app/notice.js">
   <link rel="modulepreload" href="js/app/checklist.js">
   <link rel="modulepreload" href="js/app/projectPanel.js">
@@ -73,10 +77,14 @@
   <link rel="modulepreload" href="vendor/three/addons/exporters/OBJExporter.js">
   <link rel="modulepreload" href="js/app/stock/store.js">
   <link rel="modulepreload" href="js/app/names-v1.js">
+  <link rel="modulepreload" href="js/app/common/host.js">
+  <link rel="modulepreload" href="js/app/common/i18n.js">
   <link rel="modulepreload" href="js/app/ticks.js">
   <link rel="modulepreload" href="js/app/projects.js">
+  <link rel="modulepreload" href="js/app/common/shell.js">
   <link rel="modulepreload" href="js/app/sync/sync.js">
   <link rel="modulepreload" href="js/app/sync/local.js">
+  <link rel="modulepreload" href="js/app/sync/cloudProjects.js">
   <link rel="modulepreload" href="js/app/sync/nextcloud.js">
   <link rel="modulepreload" href="js/app/sync/diskFile.js">
   <link rel="modulepreload" href="js/app/sync/file.js">
@@ -104,7 +112,12 @@
   <link rel="modulepreload" href="js/core/strength.js">
   <link rel="modulepreload" href="vendor/three/three.core.js">
   <link rel="modulepreload" href="js/app/stock/items.js">
+  <link rel="modulepreload" href="js/app/common/cloudmenu.js">
+  <link rel="modulepreload" href="js/app/sync/projectFile.js">
   <link rel="modulepreload" href="js/analysis/leftover.js">
+  <link rel="modulepreload" href="js/app/common/cloud.js">
+  <link rel="modulepreload" href="js/app/common/cloudsync.js">
+  <link rel="modulepreload" href="js/app/common/direct.js">
   <!-- /modules -->
 </head>
 <body>

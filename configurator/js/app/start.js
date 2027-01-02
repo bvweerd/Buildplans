@@ -15,7 +15,8 @@ import { setCurrency, DEFAULT_VALUE_RATE } from '../currency.js';
 import { state, storage, openProject, readHash, writeHash } from './state.js';
 import { readSearch } from './migrate.js';
 import { readParams, writeParams } from './params.js';
-import { dataFile, onAddress, shareLink } from './host.js';
+import { dataFile, onAddress, page, shareLink } from './host.js';
+import { offline } from './common/offline.js';
 import { Notice } from './notice.js';
 import { Checklist } from './checklist.js';
 import { ProjectPanel } from './projectPanel.js';
@@ -306,7 +307,7 @@ async function start() {
   checklist = new Checklist(t, notice);
   const settings = (p) => { t.params = p; past.commit(p); past.end(); showUndo(); plan(); };
   projects = new ProjectPanel(t, { choose, change: settings, flush: flushLink, copyLink, checklist, notice });
-  const made = () => ({ key: projects.id ? `project:${projects.id}` : projects.link(), name: (projects.id && $('#projectName').textContent) || tl(t.design.name) });
+  const made = () => ({ key: projects.id ? `project:${projects.projects.keyOf(projects.id)}` : projects.link(), name: (projects.id && $('#projectName').textContent) || tl(t.design.name) });
   new StockDesk(t, { plan, flush: update, choose, notice, made });
   new StylePanel(t, { change: settings, storage, projects, notice });
   coupleTabs(); coupleUndo();
@@ -316,6 +317,7 @@ async function start() {
   if (server) tasks = new TaskPanel(t, { server, file: sync, panel: projects, checklist, notice });
   $('#status').addEventListener('click', toChecks);
   completeTexts(textsComplete);
+  const fresh = !page().location.hash;
   show(first, readParams(first, h.query), openProject());
   onAddress(() => { const x = readHash(); choose(x.id, x.query, openProject()); });   // writeHash() causes no hashchange
   $('#reset').addEventListener('click', () => { settings(defaultParams(t.design)); });
@@ -323,7 +325,10 @@ async function start() {
   coupleViewer();
   coupleDownloads(t, { makeDrawings: showDrawings });
   couplePrint();
-  sync.begin();
+  const say = (text, action) => notice.show('offline', text, action ? [{ label: action[0], run: action[1] }] : []);
+  // the settings are in the address too: only what this browser refuses to save in a project would be gone
+  offline({ say, keep: () => { flushLink(); return !projects.id || projects.keep(); } }).catch((e) => console.warn('offline', e));
+  sync.begin({ choose, flush: flushLink, fresh });
 }
 
 start();

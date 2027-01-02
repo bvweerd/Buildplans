@@ -1,4 +1,4 @@
-// Projects and stock on several devices: what both changed is joined, nothing is lost and nothing is written over silently.
+// Projects and stock on several devices, in one file (in Nextcloud only the stock; cloudProjects.test.mjs has the projects there): what both changed is joined, nothing is lost and nothing is written over silently.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { Projects } from '../configurator/js/app/projects.js';
@@ -78,7 +78,7 @@ function device(dav, token = 'good') {
   const sync = new Sync({ source: new NextcloudFile(server), local: new LocalCopy(projects, stock), memory: memoryIn(store), show: (s) => seen.push(s) });
   return { store, projects, stock, sync, seen, list: () => projects.list().map((x) => `${x.name} ${x.link.split('=').pop()}`).sort() };
 }
-const FILE = '/dav/files/anna/Buildplans/buildplans.json';
+const FILE = '/dav/files/anna/Buildplans/stock.json';
 /** @param {(dav: any, make: (token?: string) => ReturnType<typeof device>) => Promise<void>} run */
 const withServer = (run) => async () => {
   const dav = await startWebdav(), made = [];
@@ -91,7 +91,7 @@ test('the file is made at the first project, and brings everything to a second d
   a.projects.add('Stool', '#stool?v=2&height=450'); a.stock.add('b1'); await a.sync.run();
   assert.equal(readFile(dav.files.get(FILE)).bookings.length, 1);
   await b.sync.run(); assert.deepEqual(b.list(), ['Stool 450']); assert.deepEqual(b.stock.ids(), ['b1']);
-  dav.seen.length = 0; await b.sync.run(); assert.deepEqual(dav.seen, ['GET buildplans.json'], 'nothing new: nothing written');
+  dav.seen.length = 0; await b.sync.run(); assert.deepEqual(dav.seen, ['GET stock.json'], 'nothing new: nothing written');
   b.projects.remove(b.projects.list()[0].id); await b.sync.run(); await a.sync.run(); assert.deepEqual(a.list(), []);
 }));
 test('somebody else writes between reading and writing: read again and joined', withServer(async (dav, make) => {
@@ -196,7 +196,7 @@ test('names of our own language and impossible times do not get in', () => {
 });
 test('somebody else logged in: not “the file is gone”', withServer(async (dav, make) => {
   const a = make(); a.projects.add('A', '#stool?h=1'); await a.sync.run(); dav.set.uid = 'bo'; dav.seen.length = 0;
-  await a.sync.run(); assert.equal(a.sync.status, 'login'); assert.deepEqual(dav.seen, ['GET buildplans.json'], 'nothing is tried in the name of somebody else');
+  await a.sync.run(); assert.equal(a.sync.status, 'login'); assert.deepEqual(dav.seen, ['GET stock.json'], 'nothing is tried in the name of somebody else');
   dav.set.uid = 'anna'; await a.sync.run(); assert.equal(a.sync.status, 'saved');
 }));
 test('a third version of the same project gets a place too', () => {
@@ -265,4 +265,13 @@ test('the page leaves the screen: what waits is saved at once', withServer(async
     dav.seen.length = 0; g.document.dispatchEvent(new Event('visibilitychange')); await a.sync.chain; assert.deepEqual(dav.seen, [], 'nothing waits: nothing asked');
     a.sync.stop();
   } finally { [g.document, g.window] = old; }
+}));
+test('in Nextcloud: a file with only the stock, and the projects of this browser stay out of it', withServer(async (dav, make) => {
+  const a = make(), b = make();
+  for (const d of [a, b]) { d.sync.stop(); d.sync = new Sync({ source: d.sync.source, local: new LocalCopy(null, d.stock), memory: memoryIn(d.store), show() {}, stock: true }); }
+  a.projects.add('Mine', '#stool?h=1'); a.stock.add('b1'); await a.sync.run();
+  assert.deepEqual(Object.keys(JSON.parse(dav.files.get(FILE))), ['app', 'version', 'stock']);
+  b.projects.add('Other', '#stool?h=2'); b.stock.add('b2'); await b.sync.run(); await a.sync.run();
+  assert.deepEqual(a.stock.ids(), ['b1', 'b2']); assert.deepEqual(a.list(), ['Mine 1']); assert.deepEqual(b.list(), ['Other 2']);
+  dav.seen.length = 0; await a.sync.run(); assert.deepEqual(dav.seen, ['GET stock.json']);
 }));

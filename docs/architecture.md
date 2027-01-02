@@ -109,8 +109,11 @@ does not protect it. `/galerij/` redirects to `/gallery/`.
   the list". `app/checklist.js` shows it.
 - `app/host.js` knows where the page runs: on its own site, or in a frame inside Nextcloud (`docs/nextcloud.md`). Addresses of files, the
   window with the address bar and the browser storage (per user) come from there.
-- `app/sync/` keeps projects and stock in one file besides the browser: in Nextcloud by itself, on the public site in a file
-  somebody chooses. `merge.js` joins what two devices did, without writing anything over.
+- `app/sync/` keeps projects and stock outside the browser too. In Nextcloud every project is a file: `projectFile.js` says what is in it,
+  `cloudProjects.js` connects the projects to `app/common/`, which every app shares ([shared.md](shared.md)). The stock is one file, and so is everything
+  on the public site when somebody chooses a file there: `merge.js` joins what two devices did, without writing anything over.
+- A project has an id of its own in every browser. `key`, which is in its file, is the same everywhere: bookings of the stock and tasks go by that.
+- Without internet (`configurator/sw.js`): the page, the catalogue and its texts are kept at the first visit; designs, pictures and the receipt scanner when they are used.
 - `app/tasks/` (only inside Nextcloud): the shopping list less the stock as tasks, through CalDAV. Ticks belong to a device, so each
   device remembers which tasks were done when it looked last.
 

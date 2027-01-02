@@ -1,6 +1,8 @@
 {
  "translations": {
-  "Building plans": "Byggritningar"
+  "Building plans": "Byggritningar",
+  "New building plan": "Ny byggritning",
+  "Open in Building plans": "Öppna i Byggritningar"
  },
  "pluralForm": "nplurals=2; plural=(n != 1);"
 }

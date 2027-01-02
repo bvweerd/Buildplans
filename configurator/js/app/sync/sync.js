@@ -40,8 +40,9 @@ export class SourceError extends Error {
 }
 
 export class Sync {
-  /** @param {{ source: Source, local: Local, memory: Memory, show: (s: Status, at: number | null) => void }} parts */
-  constructor({ source, local, memory, show }) {
+  /** @param {{ source: Source, local: Local, memory: Memory, show: (s: Status, at: number | null) => void, stock?: boolean }} parts stock: the file holds only the stock */
+  constructor({ source, local, memory, show, stock = false }) {
+    this.text = (/** @type {Doc} */ doc) => writeFile(doc, stock);
     this.source = source; this.local = local; this.memory = memory; this.tell = show;
     /** @type {Status} */ this.status = 'saving';
     /** when both were the same for the last time @type {number | null} */ this.at = null;
@@ -88,9 +89,9 @@ export class Sync {
     const theirs = !there ? emptyDoc() : there.text === undefined ? known : readFile(there.text);
     const own = there?.text === undefined ? undefined : sent.findLast((x) => (typeof x === 'string' ? x : x.mark) === mark(there.text ?? ''));
     const base = own ? common(theirs, known, typeof own === 'string' ? [] : own.news) : known;
-    const out = merge(base, mine, theirs), text = writeFile(out);
+    const out = merge(base, mine, theirs), text = this.text(out);
     let rev = there?.rev ?? null;
-    if (there ? text !== writeFile(theirs) : !isEmpty(out)) {
+    if (there ? text !== this.text(theirs) : !isEmpty(out)) {
       this.show('saving');
       memory.write({ rev: old, base: known, sent: [...sent, sentAs(text, out, mine)].slice(-SENT) });
       const now = await source.write(text, rev);
@@ -103,15 +104,15 @@ export class Sync {
     if (!room) { this.show('room'); return true; }
     const remembered = memory.write({ rev, base: out, sent: [] });
     this.at = Date.now();
-    if (writeFile(now) !== writeFile(mine)) { this.show('saving'); this.soon(); } else this.show(remembered ? 'saved' : 'room');
+    if (this.text(now) !== this.text(mine)) { this.show('saving'); this.soon(); } else this.show(remembered ? 'saved' : 'room');
     return true;
   }
 
   /** What is here and not in the file yet, as far as this page knows; null: nothing. */
   unsaved() {
     if (this.stopped || (!this.timer && !this.busy && this.status === 'saved')) return null;
-    const m = this.memory.read() ?? { rev: null, base: emptyDoc(), sent: [] }, mine = this.local.read(), out = merge(m.base, mine, m.base), text = writeFile(out);
-    return text === writeFile(m.base) ? null : { m, mine, out, text };
+    const m = this.memory.read() ?? { rev: null, base: emptyDoc(), sent: [] }, mine = this.local.read(), out = merge(m.base, mine, m.base), text = this.text(out);
+    return text === this.text(m.base) ? null : { m, mine, out, text };
   }
 
   /** Should the page ask before it closes? Only when waiting a moment helps: there is something to save, and it cannot go out while closing. */

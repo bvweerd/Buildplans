@@ -2,7 +2,8 @@
 // loose (only in the address bar) until it gets a name; from then on every change is saved in its project. The project that is
 // open belongs to the page in the history of the tab (history.state): a reload keeps it, a link or another design leaves it.
 import { Projects, MAX_NAME, PLACE } from './projects.js';
-import { browserStorage, onOtherTab } from './host.js';
+import { browserStorage, host, key as own, onOtherTab } from './host.js';
+import { persist } from './common/shell.js';
 import { readLink, writeLink } from './migrate.js';
 import { readParams, writeParams } from './params.js';
 import { defaultParams } from '../calculate.js';
@@ -26,6 +27,9 @@ export class ProjectPanel {
     /** base: the link in the project as this tab knows it; shown: the settings here at that moment @type {{ id: string, base: string | undefined, shown: string } | null} */
     this.open = null;
     this.renaming = null;
+    /** @type {string | null} */ this.told = null;
+    /** another project is open, or none @type {() => void} */ this.opened = () => {};
+    /** in Nextcloud: the file of a project goes first @type {((id: string) => Promise<string>) | null} */ this.away = null;
     this.dialog = $('#projectDialog');
     $('#projects').addEventListener('click', () => this.show());
     this.dialog.addEventListener('close', () => app.notice.draw());
@@ -109,6 +113,7 @@ export class ProjectPanel {
     const { checklist, notice } = this.app, { ticks } = checklist, from = this.open ? null : this.slot(), marks = ticks.read(this.slot());
     const id = this.projects.add(name.trim() || t(this.state.design.name), this.link());
     if (!id) { this.full(); return; }
+    if (!host) persist(own('buildplans.persist'));   // ask the browser not to clean it up
     this.use(id);
     if (ticks.write(marks) && from) ticks.write({}, from);
     checklist.paint();
@@ -137,7 +142,8 @@ export class ProjectPanel {
     } else if (what === 'copy') {
       const copy = projects.add(r.name, r.link);
       if (copy) { this.drawList(); this.focus('open', copy); app.notice.show('done', t('Copied as “{name}”.', { name: projects.get(copy)?.name ?? '' })); } else this.full();
-    } else if (what === 'delete') this.remove(id, r);
+    } else if (what === 'delete' && !this.away) this.remove(id, r);
+    else if (what === 'delete') this.away?.(id).then((why) => { const now = projects.get(id); if (why) app.notice.show('done', why, [], true); else if (now) this.remove(id, now); });
   }
 
   /** @param {string} id @param {import('./projects.js').Project} r */
@@ -157,7 +163,11 @@ export class ProjectPanel {
   focus(what, id) { this.dialog.querySelector(`[data-do="${what}"][data-id="${id}"]`)?.focus(); }
 
   /** The name of the open project in the head. */
-  title() { $('#projectName').textContent = this.open ? this.projects.get(this.open.id)?.name ?? '' : ''; }
+  title() {
+    const id = this.id;
+    if (id !== this.told) { this.told = id; this.opened(); }
+    $('#projectName').textContent = this.open ? this.projects.get(this.open.id)?.name ?? '' : '';
+  }
 
   draw() {
     const r = this.id && this.projects.get(this.id), name = this.projects.freeName(t(this.state.design.name));
@@ -167,15 +177,18 @@ export class ProjectPanel {
     this.drawList();
   }
 
+  /** Has this project a file in Nextcloud? @param {string} id */
+  inFile(id) { const f = this.projects.file(id); return !!f && !f.gone; }
+
   drawList() {
     const date = new Intl.DateTimeFormat(locale(), { dateStyle: 'medium', timeStyle: 'short' });
-    const list = this.projects.list();
+    const list = this.projects.list().filter((r) => !host || r.id === this.id || !this.inFile(r.id));   // in Nextcloud the list is that of the files
     $('#projectList').innerHTML = list.length ? list.map((r) => {
       const button = (what, label) => `<button type="button" class="button silent" data-do="${what}" data-id="${esc(r.id)}" aria-label="${esc(`${label}: ${r.name}`)}">${label}</button>`;
       if (r.id === this.renaming) return `<li><form class="nameRow" data-id="${esc(r.id)}"><label for="rename">${t('New name')}</label><input id="rename" name="name" maxlength="${MAX_NAME}" value="${esc(r.name)}" autocomplete="off"><button class="button">${t('Save')}</button><button type="button" class="button silent" data-do="stop" data-id="${esc(r.id)}">${t('Cancel')}</button></form></li>`;
       const o = entryOf(readLink(r.link).id);
       return `<li${r.id === this.id ? ' class="now"' : ''}><button type="button" class="projectOpen" data-do="open" data-id="${esc(r.id)}"${r.id === this.id ? ' aria-current="true"' : ''}><strong>${esc(r.name)}</strong>
         <small>${o ? `${esc(t(o.name))} · ` : ''}${esc(date.format(r.saved))}</small></button><span class="projectActions">${button('rename', t('Rename'))}${button('copy', t('Duplicate'))}${button('delete', t('Delete'))}</span></li>`;
-    }).join('') : `<li class="hint">${t('No projects yet.')}</li>`;
+    }).join('') : host ? '' : `<li class="hint">${t('No projects yet.')}</li>`;
   }
 }

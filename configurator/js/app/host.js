@@ -1,11 +1,8 @@
-// Where the page runs. On its own site host is null; inside Nextcloud the page brings a <meta name="nextcloud"> with
-// { uid, dav, data, web, files, share, lang } (nextcloud/lib/Controller/PageController.php). Everything that differs between
+// Where the page runs: on its own site host is null (common/host.js). Everything that differs between
 // the two places comes from here: addresses of files, the link to share, and the browser storage, which two people who use the
 // same Nextcloud in one browser must not share.
-const meta = /** @type {HTMLMetaElement | null | undefined} */ (globalThis.document?.querySelector('meta[name=nextcloud]'));
-
-/** @type {{ uid: string, dav: string, data: string, web: string, files: string, share: string, lang: string } | null} */
-export const host = meta ? JSON.parse(meta.content) : null;
+import { host, key } from './common/host.js';
+export { host, key };
 
 /** Address of a text or a catalogue file, from the root of the site. Nextcloud gives them through the app: not every web server hands out .json and .yaml. @param {string} path */
 export const dataFile = (path) => `${host?.data ?? '../'}${path}`;

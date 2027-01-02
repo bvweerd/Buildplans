@@ -1,0 +1,10 @@
+{
+  "id": "./", "name": "Building plans", "short_name": "Building plans", "lang": "en", "start_url": "./", "scope": "./", "display": "standalone",
+  "description": "Wooden furniture and outbuildings in your own size: model, drawings and cut list.",
+  "background_color": "#f6f3ee", "theme_color": "#9c3322",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

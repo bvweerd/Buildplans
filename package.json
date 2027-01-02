@@ -20,7 +20,12 @@
     "pages": "node tools/pages.mjs",
     "vendor": "node tools/vendor.mjs",
     "nextcloud": "node tools/nextcloud.mjs",
-    "nextcloudtest": "node tools/nextcloudtest.mjs"
+    "nextcloudtest": "node tools/nextcloudtest.mjs",
+    "offline": "node tools/offline.mjs",
+    "common": "node tools/common.mjs",
+    "ui": "node tools/uitest.mjs",
+    "ui:nextcloud": "node tools/nextcloudtest.mjs",
+    "i18n": "node tools/translation.mjs"
   },
   "devDependencies": {
     "@tesseract.js-data/nld": "1.0.0",

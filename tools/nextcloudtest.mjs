@@ -10,16 +10,27 @@ import { spawn } from 'node:child_process';
 import { ROOT, startBrowser } from './server.mjs';
 import { photo } from './receiptocr.mjs';
 
-const SITE = 'http://127.0.0.1:8140', PASS = 'Test-geheim-123', OUT = path.join(ROOT, 'tools/out/nextcloudtest');
+const SITE = 'http://127.0.0.1:8130', PASS = 'Test-geheim-123', OUT = path.join(ROOT, 'tools/out/nextcloudtest');
 const UID = { anna: 'anna x@test', bo: 'bo' };   // a name with characters that an address must escape
-const FILE = 'Buildplans/buildplans.json';
+const EXT = '.buildplans.json', STOCK = 'Buildplans/stock.json';
 
 /** A request as another program does it: with the password, without the page. */
 export const dav = (user, method, address, { headers = {}, body } = {}) => fetch(`${SITE}/remote.php/dav/${address}`, { method, body, headers: { Authorization: `Basic ${Buffer.from(`${UID[user]}:${PASS}`).toString('base64')}`, ...headers } });
 /** Away for good, not in the trash of the calendars; a busy SQLite is asked again. */
 const gone = (user, address) => until(async () => [204, 404].includes((await dav(user, 'DELETE', address, { headers: { 'X-NC-CalDAV-No-Trashbin': '1' } })).status), `${address} gone`);
 const files = (user) => `files/${encodeURIComponent(UID[user])}`;
-const saved = async (user = 'anna') => { const r = await dav(user, 'GET', `${files(user)}/${FILE}`); return r.ok ? r.json() : null; };
+/** The names of the files in the folder of the app. */
+async function there(user = 'anna') {
+  const r = await dav(user, 'PROPFIND', `${files(user)}/Buildplans`, { headers: { Depth: '1' } });
+  return r.ok ? [...(await r.text()).matchAll(/<d:href>[^<]*\/Buildplans\/([^/<]+)<\/d:href>/g)].map((m) => decodeURIComponent(m[1])) : [];
+}
+/** Every project file and the stock, as one document; tasks: the list of this person. Null without any file. */
+async function saved(user = 'anna') {
+  const list = await there(user); if (!list.length) return null;
+  const get = async (name) => (await dav(user, 'GET', `${files(user)}/Buildplans/${encodeURIComponent(name)}`)).json(), projects = {};
+  for (const name of list.filter((x) => x.endsWith(EXT))) { const p = await get(name); projects[name] = { ...p, tasks: p.tasks?.[UID[user]] }; }
+  return { projects, stock: list.includes('stock.json') ? (await get('stock.json')).stock : { bookings: [] } };
+}
 const names = (doc) => Object.values(doc?.projects ?? {}).map((p) => p.name).sort();
 /** Waits until something is so. */
 async function until(fn, what) {
@@ -51,31 +62,33 @@ class Device {
   frame() { return this.page.frames().find((f) => f.url().includes('/buildplans/frame')); }
   async ready() { await until(() => this.frame()?.evaluate(() => Boolean(document.body.dataset.ready && !document.querySelector('#cloud').hidden)), 'the app is ready'); }
   state(s) { return until(async () => await this.app.locator('#cloud').getAttribute('data-state') === s, `state ${s}`); }
-  async projects() { if (!await this.app.locator('#projectDialog').isVisible()) await this.app.locator('#projects').click(); return (await this.app.locator('#projectList strong').allInnerTexts()).sort(); }
+  /** The names in the list of files (the cloud in the head). */
+  async projects() { await this.app.locator('#cloud').click(); await this.app.locator('.cloud-box .buttons').waitFor(); const all = (await this.app.locator('.cloud-box li .link').allInnerTexts()).sort(); await this.app.locator('.cloud-box .buttons button[value=""]').last().click(); return all; }
+  /** The dialog of the open project. */
+  async project() { if (!await this.app.locator('#projectDialog').isVisible()) await this.app.locator('#projects').click(); }
   async close() { await this.app.locator('#projectDialog [data-do=close]').click(); }
-  async add(name) { await this.projects(); if (!await this.app.locator('#newName').isVisible()) { await this.app.locator('[data-do=new]').click(); await this.ready(); await this.projects(); } await this.app.locator('#newName').fill(name); await this.app.locator('#newName').press('Enter'); await this.close(); }
-  async open(name) { await this.projects(); await this.app.locator('.projectOpen', { hasText: name }).click(); await this.ready(); }
+  async add(name) { await this.project(); if (!await this.app.locator('#newName').isVisible()) { await this.app.locator('[data-do=new]').click(); await this.ready(); await this.project(); } await this.app.locator('#newName').fill(name); await this.app.locator('#newName').press('Enter'); await this.close(); }
+  async open(name) { await this.app.locator('#cloud').click(); await this.app.locator('.cloud-box li .link', { hasText: name }).first().click(); await until(async () => await this.app.locator('#projectName').innerText() === name, `${name} is open`); await this.ready(); }
   async length(n) { await this.app.locator('#p_length').fill(String(n)); await this.app.locator('#p_length').press('Tab'); }
   /** What a person does by going to another window and back: look for news. */
   look() { return this.frame().evaluate(() => { document.dispatchEvent(new Event('visibilitychange')); }); }
   sees(list) { return until(async () => JSON.stringify(await this.projects()) === JSON.stringify(list), `projects ${list}`); }
 }
 
-test('a project goes to the file, and to a second device; the changes of both come together', async (open) => {
-  const a = await open(); await a.add('Bench Anna'); await a.state('saved');
-  await until(async () => names(await saved())[0] === 'Bench Anna', 'in the file');
-  const b = await open(); await b.state('saved'); await b.open('Bench Anna'); await b.length(1700); await b.state('saved');
+test('a project is a file, also on a second device; the open one follows', async (open) => {
+  const a = await open(); await a.add('Bench Anna'); await a.state('saved'); assert.deepEqual(await there(), [`Bench Anna${EXT}`]);
+  const b = await open(); await b.state('saved'); assert.equal(await b.app.locator('#projectName').innerText(), 'Bench Anna', 'a new device opens the last one'); await b.length(1700); await b.state('saved');
   await until(async () => Object.values((await saved()).projects)[0].link.includes('length=1700'), 'the new length in the file');
   await a.look(); await until(async () => await a.app.locator('#p_length').inputValue() === '1700', 'the open project follows');
-  await a.add('Second'); await b.add('Third'); await a.state('saved'); await b.state('saved'); await a.look(); await b.look();
+  await a.add('Second'); await b.add('Third'); await a.state('saved'); await b.state('saved');
   await a.sees(['Bench Anna', 'Second', 'Third']); await b.sees(['Bench Anna', 'Second', 'Third']);
-  await a.app.locator('#projectList li', { hasText: 'Second' }).locator('[data-do=delete]').click(); await a.state('saved'); await b.look(); await b.sees(['Bench Anna', 'Third']);
+  await a.project(); await a.app.locator('#projectList [data-do=delete]').click(); await until(async () => !(await there()).includes(`Second${EXT}`), 'the file is gone'); await a.close(); await b.sees(['Bench Anna', 'Third']);
 });
-test('both change the same project: both versions stay', async (open) => {
-  const a = await open(); await a.add('Table'); await a.state('saved'); const b = await open(); await b.state('saved'); await b.open('Table');
+test('both change the same project: a question, and both versions stay', async (open) => {
+  const a = await open(); await a.add('Table'); await a.state('saved'); const b = await open(); await b.state('saved');
   await a.context.setOffline(true); await a.length(1500); await a.state('offline'); await b.length(1900); await b.state('saved');
-  await a.context.setOffline(false); await a.look(); await a.state('saved'); await a.sees(['Table', 'Table (2)']);
-  await until(async () => /1500.*1900|1900.*1500/.test(Object.values((await saved()).projects).map((p) => p.link.match(/length=(\d+)/)[1]).join(' ')), 'both lengths in the file');
+  await a.context.setOffline(false); await a.look(); await a.app.locator('.cloud-box button[value=theirs]').click({ timeout: 60000 }); await until(async () => (await there()).length === 2, 'two files'); await a.state('saved');
+  assert.deepEqual(Object.values((await saved()).projects).map((p) => p.link.match(/length=(\d+)/)[1]).sort(), ['1500', '1900']);
 });
 test('without a network work goes on, also after loading again', async (open) => {
   const a = await open(); await a.add('Shed'); await a.state('saved');
@@ -86,39 +99,28 @@ test('without a network work goes on, also after loading again', async (open) =>
 });
 test('the session ends: nothing is lost, and it goes on after logging in again', async (open) => {
   const a = await open(); await a.add('Before'); await a.state('saved');
-  await a.context.clearCookies(); await a.add('After'); await a.state('login');
+  await a.context.clearCookies(); await a.add('After'); await a.state('offline');
   await until(() => a.app.locator('#notice').getByText('log in again').isVisible(), 'it says so');
-  assert.deepEqual(await a.projects(), ['After', 'Before']); await a.close();
   await a.page.screenshot({ path: path.join(OUT, 'login.png') });
   const tab = await a.context.newPage(); await tab.goto(`${SITE}/index.php/login`); await tab.fill('#user', UID.anna); await tab.fill('#password', PASS); await tab.keyboard.press('Enter'); await tab.waitForURL(/apps/);
   await a.look(); await a.state('saved'); await until(async () => names(await saved()).length === 2, 'both in the file');
 });
 test('another person in the same browser sees nothing of the first', async (open) => {
   const a = await open(); await a.add('Private'); await a.state('saved');
-  await a.context.clearCookies(); await a.login('bo'); await a.state('saved'); assert.deepEqual(await a.projects(), []); await a.close();
+  await a.context.clearCookies(); await a.login('bo'); await a.state('loose'); assert.deepEqual(await a.projects(), []);
   await a.add('Of Bo'); await a.state('saved'); assert.deepEqual(names(await saved('bo')), ['Of Bo']); assert.deepEqual(names(await saved('anna')), ['Private']);
 });
 test('closing at once after a change still saves it', async (open) => {
   const a = await open(); await a.add('Quick'); await a.state('saved'); await a.length(1650);
   await a.page.waitForTimeout(300); await a.page.goto('about:blank');
+  await a.page.goto(`${SITE}/index.php/apps/buildplans/`); // what was not out yet is in this browser, and goes at the next visit
   await until(async () => Object.values((await saved()).projects)[0].link.includes('length=1650'), 'the last change');
 });
-test('closing with a file of more than 64 kB: a question only as long as it is not saved', async (open) => {
-  const a = await open(), many = Object.fromEntries(Array.from({ length: 500 }, (_, i) => [`m${i}`, { name: `Bench number ${i} for the whole street`, made: 1, saved: 1, link: `#workbench?v=2&length=1600&width=650&height=900&n=${i}${'0'.repeat(40)}` }]));
-  await a.projects(); await a.app.locator('#syncOpen').setInputFiles({ name: 'buildplans.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify({ app: 'buildplans', version: 1, projects: many, gone: {} })) });
-  await until(async () => Object.keys((await saved())?.projects ?? {}).length === 500, 'all in the file'); await a.close();
-  await a.add('Mine'); await a.state('saved'); const asked = []; a.page.on('dialog', (d) => { asked.push(d.type()); return d.dismiss(); });
-  await a.length(1900); await a.page.close({ runBeforeUnload: true }); await until(() => asked.length === 1, 'it asks'); assert.deepEqual(asked, ['beforeunload']);
-  await a.state('saved'); const mine = async () => Object.values((await saved()).projects).find((p) => p.name === 'Mine').link; assert.match(await mine(), /length=1900/);
-  await a.length(2000); await a.frame().evaluate(() => { Object.defineProperty(document, 'hidden', { value: true, configurable: true }); document.dispatchEvent(new Event('visibilitychange')); });
-  await until(async () => /length=2000/.test(await mine()), 'saved when it leaves the screen'); await a.state('saved');
-  const closed = a.page.waitForEvent('close', { timeout: 20000 }); await a.page.close({ runBeforeUnload: true }); await closed; assert.equal(asked.length, 1, 'saved: no question');
-});
 test('a copy from the public site is opened beside what is there', async (open) => {
-  const a = await open(); await a.add('Here'); await a.state('saved'); await a.projects();
+  const a = await open(); await a.add('Here'); await a.state('saved'); await a.project();
   const file = { app: 'buildplans', version: 1, projects: { old1: { name: '<img src=x onerror=alert(1)>', made: 1, saved: 1, link: '#stool?v=2' } }, gone: {} };
   await a.app.locator('#syncOpen').setInputFiles({ name: 'copy.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(file)) });
-  await a.state('saved'); await until(async () => names(await saved()).length === 2, 'both in the file'); assert.equal(await a.app.locator('#projectList img').count(), 0);
+  await until(async () => names(await saved()).length === 2, 'both are a file'); assert.equal(await a.app.locator('#projectList img').count(), 0);
 });
 test('files of the app only for who is logged in, and no others', async (open) => {
   const a = await open(), data = await a.frame().evaluate(() => JSON.parse(/** @type {any} */ (document.querySelector('meta[name=nextcloud]')).content).data);
@@ -155,15 +157,15 @@ async function send(d, list) {
 test('another account logs in in the same browser: the old page touches nothing and says so', async (open) => {
   const a = await open(); await a.add('Hers'); await a.state('saved'); await send(a); await a.state('saved'); const before = await tasks();
   const tab = await a.context.newPage(), b = new Device(a.context, tab, a.bad); await a.context.clearCookies(); await b.login('bo');
-  await a.look(); await a.state('login'); await a.length(2100); await a.page.waitForTimeout(4000); await a.state('login');
+  await a.length(2100); await a.state('offline'); await a.page.waitForTimeout(4000); await a.state('offline');
   assert.deepEqual(Object.values((await saved()).projects).map((p) => [p.name, !!p.tasks]), [['Hers', true]], 'still linked to its list');
-  assert.deepEqual(await tasks(), before); assert.equal(await saved('bo'), null);
+  assert.deepEqual(await tasks(), before); assert.deepEqual(await there('bo'), []);
   const own = await a.frame().evaluate(() => Object.keys(localStorage).filter((k) => k.includes('project.')).map((k) => JSON.parse(localStorage[k]).tasks));
   assert.equal(own.length, 1); assert.ok(own[0], 'and here too');
 });
 test('tasks: taken out on one device, also on the other; a tick just before comes along', async (open) => {
   const a = await open(); await a.add('Shelf'); await a.state('saved'); await send(a); await a.state('saved');
-  const b = await open('anna'); await b.state('saved'); await b.open('Shelf'); await b.state('saved');
+  const b = await open('anna'); await b.state('saved'); await b.state('saved');
   const [name, text] = [...await tasks()][0]; await until(async () => (await tickOff(name, text)).ok, 'ticked off');
   await a.app.locator('#tasksOpen').click(); await a.app.locator('#tasksStop').click(); await until(async () => (await tasks())?.size === 0, 'all gone');
   await until(() => a.app.locator('#tasksDialog .items input').first().isVisible(), 'the tick is here'); await a.app.locator('#tasksDialog [data-do=close]').click();
@@ -180,7 +182,7 @@ test('tasks: send, follow the design, tick off outside the app, put in the stock
   await a.look(); await a.app.locator('#notice').getByRole('button', { name: 'Put in the stock' }).click();
   await a.app.locator('#tasksDialog .items').first().waitFor(); await a.page.screenshot({ path: path.join(OUT, 'tasks.png') });
   assert.equal(await a.app.locator('#tasksDialog .items input').count(), 1); assert.deepEqual((await saved()).stock.bookings, [], 'not before somebody says so');
-  await a.app.locator('#bookBought').click(); await a.state('saved'); await until(async () => (await saved()).stock.bookings.length === 1, 'one booking in the file');
+  await a.app.locator('#bookBought').click(); await until(async () => (await saved()).stock.bookings.length === 1, 'one booking in the file');
   await a.page.waitForTimeout(6000); const now = await tasks();
   assert.match(now.get(name), /STATUS:COMPLETED/); assert.match(now.get(name), /PRIORITY:1/, 'what somebody added stays');
   assert.equal([...now.values()].filter((x) => /SUMMARY:\d+ × 45/.test(x) && x.match(/SUMMARY:(.*)/)[1] === text.match(/SUMMARY:(.*)/)[1]).length, 1);
@@ -201,7 +203,7 @@ test('tasks: made: what was bought stays ticked off; once more: the list opens a
 });
 test('tasks: nothing double on a second device, also in another language; ticks go out', async (open) => {
   const a = await open(); await a.add('Table'); await a.state('saved'); await send(a); await a.state('saved');
-  const before = await tasks(), b = await open('anna', { locale: 'nl-NL' }); await b.state('saved'); await b.open('Table'); await b.page.waitForTimeout(8000);
+  const before = await tasks(), b = await open('anna', { locale: 'nl-NL' }); await b.state('saved'); await b.page.waitForTimeout(8000);
   const after = await tasks(); assert.deepEqual([...after].sort(), [...before].sort(), 'nothing written again');
   await b.app.locator('[role=tab][data-tab=purchase]').click(); await b.app.locator('#showChecklist').click(); await b.app.locator('#checklist label').first().click();
   await until(async () => [...(await tasks()).values()].filter((x) => x.includes('STATUS:COMPLETED')).length === 1, 'the tick is in the tasks');
@@ -216,7 +218,7 @@ test('tasks: an existing list, taking them out, and a deleted project', async (o
   assert.ok((await tasks('home')).size > 2); await a.app.locator('#tasksOpen').click(); await a.app.locator('#tasksStop').click();
   await until(async () => JSON.stringify(summaries(await tasks('home'))) === '["Call mum"]', 'only our own are gone');
   await until(() => a.app.locator('#tasksDialog form .button').first().isEnabled(), 'ready'); await a.app.locator('#tasksDialog [data-do=close]').click();
-  await send(a, 'Home'); assert.ok((await tasks('home')).size > 2); await a.projects(); await a.app.locator('#projectList [data-do=delete]').click();
+  await send(a, 'Home'); assert.ok((await tasks('home')).size > 2); await a.project(); await a.app.locator('#projectList [data-do=delete]').click();
   await a.look(); await until(async () => (await tasks('home')).size === 1, 'the project is gone, and so are its tasks'); await gone('anna', cal('home'));
 });
 
@@ -235,7 +237,7 @@ test('receipt: a photo is read, goes into the stock and the file', async (open) 
 });
 test('on a phone, in Dutch and dark', async (open) => {
   const a = await open('anna', { viewport: { width: 375, height: 760 }, hasTouch: true, isMobile: true, locale: 'nl-NL', colorScheme: 'dark' });
-  await a.projects(); await a.page.screenshot({ path: path.join(OUT, 'phone.png') });
+  await a.project(); await a.page.screenshot({ path: path.join(OUT, 'phone.png') });
   const fits = async () => { const [w, room] = await a.frame().evaluate(() => [document.documentElement.scrollWidth, window.innerWidth]); assert.ok(w <= room, `${w} px wide on ${room} px`); };
   await fits(); await a.close();
   await a.add('Een werkbank met een heel lange naam voor in de schuur'); await send(a); await a.app.locator('#showChecklist').click();

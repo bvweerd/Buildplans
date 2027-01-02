@@ -732,6 +732,81 @@ test('file: a copy by hand where the browser cannot keep one', async (u) => {
   await open('{"something":"else"}'); await u.page.locator('#noticeDialog .warning').waitFor(); assert.equal(await rows(u).count(), 1);
 });
 
+// ---------- inside Nextcloud: every project a file ----------
+/** The page as Nextcloud hands it out, with files in memory: nextcloudtest.mjs has the real one. */
+async function inNextcloud(u) {
+  const root = '/remote.php/dav/files/anna', files = new Map(), seen = []; let n = 0;
+  const put = (at, text) => { const old = files.get(at); files.set(at, { id: old?.id ?? String(++n), rev: `"${++n}"`, time: 1e12 + n * 1000, text }); };
+  const info = (at, f) => `<d:response><d:href>${encodeURI(at)}</d:href><d:propstat><d:prop><oc:fileid>${f.id}</oc:fileid><d:getetag>${f.rev.replace(/"/g, '&quot;')}</d:getetag><d:getlastmodified>${new Date(f.time).toUTCString()}</d:getlastmodified><oc:permissions>RGDNVW</oc:permissions><oc:owner-id>anna</oc:owner-id></d:prop></d:propstat></d:response>`;
+  const xml = (list) => `<?xml version="1.0"?><d:multistatus xmlns:d="DAV:" xmlns:oc="http://owncloud.org/ns">${list.map(([at, f]) => info(at, f)).join('')}</d:multistatus>`;
+  await u.page.route('**/remote.php/**', async (route) => {
+    const r = route.request(), at = decodeURIComponent(new URL(r.url()).pathname), method = r.method(), h = r.headers(), f = files.get(at);
+    const end = (status, body = '', more = {}) => route.fulfill({ status, body, headers: { 'X-User-Id': 'anna', ...more } });
+    seen.push(`${method} ${at.split('/').pop()}`);
+    if (method === 'MKCOL') return end(201);
+    if (method === 'SEARCH') return end(207, xml([...files].filter(([x]) => x.endsWith('.buildplans.json'))));
+    if (method === 'PUT') {
+      if (h['if-none-match'] ? f : f?.rev !== h['if-match']) return end(412);
+      put(at, r.postData()); return end(f ? 204 : 201, '', { 'OC-ETag': files.get(at).rev });
+    }
+    if (!f) return end(404);
+    if (method === 'PROPFIND') return end(207, xml([[at, f]]));
+    if (method === 'GET') return h['if-none-match'] === f.rev ? end(304) : end(200, f.text, { 'OC-ETag': f.rev });
+    if (method === 'DELETE') { if (h['if-match'] !== f.rev) return end(412); files.delete(at); return end(204); }
+    if (method === 'MOVE') { const to = decodeURIComponent(new URL(h.destination).pathname); if (files.has(to)) return end(412); files.delete(at); files.set(to, f); return end(201); }
+    return end(405);
+  });
+  const site = new URL('../', u.basis).pathname, host = { uid: 'anna', dav: '/remote.php/dav', data: site, web: site, files: '/files', show: '/f/', share: 'https://example.test/configurator/', lang: 'en' };
+  await u.page.route((url) => url.href.split(/[?#]/)[0] === u.basis, async (route) => {
+    const r = await route.fetch(), html = (await r.text()).replace('<head>', `<head><meta name="nextcloud" content='${JSON.stringify(host)}'>`);
+    await route.fulfill({ response: r, body: html });
+  });
+  const cloud = u.page.locator('#cloud'), read = (name) => { const f = files.get(`${root}/Buildplans/${name}`); return f ? JSON.parse(f.text) : null; };
+  const until = async (fn, what) => { for (const end = Date.now() + 20000; Date.now() < end; await new Promise((ok) => setTimeout(ok, 100))) if (await fn()) return; assert.fail(`${what}: ${[...files.keys()].join(', ')}; ${seen.slice(-8).join(', ')}; ${await cloud.getAttribute('data-state')}`); };
+  return { files, seen, read, until, cloud, box: u.page.locator('.cloud-box'), state: (s) => until(async () => await cloud.isVisible() && await cloud.getAttribute('data-state') === s, `state ${s}`),
+    names: () => [...files.keys()].map((x) => x.split('/').pop()).sort(),
+    /** Somebody else, or another device, saves. */ other: (name, change) => put(`${root}/Buildplans/${name}`, JSON.stringify(change(read(name)))),
+    look: () => u.page.evaluate(() => { document.dispatchEvent(new Event('visibilitychange')); }) };
+}
+test('in Nextcloud: every project a file, news from another device, both changed, rename, delete', async (u) => {
+  const c = await inNextcloud(u); await u.open(''); await c.state('loose');
+  await c.cloud.click(); await c.box.getByText(u.t('Save this design as a project, under Projects: then it is a file too.')).waitFor(); await u.axe('files'); await u.noOverflow('files'); await u.page.keyboard.press('Escape');
+  await saveAs(u, 'Bench'); await u.page.keyboard.press('Escape'); await c.state('saved');
+  assert.deepEqual(c.names(), ['Bench.buildplans.json']); const made = c.read('Bench.buildplans.json'); assert.equal(made.app, 'buildplans'); assert.ok(made.key);
+  await u.fill('Length', 1100); await c.until(() => /length=1100/.test(c.read('Bench.buildplans.json').link), 'the change is in the file'); await c.state('saved');
+  // another device: what is open here follows
+  c.other('Bench.buildplans.json', (p) => ({ ...p, saved: p.saved + 1, link: p.link.replace('length=1100', 'length=1200') }));
+  await c.look(); await c.until(async () => await u.field('Length').inputValue() === '1200', 'it follows'); await c.state('saved');
+  // both changed it: a question, and both stay
+  c.other('Bench.buildplans.json', (p) => ({ ...p, saved: p.saved + 1, link: p.link.replace('length=1200', 'length=1300') }));
+  await u.fill('Length', 1000); await c.box.locator('button[value=theirs]').waitFor(); await u.axe('conflict'); await c.box.locator('button[value=theirs]').click();
+  await c.until(() => c.names().length === 2, 'two files'); await u.ready(); await c.state('saved'); assert.equal(await u.field('Length').inputValue(), '1300');
+  const both = c.names().map((x) => c.read(x)); assert.deepEqual(both.map((p) => p.link.match(/length=(\d+)/)[1]).sort(), ['1000', '1300']); assert.equal(new Set(both.map((p) => p.key)).size, 2, 'each its own stock and tasks');
+  // another one from the list, and its name
+  await c.cloud.click(); await c.box.locator('li', { hasNotText: u.t('open now') }).getByRole('button').click(); await c.until(async () => await u.field('Length').inputValue() === '1000', 'opened'); await u.ready();
+  await u.page.locator('#projects').click(); assert.equal(await u.page.locator('#projectList li').count(), 1, 'the other files are in the other list');
+  await u.page.locator('[data-do=rename]').click(); await u.page.locator('#rename').fill('Short one'); await u.page.locator('#rename').press('Enter');
+  await c.until(() => c.names().includes('Short one.buildplans.json'), 'the file has the new name');
+  await c.until(async () => await c.cloud.getAttribute('data-state') === 'saved', 'saved'); await u.page.locator('[data-do=delete]').click(); await c.until(() => c.names().length === 1, 'the file is gone too');
+  await u.page.locator('#noticeDialog').getByRole('button', { name: u.t('Undo') }).click(); await c.until(() => c.names().includes('Short one.buildplans.json'), 'back');
+});
+test('in Nextcloud: the stock in a file of its own, and a new device opens the last project', async (u) => {
+  const c = await inNextcloud(u); await u.open('#stool'); await saveAs(u, 'Stool'); await u.page.keyboard.press('Escape'); await c.state('saved');
+  await u.page.locator('#stockBlock summary').click(); await u.page.locator('#stock').fill('45x95 2400'); await u.page.locator('#stock').press('Tab');
+  await c.until(() => c.read('stock.json')?.stock?.bookings.length === 1, 'the stock is saved'); assert.equal(c.read('stock.json').projects, undefined);
+  await u.page.evaluate(() => localStorage.clear()); await u.page.goto('about:blank'); await u.open(''); await c.state('saved');
+  assert.equal(await u.design(), 'stool'); await u.page.locator('#stockBlock summary').click(); await c.until(async () => /2400/.test(await u.page.locator('#stock').inputValue()), 'the stock came along');
+  assert.equal(c.names().length, 2, 'nothing double');
+});
+
+// ---------- without internet ----------
+test('without internet after the first visit, also a design that was used', async (u) => {
+  const ready = u.page.getByText(u.t('From now on this app also works without internet.'));
+  await u.open('#stool', `?lang=${u.language}&offline=1`); await ready.waitFor({ timeout: 60000 });
+  await u.page.context().setOffline(true); await u.page.reload(); await u.ready(); assert.equal(await u.design(), 'stool');
+  await u.fill('Width', 400); await u.page.context().setOffline(false);
+}, { sizes: ['desktop'] });
+
 // ---------- checklist for the store ----------
 test('checklist: tick offline, progress, kept per project, clear and undo', async (u) => {
   await u.open(); await saveAs(u, 'Shopping'); await u.page.keyboard.press('Escape');
@@ -981,7 +1056,7 @@ async function one(x) {
   const page = await context.newPage(), errors = [], start = Date.now();
   page.on('pageerror', (e) => errors.push(e.message));
   page.on('console', (m) => { if (m.type() === 'error' && !m.text().startsWith('Failed to load resource')) errors.push(m.text()); });
-  page.on('response', (r) => { if (r.status() >= 400) errors.push(`${r.status()} ${r.url()}`); });
+  page.on('response', (r) => { if (r.status() >= 400 && !r.url().includes('/remote.php/')) errors.push(`${r.status()} ${r.url()}`); });
   page.on('requestfailed', (r) => { if (r.failure()?.errorText !== 'net::ERR_ABORTED') errors.push(`${r.url()}: ${r.failure()?.errorText}`); });
   let problem = null;
   try {

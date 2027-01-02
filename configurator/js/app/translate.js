@@ -3,6 +3,7 @@
 // In the HTML: data-t (text of the element), data-t-html (content with markup), data-t-title, data-t-placeholder,
 // data-t-aria (aria-label), data-t-content (meta), data-t-alt. The English text in the HTML is the key.
 import { LANGUAGES, DEFAULT_LANGUAGE, chooseLanguage, setLanguage, addTexts, onMissing, currentLanguage, t } from '../language.js';
+import { setLanguage as setCommon, otherwise } from './common/i18n.js';
 import { migrateStorage, readSearch } from './migrate.js';
 import { browserStorage, host } from './host.js';
 
@@ -53,6 +54,7 @@ export async function loadLanguage(map, file) {
     if (file && Object.keys(own).length) present.add(file);
   }
   setLanguage(code, { book, own });
+  setCommon(code); otherwise((s, vars) => t(s, vars));   // the modules in common/ look their texts up here
   document.documentElement.lang = code;
   return code;
 }

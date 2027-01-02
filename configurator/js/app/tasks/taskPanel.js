@@ -29,12 +29,14 @@ export class TaskPanel {
     $('#tasksOpen').addEventListener('click', () => this.open());
   }
 
-  soon() { this.file.sync?.soon(); }
+  soon() { this.file.soon(); }
+  /** What the tasks and the stock know a project by: the same on every device. @param {string} id */
+  key(id) { return this.panel.projects.keyOf(id); }
   /** Is this project open, saved, and is what the screen shows its newest version, calculated? @param {string} id */
-  steady(id) { const p = this.project; return this.file.sync?.status === 'saved' && this.id === id && !!p && !this.state.loading && !!document.body.dataset.ready && this.panel.same(p.link); }
+  steady(id) { const p = this.project; return this.file.saved && this.id === id && !!p && !this.state.loading && !!document.body.dataset.ready && this.panel.same(p.link); }
   /** Saves first. @param {string} id */
   async settle(id) {
-    for (let i = 0; i < 5; i++) { await this.file.sync?.run(); if (this.steady(id)) return; await new Promise((ok) => setTimeout(ok, 300)); }
+    for (let i = 0; i < 5; i++) { await this.file.run(); if (this.steady(id)) return; await new Promise((ok) => setTimeout(ok, 300)); }
     throw new SourceError('busy');
   }
   /** @template T @param {() => Promise<T>} fn @returns {Promise<T>} */
@@ -44,7 +46,7 @@ export class TaskPanel {
   /** @returns {Project | null} the open project */
   get project() { return this.id ? this.panel.projects.get(this.id) : null; }
   /** When this project was made, unless it is going to be made once more. @param {string} id */
-  made(id) { return standing(this.state.stock, id); }
+  made(id) { return standing(this.state.stock, this.key(id)); }
   slot(id) { return `project.${id}`; }
   lines() { const { res, cat, stock } = this.state; return this.id ? shoppingLines(res, cat, stock.items, this.checklist.ticks.read(this.slot(this.id))) : []; }
 
@@ -64,56 +66,57 @@ export class TaskPanel {
   async both() {
     const { id, project: p } = this;
     if (!id || !p || !this.steady(id)) return false;
+    const key = this.key(id);
     if (!p.tasks) { this.remember(id, null); return true; }
     if (this.made(id)) return true;   // it is made: what was ticked off stays ticked off
     const version = await this.lists.version(p.tasks);
     if (version === null) { this.setList(id, undefined); this.notice.show('tasks', t('The list with the tasks of this project is gone, so its shopping list is no longer kept there.')); return true; }
     const same = this.seen?.project === id && this.seen.list === p.tasks && this.seen.version === version;
-    const there = same && this.seen ? this.seen.there : await this.lists.tasks(p.tasks, id);
+    const there = same && this.seen ? this.seen.there : await this.lists.tasks(p.tasks, key);
     if (!this.steady(id) || this.project?.tasks !== p.tasks) return false;
-    const lines = this.lines(), last = this.kept()[id], c = compareTasks(id, this.project?.name ?? p.name, there, lines, knownDone(last?.list === p.tasks ? last : undefined, there)), { ticks } = this.checklist, changed = Object.entries(c.ticks);
+    const lines = this.lines(), last = this.kept()[id], c = compareTasks(key, this.project?.name ?? p.name, there, lines, knownDone(last?.list === p.tasks ? last : undefined, there)), { ticks } = this.checklist, changed = Object.entries(c.ticks);
     const before = ticks.read(this.slot(id)), marks = { ...before };
     // bought, and in the stock by now (booked on another device): the tick has done its work, and must not count for a next time
-    for (const key of Object.keys(marks)) if (c.done.includes(fileOf(id, key)) && !lines.some((l) => l.key === key)) delete marks[key];
+    for (const line of Object.keys(marks)) if (c.done.includes(fileOf(key, line)) && !lines.some((l) => l.key === line)) delete marks[line];
     if (changed.length || Object.keys(marks).length !== Object.keys(before).length) {
-      for (const [key, tick] of changed) if (tick) marks[key] = { buy: tick.buy, title: lines.find((l) => l.key === key)?.name ?? key }; else delete marks[key];
+      for (const [line, tick] of changed) if (tick) marks[line] = { buy: tick.buy, title: lines.find((l) => l.key === line)?.name ?? line }; else delete marks[line];
       this.checklist.kept(ticks.write(marks, this.slot(id))); this.checklist.paint();
       const n = changed.filter(([, x]) => x).length;
       if (n) this.notice.show('bought', t('Ticked off in your tasks: {n}. They count as bought here.', { n }), [{ label: t('Put in the stock…'), run: () => this.open() }]);
     }
     this.seen = { project: id, list: p.tasks, version, there };
     if (c.put.length || c.remove.length) {
-      this.remember(id, { list: p.tasks, done: doneIn(id, there), sent: Object.fromEntries(c.put.map((x) => [x.name, !!readTask(x.text)?.done])) });
+      this.remember(id, { list: p.tasks, key, done: doneIn(key, there), sent: Object.fromEntries(c.put.map((x) => [x.name, !!readTask(x.text)?.done])) });
       this.seen = null;   // what is written now is read again the next time
       if (!await this.lists.put(p.tasks, c.put)) return false;   // somebody was there in the meantime: compared again the next time
       await this.lists.remove(p.tasks, c.remove);
     }
-    this.remember(id, { list: p.tasks, done: c.done });
+    this.remember(id, { list: p.tasks, key, done: c.done });
     return true;
   }
 
   /** The list of a project, kept with the project so that every device knows it. @param {string} id @param {string | undefined} list */
   setList(id, list) { const p = this.panel.projects.get(id); if (p) { const { tasks: _, ...rest } = p; this.panel.projects.put(id, list ? { ...rest, tasks: list } : rest); } }
-  /** What this device knows of the tasks: their list, also when the project is gone, and which were done; sent: what was written without an answer yet. @returns {Record<string, { list: string, done: string[], sent?: Record<string, boolean> }>} */
+  /** What this device knows of the tasks: their list, also when the project is gone, and which were done; sent: what was written without an answer yet. @returns {Record<string, { list: string, key?: string, done: string[], sent?: Record<string, boolean> }>} */
   kept() { return storage.read('tasks', {}); }
-  /** @param {string} id @param {{ list: string, done: string[], sent?: Record<string, boolean> } | null} what */
+  /** @param {string} id @param {{ list: string, key?: string, done: string[], sent?: Record<string, boolean> } | null} what */
   remember(id, what) { const { [id]: old, ...all } = this.kept(); if (JSON.stringify(old ?? null) !== JSON.stringify(what)) storage.write('tasks', what ? { ...all, [id]: what } : all); }
   async clean() {
-    for (const [id, { list }] of Object.entries(this.kept())) {
+    for (const [id, { list, key = id }] of Object.entries(this.kept())) {
       if (this.panel.projects.get(id)) continue;
-      if (await this.lists.version(list) !== null) await this.take(list, id, false);
+      if (await this.lists.version(list) !== null) await this.take(list, key, false);
       this.remember(id, null);
     }
   }
-  /** Takes our tasks of a project off a list. @param {string} list @param {string} id @param {boolean} all also what was bought */
-  async take(list, id, all) {
-    const there = await this.lists.tasks(list, id), gone = compareTasks(id, '', there, []).remove;
+  /** Takes our tasks of a project off a list. @param {string} list @param {string} key @param {boolean} all also what was bought */
+  async take(list, key, all) {
+    const there = await this.lists.tasks(list, key), gone = compareTasks(key, '', there, []).remove;
     await this.lists.remove(list, all ? [...there].map(([name, { etag }]) => ({ name, etag })) : gone);
     this.seen = null;
   }
 
   /** All our tasks of a project go; what was ticked off there since the last time comes along first. @param {string} list @param {string} id */
-  async leave(list, id) { await this.both(); if (await this.lists.version(list) !== null) await this.take(list, id, true); }
+  async leave(list, id) { await this.both(); if (await this.lists.version(list) !== null) await this.take(list, this.key(id), true); }
 
   // ---------- the dialog ----------
   async open() {
@@ -148,7 +151,7 @@ export class TaskPanel {
   busy() { for (const b of document.querySelectorAll('#tasksDialog .body button')) /** @type {HTMLButtonElement} */ (b).disabled = true; }
 
   /** The tasks open again for another one. @param {string} id */
-  startAgain(id) { again(this.state.stock, id); this.checklist.kept(this.checklist.ticks.write({}, this.slot(id))); this.checklist.paint(); }
+  startAgain(id) { again(this.state.stock, this.key(id)); this.checklist.kept(this.checklist.ticks.write({}, this.slot(id))); this.checklist.paint(); }
   /** @param {string} id */
   async again(id) {
     this.busy(); this.startAgain(id);
@@ -159,6 +162,7 @@ export class TaskPanel {
 
   /** @param {string} id @param {string} choice */
   async send(id, choice) {
+    if (this.file.cloud?.state() === 'readonly') { this.notice.show('tasks', t('You may only look at this project, so its shopping list cannot be kept with it. Save it as a file of your own first: press the cloud at the top.'), [], true); return; }
     this.busy();
     if (this.made(id)) this.startAgain(id);
     try {
@@ -191,7 +195,7 @@ export class TaskPanel {
   boughtHtml(id) {
     const { cat, stock } = this.state, lines = this.made(id) ? [] : this.bought(), date = new Intl.DateTimeFormat(locale(), { dateStyle: 'medium' });
     const row = (i) => `<strong>${esc(title(i, cat))}</strong><small>${esc(detail(i, cat))}</small>`;
-    const before = stock.bookings.filter((b) => b.in.length && !stock.undone(b.id) && ((b.what === 'add' && b.key === `project:${id}`) || (b.what === 'receipt' && b.at > Date.now() - DAYS * 86400000)));
+    const before = stock.bookings.filter((b) => b.in.length && !stock.undone(b.id) && ((b.what === 'add' && b.key === `project:${this.key(id)}`) || (b.what === 'receipt' && b.at > Date.now() - DAYS * 86400000)));
     if (!lines.length && !before.length) return '';
     return `${lines.length ? `<h3>${esc(t('Bought, not in your stock yet'))}</h3><p class="hint">${esc(t('Put each purchase in the stock once: here, or with the receipt. If you are going to scan the receipt, leave it to that.'))}</p>
       <ul class="items">${lines.map((l) => `<li><label><input type="checkbox" checked value="${esc(l.key)}"><span class="what">${row(l.item)}</span><span class="buy">${esc(quantity(l.item))}</span></label></li>`).join('')}</ul>
@@ -203,7 +207,7 @@ export class TaskPanel {
   book(id, body) {
     const { ticks } = this.checklist, chosen = [...body.querySelectorAll('.items input:checked')].map((x) => /** @type {HTMLInputElement} */ (x).value);
     const lines = this.bought().filter((l) => chosen.includes(l.key)), marks = { ...ticks.read(this.slot(id)) };
-    bookBought(this.state.stock, id, this.project?.name ?? '', lines);
+    bookBought(this.state.stock, this.key(id), this.project?.name ?? '', lines);
     for (const l of lines) delete marks[l.key];   // it is in the stock now: the tick must not count for a next purchase
     this.checklist.kept(ticks.write(marks, this.slot(id))); this.checklist.paint();
     this.notice.show('tasks', t('In the stock: {n} lines.', { n: lines.length }));

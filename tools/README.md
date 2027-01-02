@@ -27,6 +27,9 @@ see [CLAUDE.md](../CLAUDE.md). Browser tools and texts run in English; `UI_LANG=
 | `node tools/swing.mjs [<id> …] [--variant "a=1&b=2"] [--all]` | turns every door, window, lid and hatch about its hinge axis and reports what it runs into (`tests/swing.test.mjs`) |
 | `npm run gallery [-- id …]` | gallery images and page (`--page`: page only) |
 | `npm run pages [-- --check]` | the pages for search engines (`index.html`, `en/`, `nl/`, `sv/`, `sitemap.xml`); also after a change to one of their designs, a price or a translation |
+| `npm run offline [-- --check]` | after any change in `configurator/`, `catalogue/` or `gallery/`, as the last step: `configurator/sw.js`, for use without internet (also in `npm test`) |
+| `npm run common` | the files that every app shares, against `tools/common.json` ([docs/shared.md](../docs/shared.md)) |
+| `npm run nextcloud` · `npm run nextcloudtest [-- words]` | packs the Nextcloud app in `dist/` · tries it in a real Nextcloud ([docs/nextcloud.md](../docs/nextcloud.md)) |
 | `npm run vendor [-- --check]` | copy the browser libraries from `node_modules` and set the import map hash |
 | `node tools/greenhouseVariants.mjs 10550 5000` | price table of a polytunnel in all variants |
 | `node tools/digest.mjs` | digests of share links, for the fixtures of a next migration |
