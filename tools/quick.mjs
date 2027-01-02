@@ -28,6 +28,7 @@ const tests = fs.readdirSync(path.join(ROOT, 'tests')).filter((f) => f.endsWith(
 const perDesign = tests.filter((f) => fs.readFileSync(path.join(ROOT, f), 'utf8').includes('process.env.ONLY'));
 await Promise.all([
   run('types', ['node_modules/typescript/bin/tsc', '-p', 'tsconfig.types.json']),
+  run('lint', ['node_modules/eslint/bin/eslint.js', '.']),
   run('layers', ['tools/layers.mjs']),
   run('translation', ['tools/translation.mjs']),
 ]);

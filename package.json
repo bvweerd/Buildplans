@@ -4,6 +4,8 @@
   "type": "module",
   "description": "Configurator and construction drawings for outbuildings and furniture in spruce",
   "scripts": {
+    "lint": "eslint .",
+    "prepare": "git config core.hooksPath .githooks",
     "test": "node --test tests/*.test.mjs",
     "quick": "node tools/quick.mjs",
     "check": "node tools/check.mjs",
@@ -28,9 +30,12 @@
     "i18n": "node tools/translation.mjs"
   },
   "devDependencies": {
+    "@eslint/js": "10.0.1",
     "@tesseract.js-data/nld": "1.0.0",
     "@tesseract.js-data/swe": "1.0.0",
     "axe-core": "4.14.1",
+    "eslint": "10.17.0",
+    "globals": "17.15.1",
     "js-yaml": "5.6.1",
     "playwright": "1.66.1",
     "tesseract.js": "7.0.0",

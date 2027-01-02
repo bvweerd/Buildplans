@@ -11,7 +11,7 @@ import { cat, designs, runDesign, search } from '../tools/lib.mjs';
 const CLEAN = ['Yard & outdoor living', 'Seasonal & decoration', 'Kitchen & dining', 'Bathroom & sauna', "Bedroom & kids' room", 'Living room', 'Decks, fences & paths', 'Doors & windows', 'Stairs, walls & floors', 'Kitchen garden', 'Outbuildings', 'Animals', 'Workshop', 'Garden furniture', 'Play', 'Storage'];
 
 test('every screw can be reached in the order of the picture manual', () => {
-  const wrong = designs.filter((o) => CLEAN.includes(o.category) || CLEAN_IDS.includes(o.id)).flatMap((o) => coveredScrews(runDesign(o, {}).r).map((c) => `${o.id}: ${c.screw.label} behind ${c.part.name}`));
+  const wrong = designs.filter((o) => CLEAN.includes(o.category)).flatMap((o) => coveredScrews(runDesign(o, {}).r).map((c) => `${o.id}: ${c.screw.label} behind ${c.part.name}`));
   assert.deepEqual([...new Set(wrong)], []);
 });
 

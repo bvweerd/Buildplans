@@ -28,6 +28,7 @@ jobs:
       - run: npm run vendor -- --check
       # type check (JSDoc)
       - run: npm run types
+      - run: npm run lint
       # layers with one direction and no import cycles (docs/architecture.md)
       - run: npm run layers
       # every fixed UI text has a Dutch and a Swedish translation (configurator/i18n/)

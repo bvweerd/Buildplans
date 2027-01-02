@@ -1,0 +1,372 @@
+{
+  "configurator/js/blocks/house/facade.js": {
+    "no-unused-vars": {
+      "count": 2
+    }
+  },
+  "configurator/js/blocks/house/foundation.js": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "configurator/js/blocks/house/gate.js": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "configurator/js/blocks/hut.js": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "configurator/js/blocks/kitchenCabinet.js": {
+    "no-unused-vars": {
+      "count": 2
+    }
+  },
+  "configurator/js/blocks/smallWall.js": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "configurator/js/designs/animals.js": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "configurator/js/designs/batBox.js": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "configurator/js/designs/binStore.js": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "configurator/js/designs/broomCabinet.js": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "configurator/js/designs/cabinet.js": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "configurator/js/designs/chestOfDrawers.js": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "configurator/js/designs/climbingTower.js": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "configurator/js/designs/compostBin.js": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "configurator/js/designs/cornerBench.js": {
+    "no-unused-vars": {
+      "count": 2
+    }
+  },
+  "configurator/js/designs/diningChairs.js": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "configurator/js/designs/displayCabinet.js": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "configurator/js/designs/doorCanopy.js": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "configurator/js/designs/entrancePorch.js": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "configurator/js/designs/extendingTable.js": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "configurator/js/designs/gardenStorage.js": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "configurator/js/designs/groundwork/raisedPond.js": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "configurator/js/designs/homestead/fruitMill.js": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "configurator/js/designs/homestead/grainDryer.js": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "configurator/js/designs/homestead/horseStable.js": {
+    "no-unused-vars": {
+      "count": 2
+    }
+  },
+  "configurator/js/designs/homestead/rootCutter.js": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "configurator/js/designs/homestead/threshingMachine/index.js": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "configurator/js/designs/houseParts/slatWall.js": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "configurator/js/designs/household/aquariumStand.js": {
+    "no-unused-vars": {
+      "count": 2
+    }
+  },
+  "configurator/js/designs/household/catWall.js": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "configurator/js/designs/household/dressUpWardrobe.js": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "configurator/js/designs/household/homeBar.js": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "configurator/js/designs/household/libraryWall.js": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "configurator/js/designs/household/litterBoxCabinet.js": {
+    "no-unused-vars": {
+      "count": 3
+    }
+  },
+  "configurator/js/designs/household/radiatorBench.js": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "configurator/js/designs/household/walkInCloset.js": {
+    "no-unused-vars": {
+      "count": 3
+    }
+  },
+  "configurator/js/designs/kitchenCabinets.js": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "configurator/js/designs/kitchenGarden/raisedBedAccessible.js": {
+    "no-unused-vars": {
+      "count": 2
+    }
+  },
+  "configurator/js/designs/kitchenSofaBed.js": {
+    "no-unused-vars": {
+      "count": 2
+    }
+  },
+  "configurator/js/designs/ladder.js": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "configurator/js/designs/largeBuildings/layout.js": {
+    "no-unused-vars": {
+      "count": 2
+    }
+  },
+  "configurator/js/designs/machineShed.js": {
+    "no-unused-vars": {
+      "count": 2
+    }
+  },
+  "configurator/js/designs/mowerGarage.js": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "configurator/js/designs/music/cajon.js": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "configurator/js/designs/music/guitarRack.js": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "configurator/js/designs/nestOfTables.js": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "configurator/js/designs/outdoorCatHouse.js": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "configurator/js/designs/palletRack.js": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "configurator/js/designs/pergola.js": {
+    "no-unused-vars": {
+      "count": 2
+    }
+  },
+  "configurator/js/designs/polytunnel/arches.js": {
+    "no-unused-vars": {
+      "count": 2
+    }
+  },
+  "configurator/js/designs/polytunnel/cladding.js": {
+    "no-unused-vars": {
+      "count": 2
+    }
+  },
+  "configurator/js/designs/polytunnel/info.js": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "configurator/js/designs/rockingChair.js": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "configurator/js/designs/roundTables/picnic.js": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "configurator/js/designs/sandpit.js": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "configurator/js/designs/saunaHouse.js": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "configurator/js/designs/steel/building.js": {
+    "no-unused-vars": {
+      "count": 3
+    }
+  },
+  "configurator/js/designs/steel/cart.js": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "configurator/js/designs/steel/garden.js": {
+    "no-unused-vars": {
+      "count": 2
+    }
+  },
+  "configurator/js/designs/steel/tables.js": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "configurator/js/designs/table.js": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "configurator/js/designs/wallBed.js": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "configurator/js/designs/waterYard/huntingHide.js": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "configurator/js/designs/workbench.js": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "configurator/js/designs/yard/dogRun.js": {
+    "no-unused-vars": {
+      "count": 3
+    }
+  },
+  "configurator/js/designs/yard/harvestWashTable.js": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "configurator/js/designs/yard/kamadoCart.js": {
+    "no-unused-vars": {
+      "count": 4
+    }
+  },
+  "configurator/js/designs/yard/kamadoHutShell.js": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "configurator/js/designs/yard/kamadoLid.js": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "configurator/js/designs/yard/soilSieve.js": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "configurator/js/designs/yard/wellHouse.js": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "configurator/js/output/manual.js": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "tests/tasks.test.mjs": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "tools/nextcloudtest.mjs": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  }
+}

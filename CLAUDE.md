@@ -47,7 +47,7 @@ same result (`configurator/js/app/migrate.js`, `tests/links.test.mjs`). Never ed
    check is green. Compare with the same thing online (Byggmax, Bauhaus, IKEA, byggbeskrivning); deviate only on purpose.
    Check in the UI too: drawings legible, nothing outside the sheet, every choice changes the preview, longest texts in
    Dutch and Swedish fit. Every assembly you make separately has its own drawing (`b.begin`/`b.end`).
-4. **Before every commit** a code review (below) and `npm run quick`: types, layers, translation, unit tests, and check, snapshot, manual and model texts
+4. **Before every commit** a code review (below) and `npm run quick`: types, lint, layers, translation, unit tests, and check, snapshot, manual and model texts
    for the designs the change touches (shared code: all of them). CI runs everything for every design; not through a pipe.
    After a new or renamed design `npm run register`; after any change of timber `npm run timber`; when `tests/pages.test.mjs` says so `npm run pages`; after a UI change `npm run uitest`; as the last step after any change of the site `npm run offline`; after a
    change to the manual, steps or assemblies `npm run manualcheck`, also with `UI_LANG=nl` and `UI_LANG=sv`. At the defaults
